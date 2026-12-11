@@ -165,8 +165,8 @@ select pg_temp.rule('admins');
 insert into public.events (id, workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
 values (pg_temp.u(411), pg_temp.u(103), 'expense', 'submitted', pg_temp.u(304), pg_temp.u(301),
         '{"amount_cents": 1000, "category": "supplies"}', 'pending');
-select is(pg_temp.decide(11, pg_temp.u(411)), 'ERR P0001',
-  'the owner an expense is for waits for another validator, as before');
+select is(pg_temp.decide(11, pg_temp.u(411)), 'ERR DKN01',
+  'the owner an expense is for waits for another validator, as before (#4881: the refusal names its code)');
 select is(pg_temp.decide(12, pg_temp.u(411)), 'ERR DKN01', 'and an administrator who cannot read it is refused');
 -- a quorum that can no longer be reached ends by the sweep
 select pg_temp.rule('admins', 2);

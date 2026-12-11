@@ -71,6 +71,7 @@ de exportValueNameW
 de featureMaturityAlpha
 de featureMaturityBeta
 de federationDetailServer
+de groupNameLabel
 de guestPassChoose
 de guestPassName
 de holidayImportRegion
@@ -290,6 +291,7 @@ fr appChannelAndroidFdroid
 fr appChannelAndroidPlay
 fr appChannelIos
 fr appTitle
+fr availabilitySearchDates
 fr badgeDefaultLabel
 fr bankFormatMt940
 fr biEditorPages
@@ -469,6 +471,8 @@ fr sessionRosterParticipants
 fr settingUnitMinutes
 fr settingUnitPages
 fr settingsSectionAdministration
+fr setupAdditionCarnets
+fr setupAdditionStock
 fr setupPresetNameStandard
 fr setupStepTitleAssistant
 fr setupStepTitleNotifications

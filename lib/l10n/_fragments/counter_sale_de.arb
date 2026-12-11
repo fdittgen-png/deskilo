@@ -18,6 +18,7 @@
   "counterSaleTotal": "Summe {amount}",
   "counterSaleTax": "davon Steuer {amount}",
   "counterSaleTenderCash": "Bar",
+  "counterSaleRefundCardHint": "Der Verkauf wurde mit Karte bezahlt: Erstatten Sie das Geld am Zahlungsterminal und erfassen Sie es dann hier als Andere.",
   "counterSaleTenderOther": "Andere",
   "counterSaleStateRequested": "angefragt, keine Antwort erfasst",
   "counterSaleStateUnknown": "Antwort unbekannt",

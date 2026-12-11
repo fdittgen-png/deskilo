@@ -2,12 +2,11 @@
 //
 // #2868 (ADR 0047 §3) — the plain questions the owner answers about the
 // space, and the rules that turn the answers into a level per process,
-// each with its reason. Data rather than code: the levels screen and
-// `web/setup.html` run the same rules (`tool/build_setup_l10n.dart` writes
-// them out, and setup_levels_web_test drives the page through every
-// answer). Legal obligations are not asked: they come from the tax
+// each with its reason. Data rather than code: one table the levels
+// screen reads. Legal obligations are not asked: they come from the tax
 // reference data (`setup_obligations.dart`).
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:meta/meta.dart';
 import 'setup_levels.dart';
 
 /// The plain questions, in the order they are asked. Each is a fact the
@@ -145,11 +144,13 @@ class SetupRule {
 }
 
 /// Each process's rules, the first that holds wins; the last one of each
-/// process holds always. Data rather than code, so `web/setup.html` runs
-/// the same rules (`tool/build_setup_l10n.dart` writes them out).
+/// process holds always. Data rather than code: a rule is a row.
+@visibleForTesting
 const Map<SetupProcess, List<SetupRule>> setupRecommendationRules = {
   SetupProcess.bookings: [
-    SetupRule('measured', 'door_tablet', anyOf: {'door_tablet'}),
+    // #3704 -- a tablet at the door is an addition (door_tablet), no longer the `measured` level: it needs bookings at
+    // `simple`, with or without places, and asks for no meeting rooms, parking or sites.
+    SetupRule('simple', 'door_tablet', anyOf: {'door_tablet'}),
     SetupRule('resources', 'several_rooms', anyOf: {'several_rooms_or_sites'}),
     SetupRule('simple', 'shared_places', whenPlaces: true),
     // A business that books no places (its kind, or a choice already made)
@@ -231,8 +232,7 @@ Set<SetupProcess> setupProcessesNaming(Iterable<String> questions) => {
 /// What a space already does that answers a question yes: the process and
 /// the lowest level that stands for it (#3076). A question with no such
 /// evidence in the levels (an association, approval before booking) is not
-/// listed and stays a no until the owner says otherwise. The web page reads
-/// this table too (`tool/build_setup_l10n.dart`).
+/// listed and stays a no until the owner says otherwise.
 const Map<String, ({SetupProcess process, String level})>
 setupQuestionEvidence = {
   'members_owe_money': (process: SetupProcess.money, level: 'statements'),
@@ -245,7 +245,7 @@ setupQuestionEvidence = {
     process: SetupProcess.bookings,
     level: 'resources',
   ),
-  'door_tablet': (process: SetupProcess.bookings, level: 'measured'),
+  // #3704 -- the door tablet is an addition now: no level stands for it, so it is asked
   'public_page': (process: SetupProcess.presentation, level: 'public'),
   'organised': (process: SetupProcess.community, level: 'organised'),
 };
@@ -261,4 +261,16 @@ SetupAnswers setupAnswersFromLevels(SetupLevelVector now) {
     for (final MapEntry(key: question, value: e) in setupQuestionEvidence.entries)
       question: rank(e.process, now[e.process]) >= rank(e.process, e.level),
   });
+}
+
+/// #3704 -- the additions [answers] ask for (switched on with the levels) and those they suggest beside [levels] (shown
+/// with their own switch, left off until the owner switches them): a tablet at the door asks for `door_tablet`; money at
+/// `invoices` suggests the reminders, the carnets, the guest passes and the report design. Stock is never implied.
+({Set<String> asked, Set<String> suggested}) recommendSetupAdditions(SetupAnswers answers, SetupLevelVector levels) {
+  int rank(SetupProcess p, String? level) => setupLevels[p]!.indexWhere((l) => l.id == level);
+  final invoices = rank(SetupProcess.money, levels[SetupProcess.money]) >= rank(SetupProcess.money, 'invoices');
+  return (
+    asked: {if (answers.doorTablet) 'door_tablet'},
+    suggested: {if (invoices) ...{'payment_reminders', 'carnets', 'guest_passes', 'report_design'}},
+  );
 }

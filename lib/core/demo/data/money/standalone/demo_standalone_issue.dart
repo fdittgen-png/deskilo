@@ -44,13 +44,10 @@ class DemoStandaloneIssue {
     final frozen = named == null
         ? null
         : await demoFrozenTerms(_b.business, workspaceId, named, _b.namedTerms);
-    final built = _b.build(draftId);
+    final built = _b.build(workspaceId, draftId);
     if (built.missing.isNotEmpty) throw _b.refused(built.missing.join(','));
     final p = built.preview!;
-    final series = demoSeriesOf(_m, 'invoice');
-    final counter = series.nextValue;
-    final number = series.format(counter, _m.clock());
-    final id = 'inv-${_m.nextInvoiceNumber}';
+    final id = 'inv-${_m.nextInvoiceId++}';
     final invoiceLines = [
       for (final l in p['lines']! as List) invoiceLineFromSnapshot(l as Map),
     ];
@@ -62,6 +59,8 @@ class DemoStandaloneIssue {
     final took = sold.isEmpty
         ? const <int, List<LineTrack>>{}
         : await _b.goods!.sellOnInvoice(id, sold);
+    // #4880 -- drawn from the space's one series once nothing can refuse the issue: no hole
+    final number = demoDrawNumber(_m, 'invoice');
     _m.invoices.insert(
       0,
       _invoice(workspaceId, d.draft, (
@@ -73,11 +72,6 @@ class DemoStandaloneIssue {
         frozen: frozen,
       )),
     );
-    _m.nextInvoiceNumber =
-        (counter > _m.nextInvoiceNumber ? counter : _m.nextInvoiceNumber) + 1;
-    if (series.stored) {
-      _m.numberSequences['invoice'] = series.copyWith(nextValue: counter + 1);
-    }
     _b.drafts[draftId] = (draft: d.draft, revision: d.revision, invoiceId: id);
     _m.invoiceReceipts[key] = id;
     return StandaloneIssued(invoiceId: id, number: number, replayed: false);

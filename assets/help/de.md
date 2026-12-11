@@ -373,9 +373,9 @@ Ein Kalender vereint die Termine aller Unternehmen, mit denen Sie verbunden sind
 
 Auf einem großen Bildschirm (ein Tablet quer oder ein Computer) stehen die Unternehmen und die Gruppen links, Woche, Monat oder Agenda füllen die Mitte, und der gewählte Tag steht rechts. Klicken Sie auf einen Termin, um ihn dort mit seinem Unternehmen, seiner Uhrzeit und bei einem erhaltenen Dokument seiner Nummer und seinem Betrag zu sehen, und öffnen Sie ihn von dort. Die Tasten T (heute), ← und → (voriger und nächster Zeitraum), W (Woche) und M (Monat) wirken auf dieser Seite.
 
-**Ihr Kalender anderswo.** Die Download-Schaltfläche oben speichert die angezeigten Termine als Kalenderdatei (.ics), die Outlook, Apple Kalender oder Google Kalender importieren, jeden Termin vollständig. Um stattdessen einen anderen Kalender aktuell zu halten, tippen Sie auf **Aus einem anderen Kalender abonnieren** und **Meine Adresse erstellen**: Sie zeigt **Nur belegte Zeiten** (wann Sie belegt sind, als „Belegt“, und sonst nichts), außer Sie wählen **Jeder Termin vollständig**. Die Adresse wird nur einmal gezeigt: **Adresse kopieren** und als Abonnement in Ihrem anderen Kalender hinzufügen. Sie folgt dem, was sich hier ändert. **Neue Adresse** ersetzt sie (die aktuelle funktioniert nicht mehr), und **Adresse entfernen** beendet sie.
+**Ihr Kalender anderswo.** Die Download-Schaltfläche oben speichert die angezeigten Termine als Kalenderdatei (.ics), die Outlook, Apple Kalender oder Google Kalender importieren, jeden Termin vollständig. Um stattdessen einen anderen Kalender aktuell zu halten, tippen Sie auf **Aus einem anderen Kalender abonnieren** und **Meine Adresse erstellen**: Sie zeigt **Nur belegte Zeiten** (wann Sie belegt sind, als „Belegt“, und sonst nichts), außer Sie wählen **Jeder Termin vollständig**. Die Adresse wird nur einmal gezeigt: **Adresse kopieren** und als Abonnement in Ihrem anderen Kalender hinzufügen. Sie folgt dem, was sich hier ändert. **Neue Adresse** ersetzt sie (die aktuelle funktioniert nicht mehr), und **Adresse entfernen** beendet sie. Eine Adresse im Gebrauch auf alle Details umzustellen, eine neue Adresse zu erstellen oder sie zu entfernen, fragt jeweils zuerst nach und sagt, was sich ändert.
 
-**Besprechungen.** Um Personen außerhalb eines Unternehmens zu treffen, tippen Sie auf **Neue Besprechung** (das Personensymbol oben): Geben Sie **Was**, den **Tag**, **Beginn** und **Ende**, **Wo** oder einen **Link zum Teilnehmen** (eine Adresse, die mit https:// beginnt), eine **Notiz** an und **Personen einladen**. Sie können die Personen einladen, mit denen Sie ein Unternehmen teilen und die es erlauben. Die Besprechung erscheint im Kalender jedes Gastes, der sie öffnet, um **Zusagen** oder **Ablehnen** zu wählen; eine abgelehnte Besprechung verlässt seinen Kalender. Öffnen Sie eine Besprechung, die Sie organisieren, um die Antwort jedes Gastes zu sehen, um die **Besprechung ändern** (eine neue Zeit fragt jeden Gast erneut) oder um **Absagen**: Sie bleibt im Kalender jedes Gastes, als **Abgesagt** markiert, bis der Gast sie ablehnt. Ein Gast sieht die anderen Gäste, deren Namen er sehen darf, und von den übrigen nur die Anzahl. Ihre Abonnement-Adresse enthält die Besprechungen, die Sie organisieren oder zugesagt haben.
+**Besprechungen.** Um Personen außerhalb eines Unternehmens zu treffen, tippen Sie auf **Neue Besprechung** (das Personensymbol oben): Geben Sie **Was**, den **Tag**, **Beginn** und **Ende**, **Wo** oder einen **Link zum Teilnehmen** (eine Adresse, die mit https:// beginnt), eine **Notiz** an und **Personen einladen**. Sie können die Personen einladen, mit denen Sie ein Unternehmen teilen und die es erlauben. Die Besprechung erscheint im Kalender jedes Gastes, der sie öffnet, um **Zusagen** oder **Ablehnen** zu wählen; eine abgelehnte Besprechung verlässt seinen Kalender. Öffnen Sie eine Besprechung, die Sie organisieren, um die Antwort jedes Gastes zu sehen, um die **Besprechung ändern** (eine neue Zeit fragt jeden Gast erneut) oder um **Absagen**: Sie bleibt im Kalender jedes Gastes, als **Abgesagt** markiert, bis der Gast sie ablehnt. Ein Gast sieht die anderen Gäste, deren Namen er sehen darf, und von den übrigen nur die Anzahl. Ihre Abonnement-Adresse enthält die Besprechungen, die Sie organisieren oder zugesagt haben. Eine Besprechung über Mitternacht oder mehrere Tage endet an dem Tag, den Sie unter **Endet am** wählen, höchstens eine Woche später.
 
 **Gut zu wissen**
 
@@ -1580,6 +1580,27 @@ Sie möchten Workspaces finden, die sich selbst veröffentlichen, und deren Gast
 
 **Siehe auch:** [Eine Unterhaltung oder eine Gruppe beginnen](help:user.collaborate.messages-new)
 
+### Verfügbarkeit suchen
+
+**Zielgruppe:** Alle
+
+Sie wollen wissen, welche der in Entdecken gelisteten Betriebe einen Arbeitsplatz, einen Raum, einen Parkplatz oder ein Büro für Sie frei haben, und ihre Preise vergleichen.
+
+**Schritte**
+
+1. Suchen Sie in [Entdecken](app:/discover) die Betriebe, die Sie fragen wollen.
+2. Tippen Sie oben auf **Diese Betriebe nach Verfügbarkeit fragen**.
+3. Wählen Sie **Was**, **Für wie viele Personen** und die Daten (morgen, wenn Sie sie nicht ändern), dann tippen Sie auf **Suchen**. Mit **Anhalten** behalten Sie nur, was bereits zurückkam.
+4. Lesen Sie die Antwort jedes Betriebs unter seinem Namen: **Verfügbar**, **Verfügbar, Listenpreis**, **Kein Platz an diesen Daten**, **Beantwortet diese Suche nicht**, **Hat nicht geantwortet** oder **Antwort abgelaufen: erneut suchen**.
+5. Tippen Sie neben einem Angebot auf **Öffnen**, um die Seite des Betriebs zu lesen und dort zu buchen.
+
+**Gut zu wissen**
+
+- Jeder Betrieb antwortet für sich. Eine Suche bucht nichts: Der Betrieb bestätigt beim Buchen seine Öffnungszeiten, Regeln und Freigabe.
+- Preise stehen nur nebeneinander, wenn sie für dasselbe gelten: dieselbe Einheit, das Angebot, für wie viele, wer es nutzen darf, dieselbe Steuerbehandlung und die Gebühren. **Am günstigsten** kennzeichnet den niedrigsten noch gültigen angebotenen Preis; ein Angebot, das nicht verglichen werden kann, sagt warum.
+- Antwortet ein Betrieb nicht, sagt die Seite, dass die Suche unvollständig ist. Das ist nie dasselbe wie kein Platz.
+- Die Installation entscheidet, ob diese Suche angeboten wird.
+
 ### Ihr öffentliches Profil
 
 **Zielgruppe:** Alle
@@ -1597,7 +1618,7 @@ Sie möchten, dass Menschen außerhalb Ihrer Spaces ein paar Worte über Sie les
 
 **Gut zu wissen**
 
-- Jeder mit dem Link, angemeldet oder nicht, liest Ihren Namen, Ihren Beruf und Ihre Kurzbiografie. Kontaktdaten, Anwesenheit und Spaces bleiben privat.
+- Jeder mit dem Link, angemeldet oder nicht, liest Ihren Namen. Ihr Beruf und Ihre Vorstellung erscheinen nur, solange **Über mich** für **Alle Angemeldeten** sichtbar ist. Kontaktdaten, Anwesenheit und Spaces bleiben privat.
 - Ein Link zu einem zurückgezogenen oder unbekannten Profil sagt **Dieses Profil ist nicht öffentlich.**
 - **Wie andere mich sehen** zeigt vorab, was jedes Publikum sieht.
 
@@ -3456,7 +3477,7 @@ Der **Warenkorb** listet, was der Kunde kauft, in der Reihenfolge der Eingabe; l
 
 #### Schnelltasten
 
-Jeder an der Theke verkaufte Artikel ist eine Taste, in der Farbe, die ihm seine Artikelgruppe gibt. Haben Artikel eine Kassenkategorie, zeigen Chips über den Tasten jeweils eine Kategorie; **Alle** zeigt alle Tasten. Ein Scanner tippt in **Code scannen**: ein gescannter Code bucht seinen Artikel wie ein Tippen, ein erneuter Scan fügt einen weiteren hinzu. Ein Code, der nichts bezeichnet, oder ein Artikel, der keine Taste ist, wird in Worten abgelehnt. Auf einem Telefon oder Tablet liest die Kamerataste neben dem Feld (**Mit der Kamera scannen**) Codes auf dieselbe Weise und bleibt für den nächsten offen; was die Kasse aus jedem Code macht, steht unter der Kamera. Startet die Kamera nicht, erlauben Sie DesKilo den Kamerazugriff in den Einstellungen des Geräts.
+Jeder an der Theke verkaufte Artikel ist eine Taste, in der Farbe, die ihm seine Artikelgruppe gibt. Haben Artikel eine Kassenkategorie, zeigen Chips über den Tasten jeweils eine Kategorie; **Alle** zeigt alle Tasten. Ein Scanner tippt in **Code scannen**: ein gescannter Code bucht seinen Artikel wie ein Tippen, ein erneuter Scan fügt einen weiteren hinzu. Ein Code, der nichts bezeichnet, oder ein Artikel, der keine Taste ist, wird in Worten abgelehnt. Auf einem Telefon oder Tablet liest die Kamerataste neben dem Feld (**Mit der Kamera scannen**) Codes auf dieselbe Weise und bleibt für den nächsten offen; was die Kasse aus jedem Code macht, steht unter der Kamera. Startet die Kamera nicht, erlauben Sie DesKilo den Kamerazugriff in den Einstellungen des Geräts. Eine Kasse mit angeordneten Tasten zeigt die Tasten, die ihre Anordnung setzt; die Chips erscheinen bei einer Kasse ohne Anordnung.
 
 #### Gewogene Ware
 
@@ -3495,6 +3516,8 @@ Eine neue Kasse wird im selben Blatt eingerichtet wie eine bestehende: ihr **Sta
 **Beleg nach einem Verkauf** im Blatt einer Kasse legt fest, was die Kasse nach einem Verkauf mit dem Beleg tut: **Drucken** druckt ihn von selbst auf dem Bondrucker der Kasse, **Zum Teilen öffnen** öffnet ihn zum Teilen, **Nichts von selbst** überlässt ihn dem Kassierer. **Wie der Bondrucker dieses Geräts eingestellt ist** folgt der Einstellung **Bondrucker** des Geräts. Was auch gewählt ist, der Kassierer kann den Beleg weiterhin drucken oder zeigen.
 
 **Kassenlade öffnet über** im Blatt einer Kasse legt fest, was die Kassenlade öffnet, eine Wahl je Kasse, damit Drucker und Terminal nie dieselbe Lade öffnen: **Den Bondrucker** öffnet sie nach einem Barverkauf, **Das Kassenterminal** überlässt sie dem Terminal der Kasse und kein Drucker öffnet sie, **Nichts: sie wird von Hand geöffnet** öffnet sie durch nichts. **Wie der Drucker dieses Geräts eingestellt ist** überlässt es wie bisher der Einstellung **Bondrucker** des Geräts. Drucker und Terminal werden nur angeboten, wenn das Unternehmen sie nutzt. Die Taste **Schublade öffnen** sagt es, wenn die Lade der Kasse nicht an ihrem Drucker hängt.
+
+**Terminal-Konsole** auf derselben Seite zeigt, was ein Kassenterminal gerade bucht: den neuesten offenen Verkauf des Unternehmens, Zeile für Zeile, mit dem Preis, der Steuer und der Summe, die Deskilo ihm gibt. Sie zeigt den Verkauf nur; dort wird nichts verkauft oder bezahlt. Ist auf keinem Terminal ein Verkauf offen, sagt sie das.
 
 #### Kasse öffnen
 
@@ -4720,6 +4743,7 @@ Ein Kassenterminal ist der kleine Bildschirm an der Theke, der Zahlungen annimmt
 - Nur der Inhaber des Unternehmens erhält einen Code, gibt ein Terminal frei oder entfernt es. Wer die Einstellungen öffnen darf, sieht die Liste.
 - **Entfernen** beendet die Verbindung eines Terminals mit dem Unternehmen. Um es wieder zu nutzen, verbinden Sie es mit einem neuen Code.
 - Den Code neben dem QR-Code einzutippen (wo es keine Kamera gibt) zeigt, welches Terminal es ist; zum Verbinden scannen Sie seinen QR-Code. Ein Terminal, dessen QR-Code zum Verbinden nicht angenommen wird, braucht zuerst die neue Firmware.
+- Ein Terminal, das sich per USB über die App auf dem Computer verbindet, an den es angeschlossen ist (vorerst das Elecrow CrowPanel Advance 10.1), wird beim Scannen genannt und erhält keinen Verbindungscode: Diese Verbindung wird gerade gebaut, und bis dahin könnte das Terminal keinen Code verwenden.
 - Ein Code, den ein falsches Terminal zu oft vorlegt, ist verbraucht (standardmäßig 5-mal). Beide Zahlen stehen in den Einstellungen des Unternehmens: **Verbindungscode eines Geräts: Minuten** und **Verbindungscode eines Geräts: Versuche**.
 - Ein Terminal verkauft nur für einen Kassierer, der es in seiner eigenen Anmeldung freigegeben hat. **Kassierer eines Geräts: Minuten** (standardmäßig 30) legt fest, wie lange eine Freigabe gilt, nie länger als die Anmeldung des Kassierers; Abmelden beendet sie.
 - **Auf einem Kassenterminal verkaufen.** In **Kassen und Schubladen** listet **Kassenterminals** die verbundenen Terminals für alle, die verkaufen dürfen. Ein Terminal, das **Bittet um einen Kassierer**, bietet **Auf diesem Terminal in meinem Namen verkaufen** an: Von da an verkauft es in Ihrem Namen bis zur angezeigten Zeit (**Sie verkaufen darauf bis** …). **Beenden** hält es an; das Terminal behält seinen Warenkorb und bittet erneut um einen Kassierer. Unter **Geräte** sagt jedes Terminal, wer darauf verkauft und bis wann, und der Inhaber kann es **Beenden**.
@@ -4727,6 +4751,7 @@ Ein Kassenterminal ist der kleine Bildschirm an der Theke, der Zahlungen annimmt
 - **Vorschau auf dem Terminal** zeigt, was ein Terminal vom veröffentlichten Layout seiner Kasse zeigt, bevor Sie ein Terminal verbinden (sobald eine Kasse gewählt ist) und auf der Karte jedes Terminals: jede Seite in den Proportionen des Terminals, die Tasten, die es ausführt, und die Tasten, die es ausgraut, mit Grund: ein Artikel, der nicht mehr verkauft wird, eine Kategorietaste, deren Seite es nicht zeigt, oder eine Taste, die es noch nicht ausführt (nur an der Kasse der App).
 - **Preisschild**. Auf der Karte eines verbundenen Terminals macht **Verwendung** es zu einer **Kasse** oder einem **Preisschild**. Ein Preisschild zeigt einen Artikel, unter **Angezeigter Artikel** aus den Artikeln gewählt, die das Unternehmen verkauft: seinen Namen und seinen Preis, jede Minute neu gelesen. Es verkauft nichts und fragt nach keinem Kassierer. Ein Terminal, das eine Zahlung hält, bleibt eine Kasse, bis diese Zahlung geklärt ist. Ein Artikel, der nicht mehr verkauft wird, lässt das Schild leer; erreicht das Terminal den Server nicht, behält es den letzten Preis und sagt, seit wann.
 - **Platzanzeige**. **Verwendung** kann ein verbundenes Terminal auch zur **Platzanzeige** eines Platzes Ihres Plans machen, gewählt unter **Angezeigter Platz**: ein Sitz, ein Tisch, ein Raum oder eine Ebene. Das Terminal zeigt den Namen des Platzes, frei oder belegt mit der Zeit der Buchung, und die nächste Buchung des Tages; eine Buchung des Tisches, Raums oder der Ebene, die den Platz enthält, zählt auch. Es zeigt nie, wer gebucht hat. Es zeigt den Code des Platzes: Wer ihn mit der Deskilo-App scannt, checkt dort ein oder bucht, als er selbst. Erreicht das Terminal den Server nicht, behält es, was es zuletzt zeigte, und sagt, seit wann; einen Platz, den es nicht lesen konnte, zeigt es nie als frei.
+- **Kiosk**. **Verwendung** kann ein verbundenes Terminal zum **Kiosk** einer Etage machen, gewählt unter **Angezeigte Etage**: ein Wandbildschirm am Eingang, der jeden Platz dieser Etage (die als Ganzes gebuchten Räume und Tische, dann die Sitze) frei oder belegt mit der Zeit der Buchung zeigt, und die nächste Buchung des Tages. Er zeigt nie, wer gebucht hat. Ein Tippen auf einen Platz öffnet seinen Code: Wer ihn mit der Deskilo-App scannt, checkt dort ein oder bucht, als er selbst; die Karte schließt sich nach einer Minute von selbst. Hat die Etage mehr Plätze, als das Terminal zeigt, sagt es das. Erreicht das Terminal den Server nicht, behält es, was es zuletzt zeigte, und sagt, seit wann; einen Platz, den es nicht lesen konnte, zeigt es nie als frei. Ein Terminal, das der App folgt (das 10,1-Zoll-Board), wechselt hier zwischen **Kasse** und **Kiosk**, ohne neue Installation.
 - **Ein Board ohne Touchscreen** (das kleine Board) verbindet sich selbst. Einmal für sein Netzwerk eingerichtet, zeigt es seinen QR-Code von selbst: Scannen Sie ihn, wählen Sie die Kasse und tippen Sie auf **Verbinden**. Nach wenigen Sekunden erscheint es als **Wartet auf Ihre Freigabe**: Geben Sie es frei und wählen Sie dann unter **Verwendung**, ob es ein **Preisschild** oder eine **Platzanzeige** ist, und das Board zeigt es. Sein QR-Code ändert sich bei jedem Anzeigen und alle paar Minuten, solange er angezeigt wird: Nur der QR-Code, den es jetzt zeigt, verbindet es.
 - Ein Terminal, das eine Zahlung hält, die es nicht belegen konnte, zeigt das auf seiner Karte: Betrag, Beleg und seit wann. **Entfernen** entfernt es trotzdem, nachdem Sie bestätigt haben, welchen Beleg Sie an der Kasse prüfen; ein Code, der es mit einer anderen Kasse verbinden würde, wartet, bis diese Zahlung geklärt ist.
 - Die Karte jedes Terminals zeigt seine Firmware und **Letzter Kontakt** mit Datum und Uhrzeit, zu der der Server zuletzt von ihm gehört hat, oder **Noch kein Kontakt**. Das ist eine Zeit, kein Zeichen, dass das Terminal gerade an ist: Lesen Sie sie mit Blick auf die Uhr.
@@ -5116,7 +5141,7 @@ Sie möchten, dass Mitglieder sich mit dem Antippen einer Karte einchecken, ohne
 - Die Badge-Verwaltung lässt Sie auch einen **Neuer Badge** ausstellen, einen **Widerrufen** und **Als PDF speichern** zum Drucken. Ein widerrufenes Badge lässt sich endgültig löschen.
 - **Meldet mich an** ist standardmäßig aus: Ein Badge, das Sie eincheckt, meldet Sie nicht an, bis das Mitglied es wählt.
 - Jedes Mitglied kann sein eigenes Badge auch in seinen persönlichen Einstellungen erstellen.
-- Sicherheit der Badge-Anmeldung: Fehlgeschlagene PIN-Versuche aller Karten eines Workspaces teilen ein Limit, standardmäßig 50 innerhalb des Sperrfensters (standardmäßig 15 Minuten). In den Workspace-Einstellungen → Sicherheit kann ein Eigentümer das Limit auf 1–50 senken. Sobald es erreicht ist, pausiert die Badge-Anmeldung, bis die Versuche aus dem Zeitfenster fallen; Eigentümer erhalten eine Warnung in den Ereignissen. Andere Workspaces bleiben verfügbar. Der Fragebogen hält das gewählte Limit als Antwort zur Eingabe in der App fest.
+- Sicherheit der Badge-Anmeldung: Fehlgeschlagene PIN-Versuche aller Karten eines Workspaces teilen ein Limit, standardmäßig 50 innerhalb des Sperrfensters (standardmäßig 15 Minuten). In den Workspace-Einstellungen → Sicherheit kann ein Eigentümer das Limit auf 1–50 senken. Sobald es erreicht ist, pausiert die Badge-Anmeldung, bis die Versuche aus dem Zeitfenster fallen; Eigentümer erhalten eine Warnung in den Ereignissen. Andere Workspaces bleiben verfügbar.
 - Beim Verwalten der Badges eines Mitglieds erscheint ein Hinweis zur PIN-Erneuerung, wenn die erfasste Länge unter dem aktuellen Minimum liegt oder unbekannt ist, weil die PIN vor der Längenerfassung gesetzt wurde. Ältere PINs bleiben bis zur Änderung durch ihren Inhaber gültig; die Verwaltung zeigt weder PIN noch Hash an.
 
 **Siehe auch:** [Ein Wand-Tablet für den Check-in](help:user.kiosk.mode)
@@ -5826,6 +5851,7 @@ Sie verkaufen etwas, das kein Sitzplatz ist: ein Schließfach, Drucken, Kaffee. 
 - Eine Leistung, die aus einem Bestand stammt, zeigt, wie viele noch übrig sind, oder **Ausverkauft**.
 - Um eine für ein Mitglied zu erfassen, nutzen Sie **Leistung hinzufügen** auf seiner Seite.
 - **Auf unserer öffentlichen Seite zeigen**: Die öffentliche Seite, ihre Karte in Entdecken und die Suche nach Leistungen zeigen die ersten 12 öffentlichen Leistungen, in der Reihenfolge der Leistungsliste (Kategorie, dann Name). Die Liste nennt, wie viele Leistungen öffentlich sind, und markiert die, die die Seite nicht zeigt.
+- **Vergleichsbedingungen**: Ist eine Leistung öffentlich, geben Sie an, wofür der Preis gilt, was sie bietet, für wie viele Personen, wer sie nutzen darf und welche Gebühren hinzukommen. Besucher vergleichen ihren Preis nur dann mit dem eines anderen Ortes, wenn jede dieser Angaben gemacht ist, in derselben Währung; eine Angabe auf **Nicht angegeben** zeigt die Leistung für sich, nie in einer Rangfolge.
 
 **Siehe auch:** [Zubehör](help:user.money.accessories) · [Die Mitgliederseite](help:user.members.page)
 
@@ -8440,7 +8466,7 @@ Sie möchten die Fakten griffbereit haben, damit die Einrichtung Minuten statt T
 - Sie können ohne rechtliche Identität und Bankdaten öffnen; vor der ersten Rechnung brauchen Sie beides.
 - Zeichnen Sie die Skizze zuerst auf Papier. Die App zeichnet Etagen, Räume, Tische und Plätze; einen Plan, den Sie sich schon überlegt haben, geben Sie schneller ein.
 
-**Siehe auch:** [Einen Space mit dem Einrichtungsfragebogen vorbereiten](help:user.start.questionnaire)
+**Siehe auch:** [Die Einrichtungsfragen in der App beantworten](help:setup.features.profiles)
 
 ### Entscheidungen, die sich schwer rückgängig machen lassen
 
@@ -8647,6 +8673,7 @@ In diesem Kapitel:
 - [Ausschalten löscht nichts](help:setup.features.off)
 - [Beta, Nicht bewertet und die Frage vor dem Einschalten](help:setup.features.maturity)
 - [Drei Ausgangspunkte](help:setup.features.profiles)
+- [Ergänzungen neben den Stufen](help:setup.features.additions)
 - [Die Reihenfolge beim Einschalten](help:setup.features.order)
 - [Eine Funktion sicher einschalten](help:setup.features.safely)
 - [Funktionen vermeiden, die sich widersprechen](help:setup.features.consistency)
@@ -8815,11 +8842,24 @@ Zum Zeitpunkt dieses Textes stehen die meisten Funktionen auf **Nicht bewertet**
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
-Wählen Sie den Funktionsumfang mit den Fragen zu Buchungen, Geld und täglichem Betrieb. Prüfen und Übernehmen bleiben beim Scrollen sichtbar. Prüfen Sie die Anzahl der betroffenen Einstellungen und ihre konkreten Folgen vor dem Übernehmen; allein das Antworten ändert den Arbeitsbereich nicht. Detaillierte Prozessstufen und Schnellstarts stehen im erweiterten Abschnitt. Eine bewusst gewählte Stufe bleibt beim Beantworten weiterer Fragen erhalten; mit der Aktion für empfohlene Stufen kehren Sie zu den Empfehlungen zurück. „Noch nicht sicher“ behält die bisherige Antwort bei und verhindert das Übernehmen, bis Sie sie geklärt haben; diese Wahl wird mit Ihren Antworten gespeichert. Eine Antwort, die Sie nicht selbst gegeben haben, nennt unter ihrer Frage ihre Herkunft (angenommen nach dem, was das Unternehmen schon tut, beantwortet, bevor Antworten ihre Herkunft behielten, vorgeschlagen von Ihrer Art von Unternehmen oder aus den eigenen Angaben des Unternehmens gelesen), bis Sie sie bestätigen oder ändern. Der Offline-Fragebogen verwendet dieselbe Regel und sperrt den Export bei ungeklärten Antworten.
+Wählen Sie den Funktionsumfang mit den Fragen zu Buchungen, Geld und täglichem Betrieb. Prüfen und Übernehmen bleiben beim Scrollen sichtbar. Prüfen Sie die Anzahl der betroffenen Einstellungen und ihre konkreten Folgen vor dem Übernehmen; allein das Antworten ändert den Arbeitsbereich nicht. Detaillierte Prozessstufen und Schnellstarts stehen im erweiterten Abschnitt. Eine bewusst gewählte Stufe bleibt beim Beantworten weiterer Fragen erhalten; mit der Aktion für empfohlene Stufen kehren Sie zu den Empfehlungen zurück. „Noch nicht sicher“ behält die bisherige Antwort bei und verhindert das Übernehmen, bis Sie sie geklärt haben; diese Wahl wird mit Ihren Antworten gespeichert. Eine Antwort, die Sie nicht selbst gegeben haben, nennt unter ihrer Frage ihre Herkunft (angenommen nach dem, was das Unternehmen schon tut, beantwortet, bevor Antworten ihre Herkunft behielten, vorgeschlagen von Ihrer Art von Unternehmen oder aus den eigenen Angaben des Unternehmens gelesen), bis Sie sie bestätigen oder ändern. Sobald Sie das Umsatzsteuerregime auf der Seite der rechtlichen Identität gespeichert haben, beantwortet es, ob das Unternehmen umsatzsteuerpflichtig ist. Antworten aus einer Datei (etwa aus einer importierten Workspace-Datei) kommen zum Bestätigen an, nie als Ihre eigenen.
 
 Sie möchten nicht hundert Dinge entscheiden. Hier sind drei realistische Ausgangspunkte; jeder nennt genau, was an ist. Wählen Sie den nächstliegenden und passen Sie ihn dann an.
 
 Der erste braucht keine Vorlage. Der zweite ist die fertige Vorlage der App. Der dritte wird aus den Funktionen selbst zusammengesetzt. Sie sind nach dem benannt, was sie bieten, nicht nach einer Größe.
+
+### Ergänzungen neben den Stufen
+
+**Zielgruppe:** Inhaber · Mitinhaber
+
+Eine Stufe ist ein Schritt innerhalb eines Prozesses; eine Ergänzung ist eine Fähigkeit, die Sie einzeln ein- oder ausschalten, sobald ihr Prozess die nötige Stufe erreicht hat. Es gibt sechs: **Ein Tablet am Eingang** (Buchungen, ab der einfachen Stufe), **Zahlungserinnerungen**, **Mehrfachkarten**, **Gästepässe** und **Dokumentgestaltung** (Geld, ab Rechnungen) sowie **Lager** (Einkauf, ab Ausgaben). Sie stehen im erweiterten Bereich, jeweils unter ihrem Prozess, mit eigenem Schalter und einem Satz dazu, was sie tun.
+
+- **Angepasst.** Sind nur einige Funktionen einer Ergänzung an, sagt sie das und bleibt so, bis Sie sie umschalten: Antworten oder eine geänderte Stufe berühren sie nie.
+- **Vorgeschlagen.** Wer Rechnungen stellt, bekommt die vier Geld-Ergänzungen vorgeschlagen; jede bleibt aus, bis Sie sie einschalten.
+- **Zuerst nötig.** Eine Ergänzung, deren übergeordnete Funktion aus bleibt, wird nicht angewendet; sie nennt, was zuerst nötig ist.
+- **Frühere Entscheidungen.** Ein Bereich, eine Datei oder eine Vorlage aus der Zeit vor den Ergänzungen behält alles: Ihre Stufen werden so gelesen, wie sie damals gemeint waren, samt ihrer Ergänzungen, und ein Schnellstart schaltet diese Ergänzungen mit den Stufen ein.
+- **Der Assistent.** Ein verbundener Assistent kann eine Ergänzung ebenfalls umschalten, über ihren Namen; wie bei den Stufen bestätigen Sie die Änderung zuerst in der App.
+- **Dateien.** Eine importierte Workspace-Datei nennt den Zustand jeder Ergänzung; eine dieser App unbekannte Ergänzung bleibt, wie sie ist.
 
 ### Ein paar gemeinsame Plätze
 
@@ -9785,7 +9825,7 @@ Sie möchten wissen, was die Umsatzsteuer von Ihnen verlangt, bevor Sie sie eins
 - Der Server berechnet jede Voranmeldung aus Ihren Rechnungen, Zahlungseingängen und Steuerzeitpunkten. Geben Sie sie selbst beim Finanzamt ab und markieren Sie sie dann mit der Referenz der Eingangsbestätigung als abgegeben: Die App übermittelt nichts.
 - Wählen Sie unter **Voranmeldungszeitraum** in der rechtlichen Identität, wie oft Sie melden. Ein abgegebener Zeitraum ist gesperrt: Was sich darin später ändert, wird in der nächsten Meldung als Berichtigung erklärt.
 - Das Journal der Voranmeldungen hat einen eigenen Nummernkreis.
-- Im Einrichtungsfragebogen sagt ein Satz von 0 %, ob er **Nullsatz**, **Steuerbefreit** oder **Nicht steuerbar** ist; ein befreiter oder nicht steuerbarer Satz wählt seinen **Befreiungsgrund** aus einer Liste; jede Leistung wählt einen der Sätze, und zwei Sätze tragen nie denselben Namen. Der Export wartet, bis jede Leistung ihren Satz hat.
+- Beim MwSt.-Satz sagt ein Satz von 0 %, ob er **Nullsatz**, **Steuerbefreit** oder **Nicht steuerbar** ist; ein befreiter oder nicht steuerbarer Satz wählt seinen **Befreiungsgrund** aus einer Liste; jede Leistung wählt einen der Sätze, und zwei Sätze tragen nie denselben Namen.
 
 **Siehe auch:** [Steuerregime](help:user.money.vat.regime) · [Wann die Umsatzsteuer fällig wird](help:user.money.vat.due)
 

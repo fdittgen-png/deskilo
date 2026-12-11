@@ -46,5 +46,6 @@
   "refusalSessionSaleWhole": "Une carte se vend entière : une ou plusieurs, jamais une fraction.",
   "@refusalSessionSaleWhole": {
     "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"
-  }
+  },
+  "sessionProductEditedInCatalogue": "ses conditions se modifient dans le catalogue des abonnements et carnets"
 }

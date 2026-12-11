@@ -273,7 +273,8 @@ List<DeskPlace> deskPlaceRows({
   final taken = <String>{};
   for (final plan in plans) {
     if (filter.levelId != null && plan.levelId != filter.levelId) continue;
-    for (final seat in plan.seats) {
+    // #4815 -- in the order a person reads them: 2 before 10, never the plan's drawing order
+    for (final seat in [...plan.seats]..sort((a, b) => _naturalCompare(a.name, b.name))) {
       if (filter.kind != null && seat.resourceKind != filter.kind) continue;
       taken.add(seat.id);
       rows.add(
@@ -293,6 +294,20 @@ List<DeskPlace> deskPlaceRows({
     );
   }
   return rows;
+}
+
+/// [a] before [b] as a person reads names: numbers by their value ("2" before "10"), the rest by its letters.
+int _naturalCompare(String a, String b) {
+  final parts = RegExp(r'\d+|\D+');
+  final x = parts.allMatches(a.toLowerCase()).map((m) => m[0]!).toList();
+  final y = parts.allMatches(b.toLowerCase()).map((m) => m[0]!).toList();
+  for (var i = 0; i < x.length && i < y.length; i++) {
+    final nx = int.tryParse(x[i]);
+    final ny = int.tryParse(y[i]);
+    final c = nx != null && ny != null ? nx.compareTo(ny) : x[i].compareTo(y[i]);
+    if (c != 0) return c;
+  }
+  return x.length.compareTo(y.length);
 }
 
 /// The bookings of [place] among [bookings].

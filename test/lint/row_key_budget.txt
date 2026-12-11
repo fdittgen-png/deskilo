@@ -12,8 +12,9 @@
 2 lib/app/routes/me_adapters.dart
 9 lib/app/routes/me_routes.dart
 1 lib/app/routes/members_routes.dart
-10 lib/app/routes/money_routes.dart
+7 lib/app/routes/money_routes.dart
 2 lib/app/routes/profile_routes.dart
+3 lib/app/routes/purchase_routes.dart
 5 lib/app/routes/reservations_routes.dart
 5 lib/app/routes/stock_routes.dart
 6 lib/app/routes/workspace_routes.dart
@@ -39,7 +40,8 @@
 5 lib/core/backend/native_federation_flow.dart
 4 lib/core/backend/personal_home.dart
 1 lib/core/backend/personal_home_providers.dart
-4 lib/core/backend/secondary_federation.dart
+2 lib/core/backend/secondary_federation.dart
+2 lib/core/backend/secondary_federation_identity.dart
 4 lib/core/cache/cache_store.dart
 16 lib/core/calendar/calendar_item.dart
 1 lib/core/demo/demo_assistant_overrides.dart
@@ -64,7 +66,8 @@
 18 lib/core/instance/management_api.dart
 24 lib/core/instance/mcp_auth_checks.dart
 16 lib/core/instance/mcp_pilot.dart
-34 lib/core/instance/mcp_readiness_checks.dart
+14 lib/core/instance/mcp_readiness_checks.dart
+20 lib/core/instance/mcp_readiness_runtime.dart
 1 lib/core/navigation/list_detail_route.dart
 12 lib/core/public_network/public_network_negotiator.dart
 8 lib/core/push/notification_reference.dart

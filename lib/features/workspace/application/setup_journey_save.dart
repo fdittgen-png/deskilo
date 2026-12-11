@@ -36,8 +36,8 @@ Future<void> saveSetupJourney(
   }
 }
 
-/// #2868 — the workspace import keeps the `<profile>` of a file
-/// web/setup.html wrote as the workspace's journey: one save against the
+/// #2868 — the workspace import keeps the `<profile>` of an imported
+/// workspace file as the workspace's journey: one save against the
 /// version read just before. A file without a profile leaves the journey
 /// as it is. Answers someone else saved in between are kept, not
 /// overwritten: the import's features are applied either way.
@@ -48,6 +48,10 @@ Future<void> saveImportedSetupProfile(
 }) async {
   final profile = SetupProfile.fromWorkspaceXml(xml);
   if (profile == null) return;
+  // #3704 -- an addition a newer page wrote is not dropped silently: its features came with the file
+  if (profile.unsupportedAdditions case final unknown when unknown.isNotEmpty) {
+    TraceLogger.instance.warn('workspace', 'imported setup profile names additions this app does not know: $unknown');
+  }
   final read = await ref
       .read(localSetupRepositoryProvider)
       .setupJourney(workspaceId);
@@ -58,6 +62,8 @@ Future<void> saveImportedSetupProfile(
       answers: profile.answers,
       levels: profile.levels,
       expectedVersion: read?.version,
+      // #3703 -- a file proves no business: its sources are offered for confirmation, never taken as said here
+      provenance: profile.provenance.asImported,
     );
   } on SetupJourneyConflict catch (e, st) {
     TraceLogger.instance.warn(

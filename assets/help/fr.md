@@ -373,9 +373,9 @@ Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes
 
 Sur un grand écran (une tablette à l'horizontale ou un ordinateur), les entreprises et les groupes sont à gauche, la semaine, le mois ou l'agenda occupe le milieu, et le jour choisi est détaillé à droite. Cliquez sur une date pour la voir à droite avec son entreprise, son heure et, pour un document reçu, son numéro et son montant, puis ouvrez-la de là. Les touches T (aujourd'hui), ← et → (la période précédente et la suivante), W (semaine) et M (mois) fonctionnent sur cette page.
 
-**Votre agenda ailleurs.** Le bouton de téléchargement en haut enregistre les dates affichées dans un fichier d'agenda (.ics) qu'Outlook, Calendrier Apple ou Google Agenda importent, chaque date en entier. Pour tenir un autre agenda à jour, touchez **S'abonner depuis un autre agenda** puis **Créer mon adresse** : elle montre les **Heures occupées seulement** (quand vous êtes pris, sous le mot « Occupé », et rien d'autre), sauf si vous choisissez **Chaque date en entier**. L'adresse n'est montrée qu'une fois : **Copier l'adresse**, puis ajoutez-la comme abonnement dans votre autre agenda. Elle suit ce qui change ici. **Nouvelle adresse** la remplace (l'actuelle cesse de fonctionner), et **Supprimer l'adresse** y met fin.
+**Votre agenda ailleurs.** Le bouton de téléchargement en haut enregistre les dates affichées dans un fichier d'agenda (.ics) qu'Outlook, Calendrier Apple ou Google Agenda importent, chaque date en entier. Pour tenir un autre agenda à jour, touchez **S'abonner depuis un autre agenda** puis **Créer mon adresse** : elle montre les **Heures occupées seulement** (quand vous êtes pris, sous le mot « Occupé », et rien d'autre), sauf si vous choisissez **Chaque date en entier**. L'adresse n'est montrée qu'une fois : **Copier l'adresse**, puis ajoutez-la comme abonnement dans votre autre agenda. Elle suit ce qui change ici. **Nouvelle adresse** la remplace (l'actuelle cesse de fonctionner), et **Supprimer l'adresse** y met fin. Passer une adresse en service à tous les détails, créer une nouvelle adresse ou la supprimer demande d’abord confirmation, en disant ce qui change.
 
-**Réunions.** Pour rencontrer des personnes hors de toute entreprise, touchez **Nouvelle réunion** (l'icône de personnes en haut) : indiquez **Quoi**, le **Jour**, le **Début** et la **Fin**, **Où** ou un **Lien pour rejoindre** (une adresse commençant par https://), une **Remarque**, puis **Inviter des personnes**. Vous pouvez inviter les personnes avec qui vous partagez une entreprise et qui l'acceptent. La réunion entre dans l'agenda de chaque invité, qui l'ouvre pour l'**Accepter** ou la **Refuser** ; une réunion refusée quitte son agenda. Ouvrez une réunion que vous organisez pour voir la réponse de chaque invité, pour **Modifier la réunion** (un nouvel horaire redemande à chaque invité) ou pour l'**Annuler** : elle reste dans l'agenda de chaque invité, marquée **Annulée**, jusqu'à ce que l'invité la refuse. Un invité voit les autres invités dont il peut voir le nom, et seulement le nombre des autres. Votre adresse d'abonnement porte les réunions que vous organisez ou avez acceptées.
+**Réunions.** Pour rencontrer des personnes hors de toute entreprise, touchez **Nouvelle réunion** (l'icône de personnes en haut) : indiquez **Quoi**, le **Jour**, le **Début** et la **Fin**, **Où** ou un **Lien pour rejoindre** (une adresse commençant par https://), une **Remarque**, puis **Inviter des personnes**. Vous pouvez inviter les personnes avec qui vous partagez une entreprise et qui l'acceptent. La réunion entre dans l'agenda de chaque invité, qui l'ouvre pour l'**Accepter** ou la **Refuser** ; une réunion refusée quitte son agenda. Ouvrez une réunion que vous organisez pour voir la réponse de chaque invité, pour **Modifier la réunion** (un nouvel horaire redemande à chaque invité) ou pour l'**Annuler** : elle reste dans l'agenda de chaque invité, marquée **Annulée**, jusqu'à ce que l'invité la refuse. Un invité voit les autres invités dont il peut voir le nom, et seulement le nombre des autres. Votre adresse d'abonnement porte les réunions que vous organisez ou avez acceptées. Une réunion qui passe minuit ou dure plusieurs jours se termine le jour choisi dans **Se termine le**, une semaine au plus.
 
 **Bon à savoir**
 
@@ -1580,6 +1580,27 @@ Vous voulez trouver des espaces qui se publient, et écrire à leurs hôtes.
 
 **Voir aussi:** [Démarrer une conversation ou un groupe](help:user.collaborate.messages-new)
 
+### Recherche de disponibilités
+
+**Public:** Tout le monde
+
+Vous voulez savoir lesquelles des entreprises listées dans Découvrir ont un poste, une salle, une place de parking ou un bureau libre pour vous, et comparer leurs prix.
+
+**Étapes**
+
+1. Cherchez dans [Découvrir](app:/discover) les entreprises à interroger.
+2. Touchez **Rechercher des disponibilités chez ces entreprises** en haut.
+3. Choisissez **Quoi**, **Pour combien de personnes** et les dates (demain si vous ne les changez pas), puis touchez **Rechercher**. Touchez **Arrêter** pour ne garder que ce qui est déjà revenu.
+4. Lisez la réponse de chaque entreprise sous son nom : **Disponible**, **Disponible, prix catalogue**, **Pas de place à ces dates**, **Ne répond pas à cette recherche**, **N’a pas répondu** ou **Réponse expirée : recherchez à nouveau**.
+5. Touchez **Ouvrir** à côté d’une offre pour lire la page de l’entreprise et y réserver.
+
+**Bon à savoir**
+
+- Chaque entreprise répond pour elle-même. Une recherche ne réserve rien : l’entreprise confirme ses horaires, ses règles et son accord quand vous réservez.
+- Les prix ne sont côte à côte que pour la même chose : la même unité, ce qui est proposé, pour combien, qui peut en profiter, le même traitement de la taxe et les frais. **Le moins cher** désigne le plus bas prix devisé encore valable ; une offre qui ne peut être comparée dit pourquoi.
+- Quand une entreprise ne répond pas, la page dit que la recherche est incomplète. Ce n’est jamais la même chose que « pas de place ».
+- L’installation décide si cette recherche est proposée.
+
 ### Votre profil public
 
 **Public:** Tout le monde
@@ -1597,7 +1618,7 @@ Vous voulez que des personnes extérieures à vos espaces puissent lire quelques
 
 **Bon à savoir**
 
-- Toute personne qui a le lien, connectée ou non, lit votre nom, votre profession et votre présentation. Les coordonnées, la présence et les espaces restent privés.
+- Toute personne qui a le lien, connectée ou non, lit votre nom. Votre métier et votre présentation n'y figurent que tant que **À propos de moi** est montré à **Toute personne connectée**. Les coordonnées, la présence et les espaces restent privés.
 - Le lien vers un profil retiré ou inconnu indique **Ce profil n'est pas public.**
 - **Comment les autres me voient** donne un aperçu de ce que voit chaque public.
 
@@ -3456,7 +3477,7 @@ Le **Panier** liste ce que le client achète, dans l'ordre de saisie ; vide, il 
 
 #### Touches rapides
 
-Chaque article vendu au comptoir est une touche, dans la couleur que lui donne son groupe d'articles. Quand les articles ont une catégorie de caisse, des puces au-dessus des touches montrent une catégorie à la fois ; **Tous** montre toutes les touches. Un lecteur tape dans **Scanner un code** : un code scanné enregistre son article comme une touche, et le scanner de nouveau en ajoute un. Un code qui ne désigne rien, ou un article qui n'est pas une touche, est refusé en mots. Sur un téléphone ou une tablette, le bouton de la caméra à côté du champ (**Scanner avec la caméra**) lit les codes de la même façon et reste ouvert pour le suivant ; ce que la caisse fait de chaque code est dit sous la caméra. Si la caméra ne démarre pas, autorisez l'accès à la caméra pour DesKilo dans les réglages de l'appareil.
+Chaque article vendu au comptoir est une touche, dans la couleur que lui donne son groupe d'articles. Quand les articles ont une catégorie de caisse, des puces au-dessus des touches montrent une catégorie à la fois ; **Tous** montre toutes les touches. Un lecteur tape dans **Scanner un code** : un code scanné enregistre son article comme une touche, et le scanner de nouveau en ajoute un. Un code qui ne désigne rien, ou un article qui n'est pas une touche, est refusé en mots. Sur un téléphone ou une tablette, le bouton de la caméra à côté du champ (**Scanner avec la caméra**) lit les codes de la même façon et reste ouvert pour le suivant ; ce que la caisse fait de chaque code est dit sous la caméra. Si la caméra ne démarre pas, autorisez l'accès à la caméra pour DesKilo dans les réglages de l'appareil. Une caisse dont les touches sont disposées montre les touches que sa disposition place ; les pastilles apparaissent sur une caisse sans disposition.
 
 #### Articles pesés
 
@@ -3495,6 +3516,8 @@ Une nouvelle caisse se règle dans la même fiche qu’une caisse existante : so
 **Ticket après une vente**, dans la fiche d'une caisse, fixe ce que la caisse fait du ticket une fois la vente faite : **L'imprimer** l'imprime de lui-même sur l'imprimante de tickets de la caisse, **L'ouvrir pour le partager** l'ouvre pour être partagé, **Rien de lui-même** le laisse au caissier. **Selon l'imprimante de tickets de cet appareil** s'en remet au réglage **Imprimante de tickets** de l'appareil. Quel que soit le choix, le caissier peut toujours imprimer ou montrer le ticket.
 
 **Le tiroir s'ouvre par**, dans la fiche d'une caisse, désigne ce qui ouvre le tiroir de la caisse, un seul choix par caisse pour qu'une imprimante et un terminal n'ouvrent jamais le même tiroir : **L'imprimante de tickets** l'ouvre après une vente en espèces, **Le terminal de caisse** le laisse au terminal de la caisse et aucune imprimante ne l'ouvre, **Rien : il s'ouvre à la main** ne l'ouvre par rien. **Selon l'imprimante de cet appareil** le laisse au réglage **Imprimante de tickets** de l'appareil, comme avant. L'imprimante et le terminal ne sont proposés que si l'entreprise les utilise. La touche **Ouvrir le tiroir** le dit quand le tiroir de la caisse n'est pas celui de son imprimante.
+
+**Console du terminal**, sur la même page, montre ce qu'un terminal de caisse enregistre en ce moment : la vente ouverte la plus récente de l'entreprise, ligne par ligne, avec le prix, la taxe et le total que Deskilo lui donne. Elle ne fait que montrer la vente ; rien n'y est vendu ni payé. Sans vente ouverte sur un terminal, elle le dit.
 
 #### Ouvrir la caisse
 
@@ -4720,6 +4743,7 @@ Un terminal de caisse est le petit écran du comptoir qui encaisse. Vous le reli
 - Seul le propriétaire de l'entreprise obtient un code, approuve ou retire un terminal. Quiconque peut ouvrir les paramètres voit la liste.
 - **Retirer** met fin à la liaison d'un terminal avec l'entreprise. Pour l'utiliser à nouveau, reliez-le avec un nouveau code.
 - Saisir le code à côté du QR (là où il n'y a pas de caméra) indique de quel terminal il s'agit ; pour le relier, scannez son code QR. Un terminal dont le code QR n'est pas accepté pour la liaison a d'abord besoin du nouveau micrologiciel.
+- Un terminal qui se connecte en USB, par l'application de l'ordinateur auquel il est branché (pour l'instant l'Elecrow CrowPanel Advance 10.1), est nommé quand on le scanne et ne reçoit pas de code de connexion : cette connexion est en préparation, et le terminal ne pourrait pas utiliser de code d'ici là.
 - Un code présenté trop souvent par un mauvais terminal est épuisé (5 fois par défaut). Les deux nombres se trouvent dans les paramètres de l'entreprise : **Code de connexion d'un appareil : minutes** et **Code de connexion d'un appareil : essais**.
 - Un terminal ne vend que pour un caissier qui l'a autorisé, depuis sa propre connexion. **Caissier d'un appareil : minutes** (30 par défaut) fixe la durée d'une autorisation, jamais plus longue que la connexion du caissier ; se déconnecter y met fin.
 - **Vendre sur un terminal de caisse.** Dans **Caisses et tiroirs**, **Terminaux de caisse** liste les terminaux reliés pour toute personne qui peut vendre. Un terminal qui **Demande un caissier** propose **Vendre sur ce terminal en mon nom** : il vend dès lors à votre nom, jusqu'à l'heure indiquée (**Vous vendez dessus jusqu'à** …). **Terminer** l'arrête ; le terminal garde son panier et demande de nouveau un caissier. Dans **Appareils**, chaque terminal indique qui vend dessus et jusqu'à quand, et le propriétaire peut le **Terminer**.
@@ -4727,6 +4751,7 @@ Un terminal de caisse est le petit écran du comptoir qui encaisse. Vous le reli
 - **Aperçu sur le terminal** montre ce qu'un terminal affiche de la disposition publiée de sa caisse, avant de relier un terminal (une fois la caisse choisie) et sur la fiche de chaque terminal : chaque page aux proportions du terminal, les touches qu'il exécute, et celles qu'il grise avec la raison : un article qui n'est plus vendu, une touche de catégorie dont il n'affiche pas la page, ou une touche qu'il n'exécute pas encore (seulement à la caisse de l'application).
 - **Étiquette de prix**. Sur la carte d'un terminal connecté, **Usage** en fait une **Caisse** ou une **Étiquette de prix**. Une étiquette affiche un article, choisi sous **Article affiché** parmi les articles que l'entreprise vend : son nom et son prix, relus chaque minute. Elle ne vend rien et ne demande aucun caissier. Un terminal qui garde un paiement reste une caisse jusqu'à ce que ce paiement soit réglé. Un article qui n'est plus vendu laisse l'étiquette vide ; quand le terminal n'atteint pas le serveur, il garde le dernier prix et dit depuis quand.
 - **Afficheur de place**. **Usage** peut aussi faire d'un terminal connecté l'**Afficheur de place** d'une place de votre plan, choisie sous **Place affichée** : un siège, un bureau, une salle ou un niveau. Le terminal affiche le nom de la place, libre ou occupée avec l'horaire de la réservation, et la prochaine réservation du jour ; une réservation du bureau, de la salle ou du niveau qui contient la place compte aussi. Il n'affiche jamais qui a réservé. Il affiche le code de la place : qui le scanne avec l'app Deskilo s'enregistre ou réserve sur place, en son propre nom. Quand le terminal n'atteint pas le serveur, il garde ce qu'il affichait et dit depuis combien de temps ; il n'affiche jamais une place libre qu'il n'a pas pu lire.
+- **Borne**. **Usage** peut faire d'un terminal connecté la **Borne** d'un niveau, choisi sous **Niveau affiché** : un écran mural à l'entrée qui montre chaque place de ce niveau (les salles et bureaux réservés en entier, puis les places) libre ou occupée avec l'heure de la réservation, et la prochaine réservation du jour. Elle ne montre jamais qui a réservé. Un appui sur une place ouvre son code : qui le scanne avec l'app Deskilo s'y enregistre ou réserve, en son nom ; la carte se ferme d'elle-même après une minute. Un niveau qui a plus de places que la borne n'en montre le dit. Quand le terminal n'atteint pas le serveur, il garde ce qu'il montrait et dit depuis quand ; il ne montre jamais libre une place qu'il n'a pas pu lire. Un terminal réglé pour suivre l'app (la carte de 10,1 pouces) passe ici de **Caisse** à **Borne**, sans nouvelle installation.
 - **Une carte sans écran tactile** (la petite carte) se connecte d'elle-même. Une fois réglée pour son réseau, elle affiche son QR code d'elle-même : scannez-le, choisissez la caisse et touchez **Connecter**. En quelques secondes, elle apparaît **En attente de votre approbation** : approuvez-la, puis choisissez sous **Usage** si elle est une **Étiquette de prix** ou un **Afficheur de place**, et la carte l'affiche. Son QR code change à chaque affichage et toutes les quelques minutes pendant qu'il est affiché : seul le QR code affiché maintenant la connecte.
 - Un terminal qui garde un paiement qu'il n'a pas pu confirmer le dit sur sa fiche : le montant, le ticket et depuis quand. **Retirer** le retire quand même, une fois que vous avez confirmé après avoir lu quel ticket vérifier à la caisse ; un code qui le relierait à une autre caisse attend que ce paiement soit réglé.
 - La fiche de chaque terminal indique son micrologiciel et **Dernier contact** avec la date et l'heure où le serveur l'a entendu pour la dernière fois, ou **Aucun contact pour l'instant**. C'est une heure, pas le signe que le terminal est allumé : lisez-la en regardant l'horloge.
@@ -5116,7 +5141,7 @@ Vous voulez que les membres pointent en approchant une carte, sans téléphone.
 - Le gestionnaire de badges permet aussi d'émettre un **Nouveau badge**, d'en **Révoquer** un et de l'**Enregistrer en PDF** pour l'imprimer. Un badge révoqué peut être supprimé définitivement.
 - **Me connecte** est désactivé par défaut : un badge qui vous pointe ne vous connecte pas tant que le membre ne le choisit pas.
 - Chaque membre peut aussi créer son propre badge dans ses réglages personnels.
-- Sécurité de la connexion par badge : les échecs de PIN de toutes les cartes de l’espace partagent un plafond, de 50 par défaut pendant la fenêtre de blocage (15 minutes par défaut). Dans les paramètres de l’espace → Sécurité, un propriétaire peut abaisser ce plafond entre 1 et 50. Lorsqu’il est atteint, la connexion par badge est suspendue jusqu’à la sortie des tentatives de cette fenêtre et les propriétaires reçoivent une alerte dans les événements. Les autres espaces restent disponibles. Le questionnaire conserve le plafond choisi comme réponse à saisir dans l’application.
+- Sécurité de la connexion par badge : les échecs de PIN de toutes les cartes de l’espace partagent un plafond, de 50 par défaut pendant la fenêtre de blocage (15 minutes par défaut). Dans les paramètres de l’espace → Sécurité, un propriétaire peut abaisser ce plafond entre 1 et 50. Lorsqu’il est atteint, la connexion par badge est suspendue jusqu’à la sortie des tentatives de cette fenêtre et les propriétaires reçoivent une alerte dans les événements. Les autres espaces restent disponibles.
 - Lorsque vous gérez les badges d’un membre, un avis demande de renouveler le PIN si sa longueur enregistrée est inférieure au minimum actuel ou inconnue parce qu’il a été créé avant le suivi de longueur. Les anciens PIN restent utilisables jusqu’à leur modification par leur propriétaire ; le gestionnaire ne révèle ni le PIN ni son empreinte.
 
 **Voir aussi:** [Une tablette murale pour le pointage](help:user.kiosk.mode)
@@ -5826,6 +5851,7 @@ Vous vendez autre chose qu'une place : un casier, de l'impression, du café. Vou
 - Un service issu d'un stock indique combien il en reste, ou **Épuisé**.
 - Pour en enregistrer un pour un membre, utilisez **Ajouter un service** sur sa page.
 - **Afficher sur notre page publique** : la page publique, sa fiche dans Découvrir et la recherche par service reprennent les 12 premiers services publics, dans l'ordre de la liste des services (catégorie, puis nom). La liste indique combien de services sont publics et signale ceux que la page n'affiche pas.
+- **Conditions de comparaison** : une fois un service public, indiquez par quoi son prix s'entend, ce qu'il propose, pour combien de personnes, qui peut en bénéficier et les frais en plus. Les visiteurs ne comparent son prix avec celui d'un autre lieu que si chacune de ces conditions est indiquée, dans la même devise ; une condition laissée à **Non indiqué** présente le service seul, jamais classé.
 
 **Voir aussi:** [Accessoires](help:user.money.accessories) · [La page du membre](help:user.members.page)
 
@@ -8440,7 +8466,7 @@ Vous voulez avoir les faits sous la main pour que la configuration prenne quelqu
 - Vous pouvez ouvrir sans l’identité légale ni les coordonnées bancaires ; il vous les faut avant la première facture.
 - Faites d’abord le croquis sur papier. L’application dessine des étages, des salles, des bureaux et des places ; il est plus rapide de saisir un plan que vous avez déjà pensé.
 
-**Voir aussi :** [Préparer un espace avec le questionnaire de configuration](help:user.start.questionnaire)
+**Voir aussi :** [Répondre aux questions de configuration dans l'application](help:setup.features.profiles)
 
 ### Les décisions difficiles à défaire
 
@@ -8647,6 +8673,7 @@ Dans ce chapitre :
 - [Désactiver ne supprime rien](help:setup.features.off)
 - [Bêta, non évaluée, et la question avant d’activer](help:setup.features.maturity)
 - [Trois points de départ](help:setup.features.profiles)
+- [Ajouts à côté des niveaux](help:setup.features.additions)
 - [L’ordre d’activation](help:setup.features.order)
 - [Activer une fonctionnalité en sécurité](help:setup.features.safely)
 - [Éviter les fonctionnalités qui se contredisent](help:setup.features.consistency)
@@ -8815,11 +8842,24 @@ Chaque ligne de **Interrupteurs** porte un badge de maturité, qui dit jusqu’o
 
 **Public:** Propriétaire · Copropriétaire
 
-Pour choisir ce que fait l’espace, répondez aux questions regroupées autour des réservations, de l’argent et du fonctionnement quotidien. Les commandes de vérification et d’application restent visibles pendant le défilement. Vérifiez le nombre de réglages qui changeraient et leurs effets concrets avant d’appliquer ; répondre ne modifie pas l’espace. Les niveaux détaillés et les démarrages rapides se trouvent dans la section avancée. Un niveau choisi volontairement est conservé lorsque vous répondez à d’autres questions ; l’action des niveaux conseillés rétablit les recommandations. « Je ne sais pas encore » conserve la réponse précédente et empêche l’application tant que vous ne l’avez pas précisée ; ce choix est enregistré avec vos réponses. Une réponse que vous n’avez pas donnée vous-même indique son origine sous sa question (supposée d’après ce que fait déjà l’entreprise, donnée avant que les réponses gardent leur origine, proposée par votre type d’entreprise, ou lue dans la fiche de l’entreprise) jusqu’à ce que vous la confirmiez ou la modifiiez. Le questionnaire hors ligne suit la même règle et bloque l’export si une réponse reste incertaine.
+Pour choisir ce que fait l’espace, répondez aux questions regroupées autour des réservations, de l’argent et du fonctionnement quotidien. Les commandes de vérification et d’application restent visibles pendant le défilement. Vérifiez le nombre de réglages qui changeraient et leurs effets concrets avant d’appliquer ; répondre ne modifie pas l’espace. Les niveaux détaillés et les démarrages rapides se trouvent dans la section avancée. Un niveau choisi volontairement est conservé lorsque vous répondez à d’autres questions ; l’action des niveaux conseillés rétablit les recommandations. « Je ne sais pas encore » conserve la réponse précédente et empêche l’application tant que vous ne l’avez pas précisée ; ce choix est enregistré avec vos réponses. Une réponse que vous n’avez pas donnée vous-même indique son origine sous sa question (supposée d’après ce que fait déjà l’entreprise, donnée avant que les réponses gardent leur origine, proposée par votre type d’entreprise, ou lue dans la fiche de l’entreprise) jusqu’à ce que vous la confirmiez ou la modifiiez. Une fois le régime de TVA enregistré sur la page de l’identité légale, c’est lui qui dit si l’entreprise est assujettie. Les réponses qu’apporte un fichier (celui d’un espace importé, par exemple) arrivent à confirmer, jamais comme les vôtres.
 
 Vous ne voulez pas décider cent choses. Voici trois points de départ réalistes ; chacun liste exactement ce qui est activé. Choisissez le plus proche, puis ajustez.
 
 Le premier n’a besoin d’aucun modèle. Le deuxième est le modèle prêt à l’emploi de l’application. Le troisième est construit à partir des fonctionnalités elles-mêmes. Ils portent le nom de ce qu’ils offrent, pas d’une taille.
+
+### Ajouts à côté des niveaux
+
+**Public:** Propriétaire · Copropriétaire
+
+Un niveau est une étape dans un processus ; un ajout est une capacité que vous activez ou désactivez seule, dès que son processus a atteint le niveau requis. Il y en a six : **Une tablette à l'entrée** (réservations, dès le niveau simple), **Relances de paiement**, **Carnets**, **Pass invités** et **Mise en page des documents** (argent, dès les factures), et **Stock** (achats, dès les dépenses). Ils se trouvent dans la section avancée, chacun sous son processus, avec son interrupteur et une phrase sur ce qu'il fait.
+
+- **Personnalisé.** Quand seules certaines fonctions d'un ajout sont activées, il l'indique et reste ainsi tant que vous ne le changez pas : répondre aux questions ou changer un niveau n'y touche jamais.
+- **Proposé.** Émettre des factures propose les quatre ajouts d'argent ; chacun reste désactivé tant que vous ne l'activez pas.
+- **Il faut d'abord.** Un ajout dont la fonction parente reste désactivée n'est pas appliqué ; il nomme ce qu'il faut d'abord.
+- **Choix antérieurs.** Un espace, un fichier ou un modèle créé avant les ajouts garde tout ce qu'il avait : ses niveaux sont lus comme ils l'étaient alors, ajouts compris, et un démarrage rapide active ces ajouts avec ses niveaux.
+- **L'assistant.** Un assistant connecté peut aussi activer ou désactiver un ajout, par son nom ; comme pour les niveaux, vous confirmez d'abord le changement dans l'application.
+- **Fichiers.** Un fichier d'espace importé indique l'état de chaque ajout ; un ajout inconnu de cette application est conservé tel quel.
 
 ### Quelques places partagées
 
@@ -9785,7 +9825,7 @@ Vous voulez savoir ce que la TVA va vous demander avant de l'activer.
 - Le serveur calcule chaque déclaration à partir de vos factures, de vos encaissements et de l'exigibilité. Déposez-la vous-même auprès de l'administration fiscale, puis marquez-la déposée avec la référence de l'accusé de réception : l'application ne transmet rien.
 - Choisissez la périodicité sous **Périodicité de la déclaration de TVA** dans l'identité légale. Une période déposée est verrouillée : ce qui y change ensuite est déclaré en régularisation dans la déclaration suivante.
 - Le journal des déclarations a sa propre série de numéros.
-- Dans le questionnaire de mise en place, un taux de 0 % indique s'il est **Taux zéro**, **Exonéré** ou **Hors du champ de la TVA** ; un taux exonéré ou hors champ choisit son **Motif d'exonération** dans une liste ; chaque service choisit l'un des taux, et deux taux ne portent jamais le même nom. L'export attend que chaque service ait son taux.
+- Sur le taux de TVA, un taux de 0 % indique s'il est **Taux zéro**, **Exonéré** ou **Hors du champ de la TVA** ; un taux exonéré ou hors champ choisit son **Motif d'exonération** dans une liste ; chaque service choisit l'un des taux, et deux taux ne portent jamais le même nom.
 
 **Voir aussi:** [Régime de TVA](help:user.money.vat.regime) · [Quand la TVA devient exigible](help:user.money.vat.due)
 

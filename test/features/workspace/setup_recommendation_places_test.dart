@@ -28,7 +28,7 @@ void main() {
 
   test('explicit booking answers still raise the level without places', () {
     for (final (q, level) in [
-      ('door_tablet', 'measured'),
+      ('door_tablet', 'simple'), // #3704: the tablet is an addition that needs simple
       ('several_rooms_or_sites', 'resources'),
     ]) {
       expect(

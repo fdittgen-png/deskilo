@@ -72,7 +72,7 @@ class GoodsDeliverySection extends ConsumerWidget {
             ),
             HelpDot(
               l10n.goodsToDeliverTitle,
-              anchor: HelpAnchor.moneyGoodsDelivery,
+              anchor: MoneyHelpAnchor.moneyGoodsDelivery,
             ),
           ],
         ),

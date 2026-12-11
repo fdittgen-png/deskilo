@@ -38,6 +38,7 @@ Future<(InMemorySessionTimetable, List<String>)> _pump(
   Size size = const Size(1440, 1000),
   List<String> classes = const [],
   List<TimetableEntry> entries = const [],
+  Map<String, Set<DateTime>> booked = const {},
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -81,6 +82,7 @@ Future<(InMemorySessionTimetable, List<String>)> _pump(
     today: () => DateTime(2026, 3, 2),
     location: () => tz.UTC,
     entries: {'ws-1': entries},
+    booked: booked,
   );
   await tester.pumpWidget(
     ProviderScope(
@@ -140,6 +142,36 @@ void main() {
       expect(entry.capacity, 12, reason: 'the places from its usual capacity');
       expect(find.textContaining('Saved:'), findsOneWidget);
       expect(_key('session-timetable-entry-${entry.id}'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    '#4797: a From that cannot be read or is empty, and an Until that cannot be read, are refused under their fields',
+    (tester) async {
+      final (timetable, ids) = await _pump(tester, classes: ['Yoga']);
+      Finder text(String field) =>
+          find.descendant(of: _key('session-timetable-$field'), matching: find.byType(EditableText));
+      await _tap(tester, _key('session-timetable-add'));
+      await _tap(tester, _key('session-timetable-service-${ids.single}'));
+      await _tap(tester, _key('session-timetable-practitioner-ana'));
+      await _tap(tester, _key('session-timetable-room-room-1'));
+
+      await tester.enterText(text('from'), '13/31/2026');
+      await _tap(tester, _key('session-timetable-save'));
+      expect(find.text('This date does not exist.'), findsOneWidget, reason: 'month 13 under From');
+      expect(await timetable.entries('ws-1'), isEmpty);
+
+      await tester.enterText(text('from'), '');
+      await _tap(tester, _key('session-timetable-save'));
+      expect(find.text('Enter a date.'), findsOneWidget, reason: 'an empty From');
+      expect(await timetable.entries('ws-1'), isEmpty);
+
+      await tester.enterText(text('from'), '1/5/2027');
+      await tester.enterText(text('until'), '2/31/2027');
+      await _tap(tester, _key('session-timetable-save'));
+      expect(find.text('This date does not exist.'), findsOneWidget, reason: '31 February under Until');
+      expect(await timetable.entries('ws-1'), isEmpty, reason: 'never saved without its end');
       expect(tester.takeException(), isNull);
     },
   );
@@ -264,6 +296,38 @@ void main() {
     expect(_key('session-timetable-entry-e-sun'), findsOneWidget);
     expect(find.byType(FloatingActionButton), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  // #3631 -- an entry somebody booked sessions of: its sheet says, before the save, that they keep their time and place
+  for (final size in const [Size(390, 844), Size(1440, 1000)]) {
+    testWidgets('at ${size.width.toInt()} the sheet of a booked entry says its booked sessions ahead keep their time and place',
+        (tester) async {
+      await _pump(
+        tester,
+        size: size,
+        entries: [entry('e-tue', 'yoga', 2, 10 * 60), entry('e-wed', 'yoga', 3, 18 * 60)],
+        // today is Monday 2 March: the Tuesday before it is past and is not counted
+        booked: {
+          'e-tue': {DateTime(2026, 2, 24), DateTime(2026, 3, 3), DateTime(2026, 3, 10)},
+        },
+      );
+      await _tap(tester, _key('session-timetable-open-e-tue'));
+      expect(_key('session-timetable-booked-kept'), findsOneWidget);
+      expect(find.text('2 booked sessions ahead keep their time and place.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('the sheet of an entry nobody booked says nothing about booked sessions', (tester) async {
+    await _pump(
+      tester,
+      entries: [entry('e-tue', 'yoga', 2, 10 * 60), entry('e-wed', 'yoga', 3, 18 * 60)],
+      booked: {
+        'e-tue': {DateTime(2026, 3, 3)},
+      },
+    );
+    await _tap(tester, _key('session-timetable-open-e-wed'));
+    expect(_key('session-timetable-booked-kept'), findsNothing);
   });
 
   for (final width in const [390.0, 768.0, 1024.0, 1440.0, 1920.0]) {

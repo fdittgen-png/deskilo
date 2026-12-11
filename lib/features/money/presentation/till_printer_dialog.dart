@@ -150,7 +150,7 @@ class _PrinterDialogState extends ConsumerState<_PrinterDialog> {
     final f = _form;
     return AlertDialog(
       key: const ValueKey('till-printer-dialog'),
-      title: Row(children: [Expanded(child: Text(l10n.tillPrinterTitle)), HelpDot(l10n.tillPrinterTitle, anchor: HelpAnchor.moneyTillPrinter)]),
+      title: Row(children: [Expanded(child: Text(l10n.tillPrinterTitle)), HelpDot(l10n.tillPrinterTitle, anchor: MoneyHelpAnchor.moneyTillPrinter)]),
       content: SizedBox(
         width: 420,
         child: !f.loaded

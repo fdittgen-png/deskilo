@@ -134,6 +134,8 @@ insert into listed (sig, tables, reason) values
    'writes or checks: returns nothing, or a refusal about what the caller acts on, under the billing right (#4690)'),
   ('space_rental_book_v1(uuid,uuid,uuid,uuid,uuid,timestamp with time zone,timestamp with time zone)', 'levels,offices',
    'writes or checks: returns the rental''s id and price, or a refusal about what the caller acts on, under the billing right (#4690)'),
+  ('till_terminal_kiosk_v1(uuid,text)', 'desks,offices,reservations,seats',
+   'callable by the service role only, for a paired kiosk (#4761): its level''s places by name, each Free or Taken with the booking''s times and the next booking today; no member, no booking id'),
   ('till_terminal_seat_v1(uuid,text)', 'desks,offices,reservations,seats',
    'callable by the service role only, for a paired seat display: its one place''s name, Free or Taken with the booking''s times, and the next booking today; no member, no booking id'),
   ('update_reservation(uuid,timestamp with time zone,timestamp with time zone)', 'reservations',
@@ -172,7 +174,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             join pg_temp.readers() r on r.sig = l.sig where r.applies), '',
   'no listed function applies the rules: it leaves the list');
 select is((select string_agg(r.sig, ', ' order by r.sig) from pg_temp.readers() r where r.applies),
-  'admin_create_reservation_for(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,uuid), booking_event_visible(uuid,uuid), booking_place_hidden(uuid,uuid,uuid,uuid,uuid), calendar_items(uuid,timestamp with time zone,timestamp with time zone,text[],uuid), cancel_reservation(uuid), create_reservation(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,boolean,uuid,uuid), create_series(uuid,uuid,timestamp with time zone,timestamp with time zone,text,timestamp with time zone,uuid,uuid,uuid), desk_room_visible(uuid), kiosk_act(uuid,text,text,uuid,timestamp with time zone,timestamp with time zone,uuid), kpi_seat_capacity(uuid,timestamp with time zone,timestamp with time zone,uuid), level_visible(uuid), mcp_place_v1(uuid,members,jsonb), mcp_read_v1(uuid,members,text,jsonb), my_favorites(uuid), place_visible_to(uuid,uuid,uuid), reservation_place_visible(uuid,uuid,uuid,uuid,uuid,uuid,boolean), session_room_place_clashes_v1(uuid,uuid), set_seat_block(uuid,timestamp with time zone,timestamp with time zone)',
+  'admin_create_reservation_for(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,uuid), booking_event_visible(uuid,uuid), booking_place_hidden(uuid,uuid,uuid,uuid,uuid), calendar_items(uuid,timestamp with time zone,timestamp with time zone,text[],uuid), cancel_reservation(uuid), create_reservation(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,boolean,uuid,uuid), create_series(uuid,uuid,timestamp with time zone,timestamp with time zone,text,timestamp with time zone,uuid,uuid,uuid), desk_room_visible(uuid), kiosk_act(uuid,text,text,uuid,timestamp with time zone,timestamp with time zone,uuid), kpi_seat_capacity(uuid,timestamp with time zone,timestamp with time zone,uuid), level_visible(uuid), mcp_place_v1(uuid,members,jsonb), mcp_read_v1(uuid,members,text,jsonb), my_favorites(uuid), place_visible_to(uuid,uuid,uuid), public_availability_free_places(uuid,timestamp with time zone,timestamp with time zone,text,integer), reservation_place_visible(uuid,uuid,uuid,uuid,uuid,uuid,boolean), session_room_place_clashes_v1(uuid,uuid), set_seat_block(uuid,timestamp with time zone,timestamp with time zone)',
   'the readers that apply the rules');
 
 create function public.zz_fixture_place_reader(p_ws uuid) returns bigint language sql stable as
@@ -188,7 +190,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 68, 'the list holds 68 reasoned exceptions');
+select ok((select count(*) from listed) = 69, 'the list holds 69 reasoned exceptions');
 
 select * from finish();
 rollback;

@@ -14,8 +14,7 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/empty_state.dart';
-import '../../../core/ui/kit/page_back_button.dart';
-import '../../../core/ui/kit/page_title.dart';
+import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import 'stock_read_failed.dart';
@@ -91,9 +90,11 @@ class StockPageShell extends ConsumerWidget {
       }
     }
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(title),
-        automaticallyImplyLeading: impliesBack,
+      // #4795 -- the kit's page bar
+      appBar: pageBar(
+        context,
+        title: title,
+        impliesBack: impliesBack,
         bottom: bottom,
         actions: [
           if (anchor case final a?) HelpDot(helpTopic ?? title, anchor: a),

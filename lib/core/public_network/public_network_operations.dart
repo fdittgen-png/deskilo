@@ -35,6 +35,11 @@ const Map<String, PublicSchema> publicNetworkSchemas = {
       'price_minor': PublicField(PublicFieldType.integer, required: true, min: 0),
       'currency': PublicField(PublicFieldType.currency, required: true),
       'tax_treatment': PublicField(PublicFieldType.enum_, required: true, values: ['included', 'excluded', 'none']),
+      'unit': PublicField(PublicFieldType.enum_, values: ['session', 'day', 'month']),
+      'resource': PublicField(PublicFieldType.text, maxLength: 40),
+      'party_size': PublicField(PublicFieldType.integer, min: 1),
+      'eligibility': PublicField(PublicFieldType.text, maxLength: 40),
+      'fees_minor': PublicField(PublicFieldType.integer, min: 0),
     },
   ),
   'PublicWorkspaceDocument': PublicSchema(
@@ -149,6 +154,7 @@ const Map<String, PublicSchema> publicNetworkSchemas = {
       'requires': PublicField(PublicFieldType.stringList),
       'unlabelled': PublicField(PublicFieldType.integer, min: 1),
       'lifecycle': PublicField(PublicFieldType.object, schema: 'OperationLifecycle'),
+      'limits': PublicField(PublicFieldType.object, schema: 'OperationLimits'),
     },
     mustUnderstand: 'must_understand',
   ),
@@ -166,6 +172,45 @@ const Map<String, PublicSchema> publicNetworkSchemas = {
       'start_minutes': PublicField(PublicFieldType.integer, min: 0, max: 1439),
       'end_minutes': PublicField(PublicFieldType.integer, min: 1, max: 1440),
       'note': PublicField(PublicFieldType.text, maxLength: 4000),
+    },
+  ),
+  'OperationLimits': PublicSchema(
+    'OperationLimits',
+    {
+      'max_interval_days': PublicField(PublicFieldType.integer, min: 1),
+      'answer_ttl_seconds': PublicField(PublicFieldType.integer, min: 1),
+      'reads_per_minute': PublicField(PublicFieldType.integer, min: 1),
+      'business_reads_per_minute': PublicField(PublicFieldType.integer, min: 1),
+    },
+  ),
+  'AvailabilityAnswer': PublicSchema(
+    'AvailabilityAnswer',
+    {
+      'status': PublicField(PublicFieldType.enum_, required: true, values: ['available', 'unavailable', 'unsupported', 'too_wide', 'rate_limited']),
+      'checked_at': PublicField(PublicFieldType.datetime, required: true),
+      'expires_at': PublicField(PublicFieldType.datetime, required: true),
+      'time_zone': PublicField(PublicFieldType.text, required: true, maxLength: 64),
+      'retry_after': PublicField(PublicFieldType.integer, min: 1),
+      'not_checked': PublicField(PublicFieldType.stringList),
+      'offers': PublicField(PublicFieldType.array, schema: 'AvailabilityOffer', maxItems: 12),
+    },
+    mustUnderstand: 'must_understand',
+  ),
+  'AvailabilityOffer': PublicSchema(
+    'AvailabilityOffer',
+    {
+      'name': PublicField(PublicFieldType.text, required: true, maxLength: 80),
+      'amount_minor': PublicField(PublicFieldType.integer, required: true, min: 0),
+      'currency': PublicField(PublicFieldType.currency, required: true),
+      'tax_treatment': PublicField(PublicFieldType.enum_, required: true, values: ['included', 'excluded', 'none']),
+      'certainty': PublicField(PublicFieldType.enum_, required: true, values: ['quoted', 'indicative']),
+      'valid_until': PublicField(PublicFieldType.datetime),
+      'unit': PublicField(PublicFieldType.enum_, values: ['session', 'day', 'month']),
+      'duration_minutes': PublicField(PublicFieldType.integer, min: 0),
+      'resource': PublicField(PublicFieldType.text, required: true, maxLength: 40),
+      'party_size': PublicField(PublicFieldType.integer, min: 1),
+      'eligibility': PublicField(PublicFieldType.text, maxLength: 40),
+      'fees_minor': PublicField(PublicFieldType.integer, min: 0),
     },
   ),
 };
@@ -245,6 +290,23 @@ abstract final class PublicNetworkOperations {
     versions: [1],
     requires: [],
     baseline: true,
+  );
+
+  /// Ask one published business whether a resource type is available for a party in an interval: one status, the host's own clock and time zone, and its offers. Reserves nothing.
+  static const directoryAvailabilityRead = PublicOperationSpec(
+    id: 'directory.availability.read',
+    surface: PublicSurface.public,
+    principal: PublicPrincipal.anonymous,
+    authority: PublicAuthority.none,
+    mutation: PublicMutation.read,
+    features: ['publicListings'],
+    rpc: 'public_availability_read',
+    timeoutSeconds: 12,
+    params: {'p_workspace': 'uuid', 'p_from': 'timestamp with time zone', 'p_to': 'timestamp with time zone', 'p_resource': 'text', 'p_party_size': 'integer'},
+    output: 'AvailabilityAnswer',
+    cardinality: PublicCardinality.one,
+    versions: [1],
+    requires: [],
   );
 
   /// The owner reads their workspace's public page, draft included.
@@ -342,6 +404,7 @@ const Map<String, PublicOperationSpec> publicNetworkOperations = {
   'directory.sources.list': PublicNetworkOperations.directorySourcesList,
   'directory.workspaces.search': PublicNetworkOperations.directoryWorkspacesSearch,
   'directory.workspaces.detail': PublicNetworkOperations.directoryWorkspacesDetail,
+  'directory.availability.read': PublicNetworkOperations.directoryAvailabilityRead,
   'publication.page.read': PublicNetworkOperations.publicationPageRead,
   'publication.page.save': PublicNetworkOperations.publicationPageSave,
   'publication.page.reset': PublicNetworkOperations.publicationPageReset,

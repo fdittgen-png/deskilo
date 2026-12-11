@@ -4,9 +4,11 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../../core/text/collation.dart';
 import 'item_promotion.dart';
+import 'service_offer_terms.dart';
 import 'service_session_facts.dart';
 
 export 'item_promotion.dart';
+export 'service_offer_terms.dart';
 export 'service_session_facts.dart';
 
 part 'service_item.freezed.dart';
@@ -51,6 +53,8 @@ sealed class ServiceItem with _$ServiceItem implements SystemStamped {
     @Default(ServiceSessionFacts.none) ServiceSessionFacts session,
     /// #4681 -- its promotional price and dates; [ItemPromotion.none] when it has none.
     @Default(ItemPromotion.none) ItemPromotion promotion,
+    /// #2833 -- the terms its public price is compared by; [ServiceOfferTerms.none] when none is stated.
+    @Default(ServiceOfferTerms.none) ServiceOfferTerms offerTerms,
     /// #992 — the server's stamp on this row.
     @Default(SystemColumns.none) SystemColumns system,
   }) = _ServiceItem;
@@ -59,6 +63,13 @@ sealed class ServiceItem with _$ServiceItem implements SystemStamped {
 /// #4547 -- what an item of the catalogue is: a service, or a product (an item whose stock is managed). Nothing else
 /// stores it: the item's stock management decides.
 enum ItemKind { service, product }
+
+/// #4874 -- what a member's consumption is chosen from: the services of [items] first, in their order, then the products
+/// (their stock managed, #4547). A drink or a snack put on a member's bill is a product, and stays offered.
+List<ServiceItem> consumptionChoices(Iterable<ServiceItem> items) => [
+  for (final s in items) if (s.kind == ItemKind.service) s,
+  for (final s in items) if (s.kind == ItemKind.product) s,
+];
 
 extension ServiceItemKind on ServiceItem {
   ItemKind get kind => stockable ? ItemKind.product : ItemKind.service;
@@ -96,6 +107,7 @@ class ServiceDetails {
     this.category = '',
     this.categoryId = '',
     this.isPublic = false,
+    this.offerTerms = ServiceOfferTerms.none,
   });
 
   /// The details [service] carries now.
@@ -105,6 +117,7 @@ class ServiceDetails {
     category: service.category,
     categoryId: service.categoryId,
     isPublic: service.isPublic,
+    offerTerms: service.offerTerms,
   );
 
   final String description;
@@ -115,8 +128,15 @@ class ServiceDetails {
   final String categoryId;
   final bool isPublic;
 
+  /// #2833 -- the terms its public price is compared by.
+  final ServiceOfferTerms offerTerms;
+
   /// The columns of public.services (0711, 1018); '' is stored as null.
-  Map<String, Object?> toRow() => {
+  Map<String, Object?> toRow() => {...toCreateRow(), ...offerTerms.toRow()};
+
+  /// The fields create_service_v1 takes (0888, 1018): everything but the offer terms, which are written to the row it
+  /// returns ([offerTerms]).
+  Map<String, Object?> toCreateRow() => {
     'description': description.trim().isEmpty ? null : description.trim(),
     'duration_minutes': durationMinutes,
     'category_id': categoryId.isEmpty ? null : categoryId,

@@ -50,7 +50,9 @@ begin
   begin
     execute format('select public.%I($1, $2)', 'mcp_op_' || p_operation) into v_out using c, v_args;
   exception
-    when invalid_parameter_value or invalid_text_representation or invalid_datetime_format then
+    when invalid_parameter_value or invalid_text_representation or invalid_datetime_format
+      -- #3704: an assistant's setup choice that is no choice (DKS02) is invalid_arguments, as 22023 was
+      or sqlstate 'DKS02' then
       v_out := public.mcp_outcome_of(sqlstate, sqlerrm);
     when raise_exception or check_violation or exclusion_violation or unique_violation
       -- #3810: a booking refusal carries its DKK code (0739).

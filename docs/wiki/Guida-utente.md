@@ -390,9 +390,9 @@ Un solo calendario riunisce le date di tutte le attività a cui è collegato: le
 
 Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i gruppi stanno a sinistra, la settimana, il mese o l'agenda occupano il centro, e il giorno scelto è elencato a destra. Faccia clic su una data per vederla lì con la sua attività, l'ora e, per un documento ricevuto, il numero e l'importo, e la apra da lì. I tasti T (oggi), ← e → (il periodo precedente e quello successivo), W (settimana) e M (mese) funzionano in questa pagina.
 
-**Il Suo calendario altrove.** Il pulsante di download in alto salva le date sullo schermo come file di calendario (.ics) che Outlook, Calendario Apple o Google Calendar importano, ogni data per intero. Per tenere aggiornato un altro calendario, tocchi **Si abboni da un altro calendario** e **Crea il mio indirizzo**: mostra **Solo orari occupati** (quando è impegnato, con la parola «Occupato», e nient'altro), a meno che non scelga **Ogni data per intero**. L'indirizzo viene mostrato una sola volta: **Copia l'indirizzo** e lo aggiunga come abbonamento nell'altro calendario. Segue ciò che cambia qui. **Nuovo indirizzo** lo sostituisce (quello attuale smette di funzionare) e **Rimuovi l'indirizzo** lo chiude.
+**Il Suo calendario altrove.** Il pulsante di download in alto salva le date sullo schermo come file di calendario (.ics) che Outlook, Calendario Apple o Google Calendar importano, ogni data per intero. Per tenere aggiornato un altro calendario, tocchi **Si abboni da un altro calendario** e **Crea il mio indirizzo**: mostra **Solo orari occupati** (quando è impegnato, con la parola «Occupato», e nient'altro), a meno che non scelga **Ogni data per intero**. L'indirizzo viene mostrato una sola volta: **Copia l'indirizzo** e lo aggiunga come abbonamento nell'altro calendario. Segue ciò che cambia qui. **Nuovo indirizzo** lo sostituisce (quello attuale smette di funzionare) e **Rimuovi l'indirizzo** lo chiude. Passare un indirizzo in uso a tutti i dettagli, crearne uno nuovo o rimuoverlo chiede prima conferma, dicendo cosa cambia.
 
-**Riunioni.** Per incontrare persone al di fuori di qualsiasi attività, tocchi **Nuova riunione** (l'icona delle persone in alto): indichi **Che cosa**, il **Giorno**, l'**Inizio** e la **Fine**, **Dove** o un **Link per partecipare** (un indirizzo che inizia con https://), una **Nota**, e **Inviti persone**. Può invitare le persone con cui condivide un'attività e che lo consentono. La riunione entra nel calendario di ogni ospite, che la apre e sceglie **Accetti** o **Rifiuti**; una riunione rifiutata lascia il suo calendario. Apra una riunione che organizza per vedere la risposta di ogni ospite, poi **Modifichi la riunione** (un nuovo orario chiede di nuovo a ogni ospite) o **La annulli**: resta nel calendario di ogni ospite, segnata **Annullata**, finché l'ospite non la rifiuta. Un ospite vede gli altri ospiti di cui può vedere il nome, e solo il numero degli altri. Il Suo indirizzo di abbonamento porta le riunioni che organizza o che ha accettato.
+**Riunioni.** Per incontrare persone al di fuori di qualsiasi attività, tocchi **Nuova riunione** (l'icona delle persone in alto): indichi **Che cosa**, il **Giorno**, l'**Inizio** e la **Fine**, **Dove** o un **Link per partecipare** (un indirizzo che inizia con https://), una **Nota**, e **Inviti persone**. Può invitare le persone con cui condivide un'attività e che lo consentono. La riunione entra nel calendario di ogni ospite, che la apre e sceglie **Accetti** o **Rifiuti**; una riunione rifiutata lascia il suo calendario. Apra una riunione che organizza per vedere la risposta di ogni ospite, poi **Modifichi la riunione** (un nuovo orario chiede di nuovo a ogni ospite) o **La annulli**: resta nel calendario di ogni ospite, segnata **Annullata**, finché l'ospite non la rifiuta. Un ospite vede gli altri ospiti di cui può vedere il nome, e solo il numero degli altri. Il Suo indirizzo di abbonamento porta le riunioni che organizza o che ha accettato. Una riunione oltre la mezzanotte o di più giorni termina il giorno scelto in **Termina il**, al massimo una settimana dopo.
 
 **Buono a sapersi**
 
@@ -1648,6 +1648,28 @@ Vuole trovare gli spazi di lavoro che si pubblicano e scrivere ai loro gestori.
 
 **Vedi anche:** [Avviare una conversazione o un gruppo](#avviare-una-conversazione-o-un-gruppo)
 
+<!-- anchor: user.collaborate.availability-search -->
+### Cerca disponibilità
+
+**Destinatari:** Tutti
+
+Vuole sapere quali delle attività elencate in Scopri hanno una postazione, una sala, un posto auto o un ufficio libero per Lei, e confrontarne i prezzi.
+
+**Passaggi**
+
+1. Cerchi in [Scopri](https://fdittgen-png.github.io/deskilo/#/discover) le attività da interpellare.
+2. Tocchi **Cerca disponibilità presso queste attività** in alto.
+3. Scelga **Cosa**, **Per quante persone** e le date (domani, se non le cambia), poi tocchi **Cerca**. Tocchi **Interrompi** per tenere solo ciò che è già arrivato.
+4. Legga la risposta di ogni attività sotto il suo nome: **Disponibile**, **Disponibile, prezzo di listino**, **Nessun posto in queste date**, **Non risponde a questa ricerca**, **Non ha risposto** o **Risposta scaduta: cerchi di nuovo**.
+5. Tocchi **Apri** accanto a un'offerta per leggere la pagina dell'attività e prenotare lì.
+
+**Da sapere**
+
+- Ogni attività risponde per sé. Una ricerca non prenota nulla: l'attività conferma orari, regole e approvazione quando prenota.
+- I prezzi stanno fianco a fianco solo quando valgono per la stessa cosa: la stessa unità, ciò che si offre, per quante persone, chi può usufruirne, lo stesso trattamento fiscale e i costi. **Il più economico** indica il prezzo preventivato più basso ancora valido; un'offerta che non si può confrontare dice perché.
+- Quando un'attività non risponde, la pagina dice che la ricerca è incompleta. Non è mai la stessa cosa di nessun posto.
+- L'installazione decide se questa ricerca è offerta.
+
 <!-- anchor: user.collaborate.public-profile -->
 ### Il suo profilo pubblico
 
@@ -1666,7 +1688,7 @@ Vuole che le persone esterne ai suoi spazi possano leggere qualche parola su di 
 
 **Da sapere**
 
-- Chiunque abbia il link, connesso o no, legge il suo nome, la sua professione e la sua biografia. I recapiti, la presenza e gli spazi restano privati.
+- Chiunque abbia il link, connesso o no, legge il suo nome. La sua professione e la sua presentazione compaiono solo finché **Su di me** è mostrato a **Chiunque abbia effettuato l'accesso**. I recapiti, la presenza e gli spazi restano privati.
 - Un link a un profilo ritirato o sconosciuto indica **Questo profilo non è pubblico.**
 - **Come mi vedono gli altri** mostra in anteprima ciò che vede ciascun pubblico.
 
@@ -3618,7 +3640,7 @@ Il **Carrello** elenca ciò che il cliente compra, nell'ordine di battuta; vuoto
 <!-- anchor: user.money.till.keys -->
 #### Tasti rapidi
 
-Ogni articolo venduto al banco è un tasto, nel colore che gli dà il suo gruppo di articoli. Quando gli articoli hanno una categoria di cassa, delle etichette sopra i tasti mostrano una categoria alla volta; **Tutti** mostra tutti i tasti. Un lettore scrive in **Scansiona un codice**: un codice scansionato batte il suo articolo come un tocco, e scansionarlo di nuovo ne aggiunge uno. Un codice che non indica nulla, o un articolo che non è un tasto, è rifiutato a parole. Su un telefono o un tablet, il pulsante della fotocamera accanto al campo (**Scansiona con la fotocamera**) legge i codici allo stesso modo e resta aperto per il successivo; ciò che la cassa fa di ogni codice è detto sotto la fotocamera. Se la fotocamera non si avvia, consenti l'accesso alla fotocamera per DesKilo nelle impostazioni del dispositivo.
+Ogni articolo venduto al banco è un tasto, nel colore che gli dà il suo gruppo di articoli. Quando gli articoli hanno una categoria di cassa, delle etichette sopra i tasti mostrano una categoria alla volta; **Tutti** mostra tutti i tasti. Un lettore scrive in **Scansiona un codice**: un codice scansionato batte il suo articolo come un tocco, e scansionarlo di nuovo ne aggiunge uno. Un codice che non indica nulla, o un articolo che non è un tasto, è rifiutato a parole. Su un telefono o un tablet, il pulsante della fotocamera accanto al campo (**Scansiona con la fotocamera**) legge i codici allo stesso modo e resta aperto per il successivo; ciò che la cassa fa di ogni codice è detto sotto la fotocamera. Se la fotocamera non si avvia, consenti l'accesso alla fotocamera per DesKilo nelle impostazioni del dispositivo. Una cassa con i tasti disposti mostra i tasti che la sua disposizione colloca; i chip compaiono su una cassa senza disposizione.
 
 <!-- anchor: user.money.till.weighed -->
 #### Articoli pesati
@@ -3661,6 +3683,8 @@ Una nuova cassa si imposta nella stessa scheda di una esistente: la sua **Sede**
 **Scontrino dopo una vendita**, nella scheda di una cassa, stabilisce cosa fa la cassa dello scontrino una volta fatta la vendita: **Stamparlo** lo stampa da sé sulla stampante di scontrini della cassa, **Aprirlo per condividerlo** lo apre per condividerlo, **Niente da sé** lo lascia al cassiere. **Come è impostata la stampante di scontrini di questo dispositivo** segue l'impostazione **Stampante di scontrini** del dispositivo. Qualunque sia la scelta, il cassiere può sempre stampare o mostrare lo scontrino.
 
 **Il cassetto si apre con**, nella scheda di una cassa, indica cosa apre il cassetto della cassa, una sola scelta per cassa perché stampante e terminale non aprano mai lo stesso cassetto: **La stampante di scontrini** lo apre dopo una vendita in contanti, **Il terminale di cassa** lo lascia al terminale della cassa e nessuna stampante lo apre, **Niente: si apre a mano** non lo apre niente. **Come è impostata la stampante di questo dispositivo** lo lascia all'impostazione **Stampante di scontrini** del dispositivo, come prima. Stampante e terminale sono proposti solo se l'azienda li usa. Il tasto **Aprire il cassetto** lo dice quando il cassetto della cassa non è quello della sua stampante.
+
+**Console del terminale**, nella stessa pagina, mostra ciò che un terminale di cassa sta registrando ora: la vendita aperta più recente dell'attività, riga per riga, con il prezzo, l'imposta e il totale che Deskilo le dà. Mostra soltanto la vendita; lì non si vende né si paga nulla. Se nessuna vendita è aperta su un terminale, lo dice.
 
 <!-- anchor: user.money.till-drawer.open -->
 #### Aprire la cassa
@@ -4964,6 +4988,7 @@ Un terminale di cassa è il piccolo schermo al banco che incassa. Lo si collega 
 - Solo il titolare dell'attività ottiene un codice, approva un terminale o lo rimuove. Chi può aprire le impostazioni vede l'elenco.
 - **Rimuovere** termina il collegamento di un terminale con l'attività. Per usarlo di nuovo, lo colleghi con un nuovo codice.
 - Digitare il codice accanto al QR (dove non c'è fotocamera) mostra di quale terminale si tratta; per collegarlo, scansioni il suo codice QR. Un terminale il cui codice QR non viene accettato per il collegamento ha bisogno prima del nuovo firmware.
+- Un terminale che si collega via USB, tramite l'app del computer a cui è collegato (per ora l'Elecrow CrowPanel Advance 10.1), viene nominato quando lo si scansiona e non riceve un codice di connessione: questa connessione è in preparazione, e fino ad allora il terminale non potrebbe usare un codice.
 - Un codice presentato troppe volte da un terminale sbagliato si esaurisce (5 volte per impostazione predefinita). Entrambi i numeri sono nelle impostazioni dell'attività: **Codice di collegamento di un dispositivo: minuti** e **Codice di collegamento di un dispositivo: tentativi**.
 - Un terminale vende solo per un cassiere che lo ha autorizzato dal proprio accesso. **Cassiere di un dispositivo: minuti** (30 per impostazione predefinita) stabilisce quanto dura un'autorizzazione, mai più dell'accesso del cassiere; uscire la termina.
 - **Vendere su un terminale di cassa.** In **Casse e cassetti**, **Terminali di cassa** elenca i terminali collegati per chi può vendere. Un terminale che **Chiede un cassiere** propone **Vendere su questo terminale a mio nome**: da quel momento vende a Suo nome fino all'ora indicata (**Lei vende su di esso fino alle** …). **Terminare** lo ferma; il terminale conserva il carrello e chiede di nuovo un cassiere. In **Dispositivi**, ogni terminale indica chi vende su di esso e fino a quando, e il proprietario può **Terminare**.
@@ -4971,6 +4996,7 @@ Un terminale di cassa è il piccolo schermo al banco che incassa. Lo si collega 
 - **Anteprima sul terminale** mostra cosa un terminale mostra del layout pubblicato della sua cassa, prima di collegare un terminale (una volta scelta la cassa) e sulla scheda di ogni terminale: ogni pagina nelle proporzioni del terminale, i tasti che esegue e quelli che mette in grigio con il motivo: un articolo non più in vendita, un tasto di categoria la cui pagina non mostra, o un tasto che non esegue ancora (solo alla cassa dell'app).
 - **Cartellino prezzo**. Sulla scheda di un terminale connesso, **Uso** lo rende una **Cassa** o un **Cartellino prezzo**. Un cartellino mostra un articolo, scelto in **Articolo mostrato** tra gli articoli che l'attività vende: il suo nome e il suo prezzo, riletti ogni minuto. Non vende nulla e non chiede alcun cassiere. Un terminale che tiene un pagamento resta una cassa finché quel pagamento non è regolato. Un articolo non più venduto lascia il cartellino vuoto; quando il terminale non raggiunge il server, tiene l'ultimo prezzo e dice da quando.
 - **Display del posto**. **Uso** può anche rendere un terminale connesso il **Display del posto** di un posto della vostra pianta, scelto in **Posto mostrato**: una sedia, una scrivania, una sala o un piano. Il terminale mostra il nome del posto, libero o occupato con l'orario della prenotazione, e la prossima prenotazione del giorno; conta anche una prenotazione della scrivania, della sala o del piano che contiene il posto. Non mostra mai chi ha prenotato. Mostra il codice del posto: chi lo scansiona con l'app Deskilo fa il check-in o prenota lì, a proprio nome. Quando il terminale non raggiunge il server, tiene ciò che mostrava e dice da quanto; non mostra mai libero un posto che non ha potuto leggere.
+- **Chiosco**. **Uso** può rendere un terminale connesso il **Chiosco** di un piano, scelto in **Piano mostrato**: uno schermo a parete all'ingresso che mostra ogni posto di quel piano (le sale e le scrivanie prenotate per intero, poi i posti) libero o occupato con l'orario della prenotazione, e la prossima prenotazione del giorno. Non mostra mai chi ha prenotato. Un tocco su un posto apre il suo codice: chi lo scansiona con l'app Deskilo fa il check-in o prenota lì, a proprio nome; la scheda si chiude da sola dopo un minuto. Un piano con più posti di quanti il terminale ne mostri lo dice. Quando il terminale non raggiunge il server, mantiene ciò che mostrava e dice da quando; non mostra mai libero un posto che non ha potuto leggere. Un terminale impostato per seguire l'app (la scheda da 10,1 pollici) passa qui da **Cassa** a **Chiosco**, senza nuova installazione.
 - **Una scheda senza schermo tattile** (la scheda piccola) si collega da sola. Impostata una volta per la sua rete, mostra da sola il suo codice QR: lo scansioni, scelga la cassa e tocchi **Collega**. In pochi secondi compare **In attesa della Sua approvazione**: la approvi, poi scelga in **Uso** se è un **Cartellino prezzo** o un **Display del posto**, e la scheda lo mostra. Il suo codice QR cambia ogni volta che viene mostrato e ogni pochi minuti mentre lo è: solo il codice QR mostrato ora la collega.
 - Un terminale che tiene un pagamento che non ha potuto confermare lo indica sulla sua scheda: l'importo, lo scontrino e da quando. **Rimuovere** lo rimuove comunque, una volta confermato dopo aver letto quale scontrino controllare alla cassa; un codice che lo collegherebbe a un'altra cassa attende che quel pagamento sia risolto.
 - La scheda di ogni terminale indica il suo firmware e **Ultimo contatto** con la data e l'ora in cui il server lo ha sentito l'ultima volta, oppure **Nessun contatto finora**. È un'ora, non un segno che il terminale sia acceso: la legga guardando l'orologio.
@@ -5377,7 +5403,7 @@ Vuole che i membri facciano il check-in avvicinando una tessera, senza telefono.
 - Il gestore dei badge permette anche di emettere un **Nuovo badge**, di ritirarne uno con **Revoca** e di usare **Salva come PDF** per stamparlo. Un badge revocato può essere eliminato definitivamente.
 - **Mi fa accedere** è disattivato per impostazione predefinita: un badge che registra il check-in non fa accedere finché il membro non lo sceglie.
 - Ogni membro può anche creare il proprio badge nelle sue impostazioni personali.
-- Sicurezza dell’accesso con badge: i PIN errati di tutte le carte dello spazio condividono un limite, 50 per impostazione predefinita nella finestra di blocco (15 minuti per impostazione predefinita). Nelle impostazioni dello spazio → Sicurezza un proprietario può ridurlo a 1–50. Quando viene raggiunto, l’accesso con badge si sospende finché i tentativi escono dalla finestra e i proprietari ricevono un avviso negli eventi. Gli altri spazi restano disponibili. Il questionario conserva il limite scelto come risposta da inserire nell’app.
+- Sicurezza dell’accesso con badge: i PIN errati di tutte le carte dello spazio condividono un limite, 50 per impostazione predefinita nella finestra di blocco (15 minuti per impostazione predefinita). Nelle impostazioni dello spazio → Sicurezza un proprietario può ridurlo a 1–50. Quando viene raggiunto, l’accesso con badge si sospende finché i tentativi escono dalla finestra e i proprietari ricevono un avviso negli eventi. Gli altri spazi restano disponibili.
 - Quando si gestiscono i badge di un membro, un avviso chiede di rinnovare il PIN se la lunghezza registrata è inferiore al minimo attuale o sconosciuta perché il PIN precede la registrazione della lunghezza. I vecchi PIN funzionano fino alla modifica da parte del titolare; la gestione non rivela né il PIN né il suo hash.
 
 **Vedi anche:** [Un tablet a muro per il check-in](#modalità-chiosco-un-tablet-a-muro-per-il-check-in)
@@ -6130,6 +6156,7 @@ Vende qualcosa che non è un posto: un armadietto, la stampa, il caffè. Lo elen
 - Un servizio che proviene da una scorta mostra quanti ne restano, oppure **Esaurito**.
 - Per registrarne uno per un membro, usi **Aggiungi un servizio** sulla sua pagina.
 - **Mostra sulla nostra pagina pubblica**: la pagina pubblica, la sua scheda in Scopri e la ricerca per servizio riportano i primi 12 servizi pubblici, nell'ordine dell'elenco dei servizi (categoria, poi nome). L'elenco indica quanti servizi sono pubblici e segnala quelli che la pagina non mostra.
+- **Condizioni di confronto**: una volta pubblico un servizio, indichi per cosa si intende il prezzo, cosa offre, per quante persone, chi può usufruirne e i costi aggiuntivi. I visitatori confrontano il suo prezzo con quello di un altro luogo solo se ognuna di queste condizioni è indicata, nella stessa valuta; una condizione lasciata su **Non indicato** mostra il servizio a sé, mai in classifica.
 
 **Vedi anche:** [Accessori](#accessori) · [La pagina del membro](#la-pagina-del-membro)
 

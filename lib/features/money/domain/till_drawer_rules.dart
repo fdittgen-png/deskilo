@@ -15,6 +15,9 @@ enum DrawerField { name, amount, reason, banked, differenceReason }
 enum DrawerProblem {
   nameMissing,
   amountInvalid,
+
+  /// #4820 -- an amount below zero: said as such, not as one that cannot be read.
+  amountNegative,
   amountZero,
   reasonMissing,
   bankedAboveCounted,
@@ -44,7 +47,8 @@ Map<DrawerField, DrawerProblem> checkTillName(String name) => name.trim().isEmpt
 /// The float of a session: an amount (zero is a float), or the counted rows when the business counts by denomination.
 Map<DrawerField, DrawerProblem> checkFloat({required int? amountMinor, required bool byDenomination, required Denominations? denominations}) {
   if (byDenomination && denominations == null) return {DrawerField.amount: DrawerProblem.denominationsIncomplete};
-  if (amountMinor == null || amountMinor < 0) return {DrawerField.amount: DrawerProblem.amountInvalid};
+  if (amountMinor == null) return {DrawerField.amount: DrawerProblem.amountInvalid};
+  if (amountMinor < 0) return {DrawerField.amount: DrawerProblem.amountNegative};
   return const {};
 }
 
@@ -55,7 +59,8 @@ Map<DrawerField, DrawerProblem> checkCashEntry({required int? amountMinor, requi
 };
 
 /// The count at the close. [expectedMinor] is known only to someone who may see it; without it the difference is the
-/// server's to find and a reason is asked for when it says so.
+/// server's to find and a reason is asked for when it says so. [bankedMinor] is null when what was typed cannot be read
+/// (none typed is 0).
 Map<DrawerField, DrawerProblem> checkClose({
   required int? countedMinor,
   required int? bankedMinor,
@@ -65,11 +70,14 @@ Map<DrawerField, DrawerProblem> checkClose({
   required String differenceReason,
 }) {
   if (byDenomination && denominations == null) return {DrawerField.amount: DrawerProblem.denominationsIncomplete};
-  if (countedMinor == null || countedMinor < 0) return {DrawerField.amount: DrawerProblem.amountInvalid};
+  if (countedMinor == null) return {DrawerField.amount: DrawerProblem.amountInvalid};
+  if (countedMinor < 0) return {DrawerField.amount: DrawerProblem.amountNegative};
   return {
     // #4633 -- an amount that cannot be read says so; one above the counted cash says that
-    if (bankedMinor != null && bankedMinor < 0) DrawerField.banked: DrawerProblem.amountInvalid
-    else if (bankedMinor != null && bankedMinor > countedMinor) DrawerField.banked: DrawerProblem.bankedAboveCounted,
+    // #4820 -- null: what was typed cannot be read; below zero is said as such
+    if (bankedMinor == null) DrawerField.banked: DrawerProblem.amountInvalid
+    else if (bankedMinor < 0) DrawerField.banked: DrawerProblem.amountNegative
+    else if (bankedMinor > countedMinor) DrawerField.banked: DrawerProblem.bankedAboveCounted,
     if (expectedMinor != null && expectedMinor != countedMinor && differenceReason.trim().isEmpty) DrawerField.differenceReason: DrawerProblem.differenceReasonMissing,
   };
 }

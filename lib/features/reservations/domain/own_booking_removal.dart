@@ -25,15 +25,20 @@ enum OwnBookingRemoval {
 /// The removal [reservation] offers its holder at [now].
 ///
 /// [deletionRequests] is whether the space has the deletion-request
-/// feature on; without it a started booking offers nothing.
+/// feature on; without it a started booking offers nothing. [manages]: the
+/// holder decides such requests (manageReservations), and cancels instead.
 OwnBookingRemoval ownBookingRemoval(
   Reservation reservation, {
   required DateTime now,
   required bool deletionRequests,
+  bool manages = false,
 }) {
   final started = !reservation.startsAt.isAfter(now);
   return switch (reservation.status) {
     ReservationStatus.reserved when !started => OwnBookingRemoval.cancel,
+    // #4814 -- whoever decides such requests (manageReservations: cancel_reservation lets them) cancels a started or
+    // checked-in booking of their own directly; a request to themself would reach nobody, its actor never deciding it
+    ReservationStatus.reserved || ReservationStatus.checkedIn when manages => OwnBookingRemoval.cancel,
     ReservationStatus.reserved ||
     ReservationStatus.checkedIn ||
     ReservationStatus.completed =>

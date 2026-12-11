@@ -2,29 +2,22 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
-import 'package:pdf/widgets.dart' as pw;
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../../core/files/file_names.dart';
-import '../../../../core/files/file_saver.dart';
 import '../../../../core/help/help_hint.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/nfc/nfc_uid_reader.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../money/presentation/batch_cover.dart';
-import '../../domain/badge_pdf.dart';
 import '../../domain/member_badge.dart';
 import '../../domain/workspace_feature.dart';
 import '../../providers/workspace_providers.dart';
+import 'badge_manager/badge_sheet_pdf.dart';
 import 'badge_pin_review_notice.dart';
 import 'nfc_tap_dialog.dart';
 import 'revoked_badge_row.dart';
@@ -82,7 +75,7 @@ class BadgeManagerDialog extends ConsumerStatefulWidget {
 }
 
 class _BadgeManagerDialogState
-    extends ConsumerState<BadgeManagerDialog> {
+    extends ConsumerState<BadgeManagerDialog> with BadgeSheetPdf {
   List<MemberBadge>? _badges;
 
   /// Set right after issuing: the one-time raw token to render as a QR.
@@ -151,67 +144,6 @@ class _BadgeManagerDialogState
     if (!mounted) return;
     setState(() => _issued = issued);
     unawaited(_load());
-  }
-
-  /// Downloads the freshly issued badge as a printable PDF card (the QR
-  /// exists only in this dialog — this is the moment to keep it).
-  Future<void> _savePdf(IssuedBadge issued) async {
-    final l10n = widget.l10n;
-    final workspaceName =
-        ref.read(currentWorkspaceProvider).value?.name ?? '';
-    if (!await runGuarded(
-      context,
-      domain: 'workspace',
-      message: 'badge PDF export failed',
-      errorText: l10n.workspaceGenericError,
-      action: () async {
-        // #671 — the sheet's wording is the workspace's own now, edited
-        // in report management like every other printable.
-        final cover = await batchCover(context, ref, docId: 'badges', data: {
-          'workspace': workspaceName,
-          'member': widget.name,
-          'issued': DateFormat.yMMMMd(ref.read(appFormatProvider).locale).format(ref.read(clockProvider).now()),
-        });
-        if (!mounted || cover == null) return;
-        // The cover has resolved its template and shared images.
-        // Embedded Roboto like the bill PDF: accented names must encode.
-        final regular =
-            await rootBundle.load('assets/fonts/Roboto-Regular.ttf');
-        final bold = await rootBundle.load('assets/fonts/Roboto-Bold.ttf');
-        final bytes = await buildBadgePdf(
-          workspaceName: workspaceName,
-          memberName: widget.name,
-          token: issued.token,
-          hint: l10n.kioskPresentBadge,
-          baseFont: pw.Font.ttf(regular),
-          boldFont: pw.Font.ttf(bold),
-          coverContinuation: cover.continuation,
-          pageLabel: l10n.invoicePdfPage,
-          coverHeader: cover.header,
-          coverBody: cover.body,
-          coverFooter: cover.footer,
-        );
-        final safeName = safeFileSlug(widget.name);
-        final path = await ref.read(fileSaverProvider)(
-          bytes: bytes,
-          fileName: 'deskilo-badge-$safeName.pdf',
-        );
-        if (!mounted) return;
-        if (path == null) {
-          AppSnack.error(
-            context,
-            l10n.commonSaveFailed,
-          );
-        } else {
-          AppSnack.success(
-            context,
-            l10n.commonSavedTo(path),
-          );
-        }
-      },
-    )) {
-      return;
-    }
   }
 
   /// Registers a physical RFID/NFC card as this member's badge (0046):
@@ -521,7 +453,7 @@ class _BadgeManagerDialogState
         if (issued != null)
           FilledButton.icon(
             key: const ValueKey('badge-save-pdf'),
-            onPressed: () => _savePdf(issued),
+            onPressed: () => saveBadgePdf(issued),
             icon: const Icon(Icons.picture_as_pdf_outlined),
             label: Text(l10n.badgeSavePdf),
           ),

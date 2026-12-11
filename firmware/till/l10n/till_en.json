@@ -56,7 +56,7 @@
   "btn_pairing": "Show pairing code",
   "st_connect": "Connect this board: type the code from Deskilo > Devices.",
   "st_connect_self": "Connect this board: scan its QR code in Deskilo > Devices and press Connect.",
-  "st_choose_use": "Approved. Choose in Deskilo > Devices what this board shows: a price tag or a seat display.",
+  "st_choose_use": "Approved. Choose in Deskilo > Devices what this board shows: a till, a kiosk, a price tag or a seat display.",
   "st_code_bad": "A code has 12 symbols: 0–9 and A–Z without I, L, O and U.",
   "st_code_refused": "The code was not taken (%s). Get a new one in Deskilo > Devices.",
   "st_code_pending": "A payment on this board is not settled: connect it to its own till and settle it first.",
@@ -98,5 +98,10 @@
   "seat_no_next": "Nothing else booked today",
   "seat_scan": "Scan to check in or book",
   "st_seat_none": "No place chosen for this display",
-  "st_seat_other": "This board is not a seat display in Deskilo: choose Seat display under Devices"
+  "st_seat_other": "This board is not a seat display in Deskilo: choose Seat display under Devices",
+  "kiosk_tap": "Tap a place, then scan it with the Deskilo app to check in or book",
+  "kiosk_more": "More places on this level: see the Deskilo app",
+  "st_kiosk_none": "No level chosen for this kiosk",
+  "st_kiosk_other": "This board is not a kiosk in Deskilo: choose Kiosk under Devices",
+  "st_tag_gone": "No longer for sale"
 }

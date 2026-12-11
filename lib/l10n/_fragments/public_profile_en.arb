@@ -3,7 +3,7 @@
   "@publicProfileTitle": {
     "description": "Shown as the title in public profile tile (me), and 1 other place."
   },
-  "publicProfileOn": "Anyone with the link reads your name, profession and bio.",
+  "publicProfileOn": "Anyone with the link reads your name; your profession and bio too while About me is shown to “Anyone signed in”.",
   "@publicProfileOn": {
     "description": "Shown as the text in public profile tile (me)."
   },
@@ -15,7 +15,7 @@
   "@publicProfilePublishTitle": {
     "description": "Shown as the text in public profile tile (me)."
   },
-  "publicProfilePublishBody": "Anyone on the internet, signed in or not, will be able to read your name, profession and bio at your link. Your contact details, presence and places stay private.",
+  "publicProfilePublishBody": "Anyone on the internet, signed in or not, will be able to read your name at your link, and your profession and bio while About me is shown to “Anyone signed in”. Your contact details, presence and places stay private.",
   "@publicProfilePublishBody": {
     "description": "Shown as the text in public profile tile (me)."
   },
@@ -34,5 +34,13 @@
   "publicPersonUnavailable": "This profile is not public.",
   "@publicPersonUnavailable": {
     "description": "Shown as the title in public person screen (me)."
+  },
+  "visibilityPreviewPublic": "Anyone, signed in or not",
+  "@visibilityPreviewPublic": {
+    "description": "#4809 preview audience: anyone on the internet, signed in or not, who reads the published public card."
+  },
+  "publicProfileChangeFailed": "Your public profile could not be changed. Try again.",
+  "@publicProfileChangeFailed": {
+    "description": "#4810 error when publishing or withdrawing the public profile failed."
   }
 }

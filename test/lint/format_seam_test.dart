@@ -85,7 +85,7 @@ const _allowed = <String, (int, String)>{
     2,
     "a document: the configuration report prints its generation date",
   ),
-  'lib/features/workspace/presentation/widgets/badge_manager_dialog.dart': (
+  'lib/features/workspace/presentation/widgets/badge_manager/badge_sheet_pdf.dart': (
     1,
     "a document: the badge sheet's cover prints its issue date",
   ),
@@ -263,10 +263,8 @@ void main() {
       1,
       'an instant stamp (receivedAt): shown through AppFormat, read by no calendar rule',
     ),
-    'lib/features/reservations/domain/my_reservations_composition.dart': (
-      2,
-      "the documented fallback to the device's zone for a booking whose business names none",
-    ),
+    // #3634: my_reservations_composition.dart's 2 left with the host composition to lib/core/data/host_composition.dart
+    // (outside this scan): the same documented fallback to the device's zone for a row whose business names none.
     'lib/features/workspace/providers/business_date_provider.dart': (
       1,
       "the documented fallback to the device's day while the workspace has no calendar yet",

@@ -336,7 +336,7 @@ void main() {
     expect(floorPlan.fetchLevelsCalls, greaterThan(levelFetchesBefore));
   });
 
-  testWidgets('#2868 — the <profile> of a file web/setup.html wrote becomes '
+  testWidgets('#2868 — the <profile> of an imported workspace file becomes '
       "the space's setup answers, saved against the version read", (
     tester,
   ) async {
@@ -575,7 +575,7 @@ void main() {
       final importRepository = RecordingImportRepository();
       final workspaceRepository = FakeWorkspaceRepository.withWorkspace(
           featureFlags: const {'configurationTransfer': false});
-      // Like the questionnaire's file, this one states the switch — OFF —
+      // Like a prepared workspace file, this one states the switch — OFF —
       // among its own flags.
       final file = importableXml(configuration: kTestConfiguration)
           .replaceFirst('<feature key="adminSeatBlocking" enabled="true"/>',

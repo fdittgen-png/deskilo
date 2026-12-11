@@ -78,7 +78,7 @@ class _CloseForm {
   VoidCallback _refreshSheet = () {};
 
   String get _currency => _input.currency;
-  int? _read(String key) => _format.readAmount(_fields.text(key), currency: _currency, allowNegative: false).minor;
+  int? _read(String key) => _format.readAmount(_fields.text(key), currency: _currency, allowNegative: true).minor; // #4820 a sign typed is refused in words by the rules
   Denominations? _counted() => _input.byDenomination ? _rows.read(_context) : null;
   int? _countedMinor() => _input.byDenomination ? _counted()?.totalMinor : _read('counted');
   int? _bankedMinor() => _fields.text('banked').isEmpty ? null : _read('banked');
@@ -109,7 +109,7 @@ class _CloseForm {
     _l10n,
     checkClose(
       countedMinor: _countedMinor(),
-      bankedMinor: _fields.text('banked').isEmpty ? 0 : _bankedMinor() ?? -1,
+      bankedMinor: _fields.text('banked').isEmpty ? 0 : _bankedMinor(), // null: not readable (#4820)
       byDenomination: _input.byDenomination,
       denominations: _counted(),
       expectedMinor: _known,
@@ -188,7 +188,7 @@ class _CloseForm {
           children: [
             Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: HelpDot(_l10n.tillDrawerCounted, anchor: HelpAnchor.moneyTillDrawerCount),
+              child: HelpDot(_l10n.tillDrawerCounted, anchor: MoneyHelpAnchor.moneyTillDrawerCount),
             ),
             DenominationFields(rows: _rows, currency: _currency),
           ],
@@ -199,7 +199,7 @@ class _CloseForm {
           fieldKey: 'amount',
           label: _l10n.tillDrawerCounted,
           helper: (_input.expected == null ? _l10n.tillDrawerCountedHelpBlind : _l10n.tillDrawerCountedHelp),
-          help: HelpDot(_l10n.tillDrawerCounted, anchor: HelpAnchor.moneyTillDrawerCount),
+          help: HelpDot(_l10n.tillDrawerCounted, anchor: MoneyHelpAnchor.moneyTillDrawerCount),
           currency: _currency,
           allowNegative: false,
           autofocus: true,
@@ -211,7 +211,7 @@ class _CloseForm {
     Row(
       children: [
         Expanded(child: Text(_l10n.tillDrawerDifferenceReason, style: Theme.of(_context).textTheme.titleSmall)),
-        HelpDot(_l10n.tillDrawerDifferenceReason, anchor: HelpAnchor.moneyTillDrawerDifference),
+        HelpDot(_l10n.tillDrawerDifferenceReason, anchor: MoneyHelpAnchor.moneyTillDrawerDifference),
       ],
     ),
     if (_askReason) Text(_l10n.tillDrawerDifferenceAsked),

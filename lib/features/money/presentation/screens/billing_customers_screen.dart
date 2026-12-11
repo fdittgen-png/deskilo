@@ -81,7 +81,7 @@ class _BillingCustomersScreenState
     final addBelow = WindowClass.of(context) == WindowClass.compact;
     final help = HelpDot(
       l10n.billingCustomersTitle,
-      anchor: HelpAnchor.moneyBillingCustomers,
+      anchor: MoneyHelpAnchor.moneyBillingCustomers,
     );
     return PopScope(
       // the platform's Back closes a record shown as the page before it leaves the page

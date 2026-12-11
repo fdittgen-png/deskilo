@@ -5,8 +5,8 @@
 // workspace, shared by everyone who configures it, so the levels screen
 // reopens with them on any device. Never configuration: the features are
 // what applying the levels wrote; the journey only remembers why. Every
-// write is made against the version it read. A file web/setup.html wrote
-// carries the same answers and levels as its `<profile>`.
+// write is made against the version it read. An imported workspace file
+// may carry the same answers and levels as its `<profile>`.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:xml/xml.dart';
 
@@ -65,7 +65,7 @@ enum SetupLevelSource {
 }
 
 /// #3703 -- the questions-and-levels catalogue this app asks; a journey records the one it was saved against.
-const setupCatalogueVersion = 1;
+const setupCatalogueVersion = setupAdditionsCatalogueVersion; // #3704: 2, the catalogue with additions
 
 /// #3703 (ADR 0054) -- where each answer and level of a journey came from, and what is still undecided. Nothing stored
 /// (a journey from before 1137) means every answer and level is [SetupAnswerSource.earlier]: kept, offered for
@@ -118,6 +118,22 @@ class SetupProvenance {
     catalogueVersion: r.intOrNull('catalogue_version'),
   );
 
+  /// #3703 -- what a file's provenance is worth here: nothing in a workspace file proves which business wrote it, so
+  /// an owner's or a kind's answer is offered again as earlier, an assumed or undecided one stays so, a record is read
+  /// from this business's own record (dropped here), and every level is earlier.
+  SetupProvenance get asImported => SetupProvenance(
+    answerSources: {
+      for (final MapEntry(:key, :value) in answerSources.entries)
+        if (value != SetupAnswerSource.record)
+          key: switch (value) {
+            SetupAnswerSource.owner || SetupAnswerSource.kind => SetupAnswerSource.earlier,
+            _ => value,
+          },
+    },
+    undecided: {...undecided},
+    catalogueVersion: catalogueVersion,
+  );
+
   /// This provenance with [question] answered by the owner, or left undecided.
   SetupProvenance withAnswer(String question, {required bool undecided}) => SetupProvenance(
     answerSources: {...answerSources, question: SetupAnswerSource.owner},
@@ -130,13 +146,28 @@ class SetupProvenance {
 /// #3703 -- where the questionnaire's answers come from when it opens: the saved journey's sources, or, for a business
 /// that saved none, assumed from what it already does (a question whose evidence its levels reach is assumed yes; the
 /// others are asked).
-Map<String, SetupAnswerSource> setupAnswerSourcesOf(SetupJourney? saved, SetupAnswers prefilled) => {
+/// A confirmed VAT regime ([vatRegistered], null while none is confirmed) answers `vat_registered` from the record.
+Map<String, SetupAnswerSource> setupAnswerSourcesOf(SetupJourney? saved, SetupAnswers prefilled, {bool? vatRegistered}) => {
   for (final q in setupQuestions)
-    if (saved != null)
+    if (q == 'vat_registered' && vatRegistered != null)
+      q: SetupAnswerSource.record
+    else if (saved != null)
       q: saved.provenance.answerSource(q)
     else if (setupQuestionEvidence.containsKey(q) && prefilled[q])
       q: SetupAnswerSource.inferred,
 };
+
+/// #3703 -- the answers the questionnaire opens with: the saved ones, or those the levels already stand for; a
+/// confirmed VAT regime ([vatRegistered]) answers `vat_registered` whatever was said before, as the business's record.
+SetupAnswers setupOpeningAnswers(SetupJourney? saved, SetupLevelVector current, {bool? vatRegistered}) {
+  final answers = saved?.answers ?? setupAnswersFromLevels(current);
+  return vatRegistered == null ? answers : answers.withAnswer('vat_registered', yes: vatRegistered);
+}
+
+/// #3703 -- whether [regime] (a `VatRegime` wire value) confirmed at [confirmedAt] registers the business for VAT; null
+/// while the regime is not confirmed, so the questionnaire asks.
+bool? vatRegisteredOnRecord(String regime, DateTime? confirmedAt) =>
+    confirmedAt == null ? null : regime == 'vat_registered';
 
 /// #3703 -- what a save of the questionnaire stores: the answers' [sources], the [undecided] questions, and each level
 /// as the owner's where they [chosen] it, the recommendation's otherwise.
@@ -214,17 +245,36 @@ class SetupJourneyConflict implements Exception {
   String toString() => 'SetupJourneyConflict: $message';
 }
 
-/// #2868 — the `<profile>` web/setup.html writes inside `<setup>` once its
-/// questions step was used: each answer, and the level each process
-/// reached.
+/// #2868 — the `<profile>` inside a workspace file's `<setup>`: each
+/// answer, and the level each process reached.
 class SetupProfile {
-  const SetupProfile({required this.answers, required this.levels});
+  const SetupProfile({
+    required this.answers,
+    required this.levels,
+    this.provenance = const SetupProvenance(),
+    this.additions = const {},
+  });
 
   final SetupAnswers answers;
   final SetupLevelVector levels;
 
-  /// The profile of the workspace file [xml]; null when it carries none
-  /// (made without the questions step, or exported by the app). Answers
+  /// #3703 -- where each answer came from as the file says (`source`, and `value="undecided"`); read through
+  /// [SetupProvenance.asImported] before it is kept.
+  final SetupProvenance provenance;
+
+  /// #3704 -- each addition as the file says (`on`, `off`, `partial`), unknown ids included: the file's features are
+  /// what an import applies; these say what the page meant, and an id this app does not know is reported, never dropped.
+  final Map<String, String> additions;
+
+  /// The additions this app does not know (written by a newer version): kept visible as unsupported.
+  Set<String> get unsupportedAdditions => {
+    for (final id in additions.keys)
+      if (setupAdditionOf(id) == null) id,
+  };
+
+  /// The profile of the workspace file [xml], a file the former setup
+  /// questionnaire wrote; null when it carries none (made without the
+  /// questions step, or exported by the app). Answers
   /// and levels this app does not know are left out, as in a stored
   /// journey.
   static SetupProfile? fromWorkspaceXml(String xml) {
@@ -232,12 +282,23 @@ class SetupProfile {
       xml,
     ).rootElement.getElement('setup')?.getElement('profile');
     if (profile == null) return null;
+    final answerTags = [
+      for (final a in profile.findElements('answer'))
+        if (a.getAttribute('question') case final String q) (q, a.getAttribute('value'), a.getAttribute('source')),
+    ];
     return SetupProfile(
-      answers: SetupAnswers.fromJson({
-        for (final a in profile.findElements('answer'))
-          if (a.getAttribute('question') case final String q)
-            q: a.getAttribute('value') == 'true',
-      }),
+      answers: SetupAnswers.fromJson({for (final (q, value, _) in answerTags) q: value == 'true'}),
+      provenance: SetupProvenance(
+        answerSources: {for (final (q, _, source) in answerTags) q: ?SetupAnswerSource.of(source)},
+        undecided: {for (final (q, value, _) in answerTags) if (value == 'undecided') q},
+        catalogueVersion: int.tryParse(profile.getAttribute('catalogue') ?? ''),
+      ),
+      additions: {
+        for (final a in profile.findElements('addition'))
+          if ((a.getAttribute('id'), a.getAttribute('value')) case (final String id, final String value)
+              when _additionValues.contains(value))
+            id: value,
+      },
       levels: _knownSetupLevels({
         for (final l in profile.findElements('level'))
           if (l.getAttribute('of') case final String p)
@@ -246,3 +307,6 @@ class SetupProfile {
     );
   }
 }
+
+/// The states a file's `<addition value=…>` may carry; any other value is no statement.
+const _additionValues = {'on', 'off', 'partial'};

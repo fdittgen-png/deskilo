@@ -10,7 +10,7 @@
 -- step command itself still refuses a delegated token: only the confirmed
 -- operation acknowledges for an assistant.
 begin;
-select plan(39);
+select plan(41);
 
 create function pg_temp.act_as(p_user uuid, p_client text default null) returns void language plpgsql as $$
 begin
@@ -84,6 +84,10 @@ select set_config('t.l2', pg_temp.call('list_setup_levels', '{}')::text, true);
 select set_config('t.p1', pg_temp.call('preview_setup_levels', '{"presentation": "public"}')::text, true);
 select set_config('t.p2', pg_temp.call('preview_setup_levels', '{"money": "none", "tax": "vat"}')::text, true);
 select set_config('t.p3', pg_temp.call('preview_setup_levels', '{"presentation": "public", "api_key": "sk_live_x"}')::text, true);
+-- #3704 -- a setup choice that is no choice (the planner's DKS02) reaches the assistant as invalid_arguments, as 22023 did
+select set_config('t.p4', pg_temp.call('preview_setup_levels', '{"preset": "everything"}')::text, true);
+select set_config('t.a4', pg_temp.call('apply_setup_levels', '{"bookings": "huge"}',
+  '00000000-0000-4000-8000-0000002873f9')::text, true);
 select set_config('t.a1', pg_temp.call('apply_setup_levels', '{"presentation": "public"}',
   '00000000-0000-4000-8000-0000002873f1')::text, true);
 select set_config('t.raw_before', pg_temp.raw('publicListings')::text, true);
@@ -161,6 +165,10 @@ select is(current_setting('t.p2')::jsonb->'data'->'gaps'->0->'needs'->>'level', 
 select is(current_setting('t.p2')::jsonb->'data'->>'ready_to_apply', 'false', 'and cannot be applied');
 select is(current_setting('t.p3')::jsonb->'error'->>'code', 'secret_in_app_only',
   'a credential is refused even by a preview');
+select is(current_setting('t.p4')::jsonb->'error'->>'code', 'invalid_arguments',
+  'an unknown preset is invalid_arguments on a preview (DKS02)');
+select is(current_setting('t.a4')::jsonb->'error'->>'code', 'invalid_arguments',
+  'an unknown level is invalid_arguments before anyone is asked to confirm (DKS02)');
 
 -- The confirmation round trip.
 select is(current_setting('t.a1')::jsonb->>'status', 'requires_confirmation',

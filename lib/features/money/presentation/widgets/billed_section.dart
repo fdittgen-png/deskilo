@@ -90,7 +90,7 @@ class BilledSection extends StatelessWidget {
             ),
             HelpDot(
               l10n.billingAccessSectionTitle,
-              anchor: HelpAnchor.moneyBilledToYou,
+              anchor: MoneyHelpAnchor.moneyBilledToYou,
             ),
           ],
         ),

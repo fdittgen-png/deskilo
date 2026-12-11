@@ -21,6 +21,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
 import '../../time/calendar_days.dart';
+import '../demo_space_ids.dart';
 import 'event_repository.dart';
 import 'fixture_clock.dart';
 import 'money/demo_accounting_source_queries.dart';
@@ -77,6 +78,40 @@ const demoStudioClass = ServiceItem(
   ),
 );
 
+/// #3631 -- Studio Brighton's two classes, in pence: Yoga Flow for twelve, Pilates Mat for eight, in a studio room.
+const demoStudioYogaFlowId = 'demo-studio-yoga-flow';
+const demoStudioPilatesMatId = 'demo-studio-pilates-mat';
+const demoBrightonClasses = [
+  ServiceItem(
+    id: demoStudioYogaFlowId,
+    workspaceId: demoStudioSpaceId,
+    name: 'Yoga Flow',
+    priceCents: 1200,
+    active: true,
+    durationMinutes: 60,
+    session: ServiceSessionFacts(
+      offeredAs: ServiceOffer.klass,
+      usualCapacity: 12,
+      roomKind: 'Studio',
+      delivery: ServiceDelivery.onSite,
+    ),
+  ),
+  ServiceItem(
+    id: demoStudioPilatesMatId,
+    workspaceId: demoStudioSpaceId,
+    name: 'Pilates Mat',
+    priceCents: 1400,
+    active: true,
+    durationMinutes: 45,
+    session: ServiceSessionFacts(
+      offeredAs: ServiceOffer.klass,
+      usualCapacity: 8,
+      roomKind: 'Studio',
+      delivery: ServiceDelivery.onSite,
+    ),
+  ),
+];
+
 /// #4578 -- the studio's passes as the till sells them: a catalogue item each, priced as the pass (demo_session_seed.dart
 /// names them as the products' till items), added with the class.
 const demoStudioPassTenId = 'demo-service-pass-ten';
@@ -85,6 +120,10 @@ const demoStudioPasses = [
   ServiceItem(id: demoStudioPassTenId, workspaceId: 'ws-1', name: 'Carte 10 cours', priceCents: 12000, active: true),
   ServiceItem(id: demoStudioPassTrialId, workspaceId: 'ws-1', name: "Cours d'essai", priceCents: 1500, active: true),
 ];
+
+/// The reference space's one package, as /billing lists it: #4860 what Farid
+/// Haddad bought and released is this package, at its price.
+const demoDayPack = Package(id: 'package-5', workspaceId: 'ws-1', name: '5-day pack', days: 5, priceCents: 4000);
 
 /// #4718 P4 -- the space's carnet of 10 half-days and its 5-day pack as the till sells them: a catalogue item each, priced
 /// as the pass (DemoUseCatalogue names them as the passes' till items).
@@ -117,10 +156,9 @@ class DemoMoney with DemoClaimsStore {
   /// #488 — the in-memory report-image library.
   final Map<String, List<int>> reportImages = {};
 
-  /// The immutable archive (0060); [createInvoice] mirrors the server's
-  /// numbering + fingerprint contract.
+  /// The immutable archive (0060); numbered by its series alone (demoDrawNumber, #4880).
   final invoices = <Invoice>[];
-  int nextInvoiceNumber = 1;
+  int nextInvoiceId = 1; // the id of the next document, never its number
 
   /// #454 — per-workspace invoice-PDF template.
   InvoicePdfTemplate pdfTemplate = InvoicePdfTemplate.empty;
@@ -343,6 +381,7 @@ class DemoMoney with DemoClaimsStore {
       priceCents: 20,
       active: true,
     ),
+    ...demoShopServices('ws-1'), // #4874 the shop's goods, at their registry prices
   ];
 
   /// The workspace's rates (0072); empty models a workspace that has not
@@ -387,15 +426,7 @@ class DemoMoney with DemoClaimsStore {
   int sweptSchedules = 0;
 
   /// Owner-defined packages; seeded with one 5-day pack by default.
-  final packages = <Package>[
-    const Package(
-      id: 'package-5',
-      workspaceId: 'ws-1',
-      name: '5-day pack',
-      days: 5,
-      priceCents: 4000,
-    ),
-  ];
+  final packages = <Package>[demoDayPack];
 
   /// (workspaceId, packageId) of buy_package calls.
   final boughtPackages = <(String, String)>[];

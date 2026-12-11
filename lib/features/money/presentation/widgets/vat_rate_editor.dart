@@ -129,7 +129,7 @@ class VatRateRow extends StatelessWidget {
       counter: false,
       label: l10n.vatRateLabelField,
       error: draft.labelError,
-      help: HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatRates),
+      help: HelpDot(l10n.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatRates),
     );
     final percent = SizedBox(
       width: _percentWidth,
@@ -237,7 +237,7 @@ class VatRateRow extends StatelessWidget {
         // in the guide.
         help: HelpDot(
           l10n.helpTopicVat,
-          anchor: HelpAnchor.moneyVatGroups,
+          anchor: MoneyHelpAnchor.moneyVatGroups,
         ),
         items: [for (final g in VatGroup.values) (g, vatGroupName(l10n, g))],
         onChanged: actions.onGroup,

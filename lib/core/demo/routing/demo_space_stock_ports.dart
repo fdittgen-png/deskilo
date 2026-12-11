@@ -71,7 +71,12 @@ List<Override> demoStockPortOverrides(DemoStocks stocks) => [
     ),
   ),
   // #4170 — and moves, transfers between its sites and takes out of that same stock.
-  stockOperationsProvider.overrideWith((ref) => stocks.of(ref).operations),
+  stockOperationsProvider.overrideWith((ref) {
+    // #4871 -- the ledger follows the business's own setting: stock may go below zero when it says so
+    stocks.of(ref).ledger.core.allowNegative = () =>
+        ref.read(currentSettingsProvider).value?.read<bool>('stock.allow_negative') ?? false;
+    return stocks.of(ref).operations;
+  }),
   // #4172 — and returns, corrects and counts on that same stock.
   stockReversalsProvider.overrideWith((ref) => stocks.of(ref).reversals),
   // #4361 — and keeps item groups: drinks (with hot drinks beneath) and homeware, the syrup keeping its own shelf life.

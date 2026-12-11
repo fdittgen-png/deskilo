@@ -54,13 +54,7 @@ const List<SetupLevel> bookingsLevels = [
     features: {
       WorkspaceFeature.autoCheckInOut,
       WorkspaceFeature.capacityKpi,
-      WorkspaceFeature.kioskMode,
-      WorkspaceFeature.nfcBadges,
       WorkspaceFeature.nfcSeatTags,
-      WorkspaceFeature.qrBadges,
-      WorkspaceFeature.kioskMemberPhotos,
-      WorkspaceFeature.badgeSignIn,
-      WorkspaceFeature.kioskEnrolment,
     },
   ),
 ];

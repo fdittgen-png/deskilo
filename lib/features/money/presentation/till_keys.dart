@@ -94,7 +94,7 @@ class _TillKeysState extends State<TillKeys> {
                           ),
                         ),
                 ),
-                HelpDot(l10n.tillKeysTitle, anchor: HelpAnchor.moneyTillKeys),
+                HelpDot(l10n.tillKeysTitle, anchor: MoneyHelpAnchor.moneyTillKeys),
               ],
             ),
             Expanded(
@@ -118,16 +118,37 @@ class _TillKeysState extends State<TillKeys> {
   }
 }
 
-/// #4520 -- a till key's words: the item's name and, for an item that shows its stock, how many are in stock.
+/// #4520 -- a till key's words: the item's name and, for an item that shows its stock, how many are in stock; #4820 --
+/// its price for one unit when the till knows it, and "By weight" on an item weighed before it is rung up. A line each.
 Widget tillKeyLabel(BuildContext context, TillKey item) {
+  final l10n = context.l10n;
+  final small = Theme.of(context).textTheme.labelSmall;
   final name = Text(item.name, maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center);
   final stock = item.inStock;
   final parsed = stock == null ? null : ExactQuantity.tryParse(stock).value;
-  if (parsed == null) return name;
-  return Column(
+  final price = item.grossMinor;
+  final priced = price != null && item.currency.isNotEmpty;
+  if (parsed == null && !priced && !item.weighed) return name;
+  final amount = priced ? appFormatOf(context).moneyIn(item.currency).formatMinor(price) : '';
+  // a key keeps its height: its lines get smaller rather than spill out of it
+  return LayoutBuilder(builder: (context, box) => FittedBox(
+    fit: BoxFit.scaleDown,
+    child: SizedBox(width: box.maxWidth.isFinite ? box.maxWidth : null, child: Column(
     mainAxisSize: MainAxisSize.min,
     children: [
       name,
+      if (priced)
+        Text(
+          item.weighed ? l10n.tillKeyPrice(amount, item.unit) : amount,
+          key: ValueKey('till-key-price-${item.id}'),
+          style: small,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+        ),
+      if (item.weighed)
+        Text(l10n.tillWeighByWeight, key: ValueKey('till-key-weighed-${item.id}'), style: small, textAlign: TextAlign.center),
+      if (parsed != null)
       Text(
         context.l10n.tillKeyInStock(appFormatOf(context).quantity(parsed, unit: item.unit)),
         key: ValueKey('till-key-stock-${item.id}'),
@@ -135,7 +156,8 @@ Widget tillKeyLabel(BuildContext context, TillKey item) {
         textAlign: TextAlign.center,
       ),
     ],
-  );
+  ),
+  )));
 }
 
 class _Key extends StatelessWidget {

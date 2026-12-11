@@ -151,6 +151,8 @@ const _sqlTypes = {
   'uuid': {'type': 'string', 'format': 'uuid'},
   'text': {'type': 'string'},
   'boolean': {'type': 'boolean'},
+  'integer': {'type': 'integer'},
+  'timestamp with time zone': {'type': 'string', 'format': 'date-time'},
   'text[]': {
     'type': ['array', 'null'],
     'items': {'type': 'string'},
@@ -586,6 +588,8 @@ Map<String, Object?> _descriptorStatic(Map<String, dynamic> contract) => {
           'versions': op['versions'],
           'requires': op['requires'],
           if (op['unlabelled'] != null) 'unlabelled': op['unlabelled'],
+          // #2833: the bounds the installation applies, so a client asks within them.
+          if (op['published_limits'] != null) 'limits': op['published_limits'],
         },
   ],
 };

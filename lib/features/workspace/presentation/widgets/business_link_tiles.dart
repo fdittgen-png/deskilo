@@ -35,7 +35,7 @@ class BusinessLinkTiles extends ConsumerWidget {
           leading: const Icon(Icons.key_outlined),
           title: l10n.businessLinkCodesTitle,
           topic: helpTopic,
-          anchor: HelpAnchor.moneyBillingLink,
+          anchor: MoneyHelpAnchor.moneyBillingLink,
           subtitle: Text(l10n.businessLinkCodesSubtitle),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.push(Routes.settingsCustomerLinks),

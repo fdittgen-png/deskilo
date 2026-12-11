@@ -36,6 +36,7 @@ import 'demo_fixture.dart';
 import 'demo_guest_pass_overrides.dart';
 import 'demo_purchase_order_overrides.dart';
 import 'demo_space_ids.dart';
+import 'demo_space_quotes.dart';
 import 'demo_spaces.dart';
 import 'demo_trade_city_commerce.dart';
 import 'demo_trade_city_space.dart';
@@ -47,7 +48,6 @@ import 'seed/demo_book_period_seed.dart';
 import 'seed/demo_city_bank_seed.dart';
 import 'seed/demo_city_books_seed.dart';
 import 'seed/demo_city_purchase_seed.dart';
-import 'seed/demo_customer_quote_seed.dart';
 import 'seed/demo_freelancer_seed.dart';
 import 'seed/demo_house_seed.dart' show demoHouseCountry;
 import 'seed/demo_lease_seed.dart';
@@ -108,16 +108,7 @@ class DemoSpaceStores {
 
   /// #4166 — the space's customer quotes (the Demo's reference organisation
   /// seeds two; every other space starts with none).
-  late final FakeCustomerQuoteRepository customerQuotes = switch (key) {
-    DemoSpaceKey.home => seedDemoCustomerQuotes(demoFirstSpaceId, now: fixture.seededAt),
-    // #4168 — the freelancer's accepted quote; its conversion issues the real
-    // invoice into the business's own money.
-    DemoSpaceKey.freelancer => seedFreelancerQuotes(
-      fixture.seededAt,
-      fixture.space(key).money.standaloneInvoiceCommands,
-    ),
-    _ => FakeCustomerQuoteRepository(clock: () => fixture.seededAt),
-  };
+  late final FakeCustomerQuoteRepository customerQuotes = demoSpaceQuotes(fixture, key, billingCustomers);
 
   /// #3846 — the customer statement of the space's own money.
   late final CustomerStatementReader statement = demoCustomerStatementReader(
@@ -138,7 +129,7 @@ DemoSpaceStores buildDemoSpaceStores(DemoFixture fixture, DemoSpaceKey key) =>
       DemoSpaceKey.practice => _practice(fixture),
       DemoSpaceKey.house => _house(fixture),
       DemoSpaceKey.freelancer => _freelancer(fixture),
-      DemoSpaceKey.shop => _shop(fixture),
+      DemoSpaceKey.shop || DemoSpaceKey.studio => _withPurchases(fixture, key),
       DemoSpaceKey.twin => _twin(fixture),
     };
 
@@ -221,8 +212,6 @@ DemoSpaceStores _freelancer(DemoFixture fixture) => _withPurchases(
   DemoSpaceKey.freelancer,
   seed: (purchases) => seedFreelancerPurchases(purchases, fixture.seededAt),
 );
-
-DemoSpaceStores _shop(DemoFixture fixture) => _withPurchases(fixture, DemoSpaceKey.shop);
 
 /// #4005 — the house abroad's own purchases and books, empty: it is new.
 DemoSpaceStores _house(DemoFixture fixture) {

@@ -74,7 +74,7 @@ class _StockUnitsState extends ConsumerState<StockUnitsScreen> {
     final l10n = context.l10n;
     return StockPageShell(
       title: l10n.stockUnitsTitle,
-      anchor: HelpAnchor.moneyStockUnits,
+      anchor: MoneyHelpAnchor.moneyStockUnits,
       floatingActionButton: (ref, workspaceId) => FloatingActionButton.extended(
         key: const ValueKey('stock-units-make'),
         onPressed: () => _make(workspaceId),

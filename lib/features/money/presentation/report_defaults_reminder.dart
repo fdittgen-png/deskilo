@@ -41,7 +41,7 @@ ReportBands reminderPresetBands(
         body: '''
 {{ member }} — {{ number }} ({{ issued }})
 > {{ days_open_text }}
-= ${l10n.invoiceBalance} | {{ total }}{% unless total contains currency %}{{ ' ' | append: currency }}{% endunless %}''',
+${reportBalanceLines(l10n)}''',
         footer: '$clauses\n$closing',
       );
     case ReportPresetStyle.verbose:
@@ -63,7 +63,7 @@ $invoiceRecap
 ---
 > {{ payment_terms }}
 $clauses
-= ${l10n.invoiceBalance} | {{ total }}{% unless total contains currency %}{{ ' ' | append: currency }}{% endunless %}''',
+${reportBalanceLines(l10n)}''',
         footer: closing,
       );
     case ReportPresetStyle.formal:
@@ -87,7 +87,7 @@ $opening
 {{ number }} · {{ issued }} | {{ total }}
 ---
 $clauses
-= ${l10n.invoiceBalance} | {{ total }}{% unless total contains currency %}{{ ' ' | append: currency }}{% endunless %}''',
+${reportBalanceLines(l10n)}''',
         footer:
             '''
 $closing
@@ -112,7 +112,7 @@ $opening
 $invoiceRecap
 ---
 $clauses
-= ${l10n.invoiceBalance} | {{ total }}{% unless total contains currency %}{{ ' ' | append: currency }}{% endunless %}''',
+${reportBalanceLines(l10n)}''',
         footer: closing,
       );
   }

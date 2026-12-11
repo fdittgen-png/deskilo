@@ -373,9 +373,9 @@ One calendar holds the dates of every business you are connected to: your bookin
 
 On a wide screen (a tablet on its side or a computer), the businesses and the groups stand on the left, the week, the month or the agenda fills the middle, and the day you pick is listed on the right. Click a date to see it there with its business, its time and, for a document received, its number and amount, then open it from there. The keys T (today), ← and → (the previous and the next period), W (week) and M (month) work on this page.
 
-**Your calendar elsewhere.** The download button at the top saves the dates on screen as a calendar file (.ics) that Outlook, Apple Calendar or Google Calendar imports, every date in full. To keep another calendar up to date instead, tap **Subscribe from another calendar** and **Make my address**: it shows **Busy times only** (when you are taken, called "Busy", and nothing else) unless you choose **Every date in full**. The address is shown once: **Copy the address** and add it to your other calendar as a subscription. It follows what changes here. **New address** replaces it (the current one stops working), and **Remove the address** ends it.
+**Your calendar elsewhere.** The download button at the top saves the dates on screen as a calendar file (.ics) that Outlook, Apple Calendar or Google Calendar imports, every date in full. To keep another calendar up to date instead, tap **Subscribe from another calendar** and **Make my address**: it shows **Busy times only** (when you are taken, called "Busy", and nothing else) unless you choose **Every date in full**. The address is shown once: **Copy the address** and add it to your other calendar as a subscription. It follows what changes here. **New address** replaces it (the current one stops working), and **Remove the address** ends it. Switching an address in use to **Every date in full**, **New address** and **Remove the address** each ask first, saying what changes.
 
-**Meetings.** To meet people outside any business, tap **New meeting** (the people icon at the top): say **What**, the **Day**, when it **Starts** and **Ends**, **Where** or a **Link to join** (an address starting with https://), a **Note**, and **Invite people**. You can invite the people you share a business with who allow it. The meeting enters each guest's calendar, who opens it to **Accept** or **Decline** it; a declined meeting leaves their calendar. Open a meeting you organise to see each guest's answer, to **Change the meeting** (a new time asks every guest again) or to **Call it off**: it stays in every guest's calendar, marked **Called off**, until the guest declines it. A guest sees the other guests whose name they may see, and only the number of the others. Your subscription address carries the meetings you organise or accepted.
+**Meetings.** To meet people outside any business, tap **New meeting** (the people icon at the top): say **What**, the **Day**, when it **Starts** and **Ends**, **Where** or a **Link to join** (an address starting with https://), a **Note**, and **Invite people**. You can invite the people you share a business with who allow it. The meeting enters each guest's calendar, who opens it to **Accept** or **Decline** it; a declined meeting leaves their calendar. Open a meeting you organise to see each guest's answer, to **Change the meeting** (a new time asks every guest again) or to **Call it off**: it stays in every guest's calendar, marked **Called off**, until the guest declines it. A guest sees the other guests whose name they may see, and only the number of the others. Your subscription address carries the meetings you organise or accepted. A meeting past midnight or over several days ends on the day you choose in **Ends on**, a week at most.
 
 **Good to know**
 
@@ -1580,6 +1580,27 @@ You want to find workspaces that publish themselves, and write to their hosts.
 
 **See also:** [Start a conversation or a group](help:user.collaborate.messages-new)
 
+### Search for availability
+
+**Audience:** Everyone
+
+You want to know which of the businesses Discover lists has a desk, a meeting room, a parking place or an office free for you, and compare their prices.
+
+**Steps**
+
+1. Search in [Discover](app:/discover) for the businesses you want to ask.
+2. Tap **Search these businesses for availability** at the top.
+3. Choose **What**, **For how many people** and the dates (tomorrow unless you change them), then tap **Search**. Tap **Stop** to keep only what has come back so far.
+4. Read each business's answer under its name: **Available**, **Available, list price**, **No room for these dates**, **Does not answer this search**, **Did not answer** or **Answer expired: search again**.
+5. Tap **Open** beside an offer to read that business's page and book there.
+
+**Good to know**
+
+- Each business answers for itself. A search books nothing: the business confirms its opening hours, rules and approval when you book.
+- Prices stand side by side only when they are for the same thing: the same unit, what is offered, for how many, who may take it, the same tax treatment and the fees. **Cheapest** marks the lowest quoted current price; an offer that cannot be compared says why.
+- When a business does not answer, the page says the search is incomplete. That is never the same as no room.
+- The installation decides whether this search is offered.
+
 ### Your public profile
 
 **Audience:** Everyone
@@ -1597,7 +1618,7 @@ You want people outside your spaces to be able to read a few words about you.
 
 **Good to know**
 
-- Anyone with the link, signed in or not, reads your name, profession and bio. Contact details, presence and spaces stay private.
+- Anyone with the link, signed in or not, reads your name. Your profession and bio appear too only while **About me** is shown to **Anyone signed in**. Contact details, presence and spaces stay private.
 - A link to a profile that is withdrawn or unknown says **This profile is not public.**
 - **How others see me** previews what each audience sees.
 
@@ -3456,7 +3477,7 @@ The **Basket** lists what the customer buys, in the order rung up; empty, it say
 
 #### Quick keys
 
-Every item sold at the counter is a key, in the colour its item group gives it. Where items have a till category, chips above the keys show one category at a time; **All** shows every key. A scanner types into **Scan a code**: a scanned code rings up its item as a tap does, and scanning it again adds one more. A code that names nothing, or an item that is not a key, is refused in words. On a phone or a tablet, the camera button beside the field (**Scan with the camera**) reads codes the same way and stays open for the next one; what the till makes of each code is said under the camera. If the camera cannot start, allow camera access for DesKilo in the device's settings.
+Every item sold at the counter is a key, in the colour its item group gives it. Where items have a till category, chips above the keys show one category at a time; **All** shows every key. A scanner types into **Scan a code**: a scanned code rings up its item as a tap does, and scanning it again adds one more. A code that names nothing, or an item that is not a key, is refused in words. On a phone or a tablet, the camera button beside the field (**Scan with the camera**) reads codes the same way and stays open for the next one; what the till makes of each code is said under the camera. If the camera cannot start, allow camera access for DesKilo in the device's settings. A till whose keys are laid out shows the keys its layout places; the chips appear on a till without a layout.
 
 #### Weighed goods
 
@@ -3495,6 +3516,8 @@ A new till is set up in the same sheet as an existing one: its **Site**, **Recei
 **Receipt after a sale**, in a till's sheet, sets what the till does with the receipt once a sale is made: **Print it** prints it by itself on the till's receipt printer, **Open it to share** opens it to be shared, **Nothing by itself** leaves it to the cashier. **As this device's receipt printer is set** leaves it to the device's **Receipt printer** setting. Whatever is chosen, the cashier can still print or show the receipt.
 
 **Cash drawer opens from**, in a till's sheet, names what opens the till's cash drawer, one choice per till so a printer and a board never open the same drawer: **The receipt printer** kicks it open after a cash sale, **The till board** leaves it to the till's board and no printer kicks it, **Nothing: it is opened by hand** opens it by nothing. **As this device's printer is set** leaves it to the device's **Receipt printer** setting, as before. The printer and the board are offered only when the business uses them. The **Open the drawer** key says so when the till's drawer is not its printer's.
+
+**Terminal console**, on the same page, shows what a till terminal is ringing up now: the business's newest open sale, line by line, with the price, the tax and the total Deskilo gives it. It only shows the sale; nothing is sold or paid there. With no sale open on a terminal, it says so.
 
 #### Open the till
 
@@ -4720,6 +4743,7 @@ A till board is the small screen at the counter that takes payments. You connect
 - Only the business's owner gets a code, approves a board or removes one. Whoever may open the settings sees the list.
 - **Remove** ends a board's connection to the business. To use it again, connect it with a new code.
 - Typing the code beside the QR (where there is no camera) shows which board it is; to connect it, scan its QR code. A board whose QR code is not accepted for connecting needs the new firmware first.
+- A board that connects over USB, through the app on the computer it is plugged into (the Elecrow CrowPanel Advance 10.1 for now), is named when it is scanned and gets no connection code: that connection is being built, and the board could not use a code until then.
 - A code a wrong board presents too often is used up (5 times by default). Both numbers are in the business settings: **Board connection code: minutes** and **Board connection code: attempts**.
 - A board sells only for a cashier who authorized it, in their own sign-in. **Board cashier: minutes** (30 by default) is how long one authorization lasts, never longer than the cashier's sign-in; signing out ends it.
 - **Sell on a till board.** In **Tills and drawers**, **Till boards** lists the connected boards for whoever may sell. A board that **Asks for a cashier** offers **Sell on this board as me**: from then on it sells in your name, until the time shown (**You sell on it until** …). **End** stops it; the board keeps its basket and asks for a cashier again. In **Devices**, each board says who sells on it and until when, and the owner can **End** it.
@@ -4727,6 +4751,7 @@ A till board is the small screen at the counter that takes payments. You connect
 - **Preview on the board** shows what a board draws of its till's published layout, before you connect a board (once a till is chosen) and on each board's card: every page at the board's proportions, the keys it runs, and the keys it greys out with why: an item no longer sold, a category key whose page it does not draw, or a key it does not run yet (only at the app's till).
 - **Price tag**. On a connected board's card, **What it is for** makes it a **Till** or a **Price tag**. A price tag shows one item, chosen under **Item shown** among the items the business sells: its name and its price, read again every minute. It sells nothing and asks for no cashier. A board that keeps a payment stays a till until that payment is settled. An item no longer sold leaves the tag empty; when the board cannot reach the server, it keeps the last price and says since when.
 - **Seat display**. **What it is for** can also make a connected board a **Seat display** of one place on your plan, chosen under **Place shown**: a seat, a desk, a room or a level. The board shows the place's name, **Free** or **Taken** with the booking's time, and the next booking of the day; a booking of the desk, room or level that holds the place counts too. It never shows who booked. It shows the place's code: whoever scans it with the Deskilo app checks in or books there, as themselves. When the board cannot reach the server, it keeps what it last showed and says for how long; it never shows **Free** for a place it could not read.
+- **Kiosk**. **What it is for** can make a connected board the **Kiosk** of one level, chosen under **Level shown**: a wall screen at the entrance that shows each place of that level (the rooms and desks booked as a whole, then the seats) **Free** or **Taken** with the booking's time, and the next booking of the day. It never shows who booked. A tap on a place opens its code: whoever scans it with the Deskilo app checks in or books there, as themselves; the card closes by itself after a minute. A level with more places than the board shows says so. When the board cannot reach the server, it keeps what it last showed and says for how long; it never shows **Free** for a place it could not read. A board set up to follow the app (the 10.1 in board) changes between **Till** and **Kiosk** from here, without a new installation.
 - **A board without a touchscreen** (the small board) connects itself. Set up for its network once, it shows its QR code by itself: scan it, choose the till and tap **Connect**. Within a few seconds it appears as **Waiting for your approval**: approve it, then choose under **What it is for** whether it is a **Price tag** or a **Seat display**, and the board shows it. Its QR code changes each time it is shown and every few minutes while it is: only the QR code on its screen now connects it.
 - A board that keeps a payment it could not prove says so on its card: the amount, the receipt and since when. **Remove** still removes it, once you confirm after reading which receipt to check at the till; a code that would connect it to another till waits until that payment is settled.
 - Each board's card shows the firmware it runs and **Last contact** with the date and time the server last heard from it, or **No contact yet**. It is a time, not a sign that the board is on now: read it against the clock.
@@ -5116,7 +5141,7 @@ You want members to check in by tapping a card, with no phone.
 - The badge manager also lets you issue a **New badge**, **Revoke** one, and **Save as PDF** for printing. A revoked badge can be deleted for good.
 - **Signs me in** is off by default: a badge that checks you in does not log you in until the member chooses to.
 - Each member can also make their own badge in their personal settings.
-- Badge sign-in security: failed PIN attempts across all cards of the workspace share a ceiling, 50 by default during the badge lockout window (15 minutes by default). Workspace settings → Security lets an owner tighten the ceiling to 1–50. Reaching it pauses badge sign-in until attempts leave that window and sends the owners an alert in Events. Other workspaces keep working. The setup questionnaire records the chosen ceiling as an answer to enter in the app.
+- Badge sign-in security: failed PIN attempts across all cards of the workspace share a ceiling, 50 by default during the badge lockout window (15 minutes by default). Workspace settings → Security lets an owner tighten the ceiling to 1–50. Reaching it pauses badge sign-in until attempts leave that window and sends the owners an alert in Events. Other workspaces keep working.
 - When you manage a member’s badges, a notice asks for a PIN refresh if its recorded length is below the current minimum or its length is unknown because it was set before length tracking. Older PINs keep working until their owner changes them; the badge manager never reveals the PIN or its hash.
 
 **See also:** [A wall tablet for check-in](help:user.kiosk.mode)
@@ -5826,6 +5851,7 @@ You sell something that is not a seat: a locker, printing, coffee. You list it o
 - A service that comes from a stock shows how many are left, or **Out of stock**.
 - To record one for a member, use **Add a service** on their page.
 - **Show on our public page**: the public page, its card in Discover and the search by service carry the first 12 public services, in the order of the services list (category, then name). The list says how many services are public and marks the ones the page does not show.
+- **Terms for comparison**: once a service is public, say what its price is per, what it offers, for how many, who may take it and the fees on top. Visitors compare its price with another place's only when every one of these is stated, in the same currency; a term left at **Not stated** shows the service on its own, never ranked.
 
 **See also:** [Accessories](help:user.money.accessories) · [The member page](help:user.members.page)
 
@@ -8440,7 +8466,7 @@ You want the facts at hand so that setting up takes minutes, not days. Gather th
 - You can open without the legal identity and the bank details; you need them before the first invoice.
 - Write the sketch on paper first. The app draws floors, rooms, desks and seats; it is faster to enter a plan you have already thought through.
 
-**See also:** [Prepare a space with the setup questionnaire](help:user.start.questionnaire)
+**See also:** [Answer the setup questions in the app](help:setup.features.profiles)
 
 ### Decisions that are hard to undo
 
@@ -8647,6 +8673,7 @@ In this chapter:
 - [Switching off deletes nothing](help:setup.features.off)
 - [Beta, Unreviewed and the question before you switch on](help:setup.features.maturity)
 - [Three starting points](help:setup.features.profiles)
+- [Additions beside the levels](help:setup.features.additions)
 - [The order to switch things on](help:setup.features.order)
 - [Switch a feature on safely](help:setup.features.safely)
 - [Avoid features that contradict each other](help:setup.features.consistency)
@@ -8815,11 +8842,24 @@ At the time of writing most features read **Unreviewed**, eighteen read **Beta**
 
 **Audience:** Owner · Co-owner
 
-To choose what the workspace does, answer the questions grouped around bookings, money and daily operation. The review and apply controls stay visible while you scroll. Review the number of settings that would change and the concrete effects before applying; nothing is applied merely by answering. Detailed process levels and quick starts are under the advanced section. A level you deliberately choose is kept when you answer other questions; use the suggested-level action to return to recommendations. “Not sure yet” keeps the previous answer and prevents applying until you resolve it; it is saved with your answers. An answer you did not give yourself says where it came from under its question (assumed from what the business already does, answered before answers kept their origin, suggested by your kind of business, or read from the business’s own record) until you confirm or change it. The offline questionnaire uses the same rule and blocks export while an answer is unresolved.
+To choose what the workspace does, answer the questions grouped around bookings, money and daily operation. The review and apply controls stay visible while you scroll. Review the number of settings that would change and the concrete effects before applying; nothing is applied merely by answering. Detailed process levels and quick starts are under the advanced section. A level you deliberately choose is kept when you answer other questions; use the suggested-level action to return to recommendations. “Not sure yet” keeps the previous answer and prevents applying until you resolve it; it is saved with your answers. An answer you did not give yourself says where it came from under its question (assumed from what the business already does, answered before answers kept their origin, suggested by your kind of business, or read from the business’s own record) until you confirm or change it. Once you have saved the VAT regime on the legal identity page, it answers whether the business is registered for VAT. Answers a file brings (an imported workspace file's, for example) arrive to be confirmed, never as yours.
 
 You do not want to decide a hundred things. Here are three realistic starting points; each one lists exactly what is on. Pick the nearest, then adjust.
 
 The first needs no template. The second is the ready-made template of the app. The third is built from the features themselves. They are named after what they offer, not after a size.
+
+### Additions beside the levels
+
+**Audience:** Owner · Co-owner
+
+A level is a step inside one process; an addition is a capability you switch on or off on its own, once its process has reached the level it needs. There are six: **A tablet at the door** (bookings, from the simple level), **Payment reminders**, **Carnets**, **Guest passes** and **Report design** (money, from invoices), and **Stock** (purchases, from expenses). They are under the advanced section, each below its process, with its own switch and a sentence on what it does.
+
+- **Custom.** When only some of an addition's features are on, it says so and stays as it is until you switch it: answering questions or changing a level never touches it.
+- **Suggested.** Issuing invoices suggests the four money additions; each stays off until you switch it on.
+- **It needs first.** An addition whose parent feature stays off is not applied; it names what it needs first.
+- **Earlier choices.** A space, a file or a template made before additions keeps everything it had: its levels are read as they were meant then, including the additions they carried, and a quick start switches those additions on with its levels.
+- **The assistant.** A connected assistant can switch an addition too, by its name; as with the levels, you confirm the change in the app first.
+- **Files.** An imported workspace file states each addition's state; an addition this app does not know is kept as it is.
 
 ### A few shared places
 
@@ -9785,7 +9825,7 @@ You want to know what VAT will ask of you before you switch it on.
 - The server computes each return from your invoices, payments and tax points. File it yourself with the tax authority, then mark it filed with the receipt reference it gave you: the app transmits nothing.
 - Choose how often you file under **VAT return period** on the legal identity. A filed period is locked: what changes in it later is declared as a correction in the next return.
 - The declaration journal has its own number series.
-- In the setup questionnaire, a 0 % rate says whether it is **Zero-rated**, **Exempt** or **Outside the scope of VAT**; an exempt or out-of-scope rate names its **Exemption reason** from a list; each service picks one of the rates, and two rates never share a name. The export waits until every service has its rate.
+- On the VAT rate, a 0 % rate says whether it is **Zero-rated**, **Exempt** or **Outside the scope of VAT**; an exempt or out-of-scope rate names its **Exemption reason** from a list; each service picks one of the rates, and two rates never share a name.
 
 **See also:** [VAT regime](help:user.money.vat.regime) · [When VAT falls due](help:user.money.vat.due)
 

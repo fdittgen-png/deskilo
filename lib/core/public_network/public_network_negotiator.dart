@@ -12,6 +12,7 @@
 // [PublicActionRefusal]; every other action keeps working. #1832 owns how
 // a refusal is presented and recovered.
 import '../trace/trace_logger.dart';
+import 'data/operation_limits.dart';
 import 'public_network_codec.dart';
 import 'public_network_operations.dart';
 import 'public_network_spec.dart';
@@ -73,12 +74,17 @@ class PublicOperationOffer {
     this.requires = const [],
     this.unlabelled,
     this.lifecycle,
+    this.limits = const {},
   });
   final String id;
   final List<int> versions;
   final List<String> requires;
   final int? unlabelled;
   final PublicLifecycleMetadata? lifecycle;
+
+  /// #2833 — the bounds the server applies to the operation (`max_interval_days`, `answer_ttl_seconds`,
+  /// `reads_per_minute`), so a client asks within them; empty when it publishes none.
+  final Map<String, int> limits;
 }
 
 /// What a target answered about its public network interface.
@@ -169,6 +175,7 @@ PublicServerProfile readPublicDescriptor(Object? raw) {
         lifecycle: lifecycle == null
             ? null
             : PublicLifecycleMetadata(lifecycle),
+        limits: operationLimitsOf(o),
       );
     } on PublicContractRefusal catch (r, st) {
       TraceLogger.instance.warn(

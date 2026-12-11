@@ -10,6 +10,7 @@ In questo capitolo:
 - [Disattivare non cancella nulla](help:setup.features.off)
 - [Beta, Non valutata e la domanda prima di attivare](help:setup.features.maturity)
 - [Tre punti di partenza](help:setup.features.profiles)
+- [Aggiunte accanto ai livelli](help:setup.features.additions)
 - [L’ordine in cui attivare le cose](help:setup.features.order)
 - [Attivare una funzionalità in sicurezza](help:setup.features.safely)
 - [Evitare funzionalità in contraddizione tra loro](help:setup.features.consistency)
@@ -184,11 +185,25 @@ Al momento in cui scriviamo, la maggior parte delle funzionalità risulta **Non 
 
 **Destinatari:** Proprietario · Comproprietario
 
-Scelga cosa fa lo spazio rispondendo alle domande raggruppate su prenotazioni, denaro e attività quotidiane. I comandi per verificare e applicare restano visibili durante lo scorrimento. Controlli quanti parametri cambierebbero e gli effetti concreti prima di applicare; rispondere non modifica lo spazio. I livelli dettagliati e gli avvii rapidi sono nella sezione avanzata. Un livello scelto esplicitamente resta invariato quando risponde ad altre domande; l’azione per i livelli consigliati ripristina le raccomandazioni. «Non so ancora» mantiene la risposta precedente e impedisce di applicare finché non la chiarisce; questa scelta viene salvata con le Sue risposte. Una risposta che non ha dato Lei stesso indica la sua origine sotto la domanda (supposta da ciò che l’attività già fa, data prima che le risposte conservassero la loro origine, proposta dal Suo tipo di attività o letta dalla scheda dell’attività) finché non la conferma o la cambia. Il questionario offline segue la stessa regola e blocca l’esportazione se una risposta resta incerta.
+Scelga cosa fa lo spazio rispondendo alle domande raggruppate su prenotazioni, denaro e attività quotidiane. I comandi per verificare e applicare restano visibili durante lo scorrimento. Controlli quanti parametri cambierebbero e gli effetti concreti prima di applicare; rispondere non modifica lo spazio. I livelli dettagliati e gli avvii rapidi sono nella sezione avanzata. Un livello scelto esplicitamente resta invariato quando risponde ad altre domande; l’azione per i livelli consigliati ripristina le raccomandazioni. «Non so ancora» mantiene la risposta precedente e impedisce di applicare finché non la chiarisce; questa scelta viene salvata con le Sue risposte. Una risposta che non ha dato Lei stesso indica la sua origine sotto la domanda (supposta da ciò che l’attività già fa, data prima che le risposte conservassero la loro origine, proposta dal Suo tipo di attività o letta dalla scheda dell’attività) finché non la conferma o la cambia. Una volta salvato il regime IVA nella pagina dell’identità legale, è esso a dire se l’attività è soggetta a IVA. Le risposte portate da un file (quello di uno spazio importato, per esempio) arrivano da confermare, mai come Sue.
 
 Non vuole decidere cento cose. Ecco tre punti di partenza realistici; ciascuno elenca esattamente che cosa è attivo. Scelga il più vicino, poi adatti.
 
 Il primo non richiede alcun modello. Il secondo è il modello già pronto dell’app. Il terzo è costruito a partire dalle funzionalità stesse. Prendono il nome da ciò che offrono, non da una dimensione.
+
+<!-- anchor: setup.features.additions -->
+### Aggiunte accanto ai livelli
+
+**Destinatari:** Proprietario · Comproprietario
+
+Un livello è un passo dentro un processo; un'aggiunta è una capacità che si attiva o disattiva da sola, una volta che il suo processo ha raggiunto il livello richiesto. Sono sei: **Un tablet all'ingresso** (prenotazioni, dal livello semplice), **Solleciti di pagamento**, **Carnet**, **Pass ospiti** e **Impaginazione dei documenti** (denaro, dalle fatture), e **Magazzino** (acquisti, dalle spese). Si trovano nella sezione avanzata, ciascuna sotto il suo processo, con il suo interruttore e una frase su ciò che fa.
+
+- **Personalizzato.** Quando solo alcune funzioni di un'aggiunta sono attive, lo indica e resta così finché non la cambia: rispondere alle domande o cambiare un livello non la tocca mai.
+- **Proposto.** Emettere fatture propone le quattro aggiunte del denaro; ciascuna resta disattivata finché non la attiva.
+- **Serve prima.** Un'aggiunta la cui funzione principale resta disattivata non viene applicata; indica ciò che serve prima.
+- **Scelte precedenti.** Uno spazio, un file o un modello creato prima delle aggiunte conserva tutto ciò che aveva: i suoi livelli sono letti come erano intesi allora, comprese le aggiunte che portavano, e un avvio rapido attiva quelle aggiunte con i suoi livelli.
+- **L'assistente.** Un assistente collegato può anch'esso attivare o disattivare un'aggiunta, con il suo nome; come per i livelli, Lei conferma prima la modifica nell'app.
+- **File.** Un file di spazio importato indica lo stato di ogni aggiunta; un'aggiunta sconosciuta a quest'app è conservata così com'è.
 
 <!-- anchor: setup.features.profile-tiny -->
 ### Pochi posti condivisi

@@ -149,7 +149,7 @@ You want the facts at hand so that setting up takes minutes, not days. Gather th
 - You can open without the legal identity and the bank details; you need them before the first invoice.
 - Write the sketch on paper first. The app draws floors, rooms, desks and seats; it is faster to enter a plan you have already thought through.
 
-**See also:** [Prepare a space with the setup questionnaire](help:user.start.questionnaire)
+**See also:** [Answer the setup questions in the app](help:setup.features.profiles)
 
 <!-- anchor: setup.before.permanent -->
 ### Decisions that are hard to undo

@@ -118,7 +118,7 @@ class TillBasket extends StatelessWidget {
                 child: Row(
                   children: [
                     Expanded(child: Text(l10n.tillBasketTitle, style: theme.textTheme.titleMedium)),
-                    HelpDot(l10n.tillBasketTitle, anchor: HelpAnchor.moneyTillBasket),
+                    HelpDot(l10n.tillBasketTitle, anchor: MoneyHelpAnchor.moneyTillBasket),
                   ],
                 ),
               ),
@@ -219,13 +219,19 @@ class _Line extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return ListTile(
+    // #4872 -- a layout's basket cell may be narrow (half a phone): the price and the buttons take at most a little under
+    // half the line, smaller when they must, so the name keeps its room
+    return LayoutBuilder(builder: (context, box) => ListTile(
       key: ValueKey('till-line-${line.itemId}'),
       selected: selected,
       title: Text(line.name, maxLines: 2, overflow: TextOverflow.ellipsis),
       subtitle: _subtitle(l10n),
       onTap: onQuantity,
-      trailing: Row(
+      trailing: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: box.maxWidth * 0.45),
+        child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (priced != null) Text(money.formatMinor(priced!.grossMinor)),
@@ -239,7 +245,9 @@ class _Line extends StatelessWidget {
           ),
         ],
       ),
-    );
+      ),
+      ),
+    ));
   }
 }
 
@@ -389,13 +397,16 @@ class _Sold extends StatelessWidget {
             label: Text(l10n.tillReceiptShow),
           ),
         ?print,
-        const FormGap(),
-        FilledButton(
-          key: const ValueKey('till-next'),
-          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-          onPressed: onNext,
-          child: Text(l10n.tillNextCustomer),
-        ),
+        // #4820 -- one Next customer: the layout's key when it holds one, else this one
+        if (!ProviderScope.containerOf(context).read(tillLaidOutProvider).value.contains(TillFunction.nextCustomer)) ...[
+          const FormGap(),
+          FilledButton(
+            key: const ValueKey('till-next'),
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+            onPressed: onNext,
+            child: Text(l10n.tillNextCustomer),
+          ),
+        ],
       ],
     );
   }

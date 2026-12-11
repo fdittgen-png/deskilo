@@ -57,10 +57,13 @@ class TillBoardRecord extends ConsumerWidget {
     ref.invalidate(connectedTillBoardsProvider(workspaceId));
   }
 
-  /// #4472, #4473 -- the owner's choice for the board: a seat display's place, or a till's or price tag's purpose.
+  /// #4472, #4473, #4761 -- the owner's choice for the board: a kiosk's level, a seat display's place, or a till's or
+  /// price tag's purpose.
   Future<void> _savePurpose(WidgetRef ref, TillBoardChoice choice) async {
     final port = ref.read(tillBoardPortProvider);
-    if (choice.place case final TillBoardPlace place) {
+    if (choice.purpose == TillBoardPurpose.kiosk && choice.place != null) {
+      await port.setKiosk(board.id, choice.place!);
+    } else if (choice.place case final TillBoardPlace place) {
       await port.setPlace(board.id, place);
     } else {
       await port.setPurpose(board.id, choice.purpose, itemId: choice.itemId);

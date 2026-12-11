@@ -2,11 +2,9 @@
 //
 // #2493 — feature route list: invoicing, VAT, billing, services, payment configuration and the account's finances.
 // A route is one GoRoute and its RouteAccess here; router.dart only composes the lists.
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/list_detail_route.dart';
-import '../../core/navigation/routes.dart';
 import '../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
 import '../../features/money/application/arrived_accounting_sign_in.dart';
 import '../../features/money/domain/accounting_sign_in_return.dart';
@@ -14,34 +12,20 @@ import '../../features/money/domain/invoicing_wizard.dart';
 import '../../features/money/presentation/invoicing/invoice_page.dart';
 import '../../features/money/presentation/invoicing/invoicing_customer_actions.dart';
 import '../../features/money/presentation/screens/accounting_sign_in_return_screen.dart';
-import '../../features/money/presentation/screens/bank_accounts_screen.dart';
 import '../../features/money/presentation/screens/billing_screen.dart';
 import '../../features/money/presentation/screens/einvoice_config_screen.dart';
-import '../../features/money/presentation/screens/expense_categories_screen.dart';
-import '../../features/money/presentation/screens/guest_passes_screen.dart';
 import '../../features/money/presentation/screens/invoice_register_screen.dart';
 import '../../features/money/presentation/screens/invoices_screen.dart';
 import '../../features/money/presentation/screens/invoicing_wizard_screen.dart';
 import '../../features/money/presentation/screens/legal_identity_screen.dart';
 import '../../features/money/presentation/screens/money_hubs_screen.dart';
-import '../../features/money/presentation/screens/money_view_data.dart';
 import '../../features/money/presentation/screens/my_finances_screen.dart';
 import '../../features/money/presentation/screens/my_payment_terms_screen.dart';
 import '../../features/money/presentation/screens/number_sequences_screen.dart';
 import '../../features/money/presentation/screens/payment_config_screen.dart';
-import '../../features/money/presentation/screens/payment_term_profiles_screen.dart';
-import '../../features/money/presentation/screens/purchase_approvals_screen.dart';
-import '../../features/money/presentation/screens/purchase_order_page.dart';
-import '../../features/money/presentation/screens/purchase_orders_screen.dart';
-import '../../features/money/presentation/screens/recorded_payments_screen.dart';
 import '../../features/money/presentation/screens/repartition_wizard_screen.dart';
 import '../../features/money/presentation/screens/report_editor_screen.dart';
-import '../../features/money/presentation/screens/service_categories_screen.dart';
 import '../../features/money/presentation/screens/services_screen.dart';
-import '../../features/money/presentation/screens/supplier_contact_roles_screen.dart';
-import '../../features/money/presentation/screens/suppliers_desk.dart';
-import '../../features/money/presentation/screens/suppliers_screen.dart';
-import '../../features/money/presentation/screens/use_catalogue_screen.dart';
 import '../../features/money/presentation/screens/vat_declarations_screen.dart';
 import '../../features/money/presentation/screens/vat_return_page.dart';
 import '../../features/money/presentation/screens/vat_screen.dart';
@@ -49,24 +33,21 @@ import '../../features/money/presentation/screens/workspace_status_screen.dart';
 import '../../features/money/presentation/standalone/standalone_invoice_screen.dart';
 import '../../features/money/presentation/widgets/expense_repartition_sheet.dart'
     show expenseRepartitionPage;
-import '../../features/money/presentation/widgets/purchase_order_record.dart';
-import '../../features/money/presentation/widgets/purchases_sheet.dart';
 import '../../features/money/presentation/widgets/settlement_sheet.dart'
     show settlementPage;
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
-import '../../features/workspace/providers/workspace_providers.dart';
-import '../catalogue_editors.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 import 'accounting_book_routes.dart';
 import 'me_adapters.dart';
+import 'purchase_routes.dart';
 import 'till_route.dart' show tillRoutes;
 
 /// Routes of the money feature.
 List<RouteBase> moneyRoutes(RouteEnv env) => [
   ..._invoicingRoutes(env),
-  ..._purchaseRoutes(env),
+  ...purchaseRoutes(env),
   ..._financeRoutes(env),
 ];
 
@@ -209,159 +190,6 @@ List<RouteBase> _invoicingRoutes(RouteEnv env) {
         ),
       ),
       builder: (context, state) => const NumberSequencesScreen(),
-    ),
-  ];
-}
-
-/// The purchase side: the hub, the approvals queue and the suppliers.
-/// Who writes a purchase order: a buyer, in a space that has the orders.
-const _orderWriteAccess = RouteAccess(
-  permission: WorkspacePermission.managePurchases,
-  features: [WorkspaceFeature.purchases, WorkspaceFeature.purchaseOrders],
-  to: '/money/purchase-orders',
-);
-
-List<RouteBase> _purchaseRoutes(RouteEnv env) {
-  return [
-    // #2577 — the purchase side on its own page.
-    GoRoute(
-      path: '/money/purchases',
-      redirect: env.guard(
-        const RouteAccess(features: [WorkspaceFeature.purchases], to: '/money'),
-      ),
-      builder: (context, state) => const PurchasesHubScreen(),
-      // #3615 — a document's address: beside the purchases table on a large
-      // window, a page of its own otherwise.
-      routes: [
-        GoRoute(
-          path: 'doc/:id',
-          pageBuilder: (context, state) => recordPage(
-            context,
-            state,
-            (id) => Consumer(
-              builder: (context, ref, _) => PurchaseRecord(
-                workspaceId: ref.watch(currentWorkspaceProvider).value?.id ?? '',
-                purchaseId: id,
-                held: MoneyViewData.purchasePermissionNames(ref),
-              ),
-            ),
-          ),
-        ),
-      ],
-    ),
-    // #3070 — what waits for a decision, with the count on its drawer entry.
-    GoRoute(
-      path: '/money/purchases/approvals',
-      redirect: env.guard(
-        const RouteAccess(features: [WorkspaceFeature.purchases], to: '/money'),
-      ),
-      builder: (context, state) => const PurchaseApprovalsScreen(),
-    ),
-    // #2578 — the payments behind the collected figure, for its window.
-    GoRoute(
-      path: '/money/payments',
-      redirect: env.guard(
-        const RouteAccess(features: [WorkspaceFeature.moneyTab], to: '/money'),
-      ),
-      builder: (context, state) => RecordedPaymentsScreen(
-        from: state.uri.queryParameters['from'],
-        to: state.uri.queryParameters['to'],
-      ),
-    ),
-    // The original short link goes through the canonical route's guards.
-    GoRoute(path: '/suppliers', redirect: (context, state) => '/money/suppliers'),
-    // #3308 — passes sold at the desk to guests who are not members.
-    GoRoute(path: Routes.useCatalogue, builder: (context, state) => UseCatalogueScreen(editor: studioCatalogueEditor), // #4718 (Master data)
-      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.useCatalogue], permission: WorkspacePermission.manageBilling, to: '/money'))),
-    GoRoute(
-      path: Routes.guestPasses,
-      redirect: env.guard(
-        const RouteAccess(
-          // #3550 — a pass books a place for its guest.
-          features: [WorkspaceFeature.placeBooking, WorkspaceFeature.guestPasses],
-          to: '/money',
-        ),
-      ),
-      builder: (context, state) => const GuestPassesScreen(),
-    ),
-    // #4496 — the bank accounts statements are imported into (Master data).
-    GoRoute(path: Routes.moneyBankAccounts, builder: (context, state) => const BankAccountsScreen(),
-      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.bankImport], to: '/money'))),
-    // #4512 — the categories an expense is filed under; #4522 — the payment-term profiles; #4529 — the service categories (Master data).
-    GoRoute(path: Routes.moneyExpenseCategories, builder: (context, state) => const ExpenseCategoriesScreen(),
-      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.expenseCategories], to: '/money'))),
-    GoRoute(path: Routes.moneyServiceCategories, builder: (context, state) => const ServiceCategoriesScreen(),
-      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.serviceCategories], to: '/money'))),
-    GoRoute(path: Routes.moneyPaymentTermProfiles, builder: (context, state) => const PaymentTermProfilesScreen(),
-      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.paymentTermProfiles], to: '/money'))),
-    GoRoute(path: Routes.moneySupplierContactRoles, builder: (context, state) => const SupplierContactRolesScreen(),
-      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.supplyExpenses, WorkspaceFeature.supplierContacts], to: '/money'))),
-    // #3070 — the suppliers as a screen: list, search, a deep link.
-    GoRoute(
-      path: '/money/suppliers',
-      redirect: env.guard(
-        const RouteAccess(
-          features: [WorkspaceFeature.supplyExpenses],
-          to: '/money',
-        ),
-      ),
-      builder: (context, state) => const SuppliersScreen(),
-      // #3615 — a supplier's address: beside the table on a large window,
-      // their payables as a page otherwise.
-      routes: [
-        GoRoute(
-          path: ':id',
-          pageBuilder: (context, state) => recordPage(
-            context,
-            state,
-            (id) => Consumer(
-              builder: (context, ref, _) => SupplierRecord(
-                workspaceId: ref.watch(currentWorkspaceProvider).value?.id ?? '',
-                supplierId: id,
-                held: MoneyViewData.purchasePermissionNames(ref),
-              ),
-            ),
-          ),
-        ),
-      ],
-    ),
-    // #3307 — the space's orders to its suppliers.
-    GoRoute(
-      path: '/money/purchase-orders',
-      redirect: env.guard(
-        const RouteAccess(
-          features: [WorkspaceFeature.purchases, WorkspaceFeature.purchaseOrders],
-          to: '/money',
-        ),
-      ),
-      builder: (context, state) => const PurchaseOrdersScreen(),
-      // #3608 — the order's form is a long task: a page with an address.
-      // Writing it is a buyer's (managePurchases); the list is read by
-      // finance too.
-      routes: [
-        GoRoute(
-          path: 'new',
-          redirect: env.guard(_orderWriteAccess),
-          builder: (context, state) => const PurchaseOrderPage(),
-        ),
-        // #3842 — an order's address: beside the orders table on a large
-        // window, a page of its own otherwise. The segment before the id
-        // keeps `new` from being read as an order.
-        GoRoute(
-          path: 'order/:id',
-          pageBuilder: (context, state) => recordPage(
-            context,
-            state,
-            (id) => PurchaseOrderRecord(orderId: id),
-          ),
-        ),
-        GoRoute(
-          path: ':id/edit',
-          redirect: env.guard(_orderWriteAccess),
-          builder: (context, state) =>
-              PurchaseOrderPage(orderId: state.pathParameters['id']),
-        ),
-      ],
     ),
   ];
 }

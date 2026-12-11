@@ -23,6 +23,7 @@ import '../../core/time/clock.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/empty_state.dart';
 import '../../core/ui/inline_banner.dart';
+import '../../core/ui/kit/record_pane_bar.dart';
 import '../../core/ui/loading_view.dart';
 import '../../features/events/providers/event_providers.dart' show invalidateBookingData;
 import '../../features/reservations/domain/reservation.dart';
@@ -35,13 +36,13 @@ import '../../features/reservations/presentation/widgets/reservation_detail_shee
         BoundReservation,
         captureBoundReservation,
         ownBookingOffers,
+        removalRequestLabel,
         reservationActionsOf,
         watchReservationPlace;
 import '../../features/reservations/presentation/widgets/reservation_status_note.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/providers/workspace_providers.dart'
     show enabledFeaturesSyncProvider, myMemberProvider;
-
 import 'desk_calendar.dart';
 import 'desk_calendar_providers.dart';
 
@@ -108,18 +109,8 @@ class _DeskBookingPaneState extends ConsumerState<DeskBookingPane> {
         ? AsyncData<Reservation?>(known)
         : ref.watch(deskBookingByIdProvider(widget.bookingId));
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: Text(l10n.calendarDeskBooking),
-        actions: [
-          IconButton(
-            key: _deskPaneCloseKey,
-            tooltip: MaterialLocalizations.of(context).closeButtonLabel,
-            icon: const Icon(Icons.close),
-            onPressed: widget.onClose,
-          ),
-        ],
-      ),
+      // #4795 -- the kit's record-pane header
+      appBar: recordPaneBar(context, title: l10n.calendarDeskBooking, onClose: widget.onClose, closeKey: _deskPaneCloseKey),
       body: switch (booking) {
         AsyncData(value: final r?) => _body(context, r),
         AsyncData() => EmptyState(
@@ -243,20 +234,21 @@ class _DeskBookingPaneState extends ConsumerState<DeskBookingPane> {
           },
         );
     final row = [
-      if (offered.editable) ...[
+      if (offered.editable)
         button(
           'desk-pane-edit',
           Icons.edit_calendar_outlined,
           l10n.reservationEditTimes,
           actions.editTimes,
         ),
+      // #4814 -- cancelled also once started, by whoever decides such requests
+      if (offered.cancellable)
         button(
           'desk-pane-cancel',
           Icons.event_busy_outlined,
           l10n.planCancelReservationButton,
           actions.cancel,
         ),
-      ],
       if (offered.extendable)
         button(
           'desk-pane-extend',
@@ -275,7 +267,7 @@ class _DeskBookingPaneState extends ConsumerState<DeskBookingPane> {
         button(
           'desk-pane-delete-request',
           Icons.delete_outline,
-          l10n.reservationDeleteRequestButton,
+          removalRequestLabel(l10n, completed: r.status == ReservationStatus.completed),
           actions.requestDeletion,
         ),
     ];

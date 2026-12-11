@@ -58,11 +58,34 @@ Without a layout, or with one that sells nothing, the board shows its own screen
   fails either, or holds values no calibration gives, is not used, and the vendor's range applies until the board is
   calibrated again (Settings, or BOOT held at start).
 
-## Firmware that is not yet signed
+## Updates over the network
 
-The images are development firmware: not signed, settings not encrypted (E09, #4460). Two OTA slots are reserved; a
-new image marks itself as working once its screens are up, so an update that never gets there is rolled back. A task
-stuck past the watchdog restarts the board with its backtrace on the serial line.
+The images are development firmware: settings not encrypted (E09, #4460). Two OTA slots are reserved; a new image
+marks itself as working once its screens are up, so an update that never gets there is rolled back. A task stuck past
+the watchdog restarts the board with its backtrace on the serial line.
+
+A board takes an update only when its `manifest.json` is signed by a key of the board's trust list
+(`components/ota/update_trust.h`). No release key exists yet, so a normal build has an **empty** trust list and refuses
+every update. A development build may trust a development public key:
+
+```sh
+# a development key pair; the private half stays on this machine and signs tools/package_release.py's packages
+openssl ecparam -name prime256v1 -genkey -noout -out ~/.config/deskilo/till-dev-update.pem
+openssl ec -in ~/.config/deskilo/till-dev-update.pem -pubout -out ~/.config/deskilo/till-dev-update.pub
+# sdkconfig.defaults.dev (never committed):
+#   CONFIG_DESKILO_OTA_DEV_TRUST=y
+#   CONFIG_DESKILO_OTA_DEV_KEY="/Users/<you>/.config/deskilo/till-dev-update.pub"
+#   CONFIG_DESKILO_OTA_DEV_KEY_ID="deskilo-dev-local"
+#   CONFIG_DESKILO_OTA_MANIFEST_URL="https://<your host>/till/manifest.json"
+idf.py -B build-dev -D SDKCONFIG=sdkconfig.dev -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.dev" build
+```
+
+Such a board looks for the manifest a minute after its network is up, then every six hours. It writes an accepted
+image into the inactive slot while it works and checks its length and SHA-256. It restarts into the image only when no
+payment is sent or kept, and when no basket or payment screen is open. The new image is on trial until the server
+answers: six tries, 30 seconds apart. If its records, its screen or its input fail, or the server never answers, the
+board goes back to the image it came from. `package_release.py --production` refuses an image built with the
+development switch.
 
 ## Build, test and flash
 
@@ -99,6 +122,19 @@ Seat display** and the place on its card. Every 30 seconds it reads its place (`
 **Taken** with the booking's time, and the next booking today; never who booked. It shows the place's space code
 (`deskilo://space?ws=…&kind=…&id=…`, as the printed place labels): whoever scans it in the Deskilo app checks in or books
 there as themselves. A place never read shows no state at all, never **Free**.
+
+**A kiosk** (#4761): the wall screen of one level, best on the CrowPanel P4. Provision the board with `--role auto`
+(or `--role kiosk`), connect it by scanning its QR code and pressing **Connect**, approve it, then choose **What it is for
+› Kiosk** and the level on its card. Every 30 seconds it reads its level (`kiosk.read`): each place (the rooms and desks
+booked as a whole, then the seats; at most 60 on the P4, 8 on the small boards), **Free** or **Taken** with the
+booking's time, and the next booking today; never who booked. A tap on a place opens its card with the place's space
+code, which the person scans in their own Deskilo app to check in or book; the card closes by itself after a minute.
+A level never read shows no place at all, never **Free**; a read that fails keeps the last state and says since when.
+
+**One image, its use chosen in the app** (#4734, #4761): a board provisioned with `--role auto` follows what the owner
+chooses under **What it is for**. A board without touch shows the price tag, seat display or kiosk at once; a board
+with touch (the CrowPanel P4) keeps the use in its settings and starts again on that screen, a till or a kiosk, so
+changing it in the app needs no new flash. When the app chooses another use, the board starts again on it.
 
 The firmware version shown in the pairing code is ESP-IDF's: `git describe` of the source, with `-dirty` when the
 tree had changes. The CI workflow `.github/workflows/till-firmware.yml` runs the host tests, builds the three ESP32

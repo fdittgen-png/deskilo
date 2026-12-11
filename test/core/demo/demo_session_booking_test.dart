@@ -3,6 +3,7 @@
 // #3632 -- the Demo holds each state of a booking: booked, waiting, given a place from the list, cancelled in time and
 // cancelled late; a full class takes the next person on its list, and a freed place goes to the first person waiting.
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
+import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -37,7 +38,8 @@ void main() {
     final soon = await demo.book('ws-1', requestId: 'r1', sessionId: 'demo-session-yoga-1', memberId: 'm-3');
     // yoga-1 starts tomorrow at 9:00; the deadline is 12 hours before, so at 10:00 today it is still in time
     expect((await demo.cancel('ws-1', requestId: 'r2', bookingId: soon.bookingId)).late, isFalse);
-    final later = DemoSessionBooking(() => DateTime(2026, 12, 4, 22));
+    // #4816 -- 22:00 on the business's clock, where its classes are (never the device's)
+    final later = DemoSessionBooking(() => demoAt(2026, 12, 4, 22));
     final b = await later.book('ws-1', requestId: 'r1', sessionId: 'demo-session-yoga-1', memberId: 'm-3');
     expect((await later.cancel('ws-1', requestId: 'r2', bookingId: b.bookingId)).late, isTrue);
   });

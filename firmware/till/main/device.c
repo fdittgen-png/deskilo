@@ -54,3 +54,13 @@ esp_err_t device_identity(device_t *out) {
     memset(secret, 0, sizeof secret);
     return e;
 }
+
+esp_err_t device_forget(void) {
+    nvs_handle_t h;
+    esp_err_t e = nvs_open_from_partition(PART, NS, NVS_READWRITE, &h);
+    if (e != ESP_OK) return e;
+    esp_err_t a = nvs_erase_key(h, "secret"), b = nvs_erase_key(h, "id");
+    e = (a == ESP_OK || a == ESP_ERR_NVS_NOT_FOUND) && (b == ESP_OK || b == ESP_ERR_NVS_NOT_FOUND) ? nvs_commit(h) : (a != ESP_OK ? a : b);
+    nvs_close(h);
+    return e;
+}

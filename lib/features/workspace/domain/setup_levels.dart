@@ -5,8 +5,8 @@
 // it. Choosing level k of a process turns on its features up to k and off
 // above it, so lowering a level is the same table read the other way. The
 // presets are level vectors; the recommendation reads plain answers about
-// the space and says why. Declarative and pure Dart: the app, the MCP and
-// `web/setup.html` read the same table.
+// the space and says why. Declarative and pure Dart: the app and the MCP
+// read the same table.
 //
 // The one door to the setup levels, by the names the app has always used. Each part lives in its own small file: the
 // processes (setup_process.dart), a level and a choice of levels (setup_level.dart), each process's levels as data
@@ -19,6 +19,7 @@ import 'setup_process.dart';
 import 'workspace_feature.dart';
 
 export 'levels/setup_level_table.dart' show setupLevels;
+export 'setup_addition.dart';
 export 'setup_level.dart';
 export 'setup_presets.dart';
 export 'setup_process.dart';

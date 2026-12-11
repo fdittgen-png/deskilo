@@ -1,5 +1,7 @@
 # ADR 0047 — The setup guide: levels per process, outcome milestones, one status
 
+> **Status note (#4792):** the offline page `web/setup.html` left the project; configuration lives only in the app's configurator. The sections on that page below are history.
+
 **Status:** accepted · **Date:** 2026-10-22 · **Refs:** #2864, #2866, #2865, #2867, #2868, #2869, #2873, #2876
 
 ## Context
@@ -62,7 +64,21 @@ other combination are valid.
   list of feature keys on top of the core base, expanded by
   `tool/build_builtin_templates.dart`. A contract test proves every level
   respects `featureManifest.requires`, levels of one process nest, and every
-  selectable feature of the catalogue belongs to exactly one level.
+  selectable feature of the catalogue belongs to exactly one level or one
+  addition (amended by #3704, ADR 0054 §5).
+- **Additions beside the levels** (#3704): a level is a true progression
+  inside a process; an addition is an independent capability switched on or
+  off on its own once its process reaches the level it needs. The first six
+  are the door tablet (bookings, from `simple`), payment reminders, carnets,
+  guest passes and report design (money, from `invoices`) and stock
+  (purchases, from `expenses`; its features read from the manifest's parent
+  chain). They left `measured`, `invoices` and purchases `full`. Catalogue
+  version 2 is the one with additions; a source without it reads its levels
+  with their earlier meaning, additions included, and the server's catalogue
+  keeps that earlier meaning in each level's features so its readers and the
+  assistant behave as before. An addition with some features on is custom
+  and kept until the owner switches it; one whose parent stays off is a
+  conflict, never applied.
 - **Presets are level vectors**: Essentiel = simple, basic, statements,
   none, none, basic, basic, off (statements without invoices or VAT);
   Standard = rooms and resources, organised, invoices, none or VAT from the

@@ -114,6 +114,51 @@ void main() {
     );
   });
 
+  testWidgets('#2833 the terms a public price is compared by show once the service is public, and are saved with it', (
+    tester,
+  ) async {
+    final money = await _pump(tester);
+    await _openNew(tester);
+    await tester.enterText(_key('services-name'), 'Day desk');
+    await tester.enterText(_key('services-price'), '25');
+    expect(_key('services-offer-terms'), findsNothing, reason: 'nothing to compare while it is not public');
+    await _tap(tester, _key('services-public'));
+    await _tap(tester, _key('services-offer-unit'));
+    await _tap(tester, find.text('Day').last);
+    await _tap(tester, _key('services-offer-resource'));
+    await _tap(tester, find.text('A desk').last);
+    await tester.enterText(_key('services-offer-party'), '1');
+    await _tap(tester, _key('services-offer-eligibility'));
+    await _tap(tester, find.text('Anyone').last);
+    await tester.enterText(_key('services-offer-fees'), '0');
+    await _tap(tester, _key('services-save'));
+    final saved = money.services.singleWhere((s) => s.name == 'Day desk');
+    expect(
+      saved.offerTerms,
+      const ServiceOfferTerms(
+        unit: ServiceOfferUnit.day,
+        resource: 'desk',
+        partySize: 1,
+        eligibility: 'anyone',
+        feesCents: 0,
+      ),
+    );
+  });
+
+  testWidgets('#2833 a party of no one is said under its field, and nothing is stored', (tester) async {
+    final money = await _pump(tester);
+    final before = money.services.length;
+    await _openNew(tester);
+    await tester.enterText(_key('services-name'), 'Room');
+    await tester.enterText(_key('services-price'), '40');
+    await _tap(tester, _key('services-public'));
+    await tester.enterText(_key('services-offer-party'), '0');
+    await tester.pumpAndSettle();
+    await _tap(tester, _key('services-save'));
+    expect(money.services, hasLength(before));
+    expect(find.text('Between 1 and 1000 people.'), findsOneWidget);
+  });
+
   testWidgets('VAT rates that could not be read are said, with Try again, '
       'and nothing can be saved without them', (tester) async {
     var answering = false;

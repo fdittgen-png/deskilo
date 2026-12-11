@@ -12,8 +12,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/backend/context_clients.dart';
 import '../../../core/codes/pg_code.dart';
+import '../../../core/data/host_read_rpc.dart';
 import '../domain/my_reservations.dart';
-import 'host_my_reservations_repository.dart';
 import 'reservation_refusal_boundary.dart';
 
 class HostMyReservationActions implements MyReservationActions {
@@ -50,7 +50,7 @@ class HostMyReservationActions implements MyReservationActions {
     String command,
     String reservationId,
   ) async {
-    final host = await verifiedMyReservationsHost(hostOf, source);
+    final host = await verifiedPersonalHost(hostOf, source);
     try {
       // A coded answer of the host becomes the typed refusal the card reads, through the one
       // conversion of the booking writes; a transport fault stays what it is.

@@ -38,6 +38,13 @@ import '../../helpers/pump_app.dart';
 
 final _l10n = AppLocalizationsEn();
 const _qr = demoTillBoardQr;
+
+/// #4906 -- a few frames after a scan: the found board and its card are built (no pumpAndSettle, its budget only falls).
+Future<void> _frames(WidgetTester tester) async {
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
 final _olderQr = demoTillBoardQr.substring(0, demoTillBoardQr.indexOf('&h='));
 
 /// The server as the page sees it: boards to list, the commands it was given, and a refusal to answer with.
@@ -91,6 +98,13 @@ class _Boards implements TillBoardPort {
   Future<bool> setPlace(String boardId, TillBoardPlace place) async {
     await _maybeRefuse();
     calls.add('place $boardId ${place.kind} ${place.id}');
+    return true;
+  }
+
+  @override
+  Future<bool> setKiosk(String boardId, TillBoardPlace level) async {
+    await _maybeRefuse();
+    calls.add('kiosk $boardId ${level.id}');
     return true;
   }
 
@@ -545,6 +559,55 @@ void main() {
         expect(port.calls, ['place b6 seat s1']);
       });
 
+      testWidgets('#4761 the owner makes a board the kiosk of a level; only levels are offered, and it names its level', (tester) async {
+        const paired = TillBoard(
+          id: 'b9',
+          tillId: 't1',
+          tillName: 'Front counter',
+          deviceId: '12121212-1212-4212-8212-121212121212',
+          profile: BoardProfile.crowpanelP4,
+          fingerprint: 'AB12-CD34',
+          firmware: '1.0.4',
+          status: TillBoardStatus.paired,
+        );
+        final port = await _pump(tester, size, boards: [paired], open: '12121212');
+        await _tap(tester, const ValueKey('device-board-purpose-12121212'));
+        await _tap(tester, const ValueKey('device-board-purpose-kiosk'));
+        await _tap(tester, const ValueKey('device-board-purpose-save'));
+        expect(find.text(_l10n.devicePairingPurposeLevelRequired), findsOneWidget, reason: 'a kiosk shows a level');
+        expect(port.calls, isEmpty);
+
+        await _tap(tester, const ValueKey('device-board-purpose-level'));
+        expect(find.text('Ground › Open space › D1 › Window seat'), findsNothing, reason: 'a seat is not a level');
+        await tester.tap(find.text('Ground').last);
+        await tester.pump(const Duration(milliseconds: 600));
+        await _tap(tester, const ValueKey('device-board-purpose-save'));
+        expect(port.calls, ['kiosk b9 l1']);
+      });
+
+      testWidgets('#4761 a kiosk says which level it shows, or that none is chosen yet', (tester) async {
+        TillBoard kiosk(String id, String device, TillBoardPlace? level) => TillBoard(
+          id: id,
+          tillId: 't1',
+          tillName: 'Front counter',
+          deviceId: device,
+          profile: BoardProfile.crowpanelP4,
+          fingerprint: 'AB12-CD34',
+          firmware: '1.0.4',
+          status: TillBoardStatus.paired,
+          purpose: TillBoardPurpose.kiosk,
+          place: level,
+        );
+        await _pump(tester, size, boards: [
+          kiosk('b10', '13131313-1313-4313-8313-131313131313', const TillBoardPlace(kind: 'level', id: 'l1', label: 'Ground')),
+          kiosk('b11', '14141414-1414-4414-8414-141414141414', null),
+        ]);
+        await _openBoard(tester, '13131313');
+        expect(find.text(_l10n.devicePairingKioskOf('Ground')), findsOneWidget);
+        await _openBoard(tester, '14141414');
+        expect(find.text(_l10n.devicePairingKioskNoLevel), findsOneWidget);
+      });
+
       testWidgets('#4473 a seat display says which place it shows, or that none is chosen yet', (tester) async {
         TillBoard seat(String id, String device, TillBoardPlace? place) => TillBoard(
           id: id,
@@ -599,6 +662,27 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byKey(const ValueKey('device-pairing-needs-firmware')), findsOneWidget);
         expect(find.byKey(const ValueKey('device-pairing-get-code')), findsNothing);
+      });
+
+      testWidgets('#4906 a board that connects over USB through the app is named, the reason said, and gets no code', (tester) async {
+        late ValueChanged<String> emit;
+        await _pump(tester, size, camera: true, onCamera: (e) => emit = e, connect: true);
+        emit(_qr.replaceFirst('board=ideaspark_st7789_v1', 'board=elecrow_p4_101_v1'));
+        await _frames(tester);
+        expect(find.byKey(const ValueKey('device-pairing-found')), findsOneWidget, reason: 'the board is named');
+        expect(find.text(_l10n.devicePairingUsbHost), findsOneWidget);
+        expect(find.byKey(const ValueKey('device-pairing-till')), findsNothing, reason: 'no till is asked for');
+        expect(find.byKey(const ValueKey('device-pairing-get-code')), findsNothing, reason: 'no code it could not use');
+      });
+
+      testWidgets('#4906 a board set up from the app says nothing about USB, and gets its code', (tester) async {
+        late ValueChanged<String> emit;
+        await _pump(tester, size, camera: true, onCamera: (e) => emit = e, connect: true);
+        emit(_qr);
+        await _frames(tester);
+        expect(find.byKey(const ValueKey('device-pairing-network-by-usb')), findsNothing);
+        expect(find.byKey(const ValueKey('device-pairing-usb-host')), findsNothing);
+        expect(find.byKey(const ValueKey('device-pairing-till')), findsOneWidget);
       });
     });
   }

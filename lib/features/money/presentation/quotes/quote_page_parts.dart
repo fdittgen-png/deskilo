@@ -8,6 +8,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -134,7 +135,7 @@ class QuoteLinesCard extends StatelessWidget {
                     children: [
                       Text(line.description),
                       Text(
-                        '${line.quantity} ${line.unitLabel} × ${line.unitPrice}',
+                        quoteLineText(l10n, appFormatOf(context), line, shown.totals?.currency ?? appFormatOf(context).currencyCode),
                         style: quiet,
                       ),
                     ],

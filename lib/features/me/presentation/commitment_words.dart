@@ -8,7 +8,9 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/personal_commitment.dart';
 
 /// The icon of what a commitment holds.
-IconData commitmentIcon(PersonalCommitment c) => switch (c.place) {
+IconData commitmentIcon(PersonalCommitment c) => c.kind == CommitmentKind.session
+    ? Icons.self_improvement_outlined
+    : switch (c.place) {
   CommitmentPlace.seat => Icons.chair_outlined,
   CommitmentPlace.desk => Icons.desk_outlined,
   CommitmentPlace.office => Icons.meeting_room_outlined,
@@ -18,8 +20,9 @@ IconData commitmentIcon(PersonalCommitment c) => switch (c.place) {
 
 /// What a commitment holds, in words; '' for a kind with no word (the label
 /// says it).
-String commitmentKindWords(AppLocalizations l10n, PersonalCommitment c) =>
-    switch (c.place) {
+String commitmentKindWords(AppLocalizations l10n, PersonalCommitment c) => c.kind == CommitmentKind.session
+    ? l10n.meCommitmentKindSession
+    : switch (c.place) {
       CommitmentPlace.seat => l10n.myReservationsKindSeat,
       CommitmentPlace.desk => l10n.myReservationsKindDesk,
       CommitmentPlace.office => l10n.myReservationsKindOffice,
@@ -28,9 +31,11 @@ String commitmentKindWords(AppLocalizations l10n, PersonalCommitment c) =>
     };
 
 /// Where a commitment stands, in words.
-String commitmentStateWords(AppLocalizations l10n, CommitmentState state) =>
+/// #3634 -- a class still to come reads "Booked", a place "Reserved".
+String commitmentStateWords(AppLocalizations l10n, CommitmentState state, {CommitmentKind kind = CommitmentKind.place}) =>
     switch (state) {
-      CommitmentState.upcoming => l10n.myReservationsStatusReserved,
+      CommitmentState.upcoming =>
+        kind == CommitmentKind.session ? l10n.meCommitmentBooked : l10n.myReservationsStatusReserved,
       CommitmentState.ongoing => l10n.myReservationsStatusCheckedIn,
       CommitmentState.done => l10n.myReservationsStatusCompleted,
       CommitmentState.cancelled => l10n.myReservationsStatusCancelled,

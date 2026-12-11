@@ -149,7 +149,7 @@ Vuole avere i dati a portata di mano, così che la configurazione richieda minut
 - Può aprire senza identità legale e senza coordinate bancarie; le servono prima della prima fattura.
 - Faccia prima lo schizzo su carta. L’app disegna piani, sale, scrivanie e posti; è più veloce inserire una pianta a cui ha già pensato.
 
-**Vedi anche:** [Preparare uno spazio con il questionario di configurazione](help:user.start.questionnaire)
+**Vedi anche:** [Rispondere alle domande di configurazione nell'app](help:setup.features.profiles)
 
 <!-- anchor: setup.before.permanent -->
 ### Decisioni difficili da annullare

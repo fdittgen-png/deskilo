@@ -29,6 +29,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../../helpers/pump_app.dart';
 import '../../helpers/test_clock.dart';
+import '../../helpers/until_true.dart';
 
 final _l10n = lookupAppLocalizations(const Locale('en'));
 
@@ -443,7 +444,7 @@ void main() {
 
       await container.read(myReservationsComposerProvider(query).notifier).cancel('inst-b', 'b1');
       await container.read(myReservationsComposerProvider(query).future);
-      await pumpEventQueue();
+      await untilTrue(() => hosts.asked.length > before, reason: 'the host is read again');
       expect(actions.sent.first, ('cancel', 'inst-b', 'b1'));
       expect(hosts.asked.length, before + 1, reason: 'the host is read again instead of showing the old row');
     });
@@ -482,7 +483,11 @@ void main() {
       expect(hosts.asked, isEmpty);
 
       (container.read(appForegroundProvider.notifier) as _Foreground).set(foreground: true);
-      await pumpEventQueue();
+      await untilTrue(
+          () =>
+              hosts.asked.length >= 2 &&
+              (container.read(myReservationsComposerProvider(query)).value?.empty ?? false),
+          reason: 'each host is read on resume');
       expect(hosts.asked.map((a) => a.$1).toList()..sort(), ['inst-a', 'inst-b'],
           reason: 'one read per host, not one per ask');
       expect(container.read(myReservationsComposerProvider(query)).value!.empty, isTrue);
@@ -553,7 +558,7 @@ void main() {
       expect(started, isEmpty);
       expect(reads.waiting, 2);
       reads.resume();
-      await pumpEventQueue();
+      await untilTrue(() => started.isNotEmpty, reason: 'the first read starts');
       expect(started, [1], reason: 'one at a time, as the limit says');
       blocker.complete();
       await a;

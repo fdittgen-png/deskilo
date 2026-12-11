@@ -20,6 +20,7 @@ import '../../money/providers/business_day_provider.dart';
 import '../application/session_timetable_commands.dart';
 import '../domain/session_timetable.dart';
 import '../providers/session_providers.dart';
+import 'session_timetable_booked_note.dart';
 import 'session_timetable_fields.dart';
 
 /// What the timetable's page does: the sheet of an entry, retiring one, and the weeks ahead.
@@ -188,6 +189,7 @@ abstract final class TimetableEditor {
           return _refusalWords(context.l10n, outcome.refusal);
         },
         builder: (context, refresh) => [
+          if (held != null) TimetableBookedNote(workspaceId: workspaceId, entryId: held.id),
           TimetableEntryFields(
             workspaceId: workspaceId,
             draft: draft,

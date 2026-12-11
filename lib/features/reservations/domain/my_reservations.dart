@@ -13,6 +13,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import '../../../core/data/host_composition.dart';
+import '../../../core/data/host_read.dart';
 import '../../../core/data/unreadable_rows.dart';
 import 'my_reservation_item.dart';
 
@@ -24,94 +26,19 @@ const String myReservationsArea = 'my_reservations';
 /// The one schema this reader understands.
 const int _schemaVersion = 1;
 
-/// Where the next page starts: the last row of the page before it.
-@immutable
-class MyReservationsCursor {
-  const MyReservationsCursor({required this.afterStart, required this.afterId});
+/// Where the next page starts (#3634: the one cursor of every host read).
+typedef MyReservationsCursor = HostCursor;
 
-  factory MyReservationsCursor.fromJson(JsonReader r) => MyReservationsCursor(
-        afterStart: r.dateTime('after_start').toUtc(),
-        afterId: r.string('after_id'),
-      );
+/// Which way a page walks the person's bookings (#3634: the one direction of every host read).
+typedef MyReservationsDirection = HostDirection;
 
-  final DateTime afterStart;
-  final String afterId;
-
-  @override
-  bool operator ==(Object other) =>
-      other is MyReservationsCursor &&
-      other.afterStart == afterStart &&
-      other.afterId == afterId;
-
-  @override
-  int get hashCode => Object.hash(afterStart, afterId);
-}
-
-/// Which way a page walks the person's bookings.
-enum MyReservationsDirection {
-  ascending('asc'),
-  descending('desc');
-
-  const MyReservationsDirection(this.wire);
-  final String wire;
-}
-
-/// One read: the half-open window `[from, to)`, an optional workspace
-/// filter, the direction and the cursor to continue from. Equal queries
-/// share one feed; a changed window, filter or direction is a new one.
-@immutable
-class MyReservationsQuery {
-  const MyReservationsQuery({
-    required this.from,
-    required this.to,
-    this.workspaceId,
-    this.direction = MyReservationsDirection.ascending,
-    this.after,
-  });
-
-  final DateTime from;
-  final DateTime to;
-  final String? workspaceId;
-  final MyReservationsDirection direction;
-  final MyReservationsCursor? after;
-
-  /// The same read, continued after [cursor].
-  MyReservationsQuery continuedAfter(MyReservationsCursor cursor) =>
-      MyReservationsQuery(
-        from: from,
-        to: to,
-        workspaceId: workspaceId,
-        direction: direction,
-        after: cursor,
-      );
-
-  /// The parameters of `my_reservations_page_v1`, instants in UTC.
-  Map<String, Object?> toRpcParams() => {
-        'p_from': from.toUtc().toIso8601String(),
-        'p_to': to.toUtc().toIso8601String(),
-        'p_workspace_id': workspaceId,
-        'p_direction': direction.wire,
-        'p_after_start': after?.afterStart.toUtc().toIso8601String(),
-        'p_after_id': after?.afterId,
-      };
-
-  @override
-  bool operator ==(Object other) =>
-      other is MyReservationsQuery &&
-      other.from == from &&
-      other.to == to &&
-      other.workspaceId == workspaceId &&
-      other.direction == direction &&
-      other.after == after;
-
-  @override
-  int get hashCode => Object.hash(from, to, workspaceId, direction, after);
-}
+/// One read of a host (#3634: the one query of every host read).
+typedef MyReservationsQuery = HostQuery;
 
 /// One page of a person's own bookings from one host, with the host it
 /// came from attached by the adapter that verified it.
 @immutable
-class MyReservationsPage {
+class MyReservationsPage implements HostPage<MyReservationItem, MyReservationsCursor> {
   const MyReservationsPage({
     required this.source,
     required this.items,
@@ -172,8 +99,11 @@ class MyReservationsPage {
 
   /// The installation id the page was read from.
   final String source;
+  @override
   final List<MyReservationItem> items;
+  @override
   final MyReservationsCursor? next;
+  @override
   final bool hasMore;
 
   /// #3884 -- how many bookings of this page were left out because their
@@ -183,6 +113,7 @@ class MyReservationsPage {
   /// #2553 C2 -- the IANA zone of each workspace the items name, as the
   /// host's own workspace row holds it: a day is that workspace's day.
   /// A workspace missing here has no known zone.
+  @override
   final Map<String, String> zones;
 
   /// This page with the [zones] its host named.
@@ -196,117 +127,17 @@ class MyReservationsPage {
       );
 }
 
-/// Why a read answered nothing usable. Each one is shown in its own words;
-/// none of them is a reason to read the window another way.
-enum MyReservationsFailure {
-  /// The host has no `my_reservations_page_v1`: an older installation.
-  unsupported,
+/// Why a read answered nothing usable (#3634: the reasons of every host read).
+typedef MyReservationsFailure = HostReadFailure;
 
-  /// The host refused the caller (anonymous, delegated, no right).
-  forbidden,
+/// A typed refusal of the read (#3634: the refusal of every host read).
+typedef MyReservationsRefused = HostReadRefused;
 
-  /// The host refused the question (window, direction, cursor).
-  invalid,
+/// What the personal home lets a read be (#3634: the limits of every personal host read).
+typedef MyReservationsLimits = PersonalReadLimits;
 
-  /// The host's registry lacks the personal settings the read needs.
-  misconfigured,
-
-  /// The answer did not have the shape this reader understands.
-  malformed,
-
-  /// The answer is of another schema version.
-  incompatible,
-
-  /// No workspace context: nobody signed in or no workspace selected.
-  noContext,
-
-  /// #2553 C2 -- the host of a source cannot be reached with its own
-  /// verified client here: not connected on this device, quarantined, or
-  /// it identified itself as another installation.
-  hostUnavailable,
-
-  /// #2553 C3 -- the host no longer lists the booking for me where it was:
-  /// moved, deleted, or not mine any more.
-  gone,
-}
-
-/// A typed refusal of the read, carrying the server's detail when one came.
-class MyReservationsRefused implements Exception {
-  const MyReservationsRefused(this.failure, {this.detail});
-
-  final MyReservationsFailure failure;
-  final String? detail;
-
-  @override
-  String toString() =>
-      'MyReservationsRefused(${failure.name}${detail == null ? '' : ': $detail'})';
-}
-
-/// What the personal home lets a read be, as its platform registry says:
-/// the default span a person starts with and the longest one asked
-/// (`personal.reservation_window_days`, `personal.reservation_max_window_days`),
-/// how many hosts are read at once (`personal.read_concurrency`) and how
-/// long one host is waited for (`personal.read_timeout_seconds`).
-@immutable
-class MyReservationsLimits {
-  const MyReservationsLimits({
-    required this.windowDays,
-    required this.maxDays,
-    required this.concurrency,
-    required this.timeout,
-  });
-
-  final int windowDays;
-  final int maxDays;
-  final int concurrency;
-  final Duration timeout;
-}
-
-/// #2553 C2 -- one workspace host my account names: the installation, the
-/// workspaces of mine it holds (by local id) and their names where known.
-/// A source is read with its own verified client, never another's.
-@immutable
-class MyReservationsSource {
-  const MyReservationsSource({
-    required this.installationId,
-    required this.workspaceIds,
-    this.hostedHere = false,
-    this.labels = const [],
-  });
-
-  final String installationId;
-  final List<String> workspaceIds;
-
-  /// The host is the installation my personal home is (combined).
-  final bool hostedHere;
-
-  /// The names of its workspaces I may read; empty when none is known.
-  final List<String> labels;
-
-  @override
-  bool operator ==(Object other) =>
-      other is MyReservationsSource &&
-      other.installationId == installationId &&
-      other.hostedHere == hostedHere &&
-      _sameList(other.workspaceIds, workspaceIds) &&
-      _sameList(other.labels, labels);
-
-  @override
-  int get hashCode => Object.hash(
-        installationId,
-        hostedHere,
-        Object.hashAll(workspaceIds),
-        Object.hashAll(labels),
-      );
-}
-
-bool _sameList(List<String> a, List<String> b) {
-  if (a.length != b.length) return false;
-  for (var i = 0; i < a.length; i++) {
-    if (a[i] != b[i]) return false;
-  }
-  return true;
-}
+/// One workspace host my account names (#3634: the source of every personal host read).
+typedef MyReservationsSource = PersonalSource;
 
 /// The boundary a page reads through: one host per call, the caller's own
 /// rows.

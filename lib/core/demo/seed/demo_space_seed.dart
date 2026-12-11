@@ -4,6 +4,8 @@
 // meeting room booked as a whole, a team desk, seat accessories, closure
 // days around the demo's "today". Every date follows the session's
 // seeded instant, never a literal.
+import 'package:meta/meta.dart';
+
 import '../../../features/plan/domain/desk.dart';
 import '../../../features/plan/domain/grid_geometry.dart';
 import '../../../features/plan/domain/level.dart';
@@ -14,6 +16,7 @@ import '../../time/calendar_days.dart';
 import '../data/accessory_repository.dart';
 import '../data/floor_plan_repository.dart';
 import '../data/workspace_repository.dart';
+import '../demo_space_ids.dart';
 
 /// Ids the bookings and the guides tell stories about.
 abstract final class DemoSpace {
@@ -23,6 +26,11 @@ abstract final class DemoSpace {
   static const teamDesk = 'demo-desk-team';
   static const studioSeats = ['demo-seat-s1', 'demo-seat-s2'];
 }
+
+/// #4860 — the meeting room's price per half day booked as a whole (0057):
+/// the tariff a half day of it is charged at.
+@visibleForTesting
+const demoMeetingRoomHalfDayCents = 4000;
 
 /// A second floor: a meeting room booked as a whole (with its price) and
 /// a studio whose team desk can be booked as a whole too.
@@ -46,7 +54,7 @@ void seedDemoSpace(FakeFloorPlanRepository plan) {
       name: 'Meeting room',
       color: 2,
       bookableAsWhole: true,
-      priceCents: 4000,
+      priceCents: demoMeetingRoomHalfDayCents,
       rect: GridRect(x: 0, y: 0, w: 14, h: 10),
     ),
     Office(
@@ -100,6 +108,22 @@ void seedDemoAccessories(
     ..[plan.seats.first.id] = {monitor}
     ..[DemoSpace.studioSeats.first] = {monitor, standing};
 }
+
+/// #3631 — Studio Brighton's closure day: the Wednesday of the week after [now]'s, so its Yoga Flow class is not made.
+DateTime _studioClosureDay(DateTime now) {
+  final day = DateTime(now.year, now.month, now.day);
+  return addCalendarDays(day, DateTime.daysPerWeek - day.weekday + DateTime.wednesday);
+}
+
+/// #3631 — the studio's closure day, on its own business.
+void seedStudioClosure(FakeWorkspaceRepository space, DateTime now) => space.closureDays.add(
+  ClosureDay(
+    id: 'demo-studio-closure',
+    workspaceId: demoStudioSpaceId,
+    day: _studioClosureDay(now),
+    reason: 'Staff training',
+  ),
+);
 
 /// Two closure days ahead of "today" — a bank holiday and an
 /// inventory day — so the calendar and the booking sheet refuse them.

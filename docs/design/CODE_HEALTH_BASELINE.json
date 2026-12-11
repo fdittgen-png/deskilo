@@ -3,27 +3,16 @@
   "budgets": {
     "partOfFiles": 6,
     "fileLength": {
-      "lib/core/help/help_anchors.dart": 503,
 
-      "lib/app/routes/money_routes.dart": 524,
 
-      "lib/core/backend/backend_settings.dart": 572,
 
-      "lib/core/backend/secondary_federation.dart": 528,
 
-      "lib/core/instance/mcp_readiness_checks.dart": 554,
-
-      "lib/core/ui/canvas_controls.dart": 504,
-
-      "lib/features/auth/data/supabase_auth_repository.dart": 581,
 
       "lib/features/auth/presentation/screens/auth_screen.dart": 525,
 
-      "lib/features/calendar/presentation/screens/calendar_screen.dart": 576,
 
       "lib/features/directory/data/supabase_messenger_repository.dart": 507,
 
-      "lib/features/directory/domain/messenger.dart": 506,
 
 
       "lib/features/kiosk/presentation/screens/kiosk_screen.dart": 586,
@@ -31,12 +20,10 @@
 
       "lib/features/stock/presentation/item_group_sheet.dart": 539,
 
-      "lib/features/task_recorder/application/recorder_controller.dart": 548,
 
       "lib/features/task_recorder/export/docx/docx_writer.dart": 524,
 
 
-      "lib/features/task_recorder/presentation/screens/task_wizard_screen.dart": 567,
 
 
 
@@ -45,15 +32,11 @@
       "lib/features/workspace/presentation/screens/members_screen.dart": 540,
 
 
-      "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 565,
-
-      "lib/features/workspace/presentation/widgets/bi_charts.dart": 509,
 
 
 
-      "lib/features/workspace/presentation/widgets/ref_picker_sheet.dart": 501,
 
-      "lib/features/workspace/presentation/widgets/template_gallery.dart": 559,
+
 
       "packages/deskilo_accounting_interchange/lib/src/fec_writer.dart": 529,
 
@@ -441,7 +424,9 @@
 
       "lib/features/workspace/presentation/screens/workspace_settings_screen.dart": 2,
 
-      "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 6,
+      "lib/features/workspace/presentation/widgets/badge_manager/badge_sheet_pdf.dart": 1,
+
+      "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 5,
 
       "lib/features/workspace/presentation/widgets/conversation_thread.dart": 1,
 
@@ -943,7 +928,7 @@
 
       "calendar": 2,
 
-      "directory": 27,
+      "directory": 28,
 
       "events": 28,
 
@@ -975,7 +960,6 @@
     {"id":"lib/app/route_policy.dart#resolveDestination(RouteRequest request,RouteFacts facts)","cog":30,"cyc":39,"len":120,"params":2},
     {"id":"lib/core/backend/connection_outcome.dart#classifyConnectionError(Object error,{required String source,bool afterSend})","cog":23,"cyc":27,"len":55,"params":3},
     {"id":"lib/core/backend/native_federation_flow.dart#NativeFederationFlow.complete(Uri callback)","cog":25,"cyc":28,"len":116,"params":1},
-    {"id":"lib/core/backend/secondary_federation.dart#SecondaryFederation.complete(Uri uri)","cog":25,"cyc":27,"len":106,"params":1},
     {"id":"lib/core/cache/cached_fetch.dart#cachedFetch({required CacheStore cache,required String key,required Duration ttl,required CacheReadMode mode,required Future<Object?> Function() fetchRaw,required T Function(Object? payload) parse,bool Function(Object? payload)? cacheable})","cog":21,"cyc":14,"len":91,"params":7},
     {"id":"lib/core/demo/data/book_profile_repository.dart#FakeBookProfileRepository.saveBookMapping({required String workspaceId,required String issuerSiteId,required BookRole role,required String accountId,required DateTime effectiveFrom,required int expectedRevision,String? qualifier})","cog":6,"cyc":8,"len":36,"params":7},
     {"id":"lib/core/demo/data/booking_right_reservations.dart#RightsCheckedReservationRepository.create({required String workspaceId,String? seatId,String? deskId,String? officeId,String? levelId,required DateTime startsAt,required DateTime endsAt,bool checkIn,String? requestId})","cog":1,"cyc":2,"len":25,"params":9},
@@ -991,7 +975,7 @@
     {"id":"lib/core/demo/data/money/demo_einvoice_transmissions.dart#DemoEInvoiceTransmissions.sendEInvoice({required String workspaceId,required String invoiceId,required String fileName,required String mimeType,required List<int> bytes,String environment,String destination,String format,String receiverScheme,String receiverId})","cog":1,"cyc":2,"len":38,"params":10},
     {"id":"lib/core/demo/data/money/demo_expense_repository.dart#DemoExpenses.distributeExpense({required String workspaceId,required String title,required int amountCents,required RepartitionMethod method,required String period,required List<RepartitionShare> shares,String? sourceEventId})","cog":11,"cyc":9,"len":49,"params":7},
     {"id":"lib/core/demo/data/money/demo_expense_repository.dart#DemoExpenses.createExpenseSchedule({required String workspaceId,required String title,required int amountCents,required DateTime startsOn,required ScheduleUnit unit,int every,int? repeatCount,DateTime? endsOn,String description})","cog":0,"cyc":2,"len":37,"params":9},
-    {"id":"lib/core/demo/data/money/demo_invoice_commands.dart#DemoInvoiceCommands.createInvoice({required String workspaceId,required String memberId,required String period,String? replacesId,bool detailed,InvoiceKind kind,String buyerReference,String purchaseOrder,String correctionReason})","cog":28,"cyc":23,"len":104,"params":9},
+    {"id":"lib/core/demo/data/money/demo_invoice_commands.dart#DemoInvoiceCommands.createInvoice({required String workspaceId,required String memberId,required String period,String? replacesId,bool detailed,InvoiceKind kind,String buyerReference,String purchaseOrder,String correctionReason})","cog":26,"cyc":21,"len":95,"params":9},
     {"id":"lib/core/demo/data/money/demo_invoice_commands.dart#DemoInvoiceCommands.matchInvoice({required String invoiceId,required String paymentLedgerId,required MatchResolution resolution,String note,int? amountCents})","cog":27,"cyc":32,"len":110,"params":5},
     {"id":"lib/core/demo/data/money/demo_member_account_commands.dart#DemoMemberAccountCommands.recordPayment({required String workspaceId,required String memberId,required int amountCents,String note,PaymentMethod? method,DateTime? paidOn,String? period})","cog":1,"cyc":5,"len":45,"params":7},
     {"id":"lib/core/demo/data/money/demo_member_account_queries.dart#DemoMemberAccountQueries.fetchMemberAccount(String memberId)","cog":17,"cyc":27,"len":73,"params":1},
@@ -1009,7 +993,6 @@
     {"id":"lib/core/i18n/country_names.dart#localizedCountryName(AppLocalizations l10n,String code)","cog":1,"cyc":37,"len":43,"params":2},
     {"id":"lib/core/instance/instance_builder.dart#InstanceBuilder.createProject({required String organizationId,required String name,required String region,required String databasePassword,Duration poll,int maxPolls,void Function(String status)? onStatus})","cog":0,"cyc":1,"len":20,"params":7},
     {"id":"lib/core/instance/mcp_pilot.dart#evaluateMcpPilot({required Map<String, Object?> catalogue,required String workspaceId,required Object? toolsList,required Object? call})","cog":37,"cyc":26,"len":140,"params":4},
-    {"id":"lib/core/instance/mcp_readiness_checks.dart#_runtime(McpTargetEvidence e,McpReleaseExpectation release,Map<String, Object?>? db,Map<String, Object?>? runtime)","cog":28,"cyc":25,"len":226,"params":4},
     {"id":"lib/core/l10n/lexicon_defaults.dart#lexiconDefault(AppLocalizations l10n,String key)","cog":1,"cyc":36,"len":50,"params":2},
     {"id":"lib/core/l10n/rights_labels.dart#rightsStatusLabel(AppLocalizations l10n,{required String status,required DateTime dueOn,required DateTime answerBy,required DateFormat date,String? extensionReason,String? refusalReason})","cog":1,"cyc":7,"len":19,"params":7},
     {"id":"lib/core/public_network/public_network_codec.dart#_decodeValue(String schema,String name,PublicField field,Object value)","cog":39,"cyc":45,"len":94,"params":4},
@@ -1132,7 +1115,7 @@
     {"id":"lib/features/workspace/application/resolve_processes.dart#resolveActivation({required Set<WorkspaceFeature> active,required Iterable<String> subprocessKeys,List<WorkspaceProcess> processes,Map<WorkspaceFeature, String> internal})","cog":33,"cyc":16,"len":64,"params":4},
     {"id":"lib/features/workspace/application/start_workspace.dart#WorkspaceStart.create({required String name,required String countryCode,required String currencyCode,required String timezone,required String requestId,WorkspaceEnvironment environment,bool withTwin,String? templateId,TemplateOutline? outline})","cog":4,"cyc":5,"len":42,"params":9},
     {"id":"lib/features/workspace/data/supabase_bi_view_repository.dart#SupabaseBiViewRepository.save(String workspaceId,{String? id,required BiViewScope scope,required String name,required BiViewDefinition definition,required int expectedRevision,String? requestId})","cog":2,"cyc":3,"len":25,"params":7},
-    {"id":"lib/features/workspace/data/supabase_workspace_identity.dart#SupabaseWorkspaceIdentity.setLegalIdentity(String workspaceId,{required String vatRegime,required String vatId,required String legalId,required String taxExemptionReason,required String street,required String city,required String postalCode,required String vatAccount,required Map<String, Object?> invoiceLegal})","cog":0,"cyc":1,"len":30,"params":10},
+    {"id":"lib/features/workspace/data/supabase_workspace_identity.dart#SupabaseWorkspaceIdentity.setLegalIdentity(String workspaceId,{required String vatRegime,required String vatId,required String legalId,required String taxExemptionReason,required String street,required String city,required String postalCode,required String vatAccount,required Map<String, Object?> invoiceLegal})","cog":0,"cyc":1,"len":29,"params":10},
     {"id":"lib/features/workspace/data/supabase_workspace_lifecycle.dart#SupabaseWorkspaceLifecycle.createWorkspace({required String name,required String countryCode,required String currencyCode,required String timezone,WorkspaceEnvironment environment,bool withTwin,String? requestId,String? templateId})","cog":3,"cyc":4,"len":38,"params":8},
     {"id":"lib/features/workspace/data/supabase_workspace_templates.dart#SupabaseWorkspaceTemplates.saveWorkspaceAsTemplate(String workspaceId,{required String key,required String name,String description,TemplateVisibility visibility,List<String> tags,List<String>? groups,String? requestId})","cog":5,"cyc":4,"len":37,"params":8},
     {"id":"lib/features/workspace/domain/badge_pdf.dart#buildBadgePdf({required String workspaceName,required String memberName,required String token,required String hint,required pw.Font baseFont,required pw.Font boldFont,List<pw.Widget> coverHeader,List<pw.Widget> coverBody,List<pw.Widget> coverFooter,List<pw.Widget> coverContinuation,String pageLabel})","cog":9,"cyc":7,"len":132,"params":11},
@@ -1159,7 +1142,7 @@
     {"id":"lib/features/workspace/presentation/screens/message_search_screen.dart#_MessageSearchScreenState.build(BuildContext context)","cog":41,"cyc":35,"len":126,"params":1},
     {"id":"lib/features/workspace/presentation/screens/roles_screen_labels.dart#permissionLabel(AppLocalizations l10n,WorkspacePermission permission)","cog":1,"cyc":27,"len":54,"params":2},
     {"id":"lib/features/workspace/presentation/screens/sites_screen.dart#SitesScreen.build(BuildContext context,WidgetRef ref)","cog":46,"cyc":20,"len":87,"params":2},
-    {"id":"lib/features/workspace/presentation/screens/workspace_code_screen.dart#_WorkspaceCodeScreenState.build(BuildContext context)","cog":29,"cyc":19,"len":211,"params":1},
+    {"id":"lib/features/workspace/presentation/screens/workspace_code_screen.dart#_WorkspaceCodeScreenState.build(BuildContext context)","cog":29,"cyc":19,"len":197,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/bi_charts.dart#_EvolutionPainter.paint(Canvas canvas,Size size)","cog":48,"cyc":32,"len":136,"params":2},
     {"id":"lib/features/workspace/presentation/widgets/bi_dashboard_content.dart#biDashboardContent({required BiModule module,required BiModuleView view,required BiResult result,required BiSeries series,required BiDashboardExtras extras,required AppLocalizations l10n,required String locale,required DateTime from,required DateTime to,required DateTime now})","cog":0,"cyc":1,"len":24,"params":10},
     {"id":"lib/features/workspace/presentation/widgets/bi_dashboard_content.dart#_DashboardBuilder.new({required this.module,required this.view,required this.result,required this.series,required this.extras,required this.l10n,required this.locale,required this.from,required this.to,required this.now})","cog":4,"cyc":4,"len":24,"params":10},

@@ -35,7 +35,7 @@
   "meMeetingDecline": "Decline",
   "meMeetingSaveFailed": "The meeting could not be saved. Try again.",
   "meMeetingActionFailed": "That did not go through. Try again.",
-  "meMeetingGone": "This meeting is no longer in your calendar.",
+  "meMeetingGone": "This meeting is no longer there: it was called off or removed meanwhile.",
   "@meCalendarKindMeeting": {
     "description": "#4735 M3 a date of the calendar: a meeting"
   },
@@ -173,6 +173,41 @@
     "description": "#4735 M3 the meeting sheet: an answer or a calling off failed"
   },
   "@meMeetingGone": {
-    "description": "#4735 M3 the meeting sheet: the meeting is not there for the person any more (a block, never theirs)"
+    "description": "#4806 refusal: the meeting was called off or removed meanwhile."
+  },
+  "meMeetingEndDay": "Ends on",
+  "@meMeetingEndDay": {
+    "description": "#4805 the day a meeting ends, when it runs past midnight or over several days."
+  },
+  "meMeetingTooMany": "You have as many meetings to come as can be kept. Remove one before adding another.",
+  "@meMeetingTooMany": {
+    "description": "#4806 refusal: the person has the most upcoming meetings the server keeps; retrying cannot help."
+  },
+  "meMeetingGuestUnavailableNamed": "{name} can no longer be invited. Take them away and save again.",
+  "@meMeetingGuestUnavailableNamed": {
+    "description": "#4806 the refused guest named.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meMeetingGuestInvitationsCap": "{name} already has as many of your invitations waiting for an answer as can be. Wait for their answers before inviting them again.",
+  "@meMeetingGuestInvitationsCap": {
+    "description": "#4806 the guest holds the most open invitations from this organiser; removing them does not help.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meMeetingGuestsDropped": "Saved. No longer invited, as they no longer accept invitations: {names}.",
+  "@meMeetingGuestsDropped": {
+    "description": "#4806 after a save, the guests the server left out because they no longer accept invitations.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -2,7 +2,7 @@
  "contract": "deskilo.mcp.coverage",
  "version": 1,
  "_comment": "#1632 \u2014 every implemented MCP tool mapped to the executable tests that prove it; checked by tool/mcp_coverage.dart and test/tool/mcp_coverage_test.dart. A change to contracts/mcp/operations.json changes contract_sha256: review this map, then record the new fingerprint.",
- "contract_sha256": "60fbc2fa59ca6e1fb80dd62337d7c77d240977717060ba65bd0ba561e5b2e6ee",
+ "contract_sha256": "2bd64fa71b34330eca8cfa67af824d7a9d25c2f77a5641ab731b76558a9de8ab",
  "catalogue_tests": [
   "test/tool/mcp_contract_test.dart",
   "test/features/mcp/mcp_native_contract_parity_test.dart",

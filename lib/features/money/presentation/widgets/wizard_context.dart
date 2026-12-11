@@ -15,11 +15,14 @@ import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/member.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../application/receivables.dart';
+import '../../application/reminder_queue.dart';
+import '../../application/unassigned_money.dart';
 import '../../domain/billing_rules.dart';
-import '../../domain/dunning.dart';
 import '../../domain/invoicing_wizard.dart';
 import '../../providers/invoicing_wizard_providers.dart';
 import '../../providers/money_providers.dart';
+import '../invoicing/invoicing_reads.dart';
 import '../screens/invoicing_wizard_screen.dart';
 
 /// #827 — everything a wizard step reads, gathered once per build from
@@ -38,7 +41,7 @@ class WizardContext {
     required this.invoices,
     required this.matches,
     required this.reminders,
-    required this.dunning,
+    required this.reminds,
     required this.events,
     required this.previews,
     required this.reads,
@@ -61,7 +64,9 @@ class WizardContext {
   final List<Invoice> invoices;
   final Map<String, InvoiceMatch> matches;
   final Map<String, ({int count, DateTime last})> reminders;
-  final DunningRules dunning;
+  /// #4860 — the reminders due: the reminder queue's lines, the one
+  /// definition the invoicing home counts under "Share reminders by hand".
+  final List<WizardRemindItem> reminds;
   final List<WorkspaceEvent> events;
   final Map<String, ({List<InvoiceLine> lines, int totalCents})> previews;
 
@@ -100,15 +105,6 @@ class WizardContext {
 
   List<Invoice> get open => openInvoicesOf(invoices, matches);
 
-  List<WizardRemindItem> get reminds => remindPlan(
-        invoices: invoices,
-        matches: matches,
-        reminders: reminders,
-        rules: dunning,
-        now: now,
-        today: today,
-      );
-
   List<WorkspaceEvent> get pending => pendingPayments(events);
 
   ({List<WizardCloseGroup> groups, List<Invoice> refunds}) get close =>
@@ -128,6 +124,9 @@ class WizardContext {
     final previews = ref.watch(wizardPreviewsProvider(period));
     final rules = ref.watch(dunningRulesProvider);
     final members = ref.watch(workspaceMembersProvider);
+    final transmissions = ref.watch(invoiceTransmissionsProvider);
+    final unassigned = ref.watch(unassignedMoneyProvider);
+    final today = ref.watch(invoicingBusinessProvider).dayOf(now);
     final names = ref.watch(memberNamesProvider);
     return WizardContext(
       state: state,
@@ -138,7 +137,7 @@ class WizardContext {
               ? WorkspaceFeature.subscriptionInvoices : WorkspaceFeature.usageInvoices),
       settlementEnabled: features.contains(WorkspaceFeature.invoiceSettlement),
       now: now,
-      today: ref.watch(invoicingBusinessProvider).dayOf(now),
+      today: today,
       workspaceId: workspace?.id ?? '',
       currency: ref.watch(appFormatProvider).moneyIn(workspace?.currencyCode),
       // The lists below are used only while `reads` answered.
@@ -147,11 +146,16 @@ class WizardContext {
       invoices: invoices.value ?? const [], // empty-ok: steps wait for `reads`
       matches: matches.value ?? const {}, // empty-ok: steps wait for `reads`
       reminders: reminders.value ?? const {}, // empty-ok: steps wait for `reads`
-      dunning: rules.value ?? DunningRules.defaults, // empty-ok: steps wait for `reads`, the rules among them
+      reminds: _remindsOf(
+        invoices.value ?? const [], // empty-ok: steps wait for `reads`
+        ref.watch(invoicingReceivablesProvider),
+        unassignedMoneyKnown(unassigned),
+        today,
+      ),
       events: events.value ?? const [], // empty-ok: steps wait for `reads`
       previews: previews.value ?? const {}, // empty-ok: steps wait for `reads`
       reads: ReadsAnswer.of(
-        [members, names, invoices, matches, reminders, events, previews, rules],
+        [members, names, invoices, matches, reminders, events, previews, rules, transmissions, unassigned],
       ),
       retry: () => ref
         ..invalidate(workspaceMembersProvider)
@@ -159,10 +163,36 @@ class WizardContext {
         ..invalidate(invoicesProvider)
         ..invalidate(invoiceMatchesProvider)
         ..invalidate(invoiceRemindersProvider)
+        ..invalidate(invoiceTransmissionsProvider)
+        ..invalidate(unassignedMoneyProvider)
         ..invalidate(eventsProvider)
         ..invalidate(wizardPreviewsProvider(period)),
     );
   }
+}
+
+/// #4860 — the reminders due, as the reminder queue lists them (shared by
+/// hand in the wizard): never a customer who holds money not assigned yet,
+/// and none while that is not known, as on the invoicing home.
+List<WizardRemindItem> _remindsOf(
+  List<Invoice> invoices,
+  List<Receivable>? receivables,
+  UnassignedMoney? money,
+  DateTime today,
+) {
+  if (receivables == null || money == null) return const [];
+  final byId = {for (final i in invoices) i.id: i};
+  final queue = reminderQueueOf(
+    receivables,
+    today,
+    ReminderMode.byHand,
+    holdsUnassigned: money.holdersAmong(receivables),
+  );
+  return [
+    for (final line in queue.lines)
+      if (byId[line.invoiceId] case final invoice?)
+        WizardRemindItem(invoice: invoice, level: line.level),
+  ];
 }
 
 /// A step's explanatory line under its title.

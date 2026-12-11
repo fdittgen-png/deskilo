@@ -56,7 +56,7 @@ class PaymentTermProfilesScreen extends ConsumerWidget {
         actions: [
           HelpDot(
             l10n.paymentTermProfilesTitle,
-            anchor: HelpAnchor.moneyPaymentTermProfiles,
+            anchor: MoneyHelpAnchor.moneyPaymentTermProfiles,
           ),
         ],
       ),

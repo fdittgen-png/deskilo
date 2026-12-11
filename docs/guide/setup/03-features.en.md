@@ -10,6 +10,7 @@ In this chapter:
 - [Switching off deletes nothing](help:setup.features.off)
 - [Beta, Unreviewed and the question before you switch on](help:setup.features.maturity)
 - [Three starting points](help:setup.features.profiles)
+- [Additions beside the levels](help:setup.features.additions)
 - [The order to switch things on](help:setup.features.order)
 - [Switch a feature on safely](help:setup.features.safely)
 - [Avoid features that contradict each other](help:setup.features.consistency)
@@ -184,11 +185,25 @@ At the time of writing most features read **Unreviewed**, eighteen read **Beta**
 
 **Audience:** Owner · Co-owner
 
-To choose what the workspace does, answer the questions grouped around bookings, money and daily operation. The review and apply controls stay visible while you scroll. Review the number of settings that would change and the concrete effects before applying; nothing is applied merely by answering. Detailed process levels and quick starts are under the advanced section. A level you deliberately choose is kept when you answer other questions; use the suggested-level action to return to recommendations. “Not sure yet” keeps the previous answer and prevents applying until you resolve it; it is saved with your answers. An answer you did not give yourself says where it came from under its question (assumed from what the business already does, answered before answers kept their origin, suggested by your kind of business, or read from the business’s own record) until you confirm or change it. The offline questionnaire uses the same rule and blocks export while an answer is unresolved.
+To choose what the workspace does, answer the questions grouped around bookings, money and daily operation. The review and apply controls stay visible while you scroll. Review the number of settings that would change and the concrete effects before applying; nothing is applied merely by answering. Detailed process levels and quick starts are under the advanced section. A level you deliberately choose is kept when you answer other questions; use the suggested-level action to return to recommendations. “Not sure yet” keeps the previous answer and prevents applying until you resolve it; it is saved with your answers. An answer you did not give yourself says where it came from under its question (assumed from what the business already does, answered before answers kept their origin, suggested by your kind of business, or read from the business’s own record) until you confirm or change it. Once you have saved the VAT regime on the legal identity page, it answers whether the business is registered for VAT. Answers a file brings (an imported workspace file's, for example) arrive to be confirmed, never as yours.
 
 You do not want to decide a hundred things. Here are three realistic starting points; each one lists exactly what is on. Pick the nearest, then adjust.
 
 The first needs no template. The second is the ready-made template of the app. The third is built from the features themselves. They are named after what they offer, not after a size.
+
+<!-- anchor: setup.features.additions -->
+### Additions beside the levels
+
+**Audience:** Owner · Co-owner
+
+A level is a step inside one process; an addition is a capability you switch on or off on its own, once its process has reached the level it needs. There are six: **A tablet at the door** (bookings, from the simple level), **Payment reminders**, **Carnets**, **Guest passes** and **Report design** (money, from invoices), and **Stock** (purchases, from expenses). They are under the advanced section, each below its process, with its own switch and a sentence on what it does.
+
+- **Custom.** When only some of an addition's features are on, it says so and stays as it is until you switch it: answering questions or changing a level never touches it.
+- **Suggested.** Issuing invoices suggests the four money additions; each stays off until you switch it on.
+- **It needs first.** An addition whose parent feature stays off is not applied; it names what it needs first.
+- **Earlier choices.** A space, a file or a template made before additions keeps everything it had: its levels are read as they were meant then, including the additions they carried, and a quick start switches those additions on with its levels.
+- **The assistant.** A connected assistant can switch an addition too, by its name; as with the levels, you confirm the change in the app first.
+- **Files.** An imported workspace file states each addition's state; an addition this app does not know is kept as it is.
 
 <!-- anchor: setup.features.profile-tiny -->
 ### A few shared places

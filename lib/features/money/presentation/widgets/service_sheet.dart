@@ -29,6 +29,7 @@ import '../../providers/money_providers.dart';
 import '../../providers/service_category_providers.dart';
 import '../../providers/service_sale_unit_provider.dart';
 import 'line_unit_picker.dart' show LineUnitPicker;
+import 'service_offer_terms_fields.dart';
 import 'service_promotion_fields.dart';
 import 'service_session_fields.dart';
 import 'vat_rate_field.dart';
@@ -126,6 +127,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
   late final ServiceSessionDraft _sessionDraft;
   // #4681 -- its promotion, while the promotions are on
   late final ServicePromotionDraft _promotionDraft;
+  late final ServiceOfferTermsDraft _termsDraft; // #2833
   /// #3552 — each problem under its own field.
   Set<ServiceProblem> _problems = const {};
 
@@ -153,6 +155,11 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
       promotion,
       priceText: promotion.priceCents == null ? '' : centsToMajor(promotion.priceCents!),
     );
+    final terms = service?.offerTerms ?? ServiceOfferTerms.none;
+    _termsDraft = ServiceOfferTermsDraft(
+      terms,
+      feesText: terms.feesCents == null ? '' : centsToMajor(terms.feesCents!),
+    );
   }
 
   bool get _promotionsOn => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.promotions);
@@ -171,6 +178,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     _category.dispose();
     _sessionDraft.dispose();
     _promotionDraft.dispose();
+    _termsDraft.dispose();
     super.dispose();
   }
 
@@ -178,6 +186,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     final duration = _parseDuration(_duration.text);
     // #4681 -- null while the promotions are off: the row keeps its own
     final promotion = _promotionsOn ? _promotionDraft.promotion(appFormatOf(context)) : null;
+    final terms = _termsDraft.terms(appFormatOf(context));
     final draft = ServiceDraft(
       name: _name.text,
       priceCents: _price.text.trim().isEmpty
@@ -193,10 +202,13 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
         category: _category.value.label,
         categoryId: _category.value.id,
         isPublic: _public,
+        // #2833 -- kept as they were when a number typed is not one (the problem is shown, nothing is sent)
+        offerTerms: terms ?? widget.service?.offerTerms ?? ServiceOfferTerms.none,
       ),
       session: _session,
       promotion: promotion,
       promotionIsPrice: !_promotionsOn || promotion != null,
+      offerTermsAreNumbers: terms != null,
     );
     final problems = serviceProblems(draft);
     setState(() => _problems = problems);
@@ -328,6 +340,13 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
               value: _public,
               onChanged: (v) => setState(() => _public = v),
             ),
+            // #2833 -- what the public price is compared by, while the service is public
+            if (_public)
+              ServiceOfferTermsFields(
+                key: const ValueKey('services-offer-terms'),
+                draft: _termsDraft,
+                feesProblem: _problems.contains(ServiceProblem.offerTerms),
+              ),
             // The price stays what the member pays; the rate only decides
             // how much of it is tax.
             _vat(rates),

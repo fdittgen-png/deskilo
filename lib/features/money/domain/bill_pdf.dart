@@ -9,6 +9,7 @@ import '../../../core/i18n/money_format.dart';
 import '../../../core/time/business_day.dart';
 import '../../events/domain/workspace_event.dart';
 import 'bill_sections.dart';
+import 'invoice_balance.dart';
 import 'invoice_pdf.dart';
 import 'invoice_report.dart';
 import 'statement.dart';
@@ -41,6 +42,8 @@ class BillPdfStrings {
     required this.settled,
     required this.outstanding,
     this.continuationLine = '{workspace} — {title} — {member} — {period}',
+    this.paidSoFar = '',
+    this.credited = '',
   });
 
   /// #3652 -- the strip on pages 2+ as ONE message with `{workspace}`,
@@ -89,6 +92,11 @@ class BillPdfStrings {
   final String balance;
   final String settled;
   final String outstanding;
+
+  /// #4892 — above the balance of an invoiced month a payment or a credit
+  /// changed: what was paid so far and what was credited ('' prints neither).
+  final String paidSoFar;
+  final String credited;
 }
 
 
@@ -108,6 +116,7 @@ class BillDocument {
     this.timezone,
     this.report,
     this.reportImages = const {},
+    this.settlement,
   });
 
   final Statement statement;
@@ -130,6 +139,10 @@ class BillDocument {
   /// images; null = the built-in layout ([buildBillReport]).
   final InvoiceReport? report;
   final Map<String, Uint8List> reportImages;
+
+  /// #4892 — the invoice that covers the month (`settlementOfPeriod`): the
+  /// balance is then what it still owes, as on the screen (#4851).
+  final PeriodSettlement? settlement;
 }
 
 /// Renders [bill] — the exact grouping the on-screen bill shows via
@@ -166,7 +179,7 @@ InvoiceReport buildBillReport(BillDocument bill) {
       ...rows.openPositions(),
       ...rows.credits(),
       const ReportDivider(),
-      rows.balance(),
+      ...rows.balance(),
     ],
     footer: const [],
   );
@@ -270,11 +283,24 @@ class _BillRows {
         ],
       ];
 
-  ReportBlock balance() => ReportTableRow([
+  /// The month's balance by [monthBalanceCents]; once a payment or a credit
+  /// moved the invoice that covers it, what was credited and paid above it.
+  List<ReportBlock> balance() {
+    final owed = bill.settlement?.balance;
+    final cents = monthBalanceCents(statement.balanceCents, bill.settlement);
+    final moved = owed != null && owed.moved;
+    return [
+      if (moved && owed.creditedCents != 0 && strings.credited.isNotEmpty)
+        ReportTableRow([strings.credited, '', currency.formatMinor(-owed.creditedCents)]),
+      if (moved && owed.paidCents != 0 && strings.paidSoFar.isNotEmpty)
+        ReportTableRow([strings.paidSoFar, '', currency.formatMinor(owed.paidCents)]),
+      ReportTableRow([
         strings.balance,
-        if (statement.isSettled) strings.settled else strings.outstanding,
-        currency.formatMinor(statement.balanceCents),
-      ], bold: true);
+        if (cents >= 0) strings.settled else strings.outstanding,
+        currency.formatMinor(cents),
+      ], bold: true),
+    ];
+  }
 }
 
 String _openPositionLabel(BillPdfStrings strings, WorkspaceEvent event) {

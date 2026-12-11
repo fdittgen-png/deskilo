@@ -373,9 +373,9 @@ Un solo calendario reúne las fechas de todas las empresas con las que está vin
 
 En una pantalla ancha (una tableta en horizontal o un ordenador), las empresas y los grupos están a la izquierda, la semana, el mes o la agenda ocupan el centro, y el día elegido se detalla a la derecha. Haga clic en una fecha para verla allí con su empresa, su hora y, para un documento recibido, su número y su importe, y ábrala desde allí. Las teclas T (hoy), ← y → (el periodo anterior y el siguiente), W (semana) y M (mes) funcionan en esta página.
 
-**Su calendario en otro lugar.** El botón de descarga de arriba guarda las fechas en pantalla como un archivo de calendario (.ics) que Outlook, Calendario de Apple o Google Calendar importan, cada fecha completa. Para mantener otro calendario al día, toque **Suscribirse desde otro calendario** y **Crear mi dirección**: muestra **Solo horas ocupadas** (cuándo está ocupado, con la palabra «Ocupado», y nada más), salvo que elija **Cada fecha completa**. La dirección se muestra una sola vez: **Copiar la dirección** y añádala como suscripción en su otro calendario. Sigue lo que cambia aquí. **Nueva dirección** la sustituye (la actual deja de funcionar) y **Eliminar la dirección** la termina.
+**Su calendario en otro lugar.** El botón de descarga de arriba guarda las fechas en pantalla como un archivo de calendario (.ics) que Outlook, Calendario de Apple o Google Calendar importan, cada fecha completa. Para mantener otro calendario al día, toque **Suscribirse desde otro calendario** y **Crear mi dirección**: muestra **Solo horas ocupadas** (cuándo está ocupado, con la palabra «Ocupado», y nada más), salvo que elija **Cada fecha completa**. La dirección se muestra una sola vez: **Copiar la dirección** y añádala como suscripción en su otro calendario. Sigue lo que cambia aquí. **Nueva dirección** la sustituye (la actual deja de funcionar) y **Eliminar la dirección** la termina. Pasar una dirección en uso a todos los detalles, crear una dirección nueva o eliminarla pide confirmación antes, diciendo qué cambia.
 
-**Reuniones.** Para reunirse con personas fuera de cualquier negocio, toque **Nueva reunión** (el icono de personas arriba): indique **Qué**, el **Día**, cuándo **Empieza** y **Termina**, **Dónde** o un **Enlace para unirse** (una dirección que empieza por https://), una **Nota**, e **Invitar a personas**. Puede invitar a las personas con quienes comparte un negocio y que lo permiten. La reunión entra en el calendario de cada invitado, que la abre para **Aceptar** o **Rechazar**; una reunión rechazada sale de su calendario. Abra una reunión que organiza para ver la respuesta de cada invitado, para **Cambiar la reunión** (una nueva hora pregunta de nuevo a cada invitado) o para **Cancelarla**: sigue en el calendario de cada invitado, marcada **Cancelada**, hasta que el invitado la rechace. Un invitado ve a los demás invitados cuyo nombre puede ver, y solo el número de los demás. Su dirección de suscripción lleva las reuniones que organiza o ha aceptado.
+**Reuniones.** Para reunirse con personas fuera de cualquier negocio, toque **Nueva reunión** (el icono de personas arriba): indique **Qué**, el **Día**, cuándo **Empieza** y **Termina**, **Dónde** o un **Enlace para unirse** (una dirección que empieza por https://), una **Nota**, e **Invitar a personas**. Puede invitar a las personas con quienes comparte un negocio y que lo permiten. La reunión entra en el calendario de cada invitado, que la abre para **Aceptar** o **Rechazar**; una reunión rechazada sale de su calendario. Abra una reunión que organiza para ver la respuesta de cada invitado, para **Cambiar la reunión** (una nueva hora pregunta de nuevo a cada invitado) o para **Cancelarla**: sigue en el calendario de cada invitado, marcada **Cancelada**, hasta que el invitado la rechace. Un invitado ve a los demás invitados cuyo nombre puede ver, y solo el número de los demás. Su dirección de suscripción lleva las reuniones que organiza o ha aceptado. Una reunión que pasa de medianoche o dura varios días termina el día elegido en **Termina el**, una semana como máximo.
 
 **Conviene saber**
 
@@ -1580,6 +1580,27 @@ Usted quiere encontrar espacios que se publican a sí mismos y escribir a sus an
 
 **Véase también:** [Iniciar una conversación o un grupo](help:user.collaborate.messages-new)
 
+### Buscar disponibilidad
+
+**Público:** Todos
+
+Quiere saber cuáles de los negocios que lista Descubrir tienen un puesto, una sala, una plaza de aparcamiento o una oficina libre para usted, y comparar sus precios.
+
+**Pasos**
+
+1. Busque en [Descubrir](app:/discover) los negocios a los que quiere preguntar.
+2. Toque **Buscar disponibilidad en estos negocios** arriba.
+3. Elija **Qué**, **Para cuántas personas** y las fechas (mañana si no las cambia), y toque **Buscar**. Toque **Detener** para quedarse solo con lo que ya ha llegado.
+4. Lea la respuesta de cada negocio bajo su nombre: **Disponible**, **Disponible, precio de lista**, **Sin sitio en esas fechas**, **No responde a esta búsqueda**, **No respondió** o **Respuesta caducada: busque de nuevo**.
+5. Toque **Abrir** junto a una oferta para leer la página del negocio y reservar allí.
+
+**Conviene saber**
+
+- Cada negocio responde por sí mismo. Una búsqueda no reserva nada: el negocio confirma su horario, sus normas y su aprobación cuando reserva.
+- Los precios solo se muestran uno al lado del otro cuando son por lo mismo: la misma unidad, lo que se ofrece, para cuántos, quién puede usarlo, el mismo trato fiscal y las tasas. **El más barato** marca el precio presupuestado más bajo aún vigente; una oferta que no puede compararse dice por qué.
+- Cuando un negocio no responde, la página dice que la búsqueda está incompleta. Nunca es lo mismo que no haber sitio.
+- La instalación decide si se ofrece esta búsqueda.
+
 ### Su perfil público
 
 **Público:** Todos
@@ -1597,7 +1618,7 @@ Usted quiere que las personas ajenas a sus espacios puedan leer unas palabras so
 
 **Conviene saber**
 
-- Cualquiera que tenga el enlace, con sesión iniciada o no, lee su nombre, su profesión y su biografía. Los datos de contacto, la presencia y los espacios siguen siendo privados.
+- Cualquiera que tenga el enlace, con sesión iniciada o no, lee su nombre. Su profesión y su presentación solo aparecen mientras **Sobre mí** se muestre a **Cualquiera con sesión iniciada**. Los datos de contacto, la presencia y los espacios siguen siendo privados.
 - Un enlace a un perfil retirado o desconocido dice **Este perfil no es público.**
 - **Cómo me ven los demás** muestra una vista previa de lo que ve cada público.
 
@@ -3456,7 +3477,7 @@ La **Cesta** lista lo que compra el cliente, en el orden en que se marca; vacía
 
 #### Teclas rápidas
 
-Cada artículo vendido en el mostrador es una tecla, del color que le da su grupo de artículos. Cuando los artículos tienen una categoría de caja, unas fichas encima de las teclas muestran una categoría a la vez; **Todos** muestra todas las teclas. Un lector escribe en **Escanear un código**: un código escaneado marca su artículo como una pulsación, y escanearlo otra vez añade uno más. Un código que no nombra nada, o un artículo que no es una tecla, se rechaza con palabras. En un teléfono o una tableta, el botón de la cámara junto al campo (**Escanear con la cámara**) lee los códigos de la misma forma y queda abierto para el siguiente; lo que la caja hace con cada código se dice bajo la cámara. Si la cámara no arranca, permita el acceso a la cámara para DesKilo en los ajustes del dispositivo.
+Cada artículo vendido en el mostrador es una tecla, del color que le da su grupo de artículos. Cuando los artículos tienen una categoría de caja, unas fichas encima de las teclas muestran una categoría a la vez; **Todos** muestra todas las teclas. Un lector escribe en **Escanear un código**: un código escaneado marca su artículo como una pulsación, y escanearlo otra vez añade uno más. Un código que no nombra nada, o un artículo que no es una tecla, se rechaza con palabras. En un teléfono o una tableta, el botón de la cámara junto al campo (**Escanear con la cámara**) lee los códigos de la misma forma y queda abierto para el siguiente; lo que la caja hace con cada código se dice bajo la cámara. Si la cámara no arranca, permita el acceso a la cámara para DesKilo en los ajustes del dispositivo. Una caja con las teclas dispuestas muestra las teclas que coloca su disposición; las fichas aparecen en una caja sin disposición.
 
 #### Artículos pesados
 
@@ -3495,6 +3516,8 @@ Una caja nueva se configura en la misma ficha que una existente: su **Sede**, **
 **Tique tras una venta**, en la ficha de una caja, fija qué hace la caja con el tique una vez hecha la venta: **Imprimirlo** lo imprime por sí solo en la impresora de tiques de la caja, **Abrirlo para compartir** lo abre para compartirlo, **Nada por sí solo** lo deja al cajero. **Según la impresora de tiques de este dispositivo** sigue el ajuste **Impresora de tickets** del dispositivo. Sea cual sea la elección, el cajero puede seguir imprimiendo o mostrando el tique.
 
 **El cajón se abre con**, en la ficha de una caja, indica qué abre el cajón de la caja, una sola elección por caja para que una impresora y un terminal nunca abran el mismo cajón: **La impresora de tiques** lo abre tras una venta en efectivo, **El terminal de caja** lo deja al terminal de la caja y ninguna impresora lo abre, **Nada: se abre a mano** no lo abre nada. **Según la impresora de este dispositivo** lo deja al ajuste **Impresora de tickets** del dispositivo, como antes. La impresora y el terminal solo se ofrecen si la empresa los usa. La tecla **Abrir el cajón** lo indica cuando el cajón de la caja no es el de su impresora.
+
+**Consola del terminal**, en la misma página, muestra lo que un terminal de caja está registrando ahora: la venta abierta más reciente del negocio, línea por línea, con el precio, el impuesto y el total que le da Deskilo. Solo muestra la venta; allí no se vende ni se cobra nada. Si no hay ninguna venta abierta en un terminal, lo dice.
 
 #### Abrir la caja
 
@@ -4720,6 +4743,7 @@ Un terminal de caja es la pequeña pantalla del mostrador que cobra. Lo conecta 
 - Solo el propietario de la empresa obtiene un código, aprueba un terminal o lo quita. Quien puede abrir la configuración ve la lista.
 - **Quitar** pone fin a la conexión de un terminal con la empresa. Para volver a usarlo, conéctelo con un código nuevo.
 - Escribir el código junto al QR (donde no hay cámara) muestra qué terminal es; para conectarlo, escanee su código QR. Un terminal cuyo código QR no se acepta para conectar necesita primero el nuevo firmware.
+- Un terminal que se conecta por USB, a través de la aplicación del ordenador al que está enchufado (por ahora el Elecrow CrowPanel Advance 10.1), se nombra al escanearlo y no recibe código de conexión: esa conexión se está preparando, y hasta entonces el terminal no podría usar un código.
 - Un código que un terminal equivocado presenta demasiadas veces se agota (5 veces por defecto). Ambos números están en la configuración de la empresa: **Código de conexión de un dispositivo: minutos** y **Código de conexión de un dispositivo: intentos**.
 - Un terminal solo vende para un cajero que lo autorizó desde su propia sesión. **Cajero de un dispositivo: minutos** (30 por defecto) fija cuánto dura una autorización, nunca más que la sesión del cajero; cerrar la sesión la termina.
 - **Vender en un terminal de caja.** En **Cajas y cajones**, **Terminales de caja** lista los terminales conectados para quien puede vender. Un terminal que **Pide un cajero** ofrece **Vender en este terminal a mi nombre**: desde entonces vende a su nombre hasta la hora indicada (**Usted vende en él hasta las** …). **Terminar** lo detiene; el terminal conserva su cesta y vuelve a pedir un cajero. En **Dispositivos**, cada terminal dice quién vende en él y hasta cuándo, y el propietario puede **Terminar**.
@@ -4727,6 +4751,7 @@ Un terminal de caja es la pequeña pantalla del mostrador que cobra. Lo conecta 
 - **Vista previa en el terminal** muestra lo que un terminal muestra del diseño publicado de su caja, antes de conectar un terminal (una vez elegida la caja) y en la ficha de cada terminal: cada página en las proporciones del terminal, las teclas que ejecuta y las que pone en gris con el motivo: un artículo que ya no se vende, una tecla de categoría cuya página no muestra, o una tecla que aún no ejecuta (solo en la caja de la aplicación).
 - **Etiqueta de precio**. En la tarjeta de un terminal conectado, **Uso** lo convierte en una **Caja** o una **Etiqueta de precio**. Una etiqueta muestra un artículo, elegido en **Artículo mostrado** entre los artículos que vende el negocio: su nombre y su precio, leídos de nuevo cada minuto. No vende nada y no pide ningún cajero. Un terminal que guarda un pago sigue siendo una caja hasta que ese pago se resuelve. Un artículo que ya no se vende deja la etiqueta vacía; cuando el terminal no llega al servidor, conserva el último precio y dice desde cuándo.
 - **Pantalla de puesto**. **Uso** también puede convertir un terminal conectado en la **Pantalla de puesto** de un lugar de su plano, elegido en **Puesto mostrado**: un asiento, una mesa, una sala o una planta. El terminal muestra el nombre del lugar, libre u ocupado con el horario de la reserva, y la próxima reserva del día; una reserva de la mesa, sala o planta que contiene el lugar también cuenta. Nunca muestra quién reservó. Muestra el código del lugar: quien lo escanea con la app Deskilo registra su llegada o reserva allí, como sí mismo. Cuando el terminal no llega al servidor, conserva lo último que mostraba y dice desde hace cuánto; nunca muestra libre un lugar que no pudo leer.
+- **Quiosco**. **Uso** puede convertir un terminal conectado en el **Quiosco** de una planta, elegida en **Planta mostrada**: una pantalla de pared en la entrada que muestra cada puesto de esa planta (las salas y mesas reservadas enteras, luego los puestos) libre u ocupado con la hora de la reserva, y la próxima reserva del día. Nunca muestra quién reservó. Un toque en un puesto abre su código: quien lo escanea con la app Deskilo se registra o reserva allí, en su propio nombre; la tarjeta se cierra sola al cabo de un minuto. Una planta con más puestos de los que muestra el terminal lo dice. Cuando el terminal no llega al servidor, conserva lo último que mostró y dice desde cuándo; nunca muestra libre un puesto que no pudo leer. Un terminal configurado para seguir la app (la placa de 10,1 pulgadas) cambia aquí entre **Caja** y **Quiosco**, sin nueva instalación.
 - **Una placa sin pantalla táctil** (la placa pequeña) se conecta sola. Configurada una vez para su red, muestra su código QR por sí misma: escanéelo, elija la caja y toque **Conectar**. En unos segundos aparece como **Pendiente de su aprobación**: apruébela y elija después en **Uso** si es una **Etiqueta de precio** o una **Pantalla de puesto**, y la placa lo muestra. Su código QR cambia cada vez que se muestra y cada pocos minutos mientras se muestra: solo el código QR que muestra ahora la conecta.
 - Un terminal que conserva un pago que no pudo confirmar lo indica en su ficha: el importe, el ticket y desde cuándo. **Quitar** lo quita igualmente, una vez que confirma tras leer qué ticket comprobar en la caja; un código que lo conectaría a otra caja espera hasta que ese pago se resuelva.
 - La ficha de cada terminal indica su firmware y **Último contacto** con la fecha y la hora en que el servidor supo de él por última vez, o **Aún sin contacto**. Es una hora, no una señal de que el terminal esté encendido: léala mirando el reloj.
@@ -5116,7 +5141,7 @@ Usted quiere que los miembros registren su llegada acercando una tarjeta, sin te
 - El gestor de credenciales también permite emitir una **Nueva credencial**, **Revocar** una y **Guardar como PDF** para imprimir. Una credencial revocada puede eliminarse definitivamente.
 - **Inicia mi sesión** está desactivado por defecto: una credencial que registra la llegada no inicia la sesión hasta que el miembro lo decida.
 - Cada miembro también puede crear su propia credencial en sus ajustes personales.
-- Seguridad del acceso con credencial: los PIN fallidos de todas las tarjetas del espacio comparten un límite, 50 por defecto durante la ventana de bloqueo (15 minutos por defecto). En los ajustes del espacio → Seguridad, un propietario puede reducirlo a 1–50. Al alcanzarlo, se pausa el acceso con credencial hasta que los intentos salgan de esa ventana y los propietarios reciben una alerta en los eventos. Los demás espacios siguen disponibles. El cuestionario guarda el límite elegido como respuesta para introducir en la aplicación.
+- Seguridad del acceso con credencial: los PIN fallidos de todas las tarjetas del espacio comparten un límite, 50 por defecto durante la ventana de bloqueo (15 minutos por defecto). En los ajustes del espacio → Seguridad, un propietario puede reducirlo a 1–50. Al alcanzarlo, se pausa el acceso con credencial hasta que los intentos salgan de esa ventana y los propietarios reciben una alerta en los eventos. Los demás espacios siguen disponibles.
 - Al gestionar las credenciales de un miembro, un aviso pide renovar el PIN si su longitud registrada está por debajo del mínimo actual o se desconoce porque se creó antes del registro de longitud. Los PIN antiguos siguen funcionando hasta que su titular los cambie; el gestor no muestra el PIN ni su hash.
 
 **Véase también:** [Una tableta de pared para registrar la llegada](help:user.kiosk.mode)
@@ -5826,6 +5851,7 @@ Vende algo que no es un puesto: una taquilla, impresión, café. Lo da de alta u
 - Un servicio que procede de un stock muestra cuántas unidades quedan, o **Agotado**.
 - Para registrar uno a un miembro, use **Añadir un servicio** en su ficha.
 - **Mostrar en nuestra página pública**: la página pública, su ficha en Descubrir y la búsqueda por servicio recogen los 12 primeros servicios públicos, en el orden de la lista de servicios (categoría y luego nombre). La lista indica cuántos servicios son públicos y señala los que la página no muestra.
+- **Condiciones de comparación**: una vez público un servicio, indique por qué se entiende su precio, qué ofrece, para cuántas personas, quién puede contratarlo y los cargos adicionales. Los visitantes solo comparan su precio con el de otro lugar si se indica cada una de estas condiciones, en la misma moneda; una condición en **No indicado** muestra el servicio por separado, nunca clasificado.
 
 **Véase también:** [Accesorios](help:user.money.accessories) · [La ficha del miembro](help:user.members.page)
 
@@ -8440,7 +8466,7 @@ Usted quiere tener los datos a mano para que configurar lleve minutos y no días
 - Puede abrir sin la identidad legal ni los datos bancarios; los necesitará antes de la primera factura.
 - Haga primero el croquis en papel. La aplicación dibuja plantas, salas, mesas y asientos; es más rápido introducir un plano que ya ha pensado.
 
-**Véase también:** [Preparar un espacio con el cuestionario de configuración](help:user.start.questionnaire)
+**Véase también:** [Responder a las preguntas de configuración en la aplicación](help:setup.features.profiles)
 
 ### Decisiones difíciles de deshacer
 
@@ -8647,6 +8673,7 @@ En este capítulo:
 - [Desactivar no borra nada](help:setup.features.off)
 - [Beta, Sin evaluar y la pregunta antes de activar](help:setup.features.maturity)
 - [Tres puntos de partida](help:setup.features.profiles)
+- [Complementos junto a los niveles](help:setup.features.additions)
 - [El orden para activar las cosas](help:setup.features.order)
 - [Active una función con seguridad](help:setup.features.safely)
 - [Evite funciones que se contradicen](help:setup.features.consistency)
@@ -8815,11 +8842,24 @@ En el momento de escribir esto, la mayoría de las funciones figuran como **Sin 
 
 **Público:** Propietario · Copropietario
 
-Elija lo que hace el espacio con las preguntas agrupadas sobre reservas, dinero y funcionamiento diario. Los controles para revisar y aplicar permanecen visibles al desplazarse. Revise cuántos ajustes cambiarían y sus efectos concretos antes de aplicar; responder no modifica el espacio. Los niveles detallados y los inicios rápidos están en la sección avanzada. Un nivel elegido expresamente se conserva al responder otras preguntas; la acción de niveles recomendados permite volver a las sugerencias. «Aún no lo sé» conserva la respuesta anterior e impide aplicar hasta resolverla; esta elección se guarda con sus respuestas. Una respuesta que no dio usted mismo indica su origen bajo su pregunta (supuesta por lo que el negocio ya hace, respondida antes de que las respuestas guardaran su origen, propuesta por su tipo de negocio o leída de la ficha del negocio) hasta que la confirme o la cambie. El cuestionario sin conexión sigue la misma regla y bloquea la exportación si queda una respuesta sin resolver.
+Elija lo que hace el espacio con las preguntas agrupadas sobre reservas, dinero y funcionamiento diario. Los controles para revisar y aplicar permanecen visibles al desplazarse. Revise cuántos ajustes cambiarían y sus efectos concretos antes de aplicar; responder no modifica el espacio. Los niveles detallados y los inicios rápidos están en la sección avanzada. Un nivel elegido expresamente se conserva al responder otras preguntas; la acción de niveles recomendados permite volver a las sugerencias. «Aún no lo sé» conserva la respuesta anterior e impide aplicar hasta resolverla; esta elección se guarda con sus respuestas. Una respuesta que no dio usted mismo indica su origen bajo su pregunta (supuesta por lo que el negocio ya hace, respondida antes de que las respuestas guardaran su origen, propuesta por su tipo de negocio o leída de la ficha del negocio) hasta que la confirme o la cambie. Una vez guardado el régimen de IVA en la página de la identidad legal, es él quien dice si el negocio está registrado a efectos del IVA. Las respuestas que trae un archivo (el de un espacio de trabajo importado, por ejemplo) llegan para confirmarlas, nunca como suyas.
 
 Usted no quiere decidir cien cosas. Aquí tiene tres puntos de partida realistas; cada uno enumera exactamente lo que está activado. Elija el más cercano y ajuste después.
 
 El primero no necesita plantilla. El segundo es la plantilla lista para usar de la aplicación. El tercero se construye con las propias funciones. Se nombran por lo que ofrecen, no por un tamaño.
+
+### Complementos junto a los niveles
+
+**Público:** Propietario · Copropietario
+
+Un nivel es un paso dentro de un proceso; un complemento es una capacidad que activa o desactiva por separado, una vez que su proceso alcanza el nivel que necesita. Hay seis: **Una tableta en la entrada** (reservas, desde el nivel simple), **Recordatorios de pago**, **Bonos**, **Pases de invitado** y **Diseño de documentos** (dinero, desde las facturas), y **Existencias** (compras, desde los gastos). Están en la sección avanzada, cada uno bajo su proceso, con su interruptor y una frase sobre lo que hace.
+
+- **Personalizado.** Cuando solo algunas funciones de un complemento están activas, lo indica y queda así hasta que lo cambie: responder preguntas o cambiar un nivel nunca lo toca.
+- **Propuesto.** Emitir facturas propone los cuatro complementos de dinero; cada uno queda desactivado hasta que lo active.
+- **Necesita antes.** Un complemento cuya función principal sigue desactivada no se aplica; indica lo que necesita antes.
+- **Elecciones anteriores.** Un espacio, un archivo o una plantilla anterior a los complementos conserva todo lo que tenía: sus niveles se leen como se entendían entonces, con los complementos que incluían, y un inicio rápido activa esos complementos con sus niveles.
+- **El asistente.** Un asistente conectado también puede activar o desactivar un complemento, por su nombre; como con los niveles, usted confirma antes el cambio en la aplicación.
+- **Archivos.** Un archivo de espacio de trabajo importado indica el estado de cada complemento; un complemento desconocido para esta aplicación se conserva tal cual.
 
 ### Unos pocos lugares compartidos
 
@@ -9785,7 +9825,7 @@ Quiere saber qué le pedirá el IVA antes de activarlo.
 - El servidor calcula cada declaración a partir de sus facturas, cobros y devengos. Preséntela usted mismo ante la administración tributaria y márquela como presentada con la referencia del justificante: la aplicación no transmite nada.
 - Elija con qué frecuencia declara en **Periodo de declaración del IVA**, en la identidad legal. Un periodo presentado queda bloqueado: lo que cambie en él después se declara como corrección en la declaración siguiente.
 - El diario de declaraciones tiene su propia serie de numeración.
-- En el cuestionario de configuración, un tipo del 0 % indica si es **Tipo cero**, **Exento** o **No sujeto al IVA**; un tipo exento o no sujeto elige su **Motivo de exención** de una lista; cada servicio elige uno de los tipos, y dos tipos nunca llevan el mismo nombre. La exportación espera a que cada servicio tenga su tipo.
+- En el tipo de IVA, un tipo del 0 % indica si es **Tipo cero**, **Exento** o **No sujeto al IVA**; un tipo exento o no sujeto elige su **Motivo de exención** de una lista; cada servicio elige uno de los tipos, y dos tipos nunca llevan el mismo nombre.
 
 **Véase también:** [Régimen de IVA](help:user.money.vat.regime) · [Cuándo se devenga el IVA](help:user.money.vat.due)
 

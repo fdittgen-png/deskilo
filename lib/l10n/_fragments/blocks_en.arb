@@ -31,5 +31,13 @@
   "blockPersonDone": "Blocked.",
   "@blockPersonDone": {
     "description": "Shown as a text in block person (directory)."
+  },
+  "blockedUnblockFailed": "This person could not be unblocked. Try again.",
+  "@blockedUnblockFailed": {
+    "description": "#4810 error when unblocking a person failed."
+  },
+  "blockedUnnamed": "Unnamed person",
+  "@blockedUnnamed": {
+    "description": "#4810 a blocked person whose name is unknown, instead of their id."
   }
 }

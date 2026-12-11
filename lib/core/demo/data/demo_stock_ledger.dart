@@ -25,6 +25,7 @@ import 'demo_stock_config_commands.dart';
 import 'demo_stock_ids.dart';
 import 'demo_unit_conversions.dart';
 import 'money/demo_standalone_invoice_commands.dart' show DemoInvoiceGoods;
+import 'till/demo_till_goods.dart';
 
 // #4366 -- the beans are weighed at the counter and sit under their own key colour; the till categories are the shop's shelves, named by their codes (the Demo drawer keeps them).
 const _beans = StockItem(id: 'demo-item-beans', name: 'Coffee beans', unit: 'kg', tillCategory: 'coffee', quickKeyColour: '#6d4c41', soldByWeight: true);
@@ -82,7 +83,7 @@ typedef DemoStockPost = StockPost;
 
 /// The in-memory goods ledger of the reference business: the domain's [StockLedger], seeded with the story and
 /// reading the places and units of the Demo's configuration.
-class DemoStockLedger implements DemoInvoiceGoods {
+class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   DemoStockLedger(this.workspaceId, this._config, [DateTime Function()? now, this.candidates, UnitConversions? conversions]) {
     core = StockLedger(
       workspaceId,
@@ -93,6 +94,8 @@ class DemoStockLedger implements DemoInvoiceGoods {
       clock: now ?? (() => _anchor),
       prefix: 'demo',
     );
+    // #4873 -- the seeded story is dated back from the Demo's day (its clock), never from a fixed month after it
+    final anchor = now?.call() ?? _anchor;
     for (final s in _stories.reversed) {
       core.book(
         DemoStockPost(
@@ -104,7 +107,7 @@ class DemoStockLedger implements DemoInvoiceGoods {
           from: s.from ?? DemoStockPlace.supplier,
           to: s.to,
           reason: s.reason,
-          at: _anchor.subtract(Duration(days: s.daysAgo)),
+          at: anchor.subtract(Duration(days: s.daysAgo)),
         ),
       );
     }
@@ -116,7 +119,7 @@ class DemoStockLedger implements DemoInvoiceGoods {
         toLocationId: DemoStockPlace.branch,
         toCode: 'BRANCH',
         status: 'loaded',
-        loadedAt: _anchor,
+        loadedAt: anchor,
         revision: 1,
         lines: [
           StockTransferLine(
@@ -147,6 +150,7 @@ class DemoStockLedger implements DemoInvoiceGoods {
   /// The shop's items and the ones its owner has started keeping since.
   List<StockItem> get itemList => [...items, ...?candidates?.added];
 
+  @override
   bool mine(String id) => id == workspaceId;
   DateTime get today => core.today;
   List<StockMovementRow> get movements => core.movements;
@@ -196,6 +200,12 @@ class DemoStockLedger implements DemoInvoiceGoods {
       _sell([
         for (final (i, l) in lines.indexed) (n: i + 1, itemId: l.itemId, quantity: l.quantity),
       ], {'goods_delivery': deliveryId});
+
+  /// #4811 -- the goods of a counter sale leave the main store (the business's selling place, MAIN, where the Demo's
+  /// tills sell from) for the customer, linked to the receipt, as counter_receipt_finalize posts them.
+  @override
+  Future<Map<int, List<LineTrack>>> sellAtCounter(String receiptId, List<DemoCounterGoodsLine> lines) =>
+      _sell(lines, {'counter_receipt': receiptId});
 
   Future<Map<int, List<LineTrack>>> _sell(
     List<({int n, String itemId, ExactQuantity quantity})> lines,

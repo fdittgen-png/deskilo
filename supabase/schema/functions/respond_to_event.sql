@@ -24,13 +24,13 @@ begin
      and not public.booking_event_visible(v_event.workspace_id, v_event.reservation_id) then
     v_event := null;
   end if;
-  if v_event.id is null then raise exception 'unknown event'; end if;
+  if v_event.id is null then raise exception 'unknown event' using errcode = 'DKN01', detail = '{"reason": "event"}'; end if;
   if v_event.status <> 'pending' then raise exception 'already decided' using errcode = 'DKD01'; end if;
 
   select m.* into v_caller from public.members m
     where m.workspace_id = v_event.workspace_id and m.user_id = auth.uid()
       and m.status = 'active';
-  if v_caller.id is null then raise exception 'not a member'; end if;
+  if v_caller.id is null then raise exception 'not a member' using errcode = 'DKN01', detail = '{"reason": "member"}'; end if;
   -- #4146 -- a decision needs the right to read the event; the owner always
   -- decides. A request to join is read as its reviewer, never by being its
   -- member (#4143).
@@ -55,9 +55,9 @@ begin
       into v_policy;
   end if;
 
-  v_subject_decides := v_event.type = 'reservation'
-    or (v_event.type in ('payment','service_charge','usage_record_delete')
-        and v_event.actor_member_id <> v_event.subject_member_id);
+  -- #4881 -- the subject's say decides only what someone else did to them: never their own request
+  v_subject_decides := v_event.type in ('reservation','payment','service_charge','usage_record_delete')
+    and v_event.actor_member_id <> v_event.subject_member_id;
 
   select count(*) into v_pool_size from public.members m
     where m.workspace_id = v_event.workspace_id and m.status = 'active'
@@ -97,7 +97,7 @@ begin
   elsif v_in_pool then
     null;
   else
-    raise exception 'you are not an eligible validator for this event';
+    raise exception 'you are not an eligible validator for this event' using errcode = 'DKN01';
   end if;
 
   insert into public.event_decisions (event_id, member_id, decision)
@@ -213,7 +213,6 @@ begin
     elsif v_event.type = 'invoice_payment' then
       update public.invoice_matches set status = 'confirmed'
         where event_id = v_event.id;
-      -- #506 — a validated ADDITIONAL payment lands on the aggregate.
       if coalesce(v_event.payload->>'additional', 'false') = 'true' then
         update public.invoice_matches m
           set paid_cents = m.paid_cents + jr.amount_cents,
@@ -233,9 +232,6 @@ begin
         where id = (v_event.payload->>'reservation_id')::uuid
           and status in ('reserved','checked_in','completed');
     elsif v_event.type = 'invoice_writeoff' then
-      -- #504 — the validated write-off: the remainder is forgiven and
-      -- the invoice finally reads CLOSED (partially paid, remainder
-      -- cancelled).
       update public.invoice_matches
         set writeoff_at = now(), writeoff_event_id = v_event.id
         where invoice_id = (v_event.payload->>'invoice_id')::uuid

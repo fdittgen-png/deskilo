@@ -54,12 +54,19 @@ select is_empty(
 -- EXECUTE grant, so every migration ends with `revoke execute … from
 -- public, anon`. This proves the revokes landed rather than that they
 -- were typed.
+--
+-- #2833 (ADR 0055 §2, the owner's decision of 10 December 2026): the one
+-- exception is a published anonymous read, the RPC of a public network
+-- operation marked anonymous and a read. The list below is the catalogue's
+-- (test/lint/definer_caller_guard_test.dart keeps them equal); each such
+-- function writes nothing but its own counter table.
 select is_empty(
   $$ select p.proname
        from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and p.prosecdef
-        and has_function_privilege('anon', p.oid, 'EXECUTE') $$,
-  'no SECURITY DEFINER function in public is executable by anon'
+        and has_function_privilege('anon', p.oid, 'EXECUTE')
+        and p.proname <> all (array['public_availability_read', 'public_network_descriptor']) $$,
+  'no SECURITY DEFINER function in public is executable by anon, other than the published anonymous reads'
 );
 
 -- 4. Every definer function pins its search_path.

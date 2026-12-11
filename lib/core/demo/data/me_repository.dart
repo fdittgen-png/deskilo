@@ -328,6 +328,8 @@ class FakeMeRepository implements MeRepository, WorkspaceAccessRepository {
         PreviewAudience.signedIn => _view(_me, const {}, signedIn: true),
         // Only me: everything, as I see myself.
         PreviewAudience.nobody => _view(_me, null, signedIn: true, owner: true),
+        // #4809 -- the preview reads the published card itself; never asked here.
+        PreviewAudience.public => const AccountView(),
       };
 
   @override
@@ -353,10 +355,14 @@ class FakeMeRepository implements MeRepository, WorkspaceAccessRepository {
   Future<PublicPerson?> publicPerson(String userId) async {
     final account = accounts[userId];
     if (account == null || !published.contains(userId)) return null;
+    // #4809 -- as the server's card: the profession and the bio only while About is shown to anyone signed in.
+    final about =
+        account.visibility.of(VisibilityField.about).audience ==
+        VisibilityAudience.signedIn;
     return PublicPerson(
       name: account.name,
-      profession: account.profession,
-      bio: account.bio,
+      profession: about ? account.profession : '',
+      bio: about ? account.bio : '',
     );
   }
 }
@@ -387,9 +393,14 @@ class FakeLinkedMeRepository implements LinkedMeRepository {
   Future<void> setVisibility(
     String source,
     VisibilityField field,
-    FieldAudience audience,
-  ) async {
+    FieldAudience audience, {
+    FieldAudience? expected,
+  }) async {
     if (unavailable.contains(source)) throw StateError('server unavailable');
+    final held = (linkedVisibility[source] ?? MyVisibility.defaults).of(field);
+    if (expected != null && !_sameAudience(held, expected)) {
+      throw const VisibilityConflict();
+    }
     // 0392 — the same cap as at home; chosen spaces are not offered there.
     if (!field.allowedAudiences.contains(audience.audience) ||
         audience.audience == VisibilityAudience.chosenSpaces) {
@@ -400,3 +411,9 @@ class FakeLinkedMeRepository implements LinkedMeRepository {
             .withField(field, audience);
   }
 }
+
+/// #4810 -- the same choice: one audience, and the same spaces when it names some.
+bool _sameAudience(FieldAudience a, FieldAudience b) =>
+    a.audience == b.audience &&
+    a.workspaces.length == b.workspaces.length &&
+    a.workspaces.containsAll(b.workspaces);

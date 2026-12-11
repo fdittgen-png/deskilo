@@ -3062,6 +3062,48 @@ abstract class AppLocalizations {
   /// **'Add closure day'**
   String get availabilityAddClosure;
 
+  /// #2833 shown apart: a session without its minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'not compared: no duration stated'**
+  String get availabilityApartCoveredTime;
+
+  /// #2833 shown apart: eligibility not stated.
+  ///
+  /// In en, this message translates to:
+  /// **'not compared: who may take it is not stated'**
+  String get availabilityApartEligibility;
+
+  /// #2833 shown apart: the quote expired.
+  ///
+  /// In en, this message translates to:
+  /// **'not compared: the quote expired'**
+  String get availabilityApartExpired;
+
+  /// #2833 shown apart: mandatory fees not stated.
+  ///
+  /// In en, this message translates to:
+  /// **'not compared: fees not stated'**
+  String get availabilityApartFees;
+
+  /// #2833 shown apart: for how many is not stated.
+  ///
+  /// In en, this message translates to:
+  /// **'not compared: no party size stated'**
+  String get availabilityApartPartySize;
+
+  /// #2833 shown apart: what is offered is not stated.
+  ///
+  /// In en, this message translates to:
+  /// **'not compared: no resource stated'**
+  String get availabilityApartResource;
+
+  /// #2833 an offer shown apart because its unit is not stated.
+  ///
+  /// In en, this message translates to:
+  /// **'not compared: no unit stated'**
+  String get availabilityApartUnit;
+
   /// Section header above the list of one-off closure days
   ///
   /// In en, this message translates to:
@@ -3169,6 +3211,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open weekdays'**
   String get availabilityOpenWeekdays;
+
+  /// #2833 outcome: the business has room, quoted price.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get availabilityOutcomeAvailable;
+
+  /// #2833 outcome: the business's answer or quote no longer holds.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer expired: search again'**
+  String get availabilityOutcomeExpired;
+
+  /// #2833 outcome: the business has room; the price is its published rate, not a quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Available, list price'**
+  String get availabilityOutcomeIndicative;
+
+  /// #2833 outcome: the business checked and has no room.
+  ///
+  /// In en, this message translates to:
+  /// **'No room for these dates'**
+  String get availabilityOutcomeUnavailable;
+
+  /// #2833 outcome: the business did not answer in time.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not answer'**
+  String get availabilityOutcomeUnreachable;
+
+  /// #2833 outcome: the business does not answer this question.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not answer this search'**
+  String get availabilityOutcomeUnsupported;
+
+  /// #2833 Discover action that opens the availability search over the listed businesses.
+  ///
+  /// In en, this message translates to:
+  /// **'Search these businesses for availability'**
+  String get availabilitySearchAction;
+
+  /// #2833 marks the cheapest quoted current offer of a comparable group.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheapest'**
+  String get availabilitySearchCheapest;
+
+  /// #2833 the dates field.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get availabilitySearchDates;
+
+  /// #2833 banner: some businesses did not answer; never the same sentence as no results.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 business did not answer: this search is incomplete.} other{{count} businesses did not answer: this search is incomplete.}}'**
+  String availabilitySearchIncomplete(int count);
+
+  /// #2833 shown when the page has no businesses to ask.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the directory first: the businesses it lists are the ones asked.'**
+  String get availabilitySearchNoHosts;
+
+  /// #2833 no business that answered has room; never said for an incomplete search alone.
+  ///
+  /// In en, this message translates to:
+  /// **'None of the businesses that answered has room for these dates.'**
+  String get availabilitySearchNoneFound;
+
+  /// #2833 what the answers did not check.
+  ///
+  /// In en, this message translates to:
+  /// **'Each business confirms its opening hours, rules and approval when you book. A search books nothing.'**
+  String get availabilitySearchNotChecked;
+
+  /// #2833 opens the business's public page from its result.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get availabilitySearchOpenHost;
+
+  /// #2833 the party size field.
+  ///
+  /// In en, this message translates to:
+  /// **'For how many people'**
+  String get availabilitySearchParty;
+
+  /// #2833 error under the party size field.
+  ///
+  /// In en, this message translates to:
+  /// **'Between 1 and 1000 people'**
+  String get availabilitySearchPartyProblem;
+
+  /// #2833 button that opens the date range picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the dates'**
+  String get availabilitySearchPickDates;
+
+  /// #2833 the resource type asked for (desk, meeting room, parking, office).
+  ///
+  /// In en, this message translates to:
+  /// **'What'**
+  String get availabilitySearchResource;
+
+  /// #2833 stops a running search; what came back is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get availabilitySearchStop;
+
+  /// #2833 title of the availability search page.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for availability'**
+  String get availabilitySearchTitle;
 
   /// App-bar title of the owner availability editor and its settings tile
   ///
@@ -8148,6 +8310,12 @@ abstract class AppLocalizations {
   /// **'Invoice {number}'**
   String billInvoiceCard(String number);
 
+  /// Invoice balance: what the credit notes citing the invoice gave back
+  ///
+  /// In en, this message translates to:
+  /// **'Credited'**
+  String get billInvoiceCredited;
+
   /// Bill invoice card: validated instalments on a partially paid invoice
   ///
   /// In en, this message translates to:
@@ -9226,6 +9394,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Blocked people'**
   String get blockedPeopleTitle;
+
+  /// #4810 error when unblocking a person failed.
+  ///
+  /// In en, this message translates to:
+  /// **'This person could not be unblocked. Try again.'**
+  String get blockedUnblockFailed;
+
+  /// #4810 a blocked person whose name is unknown, instead of their id.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed person'**
+  String get blockedUnnamed;
 
   /// #4517 a cashier authorizes a till board
   ///
@@ -13461,6 +13641,12 @@ abstract class AppLocalizations {
   /// **'Amount (at most {left})'**
   String counterSaleRefundAmount(String left);
 
+  /// #4820 the refund sheet of a correction whose sale was paid by card: a card refund is made on the terminal and recorded as Other
+  ///
+  /// In en, this message translates to:
+  /// **'The sale was paid by card: give the money back on the payment terminal, then record it here as Other.'**
+  String get counterSaleRefundCardHint;
+
   /// #4185 the counter sale: card at the till, receipts, corrections, refunds, returns
   ///
   /// In en, this message translates to:
@@ -14907,6 +15093,12 @@ abstract class AppLocalizations {
   /// **'The demo is not available in this workspace.'**
   String get demoEntryUnavailable;
 
+  /// #4831 the demo cannot load because a new build was published since the page was opened.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of DesKilo was published since this page opened. Reload the page to open the demo.'**
+  String get demoNewVersion;
+
   /// #4009 the Demo first-run card: the Demo is one organisation of houses in several countries and currencies.
   ///
   /// In en, this message translates to:
@@ -14976,6 +15168,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment page (demonstration)'**
   String get demoProviderPageTitle;
+
+  /// #4831 reloads the page to fetch the published build.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get demoReloadPage;
 
   /// #1375 demo session: demoSessionBadge
   ///
@@ -15589,6 +15787,18 @@ abstract class AppLocalizations {
   /// **'This item is not sold in this business.'**
   String get devicePairingItemRefused;
 
+  /// #4761 Settings › Devices: a board is the kiosk of one level
+  ///
+  /// In en, this message translates to:
+  /// **'Kiosk: no level chosen'**
+  String get devicePairingKioskNoLevel;
+
+  /// #4761 Settings › Devices: a board is the kiosk of one level
+  ///
+  /// In en, this message translates to:
+  /// **'Kiosk: {level}'**
+  String devicePairingKioskOf(String level);
+
   /// #4455 Settings › Devices: when the server last heard from a till board; when arrives formatted
   ///
   /// In en, this message translates to:
@@ -15606,6 +15816,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This board needs the new firmware before it can be connected.'**
   String get devicePairingNeedsFirmware;
+
+  /// #4906 Settings › Devices: a scanned board whose network is set only over USB (no setup link yet); the code is claimed once it is online
+  ///
+  /// In en, this message translates to:
+  /// **'This board takes its Wi-Fi network only over its USB cable: if it is not on your network yet, connect it to a computer by USB and run the till setup tool first. The connection code works once the board is online.'**
+  String get devicePairingNetworkByUsb;
 
   /// #4455 Settings › Devices: a till board the server has not heard from yet
   ///
@@ -15730,6 +15946,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose the item the tag shows'**
   String get devicePairingPurposeItemRequired;
+
+  /// #4761 Settings › Devices: a board is the kiosk of one level
+  ///
+  /// In en, this message translates to:
+  /// **'Level shown'**
+  String get devicePairingPurposeLevel;
+
+  /// #4761 Settings › Devices: a board is the kiosk of one level
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the level the kiosk shows'**
+  String get devicePairingPurposeLevelRequired;
 
   /// #4473 Settings › Devices: a board is the seat display of one place
   ///
@@ -15878,6 +16106,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The 10 characters beside the board\'s QR code, for example 3DNGP-UN9CG.'**
   String get devicePairingTypeHelper;
+
+  /// #4906 Settings › Devices: a scanned board that connects over USB through the app on its computer (being built); no code is given
+  ///
+  /// In en, this message translates to:
+  /// **'This board connects over USB, through the app on the computer it is plugged into. That connection is being built: no connection code is given until then, since the board could not use one.'**
+  String get devicePairingUsbHost;
 
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
   ///
@@ -19181,6 +19415,18 @@ abstract class AppLocalizations {
     String keys,
   );
 
+  /// #4813 the notice after a request was accepted from the decisions list: what the decision did
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted: {what}'**
+  String eventDecidedAccepted(String what);
+
+  /// #4813 the notice after a request was declined from the decisions list
+  ///
+  /// In en, this message translates to:
+  /// **'Declined: {what}'**
+  String eventDecidedDeclined(String what);
+
   /// #4325 suffix of a notice whose transmission moved on.
   ///
   /// In en, this message translates to:
@@ -19458,7 +19704,7 @@ abstract class AppLocalizations {
   /// Reservation deletion requests (#492)
   ///
   /// In en, this message translates to:
-  /// **'{actor} asks to delete the booking of {date} ({state})'**
+  /// **'{actor} asks to cancel the booking of {date} ({state})'**
   String eventReservationDeleteLine(String actor, String date, String state);
 
   /// Reservation deletion requests (#492)
@@ -21740,6 +21986,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reservations never checked in or out complete themselves once their time has passed.'**
   String get featureAutoCheckInOutDesc;
+
+  /// #2833 Features screen: what the availability search does and that it books nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the published businesses whether they have a desk, a room, a parking place or an office free for you, and compare their prices side by side. Each business answers for itself; a search books nothing.'**
+  String get featureAvailabilitySearchDesc;
+
+  /// #2833 Features screen: the person's search of the businesses' own availability, an installation flag.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for availability'**
+  String get featureAvailabilitySearchTitle;
 
   /// #2454 feature availability by country
   ///
@@ -26113,11 +26371,35 @@ abstract class AppLocalizations {
   /// **'Make admin'**
   String get groupMakeAdmin;
 
+  /// #4810 the label of a group's name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get groupNameLabel;
+
+  /// #4810 a group name left blank.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the group a name.'**
+  String get groupNameNeeded;
+
+  /// #4810 a group name another group (one of mine, Favorites or Other) already has.
+  ///
+  /// In en, this message translates to:
+  /// **'A group already has this name.'**
+  String get groupNameTaken;
+
   /// messenger: creating a group of people
   ///
   /// In en, this message translates to:
   /// **'Add at least one person.'**
   String get groupNeedsPeople;
+
+  /// #4810 title of the dialog that creates one of my groups.
+  ///
+  /// In en, this message translates to:
+  /// **'New group'**
+  String get groupNewTitle;
 
   /// messenger: creating a group of people
   ///
@@ -28350,6 +28632,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your places\' messages'**
   String get inboxSourceWorkspaces;
+
+  /// #4735 explains that these features are the installation's, not a business's
+  ///
+  /// In en, this message translates to:
+  /// **'What this installation offers every person, whatever business they belong to. A business cannot switch these.'**
+  String get installationFeaturesIntro;
+
+  /// #4735 the platform owner's switches for the installation's own features (the person's own layer)
+  ///
+  /// In en, this message translates to:
+  /// **'Features of this installation'**
+  String get installationFeaturesTitle;
 
   /// #2145 assistant onboarding: instanceAccessTitle
   ///
@@ -32957,6 +33251,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Legal notes'**
   String get invoicingLegalNotes;
+
+  /// #4860 — the month to invoice: the months that become credit notes (a negative total), their count and amount as a positive figure. {amount} arrives formatted: the amounts per currency, as the app formats money.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 credit note {amount}} other{{count} credit notes {amount}}}'**
+  String invoicingMonthCreditNotes(int count, String amount);
+
+  /// #4860 — the month to invoice: the months that become invoices, their count and amount, never netted with the credit notes. {amount} arrives formatted: the amounts per currency, as the app formats money.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 invoice {amount}} other{{count} invoices {amount}}}'**
+  String invoicingMonthInvoices(int count, String amount);
 
   /// #3587 More menu
   ///
@@ -39021,6 +39327,48 @@ abstract class AppLocalizations {
   /// **'Your address is active.'**
   String get meCalendarFeedActive;
 
+  /// #4808 what switching to full detail shows, and to whom.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with your calendar address will read every titled date and the businesses\' names.'**
+  String get meCalendarFeedAskFullBody;
+
+  /// #4808 confirms switching the feed to full detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Show details'**
+  String get meCalendarFeedAskFullConfirm;
+
+  /// #4808 confirmation before an active feed switches from busy to full detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Show every detail?'**
+  String get meCalendarFeedAskFullTitle;
+
+  /// #4808 what removing the address breaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Every calendar subscribed to it stops receiving your dates.'**
+  String get meCalendarFeedAskRemoveBody;
+
+  /// #4808 confirmation before the feed address is removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the address?'**
+  String get meCalendarFeedAskRemoveTitle;
+
+  /// #4808 what renewing the address breaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendars subscribed with the old address stop receiving your dates until they subscribe again with the new one.'**
+  String get meCalendarFeedAskRenewBody;
+
+  /// #4808 confirmation before the feed address is renewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new address?'**
+  String get meCalendarFeedAskRenewTitle;
+
   /// #4735 M2 the title every busy time carries in the other calendar
   ///
   /// In en, this message translates to:
@@ -39194,6 +39542,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calendar'**
   String get meCalendarTitle;
+
+  /// #3634 Me Next up: the state chip of a class still to come that the person holds a place in
+  ///
+  /// In en, this message translates to:
+  /// **'Booked'**
+  String get meCommitmentBooked;
+
+  /// #3634 Me Next up: until when a class can be cancelled without losing what paid it (a day and time in the business's zone)
+  ///
+  /// In en, this message translates to:
+  /// **'Free cancellation until {time}'**
+  String meCommitmentCancelBy(String time);
+
+  /// #3634 Me Next up: the kind word of a class the person holds a place in, before its teacher and business
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get meCommitmentKindSession;
 
   /// #2552 the scope badge in the personal shell's header: this is the person's own layer, never a space.
   ///
@@ -39675,6 +40041,12 @@ abstract class AppLocalizations {
   /// **'Decline'**
   String get meMeetingDecline;
 
+  /// #4805 the day a meeting ends, when it runs past midnight or over several days.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on'**
+  String get meMeetingEndDay;
+
   /// #4735 M3 the meeting form: the end is before the start or over a week later
   ///
   /// In en, this message translates to:
@@ -39693,11 +40065,17 @@ abstract class AppLocalizations {
   /// **'{from} – {to}'**
   String meMeetingFromTo(String from, String to);
 
-  /// #4735 M3 the meeting sheet: the meeting is not there for the person any more (a block, never theirs)
+  /// #4806 refusal: the meeting was called off or removed meanwhile.
   ///
   /// In en, this message translates to:
-  /// **'This meeting is no longer in your calendar.'**
+  /// **'This meeting is no longer there: it was called off or removed meanwhile.'**
   String get meMeetingGone;
+
+  /// #4806 the guest holds the most open invitations from this organiser; removing them does not help.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already has as many of your invitations waiting for an answer as can be. Wait for their answers before inviting them again.'**
+  String meMeetingGuestInvitationsCap(String name);
 
   /// #4735 M3 the guest search: the search field
   ///
@@ -39711,11 +40089,23 @@ abstract class AppLocalizations {
   /// **'One of the guests can no longer be invited. Take them away and save again.'**
   String get meMeetingGuestUnavailable;
 
+  /// #4806 the refused guest named.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can no longer be invited. Take them away and save again.'**
+  String meMeetingGuestUnavailableNamed(String name);
+
   /// #4735 M3 the meeting form and sheet: its guests
   ///
   /// In en, this message translates to:
   /// **'Guests'**
   String get meMeetingGuests;
+
+  /// #4806 after a save, the guests the server left out because they no longer accept invitations.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. No longer invited, as they no longer accept invitations: {names}.'**
+  String meMeetingGuestsDropped(String names);
 
   /// #4735 M3 the meeting form: a web address to join at
   ///
@@ -39806,6 +40196,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This is too long.'**
   String get meMeetingTooLong;
+
+  /// #4806 refusal: the person has the most upcoming meetings the server keeps; retrying cannot help.
+  ///
+  /// In en, this message translates to:
+  /// **'You have as many meetings to come as can be kept. Remove one before adding another.'**
+  String get meMeetingTooMany;
 
   /// #4735 M3 the meeting form: over fifty guests
   ///
@@ -40256,6 +40652,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Help and assistant'**
   String get meUtilityHelp;
+
+  /// #3634 Me Next up: the button that leaves the waiting list or declines an offered place
+  ///
+  /// In en, this message translates to:
+  /// **'Give up'**
+  String get meWaitingGiveUp;
+
+  /// #3634 Me Next up: the question before leaving a waiting list: the class, the business and its day and time
+  ///
+  /// In en, this message translates to:
+  /// **'Give up your place for {what} at {business}, {when}?'**
+  String meWaitingGiveUpConfirm(String what, String business, String when);
+
+  /// #3634 Me Next up: said once the person left a waiting list, naming the class
+  ///
+  /// In en, this message translates to:
+  /// **'You gave up your place for {what}'**
+  String meWaitingGivenUp(String what);
+
+  /// #3634 Me Next up: a place offered to the person from the waiting list, held until a time of the business's day
+  ///
+  /// In en, this message translates to:
+  /// **'A place is held for you until {time}'**
+  String meWaitingOfferedUntil(String time);
+
+  /// #3634 Me Next up: a place on a class's waiting list; position is its rank, already written as a number
+  ///
+  /// In en, this message translates to:
+  /// **'No. {position} on the waiting list'**
+  String meWaitingPosition(String position);
+
+  /// #3634 Me Next up: the button that takes an offered place
+  ///
+  /// In en, this message translates to:
+  /// **'Take the place'**
+  String get meWaitingTake;
+
+  /// #3634 Me Next up: said once an offered place is booked, naming the class and the business
+  ///
+  /// In en, this message translates to:
+  /// **'Booked: {what} at {business}'**
+  String meWaitingTaken(String what, String business);
+
+  /// #3634 Me Next up: the heading of the places the person waits for or is offered
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a place'**
+  String get meWaitingTitle;
 
   /// #3545 First visit: the line under the welcome heading.
   ///
@@ -49219,6 +49663,12 @@ abstract class AppLocalizations {
   /// **'This profile is not public.'**
   String get publicPersonUnavailable;
 
+  /// #4810 error when publishing or withdrawing the public profile failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your public profile could not be changed. Try again.'**
+  String get publicProfileChangeFailed;
+
   /// Public profile: Contacts.
   ///
   /// In en, this message translates to:
@@ -49252,7 +49702,7 @@ abstract class AppLocalizations {
   /// Shown as the text in public profile tile (me).
   ///
   /// In en, this message translates to:
-  /// **'Anyone with the link reads your name, profession and bio.'**
+  /// **'Anyone with the link reads your name; your profession and bio too while About me is shown to “Anyone signed in”.'**
   String get publicProfileOn;
 
   /// Public profile: Overview.
@@ -49270,7 +49720,7 @@ abstract class AppLocalizations {
   /// Shown as the text in public profile tile (me).
   ///
   /// In en, this message translates to:
-  /// **'Anyone on the internet, signed in or not, will be able to read your name, profession and bio at your link. Your contact details, presence and places stay private.'**
+  /// **'Anyone on the internet, signed in or not, will be able to read your name at your link, and your profession and bio while About me is shown to “Anyone signed in”. Your contact details, presence and places stay private.'**
   String get publicProfilePublishBody;
 
   /// Shown as the text in public profile tile (me).
@@ -51387,11 +51837,35 @@ abstract class AppLocalizations {
   /// **'You record this answer as the issuer. It is not the customer\'s signature, and it invoices nothing.'**
   String get quoteIssuerRecordsNote;
 
+  /// #4817 the editor: one line as entered and what it comes to before VAT (the amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{line} = {amount}'**
+  String quoteLineComesTo(String line, String amount);
+
+  /// #4817 how a quote line reads: its quantity with its unit, times its unit price (both arrive formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} × {price}'**
+  String quoteLineReading(String quantity, String price);
+
+  /// #4817 a quote line's description and how it reads ("2 hours × 100.00 €"); both arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{description}: {detail}'**
+  String quoteLineWithDetail(String description, String detail);
+
   /// sales orders: an order made from an accepted quote (#4623 SO2)
   ///
   /// In en, this message translates to:
   /// **'Create the order'**
   String get quoteMakeOrder;
+
+  /// #4817 the editor: the lines' sum before VAT, while the quote is edited (VAT is set when it is sent; the amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'Before VAT: {amount}'**
+  String quoteNetSoFar(String amount);
 
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
@@ -51464,6 +51938,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send'**
   String get quoteSend;
+
+  /// #4817 under the send question: the lines that will go out follow
+  ///
+  /// In en, this message translates to:
+  /// **'It goes out with these lines:'**
+  String get quoteSendSavedBody;
+
+  /// #4817 the question before a quote is sent from its page: it goes out as it was last saved
+  ///
+  /// In en, this message translates to:
+  /// **'Send the quote as last saved?'**
+  String get quoteSendSavedTitle;
 
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
@@ -54507,6 +54993,12 @@ abstract class AppLocalizations {
   /// **'True on a credit note'**
   String get reportFieldMeaningCreditNote;
 
+  /// #4892 report guide: meaning of credited
+  ///
+  /// In en, this message translates to:
+  /// **'What the credit notes took off, once something was credited'**
+  String get reportFieldMeaningCredited;
+
   /// #3851 report guide: meaning of currency
   ///
   /// In en, this message translates to:
@@ -54596,6 +55088,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The document\'s number'**
   String get reportFieldMeaningNumber;
+
+  /// #4892 report guide: meaning of paid_so_far
+  ///
+  /// In en, this message translates to:
+  /// **'What was paid so far, once something was paid'**
+  String get reportFieldMeaningPaidSoFar;
 
   /// #966 report guide: meaning of payment_reference
   ///
@@ -54746,6 +55244,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The amount refunded'**
   String get reportFieldMeaningRefundTotal;
+
+  /// #4892 report guide: meaning of remaining_to_pay
+  ///
+  /// In en, this message translates to:
+  /// **'What is still to pay, once something was paid or credited'**
+  String get reportFieldMeaningRemainingToPay;
 
   /// #966 report guide: meaning of replaces
   ///
@@ -55674,7 +56178,7 @@ abstract class AppLocalizations {
   /// Reservation deletion requests (#492)
   ///
   /// In en, this message translates to:
-  /// **'Past or checked-in bookings are not deleted directly. An owner or admin will decide: was the check-in simply forgotten (the booking stays), or was it never used (it is removed)? Until they decide, the booking stays as it is; nothing is refunded or deleted automatically.'**
+  /// **'Past or checked-in bookings are not cancelled directly. An owner or admin will decide: was the check-in simply forgotten (the booking stays), or was it never used (it is removed)? Until they decide, the booking stays as it is; nothing is refunded or deleted automatically.'**
   String get reservationDeleteRequestExplain;
 
   /// Reservation deletion requests (#492)
@@ -55686,7 +56190,7 @@ abstract class AppLocalizations {
   /// Reservation deletion requests (#492)
   ///
   /// In en, this message translates to:
-  /// **'Deletion requested — an owner or admin will decide.'**
+  /// **'Cancellation requested — an owner or admin will decide.'**
   String get reservationDeleteSubmitted;
 
   /// Detail-sheet action opening the granularity-aware window edit (0033)
@@ -55724,6 +56228,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reservation limit reached — you already hold the maximum number of open reservations.'**
   String get reservationLimitError;
+
+  /// #4815 the request on a completed booking that was never used (#492): it asks to take the booking off the bill, never to cancel a visit that is over
+  ///
+  /// In en, this message translates to:
+  /// **'Not used? Ask to take it off the bill'**
+  String get reservationNotUsedRequestButton;
 
   /// Reservation details: a completed stay and its check-out time
   ///
@@ -57633,6 +58143,144 @@ abstract class AppLocalizations {
   /// **'Service charge settlement — {supplier}'**
   String serviceChargeSettlementOf(String supplier);
 
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Who may take it'**
+  String get serviceOfferEligibility;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone'**
+  String get serviceOfferEligibilityAnyone;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Members only'**
+  String get serviceOfferEligibilityMembers;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Fees on top'**
+  String get serviceOfferFees;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Fees every visitor pays on top of the price; 0 if there are none.'**
+  String get serviceOfferFeesHint;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'An amount of 0 or more.'**
+  String get serviceOfferFeesProblem;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Not stated'**
+  String get serviceOfferNotStated;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'For how many people'**
+  String get serviceOfferPartySize;
+
+  /// #2833 the service sheet: the terms a public price is compared by [not a count: max]
+  ///
+  /// In en, this message translates to:
+  /// **'Between 1 and {max} people.'**
+  String serviceOfferPartySizeProblem(int max);
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'What it offers'**
+  String get serviceOfferResource;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'An appointment'**
+  String get serviceOfferResourceAppointment;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'A class'**
+  String get serviceOfferResourceClass;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'A desk'**
+  String get serviceOfferResourceDesk;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'An event space'**
+  String get serviceOfferResourceEventSpace;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'A meeting room'**
+  String get serviceOfferResourceMeetingRoom;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'An office'**
+  String get serviceOfferResourceOffice;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'A parking place'**
+  String get serviceOfferResourceParking;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Visitors can compare this price with other places only when every term below is stated. Leave one empty and the service is shown on its own.'**
+  String get serviceOfferTermsHint;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Terms for comparison'**
+  String get serviceOfferTermsSection;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Price per'**
+  String get serviceOfferUnit;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get serviceOfferUnitDay;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get serviceOfferUnitMonth;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Session (its duration)'**
+  String get serviceOfferUnitSession;
+
   /// Shown as a text in services screen (money), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -58520,6 +59168,12 @@ abstract class AppLocalizations {
   /// **'Edit the product'**
   String get sessionProductEdit;
 
+  /// #4799 after a product's line on the studio's products page: its terms (a share of the month, a validity in months, a price by band) are edited in the use catalogue, so this page does not open it
+  ///
+  /// In en, this message translates to:
+  /// **'its terms are changed in the passes and memberships catalogue'**
+  String get sessionProductEditedInCatalogue;
+
   /// #3633 the session products editor
   ///
   /// In en, this message translates to:
@@ -59023,6 +59677,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add'**
   String get sessionTimetableAddShort;
+
+  /// #3631 the timetable entry sheet: the booked sessions ahead of an edited entry keep their time and place (the save never moves or cancels a booked session)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 booked session ahead keeps its time and place.} other{{count} booked sessions ahead keep their time and place.}}'**
+  String sessionTimetableBookedKept(int count);
 
   /// #3631 the timetable: sessionTimetableCapacity
   ///
@@ -61567,6 +62227,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The lines and their VAT are carried over from the regrouped invoices; the VAT declaration counts the originals once.'**
   String get settlementVatNote;
+
+  /// #3704 the carnets addition's name
+  ///
+  /// In en, this message translates to:
+  /// **'Carnets'**
+  String get setupAdditionCarnets;
+
+  /// #3704 its sentence
+  ///
+  /// In en, this message translates to:
+  /// **'Prepaid carnets of visits, sold and used.'**
+  String get setupAdditionCarnetsDesc;
+
+  /// #3704 an addition switched on whose parent feature is off: what it needs first
+  ///
+  /// In en, this message translates to:
+  /// **'It needs first: {features}'**
+  String setupAdditionConflict(String features);
+
+  /// #3704 an addition with some of its features on: kept as it is
+  ///
+  /// In en, this message translates to:
+  /// **'Custom: some of its features are on, some off; it stays as it is until you switch it.'**
+  String get setupAdditionCustom;
+
+  /// #3704 the door tablet addition's name
+  ///
+  /// In en, this message translates to:
+  /// **'A tablet at the door'**
+  String get setupAdditionDoorTablet;
+
+  /// #3704 the door tablet addition's sentence
+  ///
+  /// In en, this message translates to:
+  /// **'Members sign in at the door with a badge, a QR code or their photo.'**
+  String get setupAdditionDoorTabletDesc;
+
+  /// #3704 the guest passes addition's name
+  ///
+  /// In en, this message translates to:
+  /// **'Guest passes'**
+  String get setupAdditionGuestPasses;
+
+  /// #3704 its sentence
+  ///
+  /// In en, this message translates to:
+  /// **'Passes for guests of members.'**
+  String get setupAdditionGuestPassesDesc;
+
+  /// #3704 the payment reminders addition's name
+  ///
+  /// In en, this message translates to:
+  /// **'Payment reminders'**
+  String get setupAdditionPaymentReminders;
+
+  /// #3704 its sentence
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders for unpaid invoices, on a schedule, by e-mail.'**
+  String get setupAdditionPaymentRemindersDesc;
+
+  /// #3704 the report design addition's name
+  ///
+  /// In en, this message translates to:
+  /// **'Report design'**
+  String get setupAdditionReportDesign;
+
+  /// #3704 its sentence
+  ///
+  /// In en, this message translates to:
+  /// **'Your own layouts and texts for invoices and letters.'**
+  String get setupAdditionReportDesignDesc;
+
+  /// #3704 the stock addition's name
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get setupAdditionStock;
+
+  /// #3704 its sentence
+  ///
+  /// In en, this message translates to:
+  /// **'Goods kept in stock: lots, counts, labels and deliveries.'**
+  String get setupAdditionStockDesc;
+
+  /// #3704 an addition suggested by the invoices, left off
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested with your invoices: switch it on if you need it.'**
+  String get setupAdditionSuggested;
+
+  /// #3704 an addition id this app version does not know: kept
+  ///
+  /// In en, this message translates to:
+  /// **'Not known to this version of the app: kept as it is.'**
+  String get setupAdditionUnsupported;
+
+  /// #3704 the setup screen: the additions section's title
+  ///
+  /// In en, this message translates to:
+  /// **'Additions'**
+  String get setupAdditionsTitle;
 
   /// #3282 the collapsed section of the setup guide with the workspace settings, the feature switches and the plan editor.
   ///
@@ -65995,17 +66757,35 @@ abstract class AppLocalizations {
   /// **'hour'**
   String get standaloneUnitHour;
 
+  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} hour} other{{count} hours}}'**
+  String standaloneUnitHoursCount(num count);
+
   /// #4165 standalone invoice composer: standaloneUnitJob
   ///
   /// In en, this message translates to:
   /// **'job'**
   String get standaloneUnitJob;
 
+  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} job} other{{count} jobs}}'**
+  String standaloneUnitJobsCount(num count);
+
   /// #4165 standalone invoice composer: standaloneUnitPiece
   ///
   /// In en, this message translates to:
   /// **'piece'**
   String get standaloneUnitPiece;
+
+  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} piece} other{{count} pieces}}'**
+  String standaloneUnitPiecesCount(num count);
 
   /// #4068 Note under the balance tile when the balance is positive (a credit).
   ///
@@ -75024,6 +75804,12 @@ abstract class AppLocalizations {
   /// **'Exact amount'**
   String get tillCashExact;
 
+  /// #4820 the cash window: the quick amount that is the total itself; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Exact: {amount}'**
+  String tillCashExactAmount(String amount);
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -75035,6 +75821,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the amount given as a number.'**
   String get tillCashInvalid;
+
+  /// #4820 the cash window: the caption over the amounts a customer often hands over, the exact one first
+  ///
+  /// In en, this message translates to:
+  /// **'Quick amounts'**
+  String get tillCashQuick;
 
   /// #4514 the built-in reason: change for the drawer
   ///
@@ -75560,7 +76352,7 @@ abstract class AppLocalizations {
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
-  /// **'Float {float}, sales {sales}, paid in {paidIn}, paid out {paidOut}'**
+  /// **'Float {float}, cash sales {sales}, paid in {paidIn}, paid out {paidOut}'**
   String tillDrawerBreakdown(
     String float,
     String sales,
@@ -76282,6 +77074,12 @@ abstract class AppLocalizations {
   /// **'{quantity} in stock'**
   String tillKeyInStock(String quantity);
 
+  /// #4820 on a till key: the item's price for one unit; the amount arrives formatted, the unit as the item names it
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per {unit}'**
+  String tillKeyPrice(String amount, String unit);
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -76527,6 +77325,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A new layout is published for this till.'**
   String get tillLayoutNewPublished;
+
+  /// #4820 above the till's keys: its published layout keys no item the business sells (its category pages hold none)
+  ///
+  /// In en, this message translates to:
+  /// **'No key of this till\'s layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.'**
+  String get tillLayoutNoItemKey;
 
   /// #4448 the till layout editor
   ///
@@ -81312,6 +82116,12 @@ abstract class AppLocalizations {
   /// **'They see nothing of you.'**
   String get visibilityPreviewNothing;
 
+  /// #4809 preview audience: anyone on the internet, signed in or not, who reads the published public card.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone, signed in or not'**
+  String get visibilityPreviewPublic;
+
   /// Preview audience chip: anyone signed in.
   ///
   /// In en, this message translates to:
@@ -82217,6 +83027,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy ID'**
   String get workspaceCodeCopy;
+
+  /// #4879 the workspace code page in the Demo: in place of the QR code, which would name a real server with a code that exists only in the Demo
+  ///
+  /// In en, this message translates to:
+  /// **'In the Demo, this code joins nobody. Your own workspace shows the QR code your coworkers scan.'**
+  String get workspaceCodeDemoNoQr;
 
   /// Shown as the title in workspace code screen (workspace), and 1 other place.
   ///

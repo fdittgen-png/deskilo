@@ -7,6 +7,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import '../../../core/data/host_composition.dart';
 import 'reservation.dart';
 
 /// What a reservation booked: one of the four plan objects.
@@ -33,7 +34,7 @@ enum MyReservationPlaceKind {
 
 /// One of the person's own bookings, as the host that holds it answers.
 @immutable
-class MyReservationItem {
+class MyReservationItem implements HostRow {
   const MyReservationItem({
     required this.id,
     required this.workspaceId,
@@ -80,7 +81,9 @@ class MyReservationItem {
     );
   }
 
+  @override
   final String id;
+  @override
   final String workspaceId;
   final String workspaceName;
   final MyReservationPlaceKind placeKind;
@@ -89,6 +92,7 @@ class MyReservationItem {
   /// The place's name, or the substitution label of a deleted place; may
   /// be empty for an unnamed seat.
   final String placeLabel;
+  @override
   final DateTime startsAt;
   final DateTime endsAt;
   final ReservationStatus status;

@@ -35,6 +35,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/until_true.dart';
 import 'me_app.dart';
 
 const _other = 'https://coworkonti.example';
@@ -63,7 +64,8 @@ void main() {
     addTearDown(listener.close);
 
     final read = container.read(linkedServerSpacesProvider.future);
-    await pumpEventQueue();
+    await untilTrue(() => gated.asked.length >= 2,
+        reason: 'both servers are asked');
     expect(gated.asked, [_other, _down],
         reason: 'the second server is asked before the first one answers');
 
@@ -305,8 +307,9 @@ class _GatedSpaces implements LinkedMeRepository {
   Future<void> setVisibility(
     String source,
     VisibilityField field,
-    FieldAudience audience,
-  ) => Future.value();
+    FieldAudience audience, {
+    FieldAudience? expected,
+  }) => Future.value();
 }
 
 /// What the fake entry was asked, and how it answers.

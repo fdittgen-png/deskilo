@@ -3,7 +3,8 @@
 // #3633 (studio S4, PR 4) -- the passes and memberships, edited from Master data while the session passes are on: a pass is
 // added with its sessions, days and price; a membership asks for its quota, not for days; a pass without sessions or price
 // is refused under its fields and nothing is stored; a change made over someone else's is refused and the list read again;
-// a product is archived and brought back. It fits a phone.
+// a product is archived and brought back. It fits a phone. #4796: a membership with a period and no quota is refused,
+// never saved as unlimited.
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
@@ -125,6 +126,25 @@ void main() {
   });
 
   testWidgets(
+    '#4796: a membership per week whose quota is cleared is refused under the quota, and nothing is stored',
+    (tester) async {
+      final repo = await _pump(tester);
+      await _tap(tester, _key('session-product-add'));
+      await _tap(tester, _key('session-product-kind-membership'));
+      await tester.enterText(_key('session-product-name'), 'Per week');
+      await _tap(tester, _key('session-product-quota-week'));
+      await tester.enterText(_key('session-product-productQuota'), '');
+      await tester.enterText(_key('session-product-price'), '59');
+      await _tap(tester, _key('session-product-save'));
+      expect(
+        find.text('A number from 1 to ${SessionProductLimits.maxQuota}.'),
+        findsOneWidget,
+      );
+      expect(await repo.products('ws-1'), isEmpty, reason: 'never saved as unlimited');
+    },
+  );
+
+  testWidgets(
     'a pass without sessions or price is refused under its fields, and nothing is stored',
     (tester) async {
       final repo = await _pump(tester);
@@ -168,6 +188,49 @@ void main() {
         findsOneWidget,
       );
       expect((await repo.products('ws-1')).single.priceMinor, 12000);
+    },
+  );
+
+  testWidgets(
+    '#4799: a share membership and a pass valid for months are named by their terms and never open this sheet',
+    (tester) async {
+      const share = SessionProduct(
+        id: 'p-share',
+        kind: SessionProductKind.membership,
+        name: 'Half the month',
+        priceMinor: 19000,
+        currency: 'EUR',
+        quotaPeriod: SessionQuotaPeriod.month,
+        unit: 'half_day',
+        validity: Validity.none,
+        sharePct: 50,
+        feeRule: 'share_band',
+      );
+      const months = SessionProduct(
+        id: 'p-months',
+        kind: SessionProductKind.sessionPass,
+        name: 'Ten in six months',
+        sessions: 10,
+        priceMinor: 12000,
+        currency: 'EUR',
+        validity: Validity.months,
+        validityMonths: 6,
+      );
+      await _pump(
+        tester,
+        products: InMemorySessionProducts(products: {'ws-1': [share, months, _ten]}),
+      );
+      expect(find.textContaining("of the month's open half days"), findsOneWidget);
+      expect(find.textContaining('Unlimited'), findsNothing);
+      expect(find.textContaining('valid 6 months'), findsOneWidget);
+      expect(find.textContaining('valid 0 days'), findsNothing);
+      expect(find.textContaining('passes and memberships catalogue'), findsNWidgets(2));
+
+      await tester.tap(_key('session-product-open-p-months'));
+      await tester.pump();
+      expect(_key('session-product-name'), findsNothing, reason: 'its terms are not this sheet\'s');
+      await _tap(tester, _key('session-product-open-p-ten'));
+      expect(_key('session-product-name'), findsOneWidget, reason: 'a plain pass still opens');
     },
   );
 

@@ -41,7 +41,7 @@ class TillLayoutPreview extends StatelessWidget {
             ),
             HelpDot(
               l10n.tillLayoutPreviewHelp,
-              anchor: HelpAnchor.moneyTillLayoutPreview,
+              anchor: MoneyHelpAnchor.moneyTillLayoutPreview,
             ),
           ],
         ),

@@ -2,9 +2,12 @@
 //
 // #3630 (studio S1) -- the rooms and the practitioners the Demo's reference business starts with: two rooms of two kinds and
 // a retired one, and two practitioners, one of whom agreed to be shown on the public page. Nobody here is a real person.
-// #3631 (studio S2) -- its class, Yoga, and the timetable that gives it twice a week within Inès's hours.
+// #3631 (studio S2) -- its class, Yoga, and the timetable that gives it twice a week within Inès's hours. And Studio
+// Brighton's (demo_studio_seed.dart): Studio A, Dalia, and five classes a week, 52 places, with one Friday moved to the
+// Saturday.
 import '../../../features/sessions/providers/session_providers.dart';
 import '../data/demo_money.dart';
+import '../demo_space_ids.dart';
 import 'demo_space_seed.dart' show DemoSpace;
 
 /// The Demo roster's class started this long ago; its first person arrived this much before it.
@@ -25,6 +28,9 @@ const demoSessionRooms = <String, List<SessionRoom>>{
     SessionRoom(id: 'demo-room-cabin', name: 'Cabine 2', kind: 'Cabine'),
     SessionRoom(id: 'demo-room-old', name: 'Petit salon', kind: 'Studio', capacity: 6, retired: true),
   ],
+  demoStudioSpaceId: [
+    SessionRoom(id: 'demo-studio-room-a', name: 'Studio A', kind: 'Studio', capacity: 12),
+  ],
 };
 
 /// The practitioners of the reference business.
@@ -42,6 +48,23 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
       ],
     ),
     SessionPractitioner(id: 'demo-practitioner-tom', displayName: 'Tom Vidal'),
+  ],
+  // Dalia gives both classes: in the evening on Monday, Wednesday and Friday, at noon on Tuesday and Thursday, and on
+  // Saturday morning (where the moved Friday class goes)
+  demoStudioSpaceId: [
+    SessionPractitioner(
+      id: 'demo-studio-dalia',
+      displayName: 'Dalia Okafor',
+      serviceIds: {demoStudioYogaFlowId, demoStudioPilatesMatId},
+      hours: [
+        (weekday: DateTime.monday, startMinute: 17 * 60, endMinute: 20 * 60),
+        (weekday: DateTime.tuesday, startMinute: 12 * 60, endMinute: 14 * 60),
+        (weekday: DateTime.wednesday, startMinute: 17 * 60, endMinute: 20 * 60),
+        (weekday: DateTime.thursday, startMinute: 12 * 60, endMinute: 14 * 60),
+        (weekday: DateTime.friday, startMinute: 17 * 60, endMinute: 20 * 60),
+        (weekday: DateTime.saturday, startMinute: 10 * 60, endMinute: 13 * 60),
+      ],
+    ),
   ],
 };
 
@@ -69,6 +92,41 @@ Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today) {
       yoga('demo-timetable-yoga-thursday', 4, 18 * 60 + 30, 75),
       yoga('demo-timetable-yoga-tuesday-extra', DateTime.tuesday, 11 * 60, 60, only: tuesday),
     ],
+    demoStudioSpaceId: [
+      for (final day in [DateTime.monday, DateTime.wednesday, DateTime.friday])
+        _studioClass(demoStudioYogaFlowId, day, 18 * 60, 60, 12, from),
+      for (final day in [DateTime.tuesday, DateTime.thursday])
+        _studioClass(demoStudioPilatesMatId, day, 12 * 60 + 30, 45, 8, from),
+    ],
+  };
+}
+
+/// A class of Studio Brighton's week: Dalia gives it in Studio A.
+TimetableEntry _studioClass(String service, int weekday, int startMinute, int minutes, int places, DateTime from) =>
+    TimetableEntry(
+      id: 'demo-studio-$service-$weekday',
+      serviceId: service,
+      practitionerId: 'demo-studio-dalia',
+      roomId: 'demo-studio-room-a',
+      weekday: weekday,
+      startMinute: startMinute,
+      durationMinutes: minutes,
+      capacity: places,
+      validFrom: from,
+    );
+
+/// The Friday of the week after [today]'s, whose Yoga Flow class Studio Brighton moves to the Saturday morning.
+DateTime _studioMovedFriday(DateTime today) =>
+    DateTime(today.year, today.month, today.day - today.weekday + DateTime.friday + DateTime.daysPerWeek);
+
+/// What becomes of single dates of the Demo's timetable, by entry: Studio Brighton's Friday class of next week runs on the
+/// Saturday at 10:00.
+Map<String, Map<DateTime, DateChange>> demoSessionDateChanges(DateTime today) {
+  final friday = _studioMovedFriday(today);
+  return {
+    'demo-studio-$demoStudioYogaFlowId-${DateTime.friday}': {
+      friday: DateMoved(date: DateTime(friday.year, friday.month, friday.day + 1), startMinute: 10 * 60),
+    },
   };
 }
 /// #3636 -- the dates of the Demo's timetable somebody booked: next week's Thursday class. A published change to that
@@ -189,5 +247,64 @@ Map<String, bool> demoSessionSetupEvidence(String workspaceId, DateTime today) =
       ]),
     ],
     mine: {'demo-roster-session-yoga', 'demo-roster-session-pilates'},
+  );
+}
+
+/// #3633 -- what a person of the reference business holds on [today]: the ten-class pass part used, with a week frozen
+/// ahead; the membership of two classes a week, one used this week, from its monthly subscription billed to this month;
+/// and a trial class used and over.
+SessionHoldings demoSessionHoldings(DateTime today) {
+  DateTime day(int offset) => DateTime(today.year, today.month, today.day + offset);
+  final month = DateTime(today.year, today.month);
+  return SessionHoldings(
+    entitlements: [
+      HeldEntitlement(
+        id: 'demo-held-ten',
+        kind: SessionProductKind.sessionPass,
+        name: 'Carte 10 cours',
+        state: HeldState.active,
+        validFrom: day(-30),
+        validUntil: day(157),
+        sessions: 10,
+        sessionsLeft: 7,
+        freezes: [HeldFreeze(from: day(10), to: day(16))],
+        usedOn: [day(-21), day(-14), day(-7)],
+      ),
+      HeldEntitlement(
+        id: 'demo-held-membership',
+        kind: SessionProductKind.membership,
+        name: 'Deux cours par semaine',
+        state: HeldState.active,
+        validFrom: month,
+        validUntil: DateTime(today.year, today.month + 1, 0),
+        quotaPeriod: SessionQuotaPeriod.week,
+        quota: 2,
+        usedOn: [today],
+      ),
+      HeldEntitlement(
+        id: 'demo-held-trial',
+        kind: SessionProductKind.trial,
+        name: "Cours d'essai",
+        state: HeldState.active,
+        validFrom: day(-75),
+        validUntil: day(-45),
+        sessions: 1,
+        sessionsLeft: 0,
+        usedOn: [day(-70)],
+      ),
+    ],
+    subscriptions: [
+      HeldSubscription(
+        id: 'demo-subscription-membership',
+        name: 'Deux cours par semaine',
+        priceMinor: 5900,
+        currency: 'EUR',
+        startDate: DateTime(today.year, today.month - 2),
+        state: HeldSubscriptionState.active,
+        quotaPeriod: SessionQuotaPeriod.week,
+        quota: 2,
+        billed: {for (var i = -2; i <= 0; i++) billingMonth(DateTime(today.year, today.month + i))},
+      ),
+    ],
   );
 }

@@ -193,6 +193,18 @@
   "@reportFieldMeaningRefundTotal": {
     "description": "#966 report guide: meaning of refund_total"
   },
+  "reportFieldMeaningPaidSoFar": "Ce qui a déjà été payé, dès qu'un paiement a eu lieu",
+  "@reportFieldMeaningPaidSoFar": {
+    "description": "#4892 report guide: meaning of paid_so_far"
+  },
+  "reportFieldMeaningCredited": "Ce que les avoirs ont déduit, dès qu'un avoir existe",
+  "@reportFieldMeaningCredited": {
+    "description": "#4892 report guide: meaning of credited"
+  },
+  "reportFieldMeaningRemainingToPay": "Ce qui reste à payer, dès qu'un paiement ou un avoir a eu lieu",
+  "@reportFieldMeaningRemainingToPay": {
+    "description": "#4892 report guide: meaning of remaining_to_pay"
+  },
   "reportFieldMeaningIban": "L'IBAN du compte",
   "@reportFieldMeaningIban": {
     "description": "#966 report guide: meaning of iban"

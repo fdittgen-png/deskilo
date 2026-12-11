@@ -438,5 +438,7 @@
   "invoicingTodoShareReminders": "Mahnungen teilen",
   "invoicingTodoFixRejected": "E-Rechnungen beheben",
   "invoicingCreditAmount": "Guthaben {amount}",
-  "invoicingSummaryToReview": "{count, plural, =0{nichts zu prüfen} one{1 zu prüfen} other{{count} zu prüfen}}"
+  "invoicingSummaryToReview": "{count, plural, =0{nichts zu prüfen} one{1 zu prüfen} other{{count} zu prüfen}}",
+  "invoicingMonthInvoices": "{count, plural, one{1 Rechnung {amount}} other{{count} Rechnungen {amount}}}",
+  "invoicingMonthCreditNotes": "{count, plural, one{1 Gutschrift {amount}} other{{count} Gutschriften {amount}}}"
 }

@@ -14,6 +14,8 @@ import '../../auth/providers/auth_providers.dart';
 import '../../directory/providers/admission_requests_provider.dart';
 import '../../directory/providers/pending_admissions_provider.dart';
 import '../../reservations/providers/reservation_providers.dart';
+import '../../sessions/providers/my_sessions_providers.dart'
+    show mySessionsHostProvider, mySessionsLimitsProvider, mySessionsSourcesProvider;
 import '../application/account_favorite.dart';
 import '../application/me_actions.dart';
 import '../application/me_function_commands.dart';
@@ -83,10 +85,22 @@ Future<MyVisibility> myVisibility(Ref ref) {
 
 /// "How others see me": what [audience] would read.
 @riverpod
-Future<AccountView> visibilityPreview(Ref ref, PreviewAudience audience) {
+Future<AccountView> visibilityPreview(Ref ref, PreviewAudience audience) async {
   // A change of any field re-asks the preview.
   ref.watch(myVisibilityProvider);
-  return ref.watch(meRepositoryProvider).previewMyAccount(audience);
+  final repository = ref.watch(meRepositoryProvider);
+  if (audience == PreviewAudience.public) {
+    // #4809 -- what anyone reads is the published card (its profession and bio follow the About audience), or nothing.
+    final me = ref.watch(authStateProvider).value;
+    final card = me == null ? null : await repository.publicPerson(me);
+    if (card == null) return const AccountView();
+    return AccountView(
+      name: card.name,
+      profession: card.profession.isEmpty ? null : card.profession,
+      bio: card.bio.isEmpty ? null : card.bio,
+    );
+  }
+  return repository.previewMyAccount(audience);
 }
 
 /// #2211 — who sees what of me on the linked server [source]; the
@@ -175,6 +189,14 @@ final Override myReservationsSourcesFromMe =
   final refs = await ref.watch(personalWorkspaceRefsProvider.future);
   return myReservationSourcesOf(refs);
 });
+
+/// #3634 -- my sessions are read from the same hosts, with the same limits and verified clients, as my place
+/// bookings: Me gives them to the sessions feature, which reads nothing of reservations itself.
+final List<Override> mySessionsFromMe = [
+  mySessionsSourcesProvider.overrideWith((ref) => ref.watch(myReservationsSourcesProvider.future)),
+  mySessionsLimitsProvider.overrideWith((ref) => ref.watch(myReservationsLimitsProvider.future)),
+  mySessionsHostProvider.overrideWith((ref) => (source) => personalHostOf(ref, source)),
+];
 
 /// #2557 C2 — the personal part of my data, read on my personal home while
 /// My data's personal view shows it; dropped when it closes, so each visit

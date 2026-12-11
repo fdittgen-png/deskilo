@@ -6,10 +6,13 @@
 import 'package:go_router/go_router.dart';
 
 import '../../features/directory/presentation/account_messenger_screen.dart';
+import '../../features/directory/presentation/availability_search_screen.dart';
 import '../../features/directory/presentation/connections_screen.dart';
 import '../../features/directory/presentation/directory_screen.dart'
     as discovery;
 import '../../features/directory/presentation/public_page_editor.dart';
+import '../../features/workspace/domain/workspace_feature.dart';
+import '../../features/workspace/providers/instance_providers.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 import 'me_adapters.dart';
@@ -20,6 +23,16 @@ List<RouteBase> directoryRoutes(RouteEnv env) {
     GoRoute(
       path: '/discover',
       builder: (context, state) => const discovery.DirectoryScreen(),
+    ),
+    // #2833 -- the person's search of the listed businesses' availability, while the installation offers it.
+    GoRoute(
+      path: '/discover-availability',
+      redirect: (context, state) => env.ref.read(
+            installationFeatureOnProvider(WorkspaceFeature.availabilitySearch),
+          )
+          ? null
+          : '/discover',
+      builder: (context, state) => const AvailabilitySearchScreen(),
     ),
     GoRoute(
       path: '/connections',

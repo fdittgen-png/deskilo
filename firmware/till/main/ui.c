@@ -313,7 +313,7 @@ static void open_settings_cb(lv_event_t *e) {
     lv_obj_center(s_settings);
     lv_obj_t *t = lv_label_create(s_settings);
     lv_label_set_text_fmt(t, T(S_SETTINGS),
-        or_unset(g_cfg.role), or_unset(g_cfg.ssid), or_unset(g_cfg.workspace_name), or_unset(g_cfg.till));
+        or_unset(g_cfg.role), or_unset(g_cfg.nets[0].ssid), or_unset(g_cfg.workspace_name), or_unset(g_cfg.till));
     lv_obj_set_style_text_font(t, &till_font_16, 0);
     lv_obj_align(t, LV_ALIGN_TOP_LEFT, 0, 0);
     lv_obj_t *b1 = lv_btn_create(s_settings);
@@ -975,6 +975,193 @@ static void seat_refresh(const shared_t *cp) {
 /// #4473 -- the space code the seat display shows ("" before its place is read): the host tests read it.
 const char *ui_seat_code(void) { return s_seat_code; }
 
+// ---- #4761 the kiosk: one tile per place of the level, Free or Taken with its time and the next booking; a tile tapped
+// opens its card with the place's space code, which the person scans with their own app to check in or book ----
+#define KIOSK_CARD_MS 60000   // an open card closes by itself: the next person finds the wall
+static lv_obj_t *s_kiosk_grid, *s_kiosk_title, *s_kiosk_hint, *s_kiosk_more, *s_kiosk_card, *s_kiosk_card_qr;
+static lv_obj_t *s_kiosk_tiles[KIOSK_PLACES_MAX];
+static lv_timer_t *s_kiosk_card_timer;
+static char s_kiosk_code[128];
+static char s_kiosk_card_id[40];   // the place the open card shows: it follows that place, not a position
+
+// grey until read, red taken, green free: the seat display's colours
+static lv_color_t kiosk_color(bool read, bool taken) {
+    return !read ? lv_color_hex(0x9e9e9e) : taken ? lv_color_hex(0xc62828) : lv_color_hex(0x2e7d32);
+}
+
+// the state of place [p] in words: Free, or Taken with the booking's time; and the next booking today
+static void kiosk_words(const kiosk_place_t *p, char *state, int scap, char *next, int ncap) {
+    if (p->taken) {
+        char range[24];
+        snprintf(range, sizeof range, T(S_SEAT_RANGE), p->now_from, p->now_to);
+        snprintf(state, scap, "%s  %s", T(S_SEAT_TAKEN), range);
+    } else snprintf(state, scap, "%s", T(S_SEAT_FREE));
+    if (p->has_next) snprintf(next, ncap, T(S_SEAT_NEXT), p->next_from, p->next_to);
+    else snprintf(next, ncap, "%s", T(S_SEAT_NO_NEXT));
+}
+
+static void kiosk_card_close(void) {
+    if (s_kiosk_card) { lv_obj_del(s_kiosk_card); s_kiosk_card = s_kiosk_card_qr = NULL; }
+    if (s_kiosk_card_timer) { lv_timer_del(s_kiosk_card_timer); s_kiosk_card_timer = NULL; }
+    s_kiosk_code[0] = 0;
+    s_kiosk_card_id[0] = 0;
+}
+
+static void kiosk_card_close_cb(lv_event_t *e) { kiosk_card_close(); }
+static void kiosk_card_timer_cb(lv_timer_t *t) { s_kiosk_card_timer = NULL; kiosk_card_close(); }
+
+void ui_kiosk_open(int i) {
+    kiosk_card_close();
+    if (!s_last || !s_last->has_kiosk || i < 0 || i >= s_last->kiosk.n) return;
+    const kiosk_t *k = &s_last->kiosk;
+    const kiosk_place_t *p = &k->places[i];
+    lv_coord_t w = lv_disp_get_hor_res(NULL), h = lv_disp_get_ver_res(NULL);
+    s_kiosk_card = lv_obj_create(lv_scr_act());   // over the wall: a tap anywhere outside the card closes it
+    lv_obj_set_size(s_kiosk_card, w, h);
+    lv_obj_set_style_bg_color(s_kiosk_card, lv_color_black(), 0);
+    lv_obj_set_style_bg_opa(s_kiosk_card, LV_OPA_50, 0);
+    lv_obj_set_style_border_width(s_kiosk_card, 0, 0);
+    lv_obj_set_style_radius(s_kiosk_card, 0, 0);
+    lv_obj_clear_flag(s_kiosk_card, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_event_cb(s_kiosk_card, kiosk_card_close_cb, LV_EVENT_CLICKED, NULL);
+    lv_obj_t *box = lv_obj_create(s_kiosk_card);
+    lv_coord_t side = LV_MIN(280, h - 190);
+    lv_obj_set_size(box, LV_MIN(w - 24, side + 160), side + 170);
+    lv_obj_center(box);
+    lv_obj_clear_flag(box, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_flag(box, LV_OBJ_FLAG_CLICKABLE);   // a tap on the card itself keeps it open
+    char state[48], next[48];
+    kiosk_words(p, state, sizeof state, next, sizeof next);
+    lv_obj_t *name = lv_label_create(box);
+    lv_obj_set_style_text_font(name, &till_font_28, 0);
+    lv_label_set_text(name, p->name);
+    lv_obj_align(name, LV_ALIGN_TOP_MID, 0, 0);
+    lv_obj_t *st = lv_label_create(box);
+    lv_obj_set_style_text_font(st, &till_font_20, 0);
+    lv_obj_set_style_text_color(st, kiosk_color(true, p->taken), 0);
+    lv_label_set_text(st, state);
+    lv_obj_align(st, LV_ALIGN_TOP_MID, 0, 38);
+    kiosk_space_code(k, i, s_kiosk_code, sizeof s_kiosk_code);
+    snprintf(s_kiosk_card_id, sizeof s_kiosk_card_id, "%s", p->id);
+    s_kiosk_card_qr = lv_qrcode_create(box, side, lv_color_black(), lv_color_white());
+    lv_qrcode_update(s_kiosk_card_qr, s_kiosk_code, strlen(s_kiosk_code));
+    lv_obj_align(s_kiosk_card_qr, LV_ALIGN_TOP_MID, 0, 70);
+    lv_obj_t *nx = lv_label_create(box);
+    lv_obj_set_style_text_font(nx, &till_font_16, 0);
+    lv_label_set_text(nx, next);
+    lv_obj_align(nx, LV_ALIGN_TOP_MID, 0, 74 + side);
+    lv_obj_t *scan = lv_label_create(box);
+    lv_obj_set_style_text_font(scan, &till_font_16, 0);
+    lv_label_set_text(scan, T(S_SEAT_SCAN));
+    lv_obj_align(scan, LV_ALIGN_TOP_MID, 0, 100 + side);
+    lv_obj_t *x = lv_btn_create(box);
+    lv_obj_set_size(x, 48, 40);
+    lv_obj_align(x, LV_ALIGN_TOP_RIGHT, 8, -8);
+    lv_obj_add_event_cb(x, kiosk_card_close_cb, LV_EVENT_CLICKED, NULL);
+    lv_label_set_text(lv_label_create(x), LV_SYMBOL_CLOSE);
+    s_kiosk_card_timer = lv_timer_create(kiosk_card_timer_cb, KIOSK_CARD_MS, NULL);
+    lv_timer_set_repeat_count(s_kiosk_card_timer, 1);
+}
+
+static void kiosk_tile_cb(lv_event_t *e) { ui_kiosk_open((int)(intptr_t)lv_event_get_user_data(e)); }
+
+// a line of a tile: a text longer than the tile scrolls through it, so the wall never shows a word cut short
+static lv_obj_t *kiosk_tile_label(lv_obj_t *tile, const lv_font_t *font, lv_coord_t y) {
+    lv_obj_t *l = lv_label_create(tile);
+    lv_obj_set_style_text_font(l, font, 0);
+    lv_obj_set_style_text_color(l, lv_color_white(), 0);
+    lv_label_set_long_mode(l, LV_LABEL_LONG_SCROLL_CIRCULAR);
+    lv_obj_set_width(l, lv_pct(100));
+    lv_obj_align(l, LV_ALIGN_TOP_LEFT, 0, y);
+    lv_label_set_text(l, "");
+    return l;
+}
+
+void ui_build_kiosk(void) {
+    s_tag_name = s_tag_price = s_tag_regular = NULL;   // one display screen at a time
+    s_seat_name = NULL;
+    lv_obj_t *scr = lv_scr_act();
+    lv_coord_t w = lv_disp_get_hor_res(NULL), h = lv_disp_get_ver_res(NULL);
+    bool large = w >= 800;
+    lv_obj_set_style_bg_color(scr, lv_color_hex(0xf4f5f7), 0);
+    lv_obj_clear_flag(scr, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_t *bar = lv_obj_create(scr);   // the level's name on a dark band
+    lv_obj_set_size(bar, w, large ? 64 : 36);
+    lv_obj_align(bar, LV_ALIGN_TOP_MID, 0, 0);
+    lv_obj_set_style_bg_color(bar, lv_color_hex(0x101820), 0);
+    lv_obj_set_style_radius(bar, 0, 0);
+    lv_obj_set_style_border_width(bar, 0, 0);
+    lv_obj_clear_flag(bar, LV_OBJ_FLAG_SCROLLABLE);
+    s_kiosk_title = lv_label_create(bar);
+    lv_obj_set_style_text_font(s_kiosk_title, large ? &till_font_28 : &till_font_20, 0);
+    lv_obj_set_style_text_color(s_kiosk_title, lv_color_white(), 0);
+    lv_label_set_text(s_kiosk_title, "");
+    lv_obj_align(s_kiosk_title, LV_ALIGN_LEFT_MID, 4, 0);
+    s_kiosk_hint = lv_label_create(scr);
+    lv_obj_set_style_text_font(s_kiosk_hint, large ? &till_font_16 : &till_font_14, 0);
+    lv_label_set_long_mode(s_kiosk_hint, LV_LABEL_LONG_WRAP);   // two lines on a small board
+    lv_obj_set_width(s_kiosk_hint, w - 16);
+    lv_obj_align(s_kiosk_hint, LV_ALIGN_TOP_LEFT, 8, (large ? 64 : 36) + 6);
+    lv_label_set_text(s_kiosk_hint, "");
+    lv_coord_t top = (large ? 64 : 36) + (large ? 34 : 44), bottom = large ? 36 : 28;
+    s_kiosk_grid = lv_obj_create(scr);   // the places, row after row; more than one screen scrolls
+    lv_obj_set_size(s_kiosk_grid, w, h - top - bottom);
+    lv_obj_align(s_kiosk_grid, LV_ALIGN_TOP_MID, 0, top);
+    lv_obj_set_style_bg_opa(s_kiosk_grid, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_kiosk_grid, 0, 0);
+    lv_obj_set_style_pad_all(s_kiosk_grid, 8, 0);
+    lv_obj_set_style_pad_gap(s_kiosk_grid, 8, 0);
+    lv_obj_set_flex_flow(s_kiosk_grid, LV_FLEX_FLOW_ROW_WRAP);
+    int cols = LV_MAX(2, (w - 16) / (large ? 190 : 150));
+    lv_coord_t tw = (w - 16 - (cols - 1) * 8) / cols, th = large ? 104 : 72;
+    for (int i = 0; i < KIOSK_PLACES_MAX; i++) {
+        lv_obj_t *t = lv_btn_create(s_kiosk_grid);
+        lv_obj_set_size(t, tw, th);
+        lv_obj_set_style_bg_color(t, kiosk_color(false, false), 0);
+        lv_obj_set_style_pad_all(t, large ? 10 : 6, 0);
+        lv_obj_add_event_cb(t, kiosk_tile_cb, LV_EVENT_CLICKED, (void *)(intptr_t)i);
+        kiosk_tile_label(t, large ? &till_font_20 : &till_font_16, 0);                  // the name
+        kiosk_tile_label(t, large ? &till_font_16 : &till_font_14, large ? 32 : 22);   // Free, or Taken with the time
+        kiosk_tile_label(t, &till_font_14, large ? 58 : 40);                            // the next booking
+        lv_obj_add_flag(t, LV_OBJ_FLAG_HIDDEN);
+        s_kiosk_tiles[i] = t;
+    }
+    s_kiosk_more = lv_label_create(scr);
+    lv_obj_set_style_text_font(s_kiosk_more, &till_font_14, 0);
+    lv_obj_align(s_kiosk_more, LV_ALIGN_BOTTOM_LEFT, 8, -8);
+    lv_label_set_text(s_kiosk_more, "");
+    s_status = lv_label_create(scr);
+    lv_obj_set_style_text_font(s_status, &till_font_14, 0);
+    lv_obj_set_style_text_color(s_status, lv_color_hex(0xb00020), 0);
+    lv_obj_align(s_status, LV_ALIGN_BOTTOM_RIGHT, -8, -8);
+    lv_label_set_text(s_status, "");
+}
+
+static void kiosk_refresh(const shared_t *cp) {
+    const kiosk_t *k = &cp->kiosk;
+    int n = cp->has_kiosk ? k->n : 0;   // never read, or no level: no place at all, never "Free"
+    lv_label_set_text(s_kiosk_title, cp->has_kiosk ? k->level : "");
+    lv_label_set_text(s_kiosk_hint, n ? T(S_KIOSK_TAP) : "");
+    lv_label_set_text(s_kiosk_more, cp->has_kiosk && k->more ? T(S_KIOSK_MORE) : "");
+    bool card_still_there = false;
+    for (int i = 0; i < KIOSK_PLACES_MAX; i++) {
+        lv_obj_t *t = s_kiosk_tiles[i];
+        if (i >= n) { lv_obj_add_flag(t, LV_OBJ_FLAG_HIDDEN); continue; }
+        const kiosk_place_t *p = &k->places[i];
+        char state[48], next[48];
+        kiosk_words(p, state, sizeof state, next, sizeof next);
+        lv_obj_set_style_bg_color(t, kiosk_color(true, p->taken), 0);
+        lv_label_set_text(lv_obj_get_child(t, 0), p->name);
+        lv_label_set_text(lv_obj_get_child(t, 1), state);
+        lv_label_set_text(lv_obj_get_child(t, 2), next);
+        lv_obj_clear_flag(t, LV_OBJ_FLAG_HIDDEN);
+        if (s_kiosk_card_id[0] && !strcmp(p->id, s_kiosk_card_id)) card_still_there = true;
+    }
+    if (s_kiosk_card && !card_still_there) kiosk_card_close();   // its place is gone from the level
+}
+
+const char *ui_kiosk_code(void) { return s_kiosk_code; }
+
 void ui_refresh(const shared_t *cp) {
     // #4589: [cp] is the caller's own static copy (refresh_cb, ui_send): read in place, never copied onto this stack
     s_last = cp;
@@ -982,6 +1169,7 @@ void ui_refresh(const shared_t *cp) {
     lv_label_set_text(s_status, cp->status);
     if (s_tag_name) { tag_refresh(cp); return; }   // #4472
     if (s_seat_name) { seat_refresh(cp); return; }   // #4473
+    if (s_kiosk_grid) { kiosk_refresh(cp); return; }   // #4761
     char m[40];
     if (s_roll_list) {   // roll
         basket_rows(s_roll_list, cp);

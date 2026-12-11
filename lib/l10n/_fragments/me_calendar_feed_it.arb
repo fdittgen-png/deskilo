@@ -16,5 +16,12 @@
   "meCalendarFeedRotateDesc": "L'indirizzo attuale smette di funzionare: si abboni di nuovo con quello nuovo.",
   "meCalendarFeedRevoke": "Rimuovi l'indirizzo",
   "meCalendarFeedNoBackend": "Questa installazione funziona senza server, quindi non c'è un indirizzo a cui abbonarsi.",
-  "meCalendarFeedBusyWord": "Occupato"
+  "meCalendarFeedBusyWord": "Occupato",
+  "meCalendarFeedAskFullTitle": "Mostrare tutti i dettagli?",
+  "meCalendarFeedAskFullBody": "Chiunque abbia l’indirizzo del suo calendario leggerà ogni data con il titolo e il nome delle attività.",
+  "meCalendarFeedAskFullConfirm": "Mostra i dettagli",
+  "meCalendarFeedAskRenewTitle": "Creare un nuovo indirizzo?",
+  "meCalendarFeedAskRenewBody": "I calendari abbonati con il vecchio indirizzo non ricevono più le sue date finché non si abbonano a quello nuovo.",
+  "meCalendarFeedAskRemoveTitle": "Rimuovere l’indirizzo?",
+  "meCalendarFeedAskRemoveBody": "Ogni calendario abbonato non riceve più le sue date."
 }

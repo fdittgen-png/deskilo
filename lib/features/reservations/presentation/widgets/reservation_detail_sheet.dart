@@ -34,6 +34,7 @@ import 'reservation_status_note.dart';
 
 export '../../application/bound_reservation.dart'
     show BoundReservation, StaleReservationContext;
+export 'reservation_deletion_dialog.dart' show removalRequestLabel; // #4815
 
 /// #4157 — the reservation commands of the workspace context on screen now,
 /// taken when a confirmation OPENS (before its first await), never when its
@@ -135,9 +136,11 @@ class _ReservationDetailSheetState
               ),
               // Date + the range as humans read it — a full day says
               // 'Full day', never '00:00 – 00:00' (field report).
+              // #4815 -- on the business's clock, as the calendar draws it: a device on another zone (a personal
+              // surface reads the device's) moved a morning to 23:00 of the day before
               title: Text(
-                '${appFormatOf(context).dates(DateShape.weekdayMonthDay).format(appFormatOf(context).wall(r.startsAt))}'
-                ' · ${bookingRangeText(context, appFormatOf(context), l10n, r.startsAt, r.endsAt)}',
+                '${businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(businessClockFormatOf(context).wall(r.startsAt))}'
+                ' · ${bookingRangeText(context, businessClockFormatOf(context), l10n, r.startsAt, r.endsAt)}',
               ),
               subtitle: _subtitle(context, r, target),
             ),
@@ -254,21 +257,24 @@ class _ReservationDetailSheetState
   ) {
     final l10n = context.l10n;
     return [
-            if (offered.editable) ...[
+            // #4814 -- edited while still to come; cancelled also once started, by whoever decides such requests
+            if (offered.editable || offered.cancellable) ...[
               const SizedBox(height: AppSpacing.sm),
               Row(
                 children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      key: const ValueKey('reservation-edit'),
-                      icon: const Icon(Icons.edit_calendar_outlined),
-                      onPressed: () => actions.editTimes(context, ref),
-                      label: Text(
-                        l10n.reservationEditTimes,
+                  if (offered.editable) ...[
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        key: const ValueKey('reservation-edit'),
+                        icon: const Icon(Icons.edit_calendar_outlined),
+                        onPressed: () => actions.editTimes(context, ref),
+                        label: Text(
+                          l10n.reservationEditTimes,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
+                    const SizedBox(width: AppSpacing.sm),
+                  ],
                   Expanded(
                     child: OutlinedButton.icon(
                       key: const ValueKey('reservation-cancel'),
@@ -318,7 +324,7 @@ class _ReservationDetailSheetState
                 icon: const Icon(Icons.delete_outline),
                 onPressed: () => actions.requestDeletion(context, ref),
                 // The label says REQUEST — nothing is deleted here.
-                label: Text(l10n.reservationDeleteRequestButton),
+                label: Text(removalRequestLabel(l10n, completed: widget.reservation.status == ReservationStatus.completed)),
               ),
             ],
     ];
@@ -392,6 +398,7 @@ ReservationDetailActions reservationActionsOf(
 /// What a booking's own member may do with it now.
 typedef OwnBookingOffers = ({
   bool editable,
+  bool cancellable,
   bool extendable,
   bool endEarlyable,
   bool deletionRequestable,
@@ -418,7 +425,9 @@ OwnBookingOffers ownBookingOffers(
       r.status == ReservationStatus.checkedIn &&
       r.endsAt.isAfter(now);
   return (
-    editable: mine && removal == OwnBookingRemoval.cancel,
+    // #4814 -- edited only while still to come; cancelled also when started, by whoever decides such requests
+    editable: mine && removal == OwnBookingRemoval.cancel && r.startsAt.isAfter(now),
+    cancellable: mine && removal == OwnBookingRemoval.cancel,
     extendable: running && actions.laterEndFor(r) != null,
     endEarlyable: running && actions.earlierEndFor(r, now) != null,
     deletionRequestable: mine && removal == OwnBookingRemoval.requestDeletion,
@@ -437,6 +446,7 @@ OwnBookingRemoval ownBookingRemovalOf(WidgetRef ref, Reservation r) =>
       deletionRequests: ref
           .read(enabledFeaturesSyncProvider)
           .contains(WorkspaceFeature.deletionRequests),
+      manages: ref.read(actsForReservationsProvider),
     );
 
 /// #492 — the request dialog: explains that an owner/admin validates
@@ -460,7 +470,7 @@ Future<bool> requestBookingDeletion(
   if (!context.mounted) return false;
   final events = ref.read(eventRepositoryProvider);
   final l10n = context.l10n;
-  final reason = await askDeletionReason(context);
+  final reason = await askDeletionReason(context, completed: reservation.status == ReservationStatus.completed);
   if (reason == null || !context.mounted) return false;
   // #4157 — the dialog was an await: the request is filed on the context the
   // booking was shown in, or not at all.

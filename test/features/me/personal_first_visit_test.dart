@@ -26,6 +26,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/no_my_sessions.dart';
 import 'me_app.dart';
 
 const _home = '0ea54888-a3d7-441f-a025-ee4576cf2fa9';
@@ -112,6 +113,7 @@ Future<GoRouter> _pump(
   size: size,
   extraOverrides: <Override>[
     personalShellEnabledProvider.overrideWithValue(true),
+    noMySessions,
     myReservationsRepositoryProvider.overrideWithValue(hosts ?? _Hosts()),
     myReservationsSourcesProvider.overrideWith((ref) async => const [_host]),
   ],

@@ -22,6 +22,7 @@ import '../../plan/providers/accessory_providers.dart';
 import '../../plan/providers/floor_plan_providers.dart';
 import '../../workspace/presentation/feature_names.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../domain/invoice_balance.dart';
 import '../domain/package.dart';
 import '../domain/payment_term_profile.dart';
 import '../domain/report_data_sample.dart';
@@ -162,6 +163,16 @@ ReminderFacts reminderFactsOf(WidgetRef ref, Invoice invoice) => ReminderFacts(
       now: ref.read(clockProvider).now(),
       workspace: ref.read(currentWorkspaceProvider).value,
       memberTerms: memberTermsFor(ref, invoice.memberId),
+      balance: invoiceBalanceFor(ref, invoice),
+    );
+
+/// #4892 — what [invoice] still owes, as its documents print it: less its
+/// standing match and the credit notes of the archive as read.
+InvoiceBalance invoiceBalanceFor(WidgetRef ref, Invoice invoice) =>
+    invoiceBalanceOf(
+      invoice,
+      ref.read(invoiceMatchesProvider).value?[invoice.id],
+      all: ref.read(invoicesProvider).requireValue,
     );
 
 /// The setup guide's sample invoice: the current workspace, [seller] laid

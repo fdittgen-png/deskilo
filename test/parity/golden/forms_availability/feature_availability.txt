@@ -208,3 +208,4 @@ spaceRental | everywhere | y y y y y y y y y y
 salesOrders | everywhere | y y y y y y y y y y
 useCatalogue | everywhere | y y y y y y y y y y
 performanceTraces | everywhere | y y y y y y y y y y
+availabilitySearch | everywhere | y y y y y y y y y y

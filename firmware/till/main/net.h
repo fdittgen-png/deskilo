@@ -5,6 +5,7 @@
 // signs in as nobody: it proves itself with its secret and its lease token, which lives in memory only. Every call is
 // HTTPS; the server owns prices, tax and numbers.
 #pragma once
+#include "wifi_order.h"
 #include <stdbool.h>
 #include "esp_err.h"
 #include "pending.h"
@@ -14,7 +15,7 @@
 #include "till_types.h"
 #include "board_layout.h"
 
-esp_err_t net_connect(const char *ssid, const char *pass);   // Wi-Fi and the time (TLS needs it)
+esp_err_t net_connect(const wifi_net_t *nets, int n);   // Wi-Fi (#4466: the first of [nets] that answers) and the time (TLS needs it)
 bool net_online(void);
 // #4519 -- the board's connection. The board presents the owner's [code] (normal, enroll.h) with its id and its secret's
 // hash; true when the server took it, with the board's status ("pending_approval", "paired") in [status].
@@ -26,12 +27,16 @@ bool api_status(char *status, int status_cap, char *why_reason, int reason_cap);
 // [nonce]; true with [status] ("none", "pending_approval", "paired") when the server answered, else [why] says why.
 bool api_offer(const char *nonce, char *status, int status_cap, char *why, int cap);
 // #4734 -- the purpose the owner chose for this board, as the last status answer named it ("till", "price_tag",
-// "seat_display"), or "" before one was read.
+// "seat_display", #4761 "kiosk"), or "" before one was read.
 const char *api_purpose(void);
-// #4472 a price tag's one item: 1 with it in [out], 0 when the owner chose none or it is no longer sold, -1 with the reason
+// #4472 a price tag's one item: 1 with it in [out], 0 when the owner chose none, 2 when the chosen item is no longer
+// sold, -1 with the reason
 int api_tag(tag_item_t *out, char *why_reason, int reason_cap);
 // #4473 a seat display's place: 1 with it in [out], 0 when the owner chose none or it was removed, -1 with the reason
 int api_seat(seat_state_t *out, char *why_reason, int reason_cap);
+// #4761 a kiosk's level and its places: 1 with them in [out], 0 when the owner chose no level or it was removed, -1 with
+// the reason
+int api_kiosk(kiosk_t *out, char *why_reason, int reason_cap);
 // Asks for a cashier with a new lease token (kept in memory only); true when the server took the request.
 bool api_ask_cashier(char *why_reason, int reason_cap);
 // Whether a cashier took the board: true once the lease's command answers. The server's reason otherwise.

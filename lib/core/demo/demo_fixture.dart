@@ -216,7 +216,7 @@ class DemoFixture implements DemoSpaceParts {
     seedDemoHistoryMoney(money, today);
     seedDemoMoneyStory(money, today, reservations.reservations);
     seedDemoFrenchReporting(money, DateTime(today.year, today.month - 1, 28));
-    seedDemoNewcomers(workspaces, money, reservations, today); // #3674
+    seedDemoNewcomers(workspaces, money, reservations, floorPlan, today); // #3674
     seedDemoYearOfResources(reservations, workspaces, today);
     finishDemoMoney(money, today);
     seedDemoUseCases(workspaces: workspaces, floorPlan: floorPlan, money: money, now: today); // #3958
@@ -398,6 +398,9 @@ class DemoFixture implements DemoSpaceParts {
 
   /// #4005 — the house appears: its row, and the persona as its owner.
   void revealHouse() => _spaces.listings.house.reveal(actor.memberId);
+
+  /// #3631 — Studio Brighton appears, for the persona: the Demo link that names it opens it.
+  void revealStudio() => _spaces.listings.studio.reveal(actor.memberId);
 
   /// Whether the house has been added in this session.
   bool get houseRevealed => !_spaces.listings.house.dormant;

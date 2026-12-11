@@ -65,7 +65,7 @@ final class MyReservationsRepositoryProvider
 }
 
 String _$myReservationsRepositoryHash() =>
-    r'60d3230f898a88853a7a57cd3f31e1572b624df9';
+    r'19525fd17ea02cedaa87d23d8a5d1c6e1e5aa4c7';
 
 /// #2553 C3 -- View, Cancel and Check in of a row, each through the host
 /// the row was read from; View reads with the same strict adapter. Demo
@@ -124,7 +124,7 @@ final class MyReservationActionsProvider
 }
 
 String _$myReservationActionsHash() =>
-    r'e42a4b8ef1615c603180b13a3af15b1160e60b27';
+    r'20f124cbec7dcb644f289755ce794e8d3171121b';
 
 /// The personal home's limits for these reads; a registry without the
 /// rows fails typed.
@@ -151,7 +151,7 @@ final class MyReservationsLimitsProvider
     : super(
         from: null,
         argument: null,
-        retry: myReservationsRetry,
+        retry: personalReadRetry,
         name: r'myReservationsLimitsProvider',
         isAutoDispose: true,
         dependencies: null,
@@ -174,7 +174,7 @@ final class MyReservationsLimitsProvider
 }
 
 String _$myReservationsLimitsHash() =>
-    r'1ee2e14c2cad4a16c1f0ad91e0593a698ee74626';
+    r'76610b2378eab3583c642f238f4bfff192909bab';
 
 /// The window a person starts with and the longest one they may ask for.
 
@@ -194,7 +194,7 @@ final class MyReservationsWindowControllerProvider
     : super(
         from: null,
         argument: null,
-        retry: myReservationsRetry,
+        retry: personalReadRetry,
         name: r'myReservationsWindowControllerProvider',
         isAutoDispose: true,
         dependencies: null,
@@ -210,7 +210,7 @@ final class MyReservationsWindowControllerProvider
 }
 
 String _$myReservationsWindowControllerHash() =>
-    r'6edf14379682ce53d947b19bf0d9b891de15ea3c';
+    r'c435e6caf6bb8e78e044f241df24e4752ed982e5';
 
 /// The window a person starts with and the longest one they may ask for.
 
@@ -259,7 +259,7 @@ final class MyPastReservationsWindowControllerProvider
     : super(
         from: null,
         argument: null,
-        retry: myReservationsRetry,
+        retry: personalReadRetry,
         name: r'myPastReservationsWindowControllerProvider',
         isAutoDispose: true,
         dependencies: null,
@@ -277,7 +277,7 @@ final class MyPastReservationsWindowControllerProvider
 }
 
 String _$myPastReservationsWindowControllerHash() =>
-    r'4e8f5f6bd8a4c87c8e9ade722d3510bd009aaa57';
+    r'1b63cbb45d4863a5654d3dd91074a98e4afbe78b';
 
 /// #2553 C3 -- the period of the Past tab: by default the days that end
 /// with today, read newest first; changed like the other.
@@ -398,7 +398,7 @@ final class MyReservationsComposerProvider
     required MyReservationsComposerFamily super.from,
     required MyReservationsQuery super.argument,
   }) : super(
-         retry: myReservationsRetry,
+         retry: personalReadRetry,
          name: r'myReservationsComposerProvider',
          isAutoDispose: true,
          dependencies: null,
@@ -432,7 +432,7 @@ final class MyReservationsComposerProvider
 }
 
 String _$myReservationsComposerHash() =>
-    r'4aa07db2e462acfb0e7562f26304dca9484370b5';
+    r'cd1a3510be5a0a62888b072c80a78e8245d3fdf3';
 
 /// The composition of one [MyReservationsQuery] (a window): every source's
 /// first page read through the bounded reads, each slot emitted as soon as
@@ -449,7 +449,7 @@ final class MyReservationsComposerFamily extends $Family
         > {
   MyReservationsComposerFamily._()
     : super(
-        retry: myReservationsRetry,
+        retry: personalReadRetry,
         name: r'myReservationsComposerProvider',
         dependencies: null,
         $allTransitiveDependencies: null,

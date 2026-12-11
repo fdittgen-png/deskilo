@@ -15,8 +15,8 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../application/till_drawer_commands.dart';
 import '../../domain/till_category.dart';
@@ -33,20 +33,17 @@ class TillCategoriesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final id = workspaceId;
+    // #4795 slice 8 -- the records recipe: the page's bar with its one worded action, the categories in a records
+    // table kept in the till's order (no column sorts it), each row moved up or down in place
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.tillCategoriesTitle),
+      appBar: pageBar(
+        context,
+        title: l10n.tillCategoriesTitle,
         actions: [
-          HelpDot(
-            l10n.tillCategoriesTitle,
-            anchor: HelpAnchor.moneyTillCategories,
-          ),
-        ],
-      ),
-      floatingActionButton: id == null
-          ? null
-          : FloatingActionButton.extended(
+          if (id != null)
+            pageBarAction(
               key: const ValueKey('till-category-add'),
+              label: l10n.tillCategoriesAdd,
               onPressed: () => _edit(
                 context,
                 ref,
@@ -55,39 +52,63 @@ class TillCategoriesScreen extends ConsumerWidget {
                 ref.read(tillCategoriesProvider(id)).value ??
                     const <TillCategory>[],
               ), // empty-ok: the server refuses a name taken
-              icon: const Icon(Icons.add),
-              label: Text(l10n.tillCategoriesAdd),
             ),
+          HelpDot(
+            l10n.tillCategoriesTitle,
+            anchor: MoneyHelpAnchor.moneyTillCategories,
+          ),
+        ],
+      ),
       body: id == null
           ? const LoadingView()
-          : ListView(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.md,
-                AppSpacing.md,
-                kFabSafeBottom,
+          : Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(l10n.tillCategoriesSubtitle),
+                  const FormGap(),
+                  Expanded(
+                    child: AsyncReadBody(
+                      value: ref.watch(tillCategoriesProvider(id)),
+                      isEmpty: (rows) => rows.isEmpty,
+                      refusal: (e) => drawerRefusalWords(l10n, e),
+                      retryKey: const ValueKey('till-categories-retry'),
+                      onRetry: () => ref.invalidate(tillCategoriesProvider(id)),
+                      data: (rows) => _table(context, ref, id, tillCategoriesInOrder(rows)),
+                    ),
+                  ),
+                ],
               ),
-              children: [
-                Text(l10n.tillCategoriesSubtitle),
-                const FormGap(),
-                AsyncReadBody.part(
-                  value: ref.watch(tillCategoriesProvider(id)),
-                  isEmpty: (rows) => rows.isEmpty,
-                  refusal: (e) => drawerRefusalWords(l10n, e),
-                  retryKey: const ValueKey('till-categories-retry'),
-                  onRetry: () => ref.invalidate(tillCategoriesProvider(id)),
-                  data: (rows) {
-                    final ordered = tillCategoriesInOrder(rows);
-                    return Column(
-                      children: [
-                        for (final (i, c) in ordered.indexed)
-                          _tile(context, ref, id, ordered, i, c),
-                      ],
-                    );
-                  },
-                ),
-              ],
             ),
+    );
+  }
+
+  Widget _table(BuildContext context, WidgetRef ref, String id, List<TillCategory> ordered) {
+    final l10n = context.l10n;
+    String name(TillCategory c) => c.archived ? l10n.tillCategoriesArchivedName(c.name) : c.name;
+    return RecordsTable<TillCategory>(
+      tableId: 'till-categories',
+      rows: ordered,
+      keyOf: (c) => c.code,
+      searchText: name,
+      onOpen: (c) => _edit(context, ref, id, c, ordered),
+      empty: const SizedBox.shrink(),
+      columns: [
+        RecordColumn(
+          id: 'name',
+          label: l10n.tillCategoriesName,
+          hideable: false,
+          cell: (context, c) => Row(
+            key: ValueKey('till-category-row-${c.code}'),
+            children: [
+              Expanded(child: Text(name(c), overflow: TextOverflow.ellipsis)),
+              _moves(context, ref, id, ordered, ordered.indexOf(c)),
+            ],
+          ),
+        ),
+      ],
+      cardBuilder: (context, c) => _tile(context, ref, id, ordered, ordered.indexOf(c), c),
     );
   }
 
@@ -100,18 +121,25 @@ class TillCategoriesScreen extends ConsumerWidget {
     TillCategory c,
   ) {
     final l10n = context.l10n;
-    final words = WidgetsLocalizations.of(context);
     return ListTile(
       key: ValueKey('till-category-row-${c.code}'),
       title: Text(
         c.archived ? l10n.tillCategoriesArchivedName(c.name) : c.name,
       ),
       onTap: () => _edit(context, ref, id, c, ordered),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          IconButton(
-            key: ValueKey('till-category-up-${c.code}'),
+      trailing: _moves(context, ref, id, ordered, i),
+    );
+  }
+
+  /// The row's up and down: the category at [i] changes places with its neighbour.
+  Widget _moves(BuildContext context, WidgetRef ref, String id, List<TillCategory> ordered, int i) {
+    final words = WidgetsLocalizations.of(context);
+    final c = ordered[i];
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        IconButton(
+          key: ValueKey('till-category-up-${c.code}'),
             tooltip: words.reorderItemUp,
             icon: const Icon(Icons.arrow_upward),
             onPressed: i == 0
@@ -126,8 +154,7 @@ class TillCategoriesScreen extends ConsumerWidget {
                 ? null
                 : () => _move(context, ref, id, ordered, i, i + 1),
           ),
-        ],
-      ),
+      ],
     );
   }
 

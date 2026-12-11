@@ -1173,7 +1173,7 @@ The **Basket** lists what the customer buys, in the order rung up; empty, it say
 <!-- anchor: user.money.till.keys -->
 #### Quick keys
 
-Every item sold at the counter is a key, in the colour its item group gives it. Where items have a till category, chips above the keys show one category at a time; **All** shows every key. A scanner types into **Scan a code**: a scanned code rings up its item as a tap does, and scanning it again adds one more. A code that names nothing, or an item that is not a key, is refused in words. On a phone or a tablet, the camera button beside the field (**Scan with the camera**) reads codes the same way and stays open for the next one; what the till makes of each code is said under the camera. If the camera cannot start, allow camera access for DesKilo in the device's settings.
+Every item sold at the counter is a key, in the colour its item group gives it. Where items have a till category, chips above the keys show one category at a time; **All** shows every key. A scanner types into **Scan a code**: a scanned code rings up its item as a tap does, and scanning it again adds one more. A code that names nothing, or an item that is not a key, is refused in words. On a phone or a tablet, the camera button beside the field (**Scan with the camera**) reads codes the same way and stays open for the next one; what the till makes of each code is said under the camera. If the camera cannot start, allow camera access for DesKilo in the device's settings. A till whose keys are laid out shows the keys its layout places; the chips appear on a till without a layout.
 
 <!-- anchor: user.money.till.weighed -->
 #### Weighed goods
@@ -1216,6 +1216,8 @@ A new till is set up in the same sheet as an existing one: its **Site**, **Recei
 **Receipt after a sale**, in a till's sheet, sets what the till does with the receipt once a sale is made: **Print it** prints it by itself on the till's receipt printer, **Open it to share** opens it to be shared, **Nothing by itself** leaves it to the cashier. **As this device's receipt printer is set** leaves it to the device's **Receipt printer** setting. Whatever is chosen, the cashier can still print or show the receipt.
 
 **Cash drawer opens from**, in a till's sheet, names what opens the till's cash drawer, one choice per till so a printer and a board never open the same drawer: **The receipt printer** kicks it open after a cash sale, **The till board** leaves it to the till's board and no printer kicks it, **Nothing: it is opened by hand** opens it by nothing. **As this device's printer is set** leaves it to the device's **Receipt printer** setting, as before. The printer and the board are offered only when the business uses them. The **Open the drawer** key says so when the till's drawer is not its printer's.
+
+**Terminal console**, on the same page, shows what a till terminal is ringing up now: the business's newest open sale, line by line, with the price, the tax and the total Deskilo gives it. It only shows the sale; nothing is sold or paid there. With no sale open on a terminal, it says so.
 
 <!-- anchor: user.money.till-drawer.open -->
 #### Open the till

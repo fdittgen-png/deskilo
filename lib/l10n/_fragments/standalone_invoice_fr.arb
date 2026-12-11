@@ -72,6 +72,9 @@
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
   "standaloneUnitJob": "forfait",
+  "standaloneUnitHoursCount": "{count, plural, one{{count} heure} other{{count} heures}}",
+  "standaloneUnitPiecesCount": "{count, plural, one{{count} pièce} other{{count} pièces}}",
+  "standaloneUnitJobsCount": "{count, plural, one{{count} prestation} other{{count} prestations}}",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },

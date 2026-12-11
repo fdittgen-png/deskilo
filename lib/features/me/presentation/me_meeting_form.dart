@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
@@ -38,7 +39,12 @@ Future<bool> showMeMeetingForm(
     _link: meeting?.link ?? '',
     _note: meeting?.note ?? '',
   });
-  final when = _When(DateTime(start.year, start.month, start.day), TimeOfDay.fromDateTime(start), TimeOfDay.fromDateTime(end));
+  final when = _When(
+    DateTime(start.year, start.month, start.day),
+    TimeOfDay.fromDateTime(start),
+    DateTime(end.year, end.month, end.day),
+    TimeOfDay.fromDateTime(end),
+  );
   var guests = [for (final g in meeting?.guests ?? const <MeMeetingPerson>[]) if (g.id.isNotEmpty) g];
   MeMeetingDraft draft() => MeMeetingDraft(
     id: meeting?.id,
@@ -64,12 +70,8 @@ Future<bool> showMeMeetingForm(
       },
       onSubmit: () async {
         final saved = await commands.save(draft(), now: now(), keptTimes: kept());
-        return switch (saved) {
-          MeMeetingSaved.saved => null,
-          MeMeetingSaved.guestUnavailable => l10n.meMeetingGuestUnavailable,
-          // validate() shows a broken rule under its field before this runs
-          MeMeetingSaved.broken || MeMeetingSaved.failed => l10n.meMeetingSaveFailed,
-        };
+        if (!context.mounted) return null;
+        return _afterSave(context, saved, guests);
       },
       builder: (context, refresh) => [
         AppTextField(
@@ -87,7 +89,21 @@ Future<bool> showMeMeetingForm(
           value: when.day,
           isRequired: true,
           onChanged: (read) {
-            if (read.date case final d?) when.day = d;
+            if (read.date case final d?) {
+              when.startOn(d);
+              refresh();
+            }
+          },
+        ),
+        const FormGap(),
+        // #4805 -- a meeting may end on another day (a week at most)
+        AppDateField(
+          key: const ValueKey('me-meeting-end-day'),
+          label: l10n.meMeetingEndDay,
+          value: when.endDay,
+          isRequired: true,
+          onChanged: (read) {
+            if (read.date case final d?) when.endDay = d;
           },
         ),
         const FormGap(),
@@ -108,6 +124,7 @@ Future<bool> showMeMeetingForm(
           fieldKey: _link,
           label: l10n.meMeetingLink,
           helper: l10n.meMeetingLinkHelp,
+          maxLength: meMeetingMaxLink,
           keyboardType: TextInputType.url,
           autofillHints: const [AutofillHints.url],
         ),
@@ -134,6 +151,31 @@ Future<bool> showMeMeetingForm(
   );
 }
 
+/// #4806 -- what a save says: null when saved (with a notice naming the guests the server left out), else the sentence
+/// of its refusal, naming the guest it concerns by the name the form shows.
+String? _afterSave(BuildContext context, MeMeetingSaveResult saved, List<MeMeetingPerson> guests) {
+  final l10n = context.l10n;
+  String? nameOf(String? id) => guests.where((g) => g.id == id).firstOrNull?.name;
+  final named = nameOf(saved.guest);
+  if (saved.outcome == MeMeetingSaved.saved && saved.dropped.isNotEmpty) {
+    AppSnack.info(
+      context,
+      l10n.meMeetingGuestsDropped([for (final id in saved.dropped) nameOf(id) ?? id].join(', ')),
+    );
+  }
+  return switch (saved.outcome) {
+    MeMeetingSaved.saved => null,
+    MeMeetingSaved.guestUnavailable =>
+      named == null ? l10n.meMeetingGuestUnavailable : l10n.meMeetingGuestUnavailableNamed(named),
+    MeMeetingSaved.guestInvitationsCap => l10n.meMeetingGuestInvitationsCap(named ?? ''),
+    MeMeetingSaved.tooMany => l10n.meMeetingTooMany,
+    MeMeetingSaved.past => l10n.meMeetingStartsFromNow,
+    MeMeetingSaved.gone => l10n.meMeetingGone,
+    // validate() shows a broken rule under its field before this runs
+    MeMeetingSaved.broken || MeMeetingSaved.failed => l10n.meMeetingSaveFailed,
+  };
+}
+
 /// The next whole hour after [wallNow] (the person's wall clock), on [day] when one is given and is not today.
 DateTime _nextHour(DateTime wallNow, DateTime? day) {
   final next = DateTime(wallNow.year, wallNow.month, wallNow.day, wallNow.hour + 1);
@@ -157,21 +199,32 @@ String _sentenceOf(AppLocalizations l10n, MeMeetingProblem p) => switch (p) {
 };
 
 /// The meeting's day and its start and end, in the person's own time.
+/// #4805 -- a start and an end, each on its own day: an end before the start is a problem the form shows, never the next
+/// day made up.
 class _When {
-  _When(this.day, this.from, this.to);
+  _When(this.day, this.from, this.endDay, this.to);
 
   DateTime day;
   TimeOfDay from;
+  DateTime endDay;
   TimeOfDay to;
 
-  DateTime _at(TimeOfDay t) => DateTime(day.year, day.month, day.day, t.hour, t.minute);
-  DateTime get start => _at(from);
+  static DateTime _on(DateTime d, TimeOfDay t) => DateTime(d.year, d.month, d.day, t.hour, t.minute);
+  DateTime get start => _on(day, from);
+  DateTime get end => _on(endDay, to);
 
-  /// An end at or before the start is the next day's (a meeting past midnight).
-  DateTime get end {
-    final at = _at(to);
-    return at.isAfter(start) ? at : DateTime(day.year, day.month, day.day + 1, to.hour, to.minute);
+  /// Moves the start to [next] (its day or its time); the meeting keeps its length.
+  void moveStart(DateTime next) {
+    final length = end.difference(start);
+    final moved = next.add(length);
+    day = DateTime(next.year, next.month, next.day);
+    from = TimeOfDay.fromDateTime(next);
+    endDay = DateTime(moved.year, moved.month, moved.day);
+    to = TimeOfDay.fromDateTime(moved);
   }
+
+  /// The start's day becomes [d].
+  void startOn(DateTime d) => moveStart(_on(d, from));
 }
 
 /// When the meeting starts and ends: two times, each opening the clock.
@@ -191,9 +244,7 @@ class _Times extends StatelessWidget {
       if (picked == null) return;
       if (start) {
         // the meeting keeps its length when its start moves
-        final length = when.end.difference(when.start);
-        when.from = picked;
-        when.to = TimeOfDay.fromDateTime(when.start.add(length));
+        when.moveStart(_When._on(when.day, picked));
       } else {
         when.to = picked;
       }

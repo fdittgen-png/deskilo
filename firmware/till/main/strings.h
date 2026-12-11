@@ -103,6 +103,11 @@ typedef enum {
     S_SEAT_SCAN,
     S_ST_SEAT_NONE,
     S_ST_SEAT_OTHER,
+    S_KIOSK_TAP,
+    S_KIOSK_MORE,
+    S_ST_KIOSK_NONE,
+    S_ST_KIOSK_OTHER,
+    S_ST_TAG_GONE,
     S__COUNT
 } str_id_t;
 

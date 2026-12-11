@@ -12,6 +12,7 @@
 // the first person waiting, a cancellation after the deadline marked late, and the same request answering the same
 // booking. Whoever reads their bookings the first time finds each state once: booked, waiting, a place given to them
 // from the list, cancelled in time and cancelled late.
+
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -21,10 +22,12 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../calendar/calendar_item.dart';
 import '../../codes/dk_code.dart';
 import '../../time/workspace_calendar.dart' show workspaceLocationOf;
+import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_table.dart';
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
+
 
 /// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone].
 List<Override> demoSessionOverrides(
@@ -61,6 +64,7 @@ List<Override> demoSessionOverrides(
       location: () => workspaceLocationOf(zone(ref) ?? 'UTC'),
       entries: demoSessionTimetable(money(ref).clock()),
       booked: demoSessionBooked(money(ref).clock()),
+      dates: demoSessionDateChanges(money(ref).clock()),
     ),
   ),
   // #4690 1b -- no class room is placed on the Demo's plan yet (step 6): no room is booked
@@ -102,66 +106,6 @@ List<Override> demoSessionOverrides(
   }),
 ];
 
-/// #3633 -- what a person of the reference business holds on [today]: the ten-class pass part used, with a week frozen
-/// ahead; the membership of two classes a week, one used this week, from its monthly subscription billed to this month;
-/// and a trial class used and over.
-@visibleForTesting
-SessionHoldings demoSessionHoldings(DateTime today) {
-  DateTime day(int offset) => DateTime(today.year, today.month, today.day + offset);
-  final month = DateTime(today.year, today.month);
-  return SessionHoldings(
-    entitlements: [
-      HeldEntitlement(
-        id: 'demo-held-ten',
-        kind: SessionProductKind.sessionPass,
-        name: 'Carte 10 cours',
-        state: HeldState.active,
-        validFrom: day(-30),
-        validUntil: day(157),
-        sessions: 10,
-        sessionsLeft: 7,
-        freezes: [HeldFreeze(from: day(10), to: day(16))],
-        usedOn: [day(-21), day(-14), day(-7)],
-      ),
-      HeldEntitlement(
-        id: 'demo-held-membership',
-        kind: SessionProductKind.membership,
-        name: 'Deux cours par semaine',
-        state: HeldState.active,
-        validFrom: month,
-        validUntil: DateTime(today.year, today.month + 1, 0),
-        quotaPeriod: SessionQuotaPeriod.week,
-        quota: 2,
-        usedOn: [today],
-      ),
-      HeldEntitlement(
-        id: 'demo-held-trial',
-        kind: SessionProductKind.trial,
-        name: "Cours d'essai",
-        state: HeldState.active,
-        validFrom: day(-75),
-        validUntil: day(-45),
-        sessions: 1,
-        sessionsLeft: 0,
-        usedOn: [day(-70)],
-      ),
-    ],
-    subscriptions: [
-      HeldSubscription(
-        id: 'demo-subscription-membership',
-        name: 'Deux cours par semaine',
-        priceMinor: 5900,
-        currency: 'EUR',
-        startDate: DateTime(today.year, today.month - 2),
-        state: HeldSubscriptionState.active,
-        quotaPeriod: SessionQuotaPeriod.week,
-        quota: 2,
-        billed: {for (var i = -2; i <= 0; i++) billingMonth(DateTime(today.year, today.month + i))},
-      ),
-    ],
-  );
-}
-
 /// The room a Demo class is held in and the teacher who gives it.
 typedef _Where = ({String room, String practitionerId});
 
@@ -171,23 +115,29 @@ const _Where _cabine = (room: 'Cabine 2', practitionerId: 'demo-practitioner-tom
 /// Hours before a class its booking is cancelled in time (the default of `sessions.cancel_deadline_hours`).
 const _cancelHours = 12;
 
+/// #3634 -- minutes before a class a person may check in from the app (the default of
+/// `sessions.self_check_in_minutes`, 1097).
+const _selfCheckInMinutes = 15;
+
 @visibleForTesting
 class DemoSessionBooking implements SessionBookingPort {
   DemoSessionBooking(DateTime Function() now) : _now = now {
-    final day = DateTime(_now().year, _now().month, _now().day);
+    // #4816 -- the business's day and wall clock (#2327's demoAt), never the device's: a browser on another zone
+    // would draw a 09:00 class at 18:00 and an 18:00 one at 03:00
+    final day = demoDateOf(_now());
+    DateTime at(int d, int hour, [int minute = 0]) => demoAt(day.year, day.month, day.day + d, hour, minute);
     for (var d = 1; d <= 14; d++) {
-      final date = day.add(Duration(days: d));
       _session(
         'yoga-$d',
         'Yoga flow',
-        date.add(const Duration(hours: 9)),
+        at(d, 9),
         (capacity: 12, taken: 4 + d % 5, waiting: 0),
         at: _lumiere,
       );
       _session(
         'pilates-$d',
         'Pilates',
-        date.add(const Duration(hours: 18)),
+        at(d, 18),
         (capacity: 6, taken: 6, waiting: d % 3),
         at: _cabine,
       );
@@ -195,7 +145,7 @@ class DemoSessionBooking implements SessionBookingPort {
         _session(
           'barre-$d',
           'Barre',
-          date.add(const Duration(hours: 12, minutes: 30)),
+          at(d, 12, 30),
           (capacity: 8, taken: 2, waiting: 0),
           at: _lumiere,
         );
@@ -286,6 +236,40 @@ class DemoSessionBooking implements SessionBookingPort {
               title: s.serviceName,
               status: b.booking.state.wire,
               link: SessionLink(s.id),
+            ),
+    ];
+  }
+
+  /// #3634 -- [memberId]'s bookings as `my_sessions_page_v1` answers them in the business [workspaceId] named
+  /// [workspaceName]: every state, the check-in open as the server opens it for a check-in from Me.
+  List<MySessionItem> mineOf(String memberId, {required String workspaceId, required String workspaceName}) {
+    _seed(memberId);
+    final now = _now();
+    return [
+      for (final b in _bookings)
+        if (b.memberId == memberId)
+          if (_sessions.byId(b.booking.sessionId) case final s?)
+            MySessionItem(
+              id: b.booking.id,
+              workspaceId: workspaceId,
+              workspaceName: workspaceName,
+              sessionId: s.id,
+              serviceId: s.id,
+              serviceName: s.serviceName,
+              practitionerName: '',
+              roomName: s.roomName,
+              startsAt: s.startsAt,
+              endsAt: s.endsAt,
+              state: b.booking.state,
+              stateWire: b.booking.state.wire,
+              memberId: memberId,
+              canCheckIn:
+                  (b.booking.state == SessionBookingState.booked || b.booking.state == SessionBookingState.held) &&
+                  !now.isBefore(s.startsAt.subtract(const Duration(minutes: _selfCheckInMinutes))) &&
+                  now.isBefore(s.endsAt),
+              waitingPosition: b.booking.waitingPosition,
+              offeredUntil: b.booking.offeredUntil,
+              cancelDeadline: b.booking.cancelDeadline,
             ),
     ];
   }
@@ -427,6 +411,29 @@ final _books = Expando<DemoSessionBooking>('demo session bookings');
 /// #3636 -- the classes [memberId] holds in the Demo business whose money is [money], for its calendar.
 List<CalendarItem> demoSessionCalendar(DemoMoney money, String memberId) =>
     _demoSessionBookingOf(money, money.clock).calendarOf(memberId);
+
+/// #3634 -- Me's sessions in the Demo, read and acted on: [memberId]'s bookings of the reference business's classes ([workspaceId], whose
+/// money is [money]), named and zoned as its workspace row says.
+List<Override> demoMySessionsOverride(DemoMoney money, String Function() memberId, String workspaceId, {
+  required String Function(String workspaceId) nameOf,
+  required String? Function(String workspaceId) zoneOf,
+}) => [
+  mySessionsRepositoryProvider.overrideWithValue(InMemoryMySessions(
+    items: () => _demoMySessions(money, memberId(), workspaceId: workspaceId, workspaceName: nameOf(workspaceId)),
+    zoneOf: zoneOf,
+  )),
+  // a place waited for is given back or taken in the same book the class page uses
+  mySessionBookingPortProvider.overrideWith((ref, source) => _demoSessionBookingOf(money, money.clock)),
+];
+
+/// #3634 -- [memberId]'s bookings in the Demo business [workspaceId] whose money is [money], for Me.
+List<MySessionItem> _demoMySessions(
+  DemoMoney money,
+  String memberId, {
+  required String workspaceId,
+  required String workspaceName,
+}) => _demoSessionBookingOf(money, money.clock)
+    .mineOf(memberId, workspaceId: workspaceId, workspaceName: workspaceName);
 
 /// The bookings of one Demo business ([owner], its money): one book for the session, on the Demo's clock.
 DemoSessionBooking _demoSessionBookingOf(

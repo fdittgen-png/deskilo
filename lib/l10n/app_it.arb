@@ -816,6 +816,13 @@
   "authVerifyTitle": "Controlli la sua e-mail",
   "authWeakPassword": "Scelga una password più robusta.",
   "availabilityAddClosure": "Aggiungi giorno di chiusura",
+  "availabilityApartCoveredTime": "non confrontato: nessuna durata indicata",
+  "availabilityApartEligibility": "non confrontato: non è indicato chi può usufruirne",
+  "availabilityApartExpired": "non confrontato: il preventivo è scaduto",
+  "availabilityApartFees": "non confrontato: costi non indicati",
+  "availabilityApartPartySize": "non confrontato: numero di persone non indicato",
+  "availabilityApartResource": "non confrontato: non è indicato cosa si offre",
+  "availabilityApartUnit": "non confrontato: nessuna unità indicata",
   "availabilityClosureDays": "Giorni di chiusura",
   "availabilityFullDayHours": "Ore fatturate come giornata intera",
   "availabilityGranularity15": "Slot di 15 minuti",
@@ -834,6 +841,26 @@
   "availabilityLastOpenDay": "Almeno un giorno della settimana deve restare aperto.",
   "availabilityNoClosures": "Nessun giorno di chiusura.",
   "availabilityOpenWeekdays": "Giorni di apertura",
+  "availabilityOutcomeAvailable": "Disponibile",
+  "availabilityOutcomeExpired": "Risposta scaduta: cerchi di nuovo",
+  "availabilityOutcomeIndicative": "Disponibile, prezzo di listino",
+  "availabilityOutcomeUnavailable": "Nessun posto in queste date",
+  "availabilityOutcomeUnreachable": "Non ha risposto",
+  "availabilityOutcomeUnsupported": "Non risponde a questa ricerca",
+  "availabilitySearchAction": "Cerca disponibilità presso queste attività",
+  "availabilitySearchCheapest": "Il più economico",
+  "availabilitySearchDates": "Date",
+  "availabilitySearchIncomplete": "{count, plural, one{1 attività non ha risposto: questa ricerca è incompleta.} other{{count} attività non hanno risposto: questa ricerca è incompleta.}}",
+  "availabilitySearchNoHosts": "Cerchi prima nell’elenco: vengono interpellate le attività che elenca.",
+  "availabilitySearchNoneFound": "Nessuna delle attività che hanno risposto ha posto in queste date.",
+  "availabilitySearchNotChecked": "Ogni attività conferma orari, regole e approvazione quando prenota. Una ricerca non prenota nulla.",
+  "availabilitySearchOpenHost": "Apri",
+  "availabilitySearchParty": "Per quante persone",
+  "availabilitySearchPartyProblem": "Tra 1 e 1000 persone",
+  "availabilitySearchPickDates": "Scegli le date",
+  "availabilitySearchResource": "Cosa",
+  "availabilitySearchStop": "Interrompi",
+  "availabilitySearchTitle": "Cerca disponibilità",
   "availabilityTitle": "Disponibilità",
   "availabilityWorkEnd": "Fine giornata",
   "availabilityWorkHoursDescription": "Le finestre di mezza giornata e giornata intera ovunque — prenotazioni, check-in e fatturazione — seguono questo orario.",
@@ -3005,6 +3032,10 @@
       }
     }
   },
+  "billInvoiceCredited": "Accreditato",
+  "@billInvoiceCredited": {
+    "description": "Invoice balance: what the credit notes citing the invoice gave back"
+  },
   "billInvoicePaid": "Già pagato",
   "@billInvoicePaid": {
     "description": "Bill invoice card: validated instalments on a partially paid invoice"
@@ -3277,6 +3308,8 @@
   "blockedPeopleEmpty": "Non ha bloccato nessuno.",
   "blockedPeopleHint": "Una persona bloccata non può vederla né scriverle, e Lei non può vedere né raggiungere quella persona.",
   "blockedPeopleTitle": "Persone bloccate",
+  "blockedUnblockFailed": "Non è stato possibile sbloccare questa persona. Riprovi.",
+  "blockedUnnamed": "Persona senza nome",
   "boardCashierAsks": "Chiede un cassiere",
   "boardCashierAuthorized": "Il terminale vende a Suo nome fino alle {time}.",
   "boardCashierEnd": "Terminare",
@@ -4784,6 +4817,7 @@
   "counterSaleReference": "Riferimento del terminale {reference}",
   "counterSaleRefund": "Restituire denaro",
   "counterSaleRefundAmount": "Importo (al massimo {left})",
+  "counterSaleRefundCardHint": "La vendita è stata pagata con carta: restituisca il denaro sul terminale di pagamento, poi lo registri qui come Altro.",
   "counterSaleRefundDone": "Rimborso registrato.",
   "counterSaleRefundInvalid": "Un importo maggiore di zero.",
   "counterSaleRefundSubmit": "Restituire",
@@ -5398,6 +5432,7 @@
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
+  "demoNewVersion": "Da quando questa pagina è stata aperta è stata pubblicata una nuova versione di DesKilo. Ricarichi la pagina per aprire la demo.",
   "demoOrganisationBody": "Questa demo è un’organizzazione: {organisation}, con case in {countries, plural, one{{countries} paese} other{{countries} paesi}} e {currencies, plural, one{{currencies} valuta} other{{currencies} valute}}. Ogni casa conserva le regole del suo paese e la propria valuta; nulla viene sommato tra loro.",
   "@demoOrganisationBody": {
     "description": "#4009 the Demo first-run card: the Demo is one organisation of houses in several countries and currencies.",
@@ -5446,6 +5481,7 @@
   "demoProviderPageNoAnswer": "Il fornitore non risponde",
   "demoProviderPagePay": "Paga",
   "demoProviderPageTitle": "Pagina di pagamento (dimostrazione)",
+  "demoReloadPage": "Ricarica",
   "demoSessionBadge": "Demo",
   "@demoSessionBadge": {
     "description": "#1375 demo session: demoSessionBadge"
@@ -5806,9 +5842,12 @@
   "devicePairingFound": "Terminale trovato",
   "devicePairingGetCode": "Ottenere un codice di collegamento",
   "devicePairingItemRefused": "Questo articolo non è venduto in questa attività.",
+  "devicePairingKioskNoLevel": "Chiosco: nessun piano scelto",
+  "devicePairingKioskOf": "Chiosco: {level}",
   "devicePairingLastContact": "Ultimo contatto: {when}",
   "devicePairingLayoutOver": "Il layout della sua cassa è più grande di quanto mostra un terminale ({pages, plural, one{{pages} pagina} other{{pages} pagine}}, {keys, plural, one{{keys} tasto} other{{keys} tasti}} per pagina): il terminale tiene il suo ultimo layout.",
   "devicePairingNeedsFirmware": "Questo dispositivo ha bisogno del nuovo firmware prima di poter essere collegato.",
+  "devicePairingNetworkByUsb": "Questo terminale riceve la sua rete Wi-Fi solo tramite il cavo USB: se non è ancora sulla Sua rete, lo colleghi a un computer via USB ed esegua prima lo strumento di configurazione della cassa. Il codice di connessione funziona una volta che il terminale è online.",
   "devicePairingNoContact": "Nessun contatto finora",
   "devicePairingNoTill": "Aggiunga prima una cassa: un dispositivo serve una cassa.",
   "devicePairingNone": "Nessun terminale di cassa è ancora collegato a questa attività.",
@@ -5829,6 +5868,8 @@
   "devicePairingPurpose": "Uso",
   "devicePairingPurposeItem": "Articolo mostrato",
   "devicePairingPurposeItemRequired": "Scegli l’articolo che il cartellino mostra",
+  "devicePairingPurposeLevel": "Piano mostrato",
+  "devicePairingPurposeLevelRequired": "Scegli il piano che il chiosco mostra",
   "devicePairingPurposePlace": "Posto mostrato",
   "devicePairingPurposePlaceRequired": "Scegli il posto che il display mostra",
   "devicePairingPurposePriceTag": "Cartellino prezzo",
@@ -5853,6 +5894,7 @@
   "devicePairingTitle": "Dispositivi",
   "devicePairingType": "Digitare il codice",
   "devicePairingTypeHelper": "I 10 caratteri accanto al codice QR del terminale, per esempio 3DNGP-UN9CG.",
+  "devicePairingUsbHost": "Questo terminale si collega via USB, tramite l'app del computer a cui è collegato. Questa connessione è in preparazione: fino ad allora non viene dato alcun codice di connessione, perché il terminale non potrebbe usarlo.",
   "devicePairingWithdraw": "Ritirare il codice",
   "devicePairingWrongFingerprint": "L'impronta non corrisponde a questo dispositivo.",
   "devicesColBoard": "Scheda",
@@ -7280,6 +7322,8 @@
   "eventCredentialCleared": "{actor} ha cancellato le credenziali di {provider} ({area}): {keys}.",
   "eventCredentialReplaced": "{actor} ha sostituito le credenziali di {provider} ({area}): {keys}.",
   "eventCredentialSet": "{actor} ha impostato le credenziali di {provider} ({area}): {keys}.",
+  "eventDecidedAccepted": "Accettato: {what}",
+  "eventDecidedDeclined": "Rifiutato: {what}",
   "eventEinvoiceNoticeEnded": "Regolata",
   "eventEinvoiceOutcomeUncertain": "L’esito di una fattura elettronica è sconosciuto: il suo invio si è fermato prima che fosse registrata una risposta. Non viene inviata di nuovo. Controlli il registro della piattaforma, poi la regoli a mano.",
   "eventEinvoiceStuckPrepared": "Una fattura elettronica è stata preparata e mai inviata. La invii di nuovo dalla sua fattura, oppure la lasci.",
@@ -7418,7 +7462,7 @@
   "@eventReservationDeleteCheckedIn": {
     "description": "Reservation deletion requests (#492)"
   },
-  "eventReservationDeleteLine": "{actor} chiede di eliminare la prenotazione del {date} ({state})",
+  "eventReservationDeleteLine": "{actor} chiede di annullare la prenotazione del {date} ({state})",
   "@eventReservationDeleteLine": {
     "description": "Reservation deletion requests (#492)",
     "placeholders": {
@@ -8029,6 +8073,8 @@
   },
   "featureAutoCheckInOut": "Check-in/out automatico a fine giornata",
   "featureAutoCheckInOutDesc": "Le prenotazioni senza check-in o check-out si completano da sole una volta trascorso il loro orario.",
+  "featureAvailabilitySearchDesc": "Chieda alle attività pubblicate se hanno una postazione, una sala, un posto auto o un ufficio libero per Lei, e ne confronti i prezzi fianco a fianco. Ogni attività risponde per sé; una ricerca non prenota nulla.",
+  "featureAvailabilitySearchTitle": "Cerca disponibilità",
   "featureAvailableOnlyIn": "Disponibile in: {countries}",
   "@featureAvailableOnlyIn": {
     "description": "#2454 feature availability by country",
@@ -9758,10 +9804,14 @@
   "@groupMakeAdmin": {
     "description": "workspace groups: rename, description, admins, info"
   },
+  "groupNameLabel": "Nome",
+  "groupNameNeeded": "Dia un nome al gruppo.",
+  "groupNameTaken": "Un gruppo ha già questo nome.",
   "groupNeedsPeople": "Aggiunga almeno una persona.",
   "@groupNeedsPeople": {
     "description": "messenger: creating a group of people"
   },
+  "groupNewTitle": "Nuovo gruppo",
   "groupPeople": "Persone del gruppo",
   "@groupPeople": {
     "description": "messenger: creating a group of people"
@@ -10288,6 +10338,8 @@
   "inboxSourcePersonal": "I Suoi messaggi personali",
   "inboxSourceUnavailable": "{source} non è raggiungibile con il Suo accesso attuale. Le sue conversazioni mancano da questo elenco.",
   "inboxSourceWorkspaces": "I messaggi dei Suoi posti",
+  "installationFeaturesIntro": "Ciò che questa installazione offre a ogni persona, qualunque sia la sua attività. Un'attività non può cambiarle.",
+  "installationFeaturesTitle": "Funzioni di questa installazione",
   "instanceAccessTitle": "Accesso agli assistenti",
   "instanceAccessUntil": "Fino al {date}",
   "instanceAccountIntro": "Crei un account gratuito su supabase.com, poi un token di accesso personale (Account → Access Tokens) e lo incolli qui. L'assistente lo usa per creare e configurare il progetto; non viene mai salvato.",
@@ -12259,6 +12311,8 @@
   "@invoicingLegalNotes": {
     "description": "#3587 the collapsed line holding the legal notices"
   },
+  "invoicingMonthCreditNotes": "{count, plural, one{1 nota di credito {amount}} other{{count} note di credito {amount}}}",
+  "invoicingMonthInvoices": "{count, plural, one{1 fattura {amount}} other{{count} fatture {amount}}}",
   "invoicingMoreHow": "Come funziona la fatturazione",
   "@invoicingMoreHow": {
     "description": "#3587 More menu"
@@ -14516,6 +14570,13 @@
     "description": "#4735 a period with no item"
   },
   "meCalendarFeedActive": "Il Suo indirizzo è attivo.",
+  "meCalendarFeedAskFullBody": "Chiunque abbia l’indirizzo del suo calendario leggerà ogni data con il titolo e il nome delle attività.",
+  "meCalendarFeedAskFullConfirm": "Mostra i dettagli",
+  "meCalendarFeedAskFullTitle": "Mostrare tutti i dettagli?",
+  "meCalendarFeedAskRemoveBody": "Ogni calendario abbonato non riceve più le sue date.",
+  "meCalendarFeedAskRemoveTitle": "Rimuovere l’indirizzo?",
+  "meCalendarFeedAskRenewBody": "I calendari abbonati con il vecchio indirizzo non ricevono più le sue date finché non si abbonano a quello nuovo.",
+  "meCalendarFeedAskRenewTitle": "Creare un nuovo indirizzo?",
   "meCalendarFeedBusyWord": "Occupato",
   "meCalendarFeedCopied": "Indirizzo copiato",
   "meCalendarFeedCopy": "Copia l'indirizzo",
@@ -14580,6 +14641,9 @@
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"
   },
+  "meCommitmentBooked": "Prenotata",
+  "meCommitmentCancelBy": "Cancellazione gratuita fino alle {time}",
+  "meCommitmentKindSession": "Lezione",
   "meContextPersonal": "Personale",
   "meCreateSpace": "Crea un'attività",
   "meDataPersonalExport": "Esporta i dati personali",
@@ -14670,13 +14734,17 @@
   "meMeetingChange": "Modifichi la riunione",
   "meMeetingDay": "Giorno",
   "meMeetingDecline": "Rifiuti",
+  "meMeetingEndDay": "Termina il",
   "meMeetingEndsAfter": "Una riunione finisce dopo l'inizio, entro una settimana.",
   "meMeetingEndsAt": "Fine {time}",
   "meMeetingFromTo": "{from} – {to}",
-  "meMeetingGone": "Questa riunione non è più nel Suo calendario.",
+  "meMeetingGone": "Questa riunione non c’è più: è stata annullata o rimossa nel frattempo.",
+  "meMeetingGuestInvitationsCap": "{name} ha già il numero massimo di suoi inviti in attesa di risposta. Attenda le risposte prima di invitarlo/a di nuovo.",
   "meMeetingGuestSearch": "Cerchi per nome",
   "meMeetingGuestUnavailable": "Uno degli ospiti non può più essere invitato. Lo tolga e salvi di nuovo.",
+  "meMeetingGuestUnavailableNamed": "{name} non può più essere invitato/a. La tolga e salvi di nuovo.",
   "meMeetingGuests": "Ospiti",
+  "meMeetingGuestsDropped": "Salvato. Non più invitati, perché non accettano più inviti: {names}.",
   "meMeetingLink": "Link per partecipare",
   "meMeetingLinkHelp": "Un indirizzo che inizia con https://, oppure niente",
   "meMeetingLinkHttps": "Il link inizia con https://.",
@@ -14692,6 +14760,7 @@
   "meMeetingTitle": "Che cosa",
   "meMeetingTitleNeeded": "Indichi di che cosa tratta la riunione.",
   "meMeetingTooLong": "È troppo lungo.",
+  "meMeetingTooMany": "Ha già il numero massimo di riunioni in programma. Ne rimuova una prima di aggiungerne un’altra.",
   "meMeetingTooManyGuests": "Al massimo 50 ospiti.",
   "meMeetingYouOrganise": "La organizza Lei",
   "meMySpaces": "I miei posti",
@@ -14767,6 +14836,14 @@
   "meTestBusinessHint": "Attività di prova: prenotazioni e fatture di prova",
   "meUtilityAccount": "Privacy e account",
   "meUtilityHelp": "Aiuto e assistente",
+  "meWaitingGiveUp": "Rinuncia",
+  "meWaitingGiveUpConfirm": "Rinunciare al suo posto per {what} presso {business}, {when}?",
+  "meWaitingGivenUp": "Ha rinunciato al suo posto per {what}",
+  "meWaitingOfferedUntil": "Un posto è riservato per lei fino alle {time}",
+  "meWaitingPosition": "N. {position} nella lista d’attesa",
+  "meWaitingTake": "Prendi il posto",
+  "meWaitingTaken": "Prenotato: {what} presso {business}",
+  "meWaitingTitle": "In attesa di un posto",
   "meWelcomeSubtitle": "Che cosa cerca?",
   "meWelcomeTitle": "Benvenuto, {name}",
   "meWhereSpacesLive": "Dove si trovano i miei posti",
@@ -17627,15 +17704,16 @@
   "publicPageHoursFollow": "Gli orari seguono la disponibilità configurata e il fuso orario di questa attività.",
   "publicPageHoursNoteHelp": "Descriva gli orari abituali nel fuso dell’attività. Lasci vuoto se non vengono pubblicati.",
   "publicPersonUnavailable": "Questo profilo non è pubblico.",
+  "publicProfileChangeFailed": "Non è stato possibile modificare il suo profilo pubblico. Riprovi.",
   "publicProfileContacts": "Opzioni di contatto",
   "publicProfileCopied": "Link copiato.",
   "publicProfileCopy": "Copia il link",
   "publicProfileInformation": "Informazioni aggiuntive",
   "publicProfileOff": "Disattivato: chi non ha effettuato l'accesso non vede nulla di Lei.",
-  "publicProfileOn": "Chiunque abbia il link legge il suo nome, la sua professione e la sua presentazione.",
+  "publicProfileOn": "Chiunque abbia il link legge il suo nome; anche la sua professione e la sua presentazione finché «Su di me» è mostrato a «Chiunque abbia effettuato l'accesso».",
   "publicProfileOverview": "Panoramica",
   "publicProfilePublishAction": "Pubblica",
-  "publicProfilePublishBody": "Chiunque su Internet, con o senza accesso, potrà leggere il suo nome, la sua professione e la sua presentazione tramite il suo link. Contatti, presenza e posti restano privati.",
+  "publicProfilePublishBody": "Chiunque su Internet, con o senza accesso, potrà leggere il suo nome tramite il suo link, e la sua professione e la sua presentazione finché «Su di me» è mostrato a «Chiunque abbia effettuato l'accesso». Contatti, presenza e posti restano privati.",
   "publicProfilePublishTitle": "Pubblicare un profilo pubblico?",
   "publicProfilePublishedInfo": "Informazioni pubblicate da questa attività. Un’informazione mancante non indica che una dotazione sia assente.",
   "publicProfileRefreshing": "Aggiornamento delle informazioni pubblicate…",
@@ -18536,10 +18614,14 @@
   "quoteFieldValidUntil": "Valido fino al",
   "quoteIncomplete": "Il preventivo non è ancora completo: {missing}.",
   "quoteIssuerRecordsNote": "Questa risposta viene registrata dall'emittente. Non è la firma del cliente e non fattura nulla.",
+  "quoteLineComesTo": "{line} = {amount}",
+  "quoteLineReading": "{quantity} × {price}",
+  "quoteLineWithDetail": "{description}: {detail}",
   "quoteMakeOrder": "Creare l'ordine",
   "@quoteMakeOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
   },
+  "quoteNetSoFar": "IVA esclusa: {amount}",
   "quoteNewTitle": "Nuovo preventivo",
   "quoteNoCustomers": "Aggiungere prima un cliente fatturato: un preventivo è rivolto a uno.",
   "quoteNotAllowedAction": "Non è consentito farlo con i preventivi di questa attività.",
@@ -18555,6 +18637,8 @@
   "quoteRevisionsTitle": "Revisioni",
   "quoteSaveDraft": "Salva bozza",
   "quoteSend": "Invia",
+  "quoteSendSavedBody": "Parte con queste righe:",
+  "quoteSendSavedTitle": "Inviare il preventivo come salvato l’ultima volta?",
   "quoteSentAs": "Inviato come {reference}. Questa revisione non cambia mai.",
   "quoteSourceEmail": "Per e-mail",
   "quoteSourceOther": "Altro",
@@ -19737,6 +19821,10 @@
   "@reportFieldMeaningCreditNote": {
     "description": "#966 report guide: meaning of credit_note"
   },
+  "reportFieldMeaningCredited": "Quanto hanno detratto le note di credito, appena ce n'è una",
+  "@reportFieldMeaningCredited": {
+    "description": "#4892 report guide: meaning of credited"
+  },
   "reportFieldMeaningCurrency": "Il codice ISO della valuta, ad esempio EUR o CAD",
   "@reportFieldMeaningCurrency": {
     "description": "#3851 report guide: meaning of currency"
@@ -19793,6 +19881,10 @@
   "reportFieldMeaningNumber": "Il numero del documento",
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
+  },
+  "reportFieldMeaningPaidSoFar": "Quanto pagato finora, appena è stato pagato qualcosa",
+  "@reportFieldMeaningPaidSoFar": {
+    "description": "#4892 report guide: meaning of paid_so_far"
   },
   "reportFieldMeaningPaymentReference": "La causale del pagamento",
   "@reportFieldMeaningPaymentReference": {
@@ -19884,6 +19976,10 @@
   "reportFieldMeaningRefundTotal": "L'importo rimborsato",
   "@reportFieldMeaningRefundTotal": {
     "description": "#966 report guide: meaning of refund_total"
+  },
+  "reportFieldMeaningRemainingToPay": "Quanto resta da pagare, appena è stato pagato o accreditato qualcosa",
+  "@reportFieldMeaningRemainingToPay": {
+    "description": "#4892 report guide: meaning of remaining_to_pay"
   },
   "reportFieldMeaningReplaces": "Il numero della fattura sostituita",
   "@reportFieldMeaningReplaces": {
@@ -20421,7 +20517,7 @@
   "@reservationDeleteRequestButton": {
     "description": "Reservation deletion requests (#492)"
   },
-  "reservationDeleteRequestExplain": "Le prenotazioni passate o con check-in non vengono eliminate direttamente. Un proprietario o admin deciderà: il check-in è stato semplicemente dimenticato (la prenotazione resta) o non è mai stata usata (viene rimossa)? Fino alla decisione la prenotazione resta invariata; nulla viene rimborsato né eliminato automaticamente.",
+  "reservationDeleteRequestExplain": "Le prenotazioni passate o con check-in non vengono annullate direttamente. Un proprietario o admin deciderà: il check-in è stato semplicemente dimenticato (la prenotazione resta) o non è mai stata usata (viene rimossa)? Fino alla decisione la prenotazione resta invariata; nulla viene rimborsato né eliminato automaticamente.",
   "@reservationDeleteRequestExplain": {
     "description": "Reservation deletion requests (#492)"
   },
@@ -20429,7 +20525,7 @@
   "@reservationDeleteSubmit": {
     "description": "Reservation deletion requests (#492)"
   },
-  "reservationDeleteSubmitted": "Eliminazione richiesta — un proprietario o admin deciderà.",
+  "reservationDeleteSubmitted": "Annullamento richiesto — un proprietario o admin deciderà.",
   "@reservationDeleteSubmitted": {
     "description": "Reservation deletion requests (#492)"
   },
@@ -20445,6 +20541,7 @@
     "description": "Extend flow: picked time not after the current end (#574)"
   },
   "reservationLimitError": "Limite di prenotazioni raggiunto — ha già il numero massimo di prenotazioni aperte.",
+  "reservationNotUsedRequestButton": "Non utilizzata? Chiedi di toglierla dalla fattura",
   "reservationNoteCheckedOutAt": "Completata: uscita registrata alle {time}.",
   "@reservationNoteCheckedOutAt": {
     "placeholders": {
@@ -21432,6 +21529,29 @@
       }
     }
   },
+  "serviceOfferEligibility": "Chi può usufruirne",
+  "serviceOfferEligibilityAnyone": "Chiunque",
+  "serviceOfferEligibilityMembers": "Solo i membri",
+  "serviceOfferFees": "Costi aggiuntivi",
+  "serviceOfferFeesHint": "Costi che ogni visitatore paga oltre al prezzo; 0 se non ce ne sono.",
+  "serviceOfferFeesProblem": "Un importo di 0 o più.",
+  "serviceOfferNotStated": "Non indicato",
+  "serviceOfferPartySize": "Per quante persone",
+  "serviceOfferPartySizeProblem": "Tra 1 e {max} persone.",
+  "serviceOfferResource": "Cosa offre",
+  "serviceOfferResourceAppointment": "Un appuntamento",
+  "serviceOfferResourceClass": "Un corso",
+  "serviceOfferResourceDesk": "Una postazione",
+  "serviceOfferResourceEventSpace": "Uno spazio eventi",
+  "serviceOfferResourceMeetingRoom": "Una sala riunioni",
+  "serviceOfferResourceOffice": "Un ufficio",
+  "serviceOfferResourceParking": "Un posto auto",
+  "serviceOfferTermsHint": "I visitatori possono confrontare questo prezzo con altri luoghi solo se tutte le condizioni qui sotto sono indicate. Se ne lascia una vuota, il servizio è mostrato a sé.",
+  "serviceOfferTermsSection": "Condizioni di confronto",
+  "serviceOfferUnit": "Prezzo per",
+  "serviceOfferUnitDay": "Giorno",
+  "serviceOfferUnitMonth": "Mese",
+  "serviceOfferUnitSession": "Sessione (la sua durata)",
   "serviceOutOfStock": "Esaurito",
   "servicePromoClear": "Nessuna promozione",
   "@servicePromoClear": {
@@ -21803,6 +21923,7 @@
   "sessionProductCategories": "Categorie di servizi coperte",
   "sessionProductCategoriesHint": "Nessuna scelta: tutti i servizi a sessione.",
   "sessionProductEdit": "Modifica il prodotto",
+  "sessionProductEditedInCatalogue": "le sue condizioni si cambiano nel catalogo di abbonamenti e carnet",
   "sessionProductItem": "Venduto in cassa come",
   "sessionProductItemNone": "Non venduto in cassa",
   "sessionProductItemTaken": "Un altro prodotto attivo è già venduto come questo articolo.",
@@ -21945,6 +22066,15 @@
   "sessionTimetableAdd": "Aggiungi una lezione alla settimana",
   "sessionTimetableAddOn": "Aggiungi una lezione il {day}",
   "sessionTimetableAddShort": "Aggiungi",
+  "sessionTimetableBookedKept": "{count, plural, one{1 sessione prenotata in arrivo mantiene orario e sala.} other{{count} sessioni prenotate in arrivo mantengono orario e sala.}}",
+  "@sessionTimetableBookedKept": {
+    "description": "#3631 the timetable entry sheet: the booked sessions ahead of an edited entry keep their time and place (the save never moves or cancels a booked session)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "sessionTimetableCapacity": "Posti",
   "sessionTimetableCapacityRange": "Posti da 1 a {max}.",
   "sessionTimetableChoosePractitioner": "Scegli un professionista.",
@@ -23028,6 +23158,23 @@
     "description": "#872 one wizard idiom: settlementSummaryHint"
   },
   "settlementVatNote": "Le righe e la loro IVA sono riprese dalle fatture raggruppate; la dichiarazione IVA conta gli originali una sola volta.",
+  "setupAdditionCarnets": "Carnet",
+  "setupAdditionCarnetsDesc": "Carnet di visite prepagati, venduti e usati.",
+  "setupAdditionConflict": "Serve prima: {features}",
+  "setupAdditionCustom": "Personalizzato: alcune sue funzioni sono attive, altre no; resta così finché non lo cambia.",
+  "setupAdditionDoorTablet": "Un tablet all'ingresso",
+  "setupAdditionDoorTabletDesc": "I membri si registrano all'ingresso con un badge, un codice QR o la loro foto.",
+  "setupAdditionGuestPasses": "Pass ospiti",
+  "setupAdditionGuestPassesDesc": "Pass per gli ospiti dei membri.",
+  "setupAdditionPaymentReminders": "Solleciti di pagamento",
+  "setupAdditionPaymentRemindersDesc": "Solleciti per le fatture non pagate, secondo un calendario, via e-mail.",
+  "setupAdditionReportDesign": "Impaginazione dei documenti",
+  "setupAdditionReportDesignDesc": "I Suoi layout e testi per fatture e lettere.",
+  "setupAdditionStock": "Magazzino",
+  "setupAdditionStockDesc": "Merci in magazzino: lotti, inventari, etichette e consegne.",
+  "setupAdditionSuggested": "Proposto con le Sue fatture: lo attivi se Le serve.",
+  "setupAdditionUnsupported": "Sconosciuto a questa versione dell'app: conservato così com'è.",
+  "setupAdditionsTitle": "Aggiunte",
   "setupAdvancedSettings": "Impostazioni avanzate",
   "setupAllSteps": "Tutti i passaggi: {done} su {total}",
   "setupAllStepsNote": "Include i passaggi per dopo",
@@ -24262,14 +24409,17 @@
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
   },
+  "standaloneUnitHoursCount": "{count, plural, one{{count} ora} other{{count} ore}}",
   "standaloneUnitJob": "forfait",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
+  "standaloneUnitJobsCount": "{count, plural, one{{count} lavoro} other{{count} lavori}}",
   "standaloneUnitPiece": "pezzo",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
+  "standaloneUnitPiecesCount": "{count, plural, one{{count} pezzo} other{{count} pezzi}}",
   "statementDeskBalanceCredit": "Credito: questo importo è a suo favore",
   "statementDeskBalanceOwed": "Dovuto: lei deve questo importo",
   "statementDeskBalanceSettled": "Saldato: non è dovuto nulla",
@@ -27542,8 +27692,10 @@
   "tillBasketEmpty": "Tocchi un articolo per iniziare una vendita.",
   "tillBasketTitle": "Carrello",
   "tillCashExact": "Importo esatto",
+  "tillCashExactAmount": "Esatto: {amount}",
   "tillCashGiven": "Contanti dati",
   "tillCashInvalid": "Inserisca l'importo dato come numero.",
+  "tillCashQuick": "Importi rapidi",
   "tillCashReasonChange": "Resto",
   "tillCashReasonCountDifference": "Differenza di conteggio",
   "tillCashReasonCountingError": "Errore di conteggio",
@@ -27647,7 +27799,7 @@
   "tillDrawerBanked": "Portato in banca",
   "tillDrawerBankedAbove": "L'importo portato in banca non può superare i contanti contati.",
   "tillDrawerBankedHelp": "La parte dei contanti contati portata in banca. Lasciare vuoto se nessuna.",
-  "tillDrawerBreakdown": "Fondo cassa {float}, vendite {sales}, versamenti {paidIn}, prelievi {paidOut}",
+  "tillDrawerBreakdown": "Fondo cassa {float}, vendite in contanti {sales}, versamenti {paidIn}, prelievi {paidOut}",
   "tillDrawerCashAction": "Versamento o prelievo",
   "tillDrawerChoose": "Su quale cassa vendere?",
   "tillDrawerCloseAction": "Contare e chiudere",
@@ -27897,6 +28049,7 @@
     "description": "#4371 the till journal screen"
   },
   "tillKeyInStock": "{quantity} in giacenza",
+  "tillKeyPrice": "{amount} per {unit}",
   "tillKeysEmpty": "Non c'è ancora nulla da vendere. Aggiunga prima degli articoli nel magazzino.",
   "tillKeysTitle": "Tasti rapidi",
   "@tillKeysTitle": {
@@ -27972,6 +28125,7 @@
   "tillLayoutKindUnknown": "Un elemento che questa app non conosce",
   "tillLayoutLoadNew": "Carichi il nuovo layout",
   "tillLayoutNewPublished": "È pubblicato un nuovo layout per questa cassa.",
+  "tillLayoutNoItemKey": "Nessun tasto del layout di questa cassa vende un articolo. Aggiunga tasti articolo al layout (Cassa, poi Layout) o aggiunga articoli nel magazzino.",
   "tillLayoutNoRoom": "Non c'è posto libero per questo elemento su questa griglia.",
   "tillLayoutNothingToSell": "Questo layout non ha tasti di articolo né di categoria: la cassa e il suo terminale mantengono i tasti generati dagli articoli. Pubblicarlo comunque?",
   "tillLayoutOrientationTall": "Verticale",
@@ -30018,6 +30172,7 @@
   "visibilityPreviewMySpaces": "Un membro dei miei posti",
   "visibilityPreviewNobody": "Solo io",
   "visibilityPreviewNothing": "Non vedono nulla di Lei.",
+  "visibilityPreviewPublic": "Chiunque, con o senza accesso",
   "visibilityPreviewSignedIn": "Chiunque abbia effettuato l'accesso",
   "visibilityPreviewTitle": "Come mi vedono gli altri",
   "visibilityProfession": "Professione",
@@ -30350,6 +30505,7 @@
   "workspaceAddressLabel": "Indirizzo dello spazio",
   "workspaceCodeCopied": "Copiato",
   "workspaceCodeCopy": "Copia ID",
+  "workspaceCodeDemoNoQr": "Nella demo questo codice non fa entrare nessuno. Il Suo spazio di lavoro mostra il codice QR che i coworker scansionano.",
   "workspaceCodeEdit": "Cambia l'ID dello spazio",
   "workspaceCodeExplainer": "I coworker scansionano questo codice QR — o digitano l'ID — per unirsi a questo spazio.",
   "workspaceCodeHint": "4–20 lettere o cifre, univoco",

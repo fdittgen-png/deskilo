@@ -50,5 +50,63 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
   "$here/scope_test.c" "$here/../../main/pay_logic.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/scope_test"
 "$out/scope_test" "$here/../../../../contracts/embedded_till/v1/fixtures"
+# #4761 -- the kiosk's answer: its level and places, never Free unread, the places past what the board keeps
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$here/stubs" -I"$idf/components/json/cJSON" \
+  "$here/kiosk_test.c" "$here/../../main/kiosk.c" "$here/../../main/text_copy.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/kiosk_test"
+"$out/kiosk_test"
+# #4519 -- the board's secret made once and kept across a restart; the lease token in memory only, never written or
+# traced; a lease that ends sends the same basket again once taken, and never empties it
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$here/stubs" \
+  "$here/device_test.c" "$here/../../main/device.c" "$here/stubs/nvs_host.c" "$here/stubs/esp_random_host.c" "$here/stubs/sha256_host.c" -o "$out/device_test"
+"$out/device_test"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$here/stubs" \
+  "$here/lease_test.c" "$here/../../main/lease.c" "$here/stubs/nvs_host.c" "$here/stubs/sha256_host.c" "$here/trace_host.c" -o "$out/lease_test"
+"$out/lease_test" "$here/../../main"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
+  "$here/sale_send_test.c" "$here/../../main/sale_send.c" "$here/../../main/basket.c" -o "$out/sale_send_test"
+"$out/sale_send_test"
+# #4466 -- the networks a board tries in order and keeps, a board set up with one included
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$here/stubs" \
+  "$here/wifi_order_test.c" "$here/../../main/wifi_order.c" "$here/../../main/cfg.c" "$here/../../main/server_url.c" "$here/stubs/nvs_host.c" -o "$out/wifi_order_test"
+"$out/wifi_order_test"
+# #4466 -- what the app hands a board over its setup link, kept only whole and valid; the link's proof
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$here/stubs" -I"$idf/components/json/cJSON" \
+  "$here/prov_setup_test.c" "$here/../../main/prov_setup.c" "$here/../../main/prov_pop.c" "$here/../../main/cfg.c" \
+  "$here/../../main/server_url.c" "$here/../../main/wifi_order.c" "$here/../../main/enroll.c" "$here/stubs/nvs_host.c" \
+  "$idf/components/json/cJSON/cJSON.c" -o "$out/prov_setup_test"
+"$out/prov_setup_test"
+# #4460 (E09) -- an update's rules: the manifest judged against the board, the restart held while money or the drawer is in
+# flight, and the new image proven or rolled back within bounded attempts
+ota="$here/../../components/ota"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" -I"$idf/components/json/cJSON" \
+  "$here/manifest_validation_test.c" "$ota/update_manifest.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/manifest_validation_test"
+"$out/manifest_validation_test" "$here/fixtures/update_manifest.json"
+# #4460 -- the manifest's signature and the image's write, with the board's own mbedTLS built for the host; the keys and
+# the signature are made for the run only
+mbed="$idf/components/mbedtls/mbedtls"
+mkdir -p "$out/mbed"
+(cd "$out/mbed" && cc -std=c99 -O1 -w -I"$mbed/include" -I"$mbed/library" -c "$mbed"/library/*.c && ar rcs libmbedcrypto.a ./*.o)
+openssl ecparam -name prime256v1 -genkey -noout -out "$out/dev.pem" 2>/dev/null
+openssl ec -in "$out/dev.pem" -pubout -out "$out/dev.pub" 2>/dev/null
+openssl ecparam -name prime256v1 -genkey -noout -out "$out/other.pem" 2>/dev/null
+openssl ec -in "$out/other.pem" -pubout -out "$out/other.pub" 2>/dev/null
+openssl dgst -sha256 -sign "$out/dev.pem" -out "$out/manifest.sig" "$here/fixtures/update_manifest.json"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" -I"$mbed/include" \
+  "$here/update_trust_test.c" "$ota/update_trust.c" "$out/mbed/libmbedcrypto.a" -o "$out/update_trust_test"
+"$out/update_trust_test" "$here/fixtures/update_manifest.json" "$out/manifest.sig" "$out/dev.pub" "$out/other.pub"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" -I"$mbed/include" \
+  "$here/ota_fault_injection_test.c" "$ota/update_download.c" "$ota/update_controller.c" "$out/mbed/libmbedcrypto.a" \
+  -o "$out/ota_fault_injection_test"
+"$out/ota_fault_injection_test"
+# #4460 -- the release package: signature, slot sizes, release identity (keys made for the run only)
+python3 "$here/../../tools/package_release_test.py"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" \
+  "$here/ota_activation_guard_test.c" "$ota/update_controller.c" -o "$out/ota_activation_guard_test"
+"$out/ota_activation_guard_test"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" \
+  "$here/ota_health_state_test.c" "$ota/boot_health.c" "$ota/update_controller.c" -o "$out/ota_health_state_test"
+"$out/ota_health_state_test"
 # #4474 -- the flash guard: an image of another board profile than the one a board is registered with is refused
 python3 "$here/../../../../tools/till_flash_test.py"
+# #4466 -- what the provisioning tool writes: up to three networks, each key within what the flash holds
+python3 "$here/../../../../tools/till_provision_test.py"
