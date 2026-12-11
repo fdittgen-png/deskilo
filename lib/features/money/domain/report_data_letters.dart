@@ -16,8 +16,10 @@ import '../../../core/i18n/rate_format.dart';
 import '../../../core/time/workspace_time.dart';
 import '../../events/domain/workspace_event.dart';
 import 'fee_band.dart';
+import 'invoice_balance.dart';
 import 'invoice_line_text.dart';
 import 'report_data.dart';
+import 'report_data_balance.dart';
 import 'report_facts.dart';
 
 /// The statement data model (#476): the member's monthly summary as
@@ -93,7 +95,10 @@ Map<String, Object?> statementReportData(
     'issued': periodLabel,
     'issued_by': workspaceName,
     'replaces': '',
-    ...documentTotalData(currencyCode, currency, statement.balanceCents.abs()),
+    // #4892 — once an invoice covers the month, what it still owes (#4851).
+    ...documentTotalData(currencyCode, currency,
+        monthBalanceCents(statement.balanceCents, facts.settlement).abs()),
+    ...invoiceBalanceData(strings, currencyCode, facts.settlement?.balance),
     'net_total': currency.formatMinor(statement.feeCents + statement.overageCents),
     'vat_total': currency.formatMinor(0),
     'charges': currency.formatMinor(statement.feeCents + statement.overageCents),
@@ -377,6 +382,8 @@ Map<String, Object?> reminderReportData(
     'number': invoice.number,
     'issued': dateFormat.format(invoice.issuedAt),
     ...documentTotalData(invoice.currency, currency, invoice.totalCents),
+    // #4892 — a reminder asks for what is still owed, never the total alone.
+    ...invoiceBalanceData(strings, invoice.currency, facts.balance),
     'reminder_level': level,
     'reminder_date': dateFormat.format(now),
     'days_open': daysOpen,

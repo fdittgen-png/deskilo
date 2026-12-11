@@ -24,6 +24,7 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_data.dart';
+import '../domain/report_data_balance.dart';
 import '../providers/money_providers.dart';
 import 'invoice_actions.dart' show requireWorkspaceTaxReference, workspaceTaxReference;
 import 'invoice_document_locale.dart';
@@ -142,6 +143,8 @@ InvoicePdfFileOptions invoiceShareOptions(
   annexInvoices: annexes,
   template: invoicePdfTemplateFor(ref),
   workspace: ref.read(currentWorkspaceProvider).value,
+  // #4892 — a copy says what is still owed.
+  balance: invoiceBalanceFor(ref, invoice),
 );
 
 Future<void> downloadInvoicePdf(
@@ -199,8 +202,8 @@ Future<void> quickViewInvoice(
     final locale = invoiceDocumentLocale(ref, invoice);
     final words = l10nForLanguage(locale.language);
     final template = invoicePdfTemplateFor(ref).forLocale(locale.language);
-    final data = withOwnerTexts(
-      invoiceReportData(
+    final data = withOwnerTexts({
+      ...invoiceReportData(
         documentStringsOf(locale),
         invoice,
         memberTerms: memberTermsFor(ref, invoice.memberId),
@@ -209,8 +212,11 @@ Future<void> quickViewInvoice(
         workspace: ref.read(currentWorkspaceProvider).value,
         reference: reference,
       ),
-      template.texts,
-    );
+      // #4892 — what is still owed, as the PDF prints it; a proforma owes its total.
+      if (!proforma)
+        ...invoiceBalanceData(documentStringsOf(locale), invoice.currency,
+            invoiceBalanceFor(ref, invoice)),
+    }, template.texts);
     var bands = proforma
         ? (template.proformaBands ?? template.invoiceBands)
         : template.invoiceBands;

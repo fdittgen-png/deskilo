@@ -71,6 +71,13 @@ InvoicePdfStrings invoicePdfStringsOf(
     replacesNumbered: words.invoicePdfReplacesNumber('{value}'),
     vatRated: words.vatPdfVatRate('{value}'),
     formatLocale: printLocale,
+    // #4892 — the words the bill and the invoice sheet say it with.
+    invoiceTotal: words.billInvoiceTotal,
+    paidSoFar: words.billInvoicePaid,
+    credited: words.billInvoiceCredited,
+    remaining: words.billInvoiceRemaining,
+    // The lines' amount column says the line's total, as the shipped bands do.
+    lineAmount: words.reportColTotal,
   );
 }
 

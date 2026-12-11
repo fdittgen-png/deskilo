@@ -36,6 +36,7 @@ import '../domain/invoice_pdf.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_data.dart';
+import '../domain/report_data_balance.dart';
 import '../domain/report_kind.dart';
 import '../providers/money_providers.dart';
 import '../providers/usage_providers.dart';
@@ -55,7 +56,8 @@ import 'swiss_qr_page.dart';
 export 'document_policies.dart' show readDocumentPolicies;
 export 'invoice_reminder_letter.dart';
 export 'letter_doc_pdf.dart';
-export 'report_facts_of.dart' show memberCapacityFor, memberTermsFor;
+export 'report_facts_of.dart'
+    show invoiceBalanceFor, memberCapacityFor, memberTermsFor;
 export 'report_image_resolve.dart' show resolveReportImages;
 
 /// Renders the signed PDF. Every context-derived value is captured BEFORE
@@ -227,6 +229,7 @@ class InvoicePdfFileOptions {
     this.memberTerms,
     this.dueAt,
     this.memberCapacity,
+    this.balance,
   });
 
   /// The workspace's own tax reference the document's mentions are stated on.
@@ -261,6 +264,10 @@ class InvoicePdfFileOptions {
   /// #1916 — an unissued document's customer capacity; callers holding a
   /// ref pass memberCapacityFor(ref, invoice.memberId).
   final String? memberCapacity;
+
+  /// #4892 — what the invoice still owes (`invoiceBalanceFor`): once
+  /// something was paid or credited, a copy prints it; null for an original.
+  final InvoiceBalance? balance;
 }
 
 Future<pw.Font> _asset(String asset) async =>
@@ -289,17 +296,20 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   final template = options.template.forLocale(language);
   final formatLocale = locale.formatLocale;
   final periodLabel = invoicePeriodLabelOf(language, invoice);
-  final reportData = invoiceReportData(
-    documentStringsOf(locale),
-    invoice,
-    memberTerms: options.memberTerms,
-    proforma: proforma,
-    copy: options.copy,
-    workspace: workspace,
-    dueAt: options.dueAt,
-    memberCapacity: options.memberCapacity,
-    reference: options.reference,
-  );
+  final reportData = {
+    ...invoiceReportData(
+      documentStringsOf(locale),
+      invoice,
+      memberTerms: options.memberTerms,
+      proforma: proforma,
+      copy: options.copy,
+      workspace: workspace,
+      dueAt: options.dueAt,
+      memberCapacity: options.memberCapacity,
+      reference: options.reference,
+    ),
+    ...invoiceBalanceData(documentStringsOf(locale), invoice.currency, options.balance),
+  };
   // #476: a proforma renders its OWN bands when the owner set them —
   // else the invoice's, as it always did.
   final bands = proforma
@@ -384,6 +394,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     addressWindow: invoiceAddressWindowOf(options, features),
     paper: paper,
     invoice: invoice,
+    balance: options.balance,
     reportImages: reportImages,
     lineText: (line) => invoiceLineTextFor(words, invoice, line,
         liveAssociation: association),

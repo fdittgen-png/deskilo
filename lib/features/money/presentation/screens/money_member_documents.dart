@@ -22,6 +22,7 @@ import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/bill_pdf.dart';
 import '../../domain/bill_sections.dart';
+import '../../domain/invoice_balance.dart';
 import '../../domain/invoice_line_text.dart';
 import '../../domain/invoice_pdf_template.dart';
 import '../../domain/invoice_report.dart';
@@ -184,6 +185,10 @@ class MoneyMemberDocuments {
     // #3680 — the bill is printed from reads that answered, or not at all.
     final ledger = await _ref.read(myLedgerProvider.future);
     final pendingEvents = await _ref.read(eventsProvider.future);
+    // #4892 — once an invoice covers the month, the bill prints what it still owes.
+    final settlement = settlementOfPeriod(statement.period, member.id,
+        await _ref.read(invoicesProvider.future),
+        await _ref.read(invoiceMatchesProvider.future));
     if (!context.mounted) return;
     final memberName =
         _ref.read(memberNamesProvider).value?[member.id] ?? '';
@@ -202,7 +207,8 @@ class MoneyMemberDocuments {
         periodLabel: monthLabel,
         strings: strings,
         timezone: workspace.timezone,
-        locale: locale);
+        locale: locale,
+        settlement: settlement);
     final report = _statementReport(document, workspace, memberId: member.id);
     await runReportActions(
       context,
@@ -250,6 +256,8 @@ class MoneyMemberDocuments {
         balance: l10n.bookReportBalance,
         settled: l10n.billSettled,
         outstanding: l10n.billOutstanding,
+        paidSoFar: l10n.billInvoicePaid,
+        credited: l10n.billInvoiceCredited,
         continuationLine: l10n.billPdfContinuation('{workspace}', '{title}', '{member}', '{period}'),
       );
 
@@ -267,6 +275,7 @@ class MoneyMemberDocuments {
         currencyCode: workspace.currencyCode,
         workspace: workspace,
         memberTerms: memberTermsFor(_ref, memberId),
+        settlement: document.settlement,
       ),
       reference: requireWorkspaceTaxReference(_ref),
     );
@@ -305,7 +314,8 @@ class MoneyMemberDocuments {
             locale: document.locale,
             timezone: document.timezone,
             report: report,
-            reportImages: await resolveReportImages(_ref, report, strict: true)),
+            reportImages: await resolveReportImages(_ref, report, strict: true),
+            settlement: document.settlement),
         baseFont: pw.Font.ttf(regular),
         boldFont: pw.Font.ttf(bold),
         pageLabel: l10n.invoicePdfPage,

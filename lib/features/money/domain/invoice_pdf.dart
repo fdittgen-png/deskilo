@@ -11,6 +11,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import 'address_window.dart';
+import 'invoice_balance.dart';
 import 'invoice_pdf_sheet.dart';
 import 'invoice_report.dart';
 import 'pinned_pdf.dart';
@@ -24,6 +25,7 @@ class InvoicePdfRequest {
   const InvoicePdfRequest({
     required this.invoice,
     required this.strings,
+    this.balance,
     this.reportImages = const {},
     required this.money,
     required this.lineText,
@@ -45,6 +47,10 @@ class InvoicePdfRequest {
 
   final Invoice invoice;
   final InvoicePdfStrings strings;
+
+  /// #4892 — what the invoice still owes; once something was paid or
+  /// credited ([InvoiceBalance.moved]) the totals end on the remainder.
+  final InvoiceBalance? balance;
   final Map<String, Uint8List> reportImages;
   final String Function(int cents) money;
   final String Function(InvoiceLine line) lineText;
@@ -138,7 +144,25 @@ class InvoicePdfStrings {
     this.replacesNumbered = _labelValue,
     this.vatRated = _labelValue,
     this.formatLocale,
+    this.invoiceTotal = '',
+    this.paidSoFar = '',
+    this.credited = '',
+    this.remaining = '',
+    this.lineAmount = '',
   });
+
+  /// #4892 — the header of the lines' amount column: the line's own total,
+  /// never the balance due.
+  final String lineAmount;
+
+  /// #4892 — the captions of a balance a payment or a credit changed: the
+  /// invoice's total, what was paid and credited, and what remains to pay.
+  final String invoiceTotal, paidSoFar, credited, remaining;
+
+  /// The caption of the invoice's total: [total], the balance due, until a
+  /// payment or a credit changed what is owed ([balance]); then [invoiceTotal].
+  String totalCaption(InvoiceBalance? balance) =>
+      balance != null && balance.moved && invoiceTotal.isNotEmpty ? invoiceTotal : total;
 
   /// #3652 -- a label with its value is ONE message per label, so word order
   /// and spacing belong to the language. Each template holds `{value}`;
@@ -184,7 +208,7 @@ class InvoicePdfStrings {
   final String issuedBy;
   final String billedTo;
 
-  /// The bottom line — the solde (0063).
+  /// The bottom line — the solde (0063); only ever over the invoice's total.
   final String total;
   final String signature;
 
