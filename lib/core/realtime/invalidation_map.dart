@@ -47,8 +47,13 @@ const mappedTables = [
 /// what a screen invalidates after ITS OWN write (#111: the tab shell
 /// keeps every screen alive, so a mutation on one tab must refresh the
 /// others or they stay frozen pre-mutation).
+///
+/// #4840 -- `members` too: accepting a request to join makes its person a
+/// member, so the members list and "What needs you" refresh with the
+/// decision (the Demo has no realtime feed to do it for them).
 const bookingMutationTables = [
   'reservations',
   'events',
   'ledger_entries',
+  'members',
 ];
