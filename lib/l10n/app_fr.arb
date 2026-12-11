@@ -3032,6 +3032,10 @@
       }
     }
   },
+  "billInvoiceCredited": "Avoirs déduits",
+  "@billInvoiceCredited": {
+    "description": "Invoice balance: what the credit notes citing the invoice gave back"
+  },
   "billInvoicePaid": "Déjà réglé",
   "@billInvoicePaid": {
     "description": "Bill invoice card: validated instalments on a partially paid invoice"
@@ -3304,6 +3308,8 @@
   "blockedPeopleEmpty": "Vous n'avez bloqué personne.",
   "blockedPeopleHint": "Une personne bloquée ne peut ni vous voir ni vous écrire, et vous ne pouvez ni la voir ni la joindre.",
   "blockedPeopleTitle": "Personnes bloquées",
+  "blockedUnblockFailed": "Cette personne n’a pas pu être débloquée. Réessayez.",
+  "blockedUnnamed": "Personne sans nom",
   "boardCashierAsks": "Demande un caissier",
   "boardCashierAuthorized": "Le terminal vend en votre nom jusqu'à {time}.",
   "boardCashierEnd": "Terminer",
@@ -9793,10 +9799,14 @@
   "@groupMakeAdmin": {
     "description": "workspace groups: rename, description, admins, info"
   },
+  "groupNameLabel": "Nom",
+  "groupNameNeeded": "Donnez un nom au groupe.",
+  "groupNameTaken": "Un groupe porte déjà ce nom.",
   "groupNeedsPeople": "Ajoutez au moins une personne.",
   "@groupNeedsPeople": {
     "description": "messenger: creating a group of people"
   },
+  "groupNewTitle": "Nouveau groupe",
   "groupPeople": "Personnes du groupe",
   "@groupPeople": {
     "description": "messenger: creating a group of people"
@@ -17687,6 +17697,7 @@
   "publicPageHoursFollow": "Les horaires suivent les disponibilités configurées et le fuseau horaire de cette entreprise.",
   "publicPageHoursNoteHelp": "Décrivez les horaires habituels dans le fuseau de l’entreprise. Laissez vide pour ne pas les publier.",
   "publicPersonUnavailable": "Ce profil n'est pas public.",
+  "publicProfileChangeFailed": "Votre profil public n’a pas pu être modifié. Réessayez.",
   "publicProfileContacts": "Moyens de contact",
   "publicProfileCopied": "Lien copié.",
   "publicProfileCopy": "Copier le lien",
@@ -18596,10 +18607,14 @@
   "quoteFieldValidUntil": "Valable jusqu'au",
   "quoteIncomplete": "Le devis n'est pas encore complet : {missing}.",
   "quoteIssuerRecordsNote": "Vous enregistrez cette réponse comme émetteur. Ce n'est pas la signature du client, et elle ne facture rien.",
+  "quoteLineComesTo": "{line} = {amount}",
+  "quoteLineReading": "{quantity} × {price}",
+  "quoteLineWithDetail": "{description} : {detail}",
   "quoteMakeOrder": "Créer la commande",
   "@quoteMakeOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
   },
+  "quoteNetSoFar": "Hors TVA : {amount}",
   "quoteNewTitle": "Nouveau devis",
   "quoteNoCustomers": "Ajoutez d'abord un client facturé : un devis lui est destiné.",
   "quoteNotAllowedAction": "Vous ne pouvez pas faire cela avec les devis de cette activité.",
@@ -18615,6 +18630,8 @@
   "quoteRevisionsTitle": "Révisions",
   "quoteSaveDraft": "Enregistrer le brouillon",
   "quoteSend": "Envoyer",
+  "quoteSendSavedBody": "Il part avec ces lignes :",
+  "quoteSendSavedTitle": "Envoyer le devis tel qu’enregistré en dernier ?",
   "quoteSentAs": "Envoyé sous la référence {reference}. Cette révision ne change jamais.",
   "quoteSourceEmail": "Par e-mail",
   "quoteSourceOther": "Autre",
@@ -20505,6 +20522,7 @@
     "description": "Extend flow: picked time not after the current end (#574)"
   },
   "reservationLimitError": "Limite de réservations atteinte — vous détenez déjà le maximum de réservations ouvertes.",
+  "reservationNotUsedRequestButton": "Non utilisée ? Demander à la retirer de la facture",
   "reservationNoteCheckedOutAt": "Terminée : départ enregistré à {time}.",
   "@reservationNoteCheckedOutAt": {
     "placeholders": {
@@ -21886,6 +21904,7 @@
   "sessionProductCategories": "Catégories de services couvertes",
   "sessionProductCategoriesHint": "Aucune choisie : tous les services en séance.",
   "sessionProductEdit": "Modifier le produit",
+  "sessionProductEditedInCatalogue": "ses conditions se modifient dans le catalogue des abonnements et carnets",
   "sessionProductItem": "Vendu en caisse comme",
   "sessionProductItemNone": "Pas vendu en caisse",
   "sessionProductItemTaken": "Un autre produit actif est déjà vendu comme cet article.",
@@ -24371,14 +24390,17 @@
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
   },
+  "standaloneUnitHoursCount": "{count, plural, one{{count} heure} other{{count} heures}}",
   "standaloneUnitJob": "forfait",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
+  "standaloneUnitJobsCount": "{count, plural, one{{count} prestation} other{{count} prestations}}",
   "standaloneUnitPiece": "pièce",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
+  "standaloneUnitPiecesCount": "{count, plural, one{{count} pièce} other{{count} pièces}}",
   "statementDeskBalanceCredit": "Avoir : ce montant est en votre faveur",
   "statementDeskBalanceOwed": "Dû : vous devez ce montant",
   "statementDeskBalanceSettled": "Soldé : rien n'est dû",

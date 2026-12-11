@@ -200,5 +200,9 @@
   "refusalSessionSaleWhole": "A pass is sold whole: one or more, never a part of one.",
   "@refusalSessionSaleWhole": {
     "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"
+  },
+  "sessionProductEditedInCatalogue": "its terms are changed in the passes and memberships catalogue",
+  "@sessionProductEditedInCatalogue": {
+    "description": "#4799 after a product's line on the studio's products page: its terms (a share of the month, a validity in months, a price by band) are edited in the use catalogue, so this page does not open it"
   }
 }

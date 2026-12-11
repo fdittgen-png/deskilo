@@ -7,6 +7,8 @@
 //   * The calendar hides its meetings and its export when the person hid them.
 //   * The Demo person hides the calendar's export.
 // No Demo overrides: each test states the person's choice through a fake of the store.
+import 'dart:async';
+
 import 'package:deskilo/core/demo/data/demo_me_functions.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/session/session_source.dart';
@@ -33,8 +35,12 @@ class _Choice implements MeFunctionsRepository {
   final Set<MeFunction> _hidden;
   final changes = <String>[];
 
+  /// #4810 -- when set, the read never answers (still loading).
+  Completer<Set<MeFunction>>? waiting;
+
   @override
-  Future<Set<MeFunction>> hidden() async => {..._hidden};
+  Future<Set<MeFunction>> hidden() async =>
+      waiting != null ? waiting!.future : {..._hidden};
 
   @override
   Future<Set<MeFunction>> set(
@@ -116,6 +122,21 @@ void main() {
       MeTab.data,
     ]);
     expect(visibleMeTabs(MeTab.destinations, const {}), MeTab.destinations);
+  });
+
+  testWidgets('#4810 no switch acts before the person\'s saved choice is read', (tester) async {
+    final choice = _Choice()..waiting = Completer();
+    await pumpApp(
+      tester,
+      const Material(child: MeFunctionsCard()),
+      overrides: _signedIn(choice),
+    );
+    await tester.pump();
+    final calendar = find.byKey(const ValueKey('me-function-calendar'));
+    expect(tester.widget<SwitchListTile>(calendar).onChanged, isNull);
+    choice.waiting!.complete(<MeFunction>{});
+    await _settle(tester);
+    expect(tester.widget<SwitchListTile>(calendar).onChanged, isNotNull);
   });
 
   testWidgets(

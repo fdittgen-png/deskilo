@@ -6,16 +6,17 @@
 // day packages, the guest passes); [CatalogueEntry.owner] says which, so the page opens the editor that changes them.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../../core/use_terms/use_validity.dart';
 import 'price_units.dart';
 
+// #4799 -- the validity of a pass is one definition, shared with the studio's products
+export '../../../core/use_terms/use_validity.dart' show Validity;
 // #4718, #4720 -- one price unit for the whole app: the catalogue counts its uses in the units the prices use.
 export 'price_units.dart' show PriceUnit;
 
 /// What a customer buys: a membership (recurring, with a period and an allowance), a pass of a number of uses, or one use.
 enum UseKind { membership, pass, singleUse }
 
-/// How long the uses of a pass stay valid.
-enum Validity { days, months, calendarMonth, none }
 
 /// Which editor owns an entry: the coworking's rows it mirrors, or the studio's own products.
 enum CatalogueOwner { shareLevels, carnets, dayPackages, monthExtensions, guestPasses, studio }
@@ -63,12 +64,7 @@ class CatalogueEntry {
       active: r.isTrue('active'),
       owner: _ownerOf(r.objectOrNull('legacy')?.stringOrNull('table')),
       uses: r.intOrNull('sessions'),
-      validity: switch (r.stringOr('validity_rule', 'days')) {
-        'months' => Validity.months,
-        'calendar_month' => Validity.calendarMonth,
-        'none' => Validity.none,
-        _ => Validity.days,
-      },
+      validity: Validity.of(r.stringOrNull('validity_rule')),
       validityDays: r.intOrNull('validity_days'),
       validityMonths: r.intOrNull('validity_months'),
       sharePct: r.intOrNull('share_pct'),

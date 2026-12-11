@@ -5322,6 +5322,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get billInvoiceCredited => 'Abonado';
+
+  @override
   String get billInvoicePaid => 'Pagado hasta ahora';
 
   @override
@@ -5978,6 +5981,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get blockedPeopleTitle => 'Personas bloqueadas';
+
+  @override
+  String get blockedUnblockFailed =>
+      'No se pudo desbloquear a esta persona. Inténtelo de nuevo.';
+
+  @override
+  String get blockedUnnamed => 'Persona sin nombre';
 
   @override
   String get boardCashierAsks => 'Pide un cajero';
@@ -16538,7 +16548,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get groupMakeAdmin => 'Hacer admin';
 
   @override
+  String get groupNameLabel => 'Nombre';
+
+  @override
+  String get groupNameNeeded => 'Dé un nombre al grupo.';
+
+  @override
+  String get groupNameTaken => 'Ya hay un grupo con este nombre.';
+
+  @override
   String get groupNeedsPeople => 'Añada al menos una persona.';
+
+  @override
+  String get groupNewTitle => 'Grupo nuevo';
 
   @override
   String get groupPeople => 'Personas del grupo';
@@ -31459,6 +31481,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get publicPersonUnavailable => 'Este perfil no es público.';
 
   @override
+  String get publicProfileChangeFailed =>
+      'No se pudo cambiar su perfil público. Inténtelo de nuevo.';
+
+  @override
   String get publicProfileContacts => 'Opciones de contacto';
 
   @override
@@ -32715,7 +32741,27 @@ class AppLocalizationsEs extends AppLocalizations {
       'Usted registra esta respuesta como emisor. No es la firma del cliente y no factura nada.';
 
   @override
+  String quoteLineComesTo(String line, String amount) {
+    return '$line = $amount';
+  }
+
+  @override
+  String quoteLineReading(String quantity, String price) {
+    return '$quantity × $price';
+  }
+
+  @override
+  String quoteLineWithDetail(String description, String detail) {
+    return '$description: $detail';
+  }
+
+  @override
   String get quoteMakeOrder => 'Crear el pedido';
+
+  @override
+  String quoteNetSoFar(String amount) {
+    return 'Antes de IVA: $amount';
+  }
 
   @override
   String get quoteNewTitle => 'Nuevo presupuesto';
@@ -32762,6 +32808,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get quoteSend => 'Enviar';
+
+  @override
+  String get quoteSendSavedBody => 'Se envía con estas líneas:';
+
+  @override
+  String get quoteSendSavedTitle =>
+      '¿Enviar el presupuesto tal como se guardó por última vez?';
 
   @override
   String quoteSentAs(String reference) {
@@ -35398,6 +35451,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Límite de reservas alcanzado — ya tiene el máximo de reservas abiertas.';
 
   @override
+  String get reservationNotUsedRequestButton =>
+      '¿No la usó? Pedir que se quite de la factura';
+
+  @override
   String reservationNoteCheckedOutAt(String time) {
     return 'Completada: salida registrada a las $time.';
   }
@@ -37370,6 +37427,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionProductEdit => 'Editar el producto';
+
+  @override
+  String get sessionProductEditedInCatalogue =>
+      'sus condiciones se cambian en el catálogo de abonos y bonos';
 
   @override
   String get sessionProductItem => 'Vendido en caja como';
@@ -42270,10 +42331,55 @@ class AppLocalizationsEs extends AppLocalizations {
   String get standaloneUnitHour => 'hora';
 
   @override
+  String standaloneUnitHoursCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString horas',
+      one: '$countString hora',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitJob => 'trabajo';
 
   @override
+  String standaloneUnitJobsCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString trabajos',
+      one: '$countString trabajo',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitPiece => 'unidad';
+
+  @override
+  String standaloneUnitPiecesCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString piezas',
+      one: '$countString pieza',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get statementDeskBalanceCredit =>

@@ -58,15 +58,81 @@ InvoiceLifecycle invoiceLifecycleOf(Invoice invoice, InvoiceMatch? match) {
   };
 }
 
+/// #4854 — what an invoice still owes, the ONE definition every surface
+/// reads (the register, the invoice rows and sheet, the statement at the
+/// desk and on the phone): its total less what was paid and what its credit
+/// notes credited. Positive [remainingCents] = still to pay; negative = the
+/// workspace owes a refund (an open credit note, #508); zero = settled.
+class InvoiceBalance {
+  const InvoiceBalance({
+    required this.totalCents,
+    required this.paidCents,
+    required this.creditedCents,
+    required this.remainingCents,
+  });
+
+  final int totalCents;
+
+  /// What a STANDING match paid; a payment awaiting validation pays nothing yet.
+  final int paidCents;
+
+  /// What the live credit notes citing the invoice gave back, as a positive amount.
+  final int creditedCents;
+  final int remainingCents;
+
+  /// Something was paid or credited and something is still left: the
+  /// reader is shown what was paid and what remains, not only the total.
+  bool get showsRemainder =>
+      totalCents > 0 && remainingCents != 0 && (paidCents > 0 || creditedCents > 0);
+}
+
+/// The balance of [invoice] under [match]; [all] holds its credit notes
+/// (#4558, `creditOfInvoiceId`). Open or awaiting validation: the total less
+/// what was credited (a pending payment does not make the balance disappear);
+/// partly paid: less the confirmed part too; paid, written off, refunded or
+/// erroneous: nothing. An invoice never owes less than nothing because of a
+/// credit — a credit beyond what is owed is the credit note's own refund.
+InvoiceBalance invoiceBalanceOf(
+  Invoice invoice,
+  InvoiceMatch? match, {
+  Iterable<Invoice> all = const [],
+}) {
+  final lifecycle = invoiceLifecycleOf(invoice, match);
+  final paid = match == null || match.pending ? 0 : match.paidCents;
+  final credited = invoice.totalCents <= 0
+      ? 0
+      : -all
+          .where((c) => c.creditOfInvoiceId == invoice.id && !c.isVoided)
+          .fold<int>(0, (sum, c) => sum + c.totalCents);
+  final owed = switch (lifecycle) {
+    InvoiceLifecycle.open ||
+    InvoiceLifecycle.awaitingValidation =>
+      invoice.totalCents - credited,
+    InvoiceLifecycle.partiallyPaid => invoice.totalCents - paid - credited,
+    _ => 0,
+  };
+  return InvoiceBalance(
+    totalCents: invoice.totalCents,
+    paidCents: paid,
+    creditedCents: credited,
+    remainingCents: invoice.totalCents > 0 && owed < 0 ? 0 : owed,
+  );
+}
+
+/// #4851 — the month's balance as the member reads it, one rule for the
+/// phone and the desk, signed as the statement (negative = owed): once an
+/// invoice covers the month, what that invoice still owes; before, the
+/// statement's own ledger balance.
+int monthBalanceCents(int statementBalanceCents, PeriodSettlement? settlement) =>
+    settlement == null ? statementBalanceCents : -settlement.balance.remainingCents;
+
 /// How one billing PERIOD stands once an invoice covers it (#510): the
-/// covering document, its lifecycle, and what remains owed. Positive
-/// [remainingCents] = the member still owes; negative = the workspace
-/// owes a refund (an open credit note, #508); zero = settled.
+/// covering document, its lifecycle, and its [InvoiceBalance].
 typedef PeriodSettlement = ({
   Invoice invoice,
   InvoiceMatch? match,
   InvoiceLifecycle lifecycle,
-  int remainingCents,
+  InvoiceBalance balance,
 });
 
 /// The settlement of [period], or null while no invoice covers it (the
@@ -101,23 +167,11 @@ PeriodSettlement? settlementOfPeriod(
   }
   if (covering == null) return null;
   final match = matches[covering.id];
-  final lifecycle = invoiceLifecycleOf(covering, match);
-  final remaining = switch (lifecycle) {
-    // Nothing validated yet: the full face value is owed (a pending
-    // match awaits its quorum — it settles nothing until confirmed).
-    InvoiceLifecycle.open ||
-    InvoiceLifecycle.awaitingValidation =>
-      covering.totalCents,
-    InvoiceLifecycle.partiallyPaid =>
-      covering.totalCents - (match?.paidCents ?? 0),
-    // Paid, remainder cancelled, refunded, erroneous: closed.
-    _ => 0,
-  };
   return (
     invoice: covering,
     match: match,
-    lifecycle: lifecycle,
-    remainingCents: remaining,
+    lifecycle: invoiceLifecycleOf(covering, match),
+    balance: invoiceBalanceOf(covering, match, all: invoices),
   );
 }
 

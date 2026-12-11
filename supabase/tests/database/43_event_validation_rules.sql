@@ -398,13 +398,13 @@ select is(pg_temp.money('f2'), 'rejected/0/0',
 select set_config('deskilo.ev.orig',
   pg_get_functiondef('public.respond_to_event(uuid,boolean)'::regprocedure), false);
 select ok(
-  position('raise exception ''you are not an eligible validator for this event'';'
+  position('raise exception ''you are not an eligible validator for this event'' using errcode = ''DKN01'';'
            in current_setting('deskilo.ev.orig')) > 0
   and position('v_required := greatest(1, v_policy.required_count);'
                in current_setting('deskilo.ev.orig')) > 0,
   'both guards are where the controls below remove them');
 
-select pg_temp.patch('raise exception ''you are not an eligible validator for this event'';', 'null;');
+select pg_temp.patch('raise exception ''you are not an eligible validator for this event'' using errcode = ''DKN01'';', 'null;');
 
 select pg_temp.act_as('00000000-0000-4000-8000-000000014541');
 select set_config('deskilo.ev.e5',

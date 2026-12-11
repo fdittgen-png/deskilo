@@ -24,24 +24,40 @@ String _meFunctionName(AppLocalizations l10n, MeFunction function) =>
       MeFunction.messages => l10n.meFunctionMessages,
     };
 
-class MeFunctionsCard extends ConsumerWidget {
+class MeFunctionsCard extends ConsumerStatefulWidget {
   const MeFunctionsCard({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MeFunctionsCard> createState() => _MeFunctionsCardState();
+}
+
+class _MeFunctionsCardState extends ConsumerState<MeFunctionsCard> {
+  /// #4810 -- a change on its way: no second one until it is answered.
+  bool _changing = false;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final read = ref.watch(meHiddenFunctionsProvider);
     final hidden =
-        ref.watch(meHiddenFunctionsProvider).value ?? const <MeFunction>{}; // empty-ok: every switch shows on until the person's own choice is read
+        read.value ?? const <MeFunction>{}; // empty-ok: shown until read; the switches wait for the read (#4810)
+    // #4810 -- a switch acts only on the choice the person made, read: never before it is read, or after it failed
+    final ready = read.hasValue && !_changing;
     Future<void> change(MeFunction function, {required bool shown}) async {
-      final ok = await runGuarded(
-        context,
-        domain: 'me',
-        message: 'Me function switch failed',
-        errorText: l10n.meFunctionsFailed,
-        action: () =>
-            ref.read(meFunctionCommandsProvider).set(function, shown: shown),
-      );
-      if (ok) ref.invalidate(meHiddenFunctionsProvider);
+      setState(() => _changing = true);
+      try {
+        final ok = await runGuarded(
+          context,
+          domain: 'me',
+          message: 'Me function switch failed',
+          errorText: l10n.meFunctionsFailed,
+          action: () =>
+              ref.read(meFunctionCommandsProvider).set(function, shown: shown),
+        );
+        if (ok) ref.invalidate(meHiddenFunctionsProvider);
+      } finally {
+        if (mounted) setState(() => _changing = false);
+      }
     }
 
     return Column(
@@ -71,6 +87,7 @@ class MeFunctionsCard extends ConsumerWidget {
             },
             value: !hidden.contains(function),
             onChanged: switch (function.within) {
+              _ when !ready => null,
               final parent? when hidden.contains(parent) => null,
               _ => (shown) => change(function, shown: shown),
             },
