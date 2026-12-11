@@ -37485,7 +37485,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionPractitionerEdit => 'Modifica il professionista';
 
   @override
+  String get sessionPractitionerMemberTaken =>
+      'Questo membro è già un professionista dello studio.';
+
+  @override
   String get sessionPractitionerName => 'Nome mostrato';
+
+  @override
+  String get sessionPractitionerNameTaken =>
+      'Un altro professionista in attività ha già questo nome.';
 
   @override
   String get sessionPractitionerNew => 'Nuovo professionista';

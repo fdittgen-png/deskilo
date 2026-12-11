@@ -37553,7 +37553,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionPractitionerEdit => 'Fachkraft bearbeiten';
 
   @override
+  String get sessionPractitionerMemberTaken =>
+      'Dieses Mitglied ist schon eine Fachkraft des Studios.';
+
+  @override
   String get sessionPractitionerName => 'Angezeigter Name';
+
+  @override
+  String get sessionPractitionerNameTaken =>
+      'Eine andere genutzte Fachkraft trägt schon diesen Namen.';
 
   @override
   String get sessionPractitionerNew => 'Neue Fachkraft';
