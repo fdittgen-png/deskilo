@@ -96,7 +96,14 @@
     }
   },
   "demoSetupCardOpenSpace": "Passer à {space}",
-  "@demoSetupCardOpenSpace": {"description": "Switch between Demo workspaces without claiming their setup state.", "placeholders": {"space": {"type": "String"}}},
+  "@demoSetupCardOpenSpace": {
+    "description": "Switch between Demo workspaces without claiming their setup state.",
+    "placeholders": {
+      "space": {
+        "type": "String"
+      }
+    }
+  },
   "demoSetupCardOpenComplete": "Voir un espace entièrement mis en place : {space}",
   "@demoSetupCardOpenComplete": {
     "description": "#2872 the setup guide in the demo: demoSetupCardOpenComplete",
@@ -135,9 +142,33 @@
   "demoProviderPagePay": "Payer",
   "demoProviderPageNoAnswer": "Le prestataire ne répond pas",
   "demoOrganisationBody": "Cette démo est une organisation : {organisation}, avec des maisons dans {countries, plural, one{{countries} pays} other{{countries} pays}} et {currencies, plural, one{{currencies} devise} other{{currencies} devises}}. Chaque maison garde les règles de son pays et sa propre devise ; rien n’est additionné entre elles.",
-  "@demoOrganisationBody": {"description": "#4009 the Demo first-run card: the Demo is one organisation of houses in several countries and currencies.", "placeholders": {"organisation": {"type": "String"}, "countries": {"type": "int"}, "currencies": {"type": "int"}}},
+  "@demoOrganisationBody": {
+    "description": "#4009 the Demo first-run card: the Demo is one organisation of houses in several countries and currencies.",
+    "placeholders": {
+      "organisation": {
+        "type": "String"
+      },
+      "countries": {
+        "type": "int"
+      },
+      "currencies": {
+        "type": "int"
+      }
+    }
+  },
   "demoOrganisationEnter": "Entrer dans une maison",
-  "@demoOrganisationEnter": {"description": "#4009 the Demo first-run card: the heading of the houses a visitor may enter."},
+  "@demoOrganisationEnter": {
+    "description": "#4009 the Demo first-run card: the heading of the houses a visitor may enter."
+  },
   "demoOrganisationOutside": "{business} est une entreprise à part, hors de l’organisation.",
-  "@demoOrganisationOutside": {"description": "#4009 the Demo first-run card: the one Demo business outside the organisation, named as a business of its own.", "placeholders": {"business": {"type": "String"}}}
+  "@demoOrganisationOutside": {
+    "description": "#4009 the Demo first-run card: the one Demo business outside the organisation, named as a business of its own.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "demoNewVersion": "Une nouvelle version de DesKilo a été publiée depuis l’ouverture de cette page. Rechargez la page pour ouvrir la démo.",
+  "demoReloadPage": "Recharger"
 }

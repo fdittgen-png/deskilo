@@ -9633,6 +9633,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'La demo non è disponibile in questo spazio.';
 
   @override
+  String get demoNewVersion =>
+      'Da quando questa pagina è stata aperta è stata pubblicata una nuova versione di DesKilo. Ricarichi la pagina per aprire la demo.';
+
+  @override
   String demoOrganisationBody(
     String organisation,
     int countries,
@@ -9685,6 +9689,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get demoProviderPageTitle => 'Pagina di pagamento (dimostrazione)';
+
+  @override
+  String get demoReloadPage => 'Ricarica';
 
   @override
   String get demoSessionBadge => 'Demo';
