@@ -11,7 +11,7 @@
   "tillDrawerCloseAction": "Zählen und schließen",
   "tillDrawerExpected": "Erwartetes Bargeld: {amount}",
   "tillDrawerExpectedHidden": "Das erwartete Bargeld wird nach dem Zählen der Schublade angezeigt.",
-  "tillDrawerBreakdown": "Wechselgeld {float}, Verkäufe {sales}, Einlagen {paidIn}, Entnahmen {paidOut}",
+  "tillDrawerBreakdown": "Wechselgeld {float}, Barverkäufe {sales}, Einlagen {paidIn}, Entnahmen {paidOut}",
   "tillDrawerLoadFailed": "Die Kassen konnten nicht gelesen werden.",
   "tillDrawerTillNewTitle": "Neue Kasse",
   "tillDrawerTillName": "Name der Kasse",

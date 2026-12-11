@@ -11444,6 +11444,10 @@
       }
     }
   },
+  "counterSaleRefundCardHint": "The sale was paid by card: give the money back on the payment terminal, then record it here as Other.",
+  "@counterSaleRefundCardHint": {
+    "description": "#4820 the refund sheet of a correction whose sale was paid by card: a card refund is made on the terminal and recorded as Other"
+  },
   "counterSaleRefundDone": "Money given back.",
   "@counterSaleRefundDone": {
     "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns"
@@ -61570,6 +61574,15 @@
   "@tillCashExact": {
     "description": "#4366 the till"
   },
+  "tillCashExactAmount": "Exact: {amount}",
+  "@tillCashExactAmount": {
+    "description": "#4820 the cash window: the quick amount that is the total itself; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "tillCashGiven": "Cash given",
   "@tillCashGiven": {
     "description": "#4366 the till"
@@ -61577,6 +61590,10 @@
   "tillCashInvalid": "Enter the amount given as a number.",
   "@tillCashInvalid": {
     "description": "#4366 the till"
+  },
+  "tillCashQuick": "Quick amounts",
+  "@tillCashQuick": {
+    "description": "#4820 the cash window: the caption over the amounts a customer often hands over, the exact one first"
   },
   "tillCashReasonChange": "Change",
   "@tillCashReasonChange": {
@@ -62064,7 +62081,7 @@
   "@tillDrawerBankedHelp": {
     "description": "#4367 till sessions: the cash drawer"
   },
-  "tillDrawerBreakdown": "Float {float}, sales {sales}, paid in {paidIn}, paid out {paidOut}",
+  "tillDrawerBreakdown": "Float {float}, cash sales {sales}, paid in {paidIn}, paid out {paidOut}",
   "@tillDrawerBreakdown": {
     "description": "#4367 till sessions: the cash drawer",
     "placeholders": {
@@ -62664,6 +62681,18 @@
       }
     }
   },
+  "tillKeyPrice": "{amount} per {unit}",
+  "@tillKeyPrice": {
+    "description": "#4820 on a till key: the item's price for one unit; the amount arrives formatted, the unit as the item names it",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "tillKeysEmpty": "There is nothing to sell yet. Add items in the stock first.",
   "@tillKeysEmpty": {
     "description": "#4366 the till"
@@ -62863,6 +62892,10 @@
   "tillLayoutNewPublished": "A new layout is published for this till.",
   "@tillLayoutNewPublished": {
     "description": "#4448 part B: tillLayoutNewPublished — shown above the till keys once the sale is closed, when a newer layout is published."
+  },
+  "tillLayoutNoItemKey": "No key of this till's layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.",
+  "@tillLayoutNoItemKey": {
+    "description": "#4820 above the till's keys: its published layout keys no item the business sells (its category pages hold none)"
   },
   "tillLayoutNoRoom": "There is no free place for this widget on this grid.",
   "@tillLayoutNoRoom": {
