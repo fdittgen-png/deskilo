@@ -174,17 +174,6 @@ Future<void> remindInvoice(
 ) async {
   final l10n = context.l10n;
   final currency = appFormatOf(context).moneyIn(invoice.currency);
-  // #1913 — the message states what is still owed, never the total of a
-  // half-paid invoice; the server records the same remainder.
-  final owed = invoiceRemainingCents(
-    invoice,
-    ref.read(invoiceMatchesProvider).value?[invoice.id],
-  );
-  final message =
-      l10n.invoiceReminderMessage(
-        invoice.number,
-        currency.formatMinor(owed),
-      );
   // #472: the level of THIS send — one past what was already sent,
   // capped at the configured maximum (extra sends reuse the last
   // letter).
@@ -195,6 +184,8 @@ Future<void> remindInvoice(
     // #3742 — a remembered failure is asked again: the next tap can send.
     await readPolicy(ref, invoicePdfTemplateProvider, invoicePdfTemplateProvider.future);
     rules = await readPolicy(ref, dunningRulesProvider, dunningRulesProvider.future);
+    // #4892 — the archive the credit notes are read from, read too.
+    await readPolicy(ref, invoicesProvider, invoicesProvider.future);
   } on Object catch (e, st) {
     TraceLogger.instance.error('money', 'reminder rules read failed',
         error: e, stackTrace: st);
@@ -204,6 +195,19 @@ Future<void> remindInvoice(
     return;
   }
   if (!context.mounted) return;
+  // #1913 — the message states what is still owed, never the total of a
+  // half-paid invoice; the server records the same remainder.
+  final owed = invoiceRemainingCents(
+    invoice,
+    ref.read(invoiceMatchesProvider).value?[invoice.id],
+    // #4892 — less what its credit notes took off, from the archive as read.
+    all: ref.read(invoicesProvider).requireValue,
+  );
+  final message =
+      l10n.invoiceReminderMessage(
+        invoice.number,
+        currency.formatMinor(owed),
+      );
   final sent =
       ref.read(invoiceRemindersProvider).value?[invoice.id]?.count ?? 0;
   final level = (sent + 1).clamp(1, rules.levels);

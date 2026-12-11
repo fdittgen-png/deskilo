@@ -54969,6 +54969,12 @@ abstract class AppLocalizations {
   /// **'True on a credit note'**
   String get reportFieldMeaningCreditNote;
 
+  /// #4892 report guide: meaning of credited
+  ///
+  /// In en, this message translates to:
+  /// **'What the credit notes took off, once something was credited'**
+  String get reportFieldMeaningCredited;
+
   /// #3851 report guide: meaning of currency
   ///
   /// In en, this message translates to:
@@ -55058,6 +55064,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The document\'s number'**
   String get reportFieldMeaningNumber;
+
+  /// #4892 report guide: meaning of paid_so_far
+  ///
+  /// In en, this message translates to:
+  /// **'What was paid so far, once something was paid'**
+  String get reportFieldMeaningPaidSoFar;
 
   /// #966 report guide: meaning of payment_reference
   ///
@@ -55208,6 +55220,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The amount refunded'**
   String get reportFieldMeaningRefundTotal;
+
+  /// #4892 report guide: meaning of remaining_to_pay
+  ///
+  /// In en, this message translates to:
+  /// **'What is still to pay, once something was paid or credited'**
+  String get reportFieldMeaningRemainingToPay;
 
   /// #966 report guide: meaning of replaces
   ///

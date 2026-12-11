@@ -62,9 +62,14 @@ class InvoiceExposure {
       if (i.totalCents <= 0) continue;
       // #831 — a settled source is owed through its settlement, once.
       if (i.isFolded) continue;
-      if (invoiceLifecycleOf(i, matches[i.id]) != InvoiceLifecycle.open) {
+      // #4892 — a partly paid invoice is still open for its remainder; one
+      // its credit notes settled owes nothing and is not.
+      final lifecycle = invoiceLifecycleOf(i, matches[i.id]);
+      if (lifecycle != InvoiceLifecycle.open &&
+          lifecycle != InvoiceLifecycle.partiallyPaid) {
         continue;
       }
+      if (owed(i) <= 0) continue;
       open.add(i);
     }
     open.sort((a, b) => a.issuedAt.compareTo(b.issuedAt));

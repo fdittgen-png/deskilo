@@ -6,6 +6,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import 'invoice_balance.dart';
 import 'invoice_pdf.dart';
 import 'invoice_pdf_sales_tax.dart';
 import 'invoice_pdf_sheet.dart';
@@ -146,7 +147,7 @@ pw.Table(
                   pw.Padding(
                     padding: const pw.EdgeInsets.symmetric(
                         vertical: 5, horizontal: 8),
-                    child: pw.Text(strings.total,
+                    child: pw.Text(strings.lineAmount,
                         textAlign: pw.TextAlign.right,
                         style: pw.TextStyle(
                             fontSize: 9,
@@ -220,13 +221,63 @@ pw.Table(
             style: const pw.TextStyle(fontSize: 9, color: pdfMuted)),
       ]);
 
-  pw.Widget totals() => invoice.isSalesTax
+  /// #4892 — the totals, and under them, once a payment or a credit changed
+  /// what is owed, what was credited and paid and what remains to pay.
+  pw.Widget totals() {
+    final rows = _balanceRows(_balance);
+    return rows.isEmpty ? _totals() : pw.Column(children: [_totals(), ...rows]);
+  }
+
+  /// The balance of the request's own invoice; an annexed one prints its total.
+  InvoiceBalance? get _balance =>
+      invoice.id == sheet.request.invoice.id ? sheet.request.balance : null;
+
+  List<pw.Widget> _balanceRows(InvoiceBalance? balance) {
+    if (balance == null || !balance.moved || strings.remaining.isEmpty) {
+      return const [];
+    }
+    final bold = pw.TextStyle(
+        fontSize: 12, fontWeight: pw.FontWeight.bold, color: pdfInk);
+    return [
+      pw.Row(mainAxisAlignment: pw.MainAxisAlignment.end, children: [
+        pw.SizedBox(
+          width: 220,
+          child: pw.Column(children: [
+            if (balance.creditedCents != 0)
+              pw.Padding(
+                padding: const pw.EdgeInsets.only(top: 4),
+                child: _summaryRow(
+                    strings.credited, money(-balance.creditedCents)),
+              ),
+            if (balance.paidCents != 0)
+              pw.Padding(
+                padding: const pw.EdgeInsets.only(top: 4),
+                child: _summaryRow(strings.paidSoFar, money(balance.paidCents)),
+              ),
+            pw.Container(
+                margin: const pw.EdgeInsets.symmetric(vertical: 5),
+                height: 1.5,
+                color: pdfAccent),
+            pw.Row(
+                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                children: [
+                  pw.Text(strings.remaining, style: bold),
+                  pw.Text(money(balance.remainingCents), style: bold),
+                ]),
+          ]),
+        ),
+      ]),
+    ];
+  }
+
+  pw.Widget _totals() => invoice.isSalesTax
       ? salesTaxTotals(
           invoice: invoice,
           strings: strings,
           money: money,
           paymentsCents: paymentsCents,
-          palette: (ink: pdfInk, muted: pdfMuted, accent: pdfAccent))
+          palette: (ink: pdfInk, muted: pdfMuted, accent: pdfAccent),
+          totalCaption: strings.totalCaption(_balance))
       : pw.Row(
             mainAxisAlignment: pw.MainAxisAlignment.end,
             children: [
@@ -257,7 +308,7 @@ pw.Table(
                   pw.Row(
                       mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                       children: [
-                        pw.Text(strings.total,
+                        pw.Text(strings.totalCaption(_balance),
                             style: pw.TextStyle(
                                 fontSize: 12,
                                 fontWeight: pw.FontWeight.bold,

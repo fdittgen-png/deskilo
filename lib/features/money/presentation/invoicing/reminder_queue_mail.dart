@@ -150,6 +150,8 @@ class ReminderQueueMail {
     final owed = invoiceRemainingCents(
       invoice,
       _ref.read(invoiceMatchesProvider).value?[invoice.id],
+      // #4892 — less what its credit notes took off.
+      all: _ref.read(invoicesProvider).requireValue,
     );
     final pdf = await buildReminderPdfFile(
       context,
