@@ -6932,6 +6932,7 @@ const List<String> uiKeyPatterns = [
   'plan-panel-{}',
   'plan-seat-semantics-{}',
   'plan-{}',
+  'plan-{}-semantics-{}',
   'planner-change-remove-{}',
   'planner-change-{}',
   'planner-day-session-{}',

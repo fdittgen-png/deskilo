@@ -2,7 +2,7 @@
 
 # DesKilo — Product Specification
 
-**A coworking space belongs to the people who use it: a floor plan to book, a fair account for every member, the rules a community chooses for itself.**
+**Independent businesses, connected people: configurable operations, transparent finances and control of your own data.**
 
 [README](../README.md) &nbsp;·&nbsp; [Wiki](https://github.com/fdittgen-png/deskilo/wiki) &nbsp;·&nbsp; [User guide](https://fdittgen-png.github.io/deskilo/guide/en.html) &nbsp;·&nbsp; [Capabilities and evidence](product/CAPABILITIES.md) &nbsp;·&nbsp; [Decisions](decisions/)
 
@@ -20,21 +20,22 @@ This specification states **what the product is for and what it promises**, not 
 
 ## 1. Vision & leitmotiv
 
-A free, privacy-first, open-source app for **self-organised communities that share spaces** — first of all small coworking spaces that today juggle spreadsheets, group chats and trust — and for the people who move between such spaces. Every feature must serve at least one of four goals (the feature filter, tankstellen-style):
+A free, privacy-conscious, open-source configurable ERP for **small businesses and independent professionals**: grocery stores, shops, freelancers, studios, language schools, practices, coworking, rentals and associations. Small organizations may operate sites in different countries. Every feature serves at least one of four goals:
 
-1. **Know where you can sit** — live floor plan, check-in/out, reservations.
-2. **Know what you owe / are owed** — subscription, extra usage, shared expenses, one transparent ledger per member, and the invoices that follow from it.
-3. **Run the space without a landlord platform** — self-organised roles and approvals, no vendor lock-in, a backend a community hosts itself or shares on the reference deployment operated by Florian DITTGEN.
-4. **Belong to a network, not a silo** — one personal account across spaces, a shared directory to find them, private conversations, and visibility each person chooses.
+1. **Run the business your way** — configure commerce, stock, services, classes, bookings and resources according to the business kind.
+2. **Know what you owe / are owed** — purchases, sales, invoices, payments and transparent personal financial relationships.
+3. **Retain control** — roles, approvals, data integrity, self-hosting and no software vendor lock-in.
+4. **Belong to a network, not a silo** — Me Space connects personal activities across businesses while preserving workspace permissions and records.
 
-A proposal that serves none of these is pushed back on before any code is written.
-
-**Market position (from research):** Seatsurfing (GPL, web) is the strongest open-source desk-booking tool but has *no billing/membership model*; Nadine covers coworking billing but is an aging Django web suite. DesKilo's differentiator is the combination: visual booking **plus** the community money layer **plus** the person-centred network, mobile-first, libre.
+The differentiator is the combination of configurable business operations and a person-centred network. Current scope and validation are governed by the [process catalogue](design/process-catalogue.md) and capability evidence, not by this vision alone.
 
 ### 1.1 The product at a glance
 
 | Module | What it gives people | Section |
 |---|---|---|
+| Purchasing, inventory and retail | Supplier orders, receiving, stock, lots, expiry, sales and till sessions | [Process catalogue](design/process-catalogue.md) |
+| Classes, appointments and courses | Configurable service sessions and resource allocation | [Process catalogue](design/process-catalogue.md) |
+| Connected devices | Pairing, printers, scanners and embedded terminals; device-specific validation required | [Process catalogue](design/process-catalogue.md) |
 | Spaces and the floor plan | A drawn, bookable plan per space, several floors, live occupancy | §3, §4, §10 |
 | Booking and calendar | Walk-up and future reservations, series, rules, calendar views | §5, §6 |
 | Memberships and the ledger | Plans, allowances, fee bands, packages, one ledger and statement per member | §7 |
@@ -67,7 +68,7 @@ A person can hold several roles simultaneously (roles are additive). One user ac
 
 ## 3. Domain model (conceptual)
 
-- **Workspace** — one coworking community: name, address, **country** (drives the default currency and format conventions — the owner may override the currency), time zone, opening hours, holidays and closure days, booking rules, membership plans, its look (wording, colours, a pattern, a symbol). A workspace may be a *site* of a multi-site organisation.
+- **Workspace** — one business, with or without physical premises: name, address, **country** (drives the default currency and format conventions — the owner may override the currency), time zone, opening hours, holidays and closure days, booking rules, membership plans, its look (wording, colours, a pattern, a symbol). A business may have sites and resources; related business workspaces may belong to a small organization operating in different countries.
 - **Level** — a floor of the workspace.
 - **Office** — a room on a level; may be flagged *bookable as a whole* (booking it books all its seats — meeting-room style). A whole level may be bookable too.
 - **Desk** — a piece of furniture inside an office, drawn on the grid. An office or desk may carry a price.
@@ -155,7 +156,7 @@ Seat (or bookable office or level) + date + start/end time, made from the floor 
 | Bookings outside opening hours; bookings in the past; administrators' check-out | owner-chosen mode |
 | Approval-required resources (e.g. the meeting office) | off |
 
-The questionnaire at `web/setup.html` lets a community prepare these rules in a browser before opening the app, and the app can import its answers.
+The integrated setup guide helps owners configure these rules directly in the app and check readiness.
 
 ### 5.4 Waitlist (planned)
 
@@ -285,7 +286,7 @@ Beyond the plan, the owner configures the space: which processes and **features*
 
 ## 11. Cross-cutting product requirements
 
-- **Languages:** the app is fully multilanguage — **every user-facing string is translatable** (ARB-based, lint-enforced). **English is the canonical locale**; **French, German, Spanish and Italian** are maintained, and the user guides, the setup questionnaire and the in-app help exist in all five ([ADR 0007](decisions/0007-i18n-five-locales.md)). User-generated content is not translated. Workspaces can also set their own vocabulary.
+- **Languages:** the app is fully multilanguage — **every user-facing string is translatable** (ARB-based, lint-enforced). **English is the canonical locale**; **French, German, Spanish and Italian** are maintained, and the user guides, the in-app setup guide and the in-app help exist in all five ([ADR 0007](decisions/0007-i18n-five-locales.md)). User-generated content is not translated. Workspaces can also set their own vocabulary.
 - **Country-driven formats:** the workspace **country** determines the default **currency**; dates, numbers and currency are always rendered through locale-aware formatting. A member may choose their own clock, number and time-zone display.
 - **Notifications:** booking confirmations, reminders, no-show releases, pending confirmations, expense decisions, statements and payment reminders; grouped and per-person. Delivery: in-app and push (FCM on store builds, [ADR 0011](decisions/0011-notifications-first-fcm.md); a build without Google services exists for F-Droid, [ADR 0012](decisions/0012-fdroid-via-foss-push-package.md)).
 - **Time zones & DST:** all times stored as UTC + the workspace's IANA time zone; recurring series recur in **workspace-local time**.
@@ -331,7 +332,7 @@ Beyond the plan, the owner configures the space: which processes and **features*
 
 - GitHub Flow: branch off `master`, conventional commits, one concern per branch, **every change is a PR under 400 lines**, squash-merge, `Refs`/`Closes #NN`, no direct commits to master.
 - **Issue-first**: no code without a GitHub issue; work larger than one PR is split into finite checkpoints.
-- **Hard rules:** no hard-coded user-facing strings; clean codegen before push; locale key parity; the setup questionnaire never lags the app; every functionality behind a `WorkspaceFeature` flag.
+- **Hard rules:** no hard-coded user-facing strings; clean codegen before push; locale key parity; the in-app setup guide never lags the app; every functionality behind a `WorkspaceFeature` flag.
 - **Tests:** a 70/20/10 pyramid as the target, fakes over mocks, failing-test-first for bugs, database claims proved in pgTAP; the **quality report** is the merge gate.
 - **ADRs** in [`decisions/`](decisions/); issue templates and a PR template; [`CONTRIBUTING.md`](../CONTRIBUTING.md) and [`AGENT_RULES.md`](AGENT_RULES.md). The repository has no separate code-of-conduct file.
 
@@ -342,7 +343,7 @@ Beyond the plan, the owner configures the space: which processes and **features*
 The delivered/planned split lives in [`product/CAPABILITIES.md`](product/CAPABILITIES.md) and in the open [epics](https://github.com/fdittgen-png/deskilo/issues?q=is%3Aissue+is%3Aopen+label%3Aepic); this section keeps only the intent.
 
 - **Delivered in substance** (see CAPABILITIES for evidence): the editor and floor plan, booking with series and rules, the ledger and statements, approvals, shared expenses, online payments, invoicing, VAT, e-invoicing and accounting exports, reports, the person-centred layer, kiosk and badges, environments, assistants, the task recorder, five languages, the platforms of §12.
-- **Planned or in validation:** a subscribable calendar feed, storage-level recovery, live validation of payment providers and e-invoice transmission against real counterparties, public store releases, further space kinds beyond coworking (see [ADR 0038](decisions/0038-the-me-space-holds-everything-personal.md), *proposed*), and Splitwise-style debt simplification.
+- **Planned or in validation:** a subscribable calendar feed, storage-level recovery, live validation of payment providers and e-invoice transmission against real counterparties, public store releases, further business-kind and workflow refinements (see [ADR 0038](decisions/0038-the-me-space-holds-everything-personal.md), *proposed*), and Splitwise-style debt simplification.
 - **Honest maturity:** DesKilo is in beta and best suited to communities willing to run a pilot; accounting acceptance, provider reliability and operations need validation for each operator's own use.
 
 ---

@@ -27530,6 +27530,30 @@
   "@invoicingLegalNotes": {
     "description": "#3587 the collapsed line holding the legal notices"
   },
+  "invoicingMonthCreditNotes": "{count, plural, one{1 credit note {amount}} other{{count} credit notes {amount}}}",
+  "@invoicingMonthCreditNotes": {
+    "description": "#4860 — the month to invoice: the months that become credit notes (a negative total), their count and amount as a positive figure. {amount} arrives formatted: the amounts per currency, as the app formats money.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "invoicingMonthInvoices": "{count, plural, one{1 invoice {amount}} other{{count} invoices {amount}}}",
+  "@invoicingMonthInvoices": {
+    "description": "#4860 — the month to invoice: the months that become invoices, their count and amount, never netted with the credit notes. {amount} arrives formatted: the amounts per currency, as the app formats money.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "invoicingMoreHow": "How invoicing works",
   "@invoicingMoreHow": {
     "description": "#3587 More menu"
