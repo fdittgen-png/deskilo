@@ -2,7 +2,7 @@
 
 **The DesKilo wiki — use it, understand it, organize its delivery, build it.**
 
-[User guide](https://fdittgen-png.github.io/deskilo/guide/en.html) &nbsp;·&nbsp; [Setup guide](https://fdittgen-png.github.io/deskilo/guide/setup-en.html) &nbsp;·&nbsp; [Architecture](Architecture) &nbsp;·&nbsp; [Technical reference](Technical-Reference) &nbsp;·&nbsp; [Implementation](Implementation)
+[User guide](https://fdittgen-png.github.io/deskilo/guide/en.html) &nbsp;·&nbsp; [Setup guide](https://fdittgen-png.github.io/deskilo/guide/setup-en.html) &nbsp;·&nbsp; [Me space and organisations](Me-Space-and-Organisations) &nbsp;·&nbsp; [Architecture](Architecture) &nbsp;·&nbsp; [Technical reference](Technical-Reference) &nbsp;·&nbsp; [Implementation](Implementation)
 
 </div>
 
@@ -60,6 +60,10 @@ What the product is for and what it covers, module by module; delivery status li
 </td>
 </tr>
 </table>
+
+## Me space and connected businesses
+
+How one person's **Me** gathers every business they belong to, and how businesses connect (organisations of houses abroad, supplier and teacher links, the public directory), drawn from the Demo's businesses: [Me space and organisations](Me-Space-and-Organisations).
 
 ## Build it
 

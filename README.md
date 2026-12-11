@@ -33,7 +33,7 @@ Book desks, rooms and parking resources; organize service sessions such as yoga 
 <td width="33%" valign="top" align="center">
 <img src="docs/readme/icon-wallet.svg" width="56" alt=""><br>
 <h3>What do I owe or receive?</h3>
-Me Space connects personal memberships, bookings and financial relationships. A freelancer can run a business, teach for a studio and rent a coworking desk while keeping business records separate.
+Me Space connects personal memberships, bookings and financial relationships. A freelancer can run a business, teach for a studio and rent a coworking desk while keeping business records separate. How it works, with a map of the Demo's businesses: [Me space and organisations](docs/wiki/Me-Space-and-Organisations.md).
 </td>
 <td width="33%" valign="top" align="center">
 <img src="docs/readme/icon-roles.svg" width="56" alt=""><br>
