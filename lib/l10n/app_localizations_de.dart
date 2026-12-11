@@ -49364,6 +49364,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get tillOfflineWriteFailed =>
+      'Der Verkauf konnte auf diesem Gerät nicht gespeichert werden. Erneut versuchen: Er wird nur einmal gespeichert.';
+
+  @override
   String get tillOpCorrectReceipt => 'Beleg korrigieren';
 
   @override

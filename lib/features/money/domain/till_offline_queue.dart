@@ -39,6 +39,12 @@ class OfflineStoreUnreadable implements TypedRefusal {
   const OfflineStoreUnreadable();
 }
 
+/// #4940 -- the device could not keep the state just made (a sale, a price list, a session): what was kept before stands, and the
+/// same act can be tried again. A sale tried again under its attempt id is kept once, whether or not the failed write landed.
+class OfflineStoreWriteFailed implements TypedRefusal {
+  const OfflineStoreWriteFailed();
+}
+
 /// One line the till asks to ring up offline: an item and its exact quantity text.
 class OfflineBasketLine {
   const OfflineBasketLine({required this.itemId, required this.quantity});
@@ -74,6 +80,11 @@ class TillOfflineQueue {
   final Map<String, OfflinePrice> _prices = {};
   bool _loaded = false;
 
+  // #4940 -- the state as the store last held it for certain; a write that fails is undone back to it. Null: nothing stored yet.
+  String? _committed;
+  // a write failed and the store could not be read back: what it holds is unknown until it is read again
+  bool _uncertain = false;
+
   /// The till session being sold in, or null.
   String? get sessionId => _current;
 
@@ -97,16 +108,17 @@ class TillOfflineQueue {
   _Lane? get _lane => _current == null ? null : _lanes[_current];
 
   Future<void> load() async {
-    if (_loaded) return;
+    if (_loaded && !_uncertain) return;
+    if (_uncertain) _forget();
     final raw = await store.read();
+    _committed = raw;
+    _uncertain = false;
     if (raw != null) {
       try {
         _read(jsonDecode(raw));
       } on Object {
         // not ours, or not a version we know: whatever it holds stays where it is
-        _lanes.clear();
-        _prices.clear();
-        _current = null;
+        _forget();
         throw const OfflineStoreUnreadable();
       }
     }
@@ -154,7 +166,45 @@ class TillOfflineQueue {
     _lanes[id] = lane;
   }
 
-  Future<void> _save() => store.write(jsonEncode({
+  void _forget() {
+    _lanes.clear();
+    _prices.clear();
+    _current = null;
+    _loaded = false;
+  }
+
+  /// #4940 -- writes the state just made, and only then is it the device's. A write that fails is read back: when the store holds
+  /// the new state it stands; otherwise the state goes back to what was kept and [OfflineStoreWriteFailed] is thrown.
+  Future<void> _save() async {
+    final next = _encode();
+    try {
+      await store.write(next);
+      _committed = next;
+      return;
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the offline state could not be written', error: e, stackTrace: st);
+    }
+    String? held;
+    try {
+      held = await store.read();
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the offline state could not be read back after a failed write', error: e, stackTrace: st);
+      _uncertain = true;
+    }
+    if (!_uncertain && held == next) {
+      _committed = next;   // the write landed; only its answer was lost
+      return;
+    }
+    final device = _deviceId;
+    _forget();
+    final kept = _committed;
+    if (kept != null) _read(jsonDecode(kept));
+    _deviceId ??= device;
+    _loaded = !_uncertain;
+    throw const OfflineStoreWriteFailed();
+  }
+
+  String _encode() => jsonEncode({
     'v': _version,
     'device_id': _deviceId,
     'current': _current,
@@ -168,15 +218,13 @@ class TillOfflineQueue {
           'sales': [for (final s in l.pending) s.toJson()],
         },
     ],
-  }));
+  });
 
   /// Drops what the device holds when it could not be read: the one way past [OfflineStoreUnreadable], taken on someone's decision.
   Future<void> discardUnreadable() async {
     await store.wipe();
-    _lanes.clear();
-    _prices.clear();
-    _current = null;
-    _loaded = false;
+    _forget();
+    _committed = null;
   }
 
   /// The till is online: the prices it will fall back on are the ones it just read.
@@ -209,10 +257,23 @@ class TillOfflineQueue {
     return lines;
   }
 
-  /// Records a cash sale of [basket] with [cashGivenMinor] handed over. Throws [OfflineRecordRefused] and records nothing when it
-  /// cannot be made.
-  Future<OfflineSale> record({required List<OfflineBasketLine> basket, required int cashGivenMinor, required DateTime now}) async {
+  /// Records a cash sale of [basket] with [cashGivenMinor] handed over, under [attemptId] when the till gives one (it keeps one per
+  /// basket, so a try again after [OfflineStoreWriteFailed] or a restart finds the sale already kept and makes no second one).
+  /// Throws [OfflineRecordRefused] and records nothing when it cannot be made.
+  Future<OfflineSale> record({
+    required List<OfflineBasketLine> basket,
+    required int cashGivenMinor,
+    required DateTime now,
+    String? attemptId,
+  }) async {
     await load();
+    if (attemptId != null) {
+      for (final l in _lanes.values) {
+        for (final s in l.pending) {
+          if (s.requestId == attemptId) return s;
+        }
+      }
+    }
     final lane = _lane;
     if (lane == null || basket.isEmpty) throw const OfflineRecordRefused(OfflineRefusal.empty);
     for (final b in basket) {
@@ -224,7 +285,7 @@ class TillOfflineQueue {
     if (cashGivenMinor < total) throw const OfflineRecordRefused(OfflineRefusal.cashShort);
     final sale = OfflineSale(
       seq: lane.nextSeq,
-      requestId: newRequestId(),
+      requestId: attemptId ?? newRequestId(),
       occurredAt: now.toUtc(),
       lines: lines,
       cashGivenMinor: cashGivenMinor,

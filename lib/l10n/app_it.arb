@@ -28358,6 +28358,7 @@
       }
     }
   },
+  "tillOfflineWriteFailed": "Non è stato possibile salvare la vendita su questo dispositivo. Riprova: viene salvata una sola volta.",
   "tillOpCorrectReceipt": "correzione di uno scontrino",
   "tillOpExportFiscal": "esportazione dei dati fiscali",
   "tillOpIssueReceipt": "emissione di uno scontrino",

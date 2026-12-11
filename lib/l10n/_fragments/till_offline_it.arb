@@ -144,5 +144,6 @@
   "tillOfflineDiscardConfirm": "Elimina i dati",
   "@tillOfflineDiscardConfirm": {
     "description": "#4373 drop the unreadable offline data: confirm"
-  }
+  },
+  "tillOfflineWriteFailed": "Non è stato possibile salvare la vendita su questo dispositivo. Riprova: viene salvata una sola volta."
 }

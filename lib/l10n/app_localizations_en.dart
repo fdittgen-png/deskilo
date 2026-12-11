@@ -48800,6 +48800,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tillOfflineWriteFailed =>
+      'The sale could not be saved on this device. Try again: it is kept only once.';
+
+  @override
   String get tillOpCorrectReceipt => 'correcting a receipt';
 
   @override

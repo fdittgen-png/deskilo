@@ -49200,6 +49200,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get tillOfflineWriteFailed =>
+      'No se pudo guardar la venta en este dispositivo. Inténtelo de nuevo: se guarda una sola vez.';
+
+  @override
   String get tillOpCorrectReceipt => 'corrección de un ticket';
 
   @override

@@ -19366,6 +19366,7 @@ const Set<String> uiLabelKeys = {
   'tillOfflineSendNow',
   'tillOfflineSyncing',
   'tillOfflineUnreadable',
+  'tillOfflineWriteFailed',
   'tillOpCorrectReceipt',
   'tillOpExportFiscal',
   'tillOpIssueReceipt',

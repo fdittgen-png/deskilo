@@ -28358,6 +28358,7 @@
       }
     }
   },
+  "tillOfflineWriteFailed": "La vente n'a pas pu être enregistrée sur cet appareil. Réessayez : elle n'est enregistrée qu'une seule fois.",
   "tillOpCorrectReceipt": "correction d'un ticket",
   "tillOpExportFiscal": "export des données fiscales",
   "tillOpIssueReceipt": "émission d'un ticket",

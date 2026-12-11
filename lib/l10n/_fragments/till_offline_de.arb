@@ -144,5 +144,6 @@
   "tillOfflineDiscardConfirm": "Daten verwerfen",
   "@tillOfflineDiscardConfirm": {
     "description": "#4373 drop the unreadable offline data: confirm"
-  }
+  },
+  "tillOfflineWriteFailed": "Der Verkauf konnte auf diesem Gerät nicht gespeichert werden. Erneut versuchen: Er wird nur einmal gespeichert."
 }

@@ -63397,6 +63397,10 @@
       }
     }
   },
+  "tillOfflineWriteFailed": "The sale could not be saved on this device. Try again: it is kept only once.",
+  "@tillOfflineWriteFailed": {
+    "description": "#4940 an offline sale could not be saved on the device; paying again keeps it once"
+  },
   "tillOpCorrectReceipt": "correcting a receipt",
   "@tillOpCorrectReceipt": {
     "description": "#4366 the till"

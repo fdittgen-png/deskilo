@@ -10949,6 +10949,7 @@ Map<String, _Getter> _part21() => {
   'tillLayoutStepWider': (l) => l.tillLayoutStepWider,
   'tillOfflineDiscard': (l) => l.tillOfflineDiscard,
   'tillOfflineSendNow': (l) => l.tillOfflineSendNow,
+  'tillOfflineWriteFailed': (l) => l.tillOfflineWriteFailed,
   'tillPrinterHostHint': (l) => l.tillPrinterHostHint,
   'tillPrinterModeNever': (l) => l.tillPrinterModeNever,
   'tillPrinterPort': (l) => l.tillPrinterPort,

@@ -49412,6 +49412,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get tillOfflineWriteFailed =>
+      'La vente n\'a pas pu être enregistrée sur cet appareil. Réessayez : elle n\'est enregistrée qu\'une seule fois.';
+
+  @override
   String get tillOpCorrectReceipt => 'correction d\'un ticket';
 
   @override

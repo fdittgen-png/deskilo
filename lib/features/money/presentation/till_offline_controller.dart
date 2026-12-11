@@ -45,6 +45,8 @@ class TillOfflineController {
   TillOfflineKit? _kit;
   String? _sessionId;
   Timer? _timer;
+  // #4940 -- the attempt id of the basket on screen: a try again records the same sale once, a new basket gets a new one
+  String? _attempt;
   bool _disposed = false;
 
   void _put(TillOfflineStatus next) {
@@ -119,6 +121,7 @@ class TillOfflineController {
       lines: [for (final l in priced) TillPricedLine(label: l.name, grossMinor: l.amountMinor, quantity: l.quantity)],
       issueReceipt: 'supported',
     );
+    _attempt = null;
     _host.show(_host.current.copyWith(draft: () => draft, problem: () => null));
   }
 
@@ -136,7 +139,9 @@ class TillOfflineController {
         basket: [for (final l in _host.current.lines) OfflineBasketLine(itemId: l.itemId, quantity: l.quantity)],
         cashGivenMinor: givenMinor,
         now: kit.now(),
+        attemptId: _attempt ??= kit.queue.newRequestId(),
       );
+      _attempt = null;
       _put(status.value.copyWith(sale: () => sale, waiting: kit.queue.pendingCount));
       _host.show(
         _host.current.copyWith(
@@ -147,6 +152,10 @@ class TillOfflineController {
       );
     } on OfflineRecordRefused catch (e, st) {
       TraceLogger.instance.warn('money', 'an offline sale was refused by the device', error: e, stackTrace: st);
+      _host.show(_host.current.copyWith(problem: () => e));
+    } on OfflineStoreWriteFailed catch (e, st) {
+      // the basket and its attempt stay: paying again keeps the sale once
+      TraceLogger.instance.warn('money', 'an offline sale could not be kept on the device', error: e, stackTrace: st);
       _host.show(_host.current.copyWith(problem: () => e));
     } on OfflineStoreUnreadable catch (e, st) {
       TraceLogger.instance.warn('money', 'the offline state of the device cannot be read', error: e, stackTrace: st);

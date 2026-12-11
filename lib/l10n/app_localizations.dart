@@ -77848,6 +77848,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No sale waits on this device} one{1 sale waits on this device} other{{count} sales wait on this device}}'**
   String tillOfflineWaiting(int count);
 
+  /// #4940 an offline sale could not be saved on the device; paying again keeps it once
+  ///
+  /// In en, this message translates to:
+  /// **'The sale could not be saved on this device. Try again: it is kept only once.'**
+  String get tillOfflineWriteFailed;
+
   /// #4366 the till
   ///
   /// In en, this message translates to:

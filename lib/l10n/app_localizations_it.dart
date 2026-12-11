@@ -49257,6 +49257,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get tillOfflineWriteFailed =>
+      'Non è stato possibile salvare la vendita su questo dispositivo. Riprova: viene salvata una sola volta.';
+
+  @override
   String get tillOpCorrectReceipt => 'correzione di uno scontrino';
 
   @override
