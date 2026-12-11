@@ -36,7 +36,7 @@ class DemoStandaloneInvoiceCommands extends DemoStandaloneBook
     required String workspaceId,
     required String draftId,
     required int revision,
-  }) async => _drafts.preview(draftId, revision);
+  }) async => _drafts.preview(workspaceId, draftId, revision);
 
   @override
   Future<StandaloneIssued> issue({

@@ -7,24 +7,28 @@ import 'demo_quotes_domain.dart' show StandaloneLine;
 /// is sent or confirmed: the invoice line snapshot (`label`, the exact facts in
 /// `commercial`), never the input. Its amounts are worked out at the Demo
 /// seller's one rate, half up per line; nothing here is a second tax engine.
-/// [l] frozen at [vatPercent] in [currency].
+/// [l] frozen at [vatPercent] in [currency]; a [category] the buyer decides (#4855: reverse charge, export, exempt)
+/// freezes it at no tax, as the issuer does.
 Map<String, Object?> demoFrozenLine(
   StandaloneLine l, {
   required int vatPercent,
   required String currency,
+  String category = '',
 }) {
   final quantity = double.tryParse(l.quantity) ?? 0;
   final price = double.tryParse(l.unitPrice) ?? 0;
   final net = (quantity * price * 100).round();
-  final tax = (net * vatPercent / 100).round();
+  final percent = category.isEmpty ? vatPercent : 0;
+  final tax = (net * percent / 100).round();
+  final frozenCategory = category.isEmpty ? 'S' : category;
   return {
     'kind': 'service',
     'label': l.description,
     'supply': l.supply,
     'quantity': 1,
-    'vat_percent': vatPercent,
+    'vat_percent': percent,
     'amount_cents': net + tax,
-    'vat_category': 'S',
+    'vat_category': frozenCategory,
     'commercial': {
       'version': 1,
       'line_id': l.lineId,
@@ -38,7 +42,7 @@ Map<String, Object?> demoFrozenLine(
         'basis': l.grossPrice ? 'gross' : 'net',
         'base_quantity': l.baseQuantity,
       },
-      'tax_facts': {'category': 'S', 'vat_percent': vatPercent},
+      'tax_facts': {'category': frozenCategory, 'vat_percent': percent},
       'amounts': {
         'currency': currency,
         'net_minor': '$net',
