@@ -67,7 +67,7 @@ SQL
   # the hourly cycle-count job runs again as it was scheduled
   if [[ "${cron_paused:-}" == 1 ]]; then
     psql "$url" -X -q -v ON_ERROR_STOP=1 >/dev/null 2>&1 <<SQL ||
-update cron.job set active = true where jobname = 'deskilo-stock-cycle-counts';
+select cron.alter_job(jobid, active := true) from cron.job where jobname = 'deskilo-stock-cycle-counts';
 SQL
       echo "::warning::the hourly cycle-count job was not set active again" >&2
   fi
@@ -92,7 +92,8 @@ cycle_cases=0
 case "$(db_host "$url")" in
   localhost | 127.0.0.1 | ::1)
     if [[ "$(psql "$url" -X -qAt -v ON_ERROR_STOP=1 -c "select to_regclass('cron.job') is not null")" == t ]]; then
-      psql "$url" -X -q -v ON_ERROR_STOP=1 -c "update cron.job set active = false where jobname = 'deskilo-stock-cycle-counts'" >/dev/null
+      # the job's owner rests it through pg_cron's own call: the table is not the owner's to update (#4891)
+      psql "$url" -X -q -v ON_ERROR_STOP=1 -c "select cron.alter_job(jobid, active := false) from cron.job where jobname = 'deskilo-stock-cycle-counts'" >/dev/null
       cron_paused=1
     fi
     cycle_cases=1

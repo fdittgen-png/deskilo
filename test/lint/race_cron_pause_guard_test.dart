@@ -8,15 +8,13 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-const _pause = 'update cron.job set active = false';
+import 'lint_sources.dart';
+
+const _pause = 'active := false';
 const _localArm = 'localhost | 127.0.0.1 | ::1)';
 
 void main() {
-  final scripts = Directory('scripts')
-      .listSync(recursive: true)
-      .whereType<File>()
-      .where((f) => f.path.endsWith('.sh'))
-      .toList();
+  final scripts = filesWithExtension('scripts', '.sh', recursive: true);
 
   test('every pause of a cron job lies in the local-host arm, never on a shared database', () {
     final pausing = [
