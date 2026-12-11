@@ -15264,6 +15264,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Come è configurato lo spazio stesso.';
 
   @override
+  String featureSwitchOffTitle(String feature) {
+    return 'Disattivare $feature?';
+  }
+
+  @override
+  String featureSwitchOffWaits(String features) {
+    return 'Queste restano attive ma attendono che torni attiva: $features.';
+  }
+
+  @override
   String get featureTaskRecorderDesc =>
       'Consente di registrare i passaggi di un\'attività sulle schermate di questo spazio, sul proprio dispositivo, rivederli ed esportare un file senza alcun valore digitato. Nulla viene inviato. Disattivato: qui nessuno registra.';
 

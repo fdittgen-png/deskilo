@@ -22,7 +22,11 @@ class FeaturesTable extends StatelessWidget {
     required this.country,
     required this.onChanged,
     this.schema,
+    this.query = '',
   });
+
+  /// #4876 -- the search the table opens on: a feature's card names it.
+  final String query;
 
   /// The stored set (a child's saved choice survives its parent's off).
   final Set<WorkspaceFeature> raw;
@@ -46,7 +50,7 @@ class FeaturesTable extends StatelessWidget {
           '${featureName(l, e.feature)} ${featureDescription(l, e.feature)}',
       onOpen: (_) {},
       empty: Center(child: Text(l.featuresTitle)),
-      initialQuery: const RecordsQuery(sortColumn: 'feature'),
+      initialQuery: RecordsQuery(sortColumn: 'feature', text: query),
       chips: [
         RecordChip(
           id: 'on',

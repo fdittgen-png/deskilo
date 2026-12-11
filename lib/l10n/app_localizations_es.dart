@@ -15253,6 +15253,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureSurfaceSettingsHint => 'Cómo está configurado el espacio.';
 
   @override
+  String featureSwitchOffTitle(String feature) {
+    return '¿Desactivar $feature?';
+  }
+
+  @override
+  String featureSwitchOffWaits(String features) {
+    return 'Estas siguen activadas pero esperan a que vuelva a activarse: $features.';
+  }
+
+  @override
   String get featureTaskRecorderDesc =>
       'Permite grabar los pasos de una tarea en las pantallas de este espacio, en el propio dispositivo, revisarlos y exportar un archivo sin ningún valor escrito. No se envía nada. Desactivado: nadie graba aquí.';
 

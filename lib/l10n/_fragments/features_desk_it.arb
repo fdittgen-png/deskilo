@@ -3,5 +3,7 @@
   "featuresColFeature": "Funzione",
   "featuresColDoes": "Cosa fa",
   "featuresColState": "Attiva o no",
-  "featuresColDepends": "Dipende da"
+  "featuresColDepends": "Dipende da",
+  "featureSwitchOffTitle": "Disattivare {feature}?",
+  "featureSwitchOffWaits": "Queste restano attive ma attendono che torni attiva: {features}."
 }

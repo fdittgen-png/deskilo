@@ -24375,6 +24375,18 @@ abstract class AppLocalizations {
   /// **'How the space itself is set up.'**
   String get featureSurfaceSettingsHint;
 
+  /// #4876: title of the question before switching off a feature others need
+  ///
+  /// In en, this message translates to:
+  /// **'Switch off {feature}?'**
+  String featureSwitchOffTitle(String feature);
+
+  /// #4876: the switched-on features that need the one being switched off, comma-separated
+  ///
+  /// In en, this message translates to:
+  /// **'These stay switched on but wait until it is back on: {features}.'**
+  String featureSwitchOffWaits(String features);
+
   /// #1865 task recorder: the feature's description
   ///
   /// In en, this message translates to:

@@ -8985,6 +8985,8 @@
   "featureSurfaceReportsHint": "Factures, relevés et courriers, et leur allure sur le papier.",
   "featureSurfaceReserveHint": "Réserver une place, le plan, l'arrivée.",
   "featureSurfaceSettingsHint": "La configuration de l'espace lui-même.",
+  "featureSwitchOffTitle": "Désactiver {feature} ?",
+  "featureSwitchOffWaits": "Ces fonctionnalités restent activées mais attendent son retour : {features}.",
   "featureTaskRecorderDesc": "Permet d'enregistrer les étapes d'une tâche sur les écrans de cet espace, sur son propre appareil, de les relire et d'exporter un fichier sans aucune valeur saisie. Rien n'est envoyé. Désactivé : personne n'enregistre ici.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"

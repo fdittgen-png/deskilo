@@ -15139,6 +15139,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureSurfaceSettingsHint => 'How the space itself is set up.';
 
   @override
+  String featureSwitchOffTitle(String feature) {
+    return 'Switch off $feature?';
+  }
+
+  @override
+  String featureSwitchOffWaits(String features) {
+    return 'These stay switched on but wait until it is back on: $features.';
+  }
+
+  @override
   String get featureTaskRecorderDesc =>
       'Lets a person record the steps of a task on this workspace\'s screens, on their own device, review them and export a file without any value they typed. Nothing is uploaded. Off: nobody records here.';
 

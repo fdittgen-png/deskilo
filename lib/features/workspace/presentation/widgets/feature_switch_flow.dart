@@ -54,6 +54,9 @@ Future<void> switchWorkspaceFeature(
     needsOptIn: (f) => featureNeedsOptIn(f, assessments: assessments),
   );
   final alsoOn = plan.alsoOn;
+  // #4876 -- switching off what others need names them first.
+  if (!value && !await _confirmWaiting(context, feature, enabled)) return;
+  if (!context.mounted) return;
   if (plan.needsConsent.isNotEmpty &&
       !await confirmExperimentalOptIn(
         context,
@@ -157,4 +160,41 @@ Future<void> switchWorkspaceFeature(
       replace: true,
     );
   }
+}
+
+/// #4876 -- before [feature] goes off, the switched-on features that need it
+/// are named, and the owner decides; true when nothing waits or they confirm.
+Future<bool> _confirmWaiting(
+  BuildContext context,
+  WorkspaceFeature feature,
+  Set<WorkspaceFeature> enabled,
+) async {
+  final waiting = [
+    for (final f in dependentFeatures(feature))
+      if (enabled.contains(f)) f,
+  ];
+  if (waiting.isEmpty) return true;
+  final l10n = context.l10n;
+  final names = waiting.map((f) => featureName(l10n, f)).join(', ');
+  final yes = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      key: const ValueKey('feature-switch-off-dialog'),
+      title: Text(l10n.featureSwitchOffTitle(featureName(l10n, feature))),
+      content: Text(l10n.featureSwitchOffWaits(names)),
+      actions: [
+        TextButton(
+          key: const ValueKey('feature-switch-off-cancel'),
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+        ),
+        FilledButton(
+          key: const ValueKey('feature-switch-off-confirm'),
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(l10n.processSwitchOff),
+        ),
+      ],
+    ),
+  );
+  return yes ?? false;
 }

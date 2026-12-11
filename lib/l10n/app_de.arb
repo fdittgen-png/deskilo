@@ -8985,6 +8985,8 @@
   "featureSurfaceReportsHint": "Rechnungen, Abrechnungen und Briefe — und wie sie auf Papier aussehen.",
   "featureSurfaceReserveHint": "Platz buchen, der Grundriss, das Einchecken.",
   "featureSurfaceSettingsHint": "Wie der Raum selbst eingerichtet ist.",
+  "featureSwitchOffTitle": "{feature} ausschalten?",
+  "featureSwitchOffWaits": "Diese bleiben eingeschaltet, warten aber, bis sie wieder an ist: {features}.",
   "featureTaskRecorderDesc": "Erlaubt, die Schritte einer Aufgabe auf den Bildschirmen dieses Arbeitsbereichs auf dem eigenen Gerät aufzuzeichnen, sie zu prüfen und eine Datei ohne eingegebene Werte zu exportieren. Nichts wird hochgeladen. Aus: Hier zeichnet niemand auf.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"

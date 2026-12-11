@@ -122,6 +122,7 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
                     child: FeaturesTable(
                       key: const ValueKey('features-table'),
                       raw: raw,
+                      query: _query,
                       country: workspace.countryCode,
                       schema: ref.watch(currentWorkspaceSchemaProvider),
                       onChanged: (feature, {required value}) =>

@@ -15327,6 +15327,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'La configuration de l\'espace lui-même.';
 
   @override
+  String featureSwitchOffTitle(String feature) {
+    return 'Désactiver $feature ?';
+  }
+
+  @override
+  String featureSwitchOffWaits(String features) {
+    return 'Ces fonctionnalités restent activées mais attendent son retour : $features.';
+  }
+
+  @override
   String get featureTaskRecorderDesc =>
       'Permet d\'enregistrer les étapes d\'une tâche sur les écrans de cet espace, sur son propre appareil, de les relire et d\'exporter un fichier sans aucune valeur saisie. Rien n\'est envoyé. Désactivé : personne n\'enregistre ici.';
 

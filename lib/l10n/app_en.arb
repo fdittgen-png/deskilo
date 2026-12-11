@@ -19902,6 +19902,24 @@
   "@featureSurfaceSettingsHint": {
     "description": "#1221 the Features screen, grouped by where a feature shows up"
   },
+  "featureSwitchOffTitle": "Switch off {feature}?",
+  "@featureSwitchOffTitle": {
+    "description": "#4876: title of the question before switching off a feature others need",
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "featureSwitchOffWaits": "These stay switched on but wait until it is back on: {features}.",
+  "@featureSwitchOffWaits": {
+    "description": "#4876: the switched-on features that need the one being switched off, comma-separated",
+    "placeholders": {
+      "features": {
+        "type": "String"
+      }
+    }
+  },
   "featureTaskRecorderDesc": "Lets a person record the steps of a task on this workspace's screens, on their own device, review them and export a file without any value they typed. Nothing is uploaded. Off: nobody records here.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"

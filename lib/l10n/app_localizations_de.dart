@@ -15292,6 +15292,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie der Raum selbst eingerichtet ist.';
 
   @override
+  String featureSwitchOffTitle(String feature) {
+    return '$feature ausschalten?';
+  }
+
+  @override
+  String featureSwitchOffWaits(String features) {
+    return 'Diese bleiben eingeschaltet, warten aber, bis sie wieder an ist: $features.';
+  }
+
+  @override
   String get featureTaskRecorderDesc =>
       'Erlaubt, die Schritte einer Aufgabe auf den Bildschirmen dieses Arbeitsbereichs auf dem eigenen Gerät aufzuzeichnen, sie zu prüfen und eine Datei ohne eingegebene Werte zu exportieren. Nichts wird hochgeladen. Aus: Hier zeichnet niemand auf.';
 

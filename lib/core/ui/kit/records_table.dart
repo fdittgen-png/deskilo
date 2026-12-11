@@ -135,7 +135,8 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
   final _menus = <String, GlobalKey<RowMenuState>>{};
 
   late final _rows = RowReveal(_scroll, () => mounted); // #3619
-  final _filter = TextEditingController();
+  // #4876 -- a table opened on a search shows that search in its filter.
+  late final _filter = TextEditingController(text: widget.initialQuery.text);
   final _filterFocus = FocusNode();
   final _rowsFocus = FocusNode();
 

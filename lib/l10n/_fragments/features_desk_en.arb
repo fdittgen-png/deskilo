@@ -15,5 +15,15 @@
   "featuresColDepends": "Depends on",
   "@featuresColDepends": {
     "description": "#3619 features at the desk: column of the features table"
+  },
+  "featureSwitchOffTitle": "Switch off {feature}?",
+  "@featureSwitchOffTitle": {
+    "description": "#4876: title of the question before switching off a feature others need",
+    "placeholders": {"feature": {"type": "String"}}
+  },
+  "featureSwitchOffWaits": "These stay switched on but wait until it is back on: {features}.",
+  "@featureSwitchOffWaits": {
+    "description": "#4876: the switched-on features that need the one being switched off, comma-separated",
+    "placeholders": {"features": {"type": "String"}}
   }
 }

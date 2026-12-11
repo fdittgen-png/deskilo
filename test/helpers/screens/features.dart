@@ -102,8 +102,12 @@ SwitchListTile switchTitled(WidgetTester tester, String title) =>
 /// when it is not. A switch OFF never asks.
 Future<void> acceptOptInIfAsked(WidgetTester tester) async {
   await tester.pumpAndSettle();
-  final confirm = find.byKey(const ValueKey('feature-opt-in-confirm'));
-  if (confirm.evaluate().isEmpty) return;
-  await tester.tap(confirm);
-  await tester.pumpAndSettle();
+  // #4876 -- switching off what others need asks first; the opt-in asks
+  // when switching on. Either is answered yes.
+  for (final key in ['feature-switch-off-confirm', 'feature-opt-in-confirm']) {
+    final confirm = find.byKey(ValueKey(key));
+    if (confirm.evaluate().isEmpty) continue;
+    await tester.tap(confirm);
+    await tester.pumpAndSettle();
+  }
 }
