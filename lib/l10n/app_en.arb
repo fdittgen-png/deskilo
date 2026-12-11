@@ -67599,6 +67599,10 @@
   "@workspaceCodeCopy": {
     "description": "Shown as the text in workspace code screen (workspace), and 1 other place."
   },
+  "workspaceCodeDemoNoQr": "In the Demo, this code joins nobody. Your own workspace shows the QR code your coworkers scan.",
+  "@workspaceCodeDemoNoQr": {
+    "description": "#4879 the workspace code page in the Demo: in place of the QR code, which would name a real server with a code that exists only in the Demo"
+  },
   "workspaceCodeEdit": "Change workspace ID",
   "@workspaceCodeEdit": {
     "description": "Shown as the title in workspace code screen (workspace), and 1 other place."
