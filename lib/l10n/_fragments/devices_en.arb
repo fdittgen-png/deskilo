@@ -155,6 +155,14 @@
   "@devicePairingNeedsFirmware": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
   },
+  "devicePairingNetworkByUsb": "This board takes its Wi-Fi network only over its USB cable: if it is not on your network yet, connect it to a computer by USB and run the till setup tool first. The connection code works once the board is online.",
+  "@devicePairingNetworkByUsb": {
+    "description": "#4906 Settings › Devices: a scanned board whose network is set only over USB (no setup link yet); the code is claimed once it is online"
+  },
+  "devicePairingUsbHost": "This board connects over USB, through the app on the computer it is plugged into. That connection is being built: no connection code is given until then, since the board could not use one.",
+  "@devicePairingUsbHost": {
+    "description": "#4906 Settings › Devices: a scanned board that connects over USB through the app on its computer (being built); no code is given"
+  },
   "devicePairingNotOwner": "Only the business's owner connects, approves or removes a board.",
   "@devicePairingNotOwner": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"

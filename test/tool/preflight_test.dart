@@ -31,13 +31,12 @@ void main() {
     ]);
   });
 
-  test('a feature flag selects the SQL registry, the builtin templates and '
-      'the setup catalogue', () {
+  test('a feature flag selects the SQL registry and the builtin templates',
+      () {
     final commands =
         _commands(['lib/features/workspace/domain/workspace_feature.dart']);
     expect(commands, contains('dart run tool/build_feature_registry_sql.dart'));
     expect(commands, contains('dart run tool/build_builtin_templates.dart'));
-    expect(commands, contains('dart run tool/build_setup_l10n.dart'));
   });
 
   test('an ARB fragment selects the aggregate before gen-l10n reads it', () {

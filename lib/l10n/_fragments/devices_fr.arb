@@ -29,6 +29,8 @@
   "devicePairingWithdraw": "Retirer le code",
   "devicePairingScanToConnect": "Pour relier cet appareil, scannez son code QR.",
   "devicePairingNeedsFirmware": "Cet appareil a besoin du nouveau micrologiciel avant de pouvoir être relié.",
+  "devicePairingNetworkByUsb": "Ce terminal ne reçoit son réseau Wi-Fi que par son câble USB : s'il n'est pas encore sur votre réseau, reliez-le à un ordinateur en USB et lancez d'abord l'outil de configuration de la caisse. Le code de connexion fonctionne une fois le terminal en ligne.",
+  "devicePairingUsbHost": "Ce terminal se connecte en USB, par l'application de l'ordinateur auquel il est branché. Cette connexion est en préparation : aucun code de connexion n'est donné d'ici là, puisque le terminal ne pourrait pas l'utiliser.",
   "devicePairingNotOwner": "Seul le propriétaire de l'entreprise relie, approuve ou retire un appareil.",
   "devicePairingTillInactive": "Cette caisse n'est pas active : choisissez-en une autre.",
   "devicePairingWrongFingerprint": "L'empreinte ne correspond pas à cet appareil.",
