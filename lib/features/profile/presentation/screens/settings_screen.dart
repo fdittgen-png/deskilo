@@ -203,7 +203,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             children: spaceAccountTiles(context, ref)),
           ..._membershipTiles(context, ref, l10n: l10n, myProfile: myProfile, myMember: myMember, features: features),
           ...advancedSettingsTiles(context, ref, l10n: l10n, devMode: devMode),
-          ...aboutSettingsTiles(context, ref, l10n: l10n, colorScheme: colorScheme),
+          SettingsLooseSection(id: 'about', title: l10n.settingsSectionHelpAbout,
+            children: aboutSettingsTiles(context, ref, l10n: l10n, colorScheme: colorScheme)),
         ],
       ), if (workspaceTiles.isNotEmpty) SettingsTaskPane(pane: 'workspace', children: [
           if (ref.watch(currentWorkspaceProvider).value case final workspace?)

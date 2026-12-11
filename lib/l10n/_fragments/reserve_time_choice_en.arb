@@ -11,5 +11,9 @@
   "bookingOverlapsAnother": "The seat is already booked during part of this time.",
   "@bookingOverlapsAnother": {
     "description": "#2016 Reserve time choice: bookingOverlapsAnother"
+  },
+  "bookingModeReserveAhead": "Reserve a time",
+  "@bookingModeReserveAhead": {
+    "description": "#4849 Booking sheet mode choice beside Check in now; distinct from the Reserve action button"
   }
 }

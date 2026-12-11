@@ -10313,6 +10313,12 @@ abstract class AppLocalizations {
   /// **'Check in now'**
   String get bookingModeCheckInNow;
 
+  /// #4849 Booking sheet mode choice beside Check in now; distinct from the Reserve action button
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve a time'**
+  String get bookingModeReserveAhead;
+
   /// Booking sheet: the collapsed line holding the repeat picker and, for operators, taking the seat out of service (#1301)
   ///
   /// In en, this message translates to:
@@ -46926,6 +46932,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No rating yet'**
   String get placeFeedbackNoRating;
+
+  /// #4849 Screen-reader name of the compact rating button on a list row (it shows only the average or a dash)
+  ///
+  /// In en, this message translates to:
+  /// **'Rate this place'**
+  String get placeFeedbackRate;
 
   /// #2185 place feedback
   ///

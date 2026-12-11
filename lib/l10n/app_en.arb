@@ -8579,6 +8579,10 @@
   "@bookingModeCheckInNow": {
     "description": "#2016 Reserve time choice: bookingModeCheckInNow"
   },
+  "bookingModeReserveAhead": "Reserve a time",
+  "@bookingModeReserveAhead": {
+    "description": "#4849 Booking sheet mode choice beside Check in now; distinct from the Reserve action button"
+  },
   "bookingMoreOptions": "More options",
   "@bookingMoreOptions": {
     "description": "Booking sheet: the collapsed line holding the repeat picker and, for operators, taking the seat out of service (#1301)"
@@ -38775,6 +38779,10 @@
   "placeFeedbackNoRating": "No rating yet",
   "@placeFeedbackNoRating": {
     "description": "#2185 place feedback"
+  },
+  "placeFeedbackRate": "Rate this place",
+  "@placeFeedbackRate": {
+    "description": "#4849 Screen-reader name of the compact rating button on a list row (it shows only the average or a dash)"
   },
   "placeFeedbackStars": "{n, plural, one{1 star} other{{n} stars}}",
   "@placeFeedbackStars": {

@@ -6500,6 +6500,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookingModeCheckInNow => 'Check in now';
 
   @override
+  String get bookingModeReserveAhead => 'Reserve a time';
+
+  @override
   String get bookingMoreOptions => 'More options';
 
   @override
@@ -29491,6 +29494,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placeFeedbackNoRating => 'No rating yet';
+
+  @override
+  String get placeFeedbackRate => 'Rate this place';
 
   @override
   String placeFeedbackStars(int n) {

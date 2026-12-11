@@ -3575,6 +3575,7 @@
   },
   "bookingMembershipPaused": "Su afiliación está en pausa — un administrador la reactiva en Miembros.",
   "bookingModeCheckInNow": "Registrarse ahora",
+  "bookingModeReserveAhead": "Reservar un horario",
   "bookingMoreOptions": "Más opciones",
   "bookingNoLongerCheckedIn": "Esta reserva ya no está registrada — se cerró mientras tanto.",
   "bookingNoLongerReserved": "Esta reserva ya no está reservada; no se puede registrar la llegada.",
@@ -16858,6 +16859,7 @@
   "@placeFeedbackNoRating": {
     "description": "#2185 place feedback"
   },
+  "placeFeedbackRate": "Valorar este sitio",
   "placeFeedbackStars": "{n, plural, one{1 estrella} other{{n} estrellas}}",
   "@placeFeedbackStars": {
     "description": "#2185 place feedback",

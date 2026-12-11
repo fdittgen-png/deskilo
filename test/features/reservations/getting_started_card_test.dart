@@ -12,6 +12,7 @@
 import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/features/editor/presentation/screens/editor_screen.dart';
+import 'package:deskilo/features/money/presentation/screens/money_screen.dart';
 import 'package:deskilo/features/profile/presentation/screens/settings_screen.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';
@@ -19,6 +20,7 @@ import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_readiness.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/fake_reservation_repository.dart';
@@ -120,17 +122,37 @@ void main() {
     expect(hub.reservations.reservations, isEmpty);
   });
 
+  // #4844 -- the tap reaches the month's statement: the plan and the
+  // allowance used and left, never Settings with Help & about on top.
   testWidgets('an empty plan suggests reading the membership — never '
-      'creating seats — and the tap reaches Settings', (tester) async {
+      'creating seats — and the tap reaches the plan and the allowance', (tester) async {
     final hub = await pumpCard(tester, plans: FakeFloorPlanRepository());
     expect(_primaryLabel(tester), 'View my membership');
     expect(find.textContaining('create'), findsNothing);
     expect(find.textContaining('draw'), findsNothing);
     await tester.tap(find.byKey(_primary));
     await tester.pumpAndSettle();
-    expect(find.byType(SettingsScreen), findsOneWidget);
+    expect(find.byType(MoneyScreen), findsOneWidget);
+    expect(find.byType(SettingsScreen), findsNothing);
+    final at = GoRouterState.of(tester.element(find.byType(MoneyScreen))).uri;
+    expect(at.queryParameters['face'], 'statement');
+    expect(find.byKey(const Key('entitlement-card')), findsOneWidget);
     expect(hub.reservations.createCalls, 0);
     expect(hub.hints.dismissed, isEmpty);
+  });
+
+  // #4844 -- without Money, the membership section of Settings, first.
+  testWidgets('without Money the tap opens Settings on My membership', (tester) async {
+    await pumpCard(tester, plans: FakeFloorPlanRepository(), featureFlags: {'moneyTab': false});
+    await tester.tap(find.byKey(_primary));
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsScreen), findsOneWidget);
+    final at = GoRouterState.of(tester.element(find.byType(SettingsScreen))).uri;
+    expect(at.queryParameters['section'], 'membership');
+    // The chosen section is at the top of the page, not below the fold.
+    final scroll = tester.getRect(find.byKey(const PageStorageKey('settings-personal')));
+    final section = tester.getTopLeft(find.byKey(const PageStorageKey('settings-section-membership')));
+    expect(section.dy - scroll.top, lessThan(80));
   });
 
   testWidgets('a membership that could not be loaded suggests the help, '

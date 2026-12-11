@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../../../core/motion/motion.dart';
+import '../../../../core/navigation/address_query.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_tab_bar.dart';
@@ -35,6 +38,18 @@ class SettingsTaskSection extends StatelessWidget {
   );
 }
 
+/// #4844 -- a block of tiles that reads as loose rows on a phone (Help & about,
+/// Sign out) but is one of the listed sections at the desk, never a header
+/// drawn above whichever section is chosen.
+class SettingsLooseSection extends StatelessWidget {
+  const SettingsLooseSection({required this.id, required this.title, required this.children, super.key});
+  final String id, title;
+  final List<Widget> children;
+  @override
+  Widget build(BuildContext context) =>
+      Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
+}
+
 class SettingsTaskPane extends StatefulWidget {
   const SettingsTaskPane({required this.pane, required this.children, super.key});
   final String pane;
@@ -52,6 +67,7 @@ class _SettingsTaskPaneState extends State<SettingsTaskPane> {
   /// scrolling, and the tapped one while the jump is under way.
   String? _inView;
   bool _jumping = false;
+  bool _addressed = false;
   bool _onScroll(ScrollNotification note) {
     if (_jumping) return false;
     final current = sectionInView(note, _targets);
@@ -91,14 +107,27 @@ class _SettingsTaskPaneState extends State<SettingsTaskPane> {
     if (WindowClass.of(context).index >= WindowClass.expanded.index) {
       return AddressedSections(
         id: 'settings-${widget.pane}',
-        header: [for (final c in widget.children) if (c is! SettingsTaskSection) c],
-        sections: [for (final s in sections) BesideSection(id: s.id, title: s.title,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text(s.title, style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: AppSpacing.md),
-            ...s.children,
-          ]))],
+        header: [for (final c in widget.children) if (c is! SettingsTaskSection && c is! SettingsLooseSection) c],
+        sections: [for (final c in widget.children) ?switch (c) {
+          final SettingsTaskSection s => BesideSection(id: s.id, title: s.title,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Text(s.title, style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: AppSpacing.md),
+              ...s.children,
+            ])),
+          // Its tiles carry their own heading.
+          final SettingsLooseSection s => BesideSection(id: s.id, title: s.title, child: s),
+          _ => null,
+        }],
       );
+    }
+    // #4844 -- a section named in the address (`?section=`) is brought to the top once.
+    if (!_addressed) {
+      _addressed = true;
+      final asked = addressQuery(context, 'section');
+      if (sections.any((s) => s.id == asked)) {
+        WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) unawaited(_jump(asked!)); });
+      }
     }
     return Column(children: [
       // #2313 — the shared section bar: one row, never wrapped.

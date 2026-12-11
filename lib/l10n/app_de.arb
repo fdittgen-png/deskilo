@@ -3575,6 +3575,7 @@
   },
   "bookingMembershipPaused": "Ihre Mitgliedschaft ist pausiert — ein Admin reaktiviert sie unter Mitglieder.",
   "bookingModeCheckInNow": "Jetzt einchecken",
+  "bookingModeReserveAhead": "Zeit reservieren",
   "bookingMoreOptions": "Weitere Optionen",
   "bookingNoLongerCheckedIn": "Diese Reservierung ist nicht mehr eingecheckt — sie wurde inzwischen ausgecheckt oder abgeschlossen.",
   "bookingNoLongerReserved": "Diese Buchung ist nicht mehr reserviert; ein Check-in ist nicht möglich.",
@@ -16858,6 +16859,7 @@
   "@placeFeedbackNoRating": {
     "description": "#2185 place feedback"
   },
+  "placeFeedbackRate": "Diesen Platz bewerten",
   "placeFeedbackStars": "{n, plural, one{1 Stern} other{{n} Sterne}}",
   "@placeFeedbackStars": {
     "description": "#2185 place feedback",

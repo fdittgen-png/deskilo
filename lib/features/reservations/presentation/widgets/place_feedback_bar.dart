@@ -177,7 +177,15 @@ class PlaceFeedbackChip extends ConsumerWidget {
               kind: kind, id: id, on: !feedback.favorite),
         ),
       ),
-      InkWell(
+      // #4849 -- the button shows only "–" or the average: name it for a screen reader.
+      Semantics(
+        container: true,
+        button: true,
+        label: l10n.placeFeedbackRate,
+        value: feedback.count == 0
+            ? l10n.placeFeedbackNoRating
+            : l10n.placeFeedbackAverage(feedback.average!.toStringAsFixed(1), feedback.count),
+        child: InkWell(
         key: rateKey(id),
         borderRadius: AppRadius.lgAll,
         onTap: () => showAppSheet<void>(
@@ -194,7 +202,7 @@ class PlaceFeedbackChip extends ConsumerWidget {
             ),
           ),
         ),
-        child: Padding(
+        child: ExcludeSemantics(child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: AppSpacing.sm),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(
@@ -210,7 +218,8 @@ class PlaceFeedbackChip extends ConsumerWidget {
               style: theme.textTheme.labelMedium,
             ),
           ]),
-        ),
+        )),
+      ),
       ),
     ]);
   }

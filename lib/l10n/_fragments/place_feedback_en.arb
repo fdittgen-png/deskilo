@@ -56,5 +56,9 @@
   "placeFeedbackMineNone": "You have not rated it",
   "@placeFeedbackMineNone": {
     "description": "#3064 the member has not rated this place"
+  },
+  "placeFeedbackRate": "Rate this place",
+  "@placeFeedbackRate": {
+    "description": "#4849 Screen-reader name of the compact rating button on a list row (it shows only the average or a dash)"
   }
 }

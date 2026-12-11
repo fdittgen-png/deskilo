@@ -49,5 +49,6 @@
     "description": "#2185 place feedback"
   },
   "placeFeedbackMine": "Votre note : {n, plural, one{{n} étoile} other{{n} étoiles}}",
-  "placeFeedbackMineNone": "Vous ne l'avez pas notée"
+  "placeFeedbackMineNone": "Vous ne l'avez pas notée",
+  "placeFeedbackRate": "Noter cette place"
 }

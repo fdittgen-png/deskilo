@@ -2,5 +2,6 @@
   "@@locale": "es",
   "reserveBackToNow": "Volver a ahora",
   "bookingModeCheckInNow": "Registrarse ahora",
-  "bookingOverlapsAnother": "El puesto ya está reservado durante parte de este tiempo."
+  "bookingOverlapsAnother": "El puesto ya está reservado durante parte de este tiempo.",
+  "bookingModeReserveAhead": "Reservar un horario"
 }

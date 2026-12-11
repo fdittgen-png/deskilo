@@ -6546,6 +6546,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bookingModeCheckInNow => 'Check-in adesso';
 
   @override
+  String get bookingModeReserveAhead => 'Prenota un orario';
+
+  @override
   String get bookingMoreOptions => 'Altre opzioni';
 
   @override
@@ -29745,6 +29748,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get placeFeedbackNoRating => 'Ancora nessuna valutazione';
+
+  @override
+  String get placeFeedbackRate => 'Valuta questo posto';
 
   @override
   String placeFeedbackStars(int n) {

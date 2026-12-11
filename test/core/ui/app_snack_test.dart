@@ -116,4 +116,32 @@ void main() {
     expect(find.text('first'), findsNothing);
     expect(find.text('second'), findsOneWidget);
   });
+
+  // #4849 -- a notice with an action stayed until the persona changed: a
+  // SnackBar with an action persists by default, and never timed out with
+  // assistive technology on. Every notice now closes by itself.
+  for (final assisted in [false, true]) {
+    testWidgets('#4849 a notice with an action closes by itself '
+        '(screen reader ${assisted ? 'on' : 'off'})', (tester) async {
+      if (assisted) {
+        tester.platformDispatcher.accessibilityFeaturesTestValue =
+            const FakeAccessibilityFeatures(accessibleNavigation: true);
+        addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      }
+      await pumpHost(
+        tester,
+        (context) => AppSnack.success(context, 'Reserved P1',
+            action: SnackBarAction(label: 'Details', onPressed: () {})),
+      );
+      await showAndSettle(tester);
+      expect(find.text('Reserved P1'), findsOneWidget);
+      // With a screen reader it stays long enough to reach the action, and
+      // shows a close.
+      expect(snackOf(tester).showCloseIcon, assisted);
+
+      await tester.pump(const Duration(seconds: 11));
+      await tester.pumpAndSettle();
+      expect(find.text('Reserved P1'), findsNothing);
+    });
+  }
 }

@@ -6,7 +6,6 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/l10n/lexicon.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/workspace_time.dart';
 import '../../../../core/ui/app_date_picker.dart';
@@ -36,11 +35,8 @@ class BookingModeSelector extends StatelessWidget {
           value: false,
           label: Text(
             key: const ValueKey('booking-mode-reserve'),
-            lexiconText(
-              context,
-              key: 'planReserveButton',
-              fallback: l10n.planReserveButton,
-            ),
+            // #4849 -- never "Reserve": that is the sheet's action button.
+            l10n.bookingModeReserveAhead,
           ),
         ),
         ButtonSegment(

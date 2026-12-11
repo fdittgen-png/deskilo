@@ -3575,6 +3575,7 @@
   },
   "bookingMembershipPaused": "Votre adhésion est suspendue — un administrateur la réactive dans Membres.",
   "bookingModeCheckInNow": "S'installer maintenant",
+  "bookingModeReserveAhead": "Réserver un créneau",
   "bookingMoreOptions": "Plus d'options",
   "bookingNoLongerCheckedIn": "Cette réservation n'est plus en cours — elle a été clôturée entre-temps.",
   "bookingNoLongerReserved": "Cette réservation n'est plus réservée : l'arrivée n'est plus possible.",
@@ -16858,6 +16859,7 @@
   "@placeFeedbackNoRating": {
     "description": "#2185 place feedback"
   },
+  "placeFeedbackRate": "Noter cette place",
   "placeFeedbackStars": "{n, plural, one{{n} étoile} other{{n} étoiles}}",
   "@placeFeedbackStars": {
     "description": "#2185 place feedback",

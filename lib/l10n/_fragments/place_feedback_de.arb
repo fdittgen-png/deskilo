@@ -49,5 +49,6 @@
     "description": "#2185 place feedback"
   },
   "placeFeedbackMine": "Ihre Bewertung: {n, plural, one{1 Stern} other{{n} Sterne}}",
-  "placeFeedbackMineNone": "Sie haben nicht bewertet"
+  "placeFeedbackMineNone": "Sie haben nicht bewertet",
+  "placeFeedbackRate": "Diesen Platz bewerten"
 }
