@@ -66,6 +66,17 @@ class MoneyFaceContent {
       MoneyFace.statement: StatementDesk(
         statement: statement,
         currencyCode: data.currencyCode,
+        // #4851 — the invoice decides the month, and the cards the phone
+        // shows beside the bill are shown at the desk too.
+        settlement: data.settlement,
+        cards: [
+          ...data.attemptsCard,
+          if (data.account case final account? when account.isNotable)
+            AccountCard(
+                account: account,
+                currencyCode: data.currencyCode,
+                collapsible: true),
+        ],
       ),
     if (_atDesk && data.member != null)
       MoneyFace.payments: Column(

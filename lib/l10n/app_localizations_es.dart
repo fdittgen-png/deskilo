@@ -5322,6 +5322,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get billInvoiceCredited => 'Abonado';
+
+  @override
   String get billInvoicePaid => 'Pagado hasta ahora';
 
   @override

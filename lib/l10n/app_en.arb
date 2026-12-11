@@ -6912,6 +6912,10 @@
       }
     }
   },
+  "billInvoiceCredited": "Credited",
+  "@billInvoiceCredited": {
+    "description": "Invoice balance: what the credit notes citing the invoice gave back"
+  },
   "billInvoicePaid": "Paid so far",
   "@billInvoicePaid": {
     "description": "Bill invoice card: validated instalments on a partially paid invoice"
