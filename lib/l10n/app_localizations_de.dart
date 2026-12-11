@@ -7811,9 +7811,9 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Halbtage übrig',
-      one: '1 Halbtag übrig',
-      zero: 'Keine Halbtage übrig',
+      other: '$count Halbtage der Mehrfachkarte übrig',
+      one: '1 Halbtag der Mehrfachkarte übrig',
+      zero: 'Keine Halbtage der Mehrfachkarte übrig',
     );
     return '$_temp0';
   }
@@ -50596,6 +50596,18 @@ class AppLocalizationsDe extends AppLocalizations {
       other: '$count halbe Tage übrig in Ihrem Kontingent diesen Monat',
       one: '1 halber Tag übrig in Ihrem Kontingent diesen Monat',
       zero: 'Kein halber Tag mehr in Ihrem Kontingent diesen Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String uxBookingAllowanceLeftOfMember(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count halbe Tage übrig im Kontingent diesen Monat',
+      one: '1 halber Tag übrig im Kontingent diesen Monat',
+      zero: 'Kein halber Tag mehr im Kontingent diesen Monat',
     );
     return '$_temp0';
   }

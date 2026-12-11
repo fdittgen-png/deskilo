@@ -7787,9 +7787,9 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Quedan $count medias jornadas',
-      one: 'Queda 1 media jornada',
-      zero: 'No quedan medias jornadas',
+      other: 'Quedan $count medias jornadas del bono',
+      one: 'Queda 1 media jornada del bono',
+      zero: 'No quedan medias jornadas del bono',
     );
     return '$_temp0';
   }
@@ -50428,6 +50428,18 @@ class AppLocalizationsEs extends AppLocalizations {
       other: 'Quedan $count medias jornadas en su bono este mes',
       one: 'Queda 1 media jornada en su bono este mes',
       zero: 'No quedan medias jornadas en su bono este mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String uxBookingAllowanceLeftOfMember(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Quedan $count medias jornadas en el bono este mes',
+      one: 'Queda 1 media jornada en el bono este mes',
+      zero: 'No quedan medias jornadas en el bono este mes',
     );
     return '$_temp0';
   }

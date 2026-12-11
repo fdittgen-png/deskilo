@@ -5,8 +5,10 @@
 // rule of 0113). Before, a Demo approval only changed the request's
 // status: the booking a deletion was approved for stayed on the plan, an
 // approved join left the member waiting, an approved expense was never
-// credited. Effects the Demo does not hold a store for (a quota extension,
-// a negotiated price) stay the request's status, named in the audit.
+// credited. An accepted request for extra half-days records the month's
+// extension (#4843), which the statement and what the member holds count.
+// Effects the Demo does not hold a store for (a negotiated price) stay the
+// request's status, named in the audit.
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/invoice_commands.dart' show PaymentAllocation;
 import 'package:deskilo/features/reservations/domain/reservation.dart';
@@ -88,6 +90,18 @@ void wireDecisionEffects(
         final supply = e.payload['supply'];
         ledger(e, LedgerKind.credit, LedgerCategory.expense, intOf(e.payload['amount_cents']),
             e.payload['note'] as String? ?? (supply is Map ? '${supply['name']}' : ''));
+      case EventType.quota:
+        // #4843 — as 0101 inserts into quota_extensions for the month asked.
+        final halfDays = intOf(e.payload['half_days']);
+        if (halfDays > 0) {
+          final at = now();
+          money.useCatalogue.extensions.add((
+            memberId: e.subjectMemberId,
+            period: e.payload['period'] as String? ?? yearMonth(at.year, at.month),
+            halfDays: halfDays,
+            lineId: null,
+          ));
+        }
       case EventType.serviceCharge:
         // #2860 — 0016 writes a unit price; an older row carries the amount.
         final quantity = intOf(e.payload['quantity']);

@@ -4377,7 +4377,7 @@
   "captureRecordingHidden": "Nascosto mentre lo schermo viene registrato o duplicato.",
   "captureWebNotice": "Il suo browser non può impedire gli screenshot di questa conversazione.",
   "carnetAdd": "Aggiungi carnet",
-  "carnetBalance": "{count, plural, =0{Nessuna mezza giornata rimasta} one{1 mezza giornata rimasta} other{{count} mezze giornate rimaste}}",
+  "carnetBalance": "{count, plural, =0{Nessuna mezza giornata di carnet rimasta} one{1 mezza giornata di carnet rimasta} other{{count} mezze giornate di carnet rimaste}}",
   "carnetEdit": "Correggere il carnet",
   "@carnetEdit": {
     "description": "Title of the sheet, and the tooltip of the button, that corrects a carnet."
@@ -28949,6 +28949,7 @@
     }
   },
   "uxBookingAllowanceLeft": "{count, plural, =0{Nessuna mezza giornata rimasta nel suo pacchetto questo mese} one{1 mezza giornata rimasta nel suo pacchetto questo mese} other{{count} mezze giornate rimaste nel suo pacchetto questo mese}}",
+  "uxBookingAllowanceLeftOfMember": "{count, plural, =0{Nessuna mezza giornata rimasta nel pacchetto questo mese} one{1 mezza giornata rimasta nel pacchetto questo mese} other{{count} mezze giornate rimaste nel pacchetto questo mese}}",
   "uxBookingChargePending": "L’importo e l’uso della quota dipendono dal piano del socio e vengono saldati nell’estratto conto.",
   "uxBookingCheckInHelp": "Indicare anche la mia presenza alla conferma di questa prenotazione.",
   "uxBookingFor": "Prenotazione per",

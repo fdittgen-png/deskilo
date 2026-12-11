@@ -144,6 +144,9 @@ Statement demoMemberStatement(
   final openDays = source.openDays(period);
   final included = (openDays * 2 * pct / 100).ceil();
   final used = source.usedHalfDays(memberId, period);
+  // #4843 — the month's extensions (accepted requests, passes sold) raise
+  // the allowance, as member_statement adds quota_extensions to it.
+  final granted = m.useCatalogue.grantedHalfDays(memberId, period);
   // Credit-covered half-days are not billed as overage (0237).
   final covered = source.creditHalfDays(memberId, period);
   final extra = used - included - covered > 0 ? used - included - covered : 0;
@@ -173,6 +176,7 @@ Statement demoMemberStatement(
     balanceCents: credits - fee - extra * rate,
     overagePolicy: policy,
     overageRateCents: rate,
-    remainingHalfDays: used > included ? 0 : included - used,
+    grantedHalfDays: granted,
+    remainingHalfDays: included + granted - used > 0 ? included + granted - used : 0,
   );
 }

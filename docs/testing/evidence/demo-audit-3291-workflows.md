@@ -22,7 +22,8 @@ New York `ws-4` (US, USD), the development twin `ws-1-dev`.
 | Decisions: join | Pézenas | owner | Dov (`member-4`) pending | approve / refuse | member active / exited | **member stayed pending** → active / exited | `an approved join …` |
 | Decisions: room request | Pézenas | owner | Bruno's room held for a validator | refuse | request rejected; the room freed | **room stayed booked** → cancelled | `a refused room request …` |
 | Decisions: expense, service | Pézenas, London, New York | owner | pending expense and service requests | approve both | expense credited, service charged (unit price × quantity, #2860), in the space's own account | **nothing reached the account** → one credit, one charge | `… an approved expense …` ×3 |
-| Decisions: quota, price negotiation | all with one pending | owner | pending | approve | request confirmed | confirmed; the Demo holds no quota-extension or negotiated-price store, so nothing further changes | exclusion (below) |
+| Decisions: quota | Pézenas | owner | Bruno's request for 4 extra half-days | approve | request confirmed; the month's extension recorded (0101): the statement's allowance left and what he holds grow by 4 | **nothing changed** → both grow by 4 (#4843) | `demo_allowance_test` |
+| Decisions: price negotiation | all with one pending | owner | pending | approve | request confirmed | confirmed; the Demo holds no negotiated-price store, so nothing further changes | exclusion (below) |
 | Calendar amounts | London, New York | owner | seeded | read a year either side | every amount in the space's currency | **payments and scheduled expenses said EUR** → GBP / USD | `each city's calendar …` |
 | Workspace switching | all four | owner | seeded | enter each, then back in reverse | each reads its own requests; nothing changes by switching | as expected | `switching spaces …` |
 | Reset after mutations | London, Pézenas | owner | a London booking, an approved join | reset the session | every space back to the canonical dataset | as expected | `reset after mutations …`; `demo_session_test` |
@@ -39,8 +40,8 @@ New York `ws-4` (US, USD), the development twin `ws-1-dev`.
   `documentsInformation/reportDesign`, `reservationsUsage/attendance`: Leipzig carries exactly a new workspace's
   defaults (`defaultFeatureFlagsForNewWorkspace`, pinned by `demo_second_space_test`), so the Demo shows a fresh,
   basic space beside the full one.
-- **Quota extensions and negotiated prices**: the decision is recorded and the request confirmed; the Demo has no
-  quota-extension or negotiated-price store and no screen reads one, so the server's insert has nothing to land in.
+- **Negotiated prices**: the decision is recorded and the request confirmed; the Demo has no negotiated-price store
+  and no screen reads one, so the server's insert has nothing to land in.
 - **No Demo realtime**: the Demo's change feed never emits (`FakeRealtimeSync`), so a screen refreshes after the
   session's own mutation path invalidates it (as above), not because another device changed a row; the Demo has one
   session, so no second device exists to change one.

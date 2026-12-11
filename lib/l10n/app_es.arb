@@ -4377,7 +4377,7 @@
   "captureRecordingHidden": "Oculto mientras su pantalla se graba o se duplica.",
   "captureWebNotice": "Su navegador no puede impedir capturas de pantalla de esta conversación.",
   "carnetAdd": "Añadir bono",
-  "carnetBalance": "{count, plural, =0{No quedan medias jornadas} one{Queda 1 media jornada} other{Quedan {count} medias jornadas}}",
+  "carnetBalance": "{count, plural, =0{No quedan medias jornadas del bono} one{Queda 1 media jornada del bono} other{Quedan {count} medias jornadas del bono}}",
   "carnetEdit": "Corregir el carnet",
   "@carnetEdit": {
     "description": "Title of the sheet, and the tooltip of the button, that corrects a carnet."
@@ -28949,6 +28949,7 @@
     }
   },
   "uxBookingAllowanceLeft": "{count, plural, =0{No quedan medias jornadas en su bono este mes} one{Queda 1 media jornada en su bono este mes} other{Quedan {count} medias jornadas en su bono este mes}}",
+  "uxBookingAllowanceLeftOfMember": "{count, plural, =0{No quedan medias jornadas en el bono este mes} one{Queda 1 media jornada en el bono este mes} other{Quedan {count} medias jornadas en el bono este mes}}",
   "uxBookingChargePending": "El importe y el uso de la cuota dependen del plan del miembro y se liquidan en el extracto.",
   "uxBookingCheckInHelp": "Marcar también mi presencia al confirmar esta reserva.",
   "uxBookingFor": "Reserva para",

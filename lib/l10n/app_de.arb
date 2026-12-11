@@ -4377,7 +4377,7 @@
   "captureRecordingHidden": "Ausgeblendet, solange Ihr Bildschirm aufgezeichnet oder gespiegelt wird.",
   "captureWebNotice": "Ihr Browser kann Bildschirmfotos dieser Unterhaltung nicht verhindern.",
   "carnetAdd": "Mehrfachkarte hinzufügen",
-  "carnetBalance": "{count, plural, =0{Keine Halbtage übrig} one{1 Halbtag übrig} other{{count} Halbtage übrig}}",
+  "carnetBalance": "{count, plural, =0{Keine Halbtage der Mehrfachkarte übrig} one{1 Halbtag der Mehrfachkarte übrig} other{{count} Halbtage der Mehrfachkarte übrig}}",
   "carnetEdit": "Carnet korrigieren",
   "@carnetEdit": {
     "description": "Title of the sheet, and the tooltip of the button, that corrects a carnet."
@@ -28949,6 +28949,7 @@
     }
   },
   "uxBookingAllowanceLeft": "{count, plural, =0{Kein halber Tag mehr in Ihrem Kontingent diesen Monat} one{1 halber Tag übrig in Ihrem Kontingent diesen Monat} other{{count} halbe Tage übrig in Ihrem Kontingent diesen Monat}}",
+  "uxBookingAllowanceLeftOfMember": "{count, plural, =0{Kein halber Tag mehr im Kontingent diesen Monat} one{1 halber Tag übrig im Kontingent diesen Monat} other{{count} halbe Tage übrig im Kontingent diesen Monat}}",
   "uxBookingChargePending": "Gebühr und Kontingentverbrauch hängen vom Tarif des Mitglieds ab und werden auf der Abrechnung ausgewiesen.",
   "uxBookingCheckInHelp": "Bei Bestätigung dieser Reservierung auch meine Anwesenheit melden.",
   "uxBookingFor": "Buchung für",

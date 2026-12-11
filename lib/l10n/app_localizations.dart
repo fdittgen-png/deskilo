@@ -12102,7 +12102,7 @@ abstract class AppLocalizations {
   /// #1279 carnets: carnetBalance
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{No half-days left} one{1 half-day left} other{{count} half-days left}}'**
+  /// **'{count, plural, =0{No carnet half-days left} one{1 carnet half-day left} other{{count} carnet half-days left}}'**
   String carnetBalance(int count);
 
   /// Title of the sheet, and the tooltip of the button, that corrects a carnet.
@@ -48208,7 +48208,7 @@ abstract class AppLocalizations {
   /// #4718: a number of uses counted in half days.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} half day} other{{count} half days}}'**
+  /// **'{count, plural, one{{count} half-day} other{{count} half-days}}'**
   String priceUnitHalfDays(int count);
 
   /// #4718: a number of uses counted in hours.
@@ -79692,6 +79692,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No half-days left in your allowance this month} one{1 half-day left in your allowance this month} other{{count} half-days left in your allowance this month}}'**
   String uxBookingAllowanceLeft(int count);
+
+  /// #4843 on a member's billing tab, for the admin: half-days left in the member's monthly allowance, the figure the booking sheet shows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No half-days left in the allowance this month} one{1 half-day left in the allowance this month} other{{count} half-days left in the allowance this month}}'**
+  String uxBookingAllowanceLeftOfMember(int count);
 
   /// Shown as the text in booking review summary (reservations).
   ///

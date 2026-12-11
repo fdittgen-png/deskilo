@@ -221,7 +221,7 @@ void main() {
         }
         expect(find.textContaining("of the month's open half days"), findsOneWidget);
         expect(find.textContaining('by its fee band'), findsOneWidget);
-        expect(find.textContaining('10 half days'), findsWidgets);
+        expect(find.textContaining('10 half-days'), findsWidgets);
         expect(find.textContaining('valid 6 months'), findsOneWidget);
         expect(
           find.text('package'),
@@ -262,7 +262,7 @@ void main() {
       overrides: [...standardTestOverrides(useCatalogue: repo)],
     );
     await tester.pumpAndSettle();
-    expect(find.textContaining('6 half days left'), findsOneWidget);
+    expect(find.textContaining('6 half-days left'), findsOneWidget);
     expect(find.textContaining('Membership 50'), findsOneWidget);
   });
 

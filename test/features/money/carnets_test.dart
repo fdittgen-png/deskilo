@@ -139,7 +139,7 @@ void main() {
     await pumpMemberPage(tester, credits);
     final tile = find.byKey(const ValueKey('member-carnets'));
     await tester.ensureVisible(tile);
-    expect(find.text('3 half-days left'), findsOneWidget);
+    expect(find.text('3 carnet half-days left'), findsOneWidget);
 
     await tester.tap(tile);
     await tester.pumpAndSettle();
@@ -147,7 +147,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(credits.sales.single, (memberId: 'member-1', productId: 'c10'));
-    expect(find.text('13 half-days left'), findsOneWidget);
+    expect(find.text('13 carnet half-days left'), findsOneWidget);
   });
 
   testWidgets('a single half-day reads in the singular, and the tile is '
@@ -157,7 +157,7 @@ void main() {
     await pumpMemberPage(tester, credits, admin: false);
     final tile = find.byKey(const ValueKey('member-carnets'));
     await tester.ensureVisible(tile);
-    expect(find.text('1 half-day left'), findsOneWidget);
+    expect(find.text('1 carnet half-day left'), findsOneWidget);
     expect(tester.widget<ListTile>(tile).onTap, isNull);
   });
 }

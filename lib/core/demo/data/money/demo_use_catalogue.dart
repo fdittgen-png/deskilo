@@ -88,8 +88,14 @@ class DemoUseCatalogue implements UseCatalogueRepository {
   /// #4718 P4 -- the carnets a finalized sale wrote (`member_credits` naming its receipt line), one per unit sold.
   final tillCarnets = <({String memberId, String productId, int halfDays, String lineId})>[];
 
-  /// #4718 P4 -- the months' extensions a finalized sale wrote (`quota_extensions` naming its receipt line), one per unit.
-  final extensions = <({String memberId, String period, int halfDays, String lineId})>[];
+  /// #4718 P4 -- the months' extensions (`quota_extensions`): one per unit a finalized sale wrote, naming its receipt
+  /// line, and (#4843) one per accepted request for extra half-days, naming no line.
+  final extensions = <({String memberId, String period, int halfDays, String? lineId})>[];
+
+  /// #4843 -- the half-days granted to [memberId] for [period], as member_statement sums quota_extensions.
+  int grantedHalfDays(String memberId, String period) => extensions
+      .where((e) => e.memberId == memberId && e.period == period)
+      .fold(0, (n, e) => n + e.halfDays);
 
   /// #4718 P4 -- a finalized sale of [workspaceId] to [holder], its [lines] as the till's book names them: each line
   /// whose item is a carnet's or a day package's till item writes, per unit, a carnet or the month's extension, as
@@ -237,9 +243,7 @@ class DemoUseCatalogue implements UseCatalogueRepository {
     ].where((m) => m.id == memberId).firstOrNull;
     final pct = member?.subscriptionPct ?? 0;
     // #4718 P4 -- this month's extensions count as half-days held, as the mirror holds them to the month's end
-    final month = _period(_m.clock());
-    final extended =
-        extensions.where((e) => e.memberId == memberId && e.period == month).fold(0, (n, e) => n + e.halfDays);
+    final extended = grantedHalfDays(memberId, _period(_m.clock()));
     return HeldUses(
       left: {PriceUnit.halfDay: (credits?.balances[memberId] ?? 0) + extended},
       memberships: [if (pct > 0) (name: '$pct', sharePct: pct)],

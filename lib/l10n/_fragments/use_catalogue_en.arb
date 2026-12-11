@@ -133,7 +133,7 @@
       }
     }
   },
-  "priceUnitHalfDays": "{count, plural, one{{count} half day} other{{count} half days}}",
+  "priceUnitHalfDays": "{count, plural, one{{count} half-day} other{{count} half-days}}",
   "@priceUnitHalfDays": {
     "description": "#4718: a number of uses counted in half days.",
     "placeholders": {
