@@ -24,7 +24,7 @@ values('00000000-0000-4000-8000-0000000300d1','00000000-0000-4000-8000-000000030
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-0000000300a3","role":"authenticated"}',true);
 set local role authenticated;
 select throws_ok($$select public.decide_workspace_application('00000000-0000-4000-8000-0000000300c3',true,'Self approval')$$,
- 'P0001',null,'a pending applicant cannot validate their own request');
+ 'DKN01',null,'a pending applicant cannot validate their own request (#4881: the refusal names its code)');
 reset role;
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-0000000300a1","role":"authenticated"}',true);
 set local role authenticated;

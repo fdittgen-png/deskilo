@@ -4817,6 +4817,7 @@
   "counterSaleReference": "Referencia del terminal {reference}",
   "counterSaleRefund": "Devolver dinero",
   "counterSaleRefundAmount": "Importe (como máximo {left})",
+  "counterSaleRefundCardHint": "La venta se pagó con tarjeta: devuelva el dinero en el terminal de pago y regístrelo aquí como Otro.",
   "counterSaleRefundDone": "Devolución registrada.",
   "counterSaleRefundInvalid": "Un importe mayor que cero.",
   "counterSaleRefundSubmit": "Devolver",
@@ -5431,6 +5432,7 @@
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
+  "demoNewVersion": "Se ha publicado una nueva versión de DesKilo desde que se abrió esta página. Recargue la página para abrir la demo.",
   "demoOrganisationBody": "Esta demo es una organización: {organisation}, con casas en {countries, plural, one{{countries} país} other{{countries} países}} y {currencies, plural, one{{currencies} moneda} other{{currencies} monedas}}. Cada casa conserva las reglas de su país y su propia moneda; nada se suma entre ellas.",
   "@demoOrganisationBody": {
     "description": "#4009 the Demo first-run card: the Demo is one organisation of houses in several countries and currencies.",
@@ -5479,6 +5481,7 @@
   "demoProviderPageNoAnswer": "El proveedor no responde",
   "demoProviderPagePay": "Pagar",
   "demoProviderPageTitle": "Página de pago (demostración)",
+  "demoReloadPage": "Recargar",
   "demoSessionBadge": "Demo",
   "@demoSessionBadge": {
     "description": "#1375 demo session: demoSessionBadge"
@@ -14732,9 +14735,12 @@
   "meMeetingEndsAt": "Termina {time}",
   "meMeetingFromTo": "{from} – {to}",
   "meMeetingGone": "Esta reunión ya no está: se canceló o se eliminó mientras tanto.",
+  "meMeetingGuestInvitationsCap": "{name} ya tiene tantas invitaciones suyas pendientes de respuesta como es posible. Espere sus respuestas antes de invitarle de nuevo.",
   "meMeetingGuestSearch": "Buscar por nombre",
   "meMeetingGuestUnavailable": "Uno de los invitados ya no puede ser invitado. Quítelo y guarde de nuevo.",
+  "meMeetingGuestUnavailableNamed": "Ya no se puede invitar a {name}. Quítela y guarde de nuevo.",
   "meMeetingGuests": "Invitados",
+  "meMeetingGuestsDropped": "Guardado. Ya no están invitados, porque ya no aceptan invitaciones: {names}.",
   "meMeetingLink": "Enlace para unirse",
   "meMeetingLinkHelp": "Una dirección que empieza por https://, o nada",
   "meMeetingLinkHttps": "El enlace empieza por https://.",
@@ -27682,8 +27688,10 @@
   "tillBasketEmpty": "Toque un artículo para empezar una venta.",
   "tillBasketTitle": "Cesta",
   "tillCashExact": "Importe exacto",
+  "tillCashExactAmount": "Exacto: {amount}",
   "tillCashGiven": "Efectivo entregado",
   "tillCashInvalid": "Introduzca el importe entregado como número.",
+  "tillCashQuick": "Importes rápidos",
   "tillCashReasonChange": "Cambio",
   "tillCashReasonCountDifference": "Diferencia de recuento",
   "tillCashReasonCountingError": "Error de recuento",
@@ -27787,7 +27795,7 @@
   "tillDrawerBanked": "Llevado al banco",
   "tillDrawerBankedAbove": "El importe al banco no puede superar el efectivo contado.",
   "tillDrawerBankedHelp": "La parte del efectivo contado que se lleva al banco. Déjelo vacío si no hay.",
-  "tillDrawerBreakdown": "Fondo {float}, ventas {sales}, entradas {paidIn}, salidas {paidOut}",
+  "tillDrawerBreakdown": "Fondo {float}, ventas en efectivo {sales}, entradas {paidIn}, salidas {paidOut}",
   "tillDrawerCashAction": "Entrada o salida de efectivo",
   "tillDrawerChoose": "¿En qué caja vender?",
   "tillDrawerCloseAction": "Contar y cerrar",
@@ -28037,6 +28045,7 @@
     "description": "#4371 the till journal screen"
   },
   "tillKeyInStock": "{quantity} en existencias",
+  "tillKeyPrice": "{amount} por {unit}",
   "tillKeysEmpty": "Todavía no hay nada que vender. Añada primero artículos en el stock.",
   "tillKeysTitle": "Teclas rápidas",
   "@tillKeysTitle": {
@@ -28112,6 +28121,7 @@
   "tillLayoutKindUnknown": "Un elemento que esta aplicación no conoce",
   "tillLayoutLoadNew": "Cargar el nuevo diseño",
   "tillLayoutNewPublished": "Hay un nuevo diseño publicado para esta caja.",
+  "tillLayoutNoItemKey": "Ninguna tecla del diseño de esta caja vende un artículo. Añada teclas de artículo al diseño (Caja, luego Diseño) o añada artículos en el stock.",
   "tillLayoutNoRoom": "No hay sitio libre para este elemento en esta cuadrícula.",
   "tillLayoutNothingToSell": "Este diseño no tiene ninguna tecla de artículo ni de categoría: la caja y su terminal conservan las teclas que crean a partir de sus artículos. ¿Publicarlo de todos modos?",
   "tillLayoutOrientationTall": "Vertical",

@@ -43,14 +43,15 @@ Future<DemoTillDrawer> _open(WidgetTester tester, Size size) async {
   return drawer;
 }
 
-/// The names of the rows, top to bottom.
+/// The names of the rows, top to bottom: a phone's cards or the desk's table rows (#4795 slice 8).
 List<String> _rows(WidgetTester tester) => [
-  for (final t in tester.widgetList<ListTile>(
-    find.byWidgetPredicate(
-      (w) => w is ListTile && '${w.key}'.contains('till-category-row-'),
-    ),
-  ))
-    (t.title! as Text).data!,
+  for (final e in find
+      .byWidgetPredicate((w) => '${w.key}'.contains('till-category-row-'))
+      .evaluate())
+    tester
+        .widgetList<Text>(find.descendant(of: find.byWidget(e.widget), matching: find.byType(Text)))
+        .first
+        .data!,
 ];
 
 void main() {

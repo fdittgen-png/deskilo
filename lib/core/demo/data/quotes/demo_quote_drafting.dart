@@ -111,7 +111,7 @@ class DemoQuoteDrafting {
     for (final earlier in q.revisions.where((r) => r.sent)) {
       earlier.superseded = true;
     }
-    _b.freeze(rev);
+    _b.freeze(workspaceId, q, rev);
     q
       ..reference ??= _b.newReference()
       ..status = QuoteStatus.sent;

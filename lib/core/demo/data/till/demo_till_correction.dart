@@ -107,7 +107,7 @@ class DemoTillCorrection {
           )
           ..state = 'finalized'
           ..number = _s.number()
-          ..finalizedAt = DateTime.utc(2026, 11, 23, 10, _s.sales);
+          ..finalizedAt = demoTillStamp(_t.clock, 10, _s.sales); // #4873
     _s.book[rec.id] = rec;
     // #4867 -- the correction is in the day of the till the sale was made on
     if (_s.soldOn[orig.id] case final till?) {
@@ -163,7 +163,7 @@ class DemoTillCorrection {
       },
       'tse': _t.tse!.sign(
         number: rec.number,
-        at: DateTime.utc(2026, 11, 23, 10, _s.sales),
+        at: demoTillStamp(_t.clock, 10, _s.sales),
         grossMinor: -t.grossMinor,
         currency: _t.currency,
       ),

@@ -13641,6 +13641,12 @@ abstract class AppLocalizations {
   /// **'Amount (at most {left})'**
   String counterSaleRefundAmount(String left);
 
+  /// #4820 the refund sheet of a correction whose sale was paid by card: a card refund is made on the terminal and recorded as Other
+  ///
+  /// In en, this message translates to:
+  /// **'The sale was paid by card: give the money back on the payment terminal, then record it here as Other.'**
+  String get counterSaleRefundCardHint;
+
   /// #4185 the counter sale: card at the till, receipts, corrections, refunds, returns
   ///
   /// In en, this message translates to:
@@ -15087,6 +15093,12 @@ abstract class AppLocalizations {
   /// **'The demo is not available in this workspace.'**
   String get demoEntryUnavailable;
 
+  /// #4831 the demo cannot load because a new build was published since the page was opened.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of DesKilo was published since this page opened. Reload the page to open the demo.'**
+  String get demoNewVersion;
+
   /// #4009 the Demo first-run card: the Demo is one organisation of houses in several countries and currencies.
   ///
   /// In en, this message translates to:
@@ -15156,6 +15168,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment page (demonstration)'**
   String get demoProviderPageTitle;
+
+  /// #4831 reloads the page to fetch the published build.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get demoReloadPage;
 
   /// #1375 demo session: demoSessionBadge
   ///
@@ -40029,6 +40047,12 @@ abstract class AppLocalizations {
   /// **'This meeting is no longer there: it was called off or removed meanwhile.'**
   String get meMeetingGone;
 
+  /// #4806 the guest holds the most open invitations from this organiser; removing them does not help.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already has as many of your invitations waiting for an answer as can be. Wait for their answers before inviting them again.'**
+  String meMeetingGuestInvitationsCap(String name);
+
   /// #4735 M3 the guest search: the search field
   ///
   /// In en, this message translates to:
@@ -40041,11 +40065,23 @@ abstract class AppLocalizations {
   /// **'One of the guests can no longer be invited. Take them away and save again.'**
   String get meMeetingGuestUnavailable;
 
+  /// #4806 the refused guest named.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can no longer be invited. Take them away and save again.'**
+  String meMeetingGuestUnavailableNamed(String name);
+
   /// #4735 M3 the meeting form and sheet: its guests
   ///
   /// In en, this message translates to:
   /// **'Guests'**
   String get meMeetingGuests;
+
+  /// #4806 after a save, the guests the server left out because they no longer accept invitations.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. No longer invited, as they no longer accept invitations: {names}.'**
+  String meMeetingGuestsDropped(String names);
 
   /// #4735 M3 the meeting form: a web address to join at
   ///
@@ -75744,6 +75780,12 @@ abstract class AppLocalizations {
   /// **'Exact amount'**
   String get tillCashExact;
 
+  /// #4820 the cash window: the quick amount that is the total itself; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Exact: {amount}'**
+  String tillCashExactAmount(String amount);
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -75755,6 +75797,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the amount given as a number.'**
   String get tillCashInvalid;
+
+  /// #4820 the cash window: the caption over the amounts a customer often hands over, the exact one first
+  ///
+  /// In en, this message translates to:
+  /// **'Quick amounts'**
+  String get tillCashQuick;
 
   /// #4514 the built-in reason: change for the drawer
   ///
@@ -76280,7 +76328,7 @@ abstract class AppLocalizations {
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
-  /// **'Float {float}, sales {sales}, paid in {paidIn}, paid out {paidOut}'**
+  /// **'Float {float}, cash sales {sales}, paid in {paidIn}, paid out {paidOut}'**
   String tillDrawerBreakdown(
     String float,
     String sales,
@@ -77002,6 +77050,12 @@ abstract class AppLocalizations {
   /// **'{quantity} in stock'**
   String tillKeyInStock(String quantity);
 
+  /// #4820 on a till key: the item's price for one unit; the amount arrives formatted, the unit as the item names it
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per {unit}'**
+  String tillKeyPrice(String amount, String unit);
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -77247,6 +77301,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A new layout is published for this till.'**
   String get tillLayoutNewPublished;
+
+  /// #4820 above the till's keys: its published layout keys no item the business sells (its category pages hold none)
+  ///
+  /// In en, this message translates to:
+  /// **'No key of this till\'s layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.'**
+  String get tillLayoutNoItemKey;
 
   /// #4448 the till layout editor
   ///

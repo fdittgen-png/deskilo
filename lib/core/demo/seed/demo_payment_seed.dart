@@ -38,7 +38,7 @@ void seedDemoOnlinePayments(DemoMoney money, DateTime now) {
       captureId: status == 'captured' || status == 'reversed'
           ? 'demo-seed-capture-$n'
           : '',
-      reference: 'PAY-${at.year}-${n.toString().padLeft(4, '0')}',
+      reference: demoDrawNumber(money, 'payment'), // #4880 the space's one series
       reversedAt: reversedAt,
       reversalReason: reason,
     );

@@ -16,8 +16,8 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/till_drawer_commands.dart';
@@ -36,40 +36,74 @@ class CashReasonsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final id = workspaceId;
+    // #4795 slice 8 -- the records recipe: the page's bar with its one worded action, the reasons in a records table
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.cashReasonsTitle),
+      appBar: pageBar(
+        context,
+        title: l10n.cashReasonsTitle,
         actions: [
+          if (id != null)
+            pageBarAction(
+              key: const ValueKey('cash-reason-add'),
+              label: l10n.cashReasonsAdd,
+              onPressed: () => _edit(context, ref, id, null),
+            ),
           HelpDot(l10n.cashReasonsTitle, anchor: MoneyHelpAnchor.moneyTillDrawer),
         ],
       ),
-      floatingActionButton: id == null
-          ? null
-          : FloatingActionButton.extended(
-              key: const ValueKey('cash-reason-add'),
-              onPressed: () => _edit(context, ref, id, null),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.cashReasonsAdd),
-            ),
       body: id == null
           ? const LoadingView()
-          : ListView(
-        padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, kFabSafeBottom),
-        children: [
-          Text(l10n.cashReasonsSubtitle),
-          const FormGap(),
-          AsyncReadBody.part(
-            value: ref.watch(cashReasonsProvider(id)),
-            isEmpty: (rows) => rows.isEmpty,
-            refusal: (e) => drawerRefusalWords(l10n, e),
-            retryKey: const ValueKey('cash-reasons-retry'),
-            onRetry: () => ref.invalidate(cashReasonsProvider(id)),
-            data: (reasons) => Column(
-              children: [for (final r in reasons) _tile(context, ref, id, r)],
+          : Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(l10n.cashReasonsSubtitle),
+                  const FormGap(),
+                  Expanded(
+                    child: AsyncReadBody(
+                      value: ref.watch(cashReasonsProvider(id)),
+                      isEmpty: (rows) => rows.isEmpty,
+                      refusal: (e) => drawerRefusalWords(l10n, e),
+                      retryKey: const ValueKey('cash-reasons-retry'),
+                      onRetry: () => ref.invalidate(cashReasonsProvider(id)),
+                      data: (reasons) => _table(context, ref, id, reasons),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
+    );
+  }
+
+  Widget _table(BuildContext context, WidgetRef ref, String id, List<CashReason> reasons) {
+    final l10n = context.l10n;
+    String name(CashReason r) =>
+        r.archived ? l10n.cashReasonsArchivedName(cashReasonLabel(l10n, r)) : cashReasonLabel(l10n, r);
+    String uses(CashReason r) => [
+      for (final p in CashReasonProcess.values)
+        if (r.processes.contains(p)) cashReasonProcessLabel(l10n, p),
+    ].join(', ');
+    return RecordsTable<CashReason>(
+      tableId: 'cash-reasons',
+      rows: reasons,
+      keyOf: (r) => r.code,
+      searchText: (r) => '${name(r)} ${uses(r)}',
+      onOpen: (r) => _edit(context, ref, id, r),
+      empty: const SizedBox.shrink(),
+      columns: [
+        RecordColumn(
+          id: 'name',
+          label: l10n.cashReasonsName,
+          flex: 2,
+          hideable: false,
+          sortKey: name,
+          // the row is reached by its reason's code, on the desk as on a phone's card
+          cell: (_, r) => Text(name(r), key: ValueKey('cash-reason-${r.code}'), overflow: TextOverflow.ellipsis),
+        ),
+        RecordColumn(id: 'uses', label: l10n.cashReasonsProcesses, flex: 3, cell: (_, r) => Text(uses(r))),
+      ],
+      cardBuilder: (context, r) => _tile(context, ref, id, r),
     );
   }
 

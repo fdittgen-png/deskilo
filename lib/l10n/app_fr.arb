@@ -4817,6 +4817,7 @@
   "counterSaleReference": "Référence terminal {reference}",
   "counterSaleRefund": "Rembourser",
   "counterSaleRefundAmount": "Montant (au plus {left})",
+  "counterSaleRefundCardHint": "La vente a été payée par carte : rendez l'argent sur le terminal de paiement, puis enregistrez-le ici comme Autre.",
   "counterSaleRefundDone": "Remboursement enregistré.",
   "counterSaleRefundInvalid": "Un montant supérieur à zéro.",
   "counterSaleRefundSubmit": "Rembourser",
@@ -5431,6 +5432,7 @@
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
+  "demoNewVersion": "Une nouvelle version de DesKilo a été publiée depuis l’ouverture de cette page. Rechargez la page pour ouvrir la démo.",
   "demoOrganisationBody": "Cette démo est une organisation : {organisation}, avec des maisons dans {countries, plural, one{{countries} pays} other{{countries} pays}} et {currencies, plural, one{{currencies} devise} other{{currencies} devises}}. Chaque maison garde les règles de son pays et sa propre devise ; rien n’est additionné entre elles.",
   "@demoOrganisationBody": {
     "description": "#4009 the Demo first-run card: the Demo is one organisation of houses in several countries and currencies.",
@@ -5479,6 +5481,7 @@
   "demoProviderPageNoAnswer": "Le prestataire ne répond pas",
   "demoProviderPagePay": "Payer",
   "demoProviderPageTitle": "Page de paiement (démonstration)",
+  "demoReloadPage": "Recharger",
   "demoSessionBadge": "Démo",
   "@demoSessionBadge": {
     "description": "#1375 demo session: demoSessionBadge"
@@ -14732,9 +14735,12 @@
   "meMeetingEndsAt": "Fin {time}",
   "meMeetingFromTo": "{from} – {to}",
   "meMeetingGone": "Cette réunion n’existe plus : elle a été annulée ou supprimée entre-temps.",
+  "meMeetingGuestInvitationsCap": "{name} a déjà autant de vos invitations en attente de réponse que possible. Attendez ses réponses avant de l’inviter de nouveau.",
   "meMeetingGuestSearch": "Chercher par nom",
   "meMeetingGuestUnavailable": "L'un des invités ne peut plus être invité. Retirez-le et enregistrez à nouveau.",
+  "meMeetingGuestUnavailableNamed": "{name} ne peut plus être invité·e. Retirez cette personne et enregistrez à nouveau.",
   "meMeetingGuests": "Invités",
+  "meMeetingGuestsDropped": "Enregistré. Ne sont plus invités, car ils n’acceptent plus d’invitations : {names}.",
   "meMeetingLink": "Lien pour rejoindre",
   "meMeetingLinkHelp": "Une adresse commençant par https://, ou rien",
   "meMeetingLinkHttps": "Le lien commence par https://.",
@@ -27682,8 +27688,10 @@
   "tillBasketEmpty": "Touchez un article pour commencer une vente.",
   "tillBasketTitle": "Panier",
   "tillCashExact": "Compte juste",
+  "tillCashExactAmount": "Compte juste : {amount}",
   "tillCashGiven": "Espèces remises",
   "tillCashInvalid": "Saisissez le montant remis sous forme de nombre.",
+  "tillCashQuick": "Montants rapides",
   "tillCashReasonChange": "Monnaie",
   "tillCashReasonCountDifference": "Écart de comptage",
   "tillCashReasonCountingError": "Erreur de comptage",
@@ -27787,7 +27795,7 @@
   "tillDrawerBanked": "Déposé à la banque",
   "tillDrawerBankedAbove": "Le montant déposé ne peut pas dépasser les espèces comptées.",
   "tillDrawerBankedHelp": "La part des espèces comptées déposée à la banque. Laissez vide s'il n'y en a pas.",
-  "tillDrawerBreakdown": "Fond {float}, ventes {sales}, entrées {paidIn}, sorties {paidOut}",
+  "tillDrawerBreakdown": "Fond {float}, ventes en espèces {sales}, entrées {paidIn}, sorties {paidOut}",
   "tillDrawerCashAction": "Entrée ou sortie d'espèces",
   "tillDrawerChoose": "Vendre sur quelle caisse ?",
   "tillDrawerCloseAction": "Compter et fermer",
@@ -28037,6 +28045,7 @@
     "description": "#4371 the till journal screen"
   },
   "tillKeyInStock": "{quantity} en stock",
+  "tillKeyPrice": "{amount} par {unit}",
   "tillKeysEmpty": "Il n'y a encore rien à vendre. Ajoutez d'abord des articles dans le stock.",
   "tillKeysTitle": "Touches rapides",
   "@tillKeysTitle": {
@@ -28112,6 +28121,7 @@
   "tillLayoutKindUnknown": "Un élément que cette application ne connaît pas",
   "tillLayoutLoadNew": "Charger la nouvelle disposition",
   "tillLayoutNewPublished": "Une nouvelle disposition est publiée pour cette caisse.",
+  "tillLayoutNoItemKey": "Aucune touche de la disposition de cette caisse ne vend d'article. Ajoutez des touches d'article à la disposition (Caisse, puis Disposition), ou des articles dans le stock.",
   "tillLayoutNoRoom": "Il n'y a pas de place libre pour cet élément sur cette grille.",
   "tillLayoutNothingToSell": "Cette disposition n'a aucune touche d'article ni de catégorie : la caisse et son boîtier gardent les touches qu'ils font de vos articles. La publier quand même ?",
   "tillLayoutOrientationTall": "Portrait",

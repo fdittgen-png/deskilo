@@ -8718,6 +8718,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get counterSaleRefundCardHint =>
+      'The sale was paid by card: give the money back on the payment terminal, then record it here as Other.';
+
+  @override
   String get counterSaleRefundDone => 'Money given back.';
 
   @override
@@ -9564,6 +9568,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The demo is not available in this workspace.';
 
   @override
+  String get demoNewVersion =>
+      'A new version of DesKilo was published since this page opened. Reload the page to open the demo.';
+
+  @override
   String demoOrganisationBody(
     String organisation,
     int countries,
@@ -9616,6 +9624,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoProviderPageTitle => 'Payment page (demonstration)';
+
+  @override
+  String get demoReloadPage => 'Reload';
 
   @override
   String get demoSessionBadge => 'Demo';
@@ -25191,6 +25202,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'This meeting is no longer there: it was called off or removed meanwhile.';
 
   @override
+  String meMeetingGuestInvitationsCap(String name) {
+    return '$name already has as many of your invitations waiting for an answer as can be. Wait for their answers before inviting them again.';
+  }
+
+  @override
   String get meMeetingGuestSearch => 'Search by name';
 
   @override
@@ -25198,7 +25214,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'One of the guests can no longer be invited. Take them away and save again.';
 
   @override
+  String meMeetingGuestUnavailableNamed(String name) {
+    return '$name can no longer be invited. Take them away and save again.';
+  }
+
+  @override
   String get meMeetingGuests => 'Guests';
+
+  @override
+  String meMeetingGuestsDropped(String names) {
+    return 'Saved. No longer invited, as they no longer accept invitations: $names.';
+  }
 
   @override
   String get meMeetingLink => 'Link to join';
@@ -47451,10 +47477,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillCashExact => 'Exact amount';
 
   @override
+  String tillCashExactAmount(String amount) {
+    return 'Exact: $amount';
+  }
+
+  @override
   String get tillCashGiven => 'Cash given';
 
   @override
   String get tillCashInvalid => 'Enter the amount given as a number.';
+
+  @override
+  String get tillCashQuick => 'Quick amounts';
 
   @override
   String get tillCashReasonChange => 'Change';
@@ -47790,7 +47824,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String paidIn,
     String paidOut,
   ) {
-    return 'Float $float, sales $sales, paid in $paidIn, paid out $paidOut';
+    return 'Float $float, cash sales $sales, paid in $paidIn, paid out $paidOut';
   }
 
   @override
@@ -48242,6 +48276,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String tillKeyPrice(String amount, String unit) {
+    return '$amount per $unit';
+  }
+
+  @override
   String get tillKeysEmpty =>
       'There is nothing to sell yet. Add items in the stock first.';
 
@@ -48398,6 +48437,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tillLayoutNewPublished =>
       'A new layout is published for this till.';
+
+  @override
+  String get tillLayoutNoItemKey =>
+      'No key of this till\'s layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.';
 
   @override
   String get tillLayoutNoRoom =>

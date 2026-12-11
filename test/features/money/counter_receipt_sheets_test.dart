@@ -9,6 +9,7 @@
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:deskilo/features/money/domain/counter_till.dart';
+import 'package:deskilo/features/money/presentation/counter_receipt_sheets.dart';
 import 'package:deskilo/features/money/presentation/counter_receipts_screen.dart';
 import 'package:deskilo/features/money/providers/counter_book_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -100,6 +101,8 @@ void main() {
         expect(left, greaterThan(0));
 
         await _tap(tester, 'counter-refund-${correction.id}');
+        // #4820 -- the sale was paid in cash: the money goes back in cash, and no word about a terminal
+        expect(find.byKey(const ValueKey('counter-refund-card-hint')), findsNothing);
         await _type(tester, 'counter-refund-amount', '999');
         await _tap(tester, 'counter-refund-submit');
         expect(find.text(_en.counterSaleAtMost('€${(left / 100).toStringAsFixed(2)}')), findsOneWidget);
@@ -168,4 +171,44 @@ void main() {
       });
     });
   }
+
+  testWidgets('#4820 a correction of a sale paid by card: the money goes back on the terminal, recorded as Other', (tester) async {
+    final till = DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20)..seed();
+    final correction = (await tester.runAsync(() async {
+      final book = await _book(till);
+      final sale = book.byId(_sale)!;
+      final number = await till.correct(
+        'ws-1',
+        requestId: 'card-fix',
+        originalId: _sale,
+        lines: [CounterBookQuantity(lineId: sale.lines.first.id, quantity: '1')],
+        reason: 'One bottle was broken',
+      );
+      return (await _book(till)).receipts.singleWhere((r) => r.number == number);
+    }))!;
+    final sent = <CounterRefundPart>[];
+    await pumpApp(
+      tester,
+      Builder(
+        builder: (context) => TextButton(
+          key: const ValueKey('open-refund'),
+          onPressed: () => showCounterRefundSheet(
+            context,
+            correction: correction,
+            paidByCard: true,
+            refund: (id, part) async => sent.add(part),
+          ),
+          child: const Text('open'),
+        ),
+      ),
+      overrides: standardTestOverrides(),
+    );
+    await _tap(tester, 'open-refund');
+    expect(find.byKey(const ValueKey('counter-refund-card-hint')), findsOneWidget);
+    expect(find.text(_en.counterSaleRefundCardHint), findsOneWidget);
+    await _type(tester, 'counter-refund-amount', (correction.refundLeftMinor / 100).toStringAsFixed(2));
+    await _tap(tester, 'counter-refund-submit');
+    expect(sent.single.kind, 'other', reason: 'recorded as Other, the server takes no card refund');
+    expect(sent.single.tillId, isNull, reason: 'no drawer gives it back');
+  });
 }

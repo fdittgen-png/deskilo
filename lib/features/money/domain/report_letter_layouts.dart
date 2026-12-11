@@ -397,6 +397,7 @@ $_valueColumns
       {% if has_vat %}{% for v in vat %}<row><cell>${_esc(s.vat)} {{ v.rate }}</cell><cell>{{ v.amount }}</cell></row>{% endfor %}{% endif %}
       <row bold="true"><cell>${_esc(s.total)}</cell><cell>{{ total }}$_codeBesideTotal</cell></row>
     </table>
+    {% if exemption_reason != "" %}<text style="small">{{ exemption_reason }}</text>{% endif %}
     {% if note != "" %}<spacer size="4mm"/><text>{{ note }}</text>{% endif %}
 $_quotePaymentClauses
     <spacer size="6mm"/>

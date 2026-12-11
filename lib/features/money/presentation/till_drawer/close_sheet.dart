@@ -78,7 +78,7 @@ class _CloseForm {
   VoidCallback _refreshSheet = () {};
 
   String get _currency => _input.currency;
-  int? _read(String key) => _format.readAmount(_fields.text(key), currency: _currency, allowNegative: false).minor;
+  int? _read(String key) => _format.readAmount(_fields.text(key), currency: _currency, allowNegative: true).minor; // #4820 a sign typed is refused in words by the rules
   Denominations? _counted() => _input.byDenomination ? _rows.read(_context) : null;
   int? _countedMinor() => _input.byDenomination ? _counted()?.totalMinor : _read('counted');
   int? _bankedMinor() => _fields.text('banked').isEmpty ? null : _read('banked');
@@ -109,7 +109,7 @@ class _CloseForm {
     _l10n,
     checkClose(
       countedMinor: _countedMinor(),
-      bankedMinor: _fields.text('banked').isEmpty ? 0 : _bankedMinor() ?? -1,
+      bankedMinor: _fields.text('banked').isEmpty ? 0 : _bankedMinor(), // null: not readable (#4820)
       byDenomination: _input.byDenomination,
       denominations: _counted(),
       expectedMinor: _known,

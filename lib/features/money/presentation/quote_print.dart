@@ -78,10 +78,12 @@ class QuotePrint {
     );
     // #4715 -- the clauses of the terms the revision names, else the customer's, as an invoice words them (the statute in the
     // seller country's words, from the business's tax reference; a session without its context prints the terms without it)
+    final workspace = ref.read(currentWorkspaceProvider).value;
+    final reference = workspaceTaxReference(ref) ?? const TaxReferenceSet([]);
     final mentions = legalMentionData(
       reportStringsOf(l10n, formatLocale: locale.formatLocale),
-      ref.read(currentWorkspaceProvider).value,
-      reference: workspaceTaxReference(ref) ?? const TaxReferenceSet([]),
+      workspace,
+      reference: reference,
       memberTerms: memberTermsFor(ref, quote.subjectId, profileId: revision.paymentTermProfileId),
     );
     final data = {
@@ -101,6 +103,12 @@ class QuotePrint {
       },
       ),
       for (final key in quotePaymentClauseKeys) key: mentions[key],
+      // #4855 -- a reverse-charged offer says why it charges no tax, as its invoice will
+      'exemption_reason': quoteExemptionReason(
+        revision,
+        sellerCountry: workspace?.countryCode ?? '',
+        reference: reference,
+      ),
     };
     final rendered = renderLetterDoc(
       context,
