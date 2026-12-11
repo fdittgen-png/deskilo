@@ -18,6 +18,7 @@ import '../../features/reservations/presentation/widgets/space_scan.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
+import 'desk_search_field.dart';
 import 'shell_destinations.dart';
 import 'space_chip.dart';
 
@@ -31,6 +32,7 @@ class ShellBarControl {
     required this.button,
     this.entry,
     this.attention = false,
+    this.wide,
   });
 
   /// The button's key.
@@ -49,9 +51,18 @@ class ShellBarControl {
   /// mark while this control is behind it.
   final bool attention;
 
+  /// #4936 — its wider form on a large desk (the search field) and the
+  /// width it takes; the bar shows [button] instead where room runs out.
+  final ({Widget button, double width})? wide;
+
   /// The same control, kept on the bar: no entry behind the menu.
-  ShellBarControl staying() =>
-      ShellBarControl(id: id, rank: rank, button: button, attention: attention);
+  ShellBarControl staying() => ShellBarControl(
+    id: id,
+    rank: rank,
+    button: button,
+    attention: attention,
+    wide: wide,
+  );
 }
 
 /// #4030 — the inbox's id on the bar.
@@ -152,15 +163,8 @@ List<ShellBarControl> shellBarControls(
     // could not offer. Hidden when the workspace gated events off.
     // #719 → the GDPR rights moved to Me › Me with the rest of the
     // person's own pages (#1823); the avatar below is one tap away.
-    // #3610 — search: what Ctrl/⌘+K opens, for a pointer and a phone.
     if (features.contains(WorkspaceFeature.quickSearch))
-      leaving(
-        id: shellSearchButtonId,
-        rank: _ShellBarRank.search,
-        icon: Icons.search,
-        label: l10n.invoicingSearch,
-        onPressed: () => ShortcutHost.openSearch(context),
-      ),
+      _searchControl(context),
     if (features.contains(WorkspaceFeature.eventsTab))
       () {
         final label = l10n.titleDashDetail(
@@ -213,4 +217,31 @@ List<ShellBarControl> shellBarControls(
       button: const BackToMeButton(), // #1823
     ),
   ];
+}
+
+/// #3610 — search: what Ctrl/⌘+K opens, for a pointer and a phone;
+/// #4936 — a field on a large desk.
+ShellBarControl _searchControl(BuildContext context) {
+  final label = context.l10n.invoicingSearch;
+  void open() => ShortcutHost.openSearch(context);
+  return ShellBarControl(
+    id: shellSearchButtonId,
+    rank: _ShellBarRank.search.index,
+    button: IconButton(
+      key: const ValueKey(shellSearchButtonId),
+      icon: const Icon(Icons.search),
+      tooltip: label,
+      onPressed: open,
+    ),
+    entry: RowAction(
+      id: shellSearchButtonId,
+      label: label,
+      icon: Icons.search,
+      onSelected: open,
+    ),
+    wide: (
+      button: DeskSearchField(onPressed: open),
+      width: deskSearchFieldWidth,
+    ),
+  );
 }
