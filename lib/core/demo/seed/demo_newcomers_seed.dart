@@ -5,9 +5,12 @@
 //  * Studio Nord, a business customer the owner manages, with no postal
 //    address on file: its invoice needs a fix, and adding the address on
 //    its member page clears it;
-//  * Farid Haddad, who prepaid a pack of meeting-room half days and paid
-//    it, then released it: the pack is credited back, so his month derives
-//    negative and its invoice is a credit note the business pays out.
+//  * Farid Haddad, who prepaid the space's 5-day pack and paid it, then
+//    released it: the pack is credited back, so his month derives negative
+//    and its invoice is a credit note the business pays out.
+// #4860 — every charge is a tariff the space holds, at its price: the pack
+// is the package /billing lists, a half day of the meeting room is the
+// room's own half-day price (0057, set on the plan).
 // Neither has an earlier month, a payment of the month, a reminder or a
 // receivable until the month is invoiced.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -19,6 +22,7 @@ import '../../../features/profile/domain/personal_info.dart';
 import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/member.dart';
 import '../data/demo_money.dart';
+import '../data/floor_plan_repository.dart';
 import '../data/reservation_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_clock.dart';
@@ -32,12 +36,16 @@ const demoStudioNord = 'member-6';
 @visibleForTesting
 const demoFaridHaddad = 'member-7';
 
-/// What Farid's pack cost, paid and then credited back when he released it.
+/// The package Farid bought, paid and then had credited back when he
+/// released it: the space's 5-day pack, as /billing lists it.
 @visibleForTesting
-const demoReleasedPackCents = 12000;
+const demoReleasedPack = demoDayPack;
 
-/// What each of Studio Nord's two meeting-room half days cost.
-const _roomHalfDayCents = 4500;
+/// The tariffs the newcomers are charged at, each its name and price.
+typedef _Tariffs = ({
+  ({String name, int cents}) room,
+  ({String name, int cents}) pack,
+});
 
 String _period(DateTime d) => yearMonth(d.year, d.month);
 
@@ -48,11 +56,22 @@ void seedDemoNewcomers(
   FakeWorkspaceRepository workspaces,
   DemoMoney money,
   FakeReservationRepository reservations,
+  FakeFloorPlanRepository plan,
   DateTime now,
 ) {
   _people(workspaces, now);
   _bookings(reservations, now);
-  _money(money, workspaces, now);
+  final room = plan.offices.firstWhere((o) => o.id == DemoSpace.meetingRoom);
+  final pack = money.packages.firstWhere((p) => p.id == demoReleasedPack.id);
+  _money(
+    money,
+    workspaces,
+    (
+      room: (name: room.name, cents: room.priceCents),
+      pack: (name: pack.name, cents: pack.priceCents),
+    ),
+    now,
+  );
 }
 
 void _people(FakeWorkspaceRepository workspaces, DateTime now) {
@@ -122,6 +141,7 @@ void _bookings(FakeReservationRepository reservations, DateTime now) {
 void _money(
   DemoMoney money,
   FakeWorkspaceRepository workspaces,
+  _Tariffs tariffs,
   DateTime now,
 ) {
   final month = DateTime(now.year, now.month - 1);
@@ -170,8 +190,8 @@ void _money(
         demoStudioNord,
         LedgerKind.charge,
         LedgerCategory.service,
-        _roomHalfDayCents,
-        'Meeting room, half day',
+        tariffs.room.cents,
+        '${tariffs.room.name}, half day',
         day,
       ),
     entry(
@@ -179,8 +199,8 @@ void _money(
       demoFaridHaddad,
       LedgerKind.charge,
       LedgerCategory.package,
-      demoReleasedPackCents,
-      'Meeting room pack',
+      tariffs.pack.cents,
+      tariffs.pack.name,
       3,
     ),
     entry(
@@ -188,7 +208,7 @@ void _money(
       demoFaridHaddad,
       LedgerKind.credit,
       LedgerCategory.payment,
-      demoReleasedPackCents,
+      tariffs.pack.cents,
       'Card payment',
       3,
     ),
@@ -197,7 +217,7 @@ void _money(
       demoFaridHaddad,
       LedgerKind.credit,
       LedgerCategory.adjustment,
-      demoReleasedPackCents,
+      tariffs.pack.cents,
       'Pack released, credited back',
       17,
     ),

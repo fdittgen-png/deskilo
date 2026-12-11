@@ -33252,6 +33252,18 @@ abstract class AppLocalizations {
   /// **'Legal notes'**
   String get invoicingLegalNotes;
 
+  /// #4860 — the month to invoice: the months that become credit notes (a negative total), their count and amount as a positive figure. {amount} arrives formatted: the amounts per currency, as the app formats money.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 credit note {amount}} other{{count} credit notes {amount}}}'**
+  String invoicingMonthCreditNotes(int count, String amount);
+
+  /// #4860 — the month to invoice: the months that become invoices, their count and amount, never netted with the credit notes. {amount} arrives formatted: the amounts per currency, as the app formats money.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 invoice {amount}} other{{count} invoices {amount}}}'**
+  String invoicingMonthInvoices(int count, String amount);
+
   /// #3587 More menu
   ///
   /// In en, this message translates to:
@@ -83021,6 +83033,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy ID'**
   String get workspaceCodeCopy;
+
+  /// #4879 the workspace code page in the Demo: in place of the QR code, which would name a real server with a code that exists only in the Demo
+  ///
+  /// In en, this message translates to:
+  /// **'In the Demo, this code joins nobody. Your own workspace shows the QR code your coworkers scan.'**
+  String get workspaceCodeDemoNoQr;
 
   /// Shown as the title in workspace code screen (workspace), and 1 other place.
   ///

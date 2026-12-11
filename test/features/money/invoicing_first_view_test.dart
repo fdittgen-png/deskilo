@@ -91,6 +91,7 @@ void main() {
     String button(TodoKind kind) => todoWordsOf(l, (
       kind: kind,
       tally: const Tally(2, {'EUR': 100}),
+      credits: Tally.empty,
     ), 'April').button;
     expect(button(TodoKind.invoiceTheMonth), 'Review April');
     expect(button(TodoKind.shareReminders), 'Share reminders');

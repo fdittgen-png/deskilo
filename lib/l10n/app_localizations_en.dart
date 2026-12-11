@@ -21002,6 +21002,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicingLegalNotes => 'Legal notes';
 
   @override
+  String invoicingMonthCreditNotes(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count credit notes $amount',
+      one: '1 credit note $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String invoicingMonthInvoices(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices $amount',
+      one: '1 invoice $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingMoreHow => 'How invoicing works';
 
   @override
@@ -52035,6 +52057,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workspaceCodeCopy => 'Copy ID';
+
+  @override
+  String get workspaceCodeDemoNoQr =>
+      'In the Demo, this code joins nobody. Your own workspace shows the QR code your coworkers scan.';
 
   @override
   String get workspaceCodeEdit => 'Change workspace ID';

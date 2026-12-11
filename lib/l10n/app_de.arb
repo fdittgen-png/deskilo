@@ -12311,6 +12311,8 @@
   "@invoicingLegalNotes": {
     "description": "#3587 the collapsed line holding the legal notices"
   },
+  "invoicingMonthCreditNotes": "{count, plural, one{1 Gutschrift {amount}} other{{count} Gutschriften {amount}}}",
+  "invoicingMonthInvoices": "{count, plural, one{1 Rechnung {amount}} other{{count} Rechnungen {amount}}}",
   "invoicingMoreHow": "So funktioniert die Abrechnung",
   "@invoicingMoreHow": {
     "description": "#3587 More menu"
@@ -30504,6 +30506,7 @@
   "workspaceAddressLabel": "Adresse des Workspace",
   "workspaceCodeCopied": "Kopiert",
   "workspaceCodeCopy": "ID kopieren",
+  "workspaceCodeDemoNoQr": "In der Demo tritt mit diesem Code niemand bei. Ihr eigener Bereich zeigt den QR-Code, den Ihre Coworker scannen.",
   "workspaceCodeEdit": "Workspace-ID ändern",
   "workspaceCodeExplainer": "Coworker scannen diesen QR-Code — oder tippen die ID ein — um diesem Workspace beizutreten.",
   "workspaceCodeHint": "4–20 Buchstaben oder Ziffern, eindeutig",
