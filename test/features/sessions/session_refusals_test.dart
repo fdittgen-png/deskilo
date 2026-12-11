@@ -3,6 +3,8 @@
 // #4800 -- what the studio says when the server refuses a change of a room, a practitioner or a product: the reason of
 // the unique index it hit (a name, or one practitioner per member), a rule of the server in its own words (DKO01, the
 // detail naming which), and only an unknown failure as "It could not be saved".
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/sessions/application/session_product_commands.dart';
 import 'package:deskilo/features/sessions/application/session_resource_commands.dart';
@@ -54,12 +56,12 @@ class _Products extends Fake implements SessionProductRepository {
 }
 
 PostgrestException _unique(String index) => PostgrestException(
-  code: '23505',
+  code: PgCode.uniqueViolation,
   message: 'duplicate key value violates unique constraint "$index"',
 );
 
 PostgrestException _rule(String detail) => PostgrestException(
-  code: 'DKO01',
+  code: DkCode.dko01,
   message: 'a rule of the session model',
   details: detail,
 );
