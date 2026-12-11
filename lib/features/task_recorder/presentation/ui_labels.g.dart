@@ -8488,6 +8488,7 @@ Map<String, _Getter> _part16() => {
   'taxRefCurrency': (l) => l.taxRefCurrency,
   'taxRefDomainRateComponent': (l) => l.taxRefDomainRateComponent,
   'taxRefInvalidWallets': (l) => l.taxRefInvalidWallets,
+  'tillCashQuick': (l) => l.tillCashQuick,
   'tillDiscountApproveLocked': (l) => l.tillDiscountApproveLocked,
   'tillDrawerNoTills': (l) => l.tillDrawerNoTills,
   'tillDrawerRefusalTillUnknown': (l) => l.tillDrawerRefusalTillUnknown,

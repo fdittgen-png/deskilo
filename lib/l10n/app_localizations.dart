@@ -75660,6 +75660,12 @@ abstract class AppLocalizations {
   /// **'Exact amount'**
   String get tillCashExact;
 
+  /// #4820 the cash window: the quick amount that is the total itself; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Exact: {amount}'**
+  String tillCashExactAmount(String amount);
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -75671,6 +75677,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the amount given as a number.'**
   String get tillCashInvalid;
+
+  /// #4820 the cash window: the caption over the amounts a customer often hands over, the exact one first
+  ///
+  /// In en, this message translates to:
+  /// **'Quick amounts'**
+  String get tillCashQuick;
 
   /// #4514 the built-in reason: change for the drawer
   ///
@@ -76917,6 +76929,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{quantity} in stock'**
   String tillKeyInStock(String quantity);
+
+  /// #4820 on a till key: the item's price for one unit; the amount arrives formatted, the unit as the item names it
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per {unit}'**
+  String tillKeyPrice(String amount, String unit);
 
   /// #4366 the till
   ///

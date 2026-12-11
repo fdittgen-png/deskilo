@@ -27656,8 +27656,10 @@
   "tillBasketEmpty": "Tocchi un articolo per iniziare una vendita.",
   "tillBasketTitle": "Carrello",
   "tillCashExact": "Importo esatto",
+  "tillCashExactAmount": "Esatto: {amount}",
   "tillCashGiven": "Contanti dati",
   "tillCashInvalid": "Inserisca l'importo dato come numero.",
+  "tillCashQuick": "Importi rapidi",
   "tillCashReasonChange": "Resto",
   "tillCashReasonCountDifference": "Differenza di conteggio",
   "tillCashReasonCountingError": "Errore di conteggio",
@@ -28011,6 +28013,7 @@
     "description": "#4371 the till journal screen"
   },
   "tillKeyInStock": "{quantity} in giacenza",
+  "tillKeyPrice": "{amount} per {unit}",
   "tillKeysEmpty": "Non c'è ancora nulla da vendere. Aggiunga prima degli articoli nel magazzino.",
   "tillKeysTitle": "Tasti rapidi",
   "@tillKeysTitle": {

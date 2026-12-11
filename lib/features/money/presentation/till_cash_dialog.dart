@@ -10,6 +10,7 @@ import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
 import '../domain/till_quantity.dart';
@@ -79,19 +80,19 @@ class _CashDialogState extends State<_CashDialog> {
             ),
             TillKeypadPad(target: TillKeypadTarget(_given)),
             const FormGap.small(),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton(
-                key: const ValueKey('till-cash-exact'),
-                onPressed: () => Navigator.of(context).pop(widget.totalMinor),
-                child: Text(l10n.tillCashExact),
-              ),
-            ),
-            // the notes a customer may hand over, worked out from the currency's own decimals
+            // #4820 -- the quick amounts are named as such, the exact one first and with its sum
+            Text(l10n.tillCashQuick, style: Theme.of(context).textTheme.labelMedium),
+            const FormGap.small(),
             Wrap(
-              spacing: 8,
-              runSpacing: 8,
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
               children: [
+                ActionChip(
+                  key: const ValueKey('till-cash-exact'),
+                  label: Text(l10n.tillCashExactAmount(money.formatMinor(widget.totalMinor))),
+                  onPressed: () => Navigator.of(context).pop(widget.totalMinor),
+                ),
+                // the notes a customer may hand over, worked out from the currency's own decimals
                 for (final amount in tillCashSuggestions(widget.totalMinor, minorDigits: Currencies.minorDigits(widget.currency), notes: cashNotesOf(widget.currency)))
                   if (amount != widget.totalMinor)
                     ActionChip(

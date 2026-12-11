@@ -61477,6 +61477,15 @@
   "@tillCashExact": {
     "description": "#4366 the till"
   },
+  "tillCashExactAmount": "Exact: {amount}",
+  "@tillCashExactAmount": {
+    "description": "#4820 the cash window: the quick amount that is the total itself; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "tillCashGiven": "Cash given",
   "@tillCashGiven": {
     "description": "#4366 the till"
@@ -61484,6 +61493,10 @@
   "tillCashInvalid": "Enter the amount given as a number.",
   "@tillCashInvalid": {
     "description": "#4366 the till"
+  },
+  "tillCashQuick": "Quick amounts",
+  "@tillCashQuick": {
+    "description": "#4820 the cash window: the caption over the amounts a customer often hands over, the exact one first"
   },
   "tillCashReasonChange": "Change",
   "@tillCashReasonChange": {
@@ -62567,6 +62580,18 @@
     "description": "#4520 on a till key: the quantity in stock with its unit; the quantity arrives formatted",
     "placeholders": {
       "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "tillKeyPrice": "{amount} per {unit}",
+  "@tillKeyPrice": {
+    "description": "#4820 on a till key: the item's price for one unit; the amount arrives formatted, the unit as the item names it",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "unit": {
         "type": "String"
       }
     }

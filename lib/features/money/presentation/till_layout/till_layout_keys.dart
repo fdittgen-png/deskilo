@@ -51,6 +51,7 @@ class TillKeysOrLayout extends ConsumerStatefulWidget {
     required this.onTap,
     required this.onPayCash,
     this.scan,
+    this.basket,
   });
 
   final String? tillId;
@@ -68,6 +69,10 @@ class TillKeysOrLayout extends ConsumerStatefulWidget {
 
   /// The till's scan field: in the layout's scan cell on a page that has one, else above the keys.
   final Widget? scan;
+
+  /// #4872 -- the till's whole basket (its lines, the sale sold, the card's answer): in the layout's basket cell, so the
+  /// till shows one basket. Null: the cell lists the lines alone.
+  final Widget? basket;
 
   String get workspaceId => session.workspaceId;
 
@@ -117,10 +122,10 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
     }
     final shown = tillLayoutShown(hold, read.value, saleOpen: _saleOpen);
     final laid = _laidOf(shown.layout);
-    _announce(laid == null ? const {} : _shownOnEveryPage(laid.layout, MediaQuery.sizeOf(context)));
+    _announce(laid == null ? const {} : tillShownOnEveryPage(laid.layout, width: MediaQuery.sizeOf(context).width, height: MediaQuery.sizeOf(context).height));
     return _framed(
       laid ?? generated,
-      scanInside: laid != null && _hasScanCell(laid.layout),
+      scanInside: laid != null && tillLayoutHasScanCell(laid.layout),
       banner: !shown.offerNew
           ? null
           : MaterialBanner(
@@ -154,17 +159,6 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
     WidgetsBinding.instance.addPostFrameCallback((_) => laid.value = shown);
   }
 
-  /// The function keys and the tools each page of [layout] shows on a window of [window].
-  static Set<Enum> _shownOnEveryPage(TillLayout layout, Size window) => layout.pages
-      .map((p) => <Enum>{
-            for (final c in tillWindowGrid(p.grids, width: window.width, height: window.height).cells)
-              if (c.kind != TillWidgetKind.functionKey) c.kind else ?c.function,
-          })
-      .reduce((a, b) => a.intersection(b));
-
-  static bool _hasScanCell(TillLayout layout) =>
-      layout.pages.any((p) => p.grids.values.any((g) => g.cells.any((c) => c.kind == TillWidgetKind.scanField)));
-
   _LaidOut? _laidOf(TillLayout? layout) {
     final sold = widget.items.value;
     // no layout, one with nothing to sell (#4543), or the items not read yet (or not readable): the generated keys stand
@@ -176,14 +170,16 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
       session: widget.session,
       extras: (
         copies: ref.watch(tillCopyPortProvider),
-        onOpenDrawer: ref.watch(tillPrinterOnProvider) ? () => unawaited(_openDrawer(context, ref)) : null,
+onOpenDrawer: ref.watch(tillPrinterOnProvider) ? () => unawaited(_openDrawer(context, ref)) : null,
         scan: widget.scan,
+        basket: widget.basket,
         passes: ref.watch(tillPassKeysProvider(widget.workspaceId)),   // #4578
       ),
       onTap: widget.onTap,
       onPayCash: widget.onPayCash,
     );
   }
+
 
   /// #4368 / #4476 -- the Open drawer key: the drawer the till's printer drives opens, outside a sale. Said in words when
   /// the till's drawer is not its printer's, when no drawer is set on this device's printer, or when it did not open.
@@ -218,7 +214,7 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
   }
 }
 
-typedef _Extras = ({TillCopyPort? copies, VoidCallback? onOpenDrawer, Widget? scan, List<TillKey> passes});
+typedef _Extras = ({TillCopyPort? copies, VoidCallback? onOpenDrawer, Widget? scan, Widget? basket, List<TillKey> passes});
 
 class _LaidOut extends StatefulWidget {
   const _LaidOut({
@@ -284,6 +280,25 @@ class _LaidOutState extends State<_LaidOut> {
     final typed = _typed.value;
     _typed.value = const TillKeypadEntry();
     widget.onTap(item, typed.isEmpty ? null : typed.text);
+  }
+
+  /// A function key. #4820 -- a sale sold or waiting for the card's answer takes no other payment: its pay keys rest.
+  Widget _functionKey(Key key, TillFunction f) {
+    final pays = f == TillFunction.payCash || f == TillFunction.payCard;
+    return ValueListenableBuilder<TillState>(
+      valueListenable: widget.session.state,
+      builder: (context, state, _) => FilledButton(
+        key: key,
+        onPressed: pays && (state.sold != null || state.card != null) ? null : _function(f),
+        child: Text(tillFunctionName(context.l10n, f), textAlign: TextAlign.center),
+      ),
+    );
+  }
+
+  /// The basket cell: the till's whole basket when the till gave it (#4872), else its lines alone.
+  Widget _basket(Key key) {
+    final basket = widget.extras.basket;
+    return basket == null ? TillBasketTool(key: key, state: widget.session.state) : KeyedSubtree(key: key, child: basket);
   }
 
   VoidCallback? _function(TillFunction f) => switch (f) {
@@ -432,8 +447,7 @@ class _LaidOutState extends State<_LaidOut> {
           child: Text(c.label.isEmpty ? tillWidgetName(l10n, c.kind) : c.label, textAlign: TextAlign.center),
         );
       case TillWidgetKind.functionKey:
-        final f = c.function!;
-        return FilledButton(key: key, onPressed: _function(f), child: Text(tillFunctionName(l10n, f), textAlign: TextAlign.center));
+        return _functionKey(key, c.function!);
       case TillWidgetKind.keypad:
         return TillKeypadTool(key: key, typed: _typed, separator: decimalSeparatorOf(appFormatOf(context).locale), target: _target);
       case TillWidgetKind.calculator:
@@ -453,7 +467,7 @@ class _LaidOutState extends State<_LaidOut> {
       case TillWidgetKind.totalDisplay:
         return TillTotalTool(key: key, state: widget.session.state);
       case TillWidgetKind.basket:
-        return TillBasketTool(key: key, state: widget.session.state);
+        return _basket(key);
       case TillWidgetKind.cashNotes:
         return TillCashNotesTool(key: key, state: widget.session.state, onGiven: widget.onPayCash);
       case TillWidgetKind.customerNote:

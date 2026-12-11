@@ -47361,10 +47361,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillCashExact => 'Exact amount';
 
   @override
+  String tillCashExactAmount(String amount) {
+    return 'Exact: $amount';
+  }
+
+  @override
   String get tillCashGiven => 'Cash given';
 
   @override
   String get tillCashInvalid => 'Enter the amount given as a number.';
+
+  @override
+  String get tillCashQuick => 'Quick amounts';
 
   @override
   String get tillCashReasonChange => 'Change';
@@ -48149,6 +48157,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String tillKeyInStock(String quantity) {
     return '$quantity in stock';
+  }
+
+  @override
+  String tillKeyPrice(String amount, String unit) {
+    return '$amount per $unit';
   }
 
   @override
