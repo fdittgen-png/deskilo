@@ -10123,6 +10123,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cet appareil a besoin du nouveau micrologiciel avant de pouvoir être relié.';
 
   @override
+  String get devicePairingNetworkByUsb =>
+      'Ce terminal ne reçoit son réseau Wi-Fi que par son câble USB : s\'il n\'est pas encore sur votre réseau, reliez-le à un ordinateur en USB et lancez d\'abord l\'outil de configuration de la caisse. Le code de connexion fonctionne une fois le terminal en ligne.';
+
+  @override
   String get devicePairingNoContact => 'Aucun contact pour l\'instant';
 
   @override
@@ -10323,6 +10327,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get devicePairingTypeHelper =>
       'Les 10 caractères à côté du code QR du terminal, par exemple 3DNGP-UN9CG.';
+
+  @override
+  String get devicePairingUsbHost =>
+      'Ce terminal se connecte en USB, par l\'application de l\'ordinateur auquel il est branché. Cette connexion est en préparation : aucun code de connexion n\'est donné d\'ici là, puisque le terminal ne pourrait pas l\'utiliser.';
 
   @override
   String get devicePairingWithdraw => 'Retirer le code';

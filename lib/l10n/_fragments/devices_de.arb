@@ -29,6 +29,8 @@
   "devicePairingWithdraw": "Code zurückziehen",
   "devicePairingScanToConnect": "Um dieses Gerät zu verbinden, scannen Sie seinen QR-Code.",
   "devicePairingNeedsFirmware": "Dieses Gerät braucht die neue Firmware, bevor es verbunden werden kann.",
+  "devicePairingNetworkByUsb": "Dieses Terminal erhält sein WLAN nur über sein USB-Kabel: Ist es noch nicht in Ihrem Netzwerk, schließen Sie es per USB an einen Computer an und führen Sie zuerst das Einrichtungswerkzeug der Kasse aus. Der Verbindungscode funktioniert, sobald das Terminal online ist.",
+  "devicePairingUsbHost": "Dieses Terminal verbindet sich per USB, über die App auf dem Computer, an den es angeschlossen ist. Diese Verbindung wird gerade gebaut: Bis dahin wird kein Verbindungscode vergeben, da das Terminal ihn nicht verwenden könnte.",
   "devicePairingNotOwner": "Nur der Inhaber des Unternehmens verbindet, gibt frei oder entfernt ein Gerät.",
   "devicePairingTillInactive": "Diese Kasse ist nicht aktiv: Wählen Sie eine andere.",
   "devicePairingWrongFingerprint": "Der Fingerabdruck passt nicht zu diesem Gerät.",

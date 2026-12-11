@@ -38,6 +38,13 @@ import '../../helpers/pump_app.dart';
 
 final _l10n = AppLocalizationsEn();
 const _qr = demoTillBoardQr;
+
+/// #4906 -- a few frames after a scan: the found board and its card are built (no pumpAndSettle, its budget only falls).
+Future<void> _frames(WidgetTester tester) async {
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
 final _olderQr = demoTillBoardQr.substring(0, demoTillBoardQr.indexOf('&h='));
 
 /// The server as the page sees it: boards to list, the commands it was given, and a refusal to answer with.
@@ -655,6 +662,27 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byKey(const ValueKey('device-pairing-needs-firmware')), findsOneWidget);
         expect(find.byKey(const ValueKey('device-pairing-get-code')), findsNothing);
+      });
+
+      testWidgets('#4906 a board that connects over USB through the app is named, the reason said, and gets no code', (tester) async {
+        late ValueChanged<String> emit;
+        await _pump(tester, size, camera: true, onCamera: (e) => emit = e, connect: true);
+        emit(_qr.replaceFirst('board=ideaspark_st7789_v1', 'board=elecrow_p4_101_v1'));
+        await _frames(tester);
+        expect(find.byKey(const ValueKey('device-pairing-found')), findsOneWidget, reason: 'the board is named');
+        expect(find.text(_l10n.devicePairingUsbHost), findsOneWidget);
+        expect(find.byKey(const ValueKey('device-pairing-till')), findsNothing, reason: 'no till is asked for');
+        expect(find.byKey(const ValueKey('device-pairing-get-code')), findsNothing, reason: 'no code it could not use');
+      });
+
+      testWidgets('#4906 a board set up from the app says nothing about USB, and gets its code', (tester) async {
+        late ValueChanged<String> emit;
+        await _pump(tester, size, camera: true, onCamera: (e) => emit = e, connect: true);
+        emit(_qr);
+        await _frames(tester);
+        expect(find.byKey(const ValueKey('device-pairing-network-by-usb')), findsNothing);
+        expect(find.byKey(const ValueKey('device-pairing-usb-host')), findsNothing);
+        expect(find.byKey(const ValueKey('device-pairing-till')), findsOneWidget);
       });
     });
   }
