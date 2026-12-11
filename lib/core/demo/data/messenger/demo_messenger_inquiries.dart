@@ -20,11 +20,35 @@ class DemoMessengerInquiries {
     final digest = 'start|$workspace|${body.trim()}';
     if (_requests.repeat(requestId, digest) case final id?) return id;
     final id = 'inquiry-${_b.nextNumber()}';
-    _b.post(
-      demoThreadKey(MessageContextKind.inquiryOut, id),
-      _b.message(body, kind: MessageKind.inquiryMessage),
+    final key = demoThreadKey(MessageContextKind.inquiryOut, id);
+    _b.post(key, _b.message(body, kind: MessageKind.inquiryMessage));
+    // #4845 -- the Demo's hosts answer at once.
+    final answer = _b.inquiryAnswers[workspace];
+    if (answer != null) {
+      final n = _b.nextNumber();
+      _b.post(
+        key,
+        ContextMessage(
+          id: 'msg-$n',
+          kind: MessageKind.inquiryMessage,
+          body: answer.body,
+          mine: false,
+          authorName: answer.host,
+          createdAt: _b.now.add(Duration(minutes: n)),
+        ),
+      );
+    }
+    _b.inboxRows.insert(
+      0,
+      demoInquiryRow(
+        workspace,
+        id,
+        answer?.body ?? body,
+        _b.now,
+        name: _b.spaceNames[workspace],
+        unread: answer == null ? 0 : 1,
+      ),
     );
-    _b.inboxRows.insert(0, demoInquiryRow(workspace, id, body, _b.now));
     _requests.remember(requestId, digest, id);
     return id;
   }

@@ -86,13 +86,17 @@ Map<String, Object?> demoInquiryRow(
   String workspace,
   String id,
   String body,
-  DateTime at,
-) => {
+  DateTime at, {
+  String? name,
+  int unread = 0,
+}) => {
   'context_kind': MessageContextKind.inquiryOut.wire,
   'context_id': id,
   'workspace_id': workspace,
-  'title': workspace,
+  // 0572: an inquiry is titled with the space's name, and names its space.
+  'title': name ?? workspace,
+  'workspace_name': name ?? '',
   'last_body': body,
   'last_at': at.toIso8601String(),
-  'unread': 0,
+  'unread': unread,
 };

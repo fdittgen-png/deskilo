@@ -95,7 +95,7 @@ const _demoNeighbourHalles = PublicWorkspace(
 );
 
 const _demoSpaceDescription =
-    'Eight desks and a meeting room above the market '
+    'Six desks and a meeting room above the market '
     'square. Day passes, carnets and monthly memberships.';
 // The carnets are the ones the space sells (`seedDemoCarnets`); the
 // monthly fees rise every January of the history, so none is quoted.
@@ -323,7 +323,7 @@ FakeMessengerRepository demoMessenger(
         userId: 'user-4',
         name: 'Dov Meir',
         body:
-            'Hello! I applied to join last week. Could I come by on '
+            'Hello! I applied to join a few weeks ago. Could I come by on '
             'Thursday to see the desks before you decide?',
       ),
     )
@@ -335,6 +335,19 @@ FakeMessengerRepository demoMessenger(
       HostRosterEntry(name: demoCast.first.name, role: 'owner'),
     ]
     ..roster[_demoNeighbourQuai.id] = _demoQuaiHosts
+    ..spaceNames.addAll({
+      'ws-1': demoSpaceName,
+      _demoNeighbourQuai.id: _demoNeighbourQuai.name,
+      _demoNeighbourPractice.id: _demoNeighbourPractice.name,
+    })
+    // #4845 -- the guide's promise: write to the hosts, and the demo answers.
+    ..inquiryAnswers[_demoNeighbourQuai.id] = (
+      host: _demoQuaiHosts.first.name,
+      body:
+          'Hello, and thank you for writing! A desk is free whenever you '
+          'like: come by at 9:00 and ask for Inès.',
+    )
+    ..seesRequests = (actingMember == null ? null : () => hosts.contains(actingMember()))
     // #3554 — La Fabrique des Halles takes no inquiries: nobody is listed
     // (0760). Cabinet Garrigue's owner answers hers.
     ..roster[_demoNeighbourPractice.id] = const [

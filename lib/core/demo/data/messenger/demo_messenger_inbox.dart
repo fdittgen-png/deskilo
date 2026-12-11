@@ -46,6 +46,8 @@ class DemoMessengerInbox {
 
   List<MessageRequest> requests() {
     _b.guard();
+    // #4845 -- a request is for the hosts, who answer it; a member decides nothing.
+    if (_b.seesRequests?.call() == false) return const [];
     return List.of(_b.requests);
   }
 

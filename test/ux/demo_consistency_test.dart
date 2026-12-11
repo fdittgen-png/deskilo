@@ -333,6 +333,13 @@ void main() {
     );
     expect(sent, hasLength(1), reason: 'the inquiry lands in the fixture');
     expect(sent.single['context_kind'], MessageContextKind.inquiryOut.wire);
+    // #4845 -- titled with the place's name, and the hosts answer.
+    expect(sent.single['title'], 'Le Quai Numérique');
+    expect(sent.single['workspace_name'], 'Le Quai Numérique');
+    expect(sent.single['unread'], 1, reason: 'the hosts answered');
+    final thread = await journey.fixture.messenger.inquiryMessages(sent.single['context_id'] as String);
+    expect(thread.first.mine, isFalse, reason: 'the newest message is the answer');
+    expect(thread.first.authorName, 'Inès Caradec');
     expect(journey.fixture.outward.nothingLeft, isTrue);
     // The thread's capture shield asks the platform with a 5 s deadline,
     // on the way in and on the way out.
