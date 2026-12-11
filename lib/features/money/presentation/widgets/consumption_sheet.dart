@@ -37,7 +37,7 @@ Future<void> showConsumptionSheet(
   final l10n = context.l10n;
   final workspace = ref.read(currentWorkspaceProvider).value;
   if (workspace == null) return;
-  final services = await ref.read(servicesProvider.future);
+  final services = consumableServices(await ref.read(servicesProvider.future));
   // #744 — the subject's negotiated unit prices, when they have a deal.
   final negotiated = ref
       .read(enabledFeaturesSyncProvider)

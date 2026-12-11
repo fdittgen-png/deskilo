@@ -64,6 +64,10 @@ sealed class ServiceItem with _$ServiceItem implements SystemStamped {
 /// stores it: the item's stock management decides.
 enum ItemKind { service, product }
 
+/// #4874 -- what a member may record as consumed: the services of [items]. A product (its stock managed, #4547) is sold
+/// at the till or on a document, where its stock moves, never billed as a consumption.
+List<ServiceItem> consumableServices(Iterable<ServiceItem> items) => [for (final s in items) if (s.kind == ItemKind.service) s];
+
 extension ServiceItemKind on ServiceItem {
   ItemKind get kind => stockable ? ItemKind.product : ItemKind.service;
 
