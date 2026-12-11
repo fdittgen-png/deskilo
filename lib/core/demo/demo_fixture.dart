@@ -161,7 +161,8 @@ class DemoFixture implements DemoSpaceParts {
     final today = now ?? demoSeedNow;
     // #2313 — the features a fresh space keeps off are on in the demo.
     final workspaces =
-        FakeWorkspaceRepository.withWorkspace(featureFlags: demoFeatureFlags);
+        FakeWorkspaceRepository.withWorkspace(featureFlags: demoFeatureFlags)
+          ..conversationClock = () => today; // #4838 a message is dated the Demo's day
     final floorPlan = FakeFloorPlanRepository();
     seedDemoPlan(floorPlan);
     seedDemoSpace(floorPlan);
