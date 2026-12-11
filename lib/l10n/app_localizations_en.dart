@@ -23696,6 +23696,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get masterDataVatDesc => 'The rates your documents charge';
 
   @override
+  String get masterListInUse => 'In use';
+
+  @override
+  String get masterListPlace => 'Place';
+
+  @override
+  String get masterListState => 'State';
+
+  @override
   String get mcpApiReference => 'API reference';
 
   @override
@@ -32388,6 +32397,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get questionsAdd => 'Add a question';
 
   @override
+  String get questionsColumn => 'Question';
+
+  @override
   String get questionsEmpty => 'No questions yet.';
 
   @override
@@ -35749,6 +35761,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rolesOfSpaceAdd => 'Add a role';
+
+  @override
+  String get rolesOfSpaceColumnMay => 'What it may do';
 
   @override
   String get rolesOfSpaceEmpty => 'No roles yet.';

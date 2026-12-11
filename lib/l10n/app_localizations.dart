@@ -37473,6 +37473,24 @@ abstract class AppLocalizations {
   /// **'The rates your documents charge'**
   String get masterDataVatDesc;
 
+  /// #4795 master-data lists: the chip keeping the names still in use (not retired)
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get masterListInUse;
+
+  /// #4795 master-data lists: the column of a name's place in the business's order
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get masterListPlace;
+
+  /// #4795 master-data lists: the column saying whether a row is built in, retired or archived
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get masterListState;
+
   /// #1801 mcp_settings
   ///
   /// In en, this message translates to:
@@ -51567,6 +51585,12 @@ abstract class AppLocalizations {
   /// **'Add a question'**
   String get questionsAdd;
 
+  /// #4795 the column of the questions' table naming each question
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get questionsColumn;
+
   /// #1288 the question editor: questionsEmpty
   ///
   /// In en, this message translates to:
@@ -57014,6 +57038,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a role'**
   String get rolesOfSpaceAdd;
+
+  /// #4795 the column of the space's roles table saying what each role may do
+  ///
+  /// In en, this message translates to:
+  /// **'What it may do'**
+  String get rolesOfSpaceColumnMay;
 
   /// #1528 the roles of a space: rolesOfSpaceEmpty
   ///

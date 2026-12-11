@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
+import '../../helpers/record_row_action.dart';
 
 const _workspace = Workspace(
   id: 'ws-1',
@@ -92,14 +93,14 @@ void main() {
         await _tap(tester, const ValueKey('service-category-save'));
         expect(find.text('Body work'), findsOneWidget);
 
-        await _tap(tester, ValueKey('service-category-up-${massages.id}'));
+        await tapRowAction(tester, 'service-category', 'up', massages.id);
         expect([for (final c in await repo.categories('ws-1')) c.label], ['Body work', 'Rooms']);
 
-        await _tap(tester, ValueKey('service-category-retire-${massages.id}'));
+        await tapRowAction(tester, 'service-category', 'retire', massages.id);
         expect((await repo.categories('ws-1')).firstWhere((c) => c.id == massages.id).retired, isTrue);
-        expect(find.byKey(ValueKey('service-category-restore-${massages.id}')), findsOneWidget);
+        expect(await rowOffers(tester, 'service-category', 'restore', massages.id), isTrue);
 
-        await _tap(tester, ValueKey('service-category-restore-${massages.id}'));
+        await tapRowAction(tester, 'service-category', 'restore', massages.id);
         expect((await repo.categories('ws-1')).firstWhere((c) => c.id == massages.id).retired, isFalse);
       });
     });

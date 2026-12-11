@@ -65,9 +65,9 @@ const _measured = <(String, PageMeasure, String)>[
   ('/money/repartition-wizard', _form, '/money/repartition-wizard'),
   ('/settings/wording', _form, '/settings/wording'),
   ('/settings/colours', _form, '/settings/colours'),
-  ('/settings/roles-of-this-space', _reading, '/settings/roles-of-this-space'),
+  ('/settings/roles-of-this-space', _work, '/settings/roles-of-this-space'), // #4795 a records page
   ('/settings/what-you-can-do', _reading, '/settings/what-you-can-do'),
-  ('/settings/questions', _form, '/settings/questions'),
+  ('/settings/questions', _work, '/settings/questions'), // #4795 a records page
   ('/settings/units', _form, '/settings/units'),
   ('/attention', _work, '/attention'),
   ('/reservations/period', _work, '/reservations/period'),

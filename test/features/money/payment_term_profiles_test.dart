@@ -18,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/pump_app.dart';
+import '../../helpers/record_row_action.dart';
 
 const _ws = 'ws-1';
 const _workspace = Workspace(
@@ -281,10 +282,13 @@ void main() {
       ) async {
         await _pump(tester, size);
         expect(find.text('Net 30'), findsOneWidget);
-        expect(
-          find.text('Business default: Due 30 days after the date'),
-          findsOneWidget,
-        );
+        // #4795 -- the default said in the card's line on a phone, in its own column at the desk
+        if (size.width < 600) {
+          expect(find.text('Business default: Due 30 days after the date'), findsOneWidget);
+        } else {
+          expect(find.text('Business default'), findsOneWidget);
+          expect(find.text('Due 30 days after the date'), findsOneWidget);
+        }
         expect(
           find.textContaining(RegExp(r'^Due 45 days after the date, end of month: 2\s?% off when paid within 10 days$')),
           findsOneWidget,
@@ -332,29 +336,17 @@ void main() {
           final repo = await _pump(tester, size);
           final net30 = await _profile(repo, 'p_net30');
           final eom = await _profile(repo, 'p_45eom');
-          expect(
-            find.byKey(ValueKey('payment-term-profile-retire-${net30.id}')),
-            findsNothing,
-          );
+          expect(await rowOffers(tester, 'payment-term-profile', 'retire', net30.id), isFalse);
 
-          await _tap(
-            tester,
-            ValueKey('payment-term-profile-default-${eom.id}'),
-          );
+          await tapRowAction(tester, 'payment-term-profile', 'default', eom.id);
           expect((await _profile(repo, 'p_45eom')).isDefault, isTrue);
           expect((await _profile(repo, 'p_net30')).isDefault, isFalse);
 
-          await _tap(
-            tester,
-            ValueKey('payment-term-profile-retire-${net30.id}'),
-          );
+          await tapRowAction(tester, 'payment-term-profile', 'retire', net30.id);
           expect((await _profile(repo, 'p_net30')).retired, isTrue);
-          expect(find.text('Retired profiles'), findsOneWidget);
+          expect(find.text('Retired'), findsWidgets);
 
-          await _tap(
-            tester,
-            ValueKey('payment-term-profile-restore-${net30.id}'),
-          );
+          await tapRowAction(tester, 'payment-term-profile', 'restore', net30.id);
           expect((await _profile(repo, 'p_net30')).retired, isFalse);
         },
       );

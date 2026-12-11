@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
+import '../../helpers/record_row_action.dart';
 
 const _workspace = Workspace(
   id: 'ws-1',
@@ -85,9 +86,9 @@ void main() {
         await _type(tester, 'vat-filer-office', 'Milano 1');
         await _tap(tester, const ValueKey('vat-filer-save'));
         final id = (await repo.profiles('ws-1')).single.id;
-        await _tap(tester, ValueKey('vat-filer-retire-$id'));
+        await tapRowAction(tester, 'vat-filer', 'retire', id);
         expect((await repo.profiles('ws-1')).single.retired, isTrue);
-        await _tap(tester, ValueKey('vat-filer-restore-$id'));
+        await tapRowAction(tester, 'vat-filer', 'restore', id);
         expect((await repo.profiles('ws-1')).single.retired, isFalse);
       });
     });
