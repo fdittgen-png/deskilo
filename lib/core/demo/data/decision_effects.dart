@@ -41,6 +41,17 @@ void wireDecisionEffects(
     if (m != null && m.status == MemberStatus.pending) await workspaces.updateMemberStatus(m.id, to);
   }
 
+  // #4840 -- approving a join decides its pending request, as the server does.
+  workspaces.decideJoinRequest = (memberId, {required approve}) async {
+    final request = events.events
+        .where((e) =>
+            e.type == EventType.memberJoin && e.subjectMemberId == memberId && e.status == EventStatus.pending)
+        .firstOrNull;
+    if (request == null) return false;
+    await events.respond(request.id, accept: approve);
+    return true;
+  };
+
   String ledger(WorkspaceEvent e, LedgerKind kind, LedgerCategory category, int cents, String text,
       {DateTime? occurredOn}) {
     final at = now();

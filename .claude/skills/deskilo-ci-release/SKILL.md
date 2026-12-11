@@ -84,7 +84,7 @@ A release needs the owner's explicit authorization and the required gates; the c
 - `play-internal.yml -f track=internal` is the Android leg alone. The PR checks do
   not build Android; the train does.
 - **Web Pages publish is opt-in**: `gh workflow run web.yml -f ref=master -f deploy=true`.
-  Merging `web/setup.html` does not publish it.
+
 - Never the Play `alpha1` / open-testing track. F-Droid is frozen (owner-blocked).
 - The alpha → production countdown is not advanced by shipping: twelve testers must
   each opt in at `play.google.com/apps/testing/de.deskilo.app`, then 14 continuous

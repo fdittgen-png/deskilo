@@ -11,6 +11,7 @@
 // (member_change_task.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
@@ -167,7 +168,8 @@ class _MembersTable extends ConsumerWidget {
       searchText: (m) => '${view.names[m.id] ?? ''} ${view.emails[m.id] ?? ''}',
       onOpen: (m) => openRecord(context, membersPath, m.id),
       empty: Center(child: Text(context.l10n.directoryEmpty)),
-      initialQuery: const RecordsQuery(sortColumn: 'name'),
+      initialQuery: RecordsQuery(
+          sortColumn: 'name', chip: GoRouterState.of(context).uri.queryParameters[recordsChipParameter]),
       chips: view.chips(),
       // The plan fees add up per currency, with the table's own totals.
       amountOf: view.bands == null ? null : view.feeAmount,

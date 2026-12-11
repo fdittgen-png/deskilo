@@ -10109,6 +10109,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Gerät braucht die neue Firmware, bevor es verbunden werden kann.';
 
   @override
+  String get devicePairingNetworkByUsb =>
+      'Dieses Terminal erhält sein WLAN nur über sein USB-Kabel: Ist es noch nicht in Ihrem Netzwerk, schließen Sie es per USB an einen Computer an und führen Sie zuerst das Einrichtungswerkzeug der Kasse aus. Der Verbindungscode funktioniert, sobald das Terminal online ist.';
+
+  @override
   String get devicePairingNoContact => 'Noch kein Kontakt';
 
   @override
@@ -10308,6 +10312,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get devicePairingTypeHelper =>
       'Die 10 Zeichen neben dem QR-Code des Terminals, zum Beispiel 3DNGP-UN9CG.';
+
+  @override
+  String get devicePairingUsbHost =>
+      'Dieses Terminal verbindet sich per USB, über die App auf dem Computer, an den es angeschlossen ist. Diese Verbindung wird gerade gebaut: Bis dahin wird kein Verbindungscode vergeben, da das Terminal ihn nicht verwenden könnte.';
 
   @override
   String get devicePairingWithdraw => 'Code zurückziehen';

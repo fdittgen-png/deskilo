@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #2867 (ADR 0047 §1, §4, §5) — the setup guide's step catalogue: the one
-// canonical definition the app, the MCP, the help and `web/setup.html`
-// read. `tool/build_setup_steps.dart` writes it to
+// canonical definition the app, the MCP and the help read. `tool/build_setup_steps.dart` writes it to
 // `contracts/setup/steps.json` and to the server's
 // `setup_step_catalogue()`; `workspace_setup_status` computes each step's
 // state from its evidence. Pure Dart: the CLI imports it.
