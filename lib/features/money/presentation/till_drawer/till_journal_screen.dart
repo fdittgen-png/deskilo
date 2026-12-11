@@ -12,6 +12,8 @@ import '../../../../core/files/file_drop.dart';
 import '../../../../core/files/file_picker.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
+import '../../../../core/i18n/app_format.dart' show DateShape;
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -57,7 +59,7 @@ class _TillJournalScreenState extends ConsumerState<TillJournalScreen> {
             );
         ref.invalidate(tillPeriodClosesProvider(workspaceId));
         if (mounted) {
-          AppSnack.success(context, context.l10n.tillJournalClosed(period));
+          AppSnack.success(context, context.l10n.tillJournalClosed(_periodName(context, period)));
         }
       });
 
@@ -155,6 +157,7 @@ class _TillJournalScreenState extends ConsumerState<TillJournalScreen> {
     final lastMonth = TillPeriodKind.month.periodBefore(today);
     final lastYear = TillPeriodKind.year.periodBefore(today);
     final closes = ref.watch(tillPeriodClosesProvider(workspaceId));
+    final closed = {for (final c in closes.value ?? const <TillPeriodClose>[]) c.period}; // empty-ok: until read, both are offered and the server refuses a second close
     return Scaffold(
       appBar: pageBar(
         context,
@@ -184,22 +187,23 @@ class _TillJournalScreenState extends ConsumerState<TillJournalScreen> {
               children: [
                 FilledButton(
                   key: const ValueKey('journal-close-month'),
-                  onPressed: _busy
+                  // #4820 -- a period already closed is not offered again
+                  onPressed: _busy || closed.contains(lastMonth)
                       ? null
                       : () => _close(
                           workspaceId,
                           TillPeriodKind.month,
                           lastMonth,
                         ),
-                  child: Text(l10n.tillJournalCloseMonth(lastMonth)),
+                  child: Text(l10n.tillJournalCloseMonth(_periodName(context, lastMonth))),
                 ),
                 OutlinedButton(
                   key: const ValueKey('journal-close-year'),
-                  onPressed: _busy
+                  onPressed: _busy || closed.contains(lastYear)
                       ? null
                       : () =>
                             _close(workspaceId, TillPeriodKind.year, lastYear),
-                  child: Text(l10n.tillJournalCloseMonth(lastYear)),
+                  child: Text(l10n.tillJournalCloseMonth(_periodName(context, lastYear))),
                 ),
                 OutlinedButton.icon(
                   key: const ValueKey('journal-verify'),
@@ -240,7 +244,7 @@ class _TillJournalScreenState extends ConsumerState<TillJournalScreen> {
                         ListTile(
                           key: ValueKey('journal-close-${c.period}'),
                           contentPadding: EdgeInsets.zero,
-                          title: Text(c.period),
+                          title: Text(_periodName(context, c.period)),
                           subtitle: Text(
                             c.signed
                                 ? l10n.tillJournalSigned
@@ -261,4 +265,11 @@ class _TillJournalScreenState extends ConsumerState<TillJournalScreen> {
       ),
     );
   }
+}
+
+/// #4820 -- a period as a reader names it: a month (`2026-04`) as "April 2026" in their format, a year as it is.
+String _periodName(BuildContext context, String period) {
+  final m = RegExp(r'^(\d{4})-(\d{2})$').firstMatch(period);
+  if (m == null) return period;
+  return appFormatOf(context).dates(DateShape.monthYear).format(DateTime(int.parse(m[1]!), int.parse(m[2]!)));
 }
