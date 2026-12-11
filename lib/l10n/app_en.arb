@@ -33154,6 +33154,15 @@
   "@meMeetingGone": {
     "description": "#4806 refusal: the meeting was called off or removed meanwhile."
   },
+  "meMeetingGuestInvitationsCap": "{name} already has as many of your invitations waiting for an answer as can be. Wait for their answers before inviting them again.",
+  "@meMeetingGuestInvitationsCap": {
+    "description": "#4806 the guest holds the most open invitations from this organiser; removing them does not help.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meMeetingGuestSearch": "Search by name",
   "@meMeetingGuestSearch": {
     "description": "#4735 M3 the guest search: the search field"
@@ -33162,9 +33171,27 @@
   "@meMeetingGuestUnavailable": {
     "description": "#4735 M3 the meeting form: the server no longer lets a guest be invited"
   },
+  "meMeetingGuestUnavailableNamed": "{name} can no longer be invited. Take them away and save again.",
+  "@meMeetingGuestUnavailableNamed": {
+    "description": "#4806 the refused guest named.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meMeetingGuests": "Guests",
   "@meMeetingGuests": {
     "description": "#4735 M3 the meeting form and sheet: its guests"
+  },
+  "meMeetingGuestsDropped": "Saved. No longer invited, as they no longer accept invitations: {names}.",
+  "@meMeetingGuestsDropped": {
+    "description": "#4806 after a save, the guests the server left out because they no longer accept invitations.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   },
   "meMeetingLink": "Link to join",
   "@meMeetingLink": {
