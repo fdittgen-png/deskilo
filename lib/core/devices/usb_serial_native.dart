@@ -9,10 +9,37 @@ import 'dart:typed_data';
 
 import 'package:meta/meta.dart' show visibleForTesting;
 
+import '../trace/trace_logger.dart';
+import 'usb_link_relay.dart';
 import 'usb_serial.dart';
 
 UsbSerialPorts? usbSerialPorts() =>
     (Platform.isMacOS || Platform.isLinux) ? PosixSerialPorts() : null;
+
+/// #4906 -- a plain TCP connection of this computer to the installation: the board's TLS runs inside it, end to end.
+UsbLinkConnect? usbLinkConnect() =>
+    (host, port) async => _TcpSocket(await Socket.connect(host, port));
+
+class _TcpSocket implements UsbLinkSocket {
+  _TcpSocket(this._socket);
+
+  final Socket _socket;
+
+  @override
+  Stream<List<int>> get bytes => _socket;
+
+  @override
+  Future<void> add(List<int> data) async {
+    _socket.add(data);
+    await _socket.flush();
+  }
+
+  @override
+  Future<void> close() async {
+    await _socket.close();
+    _socket.destroy();
+  }
+}
 
 typedef _OpenC = Int32 Function(Pointer<Uint8> path, Int32 flags);
 typedef _OpenD = int Function(Pointer<Uint8> path, int flags);
@@ -37,6 +64,7 @@ typedef _FreeC = Void Function(Pointer<Uint8> p);
 typedef _FreeD = void Function(Pointer<Uint8> p);
 
 /// The C library calls a serial port needs, and the constants of this platform.
+@visibleForTesting
 class PosixLibc {
   PosixLibc._(DynamicLibrary l)
     : _open = l.lookupFunction<_OpenC, _OpenD>('open'),
@@ -119,6 +147,7 @@ class PosixLibc {
 }
 
 /// The ports of macOS (`/dev/cu.usbmodem*`, `/dev/cu.usbserial*`) and Linux (`/dev/ttyACM*`, `/dev/ttyUSB*`).
+@visibleForTesting
 class PosixSerialPorts implements UsbSerialPorts {
   @override
   List<String> list() {
@@ -131,8 +160,8 @@ class PosixSerialPorts implements UsbSerialPorts {
         for (final e in Directory('/dev').listSync())
           if (names(e.uri.pathSegments.last)) e.path,
       ]..sort();
-    } on FileSystemException {
-      // trace-exempt: a /dev that cannot be listed holds no port this app may open
+    } on FileSystemException catch (e, st) {
+      TraceLogger.instance.warn('devices', 'the serial ports cannot be listed', error: e, stackTrace: st);
       return const [];
     }
   }
@@ -142,6 +171,7 @@ class PosixSerialPorts implements UsbSerialPorts {
 }
 
 /// One port opened raw: termios' `cfmakeraw`, so no byte is translated, echoed or taken as a signal.
+@visibleForTesting
 class PosixSerialPort implements UsbSerialPort {
   PosixSerialPort._(this.path, this._fd) {
     _poll = Timer.periodic(const Duration(milliseconds: 10), (_) => _drain());

@@ -85,5 +85,13 @@
         "type": "String"
       }
     }
-  }
+  },
+  "devicesUsbTitle": "Terminals an diesem Computer",
+  "devicesUsbHint": "Ein Terminal ohne WLAN erreicht Ihr Unternehmen über den Computer, an den es angeschlossen ist, solange diese App dort geöffnet bleibt.",
+  "devicesUsbNone": "An diesem Computer ist kein Terminal angeschlossen.",
+  "devicesUsbConnect": "Über diesen Computer verbinden",
+  "devicesUsbStop": "Beenden",
+  "devicesUsbWaiting": "Über diesen Computer verbunden. Es wird gewartet, bis das Terminal sagt, welches es ist.",
+  "devicesUsbBoard": "Terminal {id}, Firmware {firmware}: über diesen Computer verbunden",
+  "devicesUsbFailed": "Dieser Anschluss konnte nicht geöffnet werden. Prüfen Sie das Kabel oder schließen Sie eine andere App, die ihn nutzt."
 }

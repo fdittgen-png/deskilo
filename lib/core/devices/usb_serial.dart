@@ -3,6 +3,7 @@
 // #4906 -- the cable to a board, as the app sees it: a serial port of this computer that carries the board's frames. Our
 // own small interface, no plugin (a plugin would compile native code into every Android build): termios through FFI on
 // macOS and Linux, the Win32 API on Windows, and none on the web. The right one is chosen by a conditional import.
+import 'usb_link_relay.dart' show UsbLinkConnect;
 import 'usb_serial_none.dart'
     if (dart.library.ffi) 'usb_serial_native.dart'
     as platform;
@@ -32,3 +33,6 @@ abstract interface class UsbSerialPorts {
 
 /// This computer's serial ports, or none where the platform has no cable (the web).
 UsbSerialPorts? usbSerialPorts() => platform.usbSerialPorts();
+
+/// How this computer opens a connection to the installation for a board's stream, or none (the web).
+UsbLinkConnect? usbLinkConnect() => platform.usbLinkConnect();

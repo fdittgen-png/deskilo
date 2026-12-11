@@ -8,6 +8,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:deskilo/core/devices/data/usb_link_hello.dart';
 import 'package:deskilo/core/devices/usb_link_frame.dart';
 import 'package:deskilo/core/devices/usb_link_relay.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,11 +39,8 @@ class _Socket implements UsbLinkSocket {
 }
 
 class _Rig {
-  _Rig({
-    this.reachable = true,
-    this.slowSockets = false,
-    Duration? connectDelay,
-  }) : _connectDelay = connectDelay ?? Duration.zero {
+  _Rig({this.reachable = true, this.slowSockets = false, bool held = false})
+    : _gate = held ? Completer<void>() : null {
     relay = UsbLinkRelay(
       fromBoard: cable.stream,
       toBoard: (b) {
@@ -52,7 +50,8 @@ class _Rig {
       },
       connect: (host, port) async {
         if (!reachable) throw StateError('no route');
-        await Future<void>.delayed(_connectDelay);
+        // a held rig opens its sockets only once the test lets it: an open stays in progress as long as it holds
+        await _gate?.future;
         connected.add('$host:$port');
         final s = _Socket(slow: slowSockets);
         sockets.add(s);
@@ -64,7 +63,14 @@ class _Rig {
 
   final bool reachable;
   final bool slowSockets;
-  final Duration _connectDelay;
+  final Completer<void>? _gate;
+
+  /// The sockets held open so far are opened.
+  Future<void> release() async {
+    _gate?.complete();
+    await pumpEventQueue();
+  }
+
   final cable = StreamController<List<int>>();
   final reader = UsbLinkReader();
   final board = <UsbLinkFrame>[];
@@ -140,10 +146,10 @@ void main() {
   });
 
   test('two opens of one stream racing end with exactly one socket', () async {
-    rig = _Rig(connectDelay: const Duration(milliseconds: 50));
+    rig = _Rig(held: true);
     await rig.open(1);
     await rig.open(1);
-    await Future<void>.delayed(const Duration(milliseconds: 120));
+    await rig.release();
     expect(rig.sockets, hasLength(1));
     expect(rig.relay.openStreams, 1);
     expect(
@@ -182,7 +188,7 @@ void main() {
   test(
     'data on a stream never opened, or not yet accepted, is refused',
     () async {
-      rig = _Rig(connectDelay: const Duration(milliseconds: 50));
+      rig = _Rig(held: true);
       await rig.send(5, UsbLinkKind.data, [1, 2, 3]);
       await rig.open(6);
       await rig.send(6, UsbLinkKind.data, [1]);
@@ -190,15 +196,15 @@ void main() {
         (5, UsbLinkKind.error, UsbLinkRefusals.unknownStream),
         (6, UsbLinkKind.error, UsbLinkRefusals.unknownStream),
       ]);
-      await Future<void>.delayed(const Duration(milliseconds: 80));
+      await rig.release();
     },
   );
 
   test('a stream closed while its socket is opened keeps no socket', () async {
-    rig = _Rig(connectDelay: const Duration(milliseconds: 50));
+    rig = _Rig(held: true);
     await rig.open(1);
     await rig.send(1, UsbLinkKind.close, const []);
-    await Future<void>.delayed(const Duration(milliseconds: 120));
+    await rig.release();
     expect(rig.sockets.single.closed, isTrue);
     expect(rig.relay.openStreams, 0);
   });
@@ -256,14 +262,14 @@ void main() {
 
   test('the hello names the board for display; a cable that ends ends every stream', () async {
     rig = _Rig();
-    final hellos = <UsbLinkHello>[];
+    final hellos = <UsbLinkBoardHello>[];
     rig.relay.hellos.listen(hellos.add);
     await rig.send(
       0,
       UsbLinkKind.hello,
       utf8.encode('{"id":"a2fa6c72","fw":"1.4.0"}'),
     );
-    expect(hellos.single['id'], 'a2fa6c72');
+    expect(hellos.single.id, 'a2fa6c72');
     await rig.open(1);
     expect(rig.relay.openStreams, 1);
     await rig.cable.close();

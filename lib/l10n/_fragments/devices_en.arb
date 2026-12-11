@@ -432,5 +432,45 @@
         "type": "String"
       }
     }
+  },
+  "devicesUsbTitle": "Boards on this computer",
+  "@devicesUsbTitle": {
+    "description": "#4906 Settings \u203a Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbHint": "A board without Wi-Fi reaches your business through the computer it is plugged into, while this app stays open on it.",
+  "@devicesUsbHint": {
+    "description": "#4906 Settings \u203a Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbNone": "No board is plugged into this computer.",
+  "@devicesUsbNone": {
+    "description": "#4906 Settings \u203a Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbConnect": "Connect through this computer",
+  "@devicesUsbConnect": {
+    "description": "#4906 Settings \u203a Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbStop": "Stop",
+  "@devicesUsbStop": {
+    "description": "#4906 Settings \u203a Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbWaiting": "Connected through this computer. Waiting for the board to say which it is.",
+  "@devicesUsbWaiting": {
+    "description": "#4906 Settings \u203a Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbBoard": "Board {id}, firmware {firmware}: connected through this computer",
+  "@devicesUsbBoard": {
+    "description": "#4906 Settings \u203a Devices: boards connected through this computer over USB",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "firmware": {
+        "type": "String"
+      }
+    }
+  },
+  "devicesUsbFailed": "This port could not be opened. Check the cable, or close another app that uses it.",
+  "@devicesUsbFailed": {
+    "description": "#4906 Settings \u203a Devices: boards connected through this computer over USB"
   }
 }

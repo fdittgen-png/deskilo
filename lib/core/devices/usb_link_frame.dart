@@ -9,6 +9,7 @@ import 'dart:typed_data';
 import 'package:meta/meta.dart' show immutable, visibleForTesting;
 
 /// The format's version; a frame of another one is refused.
+@visibleForTesting
 const int usbLinkVersion = 1;
 
 /// The most bytes a frame carries.
@@ -53,7 +54,7 @@ class UsbLinkFrame {
       ])
       ..add(payload);
     final bytes = body.toBytes();
-    final c = usbLinkCrc16(bytes);
+    final c = _crc16(bytes);
     final framed = Uint8List.fromList([...bytes, c >> 8, c & 0xFF]);
     return Uint8List.fromList([..._cobsEncode(framed), 0]);
   }
@@ -63,6 +64,7 @@ class UsbLinkFrame {
 typedef UsbLinkDecoded = ({UsbLinkFrame? frame, UsbLinkRefusal? refusal});
 
 /// One frame from [wire], the bytes between two delimiters (the 0x00 not included).
+@visibleForTesting
 UsbLinkDecoded decodeUsbLinkFrame(List<int> wire) {
   final body = _cobsDecode(wire);
   if (body == null) return (frame: null, refusal: UsbLinkRefusal.cobs);
@@ -74,7 +76,7 @@ UsbLinkDecoded decodeUsbLinkFrame(List<int> wire) {
     return (frame: null, refusal: UsbLinkRefusal.length);
   }
   final crc = (body[_header + len] << 8) | body[_header + len + 1];
-  if (crc != usbLinkCrc16(body.sublist(0, _header + len))) {
+  if (crc != _crc16(body.sublist(0, _header + len))) {
     return (frame: null, refusal: UsbLinkRefusal.crc);
   }
   if (body[0] != usbLinkVersion) {
@@ -94,7 +96,7 @@ UsbLinkDecoded decodeUsbLinkFrame(List<int> wire) {
 }
 
 /// CRC-16/CCITT-FALSE (polynomial 0x1021, start 0xFFFF).
-int usbLinkCrc16(List<int> data) {
+int _crc16(List<int> data) {
   var c = 0xFFFF;
   for (final b in data) {
     c ^= b << 8;

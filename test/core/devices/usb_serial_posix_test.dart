@@ -17,6 +17,8 @@ import 'package:deskilo/core/devices/usb_link_frame.dart';
 import 'package:deskilo/core/devices/usb_serial_native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/real_async.dart';
+
 typedef _OpenptyC = Int32 Function(
   Pointer<Int32>,
   Pointer<Int32>,
@@ -70,21 +72,24 @@ void _boardWrite(int fd, List<int> data) {
   c.free(buf);
 }
 
-/// What the board's end reads, until [want] bytes came or the limit passed.
+/// What the board's end reads, polled in real time until [want] bytes came (untilReal fails the test past its limit).
 Future<List<int>> _boardRead(int fd, int want) async {
   final c = PosixLibc.instance;
   final out = <int>[];
   final buf = c.malloc(4096);
-  final until = DateTime.now().add(_limit);
-  while (out.length < want && DateTime.now().isBefore(until)) {
-    final n = c.read(fd, buf, 4096);
-    if (n > 0) {
-      out.addAll(buf.asTypedList(n));
-    } else {
-      await Future<void>.delayed(const Duration(milliseconds: 5));
-    }
+  try {
+    await untilReal(
+      () {
+        final n = c.read(fd, buf, 4096);
+        if (n > 0) out.addAll(buf.asTypedList(n));
+        return out.length >= want;
+      },
+      what: 'the board reading $want bytes',
+      timeout: _limit,
+    );
+  } finally {
+    c.free(buf);
   }
-  c.free(buf);
   return out;
 }
 

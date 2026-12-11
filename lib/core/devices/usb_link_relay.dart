@@ -9,6 +9,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import '../trace/trace_logger.dart';
+import 'data/usb_link_hello.dart';
 import 'usb_link_frame.dart';
 
 /// A connection of this computer to the installation: bytes in, bytes out (done when written), an end.
@@ -30,8 +32,6 @@ abstract final class UsbLinkRefusals {
   static const overflow = 'overflow';
 }
 
-/// What the board said of itself in its hello. Unauthenticated: shown to a person, never trusted for a decision.
-typedef UsbLinkHello = Map<String, Object?>;
 
 /// Relays one board's streams between its cable ([fromBoard] / [toBoard]) and the installation at [installationHost].
 class UsbLinkRelay {
@@ -60,16 +60,20 @@ class UsbLinkRelay {
   final _opening = <int>{};
   final _writes = <int, Future<void>>{};
   final _queued = <int, int>{};
-  final _hello = StreamController<UsbLinkHello>.broadcast();
+  final _hello = StreamController<UsbLinkBoardHello>.broadcast();
   Future<void> _cableOut = Future<void>.value();
   StreamSubscription<List<int>>? _cable;
   bool _stopped = false;
+  final _done = Completer<void>();
 
   /// The board's hellos: who is on the cable, for the app to show it (never to decide by).
-  Stream<UsbLinkHello> get hellos => _hello.stream;
+  Stream<UsbLinkBoardHello> get hellos => _hello.stream;
 
   /// The streams open now.
   int get openStreams => _sockets.length;
+
+  /// Done when the relay stopped: its cable ended, or [stop] was called.
+  Future<void> get done => _done.future;
 
   /// Starts reading the cable; [stop] ends every stream.
   void start() => _cable ??= fromBoard.listen((bytes) {
@@ -90,18 +94,13 @@ class UsbLinkRelay {
     for (final s in open) {
       await s.close();
     }
+    if (!_done.isCompleted) _done.complete();
   }
 
   void _take(UsbLinkFrame f) {
     switch (f.kind) {
       case UsbLinkKind.hello:
-        try {
-          _hello.add(
-            (jsonDecode(utf8.decode(f.payload)) as Map).cast<String, Object?>(),
-          );
-        } on FormatException {
-          // a hello that is not JSON names nobody: the streams still work
-        }
+        if (UsbLinkBoardHello.fromPayload(f.payload) case final hello?) _hello.add(hello);
       case UsbLinkKind.open:
         unawaited(
           _open(f.stream, utf8.decode(f.payload, allowMalformed: true)),
@@ -142,8 +141,9 @@ class UsbLinkRelay {
     final UsbLinkSocket socket;
     try {
       socket = await connect(host, 443);
-    } on Object {
-      // trace-exempt: the board is told, as a lost network tells it, and tries again on its own schedule
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('devices', 'a board stream could not reach the installation', error: e, stackTrace: st);
+      // the board is told, as a lost network tells it, and tries again on its own schedule
       if (_opening.remove(stream)) {
         _send(
           stream,
@@ -179,8 +179,8 @@ class UsbLinkRelay {
           _send(stream, UsbLinkKind.close, const []);
         }
       },
-      onError: (Object _) {
-        // trace-exempt: an installation that drops the connection ends the stream for the board, nothing more
+      onError: (Object e, StackTrace st) {
+        TraceLogger.instance.warn('devices', 'the installation dropped a board stream', error: e, stackTrace: st);
         if (_sockets.remove(stream) != null) {
           _send(
             stream,
