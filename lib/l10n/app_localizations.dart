@@ -33240,6 +33240,18 @@ abstract class AppLocalizations {
   /// **'Legal notes'**
   String get invoicingLegalNotes;
 
+  /// #4860 — the month to invoice: the months that become credit notes (a negative total), their count and amount as a positive figure. {amount} arrives formatted: the amounts per currency, as the app formats money.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 credit note {amount}} other{{count} credit notes {amount}}}'**
+  String invoicingMonthCreditNotes(int count, String amount);
+
+  /// #4860 — the month to invoice: the months that become invoices, their count and amount, never netted with the credit notes. {amount} arrives formatted: the amounts per currency, as the app formats money.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 invoice {amount}} other{{count} invoices {amount}}}'**
+  String invoicingMonthInvoices(int count, String amount);
+
   /// #3587 More menu
   ///
   /// In en, this message translates to:
