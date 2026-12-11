@@ -135,13 +135,13 @@ class MemberMoneyCard extends ConsumerWidget {
       key: const ValueKey('member-money'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        label(lexiconText(context, key: 'tabMoney', fallback: l10n.tabMoney)),
+        label(isSelf ? lexiconText(context, key: 'tabMoney', fallback: l10n.tabMoney) : l10n.memberFinancesHeading),
         // The one number the question is really about. The shared card,
         // not a second rendering of the same arithmetic — a profile that
         // computed the position itself is a profile that can disagree
         // with the Money tab.
         if (account != null && account.isNotable)
-          AccountCard(account: account, currencyCode: currencyCode),
+          AccountCard(account: account, currencyCode: currencyCode, theirs: !isSelf),
         if (account != null && !account.isNotable)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),

@@ -173,11 +173,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accountCardTitle => 'Il suo conto';
 
   @override
+  String get accountCardTitleTheirs => 'Conto del membro';
+
+  @override
   String get accountCredit => 'Credito disponibile';
 
   @override
   String get accountImputationHint =>
       'Il suo credito può saldare le fatture aperte: lo spazio lo imputa durante la riconciliazione dei pagamenti.';
+
+  @override
+  String get accountImputationHintTheirs =>
+      'Il credito del membro può saldare le fatture aperte: lo spazio lo imputa durante la riconciliazione dei pagamenti.';
 
   @override
   String get accountInvoiceIssued => 'Fattura emessa';
@@ -26013,6 +26020,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get memberEInvoiceAddressNone => 'Non indicato';
 
   @override
+  String get memberFinancesHeading => 'Finanze';
+
+  @override
   String get memberHomeSiteDefault => 'Indirizzo dello spazio';
 
   @override
@@ -26163,8 +26173,7 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Tutte le prenotazioni ($count)',
-      one: 'Tutte le prenotazioni ($count)',
+      other: 'Tutte le prenotazioni ($count in arrivo)',
     );
     return '$_temp0';
   }
@@ -36092,6 +36101,11 @@ class AppLocalizationsIt extends AppLocalizations {
       zero: 'Nessuno',
     );
     return '$_temp0';
+  }
+
+  @override
+  String rolesPeopleWithPaused(String people, int paused) {
+    return '$people · $paused in pausa';
   }
 
   @override

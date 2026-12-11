@@ -392,6 +392,12 @@ abstract class AppLocalizations {
   /// **'Your account'**
   String get accountCardTitle;
 
+  /// #4846: the account card on another member's page
+  ///
+  /// In en, this message translates to:
+  /// **'Their account'**
+  String get accountCardTitleTheirs;
+
   /// Account card: unconsumed credit spendable on open invoices
   ///
   /// In en, this message translates to:
@@ -403,6 +409,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your credit can settle open invoices — the workspace applies it when matching payments.'**
   String get accountImputationHint;
+
+  /// #4846: the credit hint on the account card of another member's page
+  ///
+  /// In en, this message translates to:
+  /// **'Their credit can settle open invoices — the workspace applies it when matching payments.'**
+  String get accountImputationHintTheirs;
 
   /// Shown as a text in account activity screen (money).
   ///
@@ -40971,6 +40983,12 @@ abstract class AppLocalizations {
   /// **'Not stated'**
   String get memberEInvoiceAddressNone;
 
+  /// #4846: heading of the money section on a member's page read by someone else
+  ///
+  /// In en, this message translates to:
+  /// **'Finances'**
+  String get memberFinancesHeading;
+
   /// #945 sites: memberHomeSiteDefault
   ///
   /// In en, this message translates to:
@@ -41220,7 +41238,7 @@ abstract class AppLocalizations {
   /// #4069 — under a member's next bookings: opens the calendar filtered to them, with how many they have.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{All bookings ({count})} other{All bookings ({count})}}'**
+  /// **'{count, plural, other{All bookings ({count} upcoming)}}'**
   String memberPageAllBookings(int count);
 
   /// Shown as a text in member header cards (members). Placeholders: {seat} (String), {time} (String).
@@ -57056,6 +57074,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{Nobody} one{1 person} other{{count} people}}'**
   String rolesPeopleCount(int count);
+
+  /// #4846: a role's active holders, then how many paused members hold it too (left out of the count)
+  ///
+  /// In en, this message translates to:
+  /// **'{people} · {paused} paused'**
+  String rolesPeopleWithPaused(String people, int paused);
 
   /// Roles screen title (#513)
   ///

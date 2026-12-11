@@ -16,12 +16,16 @@ class AccountCard extends StatelessWidget {
     super.key,
     required this.account,
     required this.currencyCode,
+    this.theirs = false,
     this.collapsible = false,
   });
 
   final MemberAccount account;
   final String currencyCode;
   final bool collapsible;
+
+  /// #4846 -- read by someone other than its member: it says "their account".
+  final bool theirs;
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +75,7 @@ class AccountCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              l10n.accountCardTitle,
+              theirs ? l10n.accountCardTitleTheirs : l10n.accountCardTitle,
               style: theme.textTheme.titleSmall
                   ?.copyWith(fontWeight: FontWeight.bold),
             ),
@@ -109,7 +113,7 @@ class AccountCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.xs),
                 child: Text(
-                  l10n.accountImputationHint,
+                  theirs ? l10n.accountImputationHintTheirs : l10n.accountImputationHint,
                   style: theme.textTheme.bodySmall
                       ?.copyWith(color: scheme.onSurfaceVariant),
                 ),
@@ -121,7 +125,7 @@ class AccountCard extends StatelessWidget {
       key: const ValueKey('account-card'),
       child: collapsible ? ExpansionTile(
         key: const ValueKey('money-account-details'),
-        title: Text(labels.accountCardTitle),
+        title: Text(theirs ? labels.accountCardTitleTheirs : labels.accountCardTitle),
         subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(labels.uxMoneyAllPeriods),
           Text(currency.formatMinor(net), style: theme.textTheme.titleMedium?.copyWith(color: netColor)),

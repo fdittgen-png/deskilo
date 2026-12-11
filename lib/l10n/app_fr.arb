@@ -131,6 +131,7 @@
   "@accountCardTitle": {
     "description": "Money tab: title of the cross-month account position card (#512)"
   },
+  "accountCardTitleTheirs": "Compte du membre",
   "accountCredit": "Avoir disponible",
   "@accountCredit": {
     "description": "Account card: unconsumed credit spendable on open invoices"
@@ -139,6 +140,7 @@
   "@accountImputationHint": {
     "description": "Account card hint shown when credit and open invoices coexist (#512)"
   },
+  "accountImputationHintTheirs": "L'avoir du membre peut solder les factures ouvertes — l'espace l'impute lors du rapprochement des paiements.",
   "accountInvoiceIssued": "Facture émise",
   "accountInvoiceRegrouped": "Inclus dans une facture de regroupement",
   "accountInvoiceVoided": "Facture annulée",
@@ -15010,6 +15012,7 @@
   "@memberEInvoiceAddressNone": {
     "description": "#2358 member page: no address stated"
   },
+  "memberFinancesHeading": "Finances",
   "memberHomeSiteDefault": "Adresse de l'espace",
   "@memberHomeSiteDefault": {
     "description": "#945 sites: memberHomeSiteDefault"
@@ -15100,7 +15103,7 @@
   "memberOveragePolicyLabel": "Quand les jours sont épuisés",
   "memberOveragePolicyTooltip": "Dépassement",
   "memberPageAddService": "Ajouter un service",
-  "memberPageAllBookings": "{count, plural, one{Toutes les réservations ({count})} other{Toutes les réservations ({count})}}",
+  "memberPageAllBookings": "{count, plural, other{Toutes les réservations ({count} à venir)}}",
   "memberPageCheckedIn": "Pointé · {seat} · depuis {time}",
   "@memberPageCheckedIn": {
     "placeholders": {
@@ -21047,6 +21050,7 @@
     "description": "#2085 giving roles: rolesOwnRolesLink"
   },
   "rolesPeopleCount": "{count, plural, =0{Personne} one{{count} personne} other{{count} personnes}}",
+  "rolesPeopleWithPaused": "{people} · {paused} en pause",
   "rolesTitle": "Rôles",
   "@rolesTitle": {
     "description": "Roles screen title (#513)"

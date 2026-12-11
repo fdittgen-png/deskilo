@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4069 — a member's page shows their next bookings up to the kit's limit
-// (`KitMetrics.previewRows`), then "All bookings (14)", which opens the
+// (`KitMetrics.previewRows`), then "All bookings (14 upcoming)", which opens the
 // calendar filtered to that member: the desk calendar and the phone hub
 // both read `/calendar?member=ID`. A member with no booking gets nothing
 // extra.
@@ -66,12 +66,12 @@ Finder get _rows => find.byWidgetPredicate(
 
 void main() {
   testWidgets('fourteen bookings: the next one, the kit\'s few after it, and '
-      '"All bookings (14)"', (tester) async {
+      '"All bookings (14 upcoming)"', (tester) async {
     final opened = await _pump(tester, _bookings(14));
     expect(_rows, findsNWidgets(KitMetrics.previewRows));
     final all = find.byKey(const ValueKey('member-page-all-bookings'));
     expect(
-      find.descendant(of: all, matching: find.text('All bookings (14)')),
+      find.descendant(of: all, matching: find.text('All bookings (14 upcoming)')),
       findsOneWidget,
     );
     await tester.tap(all);

@@ -34,13 +34,14 @@ const _ana = Member(
 Future<FakeWorkspaceRepository> _pump(
   WidgetTester tester, {
   Set<WorkspacePermission>? permissions,
+  List<Member> others = const [_ana],
 }) async {
   tester.view.physicalSize = const Size(1440, 900);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final workspace = FakeWorkspaceRepository.withWorkspace()
-    ..otherMembers.add(_ana)
-    ..memberNames = {'member-1': 'Flo', 'member-2': 'Ana'};
+    ..otherMembers.addAll(others)
+    ..memberNames = {'member-1': 'Flo', 'member-2': 'Ana', 'member-3': 'Eli'};
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -80,6 +81,30 @@ void main() {
     final admin = find.byKey(const ValueKey('roles-desk-role-admin'));
     expect(
       find.descendant(of: admin, matching: find.text('1 person')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('#4846 -- a paused holder is left out of the count and named beside it', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      others: const [
+        _ana,
+        Member(
+          id: 'member-3',
+          workspaceId: 'ws-1',
+          userId: 'user-3',
+          isAdmin: true,
+          isOwner: false,
+          status: MemberStatus.paused,
+        ),
+      ],
+    );
+    final admin = find.byKey(const ValueKey('roles-desk-role-admin'));
+    expect(
+      find.descendant(of: admin, matching: find.text('1 person · 1 paused')),
       findsOneWidget,
     );
   });

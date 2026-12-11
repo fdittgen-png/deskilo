@@ -228,6 +228,10 @@
   "@accountCardTitle": {
     "description": "Money tab: title of the cross-month account position card (#512)"
   },
+  "accountCardTitleTheirs": "Their account",
+  "@accountCardTitleTheirs": {
+    "description": "#4846: the account card on another member's page"
+  },
   "accountCredit": "Credit on account",
   "@accountCredit": {
     "description": "Account card: unconsumed credit spendable on open invoices"
@@ -235,6 +239,10 @@
   "accountImputationHint": "Your credit can settle open invoices — the workspace applies it when matching payments.",
   "@accountImputationHint": {
     "description": "Account card hint shown when credit and open invoices coexist (#512)"
+  },
+  "accountImputationHintTheirs": "Their credit can settle open invoices — the workspace applies it when matching payments.",
+  "@accountImputationHintTheirs": {
+    "description": "#4846: the credit hint on the account card of another member's page"
   },
   "accountInvoiceIssued": "Invoice issued",
   "@accountInvoiceIssued": {
@@ -33945,6 +33953,10 @@
   "@memberEInvoiceAddressNone": {
     "description": "#2358 member page: no address stated"
   },
+  "memberFinancesHeading": "Finances",
+  "@memberFinancesHeading": {
+    "description": "#4846: heading of the money section on a member's page read by someone else"
+  },
   "memberHomeSiteDefault": "Workspace address",
   "@memberHomeSiteDefault": {
     "description": "#945 sites: memberHomeSiteDefault"
@@ -34134,7 +34146,7 @@
   "@memberPageAddService": {
     "description": "Shown as a button or chip label in member activity tiles (members)."
   },
-  "memberPageAllBookings": "{count, plural, one{All bookings ({count})} other{All bookings ({count})}}",
+  "memberPageAllBookings": "{count, plural, other{All bookings ({count} upcoming)}}",
   "@memberPageAllBookings": {
     "description": "#4069 — under a member's next bookings: opens the calendar filtered to them, with how many they have.",
     "placeholders": {
@@ -46714,6 +46726,20 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "rolesPeopleWithPaused": "{people} · {paused} paused",
+  "@rolesPeopleWithPaused": {
+    "description": "#4846: a role's active holders, then how many paused members hold it too (left out of the count)",
+    "placeholders": {
+      "people": {
+        "type": "String",
+        "example": "Nobody"
+      },
+      "paused": {
+        "type": "int",
+        "example": "1"
       }
     }
   },

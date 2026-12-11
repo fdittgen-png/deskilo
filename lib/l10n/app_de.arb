@@ -131,6 +131,7 @@
   "@accountCardTitle": {
     "description": "Money tab: title of the cross-month account position card (#512)"
   },
+  "accountCardTitleTheirs": "Konto des Mitglieds",
   "accountCredit": "Guthaben auf dem Konto",
   "@accountCredit": {
     "description": "Account card: unconsumed credit spendable on open invoices"
@@ -139,6 +140,7 @@
   "@accountImputationHint": {
     "description": "Account card hint shown when credit and open invoices coexist (#512)"
   },
+  "accountImputationHintTheirs": "Das Guthaben des Mitglieds kann offene Rechnungen begleichen — der Space rechnet es beim Zuordnen der Zahlungen an.",
   "accountInvoiceIssued": "Rechnung ausgestellt",
   "accountInvoiceRegrouped": "In einer Sammelrechnung enthalten",
   "accountInvoiceVoided": "Rechnung storniert",
@@ -15010,6 +15012,7 @@
   "@memberEInvoiceAddressNone": {
     "description": "#2358 member page: no address stated"
   },
+  "memberFinancesHeading": "Finanzen",
   "memberHomeSiteDefault": "Adresse des Arbeitsbereichs",
   "@memberHomeSiteDefault": {
     "description": "#945 sites: memberHomeSiteDefault"
@@ -15100,7 +15103,7 @@
   "memberOveragePolicyLabel": "Wenn die Tage aufgebraucht sind",
   "memberOveragePolicyTooltip": "Mehrverbrauch",
   "memberPageAddService": "Leistung hinzufügen",
-  "memberPageAllBookings": "{count, plural, one{Alle Buchungen ({count})} other{Alle Buchungen ({count})}}",
+  "memberPageAllBookings": "{count, plural, other{Alle Buchungen ({count} anstehend)}}",
   "memberPageCheckedIn": "Eingecheckt · {seat} · seit {time}",
   "@memberPageCheckedIn": {
     "placeholders": {
@@ -21047,6 +21050,7 @@
     "description": "#2085 giving roles: rolesOwnRolesLink"
   },
   "rolesPeopleCount": "{count, plural, =0{Niemand} one{1 Person} other{{count} Personen}}",
+  "rolesPeopleWithPaused": "{people} · {paused} pausiert",
   "rolesTitle": "Rollen",
   "@rolesTitle": {
     "description": "Roles screen title (#513)"

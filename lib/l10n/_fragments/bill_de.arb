@@ -72,6 +72,9 @@
   "@billCreditNoteRefunded": {
     "description": "Bill credit-note card: the refund was validated and paid out"
   },
+  "memberFinancesHeading": "Finanzen",
+  "accountCardTitleTheirs": "Konto des Mitglieds",
+  "accountImputationHintTheirs": "Das Guthaben des Mitglieds kann offene Rechnungen begleichen — der Space rechnet es beim Zuordnen der Zahlungen an.",
   "accountCardTitle": "Ihr Konto",
   "@accountCardTitle": {
     "description": "Money tab: title of the cross-month account position card (#512)"

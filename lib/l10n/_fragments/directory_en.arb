@@ -193,7 +193,7 @@
   "@memberPageNowHeading": {
     "description": "Shown as a text in member header cards (members)."
   },
-  "memberPageAllBookings": "{count, plural, one{All bookings ({count})} other{All bookings ({count})}}",
+  "memberPageAllBookings": "{count, plural, other{All bookings ({count} upcoming)}}",
   "directorySearchLabel": "Search by name or e-mail",
   "directorySearchNone": "No one matches “{query}”",
   "@memberPageAllBookings": {

@@ -38,6 +38,7 @@ final Map<String, _Getter> _getters = {
 
 Map<String, _Getter> _part0() => {
   'accessoriesInactive': (l) => l.accessoriesInactive,
+  'accountImputationHintTheirs': (l) => l.accountImputationHintTheirs,
   'accountingExportProfileCostCentreInvalid': (l) => l.accountingExportProfileCostCentreInvalid,
   'accountingExportProfileWholeBusiness': (l) => l.accountingExportProfileWholeBusiness,
   'accountingExportProfilesSubtitle': (l) => l.accountingExportProfilesSubtitle,
@@ -4558,6 +4559,7 @@ Map<String, _Getter> _part8() => {
 
 Map<String, _Getter> _part9() => {
   'aboutSupportTitle': (l) => l.aboutSupportTitle,
+  'accountCardTitleTheirs': (l) => l.accountCardTitleTheirs,
   'accountingExportContextNotReady': (l) => l.accountingExportContextNotReady,
   'accountingExportsAgain': (l) => l.accountingExportsAgain,
   'accountingJournalBank': (l) => l.accountingJournalBank,
@@ -9222,6 +9224,7 @@ Map<String, _Getter> _part18() => {
   'meOverviewAttentionViewDocument': (l) => l.meOverviewAttentionViewDocument,
   'meSpaceLastUsed': (l) => l.meSpaceLastUsed,
   'memberAllAdmins': (l) => l.memberAllAdmins,
+  'memberFinancesHeading': (l) => l.memberFinancesHeading,
   'memberPageGroupBilling': (l) => l.memberPageGroupBilling,
   'memberPlanEstimate': (l) => l.memberPlanEstimate,
   'membersChipOpen': (l) => l.membersChipOpen,
