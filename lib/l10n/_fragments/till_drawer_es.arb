@@ -11,7 +11,7 @@
   "tillDrawerCloseAction": "Contar y cerrar",
   "tillDrawerExpected": "Efectivo esperado: {amount}",
   "tillDrawerExpectedHidden": "El efectivo esperado se muestra después de contar el cajón.",
-  "tillDrawerBreakdown": "Fondo {float}, ventas {sales}, entradas {paidIn}, salidas {paidOut}",
+  "tillDrawerBreakdown": "Fondo {float}, ventas en efectivo {sales}, entradas {paidIn}, salidas {paidOut}",
   "tillDrawerLoadFailed": "No se pudieron leer las cajas.",
   "tillDrawerTillNewTitle": "Caja nueva",
   "tillDrawerTillName": "Nombre de la caja",

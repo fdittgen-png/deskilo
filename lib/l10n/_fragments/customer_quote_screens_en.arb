@@ -106,6 +106,61 @@
   "@quoteSend": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
   },
+  "quoteSendSavedTitle": "Send the quote as last saved?",
+  "@quoteSendSavedTitle": {
+    "description": "#4817 the question before a quote is sent from its page: it goes out as it was last saved"
+  },
+  "quoteSendSavedBody": "It goes out with these lines:",
+  "@quoteSendSavedBody": {
+    "description": "#4817 under the send question: the lines that will go out follow"
+  },
+  "quoteLineWithDetail": "{description}: {detail}",
+  "@quoteLineWithDetail": {
+    "description": "#4817 a quote line's description and how it reads (\"2 hours \u00d7 100.00 \u20ac\"); both arrive formatted",
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteLineReading": "{quantity} × {price}",
+  "@quoteLineReading": {
+    "description": "#4817 how a quote line reads: its quantity with its unit, times its unit price (both arrive formatted)",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteLineComesTo": "{line} = {amount}",
+  "@quoteLineComesTo": {
+    "description": "#4817 the editor: one line as entered and what it comes to before VAT (the amount arrives formatted)",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String",
+        "description": "the money, arrives formatted"
+      }
+    }
+  },
+  "quoteNetSoFar": "Before VAT: {amount}",
+  "@quoteNetSoFar": {
+    "description": "#4817 the editor: the lines' sum before VAT, while the quote is edited (VAT is set when it is sent; the amount arrives formatted)",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the money, arrives formatted"
+      }
+    }
+  },
   "quoteAmend": "Amend",
   "@quoteAmend": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"

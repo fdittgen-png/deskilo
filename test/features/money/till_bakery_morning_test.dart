@@ -44,13 +44,17 @@ Future<void> _tap(WidgetTester tester, Finder f) async {
 Future<void> _key(WidgetTester tester, String key) => _tap(tester, find.byKey(ValueKey(key)));
 
 /// The key of the bakery layout that sells [label].
-Finder _item(String label) => find.descendant(of: find.byKey(const ValueKey('till-layout-keys')), matching: find.text(label));
+// #4872 -- the layout's basket cell holds the till's basket, so a name is also a line there: the key is the button
+Finder _item(String label) =>
+    find.descendant(of: find.byKey(const ValueKey('till-layout-keys')), matching: find.widgetWithText(FilledButton, label));
 
 Future<void> _payExactAndNext(WidgetTester tester, String receipt) async {
   await _tap(tester, _item(_en.tillPayCash));
   await _key(tester, 'till-cash-exact');
   expect(find.text(_en.tillReceiptNumber(receipt)), findsOneWidget);
-  await _key(tester, 'till-next');
+  // #4820 -- one Next customer: the layout holds the key, so the sold basket offers none of its own
+  expect(find.byKey(const ValueKey('till-next')), findsNothing);
+  await _tap(tester, _item(_en.tillNextCustomer));
 }
 
 /// The till screen on the Demo's Bakery counter at [size], its layout shown when [layouts] is on.

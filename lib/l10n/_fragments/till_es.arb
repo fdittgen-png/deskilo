@@ -21,6 +21,8 @@
   "tillPayCash": "Cobrar en efectivo",
   "tillCashGiven": "Efectivo entregado",
   "tillCashExact": "Importe exacto",
+  "tillCashExactAmount": "Exacto: {amount}",
+  "tillCashQuick": "Importes rápidos",
   "tillCashShort": "El efectivo entregado es inferior al total.",
   "tillCashInvalid": "Introduzca el importe entregado como número.",
   "tillSoldTitle": "Vendido",

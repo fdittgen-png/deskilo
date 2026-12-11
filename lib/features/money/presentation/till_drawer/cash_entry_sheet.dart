@@ -65,7 +65,7 @@ class _EntryForm {
   String get _currency => _input.currency;
   String? get _linked => _paysOut ? _purchase : null;
   List<CashReason> _offered() => cashReasonsFor(_input.reasons, _kind);
-  int? _amount() => _format.readAmount(_fields.text('amount'), currency: _currency, allowNegative: false).minor;
+  int? _amount() => _format.readAmount(_fields.text('amount'), currency: _currency, allowNegative: true).minor; // #4820 a sign typed is refused in words by the rules
 
   AppFormSheet sheet() => AppFormSheet(
     title: _l10n.tillDrawerEntryTitle,

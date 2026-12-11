@@ -24,6 +24,7 @@ import '../period_label.dart';
 import 'invoice_detail_sheet.dart';
 import 'invoice_journey_view.dart';
 import 'invoice_overview.dart';
+import 'invoice_remaining_column.dart';
 import 'open_invoice_card.dart';
 
 /// #720 — the Invoices face lists MY documents right there, newest
@@ -337,6 +338,11 @@ class MyInvoicesTable extends ConsumerWidget {
           sortKey: (i) => i.totalCents,
           cell: (_, i) =>
               Text(format.moneyIn(i.currency).formatMinor(i.totalCents)),
+        ),
+        invoiceRemainingColumn(
+          context,
+          all: invoicesAsync.requireValue,
+          matches: matches,
         ),
       ],
     );

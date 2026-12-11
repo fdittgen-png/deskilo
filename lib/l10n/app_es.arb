@@ -3032,6 +3032,10 @@
       }
     }
   },
+  "billInvoiceCredited": "Abonado",
+  "@billInvoiceCredited": {
+    "description": "Invoice balance: what the credit notes citing the invoice gave back"
+  },
   "billInvoicePaid": "Pagado hasta ahora",
   "@billInvoicePaid": {
     "description": "Bill invoice card: validated instalments on a partially paid invoice"
@@ -4813,6 +4817,7 @@
   "counterSaleReference": "Referencia del terminal {reference}",
   "counterSaleRefund": "Devolver dinero",
   "counterSaleRefundAmount": "Importe (como máximo {left})",
+  "counterSaleRefundCardHint": "La venta se pagó con tarjeta: devuelva el dinero en el terminal de pago y regístrelo aquí como Otro.",
   "counterSaleRefundDone": "Devolución registrada.",
   "counterSaleRefundInvalid": "Un importe mayor que cero.",
   "counterSaleRefundSubmit": "Devolver",
@@ -18600,10 +18605,14 @@
   "quoteFieldValidUntil": "Válido hasta",
   "quoteIncomplete": "El presupuesto aún no está completo: {missing}.",
   "quoteIssuerRecordsNote": "Usted registra esta respuesta como emisor. No es la firma del cliente y no factura nada.",
+  "quoteLineComesTo": "{line} = {amount}",
+  "quoteLineReading": "{quantity} × {price}",
+  "quoteLineWithDetail": "{description}: {detail}",
   "quoteMakeOrder": "Crear el pedido",
   "@quoteMakeOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
   },
+  "quoteNetSoFar": "Antes de IVA: {amount}",
   "quoteNewTitle": "Nuevo presupuesto",
   "quoteNoCustomers": "Añada primero un cliente facturado: un presupuesto se hace para uno.",
   "quoteNotAllowedAction": "No puede hacer esto con los presupuestos de este negocio.",
@@ -18619,6 +18628,8 @@
   "quoteRevisionsTitle": "Revisiones",
   "quoteSaveDraft": "Guardar borrador",
   "quoteSend": "Enviar",
+  "quoteSendSavedBody": "Se envía con estas líneas:",
+  "quoteSendSavedTitle": "¿Enviar el presupuesto tal como se guardó por última vez?",
   "quoteSentAs": "Enviado como {reference}. Esta revisión nunca cambia.",
   "quoteSourceEmail": "Por correo electrónico",
   "quoteSourceOther": "Otra",
@@ -20509,6 +20520,7 @@
     "description": "Extend flow: picked time not after the current end (#574)"
   },
   "reservationLimitError": "Límite de reservas alcanzado — ya tiene el máximo de reservas abiertas.",
+  "reservationNotUsedRequestButton": "¿No la usó? Pedir que se quite de la factura",
   "reservationNoteCheckedOutAt": "Completada: salida registrada a las {time}.",
   "@reservationNoteCheckedOutAt": {
     "placeholders": {
@@ -21890,6 +21902,7 @@
   "sessionProductCategories": "Categorías de servicios que cubre",
   "sessionProductCategoriesHint": "Ninguna elegida: todos los servicios por sesión.",
   "sessionProductEdit": "Editar el producto",
+  "sessionProductEditedInCatalogue": "sus condiciones se cambian en el catálogo de abonos y bonos",
   "sessionProductItem": "Vendido en caja como",
   "sessionProductItemNone": "No se vende en caja",
   "sessionProductItemTaken": "Otro producto activo ya se vende como este artículo.",
@@ -24375,14 +24388,17 @@
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
   },
+  "standaloneUnitHoursCount": "{count, plural, one{{count} hora} other{{count} horas}}",
   "standaloneUnitJob": "trabajo",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
+  "standaloneUnitJobsCount": "{count, plural, one{{count} trabajo} other{{count} trabajos}}",
   "standaloneUnitPiece": "unidad",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
+  "standaloneUnitPiecesCount": "{count, plural, one{{count} pieza} other{{count} piezas}}",
   "statementDeskBalanceCredit": "A favor: este importe es a su favor",
   "statementDeskBalanceOwed": "Debido: usted debe este importe",
   "statementDeskBalanceSettled": "Saldado: no se debe nada",
@@ -27655,8 +27671,10 @@
   "tillBasketEmpty": "Toque un artículo para empezar una venta.",
   "tillBasketTitle": "Cesta",
   "tillCashExact": "Importe exacto",
+  "tillCashExactAmount": "Exacto: {amount}",
   "tillCashGiven": "Efectivo entregado",
   "tillCashInvalid": "Introduzca el importe entregado como número.",
+  "tillCashQuick": "Importes rápidos",
   "tillCashReasonChange": "Cambio",
   "tillCashReasonCountDifference": "Diferencia de recuento",
   "tillCashReasonCountingError": "Error de recuento",
@@ -27760,7 +27778,7 @@
   "tillDrawerBanked": "Llevado al banco",
   "tillDrawerBankedAbove": "El importe al banco no puede superar el efectivo contado.",
   "tillDrawerBankedHelp": "La parte del efectivo contado que se lleva al banco. Déjelo vacío si no hay.",
-  "tillDrawerBreakdown": "Fondo {float}, ventas {sales}, entradas {paidIn}, salidas {paidOut}",
+  "tillDrawerBreakdown": "Fondo {float}, ventas en efectivo {sales}, entradas {paidIn}, salidas {paidOut}",
   "tillDrawerCashAction": "Entrada o salida de efectivo",
   "tillDrawerChoose": "¿En qué caja vender?",
   "tillDrawerCloseAction": "Contar y cerrar",
@@ -28010,6 +28028,7 @@
     "description": "#4371 the till journal screen"
   },
   "tillKeyInStock": "{quantity} en existencias",
+  "tillKeyPrice": "{amount} por {unit}",
   "tillKeysEmpty": "Todavía no hay nada que vender. Añada primero artículos en el stock.",
   "tillKeysTitle": "Teclas rápidas",
   "@tillKeysTitle": {
@@ -28085,6 +28104,7 @@
   "tillLayoutKindUnknown": "Un elemento que esta aplicación no conoce",
   "tillLayoutLoadNew": "Cargar el nuevo diseño",
   "tillLayoutNewPublished": "Hay un nuevo diseño publicado para esta caja.",
+  "tillLayoutNoItemKey": "Ninguna tecla del diseño de esta caja vende un artículo. Añada teclas de artículo al diseño (Caja, luego Diseño) o añada artículos en el stock.",
   "tillLayoutNoRoom": "No hay sitio libre para este elemento en esta cuadrícula.",
   "tillLayoutNothingToSell": "Este diseño no tiene ninguna tecla de artículo ni de categoría: la caja y su terminal conservan las teclas que crean a partir de sus artículos. ¿Publicarlo de todos modos?",
   "tillLayoutOrientationTall": "Vertical",

@@ -6,11 +6,14 @@
 // cell lists before it says "N more".
 import 'package:deskilo/app/desk_calendar/bookings_csv.dart';
 import 'package:deskilo/app/desk_calendar/desk_calendar.dart';
+import 'package:deskilo/app/desk_calendar/desk_grid_rows.dart' show deskPlaceLabel;
 import 'package:deskilo/app/desk_calendar/desk_metrics.dart';
 import 'package:deskilo/app/desk_calendar/desk_month_grid.dart';
 import 'package:deskilo/features/plan/domain/floor_plan.dart';
 import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 
 Reservation _r(
@@ -35,11 +38,11 @@ Reservation _r(
   status: status,
 );
 
-Seat _seat(String id, {ResourceKind kind = ResourceKind.seat}) => Seat(
+Seat _seat(String id, {ResourceKind kind = ResourceKind.seat, String? name}) => Seat(
   id: id,
   workspaceId: 'ws',
   deskId: 'd',
-  name: 'Seat $id',
+  name: name ?? 'Seat $id',
   x: 0,
   y: 0,
   orientation: SeatOrientation.n,
@@ -208,6 +211,26 @@ void main() {
       ).map((p) => p.id),
       ['s2'],
     );
+  });
+
+  test('#4815 the places read in order, and a place named by a number alone says its kind', () {
+    final plan = FloorPlan(
+      levelId: 'L1',
+      offices: const [],
+      desks: const [],
+      seats: [_seat('a', name: '15'), _seat('b', name: '2'), _seat('c', name: '10', kind: ResourceKind.parking)],
+    );
+    final rows = deskPlaceRows(
+      plans: [plan],
+      filter: const DeskFilter(),
+      bookings: const [],
+      names: const {},
+      levelOf: const {},
+    );
+    expect(rows.map((p) => p.name), ['2', '10', '15']);
+    final l10n = lookupAppLocalizations(const Locale('en'));
+    expect(deskPlaceLabel(l10n, rows.first), '${l10n.spaceKindSeat} 2');
+    expect(deskPlaceLabel(l10n, rows[1]), '${l10n.reserveParkingStandard} 10');
   });
 
   group('the opening hours across the room', () {

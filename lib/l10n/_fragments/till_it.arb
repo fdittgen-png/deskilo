@@ -21,6 +21,8 @@
   "tillPayCash": "Incassare in contanti",
   "tillCashGiven": "Contanti dati",
   "tillCashExact": "Importo esatto",
+  "tillCashExactAmount": "Esatto: {amount}",
+  "tillCashQuick": "Importi rapidi",
   "tillCashShort": "I contanti dati sono inferiori al totale.",
   "tillCashInvalid": "Inserisca l'importo dato come numero.",
   "tillSoldTitle": "Venduto",

@@ -107,6 +107,19 @@
   "@tillCashExact": {
     "description": "#4366 the till"
   },
+  "tillCashExactAmount": "Exact: {amount}",
+  "@tillCashExactAmount": {
+    "description": "#4820 the cash window: the quick amount that is the total itself; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillCashQuick": "Quick amounts",
+  "@tillCashQuick": {
+    "description": "#4820 the cash window: the caption over the amounts a customer often hands over, the exact one first"
+  },
   "tillCashShort": "The cash given is less than the total.",
   "@tillCashShort": {
     "description": "#4366 the till"

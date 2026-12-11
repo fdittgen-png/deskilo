@@ -21,6 +21,8 @@
   "tillPayCash": "Bar kassieren",
   "tillCashGiven": "Gegeben",
   "tillCashExact": "Passend",
+  "tillCashExactAmount": "Passend: {amount}",
+  "tillCashQuick": "Schnellbeträge",
   "tillCashShort": "Der gegebene Betrag ist kleiner als die Summe.",
   "tillCashInvalid": "Geben Sie den gegebenen Betrag als Zahl ein.",
   "tillSoldTitle": "Verkauft",

@@ -191,6 +191,49 @@ void main() {
     },
   );
 
+  testWidgets(
+    '#4799: a share membership and a pass valid for months are named by their terms and never open this sheet',
+    (tester) async {
+      const share = SessionProduct(
+        id: 'p-share',
+        kind: SessionProductKind.membership,
+        name: 'Half the month',
+        priceMinor: 19000,
+        currency: 'EUR',
+        quotaPeriod: SessionQuotaPeriod.month,
+        unit: 'half_day',
+        validity: Validity.none,
+        sharePct: 50,
+        feeRule: 'share_band',
+      );
+      const months = SessionProduct(
+        id: 'p-months',
+        kind: SessionProductKind.sessionPass,
+        name: 'Ten in six months',
+        sessions: 10,
+        priceMinor: 12000,
+        currency: 'EUR',
+        validity: Validity.months,
+        validityMonths: 6,
+      );
+      await _pump(
+        tester,
+        products: InMemorySessionProducts(products: {'ws-1': [share, months, _ten]}),
+      );
+      expect(find.textContaining("of the month's open half days"), findsOneWidget);
+      expect(find.textContaining('Unlimited'), findsNothing);
+      expect(find.textContaining('valid 6 months'), findsOneWidget);
+      expect(find.textContaining('valid 0 days'), findsNothing);
+      expect(find.textContaining('passes and memberships catalogue'), findsNWidgets(2));
+
+      await tester.tap(_key('session-product-open-p-months'));
+      await tester.pump();
+      expect(_key('session-product-name'), findsNothing, reason: 'its terms are not this sheet\'s');
+      await _tap(tester, _key('session-product-open-p-ten'));
+      expect(_key('session-product-name'), findsOneWidget, reason: 'a plain pass still opens');
+    },
+  );
+
   testWidgets('the list and the sheet fit a phone', (tester) async {
     await _pump(
       tester,

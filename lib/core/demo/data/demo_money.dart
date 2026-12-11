@@ -152,10 +152,9 @@ class DemoMoney with DemoClaimsStore {
   /// #488 — the in-memory report-image library.
   final Map<String, List<int>> reportImages = {};
 
-  /// The immutable archive (0060); [createInvoice] mirrors the server's
-  /// numbering + fingerprint contract.
+  /// The immutable archive (0060); numbered by its series alone (demoDrawNumber, #4880).
   final invoices = <Invoice>[];
-  int nextInvoiceNumber = 1;
+  int nextInvoiceId = 1; // the id of the next document, never its number
 
   /// #454 — per-workspace invoice-PDF template.
   InvoicePdfTemplate pdfTemplate = InvoicePdfTemplate.empty;

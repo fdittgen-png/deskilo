@@ -3032,6 +3032,10 @@
       }
     }
   },
+  "billInvoiceCredited": "Avoirs déduits",
+  "@billInvoiceCredited": {
+    "description": "Invoice balance: what the credit notes citing the invoice gave back"
+  },
   "billInvoicePaid": "Déjà réglé",
   "@billInvoicePaid": {
     "description": "Bill invoice card: validated instalments on a partially paid invoice"
@@ -4813,6 +4817,7 @@
   "counterSaleReference": "Référence terminal {reference}",
   "counterSaleRefund": "Rembourser",
   "counterSaleRefundAmount": "Montant (au plus {left})",
+  "counterSaleRefundCardHint": "La vente a été payée par carte : rendez l'argent sur le terminal de paiement, puis enregistrez-le ici comme Autre.",
   "counterSaleRefundDone": "Remboursement enregistré.",
   "counterSaleRefundInvalid": "Un montant supérieur à zéro.",
   "counterSaleRefundSubmit": "Rembourser",
@@ -18600,10 +18605,14 @@
   "quoteFieldValidUntil": "Valable jusqu'au",
   "quoteIncomplete": "Le devis n'est pas encore complet : {missing}.",
   "quoteIssuerRecordsNote": "Vous enregistrez cette réponse comme émetteur. Ce n'est pas la signature du client, et elle ne facture rien.",
+  "quoteLineComesTo": "{line} = {amount}",
+  "quoteLineReading": "{quantity} × {price}",
+  "quoteLineWithDetail": "{description} : {detail}",
   "quoteMakeOrder": "Créer la commande",
   "@quoteMakeOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
   },
+  "quoteNetSoFar": "Hors TVA : {amount}",
   "quoteNewTitle": "Nouveau devis",
   "quoteNoCustomers": "Ajoutez d'abord un client facturé : un devis lui est destiné.",
   "quoteNotAllowedAction": "Vous ne pouvez pas faire cela avec les devis de cette activité.",
@@ -18619,6 +18628,8 @@
   "quoteRevisionsTitle": "Révisions",
   "quoteSaveDraft": "Enregistrer le brouillon",
   "quoteSend": "Envoyer",
+  "quoteSendSavedBody": "Il part avec ces lignes :",
+  "quoteSendSavedTitle": "Envoyer le devis tel qu’enregistré en dernier ?",
   "quoteSentAs": "Envoyé sous la référence {reference}. Cette révision ne change jamais.",
   "quoteSourceEmail": "Par e-mail",
   "quoteSourceOther": "Autre",
@@ -20509,6 +20520,7 @@
     "description": "Extend flow: picked time not after the current end (#574)"
   },
   "reservationLimitError": "Limite de réservations atteinte — vous détenez déjà le maximum de réservations ouvertes.",
+  "reservationNotUsedRequestButton": "Non utilisée ? Demander à la retirer de la facture",
   "reservationNoteCheckedOutAt": "Terminée : départ enregistré à {time}.",
   "@reservationNoteCheckedOutAt": {
     "placeholders": {
@@ -21890,6 +21902,7 @@
   "sessionProductCategories": "Catégories de services couvertes",
   "sessionProductCategoriesHint": "Aucune choisie : tous les services en séance.",
   "sessionProductEdit": "Modifier le produit",
+  "sessionProductEditedInCatalogue": "ses conditions se modifient dans le catalogue des abonnements et carnets",
   "sessionProductItem": "Vendu en caisse comme",
   "sessionProductItemNone": "Pas vendu en caisse",
   "sessionProductItemTaken": "Un autre produit actif est déjà vendu comme cet article.",
@@ -24375,14 +24388,17 @@
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
   },
+  "standaloneUnitHoursCount": "{count, plural, one{{count} heure} other{{count} heures}}",
   "standaloneUnitJob": "forfait",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
+  "standaloneUnitJobsCount": "{count, plural, one{{count} prestation} other{{count} prestations}}",
   "standaloneUnitPiece": "pièce",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
+  "standaloneUnitPiecesCount": "{count, plural, one{{count} pièce} other{{count} pièces}}",
   "statementDeskBalanceCredit": "Avoir : ce montant est en votre faveur",
   "statementDeskBalanceOwed": "Dû : vous devez ce montant",
   "statementDeskBalanceSettled": "Soldé : rien n'est dû",
@@ -27655,8 +27671,10 @@
   "tillBasketEmpty": "Touchez un article pour commencer une vente.",
   "tillBasketTitle": "Panier",
   "tillCashExact": "Compte juste",
+  "tillCashExactAmount": "Compte juste : {amount}",
   "tillCashGiven": "Espèces remises",
   "tillCashInvalid": "Saisissez le montant remis sous forme de nombre.",
+  "tillCashQuick": "Montants rapides",
   "tillCashReasonChange": "Monnaie",
   "tillCashReasonCountDifference": "Écart de comptage",
   "tillCashReasonCountingError": "Erreur de comptage",
@@ -27760,7 +27778,7 @@
   "tillDrawerBanked": "Déposé à la banque",
   "tillDrawerBankedAbove": "Le montant déposé ne peut pas dépasser les espèces comptées.",
   "tillDrawerBankedHelp": "La part des espèces comptées déposée à la banque. Laissez vide s'il n'y en a pas.",
-  "tillDrawerBreakdown": "Fond {float}, ventes {sales}, entrées {paidIn}, sorties {paidOut}",
+  "tillDrawerBreakdown": "Fond {float}, ventes en espèces {sales}, entrées {paidIn}, sorties {paidOut}",
   "tillDrawerCashAction": "Entrée ou sortie d'espèces",
   "tillDrawerChoose": "Vendre sur quelle caisse ?",
   "tillDrawerCloseAction": "Compter et fermer",
@@ -28010,6 +28028,7 @@
     "description": "#4371 the till journal screen"
   },
   "tillKeyInStock": "{quantity} en stock",
+  "tillKeyPrice": "{amount} par {unit}",
   "tillKeysEmpty": "Il n'y a encore rien à vendre. Ajoutez d'abord des articles dans le stock.",
   "tillKeysTitle": "Touches rapides",
   "@tillKeysTitle": {
@@ -28085,6 +28104,7 @@
   "tillLayoutKindUnknown": "Un élément que cette application ne connaît pas",
   "tillLayoutLoadNew": "Charger la nouvelle disposition",
   "tillLayoutNewPublished": "Une nouvelle disposition est publiée pour cette caisse.",
+  "tillLayoutNoItemKey": "Aucune touche de la disposition de cette caisse ne vend d'article. Ajoutez des touches d'article à la disposition (Caisse, puis Disposition), ou des articles dans le stock.",
   "tillLayoutNoRoom": "Il n'y a pas de place libre pour cet élément sur cette grille.",
   "tillLayoutNothingToSell": "Cette disposition n'a aucune touche d'article ni de catégorie : la caisse et son boîtier gardent les touches qu'ils font de vos articles. La publier quand même ?",
   "tillLayoutOrientationTall": "Portrait",

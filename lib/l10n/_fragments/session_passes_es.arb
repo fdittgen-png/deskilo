@@ -46,5 +46,6 @@
   "refusalSessionSaleWhole": "Un bono se vende entero: uno o varios, nunca una parte.",
   "@refusalSessionSaleWhole": {
     "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"
-  }
+  },
+  "sessionProductEditedInCatalogue": "sus condiciones se cambian en el catálogo de abonos y bonos"
 }

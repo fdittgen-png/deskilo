@@ -202,15 +202,14 @@ class FakeGuestPassRepository implements GuestPassRepository {
           occurredOn: draft.day,
         ),
       );
-      final n = money.nextInvoiceNumber++;
-      invoiceId = 'inv-guest-$n';
+      invoiceId = 'inv-guest-${money.nextInvoiceId++}';
       money.invoices.insert(
         0,
         Invoice(
           id: invoiceId,
           workspaceId: workspaceId,
           memberId: memberId,
-          number: 'INV-${at.year}-${n.toString().padLeft(4, '0')}',
+          number: demoDrawNumber(money, 'invoice'), // #4880 the space's one series
           issuedAt: at,
           period: period,
           title: period,

@@ -4,8 +4,8 @@
 // switches the widget tests turn (who may issue, a failure the next call raises, the calls made, the order a quote
 // became). The units read and write it; the repository extends it, so the tests' fields stay where they were.
 import '../../demo_table.dart';
-import '../fake_customer_orders.dart'
-    show DemoOrderOfQuote, demoFrozenLine, demoFrozenTotal;
+import '../fake_customer_orders.dart' show DemoOrderOfQuote;
+import 'demo_frozen_line.dart';
 import 'demo_quote_records.dart';
 import 'demo_quote_rules.dart';
 import 'demo_quotes_domain.dart';
