@@ -60,6 +60,10 @@
   "@billInvoiceRemaining": {
     "description": "Bill invoice card: what is still owed on a partially paid invoice"
   },
+  "billInvoiceCredited": "Abonado",
+  "@billInvoiceCredited": {
+    "description": "Invoice balance: what the credit notes citing the invoice gave back"
+  },
   "billCreditNoteDue": "El espacio le debe este importe: no tiene nada que pagar.",
   "@billCreditNoteDue": {
     "description": "Bill credit-note card: refund still due from the workspace"
