@@ -82,7 +82,11 @@ MembersDeskRights membersDeskRights(
 
 /// The members table, with the open member beside it.
 class MembersDesk extends ConsumerWidget {
-  const MembersDesk({super.key});
+  const MembersDesk({super.key, this.chip});
+
+  /// #4840 -- the chip the list opens with (`/members?chip=pending` from
+  /// "What needs you"); none shows everyone.
+  final String? chip;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => OpenRecord(
@@ -90,7 +94,7 @@ class MembersDesk extends ConsumerWidget {
     builder: (context, id) => ListDetailScaffold(
       id: 'members',
       paneStore: ref.watch(paneWidthStoreProvider),
-      list: _MembersTable(),
+      list: _MembersTable(chip: chip),
       selected: recordBesideList(context) ? id : null,
       onClose: () => closeRecord(context, membersPath),
       onMove: (id) => moveToRecord(context, membersPath, id),
@@ -104,6 +108,10 @@ class MembersDesk extends ConsumerWidget {
 }
 
 class _MembersTable extends ConsumerWidget {
+  const _MembersTable({this.chip});
+
+  final String? chip;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final rights = membersDeskRights(
@@ -167,7 +175,7 @@ class _MembersTable extends ConsumerWidget {
       searchText: (m) => '${view.names[m.id] ?? ''} ${view.emails[m.id] ?? ''}',
       onOpen: (m) => openRecord(context, membersPath, m.id),
       empty: Center(child: Text(context.l10n.directoryEmpty)),
-      initialQuery: const RecordsQuery(sortColumn: 'name'),
+      initialQuery: RecordsQuery(sortColumn: 'name', chip: chip),
       chips: view.chips(),
       // The plan fees add up per currency, with the table's own totals.
       amountOf: view.bands == null ? null : view.feeAmount,
