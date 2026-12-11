@@ -189,6 +189,34 @@ void main() {
     }
   });
 
+  testWidgets('#4825 -- a decision names its subject: who and how much', (
+    tester,
+  ) async {
+    await _pump(tester, [
+      Attention(
+        kind: AttentionKind.money,
+        subject: 'expense',
+        action: AttentionAction.decide,
+        waitingSince: _now,
+        event: WorkspaceEvent(
+          id: 'ev-1',
+          workspaceId: 'ws-1',
+          type: EventType.expense,
+          action: EventAction.created,
+          actorMemberId: 'member-2',
+          subjectMemberId: 'member-2',
+          payload: const {'amount_cents': 2450},
+          status: EventStatus.pending,
+          createdAt: _now,
+        ),
+      ),
+    ]);
+    final tile = tester.widget<ListTile>(find.byType(ListTile));
+    expect((tile.title! as Text).data, 'Decide: Expense');
+    expect((tile.subtitle! as Text).data, contains('submitted an expense of'));
+    expect((tile.subtitle! as Text).data, contains('24.50'));
+  });
+
   testWidgets('a tap opens the screen where the decision is made', (
     tester,
   ) async {

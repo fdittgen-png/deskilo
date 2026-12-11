@@ -46,6 +46,9 @@ String eventLine(
   var line = switch ((event.type, event.action)) {
     (EventType.reservation, EventAction.created) =>
       l10n.eventReservationCreated(actor, target),
+    // #4825 -- who asked for which whole place, never the bare type.
+    (EventType.spaceReservation, _) when target.isNotEmpty =>
+      l10n.eventSpaceReservationRequested(actor, target),
     (EventType.reservation, EventAction.modified) =>
       l10n.eventReservationModified(actor, target),
     (EventType.reservation, EventAction.cancelled) =>

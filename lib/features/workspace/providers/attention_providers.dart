@@ -92,6 +92,7 @@ Future<List<Attention>> attention(Ref ref) async {
         subject: event.type.dbName,
         action: AttentionAction.decide,
         waitingSince: event.createdAt,
+        event: event, // #4825
       ),
     );
   }
