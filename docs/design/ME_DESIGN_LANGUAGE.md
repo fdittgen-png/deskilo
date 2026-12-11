@@ -1,8 +1,8 @@
 # The Me design language
 
-Status: proposed 2026-12-11 for the Me redesign (desktop first, with the phone form of each surface). It supersedes the Me rows of #4795 §1.6 and the look of #3545's "first five minutes" brief. It does not supersede #3545's product truths, which are restated in §2.
+Status: adopted 2026-12-11 by the owner for the Me redesign (desktop first, with the phone form of each surface). It supersedes the Me rows of #4795 §1.6 and the look of #3545's "first five minutes" brief. It does not supersede #3545's product truths, which are restated in §2.
 Scope: `lib/features/me/presentation/**`, the personal shell, and the routes under `/me` and `/p/:id`, including Discover as it is seen from Me.
-Mockups: [`docs/design/me/`](me/). The implementation slices are in the issue that links this file.
+Mockups: [`docs/design/me/`](me/). They are a starting point and inspiration, not a specification: where a built screen and a mockup differ, the five words below decide. The implementation slices are in #4921.
 
 ---
 
@@ -30,17 +30,28 @@ Both languages share a floor: the same platform, ARB strings in five languages, 
 5. **Private by default, and visibly so.** Wherever the person's own data is shown to others, Me says who can see it.
 6. **Me has no feature switches.** Each person hides the functions they do not use (#4758).
 
-## 3. Principles of the language
+## 3. Five words, and the principles that follow from them
+
+The owner set Me's character in five words: **modern, smooth, young, fun, intuitive**. Me is centred on the person, not on a business. Every choice in this file is checked against these words; when two choices both fit the rules, the one that fits the words better wins.
+
+| Word | What it means in Me | What it rules out |
+|---|---|---|
+| **Modern** | Floating, rounded surfaces on a soft tinted canvas; one bold accent gradient; generous space; large, confident type for what matters. | Hairline tables, grey toolbars, dense forms on a first screen. |
+| **Smooth** | Every change of place moves: the selection pill glides, a card grows into its page, a sheet slides from where it was asked for. Nothing jumps, nothing reloads in front of the person. | Hard cuts between destinations, spinners where a skeleton fits, layout shifts while reading. |
+| **Young** | A friendly voice that speaks to the person by their first name ("Hey Ada"); short words; icons that are rounded and filled when chosen. | Back-office vocabulary, all-caps labels, formal sentences. |
+| **Fun** | Small rewards: a little overshoot on the selection, a pop on a chosen icon, a moment when "Nothing needs you". Colour for each business, so a day looks like the person's life. | Decoration that loops or moves while the person reads; jokes in error messages. |
+| **Intuitive** | One obvious next step per surface; touch the thing itself; every gesture also has a button and a key; the person's avatar opens everything about them. | Hidden gestures without an equivalent, modes, settings pages as the way to do a task. |
 
 | # | Principle | What it means on screen |
 |---|---|---|
-| P1 | **Person first, businesses as sources** | Content is organised by *time* (today, next, this week) and by *need* (needs you), never by business module. Each business appears as a coloured **source chip**: its own hue, its initial and its name. |
+| P1 | **The person first, businesses as sources** | Me opens on the person: their avatar and their name head the dock and the phone header, and content is organised by *time* (today, next, this week) and by *need* (needs you), never by business module. Each business appears as a coloured **source chip**: its own hue, its initial and its name. |
 | P2 | **Touch the thing itself** | Direct manipulation everywhere it is safe: drag to create or move a meeting, drag a place into a group, swipe a Needs-you card on the phone, hover to peek. Every gesture has a keyboard and a menu equivalent. |
-| P3 | **Alive, never busy** | Motion explains where things come from and go to: a card expands into its page, a dismissed item flies to where it went. Nothing loops, nothing moves while the person reads, and reduced motion removes it all without loss. |
+| P3 | **Smooth and alive, never busy** | Motion explains where things come from and go to. The selection glides with a small overshoot, a card expands into its page, a dismissed item flies to where it went. Nothing loops, nothing moves while the person reads, and reduced motion removes it all without loss. |
 | P4 | **Quick to work** | A command bar (⌘K / Ctrl K) reaches any place, person, date or action. Single-key shortcuts work in lists. Optimistic updates come with an Undo. On the desktop no task needs more than two clicks from Today. |
-| P5 | **Delight at the right moments** | Small rewards when something is done: the Needs-you stack emptying, a meeting accepted, a first place joined. These moments are subtle, short and never in the way. |
-| P6 | **Depth shows focus** | Me uses soft elevation (§5.4). What is in front is what you are working on, the peek panel floats above the canvas, and the canvas stays calm. |
+| P5 | **Fun at the right moments** | Small rewards when something is done: the Needs-you stack emptying, a meeting accepted, a first place joined. These moments are short and never in the way. |
+| P6 | **Depth shows focus** | Me uses soft elevation (§5.4). What is in front is what you are working on: the dock and the phone bar float, the peek floats above the canvas, and the canvas stays calm. |
 | P7 | **Honest and calm with money** | Amounts are tabular figures in pills, one per currency, and a due amount never turns into a shout. Red appears only for *overdue*, never for *to pay*. |
+| P8 | **A friendly voice** | Me speaks to the person, in the second person, with their first name where it helps ("Hey Ada", "Nothing needs you right now"). Sentences are short; the words come from the app's ARB strings in five languages. |
 
 ## 4. Layout: dock, canvas, peek
 
@@ -54,10 +65,10 @@ desktop ≥ 1200                                 840–1199                 < 84
 └──────┴─────────────────────────┴─────────┘   └────┴──────────────┘   └──────────────┘
 ```
 
-- **The dock** is the desktop navigation. It is a floating, rounded column inset 12 px from the window's edges, holding the destinations, the person's avatar at the bottom and the command bar shortcut. From 1200 it shows labels (232 px wide). From 840 to 1199 it is an 80 px rail with labels shown on hover and on focus.
+- **The dock** is the desktop navigation. It is a floating, rounded column inset 12 px from the window's edges. It opens on **the person**: their avatar in the accent-gradient ring and a greeting by their first name, which is also the door to the avatar menu. Below come the five destinations, the selected one on a soft pill that glides to the next. From 1200 it shows labels (232 px wide). From 840 to 1199 it is an 80 px rail with labels shown on hover and on focus.
 - **The canvas** holds the destination's content, centred, at most 1120 px wide. It is not one of #4795's page measures: Me composes its own measure because its pages are streams and boards, not records.
 - **The peek** is a panel that opens beside the canvas when an item is selected (an invoice, a meeting, a place or a thread) without leaving the page. From 1440 it is pinned to the right edge, 380 px wide. From 840 to 1439 it floats over the canvas. On the phone it is a bottom sheet that opens to full height. A peek has an address (`?peek=<type>:<id>`), so Back closes it and a link can open it.
-- **On the phone** the header carries the greeting and the avatar, and a bottom bar carries the five destinations. The "New" action sits in the header as a worded pill, so Me has no floating action button on the phone either.
+- **On the phone** the header carries the destination's name and the person's avatar, and a floating, rounded bar carries the five destinations, with the same gliding pill. The "New" action sits in the header as a worded pill, so Me has no floating action button on the phone either.
 
 ### Destinations
 
@@ -70,7 +81,7 @@ desktop ≥ 1200                                 840–1199                 < 84
 | **Discover** | `/me/discover` | The directory: a map and a list, a place's card, joining |
 | *avatar menu* | `/me/account`, `/me/data`, `/me/formats`, `/me/account/connections` | My profile and **Who sees me**, my data and privacy, formats, connected installations, the functions shown, sign out |
 
-> **Owner decision asked:** this table promotes Calendar to a destination and moves "My data" into the avatar menu. Today's tabs are Home, Places, Discover, Messages, My data and Me.
+> **Owner decision, 11 Dec:** Calendar is a destination, and "My data" and the account settings are in the avatar menu.
 
 ## 5. Tokens
 
@@ -157,6 +168,7 @@ In the dark theme, depth is shown by a tone, never by a shadow. No backdrop blur
 | `emphasis` | 360 ms | spring (stiffness 380, damping 32) | a card flying to where it went, the Needs-you stack settling |
 | `stagger` | 30 ms per item, at most 6 items | — | the first appearance of a stream |
 | `celebrate` | 600 ms, once | `easeOut` | the moments of P5 |
+| `playful` | with `standard` or `quick` | `easeOutBack` (a small overshoot) | the selection pill gliding, a chosen icon popping (×1.12) |
 
 Each token goes through `motionDuration(context, …)` (`lib/core/ui/motion.dart`). Under reduced motion, every duration is 0, a fly becomes an instant change, and `celebrate` shows a static tick. Only `transform` and `opacity` are animated, never layout size during a scroll.
 
