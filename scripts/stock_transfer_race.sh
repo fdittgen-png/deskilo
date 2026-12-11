@@ -77,11 +77,30 @@ SQL
 trap cleanup EXIT
 # #4891 -- the stack's own hourly job (0873: 'deskilo-stock-cycle-counts', minute 7 of every hour) runs
 # stock_cycle_counts_due() for every business. A run of the job between the plans' seed and case (H) makes their tasks
-# first and turns a one-off plan inactive, and (H) then reads "made 0". The job rests while this script runs.
-if [[ "$(psql "$url" -X -qAt -v ON_ERROR_STOP=1 -c "select to_regclass('cron.job') is not null")" == t ]]; then
-  psql "$url" -X -q -v ON_ERROR_STOP=1 -c "update cron.job set active = false where jobname = 'deskilo-stock-cycle-counts'" >/dev/null
-  cron_paused=1
-fi
+# first and turns a one-off plan inactive, and (H) then reads "made 0". On the local or CI stack (a database on this
+# machine, thrown away after the run) the job rests while this script runs. Never on a shared database: there the job
+# keeps its schedule, and cases (H) and (H2) are skipped with the reason printed.
+db_host() {
+  local u=${1#*://}
+  u=${u##*@}
+  u=${u%%/*}
+  u=${u%%\?*}
+  if [[ $u == \[* ]]; then u=${u#[}; u=${u%%]*}; else u=${u%%:*}; fi
+  printf '%s' "$u"
+}
+cycle_cases=0
+case "$(db_host "$url")" in
+  localhost | 127.0.0.1 | ::1)
+    if [[ "$(psql "$url" -X -qAt -v ON_ERROR_STOP=1 -c "select to_regclass('cron.job') is not null")" == t ]]; then
+      psql "$url" -X -q -v ON_ERROR_STOP=1 -c "update cron.job set active = false where jobname = 'deskilo-stock-cycle-counts'" >/dev/null
+      cron_paused=1
+    fi
+    cycle_cases=1
+    ;;
+  *)
+    echo "cases (H) and (H2) skipped: the database at '$(db_host "$url")' is not a local stack, and its hourly cycle-count job is never paused" >&2
+    ;;
+esac
 . "$(dirname "${BASH_SOURCE[0]}")/lib/race.sh"
 as_owner="select set_config('request.jwt.claims', '{\"sub\":\"$owner\",\"role\":\"authenticated\",\"aal\":\"aal2\"}', true); set local role authenticated;"
 fixture=$(psql "$url" -X -qAt -v ON_ERROR_STOP=1 <<SQL | tail -1
@@ -453,6 +472,7 @@ grep -qx "decided applied" "$scratch/contender8" || { echo "::error::the second 
 expect "(G) one adjustment of 3 exists" "$(q "select count(*) || '/' || coalesce(sum(quantity), 0)::int from public.stock_movements where item_id = '$count_item' and reason = 'adjustment'")" "1/3"
 expect "(G) 10 - 3 = 7 of the item on hand" "$(q "select coalesce(sum(quantity), 0)::int from public.stock_balances where item_id = '$count_item' and location_id = '$main'")" "7"
 
+if [[ "$cycle_cases" == 1 ]]; then
 # (H) two runs of the cycle count job at once for a plan that is due: the second skips the plan the first holds
 # #4891 -- and no run of the stack's hourly job reaches the plans first
 [[ "${cron_paused:-}" == 1 ]] && expect "(H) the hourly cycle-count job rests" "$(q "select coalesce(bool_or(active), false) from cron.job where jobname = 'deskilo-stock-cycle-counts'")" "f"
@@ -507,6 +527,7 @@ wait_lock "transfer-race-taskclose"
 wait "$holder10" || { echo "::error::the first count failed: $(tr '\n' ' ' < "$scratch/holder10")" >&2; exit 1; }
 wait "$contender10" || { echo "::error::the second count failed: $(tr '\n' ' ' < "$scratch/contender10")" >&2; exit 1; }
 expect "(H2) the task is complete, with nothing pending" "$(q "select t.state || '/' || (select count(*) from public.stock_count_task_lines x where x.task_id = t.id and x.state = 'pending') from public.stock_count_tasks t where t.plan_id = '$plan2'")" "complete/0"
+fi
 
 # (I) a group is saved while one of its items is overridden, and while it is moved to another group: the
 # second command waits for the group's lock, then is refused as stale (DKG10): never a deadlock, and the saved
