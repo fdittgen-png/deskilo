@@ -33,6 +33,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/until_true.dart';
+
 const _instA = 'aaaaaaaa-0000-4000-8000-000000000001';
 const _instB = 'bbbbbbbb-0000-4000-8000-000000000002';
 
@@ -405,12 +407,14 @@ void main() {
       addTearDown(c.dispose);
       final sub = c.listen(eligibilityRequestsProvider, (_, _) {});
       addTearDown(sub.close);
-      await pumpEventQueue();
+      await untilTrue(() => w.targets[_instA]!.admin.queueReads.isNotEmpty,
+          reason: 'A\'s queue is asked');
       expect(w.targets[_instA]!.admin.queueReads, hasLength(1));
 
       c.read(selected.notifier).select(w.b);
       final current = c.read(eligibilityRequestsProvider.future);
-      await pumpEventQueue();
+      await untilTrue(() => w.targets[_instB]!.admin.queueReads.isNotEmpty,
+          reason: 'B\'s queue is asked');
       const req = EligibilityRequest(
         requestId: 'r',
         userId: 'u',

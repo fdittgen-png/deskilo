@@ -26,6 +26,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
 import '../../helpers/test_clock.dart';
+import '../../helpers/until_true.dart';
 
 final _l10n = lookupAppLocalizations(const Locale('en'));
 
@@ -263,15 +264,16 @@ void main() {
       final sub = container.listen(myReservationsComposerProvider(query), (_, _) {});
       addTearDown(sub.close);
       await container.read(myReservationsComposerProvider(query).future);
-      await pumpEventQueue();
+      await untilTrue(() => hosts.asked.length >= 2, reason: 'two hosts are read');
       expect(hosts.asked, ['inst-a', 'inst-b'], reason: 'personal.read_concurrency is 2');
 
       held[0].complete(_page('inst-a', const []));
-      await pumpEventQueue();
+      await untilTrue(() => hosts.asked.length >= 3, reason: 'the third host is read');
       expect(hosts.asked, ['inst-a', 'inst-b', 'inst-c'], reason: 'a finished read frees its place');
       held[1].complete(_page('inst-b', const []));
       held[2].complete(_page('inst-c', const []));
-      await pumpEventQueue();
+      await untilTrue(() => container.read(myReservationsComposerProvider(query)).value?.empty ?? false,
+          reason: 'every host answered');
       expect(container.read(myReservationsComposerProvider(query)).value!.empty, isTrue);
     });
 
@@ -287,17 +289,23 @@ void main() {
       addTearDown(container.dispose);
       final sub = container.listen(myReservationsComposerProvider(query), (_, _) {});
       addTearDown(sub.close);
+      final signedIn = container.listen(sessionStateProvider, (_, _) {});
+      addTearDown(signedIn.close);
+      int readsOfB() => hosts.asked.where((h) => h == 'inst-b').length;
       session.add('person-1');
-      await pumpEventQueue();
+      await untilTrue(() => container.read(sessionStateProvider).value == 'person-1',
+          reason: 'the first account signs in');
       await container.read(myReservationsComposerProvider(query).future);
-      await pumpEventQueue();
+      await untilTrue(() => readsOfB() >= 1, reason: 'the first account\'s read is out');
+      final firstReads = readsOfB();
 
       // Another account signs in; its read of the same host waits.
       final fresh = hosts.hold('inst-b');
       session.add('person-2');
-      await pumpEventQueue();
+      await untilTrue(() => container.read(sessionStateProvider).value == 'person-2',
+          reason: 'the second account signs in');
       await container.read(myReservationsComposerProvider(query).future);
-      await pumpEventQueue();
+      await untilTrue(() => readsOfB() > firstReads, reason: 'the second account\'s read is out');
 
       stale.complete(_page('inst-b', [_item('old', day1, workspace: 'ws-b')]));
       await pumpEventQueue();
@@ -307,7 +315,9 @@ void main() {
       expect(afterStale.visible, isEmpty);
 
       fresh.complete(_page('inst-b', [_item('new', day1, workspace: 'ws-b')]));
-      await pumpEventQueue();
+      await untilTrue(
+          () => (container.read(myReservationsComposerProvider(query)).value?.visible ?? const []).isNotEmpty,
+          reason: 'the second account\'s page lands');
       final now = container.read(myReservationsComposerProvider(query)).value!;
       expect(now.visible.map((e) => e.item.id), ['new']);
     });

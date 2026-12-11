@@ -14,6 +14,8 @@ import 'package:deskilo/core/backend/backend_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/until_true.dart';
+
 StartupStages _stages({
   Future<void> Function()? restore,
   Future<void> Function()? supabase,
@@ -68,7 +70,8 @@ void main() {
       var changes = 0;
       boot.state.addListener(() => changes++);
       hung.completeError(StateError('late'));
-      await pumpEventQueue();
+      await untilTrue(() => boot.state.value == BootState.failed,
+          reason: 'the late error fails the boot');
       expect(boot.state.value, BootState.failed);
       expect(changes, 1);
     }, (e, _) => stray.add(e));
@@ -83,7 +86,8 @@ void main() {
     var changes = 0;
     boot.state.addListener(() => changes++);
     hung.complete();
-    await pumpEventQueue();
+    await untilTrue(() => boot.state.value == BootState.ready,
+        reason: 'the late stage hands over ready');
     expect(boot.state.value, BootState.ready);
     expect(changes, 1);
   });

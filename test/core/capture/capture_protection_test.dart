@@ -14,6 +14,8 @@ import 'package:deskilo/core/capture/capture_protection.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/until_true.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel(CaptureProtection.channelName);
@@ -69,7 +71,7 @@ void main() {
     final sub = protection.signals.listen(signals.add);
     await protection.enable();
     await fromNative('screenshot');
-    await pumpEventQueue();
+    await untilTrue(() => signals.isNotEmpty, reason: 'the screenshot signal');
     expect(signals, [CaptureSignal.screenshot]);
     await sub.cancel();
   });
@@ -83,7 +85,8 @@ void main() {
     await protection.enable();
     expect(protection.captured, isTrue);
     await fromNative('captured', false);
-    await pumpEventQueue();
+    await untilTrue(() => signals.length >= 2,
+        reason: 'the recording start and stop signals');
     expect(protection.captured, isFalse);
     expect(signals, [
       CaptureSignal.recordingStarted,
@@ -119,7 +122,7 @@ void main() {
     page
       ..add(true)
       ..add(false);
-    await pumpEventQueue();
+    await untilTrue(() => seen.length >= 2, reason: 'both obscured changes');
     expect(calls, isEmpty);
     expect(seen, [true, false]);
     await sub.cancel();
