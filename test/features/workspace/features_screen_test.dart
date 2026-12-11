@@ -3,6 +3,7 @@
 // The Features screen: a switch per manifest feature; a toggle writes only
 // its key and, switching on, its parent chain (#963).
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_process.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -13,10 +14,21 @@ void main() {
       (tester) async {
     await pumpFeatures(tester);
 
+    // #4875 -- the features the processes count: no internal capability,
+    // and none another country asks for (the fixture's business is German:
+    // the British MTD filing and the French till journal are left out).
     expect(
       find.byType(SwitchListTile),
-      findsNWidgets(featureManifest.length),
+      findsNWidgets(
+        featureManifest.length - notSelectableIn('DE', const {}).length,
+      ),
     );
+    expect(notSelectableIn('DE', const {}).keys, {
+      WorkspaceFeature.personalShell,
+      WorkspaceFeature.availabilitySearch,
+      WorkspaceFeature.mtdSubmission,
+      WorkspaceFeature.counterIscaFr,
+    });
     // Everything defaults ON — except adminSeatBlocking (#161),
     // accessorySupplements (#170), onlinePayments (0043), the
     // level-booking pair (0050) and the invoice delegation (0060),

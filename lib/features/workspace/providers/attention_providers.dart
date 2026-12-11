@@ -35,6 +35,7 @@ import '../domain/switched_off_by_kind.dart';
 import '../domain/workspace.dart';
 import '../domain/workspace_feature.dart';
 import '../domain/workspace_permission.dart';
+import '../domain/workspace_process.dart';
 import '../domain/workspace_readiness.dart';
 import 'business_kind_providers.dart';
 import 'local_setup_providers.dart';
@@ -142,8 +143,11 @@ Future<List<Attention>> attention(Ref ref) async {
       ),
     );
     final waiting = <WorkspaceFeature, Set<WorkspaceFeature>>{};
-    for (final process
-        in processStatuses(resolveEnabledFeatures(workspace.featureFlags))) {
+    final raw = resolveEnabledFeatures(workspace.featureFlags);
+    for (final process in processStatuses(
+      raw,
+      internal: notSelectableIn(workspace.countryCode, raw), // #4875
+    )) {
       for (final sub in process.subprocesses) {
         for (final held in sub.heldBack) {
           (waiting[held.waitingFor] ??= {}).add(held.feature);

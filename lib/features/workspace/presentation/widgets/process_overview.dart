@@ -9,6 +9,7 @@ import '../../../../core/ui/empty_state.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/process_status.dart';
 import '../../domain/workspace_feature.dart';
+import '../../domain/workspace_process.dart';
 import '../process_search.dart';
 import 'feature_detail_sheet.dart';
 import 'process_card.dart';
@@ -26,10 +27,14 @@ class ProcessOverview extends StatefulWidget {
   const ProcessOverview({
     super.key,
     required this.raw,
+    this.country,
     required this.onOpenFeature,
   });
 
   final Set<WorkspaceFeature> raw;
+
+  /// The business's country: another country's features are not counted (#4875).
+  final String? country;
   final ValueChanged<WorkspaceFeature> onOpenFeature;
 
   @override
@@ -111,7 +116,10 @@ class _ProcessOverviewState extends State<ProcessOverview> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final statuses = processStatuses(widget.raw);
+    final statuses = processStatuses(
+      widget.raw,
+      internal: notSelectableIn(widget.country, widget.raw),
+    );
     final visible = {
       for (final status in statuses)
         if (status.matches(_filter)) status.process.key,
