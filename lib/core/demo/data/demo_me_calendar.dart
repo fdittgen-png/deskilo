@@ -9,9 +9,11 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
 
 import '../../../features/me/domain/me_calendar.dart';
 import '../demo_fixture.dart';
+import '../demo_space_ids.dart' show demoFirstSpaceId;
 import '../demo_spaces.dart';
 import 'demo_me_meetings.dart';
 import 'demo_money.dart';
+import 'demo_sessions.dart' show demoSessionCalendar;
 import 'fake_billing_access.dart';
 
 class DemoMeCalendarRepository implements MeCalendarRepository {
@@ -126,7 +128,16 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
 
   @override
   Future<MeCalendarPage> page(DateTime from, DateTime to, {MeCalendarCursor? after, int limit = 200}) async {
-    final all = [..._bookings(from, to), ..._received(from, to), ..._meetings(from, to)]
+    final classes = demoSessionCalendar(fixture.money, fixture.actor.memberId);
+    final all = [
+      for (final c in classes)
+        if (c.at.isBefore(to) && (c.until ?? c.at).isAfter(from))
+          MeCalendarItem(
+            kind: MeCalendarKind.attendedClass, id: c.id, businessId: demoFirstSpaceId,
+            business: _name(demoFirstSpaceId), member: true, at: c.at, until: c.until,
+            title: c.title, state: c.status, key: 'class:${c.id}',
+          ),
+      ..._bookings(from, to), ..._received(from, to), ..._meetings(from, to)]
       ..sort((a, b) {
         final c = a.at.compareTo(b.at);
         return c != 0 ? c : a.key.compareTo(b.key);
