@@ -3,9 +3,5 @@
   "meThreadShared": "In common",
   "@meThreadShared": {
     "description": "#4921 S6 Me › Messages: under the header of a conversation with one person, the label before the businesses both people belong to, each shown as a chip in its colour."
-  },
-  "meThreadSharedFailed": "Could not read the businesses you share",
-  "@meThreadSharedFailed": {
-    "description": "#4921 S6 Me › Messages: under the header of a conversation with one person, when the businesses both belong to could not be read; a Try again button follows."
   }
 }

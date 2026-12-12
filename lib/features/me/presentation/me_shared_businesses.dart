@@ -2,11 +2,12 @@
 //
 // #4921 S6 -- under the header of a conversation with one person, the businesses we both belong to, each a chip in its
 // own hue (the same hue it has on every Me surface): where we know each other from, at a glance. None shared shows
-// nothing; a failed read says so, with Try again, and never looks like "none".
+// nothing; a failed read is the shared ReadFailureBanner, with Try again, and never looks like "none".
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/ui/async_read_body.dart';
 import '../../directory/providers/inbox_marks.dart';
 import 'kit/me_source_chip.dart';
 import 'kit/me_tokens.dart';
@@ -44,16 +45,11 @@ class MeSharedBusinesses extends ConsumerWidget {
         ),
       ),
       // a failed read says so at once, also while it is being tried again
-      _ when shared.hasError && !shared.hasValue => Row(
+      _ when shared.hasError && !shared.hasValue => ReadFailureBanner(
         key: const ValueKey('me-thread-shared-failed'),
-        children: [
-          Expanded(child: Text(l10n.meThreadSharedFailed, style: label)),
-          TextButton(
-            key: const ValueKey('me-thread-shared-retry'),
-            onPressed: () => ref.invalidate(sharedWorkspacesProvider(peer)),
-            child: Text(l10n.commonRetry),
-          ),
-        ],
+        error: shared.error!,
+        retryKey: const ValueKey('me-thread-shared-retry'),
+        onRetry: () => ref.invalidate(sharedWorkspacesProvider(peer)),
       ),
       _ => null,
     };
