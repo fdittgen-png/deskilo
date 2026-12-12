@@ -10342,6 +10342,36 @@ class AppLocalizationsDe extends AppLocalizations {
   String get devicesColStatus => 'Zustand';
 
   @override
+  String devicesUsbBoard(String id, String firmware) {
+    return 'Terminal $id, Firmware $firmware: über diesen Computer verbunden';
+  }
+
+  @override
+  String get devicesUsbConnect => 'Über diesen Computer verbinden';
+
+  @override
+  String get devicesUsbFailed =>
+      'Dieser Anschluss konnte nicht geöffnet werden. Prüfen Sie das Kabel oder schließen Sie eine andere App, die ihn nutzt.';
+
+  @override
+  String get devicesUsbHint =>
+      'Ein Terminal ohne WLAN erreicht Ihr Unternehmen über den Computer, an den es angeschlossen ist, solange diese App dort geöffnet bleibt.';
+
+  @override
+  String get devicesUsbNone =>
+      'An diesem Computer ist kein Terminal angeschlossen.';
+
+  @override
+  String get devicesUsbStop => 'Beenden';
+
+  @override
+  String get devicesUsbTitle => 'Terminals an diesem Computer';
+
+  @override
+  String get devicesUsbWaiting =>
+      'Über diesen Computer verbunden. Es wird gewartet, bis das Terminal sagt, welches es ist.';
+
+  @override
   String get diagnosticsErrorsTab => 'Fehler';
 
   @override

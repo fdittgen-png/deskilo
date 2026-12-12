@@ -10,6 +10,8 @@ import '../core/backend/auth_secret_store.dart';
 import '../core/devices/connected_boards_provider.dart';
 import '../core/devices/data/supabase_device_boards.dart';
 import '../core/devices/device_board.dart' show TillBoardPlace;
+import '../core/devices/usb_link_host.dart';
+import '../core/devices/usb_serial.dart';
 import '../core/settings/settings.dart' show SettingScope;
 import '../core/text/collation.dart' show compareNames;
 import '../features/money/data/secure_offline_store.dart';
@@ -29,6 +31,7 @@ import '../features/money/providers/till_journal_providers.dart';
 import '../features/money/providers/till_layout_providers.dart';
 import '../features/money/providers/till_printer_providers.dart';
 import '../features/money/providers/till_providers.dart';
+import '../features/money/providers/usb_link_providers.dart';
 import '../features/plan/providers/floor_plan_providers.dart' show floorPlanProvider, levelsProvider;
 import '../features/sessions/providers/session_product_providers.dart' show sessionProductsProvider;
 import '../features/stock/presentation/stock_nfc_button.dart';
@@ -228,6 +231,18 @@ final Override deviceScopeFromApp = deviceScopeProvider.overrideWith(
 
 /// #4454 -- the till boards on the same server.
 final Override tillBoardPortFromApp = tillBoardPortProvider.overrideWith((ref) => SupabaseTillBoards(ref.watch(selectedWorkspaceClientProvider)));
+
+/// #4906 -- this computer hosts boards on its cables: its serial ports, its way to the installation, and the installation
+/// the app is signed in to as the only place a board's stream may go.
+final Override usbLinkHostFromApp = usbLinkHostProvider.overrideWith((ref) {
+  final host = UsbLinkHost(
+    ports: usbSerialPorts(),
+    connect: usbLinkConnect(),
+    installationHost: () => Uri.parse(ref.read(selectedWorkspaceClientProvider).rest.url).host,
+  );
+  ref.onDispose(host.dispose);
+  return host;
+});
 
 /// #4448 -- the till layouts on the same server.
 final Override tillLayoutPortFromApp = tillLayoutPortProvider.overrideWith((ref) => SupabaseTillLayouts(ref.watch(selectedWorkspaceClientProvider)));

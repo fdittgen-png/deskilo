@@ -37,6 +37,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/till_drawer.dart';
 import '../../providers/till_drawer_providers.dart';
 import '../till_layout/till_board_preview.dart';
+import '../widgets/usb_boards_panel.dart';
 import 'till_board_list.dart';
 import 'till_boards_table.dart';
 
@@ -148,11 +149,15 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
                       child: ListDetailScaffold(
                         id: 'till-boards',
                         paneStore: panes,
-                        list: AsyncReadBody<List<TillBoard>>(
-                          value: read,
-                          onRetry: () => ref.invalidate(connectedTillBoardsProvider(workspaceId!)),
-                          data: (boards) => TillBoardsTable(boards: boards, onOpen: (id) => _open.value = id),
-                        ),
+                        // #4906 -- the boards on this computer's cables, where it can host one, above the business's boards
+                        list: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                          const UsbBoardsPanel(),
+                          Expanded(child: AsyncReadBody<List<TillBoard>>(
+                            value: read,
+                            onRetry: () => ref.invalidate(connectedTillBoardsProvider(workspaceId!)),
+                            data: (boards) => TillBoardsTable(boards: boards, onOpen: (id) => _open.value = id),
+                          )),
+                        ]),
                         selected: asPage ? null : open?.id,
                         onClose: _close,
                         // the pane may outlive its record by the frames of its closing

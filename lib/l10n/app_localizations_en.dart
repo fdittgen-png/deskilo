@@ -10246,6 +10246,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicesColStatus => 'Status';
 
   @override
+  String devicesUsbBoard(String id, String firmware) {
+    return 'Board $id, firmware $firmware: connected through this computer';
+  }
+
+  @override
+  String get devicesUsbConnect => 'Connect through this computer';
+
+  @override
+  String get devicesUsbFailed =>
+      'This port could not be opened. Check the cable, or close another app that uses it.';
+
+  @override
+  String get devicesUsbHint =>
+      'A board without Wi-Fi reaches your business through the computer it is plugged into, while this app stays open on it.';
+
+  @override
+  String get devicesUsbNone => 'No board is plugged into this computer.';
+
+  @override
+  String get devicesUsbStop => 'Stop';
+
+  @override
+  String get devicesUsbTitle => 'Boards on this computer';
+
+  @override
+  String get devicesUsbWaiting =>
+      'Connected through this computer. Waiting for the board to say which it is.';
+
+  @override
   String get diagnosticsErrorsTab => 'Errors';
 
   @override
