@@ -8049,6 +8049,36 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie haben diese Zahlung zurückgezogen. Wählen Sie die Rechnungen erneut aus, um sie zu bezahlen.';
 
   @override
+  String get classAudienceMembers => 'Nur Mitglieder';
+
+  @override
+  String get classAudienceOff => 'Verborgen';
+
+  @override
+  String get classAudienceRegistered => 'Alle Deskilo-Konten';
+
+  @override
+  String get classDirectoryEmpty => 'Keine bevorstehenden Kurse.';
+
+  @override
+  String get classNeedsConsent =>
+      'Öffentlich nur mit Freigabe des Betriebs und der Lehrkraft unter Mein Bereich → Entdecken → Kurse.';
+
+  @override
+  String get classPublishInMe => 'In Mein Bereich veröffentlichen';
+
+  @override
+  String get classRequiresPass => 'Gültiger Pass erforderlich';
+
+  @override
+  String get classTeacherConsent =>
+      'Meine Kurse für alle Deskilo-Konten freigeben';
+
+  @override
+  String get classWorkspacePublic =>
+      'Öffentliche Kurse für registrierte Nutzer erlauben';
+
+  @override
   String get coOwnerAction => 'Mit-Inhaberschaft';
 
   @override
@@ -9666,6 +9696,46 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get demoEntryUnavailable =>
       'Die Demo ist in diesem Bereich nicht verfügbar.';
+
+  @override
+  String get demoExampleConsultancy => 'Die Arbeit einer Beratung verfolgen';
+
+  @override
+  String get demoExampleConsultancyWho => 'Als Mitglied einer Beratung';
+
+  @override
+  String get demoExampleCoworking => 'Einen Schreibtisch für morgen buchen';
+
+  @override
+  String get demoExampleCoworkingWho => 'Als Mitglied eines Coworking-Space';
+
+  @override
+  String get demoExamplePersonal =>
+      'Ihre eigenen Buchungen und Rechnungen, in jedem Bereich';
+
+  @override
+  String get demoExamplePersonalWho => 'Als Mitglied mehrerer Betriebe';
+
+  @override
+  String get demoExamplePractice => 'Die Termine des Tages sehen';
+
+  @override
+  String get demoExamplePracticeWho => 'Als Inhaber einer Praxis';
+
+  @override
+  String get demoExampleShop => 'Den Bestand finden und zählen';
+
+  @override
+  String get demoExampleShopWho => 'Als Mitglied eines Lebensmittelladens';
+
+  @override
+  String get demoExampleStudio => 'Die Kurse der Woche planen';
+
+  @override
+  String get demoExampleStudioWho => 'Als Inhaber eines Studios';
+
+  @override
+  String get demoExamplesTitle => 'Oder mit einem Beispiel beginnen';
 
   @override
   String get demoNewVersion =>
@@ -23957,6 +24027,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get masterDataNoVat => 'Keine MwSt.';
 
   @override
+  String get masterDataNumberSequencesDesc =>
+      'Wie jedes Journal seine Belege nummeriert: Präfix, Datum, Stellen und Neustart';
+
+  @override
   String get masterDataPaymentTermProfilesDesc =>
       'Wann Rechnungen fällig sind: Ihre Profile, eines davon der Standard.';
 
@@ -25284,6 +25358,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meCalendarUndo => 'Rückgängig';
 
   @override
+  String get meCommandHint => 'Orte, Personen, ein Tag, eine Aktion';
+
+  @override
+  String get meCommandNewMessage => 'Neue Nachricht';
+
+  @override
+  String meCommandNone(String query) {
+    return 'Nichts passt zu „$query“';
+  }
+
+  @override
+  String meCommandOpenDay(String date) {
+    return 'Der Kalender am $date';
+  }
+
+  @override
   String get meCommitmentBooked => 'Gebucht';
 
   @override
@@ -25499,6 +25589,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meJoinSpace => 'Mit Code beitreten';
+
+  @override
+  String get meKeysSwitch => 'Einzeltasten-Kürzel';
+
+  @override
+  String get meKeysSwitchDetail =>
+      'Auf diesem Gerät. Aus: Nur Tasten mit Strg (⌘ auf dem Mac) reagieren, etwa Strg+K.';
 
   @override
   String get meLeaveAction => 'Diesen Ort verlassen';
@@ -42048,7 +42145,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shortcutClose => 'Schließen';
 
   @override
+  String get shortcutDeclineItem => 'Einladung ablehnen';
+
+  @override
+  String get shortcutDoItem => 'Tun, worum der Eintrag bittet';
+
+  @override
   String get shortcutFilter => 'Diese Liste filtern';
+
+  @override
+  String get shortcutGoCalendar => 'Zum Kalender wechseln';
+
+  @override
+  String get shortcutGoDiscover => 'Zu Entdecken wechseln';
+
+  @override
+  String get shortcutGoMessages => 'Zu den Nachrichten wechseln';
+
+  @override
+  String get shortcutGoPlaces => 'Zu meinen Orten wechseln';
+
+  @override
+  String get shortcutGoToday => 'Zu Heute wechseln';
 
   @override
   String get shortcutKeys => 'Die Tasten dieser Seite';
@@ -42060,11 +42178,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shortcutNew => 'Neu';
 
   @override
+  String get shortcutNextItem => 'Nächster Eintrag';
+
+  @override
   String get shortcutNextPeriod =>
       'Nächster Tag, nächste Woche oder nächster Monat';
 
   @override
   String get shortcutOpenCalendar => 'Kalender eines Datumsfelds öffnen';
+
+  @override
+  String get shortcutPreviousItem => 'Vorheriger Eintrag';
 
   @override
   String get shortcutPreviousPeriod =>
@@ -42084,6 +42208,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shortcutSearch => 'Seite, Aktion oder Eintrag finden';
+
+  @override
+  String get shortcutSnoozeItem => 'Morgen erinnern';
 
   @override
   String get shortcutSubmit => 'Speichern oder senden';
@@ -42404,6 +42531,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get spaceRentalPerHalfDay => 'Pro Halbtag';
 
   @override
+  String get spaceRentalPlaceToRent => 'Mietobjekt';
+
+  @override
   String spaceRentalPrices(String prices) {
     return 'Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit: $prices';
   }
@@ -42453,6 +42583,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String spaceRentalUsesParent(String parent) {
     return 'Übernimmt die Preise von $parent';
   }
+
+  @override
+  String get spaceRentalWholeSite => 'Ganzer Standort';
 
   @override
   String get spaceRunByAssociation => 'Betrieben von einem Verein';
@@ -49633,6 +49766,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String tillOfflineReportRefused(int seq, String reason) {
     return 'Verkauf $seq wurde abgelehnt: $reason Das Bargeld bleibt in der Kassenzählung.';
+  }
+
+  @override
+  String tillOfflineReportSession(String since) {
+    return 'Sitzung offline seit $since';
   }
 
   @override

@@ -90,14 +90,15 @@ class _TillCounterState extends ConsumerState<TillCounter> {
 
   /// #4373 -- the till sells offline when the business has it on and a session is open on the till being used.
   void _configureOffline() {
-    final session = widget.till?.session;
-    if (session == null || !ref.read(tillOfflineEnabledProvider)) {
+    final till = widget.till;
+    final session = till?.session;
+    if (till == null || session == null || !ref.read(tillOfflineEnabledProvider)) {
       _session.configureOffline(null);
       return;
     }
     _session.configureOffline(
       TillOfflineKit(
-        queue: ref.read(tillOfflineQueueProvider(widget.workspaceId)),
+        queue: ref.read(tillOfflineQueueProvider((workspaceId: widget.workspaceId, tillId: till.id))),
         port: ref.read(tillOfflinePortProvider),
         currency: widget.currency,
         minorDigits: Currencies.minorDigits(widget.currency),
