@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
+import '../../helpers/record_row_action.dart';
 
 Future<InMemoryPrivacyRecords> _pump(
   WidgetTester tester,
@@ -47,6 +48,16 @@ Future<void> _addPolicy(WidgetTester tester, String name, String months, String 
   await _tap(tester, const ValueKey('privacy-policy-save'));
 }
 
+/// #4795 -- a record's two facts: in its card's line on a phone, in their own columns at the desk.
+void _says(Size size, String first, String second) {
+  if (size.width < 600) {
+    expect(find.text('$first · $second'), findsOneWidget);
+  } else {
+    expect(find.text(first), findsOneWidget);
+    expect(find.text(second), findsOneWidget);
+  }
+}
+
 void main() {
   for (final (name, size) in [('phone', const Size(390, 844)), ('desk', const Size(1440, 900))]) {
     group('on a $name', () {
@@ -60,20 +71,20 @@ void main() {
       testWidgets('a policy is added with its period and basis, retired and brought back', (tester) async {
         final repo = await _pump(tester, size, PrivacyRecordKind.policies);
         await _addPolicy(tester, 'Contracts', '120', 'Commercial code');
-        expect(find.text('120 months · Commercial code'), findsOneWidget);
+        _says(size, '120 months', 'Commercial code');
         final id = (await repo.policies('ws-1')).single.id;
 
-        await _tap(tester, ValueKey('privacy-record-retire-$id'));
+        await tapRowAction(tester, 'privacy-record', 'retire', id);
         expect((await repo.policies('ws-1')).single.retired, isTrue);
-        expect(find.text('Retired records'), findsOneWidget);
-        await _tap(tester, ValueKey('privacy-record-restore-$id'));
+        expect(find.text('Retired'), findsWidgets); // #4795 -- marked in its row, after those in use
+        await tapRowAction(tester, 'privacy-record', 'restore', id);
         expect((await repo.policies('ws-1')).single.retired, isFalse);
       });
 
       testWidgets('a policy without a period reads as the basis\'s own term', (tester) async {
         await _pump(tester, size, PrivacyRecordKind.policies);
         await _addPolicy(tester, 'Claims', '', 'Limitation of claims');
-        expect(find.text('As long as the basis requires · Limitation of claims'), findsOneWidget);
+        _says(size, 'As long as the basis requires', 'Limitation of claims');
       });
 
       testWidgets('a period that is no period is said, and nothing is kept', (tester) async {
@@ -91,7 +102,7 @@ void main() {
         await records.setPolicyRetired('ws-1', policy.id, retired: true, requestId: 'r3');
 
         await _pump(tester, size, PrivacyRecordKind.stores, records: records);
-        expect(find.text('Memberships · Members'), findsOneWidget, reason: 'a retired policy stays on the store that names it');
+        _says(size, 'Memberships', 'Members'); // a retired policy stays on the store that names it
         expect(
           () => records.saveStore('ws-1', name: 'Mailing', purpose: 'News', policyId: policy.id, requestId: 'r4'),
           throwsA(anything),

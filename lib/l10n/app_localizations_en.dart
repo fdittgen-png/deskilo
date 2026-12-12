@@ -9098,6 +9098,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'The customer capacity was not saved.';
 
   @override
+  String get customerLinksColumnAsked => 'Asked on';
+
+  @override
+  String get customerLinksColumnCode => 'Code';
+
+  @override
+  String get customerLinksColumnRequest => 'Request';
+
+  @override
   String customerPageBalance(String amount) {
     return 'Balance: $amount';
   }
@@ -22424,6 +22433,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String kioskDeviceRevokedOn(String date) {
     return 'Revoked on $date';
   }
+
+  @override
+  String get kioskDevicesColumnDevice => 'Device';
+
+  @override
+  String get kioskDevicesColumnEnrolled => 'Enrolled';
+
+  @override
+  String get kioskDevicesColumnUsed => 'Last use';
 
   @override
   String get kioskDevicesEmpty => 'No device is enrolled yet.';
@@ -41828,6 +41846,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sitesDefault => 'Default site';
 
   @override
+  String get sitesEmpty =>
+      'No site yet: the workspace’s own address is the only one.';
+
+  @override
   String get sitesIntro =>
       'Every level belongs to a site; the default site carries the workspace\'s address. A member has a home site: that is the address on their documents.';
 
@@ -47410,6 +47432,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get taxRefChargeCents =>
       'Charged once passed (minor units, stamp duty)';
+
+  @override
+  String get taxRefColumnKey => 'Key';
+
+  @override
+  String get taxRefColumnValue => 'Value';
 
   @override
   String get taxRefComponents =>

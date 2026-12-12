@@ -61,6 +61,9 @@ Future<DemoUnitConversions> _open(WidgetTester tester, Size size, {UnitConversio
   return conversions;
 }
 
+/// #4795 -- a line of the conversions section (the units' table above it shows each unit's own line too).
+Finder _inSection(Finder f) => find.descendant(of: find.byKey(const ValueKey('unit-conversions')), matching: f);
+
 Future<void> _reveal(WidgetTester tester, String key) async {
   final target = find.byKey(ValueKey(key));
   // the list builds what is on screen: the conversions are at its end
@@ -88,9 +91,9 @@ void main() {
         await _open(tester, size);
         await _reveal(tester, 'unit-conversions');
         expect(tester.takeException(), isNull);
-        expect(find.text('1 kg = 1000 g'), findsOneWidget);
-        expect(find.text('1 l = 100 cl'), findsOneWidget);
-        expect(find.text('1 h = 60 min'), findsOneWidget);
+        expect(_inSection(find.text('1 kg = 1000 g')), findsOneWidget);
+        expect(_inSection(find.text('1 l = 100 cl')), findsOneWidget);
+        expect(_inSection(find.text('1 h = 60 min')), findsOneWidget);
       });
 
       testWidgets('a conversion is added from one unit to another, and listed', (tester) async {
@@ -102,7 +105,7 @@ void main() {
         await _tap(tester, 'unit-conversion-save');
         expect(tester.takeException(), isNull);
         expect((await conversions.conversions('ws-1')).where((c) => c.joins('kg', 'l')).single.factorNum, 1);
-        expect(find.text('1 kg = 1 l'), findsOneWidget);
+        expect(_inSection(find.text('1 kg = 1 l')), findsOneWidget);
       });
 
       testWidgets('the same unit twice is refused in words and nothing is saved', (tester) async {
@@ -130,7 +133,7 @@ void main() {
         final conversions = await _open(tester, size);
         await _tap(tester, 'unit-conversion-delete-kg-g');
         expect((await conversions.conversions('ws-1')).where((c) => c.joins('kg', 'g')), isEmpty);
-        expect(find.text('1 kg = 1000 g'), findsNothing);
+        expect(_inSection(find.text('1 kg = 1000 g')), findsNothing);
       });
 
       testWidgets('a failed read says so and reads again, never an empty list', (tester) async {

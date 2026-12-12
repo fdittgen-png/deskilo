@@ -5077,6 +5077,9 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
+  "customerLinksColumnAsked": "Demandé le",
+  "customerLinksColumnCode": "Code de liaison",
+  "customerLinksColumnRequest": "Demande",
   "customerPageBalance": "Solde : {amount}",
   "customerPageCredit": "Avoir : {amount}",
   "customerPageCreditHint": "Paiements qu'aucune facture n'a encore pris.",
@@ -13186,6 +13189,9 @@
   "kioskDeviceRevokeDone": "« {name} » est révoqué.",
   "kioskDeviceRevokeFailed": "L’appareil n’a pas pu être révoqué. Réessayez.",
   "kioskDeviceRevokedOn": "Révoqué le {date}",
+  "kioskDevicesColumnDevice": "Appareil",
+  "kioskDevicesColumnEnrolled": "Enregistré",
+  "kioskDevicesColumnUsed": "Dernière utilisation",
   "kioskDevicesEmpty": "Aucun appareil n’est encore enregistré.",
   "kioskDevicesEntryHint": "Enregistrer cet appareil, voir et révoquer les kiosques de l’entreprise",
   "kioskDevicesIntro": "Les appareils que cette entreprise utilise comme kiosques. La connexion par badge y accueille chacun par son nom, et peut leur être réservée.",
@@ -23983,6 +23989,7 @@
   "@sitesDefault": {
     "description": "#945 sites: sitesDefault"
   },
+  "sitesEmpty": "Aucun site pour l’instant : l’adresse de l’espace est la seule.",
   "sitesIntro": "Chaque étage appartient à un site ; le site par défaut porte l'adresse de l'espace. Un adhérent a un site de rattachement : c'est son adresse sur ses documents.",
   "@sitesIntro": {
     "description": "#945 sites: sitesIntro"
@@ -27415,6 +27422,8 @@
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },
+  "taxRefColumnKey": "Clé",
+  "taxRefColumnValue": "Valeur",
   "taxRefComponents": "Juridictions, une par ligne : niveau, nom, pourcentage (niveau : state, county, city ou district)",
   "@taxRefComponents": {
     "description": "#2362 sales tax: taxRefComponents"
