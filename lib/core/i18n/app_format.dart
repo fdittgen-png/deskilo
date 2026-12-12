@@ -142,6 +142,14 @@ class AppFormat {
     return unit == null || unit.isEmpty ? signed : '$signed $unit';
   }
 
+  /// #4818 -- a quantity stored as canonical text (`0.35`) in the member's format (`0,35` in de_DE), with [unit] after
+  /// it; a text that is not a quantity is shown as it is, never dropped.
+  String quantityText(String text, {String? unit}) {
+    final parsed = ExactQuantity.tryParse(text).value;
+    if (parsed == null) return [text, ?unit].join(' ').trim();
+    return quantity(parsed, unit: unit);
+  }
+
   /// #4424 -- an amount held in minor units with a fraction of its own
   /// (`250.5` cents of a euro is 2.505 EUR: a unit cost), in the member's
   /// format with every digit it holds and the currency's code after it. The
