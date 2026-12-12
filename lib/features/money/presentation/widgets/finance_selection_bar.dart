@@ -347,6 +347,7 @@ class _More extends ConsumerWidget {
           label: context.l10n.financesGroupAdd,
           // an invoice whose installation cannot be told cannot be filed: said, never hidden
           disabledReason: items.isEmpty ? context.l10n.financesGroupUnreadable(selection.invoices.length) : null,
+          // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
           onSelected: () => showInvoiceGroupSheetFor(context, items),
         ),
       ],
