@@ -20,10 +20,10 @@ import '../../features/auth/providers/auth_providers.dart';
 import '../../features/directory/domain/conversation_link.dart';
 import '../../features/directory/presentation/account_messenger_screen.dart';
 import '../../features/directory/presentation/connections_screen.dart';
-import '../../features/directory/presentation/directory_screen.dart';
 import '../../features/me/presentation/me_calendar_entry.dart';
 import '../../features/me/presentation/me_calendar_screen.dart';
 import '../../features/me/presentation/me_data_tab.dart';
+import '../../features/me/presentation/me_discover.dart';
 import '../../features/me/presentation/me_home_tab.dart';
 import '../../features/me/presentation/me_messages_tab.dart';
 import '../../features/me/presentation/me_personal_shell.dart';
@@ -242,8 +242,8 @@ StatefulShellRoute _personalShell(RouteEnv env) =>
               path: MeTab.discover.path,
               builder: (context, state) => _kept(
                 MeTab.discover,
-                DirectoryScreen(
-                  embedded: true,
+                // #4921 S7 -- a place opens in Me's peek
+                MeDiscover(
                   focusSearch: state.uri.queryParameters['focus'] == 'search',
                   // #3554 — `?kind=` opens Discover narrowed to that kind.
                   initialKind: state.uri.queryParameters['kind'],
