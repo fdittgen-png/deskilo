@@ -27,6 +27,9 @@ import 'me_calendar_desk_grid.dart';
 /// The filters' column: the businesses' names and the three groups.
 const double _filtersWidth = 260;
 
+/// How wide a meeting is drawn while it is carried.
+const double _dragWidth = 200;
+
 /// The narrowest a day of the week is drawn: a date in it stays a finger wide.
 const double _dayMinWidth = MeLayout.minTarget + 2 * MeSpace.s4;
 
@@ -162,7 +165,15 @@ class MeCalendarDeskBody extends StatelessWidget {
     required this.onFilter,
     required this.onPick,
     required this.onOpen,
+    this.onDraw,
+    this.onMove,
   });
+
+  /// #4921 -- a new meeting on a day of the week; null where meetings are hidden.
+  final ValueChanged<DateTime>? onDraw;
+
+  /// #4921 -- a meeting dropped on another day of the week; null where meetings are hidden.
+  final void Function(MeCalendarItem item, DateTime day)? onMove;
 
   final CalendarSelection selection;
   final DateTime today;
@@ -186,14 +197,24 @@ class MeCalendarDeskBody extends StatelessWidget {
     for (final i in meCalendarShown(items, business, group)) {
       (byDay[personalDateOf(i.at)] ??= []).add(i);
     }
-    Widget chip(MeCalendarItem i, {bool compact = false}) => MeCalendarChip(
-      item: i,
-      color: colorOf(i.businessId),
-      picked: i.key == picked,
-      compact: compact,
-      // recorder-key-exempt: the chip keys its own InkWell (me-calendar-desk-item-…)
-      onTap: () => onPick(i),
-    );
+    Widget chip(MeCalendarItem i, {bool compact = false}) {
+      final drawn = MeCalendarChip(
+        item: i,
+        color: colorOf(i.businessId),
+        picked: i.key == picked,
+        compact: compact,
+        // recorder-key-exempt: the chip keys its own InkWell (me-calendar-desk-item-…)
+        onTap: () => onPick(i),
+      );
+      // #4921 -- a meeting is carried to another day; a business's date is read-only.
+      if (compact || onMove == null || i.kind != MeCalendarKind.meeting) return drawn;
+      return Draggable<MeCalendarItem>(
+        data: i,
+        feedback: SizedBox(width: _dragWidth, child: Material(type: MaterialType.transparency, child: drawn)),
+        childWhenDragging: Opacity(opacity: MeMotion.draggedOpacity, child: drawn),
+        child: drawn,
+      );
+    }
     final pickedItem = [
       for (final i in items)
         if (i.key == picked) i,
@@ -207,6 +228,8 @@ class MeCalendarDeskBody extends StatelessWidget {
     );
     final grid = switch (selection.view) {
             CalendarView.week => MeCalendarWeekColumns(
+              onDraw: onDraw,
+              onMove: onMove,
               weekStart: selection.weekStart,
               today: today,
               day: day,

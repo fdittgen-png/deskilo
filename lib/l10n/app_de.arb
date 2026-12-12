@@ -14635,6 +14635,7 @@
     "description": "#4735 an item's kind"
   },
   "meCalendarMore": "{count, plural, one{{count} weiterer} other{{count} weitere}}",
+  "meCalendarNewOn": "Neuer Termin am {day}",
   "meCalendarOpenBusiness": "{business} öffnen",
   "meCalendarOpenReceived": "Wie erhalten öffnen",
   "meCalendarSubscribe": "Aus einem anderen Kalender abonnieren",
@@ -14642,6 +14643,7 @@
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"
   },
+  "meCalendarUndo": "Rückgängig",
   "meCommitmentBooked": "Gebucht",
   "meCommitmentCancelBy": "Kostenlose Stornierung bis {time}",
   "meCommitmentKindSession": "Kurs",
@@ -14751,6 +14753,8 @@
   "meMeetingLink": "Link zum Teilnehmen",
   "meMeetingLinkHelp": "Eine Adresse, die mit https:// beginnt, oder nichts",
   "meMeetingLinkHttps": "Der Link beginnt mit https://.",
+  "meMeetingMoveNotYours": "Nur die organisierende Person kann diesen Termin verschieben",
+  "meMeetingMoved": "Verschoben auf {day}",
   "meMeetingNew": "Neue Besprechung",
   "meMeetingNoOneToInvite": "Niemand einzuladen: Nur Personen, mit denen Sie ein Unternehmen teilen und die es erlauben, können eingeladen werden.",
   "meMeetingNote": "Notiz",

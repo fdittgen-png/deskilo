@@ -80,5 +80,9 @@
   "meMoneyOpen": "Le mie finanze",
   "meSnoozeTomorrow": "Ricordamelo domani",
   "meSnoozed": "Spostato a domani",
-  "meSnoozeUndo": "Annulla"
+  "meSnoozeUndo": "Annulla",
+  "meMeetingMoved": "Spostata al {day}",
+  "meMeetingMoveNotYours": "Solo chi la organizza può spostare questa riunione",
+  "meCalendarUndo": "Annulla",
+  "meCalendarNewOn": "Nuova riunione il {day}"
 }

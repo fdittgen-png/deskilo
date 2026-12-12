@@ -80,5 +80,9 @@
   "meMoneyOpen": "Meine Finanzen",
   "meSnoozeTomorrow": "Morgen erinnern",
   "meSnoozed": "Auf morgen verschoben",
-  "meSnoozeUndo": "Rückgängig"
+  "meSnoozeUndo": "Rückgängig",
+  "meMeetingMoved": "Verschoben auf {day}",
+  "meMeetingMoveNotYours": "Nur die organisierende Person kann diesen Termin verschieben",
+  "meCalendarUndo": "Rückgängig",
+  "meCalendarNewOn": "Neuer Termin am {day}"
 }

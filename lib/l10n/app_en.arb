@@ -32733,6 +32733,16 @@
       }
     }
   },
+  "meCalendarNewOn": "New meeting on {day}",
+  "@meCalendarNewOn": {
+    "description": "Name of the empty part of a day on the Me › Calendar week: tapping it sets a new meeting that day (#4921).",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Tue, Dec 16"
+      }
+    }
+  },
   "meCalendarOpenBusiness": "Open {business}",
   "@meCalendarOpenBusiness": {
     "description": "#4735 the date pane at the desk: open the business the date belongs to",
@@ -32753,6 +32763,10 @@
   "meCalendarTitle": "Calendar",
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"
+  },
+  "meCalendarUndo": "Undo",
+  "@meCalendarUndo": {
+    "description": "Action on a Me › Calendar notice: takes the last move back (#4921)."
   },
   "meCommitmentBooked": "Booked",
   "@meCommitmentBooked": {
@@ -33254,6 +33268,20 @@
   "meMeetingLinkHttps": "The link starts with https://.",
   "@meMeetingLinkHttps": {
     "description": "#4735 M3 the meeting form: the link is not https"
+  },
+  "meMeetingMoveNotYours": "Only its organiser can move this meeting",
+  "@meMeetingMoveNotYours": {
+    "description": "Notice when a meeting the person is only a guest of is dragged: only the organiser moves it (#4921)."
+  },
+  "meMeetingMoved": "Moved to {day}",
+  "@meMeetingMoved": {
+    "description": "Notice after a meeting was dragged to another day of Me › Calendar; offers Undo (#4921).",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Tue, Dec 16"
+      }
+    }
   },
   "meMeetingNew": "New meeting",
   "@meMeetingNew": {

@@ -299,6 +299,9 @@ abstract final class MeElevation {
 /// The motion tokens (§5.5). Each goes through [motionDuration], so reduced motion makes every one zero.
 abstract final class MeMotion {
   static const Duration tap = Duration(milliseconds: 90);
+
+  /// How a thing being carried is left behind: a ghost of itself.
+  static const double draggedOpacity = 0.4;
   static const Duration quick = Duration(milliseconds: 150);
   static const Duration standard = Duration(milliseconds: 240);
   static const Duration emphasis = Duration(milliseconds: 360);

@@ -17,6 +17,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/calendar/calendar_item.dart' show CalendarGroup;
 import '../../../core/files/file_delivery.dart';
 import '../../../core/files/file_delivery_notice.dart';
+import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -26,6 +27,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/time/personal_day.dart';
 import '../../../core/ui/adaptive/window_class.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/calendar/calendar_group_style.dart';
 import '../../../core/ui/calendar/calendar_month_grid.dart';
@@ -34,6 +36,7 @@ import '../../../core/ui/calendar/calendar_view_bar.dart';
 import '../../../core/ui/calendar/calendar_week_strip.dart';
 import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/kit/page_back_button.dart';
+import '../application/me_meeting_commands.dart';
 import '../domain/me_calendar.dart';
 import '../domain/me_calendar_feed.dart';
 import '../domain/me_functions.dart';
@@ -119,15 +122,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
             key: const ValueKey('me-calendar-new-meeting'),
             tooltip: context.l10n.meMeetingNew,
             icon: const Icon(Icons.group_add_outlined),
-            onPressed: () async {
-              final set = await showMeMeetingForm(
-                context,
-                ref.read(meMeetingCommandsProvider),
-                now: ref.read(clockProvider).now,
-                day: day,
-              );
-              if (set) ref.invalidate(meCalendarProvider);
-            },
+            onPressed: () => unawaited(_newMeeting(day)),
           ),
           if (feed)
           IconButton(
@@ -146,7 +141,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
         ],
       ),
       body: WindowClass.of(context).atLeast(WindowClass.expanded)
-          ? _desk(s, today, day, read, retry)
+          ? _desk(s, today, day, read, retry, meetings: meetings)
           : _phone(s, today, day, read, retry),
     );
   }
@@ -182,7 +177,14 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
       );
 
   /// At the desk: the keys T, ← → and W / M; the period above, the calendar and the date picked below.
-  Widget _desk(CalendarSelection s, DateTime today, DateTime day, AsyncValue<List<MeCalendarItem>> read, VoidCallback retry) {
+  Widget _desk(
+    CalendarSelection s,
+    DateTime today,
+    DateTime day,
+    AsyncValue<List<MeCalendarItem>> read,
+    VoidCallback retry, {
+    required bool meetings,
+  }) {
     return ShortcutScope(
       handlers: {
         AppShortcutId.today: () => _today(s, today),
@@ -190,6 +192,9 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
         AppShortcutId.nextPeriod: () => _select(s.shifted(1)),
         AppShortcutId.viewWeek: () => _select(s.withView(CalendarView.week)),
         AppShortcutId.viewMonth: () => _select(s.withView(CalendarView.month)),
+        // #4921 -- N sets a meeting on the day shown; the undo key takes the last move back
+        if (meetings) AppShortcutId.newRecord: () => unawaited(_newMeeting(day)),
+        AppShortcutId.undo: () => unawaited(_undoMove()),
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -212,12 +217,64 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
                 onFilter: _filter,
                 onPick: (i) => setState(() => _picked = i?.key),
                 onOpen: _open,
+                onDraw: meetings ? (d) => unawaited(_newMeeting(d)) : null,
+                onMove: meetings ? (i, d) => unawaited(_move(i, d)) : null,
               ),
             ),
           ),
         ],
       ),
     );
+  }
+
+  /// A new meeting on [day]: the meeting form, then the calendar read again.
+  Future<void> _newMeeting(DateTime day) async {
+    final set = await showMeMeetingForm(context, ref.read(meMeetingCommandsProvider), now: ref.read(clockProvider).now, day: day);
+    if (set) ref.invalidate(meCalendarProvider);
+  }
+
+  /// #4921 -- the last meeting moved, to take back: its id and by how many days.
+  (String, int)? _lastMove;
+
+  /// Moves the meeting [item] to [to], its times kept, and offers Undo.
+  Future<void> _move(MeCalendarItem item, DateTime to) =>
+      _moveBy(item.id, to.difference(personalDateOf(item.at)).inDays, to: to);
+
+  Future<void> _moveBy(String id, int days, {DateTime? to}) async {
+    final undoing = to == null;
+    if (days == 0) return;
+    final result = await ref.read(meMeetingCommandsProvider).moveByDays(id, days, now: ref.read(clockProvider).now());
+    if (!mounted) return;
+    ref.invalidate(meCalendarProvider);
+    final l10n = context.l10n;
+    if (result == null) return AppSnack.info(context, l10n.meMeetingMoveNotYours, replace: true);
+    if (result.outcome != MeMeetingSaved.saved) {
+      return AppSnack.error(
+        context,
+        result.outcome == MeMeetingSaved.past ? l10n.meMeetingStartsFromNow : l10n.meMeetingSaveFailed,
+        replace: true,
+      );
+    }
+    _lastMove = undoing ? null : (id, days);
+    if (to == null) return;
+    AppSnack.info(
+      context,
+      l10n.meMeetingMoved(personalFormatOf(context).dates(DateShape.weekdayMonthDay).format(to)),
+      replace: true,
+      action: SnackBarAction(
+        key: const ValueKey('me-calendar-move-undo'),
+        label: l10n.meCalendarUndo,
+        onPressed: () => unawaited(_undoMove()),
+      ),
+    );
+  }
+
+  /// Takes the last move back.
+  Future<void> _undoMove() async {
+    final last = _lastMove;
+    if (last == null) return;
+    _lastMove = null;
+    await _moveBy(last.$1, -last.$2);
   }
 
   /// The dates on screen as a calendar file, every one in full: the file stays with the person.

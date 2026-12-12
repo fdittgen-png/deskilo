@@ -80,5 +80,9 @@
   "meMoneyOpen": "Mis finanzas",
   "meSnoozeTomorrow": "Recordármelo mañana",
   "meSnoozed": "Movido a mañana",
-  "meSnoozeUndo": "Deshacer"
+  "meSnoozeUndo": "Deshacer",
+  "meMeetingMoved": "Movida al {day}",
+  "meMeetingMoveNotYours": "Solo quien la organiza puede mover esta reunión",
+  "meCalendarUndo": "Deshacer",
+  "meCalendarNewOn": "Nueva reunión el {day}"
 }

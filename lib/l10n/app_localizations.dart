@@ -39525,6 +39525,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} more} other{{count} more}}'**
   String meCalendarMore(int count);
 
+  /// Name of the empty part of a day on the Me › Calendar week: tapping it sets a new meeting that day (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'New meeting on {day}'**
+  String meCalendarNewOn(String day);
+
   /// #4735 the date pane at the desk: open the business the date belongs to
   ///
   /// In en, this message translates to:
@@ -39548,6 +39554,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calendar'**
   String get meCalendarTitle;
+
+  /// Action on a Me › Calendar notice: takes the last move back (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get meCalendarUndo;
 
   /// #3634 Me Next up: the state chip of a class still to come that the person holds a place in
   ///
@@ -40142,6 +40154,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The link starts with https://.'**
   String get meMeetingLinkHttps;
+
+  /// Notice when a meeting the person is only a guest of is dragged: only the organiser moves it (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Only its organiser can move this meeting'**
+  String get meMeetingMoveNotYours;
+
+  /// Notice after a meeting was dragged to another day of Me › Calendar; offers Undo (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {day}'**
+  String meMeetingMoved(String day);
 
   /// #4735 M3 the calendar's action and the form's title: set a new meeting
   ///

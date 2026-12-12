@@ -25122,6 +25122,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String meCalendarNewOn(String day) {
+    return 'Nuova riunione il $day';
+  }
+
+  @override
   String meCalendarOpenBusiness(String business) {
     return 'Apri $business';
   }
@@ -25134,6 +25139,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meCalendarTitle => 'Calendario';
+
+  @override
+  String get meCalendarUndo => 'Annulla';
 
   @override
   String get meCommitmentBooked => 'Prenotata';
@@ -25497,6 +25505,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meMeetingLinkHttps => 'Il link inizia con https://.';
+
+  @override
+  String get meMeetingMoveNotYours =>
+      'Solo chi la organizza può spostare questa riunione';
+
+  @override
+  String meMeetingMoved(String day) {
+    return 'Spostata al $day';
+  }
 
   @override
   String get meMeetingNew => 'Nuova riunione';
