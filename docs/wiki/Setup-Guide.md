@@ -37,8 +37,6 @@ Only **Open** is required to start. Stop after any level: nothing forces you on.
 
 - **The in-app setup guide** lets you configure your business directly in DesKilo. Follow the recommended tasks and verify readiness from saved settings. See [Configure a business with the in-app setup guide](User-Guide#configure-a-business-with-the-in-app-setup-guide).
 
-<p><img src="images/setup-guide-wizard.en.b8fa17aa9.jpg" width="280"></p>
-
 - **The demo workspace** lets you practise first, with nothing real at stake. See [The demo workspace](User-Guide#the-demo-workspace).
 
 **Good to know**
