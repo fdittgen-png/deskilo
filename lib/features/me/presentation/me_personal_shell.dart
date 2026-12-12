@@ -257,7 +257,20 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
             compact: layout == PersonalLayout.rail,
           ),
         // A branch's semantics must not hide the navigation beside it.
-        Expanded(child: Semantics(container: true, child: shell)),
+        // #4795 slice 9 -- Me composes its own measure: the canvas, centred, at most MeLayout.canvasMaxWidth
+        Expanded(
+          child: Semantics(
+            container: true,
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                key: const ValueKey('me-canvas'),
+                constraints: const BoxConstraints(maxWidth: MeLayout.canvasMaxWidth),
+                child: shell,
+              ),
+            ),
+          ),
+        ),
       ]),
       // #4921 -- the floating bar rides over the canvas.
       extendBody: true,

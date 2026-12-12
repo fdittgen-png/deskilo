@@ -118,19 +118,19 @@ const String kMeHome = '/me';
 /// router.dart in step both ways.
 @visibleForTesting
 const List<RouteRule> routeRules = [
-  RouteRule(kMeHome, RouteClass.nativeAccount),
+  RouteRule(kMeHome, RouteClass.nativeAccount, measure: PageMeasure.shell),
   // #2552 — the personal shell's branches and the pages inside them: the
   // account's own, like `/me`. (`/me/messages/new` and `:ref` sit after the
   // messenger's named pages below, which must match first.)
-  RouteRule('/me/spaces', RouteClass.nativeAccount),
-  RouteRule('/me/spaces/manage', RouteClass.nativeAccount),
-  RouteRule('/me/discover', RouteClass.nativeAccount),
-  RouteRule('/me/messages', RouteClass.nativeAccount),
-  RouteRule('/me/calendar', RouteClass.nativeAccount), // #4735
-  RouteRule('/me/data', RouteClass.nativeAccount),
-  RouteRule('/me/formats', RouteClass.nativeAccount),
-  RouteRule('/me/account', RouteClass.nativeAccount),
-  RouteRule('/me/account/connections', RouteClass.nativeAccount),
+  RouteRule('/me/spaces', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/spaces/manage', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/discover', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/calendar', RouteClass.nativeAccount, measure: PageMeasure.shell), // #4735
+  RouteRule('/me/data', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/formats', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/account', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/account/connections', RouteClass.nativeAccount, measure: PageMeasure.shell),
   RouteRule('/discover', RouteClass.publicEntry),
   // #2833 — the availability search over the businesses Discover lists; opened from Discover.
   RouteRule('/discover-availability', RouteClass.publicEntry, openedFrom: '/discover', measure: PageMeasure.form),
@@ -191,12 +191,12 @@ const List<RouteRule> routeRules = [
   // with no path): each has the class of the screen it is opened from.
   RouteRule('/discover/workspace', RouteClass.publicEntry),
   RouteRule('/account-messages/thread', RouteClass.nativeAccount),
-  RouteRule('/me/messages/thread', RouteClass.nativeAccount),
-  RouteRule('/me/messages/inquiries', RouteClass.nativeAccount),
-  RouteRule('/me/messages/starred', RouteClass.nativeAccount),
-  RouteRule('/me/messages/new-group', RouteClass.nativeAccount),
-  RouteRule('/me/messages/new', RouteClass.nativeAccount),
-  RouteRule('/me/messages/:ref', RouteClass.nativeAccount),
+  RouteRule('/me/messages/thread', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages/inquiries', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages/starred', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages/new-group', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages/new', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages/:ref', RouteClass.nativeAccount, measure: PageMeasure.shell),
   RouteRule('/templates/compare', RouteClass.nativeAccount),
   RouteRule('/templates/detail', RouteClass.nativeAccount),
   RouteRule('/task-recorder/guide', RouteClass.nativeAccount),
