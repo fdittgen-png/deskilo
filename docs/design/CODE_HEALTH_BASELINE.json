@@ -29,7 +29,7 @@
 
       "lib/features/workspace/domain/workspace_feature.dart": 580,
 
-      "lib/features/workspace/presentation/screens/members_screen.dart": 540,
+      "lib/features/workspace/presentation/screens/members_screen.dart": 530,
 
 
 
@@ -525,7 +525,6 @@
 
       "lib/features/profile/presentation/widgets/member_avatar.dart": 1,
 
-      "lib/features/workspace/presentation/screens/members_screen.dart": 1,
 
       "lib/features/workspace/presentation/screens/roles_screen.dart": 1,
 
@@ -591,7 +590,6 @@
     },
     "inlineRoute": {
 
-      "lib/features/money/presentation/screens/customer_quote_editor_screen.dart": 1,
 
       "lib/features/money/presentation/screens/vat_declarations_screen.dart": 1,
 
@@ -640,7 +638,6 @@
 
       "lib/features/members/presentation/widgets/member_money_card.dart": 3,
 
-      "lib/features/money/presentation/screens/customer_quote_editor_screen.dart": 1,
 
       "lib/features/money/presentation/screens/invoices_screen.dart": 1,
 
