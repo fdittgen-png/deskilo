@@ -2866,7 +2866,6 @@ const Set<String> uiKeys = {
   'me-calendar',
   'me-calendar-business',
   'me-calendar-business-all',
-  'me-calendar-class-roster',
   'me-calendar-date-back',
   'me-calendar-date-open',
   'me-calendar-day-pane',
