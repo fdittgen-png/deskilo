@@ -14631,6 +14631,7 @@
   "meCalendarFeedAskRemoveTitle": "Rimuovere l’indirizzo?",
   "meCalendarFeedAskRenewBody": "I calendari abbonati con il vecchio indirizzo non ricevono più le sue date finché non si abbonano a quello nuovo.",
   "meCalendarFeedAskRenewTitle": "Creare un nuovo indirizzo?",
+  "meCalendarFeedBusyShown": "L'altro Suo calendario chiama questi momenti «{word}», nella lingua che usa qui.",
   "meCalendarFeedBusyWord": "Occupato",
   "meCalendarFeedCopied": "Indirizzo copiato",
   "meCalendarFeedCopy": "Copia l'indirizzo",

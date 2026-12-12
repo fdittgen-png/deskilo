@@ -32840,6 +32840,15 @@
   "@meCalendarFeedAskRenewTitle": {
     "description": "#4808 confirmation before the feed address is renewed."
   },
+  "meCalendarFeedBusyShown": "Your other calendar calls these times “{word}”, in the language you use here.",
+  "@meCalendarFeedBusyShown": {
+    "description": "#4829 the feed sheet: the word the other calendar shows for busy times, in the app language",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "meCalendarFeedBusyWord": "Busy",
   "@meCalendarFeedBusyWord": {
     "description": "#4735 M2 the title every busy time carries in the other calendar"
