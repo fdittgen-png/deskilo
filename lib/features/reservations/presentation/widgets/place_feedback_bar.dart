@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -184,7 +185,8 @@ class PlaceFeedbackChip extends ConsumerWidget {
         label: l10n.placeFeedbackRate,
         value: feedback.count == 0
             ? l10n.placeFeedbackNoRating
-            : l10n.placeFeedbackAverage(feedback.average!.toStringAsFixed(1), feedback.count),
+            : l10n.placeFeedbackAverage(
+                ref.watch(appFormatProvider).number(feedback.average!, decimals: 1), feedback.count),
         child: InkWell(
         key: rateKey(id),
         borderRadius: AppRadius.lgAll,

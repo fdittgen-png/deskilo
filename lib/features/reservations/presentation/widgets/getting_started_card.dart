@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../app/route_access.dart' show mayOpen;
+import '../../../../app/route_env.dart' show moneyOpensProvider;
 import '../../../../core/demo/presentation/demo_environment.dart' show DemoEnvironment;
 import '../../../../core/help/guide_site.dart';
 import '../../../../core/help/help_arbiter.dart';
@@ -16,16 +16,14 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../money/domain/money_face.dart';
-import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/presentation/widgets/setup_resume_banner.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/getting_started_hint.dart';
 import '../getting_started_copy.dart';
 
 /// #4844 -- where "View my membership" leads: the month's statement, which
 /// states the plan and the allowance used and left, when the person may open
 /// Money; else the membership section of their settings, shown first.
-String membershipViewRoute({required bool moneyOpens}) => moneyOpens
+String _membershipViewRoute({required bool moneyOpens}) => moneyOpens
     ? '${Routes.money}?face=${MoneyFace.statement.name}'
     : '${Routes.settings}?section=membership';
 
@@ -157,9 +155,8 @@ class GettingStartedCard extends ConsumerWidget {
       GettingStartedAction.viewMembership => (
         l10n.gettingStartedActionMembership,
         () {
-          final moneyOpens = ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.moneyTab) &&
-              mayOpen(Routes.money, ref.read(myPermissionsProvider));
-          final route = membershipViewRoute(moneyOpens: moneyOpens);
+          final moneyOpens = ref.read(moneyOpensProvider);
+          final route = _membershipViewRoute(moneyOpens: moneyOpens);
           // Money is a tab of its own; Settings opens over the hub, as before.
           moneyOpens ? context.go(route) : context.push(route);
         },

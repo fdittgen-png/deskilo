@@ -4,14 +4,23 @@
 // behind one small object, so a route list takes an environment instead of
 // the router's closure over `ref`.
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../core/navigation/routes.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import 'route_access.dart';
 import 'shell/desk_scaffold.dart' show deskShownAt;
+
+/// #4844 -- whether the person may open Money now: its tab enabled and one
+/// of the permissions `/money` asks held. What a screen outside Money asks
+/// before it sends someone there, so it never sends them to a refusal.
+final moneyOpensProvider = Provider.autoDispose<bool>((ref) =>
+    ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.moneyTab) &&
+    mayOpen(Routes.money, ref.watch(myPermissionsProvider)));
 
 /// The router's view of the app: an [AccessContext] over providers, read
 /// at the moment a redirect asks (nothing is cached, nothing is written).

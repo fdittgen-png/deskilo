@@ -145,7 +145,11 @@ void main() {
   testWidgets('without Money the tap opens Settings on My membership', (tester) async {
     await pumpCard(tester, plans: FakeFloorPlanRepository(), featureFlags: {'moneyTab': false});
     await tester.tap(find.byKey(_primary));
-    await tester.pumpAndSettle();
+    // The route's transition, then the section's expansion and its scroll to
+    // the top: frames over two seconds, never "until nothing moves".
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
     expect(find.byType(SettingsScreen), findsOneWidget);
     final at = GoRouterState.of(tester.element(find.byType(SettingsScreen))).uri;
     expect(at.queryParameters['section'], 'membership');

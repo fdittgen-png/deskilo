@@ -2,9 +2,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/motion/motion.dart';
-import '../../../../core/navigation/address_query.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_tab_bar.dart';
@@ -124,7 +124,11 @@ class _SettingsTaskPaneState extends State<SettingsTaskPane> {
     // #4844 -- a section named in the address (`?section=`) is brought to the top once.
     if (!_addressed) {
       _addressed = true;
-      final asked = addressQuery(context, 'section');
+      // The router's top page, not this route's state: Settings is also shown
+      // in a route pushed beside the router's own pages, which has none.
+      final router = GoRouter.maybeOf(context);
+      final asked = router == null || router.routerDelegate.currentConfiguration.isEmpty
+          ? null : router.state.uri.queryParameters['section'];
       if (sections.any((s) => s.id == asked)) {
         WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) unawaited(_jump(asked!)); });
       }
