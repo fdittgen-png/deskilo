@@ -19966,16 +19966,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoiceLegalRegistrationField => 'Registro mercantil';
 
   @override
-  String get invoiceLegalRegistrationHint =>
-      'p. ej. RCS Saint-Brieuc 680 357 910';
+  String invoiceLegalRegistrationHint(String example) {
+    return 'p. ej. $example';
+  }
 
   @override
   String get invoiceLegalRegistrationHintAssociation =>
       'p. ej. RNA W123456789 · SIRET si está asignado';
-
-  @override
-  String get invoiceLegalRegistrationHintDe =>
-      'p. ej. Amtsgericht Charlottenburg, HRB 123456';
 
   @override
   String get invoiceLegalRegistrationHintOther =>

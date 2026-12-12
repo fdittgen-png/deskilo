@@ -1201,13 +1201,15 @@
   "@invoiceLegalRegistrationField": {
     "description": "Legal invoice mentions (#480)"
   },
-  "invoiceLegalRegistrationHint": "e.g. RCS Saint-Brieuc 680 357 910",
+  "invoiceLegalRegistrationHint": "e.g. {example}",
   "@invoiceLegalRegistrationHint": {
-    "description": "Legal invoice mentions (#480)"
-  },
-  "invoiceLegalRegistrationHintDe": "e.g. Amtsgericht Charlottenburg, HRB 123456",
-  "@invoiceLegalRegistrationHintDe": {
-    "description": "#4833 the trade register example for a business in Germany"
+    "description": "#4833 the trade register example of the business's country, as its add-on gives it",
+    "placeholders": {
+      "example": {
+        "type": "String",
+        "example": "Amtsgericht Charlottenburg, HRB 123456"
+      }
+    }
   },
   "invoiceLegalRegistrationHintOther": "e.g. the register and the number the business is entered under",
   "@invoiceLegalRegistrationHintOther": {

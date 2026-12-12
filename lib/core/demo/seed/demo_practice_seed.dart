@@ -29,6 +29,7 @@ import '../demo_persona.dart';
 import '../demo_space_ids.dart';
 import 'demo_city_money_seed.dart';
 import 'demo_city_people_seed.dart';
+import 'demo_money_seed.dart' show demoFrenchVatRates;
 
 const demoPracticeName = 'Lindner Beratung';
 
@@ -42,10 +43,17 @@ const demoPracticeTradeRegister = 'HRB 228410';
 
 /// #4833 -- the German rates the practice charges, the standard one its
 /// default: every invoice it issues is taxed at the default rate in force.
-const demoPracticeVatRates = [
-  VatRate(id: 'practice-vat-19', label: 'Standard', percent: 19, isDefault: true),
-  VatRate(id: 'practice-vat-7', label: 'Reduced', percent: 7, groupKey: 'reduced'),
+/// Each is named as the Demo names that kind of rate: one label per kind.
+final demoPracticeVatRates = [
+  _rateOfKind('demo-vat-20', id: 'practice-vat-19', percent: 19),
+  _rateOfKind('demo-vat-55', id: 'practice-vat-7', percent: 7),
 ];
+
+/// A rate of [percent] of the same kind (label, group, default) as the Demo's French rate [kindId].
+VatRate _rateOfKind(String kindId, {required String id, required double percent}) {
+  final kind = demoFrenchVatRates.firstWhere((r) => r.id == kindId);
+  return VatRate(id: id, label: kind.label, percent: percent, isDefault: kind.isDefault, groupKey: kind.groupKey);
+}
 
 /// #4833 -- the client who came to the practice last month.
 @visibleForTesting

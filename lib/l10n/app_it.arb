@@ -11364,15 +11364,20 @@
   "@invoiceLegalRegistrationField": {
     "description": "Legal invoice mentions (#480)"
   },
-  "invoiceLegalRegistrationHint": "es. RCS Saint-Brieuc 680 357 910",
+  "invoiceLegalRegistrationHint": "es. {example}",
   "@invoiceLegalRegistrationHint": {
-    "description": "Legal invoice mentions (#480)"
+    "description": "#4833 the trade register example of the business's country, as its add-on gives it",
+    "placeholders": {
+      "example": {
+        "type": "String",
+        "example": "Amtsgericht Charlottenburg, HRB 123456"
+      }
+    }
   },
   "invoiceLegalRegistrationHintAssociation": "es. RNA W123456789 · SIRET se assegnato",
   "@invoiceLegalRegistrationHintAssociation": {
     "description": "Association invoicing + VAT regime gate (#484)"
   },
-  "invoiceLegalRegistrationHintDe": "es. Amtsgericht Charlottenburg, HRB 123456",
   "invoiceLegalRegistrationHintOther": "es. il registro e il numero con cui l'impresa è iscritta",
   "invoiceLegalSection": "Menzioni di fatturazione",
   "@invoiceLegalSection": {

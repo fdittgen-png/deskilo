@@ -19978,15 +19978,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoiceLegalRegistrationField => 'Registro delle imprese';
 
   @override
-  String get invoiceLegalRegistrationHint => 'es. RCS Saint-Brieuc 680 357 910';
+  String invoiceLegalRegistrationHint(String example) {
+    return 'es. $example';
+  }
 
   @override
   String get invoiceLegalRegistrationHintAssociation =>
       'es. RNA W123456789 · SIRET se assegnato';
-
-  @override
-  String get invoiceLegalRegistrationHintDe =>
-      'es. Amtsgericht Charlottenburg, HRB 123456';
 
   @override
   String get invoiceLegalRegistrationHintOther =>

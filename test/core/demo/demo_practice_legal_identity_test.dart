@@ -41,7 +41,8 @@ void main() {
     expect(_fieldText(tester, 'legal-identity-vat-id'), startsWith('DE'));
     expect(_fieldText(tester, 'legal-identity-registration'), demoPracticeTradeRegister);
 
-    expect(find.textContaining(_en.invoiceLegalRegistrationHintDe, skipOffstage: false), findsOneWidget);
+    final germanExample = _en.invoiceLegalRegistrationHint('Amtsgericht Charlottenburg, HRB 123456');
+    expect(find.textContaining(germanExample, skipOffstage: false), findsOneWidget);
     expect(find.textContaining(_en.vatAccountHintOther, skipOffstage: false), findsOneWidget);
     expect(find.textContaining('Saint-Brieuc', skipOffstage: false), findsNothing);
     expect(find.textContaining('445710', skipOffstage: false), findsNothing);
