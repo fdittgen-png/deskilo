@@ -33819,6 +33819,14 @@
   "@meTestBusinessHint": {
     "description": "Me, a business card: what a test business is for (#3555: the development banner keeps uxTestSpaceHint)"
   },
+  "meThreadShared": "In common",
+  "@meThreadShared": {
+    "description": "#4921 S6 Me › Messages: under the header of a conversation with one person, the label before the businesses both people belong to, each shown as a chip in its colour."
+  },
+  "meThreadSharedFailed": "Could not read the businesses you share",
+  "@meThreadSharedFailed": {
+    "description": "#4921 S6 Me › Messages: under the header of a conversation with one person, when the businesses both belong to could not be read; a Try again button follows."
+  },
   "meUpNextIn": "{count, plural, =0{starting now} one{in {count} min} other{in {count} min}}",
   "@meUpNextIn": {
     "description": "Today's Up next card: how soon the next booking starts, shown within the hour before it (#4921).",

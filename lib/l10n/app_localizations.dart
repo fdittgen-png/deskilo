@@ -40815,6 +40815,18 @@ abstract class AppLocalizations {
   /// **'Test business: practice bookings and invoices'**
   String get meTestBusinessHint;
 
+  /// #4921 S6 Me › Messages: under the header of a conversation with one person, the label before the businesses both people belong to, each shown as a chip in its colour.
+  ///
+  /// In en, this message translates to:
+  /// **'In common'**
+  String get meThreadShared;
+
+  /// #4921 S6 Me › Messages: under the header of a conversation with one person, when the businesses both belong to could not be read; a Try again button follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read the businesses you share'**
+  String get meThreadSharedFailed;
+
   /// Today's Up next card: how soon the next booking starts, shown within the hour before it (#4921).
   ///
   /// In en, this message translates to:
