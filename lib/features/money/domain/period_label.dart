@@ -9,12 +9,16 @@ import '../../../core/i18n/capitalize.dart';
 // wrappers live in presentation/period_label.dart.
 
 /// 'yyyy-MM' → the localized month name ('July 2026', 'juillet 2026').
-String monthLabelOf(String? locale, String period) {
+String monthLabelOf(String? locale, String period) =>
+    _monthLabel(locale, period) ?? period;
+
+/// 'yyyy-MM…' → the localized month name, or null when it is not one.
+String? _monthLabel(String? locale, String period) {
   final parts = period.split('-');
-  if (parts.length < 2) return period;
+  if (parts.length < 2) return null;
   final year = int.tryParse(parts[0]);
   final month = int.tryParse(parts[1]);
-  if (year == null || month == null) return period;
+  if (year == null || month == null) return null;
   return DateFormat.yMMMM(locale).format(DateTime(year, month));
 }
 
@@ -35,7 +39,11 @@ String monthNameOf(String? locale, String? period) {
 /// What an invoice COVERS, in words. The server stores the raw period as
 /// the title ('2026-07'), which no user should ever read — so the period
 /// wins and [Invoice.title] only serves legacy free-form invoices (0060).
-String invoicePeriodLabelOf(String? locale, Invoice invoice) {
-  final period = invoice.period;
-  return period == null ? invoice.title : monthLabelOf(locale, period);
-}
+String invoicePeriodLabelOf(String? locale, Invoice invoice) =>
+    invoiceMonthOf(locale, invoice) ?? invoice.period ?? invoice.title;
+
+/// #4858 — the month an invoice covers ('April 2026'), or null when it
+/// covers none: a sale with a free title, or a period that is not
+/// 'yyyy-MM'. A column named "Period" holds only this, never the title.
+String? invoiceMonthOf(String? locale, Invoice invoice) =>
+    _monthLabel(locale, invoice.period ?? '');

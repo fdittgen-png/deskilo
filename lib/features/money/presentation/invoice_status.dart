@@ -37,12 +37,17 @@ StatusTone _lifecycleTone(InvoiceLifecycle status) => switch (status) {
   InvoiceLifecycle.erroneous => StatusTone.due,
 };
 
-/// The status chip of an invoice in [status]: its word on its tone.
-StatusChip invoiceStatusChip(BuildContext context, InvoiceLifecycle status) =>
-    StatusChip(
-      label: invoiceLifecycleLabel(context.l10n, status),
-      tone: _lifecycleTone(status),
-    );
+/// The status chip of an invoice in [status]: its word on its tone;
+/// [whole] wraps a long status instead of cutting it (#4858).
+StatusChip invoiceStatusChip(
+  BuildContext context,
+  InvoiceLifecycle status, {
+  bool whole = false,
+}) => StatusChip(
+  label: invoiceLifecycleLabel(context.l10n, status),
+  tone: _lifecycleTone(status),
+  whole: whole,
+);
 
 /// #802/#804 — what a document CHARGES FOR, in the reader's language.
 ///

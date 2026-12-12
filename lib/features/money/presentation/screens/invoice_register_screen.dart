@@ -28,11 +28,10 @@ import '../invoice_actions.dart' show workspaceIsEu;
 import '../invoice_status.dart';
 import '../period_label.dart';
 import '../widgets/invoice_detail_sheet.dart';
-import '../widgets/invoice_integrity_chip.dart';
-import '../widgets/invoice_remaining_column.dart';
+import '../widgets/invoice_register_rows.dart';
 
-/// The REGISTER: every invoice on one line — date, name, amount, status —
-/// sorted by date, newest or oldest first.
+/// The REGISTER: every invoice on one line — number, date, name, amount,
+/// status — sorted by date, newest or oldest first (#4858: the number first).
 ///
 /// The archive is a browsing surface (cards, filters, per-row actions);
 /// this is the ledger view an accountant or a member scanning "what have I
@@ -43,17 +42,6 @@ import '../widgets/invoice_remaining_column.dart';
 ///
 /// A member sees only what concerns them: issued and not tagged erroneous
 /// (RLS already scopes the rows to their own).
-/// What the register's table reads beside the invoices.
-typedef _RegisterView = ({
-  List<Invoice> all,
-  Map<String, InvoiceMatch> matches,
-  Map<String, ({int count, DateTime last})> reminders,
-  DateFormat dateFormat,
-  bool showMemberNames,
-  bool canIssue,
-  bool canExport,
-});
-
 class InvoiceRegisterScreen extends ConsumerStatefulWidget {
   const InvoiceRegisterScreen({super.key, this.from, this.to});
 
@@ -127,7 +115,8 @@ class _InvoiceRegisterScreenState
     // #2365 — the accountant: reads the finances and exports, issues nothing.
     final canExport = permissions.contains(WorkspacePermission.exportData) &&
         (canIssue || permissions.contains(WorkspacePermission.viewFinances));
-    final dateFormat = appFormatOf(context).dates(DateShape.numeric);
+    // #4858 — a date as the invoice sheet says it, in the interface language.
+    final dateFormat = appFormatOf(context).dates(DateShape.date);
 
     return Scaffold(
       appBar: AppBar(leading: PageBackButton.fallback(context),
@@ -242,7 +231,7 @@ class _InvoiceRegisterScreenState
   Widget _table(
     BuildContext context, {
     required List<Invoice> invoices,
-    required _RegisterView view,
+    required InvoiceRegisterView view,
   }) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
@@ -272,7 +261,7 @@ class _InvoiceRegisterScreenState
           ),
           amountOf: (i) => (currency: i.currency, minor: i.totalCents),
           formatAmount: (c, m) => format.moneyIn(c).formatMinor(m),
-          columns: _columns(context, view),
+          columns: invoiceRegisterColumns(context, view),
           // #3614 — the statuses as chips, with their counts.
           chips: [
             for (final status in InvoiceLifecycle.values)
@@ -302,7 +291,7 @@ class _InvoiceRegisterScreenState
                 ),
               ),
           ],
-          cardBuilder: (context, i) => _card(context, i, view),
+          cardBuilder: (context, i) => invoiceRegisterCard(context, i, view),
         );
   }
 
@@ -330,100 +319,6 @@ class _InvoiceRegisterScreenState
     ),
   );
 
-  /// The register's columns.
-  List<RecordColumn<Invoice>> _columns(
-    BuildContext context,
-    _RegisterView view,
-  ) {
-    final l10n = context.l10n;
-    final format = appFormatOf(context);
-    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
-    String name(Invoice i) => _nameOf(i, view);
-    return [
-      RecordColumn(
-        id: 'date',
-        label: l10n.numberSequenceDatePart,
-        flex: 2,
-        sortKey: (i) => i.issuedAt,
-        sample: view.dateFormat.format(DateTime(2026, 12, 28)), // read whole
-        cell: (_, i) => Text(view.dateFormat.format(i.issuedAt)),
-      ),
-      RecordColumn(
-        id: 'name',
-        label: l10n.invoiceRegisterName,
-        flex: 3,
-        hideable: false,
-        sortKey: (i) => name(i).toLowerCase(),
-        cell: (_, i) => Text(name(i), overflow: TextOverflow.ellipsis),
-      ),
-      RecordColumn(
-        id: 'period',
-        label: l10n.invoiceRegisterPeriodColumn,
-        flex: 2,
-        cell: (context, i) => Text(
-          invoicePeriodLabel(context, i),
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(color: muted),
-        ),
-      ),
-      RecordColumn(
-        id: 'amount',
-        label: l10n.invoiceRegisterAmount,
-        numeric: true,
-        flex: 2,
-        sortKey: (i) => i.totalCents,
-        cell: (_, i) =>
-            Text(format.moneyIn(i.currency).formatMinor(i.totalCents)),
-      ),
-      invoiceRemainingColumn(context, all: view.all, matches: view.matches),
-      RecordColumn(
-        id: 'status',
-        label: l10n.invoiceRegisterStatus,
-        flex: 2,
-        cell: (_, i) => invoiceStatusChip(
-          context,
-          invoiceLifecycleOf(i, view.matches[i.id]),
-        ),
-      ),
-      // #956 — the fingerprint, checked on demand.
-      RecordColumn(
-        id: 'integrity',
-        label: l10n.invoiceRegisterIntegrity,
-        flex: 3,
-        cell: (_, i) => InvoiceIntegrityChip(invoiceId: i.id),
-      ),
-    ];
-  }
-
-  /// The name that means something to THIS reader.
-  static String _nameOf(Invoice i, _RegisterView view) =>
-      view.showMemberNames ? i.memberName : i.number;
-
-  /// An invoice as a card, on a phone.
-  Widget _card(BuildContext context, Invoice i, _RegisterView view) {
-    final format = appFormatOf(context);
-    return Card(
-      child: ListTile(
-        title: Text(_nameOf(i, view), overflow: TextOverflow.ellipsis),
-        subtitle: Text(
-          '${view.dateFormat.format(i.issuedAt)} · '
-          '${invoicePeriodLabel(context, i)}',
-        ),
-        trailing: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Text(format.moneyIn(i.currency).formatMinor(i.totalCents)),
-            invoiceStatusChip(
-              context,
-              invoiceLifecycleOf(i, view.matches[i.id]),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   /// #3606 — [selected] as the register's CSV, through the platform's
   /// file delivery.
   Future<void> _download(
@@ -443,7 +338,7 @@ class _InvoiceRegisterScreenState
         currency: l10n.invoiceRegisterCurrency,
         status: l10n.invoiceRegisterStatus,
       ),
-      period: (i) => invoicePeriodLabel(context, i),
+      period: (i) => invoiceMonth(context, i) ?? '',
       status: (i) =>
           invoiceLifecycleLabel(l10n, invoiceLifecycleOf(i, matches[i.id])),
     );
