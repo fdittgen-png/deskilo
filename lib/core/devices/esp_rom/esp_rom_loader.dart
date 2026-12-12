@@ -1,0 +1,259 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4466 -- the app writes a board's firmware itself, with no tool on the computer: it speaks the protocol of the ESP32's
+// built-in bootloader (the ROM's serial loader) over whatever USB link the platform gives (a serial port of the desktop,
+// the browser's Web Serial, a phone's USB-OTG). It puts the chip in its download mode with the two control lines, writes
+// each image in blocks of 1 KiB, has the chip compute the MD5 of what it wrote and compares it with the image's own, and
+// only then restarts the board: a write that does not read back the same is said, never taken for a flashed board.
+import 'dart:async';
+import 'dart:typed_data';
+
+import 'package:crypto/crypto.dart' show md5;
+import 'package:meta/meta.dart' show visibleForTesting;
+
+import 'esp_slip.dart';
+
+/// The cable as the loader needs it: the bytes both ways, the two control lines and the speed.
+abstract interface class EspSerial {
+  /// The bytes the board sends, as they arrive.
+  Stream<List<int>> get bytes;
+
+  Future<void> write(List<int> data);
+
+  /// Sets the control lines. On the usual boards RTS pulls EN (the reset) low and DTR pulls IO0 (download mode) low.
+  Future<void> setSignals({required bool dtr, required bool rts});
+
+  Future<void> setBaudRate(int baud);
+
+  /// Waits [time] (the reset sequence's steps); a test makes it nothing.
+  Future<void> pause(Duration time);
+}
+
+/// The chips the loader knows.
+enum EspChip { esp32, esp32p4, unknown }
+
+/// One image of a firmware and where it goes in the board's flash.
+typedef EspImage = ({int offset, Uint8List bytes});
+
+/// The loader's commands (esptool's numbers).
+@visibleForTesting
+abstract final class EspOp {
+  static const flashBegin = 0x02, flashData = 0x03, flashEnd = 0x04, sync = 0x08, readReg = 0x0a;
+  static const spiSetParams = 0x0b, spiAttach = 0x0d, changeBaudRate = 0x0f, spiFlashMd5 = 0x13, securityInfo = 0x14;
+}
+
+/// The board did not answer: not in download mode, not plugged, or another program holds the port.
+class EspNoAnswer implements Exception {
+  const EspNoAnswer(this.op);
+
+  final int op;
+
+  @override
+  String toString() => 'EspNoAnswer: no answer to command 0x${op.toRadixString(16)}';
+}
+
+/// The board answered a command with an error.
+class EspRefused implements Exception {
+  const EspRefused(this.op, this.error);
+
+  final int op;
+  final int error;
+
+  @override
+  String toString() => 'EspRefused: command 0x${op.toRadixString(16)} refused with 0x${error.toRadixString(16)}';
+}
+
+/// What the board holds at [offset] after the write is not the image: the board is not restarted on it.
+class EspVerifyFailed implements Exception {
+  const EspVerifyFailed(this.offset);
+
+  final int offset;
+
+  @override
+  String toString() => 'EspVerifyFailed: the flash at 0x${offset.toRadixString(16)} does not read back as written';
+}
+
+/// The magic the ESP32 (the classic one) holds at its chip-detect register.
+const int _esp32Magic = 0x00f01d83;
+const int _chipDetectReg = 0x40001000;
+const int _esp32p4ChipId = 18;
+
+/// The block a ROM writes at a time.
+@visibleForTesting
+const int espBlock = 0x400;
+
+/// Talks to one board's ROM loader over [serial].
+class EspRomLoader {
+  EspRomLoader(this.serial) {
+    _sub = serial.bytes.listen((chunk) {
+      for (final p in _slip.add(chunk)) {
+        if (p.length < 8 || p[0] != 0x01) continue;   // not an answer (an echo, the boot log)
+        final waiting = _waiting;
+        if (waiting != null && waiting.op == p[1] && !waiting.done.isCompleted) waiting.done.complete(p);
+      }
+    });
+  }
+
+  final EspSerial serial;
+  final SlipDecoder _slip = SlipDecoder();
+  late final StreamSubscription<List<int>> _sub;
+  ({int op, Completer<Uint8List> done})? _waiting;
+  EspChip _chip = EspChip.unknown;
+
+  /// The chip found by [connect].
+  EspChip get chip => _chip;
+
+  Future<void> close() => _sub.cancel();
+
+  /// Sends [op] with [data] and waits for its answer: the answer's data without its status bytes. Throws [EspNoAnswer] after
+  /// [timeout] and [EspRefused] when the board says no.
+  Future<Uint8List> command(int op, List<int> data, {int checksum = 0, Duration timeout = const Duration(seconds: 3)}) async =>
+      (await _exchange(op, data, checksum: checksum, timeout: timeout)).body;
+
+  /// The value a command answers with (READ_REG's register).
+  Future<int> _value(int op, List<int> data) async => (await _exchange(op, data)).value;
+
+  Future<({int value, Uint8List body})> _exchange(int op, List<int> data,
+      {int checksum = 0, Duration timeout = const Duration(seconds: 3)}) async {
+    final head = ByteData(8)
+      ..setUint8(0, 0)
+      ..setUint8(1, op)
+      ..setUint16(2, data.length, Endian.little)
+      ..setUint32(4, checksum, Endian.little);
+    final done = Completer<Uint8List>();
+    _waiting = (op: op, done: done);
+    await serial.write(slipEncode([...head.buffer.asUint8List(), ...data]));
+    final Uint8List answer;
+    try {
+      answer = await done.future.timeout(timeout);
+    } on TimeoutException {
+      throw EspNoAnswer(op);
+    } finally {
+      _waiting = null;
+    }
+    final size = answer[2] | answer[3] << 8;
+    if (answer.length < 8 + size) throw EspNoAnswer(op);
+    final body = answer.sublist(8, 8 + size);
+    // the ROM ends its answer with 4 status bytes: the status, then the error
+    if (body.length >= 4 && body[body.length - 4] != 0) throw EspRefused(op, body[body.length - 3]);
+    return (
+      value: ByteData.sublistView(answer).getUint32(4, Endian.little),
+      body: body.length >= 4 ? body.sublist(0, body.length - 4) : body,
+    );
+  }
+
+  /// Puts the board in its download mode (EN low, then IO0 low while EN rises) and syncs with its loader; [attempts] times.
+  /// Then finds the chip and attaches its flash.
+  Future<void> connect({int attempts = 5}) async {
+    for (var i = 0; ; i++) {
+      await _resetIntoLoader();
+      try {
+        await _sync();
+        break;
+      } on EspNoAnswer {
+        if (i + 1 >= attempts) rethrow;
+      }
+    }
+    _chip = await _detect();
+    await command(EspOp.spiAttach, Uint8List(8));
+    await command(EspOp.spiSetParams, _words([0, 16 * 1024 * 1024, 64 * 1024, 4 * 1024, 256, 0xffff]));
+  }
+
+  Future<void> _resetIntoLoader() async {
+    await serial.setSignals(dtr: false, rts: true);   // EN low: the chip holds in reset
+    await serial.pause(const Duration(milliseconds: 100));
+    await serial.setSignals(dtr: true, rts: false);   // IO0 low while EN rises: the ROM's loader starts
+    await serial.pause(const Duration(milliseconds: 50));
+    await serial.setSignals(dtr: false, rts: false);
+  }
+
+  Future<void> _sync() async {
+    final data = [0x07, 0x07, 0x12, 0x20, ...List.filled(32, 0x55)];
+    for (var i = 0; ; i++) {
+      try {
+        await command(EspOp.sync, data, timeout: const Duration(milliseconds: 200));
+        // the loader answers a sync several times: the extra answers are let pass
+        await serial.pause(const Duration(milliseconds: 100));
+        return;
+      } on EspNoAnswer {
+        if (i >= 6) rethrow;
+      }
+    }
+  }
+
+  Future<EspChip> _detect() async {
+    if (await _value(EspOp.readReg, _words([_chipDetectReg])) == _esp32Magic) return EspChip.esp32;
+    // the chips after the ESP32 name themselves in their security information
+    try {
+      final info = await command(EspOp.securityInfo, const []);
+      if (info.length >= 16 && ByteData.sublistView(info).getUint32(12, Endian.little) == _esp32p4ChipId) return EspChip.esp32p4;
+    } on Exception {
+      return EspChip.unknown;
+    }
+    return EspChip.unknown;
+  }
+
+  /// Raises the link's speed to [baud], on the board then here.
+  Future<void> changeBaudRate(int baud) async {
+    await command(EspOp.changeBaudRate, _words([baud, 0]));
+    await serial.setBaudRate(baud);
+    await serial.pause(const Duration(milliseconds: 50));
+  }
+
+  /// Writes [images] in order, [progress] told the bytes written of all; then checks each by the MD5 the board computes.
+  /// Throws [EspVerifyFailed] when one does not read back as written.
+  Future<void> flash(List<EspImage> images, {void Function(int written, int total)? progress}) async {
+    final total = images.fold(0, (a, i) => a + i.bytes.length);
+    var written = 0;
+    for (final image in images) {
+      await _write(image, (n) => progress?.call(written + n, total));
+      written += image.bytes.length;
+    }
+    for (final image in images) {
+      final held = await flashMd5(image.offset, image.bytes.length);
+      if (held != md5.convert(image.bytes).toString()) throw EspVerifyFailed(image.offset);
+    }
+  }
+
+  Future<void> _write(EspImage image, void Function(int written) progress) async {
+    final size = image.bytes.length;
+    final blocks = (size + espBlock - 1) ~/ espBlock;
+    // erasing takes the board time: about a second per 64 KiB, with a margin
+    final erase = Duration(seconds: 5 + size ~/ (64 * 1024));
+    await command(EspOp.flashBegin, _words([size, blocks, espBlock, image.offset, if (_chip == EspChip.esp32p4) 0]), timeout: erase);
+    for (var seq = 0; seq < blocks; seq++) {
+      final from = seq * espBlock;
+      final block = Uint8List(espBlock)
+        ..fillRange(0, espBlock, 0xff)
+        ..setRange(0, (size - from).clamp(0, espBlock), image.bytes, from);
+      await command(EspOp.flashData, [..._words([espBlock, seq, 0, 0]), ...block], checksum: espChecksum(block));
+      progress((from + espBlock).clamp(0, size));
+    }
+  }
+
+  /// The MD5 (lower-case hex) the board computes of [size] bytes of its flash from [offset].
+  Future<String> flashMd5(int offset, int size) async {
+    final answer = await command(EspOp.spiFlashMd5, _words([offset, size, 0, 0]), timeout: Duration(seconds: 5 + size ~/ (256 * 1024)));
+    // the ROM answers in 32 hex characters
+    return String.fromCharCodes(answer.take(32)).toLowerCase();
+  }
+
+  /// Restarts the board into what it holds (EN pulsed low, IO0 left high).
+  Future<void> hardReset() async {
+    await serial.setSignals(dtr: false, rts: true);
+    await serial.pause(const Duration(milliseconds: 100));
+    await serial.setSignals(dtr: false, rts: false);
+  }
+}
+
+/// The checksum the loader asks of a block: 0xEF folded with every byte by XOR.
+@visibleForTesting
+int espChecksum(List<int> data) => data.fold(0xef, (a, b) => a ^ b);
+
+Uint8List _words(List<int> words) {
+  final out = ByteData(words.length * 4);
+  for (var i = 0; i < words.length; i++) {
+    out.setUint32(i * 4, words[i], Endian.little);
+  }
+  return out.buffer.asUint8List();
+}
