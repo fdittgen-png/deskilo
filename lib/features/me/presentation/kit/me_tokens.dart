@@ -258,6 +258,12 @@ abstract final class MeLayout {
   /// The peek, pinned from 1440.
   static const double peekWidth = 380;
 
+  /// The command bar (⌘K): wide enough for a result and its group, narrow enough to read at a glance.
+  static const double commandWidth = 560;
+
+  /// How far the command bar sits below the window's top: the page's head stays in view behind it.
+  static const double commandTop = 96;
+
   /// The narrowest a money pill is, so two currencies line up.
   static const double pillMinWidth = 140;
 

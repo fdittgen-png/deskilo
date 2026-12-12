@@ -35,6 +35,7 @@ import '../application/personal_overview.dart';
 import '../domain/personal_workspace_refs.dart';
 import '../providers/me_providers.dart';
 import '../providers/me_snooze_provider.dart' show meSnoozeProvider;
+import 'kit/me_item_keys.dart';
 import 'me_money_card.dart';
 import 'me_needs_actions.dart';
 import 'personal_overview_sections.dart';
@@ -280,15 +281,20 @@ class _AttentionRow extends ConsumerWidget {
       ),
       onTap: onTap,
     );
+    // #4921 S8 -- E does what the row asks, S reminds tomorrow, wherever the keyboard is in the row
+    final keyed = MeItemKeys(acts: {
+      MeItemAct.main: onTap,
+      MeItemAct.snooze: () => MeSnoozeButton.snooze(context, ref, item.key),
+    }, child: row);
     return Padding(
       key: ValueKey('me-overview-${item.key}'),
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: d == null
-          ? row
+          ? keyed
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                row,
+                keyed,
                 // The document's state beside its amount, under the row.
                 Padding(
                   padding: const EdgeInsetsDirectional.only(start: KitMetrics.tile + KitMetrics.gap),
