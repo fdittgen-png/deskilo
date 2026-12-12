@@ -7,6 +7,7 @@ import 'dart:io';
 
 import 'package:deskilo/core/instance/management_api.dart';
 import 'package:dio/dio.dart';
+import 'package:dio/io.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../tool/instance/federation.dart';
@@ -51,7 +52,12 @@ void main() {
       await request.response.close();
     });
     dio = Dio(BaseOptions(baseUrl: 'http://127.0.0.1:${server.port}',
-        followRedirects: false));
+        followRedirects: false))
+      // #4974: a real client to the local server, whatever HttpOverrides a
+      // test binding of another file in the same isolate installed
+      ..httpClientAdapter = IOHttpClientAdapter(
+        createHttpClient: () => _Direct().createHttpClient(null),
+      );
     api = DioSupabaseManagement('test-token', dio: dio);
   });
 
@@ -108,3 +114,6 @@ void main() {
     expect(calls, isEmpty);
   });
 }
+
+/// The platform's own HttpClient, not the one HttpOverrides.current names.
+class _Direct extends HttpOverrides {}

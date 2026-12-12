@@ -165,6 +165,10 @@ void main() {
         contains('HttpOverrides'),
       );
       expect(
+        why('${main}LeakTesting.enable();'),
+        contains('leak tracking'),
+      );
+      expect(
         why('${main}LiveTestWidgetsFlutterBinding();'),
         contains('binding'),
       );
