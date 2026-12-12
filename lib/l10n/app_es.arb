@@ -14681,8 +14681,6 @@
     "description": "#4735 the Me calendar's page and menu entry"
   },
   "meCalendarUndo": "Deshacer",
-  "meCommandActions": "Acciones",
-  "meCommandDays": "Días",
   "meCommandHint": "Lugares, personas, un día, una acción",
   "meCommandNewMessage": "Nuevo mensaje",
   "meCommandNone": "Nada coincide con «{query}»",

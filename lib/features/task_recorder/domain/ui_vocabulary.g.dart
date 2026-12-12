@@ -13983,8 +13983,6 @@ const Set<String> uiLabelKeys = {
   'meCalendarSubscribe',
   'meCalendarTitle',
   'meCalendarUndo',
-  'meCommandActions',
-  'meCommandDays',
   'meCommandHint',
   'meCommandNewMessage',
   'meCommitmentBooked',
