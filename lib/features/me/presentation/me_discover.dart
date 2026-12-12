@@ -12,12 +12,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/context_l10n.dart';
 import '../../directory/domain/public_workspace.dart';
 import '../../directory/presentation/directory_screen.dart';
 import '../../directory/presentation/public_workspace_view.dart';
 import '../../sessions/presentation/class_directory_panel.dart';
 import '../providers/me_calendar_providers.dart';
 import 'kit/me_peek.dart';
+import 'kit/me_tokens.dart';
 
 /// The places this session opened in the peek, by id: what a `?peek=place:` address is read from.
 final _peekedPlacesProvider = Provider<Map<String, PublicWorkspace>>(
@@ -157,13 +159,46 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
     _address('${MeDiscover.placePeek}${place.id}');
   }
 
+  /// The classes the person may book, in the peek; what they booked shows in their calendar after.
+  Future<void> _classes() async {
+    await MePeek.show<void>(
+      context,
+      builder: (_) => classDirectoryBody(
+        workspace: null,
+        title: context.l10n.sessionBookingTitle,
+      ),
+    );
+    if (mounted) ref.invalidate(meCalendarProvider);
+  }
+
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Align(
-        alignment: AlignmentDirectional.centerEnd,
-        child: ClassDirectoryButton(onClosed: () => ref.invalidate(meCalendarProvider)),
+      // #4921 S9 -- classes are one of Discover's own pills, and their directory opens in the peek, as a place does
+      Padding(
+        padding: const EdgeInsetsDirectional.only(
+          start: MeSpace.s4,
+          top: MeSpace.s3,
+          end: MeSpace.s4,
+        ),
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: FilledButton.tonalIcon(
+            key: const ValueKey('me-discover-classes'),
+            style: FilledButton.styleFrom(
+              backgroundColor: MeTokens.of(context).accentTint,
+              foregroundColor: MeTokens.of(context).accent,
+              shape: const RoundedRectangleBorder(
+                borderRadius: MeRadius.pillAll,
+              ),
+              minimumSize: const Size(0, MeLayout.minTarget),
+            ),
+            icon: const Icon(Icons.self_improvement),
+            label: Text(context.l10n.sessionBookingTitle),
+            onPressed: () => unawaited(_classes()),
+          ),
+        ),
       ),
       Expanded(
         child: DirectoryScreen(
