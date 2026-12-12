@@ -109,6 +109,7 @@ class _TaxReferenceScreenState extends ConsumerState<TaxReferenceScreen> {
             if (set.origin == TaxReferenceOrigin.bundle) Text(l10n.taxRefOfflineCopy),
             const SizedBox(height: AppSpacing.sm),
             FilterChips<TaxDomain>(
+              key: const ValueKey('tax-reference-domains'),
               options: [
                 for (final d in TaxDomain.values)
                   (value: d, label: taxDomainLabel(context, d), key: ValueKey('tax-reference-domain-${d.wire}')),

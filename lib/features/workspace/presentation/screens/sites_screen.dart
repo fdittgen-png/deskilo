@@ -12,6 +12,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -132,8 +133,17 @@ class _Levels extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final rows = sites;
-    final levels = ref.watch(levelsProvider).value ?? const []; // empty-ok: no level read, no level to place
-    if (levels.isEmpty) return const SizedBox.shrink();
+    final read = ref.watch(levelsProvider);
+    if (read case AsyncError(:final error)) {
+      // a failed levels read says so, with Try again; it never reads as "no level to place"
+      return ReadFailureBanner(
+        key: const ValueKey('sites-levels-failed'),
+        error: error,
+        onRetry: () => ref.invalidate(levelsProvider),
+      );
+    }
+    final levels = read.value;
+    if (levels == null || levels.isEmpty) return const SizedBox.shrink();
     return Column(
       key: const ValueKey('sites-levels'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
