@@ -3,12 +3,11 @@
 // #4413 -- the bank statement codes (0603, 0650, 0657, 0660) and the
 // accounting connection codes (#2370) with their words, registered with the
 // core table (lib/core/trace/feature_refusals.dart) at start.
-import 'dart:convert';
-
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/purchase_match.dart';
+import '../domain/purchase_refusal_from_json.dart';
 
 /// Registers the bank's and the accounting connection's words.
 void registerMoneyRefusals() => FeatureRefusals.register(_moneyWords);
@@ -54,32 +53,18 @@ String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
     };
 
 /// #4968 (1152): a supplier invoice reference already held, a payable held for its variance, a release without its
-/// reason, and a receipt line refused (its detail names the line and the problem, purchase_match.dart).
+/// reason, and a receipt line refused (its detail names the line and the problem, purchase_refusal_from_json.dart).
 String? _purchaseControlWords(AppLocalizations l10n, String code, String? details) => switch (code) {
   DkCode.dkx09 => l10n.refusalSupplierReferenceTaken,
   DkCode.dkx10 => l10n.refusalPayableHeld,
-  DkCode.dkx11 =>
-    _detailOf(details)['problem'] == 'self' ? l10n.refusalPayableReleaseSelf : l10n.refusalPayableRelease,
-  DkCode.dkx12 => _receiptLineWords(l10n, details),
+  DkCode.dkx11 => switch (purchaseRefusalDetailFromJson(details).release) {
+    PayableReleaseProblem.self => l10n.refusalPayableReleaseSelf,
+    PayableReleaseProblem.other => l10n.refusalPayableRelease,
+  },
+  DkCode.dkx12 => _receiptLineWords(l10n, purchaseRefusalDetailFromJson(details)),
   _ => null,
 };
 
-/// The refusal's JSON detail as a map; empty when there is none or it is not JSON.
-Map<String, Object?> _detailOf(String? details) {
-  Object? said;
-  try {
-    said = details == null ? null : jsonDecode(details);
-  } on FormatException {
-    // trace-exempt: a detail that is not JSON is read as no detail
-    said = null;
-  }
-  return said is Map<String, Object?> ? said : const <String, Object?>{};
-}
-
-String _receiptLineWords(AppLocalizations l10n, String? details) {
-  final m = _detailOf(details);
-  final line = '${m['line_no'] ?? ''}';
-  return ReceiptLineProblem.fromWire(m['problem'] as String?) == ReceiptLineProblem.reason
-      ? l10n.refusalReceiptRejectionReason(line)
-      : l10n.refusalReceiptQuantities(line);
-}
+String _receiptLineWords(AppLocalizations l10n, PurchaseRefusalDetail d) => d.receiptLine == ReceiptLineProblem.reason
+    ? l10n.refusalReceiptRejectionReason(d.lineNo)
+    : l10n.refusalReceiptQuantities(d.lineNo);

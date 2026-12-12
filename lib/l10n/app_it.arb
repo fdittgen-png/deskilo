@@ -18993,7 +18993,7 @@
   },
   "refusalPayableHeld": "Questa fattura è bloccata: è diversa dalla merce accettata. Una persona che approva le spese la sblocca prima del pagamento.",
   "refusalPayableRelease": "La fattura bloccata non è stata sbloccata: indicate perché può essere pagata.",
-  "refusalPayableReleaseSelf": "Un'altra persona sblocca una fattura bloccata che avete registrato o inviato in approvazione.",
+  "refusalPayableReleaseSelf": "Un'altra persona sblocca una fattura bloccata che Lei ha registrato o inviato in approvazione.",
   "refusalPaymentTermProfile": "Questo profilo di pagamento non si può usare: scelga uno attivo dell'azienda.",
   "@refusalPaymentTermProfile": {
     "description": "#4522 payment-term profiles: refusalPaymentTermProfile"

@@ -6,7 +6,7 @@
 -- towards the amount a bill is matched against; an approved bill whose amount differs from that beyond the tolerance
 -- stands held, nothing is paid on it until a person who approves expenses releases it with a reason, and then it is.
 begin;
-select plan(37);
+select plan(40);
 
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 select ('00000000-0000-4000-8000-0000049680'||suffix)::uuid,'00000000-0000-0000-0000-000000000000',
@@ -72,15 +72,27 @@ $$;
 create function pg_temp.rev(p_purchase text) returns int language sql security definer as $$
   select revision from public.purchase_documents where id = p_purchase::uuid;
 $$;
--- a bill of [p_net] charged against [p_order]: captured and sent by the owner, approved by the second person
-create function pg_temp.approved_bill(p_order jsonb, p_ref text, p_net int, p_gross_only boolean default false) returns text language plpgsql as $$
+-- a bill of [p_net] charged against [p_order]: captured and sent for approval by the owner
+create function pg_temp.pending_bill(p_order jsonb, p_ref text, p_net int, p_gross_only boolean default false) returns text language plpgsql as $$
 declare v_id text;
 begin
   v_id := pg_temp.as_user('a1', pg_temp.bill_sql('f1', p_ref, p_net, p_gross_only)) ->> 'purchase_id';
   perform pg_temp.as_user('a1', format('select public.link_purchase_to_order_v1(%L, %L, %L)', pg_temp.u('b1'), v_id, p_order ->> 'id'));
   perform pg_temp.as_user('a1', format('select public.submit_purchase_v1(%L, %L, %s, %L)', pg_temp.u('b1'), v_id, pg_temp.rev(v_id), gen_random_uuid()));
-  perform pg_temp.as_user('a2', format('select public.decide_purchase_v1(%L, %L, %s, true, %L, %L)', pg_temp.u('b1'), v_id, pg_temp.rev(v_id), '', gen_random_uuid()));
   return v_id;
+end;
+$$;
+-- the pending bill [p_id] approved by the second person
+create function pg_temp.approve(p_id text) returns text language plpgsql as $$
+begin
+  perform pg_temp.as_user('a2', format('select public.decide_purchase_v1(%L, %L, %s, true, %L, %L)', pg_temp.u('b1'), p_id, pg_temp.rev(p_id), '', gen_random_uuid()));
+  return p_id;
+end;
+$$;
+-- a bill of [p_net] charged against [p_order]: captured and sent by the owner, approved by the second person
+create function pg_temp.approved_bill(p_order jsonb, p_ref text, p_net int, p_gross_only boolean default false) returns text language plpgsql as $$
+begin
+  return pg_temp.approve(pg_temp.pending_bill(p_order, p_ref, p_net, p_gross_only));
 end;
 $$;
 create function pg_temp.payable(p_purchase text) returns jsonb language sql security definer as $$
@@ -209,6 +221,17 @@ set local role authenticated;
 select set_config('t.h2', pg_temp.approved_bill(pg_temp.received_order(5, 200), 'EYES-2', 2000), true);
 select is(pg_temp.as_user('a1', pg_temp.release_sql(pg_temp.payable(current_setting('t.h2')), 'small, mine'))
     #>> '{obligation,state}', 'open', 'below the single-approval amount the submitter releases it');
+
+-- two pending bills of the same six received cups, approved one after the other: the approval locks the order, so the
+-- second is matched against what the first left to charge, never against the same goods again
+select set_config('t.o6', pg_temp.received_order(6, 100)::text, true);
+select set_config('t.tw1', pg_temp.pending_bill(current_setting('t.o6')::jsonb, 'TWIN-1', 600), true);
+select set_config('t.tw2', pg_temp.pending_bill(current_setting('t.o6')::jsonb, 'TWIN-2', 600), true);
+select is(pg_temp.payable(pg_temp.approve(current_setting('t.tw1'))) ->> 'state', 'open',
+  'the first bill of the six received cups matches them');
+select is(pg_temp.payable(pg_temp.approve(current_setting('t.tw2'))) ->> 'state', 'held',
+  'the second bill of the same cups stands held');
+select is(pg_temp.payable(current_setting('t.tw2')) ->> 'hold_reason', 'variance', 'held for its variance');
 reset role;
 
 select * from finish();

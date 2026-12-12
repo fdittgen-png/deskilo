@@ -8,6 +8,7 @@
 // goods with a reason; they are not received, put away or charged.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/format/decimal_input.dart';
@@ -299,6 +300,7 @@ List<Widget> _rejectionFields(AppLocalizations l10n, FormControllers fields, Pur
     fieldKey: 'rejected-${l.lineNo}',
     label: l10n.purchaseOrderReceiveRejected(l.description),
     keyboardType: const TextInputType.numberWithOptions(decimal: true),
+    inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))],
   ),
   AppTextField(
     key: ValueKey('purchase-order-receive-reason-${l.lineNo}'),

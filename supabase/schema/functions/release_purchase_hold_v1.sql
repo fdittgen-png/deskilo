@@ -14,15 +14,8 @@ declare
   d public.purchase_documents;
   v_result jsonb;
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or public.feature_effective(p_workspace_id, 'purchases') is not true then
-    perform public.refuse('DKN01', '{"reason": "release_hold"}'::jsonb, 'releasing a held payable is not available');
-  end if;
-  select m.id into v_me from public.members m
-   where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
-  if v_me is null or not coalesce(public.has_permission(p_workspace_id, 'approveExpenses'), false) then
-    perform public.refuse('DKN01', '{"reason": "release_hold"}'::jsonb, 'releasing a held payable is not available');
-  end if;
+  v_me := public.command_actor(p_workspace_id, 'approveExpenses', 'purchases',
+    'releasing a held payable is not available', 'releasing a held payable is not available');
   if p_request_id is null then
     perform public.refuse('DKX11', '{"problem": "request"}'::jsonb, 'a release has its request id');
   end if;

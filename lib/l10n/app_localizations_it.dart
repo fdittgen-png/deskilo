@@ -33795,7 +33795,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalPayableReleaseSelf =>
-      'Un\'altra persona sblocca una fattura bloccata che avete registrato o inviato in approvazione.';
+      'Un\'altra persona sblocca una fattura bloccata che Lei ha registrato o inviato in approvazione.';
 
   @override
   String get refusalPaymentTermProfile =>

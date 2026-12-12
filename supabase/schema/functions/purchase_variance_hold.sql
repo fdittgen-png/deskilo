@@ -21,6 +21,9 @@ begin
   select * into v_order from public.purchase_orders
    where id = d.purchase_order_id and workspace_id = d.workspace_id;
   if v_order.id is null then return; end if;
+  -- one approval of the order at a time: two bills approved together against the same received goods are matched
+  -- one after the other, so the second counts the first as an earlier approved bill
+  perform 1 from public.purchase_orders where id = d.purchase_order_id and workspace_id = d.workspace_id for update;
   -- what the accepted goods leave to charge once the order's earlier approved bills are counted
   v_expected := greatest(public.purchase_order_expected_cents(v_order.id)
     - coalesce((select sum(coalesce(l.net_cents, l.gross_cents - coalesce(l.tax_cents, 0))) from public.purchase_documents b
