@@ -2,8 +2,6 @@
   "meKeysSwitch": "Atajos de una tecla",
   "meKeysSwitchDetail": "En este dispositivo. Desactivados, solo responden las teclas con Ctrl (⌘ en Mac), como Ctrl+K.",
   "meCommandHint": "Lugares, personas, un día, una acción",
-  "meCommandActions": "Acciones",
-  "meCommandDays": "Días",
   "meCommandNewMessage": "Nuevo mensaje",
   "meCommandOpenDay": "El calendario el {date}",
   "meCommandNone": "Nada coincide con «{query}»"

@@ -14695,8 +14695,6 @@
     "description": "#4735 the Me calendar's page and menu entry"
   },
   "meCalendarUndo": "Annulla",
-  "meCommandActions": "Azioni",
-  "meCommandDays": "Giorni",
   "meCommandHint": "Posti, persone, un giorno, un'azione",
   "meCommandNewMessage": "Nuovo messaggio",
   "meCommandNone": "Nessun risultato per «{query}»",

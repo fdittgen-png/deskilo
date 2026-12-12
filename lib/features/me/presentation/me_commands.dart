@@ -74,7 +74,7 @@ class MeCommands {
 
   List<MeCommand> _actions() {
     final l10n = context.l10n;
-    final group = l10n.meCommandActions;
+    final group = l10n.myReservationsColumnActions;
     final meetings =
         tabs.contains(MeTab.calendar) &&
         ref.read(meFunctionShownProvider(MeFunction.meetings));
@@ -178,7 +178,7 @@ class MeCommands {
     final l10n = context.l10n;
     return MeCommand(
       id: 'day',
-      group: l10n.meCommandDays,
+      group: l10n.billingPackageDays,
       icon: Icons.calendar_today_outlined,
       label: l10n.meCommandOpenDay(personalFormatOf(context).date(day)),
       run: () =>

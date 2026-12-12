@@ -25359,12 +25359,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meCalendarUndo => 'Rückgängig';
 
   @override
-  String get meCommandActions => 'Aktionen';
-
-  @override
-  String get meCommandDays => 'Tage';
-
-  @override
   String get meCommandHint => 'Orte, Personen, ein Tag, eine Aktion';
 
   @override

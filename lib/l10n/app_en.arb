@@ -32985,14 +32985,6 @@
   "@meCalendarUndo": {
     "description": "Action on a Me › Calendar notice: takes the last move back (#4921)."
   },
-  "meCommandActions": "Actions",
-  "@meCommandActions": {
-    "description": "#4921 the command bar: the group of actions"
-  },
-  "meCommandDays": "Days",
-  "@meCommandDays": {
-    "description": "#4921 the command bar: the group of a day typed in"
-  },
   "meCommandHint": "Places, people, a day, an action",
   "@meCommandHint": {
     "description": "#4921 the command bar's field: what it finds"

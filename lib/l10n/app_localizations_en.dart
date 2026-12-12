@@ -25096,12 +25096,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meCalendarUndo => 'Undo';
 
   @override
-  String get meCommandActions => 'Actions';
-
-  @override
-  String get meCommandDays => 'Days';
-
-  @override
   String get meCommandHint => 'Places, people, a day, an action';
 
   @override
