@@ -14,6 +14,14 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
   "$here/readable_code_test.c" "$here/../../main/readable_code.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/readable_code_test"
 "$out/readable_code_test" "$here/../../../../test/fixtures/device_pairing_codes.json"
+# #4906 -- the USB link's frames, against the vectors the app passes too
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
+  "$here/usb_link_frame_test.c" "$here/../../main/usb_link_frame.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/usb_link_frame_test"
+"$out/usb_link_frame_test" "$here/../../../../test/fixtures/usb_link_frames.json"
+# #4906 -- the USB link's HTTP/1.1: answers in any pieces, chunked or sized, never read past the buffer
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
+  "$here/usb_http_test.c" "$here/../../main/usb_http.c" -o "$out/usb_http_test"
+"$out/usb_http_test"
 # #4452 -- the contract's amounts through the board's own reader, the fixture the app and the edge adapter read
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
   "$here/contract_test.c" "$here/../../main/pay_logic.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/contract_test"

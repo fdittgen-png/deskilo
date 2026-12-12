@@ -178,7 +178,7 @@ class SupabasePurchaseOrderRepository implements PurchaseOrderRepository {
     final rows = await fetchAllPages(table: 'purchase_order_receipts', build: () => _client.from('purchase_order_receipts')
         .select(
           'id, order_id, received_on, note, '
-          'purchase_order_receipt_lines(id, quantity, purchase_order_lines(line_no))',
+          'purchase_order_receipt_lines(id, quantity, rejected_quantity, rejection_reason, purchase_order_lines(line_no))',
         )
         .eq('workspace_id', workspaceId)
         .order('received_on', ascending: false)

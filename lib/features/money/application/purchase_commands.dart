@@ -118,6 +118,24 @@ class PurchaseCommands {
     );
   }
 
+  /// #4968 -- releases [claim], held for a variance, for [reason]; null, nothing sent, when it is not releasable or
+  /// the reason is blank.
+  Future<PurchaseObligation?> release(
+    String workspaceId,
+    PurchaseObligation claim, {
+    required String reason,
+    required String requestId,
+  }) async {
+    if (!claim.releasable || reason.trim().isEmpty) return null;
+    return _repository.releaseHold(
+      workspaceId,
+      obligationId: claim.id,
+      revision: claim.revision,
+      reason: reason.trim(),
+      requestId: requestId,
+    );
+  }
+
   /// Sends a captured bill to approval; null, nothing sent, when it is not a
   /// draft bill.
   Future<PurchaseState?> submit(
