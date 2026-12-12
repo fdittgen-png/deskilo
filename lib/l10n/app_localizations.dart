@@ -12447,6 +12447,60 @@ abstract class AppLocalizations {
   /// **'You withdrew this payment. Select the invoices again to pay them.'**
   String get claimRefusedWithdrawn;
 
+  /// #4993 a class audience: shown to the business members only.
+  ///
+  /// In en, this message translates to:
+  /// **'Members only'**
+  String get classAudienceMembers;
+
+  /// #4993 a class audience: hidden from the directory.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get classAudienceOff;
+
+  /// #4993 a class audience: shown to every DesKilo account.
+  ///
+  /// In en, this message translates to:
+  /// **'All Deskilo accounts'**
+  String get classAudienceRegistered;
+
+  /// #4993 the class directory when no class is coming.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming classes here.'**
+  String get classDirectoryEmpty;
+
+  /// #4993 the hint under the business switch: public access needs both consents, and where the teacher gives theirs.
+  ///
+  /// In en, this message translates to:
+  /// **'Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.'**
+  String get classNeedsConsent;
+
+  /// #4993 the class directory button and title for a business: publish its classes in the person space (Me).
+  ///
+  /// In en, this message translates to:
+  /// **'Publish in Me'**
+  String get classPublishInMe;
+
+  /// #4993 beside the price of a class: a valid pass is needed to book it.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires a valid pass'**
+  String get classRequiresPass;
+
+  /// #4993 a teacher switch offering their classes to every DesKilo account.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow my classes to be offered to all Deskilo accounts'**
+  String get classTeacherConsent;
+
+  /// #4993 the business switch allowing its classes to be public for registered users.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow public classes for registered users'**
+  String get classWorkspacePublic;
+
   /// Member-sheet action opening the co-owner dialog (0058)
   ///
   /// In en, this message translates to:
@@ -15092,6 +15146,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The demo is not available in this workspace.'**
   String get demoEntryUnavailable;
+
+  /// #4952 the Demo entry's examples: demoExampleConsultancy
+  ///
+  /// In en, this message translates to:
+  /// **'Follow a consultancy\'s work'**
+  String get demoExampleConsultancy;
+
+  /// #4952 the Demo entry's examples: demoExampleConsultancyWho
+  ///
+  /// In en, this message translates to:
+  /// **'As a member of a consultancy'**
+  String get demoExampleConsultancyWho;
+
+  /// #4952 the Demo entry's examples: demoExampleCoworking
+  ///
+  /// In en, this message translates to:
+  /// **'Book a desk for tomorrow'**
+  String get demoExampleCoworking;
+
+  /// #4952 the Demo entry's examples: demoExampleCoworkingWho
+  ///
+  /// In en, this message translates to:
+  /// **'As a member of a coworking space'**
+  String get demoExampleCoworkingWho;
+
+  /// #4952 the Demo entry's examples: demoExamplePersonal
+  ///
+  /// In en, this message translates to:
+  /// **'Your own bookings and bills, in every space'**
+  String get demoExamplePersonal;
+
+  /// #4952 the Demo entry's examples: demoExamplePersonalWho
+  ///
+  /// In en, this message translates to:
+  /// **'As a member of several businesses'**
+  String get demoExamplePersonalWho;
+
+  /// #4952 the Demo entry's examples: demoExamplePractice
+  ///
+  /// In en, this message translates to:
+  /// **'See the day\'s appointments'**
+  String get demoExamplePractice;
+
+  /// #4952 the Demo entry's examples: demoExamplePracticeWho
+  ///
+  /// In en, this message translates to:
+  /// **'As the owner of a practice'**
+  String get demoExamplePracticeWho;
+
+  /// #4952 the Demo entry's examples: demoExampleShop
+  ///
+  /// In en, this message translates to:
+  /// **'Find and count the stock'**
+  String get demoExampleShop;
+
+  /// #4952 the Demo entry's examples: demoExampleShopWho
+  ///
+  /// In en, this message translates to:
+  /// **'As a member of a grocery shop'**
+  String get demoExampleShopWho;
+
+  /// #4952 the Demo entry's examples: demoExampleStudio
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the week\'s classes'**
+  String get demoExampleStudio;
+
+  /// #4952 the Demo entry's examples: demoExampleStudioWho
+  ///
+  /// In en, this message translates to:
+  /// **'As the owner of a studio'**
+  String get demoExampleStudioWho;
+
+  /// #4952 the Demo entry's examples: demoExamplesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Or start with an example'**
+  String get demoExamplesTitle;
 
   /// #4831 the demo cannot load because a new build was published since the page was opened.
   ///
@@ -66541,6 +66673,12 @@ abstract class AppLocalizations {
   /// **'Per half day'**
   String get spaceRentalPerHalfDay;
 
+  /// #4994 the label of the rental form field choosing the place or site a business rents out.
+  ///
+  /// In en, this message translates to:
+  /// **'Space to rent out'**
+  String get spaceRentalPlaceToRent;
+
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
@@ -66624,6 +66762,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Takes the prices of {parent}'**
   String spaceRentalUsesParent(String parent);
+
+  /// #4994 a choice of the rental form: the whole site with all its levels, before the site name.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole site'**
+  String get spaceRentalWholeSite;
 
   /// #3545 F: who runs a space, plain text under its address
   ///
@@ -78267,6 +78411,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sale {seq} was refused: {reason} Its cash stays in the drawer count.'**
   String tillOfflineReportRefused(int seq, String reason);
+
+  /// #4941 the answer of the send: the heading of one till session, named by when it went offline
+  ///
+  /// In en, this message translates to:
+  /// **'Session offline since {since}'**
+  String tillOfflineReportSession(String since);
 
   /// #4373 the answer of the send: title
   ///
