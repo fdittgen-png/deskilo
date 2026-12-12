@@ -1,0 +1,38 @@
+{
+  "classPublishInMe": "Publish in Me",
+  "@classPublishInMe": {
+    "description": "#4993 the class directory button and title for a business: publish its classes in the person space (Me)."
+  },
+  "classAudienceOff": "Hidden",
+  "@classAudienceOff": {
+    "description": "#4993 a class audience: hidden from the directory."
+  },
+  "classAudienceMembers": "Members only",
+  "@classAudienceMembers": {
+    "description": "#4993 a class audience: shown to the business members only."
+  },
+  "classAudienceRegistered": "All Deskilo accounts",
+  "@classAudienceRegistered": {
+    "description": "#4993 a class audience: shown to every DesKilo account."
+  },
+  "classWorkspacePublic": "Allow public classes for registered users",
+  "@classWorkspacePublic": {
+    "description": "#4993 the business switch allowing its classes to be public for registered users."
+  },
+  "classTeacherConsent": "Allow my classes to be offered to all Deskilo accounts",
+  "@classTeacherConsent": {
+    "description": "#4993 a teacher switch offering their classes to every DesKilo account."
+  },
+  "classNeedsConsent": "Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.",
+  "@classNeedsConsent": {
+    "description": "#4993 the hint under the business switch: public access needs both consents, and where the teacher gives theirs."
+  },
+  "classDirectoryEmpty": "No upcoming classes here.",
+  "@classDirectoryEmpty": {
+    "description": "#4993 the class directory when no class is coming."
+  },
+  "classRequiresPass": "Requires a valid pass",
+  "@classRequiresPass": {
+    "description": "#4993 beside the price of a class: a valid pass is needed to book it."
+  }
+}
