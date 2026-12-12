@@ -25862,10 +25862,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meThreadShared => 'En común';
 
   @override
-  String get meThreadSharedFailed =>
-      'No se han podido leer las empresas que comparte';
-
-  @override
   String meUpNextIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

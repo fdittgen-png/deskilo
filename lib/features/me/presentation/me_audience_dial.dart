@@ -107,6 +107,7 @@ class MeAudienceDial extends StatelessWidget {
             ),
           const SizedBox(height: MeSpace.s3),
           MeDial<VisibilityAudience>(
+            key: ValueKey('me-audience-${field.wire}'),
             id: 'me-audience-${field.wire}',
             options: [
               for (final audience in _audiences)
