@@ -321,7 +321,7 @@ class InvoiceJourney {
       InvoiceLifecycle.erroneous => replacedByNumber.isEmpty
           ? InvoiceMove.issuerReplaces
           : InvoiceMove.none,
-      InvoiceLifecycle.awaitingValidation => InvoiceMove.validatorsDecideMatch,
+      InvoiceLifecycle.awaitingValidation || InvoiceLifecycle.unverified => InvoiceMove.validatorsDecideMatch, // #4959
       // #508 — a credit note is the WORKSPACE's debt: no member payment
       // is ever expected on it.
       InvoiceLifecycle.open when invoice.totalCents < 0 =>

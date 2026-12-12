@@ -133,7 +133,8 @@ ReceivableStage _stageOf(InvoiceLifecycle lifecycle, {required bool credit}) =>
       InvoiceLifecycle.refunded => ReceivableStage.refunded,
       _ when credit => ReceivableStage.refundOwed,
       InvoiceLifecycle.open ||
-      InvoiceLifecycle.awaitingValidation => ReceivableStage.open,
+      InvoiceLifecycle.awaitingValidation ||
+      InvoiceLifecycle.unverified => ReceivableStage.open, // #4959 never paid
       InvoiceLifecycle.partiallyPaid => ReceivableStage.partlyPaid,
       InvoiceLifecycle.paid => ReceivableStage.paid,
     };

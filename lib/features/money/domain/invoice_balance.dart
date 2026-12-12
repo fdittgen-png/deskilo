@@ -36,6 +36,10 @@ enum InvoiceLifecycle {
 
   /// Tagged erroneous (0061); a replacement may carry the corrected data.
   erroneous,
+
+  /// #4959 -- matched under a resolution this app does not know (a newer server): neither paid nor owing a figure it
+  /// could only invent. Its remainder is unknown, nothing is collected or reminded, until it is verified.
+  unverified,
 }
 
 InvoiceLifecycle invoiceLifecycleOf(Invoice invoice, InvoiceMatch? match) {
@@ -48,11 +52,11 @@ InvoiceLifecycle invoiceLifecycleOf(Invoice invoice, InvoiceMatch? match) {
       match.writeoffAt == null
           ? InvoiceLifecycle.partiallyPaid
           : InvoiceLifecycle.remainderCancelled,
-    // A resolution this app does not know reads as a standing match.
     MatchResolution.exact ||
     MatchResolution.overCreditNote ||
-    MatchResolution.overForced ||
-    MatchResolution.unknown => InvoiceLifecycle.paid,
+    MatchResolution.overForced => InvoiceLifecycle.paid,
+    // #4959 -- a resolution this app does not know is not read as paid: awaiting verification.
+    MatchResolution.unknown => InvoiceLifecycle.unverified,
   };
 }
 
@@ -67,6 +71,7 @@ class InvoiceBalance {
     required this.paidCents,
     required this.creditedCents,
     required this.remainingCents,
+    this.remainingUnknown = false,
   });
 
   final int totalCents;
@@ -78,10 +83,14 @@ class InvoiceBalance {
   final int creditedCents;
   final int remainingCents;
 
+  /// #4959 -- matched under a resolution this app does not know: what remains is not known (never 0, never invented);
+  /// [remainingCents] is 0 so nothing is collected or reminded until it is verified.
+  final bool remainingUnknown;
+
   /// Something was paid or credited and something is still left: the
   /// reader is shown what was paid and what remains, not only the total.
   bool get showsRemainder =>
-      totalCents > 0 && remainingCents != 0 && (paidCents > 0 || creditedCents > 0);
+      remainingUnknown || totalCents > 0 && remainingCents != 0 && (paidCents > 0 || creditedCents > 0);
 
   /// #4892 — a payment or a credit changed what is owed: a printed document
   /// states the total, what was credited and paid, and what remains, a zero
@@ -121,6 +130,7 @@ InvoiceBalance invoiceBalanceOf(
     paidCents: paid,
     creditedCents: credited,
     remainingCents: invoice.totalCents > 0 && owed < 0 ? 0 : owed,
+    remainingUnknown: lifecycle == InvoiceLifecycle.unverified,
   );
 }
 

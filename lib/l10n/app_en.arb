@@ -27217,6 +27217,10 @@
   "@invoiceStatusRemainderCancelled": {
     "description": "Partial payments stay open until a validated write-off (#504)"
   },
+  "invoiceStatusUnverified": "Awaiting verification",
+  "@invoiceStatusUnverified": {
+    "description": "#4959: an invoice matched under a settlement this app does not know: neither paid nor an amount owed"
+  },
   "invoiceSummaryOpen": "{count, plural, one{1 open} other{{count} open}} · {amount} outstanding",
   "@invoiceSummaryOpen": {
     "description": "Summary strip: open count + outstanding amount",

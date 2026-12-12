@@ -32892,6 +32892,12 @@ abstract class AppLocalizations {
   /// **'Partially paid · remainder cancelled'**
   String get invoiceStatusRemainderCancelled;
 
+  /// #4959: an invoice matched under a settlement this app does not know: neither paid nor an amount owed
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting verification'**
+  String get invoiceStatusUnverified;
+
   /// Summary strip: open count + outstanding amount
   ///
   /// In en, this message translates to:

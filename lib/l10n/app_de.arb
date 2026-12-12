@@ -12085,6 +12085,7 @@
   "@invoiceStatusRemainderCancelled": {
     "description": "Partial payments stay open until a validated write-off (#504)"
   },
+  "invoiceStatusUnverified": "Wartet auf Prüfung",
   "invoiceSummaryOpen": "{count, plural, one{1 offen} other{{count} offen}} · {amount} ausstehend",
   "@invoiceSummaryOpen": {
     "placeholders": {

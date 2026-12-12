@@ -20989,6 +20989,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Teilweise bezahlt · Restbetrag storniert';
 
   @override
+  String get invoiceStatusUnverified => 'Wartet auf Prüfung';
+
+  @override
   String invoiceSummaryOpen(int count, String amount) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

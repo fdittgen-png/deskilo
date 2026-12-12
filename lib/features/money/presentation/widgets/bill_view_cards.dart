@@ -109,7 +109,8 @@ List<Widget> invoiceBalanceLines(
     BillLine(
       key: const ValueKey('invoice-balance-remaining'),
       label: l10n.billInvoiceRemaining,
-      value: money(balance.remainingCents),
+      // #4959 -- an unverified match leaves the remainder unknown: said, never shown as an amount
+      value: balance.remainingUnknown ? l10n.invoiceStatusUnverified : money(balance.remainingCents),
       emphasized: true,
     ),
   ],

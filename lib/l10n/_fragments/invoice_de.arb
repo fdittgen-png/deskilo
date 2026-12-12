@@ -1362,5 +1362,6 @@
   "legalSectionMentions": "Pflichtangaben auf Rechnungen",
   "legalSectionEinvoice": "E-Rechnung",
   "legalSectionWindow": "Fensterumschlag",
-  "legalSectionCountry": "Regeln Ihres Landes"
+  "legalSectionCountry": "Regeln Ihres Landes",
+  "invoiceStatusUnverified": "Wartet auf Prüfung"
 }

@@ -140,7 +140,7 @@ Future<NoteRecordChoices> noteRecordChoices(
         // the same derivation the archive and the open cards use.
         final standing = switch (invoiceLifecycleOf(invoice, matches[invoice.id])) {
           InvoiceLifecycle.open ||
-          InvoiceLifecycle.awaitingValidation ||
+          InvoiceLifecycle.awaitingValidation || InvoiceLifecycle.unverified ||
           InvoiceLifecycle.partiallyPaid =>
             (id: 'open', label: l10n.refStatusOpen),
           InvoiceLifecycle.paid ||

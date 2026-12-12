@@ -1362,5 +1362,6 @@
   "legalSectionMentions": "Menciones en las facturas",
   "legalSectionEinvoice": "Factura electrónica",
   "legalSectionWindow": "Ventana del sobre",
-  "legalSectionCountry": "Normas de su país"
+  "legalSectionCountry": "Normas de su país",
+  "invoiceStatusUnverified": "Pendiente de verificación"
 }

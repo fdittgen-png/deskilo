@@ -12933,6 +12933,7 @@ const Set<String> uiLabelKeys = {
   'invoiceStatusOpen',
   'invoiceStatusPartiallyPaid',
   'invoiceStatusRemainderCancelled',
+  'invoiceStatusUnverified',
   'invoiceTabArchive',
   'invoiceTabOpen',
   'invoiceTabToInvoice',
