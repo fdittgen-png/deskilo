@@ -26118,7 +26118,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get memberEInvoiceAddressNone => 'Non renseignée';
 
   @override
-  String get memberFinancesHeading => 'Finances';
+  String get memberFinancesHeading => 'Situation financière';
 
   @override
   String get memberHomeSiteDefault => 'Adresse de l\'espace';
@@ -26271,6 +26271,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Toutes les réservations ($count à venir)',
+      one: 'Toutes les réservations ($count à venir)',
     );
     return '$_temp0';
   }
@@ -36223,7 +36224,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String rolesPeopleWithPaused(String people, int paused) {
-    return '$people · $paused en pause';
+    String _temp0 = intl.Intl.pluralLogic(
+      paused,
+      locale: localeName,
+      other: '$paused en pause',
+      one: '$paused en pause',
+    );
+    return '$people · $_temp0';
   }
 
   @override

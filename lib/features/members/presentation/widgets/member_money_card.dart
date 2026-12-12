@@ -135,7 +135,7 @@ class MemberMoneyCard extends ConsumerWidget {
       key: const ValueKey('member-money'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        label(isSelf ? lexiconText(context, key: 'tabMoney', fallback: l10n.tabMoney) : l10n.memberFinancesHeading),
+        label(_heading(context)),
         // The one number the question is really about. The shared card,
         // not a second rendering of the same arithmetic — a profile that
         // computed the position itself is a profile that can disagree
@@ -265,4 +265,11 @@ class _InvoiceRow extends StatelessWidget {
       ]),
     );
   }
+}
+
+/// #4846 -- the money heading: "My finances" on one's own page, "Finances" read by somebody else.
+extension on MemberMoneyCard {
+  String _heading(BuildContext context) => isSelf
+      ? lexiconText(context, key: 'tabMoney', fallback: context.l10n.tabMoney)
+      : context.l10n.memberFinancesHeading;
 }

@@ -34151,7 +34151,7 @@
   "@memberPageAddService": {
     "description": "Shown as a button or chip label in member activity tiles (members)."
   },
-  "memberPageAllBookings": "{count, plural, other{All bookings ({count} upcoming)}}",
+  "memberPageAllBookings": "{count, plural, one{All bookings ({count} upcoming)} other{All bookings ({count} upcoming)}}",
   "@memberPageAllBookings": {
     "description": "#4069 — under a member's next bookings: opens the calendar filtered to them, with how many they have.",
     "placeholders": {
@@ -46734,7 +46734,7 @@
       }
     }
   },
-  "rolesPeopleWithPaused": "{people} · {paused} paused",
+  "rolesPeopleWithPaused": "{people} · {paused, plural, one{{paused} paused} other{{paused} paused}}",
   "@rolesPeopleWithPaused": {
     "description": "#4846: a role's active holders, then how many paused members hold it too (left out of the count)",
     "placeholders": {

@@ -15103,7 +15103,7 @@
   "memberOveragePolicyLabel": "Quando i giorni finiscono",
   "memberOveragePolicyTooltip": "Consumo extra",
   "memberPageAddService": "Aggiungi un servizio",
-  "memberPageAllBookings": "{count, plural, other{Tutte le prenotazioni ({count} in arrivo)}}",
+  "memberPageAllBookings": "{count, plural, one{Tutte le prenotazioni ({count} in arrivo)} other{Tutte le prenotazioni ({count} in arrivo)}}",
   "memberPageCheckedIn": "Check-in · {seat} · dalle {time}",
   "@memberPageCheckedIn": {
     "placeholders": {
@@ -21050,7 +21050,7 @@
     "description": "#2085 giving roles: rolesOwnRolesLink"
   },
   "rolesPeopleCount": "{count, plural, =0{Nessuno} one{1 persona} other{{count} persone}}",
-  "rolesPeopleWithPaused": "{people} · {paused} in pausa",
+  "rolesPeopleWithPaused": "{people} · {paused, plural, one{{paused} in pausa} other{{paused} in pausa}}",
   "rolesTitle": "Ruoli",
   "@rolesTitle": {
     "description": "Roles screen title (#513)"

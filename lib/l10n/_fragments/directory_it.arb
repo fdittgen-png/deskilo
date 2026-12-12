@@ -81,7 +81,7 @@
     }
   },
   "memberPageNowHeading": "In questo momento",
-  "memberPageAllBookings": "{count, plural, other{Tutte le prenotazioni ({count} in arrivo)}}",
+  "memberPageAllBookings": "{count, plural, one{Tutte le prenotazioni ({count} in arrivo)} other{Tutte le prenotazioni ({count} in arrivo)}}",
   "directorySearchLabel": "Cerca per nome o e-mail",
   "directorySearchNone": "Nessuno corrisponde a «{query}»"
 }

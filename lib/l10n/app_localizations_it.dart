@@ -26182,6 +26182,7 @@ class AppLocalizationsIt extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Tutte le prenotazioni ($count in arrivo)',
+      one: 'Tutte le prenotazioni ($count in arrivo)',
     );
     return '$_temp0';
   }
@@ -36113,7 +36114,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String rolesPeopleWithPaused(String people, int paused) {
-    return '$people · $paused in pausa';
+    String _temp0 = intl.Intl.pluralLogic(
+      paused,
+      locale: localeName,
+      other: '$paused in pausa',
+      one: '$paused in pausa',
+    );
+    return '$people · $_temp0';
   }
 
   @override

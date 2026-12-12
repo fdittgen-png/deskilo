@@ -41238,7 +41238,7 @@ abstract class AppLocalizations {
   /// #4069 — under a member's next bookings: opens the calendar filtered to them, with how many they have.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, other{All bookings ({count} upcoming)}}'**
+  /// **'{count, plural, one{All bookings ({count} upcoming)} other{All bookings ({count} upcoming)}}'**
   String memberPageAllBookings(int count);
 
   /// Shown as a text in member header cards (members). Placeholders: {seat} (String), {time} (String).
@@ -57078,7 +57078,7 @@ abstract class AppLocalizations {
   /// #4846: a role's active holders, then how many paused members hold it too (left out of the count)
   ///
   /// In en, this message translates to:
-  /// **'{people} · {paused} paused'**
+  /// **'{people} · {paused, plural, one{{paused} paused} other{{paused} paused}}'**
   String rolesPeopleWithPaused(String people, int paused);
 
   /// Roles screen title (#513)

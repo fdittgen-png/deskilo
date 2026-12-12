@@ -32,7 +32,7 @@
   "@permModuleEnvironments": {
     "description": "#3628 roles at the desk: permission group heading"
   },
-  "rolesPeopleWithPaused": "{people} · {paused} paused",
+  "rolesPeopleWithPaused": "{people} · {paused, plural, one{{paused} paused} other{{paused} paused}}",
   "@rolesPeopleWithPaused": {
     "description": "#4846: a role's active holders, then how many paused members hold it too (left out of the count)",
     "placeholders": {

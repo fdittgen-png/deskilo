@@ -8,7 +8,7 @@
   "permModuleDocuments": "Documentos e informes",
   "permModuleConfiguration": "Configuración",
   "permModuleEnvironments": "Entornos",
-  "rolesPeopleWithPaused": "{people} · {paused} en pausa",
+  "rolesPeopleWithPaused": "{people} · {paused, plural, one{{paused} en pausa} other{{paused} en pausa}}",
   "rolesPeopleCount": "{count, plural, =0{Nadie} one{1 persona} other{{count} personas}}",
   "rolesWhoHasTitle": "Quién tiene «{permission}»",
   "rolesWhoHasExplain": "Todas las personas activas que lo tienen, por su rol base o por un rol propio del espacio.",
