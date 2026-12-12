@@ -197,6 +197,7 @@ void main() {
         match: null,
         lifecycle: InvoiceLifecycle.partiallyPaid,
         balance: balance,
+        monthRemainingCents: balance.remainingCents,
       );
 
       test('a $name month prints the remainder as its balance (bands)', () {

@@ -129,7 +129,7 @@ InvoiceBalance invoiceBalanceOf(
 /// invoice covers the month, what that invoice still owes; before, the
 /// statement's own ledger balance.
 int monthBalanceCents(int statementBalanceCents, PeriodSettlement? settlement) =>
-    settlement == null ? statementBalanceCents : -settlement.balance.remainingCents;
+    settlement == null ? statementBalanceCents : -settlement.monthRemainingCents;
 
 /// How one billing PERIOD stands once an invoice covers it (#510): the
 /// covering document, its lifecycle, and its [InvoiceBalance].
@@ -138,11 +138,16 @@ typedef PeriodSettlement = ({
   InvoiceMatch? match,
   InvoiceLifecycle lifecycle,
   InvoiceBalance balance,
+
+  /// #4957 -- what EVERY effective document of the month still owes (an April subscription unpaid beside a paid April
+  /// usage still owes the subscription): the month's balance, while [invoice] is the latest document shown.
+  int monthRemainingCents,
 });
 
 /// The settlement of [period], or null while no invoice covers it (the
 /// raw ledger balance stays authoritative then). Voided and replaced
-/// documents don't count; if several cover the month, the latest wins.
+/// documents don't count; if several cover the month, the latest is the one shown, and the month's balance is what all
+/// of them still owe (#4957: [PeriodSettlement.monthRemainingCents]).
 ///
 /// This is the member-side twin of the hub's open list: once the month
 /// is INVOICED the debt lives on the document — the payment that
@@ -156,6 +161,7 @@ PeriodSettlement? settlementOfPeriod(
 ) {
   final replaced = {for (final i in invoices) ?i.replacesInvoiceId};
   Invoice? covering;
+  var remaining = 0;
   for (final invoice in invoices) {
     // The member filter matters for ADMINS: their RLS scope holds the
     // whole workspace's archive, but their own bill must only ever
@@ -169,6 +175,10 @@ PeriodSettlement? settlementOfPeriod(
     if (covering == null || invoice.issuedAt.isAfter(covering.issuedAt)) {
       covering = invoice;
     }
+    // A credit note linked to an invoice is already subtracted from it (invoiceBalanceOf): counted once.
+    if (invoice.creditOfInvoiceId == null) {
+      remaining += invoiceBalanceOf(invoice, matches[invoice.id], all: invoices).remainingCents;
+    }
   }
   if (covering == null) return null;
   final match = matches[covering.id];
@@ -177,5 +187,6 @@ PeriodSettlement? settlementOfPeriod(
     match: match,
     lifecycle: invoiceLifecycleOf(covering, match),
     balance: invoiceBalanceOf(covering, match, all: invoices),
+    monthRemainingCents: remaining,
   );
 }

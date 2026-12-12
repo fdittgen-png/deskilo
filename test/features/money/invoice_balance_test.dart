@@ -233,4 +233,33 @@ void main() {
       expect(tester.widget<InkWell>(tile).onTap, isNull, reason: key);
     }
   });
+
+  group('#4957 -- the month owes what every effective document of it still owes', () {
+    final subscription = _invoice('s', 10000).copyWith(kind: InvoiceKind.subscription);
+    final usage = _invoice('u', 2000).copyWith(kind: InvoiceKind.usage);
+    int month(List<Invoice> invoices, Map<String, InvoiceMatch> matches) =>
+        monthBalanceCents(-12345, settlementOfPeriod(kTestPeriod, 'member-1', invoices, matches));
+
+    test('an unpaid subscription beside a paid usage still owes the subscription, in either order', () {
+      final paidUsage = {'u': _match('u', 2000, 'exact')};
+      for (final (a, b) in [
+        (subscription, usage.copyWith(issuedAt: kTestNow.add(const Duration(days: 1)))),
+        (subscription.copyWith(issuedAt: kTestNow.add(const Duration(days: 1))), usage),
+        (subscription, usage),
+      ]) {
+        expect(month([a, b], paidUsage), -10000);
+        expect(month([b, a], paidUsage), -10000);
+      }
+    });
+
+    test('a partial payment and a linked credit are each counted once', () {
+      final credit = _invoice('c', -1000, creditOf: 's');
+      final matches = {'s': _match('s', 3000, 'under_accepted'), 'u': _match('u', 2000, 'exact')};
+      expect(month([subscription, usage, credit], matches), -6000);
+    });
+
+    test('a voided document owes nothing of the month', () {
+      expect(month([subscription.copyWith(voidedAt: kTestNow), usage], const {}), -2000);
+    });
+  });
 }
