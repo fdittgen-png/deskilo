@@ -4,6 +4,7 @@
 // and each their own missing numbers: an answer, a gap and a failure always belong to the session they were sent in. Only the
 // sales of the batch sent are taken as answered; an answer about other sales moves nothing, and an answer that moves nothing stops
 // the send of that session (the sales wait, under their request ids, for the next try).
+import '../../../core/failure/app_failure.dart' show TypedRefusal;
 import '../../../core/trace/trace_logger.dart';
 import 'till_offline.dart';
 
@@ -40,7 +41,7 @@ class OfflineSessionSync {
 }
 
 /// The server answered a send of a session without a word about any sale of it: nothing moved, the sales wait for the next try.
-class OfflineSyncNoProgress implements Exception {
+final class OfflineSyncNoProgress implements TypedRefusal {
   const OfflineSyncNoProgress({required this.sent, required this.answers});
 
   final int sent;
@@ -86,25 +87,24 @@ class OfflineLaneSend {
   Object? failure;
 }
 
-/// Sends [sales] of [sessionId], [batch] at a time and in order, until the server has answered every one or the send stops: a
+/// Sends the sales waiting in [lane], [batch] at a time and in order, until the server has answered every one or the send stops: a
 /// failure, or an answer that names none of the sales sent ([OfflineSyncNoProgress]). Each call answers at least one sale, so
 /// there are never more calls than sales. Never throws: why it stopped is the result's [OfflineLaneSend.failure].
 Future<OfflineLaneSend> sendOfflineSession(
   TillOfflinePort port, {
   required String workspaceId,
-  required String sessionId,
-  required DateTime offlineSince,
-  required List<OfflineSale> sales,
+  required OfflineLane lane,
   required int minorDigits,
   required int batch,
 }) async {
   final out = OfflineLaneSend();
-  final waiting = [...sales];
+  final waiting = [...lane.pending];
+  final since = lane.since!;
   try {
     while (waiting.isNotEmpty) {
       final sent = waiting.take(batch).toList();
       final ids = {for (final s in sent) s.requestId};
-      final answer = await port.sync(workspaceId, sessionId: sessionId, offlineSince: offlineSince, sales: sent, minorDigits: minorDigits);
+      final answer = await port.sync(workspaceId, sessionId: lane.sessionId, offlineSince: since, sales: sent, minorDigits: minorDigits);
       final mine = <String, OfflineSaleResult>{
         for (final r in answer.results)
           if (ids.contains(r.requestId)) r.requestId: r,

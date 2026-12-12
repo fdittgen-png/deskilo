@@ -435,9 +435,7 @@ class TillOfflineQueue {
       sends[lane.sessionId] = await sendOfflineSession(
         port,
         workspaceId: workspaceId,
-        sessionId: lane.sessionId,
-        offlineSince: lane.since!,
-        sales: List.of(lane.pending),
+        lane: lane,
         minorDigits: minorDigits,
         batch: _batch,
       );

@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/codes/dk_code.dart';
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/refusal_text.dart';
@@ -59,12 +60,6 @@ class _SessionLines extends StatelessWidget {
   final OfflineSessionSync session;
   final bool titled;
 
-  String _since(BuildContext context, DateTime at) {
-    final local = at.toLocal();
-    final m = MaterialLocalizations.of(context);
-    return '${m.formatShortDate(local)} ${m.formatTimeOfDay(TimeOfDay.fromDateTime(local))}';
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -75,7 +70,7 @@ class _SessionLines extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (titled && since != null)
-          Text(l10n.tillOfflineReportSession(_since(context, since)), key: const ValueKey('till-offline-session-title'), style: Theme.of(context).textTheme.titleSmall),
+          Text(l10n.tillOfflineReportSession(appFormatOf(context).dateTime(since)), key: const ValueKey('till-offline-session-title'), style: Theme.of(context).textTheme.titleSmall),
         if (session.acceptedCount > 0) Text(l10n.tillOfflineReportAccepted(session.acceptedCount), key: const ValueKey('till-offline-accepted')),
         for (final r in session.refused) ...[
           const SizedBox(height: AppSpacing.sm),
