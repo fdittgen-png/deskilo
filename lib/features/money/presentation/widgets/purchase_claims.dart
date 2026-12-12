@@ -11,21 +11,37 @@ import '../../domain/purchase.dart';
 import '../../providers/purchase_providers.dart';
 import 'purchase_payables.dart';
 import 'purchase_payment_dialogs.dart';
+import 'purchase_release_dialog.dart';
 import 'purchase_reverse_dialog.dart';
 
 /// What the space owes for one document: each claim with the payments
-/// recorded against it, and for who may, the reversal of a payment.
+/// recorded against it, and for who may, the reversal of a payment and the
+/// release of a payable held for a variance (#4968).
 class PurchaseClaimsSection extends ConsumerWidget {
   const PurchaseClaimsSection({
     required this.workspaceId,
     required this.claims,
     required this.canPay,
+    this.canRelease = false,
     super.key,
   });
 
   final String workspaceId;
   final List<PurchaseObligation> claims;
   final bool canPay;
+
+  /// The signed-in person holds approveExpenses; the server decides again.
+  final bool canRelease;
+
+  Future<void> _release(BuildContext context, WidgetRef ref, PurchaseObligation claim) async {
+    final done = await showReleaseDialog(context, workspaceId, claim);
+    // Released or not, the claim is read again: a lost answer may have landed.
+    ref
+      ..invalidate(purchaseDetailProvider)
+      ..invalidate(payablesProvider(workspaceId));
+    if (done != true || !context.mounted) return;
+    AppSnack.success(context, context.l10n.purchasesReleaseSaved);
+  }
 
   Future<void> _reverse(
     BuildContext context,
@@ -42,6 +58,30 @@ class PurchaseClaimsSection extends ConsumerWidget {
     AppSnack.success(context, context.l10n.purchasesReverseSaved);
   }
 
+  /// The claim's state, why it was released, and for an approver the release of a held one (#4968).
+  List<Widget> _claimHead(BuildContext context, WidgetRef ref, PurchaseObligation o) {
+    final l10n = context.l10n;
+    return [
+      ListTile(
+        key: ValueKey('purchase-claim-${o.id}'),
+        contentPadding: EdgeInsets.zero,
+        title: Text(claimStatusLabel(l10n, o, appFormatOf(context))),
+        subtitle: o.hold.releaseReason.isEmpty ? null : Text(l10n.purchasesReleasedBecause(o.hold.releaseReason)),
+        trailing: Text(appFormatOf(context).moneyIn(o.currency).formatMinor(o.amountCents)),
+      ),
+      if (canRelease && o.releasable)
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton.icon(
+            key: ValueKey('purchase-claim-release-${o.id}'),
+            onPressed: () => _release(context, ref, o),
+            icon: const Icon(Icons.lock_open_outlined),
+            label: Text(l10n.purchasesReleaseAction),
+          ),
+        ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -54,12 +94,7 @@ class PurchaseClaimsSection extends ConsumerWidget {
           style: Theme.of(context).textTheme.titleSmall,
         ),
         for (final o in claims) ...[
-          ListTile(
-            key: ValueKey('purchase-claim-${o.id}'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(claimStatusLabel(l10n, o, appFormatOf(context))),
-            trailing: Text(appFormatOf(context).moneyIn(o.currency).formatMinor(o.amountCents)),
-          ),
+          ..._claimHead(context, ref, o),
           for (final a in o.allocations)
             ListTile(
               key: ValueKey('allocation-${a.id}'),

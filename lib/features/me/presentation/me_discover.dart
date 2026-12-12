@@ -15,6 +15,8 @@ import 'package:go_router/go_router.dart';
 import '../../directory/domain/public_workspace.dart';
 import '../../directory/presentation/directory_screen.dart';
 import '../../directory/presentation/public_workspace_view.dart';
+import '../../sessions/presentation/class_directory_panel.dart';
+import '../providers/me_calendar_providers.dart';
 import 'kit/me_peek.dart';
 
 /// The places this session opened in the peek, by id: what a `?peek=place:` address is read from.
@@ -156,10 +158,21 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
   }
 
   @override
-  Widget build(BuildContext context) => DirectoryScreen(
-    embedded: true,
-    focusSearch: widget.focusSearch,
-    initialKind: widget.initialKind,
-    onOpenPlace: (context, place) => _open(place),
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: ClassDirectoryButton(onClosed: () => ref.invalidate(meCalendarProvider)),
+      ),
+      Expanded(
+        child: DirectoryScreen(
+          embedded: true,
+          focusSearch: widget.focusSearch,
+          initialKind: widget.initialKind,
+          onOpenPlace: (context, place) => _open(place),
+        ),
+      ),
+    ],
   );
 }

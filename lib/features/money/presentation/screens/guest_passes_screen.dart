@@ -271,10 +271,12 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
     });
     var unit = offer?.unit ?? GuestPassUnit.day;
     var active = offer?.active ?? true;
+    // #4943 -- the member's format, read when the sheet opens.
+    final format = appFormatOf(context);
     FieldErrors check() {
       final problems = guestPassOfferProblems(
         fields['name'].text,
-        appFormatOf(context).parseMinor(fields['price'].text),
+        format.parseMinor(fields['price'].text),
       );
       return {
         if (problems.contains(GuestPassOfferProblem.name))
@@ -294,7 +296,7 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
         validate: check,
         onSubmit: () async {
           final ok = await runGuarded(
-            context,
+            ref.context,
             domain: 'money',
             message: 'guest pass save failed',
             errorText: l10n.guestPassSaveFailed,
@@ -303,7 +305,7 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
                   id: offer?.id,
                   name: fields['name'].text.trim(),
                   unit: unit,
-                  priceCents: appFormatOf(context).parseMinor(fields['price'].text)!,
+                  priceCents: format.parseMinor(fields['price'].text)!,
                   vatRateId: offer?.vatRateId,
                   active: active,
                 ),

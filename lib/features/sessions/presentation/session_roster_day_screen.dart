@@ -11,6 +11,7 @@ import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
+import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -18,6 +19,8 @@ import '../../../core/time/calendar_days.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/calendar/calendar_week_strip.dart';
+import '../../../core/ui/calendar/period_button.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../workspace/providers/business_date_provider.dart';
@@ -28,7 +31,9 @@ import '../providers/session_roster_providers.dart';
 import 'session_roster_screen.dart' show SessionRosterView;
 
 class SessionRosterDayScreen extends ConsumerStatefulWidget {
-  const SessionRosterDayScreen({super.key});
+  const SessionRosterDayScreen({super.key, this.initialDay});
+
+  final DateTime? initialDay;
 
   @override
   ConsumerState<SessionRosterDayScreen> createState() =>
@@ -39,6 +44,15 @@ class _SessionRosterDayScreenState
     extends ConsumerState<SessionRosterDayScreen> {
   /// Days away from today: the picker moves it forward and back.
   int _offset = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initialDay case final initial?) {
+      final today = ref.read(businessDateOfProvider)(ref.read(clockProvider).now());
+      _offset = calendarDaysBetween(today, initial);
+    }
+  }
 
   /// The scope the person chose; until then, theirs when they give classes, all of them when they give none.
   bool? _mine;
@@ -100,6 +114,20 @@ class _SessionRosterDayScreenState
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _DaySwitcher(day: day, onMove: _moveDay),
+        CalendarWeekStrip(
+          weekStart: startOfWeek(day, weekStartOf(appFormatOf(context))),
+          selectedDay: day,
+          today: addCalendarDays(day, -_offset),
+          groupsByDay: const {},
+          countsByDay: const {},
+          onSelect: (date) => _moveDay(calendarDaysBetween(day, date)),
+        ),
+        if (_offset != 0)
+          TextButton(
+            key: const ValueKey('roster-today'),
+            onPressed: () => _moveDay(-_offset),
+            child: Text(context.l10n.calendarToday),
+          ),
         // "Mine" is offered to someone who gives classes: to anyone else it is always empty.
         if (teaches) ...[
           const FormGap(),
@@ -148,9 +176,19 @@ class _SessionRosterDayScreenState
             child: SingleChildScrollView(
               key: const ValueKey('roster-beside'),
               child: selected == null
-                  ? Text(
-                      context.l10n.sessionRosterChooseOne,
-                      key: const ValueKey('roster-choose-one'),
+                  ? Card.outlined(
+                      child: Padding(
+                        padding: AppSpacing.gutterAll,
+                        child: Column(children: [
+                          Icon(Icons.fact_check_outlined, color: Theme.of(context).colorScheme.primary),
+                          const FormGap(),
+                          Text(
+                            businessClockFormatOf(context).dates(DateShape.weekdayDate).format(day),
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                          Text(context.l10n.sessionRosterChooseOne, key: const ValueKey('roster-choose-one')),
+                        ]),
+                      ),
                     )
                   : SessionRosterView(
                       key: ValueKey('roster-beside-$selected'),
@@ -189,12 +227,16 @@ class _DaySwitcher extends StatelessWidget {
           onPressed: () => onMove(-1),
         ),
         Expanded(
-          child: Text(
-            // #4691 -- a business date: the day alone, never a midnight time.
-            businessClockFormatOf(context).dates(DateShape.weekdayDate).format(day),
-            key: const ValueKey('roster-day'),
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium,
+          child: PeriodButton(
+            day: day,
+            onPick: (date) => onMove(calendarDaysBetween(day, date)),
+            child: Text(
+              // #4691 -- a business date: the day alone, never a midnight time.
+              businessClockFormatOf(context).dates(DateShape.weekdayDate).format(day),
+              key: const ValueKey('roster-day'),
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
           ),
         ),
         IconButton(
@@ -305,11 +347,22 @@ class _SessionTile extends StatelessWidget {
     ];
     return ListTile(
       key: ValueKey('roster-session-${session.id}'),
-      contentPadding: EdgeInsets.zero,
+      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+      selectedTileColor: Theme.of(context).colorScheme.primaryContainer,
+      selectedColor: Theme.of(context).colorScheme.onPrimaryContainer,
+      leading: Icon(selected ? Icons.check_circle : Icons.groups_outlined),
       title: Text('${format.time(session.startsAt)} · ${session.service}'),
-      subtitle: Text(
-        '${where.where((w) => w.isNotEmpty).join(' · ')}\n'
-        '${l10n.sessionRosterCounts(session.attended, session.booked, session.capacity)}',
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            '${where.where((w) => w.isNotEmpty).join(' · ')}\n'
+            '${l10n.sessionRosterCounts(session.attended, session.booked, session.capacity)}',
+          ),
+          if (session.capacity > 0)
+            LinearProgressIndicator(value: (session.booked / session.capacity).clamp(0.0, 1.0).toDouble()),
+        ],
       ),
       isThreeLine: true,
       selected: selected,

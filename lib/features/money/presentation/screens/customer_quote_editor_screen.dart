@@ -277,6 +277,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
       isDirty: () => _form.dirty(context),
       refreshOn: _form,
       child: LongTaskPage(
+        wideForm: true,
         title: _isNew ? l10n.quoteNewTitle : l10n.quoteEditTitle,
         closeKey: const ValueKey('quote-editor-close'),
         fallbackAddress: switch (_form.quoteId) {

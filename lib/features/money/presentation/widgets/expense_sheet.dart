@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/format/cents.dart';
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -10,6 +11,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -50,16 +52,17 @@ Future<void> showExpenseSheet(
   // may deduct and whether it bought a fixed asset.
   final vatRates = await expenseVatRates(ref, workspace.vatRegime);
   if (!context.mounted) return;
+  final format = appFormatOf(context); // #4943 -- read when the sheet opens, not through the page later
   final vat = ExpenseVatChoice.of(ref, workspace.countryCode, fields, keyPrefix: 'expense');
   void prefillUnit() {
-    final cents = appFormatOf(context).parseMinor(fields['amount'].text) ?? 0;
+    final cents = format.parseMinor(fields['amount'].text) ?? 0;
     final qty = int.tryParse(fields['supplyQuantity'].text) ?? 0;
     if (cents > 0 && qty > 0) {
       fields['supplyUnit'].text = centsToMajor((cents + qty - 1) ~/ qty); // #1140
     }
   }
 
-  ExpenseDraft draft() => ExpenseDraft(locale: appFormatOf(context).locale,
+  ExpenseDraft draft() => ExpenseDraft(locale: format.locale,
     amount: fields['amount'].text,
     category: category,
     description: fields['description'].text,
@@ -73,7 +76,7 @@ Future<void> showExpenseSheet(
     deductible: fields['deductible'].text,
     vatFlags: vat.flags,
     vatRateId: vat.rateId,
-    foreignVat: vat.foreign(appFormatOf(context).locale),
+    foreignVat: vat.foreign(format.locale),
     vatFacts: vat.facts,
   );
   // #1449 — the reason the typed expense cannot be filed, shown in the
@@ -93,7 +96,7 @@ Future<void> showExpenseSheet(
       onDispose: fields.dispose,
       validate: () {
         final outcome = expenseOutcome(draft()), field = fieldOf(outcome);
-        final amount = _amountErrors(context, fields['amount'].text, currency);
+        final amount = _amountErrors(format, l10n, fields['amount'].text, currency);
         return {?field: reason(outcome)!, ...amount};
       },
       onSubmit: () async {
@@ -238,10 +241,7 @@ Future<void> showExpenseSheet(
     ),
   );
   if (!submitted || !context.mounted) return;
-  AppSnack.success(
-    context,
-    l10n.moneyExpensePending,
-  );
+  AppSnack.success(context, l10n.moneyExpensePending);
   ref.invalidate(eventsProvider);
 }
 
@@ -249,17 +249,18 @@ Future<void> showExpenseSheet(
 /// exponent, a decimal too many), under the amount field: refused, never
 /// rounded. Empty when it reads.
 FieldErrors _amountErrors(
-  BuildContext context,
+  AppFormat format,
+  AppLocalizations l10n,
   String text,
   MoneyFormat currency,
 ) {
-  final problem = appFormatOf(
-    context,
-  ).readAmount(text, currency: currency.code, allowNegative: false).problem;
+  final problem = format
+      .readAmount(text, currency: currency.code, allowNegative: false)
+      .problem;
   return {
     if (problem != null)
       'amount': amountInputProblemText(
-        context.l10n,
+        l10n,
         problem,
         currency: currency.code,
       ),

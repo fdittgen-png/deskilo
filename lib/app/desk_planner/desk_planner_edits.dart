@@ -137,7 +137,7 @@ abstract final class PlannerEdits {
         validate: () => draft.problems(fields, l10n),
         onSubmit: () async {
           final refused = await plan(ref, workspaceId, EntryPlanned(draft.build(fields))) != null;
-          return refused && context.mounted ? context.l10n.sessionSaveFailed : null;
+          return refused ? l10n.sessionSaveFailed : null;
         },
         builder: (context, refresh) => [
           TimetableEntryFields(workspaceId: workspaceId, draft: draft, fields: fields, days: days, refresh: refresh),
@@ -273,20 +273,18 @@ class PlannerEditor {
     if (entry == null) return;
     final l10n = context.l10n;
     final form = _DateForm.of(session, week);
+    final day = businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(form.day);
     await showScopedFormSheet(
       context,
       (ref) => AppFormSheet(
-        title: l10n.sessionPlannerSessionTitle(
-          session.serviceName,
-          businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(form.day),
-        ),
+        title: l10n.sessionPlannerSessionTitle(session.serviceName, day),
         submitLabel: l10n.sessionPlannerAddToDraft,
         submitKey: const ValueKey('planner-session-add'),
         onSubmit: () async {
           final change = form.change(session);
           if (change == null) return null;
           final refused = await PlannerEdits.plan(ref, workspaceId, form.planned(session, entry, change));
-          return refused != null && context.mounted ? context.l10n.sessionSaveFailed : null;
+          return refused != null ? l10n.sessionSaveFailed : null;
         },
         builder: (context, refresh) => [_DateFields(form: form, session: session, week: week, refresh: refresh)],
       ),
@@ -359,6 +357,12 @@ class _DateFields extends StatelessWidget {
         ),
         if (!form.cancel) ...[
           const FormGap(),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.event_outlined),
+            title: Text(businessClockFormatOf(context).dates(DateShape.weekdayDate).format(form.day)),
+            subtitle: Text(l10n.sessionTimetablePlaces(session.capacity)),
+          ),
           Text(l10n.sessionTimetableWeekday, style: title),
           _days(context),
           const FormGap(),
@@ -403,7 +407,7 @@ class _DateFields extends StatelessWidget {
       child: TextButton.icon(
         key: const ValueKey('planner-session-starts'),
         icon: const Icon(Icons.schedule_outlined),
-        label: Text(context.l10n.sessionTimetableStarts(MaterialLocalizations.of(context).formatTimeOfDay(at))),
+        label: Text(context.l10n.sessionTimetableStarts(businessClockFormatOf(context).wallTime(DateTime(2000, 1, 1, at.hour, at.minute)))),
         onPressed: () async {
           final picked = await showAppTimePicker(context: context, initialTime: at);
           if (picked == null) return;
