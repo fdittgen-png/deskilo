@@ -54,28 +54,7 @@ Future<void> switchWorkspaceFeature(
     needsOptIn: (f) => featureNeedsOptIn(f, assessments: assessments),
   );
   final alsoOn = plan.alsoOn;
-  // #4876 -- switching off what others need names them first.
-  if (!value && !await _confirmWaiting(context, feature, enabled)) return;
-  if (!context.mounted) return;
-  if (plan.needsConsent.isNotEmpty &&
-      !await confirmExperimentalOptIn(
-        context,
-        [for (final f in plan.needsConsent) featureName(l10n, f)],
-        stages: [
-          for (final f in plan.needsConsent)
-            featureMaturityLabel(
-              l10n,
-              featureAssessmentOf(f, assessments: assessments).maturity,
-            ),
-        ],
-        alsoOn: [
-          for (final f in alsoOn)
-            if (f != feature) featureName(l10n, f),
-        ],
-      )) {
-    if (context.mounted) {
-      recordTaskStep(ref, RecorderActions.declineOptIn); // #1884
-    }
+  if (!await _asked(context, ref, plan, (feature: feature, value: value, enabled: enabled, assessments: assessments))) {
     return;
   }
   if (!context.mounted) return;
@@ -197,4 +176,38 @@ Future<bool> _confirmWaiting(
     ),
   );
   return yes ?? false;
+}
+
+/// The questions a switch asks before it writes: #4876 the switched-on features that wait when it goes off, and
+/// #1851 B the experimental features that need a yes when it goes on. True when the person said yes to each.
+Future<bool> _asked(
+  BuildContext context,
+  WidgetRef ref,
+  FeatureSwitchPlan plan,
+  ({
+    WorkspaceFeature feature,
+    bool value,
+    Set<WorkspaceFeature> enabled,
+    Map<WorkspaceFeature, FeatureAssessment> assessments,
+  }) the,
+) async {
+  final (:feature, :value, :enabled, :assessments) = the;
+  final l10n = context.l10n;
+  if (!value && !await _confirmWaiting(context, feature, enabled)) return false;
+  if (!context.mounted) return false;
+  if (plan.needsConsent.isEmpty) return true;
+  final yes = await confirmExperimentalOptIn(
+    context,
+    [for (final f in plan.needsConsent) featureName(l10n, f)],
+    stages: [
+      for (final f in plan.needsConsent)
+        featureMaturityLabel(l10n, featureAssessmentOf(f, assessments: assessments).maturity),
+    ],
+    alsoOn: [
+      for (final f in plan.alsoOn)
+        if (f != feature) featureName(l10n, f),
+    ],
+  );
+  if (!yes && context.mounted) recordTaskStep(ref, RecorderActions.declineOptIn); // #1884
+  return yes;
 }
