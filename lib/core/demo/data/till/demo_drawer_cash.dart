@@ -41,7 +41,7 @@ class DemoDrawerCash {
     String tillId, {
     required int grossMinor,
     required int taxMinor,
-    required int vatPercent,
+    required num vatPercent,
     required int cashMinor,
     String number = '',
   }) {

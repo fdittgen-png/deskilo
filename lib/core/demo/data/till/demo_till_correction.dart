@@ -7,6 +7,7 @@ import '../../../codes/dk_code.dart';
 import '../demo_till_parts.dart';
 import 'demo_till_domain.dart';
 import 'demo_till_passes.dart';
+import 'demo_till_rules.dart' show demoTillTax;
 import 'demo_till_setup.dart';
 import 'demo_till_store.dart';
 
@@ -72,11 +73,15 @@ class DemoTillCorrection {
           ? line.grossMinor - credited
           : (line.grossMinor * units / counterQuantityUnits(line.quantity))
                 .round();
+      // #4819 -- credited at the rate the line was sold at
+      final rate = _s.lineRates[line.id] ?? _t.vatPercent;
+      final madeId = 'demo-correction-${_s.book.length + 1}-line-${made.length + 1}';
+      _s.lineRates[madeId] = rate;
       gross += amount;
-      tax += _t.tax(amount);
+      tax += demoTillTax(amount, rate);
       made.add(
         CounterBookLine(
-          id: 'demo-correction-${_s.book.length + 1}-line-${made.length + 1}',
+          id: madeId,
           lineNo: made.length + 1,
           label: line.label,
           quantity: counterQuantityText(units),
@@ -134,27 +139,29 @@ class DemoTillCorrection {
       'tax_minor': '${t.taxMinor}',
       'gross_minor': '${t.grossMinor}',
     };
+    final lines = [
+      for (final l in rec.lines)
+        demoTillFrozenLine(
+          TillLine(
+            itemId: '',
+            name: l.label,
+            quantity: l.quantity,
+            unit: l.unit,
+          ),
+          l.grossMinor,
+          demoTillTax(l.grossMinor, _s.lineRates[l.id] ?? _t.vatPercent),
+          vatPercent: _s.lineRates[l.id] ?? _t.vatPercent,
+          currency: _t.currency,
+        ),
+    ];
     return {
       ...sold,
       'number': rec.number,
-      'lines': [
-        for (final l in rec.lines)
-          demoTillFrozenLine(
-            TillLine(
-              itemId: '',
-              name: l.label,
-              quantity: l.quantity,
-              unit: l.unit,
-            ),
-            l.grossMinor,
-            _t.tax(l.grossMinor),
-            vatPercent: _t.vatPercent,
-            currency: _t.currency,
-          ),
-      ],
+      'lines': lines,
       'totals': {...amounts, 'currency': _t.currency},
       'tax_breakdown': [
-        {'percent': _t.vatPercent, 'category': 'S', ...amounts},
+        for (final e in demoTillRatesOf(lines).entries) // #4819 by the rates the lines were sold at
+          {'percent': e.key, 'category': 'S', 'gross_minor': '${e.value.gross}', 'net_minor': '${e.value.gross - e.value.tax}', 'tax_minor': '${e.value.tax}'},
       ],
       'corrects': {
         'receipt_id': orig.id,

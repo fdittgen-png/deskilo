@@ -113,12 +113,13 @@ void main() {
     expect(day.salesByTender, {'cash': cashSales, 'card': sale.totalMinor});
     expect(day.correctionsMinor, mugPrice);
     expect(day.refunds, {'cash': mugPrice});
-    expect(day.salesByRate.single.percent, '20');
-    expect(day.salesByRate.single.grossMinor, cashSales + sale.totalMinor);
-    expect(
-      day.salesByRate.single.netMinor + day.salesByRate.single.taxMinor,
-      day.salesByRate.single.grossMinor,
-    );
+    // #4819 -- the mug at the standard rate, the oat milk at the reduced rate for food, the highest first.
+    expect([for (final r in day.salesByRate) r.percent], ['20', '5.5']);
+    expect(day.salesByRate.first.grossMinor, sale.totalMinor);
+    expect(day.salesByRate.last.grossMinor, cashSales);
+    for (final r in day.salesByRate) {
+      expect(r.netMinor + r.taxMinor, r.grossMinor, reason: r.percent);
+    }
     expect(
       day.sessions.single.differenceMinor,
       0,

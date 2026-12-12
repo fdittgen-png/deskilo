@@ -85,6 +85,9 @@ class DemoTillStore {
   int tenderSeq = 0;
   final Map<String, TillDraft> drafts = {};
   final Map<String, List<Map<String, Object?>>> frozenLines = {};
+
+  /// #4819 -- the VAT rate of each booked line, by its id, so a correction credits it at the rate it was sold at.
+  final Map<String, num> lineRates = {};
   final Map<String, TillSold> done = {};
   final Map<String, TillDraft> answered = {};
   final Map<String, Map<String, Object?>> frozen = {};

@@ -118,7 +118,7 @@ class DemoTillCopies {
 }
 
 /// The line a Demo receipt freezes: its gross and tax at [vatPercent], in [currency].
-Map<String, Object?> demoTillFrozenLine(TillLine l, int gross, int tax, {required int vatPercent, required String currency}) => {
+Map<String, Object?> demoTillFrozenLine(TillLine l, int gross, int tax, {required num vatPercent, required String currency}) => {
   'kind': 'goods',
   'label': l.name,
   'amount_cents': gross,
@@ -247,4 +247,18 @@ mixin DemoApprovals implements TillDiscountApprovalPort {
         given.itemId == line.itemId &&
         given.percent >= pct;
   }
+}
+
+/// #4819 -- the gross and tax of frozen [lines], by their rate, the highest rate first.
+Map<num, ({int gross, int tax})> demoTillRatesOf(List<Map<String, Object?>> lines) {
+  final by = <num, ({int gross, int tax})>{};
+  for (final l in lines) {
+    final rate = l['vat_percent'] as num? ?? 0;
+    final amounts = ((l['commercial'] as Map?)?['amounts'] as Map?) ?? const {};
+    final gross = int.tryParse('${amounts['gross_minor']}') ?? 0;
+    final tax = int.tryParse('${amounts['tax_minor']}') ?? 0;
+    final r = by[rate];
+    by[rate] = (gross: (r?.gross ?? 0) + gross, tax: (r?.tax ?? 0) + tax);
+  }
+  return Map.fromEntries(by.entries.toList()..sort((a, b) => b.key.compareTo(a.key)));
 }

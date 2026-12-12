@@ -128,8 +128,20 @@ TillReadiness demoTillReadiness(String country, {required bool ready}) {
 }
 
 /// The tax inside [gross] at [vatPercent], half away from zero.
-int demoTillTax(int gross, int vatPercent) =>
+int demoTillTax(int gross, num vatPercent) =>
     gross - (gross * 100 / (100 + vatPercent)).round();
+
+/// #4819 -- the Demo's food items: their rate is the country's reduced rate for food, not the till's standard one.
+const demoTillFoodItems = {'demo-item-beans', 'demo-item-milk', 'demo-item-syrup'};
+
+/// #4819 -- the reduced VAT rate on everyday food, by country (France 5.5 %, Germany 7 %, Italy and Spain 10 %,
+/// Switzerland 2.6 %; zero-rated in the United Kingdom; no VAT in the United States).
+const demoTillFoodRates = <String, num>{'FR': 5.5, 'DE': 7, 'IT': 10, 'ES': 10, 'CH': 2.6, 'GB': 0, 'US': 0};
+
+/// #4819 -- the rate of [itemId] sold in [country] at a till whose standard rate is [standard]: the rate belongs
+/// to the product, so food takes the reduced rate and everything else the standard one.
+num demoTillRateFor(String itemId, String country, int standard) =>
+    demoTillFoodItems.contains(itemId) ? (demoTillFoodRates[country] ?? standard) : standard;
 
 /// [unit] (minor units of one inventory unit) times [quantity] (an exact decimal text), half away from zero.
 int demoTillTimes(int unit, String quantity) =>
