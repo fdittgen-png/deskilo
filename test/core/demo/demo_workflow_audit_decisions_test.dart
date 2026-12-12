@@ -16,15 +16,19 @@ import 'package:deskilo/core/demo/demo_session.dart';
 import 'package:deskilo/core/demo/seed/demo_london_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_new_york_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_second_space_seed.dart';
+import 'package:deskilo/core/realtime/invalidation_map.dart';
+import 'package:deskilo/core/realtime/realtime_wiring.dart';
 import 'package:deskilo/features/calendar/providers/calendar_providers.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/money/providers/money_queries_providers.dart';
 import 'package:deskilo/features/plan/domain/half_day_windows.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
+import 'package:deskilo/features/workspace/domain/attention.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_process.dart';
+import 'package:deskilo/features/workspace/providers/attention_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -118,6 +122,41 @@ void main() {
       await again.events.respond('demo-join-request', accept: false);
       final after = await again.workspaces.fetchMembers('ws-1');
       expect(after.singleWhere((m) => m.id == 'member-4').status, MemberStatus.exited);
+    });
+
+    test('#4840 -- accepting a join refreshes the members: the person is a member, '
+        'and "What needs you" no longer asks to admit them', () async {
+      await enter('ws-1');
+      container
+        ..listen(workspaceMembersProvider, (_, _) {})
+        ..listen(attentionProvider, (_, _) {}); // as the screen holds it
+      final before = await container.read(workspaceMembersProvider.future);
+      expect(before.singleWhere((m) => m.id == 'member-4').status, MemberStatus.pending);
+      final admit = (await container.read(attentionProvider.future))
+          .singleWhere((a) => a.action == AttentionAction.admit);
+      expect(admit.route, '/members/member-4', reason: 'one person waiting opens that person');
+
+      // What the feed's Accept runs (decideEvent): the decision, then the refresh.
+      await container.read(eventRepositoryProvider).respond('demo-join-request', accept: true);
+      for (final table in bookingMutationTables) {
+        for (final provider in container.read(invalidationLookupProvider)(table).providers) {
+          container.invalidate(provider);
+        }
+      }
+      final after = await container.read(workspaceMembersProvider.future);
+      expect(after.singleWhere((m) => m.id == 'member-4').status, MemberStatus.active);
+      expect((await container.read(attentionProvider.future)).where((a) => a.action == AttentionAction.admit),
+          isEmpty);
+    });
+
+    test('#4840 -- approving the membership decides the pending request, as '
+        'decide_workspace_application does: the feed no longer offers it', () async {
+      await enter('ws-1');
+      await container.read(workspaceRepositoryProvider).decideMemberJoin('member-4', approve: true);
+      final request = await container.read(eventRepositoryProvider).fetchEvent('demo-join-request');
+      expect(request?.status, EventStatus.confirmed);
+      final members = await container.read(workspaceRepositoryProvider).fetchMembers('ws-1');
+      expect(members.singleWhere((m) => m.id == 'member-4').status, MemberStatus.active);
     });
 
     test('a refused room request cancels the room it held', () async {
@@ -251,7 +290,6 @@ const _offOnPurpose = <String, String>{
   'ws-7/spaceManagement/structure': _practiceNoPlaces,
   'ws-7/reservationsUsage/attendance': _practiceNoPlaces,
   'ws-7/billingPayments/expenses': _practiceNoPlaces,
-  'ws-7/billingPayments/tax': _practiceNoPlaces,
   'ws-7/documentsInformation/reportDesign': _practiceNoPlaces,
   'ws-2/billingPayments/collection': _leipzigNew,
   'ws-2/billingPayments/expenses': _leipzigNew,

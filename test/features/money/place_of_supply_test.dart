@@ -9,8 +9,7 @@
 //
 // The EU set is pinned the same way: the member rows `is_eu_country` reads
 // (#2478: the seed of the tax reference store, no array in the function any
-// more), the questionnaire's EU set and `euMemberStates` list the same 27
-// codes, with Greece as GR.
+// more) and `euMemberStates` list the same 27 codes, with Greece as GR.
 import 'dart:convert';
 import 'dart:io';
 
@@ -18,16 +17,12 @@ import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../../tool/setup/page_sources.dart';
 import '../../helpers/installed_reference_shims.dart';
 
 final _case = RegExp(
   r"supply_vat_category\('([a-z_]*)','([a-z]*)','([a-z_]*)','([A-Za-z]*)',"
   r"'([A-Za-z]*)','([a-z]*)',(true|false)\), '([A-Z]*)'",
 );
-
-Set<String> _codes(String text) =>
-    RegExp(r"'([A-Z]{2})'").allMatches(text).map((m) => m.group(1)!).toSet();
 
 /// The countries of the `eu_member` rows the SQL functions read: every
 /// migration that seeds the store, and the bundled copy, agree on them.
@@ -84,13 +79,9 @@ void main() {
     }
   });
 
-  test('one EU set: SQL, the questionnaire and Dart list the same 27', () {
+  test('one EU set: SQL and Dart list the same 27', () {
     final sqlSet = _memberRows();
     expect(sqlSet, euMemberStates);
-    final html = setupPageSource(); // #3915: the page with its scripts
-    final eu = RegExp(r'const EU=new Set\(\[([^\]]*)\]\)').firstMatch(html);
-    expect(eu, isNotNull);
-    expect(_codes(eu!.group(1)!), euMemberStates);
     expect(euMemberStates, hasLength(27));
     expect(euMemberStates, isNot(contains('EL')));
   });

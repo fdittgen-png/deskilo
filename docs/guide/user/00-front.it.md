@@ -3,9 +3,9 @@
 **DesKilo — il tuo spazio, insieme.** *Altre lingue: [English](User-Guide) · [Français](Guide-utilisateur) · [Deutsch](Benutzerhandbuch) · [Español](Guia-de-usuario).*
 
 <!-- anchor: user.guide.about -->
-## Uno spazio di coworking gestito da chi lo usa
+## Imprese indipendenti, persone connesse
 
-Immagini una sala dove freelance, artigiani e piccoli team condividono tavoli, un bollitore e la password del wifi — e dove le uniche domande da farsi sono *dove posso sedermi oggi, quanto devo e chi deve dire di sì?* DesKilo risponde a queste tre domande per le comunità che gestiscono il proprio spazio.
+DesKilo è un ERP configurabile per freelance, negozi alimentari, attività commerciali, studi di yoga e fitness, scuole di lingue, coworking, noleggi, parcheggi e piccole organizzazioni con sedi in diversi Paesi. Uno spazio di lavoro rappresenta un'impresa, con sedi e risorse facoltative. Lo spazio personale Me collega le attività tra imprese senza unificarne dati o autorizzazioni. Secondo la configurazione, le imprese gestiscono corsi, prenotazioni, acquisti, scorte, vendite alla cassa e finanze.
 
 - **Sapere dove sedersi.** Una pianta viva degli spazi, prenotazioni per mezze giornate o per ore, check-in e check-out, un calendario condiviso.
 - **Sapere quanto si deve.** Un conto onesto per ogni membro: quota, giorni in più, spese comuni, pagamenti, estratti e fatture — le stesse cifre per il membro e per chi gestisce lo spazio.

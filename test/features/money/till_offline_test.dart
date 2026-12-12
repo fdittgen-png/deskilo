@@ -4,20 +4,7 @@
 import 'package:deskilo/features/money/domain/till_offline.dart';
 import 'package:deskilo/features/money/domain/till_offline_queue.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-class _Mem implements OfflineStore {
-  String? text;
-  int wipes = 0;
-  @override
-  Future<String?> read() async => text;
-  @override
-  Future<void> write(String json) async => text = json;
-  @override
-  Future<void> wipe() async {
-    text = null;
-    wipes++;
-  }
-}
+import '../../helpers/offline_store_faults.dart';
 
 class _Port implements TillOfflinePort {
   final List<List<OfflineSale>> sent = [];
@@ -45,12 +32,12 @@ class _Port implements TillOfflinePort {
 
 void main() {
   var n = 0;
-  TillOfflineQueue make(_Mem store) => TillOfflineQueue(store: store, newRequestId: () => 'req-${++n}');
+  TillOfflineQueue make(FaultyOfflineStore store) => TillOfflineQueue(store: store, newRequestId: () => 'req-${++n}');
   final t0 = DateTime.utc(2026, 11, 24, 7);
   const bread = OfflinePrice(itemId: 'bread', name: 'Baguette', unit: 'piece', grossMinor: 120);
   const kg = OfflinePrice(itemId: 'flour', name: 'Flour', unit: 'kg', grossMinor: 333);
 
-  Future<TillOfflineQueue> ready(_Mem store) async {
+  Future<TillOfflineQueue> ready(FaultyOfflineStore store) async {
     final q = make(store);
     await q.cachePrices(const [bread, kg]);
     await q.goOffline(sessionId: 's1', now: t0);
@@ -65,7 +52,7 @@ void main() {
   });
 
   test('a basket is totalled from the cached prices, half up once per line, a weighed quantity exact', () async {
-    final q = await ready(_Mem());
+    final q = await ready(FaultyOfflineStore());
     final sale = await q.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '2'), OfflineBasketLine(itemId: 'flour', quantity: '0.350')], cashGivenMinor: 500, now: t0);
     // 2 x 1.20 = 2.40; 0.350 x 3.33 = 1.1655 -> 1.17 (half up once)
     expect(sale.lines.map((l) => l.amountMinor), [240, 117]);
@@ -74,7 +61,7 @@ void main() {
   });
 
   test('the sequence is gapless within a session and the sale goes to the server as the contract says', () async {
-    final q = await ready(_Mem());
+    final q = await ready(FaultyOfflineStore());
     final a = await q.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '1')], cashGivenMinor: 120, now: t0);
     final b = await q.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '3')], cashGivenMinor: 400, now: t0.add(const Duration(minutes: 2)));
     expect([a.seq, b.seq], [1, 2]);
@@ -87,7 +74,7 @@ void main() {
   });
 
   test('the device refuses what the server would refuse and records nothing', () async {
-    final q = await ready(_Mem());
+    final q = await ready(FaultyOfflineStore());
     Future<OfflineRefusal> why(List<OfflineBasketLine> basket, int cash) async {
       try {
         await q.record(basket: basket, cashGivenMinor: cash, now: t0);
@@ -107,7 +94,7 @@ void main() {
   });
 
   test('the sales are sent in order, each with the request id it was made under, and leave the device once answered', () async {
-    final store = _Mem();
+    final store = FaultyOfflineStore();
     final q = await ready(store);
     for (var i = 0; i < 3; i++) {
       await q.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '1')], cashGivenMinor: 120, now: t0.add(Duration(minutes: i)));
@@ -125,7 +112,7 @@ void main() {
   });
 
   test('a connection that fails loses nothing: the same request ids go again, the sequence goes on', () async {
-    final store = _Mem();
+    final store = FaultyOfflineStore();
     final q = await ready(store);
     await q.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '1')], cashGivenMinor: 120, now: t0);
     final port = _Port()..fail = true;
@@ -142,7 +129,7 @@ void main() {
   });
 
   test('a new till session starts at 1 and sets nothing of the old one aside', () async {
-    final q = await ready(_Mem());
+    final q = await ready(FaultyOfflineStore());
     await q.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '1')], cashGivenMinor: 120, now: t0);
     await q.goOffline(sessionId: 's2', now: t0);
     final sale = await q.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '1')], cashGivenMinor: 120, now: t0);
@@ -153,7 +140,7 @@ void main() {
   });
 
   test('a session the till left keeps its sales and sends them to that session, in order, when the connection returns', () async {
-    final q = await ready(_Mem());
+    final q = await ready(FaultyOfflineStore());
     await q.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '1')], cashGivenMinor: 120, now: t0);
     await q.goOffline(sessionId: 's2', now: t0);
     await q.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '2')], cashGivenMinor: 240, now: t0);
@@ -165,7 +152,7 @@ void main() {
   });
 
   test('a session the server refuses as a whole keeps its sales and does not hold the others back', () async {
-    final q = await ready(_Mem());
+    final q = await ready(FaultyOfflineStore());
     await q.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '1')], cashGivenMinor: 120, now: t0);
     await q.goOffline(sessionId: 's2', now: t0);
     await q.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '2')], cashGivenMinor: 240, now: t0);
@@ -178,21 +165,21 @@ void main() {
   });
 
   test('every sale names its device, the same name across restarts, and two devices both number from 1', () async {
-    final store = _Mem();
+    final store = FaultyOfflineStore();
     final a = await ready(store);
     final first = await a.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '1')], cashGivenMinor: 120, now: t0);
     expect(first.toSyncJson(minorDigits: 2)['device_id'], a.deviceId);
     final again = make(store);
     await again.load();
     expect(again.deviceId, a.deviceId);
-    final other = await ready(_Mem());
+    final other = await ready(FaultyOfflineStore());
     final second = await other.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '1')], cashGivenMinor: 120, now: t0);
     expect([first.seq, second.seq], [1, 1]);
     expect(other.deviceId, isNot(a.deviceId));
   });
 
   test('a store that cannot be read is never written over: the sales in it stay until someone decides', () async {
-    final store = _Mem()..text = '{"v": 9, "lanes": []}';
+    final store = FaultyOfflineStore()..text = '{"v": 9, "lanes": []}';
     final q = make(store);
     await expectLater(q.load(), throwsA(isA<OfflineStoreUnreadable>()));
     await expectLater(q.goOffline(sessionId: 's1', now: t0), throwsA(isA<OfflineStoreUnreadable>()));
@@ -207,7 +194,7 @@ void main() {
   });
 
   test('what the first release stored (one session, no device) is read, and its sales take this device\'s name', () async {
-    final store = _Mem()
+    final store = FaultyOfflineStore()
       ..text =
           '{"v":1,"session_id":"s1","offline_since":"2026-11-24T07:00:00.000Z","next_seq":2,"prices":[{"item_id":"bread","name":"Baguette","unit":"piece","gross_minor":120}],'
           '"sales":[{"seq":1,"request_id":"r1","occurred_at":"2026-11-24T07:01:00.000Z","lines":[{"item_id":"bread","name":"Baguette","quantity":"1","unit_minor":120}],"cash_given_minor":120,"change_minor":0}]}';
@@ -220,7 +207,7 @@ void main() {
   });
 
   test('more than 200 sales go in batches, in order', () async {
-    final q = await ready(_Mem());
+    final q = await ready(FaultyOfflineStore());
     for (var i = 0; i < 205; i++) {
       await q.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '1')], cashGivenMinor: 120, now: t0);
     }

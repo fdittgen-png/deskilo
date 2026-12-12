@@ -3,6 +3,8 @@
 // #4522 -- Master data › Payment-term profiles: when the business's invoices and bills fall due. The owner adds a profile, changes
 // one, makes one the default and retires one that is no longer used (it stays on whoever names it, and can be brought back). The
 // default is never retired; nothing is deleted.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,14 +14,12 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/master_list_page.dart';
+import '../../../../core/ui/kit/records_table.dart';
+import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/payment_term_profile_commands.dart';
 import '../../domain/payment_term_profile.dart';
@@ -27,6 +27,7 @@ import '../../providers/bank_statement_providers.dart'
     show currentWorkspaceProvider;
 import '../../providers/payment_term_profile_providers.dart';
 import '../payment_term_profile_names.dart';
+import '../widgets/ordered_names_table.dart';
 
 /// What the refusal of a change says.
 String _problemText(
@@ -50,60 +51,21 @@ class PaymentTermProfilesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final workspace = ref.watch(currentWorkspaceProvider).value;
-    return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.paymentTermProfilesTitle),
-        actions: [
-          HelpDot(
-            l10n.paymentTermProfilesTitle,
-            anchor: MoneyHelpAnchor.moneyPaymentTermProfiles,
-          ),
-        ],
+    // #4795 slice 3 -- a Records page: the profiles in a table, the worded "New profile" in the bar
+    return MasterListPage(
+      title: l10n.paymentTermProfilesTitle,
+      intro: l10n.paymentTermProfilesSubtitle,
+      create: ListNew(
+        key: const ValueKey('payment-term-profile-add'),
+        label: l10n.paymentTermProfileAdd,
+        onPressed: workspace == null
+            ? null
+            : () => _Editor.open(context, ref, workspace.id, workspace.currencyCode, null),
       ),
-      floatingActionButton: workspace == null
-          ? null
-          : FloatingActionButton.extended(
-              key: const ValueKey('payment-term-profile-add'),
-              onPressed: () => _Editor.open(
-                context,
-                ref,
-                workspace.id,
-                workspace.currencyCode,
-                null,
-              ),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.paymentTermProfileAdd),
-            ),
-      body: workspace == null
-          ? const SizedBox.shrink()
-          : SingleChildScrollView(
-              padding: AppSpacing.gutterAll,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(l10n.paymentTermProfilesSubtitle),
-                      const FormGap(),
-                      AsyncReadBody<List<PaymentTermProfile>>.part(
-                        value: ref.watch(
-                          paymentTermProfilesProvider(workspace.id),
-                        ),
-                        onRetry: () => ref.invalidate(
-                          paymentTermProfilesProvider(workspace.id),
-                        ),
-                        data: (all) => _Lists(
-                          workspaceId: workspace.id,
-                          currency: workspace.currencyCode,
-                          all: all,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+      actions: [HelpDot(l10n.paymentTermProfilesTitle, anchor: MoneyHelpAnchor.moneyPaymentTermProfiles)],
+      table: workspace == null
+          ? const LoadingView()
+          : _Profiles(workspaceId: workspace.id, currency: workspace.currencyCode),
     );
   }
 }
@@ -238,9 +200,9 @@ abstract final class _Editor {
     var endOfMonth = profile?.endOfMonth ?? false;
     var isDefault = profile?.isDefault ?? false;
     final clauses = profile?.clauses[_printedTerms] ?? '';
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: profile == null
             ? l10n.paymentTermProfileNewTitle
             : l10n.paymentTermProfileEditTitle,
@@ -336,114 +298,96 @@ abstract final class _Editor {
 // the clause a profile kept from before that names its terms (payment_terms_clean, 0154)
 const _printedTerms = 'payment_terms';
 
-class _Lists extends ConsumerWidget {
-  const _Lists({
-    required this.workspaceId,
-    required this.currency,
-    required this.all,
-  });
+/// The profiles as a records table: the name, the terms and whether it is the default or retired; the default
+/// first, the retired after those in use. A row opens its profile; making one the default, retiring and bringing back
+/// are the row's actions.
+class _Profiles extends ConsumerWidget {
+  const _Profiles({required this.workspaceId, required this.currency});
 
   final String workspaceId;
   final String currency;
-  final List<PaymentTermProfile> all;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final commands = ref.read(paymentTermProfileCommandsProvider);
-    final active = activePaymentTermProfiles(all);
-    final retired = [
-      for (final p in all)
-        if (p.retired) p,
-    ];
-    if (active.isEmpty && retired.isEmpty) {
-      return Text(
-        l10n.paymentTermProfilesEmpty,
-        key: const ValueKey('payment-term-profiles-none'),
-      );
-    }
+    final read = ref.watch(paymentTermProfilesProvider(workspaceId));
+    final all = read.recordRows;
+    final rows = [...activePaymentTermProfiles(all), for (final p in all) if (p.retired) p];
     Future<void> act(Future<PaymentTermProfileProblem?> change) async {
       final problem = await change;
-      if (context.mounted) {
-        await _Editor.done(context, ref, workspaceId, problem);
-      }
+      if (context.mounted) await _Editor.done(context, ref, workspaceId, problem);
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final p in active)
-          Card(
-            key: ValueKey('payment-term-profile-${p.id}'),
-            child: ListTile(
-              key: ValueKey('payment-term-profile-open-${p.id}'),
-              title: Text(paymentTermProfileName(l10n, p)),
-              subtitle: Text(
-                p.isDefault
-                    ? l10n.labelWithValue(
-                        l10n.paymentTermProfileDefaultMark,
-                        paymentTermProfileSummary(l10n, format, p),
-                      )
-                    : paymentTermProfileSummary(l10n, format, p),
-              ),
-              onTap: () => _Editor.open(context, ref, workspaceId, currency, p),
-              trailing: p.isDefault
-                  ? null
-                  : Wrap(
-                      children: [
-                        IconButton(
-                          key: ValueKey('payment-term-profile-default-${p.id}'),
-                          tooltip: l10n.paymentTermProfileMakeDefault,
-                          icon: const Icon(Icons.star_outline),
-                          onPressed: () => act(
-                            commands.save(
-                              workspaceId,
-                              id: p.id,
-                              draft: PaymentTermProfileDraft.of(p).asDefault(),
-                            ),
-                          ),
-                        ),
-                        IconButton(
-                          key: ValueKey('payment-term-profile-retire-${p.id}'),
-                          tooltip: l10n.expenseCategoryRetire,
-                          icon: const Icon(Icons.archive_outlined),
-                          onPressed: () => act(
-                            commands.setRetired(
-                              workspaceId,
-                              p.id,
-                              retired: true,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-            ),
+    String state(PaymentTermProfile p) => p.retired
+        ? l10n.expenseCategoryRetiredMark
+        : p.isDefault
+        ? l10n.paymentTermProfileDefaultMark
+        : '';
+    List<RecordAction<PaymentTermProfile>> actions(PaymentTermProfile p) => [
+      if (!p.retired && !p.isDefault)
+        RecordAction(
+          id: 'default',
+          label: l10n.paymentTermProfileMakeDefault,
+          icon: Icons.star_outline,
+          onRun: (p) => act(commands.save(workspaceId, id: p.id, draft: PaymentTermProfileDraft.of(p).asDefault())),
+        ),
+      // the default is never retired
+      if (!p.isDefault)
+        ...retireActions<PaymentTermProfile>(
+          l10n,
+          retired: p.retired,
+          run: (p, {required retired}) => act(commands.setRetired(workspaceId, p.id, retired: retired)),
+        ),
+    ];
+    return RecordsTable<PaymentTermProfile>(
+      tableId: 'payment-term-profiles',
+      rows: rows,
+      state: read.recordsState,
+      error: read.error,
+      onRetry: () => ref.invalidate(paymentTermProfilesProvider(workspaceId)),
+      keyOf: (p) => p.id,
+      searchText: (p) => paymentTermProfileName(l10n, p),
+      onOpen: (p) {
+        if (!p.retired) unawaited(_Editor.open(context, ref, workspaceId, currency, p));
+      },
+      empty: Center(child: Text(l10n.paymentTermProfilesEmpty, key: const ValueKey('payment-term-profiles-none'))),
+      chips: retiredChips(l10n, (p) => p.retired),
+      columns: [
+        RecordColumn(
+          id: 'name',
+          label: l10n.expenseCategoryName,
+          flex: 3,
+          hideable: false,
+          sortKey: (p) => paymentTermProfileName(l10n, p).toLowerCase(),
+          cell: (_, p) => Text(
+            paymentTermProfileName(l10n, p),
+            key: ValueKey('payment-term-profile-open-${p.id}'),
+            overflow: TextOverflow.ellipsis,
           ),
-        if (retired.isNotEmpty) ...[
-          const FormGap.large(),
-          Text(
-            l10n.paymentTermProfileRetiredSection,
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
-          const FormGap.small(),
-          for (final p in retired)
-            Card(
-              key: ValueKey('payment-term-profile-${p.id}'),
-              child: ListTile(
-                title: Text(paymentTermProfileName(l10n, p)),
-                subtitle: Text(l10n.expenseCategoryRetiredMark),
-                trailing: TextButton(
-                  key: ValueKey('payment-term-profile-restore-${p.id}'),
-                  onPressed: () => act(
-                    commands.setRetired(workspaceId, p.id, retired: false),
-                  ),
-                  child: Text(l10n.expenseCategoryRestore),
-                ),
-              ),
-            ),
-        ],
+        ),
+        RecordColumn(
+          id: 'terms',
+          label: l10n.paymentTermsFieldTerms,
+          flex: 5,
+          cell: (_, p) => Text(paymentTermProfileSummary(l10n, format, p)),
+        ),
+        RecordColumn(id: 'state', label: l10n.masterListState, flex: 2, staysBeside: false, cell: (_, p) => Text(state(p))),
       ],
+      rowActions: actions,
+      cardBuilder: (context, p) => RecordCard<PaymentTermProfile>(
+        key: ValueKey('payment-term-profile-open-${p.id}'),
+        row: p,
+        title: paymentTermProfileName(l10n, p),
+        subtitle: p.retired
+            ? l10n.expenseCategoryRetiredMark
+            : p.isDefault
+            ? l10n.labelWithValue(l10n.paymentTermProfileDefaultMark, paymentTermProfileSummary(l10n, format, p))
+            : paymentTermProfileSummary(l10n, format, p),
+        actions: actions(p),
+        keyOf: (a) => ValueKey('payment-term-profile-${a.id}-${p.id}'),
+      ),
     );
   }
 }

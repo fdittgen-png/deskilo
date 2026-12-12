@@ -3594,7 +3594,6 @@
   "@bookingNotYours": {
     "description": "#3810 booking refusal DKK29: the booking belongs to someone else"
   },
-  "bookingOnePlace": "Ya tiene una reserva en ese periodo — un sitio a la vez.",
   "bookingOnlyUpcoming": "Solo se pueden modificar las reservas futuras.",
   "@bookingOnlyUpcoming": {
     "description": "#3810 booking refusal DKK33: only upcoming bookings can be edited"
@@ -3749,6 +3748,7 @@
       }
     }
   },
+  "bookingSimultaneousLimit": "{count, plural, one{Ya tiene una reserva en ese periodo — un sitio a la vez.} other{Puede tener {count} reservas a la vez, y ya tiene {count} en ese periodo.}}",
   "bookingSpaceChainTaken": "Este espacio, o un espacio que lo contiene, ya está reservado en ese periodo.",
   "bookingTooLongError": "{minutes, plural, one{Demasiado larga — una reserva dura como máximo {minutes} minuto.} other{Demasiado larga — una reserva dura como máximo {minutes} minutos.}}",
   "@bookingTooLongError": {
@@ -7527,6 +7527,7 @@
   "eventServiceChargeTitle": "{name} ×{quantity} — {amount}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{el proveedor cambió sus costes después de registrarse} amount_changed{el proveedor cambió su importe después de registrarse} currency_mismatch{un coste está en otra moneda que la liquidación} other{el informe difiere de lo registrado}}. No se contabilizó nada; espera revisión.",
   "eventSourceNotFound": "No se archivó ningún documento de compra para esta solicitud, o no puede verlo.",
+  "eventSpaceReservationRequested": "{actor} pide reservar todo {place}",
   "eventStockCountOverdue": "El recuento cíclico «{plan}» sigue abierto después de su fecha.",
   "eventStockCountOverdueEnded": "Hecho",
   "eventStockLow": "{item} está bajo en {site}: {onHand} en existencias, punto de reposición {point}",
@@ -10369,6 +10370,12 @@
   "instanceBlock": "Bloquear",
   "instanceBlockerNoAdmin": "un administrador de la base",
   "instanceBlockersList": "Todavía falta: {blockers}",
+  "instanceCallerHeaderCloudflare": "Detrás de Cloudflare",
+  "instanceCallerHeaderExplain": "Qué cabecera de la petición indica la dirección de un visitante, para el límite por visitante de la búsqueda de disponibilidad. Elija la que su alojamiento fija y sobrescribe; con Ninguna, solo se aplica el tope de cada negocio.",
+  "instanceCallerHeaderNone": "Ninguna",
+  "instanceCallerHeaderOwnProxy": "Proxy propio",
+  "instanceCallerHeaderTitle": "Dirección del visitante",
+  "instanceCallerHeaderUnknown": "Este servidor aún no lo indica.",
   "instanceCheckToken": "Comprobar el token",
   "@instanceCheckToken": {
     "description": "#977 instance wizard: instanceCheckToken"
@@ -11365,14 +11372,21 @@
   "@invoiceLegalRegistrationField": {
     "description": "Legal invoice mentions (#480)"
   },
-  "invoiceLegalRegistrationHint": "p. ej. RCS Saint-Brieuc 680 357 910",
+  "invoiceLegalRegistrationHint": "p. ej. {example}",
   "@invoiceLegalRegistrationHint": {
-    "description": "Legal invoice mentions (#480)"
+    "description": "#4833 the trade register example of the business's country, as its add-on gives it",
+    "placeholders": {
+      "example": {
+        "type": "String",
+        "example": "Amtsgericht Charlottenburg, HRB 123456"
+      }
+    }
   },
   "invoiceLegalRegistrationHintAssociation": "p. ej. RNA W123456789 · SIRET si está asignado",
   "@invoiceLegalRegistrationHintAssociation": {
     "description": "Association invoicing + VAT regime gate (#484)"
   },
+  "invoiceLegalRegistrationHintOther": "p. ej. el registro y el número con que está inscrita la empresa",
   "invoiceLegalSection": "Menciones de facturación",
   "@invoiceLegalSection": {
     "description": "Legal invoice mentions (#480)"
@@ -11524,6 +11538,7 @@
   "invoiceMonthAll": "Todos",
   "invoiceMonthBusinessFix": "Los datos de su negocio están incompletos: {missing}",
   "invoiceMonthCheckAgain": "Comprobar de nuevo",
+  "invoiceMonthChecking": "Comprobando…",
   "invoiceMonthDone": "Hecho",
   "invoiceMonthEInvoiceGapsLine": "Su factura electrónica necesitará: {what}",
   "@invoiceMonthEInvoiceGapsLine": {
@@ -11544,6 +11559,7 @@
   "invoiceMonthNeedsFix": "Hay que completarlo",
   "invoiceMonthNeedsFixCount": "{count, plural, one{1 por completar} other{{count} por completar}}",
   "invoiceMonthNeedsFixLine": "Hay que completarlo: {missing}",
+  "invoiceMonthNotChecked": "No se pudo comprobar: queda fuera hasta que se compruebe.",
   "invoiceMonthNotDone": "No hecho",
   "invoiceMonthNotIssued": "No se pudo emitir. Inténtelo de nuevo.",
   "invoiceMonthNote": "Una factura emitida ya no se puede editar; un error se corrige con una factura sustitutiva.",
@@ -11557,6 +11573,7 @@
   "invoiceMonthSelected": "{count, plural, one{1 de {total} seleccionado · {amount}} other{{count} de {total} seleccionados · {amount}}}",
   "invoiceMonthStays": "Lo que no se hizo se queda en «Por hacer».",
   "invoiceMonthTitle": "Facturar {month}",
+  "invoiceMonthUncheckedCount": "{count, plural, one{1 aún sin comprobar: queda fuera de esta emisión} other{{count} aún sin comprobar: quedan fuera de esta emisión}}",
   "invoiceMonthUnknown": "No se pudo confirmar: puede existir. Compruebe de nuevo.",
   "invoiceNoOpen": "No hay facturas abiertas.",
   "invoiceNothingToInvoice": "Nada registrado este mes — nada que facturar.",
@@ -12319,6 +12336,8 @@
   "@invoicingLegalNotes": {
     "description": "#3587 the collapsed line holding the legal notices"
   },
+  "invoicingMonthCreditNotes": "{count, plural, one{1 nota de crédito {amount}} other{{count} notas de crédito {amount}}}",
+  "invoicingMonthInvoices": "{count, plural, one{1 factura {amount}} other{{count} facturas {amount}}}",
   "invoicingMoreHow": "Cómo funciona la facturación",
   "@invoicingMoreHow": {
     "description": "#3587 More menu"
@@ -14246,6 +14265,9 @@
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataUnlisted"
   },
   "masterDataVatDesc": "Los tipos que aplican sus documentos",
+  "masterListInUse": "En uso",
+  "masterListPlace": "Posición",
+  "masterListState": "Estado",
   "mcpApiReference": "Referencia de la API",
   "mcpApiReferenceHint": "Qué puede llamar un asistente y cómo se autoriza",
   "mcpAssistantsTitle": "Asistentes",
@@ -14546,6 +14568,7 @@
   "meAccountInMe": "Mi cuenta está en Yo",
   "meAccountInMeBody": "Foto, idioma, tema e inicios de sesión son suyos en todos los espacios.",
   "meAddressSaveFailed": "No se pudo guardar su dirección. Inténtelo de nuevo.",
+  "meAvatarMenu": "Su cuenta",
   "meBusinessSeesAdmins": "Sus administradores que le facturan o llevan el registro de miembros: su nombre, empresa, dirección, teléfono, correo, número de IVA, identificador legal e idioma preferido, que necesitan para facturarle, y su cumpleaños si lo indicó, para quienes llevan el registro de miembros.",
   "@meBusinessSeesAdmins": {
     "description": "#3594 what the administrators who invoice or keep the member records see"
@@ -14640,6 +14663,7 @@
     "description": "#4735 an item's kind"
   },
   "meCalendarMore": "{count, plural, one{{count} más} other{{count} más}}",
+  "meCalendarNewOn": "Nueva reunión el {day}",
   "meCalendarOpenBusiness": "Abrir {business}",
   "meCalendarOpenReceived": "Abrir tal como se recibió",
   "meCalendarSubscribe": "Suscribirse desde otro calendario",
@@ -14647,6 +14671,7 @@
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"
   },
+  "meCalendarUndo": "Deshacer",
   "meCommitmentBooked": "Reservada",
   "meCommitmentCancelBy": "Cancelación gratuita hasta las {time}",
   "meCommitmentKindSession": "Clase",
@@ -14673,6 +14698,8 @@
   "meDataWorkspacesScope": "Cada negocio exporta lo que conserva sobre usted — afiliación, reservas, cuenta y facturas — desde su propio servidor, un archivo por negocio. La parte de su cuenta personal es la tarjeta de arriba.",
   "meDataWorkspacesTitle": "Sus datos en cada negocio",
   "meDemoSessionBadgeHint": "Está explorando un negocio de demostración. Nada de esto sale de este dispositivo.",
+  "meDockHello": "Hola, {name}",
+  "meDockHelloNoName": "¡Hola!",
   "meFinanceGlanceOwed": "A pagar:",
   "@meFinanceGlanceOwed": {
     "description": "The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)"
@@ -14754,6 +14781,8 @@
   "meMeetingLink": "Enlace para unirse",
   "meMeetingLinkHelp": "Una dirección que empieza por https://, o nada",
   "meMeetingLinkHttps": "El enlace empieza por https://.",
+  "meMeetingMoveNotYours": "Solo quien la organiza puede mover esta reunión",
+  "meMeetingMoved": "Movida al {day}",
   "meMeetingNew": "Nueva reunión",
   "meMeetingNoOneToInvite": "Nadie a quien invitar: solo se puede invitar a personas con quienes comparte un negocio y que lo permiten.",
   "meMeetingNote": "Nota",
@@ -14769,7 +14798,17 @@
   "meMeetingTooMany": "Tiene tantas reuniones próximas como es posible. Elimine una antes de añadir otra.",
   "meMeetingTooManyGuests": "Como máximo 50 invitados.",
   "meMeetingYouOrganise": "Usted la organiza",
+  "meMoneyHideAll": "Ocultar importes",
+  "meMoneyNothingDue": "Nada pendiente",
+  "meMoneyOpen": "Mis finanzas",
+  "meMoneyShowAll": "Mostrar importes",
+  "meMoneyTitle": "Dinero",
+  "meMoneyToReceive": "Por recibir",
+  "meMoneyUnavailable": "No disponible: {names}",
   "meMySpaces": "Mis lugares",
+  "meNeedsVerbPay": "Pagar",
+  "meNeedsVerbReply": "Responder",
+  "meNeedsVerbView": "Ver",
   "meNextBook": "Reservar",
   "meNextNothingWeek": "Nada reservado esta semana.",
   "meNoSpaceBody": "Busque uno cerca de usted, únase con un código de invitación o cree el suyo.",
@@ -14812,6 +14851,9 @@
   "meRunASpace": "¿Dirige usted un negocio?",
   "meRunASpaceAction": "Configurarlo",
   "meSectionMine": "Mi historial y mis datos",
+  "meSnoozeTomorrow": "Recordármelo mañana",
+  "meSnoozeUndo": "Deshacer",
+  "meSnoozed": "Movido a mañana",
   "meSortAlphabet": "A–Z",
   "meSortHand": "Mi orden",
   "meSortRating": "Mejor valorados",
@@ -14838,8 +14880,10 @@
   "meTabHome": "Inicio",
   "meTabMe": "Yo",
   "meTabSpacesShort": "Lugares",
+  "meTabToday": "Hoy",
   "meTestBusiness": "Negocio de prueba",
   "meTestBusinessHint": "Negocio de prueba: reservas y facturas de ensayo",
+  "meUpNextIn": "{count, plural, =0{ahora} one{en {count} min} other{en {count} min}}",
   "meUtilityAccount": "Privacidad y cuenta",
   "meUtilityHelp": "Ayuda y asistente",
   "meWaitingGiveUp": "Renunciar",
@@ -18563,6 +18607,7 @@
   "@questionsAdd": {
     "description": "#1288 the question editor: questionsAdd"
   },
+  "questionsColumn": "Pregunta",
   "questionsEmpty": "Todavía no hay preguntas.",
   "@questionsEmpty": {
     "description": "#1288 the question editor: questionsEmpty"
@@ -21031,6 +21076,7 @@
   "@rolesOfSpaceAdd": {
     "description": "#1528 the roles of a space: rolesOfSpaceAdd"
   },
+  "rolesOfSpaceColumnMay": "Qué permite",
   "rolesOfSpaceEmpty": "Todavía no hay roles.",
   "@rolesOfSpaceEmpty": {
     "description": "#1528 the roles of a space: rolesOfSpaceEmpty"
@@ -21402,8 +21448,10 @@
   "schemaUpdateTitle": "Este servidor necesita una actualización",
   "searchActionInvite": "Invitar a un miembro",
   "searchActionNewPurchase": "Nueva compra",
+  "searchFieldName": "Buscar ({shortcut})",
   "searchHint": "Una página, una acción, un miembro, una factura…",
   "searchKindAction": "Acción",
+  "searchKindBookingToday": "Reserva de hoy",
   "searchKindMember": "Miembro",
   "searchKindPage": "Página",
   "searchNothing": "No se encontró nada para «{query}».",
@@ -21709,6 +21757,7 @@
       }
     }
   },
+  "sessionBookingJoinedUnnumbered": "Está en la lista de espera. Se le avisará si se libera una plaza.",
   "sessionBookingKeep": "Mantener mi plaza",
   "@sessionBookingKeep": {
     "description": "#3632 the booking page"
@@ -21767,6 +21816,7 @@
       }
     }
   },
+  "sessionBookingWaitingUnnumbered": "En la lista de espera",
   "sessionBookingYouAreIn": "Tiene una plaza",
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
@@ -21915,7 +21965,9 @@
   "sessionPlannerTitle": "Planificador semanal",
   "sessionPractitionerAdd": "Añadir un profesional",
   "sessionPractitionerEdit": "Editar el profesional",
+  "sessionPractitionerMemberTaken": "Este miembro ya es profesional del estudio.",
   "sessionPractitionerName": "Nombre mostrado",
+  "sessionPractitionerNameTaken": "Otro profesional en activo ya tiene este nombre.",
   "sessionPractitionerNew": "Nuevo profesional",
   "sessionPractitionerNoOfferedServices": "Ningún servicio se ofrece aún como sesión: elíjalo en su ficha.",
   "sessionPractitionerPublicLines": "Unas líneas de presentación",
@@ -28230,7 +28282,7 @@
   "@tillOfflineDiscard": {
     "description": "#4373 drop the unreadable offline data: the action"
   },
-  "tillOfflineDiscardBody": "Las ventas que aún no se enviaron se pierden para siempre. Descarte los datos solo después de que un responsable los haya revisado.",
+  "tillOfflineDiscardBody": "Las ventas aún no enviadas no se enviarán. Una copia queda en este dispositivo para revisarla. Descarte los datos solo después de que un responsable los haya revisado.",
   "@tillOfflineDiscardBody": {
     "description": "#4373 drop the unreadable offline data: the warning"
   },
@@ -28256,6 +28308,7 @@
       }
     }
   },
+  "tillOfflineManagerDecides": "Un responsable decide qué se hace con ellos.",
   "tillOfflineNoPrice": "Este artículo no tiene precio en este dispositivo, por lo que no se puede vender sin conexión.",
   "@tillOfflineNoPrice": {
     "description": "#4373 a line the device holds no price for"
@@ -28264,6 +28317,7 @@
   "@tillOfflineNotSigned": {
     "description": "#4373 the receipt of a sale made offline: not signed yet"
   },
+  "tillOfflineReadAgain": "Volver a leer",
   "tillOfflineReasonBeforeSession": "Hecha antes de abrir esta caja.",
   "@tillOfflineReasonBeforeSession": {
     "description": "#4373 why the server refused an offline sale: BeforeSession"
@@ -28305,6 +28359,7 @@
       }
     }
   },
+  "tillOfflineRepair": "Reparar los datos sin conexión",
   "tillOfflineReportAccepted": "{count, plural, one{Se registró 1 venta.} other{Se registraron {count} ventas.}}",
   "@tillOfflineReportAccepted": {
     "description": "#4373 the answer of the send: how many sales were recorded",
@@ -28355,6 +28410,9 @@
   "@tillOfflineUnreadable": {
     "description": "#4373 the offline data of the device cannot be read"
   },
+  "tillOfflineUnreadableInconsistent": "Los datos sin conexión de este dispositivo se pueden leer pero no cuadran. Un responsable los repara: cada venta que se puede distinguir se conserva una vez y se envía.",
+  "tillOfflineUnreadableNewer": "Los datos sin conexión de este dispositivo los escribió una versión más reciente de la aplicación. Actualice la aplicación: no se pierde nada y hasta entonces no se vende nada sin conexión.",
+  "tillOfflineUnreadableUnavailable": "El almacenamiento de este dispositivo no respondió. No se vende nada sin conexión hasta que se vuelvan a leer los datos sin conexión.",
   "tillOfflineWaiting": "{count, plural, =0{Ninguna venta espera en este dispositivo} one{1 venta espera en este dispositivo} other{{count} ventas esperan en este dispositivo}}",
   "@tillOfflineWaiting": {
     "description": "#4373 the till sells offline: how many sales wait on the device",
@@ -28364,6 +28422,7 @@
       }
     }
   },
+  "tillOfflineWriteFailed": "No se pudo guardar la venta en este dispositivo. Inténtelo de nuevo: se guarda una sola vez.",
   "tillOpCorrectReceipt": "corrección de un ticket",
   "tillOpExportFiscal": "exportación de datos fiscales",
   "tillOpIssueReceipt": "emisión de un ticket",
@@ -29432,6 +29491,7 @@
   "valueInParens": "{value} ({note})",
   "vatAccountField": "Cuenta de IVA",
   "vatAccountHint": "Cuenta donde la exportación contable registra el IVA recaudado. Vacío = 445710.",
+  "vatAccountHintOther": "Cuenta donde la exportación contable registra el IVA recaudado.",
   "vatAddRate": "Añadir un tipo",
   "vatAnnualSummaryBase": "Base imponible",
   "@vatAnnualSummaryBase": {
@@ -30511,6 +30571,7 @@
   "workspaceAddressLabel": "Dirección del espacio",
   "workspaceCodeCopied": "Copiado",
   "workspaceCodeCopy": "Copiar ID",
+  "workspaceCodeDemoNoQr": "En la demo, este código no hace unirse a nadie. Su propio espacio muestra el código QR que escanean sus coworkers.",
   "workspaceCodeEdit": "Cambiar el ID del espacio",
   "workspaceCodeExplainer": "Los coworkers escanean este código QR — o escriben el ID — para unirse a este espacio.",
   "workspaceCodeHint": "4–20 letras o dígitos, único",

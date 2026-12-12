@@ -3,9 +3,9 @@
 **DesKilo — Ihr Raum, gemeinsam genutzt.** *Andere Sprachen: [English](User-Guide) · [Français](Guide-utilisateur) · [Español](Guia-de-usuario) · [Italiano](Guida-utente).*
 
 <!-- anchor: user.guide.about -->
-## Ein Coworking-Space, geführt von denen, die ihn nutzen
+## Unabhängige Unternehmen, vernetzte Menschen
 
-Stellen Sie sich einen Raum vor, in dem Freiberufler, Macherinnen und kleine Teams Tische, einen Wasserkocher und ein WLAN-Passwort teilen — und in dem nur drei Fragen zählen: *Wo kann ich heute sitzen, was schulde ich, und wer muss zustimmen?* DesKilo beantwortet diese drei Fragen für Gemeinschaften, die ihren eigenen Raum betreiben.
+DesKilo ist ein konfigurierbares ERP für Selbstständige, Lebensmittelgeschäfte, Einzelhandel, Yoga- und Fitnessstudios, Sprachschulen, Coworking, Vermietung, Parkplätze und kleine Organisationen mit Standorten in verschiedenen Ländern. Ein Workspace steht für ein Unternehmen mit optionalen Standorten und Ressourcen. Der persönliche Me-Bereich verbindet Aktivitäten über Unternehmen hinweg, ohne deren Daten oder Berechtigungen zusammenzuführen. Je nach Konfiguration verwalten Unternehmen Kurse, Buchungen, Einkauf, Lager, Kassenverkäufe und Finanzen.
 
 - **Wissen, wo man sitzen kann.** Ein lebendiger Raumplan, Buchungen für halbe Tage oder Stunden, Ein- und Auschecken, ein gemeinsamer Kalender.
 - **Wissen, was man schuldet.** Ein ehrliches Konto pro Mitglied: Beitrag, zusätzliche Tage, gemeinsame Ausgaben, Zahlungen, Abrechnungen und Rechnungen — dieselben Zahlen für das Mitglied und für die Person, die den Raum führt.
@@ -77,7 +77,7 @@ In diesem Kapitel:
 - [Profile: ein Konto, mehrere Spaces](#profile-ein-konto-mehrere-spaces)
 - [Sich zurechtfinden](#sich-zurechtfinden)
 - [Die Karte „Erste Schritte“ und die Tipps](#die-karte-erste-schritte-und-die-tipps)
-- [Einen Space mit dem Einrichtungsfragebogen vorbereiten](#einen-space-mit-dem-einrichtungsfragebogen-vorbereiten)
+- [Ein Unternehmen mit der Einrichtungsführung der App einrichten](#ein-unternehmen-mit-der-einrichtungsführung-der-app-einrichten)
 
 <!-- anchor: user.start.what-is -->
 ### Was DesKilo ist und wer was tut
@@ -288,7 +288,7 @@ Sie leiten eine Gemeinschaft und möchten einen eigenen Space. Sie werden sofort
 - Geht die Antwort unterwegs verloren, behält die App Ihre Eingaben und bietet **Wie gesendet wiederholen** an, damit Sie den Space nie doppelt anlegen.
 - Der neue Space öffnet sich, sobald er existiert. Seine Einrichtung behandeln die Kapitel für Inhaber.
 
-**Siehe auch:** [Einen Space mit dem Einrichtungsfragebogen vorbereiten](#einen-space-mit-dem-einrichtungsfragebogen-vorbereiten) · [Die Workspace-ID](#die-workspace-id)
+**Siehe auch:** [Ein Unternehmen mit der Einrichtungsführung der App einrichten](#ein-unternehmen-mit-der-einrichtungsführung-der-app-einrichten) · [Die Workspace-ID](#die-workspace-id)
 
 <!-- anchor: user.start.find -->
 ### Einen Workspace finden
@@ -513,27 +513,25 @@ Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte *
 **Siehe auch:** [Hinweise wiederherstellen](#hinweise-wiederherstellen) · [Sich zurechtfinden](#sich-zurechtfinden)
 
 <!-- anchor: user.start.questionnaire -->
-### Einen Space mit dem Einrichtungsfragebogen vorbereiten
+### Ein Unternehmen mit der Einrichtungsführung der App einrichten
 
 **Zielgruppe:** Inhaber
 
-Sie stehen kurz davor, einen Space zu eröffnen, und müssen viele Entscheidungen treffen: wie eine Buchung aussieht, was ein Monat kostet, was eine Rechnung enthalten muss. Der Einrichtungsfragebogen lässt Sie alle auf einmal treffen, vor dem Start, auf einem großen Bildschirm und, wenn Sie möchten, gemeinsam mit Ihrer Steuerberatung oder Ihrem Vorstand.
+Richten Sie Ihr Unternehmen direkt in DesKilo ein. Die Einrichtungsführung passt sich der Art des Unternehmens, den gewählten Funktionen und den gespeicherten Einstellungen an.
 
 **Schritte**
 
-1. Öffnen Sie den Fragebogen im Browser: [setup.html](https://fdittgen-png.github.io/deskilo/setup.html). Es ist nichts zu installieren und kein Konto nötig.
-2. Beantworten Sie die Schritte der Reihe nach: *Identität*, *Funktionen*, *Verfügbarkeit*, *Raumplan*, *Abonnements*, *Rechtliche Identität und USt*, *Leistungen und Zubehör*, *Zahlungsanweisungen*, *Rollen und Freigaben*, *Mitglieder und Einladungen*. Jeder Schritt fragt nur, was Ihre früheren Antworten möglich machen.
-3. Lesen Sie die *Funktionsübersicht* und entfernen Sie das Häkchen bei dem, was Sie nicht möchten: Diese Funktion bleibt in der App ausgeschaltet und nichts dazu wird exportiert.
-4. Beheben Sie bei *Prüfen und exportieren* die blockierenden Punkte und tippen Sie dann auf **XML exportieren**.
-5. Öffnen Sie in der App die Workspace-Einstellungen und wählen Sie **Workspace importieren (XML)**, um die Einstellungen, das Zubehör und den Raumplan anzulegen.
-6. Bewahren Sie die Datei auf. *Datei laden…* bringt Ihre Antworten später zurück, und **Zurücksetzen** beginnt von vorn.
+1. Legen Sie Ihren Space in der App an oder öffnen Sie ihn.
+2. Öffnen Sie die Einrichtungsführung über das Menü des Space.
+3. Wählen Sie das passende Ziel und sehen Sie sich die nötigen Aufgaben an.
+4. Folgen Sie der empfohlenen Aktion, nehmen Sie die betreffenden Einstellungen vor und speichern Sie sie.
+5. Prüfen Sie die Bereitschaft und klären Sie blockierte oder ungeprüfte Aufgaben, bevor Sie den echten Betrieb aufnehmen.
 
 **Gut zu wissen**
 
-- Ihre Antworten werden in Ihrem eigenen Browser gespeichert und nirgendwohin gesendet. Sie können den Tab schließen und später wiederkommen.
-- Die Datei ist reiner Text: Lassen Sie Token und Schlüssel leer und tragen Sie sie stattdessen in der App ein.
-- Jede Frage sagt, wo die Einstellung in der App liegt, sodass Sie den Rest Bildschirm für Bildschirm abschließen können.
-- Es zu überspringen kostet nichts: Jede Antwort ist eine Einstellung, die Sie später in der App vornehmen oder ändern können.
+- Der Fortschritt zeigt die gespeicherte Konfiguration, nicht den bloßen Besuch einer Aufgabe.
+- Die Aufgaben hängen von der Art des Unternehmens, den aktivierten Prozessen und den Berechtigungen ab.
+- Die Online-Einrichtungsanleitung ist Dokumentation, kein eigenes Konfigurationsformular.
 
 **Siehe auch:** [Einen Workspace erstellen](#einen-workspace-erstellen) · [Den Space importieren (XML)](#den-space-importieren-xml)
 
@@ -3802,7 +3800,7 @@ Schalten Sie **Offline verkaufen, nur bar** ein (die Funktion Kassensitzungen wi
 
 Die Kasse sucht ihre Verbindung von selbst wieder, **Verbindung jetzt suchen** tut es sofort. Ist die Verbindung zurück, werden die Verkäufe der Reihe nach gesendet, jeder unter der Nummer, mit der er entstand; ein bereits empfangener Verkauf wird also nie doppelt gezählt. Die Kasse sagt dann, wie viele erfasst wurden und, für jeden vom Server abgelehnten Verkauf, warum (zum Beispiel: der Preis hat sich stärker geändert als erlaubt, oder der Artikel wird nicht mehr verkauft); das Bargeld eines abgelehnten Verkaufs bleibt in der Kassenzählung. Wurde die Sitzung inzwischen geschlossen, sagt die Kasse: „Die Sitzung wurde geschlossen: Diese Verkäufe bleiben für eine Leitung auf dem Gerät.“ Die Verkäufe bleiben auf dem Gerät, bis eine Leitung sie bearbeitet hat.
 
-Drei Einstellungen des Betriebs begrenzen, was angenommen wird: **Längste Offline-Zeit (Minuten)**, **Höchstzahl Offline-Verkäufe je Kassensitzung** und **Erlaubte Preisabweichung offline (%)**. Sind die Offline-Daten des Geräts nicht lesbar, wird offline nichts verkauft, bis eine Leitung entscheidet; **Offline-Daten verwerfen** verwirft sie nach einer Warnung, denn noch nicht gesendete Verkäufe gehen endgültig verloren.
+Drei Einstellungen des Betriebs begrenzen, was angenommen wird: **Längste Offline-Zeit (Minuten)**, **Höchstzahl Offline-Verkäufe je Kassensitzung** und **Erlaubte Preisabweichung offline (%)**. Sind die Offline-Daten des Geräts nicht lesbar, wird offline nichts verkauft, und die Kasse sagt, warum. Daten einer neueren Version der App warten, bis die App aktualisiert ist: Nichts wird verworfen. Hat der Speicher des Geräts nicht geantwortet, versucht **Erneut lesen** es noch einmal. Lesbare, aber nicht stimmige Daten repariert eine Leitung mit **Offline-Daten reparieren**: Jeder unterscheidbare Verkauf bleibt einmal erhalten und wird gesendet, zwei verschiedene Verkäufe unter einer Nummer werden zurückgehalten. Gar nicht lesbare Daten verwirft eine Leitung mit **Offline-Daten verwerfen**, nach einer Warnung: Die Verkäufe darin werden nicht gesendet. Vor einer Reparatur oder einem Verwerfen werden die Daten so, wie sie waren, mit der entscheidenden Person auf dem Gerät beiseitegelegt; ist dafür kein Platz, wird nichts verworfen. Reparieren oder verwerfen kann nur, wer die Kassen gestalten darf; eine Kassenkraft erfährt, dass eine Leitung entscheidet.
 
 <!-- anchor: user.money.till.receipts -->
 ### Belege und Kartenantworten an der Kasse
@@ -5403,7 +5401,7 @@ Sie möchten, dass Mitglieder sich mit dem Antippen einer Karte einchecken, ohne
 - Die Badge-Verwaltung lässt Sie auch einen **Neuer Badge** ausstellen, einen **Widerrufen** und **Als PDF speichern** zum Drucken. Ein widerrufenes Badge lässt sich endgültig löschen.
 - **Meldet mich an** ist standardmäßig aus: Ein Badge, das Sie eincheckt, meldet Sie nicht an, bis das Mitglied es wählt.
 - Jedes Mitglied kann sein eigenes Badge auch in seinen persönlichen Einstellungen erstellen.
-- Sicherheit der Badge-Anmeldung: Fehlgeschlagene PIN-Versuche aller Karten eines Workspaces teilen ein Limit, standardmäßig 50 innerhalb des Sperrfensters (standardmäßig 15 Minuten). In den Workspace-Einstellungen → Sicherheit kann ein Eigentümer das Limit auf 1–50 senken. Sobald es erreicht ist, pausiert die Badge-Anmeldung, bis die Versuche aus dem Zeitfenster fallen; Eigentümer erhalten eine Warnung in den Ereignissen. Andere Workspaces bleiben verfügbar. Der Fragebogen hält das gewählte Limit als Antwort zur Eingabe in der App fest.
+- Sicherheit der Badge-Anmeldung: Fehlgeschlagene PIN-Versuche aller Karten eines Workspaces teilen ein Limit, standardmäßig 50 innerhalb des Sperrfensters (standardmäßig 15 Minuten). In den Workspace-Einstellungen → Sicherheit kann ein Eigentümer das Limit auf 1–50 senken. Sobald es erreicht ist, pausiert die Badge-Anmeldung, bis die Versuche aus dem Zeitfenster fallen; Eigentümer erhalten eine Warnung in den Ereignissen. Andere Workspaces bleiben verfügbar.
 - Beim Verwalten der Badges eines Mitglieds erscheint ein Hinweis zur PIN-Erneuerung, wenn die erfasste Länge unter dem aktuellen Minimum liegt oder unbekannt ist, weil die PIN vor der Längenerfassung gesetzt wurde. Ältere PINs bleiben bis zur Änderung durch ihren Inhaber gültig; die Verwaltung zeigt weder PIN noch Hash an.
 
 **Siehe auch:** [Ein Wand-Tablet für den Check-in](#kiosk-modus-ein-wand-tablet-für-den-check-in)
@@ -8191,6 +8189,7 @@ Assistenten werden in Schichten freigegeben, damit eine Person nicht allein eine
 - Die Freigabe läuft ab; der Bildschirm nennt die verbleibenden Tage, und Sie fragen erneut an.
 - Eine bestätigte Anfrage folgt weiterhin den Validierungsregeln des Workspace.
 - Gibt es keine andere Datenbankadministratorin, gibt der Betreiber den Zugang mit einer Begründung für bis zu 30 Tage frei.
+- Unter **Adresse des Aufrufers** gibt der Betreiber an, welcher Anfrage-Header die Adresse eines Besuchers der Verfügbarkeitssuche nennt: **Hinter Cloudflare**, **Eigener Proxy** oder **Keiner**. Das Limit pro Besucher liest nur diesen Header; mit **Keiner** gilt nur die Obergrenze jedes Unternehmens.
 
 **Siehe auch:** [Was Assistenten dürfen](#was-assistenten-in-einem-workspace-dürfen)
 

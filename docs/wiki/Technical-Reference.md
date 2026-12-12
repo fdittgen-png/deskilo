@@ -6,7 +6,7 @@
 
 </div>
 
-> **The stack, versions and inventories below are a 2026-10-11 repository snapshot**, at migration 0406. Adding the [process actors and role prompts](#process-actors-and-role-prompts) does not refresh those older facts; that section follows the linked current delivery rules. Versions and counts must be checked against their source before use.
+> **The stack, versions and inventories below are a 2026-10-11 repository snapshot**, at migration 0406. Adding the [process actors and role prompts](#process-actors-and-role-prompts) does not refresh those older facts; that section follows the linked current delivery rules. For current feature scope use the [process catalogue](https://github.com/fdittgen-png/deskilo/blob/master/docs/design/process-catalogue.md) and [capability evidence](https://github.com/fdittgen-png/deskilo/blob/master/docs/product/CAPABILITIES.md); for data access use the [data-integrity contract](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/contracts/data-integrity.md). Versions and counts must be checked against their source before use.
 
 <table>
 <tr>
@@ -530,7 +530,7 @@ For a narrow documentation correction, several planning/writing/checking respons
 
 ## The stack at a glance
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-tech-stack-dark.svg"><img src="images/diagram-tech-stack-light.svg" alt="The dependency stack by layer. UI: Flutter with Material 3, go_router, flutter_map, markdown_widget, QR, scanner and NFC packages. State and models: Riverpod 3, freezed, json_annotation, intl, five ARB languages. Data and documents: supabase_flutter, dio, hive, shared_preferences, pdf, liquify, xml, archive, crypto. Backend: Postgres with row-level security, 406 migrations, 9 edge functions, the instance bundle. Tooling: build_runner, the generators, riverpod_lint, mocktail and 108 lint gates." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-tech-stack-dark.svg"><img src="images/diagram-tech-stack-light.svg" alt="The dependency stack by layer. UI: Flutter with Material 3, go_router, flutter_map, markdown_widget, QR, scanner and NFC packages. State and models: Riverpod 3, freezed, json_annotation, intl, five ARB languages. Data and documents: supabase_flutter, dio, hive, shared_preferences, pdf, liquify, xml, archive, crypto. Backend: Postgres with row-level security, numbered migrations, edge functions, the instance bundle. Tooling: build_runner, the generators, riverpod_lint, mocktail and lint gates." width="100%"></picture>
 
 ## The dependencies, and why each is there
 
@@ -661,9 +661,9 @@ User-facing and system functions refuse a delegated (MCP) token before any privi
 
 ## Quality gates
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-tech-gates-dark.svg"><img src="images/diagram-tech-gates-light.svg" alt="The quality-gate map. Client: 51 gates on code shape, registries, tokens and money. Database: 13 gates on migrations, grants and SQL registries. Security and privacy: 13 gates on row-level security, edge authentication, isolation and export. Docs and words: 16 gates on help, guides, the setup questionnaire and the five languages. Release: 15 gates on pins, stores, the libre build and workflows." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-tech-gates-dark.svg"><img src="images/diagram-tech-gates-light.svg" alt="The quality-gate map. Client: gates on code shape, registries, tokens and money. Database: gates on migrations, grants and SQL registries. Security and privacy: gates on row-level security, edge authentication, isolation and export. Docs and words: gates on help, guides, the configurator setup steps and the five languages. Release: gates on pins, stores, the libre build and workflows." width="100%"></picture>
 
-> **Rule.** A promise that no test enforces is a wish. `test/lint/` holds **108 suites**, each pinning one promise. CI adds `dart analyze --fatal-infos`, the l10n drift gate, the full suite with a coverage floor that may only go up, the migration replay and the pgTAP run.
+> **Rule.** A promise that no test enforces is a wish. `test/lint/` holds **one suite per promise**. CI adds `dart analyze --fatal-infos`, the l10n drift gate, the full suite with a coverage floor that may only go up, the migration replay and the pgTAP run.
 
 Run the lint folder yourself: `flutter test test/lint`. Rules of the road: [Implementation](Implementation).
 

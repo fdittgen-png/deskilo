@@ -8,7 +8,6 @@
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
-import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo/features/money/presentation/screens/invoicing_wizard_screen.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -225,29 +224,28 @@ void main() {
       expect(openInvoicesOf(invoices, matches).map((i) => i.id), ['a', 'f']);
     });
 
-    test('the remind plan follows the dunning rules, skips a pending match, '
-        'and keeps chasing a remainder', () {
-      final now = DateTime.utc(2026, 9);
-      final invoices = [
-        _invoice('old', issuedAt: now.subtract(const Duration(days: 20))),
-        _invoice('fresh', issuedAt: now.subtract(const Duration(days: 3))),
-        _invoice('waiting', issuedAt: now.subtract(const Duration(days: 30))),
-        _invoice('partial', issuedAt: now.subtract(const Duration(days: 40))),
-      ];
-      final plan = remindPlan(
-        invoices: invoices,
-        matches: {
-          'waiting': _match('waiting', status: 'pending'),
-          'partial': _match('partial', resolution: 'under_accepted'),
-        },
-        reminders: {
-          'partial': (count: 1, last: now.subtract(const Duration(days: 15))),
-        },
-        rules: DunningRules.defaults,
-        now: now, today: _day(now),
+    test('#4860 a partly paid invoice whose remainder was cancelled owes '
+        'nothing: it is neither open nor offered a write-off again', () {
+      final invoices = [_invoice('kept'), _invoice('cancelled')];
+      final cancelled = InvoiceMatch(
+        invoiceId: 'cancelled',
+        paidCents: 4000,
+        resolution: 'under_accepted',
+        matchedAt: DateTime.utc(2026, 8, 2),
+        writeoffAt: DateTime.utc(2026, 8, 20),
       );
-      expect(plan.map((i) => '${i.invoice.id}:${i.level}'),
-          ['partial:2', 'old:1']);
+      final matches = {
+        'kept': _match('kept', resolution: 'under_accepted'),
+        'cancelled': cancelled,
+      };
+      expect(openInvoicesOf(invoices, matches).map((i) => i.id), ['kept']);
+      expect(
+        closePlan(invoices: invoices, matches: matches)
+            .groups
+            .expand((g) => g.partial)
+            .map((i) => i.id),
+        ['kept'],
+      );
     });
 
     test('the close plan groups what one member can regroup, what can be '
@@ -489,7 +487,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(DeskiloApp), findsOneWidget);
   });
-}
 
-/// The calendar day of [t], on the test's own calendar.
-DateTime _day(DateTime t) => DateTime(t.year, t.month, t.day);
+  group('#4947 -- what of a month is still to invoice, by the server\'s rule', () {
+    InvoiceKind? left(List<Invoice> invoices) => remainingKindOf(invoices, 'member-1', '2026-08');
+    test('nothing issued: the whole month', () => expect(left(const []), InvoiceKind.full));
+    test('the subscription went ahead: its usage, never the subscription again', () {
+      expect(left([_invoice('s', kind: InvoiceKind.subscription)]), InvoiceKind.usage);
+    });
+    test('the usage alone: its subscription', () {
+      expect(left([_invoice('u', kind: InvoiceKind.usage)]), InvoiceKind.subscription);
+    });
+    test('both, or a full invoice: nothing', () {
+      expect(left([_invoice('s', kind: InvoiceKind.subscription), _invoice('u', kind: InvoiceKind.usage)]), isNull);
+      expect(left([_invoice('f')]), isNull);
+    });
+    test('a voided invoice reopens the month; a credit note does not', () {
+      expect(left([_invoice('s', kind: InvoiceKind.subscription, voidedAt: DateTime.utc(2026, 8, 2))]), InvoiceKind.full);
+      expect(left([_invoice('f'), _invoice('c', total: -10000)]), isNull);
+    });
+    test('another member or month changes nothing', () {
+      expect(left([_invoice('x', member: 'member-2'), _invoice('y', period: '2026-07')]), InvoiceKind.full);
+    });
+  });
+}

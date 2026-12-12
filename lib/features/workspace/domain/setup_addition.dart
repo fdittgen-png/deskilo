@@ -5,7 +5,7 @@
 // reached the level it needs. The first release has exactly six (setupAdditions); each takes its features out of the
 // level that bundled them (`measured`, money `invoices`, purchases `full`). Catalogue version 2 is the one with
 // additions; a journey, a file or a template of version 1 (or none) reads its levels with their earlier meaning
-// (setupLegacyAdditions), and its explicit feature choices still win.
+// (_setupLegacyAdditions), and its explicit feature choices still win.
 import 'levels/setup_level_table.dart';
 import 'setup_level.dart';
 import 'setup_process.dart';
@@ -118,7 +118,7 @@ SetupAddition? setupAdditionOf(String id) {
 
 /// #3704 -- the earlier meaning of a level (catalogue version 1, or a source without a version): the additions it
 /// carried. Only choices the source does not state are filled from it; an explicit feature choice wins.
-const Map<SetupProcess, Map<String, Set<String>>> setupLegacyAdditions = {
+const Map<SetupProcess, Map<String, Set<String>>> _setupLegacyAdditions = {
   SetupProcess.bookings: {
     'measured': {'door_tablet'},
   },
@@ -136,13 +136,13 @@ const Map<SetupProcess, Map<String, Set<String>>> setupLegacyAdditions = {
 };
 
 /// #3704 -- the additions [vector]'s levels carried in their earlier meaning: a process at or above a level of
-/// [setupLegacyAdditions] carried its additions. A preset keeps them, so its effective features stay as they were.
+/// [_setupLegacyAdditions] carried its additions. A preset keeps them, so its effective features stay as they were.
 Set<String> setupLegacyAdditionsOf(SetupLevelVector vector) {
   int rank(SetupProcess p, String? level) =>
       setupLevels[p]!.indexWhere((l) => l.id == level);
   return {
     for (final MapEntry(key: process, value: byLevel)
-        in setupLegacyAdditions.entries)
+        in _setupLegacyAdditions.entries)
       for (final MapEntry(key: level, value: additions) in byLevel.entries)
         if (vector[process] != null &&
             rank(process, vector[process]) >= rank(process, level))
@@ -157,6 +157,6 @@ Set<WorkspaceFeature> setupLegacyLevelFeatures(
   SetupLevel level,
 ) => {
   ...level.features,
-  for (final id in setupLegacyAdditions[process]?[level.id] ?? const <String>{})
+  for (final id in _setupLegacyAdditions[process]?[level.id] ?? const <String>{})
     ...?setupAdditionOf(id)?.features,
 };

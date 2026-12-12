@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #1635 E2 — web/cost_planner.js has no build step, so its hand-calculated
-// fixtures run under node here, the same way the setup questionnaire's
-// steps do (setup_runs_test.dart).
+// fixtures run under node here.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';

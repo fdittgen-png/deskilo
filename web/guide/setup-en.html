@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Setup guide · DesKilo</title>
-<meta name="description" content="DesKilo — build your space, step by step. For the person who is about to set up a business with places to book (a coworking space, an association's room, a shared office) or without places (a practice, a studio, a salon, a freelancer, another service business), and wants to know what is possible, what is necessary and in which order.">
+<meta name="description" content="DesKilo — build your space, step by step. For the person who is about to set up a business with places to book (a coworking space, an association's room, a shared office) or without bookable places (a grocery store, shop, practice, studio, salon, freelancer or another service business), and wants to know what is possible, what is necessary and in which order.">
 <link rel="icon" href="../favicon.png">
 <link rel="stylesheet" href="guide.css">
 </head>
@@ -26,12 +26,12 @@
   <main>
     <div class="hero">
       <h1>Setup Guide</h1>
-      <p><strong>DesKilo — build your space, step by step.</strong> For the person who is about to set up a business with places to book (a coworking space, an association's room, a shared office) or without places (a practice, a studio, a salon, a freelancer, another service business), and wants to know what is possible, what is necessary and in which order.</p>
+      <p><strong>DesKilo — build your space, step by step.</strong> For the person who is about to set up a business with places to book (a coworking space, an association's room, a shared office) or without bookable places (a grocery store, shop, practice, studio, salon, freelancer or another service business), and wants to know what is possible, what is necessary and in which order.</p>
 
       <div class="filters" role="group" aria-label="I am"><span class="lbl">I am</span><button class="chip-btn" type="button" data-level="member" aria-pressed="false">Member</button><button class="chip-btn" type="button" data-level="admin" aria-pressed="false">Administrator</button><button class="chip-btn" type="button" data-level="owner" aria-pressed="false">Owner</button><button class="chip-btn" type="button" data-level="operator" aria-pressed="false">Server operator</button><button class="chip-btn" type="button" data-level="everything" aria-pressed="false">Everything</button><span class="count" data-template="{n} sections"></span></div>
       <p><a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/">Open DesKilo</a></p>
     </div>
-    <article class="section" id="setup.guide.how-to-read" data-roles="owner coowner admin operator"><header><h2>How to use this guide <a class="permalink" href="#setup.guide.how-to-read" aria-label="link">#</a></h2><div class="roles"><span class="role role-owner">Owner</span><span class="role role-coowner">Co-owner</span><span class="role role-admin">Administrator</span><span class="role role-operator">Operator</span></div></header><div class="body"><p>This guide explains the <em>why</em>, the <em>order</em> and the <em>consequences</em> of setting a space up. The clicks themselves are in the <a href="en.html#user.guide.how-to-read">User Guide</a>; each section here links to the exact place. The running example is the demo space, <em>Atelier du Marché</em> in Pézenas: an association with a room, a handful of desks and a monthly membership. Its people and figures are invented.</p>
+    <article class="section no-media" id="setup.guide.how-to-read" data-roles="owner coowner admin operator"><header><h2>How to use this guide <a class="permalink" href="#setup.guide.how-to-read" aria-label="link">#</a></h2><div class="roles"><span class="role role-owner">Owner</span><span class="role role-coowner">Co-owner</span><span class="role role-admin">Administrator</span><span class="role role-operator">Operator</span></div></header><div class="body"><p>This guide explains the <em>why</em>, the <em>order</em> and the <em>consequences</em> of setting a space up. The clicks themselves are in the <a href="en.html#user.guide.how-to-read">User Guide</a>; each section here links to the exact place. The running example is the demo space, <em>Atelier du Marché</em> in Pézenas: an association with a room, a handful of desks and a monthly membership. Its people and figures are invented.</p>
 <p><em>Three levels, in this order</em></p>
 <table>
 <thead>
@@ -44,12 +44,12 @@
 <tbody>
 <tr>
 <td><strong>Open</strong></td>
-<td>A place, opening times, the people who approve, an invitation. At the end members can book.</td>
+<td>Choose the business kind, essential processes, roles and sites or resources where needed. Test the first relevant workflow.</td>
 <td>about 20 minutes</td>
 </tr>
 <tr>
 <td><strong>Run</strong></td>
-<td>Roles, tariffs, payments, notifications. At the end the space can live from day to day.</td>
+<td>Roles, tariffs, payments, notifications and relevant purchasing, inventory, sales or service processes.</td>
 <td>an afternoon, spread over days</td>
 </tr>
 <tr>
@@ -109,11 +109,12 @@
 </table>
 <p><em>Two companions</em></p>
 <ul>
-<li><strong>The setup wizard page</strong> (<code>setup.html</code>) lets you prepare everything in your browser before you touch the app: answers are saved in the browser, nothing is sent anywhere, and you can export a file the app reads. It is the best place to think with your accountant. See <a href="en.html#user.start.questionnaire">Prepare a space with the setup questionnaire</a>.</li>
-</ul>
-
-<ul>
-<li><strong>The demo workspace</strong> lets you practise first, with nothing real at stake. See <a href="en.html#user.advanced.demo">The demo workspace</a>.</li>
+<li>
+<p><strong>The in-app setup guide</strong> lets you configure your business directly in DesKilo. Follow the recommended tasks and verify readiness from saved settings. See <a href="en.html#user.start.questionnaire">Configure a business with the in-app setup guide</a>.</p>
+</li>
+<li>
+<p><strong>The demo workspace</strong> lets you practise first, with nothing real at stake. See <a href="en.html#user.advanced.demo">The demo workspace</a>.</p>
+</li>
 </ul>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
@@ -121,7 +122,7 @@
 <li>A block that starts with <strong>Careful</strong> marks a decision that becomes hard to undo, and says when.</li>
 <li>This guide never certifies anything legal or fiscal: it says what the app does and what to confirm with an accountant.</li>
 </ul>
-</div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-guide-wizard.en.b8fa17aa9.jpg" alt="How to use this guide"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: How to use this guide">⤢</button></figure></div></article><section class="chapter" id="setup.kind.overview"><header><span class="no">Chapter 01</span><h2>Start with the kind of business</h2><div class="intro"><p>The first question of the setup is not about floors or tariffs: it is <strong>What kind of business is it?</strong> The answer decides which steps you meet. A coworking space, an association's room or a shared office has places to book and goes through every step. A practice, a studio, a salon, a freelancer or another service business has no places and does not meet the steps about them. This chapter shows the question, what a business without places does not get, and one example from the kind step to the first invoice.</p>
+</div></article><section class="chapter" id="setup.kind.overview"><header><span class="no">Chapter 01</span><h2>Start with the kind of business</h2><div class="intro"><p>The first question of the setup is not about floors or tariffs: it is <strong>What kind of business is it?</strong> The answer decides which steps you meet. A coworking space, an association's room or a shared office has places to book and goes through every step. A practice, a studio, a salon, a freelancer or another service business has no places and does not meet the steps about them. This chapter shows the question, what a business without places does not get, and one example from the kind step to the first invoice.</p>
 <p>In this chapter:</p>
 <ul>
 <li><a href="#setup.kind.choose">What kind of business is it?</a></li>
@@ -427,7 +428,7 @@
 <li>You can open without the legal identity and the bank details; you need them before the first invoice.</li>
 <li>Write the sketch on paper first. The app draws floors, rooms, desks and seats; it is faster to enter a plan you have already thought through.</li>
 </ul>
-<p class="see-also"><strong>See also:</strong> <a href="en.html#user.start.questionnaire">Prepare a space with the setup questionnaire</a></p>
+<p class="see-also"><strong>See also:</strong> <a href="#setup.features.profiles">Answer the setup questions in the app</a></p>
 </div></article><article class="section no-media" id="setup.before.permanent" data-roles="owner coowner"><header><h3>Decisions that are hard to undo <a class="permalink" href="#setup.before.permanent" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-coowner">Co-owner</span></div></header><div class="body"><p>You want to know which choices to slow down for. Most settings can be changed any day. These cannot, or not cleanly.</p>
 <blockquote class="warn"><p><strong>Careful</strong> An issued invoice never changes, and its number is never reused. If you are wrong, you correct with a cancellation, a credit note or a refund request, not with an edit.</p>
 </blockquote>
@@ -915,7 +916,7 @@
 <li><strong>Maturity</strong> narrows the list to one stage, which is a quick way to see everything experimental that your space already uses.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="en.html#user.features.switch">A feature switch</a></p>
-</div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-features-maturity.en.b8fa17aa9.jpg" alt="Beta, Unreviewed and the question before you switch on"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: Beta, Unreviewed and the question before you switch on">⤢</button></figure></div></article><article class="section no-media" id="setup.features.profiles" data-roles="owner coowner"><header><h3>Three starting points <a class="permalink" href="#setup.features.profiles" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-coowner">Co-owner</span></div></header><div class="body"><p>To choose what the workspace does, answer the questions grouped around bookings, money and daily operation. The review and apply controls stay visible while you scroll. Review the number of settings that would change and the concrete effects before applying; nothing is applied merely by answering. Detailed process levels and quick starts are under the advanced section. A level you deliberately choose is kept when you answer other questions; use the suggested-level action to return to recommendations. “Not sure yet” keeps the previous answer and prevents applying until you resolve it; it is saved with your answers. An answer you did not give yourself says where it came from under its question (assumed from what the business already does, answered before answers kept their origin, suggested by your kind of business, or read from the business’s own record) until you confirm or change it. Once you have saved the VAT regime on the legal identity page, it answers whether the business is registered for VAT. Answers a file brings (the offline questionnaire's, for example) arrive to be confirmed, never as yours. The offline questionnaire uses the same rule and blocks export while an answer is unresolved.</p>
+</div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-features-maturity.en.b8fa17aa9.jpg" alt="Beta, Unreviewed and the question before you switch on"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: Beta, Unreviewed and the question before you switch on">⤢</button></figure></div></article><article class="section no-media" id="setup.features.profiles" data-roles="owner coowner"><header><h3>Three starting points <a class="permalink" href="#setup.features.profiles" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-coowner">Co-owner</span></div></header><div class="body"><p>To choose what the workspace does, answer the questions grouped around bookings, money and daily operation. The review and apply controls stay visible while you scroll. Review the number of settings that would change and the concrete effects before applying; nothing is applied merely by answering. Detailed process levels and quick starts are under the advanced section. A level you deliberately choose is kept when you answer other questions; use the suggested-level action to return to recommendations. “Not sure yet” keeps the previous answer and prevents applying until you resolve it; it is saved with your answers. An answer you did not give yourself says where it came from under its question (assumed from what the business already does, answered before answers kept their origin, suggested by your kind of business, or read from the business’s own record) until you confirm or change it. Once you have saved the VAT regime on the legal identity page, it answers whether the business is registered for VAT. Answers a file brings (an imported workspace file's, for example) arrive to be confirmed, never as yours.</p>
 <p>You do not want to decide a hundred things. Here are three realistic starting points; each one lists exactly what is on. Pick the nearest, then adjust.</p>
 <p>The first needs no template. The second is the ready-made template of the app. The third is built from the features themselves. They are named after what they offer, not after a size.</p>
 </div></article><article class="section no-media" id="setup.features.additions" data-roles="owner coowner"><header><h3>Additions beside the levels <a class="permalink" href="#setup.features.additions" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-coowner">Co-owner</span></div></header><div class="body"><p>A level is a step inside one process; an addition is a capability you switch on or off on its own, once its process has reached the level it needs. There are six: <strong>A tablet at the door</strong> (bookings, from the simple level), <strong>Payment reminders</strong>, <strong>Carnets</strong>, <strong>Guest passes</strong> and <strong>Report design</strong> (money, from invoices), and <strong>Stock</strong> (purchases, from expenses). They are under the advanced section, each below its process, with its own switch and a sentence on what it does.</p>
@@ -925,7 +926,7 @@
 <li><strong>It needs first.</strong> An addition whose parent feature stays off is not applied; it names what it needs first.</li>
 <li><strong>Earlier choices.</strong> A space, a file or a template made before additions keeps everything it had: its levels are read as they were meant then, including the additions they carried, and a quick start switches those additions on with its levels.</li>
 <li><strong>The assistant.</strong> A connected assistant can switch an addition too, by its name; as with the levels, you confirm the change in the app first.</li>
-<li><strong>Files.</strong> The offline questionnaire writes each addition's state into its file; an addition this version of the app does not know is kept as it is.</li>
+<li><strong>Files.</strong> An imported workspace file states each addition's state; an addition this app does not know is kept as it is.</li>
 </ul>
 </div></article><article class="section no-media" id="setup.features.profile-tiny" data-roles="owner"><header><h3>A few shared places <a class="permalink" href="#setup.features.profile-tiny" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span></div></header><div class="body"><p>You run a handful of desks or rooms that people book, and nothing else yet. Create the space with <strong>Empty space</strong> or the template &quot;A tiny space&quot; under <strong>Start from</strong>: two levels, four desks and eight seats, enough to book, scan and browse.</p>
 <p>The template sets no features, so the space has exactly the 45 Core features of <a href="#setup.features.tiers">Core and Platform</a>. Nothing is switched on beyond that. For this profile, leave the rest alone:</p>
@@ -2634,7 +2635,7 @@
 <li>The server computes each return from your invoices, payments and tax points. File it yourself with the tax authority, then mark it filed with the receipt reference it gave you: the app transmits nothing.</li>
 <li>Choose how often you file under <strong>VAT return period</strong> on the legal identity. A filed period is locked: what changes in it later is declared as a correction in the next return.</li>
 <li>The declaration journal has its own number series.</li>
-<li>In the setup questionnaire, a 0 % rate says whether it is <strong>Zero-rated</strong>, <strong>Exempt</strong> or <strong>Outside the scope of VAT</strong>; an exempt or out-of-scope rate names its <strong>Exemption reason</strong> from a list; each service picks one of the rates, and two rates never share a name. The export waits until every service has its rate.</li>
+<li>On the VAT rate, a 0 % rate says whether it is <strong>Zero-rated</strong>, <strong>Exempt</strong> or <strong>Outside the scope of VAT</strong>; an exempt or out-of-scope rate names its <strong>Exemption reason</strong> from a list; each service picks one of the rates, and two rates never share a name.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="en.html#user.money.vat.regime">VAT regime</a> · <a href="en.html#user.money.vat.due">When VAT falls due</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/setup-money-vat--rates.en.b8fa17aa9.jpg" alt="VAT in outline"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: VAT in outline">⤢</button></figure></div></article><article class="section" id="setup.money.permanent" data-roles="owner"><header><h3>What cannot be undone <a class="permalink" href="#setup.money.permanent" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span></div></header><div class="body"><p>You want to know, before the first invoice, what you will not be able to change afterwards.</p>

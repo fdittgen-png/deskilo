@@ -105,7 +105,7 @@ await t('welcome: CSP unchanged and the declared scripts', () => {
   assert.match(welcome, /script-src 'self'/);
   const srcs = [...welcome.matchAll(/<script[^>]*src="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(srcs, ['i18n.js', 'welcome.js', '../webmcp.js', 'welcome_webmcp.js']);
-  assert.deepEqual([...new Set(entries.map((e) => e.id))].sort(), ['app', 'demo', 'guide', 'product', 'setup']);
+  assert.deepEqual([...new Set(entries.map((e) => e.id))].sort(), ['app', 'demo', 'guide', 'product']);
 });
 
 function welcomePage(opts = {}) {
@@ -126,7 +126,7 @@ await t('welcome: list_entry_points and go_to follow only the listed targets', a
   const p = welcomePage();
   assert.deepEqual([...p.registered.keys()], ['list_entry_points', 'go_to']);
   const list = (await p.run('list_entry_points')).data.entry_points;
-  assert.deepEqual(list.map((e) => e.id).sort(), ['app', 'demo', 'guide', 'product', 'setup']);
+  assert.deepEqual(list.map((e) => e.id).sort(), ['app', 'demo', 'guide', 'product']);
   for (const e of list) assert.ok(e.url.startsWith('https://'));
   const ok = await p.run('go_to', { id: 'demo' });
   assert.equal(ok.ok, true);

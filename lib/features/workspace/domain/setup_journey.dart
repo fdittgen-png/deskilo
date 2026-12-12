@@ -5,8 +5,8 @@
 // workspace, shared by everyone who configures it, so the levels screen
 // reopens with them on any device. Never configuration: the features are
 // what applying the levels wrote; the journey only remembers why. Every
-// write is made against the version it read. A file web/setup.html wrote
-// carries the same answers and levels as its `<profile>`.
+// write is made against the version it read. An imported workspace file
+// may carry the same answers and levels as its `<profile>`.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:xml/xml.dart';
 
@@ -245,9 +245,8 @@ class SetupJourneyConflict implements Exception {
   String toString() => 'SetupJourneyConflict: $message';
 }
 
-/// #2868 — the `<profile>` web/setup.html writes inside `<setup>` once its
-/// questions step was used: each answer, and the level each process
-/// reached.
+/// #2868 — the `<profile>` inside a workspace file's `<setup>`: each
+/// answer, and the level each process reached.
 class SetupProfile {
   const SetupProfile({
     required this.answers,
@@ -267,14 +266,15 @@ class SetupProfile {
   /// what an import applies; these say what the page meant, and an id this app does not know is reported, never dropped.
   final Map<String, String> additions;
 
-  /// The additions this app does not know (written by a newer page): kept visible as unsupported.
+  /// The additions this app does not know (written by a newer version): kept visible as unsupported.
   Set<String> get unsupportedAdditions => {
     for (final id in additions.keys)
       if (setupAdditionOf(id) == null) id,
   };
 
-  /// The profile of the workspace file [xml]; null when it carries none
-  /// (made without the questions step, or exported by the app). Answers
+  /// The profile of the workspace file [xml], a file the former setup
+  /// questionnaire wrote; null when it carries none (made without the
+  /// questions step, or exported by the app). Answers
   /// and levels this app does not know are left out, as in a stored
   /// journey.
   static SetupProfile? fromWorkspaceXml(String xml) {

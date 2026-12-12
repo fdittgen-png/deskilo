@@ -24,8 +24,8 @@ import 'package:flutter_test/flutter_test.dart';
 import '../features/me/me_app.dart';
 import 'me_screens.dart';
 
-/// Phone widths and the wide window the guards walk.
-const List<double> _widths = [320, 390, 1280];
+/// Phone widths and the wide windows the guards walk: 1280, and 1440 where the Me dock carries labels (#4921).
+const List<double> _widths = [320, 390, 1280, 1440];
 const List<double> _scales = [1.0, 1.3];
 
 /// What today's screens still do wrong: `<screen>|<state>` -> rule -> cells.

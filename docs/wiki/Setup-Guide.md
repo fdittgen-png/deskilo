@@ -1,6 +1,6 @@
 # Setup Guide
 
-**DesKilo — build your space, step by step.** For the person who is about to set up a business with places to book (a coworking space, an association's room, a shared office) or without places (a practice, a studio, a salon, a freelancer, another service business), and wants to know what is possible, what is necessary and in which order. *Other languages: [Français](Guide-de-demarrage) · [Deutsch](Einrichtungsanleitung) · [Español](Guia-de-puesta-en-marcha) · [Italiano](Guida-di-avvio).*
+**DesKilo — build your space, step by step.** For the person who is about to set up a business with places to book (a coworking space, an association's room, a shared office) or without bookable places (a grocery store, shop, practice, studio, salon, freelancer or another service business), and wants to know what is possible, what is necessary and in which order. *Other languages: [Français](Guide-de-demarrage) · [Deutsch](Einrichtungsanleitung) · [Español](Guia-de-puesta-en-marcha) · [Italiano](Guida-di-avvio).*
 
 <!-- anchor: setup.guide.how-to-read -->
 ## How to use this guide
@@ -13,8 +13,8 @@ This guide explains the *why*, the *order* and the *consequences* of setting a s
 
 | Level | What you do | How long |
 |---|---|---|
-| **Open** | A place, opening times, the people who approve, an invitation. At the end members can book. | about 20 minutes |
-| **Run** | Roles, tariffs, payments, notifications. At the end the space can live from day to day. | an afternoon, spread over days |
+| **Open** | Choose the business kind, essential processes, roles and sites or resources where needed. Test the first relevant workflow. | about 20 minutes |
+| **Run** | Roles, tariffs, payments, notifications and relevant purchasing, inventory, sales or service processes. | an afternoon, spread over days |
 | **Grow** | Invoicing and tax, reports, a kiosk at the door, analytics, assistants. Only when you need them. | when the time comes |
 
 Only **Open** is required to start. Stop after any level: nothing forces you on.
@@ -35,9 +35,7 @@ Only **Open** is required to start. Stop after any level: nothing forces you on.
 
 *Two companions*
 
-- **The setup wizard page** (`setup.html`) lets you prepare everything in your browser before you touch the app: answers are saved in the browser, nothing is sent anywhere, and you can export a file the app reads. It is the best place to think with your accountant. See [Prepare a space with the setup questionnaire](User-Guide#prepare-a-space-with-the-setup-questionnaire).
-
-<p><img src="images/setup-guide-wizard.en.b8fa17aa9.jpg" width="280"></p>
+- **The in-app setup guide** lets you configure your business directly in DesKilo. Follow the recommended tasks and verify readiness from saved settings. See [Configure a business with the in-app setup guide](User-Guide#configure-a-business-with-the-in-app-setup-guide).
 
 - **The demo workspace** lets you practise first, with nothing real at stake. See [The demo workspace](User-Guide#the-demo-workspace).
 
@@ -302,7 +300,7 @@ You want the facts at hand so that setting up takes minutes, not days. Gather th
 - You can open without the legal identity and the bank details; you need them before the first invoice.
 - Write the sketch on paper first. The app draws floors, rooms, desks and seats; it is faster to enter a plan you have already thought through.
 
-**See also:** [Prepare a space with the setup questionnaire](User-Guide#prepare-a-space-with-the-setup-questionnaire)
+**See also:** [Answer the setup questions in the app](#three-starting-points)
 
 <!-- anchor: setup.before.permanent -->
 ### Decisions that are hard to undo
@@ -693,7 +691,7 @@ At the time of writing most features read **Unreviewed**, eighteen read **Beta**
 
 **Audience:** Owner · Co-owner
 
-To choose what the workspace does, answer the questions grouped around bookings, money and daily operation. The review and apply controls stay visible while you scroll. Review the number of settings that would change and the concrete effects before applying; nothing is applied merely by answering. Detailed process levels and quick starts are under the advanced section. A level you deliberately choose is kept when you answer other questions; use the suggested-level action to return to recommendations. “Not sure yet” keeps the previous answer and prevents applying until you resolve it; it is saved with your answers. An answer you did not give yourself says where it came from under its question (assumed from what the business already does, answered before answers kept their origin, suggested by your kind of business, or read from the business’s own record) until you confirm or change it. Once you have saved the VAT regime on the legal identity page, it answers whether the business is registered for VAT. Answers a file brings (the offline questionnaire's, for example) arrive to be confirmed, never as yours. The offline questionnaire uses the same rule and blocks export while an answer is unresolved.
+To choose what the workspace does, answer the questions grouped around bookings, money and daily operation. The review and apply controls stay visible while you scroll. Review the number of settings that would change and the concrete effects before applying; nothing is applied merely by answering. Detailed process levels and quick starts are under the advanced section. A level you deliberately choose is kept when you answer other questions; use the suggested-level action to return to recommendations. “Not sure yet” keeps the previous answer and prevents applying until you resolve it; it is saved with your answers. An answer you did not give yourself says where it came from under its question (assumed from what the business already does, answered before answers kept their origin, suggested by your kind of business, or read from the business’s own record) until you confirm or change it. Once you have saved the VAT regime on the legal identity page, it answers whether the business is registered for VAT. Answers a file brings (an imported workspace file's, for example) arrive to be confirmed, never as yours.
 
 You do not want to decide a hundred things. Here are three realistic starting points; each one lists exactly what is on. Pick the nearest, then adjust.
 
@@ -711,7 +709,7 @@ A level is a step inside one process; an addition is a capability you switch on 
 - **It needs first.** An addition whose parent feature stays off is not applied; it names what it needs first.
 - **Earlier choices.** A space, a file or a template made before additions keeps everything it had: its levels are read as they were meant then, including the additions they carried, and a quick start switches those additions on with its levels.
 - **The assistant.** A connected assistant can switch an addition too, by its name; as with the levels, you confirm the change in the app first.
-- **Files.** The offline questionnaire writes each addition's state into its file; an addition this version of the app does not know is kept as it is.
+- **Files.** An imported workspace file states each addition's state; an addition this app does not know is kept as it is.
 
 <!-- anchor: setup.features.profile-tiny -->
 ### A few shared places
@@ -1707,7 +1705,7 @@ You want to know what VAT will ask of you before you switch it on.
 - The server computes each return from your invoices, payments and tax points. File it yourself with the tax authority, then mark it filed with the receipt reference it gave you: the app transmits nothing.
 - Choose how often you file under **VAT return period** on the legal identity. A filed period is locked: what changes in it later is declared as a correction in the next return.
 - The declaration journal has its own number series.
-- In the setup questionnaire, a 0 % rate says whether it is **Zero-rated**, **Exempt** or **Outside the scope of VAT**; an exempt or out-of-scope rate names its **Exemption reason** from a list; each service picks one of the rates, and two rates never share a name. The export waits until every service has its rate.
+- On the VAT rate, a 0 % rate says whether it is **Zero-rated**, **Exempt** or **Outside the scope of VAT**; an exempt or out-of-scope rate names its **Exemption reason** from a list; each service picks one of the rates, and two rates never share a name.
 
 **See also:** [VAT regime](User-Guide#vat-regime) · [When VAT falls due](User-Guide#when-vat-falls-due)
 

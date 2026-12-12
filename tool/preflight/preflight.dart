@@ -18,7 +18,7 @@
 //
 // Bump [preflightVersion] whenever a rule changes.
 
-const String preflightVersion = '4';
+const String preflightVersion = '5';
 
 /// One generator, and why this change reached it.
 class Step {
@@ -41,8 +41,7 @@ class Step {
 }
 
 /// Ordered so a generator that reads another's output runs after it:
-/// the ARB aggregate is built before `flutter gen-l10n` reads it, and
-/// the feature registry is built before the setup catalogue quotes it.
+/// the ARB aggregate is built before `flutter gen-l10n` reads it.
 const List<({String command, String owns})> _order = [
   // First: the capability page fingerprints the generated siblings, so
   // they must be current before it is rendered (#1446 C5a).
@@ -64,10 +63,6 @@ const List<({String command, String owns})> _order = [
   (
     command: 'dart run tool/build_builtin_templates.dart',
     owns: 'supabase/templates/*.json and variants/*.{json,md}',
-  ),
-  (
-    command: 'dart run tool/build_setup_l10n.dart',
-    owns: 'web/setup_l10n.js and web/setup_catalogue.js',
   ),
   (
     command: 'dart run tool/build_mcp_contract.dart',
@@ -151,21 +146,10 @@ List<Step> preflightSteps(
     if (_isFeatureRegistry(p)) {
       select('dart run tool/build_feature_registry_sql.dart', p);
       select('dart run tool/build_builtin_templates.dart', p);
-      select('dart run tool/build_setup_l10n.dart', p);
     }
     if (_isProcessRegistry(p)) {
       select('dart run tool/build_process_catalogue.dart', p);
       select('dart run tool/build_process_labels.dart', p);
-    }
-    // The setup page quotes the feature and process copy, and (#2923) reads
-    // the permission, country and validation-domain registries generated
-    // from these sources, so they select the catalogue that feeds it.
-    if (p.startsWith('lib/features/workspace/presentation/feature_') ||
-        p == 'lib/features/workspace/domain/workspace_permission.dart' ||
-        p == 'lib/core/country/country_catalog.dart' ||
-        p == 'tool/build_setup_l10n.dart' ||
-        p.startsWith('web/setup_l10n/')) {
-      select('dart run tool/build_setup_l10n.dart', p);
     }
     // #1609 — the operation contract renders into Dart, TypeScript, the
     // MCP tool list and an OpenAPI fragment; the TypeScript is an edge

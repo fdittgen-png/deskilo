@@ -114,7 +114,10 @@ enum TodoKind {
 }
 
 /// One entry of "To do": what to do, for how many, and the money at stake.
-typedef Todo = ({TodoKind kind, Tally tally});
+/// #4860 — [credits] holds what the business will owe back: the months to
+/// invoice whose total is negative, each a credit note, counted apart and
+/// never netted against the invoices in [tally]; empty for every other kind.
+typedef Todo = ({TodoKind kind, Tally tally, Tally credits});
 
 /// The "To do" entry [r] counts in, in [mode], or null: the one predicate
 /// that both counts an entry and selects the list it opens. A hold stops
@@ -161,11 +164,16 @@ List<Todo> todoOf(
   final tallies = {for (final k in TodoKind.values) k: Tally.empty};
   // #3853 — the originals are not about money: a count alone
   tallies[TodoKind.keepOriginals] = Tally(originalsToKeep, const {});
+  // #4860 — a month that nets negative is a credit note: never netted
+  // against the months that are invoices.
+  var credits = Tally.empty;
   for (final t in toInvoice) {
-    tallies[TodoKind.invoiceTheMonth] = tallies[TodoKind.invoiceTheMonth]!.plus(
-      t.currency,
-      t.amountMinor,
-    );
+    if (t.amountMinor < 0) {
+      credits = credits.plus(t.currency, -t.amountMinor);
+    } else {
+      tallies[TodoKind.invoiceTheMonth] = tallies[TodoKind.invoiceTheMonth]!
+          .plus(t.currency, t.amountMinor);
+    }
   }
   for (final r in invoices) {
     final kind = todoKindOf(r, mode, holdsUnassigned: holdsUnassigned);
@@ -173,9 +181,12 @@ List<Todo> todoOf(
       tallies[kind] = tallies[kind]!.plus(r.currency, r.openMinor);
     }
   }
+  Tally creditsOf(TodoKind k) =>
+      k == TodoKind.invoiceTheMonth ? credits : Tally.empty;
   return [
     for (final k in TodoKind.values)
-      if (tallies[k]!.count > 0) (kind: k, tally: tallies[k]!),
+      if (tallies[k]!.count + creditsOf(k).count > 0)
+        (kind: k, tally: tallies[k]!, credits: creditsOf(k)),
   ];
 }
 

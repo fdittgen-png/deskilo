@@ -438,5 +438,7 @@
   "invoicingTodoShareReminders": "Partager les relances",
   "invoicingTodoFixRejected": "Corriger les e-factures",
   "invoicingCreditAmount": "avoir {amount}",
-  "invoicingSummaryToReview": "{count, plural, =0{rien à vérifier} one{1 à vérifier} other{{count} à vérifier}}"
+  "invoicingSummaryToReview": "{count, plural, =0{rien à vérifier} one{1 à vérifier} other{{count} à vérifier}}",
+  "invoicingMonthInvoices": "{count, plural, one{{count} facture {amount}} other{{count} factures {amount}}}",
+  "invoicingMonthCreditNotes": "{count, plural, one{{count} avoir {amount}} other{{count} avoirs {amount}}}"
 }

@@ -398,13 +398,17 @@ class _InvoicingHomeState extends State<InvoicingHome> {
     final data = widget.data;
     final format = appFormatOf(context);
     final todo = _todos();
+    // #4860 — the month's invoices and credit notes apart, never netted.
     String caption(Todo t) => [
-      if (t.kind == TodoKind.invoiceTheMonth)
-        l.invoicingCustomerCount(t.tally.count)
-      else
+      if (t.kind == TodoKind.invoiceTheMonth) ...[
+        l.invoicingCustomerCount(t.tally.count + t.credits.count),
+        if (t.tally.count > 0) l.invoicingMonthInvoices(t.tally.count, amountsOf(format, t.tally)),
+        if (t.credits.count > 0) l.invoicingMonthCreditNotes(t.credits.count, amountsOf(format, t.credits)),
+      ] else ...[
         l.invoicingInvoiceCount(t.tally.count),
-      if (t.tally.byCurrency.isNotEmpty)
-        amountsOf(format, t.tally, credit: l.invoicingCreditAmount),
+        if (t.tally.byCurrency.isNotEmpty)
+          amountsOf(format, t.tally, credit: l.invoicingCreditAmount),
+      ],
     ].join(' · ');
     return TodoCard(
       key: const ValueKey('invoicing-todo'),
@@ -468,7 +472,7 @@ class _InvoicingHomeState extends State<InvoicingHome> {
           originalsToKeep: data.originalsToKeep,
         ).firstWhere(
           (t) => t.kind == kind,
-          orElse: () => (kind: kind, tally: Tally.empty),
+          orElse: () => (kind: kind, tally: Tally.empty, credits: Tally.empty),
         );
     return todoWordsOf(l, todo, data.toInvoiceMonth).title;
   }

@@ -159,7 +159,7 @@ Future<void> main() async {
         drawerSettingsFromApp, // #4367
         tillOfflinePortFromApp, // #4373
         tillOfflineStoreFromApp, // #4373
-        tillOfflineEnabledFromApp, // #4373
+        tillOfflineEnabledFromApp, tillOfflineDeciderFromApp, // #4373, #4962
         counterDocumentChannelFromApp, // #4184
         tillCustomersFromApp, counterCustomerRequiredFromApp, // #4583
         counterSettingsEditorFromApp, // #4184

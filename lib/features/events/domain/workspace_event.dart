@@ -307,13 +307,17 @@ sealed class WorkspaceEvent with _$WorkspaceEvent implements SystemStamped {
     return true;
   }
 
-  DateTime? get payloadStart => payload['starts_at'] == null
-      ? null
-      : DateTime.parse(payload['starts_at'] as String);
+  DateTime? get payloadStart => _payloadTime('starts_at');
 
-  DateTime? get payloadEnd => payload['ends_at'] == null
-      ? null
-      : DateTime.parse(payload['ends_at'] as String);
+  DateTime? get payloadEnd => _payloadTime('ends_at');
+
+  DateTime? _payloadTime(String key) {
+    final value = payload[key];
+    return value is String ? DateTime.tryParse(value) : null;
+  }
+
+  /// #4825 -- the amount the event asks for, in minor units, when it names one.
+  int? get payloadAmountMinor => (payload['amount_cents'] as num?)?.toInt();
 
   String? get payloadTargetId =>
       (payload['seat_id'] ?? payload['office_id']) as String?;

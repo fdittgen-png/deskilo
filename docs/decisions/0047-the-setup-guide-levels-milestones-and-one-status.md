@@ -1,5 +1,7 @@
 # ADR 0047 — The setup guide: levels per process, outcome milestones, one status
 
+> **Status note (#4792):** the offline page `web/setup.html` left the project; configuration lives only in the app's configurator. The sections on that page below are history.
+
 **Status:** accepted · **Date:** 2026-10-22 · **Refs:** #2864, #2866, #2865, #2867, #2868, #2869, #2873, #2876
 
 ## Context

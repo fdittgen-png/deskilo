@@ -2,15 +2,15 @@
 
 **The DesKilo wiki — use it, understand it, organize its delivery, build it.**
 
-[User guide](https://fdittgen-png.github.io/deskilo/guide/en.html) &nbsp;·&nbsp; [Setup guide](https://fdittgen-png.github.io/deskilo/guide/setup-en.html) &nbsp;·&nbsp; [Architecture](Architecture) &nbsp;·&nbsp; [Technical reference](Technical-Reference) &nbsp;·&nbsp; [Implementation](Implementation)
+[User guide](https://fdittgen-png.github.io/deskilo/guide/en.html) &nbsp;·&nbsp; [Setup guide](https://fdittgen-png.github.io/deskilo/guide/setup-en.html) &nbsp;·&nbsp; [Me space and organisations](Me-Space-and-Organisations) &nbsp;·&nbsp; [Architecture](Architecture) &nbsp;·&nbsp; [Technical reference](Technical-Reference) &nbsp;·&nbsp; [Implementation](Implementation)
 
 </div>
 
-> **DesKilo** is free, privacy-first, open-source software for small self-organized coworking communities: visual desk booking, the community money layer and a private-by-default social network of spaces. It runs on Android (Play), iPhone and iPad (TestFlight), macOS, Windows and in the browser — one app, live-synced across every device — on a backend you host yourself or on the reference deployment operated by Florian DITTGEN.
+> **DesKilo** is free, privacy-conscious, configurable open-source ERP software for freelancers, grocery stores, shops, studios, language schools, coworking, rentals, parking and small organizations with sites in different countries. A workspace represents a business with optional sites and resources; Me Space connects personal activities across businesses. Commerce, stock, bookings, classes, finance and connected devices share configurable workflows. It runs on Android, iPhone, iPad, macOS, Windows and the browser, on a self-hosted backend or the reference deployment operated by Florian DITTGEN. Features and external validation vary; see the capability evidence below.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/diagram-docs-map-dark.svg">
-  <img src="images/diagram-docs-map-light.svg" alt="Documentation map: use it through the guide site (user guide, setup guide, demo workspace, setup questionnaire); understand it through the architecture, technical reference, product specification and decision records; build it through the implementation page, contributing, migrations and tests, and the release guide." width="100%">
+  <img src="images/diagram-docs-map-light.svg" alt="Documentation map: use it through the guide site (user guide, setup guide, demo workspace, in-app setup guide); understand it through the architecture, technical reference, product specification and decision records; build it through the implementation page, contributing, migrations and tests, and the release guide." width="100%">
 </picture>
 
 ## Use it
@@ -22,7 +22,7 @@ The user guide and the setup guide live on the **guide site**, not in this wiki:
 <td width="33%" valign="top">
 <img src="images/icon-documents.svg" width="44" alt=""><br>
 <b><a href="https://fdittgen-png.github.io/deskilo/guide/en.html">User guide</a></b><br>
-Every screen by audience — member, administrator, owner, operator. <br><sub><a href="https://fdittgen-png.github.io/deskilo/guide/en.html">English</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/fr.html">Français</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/de.html">Deutsch</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/es.html">Español</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/it.html">Italiano</a></sub>
+Business and personal workflows by audience — member, customer, practitioner, administrator, owner, operator. <br><sub><a href="https://fdittgen-png.github.io/deskilo/guide/en.html">English</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/fr.html">Français</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/de.html">Deutsch</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/es.html">Español</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/it.html">Italiano</a></sub>
 </td>
 <td width="33%" valign="top">
 <img src="images/icon-rocket.svg" width="44" alt=""><br>
@@ -32,21 +32,21 @@ For a future owner: what is possible, what is necessary, in which order. <br><su
 <td width="33%" valign="top">
 <img src="images/icon-plan.svg" width="44" alt=""><br>
 <b><a href="https://fdittgen-png.github.io/deskilo/">Try it first</a></b><br>
-The demo workspace: a fictional community as owner, administrator or member. Nothing you do there reaches a server. <br><sub><a href="https://fdittgen-png.github.io/deskilo/setup.html">Setup questionnaire</a></sub>
+The demo workspace: a fictional community as owner, administrator or member. Nothing you do there reaches a server. <br><sub><a href="https://fdittgen-png.github.io/deskilo/guide/setup-en.html">In-app setup guidance</a></sub>
 </td>
 </tr>
 </table>
 
 ## Understand it
 
-Every feature serves at least one of four goals — the *feature filter*: **know where you can sit**, **know what you owe or are owed**, **run the space without a landlord platform**, and **belong to a network, not a silo**. These pages explain how the product is built to serve them.
+Every feature serves the philosophy of independent businesses and connected people: **configure operations to suit the business**, **know what you owe or are owed**, **retain control of data and decisions**, and **connect personal activities across businesses without merging their records or permissions**. These pages explain how the product is built to serve them.
 
 <table>
 <tr>
 <td width="33%" valign="top">
 <img src="images/icon-network.svg" width="44" alt=""><br>
 <b><a href="Architecture">Architecture</a></b><br>
-The system in diagrams: clients, Supabase backend, layers, the life of a booking, permissions, environments, platforms.
+The system in diagrams: clients, Supabase backend, layers, booking and business workflows, permissions, environments and platforms.
 </td>
 <td width="33%" valign="top">
 <img src="images/icon-globe.svg" width="44" alt=""><br>
@@ -60,6 +60,10 @@ What the product is for and what it covers, module by module; delivery status li
 </td>
 </tr>
 </table>
+
+## Me space and connected businesses
+
+How one person's **Me** gathers every business they belong to, and how businesses connect (organisations of houses abroad, supplier and teacher links, the public directory), drawn from the Demo's businesses: [Me space and organisations](Me-Space-and-Organisations).
 
 ## Build it
 

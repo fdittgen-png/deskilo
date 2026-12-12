@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.svg">
-  <img src="docs/readme/hero-light.svg" alt="DesKilo — your space, working together. Bookings, memberships and shared finances for community-run coworking spaces." width="100%">
+  <img src="docs/readme/hero-light.svg" alt="DesKilo — independent businesses, connected people. One app for coworking, studios, practices, shops and associations, organisations with houses abroad in their own currencies, and Me: a person's place across all of them. Free software under AGPL-3.0, self-hostable, in five languages." width="100%">
 </picture>
 
 <br>
@@ -17,7 +17,7 @@
 
 <br>
 
-> **A coworking space belongs to the people who use it.** DesKilo gives a community a floor plan to book, a fair account for every member and the rules it chooses for itself — free software, on your phone or in a browser, on a server you can run yourself.
+> **Independent businesses, connected people.** DesKilo is an open-source, configurable ERP for freelancers, grocery stores, shops, studios, language schools, coworking, rentals, parking and multi-site organizations. Businesses choose their processes and retain control of their data; Me Space connects a person's activities across businesses without merging their permissions. Self-host or use the shared deployment.
 
 <br>
 
@@ -27,13 +27,13 @@
 <tr>
 <td width="33%" valign="top" align="center">
 <img src="docs/readme/icon-plan.svg" width="56" alt=""><br>
-<h3>Where can I work?</h3>
-A live floor plan shows every place and who holds it, for any day. Book a half-day, a desk or a whole room; check in and out.
+<h3>Where can I work, trade or participate?</h3>
+Book desks, rooms and parking resources; organize service sessions such as yoga or language classes. A workspace is a business, with optional sites and resources.
 </td>
 <td width="33%" valign="top" align="center">
 <img src="docs/readme/icon-wallet.svg" width="56" alt=""><br>
-<h3>What do I owe?</h3>
-One transparent ledger per member: subscription, extra use, shared expenses and payments — the same figures for the member and for whoever runs the space.
+<h3>What do I owe or receive?</h3>
+Me Space connects personal memberships, bookings and financial relationships. A freelancer can run a business, teach for a studio and rent a coworking desk while keeping business records separate. How it works, with a map of the Demo's businesses: [Me space and organisations](docs/wiki/Me-Space-and-Organisations.md).
 </td>
 <td width="33%" valign="top" align="center">
 <img src="docs/readme/icon-roles.svg" width="56" alt=""><br>
@@ -49,31 +49,31 @@ Roles, invitations and confirmations by the people the community named, with a h
   <sub>The demo workspace <em>Atelier du Marché</em> — every person and every figure is invented.</sub>
 </p>
 
-## Everything a community needs
+## Everything a business needs
 
 <table>
 <tr>
 <td width="33%" valign="top">
 <img src="docs/readme/icon-plan.svg" width="44" alt=""><br>
 <b>Find and book a place</b><br>
-Visual floor plans, live occupancy, recurring bookings, check-in and check-out, opening hours and closure rules.
+Visual floor plans, occupancy, recurring bookings, check-in, opening hours, rooms and parking resources; classes, appointments and courses where configured.
 </td>
 <td width="33%" valign="top">
 <img src="docs/readme/icon-wallet.svg" width="44" alt=""><br>
-<b>Membership, fairly</b><br>
-Plans, allowances, day packages, overage rules and per-member settings; statements, reminders and payments recorded or collected online.
+<b>Commerce and membership</b><br>
+Plans, allowances, subscriptions, sales orders, promotions, till sessions, receipts and recorded or online payments.
 </td>
 <td width="33%" valign="top">
 <img src="docs/readme/icon-documents.svg" width="44" alt=""><br>
 <b>Documents that look right</b><br>
-Invoices and corrections, VAT, PDF statements and reports, accounting exports and a designer for your own layouts.
+Purchases, supplier bills, invoices, credit notes, VAT, accounting exports, analytics and configurable document layouts.
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
 <img src="docs/readme/icon-tune.svg" width="44" alt=""><br>
 <b>Run it your way</b><br>
-A floor-plan editor, modules with declared dependencies, wording, colours and a pattern that tell your space apart, configuration import and export.
+Business kinds, feature dependencies, roles, reference data, sites and resources, small organizations with sites in different countries and configuration import/export.
 </td>
 <td width="33%" valign="top">
 <img src="docs/readme/icon-network.svg" width="44" alt=""><br>
@@ -88,9 +88,9 @@ A messenger in <em>Me</em>: conversations, groups, references to bookings and in
 </tr>
 </table>
 
-Also: a members directory, QR/NFC check-in and kiosk mode for a wall tablet, business analytics, reminders and push notifications. Availability depends on the workspace's configuration, device capabilities and connected services.
+Also: grocery and retail inventory, purchase orders, receiving, transfers, lots, expiry, stock counts, replenishment, barcode/NFC/RFID tracking, till layouts, offline cash sales, network receipt printers and device pairing. ESP32 firmware and Wi-Fi price-tag integration require device-specific validation. MCP/WebMCP assistants, kiosks, analytics and notifications extend the configured workflows. See the [process catalogue](docs/design/process-catalogue.md) and [capability evidence](docs/product/CAPABILITIES.md). Availability depends on the workspace's configuration, device capabilities and connected services.
 
-## From idea to first booking
+## From idea to first business workflow
 
 <table>
 <tr>
@@ -100,16 +100,16 @@ Open the <a href="https://fdittgen-png.github.io/deskilo/">web app</a> and choos
 </td>
 <td width="33%" valign="top">
 <h3>2 · Build your space</h3>
-Follow the <a href="https://fdittgen-png.github.io/deskilo/guide/setup-en.html">Setup Guide</a>: a name, a plan, opening times and someone to say yes — about twenty minutes. Money, invoices and a look of your own come later.
+Follow the <a href="https://fdittgen-png.github.io/deskilo/guide/setup-en.html">Setup Guide</a>: choose a business kind, configure relevant processes and roles, and add sites or resources when needed.
 </td>
 <td width="33%" valign="top">
 <h3>3 · Invite people</h3>
-Share the workspace ID or a QR code. Members join, you approve, the first booking appears on the plan. The <a href="https://fdittgen-png.github.io/deskilo/guide/en.html">User Guide</a> covers every screen, by audience.
+Share the workspace ID or a QR code. Invite the relevant people and test the first booking, class, purchase or sale. The <a href="https://fdittgen-png.github.io/deskilo/guide/en.html">User Guide</a> covers every screen, by audience.
 </td>
 </tr>
 </table>
 
-The [setup questionnaire](https://fdittgen-png.github.io/deskilo/setup.html) lets a community prepare its booking, membership and governance rules in a browser, with an accountant if it helps, before touching the app.
+The in-app setup guide helps owners configure their business, choose relevant processes and complete readiness tasks. Use the [Setup Guide](https://fdittgen-png.github.io/deskilo/guide/setup-en.html) as a companion.
 
 ## Where it runs
 
@@ -156,7 +156,7 @@ The software is free and stays free: there is no software license fee. Hosting b
 
 ## Honest about maturity
 
-DesKilo has substantial implemented functionality and is being refined through dogfooding. It is best suited today to communities **willing to run a pilot**, verify their own workflows and contribute feedback. Public store releases, integration validation, usability and operational hardening remain active work.
+DesKilo has substantial implemented functionality and is being refined through dogfooding. It is best suited today to businesses and communities **willing to run a pilot**, verify their own workflows and contribute feedback. Public store releases, integration validation, usability and operational hardening remain active work.
 
 <details>
 <summary><b>What needs particular care when planning a pilot</b></summary>
@@ -165,7 +165,7 @@ DesKilo has substantial implemented functionality and is being refined through d
 
 | Area | Current scope |
 |---|---|
-| **Membership and financial records** | The code includes billing rules, member ledgers, reconciliation, invoice history and database invariants. This is community management software; accounting acceptance needs validation for the operator's own use. |
+| **Membership and financial records** | The code includes billing rules, member ledgers, reconciliation, invoice history and database invariants. This is configurable business management software; accounting acceptance needs validation for the operator's own use. |
 | **Online payments** | Provider integration code exists for Stripe, PayPal, Mollie and Wero, including hosted checkout and webhook handling. CI runs the real order handler against a local provider stub; live provider reliability is still being validated. Confirm the complete payment and reconciliation flow with your provider before relying on it; recorded payments support pilots in the meantime. |
 | **Electronic invoicing and accounting exports** | Structured invoice generation and export code is present. Real provider transmission and acceptance by accounting systems need validation for each intended setup; the project makes no certification claim. |
 | **Deployment and recovery** | Instance tooling, migration checks and backup/restore procedures are provided. Running a community instance still requires someone responsible for configuration, upgrades and recovery. |
@@ -186,7 +186,7 @@ Every screen, by audience — member, administrator, owner, operator — with sc
 <td width="33%" valign="top">
 <img src="docs/readme/icon-rocket.svg" width="44" alt=""><br>
 <b><a href="https://fdittgen-png.github.io/deskilo/guide/setup-en.html">Setup guide</a></b><br>
-For a future owner: what is possible, what is necessary and in which order, from the first booking to invoicing.<br><sub><a href="https://fdittgen-png.github.io/deskilo/guide/setup-en.html">English</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/setup-fr.html">Français</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/setup-de.html">Deutsch</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/setup-es.html">Español</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/setup-it.html">Italiano</a></sub>
+For a future owner: what is possible, what is necessary and in which order, from the first configured workflow to invoicing.<br><sub><a href="https://fdittgen-png.github.io/deskilo/guide/setup-en.html">English</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/setup-fr.html">Français</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/setup-de.html">Deutsch</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/setup-es.html">Español</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/setup-it.html">Italiano</a></sub>
 </td>
 <td width="33%" valign="top">
 <img src="docs/readme/icon-server.svg" width="44" alt=""><br>

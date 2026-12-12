@@ -505,8 +505,8 @@ void main() {
       (tester) async {
     await pumpMembers(tester);
 
-    expect(find.byIcon(Icons.person_add_outlined), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.person_add_outlined));
+    expect(find.byKey(const ValueKey('members-invite')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('members-invite')));
     await tester.pumpAndSettle();
 
     expect(find.text('Workspace ID & QR'), findsOneWidget);

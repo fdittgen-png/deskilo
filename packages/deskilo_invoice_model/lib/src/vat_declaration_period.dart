@@ -2,8 +2,8 @@
 //
 // #2357 — how often the workspace files its VAT return. Stored as
 // `invoice_legal.vat_declaration_period` beside the tax point, carried
-// by the configuration export and the setup questionnaire; the
-// declarations screen offers only periods of this length.
+// by the configuration export; the declarations screen offers only
+// periods of this length.
 
 /// The length of one VAT filing period.
 enum VatDeclarationPeriod {
@@ -16,7 +16,7 @@ enum VatDeclarationPeriod {
   /// Annual (FR réel simplifié CA12, a yearly return elsewhere).
   annual;
 
-  /// What a workspace that never chose files, the questionnaire's default.
+  /// What a workspace that never chose files.
   static const VatDeclarationPeriod fallback = quarter;
 
   /// Null for anything else — a workspace that never chose.

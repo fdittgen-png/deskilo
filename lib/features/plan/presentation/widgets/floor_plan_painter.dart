@@ -48,6 +48,7 @@ class FloorPlanPainter extends CustomPainter {
     this.semanticLabels,
     this.semanticsDirection = TextDirection.ltr,
     this.onSeatSemanticTap,
+    this.onObjectSemanticTap,
     this.seatTouchSide = 0,
     this.marquee,
     this.marqueeValid = true,
@@ -156,6 +157,10 @@ class FloorPlanPainter extends CustomPainter {
   /// [shouldRepaint]: callbacks never change what is painted.
   final ValueChanged<Seat>? onSeatSemanticTap;
 
+  /// #4878 -- the editor: each office and desk reaches a screen reader by its name too, a node at its place, and a tap
+  /// on one reports its id. Null on the live plan, where only seats are named.
+  final ValueChanged<String>? onObjectSemanticTap;
+
   /// In-progress drag rectangle (grid cells) while drawing a new element.
   final GridRect? marquee;
 
@@ -246,6 +251,7 @@ class FloorPlanPainter extends CustomPainter {
       oldDelegate.semanticsDirection != semanticsDirection ||
       !mapEquals(oldDelegate.semanticLabels, semanticLabels) ||
       oldDelegate.onSeatSemanticTap != onSeatSemanticTap ||
+      oldDelegate.onObjectSemanticTap != onObjectSemanticTap ||
       oldDelegate.seatTouchSide != seatTouchSide;
 
   /// One semantics node per seat (#402). Without this, the app's core
@@ -254,11 +260,19 @@ class FloorPlanPainter extends CustomPainter {
   @override
   SemanticsBuilderCallback? get semanticsBuilder {
     final labels = semanticLabels;
-    if (labels == null) return null;
+    final onObject = onObjectSemanticTap;
+    if (labels == null && onObject == null) return null;
     // #3817 — a seat a finger opens is at least 48 dp on screen, however
     // far the plan is zoomed out: the touch area grows, the drawing stays.
     final reach = onSeatSemanticTap == null ? 0.0 : seatTouchSide;
     return (Size size) => [
+          if (onObject != null) ...[
+            for (final office in plan.offices)
+              _objectNode('office', office.id, office.name, gridRectToPx(office.rect, cellSize), semanticsDirection, onObject),
+            for (final desk in plan.desks)
+              _objectNode('desk', desk.id, desk.name, gridRectToPx(desk.rect, cellSize), semanticsDirection, onObject),
+          ],
+          if (labels != null)
           for (final seat in plan.seats)
             CustomPainterSemantics(
               key: ValueKey('plan-seat-semantics-${seat.id}'),
@@ -276,6 +290,21 @@ class FloorPlanPainter extends CustomPainter {
         ];
   }
 }
+
+/// #4878 -- one office or desk of the editor's plan as a node a screen reader names and a tap selects.
+CustomPainterSemantics _objectNode(
+  String kind,
+  String id,
+  String name,
+  Rect rect,
+  TextDirection direction,
+  ValueChanged<String> onTap,
+) => CustomPainterSemantics(
+  key: ValueKey('plan-$kind-semantics-$id'),
+  rect: rect,
+  // recorder-key-exempt: the node is keyed above.
+  properties: SemanticsProperties(label: name, textDirection: direction, button: true, onTap: () => onTap(id)),
+);
 
 /// Map equality for the day segments: `mapEquals` compares lists by
 /// identity, which would repaint the whole plan on every build (#903).

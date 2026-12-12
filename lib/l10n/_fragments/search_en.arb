@@ -39,5 +39,18 @@
   "searchRecordUnreadable": "This record cannot be opened: it does not exist or you may not read it.",
   "@searchRecordUnreadable": {
     "description": "#3610 search (Ctrl/Cmd+K): searchRecordUnreadable"
+  },
+  "searchFieldName": "Search ({shortcut})",
+  "@searchFieldName": {
+    "description": "#4936 the desk bar's search field: its accessible name, with the platform's shortcut (Ctrl+K or ⌘K)",
+    "placeholders": {
+      "shortcut": {
+        "type": "String"
+      }
+    }
+  },
+  "searchKindBookingToday": "Booking today",
+  "@searchKindBookingToday": {
+    "description": "#4936 search (Ctrl/Cmd+K): a booking of today found by the person's name"
   }
 }

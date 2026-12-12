@@ -309,6 +309,16 @@ void main() {
     expect(rig.relay.openStreams, 0);
   });
 
+  test('a hello that is not JSON, not an object or of another shape names nobody', () {
+    List<int> bytes(String text) => utf8.encode(text);
+    expect(UsbLinkBoardHello.fromPayload(bytes('not json')), isNull);
+    expect(UsbLinkBoardHello.fromPayload(bytes('[1, 2]')), isNull);
+    expect(UsbLinkBoardHello.fromPayload(bytes('{"id": 5}')), isNull);
+    expect(UsbLinkBoardHello.fromPayload(bytes('{"id": ""}')), isNull);
+    final hello = UsbLinkBoardHello.fromPayload(bytes('{"id": "a2fa6c72", "fw": "1.4"}'));
+    expect((hello?.id, hello?.firmware), ('a2fa6c72', '1.4'));
+  });
+
   test('the hello names the board for display; a cable that ends ends every stream', () async {
     rig = _Rig();
     final hellos = <UsbLinkBoardHello>[];

@@ -213,6 +213,10 @@ class RecordChip<T> {
 /// An amount a row adds to the totals.
 typedef RecordAmount = ({String currency, int minor});
 
+/// #4840 -- the address parameter naming the chip a list opens with
+/// (`/members?chip=pending`).
+const recordsChipParameter = 'chip';
+
 /// What the table shows: the typed text, the chip, the sort.
 @immutable
 class RecordsQuery {

@@ -25,12 +25,12 @@
 <rect x="40" y="436" width="1120" height="86" rx="14" fill="#0f766e" fill-opacity="0.12" stroke="#0f766e" stroke-width="2"/>
 <text x="60" y="472" font-size="17" fill="#1b2236" text-anchor="start" font-weight="700">Backend</text>
 <text x="60" y="496" font-size="13" fill="#5a6277" text-anchor="start">Supabase</text>
-<text x="320" y="472" font-size="14" fill="#1b2236" text-anchor="start">Postgres with row-level security · 406 migrations · security definer RPCs</text>
-<text x="320" y="498" font-size="14" fill="#1b2236" text-anchor="start">9 edge functions · instance bundle for the in-app wizard</text>
+<text x="320" y="472" font-size="14" fill="#1b2236" text-anchor="start">Postgres with row-level security · numbered migrations · security definer RPCs</text>
+<text x="320" y="498" font-size="14" fill="#1b2236" text-anchor="start">edge functions · instance bundle for the in-app wizard</text>
 <line x1="600" y1="524" x2="600" y2="548" stroke="#0f766e" stroke-width="2" marker-end="url(#ar)"/>
 <rect x="40" y="548" width="1120" height="86" rx="14" fill="#ffffff" stroke="#d8e0de" stroke-width="1.5"/>
 <text x="60" y="584" font-size="17" fill="#1b2236" text-anchor="start" font-weight="700">Tooling</text>
 <text x="60" y="608" font-size="13" fill="#5a6277" text-anchor="start">build and verify</text>
 <text x="320" y="584" font-size="14" fill="#1b2236" text-anchor="start">build_runner · freezed · json_serializable · riverpod_generator · riverpod_lint</text>
-<text x="320" y="610" font-size="14" fill="#1b2236" text-anchor="start">mocktail · 108 lint gates in test/lint · tool/*.dart generators</text>
+<text x="320" y="610" font-size="14" fill="#1b2236" text-anchor="start">mocktail · lint gates in test/lint · tool/*.dart generators</text>
 </g></svg>

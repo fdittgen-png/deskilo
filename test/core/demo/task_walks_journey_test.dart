@@ -11,6 +11,7 @@ import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/seed/demo_newcomers_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
@@ -129,7 +130,7 @@ void main() {
       (i) => !before.contains(i.id) && i.memberId == demoStudioNord,
     );
     expect(nord.memberAddress, contains('14 quai du Nord'));
-    expect(nord.totalCents, 9000);
+    expect(nord.totalCents, 2 * demoMeetingRoomHalfDayCents, reason: 'two half days of the meeting room, at its price');
     expect(nord.dueOn, DateTime(2026, 5, 23), reason: 'issued on 13 May, Net 10: due as the server freezes it');
 
     // Its number: on the result (#4737), on Studio Nord's record, and on the invoice it opens.
@@ -151,7 +152,7 @@ void main() {
           .first,
     );
     expect(
-      find.descendant(of: nordRow, matching: find.text('€90.00')),
+      find.descendant(of: nordRow, matching: find.text('€80.00')),
       findsOneWidget,
       reason: 'owed, not yet due',
     );
@@ -161,10 +162,10 @@ void main() {
     await tester.tap(find.descendant(of: record, matching: find.text(nord.number)));
     await _settle(tester);
     expect(
-      find.descendant(of: find.byKey(const ValueKey('invoice-page-summary')), matching: find.text('€90.00')),
+      find.descendant(of: find.byKey(const ValueKey('invoice-page-summary')), matching: find.text('€80.00')),
       findsOneWidget,
     );
-    expect(find.text('open of €90.00 · due 23 May'), findsOneWidget);
+    expect(find.text('open of €80.00 · due 23 May'), findsOneWidget);
     final page = find.byKey(ValueKey('invoice-page-${nord.id}'));
     expect(
       find.descendant(of: page, matching: find.textContaining(nord.number)),
@@ -316,7 +317,11 @@ void main() {
     await tester.tap(card);
     await _settle(tester);
 
-    final net10 = find.byKey(const ValueKey('payment-term-profile-ws-1-terms-net10'));
+    // #4795 -- the profile's row of the records table at the desk, its card on a phone
+    final net10 = find.byWidgetPredicate(
+      (w) =>
+          w.key == const ValueKey('records-row-ws-1-terms-net10') || w.key == const ValueKey('records-card-ws-1-terms-net10'),
+    );
     expect(find.descendant(of: net10, matching: find.text('Net 10')), findsOneWidget);
     expect(
       find.descendant(of: net10, matching: find.textContaining(en.paymentTermProfileDefaultMark)),

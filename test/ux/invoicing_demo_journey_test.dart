@@ -19,6 +19,7 @@
 // close) are not counted.
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/seed/demo_newcomers_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
@@ -203,10 +204,10 @@ void main() {
         if (!issuedBefore.contains(i.id)) i.memberId: i,
     };
     expect(issued.keys, unorderedEquals([demoStudioNord, demoFaridHaddad]));
-    expect(issued[demoStudioNord]!.totalCents, 9000, reason: 'two half days');
+    expect(issued[demoStudioNord]!.totalCents, 2 * demoMeetingRoomHalfDayCents, reason: 'two half days of the meeting room, at its price');
     expect(
       issued[demoFaridHaddad]!.totalCents,
-      -demoReleasedPackCents,
+      -demoReleasedPack.priceCents,
       reason: 'the released pack, credited back: a credit note',
     );
     final nord = issued[demoStudioNord]!;
@@ -221,7 +222,7 @@ void main() {
       received: start.received,
     ), reason: 'the invoice is owed and invoiced; the credit note is neither');
     expect(
-      find.text('${_en.invoicingInvoiceCount(1)} · €120.00'),
+      find.text('${_en.invoicingInvoiceCount(1)} · €40.00'),
       findsOneWidget,
       reason: 'one credit note to pay out',
     );
@@ -364,7 +365,7 @@ void main() {
           e.category == LedgerCategory.refund,
     );
     expect(refunds, hasLength(1), reason: 'the refund is recorded once');
-    expect(refunds.single.amountCents, demoReleasedPackCents);
+    expect(refunds.single.amountCents, demoReleasedPack.priceCents);
     await _backHome(tester);
     expect(
       _card(tester),

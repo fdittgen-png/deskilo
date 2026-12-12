@@ -60,6 +60,10 @@
   "@vatAccountHint": {
     "description": "Explains the VAT account and its default"
   },
+  "vatAccountHintOther": "Where the accounting export books collected VAT.",
+  "@vatAccountHintOther": {
+    "description": "#4833 the VAT account hint outside France, where the export has no default account"
+  },
   "vatServiceRate": "VAT rate",
   "@vatServiceRate": {
     "description": "VAT rate picker in the service and package editors"

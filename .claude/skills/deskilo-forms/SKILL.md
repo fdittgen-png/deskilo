@@ -13,7 +13,7 @@ left and only lets the counts fall.
 
 | The person is… | Use | Why |
 |---|---|---|
-| filing one record from where they are (an expense, a payment, a request) | `AppFormSheet` via `showAppFormSheet` | stays in context; pinned footer; refused submits keep it open |
+| filing one record from where they are (an expense, a payment, a request) | `AppFormSheet` via `showScopedFormSheet` (reads providers) or `showAppFormSheet` | stays in context; pinned footer; refused submits keep it open |
 | confirming one choice, or typing one value | `AlertDialog` (no kit needed beyond `AppTextField`) | a dialog is a question, not a form |
 | configuring something with several steps that depend on each other | the wizard (`wizard_scaffold.dart`, `wizard_form_layout.dart`) | progress, back/next, one decision per step |
 | maintaining a long-lived settings object (identity, legal, invoicing) | a screen with `FormSection`s | room for sections, help dots per field |
@@ -25,7 +25,8 @@ The identity and address form is ONE form: `PersonalInfoForm`
 
 ```dart
 final fields = FormControllers({'name': item.name});   // no N declarations
-await showAppFormSheet(context, AppFormSheet(
+// #4910: the sheet's own ref, never the page's (a page rebuilt under it breaks it)
+await showScopedFormSheet(context, (ref) => AppFormSheet(
   title: l10n.newThingTitle,
   submitLabel: l10n.save,
   submitKey: const ValueKey('thing-save'),
@@ -95,7 +96,7 @@ the real failing width and state in a regression test before changing layout.
       `dart run tool/recorder_vocabulary.dart`).
 - [ ] A help dot (and its anchor in the guides) on anything a person could misread
       (`deskilo-documentation`).
-- [ ] A workspace parameter? `web/setup.html` in the same PR (hard rule).
+- [ ] A workspace parameter? Its point in the configurator (setup step) in the same PR (hard rule).
 - [ ] New functionality behind a `WorkspaceFeature` (lifetime rule).
 - [ ] Keys on every control the recorder or a test drives (`recorder_keys_test`).
 - [ ] 48dp targets, a label on every field, the error under its field.

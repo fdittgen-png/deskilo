@@ -8,70 +8,108 @@ import 'package:flutter/foundation.dart';
 
 import '../../application/issue_month.dart';
 import '../../application/issue_month_readiness.dart';
+import '../../domain/invoice_missing.dart';
 
 class MonthFlowState extends ChangeNotifier {
-  MonthFlowState(Iterable<String> memberIds) : _selected = {...memberIds};
+  MonthFlowState(Iterable<String> memberIds) : _wanted = {...memberIds};
 
-  final Set<String> _selected;
+  /// Who the person wants in the run: everyone at first, then their own ticks.
+  /// A read never changes it; it only decides who of them can go (#4948).
+  final Set<String> _wanted;
   final Map<String, MonthLineProgress> _progress = {};
   MonthReadiness _readiness = const MonthReadiness({});
   MonthIssueReport? _report;
   bool _busy = false;
 
-  bool isSelected(String memberId) => _selected.contains(memberId);
-  Set<String> get selected => Set.unmodifiable(_selected);
+  /// #4948 -- the read each customer waits for; an answer of an older read is dropped.
+  final Map<String, int> _asked = {};
+  int _reads = 0;
+
+  /// #4948 -- whether [memberId] is in the run: wanted, and verified by its own check.
+  bool isSelected(String memberId) => _wanted.contains(memberId) && isEligible(memberId);
+  Set<String> get selected => {for (final id in _wanted) if (isEligible(id)) id};
   MonthLineProgress? progressOf(String memberId) => _progress[memberId];
   MonthReadiness get readiness => _readiness;
   MonthIssueReport? get report => _report;
   bool get busy => _busy;
 
-  /// Customers a read blocked by themselves: unticked by the read, and the
-  /// only ones a later read may tick again.
-  final Set<String> _blocked = {};
+  /// #4948 -- verified: its check answered and names nothing of the customer's own (a gap of the business
+  /// stops every row at once, at the action), and it has a name. Pending, unknown or blocked never are.
+  bool isEligible(String memberId) =>
+      switch (_readiness.lines[memberId]) { ReadinessReady() || ReadinessMissing() => true, _ => false } &&
+      !needsFix(memberId);
+
+  /// #4948 -- its check has not answered yet.
+  bool isChecking(String memberId) => !_readiness.lines.containsKey(memberId) && !needsFix(memberId);
+
+  /// #4948 -- its check failed: not known, so not in the run until checked again.
+  bool isUnchecked(String memberId) => _readiness.lines[memberId] is ReadinessUnknown && !needsFix(memberId);
+
+  /// #4948 -- how many wanted customers this run would leave out for want of a check.
+  int get uncheckedCount => [for (final id in _wanted) if (isChecking(id) || isUnchecked(id)) id].length;
 
   /// [memberIds] are about to be read again: what was known of them is set
   /// aside, so a stale answer of one never colours the answer of another.
-  void readingAgain(Iterable<String> memberIds) {
+  /// Returns the read's number, which [readinessArrived] must name.
+  int readingAgain(Iterable<String> memberIds) {
+    final read = ++_reads;
     final again = memberIds.toSet();
+    for (final id in again) {
+      _asked[id] = read;
+    }
     _readiness = MonthReadiness({
       for (final e in _readiness.lines.entries)
         if (!again.contains(e.key)) e.key: e.value,
     });
     notifyListeners();
+    return read;
   }
 
-  /// One customer's readiness arrived. Whoever needs a fix cannot be ticked
-  /// and is unticked; whoever WAS blocked and no longer is, is ticked again.
-  /// Any other read leaves the person's own choice alone: a deliberate
-  /// untick is never undone by a read arriving late or by a re-read.
-  void readinessArrived(String memberId, LineReadiness readiness) {
+  /// #4945 -- the customers without a name: never ticked, never issued, until they are named.
+  Set<String> _unnamed = const {};
+
+  /// Whether [memberId] cannot be issued yet: no name (#4945), or an essential the server names.
+  bool needsFix(String memberId) => _unnamed.contains(memberId) || _readiness.needsFix(memberId);
+
+  /// What [memberId] still lacks, as the server's stable keys; a missing name first.
+  List<String> customerMissing(String memberId) => [
+    if (_unnamed.contains(memberId)) InvoiceMissing.buyerName.wire,
+    for (final k in _readiness.customerMissing(memberId))
+      if (!_unnamed.contains(memberId) || k != InvoiceMissing.buyerName.wire) k,
+  ];
+
+  /// How many customers cannot be issued yet.
+  int get needsFixCount => {..._unnamed, for (final id in _readiness.lines.keys) if (_readiness.needsFix(id)) id}.length;
+
+  /// #4945 -- the customers whose name is blank, as last read.
+  void unnamedAre(Set<String> memberIds) {
+    _unnamed = {...memberIds};
+    notifyListeners();
+  }
+
+  /// One customer's readiness arrived from read number [read]. An answer of
+  /// an older read than the customer's latest is dropped. The person's own
+  /// ticks are never changed by a read: whoever needs a fix or is not
+  /// verified simply is not in the run.
+  void readinessArrived(String memberId, LineReadiness readiness, {required int read}) {
+    if (_asked[memberId] != read) return;
     _readiness = _readiness.with_(memberId, readiness);
-    for (final id in _readiness.lines.keys) {
-      if (_readiness.needsFix(id)) {
-        _selected.remove(id);
-        _blocked.add(id);
-      } else if (_blocked.remove(id)) {
-        _selected.add(id);
-      }
-    }
     notifyListeners();
   }
 
-  /// Ticks or unticks a customer; a customer who needs a fix stays unticked.
+  /// Ticks or unticks a customer; only a verified customer can be ticked.
   void toggle(String memberId, {required bool on}) {
-    if (_busy || _readiness.needsFix(memberId)) return;
-    on ? _selected.add(memberId) : _selected.remove(memberId);
+    if (_busy || (on && !isEligible(memberId))) return;
+    on ? _wanted.add(memberId) : _wanted.remove(memberId);
     notifyListeners();
   }
 
-  /// Ticks every free customer, or none when they all were ticked.
+  /// Ticks every verified customer of [free], or none when they all were ticked.
   void toggleAll(Iterable<String> free) {
     if (_busy) return;
-    final ids = free.toList();
-    final all = ids.isNotEmpty && ids.every(_selected.contains);
-    _selected
-      ..clear()
-      ..addAll(all ? const <String>[] : ids);
+    final ids = [for (final id in free) if (isEligible(id)) id];
+    final all = ids.isNotEmpty && ids.every(_wanted.contains);
+    all ? _wanted.removeAll(ids) : _wanted.addAll(ids);
     notifyListeners();
   }
 

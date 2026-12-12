@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 920" width="1400" height="920" role="img" aria-label="The Me space and connected businesses, drawn from the Demo. Ada Lindqvist's Me lists every business she belongs to: the organisation Atelier du Marché, headed by Pézenas (France, euros) with houses in Leipzig, London, New York, Zurich and Milan, each in its own currency, and Kraków added as a house abroad; and, outside the organisation, the Berlin practice and Studio Brighton, which she also owns. Bruno Kessler's Me lists the houses he is a member of and the two businesses he owns, Kessler Conseil and the Épicerie du Marché. Party links join businesses: the Atelier's supplier record for mats is linked to Kessler Conseil, and the Berlin practice's teacher Bruno Kessler is linked to Kessler Conseil with his hours shared. The public directory lists other places, such as Le Quai Numérique in Sète and La Fabrique des Halles in Béziers, which either person can find in Discover. Each business keeps its own records, currency and permissions; Me only gathers what the person may see." font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a2abc0"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/></marker>
+<marker id="l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60a5fa"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0902c"/></marker>
+</defs>
+<rect width="1400" height="920" fill="#0f1420"/>
+<text x="700.0" y="40" font-size="22" fill="#eef1f8" text-anchor="middle" font-weight="700">One person, many businesses: the Me space in the Demo</text>
+<text x="700.0" y="64" font-size="14" fill="#a2abc0" text-anchor="middle">Each business keeps its own records, currency and rights. Me gathers what the person may see.</text>
+<rect x="30" y="100" width="250" height="300" rx="12" fill="#a78bfa" fill-opacity="0.1" stroke="#a78bfa" stroke-width="1.5"/>
+<circle cx="70" cy="142" r="22" fill="#a78bfa"/>
+<text x="70" y="148" font-size="18" fill="#0f1420" text-anchor="middle" font-weight="700">A</text>
+<text x="102" y="138" font-size="16" fill="#eef1f8" text-anchor="start" font-weight="700">Ada Lindqvist</text>
+<text x="102" y="156" font-size="12" fill="#a78bfa" text-anchor="start" font-weight="600">Me · one account</text>
+<text x="52" y="196" font-size="12.5" fill="#eef1f8" text-anchor="start">• My places: houses + her own</text>
+<text x="52" y="219" font-size="12.5" fill="#eef1f8" text-anchor="start">• Next up across all of them</text>
+<text x="52" y="242" font-size="12.5" fill="#eef1f8" text-anchor="start">• Needs you: requests, bills</text>
+<text x="52" y="265" font-size="12.5" fill="#eef1f8" text-anchor="start">• Calendar of every business</text>
+<text x="52" y="288" font-size="12.5" fill="#eef1f8" text-anchor="start">• Shared meetings</text>
+<text x="52" y="311" font-size="12.5" fill="#eef1f8" text-anchor="start">• Subscribe from Outlook/Apple</text>
+<text x="52" y="334" font-size="12.5" fill="#eef1f8" text-anchor="start">• Totals per currency</text>
+<text x="52" y="357" font-size="12.5" fill="#eef1f8" text-anchor="start">• Who sees me</text>
+<text x="52" y="380" font-size="12.5" fill="#eef1f8" text-anchor="start">• Discover · Messages</text>
+<rect x="1120" y="100" width="250" height="300" rx="12" fill="#a78bfa" fill-opacity="0.1" stroke="#a78bfa" stroke-width="1.5"/>
+<circle cx="1160" cy="142" r="22" fill="#a78bfa"/>
+<text x="1160" y="148" font-size="18" fill="#0f1420" text-anchor="middle" font-weight="700">B</text>
+<text x="1192" y="138" font-size="16" fill="#eef1f8" text-anchor="start" font-weight="700">Bruno Kessler</text>
+<text x="1192" y="156" font-size="12" fill="#a78bfa" text-anchor="start" font-weight="600">Me · one account</text>
+<text x="1142" y="196" font-size="12.5" fill="#eef1f8" text-anchor="start">• My places: houses + his own</text>
+<text x="1142" y="219" font-size="12.5" fill="#eef1f8" text-anchor="start">• Classes he teaches</text>
+<text x="1142" y="242" font-size="12.5" fill="#eef1f8" text-anchor="start">• Invoices received</text>
+<text x="1142" y="265" font-size="12.5" fill="#eef1f8" text-anchor="start">• Bills from the Atelier</text>
+<text x="1142" y="288" font-size="12.5" fill="#eef1f8" text-anchor="start">• Calendar · meetings</text>
+<text x="1142" y="311" font-size="12.5" fill="#eef1f8" text-anchor="start">• Who sees me</text>
+<text x="1142" y="334" font-size="12.5" fill="#eef1f8" text-anchor="start">• Discover · Messages</text>
+<text x="1142" y="357" font-size="12.5" fill="#eef1f8" text-anchor="start">• Hide what he does not use</text>
+<rect x="320" y="100" width="760" height="360" rx="12" fill="#2dd4bf" fill-opacity="0.08" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="340" y="128" font-size="16" fill="#2dd4bf" text-anchor="start" font-weight="700">Organisation · Atelier du Marché</text>
+<text x="340" y="147" font-size="12" fill="#a2abc0" text-anchor="start">One head, houses abroad: each a business of its own, figures side by side, never added</text>
+<rect x="615" y="166" width="170" height="66" rx="12" fill="#1b2434" fill-opacity="1" stroke="#2dd4bf" stroke-width="1.5"/>
+<rect x="615" y="166" width="6" height="66" rx="3" fill="#2dd4bf"/>
+<text x="703.0" y="189" font-size="14" fill="#eef1f8" text-anchor="middle" font-weight="700">Pézenas</text>
+<text x="703.0" y="207" font-size="12" fill="#a2abc0" text-anchor="middle">France · EUR</text>
+<text x="703.0" y="223" font-size="11" fill="#2dd4bf" text-anchor="middle" font-style="italic">head · owner</text>
+<rect x="342" y="270" width="136" height="66" rx="12" fill="#1b2434" fill-opacity="1" stroke="#2dd4bf" stroke-width="1.5"/>
+<rect x="342" y="270" width="6" height="66" rx="3" fill="#2dd4bf"/>
+<text x="413.0" y="293" font-size="14" fill="#eef1f8" text-anchor="middle" font-weight="700">Leipzig</text>
+<text x="413.0" y="311" font-size="12" fill="#a2abc0" text-anchor="middle">Germany · EUR</text>
+<text x="413.0" y="327" font-size="11" fill="#2dd4bf" text-anchor="middle" font-style="italic">house</text>
+<path d="M700.0,232 L700.0,250 L410,250 L410,270" fill="none" stroke="#2dd4bf" stroke-width="1.2"/>
+<rect x="488" y="270" width="136" height="66" rx="12" fill="#1b2434" fill-opacity="1" stroke="#2dd4bf" stroke-width="1.5"/>
+<rect x="488" y="270" width="6" height="66" rx="3" fill="#2dd4bf"/>
+<text x="559.0" y="293" font-size="14" fill="#eef1f8" text-anchor="middle" font-weight="700">London</text>
+<text x="559.0" y="311" font-size="12" fill="#a2abc0" text-anchor="middle">United Kingdom · GBP</text>
+<text x="559.0" y="327" font-size="11" fill="#2dd4bf" text-anchor="middle" font-style="italic">house</text>
+<path d="M700.0,232 L700.0,250 L556,250 L556,270" fill="none" stroke="#2dd4bf" stroke-width="1.2"/>
+<rect x="634" y="270" width="136" height="66" rx="12" fill="#1b2434" fill-opacity="1" stroke="#2dd4bf" stroke-width="1.5"/>
+<rect x="634" y="270" width="6" height="66" rx="3" fill="#2dd4bf"/>
+<text x="705.0" y="293" font-size="14" fill="#eef1f8" text-anchor="middle" font-weight="700">New York</text>
+<text x="705.0" y="311" font-size="12" fill="#a2abc0" text-anchor="middle">United States · USD</text>
+<text x="705.0" y="327" font-size="11" fill="#2dd4bf" text-anchor="middle" font-style="italic">house</text>
+<path d="M700.0,232 L700.0,250 L702,250 L702,270" fill="none" stroke="#2dd4bf" stroke-width="1.2"/>
+<rect x="780" y="270" width="136" height="66" rx="12" fill="#1b2434" fill-opacity="1" stroke="#2dd4bf" stroke-width="1.5"/>
+<rect x="780" y="270" width="6" height="66" rx="3" fill="#2dd4bf"/>
+<text x="851.0" y="293" font-size="14" fill="#eef1f8" text-anchor="middle" font-weight="700">Zurich</text>
+<text x="851.0" y="311" font-size="12" fill="#a2abc0" text-anchor="middle">Switzerland · CHF</text>
+<text x="851.0" y="327" font-size="11" fill="#2dd4bf" text-anchor="middle" font-style="italic">house</text>
+<path d="M700.0,232 L700.0,250 L848,250 L848,270" fill="none" stroke="#2dd4bf" stroke-width="1.2"/>
+<rect x="926" y="270" width="136" height="66" rx="12" fill="#1b2434" fill-opacity="1" stroke="#2dd4bf" stroke-width="1.5"/>
+<rect x="926" y="270" width="6" height="66" rx="3" fill="#2dd4bf"/>
+<text x="997.0" y="293" font-size="14" fill="#eef1f8" text-anchor="middle" font-weight="700">Milan</text>
+<text x="997.0" y="311" font-size="12" fill="#a2abc0" text-anchor="middle">Italy · EUR</text>
+<text x="997.0" y="327" font-size="11" fill="#2dd4bf" text-anchor="middle" font-style="italic">house</text>
+<path d="M700.0,232 L700.0,250 L994,250 L994,270" fill="none" stroke="#2dd4bf" stroke-width="1.2"/>
+<rect x="342" y="362" width="230" height="66" rx="12" fill="#1b2434" fill-opacity="1" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="342" y="362" width="6" height="66" rx="3" fill="#2dd4bf"/>
+<text x="460.0" y="385" font-size="14" fill="#eef1f8" text-anchor="middle" font-weight="700">Kraków</text>
+<text x="460.0" y="403" font-size="12" fill="#a2abc0" text-anchor="middle">Poland · PLN</text>
+<text x="460.0" y="419" font-size="11" fill="#2dd4bf" text-anchor="middle" font-style="italic">house abroad, added in one task</text>
+<text x="590" y="385" font-size="12" fill="#a2abc0" text-anchor="start">Travels: roles, booking and validation rules, reminders.</text>
+<text x="590" y="404" font-size="12" fill="#a2abc0" text-anchor="start">Arrives inactive, to be priced: plans, services, packages.</text>
+<text x="590" y="423" font-size="12" fill="#a2abc0" text-anchor="start">Members of one house may ask to join another.</text>
+<rect x="880" y="170" width="180" height="56" rx="12" fill="#64748b" fill-opacity="0.06" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="970" y="193" font-size="13" fill="#a2abc0" text-anchor="middle" font-weight="700">Development twin</text>
+<text x="970" y="211" font-size="11" fill="#a2abc0" text-anchor="middle">of Pézenas · tries, then deploys</text>
+<path d="M880,198 L785,198" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="700.0" y="518" font-size="15" fill="#e0902c" text-anchor="middle" font-weight="700">Businesses outside the organisation</text>
+<rect x="330" y="540" width="200" height="66" rx="12" fill="#1b2434" fill-opacity="1" stroke="#e0902c" stroke-width="1.5"/>
+<rect x="330" y="540" width="6" height="66" rx="3" fill="#e0902c"/>
+<text x="433.0" y="563" font-size="14" fill="#eef1f8" text-anchor="middle" font-weight="700">Berlin practice</text>
+<text x="433.0" y="581" font-size="12" fill="#a2abc0" text-anchor="middle">Germany · EUR · no places</text>
+<text x="433.0" y="597" font-size="11" fill="#e0902c" text-anchor="middle" font-style="italic">Ada owns it</text>
+<rect x="550" y="540" width="200" height="66" rx="12" fill="#1b2434" fill-opacity="1" stroke="#e0902c" stroke-width="1.5"/>
+<rect x="550" y="540" width="6" height="66" rx="3" fill="#e0902c"/>
+<text x="653.0" y="563" font-size="14" fill="#eef1f8" text-anchor="middle" font-weight="700">Studio Brighton</text>
+<text x="653.0" y="581" font-size="12" fill="#a2abc0" text-anchor="middle">United Kingdom · GBP · classes</text>
+<text x="653.0" y="597" font-size="11" fill="#e0902c" text-anchor="middle" font-style="italic">Ada owns it</text>
+<rect x="850" y="540" width="200" height="66" rx="12" fill="#1b2434" fill-opacity="1" stroke="#e0902c" stroke-width="1.5"/>
+<rect x="850" y="540" width="6" height="66" rx="3" fill="#e0902c"/>
+<text x="953.0" y="563" font-size="14" fill="#eef1f8" text-anchor="middle" font-weight="700">Kessler Conseil</text>
+<text x="953.0" y="581" font-size="12" fill="#a2abc0" text-anchor="middle">France · EUR · freelancer</text>
+<text x="953.0" y="597" font-size="11" fill="#e0902c" text-anchor="middle" font-style="italic">Bruno owns it</text>
+<rect x="1070" y="540" width="200" height="66" rx="12" fill="#1b2434" fill-opacity="1" stroke="#e0902c" stroke-width="1.5"/>
+<rect x="1070" y="540" width="6" height="66" rx="3" fill="#e0902c"/>
+<text x="1173.0" y="563" font-size="14" fill="#eef1f8" text-anchor="middle" font-weight="700">Épicerie du Marché</text>
+<text x="1173.0" y="581" font-size="12" fill="#a2abc0" text-anchor="middle">France · EUR · shop</text>
+<text x="1173.0" y="597" font-size="11" fill="#e0902c" text-anchor="middle" font-style="italic">Bruno owns it</text>
+<rect x="320" y="760" width="760" height="130" rx="12" fill="#94a3b8" fill-opacity="0.06" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="340" y="786" font-size="15" fill="#94a3b8" text-anchor="start" font-weight="700">Public directory · found in Discover</text>
+<text x="340" y="807" font-size="12" fill="#a2abc0" text-anchor="start">A page, its conditions, a request to join or a message to the hosts.</text>
+<rect x="340" y="822" width="230" height="54" rx="12" fill="#1b2434" fill-opacity="1" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="340" y="822" width="6" height="54" rx="3" fill="#94a3b8"/>
+<text x="458.0" y="845" font-size="14" fill="#eef1f8" text-anchor="middle" font-weight="700">Le Quai Numérique</text>
+<text x="458.0" y="863" font-size="12" fill="#a2abc0" text-anchor="middle">Sète · coworking</text>
+<rect x="590" y="822" width="230" height="54" rx="12" fill="#1b2434" fill-opacity="1" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="590" y="822" width="6" height="54" rx="3" fill="#94a3b8"/>
+<text x="708.0" y="845" font-size="14" fill="#eef1f8" text-anchor="middle" font-weight="700">La Fabrique des Halles</text>
+<text x="708.0" y="863" font-size="12" fill="#a2abc0" text-anchor="middle">Béziers · association</text>
+<rect x="840" y="822" width="220" height="54" rx="12" fill="#1b2434" fill-opacity="1" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="840" y="822" width="6" height="54" rx="3" fill="#94a3b8"/>
+<text x="953.0" y="845" font-size="14" fill="#eef1f8" text-anchor="middle" font-weight="700">Atelier du Marché</text>
+<text x="953.0" y="863" font-size="12" fill="#a2abc0" text-anchor="middle">its own card, beside them</text>
+<path d="M280,180 L318,180" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#m)"/>
+<rect x="300" y="159" width="140.0" height="18" rx="9" fill="#0f1420" stroke="#a78bfa" stroke-width="1"/>
+<text x="370.0" y="172" font-size="11" fill="#a78bfa" text-anchor="middle" font-weight="600">owner of every house</text>
+<path d="M155,400 L155,573 L328,573" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#m)"/>
+<path d="M155,573 L155,660 L650,660 L650,608" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#m)"/>
+<rect x="133.0" y="487" width="44.0" height="18" rx="9" fill="#0f1420" stroke="#a78bfa" stroke-width="1"/>
+<text x="155.0" y="500" font-size="11" fill="#a78bfa" text-anchor="middle" font-weight="600">owner</text>
+<path d="M155,400 L155,810 L318,810" fill="none" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="6 5" marker-end="url(#m)"/>
+<rect x="120.2" y="767" width="69.6" height="18" rx="9" fill="#0f1420" stroke="#a78bfa" stroke-width="1"/>
+<text x="155.0" y="780" font-size="11" fill="#a78bfa" text-anchor="middle" font-weight="600">discovers</text>
+<path d="M1120,180 L1082,180" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#m)"/>
+<rect x="985.6" y="159" width="114.4" height="18" rx="9" fill="#0f1420" stroke="#a78bfa" stroke-width="1"/>
+<text x="1042.8" y="172" font-size="11" fill="#a78bfa" text-anchor="middle" font-weight="600">member of houses</text>
+<path d="M1245,400 L1245,538" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#m)"/>
+<path d="M1245,500 L950,500 L950,538" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#m)"/>
+<rect x="1223.0" y="457" width="44.0" height="18" rx="9" fill="#0f1420" stroke="#a78bfa" stroke-width="1"/>
+<text x="1245.0" y="470" font-size="11" fill="#a78bfa" text-anchor="middle" font-weight="600">owner</text>
+<path d="M1245,610 L1245,810 L1082,810" fill="none" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="6 5" marker-end="url(#m)"/>
+<rect x="1210.2" y="767" width="69.6" height="18" rx="9" fill="#0f1420" stroke="#a78bfa" stroke-width="1"/>
+<text x="1245.0" y="780" font-size="11" fill="#a78bfa" text-anchor="middle" font-weight="600">discovers</text>
+<path d="M430,608 L430,690 L910,690 L910,610" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#l)"/>
+<rect x="577.6" y="682" width="184.8" height="18" rx="9" fill="#0f1420" stroke="#60a5fa" stroke-width="1"/>
+<text x="670.0" y="695" font-size="11" fill="#60a5fa" text-anchor="middle" font-weight="600">teacher link · hours shared</text>
+<path d="M740.0,462 L740.0,470 L890,470 L890,538" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#l)"/>
+<rect x="760.0" y="451" width="140.0" height="18" rx="9" fill="#0f1420" stroke="#60a5fa" stroke-width="1"/>
+<text x="830.0" y="464" font-size="11" fill="#60a5fa" text-anchor="middle" font-weight="600">supplier link · mats</text>
+<path d="M30,860 L70,860" fill="none" stroke="#a78bfa" stroke-width="2"/>
+<text x="80" y="864" font-size="12" fill="#a2abc0" text-anchor="start">a person: role in a business</text>
+<path d="M30,884 L70,884" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="80" y="888" font-size="12" fill="#a2abc0" text-anchor="start">party link between businesses</text>
+</svg>

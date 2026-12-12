@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3632 (studio S3) -- the booking port, its commands, and what the booking page reads: the next two weeks of sessions
-// and the person's own bookings. The Demo overrides the port.
+// #3632 (studio S3) -- the booking port, its commands, and what the booking page reads: the sessions ahead and the
+// person's own bookings. The Demo overrides the port. #4802 -- as far ahead as the timetable makes them.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/time/clock.dart';
@@ -9,9 +9,7 @@ import '../../workspace/providers/operation_context_providers.dart' show selecte
 import '../application/session_booking_commands.dart';
 import '../data/supabase_session_booking.dart';
 import '../domain/session_booking.dart';
-
-/// How far ahead the booking page lists sessions.
-const _daysAhead = 14;
+import 'session_providers.dart' show sessionWeeksAheadProvider;
 
 /// Where bookings are read and made. The Demo overrides it.
 final sessionBookingPortProvider = Provider<SessionBookingPort>(
@@ -23,12 +21,14 @@ final sessionBookingCommandsProvider = Provider<SessionBookingCommands>(
   (ref) => SessionBookingCommands(ref.watch(sessionBookingPortProvider)),
 );
 
-/// The sessions of [workspaceId] starting in the next [_daysAhead] days.
-final upcomingSessionsProvider = FutureProvider.autoDispose.family<List<BookableSession>, String>((ref, workspaceId) {
+/// The sessions of [workspaceId] from now to the end of the weeks its timetable makes sessions ahead (#4802: a page of
+/// two weeks hid the classes made for the weeks after).
+final upcomingSessionsProvider = FutureProvider.autoDispose.family<List<BookableSession>, String>((ref, workspaceId) async {
   final now = ref.watch(clockProvider).now();
+  final weeks = await ref.watch(sessionWeeksAheadProvider(workspaceId).future);
   return ref
       .watch(sessionBookingPortProvider)
-      .upcoming(workspaceId, from: now, to: now.add(const Duration(days: _daysAhead)));
+      .upcoming(workspaceId, from: now, to: now.add(Duration(days: 7 * weeks)));
 });
 
 /// The bookings of a member of a business.

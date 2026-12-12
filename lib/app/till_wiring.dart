@@ -142,9 +142,14 @@ final Override drawerSettingsFromApp = drawerSettingsProvider.overrideWith((ref)
   );
 });
 
-/// #4373 -- the offline state of a till is kept in the app's secure store, one entry per business.
-final Override tillOfflineStoreFromApp = tillOfflineStoreFactoryProvider.overrideWithValue(
-  (workspaceId) => SecureOfflineStore(const PlatformAuthSecretStore(), workspaceId: workspaceId),
+/// #4373 -- the offline state of a till is kept in the app's secure store, one entry per business (#4960: and per installation,
+/// the host of the server the business is on).
+final Override tillOfflineStoreFromApp = tillOfflineStoreFactoryProvider.overrideWith(
+  (ref) => (workspaceId) => SecureOfflineStore(
+    const PlatformAuthSecretStore(),
+    workspaceId: workspaceId,
+    installation: Uri.parse(ref.read(selectedWorkspaceClientProvider).rest.url).host,
+  ),
 );
 
 /// #4373 -- the till sells offline when the business runs till sessions and has the offline feature on.
@@ -209,6 +214,11 @@ final Override mayLayOutTillsFromApp = mayLayOutTillsProvider.overrideWith(
   (ref) =>
       ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterTillLayout) &&
       ref.watch(myPermissionsProvider).contains(WorkspacePermission.configureTill),
+);
+
+/// #4962 -- who may repair or drop offline data the till cannot read: a member who lays out the tills, named by their id.
+final Override tillOfflineDeciderFromApp = tillOfflineDeciderProvider.overrideWith(
+  (ref) => ref.watch(myPermissionsProvider).contains(WorkspacePermission.configureTill) ? ref.watch(myMemberProvider).value?.id : null,
 );
 
 /// #4454 -- Settings › Devices acts for the open business; its owner is offered the board commands.

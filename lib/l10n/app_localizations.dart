@@ -10355,12 +10355,6 @@ abstract class AppLocalizations {
   /// **'This booking is not yours.'**
   String get bookingNotYours;
 
-  /// Refusal when the member already holds an overlapping active reservation (#412)
-  ///
-  /// In en, this message translates to:
-  /// **'You already have a booking in that period — one place at a time.'**
-  String get bookingOnePlace;
-
   /// #3810 booking refusal DKK33: only upcoming bookings can be edited
   ///
   /// In en, this message translates to:
@@ -10594,6 +10588,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{days, plural, one{A series can cover at most 1 day.} other{A series can cover at most {days} days.}}'**
   String bookingSeriesTooLong(int days);
+
+  /// Refusal when the member already holds as many overlapping active reservations as they may hold at the same time (#412, #4841). Placeholders: {count} (int), the limit in force.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{You already have a booking in that period — one place at a time.} other{You may hold {count} bookings at the same time, and you already hold {count} in that period.}}'**
+  String bookingSimultaneousLimit(int count);
 
   /// #1908 — the hierarchy guard refused: the seat/desk/office/level or a space containing it is reserved in that period
   ///
@@ -19821,6 +19821,12 @@ abstract class AppLocalizations {
   /// **'No purchase document was filed for this request, or you may not see it.'**
   String get eventSourceNotFound;
 
+  /// #4825: a pending request for a whole space, as the decision lists name it
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} asked to book the whole of {place}'**
+  String eventSpaceReservationRequested(String actor, String place);
+
   /// #4295 the notice of a cycle count task open past its due day.
   ///
   /// In en, this message translates to:
@@ -28783,6 +28789,42 @@ abstract class AppLocalizations {
   /// **'Still missing: {blockers}'**
   String instanceBlockersList(String blockers);
 
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'Behind Cloudflare'**
+  String get instanceCallerHeaderCloudflare;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'Which request header names a visitor\'s address, for the per-visitor limit of the availability search. Choose the one your hosting sets and overwrites; with None, only each business\'s ceiling applies.'**
+  String get instanceCallerHeaderExplain;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get instanceCallerHeaderNone;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'Own proxy'**
+  String get instanceCallerHeaderOwnProxy;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'Caller address'**
+  String get instanceCallerHeaderTitle;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'This server does not state it yet.'**
+  String get instanceCallerHeaderUnknown;
+
   /// #977 instance wizard: instanceCheckToken
   ///
   /// In en, this message translates to:
@@ -31470,17 +31512,23 @@ abstract class AppLocalizations {
   /// **'Trade register'**
   String get invoiceLegalRegistrationField;
 
-  /// Legal invoice mentions (#480)
+  /// #4833 the trade register example of the business's country, as its add-on gives it
   ///
   /// In en, this message translates to:
-  /// **'e.g. RCS Saint-Brieuc 680 357 910'**
-  String get invoiceLegalRegistrationHint;
+  /// **'e.g. {example}'**
+  String invoiceLegalRegistrationHint(String example);
 
   /// Association invoicing + VAT regime gate (#484)
   ///
   /// In en, this message translates to:
   /// **'e.g. RNA W123456789 · SIRET if assigned'**
   String get invoiceLegalRegistrationHintAssociation;
+
+  /// #4833 the trade register hint for a business in a country without its own example
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. the register and the number the business is entered under'**
+  String get invoiceLegalRegistrationHintOther;
 
   /// Legal invoice mentions (#480)
   ///
@@ -31782,6 +31830,12 @@ abstract class AppLocalizations {
   /// **'Check again'**
   String get invoiceMonthCheckAgain;
 
+  /// #4948: a customer's readiness check has not answered yet; not in the batch
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get invoiceMonthChecking;
+
   /// #3587 R1-e: leave the result page
   ///
   /// In en, this message translates to:
@@ -31847,6 +31901,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Needs a fix: {missing}'**
   String invoiceMonthNeedsFixLine(String missing);
+
+  /// #4948: a customer's readiness check failed; not in the batch until checked again
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be checked, so it is left out until it is.'**
+  String get invoiceMonthNotChecked;
 
   /// #3587 R1-e: heading of what the server did not issue
   ///
@@ -31925,6 +31985,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invoice {month}'**
   String invoiceMonthTitle(String month);
+
+  /// #4948: how many customers are left out of the run because they are not checked yet
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 not checked yet: left out of this run} other{{count} not checked yet: left out of this run}}'**
+  String invoiceMonthUncheckedCount(int count);
 
   /// #3587 R1-e: reason line when the answer was lost
   ///
@@ -33299,6 +33365,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Legal notes'**
   String get invoicingLegalNotes;
+
+  /// #4860 — the month to invoice: the months that become credit notes (a negative total), their count and amount as a positive figure. {amount} arrives formatted: the amounts per currency, as the app formats money.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 credit note {amount}} other{{count} credit notes {amount}}}'**
+  String invoicingMonthCreditNotes(int count, String amount);
+
+  /// #4860 — the month to invoice: the months that become invoices, their count and amount, never netted with the credit notes. {amount} arrives formatted: the amounts per currency, as the app formats money.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 invoice {amount}} other{{count} invoices {amount}}}'**
+  String invoicingMonthInvoices(int count, String amount);
 
   /// #3587 More menu
   ///
@@ -37509,6 +37587,24 @@ abstract class AppLocalizations {
   /// **'The rates your documents charge'**
   String get masterDataVatDesc;
 
+  /// #4795 master-data lists: the chip keeping the names still in use (not retired)
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get masterListInUse;
+
+  /// #4795 master-data lists: the column of a name's place in the business's order
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get masterListPlace;
+
+  /// #4795 master-data lists: the column saying whether a row is built in, retired or archived
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get masterListState;
+
   /// #1801 mcp_settings
   ///
   /// In en, this message translates to:
@@ -39309,6 +39405,12 @@ abstract class AppLocalizations {
   /// **'Could not save your address. Please try again.'**
   String get meAddressSaveFailed;
 
+  /// The person's avatar in the Me dock and header, which opens the menu with the account, my data and help (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Your account'**
+  String get meAvatarMenu;
+
   /// #3594 what the administrators who invoice or keep the member records see
   ///
   /// In en, this message translates to:
@@ -39555,6 +39657,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} more} other{{count} more}}'**
   String meCalendarMore(int count);
 
+  /// Name of the empty part of a day on the Me › Calendar week: tapping it sets a new meeting that day (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'New meeting on {day}'**
+  String meCalendarNewOn(String day);
+
   /// #4735 the date pane at the desk: open the business the date belongs to
   ///
   /// In en, this message translates to:
@@ -39578,6 +39686,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calendar'**
   String get meCalendarTitle;
+
+  /// Action on a Me › Calendar notice: takes the last move back (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get meCalendarUndo;
 
   /// #3634 Me Next up: the state chip of a class still to come that the person holds a place in
   ///
@@ -39734,6 +39848,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are exploring a demonstration business. Nothing here leaves this device.'**
   String get meDemoSessionBadgeHint;
+
+  /// The greeting at the head of the Me dock, by the person's first name (#4921): friendly and short.
+  ///
+  /// In en, this message translates to:
+  /// **'Hey {name}'**
+  String meDockHello(String name);
+
+  /// The greeting at the head of the Me dock while the person has no name in their profile (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Hey there'**
+  String get meDockHelloNoName;
 
   /// The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)
   ///
@@ -40161,6 +40287,18 @@ abstract class AppLocalizations {
   /// **'The link starts with https://.'**
   String get meMeetingLinkHttps;
 
+  /// Notice when a meeting the person is only a guest of is dragged: only the organiser moves it (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Only its organiser can move this meeting'**
+  String get meMeetingMoveNotYours;
+
+  /// Notice after a meeting was dragged to another day of Me › Calendar; offers Undo (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {day}'**
+  String meMeetingMoved(String day);
+
   /// #4735 M3 the calendar's action and the form's title: set a new meeting
   ///
   /// In en, this message translates to:
@@ -40251,11 +40389,71 @@ abstract class AppLocalizations {
   /// **'You organise it'**
   String get meMeetingYouOrganise;
 
+  /// The Money card's eye: hides every amount on the card again (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Hide amounts'**
+  String get meMoneyHideAll;
+
+  /// Money card, when every business answered and nothing is owed either way (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due'**
+  String get meMoneyNothingDue;
+
+  /// Money card link to Me › My data › Finances (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'My finances'**
+  String get meMoneyOpen;
+
+  /// The Money card's eye: shows every amount on the card, for this view only (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Show amounts'**
+  String get meMoneyShowAll;
+
+  /// Title of the Money card on Me › Today (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get meMoneyTitle;
+
+  /// Money card pill: what businesses still hold for the person (credit), per currency (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'To receive'**
+  String get meMoneyToReceive;
+
+  /// Money card: the businesses whose figures could not be read; never shown as zero (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable: {names}'**
+  String meMoneyUnavailable(String names);
+
   /// Heading above the list of spaces the person belongs to.
   ///
   /// In en, this message translates to:
   /// **'My places'**
   String get meMySpaces;
+
+  /// The button on a Needs-you row for a document to pay: opens it with its payment (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get meNeedsVerbPay;
+
+  /// The button on a Needs-you row for a conversation with unread messages: opens it to reply (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get meNeedsVerbReply;
+
+  /// The button on a Needs-you row for a request the person sent and that waits for a decision: opens it (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get meNeedsVerbView;
 
   /// #3545 D: the one filled action of Next up when nothing is booked: opens the places to book in
   ///
@@ -40509,6 +40707,24 @@ abstract class AppLocalizations {
   /// **'My history and data'**
   String get meSectionMine;
 
+  /// Button on a Needs-you row: hides the item until tomorrow on this device (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me tomorrow'**
+  String get meSnoozeTomorrow;
+
+  /// Action on the notice: brings the snoozed item back to Today (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get meSnoozeUndo;
+
+  /// Notice after a Needs-you item was moved to tomorrow (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to tomorrow'**
+  String get meSnoozed;
+
   /// Shown as a text in me spaces chrome (me).
   ///
   /// In en, this message translates to:
@@ -40665,6 +40881,12 @@ abstract class AppLocalizations {
   /// **'Places'**
   String get meTabSpacesShort;
 
+  /// Me's first destination in the dock and the bar: today's personal overview across every business (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get meTabToday;
+
   /// Me, a business card: label of a test business (#3555: the development banner keeps uxTestSpace)
   ///
   /// In en, this message translates to:
@@ -40676,6 +40898,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Test business: practice bookings and invoices'**
   String get meTestBusinessHint;
+
+  /// Today's Up next card: how soon the next booking starts, shown within the hour before it (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{starting now} one{in {count} min} other{in {count} min}}'**
+  String meUpNextIn(int count);
 
   /// #2552 utility of the personal shell: who sees what of me, and my account.
   ///
@@ -51603,6 +51831,12 @@ abstract class AppLocalizations {
   /// **'Add a question'**
   String get questionsAdd;
 
+  /// #4795 the column of the questions' table naming each question
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get questionsColumn;
+
   /// #1288 the question editor: questionsEmpty
   ///
   /// In en, this message translates to:
@@ -57051,6 +57285,12 @@ abstract class AppLocalizations {
   /// **'Add a role'**
   String get rolesOfSpaceAdd;
 
+  /// #4795 the column of the space's roles table saying what each role may do
+  ///
+  /// In en, this message translates to:
+  /// **'What it may do'**
+  String get rolesOfSpaceColumnMay;
+
   /// #1528 the roles of a space: rolesOfSpaceEmpty
   ///
   /// In en, this message translates to:
@@ -57873,6 +58113,12 @@ abstract class AppLocalizations {
   /// **'New purchase'**
   String get searchActionNewPurchase;
 
+  /// #4936 the desk bar's search field: its accessible name, with the platform's shortcut (Ctrl+K or ⌘K)
+  ///
+  /// In en, this message translates to:
+  /// **'Search ({shortcut})'**
+  String searchFieldName(String shortcut);
+
   /// #3610 search (Ctrl/Cmd+K): searchHint
   ///
   /// In en, this message translates to:
@@ -57884,6 +58130,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Action'**
   String get searchKindAction;
+
+  /// #4936 search (Ctrl/Cmd+K): a booking of today found by the person's name
+  ///
+  /// In en, this message translates to:
+  /// **'Booking today'**
+  String get searchKindBookingToday;
 
   /// #3610 search (Ctrl/Cmd+K): searchKindMember
   ///
@@ -58659,6 +58911,12 @@ abstract class AppLocalizations {
   /// **'{position, plural, one{You are on the waiting list, number {position}. You are told if a place frees up.} other{You are on the waiting list, number {position}. You are told if a place frees up.}}'**
   String sessionBookingJoined(int position);
 
+  /// #4804 the booking page: joined a waiting list, the position not known
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the waiting list. You are told if a place frees up.'**
+  String get sessionBookingJoinedUnnumbered;
+
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
@@ -58730,6 +58988,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{position, plural, one{On the waiting list, number {position}} other{On the waiting list, number {position}}}'**
   String sessionBookingWaitingAt(int position);
+
+  /// #4804 the booking page: a person on a class's waiting list whose position is not known
+  ///
+  /// In en, this message translates to:
+  /// **'On the waiting list'**
+  String get sessionBookingWaitingUnnumbered;
 
   /// #3632 the booking page
   ///
@@ -59120,11 +59384,23 @@ abstract class AppLocalizations {
   /// **'Edit the practitioner'**
   String get sessionPractitionerEdit;
 
+  /// #4800 a practitioner linked to a member who already is one (one practitioner per member)
+  ///
+  /// In en, this message translates to:
+  /// **'This member is already a practitioner of the studio.'**
+  String get sessionPractitionerMemberTaken;
+
   /// #3630 the rooms and practitioners editors: sessionPractitionerName
   ///
   /// In en, this message translates to:
   /// **'Name shown'**
   String get sessionPractitionerName;
+
+  /// #4800 a practitioner saved under a name another active practitioner has
+  ///
+  /// In en, this message translates to:
+  /// **'Another practitioner in use already has this name.'**
+  String get sessionPractitionerNameTaken;
 
   /// #3630 the rooms and practitioners editors: sessionPractitionerNew
   ///
@@ -77743,7 +78019,7 @@ abstract class AppLocalizations {
   /// #4373 drop the unreadable offline data: the warning
   ///
   /// In en, this message translates to:
-  /// **'Sales that were not sent yet are lost for good. Only discard the data after a manager has checked.'**
+  /// **'Sales that were not sent yet will not be sent. A copy stays on this device for checking. Only discard the data after a manager has checked.'**
   String get tillOfflineDiscardBody;
 
   /// #4373 drop the unreadable offline data: confirm
@@ -77764,6 +78040,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 sale stays} other{{count} sales stay}} on this device for a manager.'**
   String tillOfflineKept(int count);
 
+  /// #4962 shown to a cashier without the till manager permission
+  ///
+  /// In en, this message translates to:
+  /// **'A manager decides what happens to it.'**
+  String get tillOfflineManagerDecides;
+
   /// #4373 a line the device holds no price for
   ///
   /// In en, this message translates to:
@@ -77775,6 +78057,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not signed. It is sent to the server when the connection returns.'**
   String get tillOfflineNotSigned;
+
+  /// #4962 read the offline data again
+  ///
+  /// In en, this message translates to:
+  /// **'Read again'**
+  String get tillOfflineReadAgain;
 
   /// #4373 why the server refused an offline sale: BeforeSession
   ///
@@ -77830,6 +78118,12 @@ abstract class AppLocalizations {
   /// **'Recorded offline · sale {seq} of this till'**
   String tillOfflineRecorded(int seq);
 
+  /// #4962 repair inconsistent offline data (manager)
+  ///
+  /// In en, this message translates to:
+  /// **'Repair the offline data'**
+  String get tillOfflineRepair;
+
   /// #4373 the answer of the send: how many sales were recorded
   ///
   /// In en, this message translates to:
@@ -77878,11 +78172,35 @@ abstract class AppLocalizations {
   /// **'The offline data on this device cannot be read. Nothing can be sold offline until a manager decides.'**
   String get tillOfflineUnreadable;
 
+  /// #4962 offline data readable but inconsistent: a manager repairs it
+  ///
+  /// In en, this message translates to:
+  /// **'The offline data on this device can be read but does not add up. A manager repairs it: every sale that can be told apart is kept once and sent.'**
+  String get tillOfflineUnreadableInconsistent;
+
+  /// #4962 offline data from a newer app: update, nothing lost
+  ///
+  /// In en, this message translates to:
+  /// **'The offline data on this device was written by a newer version of the app. Update the app: nothing is lost, and nothing is sold offline until then.'**
+  String get tillOfflineUnreadableNewer;
+
+  /// #4962 the device storage did not answer
+  ///
+  /// In en, this message translates to:
+  /// **'This device\'s storage did not answer. Nothing is sold offline until the offline data is read again.'**
+  String get tillOfflineUnreadableUnavailable;
+
   /// #4373 the till sells offline: how many sales wait on the device
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =0{No sale waits on this device} one{1 sale waits on this device} other{{count} sales wait on this device}}'**
   String tillOfflineWaiting(int count);
+
+  /// #4940 an offline sale could not be saved on the device; paying again keeps it once
+  ///
+  /// In en, this message translates to:
+  /// **'The sale could not be saved on this device. Try again: it is kept only once.'**
+  String get tillOfflineWriteFailed;
 
   /// #4366 the till
   ///
@@ -80725,6 +81043,12 @@ abstract class AppLocalizations {
   /// **'Where the accounting export books collected VAT. Empty = 445710.'**
   String get vatAccountHint;
 
+  /// #4833 the VAT account hint outside France, where the export has no default account
+  ///
+  /// In en, this message translates to:
+  /// **'Where the accounting export books collected VAT.'**
+  String get vatAccountHintOther;
+
   /// Adds an empty rate row
   ///
   /// In en, this message translates to:
@@ -83063,6 +83387,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy ID'**
   String get workspaceCodeCopy;
+
+  /// #4879 the workspace code page in the Demo: in place of the QR code, which would name a real server with a code that exists only in the Demo
+  ///
+  /// In en, this message translates to:
+  /// **'In the Demo, this code joins nobody. Your own workspace shows the QR code your coworkers scan.'**
+  String get workspaceCodeDemoNoQr;
 
   /// Shown as the title in workspace code screen (workspace), and 1 other place.
   ///

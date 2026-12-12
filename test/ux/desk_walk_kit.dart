@@ -38,6 +38,8 @@ import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/application/receivables_answers.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/book_chart.dart';
+import 'package:deskilo/features/money/domain/customer_order.dart';
+import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/fee_band.dart';
 import 'package:deskilo/features/money/domain/guest_pass.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
@@ -70,6 +72,8 @@ import 'package:deskilo/features/workspace/domain/member_note.dart';
 import 'package:deskilo/features/workspace/domain/organisation_overview.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_field.dart';
+import 'package:deskilo/features/workspace/domain/workspace_role.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/report_pages.dart';
 import 'package:deskilo/features/workspace/providers/instance_providers.dart';
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
@@ -575,6 +579,10 @@ const List<Type> walkRowTypes = [
               RecordsHeader<BillingParty>,
               RecordRow<Member>,
               RecordsHeader<Member>,
+              RecordRow<CustomerQuote>, // #4795
+              RecordsHeader<CustomerQuote>,
+              RecordRow<CustomerOrder>,
+              RecordsHeader<CustomerOrder>,
               RecordRow<FeeBand>,
               RecordsHeader<FeeBand>,
               RecordRow<BookExport>,
@@ -597,6 +605,10 @@ const List<Type> walkRowTypes = [
               RecordsHeader<PurchaseSummary>,
               RecordRow<OverviewHouse>,
               RecordsHeader<OverviewHouse>,
+              RecordRow<WorkspaceField>, // #4795 slice 3
+              RecordsHeader<WorkspaceField>,
+              RecordRow<WorkspaceRole>,
+              RecordsHeader<WorkspaceRole>,
             ];
 
 const List<Type> walkTableTypes = [
@@ -611,6 +623,8 @@ const List<Type> walkTableTypes = [
               RecordsHeader<BillingParty>,
               RecordsHeader<BookAccount>, // #4645
               RecordsHeader<RentablePlace>, // #4690
+              RecordsHeader<CustomerQuote>, // #4795
+              RecordsHeader<CustomerOrder>,
               RecordsHeader<Member>,
               RecordsHeader<FeeBand>,
               RecordsHeader<BookExport>,
@@ -623,6 +637,8 @@ const List<Type> walkTableTypes = [
               RecordsHeader<PurchaseOrder>,
               RecordsHeader<OverviewHouse>,
               RecordsHeader<PurchaseSummary>,
+              RecordsHeader<WorkspaceField>, // #4795 slice 3
+              RecordsHeader<WorkspaceRole>,
             ];
 
 /// The address the router holds after the page was opened.
@@ -897,7 +913,10 @@ const walkWithoutWayBack = <String, String>{
 /// what is missing.
 String? wayBackProblem(WidgetTester tester) {
   bool shown(String key) => find.byKey(ValueKey(key)).evaluate().isNotEmpty;
-  if (shown('desk-navigation') || shown('desk-rail') || shown('shell-bar-surface') || shown('me-sidebar')) return null;
+  if (shown('desk-navigation') || shown('desk-rail') || shown('shell-bar-surface') || shown('me-sidebar') ||
+      shown('me-rail') || shown('me-bar')) {
+    return null;
+  }
   // Me's own destinations at the bottom, where its menu preference is off
   if (find.byType(NavigationBar).evaluate().isNotEmpty) return null;
   final icons = {Icons.menu.codePoint, Icons.menu_open.codePoint, Icons.arrow_back.codePoint, Icons.close.codePoint};
