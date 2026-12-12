@@ -237,6 +237,9 @@ void main() {
     for (final tab in MeTab.navigation) {
       expect(_key(tab.destinationKey), findsOneWidget, reason: tab.wire);
     }
+    // The avatar menu's entries follow the destinations, below the fold of a short window.
+    await tester.scrollUntilVisible(_key('me-menu-data'), 100,
+        scrollable: find.descendant(of: _key('me-drawer'), matching: find.byType(Scrollable)));
     await _tap(tester, _key('me-menu-data'));
     expect(router.state.uri.path, '/me/data');
     expect(_key('me-drawer'), findsNothing);
@@ -329,14 +332,16 @@ void main() {
     final router = await _pumpOn(tester, workspace: twoSpaces());
     await goTo(tester, router, '/me');
     final me = tester.element(find.byType(MePersonalShell));
-    expect(Theme.of(me).colorScheme.primary, PersonalTheme.light.primary);
-    expect(Theme.of(me).scaffoldBackgroundColor, PersonalTheme.light.canvas);
-    expect(PersonalTheme.of(me), PersonalTheme.light);
+    // #4921 -- Me wears the Me tokens, and the personal table it carries is in Me's colours.
+    expect(Theme.of(me).colorScheme.primary, MeTokens.light.accent);
+    expect(Theme.of(me).scaffoldBackgroundColor, MeTokens.light.canvas);
+    expect(Theme.of(me).extension<MeTokens>(), same(MeTokens.light));
+    expect(PersonalTheme.of(me).primary, MeTokens.light.accent);
     await goTo(tester, router, '/reserve');
     final space = tester.element(find.byType(ShellScreen));
-    expect(Theme.of(space).colorScheme.primary,
-        isNot(PersonalTheme.light.primary));
+    expect(Theme.of(space).colorScheme.primary, isNot(MeTokens.light.accent));
     expect(Theme.of(space).extension<PersonalTheme>(), isNull);
+    expect(Theme.of(space).extension<MeTokens>(), isNull);
   });
 }
 
