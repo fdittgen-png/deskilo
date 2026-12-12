@@ -17,6 +17,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/calendar/calendar_item.dart' show CalendarGroup;
 import '../../../core/files/file_delivery.dart';
 import '../../../core/files/file_delivery_notice.dart';
+import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -26,21 +27,23 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/time/personal_day.dart';
 import '../../../core/ui/adaptive/window_class.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/calendar/calendar_group_style.dart';
 import '../../../core/ui/calendar/calendar_month_grid.dart';
 import '../../../core/ui/calendar/calendar_view.dart';
 import '../../../core/ui/calendar/calendar_view_bar.dart';
 import '../../../core/ui/calendar/calendar_week_strip.dart';
-import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/kit/page_back_button.dart';
+import '../application/me_meeting_commands.dart';
 import '../domain/me_calendar.dart';
 import '../domain/me_calendar_feed.dart';
 import '../domain/me_functions.dart';
 import '../providers/me_calendar_providers.dart';
 import 'desk/me_calendar_desk.dart';
 import 'me_calendar_feed_sheet.dart';
+import 'me_calendar_rows.dart';
 import 'me_calendar_style.dart';
 import 'me_meeting_form.dart';
 import 'me_meeting_sheet.dart';
@@ -74,10 +77,14 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
     _ => (from: s.from, to: s.to),
   };
 
-  void _today(CalendarSelection s, DateTime today) => setState(() {
-    _selection = CalendarSelection(view: s.view, anchor: today, firstWeekday: s.firstWeekday);
-    _day = today;
+  /// The calendar moved to [d] (today, or a day picked on the month), and [d] the day shown.
+  void _jump(CalendarSelection s, DateTime d) => setState(() {
+    _selection = CalendarSelection(view: s.view, anchor: d, firstWeekday: s.firstWeekday);
+    _day = d;
+    _picked = null;
   });
+
+  void _today(CalendarSelection s, DateTime today) => _jump(s, today);
 
   void _filter(String? business, CalendarGroup? group) => setState(() {
     _business = business;
@@ -114,15 +121,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
             key: const ValueKey('me-calendar-new-meeting'),
             tooltip: context.l10n.meMeetingNew,
             icon: const Icon(Icons.group_add_outlined),
-            onPressed: () async {
-              final set = await showMeMeetingForm(
-                context,
-                ref.read(meMeetingCommandsProvider),
-                now: ref.read(clockProvider).now,
-                day: day,
-              );
-              if (set) ref.invalidate(meCalendarProvider);
-            },
+            onPressed: () => unawaited(_newMeeting(day)),
           ),
           if (feed)
           IconButton(
@@ -141,7 +140,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
         ],
       ),
       body: WindowClass.of(context).atLeast(WindowClass.expanded)
-          ? _desk(s, today, day, read, retry)
+          ? _desk(s, today, day, read, retry, meetings: meetings)
           : _phone(s, today, day, read, retry),
     );
   }
@@ -177,7 +176,14 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
       );
 
   /// At the desk: the keys T, ← → and W / M; the period above, the calendar and the date picked below.
-  Widget _desk(CalendarSelection s, DateTime today, DateTime day, AsyncValue<List<MeCalendarItem>> read, VoidCallback retry) {
+  Widget _desk(
+    CalendarSelection s,
+    DateTime today,
+    DateTime day,
+    AsyncValue<List<MeCalendarItem>> read,
+    VoidCallback retry, {
+    required bool meetings,
+  }) {
     return ShortcutScope(
       handlers: {
         AppShortcutId.today: () => _today(s, today),
@@ -185,11 +191,14 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
         AppShortcutId.nextPeriod: () => _select(s.shifted(1)),
         AppShortcutId.viewWeek: () => _select(s.withView(CalendarView.week)),
         AppShortcutId.viewMonth: () => _select(s.withView(CalendarView.month)),
+        // #4921 -- N sets a meeting on the day shown; the undo key takes the last move back
+        if (meetings) AppShortcutId.newRecord: () => unawaited(_newMeeting(day)),
+        AppShortcutId.undo: () => unawaited(_undoMove()),
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          MeCalendarDeskHeader(selection: s, onSelection: _select, onToday: () => _today(s, today)),
+          MeCalendarDeskHeader(selection: s, onSelection: _select, onToday: () => _today(s, today), onJump: (d) => _jump(s, d)),
           const Divider(height: 1),
           Expanded(
             child: AsyncReadBody<List<MeCalendarItem>>(
@@ -207,12 +216,64 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
                 onFilter: _filter,
                 onPick: (i) => setState(() => _picked = i?.key),
                 onOpen: _open,
+                onDraw: meetings ? (d) => unawaited(_newMeeting(d)) : null,
+                onMove: meetings ? (i, d) => unawaited(_move(i, d)) : null,
               ),
             ),
           ),
         ],
       ),
     );
+  }
+
+  /// A new meeting on [day]: the meeting form, then the calendar read again.
+  Future<void> _newMeeting(DateTime day) async {
+    final set = await showMeMeetingForm(context, ref.read(meMeetingCommandsProvider), now: ref.read(clockProvider).now, day: day);
+    if (set) ref.invalidate(meCalendarProvider);
+  }
+
+  /// #4921 -- the last meeting moved, to take back: its id and by how many days.
+  (String, int)? _lastMove;
+
+  /// Moves the meeting [item] to [to], its times kept, and offers Undo.
+  Future<void> _move(MeCalendarItem item, DateTime to) =>
+      _moveBy(item.id, to.difference(personalDateOf(item.at)).inDays, to: to);
+
+  Future<void> _moveBy(String id, int days, {DateTime? to}) async {
+    final undoing = to == null;
+    if (days == 0) return;
+    final result = await ref.read(meMeetingCommandsProvider).moveByDays(id, days, now: ref.read(clockProvider).now());
+    if (!mounted) return;
+    ref.invalidate(meCalendarProvider);
+    final l10n = context.l10n;
+    if (result == null) return AppSnack.info(context, l10n.meMeetingMoveNotYours, replace: true);
+    if (result.outcome != MeMeetingSaved.saved) {
+      return AppSnack.error(
+        context,
+        result.outcome == MeMeetingSaved.past ? l10n.meMeetingStartsFromNow : l10n.meMeetingSaveFailed,
+        replace: true,
+      );
+    }
+    _lastMove = undoing ? null : (id, days);
+    if (to == null) return;
+    AppSnack.info(
+      context,
+      l10n.meMeetingMoved(personalFormatOf(context).dates(DateShape.weekdayMonthDay).format(to)),
+      replace: true,
+      action: SnackBarAction(
+        key: const ValueKey('me-calendar-move-undo'),
+        label: l10n.meCalendarUndo,
+        onPressed: () => unawaited(_undoMove()),
+      ),
+    );
+  }
+
+  /// Takes the last move back.
+  Future<void> _undoMove() async {
+    final last = _lastMove;
+    if (last == null) return;
+    _lastMove = null;
+    await _moveBy(last.$1, -last.$2);
   }
 
   /// The dates on screen as a calendar file, every one in full: the file stays with the person.
@@ -303,7 +364,6 @@ class _MeCalendarBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final businesses = meCalendarBusinesses(items);
-    final order = businesses.keys.toList();
     final shown = meCalendarShown(items, business, group);
     final groupsByDay = <DateTime, Set<CalendarGroup>>{};
     final countsByDay = <DateTime, int>{};
@@ -317,13 +377,8 @@ class _MeCalendarBody extends StatelessWidget {
       key: const ValueKey('me-calendar'),
       padding: AppSpacing.smH,
       children: [
-        AppDropdownField<String?>(
-          key: const ValueKey('me-calendar-business'),
-          label: l10n.meCalendarBusinessFilter,
-          value: business,
-          items: [(null, l10n.meCalendarAllBusinesses), for (final e in businesses.entries) (e.key, e.value)],
-          onChanged: (b) => onFilter(b, group),
-        ),
+        // #4921 -- each business a chip in its own hue, the same hue its dates wear below.
+        MeCalendarBusinessChips(businesses: businesses, business: business, onBusiness: (b) => onFilter(b, group)),
         Wrap(
           spacing: AppSpacing.sm,
           children: [
@@ -370,47 +425,8 @@ class _MeCalendarBody extends StatelessWidget {
             padding: AppSpacing.mdAll,
             child: Text(l10n.meCalendarEmpty, key: const ValueKey('me-calendar-empty')),
           ),
-        for (final i in listed) _MeCalendarRow(item: i, color: meCalendarBusinessColor(Theme.of(context).colorScheme, order, i.businessId), onOpen: onOpen),
+        for (final i in listed) MeCalendarRow(item: i, color: meCalendarBusinessColor(context, i.businessId), onOpen: onOpen),
       ],
-    );
-  }
-}
-
-/// One date: its kind in its business's colour, what it is, when and where, and for a document received its number
-/// and amount.
-class _MeCalendarRow extends StatelessWidget {
-  const _MeCalendarRow({required this.item, required this.color, required this.onOpen});
-
-  final MeCalendarItem item;
-  final Color color;
-  final ValueChanged<MeCalendarItem> onOpen;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final format = personalFormatOf(context);
-    final kind = meCalendarKindLabel(l10n, item.kind);
-    final amount = item.amountMinor;
-    final number = item.number;
-    final money = amount == null ? null : format.moneyNamed(item.currency ?? '').formatMinor(amount);
-    return ListTile(
-      key: ValueKey('me-calendar-item-${item.key}'),
-      leading: CircleAvatar(
-        radius: 18,
-        backgroundColor: color.withValues(alpha: meCalendarTint),
-        foregroundColor: color,
-        child: Icon(calendarGroupIcon(meCalendarGroupOf(item.kind)), size: 20),
-      ),
-      title: Text(item.title.isEmpty ? kind : item.title, maxLines: 2, overflow: TextOverflow.ellipsis),
-      // the amount on a line of its own: beside the title it would take the tile's width on a narrow phone
-      subtitle: Text(
-        [
-          [format.time(item.at), if (item.business.isNotEmpty) item.business, if (item.title.isNotEmpty && kind.isNotEmpty) kind].join(' · '),
-          if (money != null && number != null) l10n.meCalendarInvoiceLine(number, money),
-        ].join('\n'),
-      ),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => onOpen(item),
     );
   }
 }

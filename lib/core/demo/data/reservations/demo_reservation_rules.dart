@@ -59,11 +59,18 @@ void demoEnforceBookingRules(
   // day stays legal.
   if (WorkspaceTime.dateOf(endsAt.subtract(_lastInstant)).isBefore(today) &&
       !allowPast) {
-    throw StateError('the booking lies entirely in the past');
+    // #4842: coded like the server (DKK11), so the refusal says the period is over -- never "taken".
+    throw demoBookingRefusal(
+      message: 'the booking lies entirely in the past',
+      code: DkCode.dkk11,
+    );
   }
   // #600: a walk-up check-in means "I am here NOW".
   if (walkUp && WorkspaceTime.dateOf(startsAt) != today) {
-    throw StateError('a walk-up check-in must start today');
+    throw demoBookingRefusal(
+      message: 'a walk-up check-in must start today',
+      code: DkCode.dkk12,
+    );
   }
   // #634: THE outside-hours gate -- 'off' refuses any window leaving the working day, walk-up or not; 'walkup_only'
   // refuses the same unless it IS a walk-up (#637: spontaneity, not the evening -- a 06:00 walk-in passes too).

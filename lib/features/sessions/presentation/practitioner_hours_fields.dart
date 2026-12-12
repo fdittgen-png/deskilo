@@ -129,6 +129,19 @@ class PractitionerHoursDraft extends ChangeNotifier {
   /// Whether the hours may be saved as they stand.
   bool get valid =>
       weeklyProblems.isEmpty && exceptionProblems.isEmpty && undated.isEmpty;
+
+  /// #4804 -- whether a save was tried: an exception just added shows no "date required" before it.
+  bool get checked => _checked;
+  bool _checked = false;
+
+  /// A save is tried: from now on an exception without a date says so. Whether the hours may be saved.
+  bool check() {
+    if (!_checked) {
+      _checked = true;
+      notifyListeners();
+    }
+    return valid;
+  }
 }
 
 String _problemText(AppLocalizations l10n, HoursProblem problem) =>
@@ -223,7 +236,7 @@ class PractitionerHoursFields extends StatelessWidget {
                   label: l10n.sessionHoursExceptionDate,
                   value: row.day,
                   isRequired: true,
-                  error: draft.undated.contains(i)
+                  error: draft.checked && draft.undated.contains(i)
                       ? l10n.sessionHoursDateRequired
                       : null,
                   onChanged: (read) => draft._setException(i, (

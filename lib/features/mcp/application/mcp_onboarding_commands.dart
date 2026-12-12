@@ -99,4 +99,13 @@ class McpOnboardingCommands {
       _repository.setLoopbackClients(allowed: allowed);
 
   Future<int> markNoticesRead() => _repository.markNoticeRead();
+
+  /// #4788 -- the header the installation reads a caller's address from.
+  Future<CallerAddressHeader?> callerAddressHeader() =>
+      _repository.callerAddressHeader();
+
+  /// #4788 -- the operator states it (aal2).
+  Future<CallerAddressHeader> setCallerAddressHeader(
+    CallerAddressHeader header,
+  ) => _repository.setCallerAddressHeader(header);
 }
