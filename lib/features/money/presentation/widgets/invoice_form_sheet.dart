@@ -62,7 +62,8 @@ Future<void> showInvoiceIssueSheet(
   final repo = ref.read(invoiceQueriesProvider);
   // One instant for the whole sheet: the month ceiling and the default
   // period must not straddle a midnight (or month) tick.
-  final now = ref.read(clockProvider).now();
+  // #4949 -- the business's today (its calendar), for the preselected month and the picker's bounds
+  final now = ref.read(businessDateOfProvider)(ref.read(clockProvider).now());
   // #4058 — a task: a sheet on a phone, a side task at the desk; what was
   // chosen survives a resize, and leaving with changes asks.
   final result = await showTask<
