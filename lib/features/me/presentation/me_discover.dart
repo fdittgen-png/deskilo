@@ -163,7 +163,10 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
   Future<void> _classes() async {
     await MePeek.show<void>(
       context,
-      builder: (_) => ClassDirectoryBody(workspace: null, title: context.l10n.sessionBookingTitle),
+      builder: (_) => classDirectoryBody(
+        workspace: null,
+        title: context.l10n.sessionBookingTitle,
+      ),
     );
     if (mounted) ref.invalidate(meCalendarProvider);
   }
@@ -174,7 +177,11 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
     children: [
       // #4921 S9 -- classes are one of Discover's own pills, and their directory opens in the peek, as a place does
       Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(MeSpace.s4, MeSpace.s3, MeSpace.s4, 0),
+        padding: const EdgeInsetsDirectional.only(
+          start: MeSpace.s4,
+          top: MeSpace.s3,
+          end: MeSpace.s4,
+        ),
         child: Align(
           alignment: AlignmentDirectional.centerStart,
           child: FilledButton.tonalIcon(
@@ -182,7 +189,9 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
             style: FilledButton.styleFrom(
               backgroundColor: MeTokens.of(context).accentTint,
               foregroundColor: MeTokens.of(context).accent,
-              shape: const RoundedRectangleBorder(borderRadius: MeRadius.pillAll),
+              shape: const RoundedRectangleBorder(
+                borderRadius: MeRadius.pillAll,
+              ),
               minimumSize: const Size(0, MeLayout.minTarget),
             ),
             icon: const Icon(Icons.self_improvement),

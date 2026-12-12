@@ -33,7 +33,7 @@ class ClassDirectoryButton extends StatelessWidget {
       await showTask<void>(
       context,
       size: TaskSize.standard,
-      builder: (_) => ClassDirectoryBody(workspace: workspace, title: title),
+      builder: (_) => _Directory(workspace: workspace, title: title),
       );
       if (context.mounted) onClosed?.call();
     }
@@ -47,17 +47,20 @@ class ClassDirectoryButton extends StatelessWidget {
 
 /// The class directory itself, with its own close and refresh row: the workspace opens it in a task window, Me in its
 /// peek (#4921). [workspace] null is the person's directory of classes to book; [booking] opens on that booking.
-class ClassDirectoryBody extends ConsumerStatefulWidget {
-  const ClassDirectoryBody({required this.workspace, required this.title, this.booking, super.key});
+Widget classDirectoryBody({required String? workspace, required String title, String? booking}) =>
+    _Directory(workspace: workspace, title: title, booking: booking);
+
+class _Directory extends ConsumerStatefulWidget {
+  const _Directory({required this.workspace, required this.title, this.booking});
   final String? booking;
   final String? workspace;
   final String title;
 
   @override
-  ConsumerState<ClassDirectoryBody> createState() => _ClassDirectoryBodyState();
+  ConsumerState<_Directory> createState() => _DirectoryState();
 }
 
-class _ClassDirectoryBodyState extends ConsumerState<ClassDirectoryBody> {
+class _DirectoryState extends ConsumerState<_Directory> {
   static const page = 50;
   int offset = 0;
   bool busy = false;

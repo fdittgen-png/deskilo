@@ -8,7 +8,6 @@ import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:deskilo/features/me/presentation/kit/me_tokens.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
-import 'package:deskilo/features/sessions/presentation/class_directory_panel.dart';
 import 'package:deskilo/features/sessions/providers/class_directory_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -123,7 +122,7 @@ void main() {
       await goTo(tester, router, '/me/discover');
       await tester.tap(_key('me-discover-classes'));
       await tester.pumpAndSettle();
-      expect(_inPeek(find.byType(ClassDirectoryBody)), findsOneWidget);
+      expect(_inPeek(_key('class-directory-refresh')), findsOneWidget);
     });
   }
 }
