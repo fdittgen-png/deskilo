@@ -176,5 +176,14 @@
   "tillOfflineTooLarge": "This total is too large for one sale: split it into several.",
   "@tillOfflineTooLarge": {
     "description": "#4942 an offline sale whose total is above what a sale holds exactly"
+  },
+  "tillOfflineReportSession": "Session offline since {since}",
+  "@tillOfflineReportSession": {
+    "description": "#4941 the answer of the send: the heading of one till session, named by when it went offline",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
   }
 }

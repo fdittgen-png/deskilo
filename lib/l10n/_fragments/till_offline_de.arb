@@ -152,5 +152,6 @@
   "tillOfflineReadAgain": "Erneut lesen",
   "tillOfflineRepair": "Offline-Daten reparieren",
   "tillOfflineManagerDecides": "Was damit geschieht, entscheidet eine Leitung.",
-  "tillOfflineTooLarge": "Diese Summe ist für einen Verkauf zu groß: Teilen Sie sie auf mehrere auf."
+  "tillOfflineTooLarge": "Diese Summe ist für einen Verkauf zu groß: Teilen Sie sie auf mehrere auf.",
+  "tillOfflineReportSession": "Sitzung offline seit {since}"
 }

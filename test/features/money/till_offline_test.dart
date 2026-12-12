@@ -30,6 +30,8 @@ class _Port implements TillOfflinePort {
   Future<OfflineList> list(String workspaceId, {required String sessionId}) async => const OfflineList(sales: [], gaps: []);
 }
 
+int _accepted(List<OfflineSessionSync>? s) => s!.fold(0, (a, x) => a + x.acceptedCount);
+
 void main() {
   var n = 0;
   TillOfflineQueue make(FaultyOfflineStore store) => TillOfflineQueue(store: store, newRequestId: () => 'req-${++n}');
@@ -101,14 +103,16 @@ void main() {
     }
     final ids = q.pending.map((s) => s.requestId).toList();
     final port = _Port()..refuseSeq = {2};
-    final answer = (await q.sync(port, workspaceId: 'w', minorDigits: 2))!;
+    final answer = (await q.sync(port, workspaceId: 'w', minorDigits: 2))!.single;
     expect(port.sent.single.map((s) => s.requestId), ids);
     expect(answer.acceptedCount, 2);
     expect(answer.refused.single.seq, 2);
     expect(answer.refused.single.reason, 'price');
     expect(q.pending, isEmpty);
     expect(q.offlineSince, isNull);
-    expect(store.text, isNot(contains('request_id')), reason: 'no sale stays on the device once the server answered');
+    expect(store.text, isNot(contains('"sales":[{')), reason: 'no sale waits on the device once the server answered');
+    await q.reported([answer]);
+    expect(store.text, isNot(contains('request_id')), reason: 'the answer leaves the device once it has been read');
   });
 
   test('a connection that fails loses nothing: the same request ids go again, the sequence goes on', () async {
@@ -116,13 +120,13 @@ void main() {
     final q = await ready(store);
     await q.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '1')], cashGivenMinor: 120, now: t0);
     final port = _Port()..fail = true;
-    await expectLater(q.sync(port, workspaceId: 'w', minorDigits: 2), throwsStateError);
+    expect((await q.sync(port, workspaceId: 'w', minorDigits: 2))!.single.failure, isA<StateError>());
     expect(q.pending, hasLength(1));
     final again = make(store);
     await again.load();
     expect(again.pending.single.requestId, q.pending.single.requestId, reason: 'the queue survives a restart');
     port.fail = false;
-    expect((await again.sync(port, workspaceId: 'w', minorDigits: 2))!.acceptedCount, 1);
+    expect(_accepted(await again.sync(port, workspaceId: 'w', minorDigits: 2)), 1);
     await again.goOffline(sessionId: 's1', now: t0);
     final next = await again.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '1')], cashGivenMinor: 120, now: t0);
     expect(next.seq, 2, reason: 'the numbers of one session are never reused after a sync');
@@ -146,7 +150,7 @@ void main() {
     await q.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '2')], cashGivenMinor: 240, now: t0);
     final port = _Port();
     final answer = await q.sync(port, workspaceId: 'w', minorDigits: 2);
-    expect(answer!.acceptedCount, 2);
+    expect(_accepted(answer), 2);
     expect(port.sessions, ['s1', 's2']);
     expect(q.hasPending, false);
   });
@@ -157,7 +161,11 @@ void main() {
     await q.goOffline(sessionId: 's2', now: t0);
     await q.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '2')], cashGivenMinor: 240, now: t0);
     final port = _Port()..failSession = 's1';
-    await expectLater(q.sync(port, workspaceId: 'w', minorDigits: 2), throwsStateError);
+    final answer = (await q.sync(port, workspaceId: 'w', minorDigits: 2))!;
+    expect(answer.map((s) => s.sessionId), ['s1', 's2']);
+    expect(answer.first.failure, isA<StateError>());
+    expect(answer.first.kept, 1);
+    expect(answer.last.acceptedCount, 1, reason: 'the session that went through is reported, not lost with the other');
     expect(port.sessions, ['s2']);
     expect(q.hasPending, true);
     await q.goOffline(sessionId: 's1', now: t0);

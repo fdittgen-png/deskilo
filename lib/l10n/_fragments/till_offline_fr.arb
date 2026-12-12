@@ -152,5 +152,6 @@
   "tillOfflineReadAgain": "Relire",
   "tillOfflineRepair": "Réparer les données hors ligne",
   "tillOfflineManagerDecides": "Un responsable décide de ce qu'il en advient.",
-  "tillOfflineTooLarge": "Ce total est trop grand pour une seule vente : répartissez-le sur plusieurs."
+  "tillOfflineTooLarge": "Ce total est trop grand pour une seule vente : répartissez-le sur plusieurs.",
+  "tillOfflineReportSession": "Session hors ligne depuis {since}"
 }

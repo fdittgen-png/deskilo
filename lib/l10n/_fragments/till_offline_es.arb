@@ -152,5 +152,6 @@
   "tillOfflineReadAgain": "Volver a leer",
   "tillOfflineRepair": "Reparar los datos sin conexión",
   "tillOfflineManagerDecides": "Un responsable decide qué se hace con ellos.",
-  "tillOfflineTooLarge": "Este total es demasiado grande para una sola venta: divídalo en varias."
+  "tillOfflineTooLarge": "Este total es demasiado grande para una sola venta: divídalo en varias.",
+  "tillOfflineReportSession": "Sesión sin conexión desde {since}"
 }

@@ -152,5 +152,6 @@
   "tillOfflineReadAgain": "Rileggi",
   "tillOfflineRepair": "Ripara i dati offline",
   "tillOfflineManagerDecides": "Un responsabile decide cosa farne.",
-  "tillOfflineTooLarge": "Questo totale è troppo grande per una sola vendita: dividetelo in più vendite."
+  "tillOfflineTooLarge": "Questo totale è troppo grande per una sola vendita: dividetelo in più vendite.",
+  "tillOfflineReportSession": "Sessione offline dal {since}"
 }

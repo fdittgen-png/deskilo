@@ -237,6 +237,16 @@ class OfflineSaleResult {
   /// [reason] as this app words it.
   OfflineSaleReason get refusal => OfflineSaleReason.fromWire(reason);
 
+  /// #4941 -- as the server answered it, so an answer not yet read is kept on the device.
+  Map<String, Object?> toJson() => {
+    'seq': seq,
+    'request_id': requestId,
+    'state': accepted ? 'accepted' : 'refused',
+    'reason': reason,
+    'number': number,
+    'replayed': replayed,
+  };
+
   factory OfflineSaleResult.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'offline.result');
     return OfflineSaleResult(
