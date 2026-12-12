@@ -10,18 +10,20 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
 import '../../../app/shell/space_entry.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/text/collation.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/time/personal_day.dart';
 import '../../directory/domain/messenger.dart';
 import '../../directory/presentation/messenger/open_inbox_entry.dart';
 import '../../directory/providers/messenger_providers.dart';
 import '../../workspace/domain/workspace.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/me_functions.dart';
+import '../domain/me_typed_day.dart';
 import '../providers/me_calendar_providers.dart';
 import 'kit/me_command_bar.dart';
 import 'me_meeting_form.dart';
@@ -58,8 +60,8 @@ class MeCommands {
 
   /// What [query] finds, by group: actions, then places, people and the day.
   List<MeCommand> find(String query) {
-    final q = query.toLowerCase();
-    bool hit(String text) => q.isEmpty || text.toLowerCase().contains(q);
+    final q = foldForSearch(query);
+    bool hit(String text) => q.isEmpty || foldForSearch(text).contains(q);
     return [
       ..._actions().where((c) => hit(c.label)),
       if (q.isNotEmpty) ...[
@@ -167,10 +169,10 @@ class MeCommands {
 
   MeCommand? _day(String query) {
     if (!tabs.contains(MeTab.calendar)) return null;
-    final day = dayOf(
+    final day = MeTypedDay.read(
       query,
       Localizations.localeOf(context).toString(),
-      ref.read(clockProvider).now(),
+      year: personalDateOf(ref.read(clockProvider).now()).year,
     );
     if (day == null) return null;
     final l10n = context.l10n;
@@ -179,31 +181,8 @@ class MeCommands {
       group: l10n.meCommandDays,
       icon: Icons.calendar_today_outlined,
       label: l10n.meCommandOpenDay(personalFormatOf(context).date(day)),
-      run: () => context.go(
-        '${MeTab.calendar.path}?day=${DateFormat('yyyy-MM-dd').format(day)}',
-      ),
+      run: () =>
+          context.go('${MeTab.calendar.path}?day=${MeTypedDay.address(day)}'),
     );
-  }
-
-  /// The day [text] names: an ISO date, or [locale]'s short date with or without its year (then this year, from [now]).
-  static DateTime? dayOf(String text, String locale, DateTime now) {
-    final t = text.trim();
-    if (t.length < 3 || !t.contains(RegExp('[0-9]'))) return null;
-    final iso = RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(t)
-        ? DateTime.tryParse(t)
-        : null;
-    if (iso != null) return iso;
-    for (final (format, withYear) in [
-      (DateFormat.yMd(locale), true),
-      (DateFormat.Md(locale), false),
-    ]) {
-      try {
-        final d = format.parseStrict(t);
-        return withYear ? d : DateTime(now.year, d.month, d.day);
-      } on FormatException {
-        continue;
-      }
-    }
-    return null;
   }
 }

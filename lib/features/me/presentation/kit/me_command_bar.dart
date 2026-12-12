@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import 'me_tokens.dart';
 
@@ -125,18 +126,19 @@ class _BarState extends State<_Bar> {
                     const SingleActivator(LogicalKeyboardKey.arrowUp): () =>
                         _move(-1),
                   },
-                  child: TextField(
-                    key: const ValueKey('me-command-field'),
-                    controller: _query,
-                    autofocus: true,
-                    textInputAction: TextInputAction.go,
-                    onChanged: _search,
-                    onSubmitted: (_) => _do(),
-                    decoration: InputDecoration(
-                      hintText: widget.hint,
+                  child: Padding(
+                    padding: const EdgeInsets.all(MeSpace.s3),
+                    // the form kit's field: its label is the hint, what the bar finds
+                    child: AppTextField(
+                      key: const ValueKey('me-command-field'),
+                      controller: _query,
+                      label: '',
+                      hint: widget.hint,
+                      autofocus: true,
+                      textInputAction: TextInputAction.go,
                       prefixIcon: Icon(Icons.search, color: t.accent),
-                      border: InputBorder.none,
-                      contentPadding: const EdgeInsets.all(MeSpace.s4),
+                      onChanged: _search,
+                      onSubmitted: (_) => _do(),
                     ),
                   ),
                 ),
@@ -184,6 +186,7 @@ class _BarState extends State<_Bar> {
                 ),
               ),
             ),
+          // recorder-key-exempt: the row's own tile carries `me-command-<id>`
           _Row(command: c, chosen: i == _chosen, onTap: () => _do(c)),
         ],
       ],

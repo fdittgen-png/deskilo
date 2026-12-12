@@ -252,7 +252,7 @@ StatefulShellRoute _personalShell(RouteEnv env) =>
                   // #3554 — `?kind=` opens Discover narrowed to that kind.
                   initialKind: state.uri.queryParameters['kind'],
                   // #4921 S8 -- `?peek=place:<id>`: the place in the peek
-                  peek: state.uri.queryParameters['peek'],
+                  peek: _query(state, MeDiscover.parameter),
                 ),
               ),
             ),

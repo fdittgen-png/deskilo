@@ -173,20 +173,12 @@ class DeskiloApp extends ConsumerWidget {
                     // and the window title.
                     return ShortcutHost(
                       enabled: keys,
-                      // #4921 — this device's switch for keys without Ctrl/⌘
-                      bareKeys: bareKeysOn(ref),
+                      bareKeys: bareKeysOn(ref), // #4921 — this device's switch
                       dialogContext: navigator,
                       onSearch: () {
                         final at = navigator();
                         if (at == null) return;
-                        unawaited(
-                          openSearch(
-                            at,
-                            router,
-                            later: navigator,
-                            appRef: ref,
-                          ),
-                        );
+                        unawaited(openSearch(at, router, later: navigator, appRef: ref));
                       },
                       child: PageNameScope(
                       path: path,

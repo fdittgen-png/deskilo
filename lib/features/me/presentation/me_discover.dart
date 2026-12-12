@@ -18,7 +18,7 @@ import '../../directory/presentation/public_workspace_view.dart';
 import 'kit/me_peek.dart';
 
 /// The places this session opened in the peek, by id: what a `?peek=place:` address is read from.
-final mePeekedPlacesProvider = Provider<Map<String, PublicWorkspace>>(
+final _peekedPlacesProvider = Provider<Map<String, PublicWorkspace>>(
   (ref) => {},
 );
 
@@ -36,11 +36,14 @@ class MeDiscover extends ConsumerStatefulWidget {
   /// DirectoryScreen.initialKind.
   final String? initialKind;
 
-  /// The address's peek (`place:<id>`), or null.
+  /// The address's peek (`place:<id>`); null or empty: none.
   final String? peek;
 
   /// The address's word for a place in the peek.
   static const String placePeek = 'place:';
+
+  /// The address's parameter of the peek.
+  static const String parameter = 'peek';
 
   @override
   ConsumerState<MeDiscover> createState() => _MeDiscoverState();
@@ -77,7 +80,7 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
     final peek = widget.peek;
     if (peek == null || !peek.startsWith(MeDiscover.placePeek)) return;
     final place = ref.read(
-      mePeekedPlacesProvider,
+      _peekedPlacesProvider,
     )[peek.substring(MeDiscover.placePeek.length)];
     if (place != null) unawaited(_show(peek, place));
   }
@@ -137,8 +140,8 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
   /// Goes to Discover's address with [peek] (null: none), keeping the rest of it.
   void _address(String? peek) {
     final uri = GoRouterState.of(context).uri;
-    final query = {...uri.queryParameters}..remove('peek');
-    if (peek != null) query['peek'] = peek;
+    final query = {...uri.queryParameters}..remove(MeDiscover.parameter);
+    if (peek != null) query[MeDiscover.parameter] = peek;
     context.go(
       Uri(
         path: uri.path,
@@ -148,7 +151,7 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
   }
 
   void _open(PublicWorkspace place) {
-    ref.read(mePeekedPlacesProvider)[place.id] = place;
+    ref.read(_peekedPlacesProvider)[place.id] = place;
     _address('${MeDiscover.placePeek}${place.id}');
   }
 

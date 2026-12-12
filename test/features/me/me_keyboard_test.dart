@@ -8,7 +8,7 @@
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/core/shortcuts/bare_keys_switch.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
-import 'package:deskilo/features/me/presentation/me_commands.dart';
+import 'package:deskilo/features/me/domain/me_typed_day.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -102,7 +102,7 @@ void main() {
       await _ctrlK(tester);
       expect(_key('me-command-bar'), findsOneWidget);
       await tester.enterText(_key('me-command-field'), '2026-12-15');
-      await tester.pumpAndSettle();
+      await tester.pump();
       expect(_key('me-command-day'), findsOneWidget);
       await tester.testTextInput.receiveAction(TextInputAction.go);
       await tester.pumpAndSettle();
@@ -111,7 +111,7 @@ void main() {
 
       await _ctrlK(tester);
       await tester.enterText(_key('me-command-field'), 'Discover');
-      await tester.pumpAndSettle();
+      await tester.pump();
       await tester.tap(_key('me-command-go-discover'));
       await tester.pumpAndSettle();
       expect(router.state.uri.path, '/me/discover');
@@ -211,15 +211,21 @@ void main() {
   );
 
   test('a day is read as the person writes it, or as an ISO date', () {
-    final now = DateTime(2026, 12, 12);
-    expect(MeCommands.dayOf('2026-12-15', 'en', now), DateTime(2026, 12, 15));
+    expect(MeTypedDay.address(DateTime(2026, 12, 5)), '2026-12-05');
     expect(
-      MeCommands.dayOf('12/15/2026', 'en_US', now),
+      MeTypedDay.read('2026-12-15', 'en', year: 2026),
       DateTime(2026, 12, 15),
     );
-    expect(MeCommands.dayOf('15/12/2026', 'fr', now), DateTime(2026, 12, 15));
-    expect(MeCommands.dayOf('15/12', 'fr', now), DateTime(2026, 12, 15));
-    expect(MeCommands.dayOf('Discover', 'en', now), isNull);
-    expect(MeCommands.dayOf('31/02/2026', 'fr', now), isNull);
+    expect(
+      MeTypedDay.read('12/15/2026', 'en_US', year: 2026),
+      DateTime(2026, 12, 15),
+    );
+    expect(
+      MeTypedDay.read('15/12/2026', 'fr', year: 2026),
+      DateTime(2026, 12, 15),
+    );
+    expect(MeTypedDay.read('15/12', 'fr', year: 2026), DateTime(2026, 12, 15));
+    expect(MeTypedDay.read('Discover', 'en', year: 2026), isNull);
+    expect(MeTypedDay.read('31/02/2026', 'fr', year: 2026), isNull);
   });
 }
