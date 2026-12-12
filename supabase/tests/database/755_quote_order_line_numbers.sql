@@ -111,8 +111,8 @@ do $accept$ begin
   perform pg_temp.as_owner(format($s$select public.send_customer_quote_v1(%L, %L, 1, 1)::text$s$,
     pg_temp.u(101), current_setting('q.typed')));
   perform pg_temp.as_owner(format(
-    $s$select public.record_customer_quote_decision_v1(%L, %L, 1, 'accepted', public.workspace_today(%L), 'email', 'mail')::text$s$,
-    pg_temp.u(101), current_setting('q.typed'), pg_temp.u(101)));
+    $s$select public.record_customer_quote_decision_v1(%L, %L, 1, 'accepted', %L::date, 'email', 'mail')::text$s$,
+    pg_temp.u(101), current_setting('q.typed'), public.workspace_today(pg_temp.u(101))));
   perform set_config('o.made', pg_temp.as_owner(format($s$select public.create_order_from_quote_v1(%L, %L) ->> 'order_id'$s$,
     pg_temp.u(101), current_setting('q.typed'))), false);
 end $accept$;

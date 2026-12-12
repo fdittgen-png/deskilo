@@ -33,8 +33,9 @@ void main() {
     final d = CommercialDocumentDraft()..startNumbering(10);
     addTearDown(d.dispose);
     expect(_numbers(d), ['0010']);
-    d.addLine();
-    d.addLine();
+    d
+      ..addLine()
+      ..addLine();
     expect(_numbers(d), ['0010', '0020', '0030']);
   });
 
