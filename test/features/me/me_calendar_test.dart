@@ -123,7 +123,8 @@ void main() {
       expect(find.byKey(const ValueKey('me-calendar-peek-roster')), findsNothing);
       expect(result.opened, isEmpty);
       await tester.tap(find.byKey(const ValueKey('me-calendar-peek-close')));
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
       expect(peek, findsNothing);
     });
 
@@ -136,7 +137,8 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       await tester.tap(find.byKey(const ValueKey('me-calendar-peek-roster')));
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
       expect(records, ['session-7']);
       expect(find.byKey(const ValueKey('me-calendar-peek')), findsNothing);
     });
