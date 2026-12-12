@@ -218,7 +218,7 @@ Le decisioni che incontrerà hanno dei nomi. Ecco che cosa significa ciascuno in
 **Passaggi**
 
 1. Tocchi il **?** accanto a un campo. La guida si apre su quel campo.
-2. Apra [Aiuto](app:/help) e usi **Indice** per saltare. I suggerimenti sulle schermate si possono sfogliare con **Suggerimento successivo**.
+2. Apra [Aiuto](app:/help) e cerchi al suo interno, oppure usi **Indice** per saltare. I suggerimenti sulle schermate si possono sfogliare con **Suggerimento successivo**.
 3. Quando è l'app a non funzionare, apra **Dettagli per l’assistenza** e invii l'anteprima. Vedi [Dettagli per l'assistenza](help:user.advanced.support).
 4. Per una decisione di diritto o di fiscalità, chieda al commercialista. Per la Sua installazione, chieda al suo operatore. Per il modo in cui hanno fatto altri proprietari, chieda alla Sua comunità.
 
