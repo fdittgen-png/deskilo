@@ -48608,6 +48608,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillDrawerCloseAction => 'Contare e chiudere';
 
   @override
+  String get tillDrawerCloseAnyway =>
+      'Chiudere comunque: le vendite restano su questo dispositivo per un responsabile';
+
+  @override
   String get tillDrawerCloseSubmit => 'Chiudere la cassa';
 
   @override
@@ -48886,6 +48890,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillDrawerSellingPlaceStored => 'Un luogo non più in uso';
 
   @override
+  String get tillDrawerSendUnsent => 'Inviarle ora';
+
+  @override
   String get tillDrawerStateClosed => 'Chiusa';
 
   @override
@@ -48964,6 +48971,34 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillDrawerTse => 'Unità di firma';
+
+  @override
+  String tillDrawerUnsent(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vendite',
+      one: '1 vendita',
+    );
+    return '$_temp0 di questa sessione, $amount in contanti, vendute offline su questo dispositivo e non ancora inviate: il contante atteso non le conta.';
+  }
+
+  @override
+  String tillDrawerUnsentExplains(String amount) {
+    return 'Della differenza, $amount è contante venduto su questo dispositivo e non ancora inviato.';
+  }
+
+  @override
+  String get tillDrawerUnsentFirst =>
+      'Inviate prima le vendite di questo dispositivo; finché attendono, chiude solo un responsabile.';
+
+  @override
+  String get tillDrawerUnsentStill =>
+      'Non tutte le vendite sono passate: il resto resta su questo dispositivo.';
+
+  @override
+  String get tillDrawerUnsentUnknown =>
+      'Le vendite offline di questo dispositivo non si possono leggere: il contante venduto offline può mancare dal contante atteso.';
 
   @override
   String get tillFailed => 'La cassa non ha potuto eseguirlo. Riprovi.';

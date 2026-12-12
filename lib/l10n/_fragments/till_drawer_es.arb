@@ -191,5 +191,12 @@
   "tillDrawerEntryPurchaseSearch": "Escriba el proveedor o la referencia.",
   "@tillDrawerEntryPurchaseSearch": {
     "description": "#4632 the paid-out purchase field: how a purchase is found"
-  }
+  },
+  "tillDrawerUnsent": "{count, plural, one{1 venta} other{{count} ventas}} de esta sesión, {amount} en efectivo, vendidas sin conexión en este dispositivo y aún no enviadas: el efectivo esperado no las cuenta.",
+  "tillDrawerUnsentUnknown": "Las ventas sin conexión de este dispositivo no se pueden leer: puede faltar efectivo vendido sin conexión en el efectivo esperado.",
+  "tillDrawerSendUnsent": "Enviarlas ahora",
+  "tillDrawerUnsentStill": "No todas las ventas se enviaron: el resto queda en este dispositivo.",
+  "tillDrawerCloseAnyway": "Cerrar de todos modos: las ventas quedan en este dispositivo para un responsable",
+  "tillDrawerUnsentFirst": "Envíe primero las ventas de este dispositivo; mientras esperan, solo un responsable cierra.",
+  "tillDrawerUnsentExplains": "De la diferencia, {amount} es efectivo vendido en este dispositivo y aún no enviado."
 }

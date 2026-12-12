@@ -76822,6 +76822,12 @@ abstract class AppLocalizations {
   /// **'Count and close'**
   String get tillDrawerCloseAction;
 
+  /// #4961 the close sheet: a manager closes while offline sales wait
+  ///
+  /// In en, this message translates to:
+  /// **'Close anyway: the sales stay on this device for a manager'**
+  String get tillDrawerCloseAnyway;
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
@@ -77266,6 +77272,12 @@ abstract class AppLocalizations {
   /// **'A place no longer in use'**
   String get tillDrawerSellingPlaceStored;
 
+  /// #4961 the close sheet: button sending the unsent offline sales
+  ///
+  /// In en, this message translates to:
+  /// **'Send them now'**
+  String get tillDrawerSendUnsent;
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
@@ -77409,6 +77421,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Signature unit'**
   String get tillDrawerTse;
+
+  /// #4961 the close sheet: sales of the session this device sold offline and has not sent
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 sale} other{{count} sales}} of this session, {amount} in cash, sold offline on this device and not sent yet: the expected cash does not count them.'**
+  String tillDrawerUnsent(int count, String amount);
+
+  /// #4961 the close sheet: the part of the difference that is unsent offline cash
+  ///
+  /// In en, this message translates to:
+  /// **'Of the difference, {amount} is cash sold on this device and not sent yet.'**
+  String tillDrawerUnsentExplains(String amount);
+
+  /// #4961 the close sheet: why the close is refused while offline sales wait
+  ///
+  /// In en, this message translates to:
+  /// **'Send the sales on this device first; only a manager closes while they wait.'**
+  String get tillDrawerUnsentFirst;
+
+  /// #4961 the close sheet: after a send, some sales still wait
+  ///
+  /// In en, this message translates to:
+  /// **'Not every sale went through: the rest stays on this device.'**
+  String get tillDrawerUnsentStill;
+
+  /// #4961 the close sheet: the device offline state cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'The offline sales on this device cannot be read: cash sold offline may be missing from the expected cash.'**
+  String get tillDrawerUnsentUnknown;
 
   /// #4366 the till
   ///

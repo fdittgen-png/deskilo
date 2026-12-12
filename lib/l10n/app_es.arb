@@ -27883,6 +27883,7 @@
   "tillDrawerCashAction": "Entrada o salida de efectivo",
   "tillDrawerChoose": "¿En qué caja vender?",
   "tillDrawerCloseAction": "Contar y cerrar",
+  "tillDrawerCloseAnyway": "Cerrar de todos modos: las ventas quedan en este dispositivo para un responsable",
   "tillDrawerCloseSubmit": "Cerrar la caja",
   "tillDrawerCloseTitle": "Contar y cerrar {till}",
   "tillDrawerClosedBanked": "Llevado al banco: {amount}.",
@@ -27969,6 +27970,7 @@
   "tillDrawerSellingPlaceBusiness": "El lugar de venta del negocio ({code})",
   "tillDrawerSellingPlaceNote": "Una venta en esta caja toma la mercancía de este lugar y de todos los lugares que dependen de él, primero la que caduca antes. De un lugar contiguo, como una trastienda, no se vende.",
   "tillDrawerSellingPlaceStored": "Un lugar que ya no se usa",
+  "tillDrawerSendUnsent": "Enviarlas ahora",
   "tillDrawerStateClosed": "Cerrada",
   "tillDrawerStateOff": "Desactivada",
   "tillDrawerStateOpen": "Abierta · fondo {float}",
@@ -28038,6 +28040,11 @@
   "@tillDrawerTse": {
     "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
   },
+  "tillDrawerUnsent": "{count, plural, one{1 venta} other{{count} ventas}} de esta sesión, {amount} en efectivo, vendidas sin conexión en este dispositivo y aún no enviadas: el efectivo esperado no las cuenta.",
+  "tillDrawerUnsentExplains": "De la diferencia, {amount} es efectivo vendido en este dispositivo y aún no enviado.",
+  "tillDrawerUnsentFirst": "Envíe primero las ventas de este dispositivo; mientras esperan, solo un responsable cierra.",
+  "tillDrawerUnsentStill": "No todas las ventas se enviaron: el resto queda en este dispositivo.",
+  "tillDrawerUnsentUnknown": "Las ventas sin conexión de este dispositivo no se pueden leer: puede faltar efectivo vendido sin conexión en el efectivo esperado.",
   "tillFailed": "La caja no pudo hacerlo. Inténtelo de nuevo.",
   "tillJournalArchiveBroken": "{count, plural, one{Este archivo no es íntegro: un asiento se borró, cambió o movió, o su firma no es válida.} other{Este archivo no es íntegro: {count} asientos se borraron, cambiaron o movieron, o sus firmas no son válidas.}}",
   "@tillJournalArchiveBroken": {

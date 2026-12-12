@@ -48715,6 +48715,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillDrawerCloseAction => 'Zählen und schließen';
 
   @override
+  String get tillDrawerCloseAnyway =>
+      'Trotzdem schließen: Die Verkäufe bleiben für eine Leitung auf diesem Gerät';
+
+  @override
   String get tillDrawerCloseSubmit => 'Kasse schließen';
 
   @override
@@ -48995,6 +48999,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Ort, der nicht mehr genutzt wird';
 
   @override
+  String get tillDrawerSendUnsent => 'Jetzt senden';
+
+  @override
   String get tillDrawerStateClosed => 'Geschlossen';
 
   @override
@@ -49073,6 +49080,34 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillDrawerTse => 'Signatureinheit';
+
+  @override
+  String tillDrawerUnsent(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Verkäufe',
+      one: '1 Verkauf',
+    );
+    return '$_temp0 dieser Sitzung, $amount in bar, offline auf diesem Gerät verkauft und noch nicht gesendet: Der erwartete Bargeldbestand zählt sie nicht.';
+  }
+
+  @override
+  String tillDrawerUnsentExplains(String amount) {
+    return 'Von der Differenz sind $amount Bargeld, das auf diesem Gerät verkauft und noch nicht gesendet wurde.';
+  }
+
+  @override
+  String get tillDrawerUnsentFirst =>
+      'Senden Sie zuerst die Verkäufe auf diesem Gerät; solange sie warten, schließt nur eine Leitung.';
+
+  @override
+  String get tillDrawerUnsentStill =>
+      'Nicht jeder Verkauf ging durch: Der Rest bleibt auf diesem Gerät.';
+
+  @override
+  String get tillDrawerUnsentUnknown =>
+      'Die Offline-Verkäufe auf diesem Gerät können nicht gelesen werden: Offline verkauftes Bargeld kann im erwarteten Bestand fehlen.';
 
   @override
   String get tillFailed =>

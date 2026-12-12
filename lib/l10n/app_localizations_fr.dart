@@ -48759,6 +48759,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillDrawerCloseAction => 'Compter et fermer';
 
   @override
+  String get tillDrawerCloseAnyway =>
+      'Clôturer quand même : les ventes restent sur cet appareil pour un responsable';
+
+  @override
   String get tillDrawerCloseSubmit => 'Fermer la caisse';
 
   @override
@@ -49038,6 +49042,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillDrawerSellingPlaceStored => 'Un lieu qui n’est plus utilisé';
 
   @override
+  String get tillDrawerSendUnsent => 'Les envoyer maintenant';
+
+  @override
   String get tillDrawerStateClosed => 'Fermée';
 
   @override
@@ -49116,6 +49123,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tillDrawerTse => 'Module de signature';
+
+  @override
+  String tillDrawerUnsent(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ventes',
+      one: '$count vente',
+    );
+    return '$_temp0 de cette session, $amount en espèces, vendues hors ligne sur cet appareil et pas encore envoyées : l\'espèce attendue ne les compte pas.';
+  }
+
+  @override
+  String tillDrawerUnsentExplains(String amount) {
+    return 'De l\'écart, $amount sont des espèces vendues sur cet appareil et pas encore envoyées.';
+  }
+
+  @override
+  String get tillDrawerUnsentFirst =>
+      'Envoyez d\'abord les ventes de cet appareil ; seul un responsable clôture tant qu\'elles attendent.';
+
+  @override
+  String get tillDrawerUnsentStill =>
+      'Toutes les ventes ne sont pas passées : le reste demeure sur cet appareil.';
+
+  @override
+  String get tillDrawerUnsentUnknown =>
+      'Les ventes hors ligne de cet appareil ne peuvent pas être lues : des espèces vendues hors ligne peuvent manquer dans l\'espèce attendue.';
 
   @override
   String get tillFailed => 'La caisse n\'a pas pu le faire. Réessayez.';
