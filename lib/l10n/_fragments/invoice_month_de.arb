@@ -25,5 +25,8 @@
   "invoiceMonthResultSubtitle": "{count, plural, one{Der Kunde sieht sie jetzt in seinem Konto.} other{Jeder Kunde sieht sie jetzt in seinem Konto.}}",
   "invoiceMonthNotIssued": "Konnte nicht ausgestellt werden. Bitte erneut versuchen.",
   "invoiceMonthNeedsFixLine": "Muss ergänzt werden: {missing}",
-  "invoiceMonthLeaveBlocked": "Die Rechnungen werden gerade ausgestellt. Bitte warten Sie, bis es fertig ist."
+  "invoiceMonthLeaveBlocked": "Die Rechnungen werden gerade ausgestellt. Bitte warten Sie, bis es fertig ist.",
+  "invoiceMonthChecking": "Wird geprüft…",
+  "invoiceMonthNotChecked": "Konnte nicht geprüft werden und bleibt außen vor, bis es geprüft ist.",
+  "invoiceMonthUncheckedCount": "{count, plural, one{1 noch nicht geprüft: bleibt bei diesem Lauf außen vor} other{{count} noch nicht geprüft: bleiben bei diesem Lauf außen vor}}"
 }

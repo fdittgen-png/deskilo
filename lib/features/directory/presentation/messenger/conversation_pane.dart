@@ -54,10 +54,14 @@ bool messengerSplits(double width) =>
 /// only once the source that holds it lists it for this person; a link it
 /// does not list, or cannot be asked about, says so and opens nothing.
 class AdaptiveMessenger extends ConsumerStatefulWidget {
-  const AdaptiveMessenger({super.key, this.link});
+  const AdaptiveMessenger({super.key, this.link, this.peerBanner});
 
   /// The raw `conversation` query parameter, when the route carries one.
   final String? link;
+
+  /// A line under the header of a conversation with one person ([peer]), from the page that holds the messenger
+  /// (Me: the businesses we share); none by default.
+  final Widget? Function(String peer)? peerBanner;
 
   @override
   ConsumerState<AdaptiveMessenger> createState() => _AdaptiveMessengerState();
@@ -271,6 +275,7 @@ class _AdaptiveMessengerState extends ConsumerState<AdaptiveMessenger>
           peer: peer,
           onBack: onBack,
           onClose: _close,
+          banner: peer == null ? null : widget.peerBanner?.call(peer),
         );
       case PersonTarget():
         return AccountThread(
@@ -281,6 +286,7 @@ class _AdaptiveMessengerState extends ConsumerState<AdaptiveMessenger>
           conversation: target.conversation,
           onBack: onBack,
           onClose: _close,
+          banner: widget.peerBanner?.call(target.recipient),
         );
     }
   }

@@ -45,9 +45,12 @@ class DirectoryScreen extends ConsumerStatefulWidget {
     this.embedded = false,
     this.focusSearch = false,
     this.initialKind,
+    this.onOpenPlace,
   });
 
   final bool embedded;
+  /// #4921 S7 -- opens a place the holder's way (Me: in the peek); null pushes its page.
+  final void Function(BuildContext context, PublicWorkspace place)? onOpenPlace;
 
   /// #3554 — the kind Discover opens narrowed to (`?kind=`); one the app's
   /// catalogue does not know is ignored.
@@ -177,6 +180,7 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
 
   void _open(PublicWorkspace w) {
     _select(w);
+    if (widget.onOpenPlace case final open?) return open(context, w);
     unawaited(
       publicWorkspacePage.open<void>(
         context,

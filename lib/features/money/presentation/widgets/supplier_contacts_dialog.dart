@@ -70,11 +70,11 @@ class _SupplierContactsDialog extends ConsumerWidget {
     });
     var roleId = contact?.roleId ?? active.firstOrNull?.id;
     var preferred = contact?.preferred ?? false;
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: contact == null ? l10n.supplierContactAdd : l10n.supplierContactEditTitle,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('supplier-contact-save'),
         onDispose: fields.dispose,
         validate: () => {
