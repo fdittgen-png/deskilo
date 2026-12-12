@@ -3,6 +3,8 @@
 // #4532 -- Master data › Accounting export profiles: the numbers an accountant's file needs, kept once for each issuer instead of typed on
 // every export. The owner adds one for an issuer (a site, or the business as a whole), changes its numbers, retires one and brings it back.
 // Nothing is deleted; an export names the profile it started from.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,21 +12,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/master_list_page.dart';
+import '../../../../core/ui/kit/records_table.dart';
+import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/accounting_export_profile_commands.dart';
 import '../../domain/accounting_export_profile.dart';
 import '../../providers/accounting_export_profile_providers.dart';
 import '../../providers/bank_statement_providers.dart' show currentWorkspaceProvider;
 import '../../providers/book_profile_providers.dart' show accountingSystemsScopeProvider;
+import '../widgets/ordered_names_table.dart';
 
 /// What the refusal of a change says.
 String _problemText(AppLocalizations l10n, AccountingExportProfileProblem problem) => switch (problem) {
@@ -44,41 +45,19 @@ class AccountingExportProfilesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final workspace = ref.watch(currentWorkspaceProvider).value;
-    return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.accountingExportProfilesTitle),
-        actions: [HelpDot(l10n.accountingExportProfilesTitle, anchor: MoneyHelpAnchor.moneyAccountingExportProfiles)],
+    // #4795 slice 3 -- a Records page: a profile per issuer in a table, the worded "New profile" in the bar
+    return MasterListPage(
+      title: l10n.accountingExportProfilesTitle,
+      intro: l10n.accountingExportProfilesSubtitle,
+      create: ListNew(
+        key: const ValueKey('export-profile-add'),
+        label: l10n.accountingExportProfileAdd,
+        onPressed: workspace == null ? null : () => _Editor.open(context, ref, workspace.id, null),
       ),
-      floatingActionButton: workspace == null
-          ? null
-          : FloatingActionButton.extended(
-              key: const ValueKey('export-profile-add'),
-              onPressed: () => _Editor.open(context, ref, workspace.id, null),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.accountingExportProfileAdd),
-            ),
-      body: workspace == null
-          ? const SizedBox.shrink()
-          : SingleChildScrollView(
-              padding: AppSpacing.gutterAll,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(l10n.accountingExportProfilesSubtitle),
-                      const FormGap(),
-                      AsyncReadBody<List<AccountingExportProfile>>.part(
-                        value: ref.watch(accountingExportProfilesProvider(workspace.id)),
-                        onRetry: () => ref.invalidate(accountingExportProfilesProvider(workspace.id)),
-                        data: (all) => _Lists(workspaceId: workspace.id, workspaceName: workspace.name, all: all),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+      actions: [HelpDot(l10n.accountingExportProfilesTitle, anchor: MoneyHelpAnchor.moneyAccountingExportProfiles)],
+      table: workspace == null
+          ? const LoadingView()
+          : _Profiles(workspaceId: workspace.id, workspaceName: workspace.name),
     );
   }
 }
@@ -96,7 +75,7 @@ const _fDebtor = 'debtor';
 const _fCreditor = 'creditor';
 const _fCost = 'cost';
 
-/// What the page does: the sheet of a profile, and the changes the cards make.
+/// What the page does: the sheet of a profile, and what the server refused of a change.
 abstract final class _Editor {
   static Future<void> done(BuildContext context, WidgetRef ref, String workspaceId, AccountingExportProfileProblem? problem) async {
     ref.invalidate(accountingExportProfilesProvider(workspaceId));
@@ -127,9 +106,9 @@ abstract final class _Editor {
       costCentre: fields.text(_fCost).trim(),
       voucherLinks: links,
     );
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: profile == null ? l10n.accountingExportProfileNewTitle : l10n.accountingExportProfileEditTitle,
         submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
         submitKey: const ValueKey('export-profile-save'),
@@ -175,68 +154,81 @@ abstract final class _Editor {
   }
 }
 
-class _Lists extends ConsumerWidget {
-  const _Lists({required this.workspaceId, required this.workspaceName, required this.all});
+/// The profiles as a records table: the issuer, its two numbers and whether retired; a row opens its profile.
+class _Profiles extends ConsumerWidget {
+  const _Profiles({required this.workspaceId, required this.workspaceName});
 
   final String workspaceId;
   final String workspaceName;
-  final List<AccountingExportProfile> all;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final commands = ref.read(accountingExportProfileCommandsProvider);
     final names = _issuerNames(ref, l10n);
-    final active = [for (final p in all) if (!p.retired) p];
-    final retired = [for (final p in all) if (p.retired) p];
-    if (active.isEmpty && retired.isEmpty) return Text(l10n.accountingExportProfilesEmpty, key: const ValueKey('export-profiles-none'));
-
+    final read = ref.watch(accountingExportProfilesProvider(workspaceId));
+    String issuer(AccountingExportProfile p) => names[p.siteId] ?? workspaceName;
     Future<void> retire(AccountingExportProfile p, {required bool retired}) async {
       final problem = await commands.setRetired(workspaceId, p.id, retired: retired);
       if (context.mounted) await _Editor.done(context, ref, workspaceId, problem);
     }
 
-    String summary(AccountingExportProfile p) =>
-        l10n.accountingExportProfileSummary(p.settings.consultantNumber, p.settings.clientNumber);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final p in active)
-          Card(
-            key: ValueKey('export-profile-${p.id}'),
-            child: ListTile(
-              key: ValueKey('export-profile-open-${p.id}'),
-              title: Text(names[p.siteId] ?? workspaceName),
-              subtitle: Text(summary(p)),
-              onTap: () => _Editor.open(context, ref, workspaceId, p),
-              trailing: IconButton(
-                key: ValueKey('export-profile-retire-${p.id}'),
-                tooltip: l10n.expenseCategoryRetire,
-                icon: const Icon(Icons.archive_outlined),
-                onPressed: () => retire(p, retired: true),
-              ),
-            ),
-          ),
-        if (retired.isNotEmpty) ...[
-          const FormGap.large(),
-          Text(l10n.accountingExportProfileRetiredSection, style: Theme.of(context).textTheme.titleSmall),
-          const FormGap.small(),
-          for (final p in retired)
-            Card(
-              key: ValueKey('export-profile-${p.id}'),
-              child: ListTile(
-                title: Text(names[p.siteId] ?? workspaceName),
-                subtitle: Text(l10n.expenseCategoryRetiredMark),
-                trailing: TextButton(
-                  key: ValueKey('export-profile-restore-${p.id}'),
-                  onPressed: () => retire(p, retired: false),
-                  child: Text(l10n.expenseCategoryRestore),
-                ),
-              ),
-            ),
-        ],
+    List<RecordAction<AccountingExportProfile>> actions(AccountingExportProfile p) =>
+        retireActions(l10n, retired: p.retired, run: retire);
+    return RecordsTable<AccountingExportProfile>(
+      tableId: 'export-profiles',
+      rows: read.recordRows,
+      state: read.recordsState,
+      error: read.error,
+      onRetry: () => ref.invalidate(accountingExportProfilesProvider(workspaceId)),
+      keyOf: (p) => p.id,
+      searchText: (p) => '${issuer(p)} ${p.settings.consultantNumber} ${p.settings.clientNumber}',
+      onOpen: (p) {
+        if (!p.retired) unawaited(_Editor.open(context, ref, workspaceId, p));
+      },
+      empty: Center(child: Text(l10n.accountingExportProfilesEmpty, key: const ValueKey('export-profiles-none'))),
+      chips: retiredChips(l10n, (p) => p.retired),
+      columns: [
+        RecordColumn(
+          id: 'issuer',
+          label: l10n.accountingExportProfileIssuer,
+          flex: 3,
+          hideable: false,
+          sortKey: (p) => issuer(p).toLowerCase(),
+          cell: (_, p) => Text(issuer(p), key: ValueKey('export-profile-open-${p.id}'), overflow: TextOverflow.ellipsis),
+        ),
+        RecordColumn(
+          id: 'consultant',
+          label: l10n.datevConsultantNumber,
+          flex: 2,
+          sortKey: (p) => p.settings.consultantNumber,
+          cell: (_, p) => Text(p.settings.consultantNumber),
+        ),
+        RecordColumn(
+          id: 'client',
+          label: l10n.datevClientNumber,
+          flex: 2,
+          sortKey: (p) => p.settings.clientNumber,
+          cell: (_, p) => Text(p.settings.clientNumber),
+        ),
+        RecordColumn(
+          id: 'state',
+          label: l10n.masterListState,
+          staysBeside: false,
+          cell: (_, p) => Text(p.retired ? l10n.expenseCategoryRetiredMark : ''),
+        ),
       ],
+      rowActions: actions,
+      cardBuilder: (context, p) => RecordCard<AccountingExportProfile>(
+        key: ValueKey('export-profile-open-${p.id}'),
+        row: p,
+        title: issuer(p),
+        subtitle: p.retired
+            ? l10n.expenseCategoryRetiredMark
+            : l10n.accountingExportProfileSummary(p.settings.consultantNumber, p.settings.clientNumber),
+        actions: actions(p),
+        keyOf: (a) => ValueKey('export-profile-${a.id}-${p.id}'),
+      ),
     );
   }
 }

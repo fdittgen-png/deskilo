@@ -162,9 +162,9 @@ class DocumentsScreen extends ConsumerWidget {
     if (workspace == null) return;
     final draft = _AddDraft();
     final failed = l10n.workspaceGenericError;
-    final saved = await showAppFormSheet(
+    final saved = await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.documentsAdd,
         submitLabel: l10n.commonSave,
         submitKey: const ValueKey('document-save'),

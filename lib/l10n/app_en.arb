@@ -31253,6 +31253,18 @@
   "@masterDataVatDesc": {
     "description": "#4485 one line under the VAT rates card"
   },
+  "masterListInUse": "In use",
+  "@masterListInUse": {
+    "description": "#4795 master-data lists: the chip keeping the names still in use (not retired)"
+  },
+  "masterListPlace": "Place",
+  "@masterListPlace": {
+    "description": "#4795 master-data lists: the column of a name's place in the business's order"
+  },
+  "masterListState": "State",
+  "@masterListState": {
+    "description": "#4795 master-data lists: the column saying whether a row is built in, retired or archived"
+  },
   "mcpApiReference": "API reference",
   "@mcpApiReference": {
     "description": "#1801 mcp_settings"
@@ -42705,6 +42717,10 @@
   "@questionsAdd": {
     "description": "#1288 the question editor: questionsAdd"
   },
+  "questionsColumn": "Question",
+  "@questionsColumn": {
+    "description": "#4795 the column of the questions' table naming each question"
+  },
   "questionsEmpty": "No questions yet.",
   "@questionsEmpty": {
     "description": "#1288 the question editor: questionsEmpty"
@@ -46869,6 +46885,10 @@
   "rolesOfSpaceAdd": "Add a role",
   "@rolesOfSpaceAdd": {
     "description": "#1528 the roles of a space: rolesOfSpaceAdd"
+  },
+  "rolesOfSpaceColumnMay": "What it may do",
+  "@rolesOfSpaceColumnMay": {
+    "description": "#4795 the column of the space's roles table saying what each role may do"
   },
   "rolesOfSpaceEmpty": "No roles yet.",
   "@rolesOfSpaceEmpty": {

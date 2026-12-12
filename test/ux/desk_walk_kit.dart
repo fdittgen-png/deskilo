@@ -72,6 +72,8 @@ import 'package:deskilo/features/workspace/domain/member_note.dart';
 import 'package:deskilo/features/workspace/domain/organisation_overview.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_field.dart';
+import 'package:deskilo/features/workspace/domain/workspace_role.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/report_pages.dart';
 import 'package:deskilo/features/workspace/providers/instance_providers.dart';
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
@@ -603,6 +605,10 @@ const List<Type> walkRowTypes = [
               RecordsHeader<PurchaseSummary>,
               RecordRow<OverviewHouse>,
               RecordsHeader<OverviewHouse>,
+              RecordRow<WorkspaceField>, // #4795 slice 3
+              RecordsHeader<WorkspaceField>,
+              RecordRow<WorkspaceRole>,
+              RecordsHeader<WorkspaceRole>,
             ];
 
 const List<Type> walkTableTypes = [
@@ -631,6 +637,8 @@ const List<Type> walkTableTypes = [
               RecordsHeader<PurchaseOrder>,
               RecordsHeader<OverviewHouse>,
               RecordsHeader<PurchaseSummary>,
+              RecordsHeader<WorkspaceField>, // #4795 slice 3
+              RecordsHeader<WorkspaceRole>,
             ];
 
 /// The address the router holds after the page was opened.
