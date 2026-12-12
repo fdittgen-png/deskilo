@@ -5,6 +5,7 @@
 // opens the same form as at the desk (another hour, room or practitioner, another day of its week, or the date
 // cancelled), which adds one change to the business's draft; the draft's count and Publish stand below the list. New
 // classes, drags and copies stay at the desk.
+import '../../features/reservations/presentation/resource_agenda.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -73,6 +74,7 @@ class PlannerDayPage extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
             child: Row(
               children: [
+                ResourceAgenda(day, compact: true),
                 IconButton(
                   key: const ValueKey('planner-day-prev'),
                   tooltip: l10n.calendarPrevious,

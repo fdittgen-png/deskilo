@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo/features/reservations/presentation/resource_agenda.dart';
+import '../../../projects/projects.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -312,6 +314,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
         body: ControlsFeedBody(feed: feed, controls: [
           const HelpHint(HelpHintId.calendar),
           _decisions(alertsOffered), // #1306, #4055
+          Wrap(children: [ResourceAgenda(_from), ProjectButton(day: _from)]),
           _plainSelector(),
           chips,
         ]),
@@ -321,6 +324,11 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
     final alerts = widget.deskAlerts ?? _alerts;
     final selector = Column(mainAxisSize: MainAxisSize.min, children: [
       ?viewBar,
+      Wrap(children: [
+        ResourceAgenda(_selection.anchor),
+        if (permissions.contains(WorkspacePermission.issueInvoices) && _on(WorkspaceFeature.standaloneInvoicing))
+          ProjectButton(day: _selection.anchor),
+      ]),
       CalendarStepBar(label: _stepLabel(l10n), onStep: _step, onJump: _jump),
       if (_selection.view != CalendarView.agenda) ...[
         CalendarDayPicker(selection: _selection, page: page.value, today: _today, isDayOpen: _isDayOpen, onSelect: _selectDay, dayOf: WorkspaceTime.dateOf),

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo/features/reservations/presentation/resource_agenda.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -478,7 +479,7 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
       ),
     );
     return ReserveHubLayout(
-      header: header,
+      header: Column(mainAxisSize: MainAxisSize.min, children: [ResourceAgenda(_selectedDay), header]),
       view: _view,
       buildView: (view) => switch (view) {
         ReserveView.plan || ReserveView.list =>
