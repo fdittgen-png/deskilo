@@ -211,6 +211,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     }
     // #4795 -- a long task: the form in its column, what the lines come to beside it at the desk
     return LongTaskPage(
+      wideForm: true,
       title: _isNew ? l10n.ordersNew : l10n.orderEditTitle,
       closeKey: const ValueKey('order-editor-close'),
       fallbackAddress: switch (_form.orderId) {
