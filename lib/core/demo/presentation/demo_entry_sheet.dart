@@ -59,13 +59,14 @@ Future<bool> offerDemoEntry(
   WidgetRef ref, {
   DemoLink? link,
   VoidCallback? beforeEnter,
+  bool explained = false,
 }) async {
   if (!ref
       .read(enabledFeaturesSyncProvider)
       .contains(WorkspaceFeature.demoMode)) {
     return false;
   }
-  return _showDemoEntrySheet(context, ref, link, beforeEnter);
+  return _showDemoEntrySheet(context, ref, link, beforeEnter, explained: explained);
 }
 
 /// Explains the demonstration space, and enters it if the visitor agrees.
@@ -78,8 +79,9 @@ Future<bool> _showDemoEntrySheet(
   BuildContext context,
   WidgetRef ref,
   DemoLink? link,
-  VoidCallback? beforeEnter,
-) async {
+  VoidCallback? beforeEnter, {
+  bool explained = false,
+}) async {
   // Already inside the demo, or a visit is open: no second one, and the
   // first return target stands.
   if (ref.read(demoEntryProvider)) return false;
@@ -88,45 +90,10 @@ Future<bool> _showDemoEntrySheet(
   final before = await _identityOrNull(visit);
   if (!context.mounted) return false;
   final route = before == null ? null : visit.currentRoute();
-  final start = await showAppSheet<bool>(
-    context: context,
-    showDragHandle: true,
-    isScrollControlled: true,
-    builder: (context) => SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.xl,
-          0,
-          AppSpacing.xl,
-          AppSpacing.xl,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.demoEntryTitle,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              before == null ? l10n.demoEntryBody : l10n.demoEntryBodySignedIn,
-            ),
-            const SizedBox(height: AppSpacing.xl),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: FilledButton(
-                key: const Key('demo-entry-start'),
-                onPressed: () => Navigator.of(context).pop(true),
-                child: Text(l10n.demoEntryStart),
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
-  if (!(start ?? false) || !context.mounted) return false;
+  // #4795 slice 9 (#4824) -- a page that already explains the Demo (the entry page) enters at once; elsewhere the
+  // sheet explains it and asks. Consent is asked either way.
+  final start = explained || (await _explain(context, signedOut: before == null) ?? false);
+  if (!start || !context.mounted) return false;
   if (ref.read(demoEntryProvider)) return false;
   if (!await _Consent.holds(context, ref, visit, before)) return false;
   if (!context.mounted) return false;
@@ -183,6 +150,49 @@ Future<bool> _showDemoEntrySheet(
   if (link != null) ref.read(pendingDemoLinkProvider.notifier).hold(link);
   ref.read(demoEntryProvider.notifier).enter();
   return true;
+}
+
+/// The sheet that explains the Demo and asks to start it: true when the visitor starts.
+Future<bool?> _explain(BuildContext context, {required bool signedOut}) {
+  final l10n = context.l10n;
+  return showAppSheet<bool>(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (context) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.xl,
+          0,
+          AppSpacing.xl,
+          AppSpacing.xl,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.demoEntryTitle,
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Text(
+              signedOut ? l10n.demoEntryBody : l10n.demoEntryBodySignedIn,
+            ),
+            const SizedBox(height: AppSpacing.xl),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: FilledButton(
+                key: const Key('demo-entry-start'),
+                onPressed: () => Navigator.of(context).pop(true),
+                child: Text(l10n.demoEntryStart),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 /// #3235 — the checks that must still pass after consent.

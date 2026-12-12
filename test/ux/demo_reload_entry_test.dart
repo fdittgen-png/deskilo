@@ -17,7 +17,6 @@ import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -174,11 +173,12 @@ void main() {
       tester.element(find.byType(DeskiloRoot)),
     );
     expect(find.byKey(const Key('demo-entry-start')), findsOneWidget);
-    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    // #4824 -- the entry page is the one explanation: declining is its own way out, no sheet to dismiss
+    await tester.tap(find.byKey(const Key('demo-entry-leave')));
     await _settle(tester);
     expect(tab.value, isNull);
     expect(outer.read(demoEntryProvider), isFalse);
-    expect(outer.read(routerProvider).state.uri.path, '/demo');
+    expect(outer.read(routerProvider).state.uri.path, isNot('/demo'));
   });
 
   testWidgets('a reload creates a fresh fixture and does not restore origin', (

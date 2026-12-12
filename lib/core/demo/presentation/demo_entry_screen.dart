@@ -34,7 +34,7 @@ class DemoEntryScreen extends ConsumerStatefulWidget {
   /// Where the demo starts once the visitor agreed.
   final DemoLink link;
 
-  static const Key openKey = Key('demo-entry-open');
+  static const Key openKey = Key('demo-entry-start'); // #4824 the one start action, as the sheet's elsewhere
   static const Key leaveKey = Key('demo-entry-leave');
 
   @override
@@ -50,16 +50,15 @@ class _DemoEntryScreenState extends ConsumerState<DemoEntryScreen> {
       if (DemoEnvironment.maybeOf(context) != null) {
         // Already exploring: the entry has nothing to offer.
         context.go(kDefaultHome);
-        return;
       }
-      unawaited(_offer());
+      // #4795 slice 9 (#4824) -- the page is the one explanation; no sheet repeats it.
     });
   }
 
   Future<bool> _offer() async {
     final outer = ProviderScope.containerOf(context, listen: false);
     final marker = ref.read(demoReloadMarkerProvider);
-    final entered = await offerDemoEntry(context, ref, link: widget.link);
+    final entered = await offerDemoEntry(context, ref, link: widget.link, explained: true);
     if (!entered) {
       try {
         // A later cancelled offer must not clear a visit that already won.
