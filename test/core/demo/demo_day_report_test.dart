@@ -6,6 +6,7 @@
 // receipts), the takings by tender with the card, the takings by tax rate, the correction and the refund.
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
+import 'package:deskilo/core/demo/seed/demo_money_seed.dart' show demoFrenchVatRates;
 import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/domain/till_drawer.dart';
@@ -22,6 +23,8 @@ void main() {
       currency: 'EUR',
       vatPercent: 20,
       drawer: drawer,
+      // #4819 -- the business's reduced rates: food at the lowest
+      reducedRates: () => [for (final r in demoFrenchVatRates) if (r.groupKey == 'reduced') r.percent],
     );
     final session = await drawer.openSession(
       _ws,

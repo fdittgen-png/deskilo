@@ -131,17 +131,17 @@ TillReadiness demoTillReadiness(String country, {required bool ready}) {
 int demoTillTax(int gross, num vatPercent) =>
     gross - (gross * 100 / (100 + vatPercent)).round();
 
-/// #4819 -- the Demo's food items: their rate is the country's reduced rate for food, not the till's standard one.
+/// #4819 -- the Demo's food items: the rate belongs to the product, and food is taxed at a reduced rate.
 const _foodItems = {'demo-item-beans', 'demo-item-milk', 'demo-item-syrup'};
 
-/// #4819 -- the reduced VAT rate on everyday food, by country (France 5.5 %, Germany 7 %, Italy and Spain 10 %,
-/// Switzerland 2.6 %; zero-rated in the United Kingdom; no VAT in the United States).
-const _foodRates = <String, num>{'FR': 5.5, 'DE': 7, 'IT': 10, 'ES': 10, 'CH': 2.6, 'GB': 0, 'US': 0};
-
-/// #4819 -- the rate of [itemId] sold in [country] at a till whose standard rate is [standard]: the rate belongs
-/// to the product, so food takes the reduced rate and everything else the standard one.
-num demoTillRateFor(String itemId, String country, int standard) =>
-    _foodItems.contains(itemId) ? (_foodRates[country] ?? standard) : standard;
+/// #4819 -- the rate of [itemId] at a till whose standard rate is [standard], given the business's own reduced
+/// rates [reduced]: food takes the lowest of them, anything else (or food where none is set up) the standard one.
+/// No country is named: each business's rates are its own configuration.
+num demoTillRateFor(String itemId, Iterable<num> reduced, int standard) {
+  if (!_foodItems.contains(itemId) || reduced.isEmpty) return standard;
+  // fold, not reduce: the rates may arrive as a List<double> typed as Iterable<num>
+  return reduced.fold<num>(reduced.first, (a, b) => a < b ? a : b);
+}
 
 /// [unit] (minor units of one inventory unit) times [quantity] (an exact decimal text), half away from zero.
 int demoTillTimes(int unit, String quantity) =>
