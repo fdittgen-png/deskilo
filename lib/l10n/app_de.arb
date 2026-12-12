@@ -28276,6 +28276,8 @@
   "tillLotLine": "Charge {code}",
   "tillLotNone": "{item} hat keine Charge zur Auswahl: Es wird so verkauft.",
   "tillLotOnHand": "{quantity} {unit} vorrätig",
+  "tillNeedsConnectionLine": "„{line}“ kann offline nicht so verkauft werden: Es wird verkauft, sobald die Verbindung zurück ist. Der Warenkorb bleibt.",
+  "tillNeedsConnectionSale": "Ein Verkauf an eine Kundin oder einen Kunden oder mit einer Notiz wird nicht offline gemacht: Er erfolgt, sobald die Verbindung zurück ist. Der Warenkorb bleibt.",
   "tillNextCustomer": "Nächster Kunde",
   "tillNotForCounter": "Dieser Artikel ist an der Kasse nicht verkäuflich.",
   "@tillNotForCounter": {

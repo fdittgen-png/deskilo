@@ -48933,6 +48933,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String tillNeedsConnectionLine(String line) {
+    return '“$line” cannot be sold offline as it is: it is sold once the connection is back. The basket is kept.';
+  }
+
+  @override
+  String get tillNeedsConnectionSale =>
+      'A sale to a customer or with a note is not made offline: it is made once the connection is back. The basket is kept.';
+
+  @override
   String get tillNextCustomer => 'Next customer';
 
   @override

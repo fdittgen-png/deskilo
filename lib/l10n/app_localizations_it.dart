@@ -49390,6 +49390,15 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String tillNeedsConnectionLine(String line) {
+    return '«$line» non si può vendere offline così com\'è: si vende quando torna la connessione. Il carrello resta.';
+  }
+
+  @override
+  String get tillNeedsConnectionSale =>
+      'Una vendita a un cliente o con una nota non si fa offline: si fa quando torna la connessione. Il carrello resta.';
+
+  @override
   String get tillNextCustomer => 'Cliente successivo';
 
   @override

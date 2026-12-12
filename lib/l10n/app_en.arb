@@ -63599,6 +63599,19 @@
       }
     }
   },
+  "tillNeedsConnectionLine": "“{line}” cannot be sold offline as it is: it is sold once the connection is back. The basket is kept.",
+  "@tillNeedsConnectionLine": {
+    "description": "#4939 a line an offline sale cannot carry as it is",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "tillNeedsConnectionSale": "A sale to a customer or with a note is not made offline: it is made once the connection is back. The basket is kept.",
+  "@tillNeedsConnectionSale": {
+    "description": "#4939 a sale with a customer or a note is not made offline"
+  },
   "tillNextCustomer": "Next customer",
   "@tillNextCustomer": {
     "description": "#4366 the till"

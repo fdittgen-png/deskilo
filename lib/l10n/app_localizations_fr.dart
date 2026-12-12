@@ -49545,6 +49545,15 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String tillNeedsConnectionLine(String line) {
+    return '« $line » ne peut pas être vendu hors ligne tel quel : il se vend dès que la connexion revient. Le panier est conservé.';
+  }
+
+  @override
+  String get tillNeedsConnectionSale =>
+      'Une vente à un client ou avec une note ne se fait pas hors ligne : elle se fait dès que la connexion revient. Le panier est conservé.';
+
+  @override
   String get tillNextCustomer => 'Client suivant';
 
   @override
