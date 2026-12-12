@@ -258,6 +258,8 @@
     "description": "#3632 the booking page"
   },
   "sessionBookingWaitingAt": "{position, plural, one{Auf der Warteliste, Nummer {position}} other{Auf der Warteliste, Nummer {position}}}",
+  "sessionBookingWaitingUnnumbered": "Auf der Warteliste",
+  "sessionBookingJoinedUnnumbered": "Sie stehen auf der Warteliste. Sie werden benachrichtigt, wenn ein Platz frei wird.",
   "@sessionBookingWaitingAt": {
     "description": "#3632 the booking page",
     "placeholders": {
