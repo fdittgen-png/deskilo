@@ -208,8 +208,8 @@ You want to look around before you commit to anything. The demo is a made-up spa
 
 1. On the sign-in screen, tap **Explore the demo workspace**.
 2. Read the note, then tap **Start exploring**.
-3. Use the strip at the top to choose who you look through: **The owner**, **A member** or **An administrator**. Each tap on the name moves to the next one.
-4. Tap **Reset the demo** to put everything back as it started.
+3. Tap **View as** in the strip at the top to choose who you look through: **The owner**, **An administrator**, **A member** or **The kiosk tablet**, the wall tablet members check in at. The four unfold in the strip, the current one marked.
+4. Tap **Reset the demo** and confirm to put everything back as it started: what you did there is lost.
 5. Tap **Leave the demo** when you are done.
 
 ![](assets/help/images/user-start-demo--bar.en.b8fa17aa9.jpg)
@@ -7996,8 +7996,8 @@ You want to look around before you commit. The demo is an invented space, open t
 
 1. On the sign-in screen, tap **Explore the demo workspace**.
 2. Read the short note, then tap **Start exploring**.
-3. Use **View as** to see the same space as **The owner**, **An administrator** or **A member**.
-4. Tap **Reset the demo** to bring it back as it started, or **Leave the demo**.
+3. Tap **View as** in the strip at the top: the four viewpoints unfold, **The owner**, **An administrator**, **A member** and **The kiosk tablet**, the current one marked. Pick one to see the same space through it.
+4. Tap **Reset the demo** and confirm to bring it back as it started (what you did there is lost), or tap **Leave the demo**.
 
 **Good to know**
 
@@ -10549,8 +10549,8 @@ You want to see the finished product before you make decisions. The demo workspa
 **Steps**
 
 1. On the sign-in screen, tap **Explore the demo workspace**, then **Start exploring**. When you are already signed in, tap **Try it in the demo** on a setup step instead: you stay signed in and the demo opens at that step. See [The demo workspace](help:user.advanced.demo).
-2. Use **View as** to move between **The owner**, **An administrator** and **A member**. Do the three exercises of each person below.
-3. Tap **Reset the demo** when you want it back as it started.
+2. Use **View as** to move between **The owner**, **An administrator** and **A member**, and look once through **The kiosk tablet**, the wall tablet members check in at. Do the three exercises of each person below.
+3. Tap **Reset the demo** and confirm when you want it back as it started: what you did there is lost.
 4. If you opened the demo from your workspace, tap **Return to my workspace** when you finish: you come back to the same setup screen with the choices you had not applied yet. Changes made in the demo never reach your workspace.
 
 *As a member*

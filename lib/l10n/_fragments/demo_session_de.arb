@@ -170,5 +170,6 @@
     }
   },
   "demoNewVersion": "Seit dem Öffnen dieser Seite wurde eine neue Version von DesKilo veröffentlicht. Laden Sie die Seite neu, um die Demo zu öffnen.",
-  "demoReloadPage": "Neu laden"
+  "demoReloadPage": "Neu laden",
+  "demoSessionResetAsk": "Die Demo auf den Anfang zurücksetzen? Was Sie hier getan haben, geht verloren."
 }

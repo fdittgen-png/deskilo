@@ -158,8 +158,8 @@ Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espac
 
 1. En la pantalla de inicio de sesión, toque **Explorar el espacio de demostración**.
 2. Lea la nota y toque **Empezar**.
-3. Use la franja superior para elegir desde qué papel mira: **Propietario**, **Miembro** o **Administrador/a**. Cada toque sobre el nombre pasa al siguiente.
-4. Toque **Reiniciar la demo** para dejarlo todo como estaba al principio.
+3. Toque **Ver como** en la franja superior para elegir desde qué papel mira: **Propietario**, **Administrador/a**, **Miembro** o **La tableta del quiosco**, la tableta de pared donde los miembros registran su llegada. Los cuatro se despliegan en la franja, con el actual marcado.
+4. Toque **Reiniciar la demo** y confirme para dejarlo todo como estaba al principio: lo que hizo allí se pierde.
 5. Toque **Salir de la demo** cuando termine.
 
 <p><img src="images/user-start-demo--bar.es.jpg" width="280"></p>

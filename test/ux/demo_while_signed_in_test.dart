@@ -471,6 +471,8 @@ void main() {
 
     await tester.tap(find.byKey(DemoControls.resetKey));
     await _settle(tester);
+    await tester.tap(find.byKey(DemoControls.resetConfirmKey)); // #4832 reset asks once
+    await _settle(tester);
     expect(
       counting.uses,
       beforeVisit,

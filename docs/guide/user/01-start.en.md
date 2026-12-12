@@ -158,8 +158,8 @@ You want to look around before you commit to anything. The demo is a made-up spa
 
 1. On the sign-in screen, tap **Explore the demo workspace**.
 2. Read the note, then tap **Start exploring**.
-3. Use the strip at the top to choose who you look through: **The owner**, **A member** or **An administrator**. Each tap on the name moves to the next one.
-4. Tap **Reset the demo** to put everything back as it started.
+3. Tap **View as** in the strip at the top to choose who you look through: **The owner**, **An administrator**, **A member** or **The kiosk tablet**, the wall tablet members check in at. The four unfold in the strip, the current one marked.
+4. Tap **Reset the demo** and confirm to put everything back as it started: what you did there is lost.
 5. Tap **Leave the demo** when you are done.
 
 <p><img src="images/user-start-demo--bar.en.jpg" width="280"></p>

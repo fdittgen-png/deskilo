@@ -208,8 +208,8 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 
 1. Sur l'écran de connexion, touchez **Explorer l'espace de démonstration**.
 2. Lisez la note, puis touchez **Commencer**.
-3. Utilisez la bande en haut pour choisir à travers quel regard vous explorez : **Le propriétaire**, **Un membre** ou **Un administrateur**. Chaque appui sur le nom passe au suivant.
-4. Touchez **Réinitialiser la démo** pour tout remettre comme au départ.
+3. Touchez **Voir en tant que** dans la bande en haut pour choisir à travers quel regard vous explorez : **Le propriétaire**, **Un administrateur**, **Un membre** ou **La tablette d’accueil**, la tablette murale où les membres s’enregistrent. Les quatre se déplient dans la bande, l’actuel marqué.
+4. Touchez **Réinitialiser la démo** et confirmez pour tout remettre comme au départ : ce que vous y avez fait est perdu.
 5. Touchez **Quitter la démo** quand vous avez terminé.
 
 ![](assets/help/images/user-start-demo--bar.fr.b8fa17aa9.jpg)
@@ -7996,8 +7996,8 @@ Vous voulez regarder autour de vous avant de vous engager. La démo est un espac
 
 1. Sur l'écran de connexion, touchez **Explorer l'espace de démonstration**.
 2. Lisez la courte note, puis touchez **Commencer**.
-3. Utilisez **Voir en tant que** pour voir le même espace comme **Le propriétaire**, **Un administrateur** ou **Un membre**.
-4. Touchez **Réinitialiser la démo** pour la remettre comme au départ, ou **Quitter la démo**.
+3. Touchez **Voir en tant que** dans la bande en haut : les quatre regards se déplient, **Le propriétaire**, **Un administrateur**, **Un membre** et **La tablette d’accueil**, l’actuel marqué. Choisissez-en un pour voir le même espace à travers lui.
+4. Touchez **Réinitialiser la démo** et confirmez pour la remettre comme au départ (ce que vous y avez fait est perdu), ou touchez **Quitter la démo**.
 
 **Bon à savoir**
 
@@ -10549,8 +10549,8 @@ Vous voulez voir le produit terminé avant de prendre des décisions. L'espace d
 **Étapes**
 
 1. Sur l'écran de connexion, touchez **Explorer l'espace de démonstration**, puis **Commencer**. Si vous êtes déjà connecté, touchez plutôt **L’essayer dans la démo** sur une étape de mise en place : votre connexion est conservée et la démo s'ouvre à cette étape. Voir [L'espace de démonstration](help:user.advanced.demo).
-2. Utilisez **Voir en tant que** pour passer de **Le propriétaire** à **Un administrateur** puis **Un membre**. Faites les trois exercices de chaque personne ci-dessous.
-3. Touchez **Réinitialiser la démo** quand vous voulez la retrouver comme au départ.
+2. Utilisez **Voir en tant que** pour passer de **Le propriétaire** à **Un administrateur** puis **Un membre**, et regardez une fois à travers **La tablette d’accueil**, la tablette murale où les membres s’enregistrent. Faites les trois exercices de chaque personne ci-dessous.
+3. Touchez **Réinitialiser la démo** et confirmez quand vous voulez la retrouver comme au départ : ce que vous y avez fait est perdu.
 4. Si vous avez ouvert la démo depuis votre espace, touchez **Revenir à mon espace** quand vous avez terminé : vous retrouvez le même écran de mise en place, avec les choix que vous n'aviez pas encore appliqués. Les modifications faites dans la démo n'atteignent jamais votre espace.
 
 *En tant que membre*

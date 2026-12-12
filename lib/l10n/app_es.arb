@@ -5499,6 +5499,7 @@
   "@demoSessionReset": {
     "description": "#1375 demo session: demoSessionReset"
   },
+  "demoSessionResetAsk": "¿Devolver la demo a su inicio? Lo que hizo aquí se perderá.",
   "demoSessionResetDone": "La demo ha vuelto a su estado inicial.",
   "@demoSessionResetDone": {
     "description": "#1375 demo session: demoSessionResetDone"

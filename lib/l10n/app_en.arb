@@ -12774,6 +12774,10 @@
   "@demoSessionReset": {
     "description": "#1375 demo session: demoSessionReset"
   },
+  "demoSessionResetAsk": "Put the demo back as it started? What you did here is lost.",
+  "@demoSessionResetAsk": {
+    "description": "#4832 the Demo bar asks once before Reset throws away what the visitor did"
+  },
   "demoSessionResetDone": "The demo is back as it started.",
   "@demoSessionResetDone": {
     "description": "#1375 demo session: demoSessionResetDone"

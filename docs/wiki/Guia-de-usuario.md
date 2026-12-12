@@ -219,8 +219,8 @@ Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espac
 
 1. En la pantalla de inicio de sesión, toque **Explorar el espacio de demostración**.
 2. Lea la nota y toque **Empezar**.
-3. Use la franja superior para elegir desde qué papel mira: **Propietario**, **Miembro** o **Administrador/a**. Cada toque sobre el nombre pasa al siguiente.
-4. Toque **Reiniciar la demo** para dejarlo todo como estaba al principio.
+3. Toque **Ver como** en la franja superior para elegir desde qué papel mira: **Propietario**, **Administrador/a**, **Miembro** o **La tableta del quiosco**, la tableta de pared donde los miembros registran su llegada. Los cuatro se despliegan en la franja, con el actual marcado.
+4. Toque **Reiniciar la demo** y confirme para dejarlo todo como estaba al principio: lo que hizo allí se pierde.
 5. Toque **Salir de la demo** cuando termine.
 
 <p><img src="images/user-start-demo--bar.es.b8fa17aa9.jpg" width="280"></p>
@@ -8458,8 +8458,8 @@ Quiere echar un vistazo antes de comprometerse. La demo es un espacio inventado,
 
 1. En la pantalla de inicio de sesión, pulse **Explorar el espacio de demostración**.
 2. Lea la breve nota y pulse **Empezar**.
-3. Use **Ver como** para ver el mismo espacio como **Propietario**, **Administrador/a** o **Miembro**.
-4. Pulse **Reiniciar la demo** para devolverla a como empezó, o **Salir de la demo**.
+3. Pulse **Ver como** en la franja superior: se despliegan los cuatro puntos de vista, **Propietario**, **Administrador/a**, **Miembro** y **La tableta del quiosco**, con el actual marcado. Elija uno para ver el mismo espacio a través de él.
+4. Pulse **Reiniciar la demo** y confirme para devolverla a como empezó (lo que hizo allí se pierde), o pulse **Salir de la demo**.
 
 **Conviene saber**
 

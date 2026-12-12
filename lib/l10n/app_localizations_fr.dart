@@ -9764,6 +9764,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get demoSessionReset => 'Réinitialiser la démo';
 
   @override
+  String get demoSessionResetAsk =>
+      'Remettre la démo comme au départ ? Ce que vous avez fait ici sera perdu.';
+
+  @override
   String get demoSessionResetDone => 'La démo est revenue à son état initial.';
 
   @override

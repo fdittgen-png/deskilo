@@ -576,8 +576,8 @@ You want to look around before you commit. The demo is an invented space, open t
 
 1. On the sign-in screen, tap **Explore the demo workspace**.
 2. Read the short note, then tap **Start exploring**.
-3. Use **View as** to see the same space as **The owner**, **An administrator** or **A member**.
-4. Tap **Reset the demo** to bring it back as it started, or **Leave the demo**.
+3. Tap **View as** in the strip at the top: the four viewpoints unfold, **The owner**, **An administrator**, **A member** and **The kiosk tablet**, the current one marked. Pick one to see the same space through it.
+4. Tap **Reset the demo** and confirm to bring it back as it started (what you did there is lost), or tap **Leave the demo**.
 
 **Good to know**
 

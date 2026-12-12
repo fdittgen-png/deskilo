@@ -9720,6 +9720,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get demoSessionReset => 'Reimposta la demo';
 
   @override
+  String get demoSessionResetAsk =>
+      'Riportare la demo all\'inizio? Quello che ha fatto qui andrà perso.';
+
+  @override
   String get demoSessionResetDone => 'La demo è tornata come all\'inizio.';
 
   @override

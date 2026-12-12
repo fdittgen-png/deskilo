@@ -9655,6 +9655,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoSessionReset => 'Reset the demo';
 
   @override
+  String get demoSessionResetAsk =>
+      'Put the demo back as it started? What you did here is lost.';
+
+  @override
   String get demoSessionResetDone => 'The demo is back as it started.';
 
   @override

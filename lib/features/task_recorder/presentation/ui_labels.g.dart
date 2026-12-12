@@ -5168,6 +5168,7 @@ Map<String, _Getter> _part10() => {
   'dataReportPartInvoices': (l) => l.dataReportPartInvoices,
   'dataReportPartPurchases': (l) => l.dataReportPartPurchases,
   'decorWall': (l) => l.decorWall,
+  'demoSessionResetAsk': (l) => l.demoSessionResetAsk,
   'deployEntityFeatures': (l) => l.deployEntityFeatures,
   'deploymentJournalEmpty': (l) => l.deploymentJournalEmpty,
   'deploymentToDev': (l) => l.deploymentToDev,

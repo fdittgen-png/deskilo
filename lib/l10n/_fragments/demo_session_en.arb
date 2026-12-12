@@ -200,5 +200,9 @@
   "demoReloadPage": "Reload",
   "@demoReloadPage": {
     "description": "#4831 reloads the page to fetch the published build."
+  },
+  "demoSessionResetAsk": "Put the demo back as it started? What you did here is lost.",
+  "@demoSessionResetAsk": {
+    "description": "#4832 the Demo bar asks once before Reset throws away what the visitor did"
   }
 }
