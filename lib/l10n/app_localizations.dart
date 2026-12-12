@@ -37473,6 +37473,12 @@ abstract class AppLocalizations {
   /// **'No VAT'**
   String get masterDataNoVat;
 
+  /// #4996 the number sequences card on the Master data page
+  ///
+  /// In en, this message translates to:
+  /// **'How each journal numbers its documents: prefix, date, digits and restart'**
+  String get masterDataNumberSequencesDesc;
+
   /// #4522 payment-term profiles: masterDataPaymentTermProfilesDesc
   ///
   /// In en, this message translates to:

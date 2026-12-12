@@ -23957,6 +23957,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get masterDataNoVat => 'Keine MwSt.';
 
   @override
+  String get masterDataNumberSequencesDesc =>
+      'Wie jedes Journal seine Belege nummeriert: Präfix, Datum, Stellen und Neustart';
+
+  @override
   String get masterDataPaymentTermProfilesDesc =>
       'Wann Rechnungen fällig sind: Ihre Profile, eines davon der Standard.';
 

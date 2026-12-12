@@ -23888,6 +23888,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get masterDataNoVat => 'Sin IVA';
 
   @override
+  String get masterDataNumberSequencesDesc =>
+      'Cómo numera cada diario sus documentos: prefijo, fecha, dígitos y reinicio';
+
+  @override
   String get masterDataPaymentTermProfilesDesc =>
       'Cuándo vencen las facturas: sus perfiles, uno de ellos el predeterminado.';
 

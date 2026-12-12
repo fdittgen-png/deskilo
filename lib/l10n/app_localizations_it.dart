@@ -23911,6 +23911,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get masterDataNoVat => 'Senza IVA';
 
   @override
+  String get masterDataNumberSequencesDesc =>
+      'Come ogni registro numera i suoi documenti: prefisso, data, cifre e azzeramento';
+
+  @override
   String get masterDataPaymentTermProfilesDesc =>
       'Quando scadono le fatture: i Suoi profili, uno dei quali predefinito.';
 
