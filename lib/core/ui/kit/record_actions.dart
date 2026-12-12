@@ -24,24 +24,24 @@ class RecordPageAction {
 }
 
 /// Whether a record's actions stand in its bar: from the expanded window class. Below it, in the bottom bar.
-bool recordActionsInBar(BuildContext context) => WindowClass.of(context).atLeast(WindowClass.expanded);
+bool _recordActionsInBar(BuildContext context) => WindowClass.of(context).atLeast(WindowClass.expanded);
 
 /// The bar's main action at the desk: the last of [actions] as `pageBarAction`. Nothing on a phone.
 List<Widget> recordBarActions(BuildContext context, List<RecordPageAction> actions) => [
-  if (recordActionsInBar(context) && actions.isNotEmpty)
+  if (_recordActionsInBar(context) && actions.isNotEmpty)
     pageBarAction(key: actions.last.key, label: actions.last.label, onPressed: actions.last.onPressed),
 ];
 
 /// The other actions at the desk, as the first lines of the More menu. None on a phone, where they are buttons.
 List<PageMoreEntry> recordMoreEntries(BuildContext context, List<RecordPageAction> actions) => [
-  if (recordActionsInBar(context))
+  if (_recordActionsInBar(context))
     for (final a in actions.take(actions.length - 1))
       if (a.onPressed case final run?) PageMoreEntry(key: a.key, label: a.label, onSelected: run),
 ];
 
 /// The bottom bar of a phone: every action, the main one last and filled. Null at the desk or with nothing to do.
 Widget? recordBottomBar(BuildContext context, List<RecordPageAction> actions) {
-  if (recordActionsInBar(context) || actions.isEmpty) return null;
+  if (_recordActionsInBar(context) || actions.isEmpty) return null;
   return BottomActionBar(
     actions: [
       for (final (i, a) in actions.indexed)
