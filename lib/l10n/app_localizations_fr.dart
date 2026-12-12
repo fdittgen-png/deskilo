@@ -37588,7 +37588,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionPractitionerEdit => 'Modifier l\'intervenant';
 
   @override
+  String get sessionPractitionerMemberTaken =>
+      'Ce membre est déjà intervenant du studio.';
+
+  @override
   String get sessionPractitionerName => 'Nom affiché';
+
+  @override
+  String get sessionPractitionerNameTaken =>
+      'Un autre intervenant en activité porte déjà ce nom.';
 
   @override
   String get sessionPractitionerNew => 'Nouvel intervenant';
