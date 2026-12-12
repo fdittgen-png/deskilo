@@ -11523,6 +11523,7 @@
   "invoiceMonthAll": "Alle",
   "invoiceMonthBusinessFix": "Die Angaben Ihres Betriebs sind unvollständig: {missing}",
   "invoiceMonthCheckAgain": "Erneut prüfen",
+  "invoiceMonthChecking": "Wird geprüft…",
   "invoiceMonthDone": "Fertig",
   "invoiceMonthEInvoiceGapsLine": "Die E-Rechnung braucht noch: {what}",
   "@invoiceMonthEInvoiceGapsLine": {
@@ -11543,6 +11544,7 @@
   "invoiceMonthNeedsFix": "Muss ergänzt werden",
   "invoiceMonthNeedsFixCount": "{count, plural, one{1 muss ergänzt werden} other{{count} müssen ergänzt werden}}",
   "invoiceMonthNeedsFixLine": "Muss ergänzt werden: {missing}",
+  "invoiceMonthNotChecked": "Konnte nicht geprüft werden und bleibt außen vor, bis es geprüft ist.",
   "invoiceMonthNotDone": "Nicht erledigt",
   "invoiceMonthNotIssued": "Konnte nicht ausgestellt werden. Bitte erneut versuchen.",
   "invoiceMonthNote": "Eine ausgestellte Rechnung kann nicht mehr geändert werden; ein Fehler wird mit einer Ersatzrechnung korrigiert.",
@@ -11556,6 +11558,7 @@
   "invoiceMonthSelected": "{count, plural, one{1 von {total} ausgewählt · {amount}} other{{count} von {total} ausgewählt · {amount}}}",
   "invoiceMonthStays": "Was nicht erledigt wurde, bleibt unter „Zu erledigen“.",
   "invoiceMonthTitle": "{month} abrechnen",
+  "invoiceMonthUncheckedCount": "{count, plural, one{1 noch nicht geprüft: bleibt bei diesem Lauf außen vor} other{{count} noch nicht geprüft: bleiben bei diesem Lauf außen vor}}",
   "invoiceMonthUnknown": "Nicht bestätigt: Sie könnte existieren. Erneut prüfen.",
   "invoiceNoOpen": "Keine offenen Rechnungen.",
   "invoiceNothingToInvoice": "Für diesen Monat wurde nichts erfasst — nichts zu berechnen.",

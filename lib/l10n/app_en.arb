@@ -26219,6 +26219,10 @@
   "@invoiceMonthCheckAgain": {
     "description": "#3587 R1-e: look again for the customers whose answer was lost"
   },
+  "invoiceMonthChecking": "Checking…",
+  "@invoiceMonthChecking": {
+    "description": "#4948: a customer's readiness check has not answered yet; not in the batch"
+  },
   "invoiceMonthDone": "Done",
   "@invoiceMonthDone": {
     "description": "#3587 R1-e: leave the result page"
@@ -26286,6 +26290,10 @@
         "type": "String"
       }
     }
+  },
+  "invoiceMonthNotChecked": "Could not be checked, so it is left out until it is.",
+  "@invoiceMonthNotChecked": {
+    "description": "#4948: a customer's readiness check failed; not in the batch until checked again"
   },
   "invoiceMonthNotDone": "Not done",
   "@invoiceMonthNotDone": {
@@ -26370,6 +26378,15 @@
     "placeholders": {
       "month": {
         "type": "String"
+      }
+    }
+  },
+  "invoiceMonthUncheckedCount": "{count, plural, one{1 not checked yet: left out of this run} other{{count} not checked yet: left out of this run}}",
+  "@invoiceMonthUncheckedCount": {
+    "description": "#4948: how many customers are left out of the run because they are not checked yet",
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },

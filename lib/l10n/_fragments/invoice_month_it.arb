@@ -25,5 +25,8 @@
   "invoiceMonthResultSubtitle": "{count, plural, one{Il cliente la vede ora nel suo account.} other{Ogni cliente la vede ora nel suo account.}}",
   "invoiceMonthNotIssued": "Non è stato possibile emetterla. Riprovi.",
   "invoiceMonthNeedsFixLine": "Da completare: {missing}",
-  "invoiceMonthLeaveBlocked": "L'emissione è in corso. Attenda che finisca."
+  "invoiceMonthLeaveBlocked": "L'emissione è in corso. Attenda che finisca.",
+  "invoiceMonthChecking": "Verifica in corso…",
+  "invoiceMonthNotChecked": "Non è stato possibile verificarlo: resta escluso finché non lo è.",
+  "invoiceMonthUncheckedCount": "{count, plural, one{1 non ancora verificato: escluso da questa emissione} other{{count} non ancora verificati: esclusi da questa emissione}}"
 }
