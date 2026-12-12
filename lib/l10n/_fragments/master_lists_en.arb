@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "masterListInUse": "In use",
+  "@masterListInUse": {
+    "description": "#4795 master-data lists: the chip keeping the names still in use (not retired)"
+  },
+  "masterListPlace": "Place",
+  "@masterListPlace": {
+    "description": "#4795 master-data lists: the column of a name's place in the business's order"
+  },
+  "masterListState": "State",
+  "@masterListState": {
+    "description": "#4795 master-data lists: the column saying whether a row is built in, retired or archived"
+  },
+  "questionsColumn": "Question",
+  "@questionsColumn": {
+    "description": "#4795 the column of the questions' table naming each question"
+  },
+  "rolesOfSpaceColumnMay": "What it may do",
+  "@rolesOfSpaceColumnMay": {
+    "description": "#4795 the column of the space's roles table saying what each role may do"
+  }
+}

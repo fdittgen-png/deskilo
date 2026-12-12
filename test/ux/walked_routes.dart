@@ -96,7 +96,8 @@ const List<DeskWalkPage> deskWalkPages = [
   ('/money/repartition-wizard', PageKind.task, 'money', 'repartition-wizard'),
   ('/members/privacy/rr-1', PageKind.recordBesideTable, 'people', 'privacy-open'),
   ('/settings/payment-terms', PageKind.task, 'settings', 'payment-terms'),
-  ('/settings/questions', PageKind.task, 'settings', 'questions'),
+  // #4795 slice 3 -- the questions as a records page (the walk's business asks none: its empty table)
+  ('/settings/questions', PageKind.document, 'settings', 'questions'),
   ('/settings/roles-of-this-space', PageKind.document, 'settings', 'roles-of-this-space'),
   ('/formats', PageKind.task, 'settings', 'formats'),
   ('/payment-config', PageKind.task, 'settings', 'payment-config'),
