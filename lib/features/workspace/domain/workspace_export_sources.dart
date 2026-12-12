@@ -425,6 +425,8 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('session_practitioner_services'), ExportSource.everyColumn('session_practitioner_hours'),
   ExportSource.everyColumn('session_course_series'), ExportSource.everyColumn('sessions'),
   ExportSource.everyColumn('session_enrolments'), ExportSource.everyColumn('session_bookings'),
+  // #4997 -- whether the business publishes its classes, and which classes it lists in the class directory
+  ExportSource.everyColumn('class_public_workspaces'), ExportSource.everyColumn('class_listings'),
   // #3632 — the rules a booking was made under, its requests and what each person was told.
   ExportSource.everyColumn('session_rule_versions'), ExportSource.everyColumn('session_requests'),
   ExportSource.everyColumn('session_notices'),
