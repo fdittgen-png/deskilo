@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/loading_view.dart';
 import '../../../core/ui/private_value.dart';
 import '../domain/visibility.dart';
 import '../providers/me_providers.dart';
@@ -65,6 +66,7 @@ class _MePublicCardState extends ConsumerState<MePublicCard> {
         ),
         const SizedBox(height: MeSpace.s3),
         MeDial<PreviewAudience>(
+          key: const ValueKey('me-public-card-viewer'),
           id: 'me-public-card-viewer',
           options: [
             for (final viewer in _viewers)
@@ -90,10 +92,7 @@ class _MePublicCardState extends ConsumerState<MePublicCard> {
               error: error,
               onRetry: () => ref.invalidate(visibilityPreviewProvider(_viewer)),
             ),
-            _ => const SizedBox(
-              height: MeSpace.s14,
-              child: Center(child: CircularProgressIndicator()),
-            ),
+            _ => const LoadingView(),
           },
         ),
       ],
