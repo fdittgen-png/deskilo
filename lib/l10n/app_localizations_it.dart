@@ -18135,6 +18135,26 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get instanceCallerHeaderCloudflare => 'Dietro Cloudflare';
+
+  @override
+  String get instanceCallerHeaderExplain =>
+      'Quale intestazione della richiesta indica l\'indirizzo di un visitatore, per il limite per visitatore della ricerca di disponibilità. Scelga quella che il Suo hosting imposta e sovrascrive; con Nessuna vale solo il tetto di ogni attività.';
+
+  @override
+  String get instanceCallerHeaderNone => 'Nessuna';
+
+  @override
+  String get instanceCallerHeaderOwnProxy => 'Proxy proprio';
+
+  @override
+  String get instanceCallerHeaderTitle => 'Indirizzo del visitatore';
+
+  @override
+  String get instanceCallerHeaderUnknown =>
+      'Questo server non lo indica ancora.';
+
+  @override
   String get instanceCheckToken => 'Verifica il token';
 
   @override
@@ -37174,6 +37194,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get sessionBookingJoinedUnnumbered =>
+      'È in lista d\'attesa. Sarà avvisato se si libera un posto.';
+
+  @override
   String get sessionBookingKeep => 'Tenere il posto';
 
   @override
@@ -37228,6 +37252,9 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sessionBookingWaitingUnnumbered => 'In lista d\'attesa';
 
   @override
   String get sessionBookingYouAreIn => 'Ha un posto';

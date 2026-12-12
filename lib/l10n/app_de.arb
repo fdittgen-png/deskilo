@@ -10364,6 +10364,12 @@
   "instanceBlock": "Sperren",
   "instanceBlockerNoAdmin": "ein Datenbankadministrator",
   "instanceBlockersList": "Es fehlt noch: {blockers}",
+  "instanceCallerHeaderCloudflare": "Hinter Cloudflare",
+  "instanceCallerHeaderExplain": "Welcher Anfrage-Header die Adresse eines Besuchers nennt, für das Limit pro Besucher der Verfügbarkeitssuche. Wählen Sie den, den Ihr Hosting setzt und überschreibt; mit Keiner gilt nur die Obergrenze jedes Unternehmens.",
+  "instanceCallerHeaderNone": "Keiner",
+  "instanceCallerHeaderOwnProxy": "Eigener Proxy",
+  "instanceCallerHeaderTitle": "Adresse des Aufrufers",
+  "instanceCallerHeaderUnknown": "Dieser Server gibt ihn noch nicht an.",
   "instanceCheckToken": "Token prüfen",
   "@instanceCheckToken": {
     "description": "#977 instance wizard: instanceCheckToken"
@@ -21714,6 +21720,7 @@
       }
     }
   },
+  "sessionBookingJoinedUnnumbered": "Sie stehen auf der Warteliste. Sie werden benachrichtigt, wenn ein Platz frei wird.",
   "sessionBookingKeep": "Platz behalten",
   "@sessionBookingKeep": {
     "description": "#3632 the booking page"
@@ -21772,6 +21779,7 @@
       }
     }
   },
+  "sessionBookingWaitingUnnumbered": "Auf der Warteliste",
   "sessionBookingYouAreIn": "Sie haben einen Platz",
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"

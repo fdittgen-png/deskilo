@@ -23681,6 +23681,30 @@
       }
     }
   },
+  "instanceCallerHeaderCloudflare": "Behind Cloudflare",
+  "@instanceCallerHeaderCloudflare": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderExplain": "Which request header names a visitor's address, for the per-visitor limit of the availability search. Choose the one your hosting sets and overwrites; with None, only each business's ceiling applies.",
+  "@instanceCallerHeaderExplain": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderNone": "None",
+  "@instanceCallerHeaderNone": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderOwnProxy": "Own proxy",
+  "@instanceCallerHeaderOwnProxy": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderTitle": "Caller address",
+  "@instanceCallerHeaderTitle": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderUnknown": "This server does not state it yet.",
+  "@instanceCallerHeaderUnknown": {
+    "description": "#4788 installation console: the caller address header section"
+  },
   "instanceCheckToken": "Check the token",
   "@instanceCheckToken": {
     "description": "#977 instance wizard: instanceCheckToken"
@@ -48036,6 +48060,10 @@
       }
     }
   },
+  "sessionBookingJoinedUnnumbered": "You are on the waiting list. You are told if a place frees up.",
+  "@sessionBookingJoinedUnnumbered": {
+    "description": "#4804 the booking page: joined a waiting list, the position not known"
+  },
   "sessionBookingKeep": "Keep my place",
   "@sessionBookingKeep": {
     "description": "#3632 the booking page"
@@ -48093,6 +48121,10 @@
         "type": "int"
       }
     }
+  },
+  "sessionBookingWaitingUnnumbered": "On the waiting list",
+  "@sessionBookingWaitingUnnumbered": {
+    "description": "#4804 the booking page: a person on a class's waiting list whose position is not known"
   },
   "sessionBookingYouAreIn": "You have a place",
   "@sessionBookingYouAreIn": {

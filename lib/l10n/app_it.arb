@@ -10364,6 +10364,12 @@
   "instanceBlock": "Blocca",
   "instanceBlockerNoAdmin": "un amministratore della base",
   "instanceBlockersList": "Manca ancora: {blockers}",
+  "instanceCallerHeaderCloudflare": "Dietro Cloudflare",
+  "instanceCallerHeaderExplain": "Quale intestazione della richiesta indica l'indirizzo di un visitatore, per il limite per visitatore della ricerca di disponibilità. Scelga quella che il Suo hosting imposta e sovrascrive; con Nessuna vale solo il tetto di ogni attività.",
+  "instanceCallerHeaderNone": "Nessuna",
+  "instanceCallerHeaderOwnProxy": "Proxy proprio",
+  "instanceCallerHeaderTitle": "Indirizzo del visitatore",
+  "instanceCallerHeaderUnknown": "Questo server non lo indica ancora.",
   "instanceCheckToken": "Verifica il token",
   "@instanceCheckToken": {
     "description": "#977 instance wizard: instanceCheckToken"
@@ -21714,6 +21720,7 @@
       }
     }
   },
+  "sessionBookingJoinedUnnumbered": "È in lista d'attesa. Sarà avvisato se si libera un posto.",
   "sessionBookingKeep": "Tenere il posto",
   "@sessionBookingKeep": {
     "description": "#3632 the booking page"
@@ -21772,6 +21779,7 @@
       }
     }
   },
+  "sessionBookingWaitingUnnumbered": "In lista d'attesa",
   "sessionBookingYouAreIn": "Ha un posto",
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"

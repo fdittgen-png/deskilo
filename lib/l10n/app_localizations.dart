@@ -28753,6 +28753,42 @@ abstract class AppLocalizations {
   /// **'Still missing: {blockers}'**
   String instanceBlockersList(String blockers);
 
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'Behind Cloudflare'**
+  String get instanceCallerHeaderCloudflare;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'Which request header names a visitor\'s address, for the per-visitor limit of the availability search. Choose the one your hosting sets and overwrites; with None, only each business\'s ceiling applies.'**
+  String get instanceCallerHeaderExplain;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get instanceCallerHeaderNone;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'Own proxy'**
+  String get instanceCallerHeaderOwnProxy;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'Caller address'**
+  String get instanceCallerHeaderTitle;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'This server does not state it yet.'**
+  String get instanceCallerHeaderUnknown;
+
   /// #977 instance wizard: instanceCheckToken
   ///
   /// In en, this message translates to:
@@ -58689,6 +58725,12 @@ abstract class AppLocalizations {
   /// **'{position, plural, one{You are on the waiting list, number {position}. You are told if a place frees up.} other{You are on the waiting list, number {position}. You are told if a place frees up.}}'**
   String sessionBookingJoined(int position);
 
+  /// #4804 the booking page: joined a waiting list, the position not known
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the waiting list. You are told if a place frees up.'**
+  String get sessionBookingJoinedUnnumbered;
+
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
@@ -58760,6 +58802,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{position, plural, one{On the waiting list, number {position}} other{On the waiting list, number {position}}}'**
   String sessionBookingWaitingAt(int position);
+
+  /// #4804 the booking page: a person on a class's waiting list whose position is not known
+  ///
+  /// In en, this message translates to:
+  /// **'On the waiting list'**
+  String get sessionBookingWaitingUnnumbered;
 
   /// #3632 the booking page
   ///
