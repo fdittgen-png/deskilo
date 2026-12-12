@@ -32891,7 +32891,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get questionsAdd => 'Ajouter une question';
 
   @override
-  String get questionsColumn => 'Question';
+  String get questionsColumn => 'Intitulé';
 
   @override
   String get questionsEmpty => 'Aucune question pour l\'instant.';
