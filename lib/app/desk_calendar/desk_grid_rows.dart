@@ -94,19 +94,22 @@ class DeskPlaceName extends StatelessWidget {
     return SizedBox(
       width: DeskCalendarMetrics.placeColumn,
       height: entry.height,
-      child: Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-          child: Text(
-            header ?? deskPlaceLabel(context.l10n, entry.place!),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: header == null
-                ? theme.textTheme.bodyMedium
-                : theme.textTheme.labelLarge?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
+      child: ColoredBox(
+        color: header == null ? theme.colorScheme.surface : theme.colorScheme.surfaceContainerHigh,
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+            child: Text(
+              header ?? deskPlaceLabel(context.l10n, entry.place!),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: header == null
+                  ? theme.textTheme.bodyMedium
+                  : theme.textTheme.labelLarge?.copyWith(
+                      color: theme.colorScheme.onSurface,
+                    ),
+            ),
           ),
         ),
       ),

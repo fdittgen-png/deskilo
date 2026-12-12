@@ -7967,6 +7967,36 @@ class AppLocalizationsEn extends AppLocalizations {
       'You withdrew this payment. Select the invoices again to pay them.';
 
   @override
+  String get classAudienceMembers => 'Members only';
+
+  @override
+  String get classAudienceOff => 'Hidden';
+
+  @override
+  String get classAudienceRegistered => 'All Deskilo accounts';
+
+  @override
+  String get classDirectoryEmpty => 'No upcoming classes here.';
+
+  @override
+  String get classNeedsConsent =>
+      'Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.';
+
+  @override
+  String get classPublishInMe => 'Publish in Me';
+
+  @override
+  String get classRequiresPass => 'Requires a valid pass';
+
+  @override
+  String get classTeacherConsent =>
+      'Allow my classes to be offered to all Deskilo accounts';
+
+  @override
+  String get classWorkspacePublic =>
+      'Allow public classes for registered users';
+
+  @override
   String get coOwnerAction => 'Co-ownership';
 
   @override
@@ -9576,6 +9606,46 @@ class AppLocalizationsEn extends AppLocalizations {
       'The demo is not available in this workspace.';
 
   @override
+  String get demoExampleConsultancy => 'Follow a consultancy\'s work';
+
+  @override
+  String get demoExampleConsultancyWho => 'As a member of a consultancy';
+
+  @override
+  String get demoExampleCoworking => 'Book a desk for tomorrow';
+
+  @override
+  String get demoExampleCoworkingWho => 'As a member of a coworking space';
+
+  @override
+  String get demoExamplePersonal =>
+      'Your own bookings and bills, in every space';
+
+  @override
+  String get demoExamplePersonalWho => 'As a member of several businesses';
+
+  @override
+  String get demoExamplePractice => 'See the day\'s appointments';
+
+  @override
+  String get demoExamplePracticeWho => 'As the owner of a practice';
+
+  @override
+  String get demoExampleShop => 'Find and count the stock';
+
+  @override
+  String get demoExampleShopWho => 'As a member of a grocery shop';
+
+  @override
+  String get demoExampleStudio => 'Plan the week\'s classes';
+
+  @override
+  String get demoExampleStudioWho => 'As the owner of a studio';
+
+  @override
+  String get demoExamplesTitle => 'Or start with an example';
+
+  @override
   String get demoNewVersion =>
       'A new version of DesKilo was published since this page opened. Reload the page to open the demo.';
 
@@ -10244,6 +10314,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicesColStatus => 'Status';
+
+  @override
+  String devicesUsbBoard(String id, String firmware) {
+    return 'Board $id, firmware $firmware: connected through this computer';
+  }
+
+  @override
+  String get devicesUsbConnect => 'Connect through this computer';
+
+  @override
+  String get devicesUsbFailed =>
+      'This port could not be opened. Check the cable, or close another app that uses it.';
+
+  @override
+  String get devicesUsbHint =>
+      'A board without Wi-Fi reaches your business through the computer it is plugged into, while this app stays open on it.';
+
+  @override
+  String get devicesUsbNone => 'No board is plugged into this computer.';
+
+  @override
+  String get devicesUsbStop => 'Stop';
+
+  @override
+  String get devicesUsbTitle => 'Boards on this computer';
+
+  @override
+  String get devicesUsbWaiting =>
+      'Connected through this computer. Waiting for the board to say which it is.';
 
   @override
   String get diagnosticsErrorsTab => 'Errors';
@@ -12551,6 +12650,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get eventSourceNotFound =>
       'No purchase document was filed for this request, or you may not see it.';
+
+  @override
+  String eventSpaceReservationRequested(String actor, String place) {
+    return '$actor asked to book the whole of $place';
+  }
 
   @override
   String eventStockCountOverdue(String plan) {
@@ -19829,12 +19933,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceLegalRegistrationField => 'Trade register';
 
   @override
-  String get invoiceLegalRegistrationHint =>
-      'e.g. RCS Saint-Brieuc 680 357 910';
+  String invoiceLegalRegistrationHint(String example) {
+    return 'e.g. $example';
+  }
 
   @override
   String get invoiceLegalRegistrationHintAssociation =>
       'e.g. RNA W123456789 · SIRET if assigned';
+
+  @override
+  String get invoiceLegalRegistrationHintOther =>
+      'e.g. the register and the number the business is entered under';
 
   @override
   String get invoiceLegalSection => 'Invoice mentions';
@@ -20025,6 +20134,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceMonthCheckAgain => 'Check again';
 
   @override
+  String get invoiceMonthChecking => 'Checking…';
+
+  @override
   String get invoiceMonthDone => 'Done';
 
   @override
@@ -20078,6 +20190,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String invoiceMonthNeedsFixLine(String missing) {
     return 'Needs a fix: $missing';
   }
+
+  @override
+  String get invoiceMonthNotChecked =>
+      'Could not be checked, so it is left out until it is.';
 
   @override
   String get invoiceMonthNotDone => 'Not done';
@@ -20152,6 +20268,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String invoiceMonthTitle(String month) {
     return 'Invoice $month';
+  }
+
+  @override
+  String invoiceMonthUncheckedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count not checked yet: left out of this run',
+      one: '1 not checked yet: left out of this run',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -23746,6 +23873,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get masterDataVatDesc => 'The rates your documents charge';
 
   @override
+  String get masterListInUse => 'In use';
+
+  @override
+  String get masterListPlace => 'Place';
+
+  @override
+  String get masterListState => 'State';
+
+  @override
   String get mcpApiReference => 'API reference';
 
   @override
@@ -24809,6 +24945,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save your address. Please try again.';
 
   @override
+  String get meAvatarMenu => 'Your account';
+
+  @override
   String get meBusinessSeesAdmins =>
       'Its administrators who invoice you or keep its member records: your name, company, address, phone, e-mail, VAT number, legal id and preferred language, which they need to invoice you, and your birthday if you gave it, for those who keep the member records.';
 
@@ -24952,6 +25091,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String meCalendarNewOn(String day) {
+    return 'New meeting on $day';
+  }
+
+  @override
   String meCalendarOpenBusiness(String business) {
     return 'Open $business';
   }
@@ -24964,6 +25108,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meCalendarTitle => 'Calendar';
+
+  @override
+  String get meCalendarUndo => 'Undo';
 
   @override
   String get meCommitmentBooked => 'Booked';
@@ -25065,6 +25212,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get meDemoSessionBadgeHint =>
       'You are exploring a demonstration business. Nothing here leaves this device.';
+
+  @override
+  String meDockHello(String name) {
+    return 'Hey $name';
+  }
+
+  @override
+  String get meDockHelloNoName => 'Hey there';
 
   @override
   String get meFinanceGlanceOwed => 'To pay:';
@@ -25317,6 +25472,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meMeetingLinkHttps => 'The link starts with https://.';
 
   @override
+  String get meMeetingMoveNotYours =>
+      'Only its organiser can move this meeting';
+
+  @override
+  String meMeetingMoved(String day) {
+    return 'Moved to $day';
+  }
+
+  @override
   String get meMeetingNew => 'New meeting';
 
   @override
@@ -25377,7 +25541,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meMeetingYouOrganise => 'You organise it';
 
   @override
+  String get meMoneyHideAll => 'Hide amounts';
+
+  @override
+  String get meMoneyNothingDue => 'Nothing due';
+
+  @override
+  String get meMoneyOpen => 'My finances';
+
+  @override
+  String get meMoneyShowAll => 'Show amounts';
+
+  @override
+  String get meMoneyTitle => 'Money';
+
+  @override
+  String get meMoneyToReceive => 'To receive';
+
+  @override
+  String meMoneyUnavailable(String names) {
+    return 'Unavailable: $names';
+  }
+
+  @override
   String get meMySpaces => 'My places';
+
+  @override
+  String get meNeedsVerbPay => 'Pay';
+
+  @override
+  String get meNeedsVerbReply => 'Reply';
+
+  @override
+  String get meNeedsVerbView => 'View';
 
   @override
   String get meNextBook => 'Book';
@@ -25544,6 +25740,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meSectionMine => 'My history and data';
 
   @override
+  String get meSnoozeTomorrow => 'Remind me tomorrow';
+
+  @override
+  String get meSnoozeUndo => 'Undo';
+
+  @override
+  String get meSnoozed => 'Moved to tomorrow';
+
+  @override
   String get meSortAlphabet => 'A–Z';
 
   @override
@@ -25638,11 +25843,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meTabSpacesShort => 'Places';
 
   @override
+  String get meTabToday => 'Today';
+
+  @override
   String get meTestBusiness => 'Test business';
 
   @override
   String get meTestBusinessHint =>
       'Test business: practice bookings and invoices';
+
+  @override
+  String get meThreadShared => 'In common';
+
+  @override
+  String meUpNextIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count min',
+      one: 'in $count min',
+      zero: 'starting now',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get meUtilityAccount => 'Privacy and account';
@@ -31577,6 +31800,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String purchaseOrderLineRejected(String rejected) {
+    return '$rejected rejected';
+  }
+
+  @override
   String get purchaseOrderMailInvalid =>
       'A sender address, a name without < > or quotes, and on the first save the API key';
 
@@ -31658,6 +31886,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get purchaseOrderReceiveNothing =>
       'Enter what arrived of at least one line';
+
+  @override
+  String purchaseOrderReceiveRejected(String description) {
+    return '$description: rejected';
+  }
+
+  @override
+  String get purchaseOrderReceiveRejectionReason => 'Why rejected';
+
+  @override
+  String get purchaseOrderReceiveRejectionReasonNeeded =>
+      'Say why these goods are rejected';
 
   @override
   String purchaseOrderReceiveTitle(String reference) {
@@ -31851,6 +32091,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesClaimHeld => 'On hold';
+
+  @override
+  String purchasesClaimHeldVariance(String expected) {
+    return 'Held: differs from the goods accepted ($expected before VAT)';
+  }
 
   @override
   String purchasesClaimOpen(String amount) {
@@ -32147,6 +32392,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchasesRejectedDone => 'Rejected';
 
   @override
+  String get purchasesReleaseAction => 'Release';
+
+  @override
+  String get purchasesReleaseReason => 'Why it may be paid';
+
+  @override
+  String get purchasesReleaseReasonNeeded => 'Say why the bill is released';
+
+  @override
+  String get purchasesReleaseRefused => 'The bill was not released';
+
+  @override
+  String get purchasesReleaseSaved => 'Released: the bill can now be paid';
+
+  @override
+  String get purchasesReleaseTitle => 'Release the held bill';
+
+  @override
+  String purchasesReleasedBecause(String reason) {
+    return 'Released: $reason';
+  }
+
+  @override
   String purchasesReversalLine(String amount) {
     return 'Reversal · $amount';
   }
@@ -32436,6 +32704,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get questionsAdd => 'Add a question';
+
+  @override
+  String get questionsColumn => 'Question';
 
   @override
   String get questionsEmpty => 'No questions yet.';
@@ -33353,6 +33624,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refusalOpenStock => 'Open the stock';
 
   @override
+  String get refusalPayableHeld =>
+      'This bill is held: it differs from the goods accepted. A person who approves expenses releases it before it is paid.';
+
+  @override
+  String get refusalPayableRelease =>
+      'The held bill was not released: say why it may be paid.';
+
+  @override
+  String get refusalPayableReleaseSelf =>
+      'Another person releases a held bill you captured or sent for approval.';
+
+  @override
   String get refusalPaymentTermProfile =>
       'This payment-term profile cannot be used: pick an active one of the business.';
 
@@ -33367,6 +33650,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalPrivacyRecord =>
       'This was not saved: the retention policy or data store is not an active record of this business, or a value of it was refused.';
+
+  @override
+  String refusalReceiptQuantities(String line) {
+    return 'Line $line: accepted and rejected together cannot exceed what is left to arrive, and something must arrive.';
+  }
+
+  @override
+  String refusalReceiptRejectionReason(String line) {
+    return 'Say why the goods of line $line are rejected.';
+  }
 
   @override
   String get refusalRetentionHold =>
@@ -33687,6 +33980,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSupplierContact =>
       'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.';
+
+  @override
+  String get refusalSupplierReferenceTaken =>
+      'This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.';
 
   @override
   String get refusalVatRateVersioned =>
@@ -35799,6 +36096,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rolesOfSpaceAdd => 'Add a role';
+
+  @override
+  String get rolesOfSpaceColumnMay => 'What it may do';
 
   @override
   String get rolesOfSpaceEmpty => 'No roles yet.';
@@ -38240,6 +38540,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How long the server waits for the company registry (VIES) before a supplier lookup counts as timed out. The person keeps what they typed and may retry or go on by hand.';
 
   @override
+  String get settingHintPurchaseVarianceTolerance =>
+      'A supplier bill charged against a purchase order is held when its amount before VAT differs from the goods accepted at the ordered prices by more than this percentage. Nothing is paid on it until a person who approves expenses releases it with a reason. 0 holds every difference.';
+
+  @override
   String get settingHintQuoteDefaultValidity =>
       'How many days a new quote stays valid when its author states no end date. Never more than the longest validity.';
 
@@ -38781,6 +39085,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Supplier lookup wait (seconds)';
 
   @override
+  String get settingLabelPurchaseVarianceTolerance => 'Bill variance tolerance';
+
+  @override
   String get settingLabelQuoteDefaultValidity => 'Default validity of a quote';
 
   @override
@@ -39086,6 +39393,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingUnitPerHour => 'per hour';
+
+  @override
+  String get settingUnitPercent => 'percent';
 
   @override
   String get settingUnitPlaceCode => 'place code';
@@ -41737,6 +42047,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spaceRentalPerHalfDay => 'Per half day';
 
   @override
+  String get spaceRentalPlaceToRent => 'Space to rent out';
+
+  @override
   String spaceRentalPrices(String prices) {
     return 'Charged at the lowest total of these prices for the time chosen: $prices';
   }
@@ -41786,6 +42099,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String spaceRentalUsesParent(String parent) {
     return 'Takes the prices of $parent';
   }
+
+  @override
+  String get spaceRentalWholeSite => 'Whole site';
 
   @override
   String get spaceRunByAssociation => 'Run by an association';
@@ -48765,7 +49081,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillOfflineDiscardBody =>
-      'Sales that were not sent yet are lost for good. Only discard the data after a manager has checked.';
+      'Sales that were not sent yet will not be sent. A copy stays on this device for checking. Only discard the data after a manager has checked.';
 
   @override
   String get tillOfflineDiscardConfirm => 'Discard the data';
@@ -48787,12 +49103,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tillOfflineManagerDecides =>
+      'A manager decides what happens to it.';
+
+  @override
   String get tillOfflineNoPrice =>
       'This item has no price on this device, so it cannot be sold offline.';
 
   @override
   String get tillOfflineNotSigned =>
       'Not signed. It is sent to the server when the connection returns.';
+
+  @override
+  String get tillOfflineReadAgain => 'Read again';
 
   @override
   String get tillOfflineReasonBeforeSession =>
@@ -48827,6 +49150,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tillOfflineRepair => 'Repair the offline data';
+
+  @override
   String tillOfflineReportAccepted(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -48840,6 +49166,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String tillOfflineReportRefused(int seq, String reason) {
     return 'Sale $seq was refused: $reason Its cash stays in the drawer count.';
+  }
+
+  @override
+  String tillOfflineReportSession(String since) {
+    return 'Session offline since $since';
   }
 
   @override
@@ -48864,6 +49195,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'The offline data on this device cannot be read. Nothing can be sold offline until a manager decides.';
 
   @override
+  String get tillOfflineUnreadableInconsistent =>
+      'The offline data on this device can be read but does not add up. A manager repairs it: every sale that can be told apart is kept once and sent.';
+
+  @override
+  String get tillOfflineUnreadableNewer =>
+      'The offline data on this device was written by a newer version of the app. Update the app: nothing is lost, and nothing is sold offline until then.';
+
+  @override
+  String get tillOfflineUnreadableUnavailable =>
+      'This device\'s storage did not answer. Nothing is sold offline until the offline data is read again.';
+
+  @override
   String tillOfflineWaiting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -48874,6 +49217,10 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tillOfflineWriteFailed =>
+      'The sale could not be saved on this device. Try again: it is kept only once.';
 
   @override
   String get tillOpCorrectReceipt => 'correcting a receipt';
@@ -50716,6 +51063,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get vatAccountHint =>
       'Where the accounting export books collected VAT. Empty = 445710.';
+
+  @override
+  String get vatAccountHintOther =>
+      'Where the accounting export books collected VAT.';
 
   @override
   String get vatAddRate => 'Add a rate';

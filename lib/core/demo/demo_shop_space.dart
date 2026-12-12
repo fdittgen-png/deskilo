@@ -21,6 +21,7 @@ import 'demo_space_ids.dart';
 import 'demo_space_listing.dart';
 import 'demo_spaces.dart';
 import 'seed/demo_calendar_seed.dart';
+import 'seed/demo_money_seed.dart' show demoFrenchVatRates;
 import 'seed/demo_shop_seed.dart';
 
 class DemoShopData implements DemoSpaceParts {
@@ -59,7 +60,9 @@ class DemoShopData implements DemoSpaceParts {
     final money = DemoMoney(events: events, clock: () => now)
       ..invoiceCommands.currency = 'EUR'
       ..standaloneInvoiceCommands.currency = 'EUR'
-      ..paymentGateway.standIn = true;
+      ..paymentGateway.standIn = true
+      // #4833 -- registered for VAT in France: its own page forbids an invoice without a default rate in force
+      ..vatRates = List.of(demoFrenchVatRates);
     money.accountQueries.statementSource = demoStatementSource(
       space,
       reservations,

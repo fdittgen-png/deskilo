@@ -18,7 +18,11 @@ const Map<String, int> _ceilings = {
 
 void main() {
   test('Me presentation uses theme tokens, not literals (only falls)', () {
-    final files = handWrittenDartFiles('lib/features/me/presentation');
+    // #4921 -- the Me tokens are defined in kit/me_tokens.dart: the one file that holds Me's literal values.
+    final files = [
+      for (final f in handWrittenDartFiles('lib/features/me/presentation'))
+        if (!f.path.endsWith('kit/me_tokens.dart')) f,
+    ];
     final kinds = [
       LiteralKind('Color(0x', RegExp(r'\bColor\(0x')),
       LiteralKind('Colors.', RegExp(r'\bColors\.')),

@@ -10,6 +10,8 @@ import 'package:deskilo/core/shortcuts/app_shortcuts.dart';
 import 'package:deskilo/core/shortcuts/shortcut_scope.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
+import 'package:deskilo/features/me/presentation/desk/me_calendar_desk_grid.dart';
+import 'package:deskilo/features/me/presentation/kit/me_tokens.dart';
 import 'package:deskilo/features/me/presentation/me_calendar_entry.dart';
 import 'package:deskilo/features/me/presentation/me_calendar_screen.dart';
 import 'package:deskilo/features/me/providers/me_calendar_providers.dart';
@@ -102,6 +104,19 @@ Finder _row(MeCalendarItem i) => find.byKey(ValueKey('me-calendar-item-${i.key}'
 Finder _chip(MeCalendarItem i) => find.byKey(ValueKey('me-calendar-desk-item-${i.key}'));
 
 void main() {
+  for (final size in [_phone, _desk]) {
+    testWidgets('a past Yoga class opens its own details at $size', (tester) async {
+      final yoga = _item('yoga-1', MeCalendarKind.attendedClass, 'ws-1', 'Studio',
+          _now.subtract(const Duration(hours: 1)), title: 'Yoga');
+      final result = await _pump(tester, items: [yoga], size: size);
+      await tester.tap(size == _desk ? _chip(yoga).first : _row(yoga));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.descendant(of: find.byType(AlertDialog), matching: find.text('Yoga')), findsOneWidget);
+      expect(result.opened, isEmpty);
+    });
+  }
+
   testWidgets('the day shows its dates from each business, an invoice received with its number and amount', (tester) async {
     await _pump(tester);
     for (final i in _items) {
@@ -114,9 +129,9 @@ void main() {
 
   testWidgets('narrowed by business, then by group', (tester) async {
     await _pump(tester);
-    await tester.tap(find.byKey(const ValueKey('me-calendar-business')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Kessler Conseil').last);
+    // #4921 -- each business is a chip in its own hue.
+    await tester.ensureVisible(find.byKey(const ValueKey('me-calendar-business-ws-10')));
+    await tester.tap(find.byKey(const ValueKey('me-calendar-business-ws-10')));
     await tester.pumpAndSettle();
     expect(_row(_items[2]), findsOneWidget);
     expect(_row(_items[0]), findsNothing);
@@ -210,6 +225,14 @@ void main() {
       tester.widget<ShortcutScope>(find.byType(ShortcutScope)).handlers.keys,
       containsAll([AppShortcutId.today, AppShortcutId.previousPeriod, AppShortcutId.nextPeriod]),
     );
+    // #4921 -- a business keeps one hue wherever it is drawn, whatever order its dates come in.
+    final t = MeTokens.of(tester.element(find.byKey(const ValueKey('me-calendar-desk'))));
+    await tester.tap(find.byKey(const ValueKey('me-calendar-business-all')));
+    await tester.pump();
+    final chip = tester.widget<MeCalendarChip>(find.ancestor(of: _chip(_items[0]).first, matching: find.byType(MeCalendarChip)));
+    expect(chip.color, t.sourceHueOf(_items[0].businessId));
+    // the month picker moves the calendar to the day picked in it
+    expect(find.byKey(const ValueKey('me-calendar-go-to-date')), findsOneWidget);
     final week = pumped.calendar.asked.last.from;
     await tester.tap(find.byKey(const ValueKey('me-calendar-next')));
     await tester.pumpAndSettle();
@@ -217,5 +240,20 @@ void main() {
     await tester.tap(find.text('Month'));
     await tester.pumpAndSettle();
     expect(pumped.calendar.asked.last.from, DateTime(2026, 5));
+  });
+
+  // #4921 -- at the desk, a day picked on the month moves the calendar to its week.
+  testWidgets('at the desk: Go to date moves the calendar to the day picked', (tester) async {
+    final pumped = await _pump(tester, size: _desk);
+    final before = pumped.calendar.asked.last.from;
+    // typed, as a person at a keyboard goes to a day
+    await tester.enterText(
+      find.descendant(of: find.byKey(const ValueKey('me-calendar-go-to-date')), matching: find.byType(TextField)),
+      '6/15/2026',
+    );
+    await tester.pump();
+    final after = pumped.calendar.asked.last.from;
+    expect(after.isAfter(before), isTrue);
+    expect(after.month, 6, reason: 'the week of June 15');
   });
 }

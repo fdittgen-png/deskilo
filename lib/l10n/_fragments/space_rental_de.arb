@@ -45,5 +45,7 @@
   "spaceRentalEnds": "Endet {when}",
   "spaceRentalCharged": "Berechnet {amount}: {line}",
   "spaceRentalChargedOf": "Berechnet {amount}: {line}, nach den Preisen des Platzes, zu dem er gehört",
-  "spaceRentalRateCardHint": "Jede Zeile bepreist eine Anzahl ihrer Einheit, von der ersten bis zur letzten (leer: ohne Ende). Eine Vermietung für eine gewählte Dauer wird in dieser Einheit berechnet, eine wie gewählt zum niedrigsten Gesamtpreis."
+  "spaceRentalRateCardHint": "Jede Zeile bepreist eine Anzahl ihrer Einheit, von der ersten bis zur letzten (leer: ohne Ende). Eine Vermietung für eine gewählte Dauer wird in dieser Einheit berechnet, eine wie gewählt zum niedrigsten Gesamtpreis.",
+  "spaceRentalWholeSite": "Ganzer Standort",
+  "spaceRentalPlaceToRent": "Mietobjekt"
 }
