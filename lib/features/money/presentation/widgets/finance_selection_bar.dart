@@ -19,6 +19,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/kit/row_menu.dart';
 import '../../domain/finance_selection.dart';
 import '../../domain/payment_claims.dart';
 import '../../providers/finance_overview_provider.dart';
@@ -334,17 +335,23 @@ class _More extends ConsumerWidget {
       for (final invoice in selection.invoices)
         if (refOf(invoice) case final r?) (invoice, r),
     ];
-    return PopupMenuButton<void>(
-      key: const ValueKey('finances-selection-more'),
-      tooltip: MaterialLocalizations.of(context).showMenuTooltip,
-      itemBuilder: (_) => [
-        PopupMenuItem<void>(
-          key: const ValueKey('finances-selection-group'),
-          enabled: items.isNotEmpty,
-          onTap: () => showInvoiceGroupSheetFor(context, items),
-          child: Text(context.l10n.financesGroupAdd),
+    // #4795 -- the selection's other actions are the kit's RowMenu: its ⋯, a right click and a long press open it
+    return RowMenu(
+      keyPrefix: 'finances-selection',
+      buttonKey: const ValueKey('finances-selection-more'),
+      expand: false,
+      fullTarget: true,
+      actions: [
+        RowAction(
+          id: 'group',
+          label: context.l10n.financesGroupAdd,
+          // an invoice whose installation cannot be told cannot be filed: said, never hidden
+          disabledReason: items.isEmpty ? context.l10n.financesGroupUnreadable(selection.invoices.length) : null,
+          // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
+          onSelected: () => showInvoiceGroupSheetFor(context, items),
         ),
       ],
+      child: const SizedBox.shrink(),
     );
   }
 }

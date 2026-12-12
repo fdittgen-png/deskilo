@@ -4468,6 +4468,15 @@
   "claimRefusedRequestChanged": "Diese Zahlung wurde bereits anders gemeldet. Prüfen Sie die gemeldeten Zahlungen und versuchen Sie es erneut.",
   "claimRefusedStandaloneInMonthly": "Eine Rechnung ohne Monat wird für sich bezahlt, getrennt von Monatsrechnungen. Es wurde nichts belastet.",
   "claimRefusedWithdrawn": "Sie haben diese Zahlung zurückgezogen. Wählen Sie die Rechnungen erneut aus, um sie zu bezahlen.",
+  "classAudienceMembers": "Nur Mitglieder",
+  "classAudienceOff": "Verborgen",
+  "classAudienceRegistered": "Alle Deskilo-Konten",
+  "classDirectoryEmpty": "Keine bevorstehenden Kurse.",
+  "classNeedsConsent": "Öffentlich nur mit Freigabe des Betriebs und der Lehrkraft unter Mein Bereich → Entdecken → Kurse.",
+  "classPublishInMe": "In Mein Bereich veröffentlichen",
+  "classRequiresPass": "Gültiger Pass erforderlich",
+  "classTeacherConsent": "Meine Kurse für alle Deskilo-Konten freigeben",
+  "classWorkspacePublic": "Öffentliche Kurse für registrierte Nutzer erlauben",
   "coOwnerAction": "Mit-Inhaberschaft",
   "coOwnerActivate": "Jetzt zum Inhaber machen",
   "coOwnerActive": "Aktiver Mitinhaber — Inhaber-Rechte sofort, automatische Nachfolge",
@@ -5432,6 +5441,19 @@
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
+  "demoExampleConsultancy": "Die Arbeit einer Beratung verfolgen",
+  "demoExampleConsultancyWho": "Als Mitglied einer Beratung",
+  "demoExampleCoworking": "Einen Schreibtisch für morgen buchen",
+  "demoExampleCoworkingWho": "Als Mitglied eines Coworking-Space",
+  "demoExamplePersonal": "Ihre eigenen Buchungen und Rechnungen, in jedem Bereich",
+  "demoExamplePersonalWho": "Als Mitglied mehrerer Betriebe",
+  "demoExamplePractice": "Die Termine des Tages sehen",
+  "demoExamplePracticeWho": "Als Inhaber einer Praxis",
+  "demoExampleShop": "Den Bestand finden und zählen",
+  "demoExampleShopWho": "Als Mitglied eines Lebensmittelladens",
+  "demoExampleStudio": "Die Kurse der Woche planen",
+  "demoExampleStudioWho": "Als Inhaber eines Studios",
+  "demoExamplesTitle": "Oder mit einem Beispiel beginnen",
   "demoNewVersion": "Seit dem Öffnen dieser Seite wurde eine neue Version von DesKilo veröffentlicht. Laden Sie die Seite neu, um die Demo zu öffnen.",
   "demoOrganisationBody": "Diese Demo ist eine Organisation: {organisation}, mit Häusern in {countries, plural, one{{countries} Land} other{{countries} Ländern}} und {currencies, plural, one{{currencies} Währung} other{{currencies} Währungen}}. Jedes Haus behält die Regeln seines Landes und seine eigene Währung; nichts wird über sie hinweg addiert.",
   "@demoOrganisationBody": {
@@ -5901,6 +5923,14 @@
   "devicesColBoard": "Platine",
   "devicesColContact": "Letzter Kontakt",
   "devicesColStatus": "Zustand",
+  "devicesUsbBoard": "Terminal {id}, Firmware {firmware}: über diesen Computer verbunden",
+  "devicesUsbConnect": "Über diesen Computer verbinden",
+  "devicesUsbFailed": "Dieser Anschluss konnte nicht geöffnet werden. Prüfen Sie das Kabel oder schließen Sie eine andere App, die ihn nutzt.",
+  "devicesUsbHint": "Ein Terminal ohne WLAN erreicht Ihr Unternehmen über den Computer, an den es angeschlossen ist, solange diese App dort geöffnet bleibt.",
+  "devicesUsbNone": "An diesem Computer ist kein Terminal angeschlossen.",
+  "devicesUsbStop": "Beenden",
+  "devicesUsbTitle": "Terminals an diesem Computer",
+  "devicesUsbWaiting": "Über diesen Computer verbunden. Es wird gewartet, bis das Terminal sagt, welches es ist.",
   "diagnosticsErrorsTab": "Fehler",
   "diagnosticsFormLine": "{opened} · meist {p50} · langsam {p95}",
   "diagnosticsForms": "Formulare, die langsamsten zuerst",
@@ -11531,6 +11561,7 @@
   "invoiceMonthAll": "Alle",
   "invoiceMonthBusinessFix": "Die Angaben Ihres Betriebs sind unvollständig: {missing}",
   "invoiceMonthCheckAgain": "Erneut prüfen",
+  "invoiceMonthChecking": "Wird geprüft…",
   "invoiceMonthDone": "Fertig",
   "invoiceMonthEInvoiceGapsLine": "Die E-Rechnung braucht noch: {what}",
   "@invoiceMonthEInvoiceGapsLine": {
@@ -11551,6 +11582,7 @@
   "invoiceMonthNeedsFix": "Muss ergänzt werden",
   "invoiceMonthNeedsFixCount": "{count, plural, one{1 muss ergänzt werden} other{{count} müssen ergänzt werden}}",
   "invoiceMonthNeedsFixLine": "Muss ergänzt werden: {missing}",
+  "invoiceMonthNotChecked": "Konnte nicht geprüft werden und bleibt außen vor, bis es geprüft ist.",
   "invoiceMonthNotDone": "Nicht erledigt",
   "invoiceMonthNotIssued": "Konnte nicht ausgestellt werden. Bitte erneut versuchen.",
   "invoiceMonthNote": "Eine ausgestellte Rechnung kann nicht mehr geändert werden; ein Fehler wird mit einer Ersatzrechnung korrigiert.",
@@ -11564,6 +11596,7 @@
   "invoiceMonthSelected": "{count, plural, one{1 von {total} ausgewählt · {amount}} other{{count} von {total} ausgewählt · {amount}}}",
   "invoiceMonthStays": "Was nicht erledigt wurde, bleibt unter „Zu erledigen“.",
   "invoiceMonthTitle": "{month} abrechnen",
+  "invoiceMonthUncheckedCount": "{count, plural, one{1 noch nicht geprüft: bleibt bei diesem Lauf außen vor} other{{count} noch nicht geprüft: bleiben bei diesem Lauf außen vor}}",
   "invoiceMonthUnknown": "Nicht bestätigt: Sie könnte existieren. Erneut prüfen.",
   "invoiceNoOpen": "Keine offenen Rechnungen.",
   "invoiceNothingToInvoice": "Für diesen Monat wurde nichts erfasst — nichts zu berechnen.",
@@ -14255,6 +14288,9 @@
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataUnlisted"
   },
   "masterDataVatDesc": "Die Sätze, die Ihre Belege berechnen",
+  "masterListInUse": "In Gebrauch",
+  "masterListPlace": "Platz",
+  "masterListState": "Status",
   "mcpApiReference": "API-Referenz",
   "mcpApiReferenceHint": "Was ein Assistent aufrufen kann und wie es autorisiert wird",
   "mcpAssistantsTitle": "Assistenten",
@@ -14870,6 +14906,7 @@
   "meTabToday": "Heute",
   "meTestBusiness": "Testbetrieb",
   "meTestBusinessHint": "Testbetrieb: Buchungen und Rechnungen zum Ausprobieren",
+  "meThreadShared": "Gemeinsam",
   "meUpNextIn": "{count, plural, =0{jetzt} one{in {count} Min.} other{in {count} Min.}}",
   "meUtilityAccount": "Privatsphäre und Konto",
   "meUtilityHelp": "Hilfe und Assistent",
@@ -17815,6 +17852,7 @@
   "purchaseOrderItem": "Katalogartikel",
   "purchaseOrderLine": "Position {n}",
   "purchaseOrderLineReceived": "{description}: {received} von {ordered} erhalten",
+  "purchaseOrderLineRejected": "{rejected} abgelehnt",
   "purchaseOrderMailInvalid": "Eine Absenderadresse, ein Name ohne < > oder Anführungszeichen und beim ersten Speichern der API-Schlüssel",
   "purchaseOrderMailKey": "Resend-API-Schlüssel",
   "purchaseOrderMailKeyKept": "Ein Schlüssel ist gespeichert. Leer lassen, um ihn zu behalten; er wird nie wieder angezeigt.",
@@ -17862,6 +17900,9 @@
   "purchaseOrderReceiveLine": "{description} (noch {left} offen)",
   "purchaseOrderReceiveNote": "Notiz (optional)",
   "purchaseOrderReceiveNothing": "Geben Sie an, was von mindestens einer Position angekommen ist",
+  "purchaseOrderReceiveRejected": "{description}: abgelehnt",
+  "purchaseOrderReceiveRejectionReason": "Grund der Ablehnung",
+  "purchaseOrderReceiveRejectionReasonNeeded": "Geben Sie an, warum diese Ware abgelehnt wird",
   "purchaseOrderReceiveTitle": "Lieferung zu {reference}",
   "purchaseOrderReceiveTooMany": "Mehr als von dieser Position noch aussteht",
   "purchaseOrderReceivedOn": "Angekommen am",
@@ -17952,6 +17993,7 @@
   "@purchasesClaimHeld": {
     "description": "#2574 purchase payables"
   },
+  "purchasesClaimHeldVariance": "Gesperrt: weicht von der angenommenen Ware ab ({expected} netto)",
   "purchasesClaimOpen": "Offen · {amount} verbleibend",
   "@purchasesClaimOpen": {
     "description": "#2574 purchase payables",
@@ -18272,6 +18314,13 @@
   "@purchasesRejectedDone": {
     "description": "#2574 supplier bills"
   },
+  "purchasesReleaseAction": "Freigeben",
+  "purchasesReleaseReason": "Warum sie bezahlt werden darf",
+  "purchasesReleaseReasonNeeded": "Geben Sie an, warum die Rechnung freigegeben wird",
+  "purchasesReleaseRefused": "Die Rechnung wurde nicht freigegeben",
+  "purchasesReleaseSaved": "Freigegeben: die Rechnung kann bezahlt werden",
+  "purchasesReleaseTitle": "Gesperrte Rechnung freigeben",
+  "purchasesReleasedBecause": "Freigegeben: {reason}",
   "purchasesReversalLine": "Stornierung · {amount}",
   "@purchasesReversalLine": {
     "description": "#2574 purchase payments",
@@ -18594,6 +18643,7 @@
   "@questionsAdd": {
     "description": "#1288 the question editor: questionsAdd"
   },
+  "questionsColumn": "Frage",
   "questionsEmpty": "Noch keine Fragen.",
   "@questionsEmpty": {
     "description": "#1288 the question editor: questionsEmpty"
@@ -18973,6 +19023,9 @@
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"
   },
+  "refusalPayableHeld": "Diese Rechnung ist gesperrt: sie weicht von der angenommenen Ware ab. Eine Person, die Ausgaben genehmigt, gibt sie vor der Zahlung frei.",
+  "refusalPayableRelease": "Die gesperrte Rechnung wurde nicht freigegeben: geben Sie an, warum sie bezahlt werden darf.",
+  "refusalPayableReleaseSelf": "Eine andere Person gibt eine gesperrte Rechnung frei, die Sie erfasst oder zur Genehmigung gesendet haben.",
   "refusalPaymentTermProfile": "Dieses Zahlungsprofil kann nicht verwendet werden: wählen Sie ein aktives Profil des Unternehmens.",
   "@refusalPaymentTermProfile": {
     "description": "#4522 payment-term profiles: refusalPaymentTermProfile"
@@ -18986,6 +19039,8 @@
   "@refusalPrivacyRecord": {
     "description": "#4534 privacy records: refusalPrivacyRecord"
   },
+  "refusalReceiptQuantities": "Zeile {line}: angenommen und abgelehnt zusammen übersteigen nicht, was noch aussteht, und etwas muss ankommen.",
+  "refusalReceiptRejectionReason": "Geben Sie an, warum die Ware der Zeile {line} abgelehnt wird.",
   "refusalRetentionHold": "Diese Sperre wurde nicht gesetzt: Ihr Aussteller, ihre Belegart oder ihr Grund wurde abgelehnt.",
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
@@ -19145,6 +19200,7 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierReferenceTaken": "Diese Rechnungsnummer ist für diesen Lieferanten bereits erfasst, auch wenn jene Rechnung storniert oder gutgeschrieben wurde.",
   "refusalVatRateVersioned": "Dieser Satz steht bereits auf ausgestellten Rechnungen, sein Prozentsatz bleibt daher unverändert. Nutzen Sie „Änderung per Gesetz“, um den neuen Wert ab einem Datum festzulegen. Es wurde nichts gespeichert.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
@@ -21062,6 +21118,7 @@
   "@rolesOfSpaceAdd": {
     "description": "#1528 the roles of a space: rolesOfSpaceAdd"
   },
+  "rolesOfSpaceColumnMay": "Was sie darf",
   "rolesOfSpaceEmpty": "Noch keine Rollen.",
   "@rolesOfSpaceEmpty": {
     "description": "#1528 the roles of a space: rolesOfSpaceEmpty"
@@ -22454,6 +22511,7 @@
   },
   "settingHintPurchaseSupplierLookupPerMinute": "Wie viele Lieferantensuchen eine Person auf diesem Server höchstens pro Minute stellen darf. Darüber wird nichts an das Register gesendet und die Suche als ausgelastet beantwortet.",
   "settingHintPurchaseSupplierLookupTimeoutSeconds": "Wie lange der Server auf das Unternehmensregister (VIES) wartet, bevor eine Lieferantensuche als abgelaufen gilt. Die Eingaben bleiben erhalten; Sie können es erneut versuchen oder von Hand weitermachen.",
+  "settingHintPurchaseVarianceTolerance": "Eine Lieferantenrechnung zu einer Bestellung wird gesperrt, wenn ihr Nettobetrag um mehr als diesen Prozentsatz von der angenommenen Ware zu den bestellten Preisen abweicht. Nichts wird bezahlt, bis eine Person, die Ausgaben genehmigt, sie mit einer Begründung freigibt. 0 sperrt jede Abweichung.",
   "settingHintQuoteDefaultValidity": "Wie viele Tage ein neues Angebot gültig bleibt, wenn der Ersteller kein Enddatum angibt. Nie länger als die längste Gültigkeit.",
   "@settingHintQuoteDefaultValidity": {
     "description": "#4291 hint of the setting quotes.default_validity_days"
@@ -22779,6 +22837,7 @@
   },
   "settingLabelPurchaseSupplierLookupPerMinute": "Lieferantensuchen pro Person und Minute",
   "settingLabelPurchaseSupplierLookupTimeoutSeconds": "Wartezeit der Lieferantensuche (Sekunden)",
+  "settingLabelPurchaseVarianceTolerance": "Toleranz für Rechnungsabweichungen",
   "settingLabelQuoteDefaultValidity": "Standardgültigkeit eines Angebots",
   "@settingLabelQuoteDefaultValidity": {
     "description": "#4291 label of the setting quotes.default_validity_days"
@@ -23067,6 +23126,7 @@
   "@settingUnitPerHour": {
     "description": "#2485 settings: Unit."
   },
+  "settingUnitPercent": "Prozent",
   "settingUnitPlaceCode": "Lagerortcode",
   "settingUnitQuarters": "Quartale",
   "settingUnitRequests": "Anfragen",
@@ -24041,6 +24101,7 @@
   "spaceRentalNoFee": "Dieser Raum hat keinen Mietpreis für diese Dauer. Legen Sie zuerst seine Mietpreise fest.",
   "spaceRentalOff": "Die Vermietung von Räumen ist in diesem Unternehmen ausgeschaltet.",
   "spaceRentalPerHalfDay": "Pro Halbtag",
+  "spaceRentalPlaceToRent": "Mietobjekt",
   "spaceRentalPrices": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit: {prices}",
   "spaceRentalPricesHint": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit.",
   "spaceRentalRateCardHint": "Jede Zeile bepreist eine Anzahl ihrer Einheit, von der ersten bis zur letzten (leer: ohne Ende). Eine Vermietung für eine gewählte Dauer wird in dieser Einheit berechnet, eine wie gewählt zum niedrigsten Gesamtpreis.",
@@ -24055,6 +24116,7 @@
   "spaceRentalUnitWeek": "Woche",
   "spaceRentalUnitYear": "Jahr",
   "spaceRentalUsesParent": "Übernimmt die Preise von {parent}",
+  "spaceRentalWholeSite": "Ganzer Standort",
   "spaceRunByAssociation": "Betrieben von einem Verein",
   "spaceRunByCompany": "Betrieben von einem Unternehmen",
   "spaceRunByPerson": "Betrieben von einer Privatperson",

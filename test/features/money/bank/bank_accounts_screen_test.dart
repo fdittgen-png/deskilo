@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../helpers/pump_app.dart';
+import '../../../helpers/record_row_action.dart';
 
 final _l10n = AppLocalizationsEn();
 const _workspace = Workspace(
@@ -91,7 +92,13 @@ void main() {
       testWidgets('the accounts are listed; one is added through its sheet', (tester) async {
         final repo = await _pump(tester, size);
         expect(find.text('Operating'), findsOneWidget);
-        expect(find.text('FR7630006000011234567890189 · EUR'), findsOneWidget);
+        // #4795 -- a card's line on a phone, the table's columns at the desk
+        if (size.width < 600) {
+          expect(find.text('FR7630006000011234567890189 · EUR'), findsOneWidget);
+        } else {
+          expect(find.text('FR7630006000011234567890189'), findsOneWidget);
+          expect(find.text('EUR'), findsOneWidget);
+        }
 
         await _tap(tester, const ValueKey('bank-account-add'));
         await tester.enterText(
@@ -142,7 +149,7 @@ void main() {
 
       testWidgets('an account no longer used is archived; with none the page says so', (tester) async {
         final repo = await _pump(tester, size);
-        await _tap(tester, const ValueKey('bank-account-archive-a1'));
+        await tapRowAction(tester, 'bank-account', 'archive', 'a1');
         expect(repo.archived, ['a1']);
       });
 

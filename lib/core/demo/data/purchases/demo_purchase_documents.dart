@@ -3,6 +3,7 @@
 // #4718 -- a purchase document's life, by the server's rules: a draft saved under its request id, sent for approval
 // (only a draft bill or receipt, at its revision), then approved, standing as a payable to its supplier, or
 // rejected; and the documents a scenario hands the space already approved or waiting.
+import '../../../codes/dk_code.dart';
 import '../purchase_receipt_line.dart';
 import 'demo_purchase_book.dart';
 import 'demo_purchase_rules.dart';
@@ -43,6 +44,7 @@ class DemoPurchaseDocuments {
     }
     final id = draft.purchaseId ?? 'demo-purchase-${_b.held.length + 1}';
     final detail = demoDraftDetail(id, draft);
+    _refuseTakenReference(detail);
     final i = _b.doc(id);
     if (i < 0) {
       _b.held.add(detail);
@@ -51,6 +53,23 @@ class DemoPurchaseDocuments {
     }
     _b.requests[requestId] = id;
     return (id: id, saved: detail, added: i < 0);
+  }
+
+  /// #4968 -- a bill's reference is held once per supplier, whatever the other
+  /// bill's state (DKX09).
+  void _refuseTakenReference(PurchaseDetail d) {
+    final key = supplierReferenceKey(d.summary.reference);
+    if (d.summary.kind != PurchaseKind.bill || d.summary.supplierId == null || key == null) return;
+    final taken = _b.held.any(
+      (o) =>
+          o.summary.id != d.summary.id &&
+          o.summary.kind == PurchaseKind.bill &&
+          o.summary.supplierId == d.summary.supplierId &&
+          supplierReferenceKey(o.summary.reference) == key,
+    );
+    if (taken) {
+      throw demoRefused(DkCode.dkx09, 'this supplier invoice reference is already recorded for this supplier');
+    }
   }
 
   /// Sends the draft [purchaseId] for approval: the kind it is, or null when [requestId] already did.

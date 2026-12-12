@@ -36,6 +36,22 @@ Finder _classes() => find.byWidgetPredicate(
 );
 
 void main() {
+  testWidgets('a phone opens the marked month and drills into the chosen class day', (tester) async {
+    final day = _iso(_nextTuesday());
+    await pumpDeskCalendar(
+      tester,
+      size: const Size(390, 844),
+      query: '?board=sessions&view=month&day=$day',
+    );
+    await _settle(tester);
+    await tester.tap(find.byKey(ValueKey('calendar-cell-$day')));
+    await _settle(tester);
+    expect(_classes(), findsOneWidget);
+    expect(locationOf(tester), contains('view=day'));
+    expect(locationOf(tester), contains('day=$day'));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a phone opens the planner as its day, walks the days and cancels a date through the draft', (
     tester,
   ) async {
