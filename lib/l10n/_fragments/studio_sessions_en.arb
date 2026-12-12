@@ -675,6 +675,14 @@
       }
     }
   },
+  "sessionBookingWaitingUnnumbered": "On the waiting list",
+  "@sessionBookingWaitingUnnumbered": {
+    "description": "#4804 the booking page: a person on a class's waiting list whose position is not known"
+  },
+  "sessionBookingJoinedUnnumbered": "You are on the waiting list. You are told if a place frees up.",
+  "@sessionBookingJoinedUnnumbered": {
+    "description": "#4804 the booking page: joined a waiting list, the position not known"
+  },
   "sessionBookingHeldForYou": "A place is held for you until {time}",
   "@sessionBookingHeldForYou": {
     "description": "#3632 the booking page",

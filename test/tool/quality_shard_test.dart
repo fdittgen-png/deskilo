@@ -135,7 +135,14 @@ void main() {
       expect(shardOf('test/core/demo/demo_z_test.dart'), workspaceShard);
       expect(shardOf('test/core/demo_extra/a_test.dart'), coreShard);
       expect(shardOf('test/app/a_test.dart'), coreShard);
-      expect(shardOf('test/a11y/a_test.dart'), coreShard);
+      // The heaviest core folders run where there was room, by measured
+      // weight: a11y and the shell in reservations, the desk measures in UX.
+      expect(shardOf('test/a11y/a_test.dart'), reservationsShard);
+      expect(shardOf('test/a11y/responsive_matrix_test.dart'), reservationsShard);
+      expect(shardOf('test/app/shell/desk_place_names_test.dart'), reservationsShard);
+      expect(shardOf('test/app/shell/sub/a_test.dart'), reservationsShard);
+      expect(shardOf('test/app/desk_measures_test.dart'), gate2Shard);
+      expect(shardOf('test/app/shell_extra/a_test.dart'), coreShard);
       expect(shardOf('test/features/profile/a_test.dart'), coreShard);
       expect(shardOf('test/features/money_extra/a_test.dart'), restShard);
       expect(shardOf('test/features/mcp/a_test.dart'), restShard);
@@ -345,6 +352,31 @@ void main() {
       envelope(restShard, lcovFile: false);
       expect(plan().exitCode, 0);
       expect(mergeCov().exitCode, 1);
+    });
+
+    test('shards without LCOV: red under the default plan, green only under '
+        'a plan that promised none (a train run)', () {
+      for (final id in _allShards) {
+        envelope(id, lcovFile: false);
+      }
+      expect(plan().exitCode, 0);
+      expect(rows().exitCode, 1, reason: 'the default plan requires coverage');
+      final off = _dart([
+        'plan',
+        '--coverage',
+        'off',
+        '--candidate',
+        'abc',
+        '--run-id',
+        '9',
+        '--run-attempt',
+        '1',
+        '--out',
+        '${dir.path}/plan.json',
+      ]);
+      expect(off.exitCode, 0);
+      final r = rows();
+      expect(r.exitCode, 0, reason: '${r.stdout}${r.stderr}');
     });
 
     test('a stream edited after the envelope was written fails the shard', () {

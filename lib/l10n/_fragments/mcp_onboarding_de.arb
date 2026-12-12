@@ -41,5 +41,11 @@
   "instanceGrant": "Zugang freigeben",
   "instanceGrantTitle": "Assistenten-Zugang für {name} freigeben",
   "instanceGrantReason": "Begründung",
-  "instanceGrantDaysLabel": "Für {days, plural, one{1 Tag} other{{days} Tage}}"
+  "instanceGrantDaysLabel": "Für {days, plural, one{1 Tag} other{{days} Tage}}",
+  "instanceCallerHeaderTitle": "Adresse des Aufrufers",
+  "instanceCallerHeaderExplain": "Welcher Anfrage-Header die Adresse eines Besuchers nennt, für das Limit pro Besucher der Verfügbarkeitssuche. Wählen Sie den, den Ihr Hosting setzt und überschreibt; mit Keiner gilt nur die Obergrenze jedes Unternehmens.",
+  "instanceCallerHeaderCloudflare": "Hinter Cloudflare",
+  "instanceCallerHeaderOwnProxy": "Eigener Proxy",
+  "instanceCallerHeaderNone": "Keiner",
+  "instanceCallerHeaderUnknown": "Dieser Server gibt ihn noch nicht an."
 }

@@ -12685,6 +12685,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zu dieser Anfrage wurde kein Einkaufsbeleg abgelegt, oder Sie dürfen ihn nicht sehen.';
 
   @override
+  String eventSpaceReservationRequested(String actor, String place) {
+    return '$actor möchte $place ganz buchen';
+  }
+
+  @override
   String eventStockCountOverdue(String plan) {
     return 'Die Inventur „$plan“ ist nach ihrem Fälligkeitstag noch offen.';
   }
@@ -18169,6 +18174,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String instanceBlockersList(String blockers) {
     return 'Es fehlt noch: $blockers';
   }
+
+  @override
+  String get instanceCallerHeaderCloudflare => 'Hinter Cloudflare';
+
+  @override
+  String get instanceCallerHeaderExplain =>
+      'Welcher Anfrage-Header die Adresse eines Besuchers nennt, für das Limit pro Besucher der Verfügbarkeitssuche. Wählen Sie den, den Ihr Hosting setzt und überschreibt; mit Keiner gilt nur die Obergrenze jedes Unternehmens.';
+
+  @override
+  String get instanceCallerHeaderNone => 'Keiner';
+
+  @override
+  String get instanceCallerHeaderOwnProxy => 'Eigener Proxy';
+
+  @override
+  String get instanceCallerHeaderTitle => 'Adresse des Aufrufers';
+
+  @override
+  String get instanceCallerHeaderUnknown =>
+      'Dieser Server gibt ihn noch nicht an.';
 
   @override
   String get instanceCheckToken => 'Token prüfen';
@@ -37215,6 +37240,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get sessionBookingJoinedUnnumbered =>
+      'Sie stehen auf der Warteliste. Sie werden benachrichtigt, wenn ein Platz frei wird.';
+
+  @override
   String get sessionBookingKeep => 'Platz behalten';
 
   @override
@@ -37269,6 +37298,9 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sessionBookingWaitingUnnumbered => 'Auf der Warteliste';
 
   @override
   String get sessionBookingYouAreIn => 'Sie haben einen Platz';
@@ -49276,7 +49308,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillOfflineDiscardBody =>
-      'Noch nicht gesendete Verkäufe gehen endgültig verloren. Verwerfen Sie die Daten erst, nachdem eine Leitung sie geprüft hat.';
+      'Noch nicht gesendete Verkäufe werden nicht mehr gesendet. Eine Kopie bleibt zur Prüfung auf diesem Gerät. Verwerfen Sie die Daten erst, nachdem eine Leitung sie geprüft hat.';
 
   @override
   String get tillOfflineDiscardConfirm => 'Daten verwerfen';
@@ -49298,12 +49330,19 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get tillOfflineManagerDecides =>
+      'Was damit geschieht, entscheidet eine Leitung.';
+
+  @override
   String get tillOfflineNoPrice =>
       'Dieser Artikel hat auf diesem Gerät keinen Preis und kann offline nicht verkauft werden.';
 
   @override
   String get tillOfflineNotSigned =>
       'Nicht signiert. Der Beleg wird an den Server gesendet, sobald die Verbindung wieder da ist.';
+
+  @override
+  String get tillOfflineReadAgain => 'Erneut lesen';
 
   @override
   String get tillOfflineReasonBeforeSession =>
@@ -49337,6 +49376,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String tillOfflineRecorded(int seq) {
     return 'Offline erfasst · Verkauf $seq dieser Kasse';
   }
+
+  @override
+  String get tillOfflineRepair => 'Offline-Daten reparieren';
 
   @override
   String tillOfflineReportAccepted(int count) {
@@ -49376,6 +49418,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Offline-Daten auf diesem Gerät sind nicht lesbar. Offline wird nichts verkauft, bis eine Leitung entscheidet.';
 
   @override
+  String get tillOfflineUnreadableInconsistent =>
+      'Die Offline-Daten auf diesem Gerät sind lesbar, aber nicht stimmig. Eine Leitung repariert sie: Jeder unterscheidbare Verkauf bleibt einmal erhalten und wird gesendet.';
+
+  @override
+  String get tillOfflineUnreadableNewer =>
+      'Die Offline-Daten auf diesem Gerät stammen von einer neueren Version der App. Aktualisieren Sie die App: Nichts geht verloren, und bis dahin wird offline nichts verkauft.';
+
+  @override
+  String get tillOfflineUnreadableUnavailable =>
+      'Der Speicher dieses Geräts hat nicht geantwortet. Offline wird nichts verkauft, bis die Offline-Daten wieder gelesen sind.';
+
+  @override
   String tillOfflineWaiting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -49386,6 +49440,10 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tillOfflineWriteFailed =>
+      'Der Verkauf konnte auf diesem Gerät nicht gespeichert werden. Erneut versuchen: Er wird nur einmal gespeichert.';
 
   @override
   String get tillOpCorrectReceipt => 'Beleg korrigieren';

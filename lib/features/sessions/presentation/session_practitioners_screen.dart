@@ -124,7 +124,7 @@ abstract final class _Editor {
         validate: () => {
           if (fields.text('practitionerName').trim().isEmpty) 'practitionerName': l10n.sessionNameRequired,
           // each span says its own problem under it
-          if (!hours.valid) 'practitionerHours': l10n.sessionHoursInvalid,
+          if (!hours.check()) 'practitionerHours': l10n.sessionHoursInvalid,
         },
         onSubmit: () async {
           final problem = await commands.savePractitioner(

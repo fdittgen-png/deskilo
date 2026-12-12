@@ -258,6 +258,8 @@
     "description": "#3632 the booking page"
   },
   "sessionBookingWaitingAt": "{position, plural, one{Sur la liste d'attente, numéro {position}} other{Sur la liste d'attente, numéro {position}}}",
+  "sessionBookingWaitingUnnumbered": "Sur la liste d'attente",
+  "sessionBookingJoinedUnnumbered": "Vous êtes sur la liste d'attente. Vous serez prévenu si une place se libère.",
   "@sessionBookingWaitingAt": {
     "description": "#3632 the booking page",
     "placeholders": {

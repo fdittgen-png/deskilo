@@ -136,5 +136,10 @@
         "type": "String"
       }
     }
+  },
+  "eventSpaceReservationRequested": "{actor} asked to book the whole of {place}",
+  "@eventSpaceReservationRequested": {
+    "description": "#4825: a pending request for a whole space, as the decision lists name it",
+    "placeholders": {"actor": {"type": "String"}, "place": {"type": "String"}}
   }
 }
