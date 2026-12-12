@@ -191,6 +191,62 @@ grant execute on function public.class_feed_v1(uuid,int,uuid) to authenticated;
 revoke execute on function public.class_reserve_v1(uuid,uuid,uuid) from public, anon;
 grant execute on function public.class_reserve_v1(uuid,uuid,uuid) to authenticated;
 
+-- A guest is no member of the business, and setting_value refuses a person outside it; the booking rules of a class
+-- are the business's own, read here for the definer chain only: the booking-rule keys and no other.
+create function public.session_rule_setting(p_workspace_id uuid, p_key text)
+returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+declare
+  d public.setting_definitions;
+  v jsonb;
+  v_n numeric;
+begin
+  if p_key is null or p_key <> all (array['sessions.booking_opens_days', 'sessions.booking_closes_minutes',
+      'sessions.cancel_deadline_hours', 'sessions.late_cancel_cost', 'sessions.no_show_cost', 'sessions.min_participants',
+      'sessions.min_participants_check_hours', 'sessions.max_places_per_person', 'sessions.waiting_list',
+      'sessions.waiting_promote_until_minutes', 'sessions.offer_hold_minutes']) then
+    raise exception 'not a booking rule: %', p_key using errcode = '22023';
+  end if;
+  select * into d from public.setting_definitions where key = p_key;
+  if not found then raise exception 'unknown setting %', p_key; end if;
+  if p_workspace_id is not null and 'workspace' = any (d.scopes) then
+    select s.value into v from public.setting_values s
+     where s.scope = 'workspace' and s.workspace_id = p_workspace_id and s.key = p_key and s.valid_to is null;
+  end if;
+  if v is null and 'platform' = any (d.scopes) then
+    select s.value into v from public.setting_values s
+     where s.scope = 'platform' and s.key = p_key and s.valid_to is null;
+  end if;
+  v := coalesce(v, d.default_value);
+  if d.type in ('int', 'duration') then
+    v_n := (v #>> '{}')::numeric;
+    v_n := greatest(v_n, coalesce(d.floor_value, v_n), coalesce(d.min_value, v_n));
+    v_n := least(v_n, coalesce(d.max_value, v_n));
+    v := to_jsonb(v_n::bigint);
+  end if;
+  return v;
+end;
+$fn$;
+revoke execute on function public.session_rule_setting(uuid, text) from public, anon, authenticated;
+
+-- restates 1078
+create or replace function public.session_booking_rules(p_workspace_id uuid, p_service_id uuid)
+returns jsonb language sql stable security definer set search_path = public as $fn$
+  select jsonb_build_object(
+    'opens_days', coalesce(s.session_opens_days, (public.session_rule_setting(p_workspace_id, 'sessions.booking_opens_days') #>> '{}')::int),
+    'closes_minutes', coalesce(s.session_closes_minutes, (public.session_rule_setting(p_workspace_id, 'sessions.booking_closes_minutes') #>> '{}')::int),
+    'cancel_hours', coalesce(s.session_cancel_hours, (public.session_rule_setting(p_workspace_id, 'sessions.cancel_deadline_hours') #>> '{}')::int),
+    'late_cost', coalesce(s.session_late_cost, public.session_rule_setting(p_workspace_id, 'sessions.late_cancel_cost') #>> '{}'),
+    'no_show_cost', coalesce(s.session_no_show_cost, public.session_rule_setting(p_workspace_id, 'sessions.no_show_cost') #>> '{}'),
+    'min_participants', coalesce(s.session_min_participants, (public.session_rule_setting(p_workspace_id, 'sessions.min_participants') #>> '{}')::int),
+    'min_check_hours', (public.session_rule_setting(p_workspace_id, 'sessions.min_participants_check_hours') #>> '{}')::int,
+    'max_places', coalesce(s.session_max_places, (public.session_rule_setting(p_workspace_id, 'sessions.max_places_per_person') #>> '{}')::int),
+    'waiting_list', coalesce(s.session_waiting_list, (public.session_rule_setting(p_workspace_id, 'sessions.waiting_list') #>> '{}')::boolean),
+    'promote_until_minutes', coalesce(s.session_promote_until_minutes, (public.session_rule_setting(p_workspace_id, 'sessions.waiting_promote_until_minutes') #>> '{}')::int),
+    'offer_hold_minutes', (public.session_rule_setting(p_workspace_id, 'sessions.offer_hold_minutes') #>> '{}')::int)
+  from public.services s where s.workspace_id = p_workspace_id and s.id = p_service_id
+$fn$;
+revoke execute on function public.session_booking_rules(uuid, uuid) from public, anon, authenticated;
+
 -- Include the caller’s guest bookings in the same paginated calendar, never in the membership CTE.
 -- restates 1134
 CREATE OR REPLACE FUNCTION public.me_calendar_page(p_me uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone DEFAULT NULL::timestamp with time zone, p_after_key text DEFAULT NULL::text, p_limit integer DEFAULT 200)
