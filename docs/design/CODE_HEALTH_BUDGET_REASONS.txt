@@ -79,7 +79,6 @@ setState lib/features/profile/presentation/screens/settings_screen.dart // A lib
 fileLength lib/features/stock/presentation/item_group_sheet.dart // #4366 the item group sheet carries the till's six parameters (category, colour, minimum age, deposit item, weighed, label template) beside the stock ones; one sheet edits one group
 inlineRoute lib/features/money/presentation/till_gates.dart // #4422 owned by the till lane while its v2.2 work is open (#4746: moved with its line from till_screen.dart)
 inlineRoute lib/features/money/presentation/till_drawer/till_drawer_screen.dart // #4422 owned by the till lane while its v2.2 work is open
-inlineRoute lib/features/money/presentation/screens/customer_quote_editor_screen.dart // #4422 owned by the quote and invoice editor lane (#4405) while it is open
 inlineRoute lib/features/money/presentation/screens/vat_declarations_screen.dart // #4422 at the 500-line default: the Routes import is one line more; swept when the file is split
 # #4421 — a raw-measure entry (rawInsets, rawGap, rawDurationMs, rawElevation,
 # rawAlpha, rawMaxWidth) without a line below holds literals no token has the
@@ -87,7 +86,6 @@ inlineRoute lib/features/money/presentation/screens/vat_declarations_screen.dart
 # other than 4, 8, 12, 16 or 24, a debounce that is not a motion): it falls
 # when its token is added once to the token class. The lines below are
 # entries another lane owns while its v2.2 work is open.
-rawInsets lib/features/money/presentation/screens/customer_quote_editor_screen.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
 rawInsets lib/features/money/presentation/standalone/standalone_invoice_screen.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
 rawInsets lib/features/money/presentation/standalone/standalone_line_form.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
 rawInsets lib/features/workspace/presentation/widgets/member_note_composer.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open

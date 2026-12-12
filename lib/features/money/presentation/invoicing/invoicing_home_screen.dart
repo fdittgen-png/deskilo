@@ -28,7 +28,6 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/shortcuts/app_shortcuts.dart';
 import '../../../../core/shortcuts/shortcut_scope.dart';
 import '../../../../core/storage/pane_width_store.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
@@ -224,32 +223,10 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
         ),
       ...widget.more,
     ];
-    // An entry is chosen by its key, never by its place in the list.
-    return PopupMenuButton<String>(
+    // #4795 -- the page's other actions are its worded More; an entry is chosen by its key, never by its place
+    return PageMoreMenu(
       key: const ValueKey('invoicing-tools'),
-      tooltip: l.invoicingTools,
-      onSelected: (key) {
-        for (final e in entries) {
-          if (e.$1 == key) e.$4();
-        }
-      },
-      itemBuilder: (_) => [
-        for (final e in entries)
-          PopupMenuItem<String>(
-            key: ValueKey(e.$1),
-            value: e.$1,
-            child: Row(
-              children: [
-                Icon(e.$2, size: 20),
-                const SizedBox(width: AppSpacing.md),
-                Flexible(child: Text(e.$3)),
-              ],
-            ),
-          ),
-      ],
-      // Worded, so the title bar never shows an unnamed icon; on a phone
-      // the ⋮ named by the tooltip (#4492: the main action keeps its words).
-      child: pageMoreFace(context),
+      entries: [for (final e in entries) PageMoreEntry(key: ValueKey(e.$1), label: e.$3, onSelected: e.$4)],
     );
   }
 
