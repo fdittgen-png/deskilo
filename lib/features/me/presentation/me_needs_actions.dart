@@ -42,10 +42,11 @@ class MeSnoozeButton extends ConsumerWidget {
         key: ValueKey('me-overview-snooze-$itemKey'),
         tooltip: context.l10n.meSnoozeTomorrow,
         icon: const Icon(Icons.snooze_outlined),
-        onPressed: () => _snooze(context, ref),
+        onPressed: () => snooze(context, ref, itemKey),
       );
 
-  void _snooze(BuildContext context, WidgetRef ref) {
+  /// Reminds of [itemKey] tomorrow, with Undo: the button, and S on the row (#4921 S8).
+  static void snooze(BuildContext context, WidgetRef ref, String itemKey) {
     final snooze = ref.read(meSnoozeProvider.notifier);
     unawaited(snooze.snooze(itemKey));
     AppSnack.info(

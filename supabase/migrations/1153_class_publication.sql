@@ -30,12 +30,18 @@ create table public.class_guest_keys (
   primary key (workspace_id,account_id),
   foreign key (workspace_id,member_id) references public.members(workspace_id,id) on delete cascade
 );
-alter table public.class_public_workspaces enable row level security;
-alter table public.class_teacher_opt_ins enable row level security;
-alter table public.class_listings enable row level security;
-alter table public.class_guest_keys enable row level security;
-revoke all on public.class_public_workspaces, public.class_teacher_opt_ins, public.class_listings, public.class_guest_keys
-  from public, anon, authenticated;
+select public.ensure_system_columns('class_public_workspaces');
+select public.ensure_system_columns('class_teacher_opt_ins');
+select public.ensure_system_columns('class_listings');
+select public.ensure_system_columns('class_guest_keys');
+-- Written only by the class commands below (security definer): no client writes them. Those who configure the
+-- business read whether it publishes; those who manage its services read the teachers' consent and the listings.
+select public.ensure_table_guards('public.class_public_workspaces', array['workspaceSettings'], null);
+select public.ensure_table_guards('public.class_teacher_opt_ins', array['manageServices'], null);
+select public.ensure_table_guards('public.class_listings', array['manageServices'], null);
+-- The guest key links a sign-in account to a roster entry; that link stays private: no client reads it.
+select public.ensure_table_guards('public.class_guest_keys', array['manageMembers'], null);
+revoke select on public.class_guest_keys from authenticated;
 
 create function public.class_account_v1() returns uuid language plpgsql stable security definer set search_path = public as $$
 begin
@@ -45,7 +51,7 @@ begin
   end if;
   return auth.uid();
 end $$;
-revoke all on function public.class_account_v1() from public, anon, authenticated;
+revoke execute on function public.class_account_v1() from public, anon, authenticated;
 
 create function public.class_open_v1(s public.sessions) returns boolean language sql stable security definer set search_path = public as $$
   select exists (select from public.class_public_workspaces w
@@ -54,7 +60,7 @@ create function public.class_open_v1(s public.sessions) returns boolean language
     join public.members m on m.id=t.member_id and m.workspace_id=t.workspace_id and m.user_id=t.account_id
     where w.workspace_id=s.workspace_id and t.practitioner_id=s.practitioner_id and m.status='active' and p.retired_at is null)
 $$;
-revoke all on function public.class_open_v1(public.sessions) from public, anon, authenticated;
+revoke execute on function public.class_open_v1(public.sessions) from public, anon, authenticated;
 
 create function public.class_visible_v1(s public.sessions) returns boolean language sql stable security definer set search_path = public as $$
   select s.state='scheduled' and s.starts_at>now() and public.feature_effective(s.workspace_id,'sessions')
@@ -66,7 +72,7 @@ create function public.class_visible_v1(s public.sessions) returns boolean langu
         or (l.audience='registered' and public.class_open_v1(s)
           and not exists (select from public.members m where m.workspace_id=s.workspace_id and m.user_id=auth.uid()))))
 $$;
-revoke all on function public.class_visible_v1(public.sessions) from public, anon, authenticated;
+revoke execute on function public.class_visible_v1(public.sessions) from public, anon, authenticated;
 
 create function public.class_publish_v1(p_workspace uuid,p_kind text,p_id uuid,p_value text)
 returns void language plpgsql security definer set search_path = public as $$
@@ -178,10 +184,71 @@ begin
   b := public.session_book_core(p_workspace,p_id,subject,false);
   return b.state;
 end $$;
-revoke all on function public.class_publish_v1(uuid,text,uuid,text), public.class_feed_v1(uuid,int,uuid), public.class_reserve_v1(uuid,uuid,uuid) from public,anon;
-grant execute on function public.class_publish_v1(uuid,text,uuid,text), public.class_feed_v1(uuid,int,uuid), public.class_reserve_v1(uuid,uuid,uuid) to authenticated;
+revoke execute on function public.class_publish_v1(uuid,text,uuid,text) from public, anon;
+grant execute on function public.class_publish_v1(uuid,text,uuid,text) to authenticated;
+revoke execute on function public.class_feed_v1(uuid,int,uuid) from public, anon;
+grant execute on function public.class_feed_v1(uuid,int,uuid) to authenticated;
+revoke execute on function public.class_reserve_v1(uuid,uuid,uuid) from public, anon;
+grant execute on function public.class_reserve_v1(uuid,uuid,uuid) to authenticated;
+
+-- A guest is no member of the business, and setting_value refuses a person outside it; the booking rules of a class
+-- are the business's own, read here for the definer chain only: the booking-rule keys and no other.
+create function public.session_rule_setting(p_workspace_id uuid, p_key text)
+returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+declare
+  d public.setting_definitions;
+  v jsonb;
+  v_n numeric;
+begin
+  if p_key is null or p_key <> all (array['sessions.booking_opens_days', 'sessions.booking_closes_minutes',
+      'sessions.cancel_deadline_hours', 'sessions.late_cancel_cost', 'sessions.no_show_cost', 'sessions.min_participants',
+      'sessions.min_participants_check_hours', 'sessions.max_places_per_person', 'sessions.waiting_list',
+      'sessions.waiting_promote_until_minutes', 'sessions.offer_hold_minutes']) then
+    return null; -- not a booking rule: never another setting's value
+  end if;
+  select * into d from public.setting_definitions where key = p_key;
+  if not found then return null; end if;
+  if p_workspace_id is not null and 'workspace' = any (d.scopes) then
+    select s.value into v from public.setting_values s
+     where s.scope = 'workspace' and s.workspace_id = p_workspace_id and s.key = p_key and s.valid_to is null;
+  end if;
+  if v is null and 'platform' = any (d.scopes) then
+    select s.value into v from public.setting_values s
+     where s.scope = 'platform' and s.key = p_key and s.valid_to is null;
+  end if;
+  v := coalesce(v, d.default_value);
+  if d.type in ('int', 'duration') then
+    v_n := (v #>> '{}')::numeric;
+    v_n := greatest(v_n, coalesce(d.floor_value, v_n), coalesce(d.min_value, v_n));
+    v_n := least(v_n, coalesce(d.max_value, v_n));
+    v := to_jsonb(v_n::bigint);
+  end if;
+  return v;
+end;
+$fn$;
+revoke execute on function public.session_rule_setting(uuid, text) from public, anon, authenticated;
+
+-- restates 1078
+create or replace function public.session_booking_rules(p_workspace_id uuid, p_service_id uuid)
+returns jsonb language sql stable security definer set search_path = public as $fn$
+  select jsonb_build_object(
+    'opens_days', coalesce(s.session_opens_days, (public.session_rule_setting(p_workspace_id, 'sessions.booking_opens_days') #>> '{}')::int),
+    'closes_minutes', coalesce(s.session_closes_minutes, (public.session_rule_setting(p_workspace_id, 'sessions.booking_closes_minutes') #>> '{}')::int),
+    'cancel_hours', coalesce(s.session_cancel_hours, (public.session_rule_setting(p_workspace_id, 'sessions.cancel_deadline_hours') #>> '{}')::int),
+    'late_cost', coalesce(s.session_late_cost, public.session_rule_setting(p_workspace_id, 'sessions.late_cancel_cost') #>> '{}'),
+    'no_show_cost', coalesce(s.session_no_show_cost, public.session_rule_setting(p_workspace_id, 'sessions.no_show_cost') #>> '{}'),
+    'min_participants', coalesce(s.session_min_participants, (public.session_rule_setting(p_workspace_id, 'sessions.min_participants') #>> '{}')::int),
+    'min_check_hours', (public.session_rule_setting(p_workspace_id, 'sessions.min_participants_check_hours') #>> '{}')::int,
+    'max_places', coalesce(s.session_max_places, (public.session_rule_setting(p_workspace_id, 'sessions.max_places_per_person') #>> '{}')::int),
+    'waiting_list', coalesce(s.session_waiting_list, (public.session_rule_setting(p_workspace_id, 'sessions.waiting_list') #>> '{}')::boolean),
+    'promote_until_minutes', coalesce(s.session_promote_until_minutes, (public.session_rule_setting(p_workspace_id, 'sessions.waiting_promote_until_minutes') #>> '{}')::int),
+    'offer_hold_minutes', (public.session_rule_setting(p_workspace_id, 'sessions.offer_hold_minutes') #>> '{}')::int)
+  from public.services s where s.workspace_id = p_workspace_id and s.id = p_service_id
+$fn$;
+revoke execute on function public.session_booking_rules(uuid, uuid) from public, anon, authenticated;
 
 -- Include the caller’s guest bookings in the same paginated calendar, never in the membership CTE.
+-- restates 1134
 CREATE OR REPLACE FUNCTION public.me_calendar_page(p_me uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone DEFAULT NULL::timestamp with time zone, p_after_key text DEFAULT NULL::text, p_limit integer DEFAULT 200)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -287,3 +354,7 @@ begin
   return jsonb_build_object('items', v_items, 'next', null);
 end;
 $function$;
+revoke execute on function public.me_calendar_page(uuid, timestamptz, timestamptz, timestamptz, text, integer)
+  from public, anon, authenticated;
+
+select public.set_deskilo_schema_version(1153);

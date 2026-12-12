@@ -74,5 +74,45 @@
   "shortcutPreviousStep": "Go back to the step before",
   "@shortcutPreviousStep": {
     "description": "#3629 a line of the keys overlay: the setup guide's step before"
+  },
+  "shortcutGoToday": "Go to Today",
+  "@shortcutGoToday": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutGoCalendar": "Go to the calendar",
+  "@shortcutGoCalendar": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutGoPlaces": "Go to my places",
+  "@shortcutGoPlaces": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutGoMessages": "Go to the messages",
+  "@shortcutGoMessages": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutGoDiscover": "Go to Discover",
+  "@shortcutGoDiscover": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutNextItem": "Next item",
+  "@shortcutNextItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutPreviousItem": "Item before",
+  "@shortcutPreviousItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutDoItem": "Do what the item asks",
+  "@shortcutDoItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutSnoozeItem": "Remind me tomorrow",
+  "@shortcutSnoozeItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutDeclineItem": "Decline the invitation",
+  "@shortcutDeclineItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
   }
 }

@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4993 -- the class directory answered in memory (the Demo's): a business's classes of the next two weeks from its
+// booking port, the audience a manager chose for each, the business's switch and its teacher's opt-in, kept per book.
+import '../../../core/ids/request_id.dart';
+import '../domain/session_booking.dart';
+import 'class_directory.dart';
+
+final _audiences = Expando<Map<String, String>>('class audiences');
+
+/// How far ahead the directory in memory lists classes.
+const Duration _classHorizon = Duration(days: 15);
+
+/// One page of the directory and one more, so the page knows a next one exists.
+const _pageAndOne = 51;
+
+/// The directory over [book], as the business [ws] (a manager) or as the member [member] sees it.
+class InMemoryClassDirectory implements ClassDirectory {
+  InMemoryClassDirectory(this.book, this.now, this.ws, this.name, this.member, {required this.manager});
+  final SessionBookingPort book;
+  final DateTime Function() now;
+  final String ws;
+  final String Function(String) name;
+  final String Function() member;
+  final bool manager;
+
+  Map<String, String> get choices => _audiences[book] ??= {};
+  bool get enabled => choices['$ws/workspace'] == 'on';
+  bool get teacher => choices['$ws/teacher'] == 'on';
+
+  @override
+  Future<ClassFeed> read(int offset, {String? booking}) async {
+    final bookings = await book.bookingsOf(ws, member());
+    final from = now();
+    final classes = await book.upcoming(ws, from: from, to: from.add(_classHorizon));
+    final rows = <ClassListing>[];
+    for (final s in classes) {
+      final mine = bookings.where((b) => b.sessionId == s.id && b.state != SessionBookingState.cancelled).firstOrNull;
+      if (booking != null && mine?.id != booking) continue;
+      final audience = ClassAudience.of(choices['$ws/${s.id}'] ?? ClassAudience.off.wire);
+      if (!manager && audience == ClassAudience.off && mine == null) continue;
+      rows.add(ClassListing(
+        id: s.id, workspace: ws, name: name(ws), service: s.serviceName, start: s.startsAt, end: s.endsAt,
+        capacity: s.capacity, left: s.capacity - s.taken, public: enabled && teacher, audience: audience,
+        booking: mine?.id, state: mine?.state ?? SessionBookingState.unknown, deadline: mine?.cancelDeadline,
+      ));
+    }
+    return ClassFeed(
+      configure: manager,
+      enabled: enabled,
+      items: rows.skip(offset).take(_pageAndOne).toList(),
+      teachers: [
+        if (!manager && booking == null) ClassTeacherOptIn(id: 'teacher', workspace: ws, name: name(ws), enabled: teacher),
+      ],
+    );
+  }
+
+  @override
+  Future<void> publish(String workspace, String kind, String? id, String value) async {
+    choices['$workspace/${id ?? kind}'] = value;
+  }
+
+  @override
+  Future<void> reserve(String workspace, String id, String? cancel) async {
+    if (cancel == null) {
+      await book.book(workspace, requestId: newRequestId(), sessionId: id, memberId: member());
+    } else {
+      await book.cancel(workspace, requestId: newRequestId(), bookingId: cancel);
+    }
+  }
+}
