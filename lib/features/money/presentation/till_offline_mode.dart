@@ -40,17 +40,17 @@ class TillOfflineNoPrice implements TypedRefusal {
 /// finds missing, and the error of a send the server refused as a whole (a closed session): its sales stay on the device.
 @immutable
 class OfflineReport {
-  const OfflineReport({required this.accepted, required this.refused, required this.gaps, this.failure, this.kept = 0});
+  const OfflineReport({required this.sessions});
 
-  final int accepted;
-  final List<OfflineSaleResult> refused;
-  final List<int> gaps;
-  final Object? failure;
+  /// #4941 -- what came of each session's send: its answers, its missing numbers, why it stopped and what still waits.
+  final List<OfflineSessionSync> sessions;
+
+  int get accepted => sessions.fold(0, (a, s) => a + s.acceptedCount);
 
   /// How many sales stay on the device after the send.
-  final int kept;
+  int get kept => sessions.fold(0, (a, s) => a + s.kept);
 
-  bool get clean => refused.isEmpty && gaps.isEmpty && failure == null && kept == 0;
+  bool get clean => sessions.every((s) => s.clean);
 }
 
 /// What the till shows of its offline state.

@@ -55,7 +55,7 @@ Future<TillOfflineFacts> tillOfflineFacts() => withDemoSession((fixture, outbox,
   ];
   final total = made.fold<int>(0, (a, s) => a + s.totalMinor);
 
-  final answer = (await queue.sync(port, workspaceId: ws, minorDigits: 2))!;
+  final answer = (await queue.sync(port, workspaceId: ws, minorDigits: 2))!.single;
   await queue.backOnline();
   // the same batch sent again records nothing twice
   final again = await port.sync(ws, sessionId: opened.sessionId, offlineSince: t0, sales: made, minorDigits: 2);

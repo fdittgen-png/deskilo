@@ -45,5 +45,7 @@
   "spaceRentalEnds": "Termina {when}",
   "spaceRentalCharged": "Cobrado {amount}: {line}",
   "spaceRentalChargedOf": "Cobrado {amount}: {line}, según los precios del espacio al que pertenece",
-  "spaceRentalRateCardHint": "Cada línea fija el precio de una cantidad de su unidad, de la primera a la última (vacío: sin fin). Un alquiler por una duración se cobra en esa unidad; uno como se eligió, al total más bajo."
+  "spaceRentalRateCardHint": "Cada línea fija el precio de una cantidad de su unidad, de la primera a la última (vacío: sin fin). Un alquiler por una duración se cobra en esa unidad; uno como se eligió, al total más bajo.",
+  "spaceRentalWholeSite": "Sede completa",
+  "spaceRentalPlaceToRent": "Espacio de alquiler"
 }
