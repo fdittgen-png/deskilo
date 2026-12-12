@@ -149,7 +149,13 @@ void main() {
       ..hold = Completer<void>()
       ..failure = Exception('server said no');
 
+    // #4795 -- the broadcast is a line of the page's More
+    await tester.tap(find.byKey(const ValueKey('members-more')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const ValueKey('members-notify-admins')));
+    // the menu closes first, then the dialog opens
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));
     await tester.enterText(
       find.byKey(const ValueKey('member-note-body')),
