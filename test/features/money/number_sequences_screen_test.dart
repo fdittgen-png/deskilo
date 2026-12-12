@@ -36,6 +36,16 @@ Future<DemoMoney> pumpSettings(
 const _on = {'invoicing': true, 'numberSequences': true};
 final _tile = find.byKey(const ValueKey('settings-number-sequences'));
 
+/// Settings, then the number sequences screen, with [flags] on.
+Future<void> openSeries(WidgetTester tester, Map<String, dynamic> flags) async {
+  await pumpSettings(tester, featureFlags: flags);
+  await tester.scrollUntilVisible(_tile, 300, scrollable: find.byType(Scrollable).first);
+  await tester.ensureVisible(_tile);
+  await tester.pumpAndSettle();
+  await tester.tap(_tile);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('the tile is absent while the feature is off', (tester) async {
     await pumpSettings(tester, featureFlags: {'invoicing': true});
@@ -44,16 +54,7 @@ void main() {
 
   testWidgets('every series on one screen, previewed on the workspace clock',
       (tester) async {
-    await pumpSettings(tester, featureFlags: _on);
-    await tester.scrollUntilVisible(
-      _tile,
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.ensureVisible(_tile);
-    await tester.pumpAndSettle();
-    await tester.tap(_tile);
-    await tester.pumpAndSettle();
+    await openSeries(tester, _on);
 
     // The fake's invoice series is untouched: INV-, year, 4 digits, next 1.
     expect(find.byKey(const ValueKey('number-sequence-invoice')), findsOneWidget);
@@ -71,15 +72,6 @@ void main() {
     );
     expect(credit.data, contains('2026-0001'));
   });
-
-  Future<void> openSeries(WidgetTester tester, Map<String, dynamic> flags) async {
-    await pumpSettings(tester, featureFlags: flags);
-    await tester.scrollUntilVisible(_tile, 300, scrollable: find.byType(Scrollable).first);
-    await tester.ensureVisible(_tile);
-    await tester.pumpAndSettle();
-    await tester.tap(_tile);
-    await tester.pumpAndSettle();
-  }
 
   testWidgets('#4996 the quotation and sales-order series are absent while '
       'those documents are off', (tester) async {

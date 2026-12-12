@@ -22,18 +22,17 @@ import '../../../../core/ui/kit/form_scroll.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/money_providers.dart';
+import 'money_view_data.dart';
 
 /// #4996 — the series of quotations and of sales orders are listed while the
 /// business makes those documents; every other series always.
-bool numberJournalShown(NumberJournal journal, Set<WorkspaceFeature> on) =>
-    switch (journal) {
-      NumberJournal.quote => on.contains(WorkspaceFeature.customerQuotes),
-      NumberJournal.order => on.contains(WorkspaceFeature.salesOrders),
-      _ => true,
-    };
+bool _shown(NumberJournal journal, MoneyViewData gates) => switch (journal) {
+  NumberJournal.quote => gates.customerQuotesOn,
+  NumberJournal.order => gates.salesOrdersOn,
+  _ => true,
+};
 
 class NumberSequencesScreen extends ConsumerWidget {
   const NumberSequencesScreen({super.key});
@@ -42,7 +41,7 @@ class NumberSequencesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final sequences = ref.watch(numberSequencesProvider);
-    final features = ref.watch(enabledFeaturesSyncProvider);
+    final gates = MoneyViewData.gates(ref);
     return Scaffold(
       appBar: pageBar(context,
         title: l10n.numberSequencesTitle,
@@ -57,7 +56,7 @@ class NumberSequencesScreen extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.lg),
             for (final s in rows)
-              if (numberJournalShown(s.kind, features)) NumberSequenceCard(sequence: s),
+              if (_shown(s.kind, gates)) NumberSequenceCard(sequence: s),
           ],
         ),
         AsyncError(:final error) => ReadFailureBanner(

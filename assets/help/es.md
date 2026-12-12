@@ -9852,7 +9852,7 @@ Quiere saber, antes de la primera factura, qué no podrá cambiar después.
 
 **Conviene saber**
 
-- Un presupuesto y un pedido de cliente toman su número de su propia serie (QUO-, ORD- por defecto) en el momento en que se crean: un borrador ya lo muestra, y enviarlo o confirmarlo lo conserva. Las dos series aparecen mientras **Presupuestos de clientes** y **Pedidos de clientes** están activados (#4996).
+- Un presupuesto y un pedido de cliente toman su número de su propia serie (QUO-, ORD- por defecto) en el momento en que se crean: un borrador ya lo muestra, y enviarlo o confirmarlo lo conserva. Las dos series aparecen mientras **Presupuestos de clientes** y **Pedidos de clientes** están activados.
 - Los números no se desperdician: un documento que no llega a emitirse no consume ninguno.
 - Los dos estados de un espacio, prueba y producción, existen para que nada de esto se ensaye de verdad; véase [un ensayo seguro](help:setup.money.dry-run).
 

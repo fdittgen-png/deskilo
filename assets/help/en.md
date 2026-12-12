@@ -9852,7 +9852,7 @@ You want to know, before the first invoice, what you will not be able to change 
 
 **Good to know**
 
-- A quotation and a sales order take their number from their own series (QUO-, ORD- by default) the moment they are created, so a draft already shows it; sending or confirming keeps it. The two series are listed while **Customer quotes** and **Sales orders** are on (#4996).
+- A quotation and a sales order take their number from their own series (QUO-, ORD- by default) the moment they are created, so a draft already shows it; sending or confirming keeps it. The two series are listed while **Customer quotes** and **Sales orders** are on.
 - Numbers are not wasted: a document that fails to issue takes none.
 - The two states of a space, test and production, exist so that nothing here is tried for real; see [a safe dry run](help:setup.money.dry-run).
 

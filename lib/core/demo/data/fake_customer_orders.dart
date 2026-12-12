@@ -242,7 +242,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['requested_on']);
     }
     final o = orderId == null
-        ? (_Order('order-${_next++}', input.subjectId)..reference = _newReference(on)..revisions.add(_Rev(1, on, const [])))
+        ? (_Order('order-${_next++}', input.subjectId)
+            ..reference = _newReference(on)
+            ..revisions.add(_Rev(1, on, const [])))
         : _find(workspaceId, orderId);
     if (o.subjectId != input.subjectId) throw const OrderRefusal(OrderRefusalKind.state);
     final rev = o.revisions.last;
