@@ -7,5 +7,7 @@
   "searchKindMember": "Mitglied",
   "searchActionNewPurchase": "Neuer Einkauf",
   "searchActionInvite": "Mitglied einladen",
-  "searchRecordUnreadable": "Dieser Eintrag lässt sich nicht öffnen: Es gibt ihn nicht, oder Sie dürfen ihn nicht lesen."
+  "searchRecordUnreadable": "Dieser Eintrag lässt sich nicht öffnen: Es gibt ihn nicht, oder Sie dürfen ihn nicht lesen.",
+  "searchFieldName": "Suchen ({shortcut})",
+  "searchKindBookingToday": "Buchung heute"
 }

@@ -127,9 +127,12 @@ class _TillCounterState extends ConsumerState<TillCounter> {
 
   Future<void> _discardOffline() async {
     if (await confirmDiscardOffline(context)) {
-      await _session.discardOfflineStore();
+      await _session.discardOfflineStore(decidedBy: ref.read(tillOfflineDeciderProvider));
     }
   }
+
+  // #4962 -- unreadable offline data is repaired or dropped by a manager only (whoever lays out the tills)
+  bool get _tillManager => ref.watch(tillOfflineDeciderProvider) != null;
 
   /// Leaving with a sale that may have been made asks first: it stays waiting, and is not to be rung up again.
   Future<void> _asked(BuildContext context) async {
@@ -391,7 +394,11 @@ class _TillCounterState extends ConsumerState<TillCounter> {
                     offline: offline,
                     onSendOffline: () =>
                         unawaited(_session.reconnect(force: true)),
-                    onDiscardOffline: () => unawaited(_discardOffline()),
+                    onDiscardOffline: _tillManager ? () => unawaited(_discardOffline()) : null,
+                    onRepairOffline: _tillManager
+                        ? () => unawaited(_session.repairOfflineStore(decidedBy: ref.read(tillOfflineDeciderProvider)))
+                        : null,
+                    onReadOfflineAgain: () => unawaited(_session.readOfflineStoreAgain()),
                     onCard: () => unawaited(
                       _session.payCard().then(
                         (_) => mounted

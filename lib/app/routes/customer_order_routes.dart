@@ -5,6 +5,7 @@
 // server still decides who may act.
 import 'package:go_router/go_router.dart';
 
+import '../../core/navigation/list_detail_route.dart';
 import '../../features/money/presentation/screens/customer_order_editor_screen.dart';
 import '../../features/money/presentation/screens/customer_order_screen.dart';
 import '../../features/money/presentation/screens/customer_orders_screen.dart';
@@ -19,11 +20,18 @@ const _orderIdParam = 'id';
 List<RouteBase> customerOrderRoutes(RouteEnv env) {
   final guard = env.guard(const RouteAccess(features: [WorkspaceFeature.salesOrders], to: '/money'));
   return [
-    GoRoute(path: '/money/orders', redirect: guard, builder: (context, state) => const CustomerOrdersScreen()),
     GoRoute(
-      path: '/money/orders/:id',
+      path: '/money/orders',
       redirect: guard,
-      builder: (context, state) => CustomerOrderScreen(orderId: state.pathParameters[_orderIdParam]!),
+      builder: (context, state) => const CustomerOrdersScreen(),
+      // #4795 -- an order is a child of its list: beside it on a large window, a page of its own over it below that
+      routes: [
+        GoRoute(
+          path: ':$_orderIdParam',
+          redirect: guard,
+          pageBuilder: (context, state) => recordPage(context, state, (id) => CustomerOrderScreen(orderId: id)),
+        ),
+      ],
     ),
     GoRoute(
       path: '/money/orders/:id/edit',

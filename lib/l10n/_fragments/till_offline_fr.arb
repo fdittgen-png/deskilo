@@ -137,12 +137,19 @@
   "@tillOfflineDiscard": {
     "description": "#4373 drop the unreadable offline data: the action"
   },
-  "tillOfflineDiscardBody": "Les ventes non envoyées sont perdues définitivement. Ne supprimez les données qu'après vérification par un responsable.",
+  "tillOfflineDiscardBody": "Les ventes non envoyées ne le seront pas. Une copie reste sur cet appareil pour vérification. Ne supprimez les données qu'après vérification par un responsable.",
   "@tillOfflineDiscardBody": {
     "description": "#4373 drop the unreadable offline data: the warning"
   },
   "tillOfflineDiscardConfirm": "Supprimer les données",
   "@tillOfflineDiscardConfirm": {
     "description": "#4373 drop the unreadable offline data: confirm"
-  }
+  },
+  "tillOfflineWriteFailed": "La vente n'a pas pu être enregistrée sur cet appareil. Réessayez : elle n'est enregistrée qu'une seule fois.",
+  "tillOfflineUnreadableNewer": "Les données hors ligne de cet appareil ont été écrites par une version plus récente de l'application. Mettez l'application à jour : rien n'est perdu, et rien ne se vend hors ligne d'ici là.",
+  "tillOfflineUnreadableUnavailable": "Le stockage de cet appareil n'a pas répondu. Rien ne se vend hors ligne tant que les données hors ligne ne sont pas relues.",
+  "tillOfflineUnreadableInconsistent": "Les données hors ligne de cet appareil sont lisibles mais incohérentes. Un responsable les répare : chaque vente identifiable est gardée une fois et envoyée.",
+  "tillOfflineReadAgain": "Relire",
+  "tillOfflineRepair": "Réparer les données hors ligne",
+  "tillOfflineManagerDecides": "Un responsable décide de ce qu'il en advient."
 }

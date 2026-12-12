@@ -3621,7 +3621,7 @@ Turn on **Selling offline, cash only** (it needs the till sessions feature). Whe
 
 The till looks for its connection again by itself, and **Look for the connection now** does it at once. When the connection is back, the sales are sent in order, each under the number it was made with, so a sale already received is never counted twice. The till then says how many were recorded and, for each sale the server refused, why (for example the price changed beyond what is allowed, or the item is no longer sold); the cash of a refused sale stays in the drawer count. If the session was closed meanwhile, the till says: "The session was closed: these sales stay on the device for a manager." The sales stay on the device until a manager has dealt with them.
 
-Three settings of the business bound what is accepted: **Longest offline period (minutes)**, **Most offline sales per till session** and **Price difference allowed offline (%)**. If the offline data of the device cannot be read, nothing is sold offline until a manager decides; **Discard the offline data** drops it after a warning, because sales not yet sent are lost for good.
+Three settings of the business bound what is accepted: **Longest offline period (minutes)**, **Most offline sales per till session** and **Price difference allowed offline (%)**. If the offline data of the device cannot be read, nothing is sold offline, and the till says why. Data written by a newer version of the app waits for the app to be updated: nothing is dropped. If the device's storage did not answer, **Read again** tries once more. Data that can be read but does not add up is repaired by a manager with **Repair the offline data**: every sale that can be told apart is kept once and sent, and two different sales under one number are held back. Data that cannot be read at all is dropped by a manager with **Discard the offline data**, after a warning: the sales in it are not sent. Before a repair or a discard, the data is kept aside on the device as it was, with who decided; if there is no room for that copy, nothing is dropped. Only someone who may lay out the tills repairs or discards; a cashier is told that a manager decides.
 
 ### Receipts and card answers at the till
 
@@ -7739,6 +7739,7 @@ Assistants are approved in layers, so a person cannot switch one on alone.
 - Approval expires; the screen tells you the days left and you ask again.
 - A confirmed request still follows the workspace's validation rules.
 - With no other database administrator, the operator approves access, with a reason, for up to 30 days.
+- Under **Caller address**, the operator states which request header names a visitor of the availability search: **Behind Cloudflare**, **Own proxy** or **None**. The per-visitor limit reads only that header; with **None**, only each business's ceiling applies.
 
 **See also:** [What assistants may do](help:user.advanced.assistants-policy)
 
@@ -8208,8 +8209,6 @@ Only **Open** is required to start. Stop after any level: nothing forces you on.
 *Two companions*
 
 - **The in-app setup guide** lets you configure your business directly in DesKilo. Follow the recommended tasks and verify readiness from saved settings. See [Configure a business with the in-app setup guide](help:user.start.questionnaire).
-
-![](assets/help/images/setup-guide-wizard.en.b8fa17aa9.jpg)
 
 - **The demo workspace** lets you practise first, with nothing real at stake. See [The demo workspace](help:user.advanced.demo).
 

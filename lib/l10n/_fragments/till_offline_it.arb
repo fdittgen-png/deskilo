@@ -137,12 +137,19 @@
   "@tillOfflineDiscard": {
     "description": "#4373 drop the unreadable offline data: the action"
   },
-  "tillOfflineDiscardBody": "Le vendite non ancora inviate vanno perse definitivamente. Elimini i dati solo dopo il controllo di un responsabile.",
+  "tillOfflineDiscardBody": "Le vendite non ancora inviate non verranno inviate. Una copia resta su questo dispositivo per la verifica. Scarta i dati solo dopo la verifica di un responsabile.",
   "@tillOfflineDiscardBody": {
     "description": "#4373 drop the unreadable offline data: the warning"
   },
   "tillOfflineDiscardConfirm": "Elimina i dati",
   "@tillOfflineDiscardConfirm": {
     "description": "#4373 drop the unreadable offline data: confirm"
-  }
+  },
+  "tillOfflineWriteFailed": "Non è stato possibile salvare la vendita su questo dispositivo. Riprova: viene salvata una sola volta.",
+  "tillOfflineUnreadableNewer": "I dati offline di questo dispositivo sono stati scritti da una versione più recente dell'app. Aggiorna l'app: non si perde nulla e fino ad allora non si vende nulla offline.",
+  "tillOfflineUnreadableUnavailable": "La memoria di questo dispositivo non ha risposto. Non si vende nulla offline finché i dati offline non vengono riletti.",
+  "tillOfflineUnreadableInconsistent": "I dati offline di questo dispositivo sono leggibili ma non coerenti. Un responsabile li ripara: ogni vendita distinguibile viene conservata una volta e inviata.",
+  "tillOfflineReadAgain": "Rileggi",
+  "tillOfflineRepair": "Ripara i dati offline",
+  "tillOfflineManagerDecides": "Un responsabile decide cosa farne."
 }
