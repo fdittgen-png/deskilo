@@ -101,9 +101,9 @@ abstract final class TimetableEditor {
   ) async {
     final l10n = context.l10n;
     final fields = FormControllers({'weeksAhead': '$weeks'});
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.sessionTimetableWeeksLabel,
         submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
         submitKey: const ValueKey('session-timetable-weeks-save'),
@@ -162,9 +162,9 @@ abstract final class TimetableEditor {
         (weekday: (first - 1 + i) % 7 + 1, name: h.full),
     ];
     TimetableSaved? done;
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: held == null
             ? l10n.sessionTimetableNew
             : l10n.sessionTimetableEdit,

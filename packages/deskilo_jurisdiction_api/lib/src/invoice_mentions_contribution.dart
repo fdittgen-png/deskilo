@@ -68,6 +68,11 @@ abstract class InvoiceMentionsContribution {
   /// that lists forms, so a wrong abbreviation (a legal mention) can be traced to its source.
   String get legalFormsSource => '';
 
+  /// A trade register line as the country's businesses print it (`Amtsgericht Charlottenburg, HRB 123456`): the
+  /// example under the legal identity's register field, a national term like [legalForms]; empty when the country
+  /// gives none and the host's general example applies. Additive: the contract stays at version 1.
+  String get registrationExample => '';
+
   /// The family of the payment-clause rules the country's law gives an
   /// invoice (`fr`, `de`, `gb`, `ch`, `ca`, `us`: the name the host's legal
   /// profile carries, followed by `Business` or `Consumer`); empty when the

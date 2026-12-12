@@ -3,9 +3,10 @@
 -- free for a party in an interval; the host answers one status from its own places and clock, its public services of
 -- that type as indicative offers, and never a booking, a name or a place id. A type it does not book or publish, or a
 -- business that is not published, is unsupported, never unavailable; an interval outside the published bounds is
--- too_wide; asked too often, it is rate_limited. Rolled back.
+-- too_wide; asked too often, it is rate_limited. #4788 (1151): the caller is read from the ONE header the installation
+-- states (cf-connecting-ip, the last x-forwarded-for hop, or none: only the business's ceiling). Rolled back.
 begin;
-select plan(24);
+select plan(33);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -92,7 +93,14 @@ select is((select a ->> 'status' from answers where k = 'past'), 'too_wide', 'an
 select throws_ok($$ select * from public.public_availability_reads $$, '42501', null,
                  'nobody outside the read sees how often it was asked');
 
--- caller A (behind the gateway's hop 10.0.0.1) has used up its minute; caller B (10.0.0.2) has not
+-- #4788 -- the default is the hosted edge's header, and the descriptor publishes the choice
+select is(public.public_network_descriptor() ->> 'caller_address_header', 'cf-connecting-ip',
+          'the descriptor publishes the header the caller is read from, by default the hosted edge''s');
+-- caller A (behind the gateway's hop 10.0.0.1) has used up its minute; caller B (10.0.0.2) has not; this installation
+-- states its own proxy's header
+reset role;
+update public.installation_identity set caller_address_header = 'x-forwarded-for';
+set local role anon;
 create or replace function pg_temp.ask_as(p_hops text) returns text language plpgsql as $f$
 begin
   perform set_config('request.headers', json_build_object('x-forwarded-for', p_hops)::text, true);
@@ -120,7 +128,10 @@ select is(pg_temp.ask_as('10.0.0.1'), 'rate_limited', 'a caller asking more than
 select is(pg_temp.ask_as('198.51.100.7, 10.0.0.1'), 'rate_limited',
           'a value the client puts in front of the gateway''s hop does not make it another caller');
 select is(pg_temp.ask_as('10.0.0.2'), 'available', 'another caller of the same business is still answered');
+select is(pg_temp.ask_with('{"cf-connecting-ip": "10.0.0.9", "x-forwarded-for": "10.0.0.1"}'), 'rate_limited',
+          'behind its own proxy, a cf-connecting-ip the client sends does not make it another caller');
 reset role;
+update public.installation_identity set caller_address_header = 'cf-connecting-ip';
 insert into public.public_availability_reads (workspace_id, minute, caller, reads)
 values (pg_temp.u(101), date_trunc('minute', now()), md5(date_trunc('minute', now())::text || '|2001:db8:1:2::/64'), 20);
 set local role anon;
@@ -132,7 +143,11 @@ select is(pg_temp.ask_with('{"cf-connecting-ip": "::ffff:10.0.0.9"}'), 'availabl
           'and another IPv4 address written so is another caller');
 select is(pg_temp.ask_with('{"cf-connecting-ip": "10.0.0.1", "x-forwarded-for": "10.0.0.2"}'), 'rate_limited',
           'the address the edge names wins over a forged x-forwarded-for');
+-- (the first answers, asked with no header, made 'unknown' a caller, and the update above put it over its minute)
+select is(pg_temp.ask_as('10.0.0.2'), 'rate_limited',
+          'behind the edge, x-forwarded-for names nobody: the request counts as the one caller ''unknown''');
 reset role;
+update public.installation_identity set caller_address_header = 'x-forwarded-for';
 select set_config('t.business', pg_temp.business_reads()::text, true);
 set local role anon;
 select pg_temp.ask_as('10.0.0.1');
@@ -158,6 +173,35 @@ reset role;
 update public.public_availability_reads set reads = 600 where workspace_id = pg_temp.u(101) and caller = '*';
 set local role anon;
 select is(pg_temp.ask_as('10.0.0.3'), 'rate_limited', 'past the business''s ceiling, every caller is rate limited');
+
+-- #4788 -- none: no header names the caller, so nobody is counted alone; the business's ceiling still applies
+reset role;
+update public.public_availability_reads set reads = 0 where workspace_id = pg_temp.u(101) and caller = '*';
+update public.installation_identity set caller_address_header = 'none';
+select set_config('t.callers', (select count(*) from public.public_availability_reads
+                                 where workspace_id = pg_temp.u(101) and caller <> '*')::text, true);
+set local role anon;
+select is(pg_temp.ask_as('10.0.0.1'), 'available', 'with none, a caller over its own minute is still answered');
+reset role;
+select is((select count(*) from public.public_availability_reads where workspace_id = pg_temp.u(101) and caller <> '*'),
+          current_setting('t.callers')::bigint, 'with none, no caller is counted');
+update public.public_availability_reads set reads = 600 where workspace_id = pg_temp.u(101) and caller = '*';
+set local role anon;
+select is(pg_temp.ask_as('10.0.0.1'), 'rate_limited', 'with none, the business''s ceiling still applies');
+reset role;
+
+-- #4788 -- only the instance operator states it, with the second factor, and only one of the three values
+select set_config('request.jwt.claims', '{"role": "anon"}', true);
+set local role anon;
+select throws_ok($$ select public.instance_set_caller_address_header('none') $$, '42501', null,
+                 'nobody anonymous states the header');
+reset role;
+select set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(1), 'role', 'authenticated')::text, true);
+set local role authenticated;
+select throws_ok($$ select public.instance_set_caller_address_header('none') $$, 'P0001', null,
+                 'a business owner who is not the instance operator does not state it');
+reset role;
+select is((select caller_address_header from public.installation_identity), 'none', 'a refused call changed nothing');
 
 select * from finish();
 rollback;

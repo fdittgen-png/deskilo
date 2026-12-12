@@ -13,3 +13,11 @@ List<LegalFormEntry> installedLegalForms(String countryCode) =>
       ResolvedMentions(:final contribution) => contribution.legalForms,
       _ => const <LegalFormEntry>[],
     };
+
+/// #4833 -- the trade register line the installed add-on of [countryCode] gives as its example; empty when it gives
+/// none.
+String installedRegistrationExample(String countryCode) =>
+    switch (resolveInvoiceMentions(LegalContext(countryCode: countryCode), installedInvoiceMentions)) {
+      ResolvedMentions(:final contribution) => contribution.registrationExample,
+      _ => '',
+    };

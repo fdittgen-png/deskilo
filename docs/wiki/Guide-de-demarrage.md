@@ -35,9 +35,7 @@ Seul le niveau *Ouvrir* est indispensable pour démarrer. Arrêtez-vous après n
 
 *Deux compagnons*
 
-- La page de l’assistant de configuration (`setup.html`) vous permet de tout préparer dans votre navigateur avant de toucher à l’application : les réponses sont enregistrées dans le navigateur, rien n’est envoyé ailleurs, et vous pouvez exporter un fichier que l’application lit. C’est le meilleur endroit pour réfléchir avec votre comptable. Voir [Préparer un espace avec le questionnaire de configuration](Guide-utilisateur#préparer-un-espace-avec-le-questionnaire-de-mise-en-place).
-
-<p><img src="images/setup-guide-wizard.fr.b8fa17aa9.jpg" width="280"></p>
+- **Le guide de configuration de l'application** vous permet de configurer votre entreprise directement dans DesKilo. Suivez les tâches recommandées et vérifiez l'état de préparation à partir des réglages enregistrés. Voir [Configurer une entreprise avec le guide de configuration de l'application](Guide-utilisateur#configurer-une-entreprise-avec-le-guide-de-configuration-de-lapplication).
 
 - L’**espace de démonstration** vous laisse vous exercer d’abord, sans rien risquer de réel. Voir [L’espace de démonstration](Guide-utilisateur#lespace-de-démonstration).
 

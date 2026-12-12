@@ -4516,6 +4516,7 @@ routine public.instance_operator_require(p_change boolean) -> void | function | 
 routine public.instance_probe_mcp_endpoint() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:803cb87aa178
 routine public.instance_responsibles() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:360149335b84
 routine public.instance_revoke_database_admin(p_target uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:39e95453cd3d
+routine public.instance_set_caller_address_header(p_header text) -> text | function | definer | volatile | exec:authenticated,service_role | body:8919dc62c99b
 routine public.instance_set_mcp_client(p_client_id text, p_active boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:18b37e646eee
 routine public.instance_set_mcp_endpoint(p_url text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d917d45a5261
 routine public.instance_set_mcp_loopback_clients(p_enabled boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a9abc223f17d
@@ -5211,10 +5212,10 @@ routine public.provider_settlement_cost_set(p_workspace_id uuid, p_provider text
 routine public.provider_settlement_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_country text, p_tz text, p_currency text) -> jsonb | function | definer | stable | exec:service_role | body:d87133808b48
 routine public.provision_database_admin(p_target uuid, p_can_provision boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ac8050f2c40a
 routine public.public_availability_free_places(p_workspace uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_resource text, p_party_size integer) -> integer | function | definer | stable | exec:service_role | body:0be30a8b492b
-routine public.public_availability_read(p_workspace uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_resource text, p_party_size integer) -> jsonb | function | definer | volatile | exec:anon,authenticated,service_role | body:89a4b2aff8df
+routine public.public_availability_read(p_workspace uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_resource text, p_party_size integer) -> jsonb | function | definer | volatile | exec:anon,authenticated,service_role | body:df4b3b265abf
 routine public.public_holidays(p_country text, p_year integer) -> TABLE(day date, key text) | function | invoker | immutable | exec:authenticated,service_role | body:1c6cfdb4de71
 routine public.public_identity_authority() -> jsonb | function | invoker | stable | exec:anon,authenticated,service_role | body:4e3256312a3b
-routine public.public_network_descriptor() -> jsonb | function | invoker | stable | exec:anon,authenticated,service_role | body:a8e614f537f0
+routine public.public_network_descriptor() -> jsonb | function | invoker | stable | exec:anon,authenticated,service_role | body:679c46b4a867
 routine public.public_network_require(p_operation text) -> void | function | invoker | stable | exec:service_role | body:fee911e507ab
 routine public.public_opening_hours(p_rules jsonb, p_timezone text, p_note text, p_place boolean) -> jsonb | function | invoker | immutable | exec:service_role | body:29aeabd667c9
 routine public.public_page_service_limit() -> integer | function | invoker | immutable | exec:anon,authenticated,service_role | body:3a4311fad1da

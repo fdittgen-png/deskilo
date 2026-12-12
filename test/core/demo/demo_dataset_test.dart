@@ -4,6 +4,8 @@
 // it is not.
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
+import 'package:deskilo/core/demo/data/money/demo_issuing.dart';
+import 'package:deskilo/core/demo/data/money/demo_member_statement.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/demo/demo_dataset.dart';
@@ -142,6 +144,10 @@ void main() {
     final reservations = FakeReservationRepository();
     final money = DemoMoney();
     seedDemoPeople(workspaces);
+    wireDemoParties(money, workspaces); // #4833 as every Demo space names them
+    // #4944 as every Demo space reads its own statements
+    money.accountQueries.statementSource =
+        demoStatementSource(workspaces, reservations, 'ws-1', actor: () => 'member-1');
 
     reservations.reservations.add(
       Reservation(

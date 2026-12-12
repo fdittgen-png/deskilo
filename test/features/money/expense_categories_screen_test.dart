@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
+import '../../helpers/record_row_action.dart';
 
 const _workspace = Workspace(
   id: 'ws-1',
@@ -61,7 +62,9 @@ void main() {
         for (final words in ['Coffee & kitchen', 'Supplies', 'Equipment', 'Other']) {
           expect(find.text(words), findsOneWidget);
         }
-        expect(find.text('Retired categories'), findsOneWidget);
+        // #4795 -- the retired ones after those in use, marked, with a chip of their own
+        expect(find.byKey(const ValueKey('records-chip-retired')), findsOneWidget);
+        expect(find.text('Retired'), findsWidgets);
         expect(find.text('Scheduled expenses'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
@@ -106,17 +109,17 @@ void main() {
       testWidgets('one is put in order, retired and brought back', (tester) async {
         final repo = await _pump(tester, size);
         final other = await _category(repo, 'other');
-        await _tap(tester, ValueKey('expense-category-up-${other.id}'));
+        await tapRowAction(tester, 'expense-category', 'up', other.id);
         final order = [for (final c in await repo.categories('ws-1')) if (!c.retired) c.code];
         expect(order, ['coffee', 'supplies', 'other', 'equipment']);
 
-        await _tap(tester, ValueKey('expense-category-retire-${other.id}'));
+        await tapRowAction(tester, 'expense-category', 'retire', other.id);
         expect((await _category(repo, 'other')).retired, isTrue);
-        expect(find.byKey(ValueKey('expense-category-restore-${other.id}')), findsOneWidget);
+        expect(await rowOffers(tester, 'expense-category', 'restore', other.id), isTrue);
 
-        await _tap(tester, ValueKey('expense-category-restore-${other.id}'));
+        await tapRowAction(tester, 'expense-category', 'restore', other.id);
         expect((await _category(repo, 'other')).retired, isFalse);
-        expect(find.byKey(ValueKey('expense-category-restore-${other.id}')), findsNothing);
+        expect(await rowOffers(tester, 'expense-category', 'restore', other.id), isFalse);
       });
     });
   }

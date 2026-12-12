@@ -5,6 +5,7 @@
 // three; the server still decides who may act.
 import 'package:go_router/go_router.dart';
 
+import '../../core/navigation/list_detail_route.dart';
 import '../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
 import '../../features/money/presentation/screens/customer_quote_editor_screen.dart';
 import '../../features/money/presentation/screens/customer_quote_screen.dart';
@@ -23,12 +24,15 @@ List<RouteBase> customerQuoteRoutes(RouteEnv env) {
       path: '/money/quotes',
       redirect: guard,
       builder: (context, state) => const CustomerQuotesScreen(),
-    ),
-    GoRoute(
-      path: '/money/quotes/:id',
-      redirect: guard,
-      builder: (context, state) =>
-          CustomerQuoteScreen(quoteId: state.pathParameters['id']!),
+      // #4795 -- a quote is a child of its list: beside it on a large window,
+      // a page of its own over it below that
+      routes: [
+        GoRoute(
+          path: ':id',
+          redirect: guard,
+          pageBuilder: (context, state) => recordPage(context, state, (id) => CustomerQuoteScreen(quoteId: id)),
+        ),
+      ],
     ),
     GoRoute(
       path: '/money/quotes/:id/edit',

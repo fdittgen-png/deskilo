@@ -6,16 +6,17 @@
 // the way in, and the save. A question is never deleted from here: 0248
 // lets it be put aside, because deleting one would take the answers with
 // it and somebody would find out months later.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/kit/master_list_page.dart';
+import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/workspace_field.dart';
 import '../../providers/workspace_fields_providers.dart';
 import '../../providers/workspace_providers.dart';
@@ -41,6 +42,8 @@ class _QuestionsScreenState extends ConsumerState<QuestionsScreen> {
     final locale = workspace.defaultLocale.isEmpty
         ? 'en'
         : workspace.defaultLocale;
+    // #4795 -- still a sheet: its editor's switches and choices move to the form kit before it opens as a task
+    // (slice 7 of #4795, the sheets without fields)
     await showAppSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -91,60 +94,50 @@ class _QuestionsScreenState extends ConsumerState<QuestionsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final fields = ref.watch(workspaceFieldsProvider);
     final workspace = ref.watch(currentWorkspaceProvider).value;
-    final locale = (workspace?.defaultLocale.isEmpty ?? true)
-        ? 'en'
-        : workspace!.defaultLocale;
-
-    return Scaffold(
-      appBar: pageBar(context,
-        title: l10n.questionsTitle,
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        key: QuestionsScreen.addKey,
-        onPressed: _saving ? null : () => _edit(null),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.questionsAdd),
-      ),
-      body: fields.when(
-        loading: () => const LoadingView(),
-        // A refusal here already reached the trace and the snack through
-        // runGuarded; repeating it as a screen-sized sentence adds a
-        // second voice saying the same thing (#1305).
-        error: (e, _) => const SizedBox.shrink(), // #4414 kept: said by runGuarded
-        data: (list) => ListView(
-          padding: AppSpacing.gutterAll,
-          children: [
-            Text(
-              l10n.questionsSubtitle,
-              style: theme.textTheme.bodyMedium,
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            if (list.isEmpty)
-              Text(
-                l10n.questionsEmpty,
-                style: theme.textTheme.bodyMedium,
-              ),
-            for (final field in list)
-              ListTile(
-                key: QuestionsScreen.rowKeyFor(field.key),
-                contentPadding: EdgeInsets.zero,
-                title: Text(field.labelIn(locale)),
-                subtitle: Text(
-                  [
-                    questionTypeLabel(l10n, field.type),
-                    if (!field.active)
-                      l10n.questionsInactive,
-                  ].join(' · '),
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: _saving ? null : () => _edit(field),
-              ),
-            // Room below the last row for the floating button.
-            const SizedBox(height: kFabSafeBottom),
-          ],
+    final locale = (workspace?.defaultLocale.isEmpty ?? true) ? 'en' : workspace!.defaultLocale;
+    String state(WorkspaceField f) => f.active ? '' : l10n.questionsInactive;
+    // #4795 slice 3 -- a Records page: the questions in a table, the worded "Add a question" in the bar
+    return MasterListPage(
+      title: l10n.questionsTitle,
+      intro: l10n.questionsSubtitle,
+      create: ListNew(key: QuestionsScreen.addKey, label: l10n.questionsAdd, onPressed: _saving ? null : () => _edit(null)),
+      table: RecordsTable<WorkspaceField>(
+        tableId: 'questions',
+        rows: fields.recordRows,
+        state: fields.recordsState,
+        error: fields.error,
+        onRetry: () => ref.invalidate(workspaceFieldsProvider),
+        keyOf: (f) => f.key,
+        searchText: (f) => '${f.labelIn(locale)} ${questionTypeLabel(l10n, f.type)}',
+        onOpen: (f) {
+          if (!_saving) unawaited(_edit(f));
+        },
+        empty: Center(child: Text(l10n.questionsEmpty)),
+        columns: [
+          RecordColumn(
+            id: 'question',
+            label: l10n.questionsColumn,
+            flex: 4,
+            hideable: false,
+            sortKey: (f) => f.labelIn(locale).toLowerCase(),
+            cell: (_, f) => Text(f.labelIn(locale), key: QuestionsScreen.rowKeyFor(f.key), overflow: TextOverflow.ellipsis),
+          ),
+          RecordColumn(
+            id: 'type',
+            label: l10n.questionEditorType,
+            flex: 2,
+            sortKey: (f) => questionTypeLabel(l10n, f.type),
+            cell: (_, f) => Text(questionTypeLabel(l10n, f.type)),
+          ),
+          RecordColumn(id: 'state', label: l10n.masterListState, staysBeside: false, cell: (_, f) => Text(state(f))),
+        ],
+        cardBuilder: (context, f) => RecordCard<WorkspaceField>(
+          key: QuestionsScreen.rowKeyFor(f.key),
+          row: f,
+          title: f.labelIn(locale),
+          subtitle: [questionTypeLabel(l10n, f.type), if (!f.active) l10n.questionsInactive].join(' · '),
         ),
       ),
     );

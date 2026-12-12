@@ -7519,6 +7519,7 @@
   "eventServiceChargeTitle": "{name} ×{quantity} — {amount}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{il fornitore ha modificato i costi dopo la registrazione} amount_changed{il fornitore ha modificato l'importo dopo la registrazione} currency_mismatch{un costo è in una valuta diversa da quella della liquidazione} other{il resoconto differisce da quanto registrato}}. Nulla è stato contabilizzato; attende una verifica.",
   "eventSourceNotFound": "Nessun documento di acquisto è stato archiviato per questa richiesta, oppure non può vederlo.",
+  "eventSpaceReservationRequested": "{actor} chiede di prenotare tutto {place}",
   "eventStockCountOverdue": "L’inventario ciclico «{plan}» è ancora aperto dopo la scadenza.",
   "eventStockCountOverdueEnded": "Fatto",
   "eventStockLow": "{item} è basso in {site}: {onHand} disponibili, punto di riordino {point}",
@@ -10361,6 +10362,12 @@
   "instanceBlock": "Blocca",
   "instanceBlockerNoAdmin": "un amministratore della base",
   "instanceBlockersList": "Manca ancora: {blockers}",
+  "instanceCallerHeaderCloudflare": "Dietro Cloudflare",
+  "instanceCallerHeaderExplain": "Quale intestazione della richiesta indica l'indirizzo di un visitatore, per il limite per visitatore della ricerca di disponibilità. Scelga quella che il Suo hosting imposta e sovrascrive; con Nessuna vale solo il tetto di ogni attività.",
+  "instanceCallerHeaderNone": "Nessuna",
+  "instanceCallerHeaderOwnProxy": "Proxy proprio",
+  "instanceCallerHeaderTitle": "Indirizzo del visitatore",
+  "instanceCallerHeaderUnknown": "Questo server non lo indica ancora.",
   "instanceCheckToken": "Verifica il token",
   "@instanceCheckToken": {
     "description": "#977 instance wizard: instanceCheckToken"
@@ -11357,14 +11364,21 @@
   "@invoiceLegalRegistrationField": {
     "description": "Legal invoice mentions (#480)"
   },
-  "invoiceLegalRegistrationHint": "es. RCS Saint-Brieuc 680 357 910",
+  "invoiceLegalRegistrationHint": "es. {example}",
   "@invoiceLegalRegistrationHint": {
-    "description": "Legal invoice mentions (#480)"
+    "description": "#4833 the trade register example of the business's country, as its add-on gives it",
+    "placeholders": {
+      "example": {
+        "type": "String",
+        "example": "Amtsgericht Charlottenburg, HRB 123456"
+      }
+    }
   },
   "invoiceLegalRegistrationHintAssociation": "es. RNA W123456789 · SIRET se assegnato",
   "@invoiceLegalRegistrationHintAssociation": {
     "description": "Association invoicing + VAT regime gate (#484)"
   },
+  "invoiceLegalRegistrationHintOther": "es. il registro e il numero con cui l'impresa è iscritta",
   "invoiceLegalSection": "Menzioni di fatturazione",
   "@invoiceLegalSection": {
     "description": "Legal invoice mentions (#480)"
@@ -11516,6 +11530,7 @@
   "invoiceMonthAll": "Tutti",
   "invoiceMonthBusinessFix": "I dati della sua attività sono incompleti: {missing}",
   "invoiceMonthCheckAgain": "Controlla di nuovo",
+  "invoiceMonthChecking": "Verifica in corso…",
   "invoiceMonthDone": "Fatto",
   "invoiceMonthEInvoiceGapsLine": "La sua fattura elettronica avrà bisogno di: {what}",
   "@invoiceMonthEInvoiceGapsLine": {
@@ -11536,6 +11551,7 @@
   "invoiceMonthNeedsFix": "Da completare",
   "invoiceMonthNeedsFixCount": "{count, plural, one{1 da completare} other{{count} da completare}}",
   "invoiceMonthNeedsFixLine": "Da completare: {missing}",
+  "invoiceMonthNotChecked": "Non è stato possibile verificarlo: resta escluso finché non lo è.",
   "invoiceMonthNotDone": "Non fatto",
   "invoiceMonthNotIssued": "Non è stato possibile emetterla. Riprovi.",
   "invoiceMonthNote": "Una fattura emessa non può più essere modificata; un errore si corregge con una fattura sostitutiva.",
@@ -11549,6 +11565,7 @@
   "invoiceMonthSelected": "{count, plural, one{1 di {total} selezionato · {amount}} other{{count} di {total} selezionati · {amount}}}",
   "invoiceMonthStays": "Ciò che non è stato fatto resta in «Da fare».",
   "invoiceMonthTitle": "Fattura {month}",
+  "invoiceMonthUncheckedCount": "{count, plural, one{1 non ancora verificato: escluso da questa emissione} other{{count} non ancora verificati: esclusi da questa emissione}}",
   "invoiceMonthUnknown": "Non confermata: potrebbe esistere. Controlli di nuovo.",
   "invoiceNoOpen": "Nessuna fattura aperta.",
   "invoiceNothingToInvoice": "Nessun dato registrato per questo mese — niente da fatturare.",
@@ -14240,6 +14257,9 @@
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataUnlisted"
   },
   "masterDataVatDesc": "Le aliquote applicate dai documenti",
+  "masterListInUse": "In uso",
+  "masterListPlace": "Posizione",
+  "masterListState": "Stato",
   "mcpApiReference": "Riferimento API",
   "mcpApiReferenceHint": "Cosa può chiamare un assistente e come viene autorizzato",
   "mcpAssistantsTitle": "Assistenti",
@@ -14540,6 +14560,7 @@
   "meAccountInMe": "Il mio account è in Io",
   "meAccountInMeBody": "Foto, lingua, tema e accessi sono suoi in ogni spazio.",
   "meAddressSaveFailed": "Impossibile salvare il suo indirizzo. Riprovi.",
+  "meAvatarMenu": "Il Suo account",
   "meBusinessSeesAdmins": "I suoi amministratori che le fatturano o tengono il registro dei soci: il suo nome, la società, l’indirizzo, il telefono, l’e-mail, la partita IVA, l’identificativo legale e la lingua preferita, necessari per fatturarle, e il suo compleanno se lo ha indicato, per chi tiene il registro dei soci.",
   "@meBusinessSeesAdmins": {
     "description": "#3594 what the administrators who invoice or keep the member records see"
@@ -14634,6 +14655,7 @@
     "description": "#4735 an item's kind"
   },
   "meCalendarMore": "{count, plural, one{altro {count}} other{altri {count}}}",
+  "meCalendarNewOn": "Nuova riunione il {day}",
   "meCalendarOpenBusiness": "Apri {business}",
   "meCalendarOpenReceived": "Apri come ricevuto",
   "meCalendarSubscribe": "Si abboni da un altro calendario",
@@ -14641,6 +14663,7 @@
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"
   },
+  "meCalendarUndo": "Annulla",
   "meCommitmentBooked": "Prenotata",
   "meCommitmentCancelBy": "Cancellazione gratuita fino alle {time}",
   "meCommitmentKindSession": "Lezione",
@@ -14667,6 +14690,8 @@
   "meDataWorkspacesScope": "Ogni attività esporta ciò che conserva su di Lei — iscrizione, prenotazioni, conto e fatture — dal proprio server, un file per attività. La parte del Suo account personale è la scheda qui sopra.",
   "meDataWorkspacesTitle": "I Suoi dati in ogni attività",
   "meDemoSessionBadgeHint": "Sta esplorando un’attività dimostrativa. Nulla di tutto questo lascia questo dispositivo.",
+  "meDockHello": "Ciao {name}",
+  "meDockHelloNoName": "Ciao!",
   "meFinanceGlanceOwed": "Da pagare:",
   "@meFinanceGlanceOwed": {
     "description": "The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)"
@@ -14748,6 +14773,8 @@
   "meMeetingLink": "Link per partecipare",
   "meMeetingLinkHelp": "Un indirizzo che inizia con https://, oppure niente",
   "meMeetingLinkHttps": "Il link inizia con https://.",
+  "meMeetingMoveNotYours": "Solo chi la organizza può spostare questa riunione",
+  "meMeetingMoved": "Spostata al {day}",
   "meMeetingNew": "Nuova riunione",
   "meMeetingNoOneToInvite": "Nessuno da invitare: si possono invitare solo le persone con cui condivide un'attività e che lo consentono.",
   "meMeetingNote": "Nota",
@@ -14763,7 +14790,17 @@
   "meMeetingTooMany": "Ha già il numero massimo di riunioni in programma. Ne rimuova una prima di aggiungerne un’altra.",
   "meMeetingTooManyGuests": "Al massimo 50 ospiti.",
   "meMeetingYouOrganise": "La organizza Lei",
+  "meMoneyHideAll": "Nascondi importi",
+  "meMoneyNothingDue": "Niente da pagare",
+  "meMoneyOpen": "Le mie finanze",
+  "meMoneyShowAll": "Mostra importi",
+  "meMoneyTitle": "Denaro",
+  "meMoneyToReceive": "Da ricevere",
+  "meMoneyUnavailable": "Non disponibile: {names}",
   "meMySpaces": "I miei posti",
+  "meNeedsVerbPay": "Paga",
+  "meNeedsVerbReply": "Rispondi",
+  "meNeedsVerbView": "Vedi",
   "meNextBook": "Prenota",
   "meNextNothingWeek": "Niente prenotato questa settimana.",
   "meNoSpaceBody": "Ne trovi uno vicino a Lei, entri con un codice di invito o ne crei uno suo.",
@@ -14806,6 +14843,9 @@
   "meRunASpace": "Gestisce un’attività in proprio?",
   "meRunASpaceAction": "Configurala",
   "meSectionMine": "Cronologia e dati personali",
+  "meSnoozeTomorrow": "Ricordamelo domani",
+  "meSnoozeUndo": "Annulla",
+  "meSnoozed": "Spostato a domani",
   "meSortAlphabet": "A–Z",
   "meSortHand": "Il mio ordine",
   "meSortRating": "Meglio valutati",
@@ -14832,8 +14872,10 @@
   "meTabHome": "Home",
   "meTabMe": "Io",
   "meTabSpacesShort": "Posti",
+  "meTabToday": "Oggi",
   "meTestBusiness": "Attività di prova",
   "meTestBusinessHint": "Attività di prova: prenotazioni e fatture di prova",
+  "meUpNextIn": "{count, plural, =0{ora} one{tra {count} min} other{tra {count} min}}",
   "meUtilityAccount": "Privacy e account",
   "meUtilityHelp": "Aiuto e assistente",
   "meWaitingGiveUp": "Rinuncia",
@@ -18569,6 +18611,7 @@
   "@questionsAdd": {
     "description": "#1288 the question editor: questionsAdd"
   },
+  "questionsColumn": "Domanda",
   "questionsEmpty": "Ancora nessuna domanda.",
   "@questionsEmpty": {
     "description": "#1288 the question editor: questionsEmpty"
@@ -21043,6 +21086,7 @@
   "@rolesOfSpaceAdd": {
     "description": "#1528 the roles of a space: rolesOfSpaceAdd"
   },
+  "rolesOfSpaceColumnMay": "Cosa può fare",
   "rolesOfSpaceEmpty": "Ancora nessun ruolo.",
   "@rolesOfSpaceEmpty": {
     "description": "#1528 the roles of a space: rolesOfSpaceEmpty"
@@ -21414,8 +21458,10 @@
   "schemaUpdateTitle": "Questo server deve essere aggiornato",
   "searchActionInvite": "Invita un membro",
   "searchActionNewPurchase": "Nuovo acquisto",
+  "searchFieldName": "Cerca ({shortcut})",
   "searchHint": "Una pagina, un'azione, un membro, una fattura…",
   "searchKindAction": "Azione",
+  "searchKindBookingToday": "Prenotazione di oggi",
   "searchKindMember": "Membro",
   "searchKindPage": "Pagina",
   "searchNothing": "Nessun risultato per «{query}».",
@@ -28249,7 +28295,7 @@
   "@tillOfflineDiscard": {
     "description": "#4373 drop the unreadable offline data: the action"
   },
-  "tillOfflineDiscardBody": "Le vendite non ancora inviate vanno perse definitivamente. Elimini i dati solo dopo il controllo di un responsabile.",
+  "tillOfflineDiscardBody": "Le vendite non ancora inviate non verranno inviate. Una copia resta su questo dispositivo per la verifica. Scarta i dati solo dopo la verifica di un responsabile.",
   "@tillOfflineDiscardBody": {
     "description": "#4373 drop the unreadable offline data: the warning"
   },
@@ -28275,6 +28321,7 @@
       }
     }
   },
+  "tillOfflineManagerDecides": "Un responsabile decide cosa farne.",
   "tillOfflineNoPrice": "Questo articolo non ha un prezzo su questo dispositivo e non può essere venduto offline.",
   "@tillOfflineNoPrice": {
     "description": "#4373 a line the device holds no price for"
@@ -28283,6 +28330,7 @@
   "@tillOfflineNotSigned": {
     "description": "#4373 the receipt of a sale made offline: not signed yet"
   },
+  "tillOfflineReadAgain": "Rileggi",
   "tillOfflineReasonBeforeSession": "Effettuata prima dell'apertura di questa cassa.",
   "@tillOfflineReasonBeforeSession": {
     "description": "#4373 why the server refused an offline sale: BeforeSession"
@@ -28324,6 +28372,7 @@
       }
     }
   },
+  "tillOfflineRepair": "Ripara i dati offline",
   "tillOfflineReportAccepted": "{count, plural, one{1 vendita è stata registrata.} other{{count} vendite sono state registrate.}}",
   "@tillOfflineReportAccepted": {
     "description": "#4373 the answer of the send: how many sales were recorded",
@@ -28374,6 +28423,9 @@
   "@tillOfflineUnreadable": {
     "description": "#4373 the offline data of the device cannot be read"
   },
+  "tillOfflineUnreadableInconsistent": "I dati offline di questo dispositivo sono leggibili ma non coerenti. Un responsabile li ripara: ogni vendita distinguibile viene conservata una volta e inviata.",
+  "tillOfflineUnreadableNewer": "I dati offline di questo dispositivo sono stati scritti da una versione più recente dell'app. Aggiorna l'app: non si perde nulla e fino ad allora non si vende nulla offline.",
+  "tillOfflineUnreadableUnavailable": "La memoria di questo dispositivo non ha risposto. Non si vende nulla offline finché i dati offline non vengono riletti.",
   "tillOfflineWaiting": "{count, plural, =0{Nessuna vendita in attesa su questo dispositivo} one{1 vendita in attesa su questo dispositivo} other{{count} vendite in attesa su questo dispositivo}}",
   "@tillOfflineWaiting": {
     "description": "#4373 the till sells offline: how many sales wait on the device",
@@ -28383,6 +28435,7 @@
       }
     }
   },
+  "tillOfflineWriteFailed": "Non è stato possibile salvare la vendita su questo dispositivo. Riprova: viene salvata una sola volta.",
   "tillOpCorrectReceipt": "correzione di uno scontrino",
   "tillOpExportFiscal": "esportazione dei dati fiscali",
   "tillOpIssueReceipt": "emissione di uno scontrino",
@@ -29451,6 +29504,7 @@
   "valueInParens": "{value} ({note})",
   "vatAccountField": "Conto IVA",
   "vatAccountHint": "Conto su cui l'esportazione contabile registra l'IVA incassata. Vuoto = 445710.",
+  "vatAccountHintOther": "Conto su cui l'esportazione contabile registra l'IVA incassata.",
   "vatAddRate": "Aggiungi un'aliquota",
   "vatAnnualSummaryBase": "Imponibile",
   "@vatAnnualSummaryBase": {

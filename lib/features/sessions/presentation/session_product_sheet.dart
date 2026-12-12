@@ -36,9 +36,9 @@ abstract final class SessionProductSheet {
     final l10n = context.l10n;
     final commands = ref.read(sessionProductCommandsProvider);
     final form = _ProductForm(product, currency: product?.currency ?? currency, locale: appFormatOf(context).locale);
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: product == null ? l10n.sessionProductNew : l10n.sessionProductEdit,
         submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
         submitKey: const ValueKey('session-product-save'),

@@ -163,5 +163,22 @@
   },
   "@invoiceMonthLeaveBlocked": {
     "description": "#3587 R1-e: said when the person tries to leave while invoices are being issued"
+  },
+  "invoiceMonthChecking": "Checking…",
+  "invoiceMonthNotChecked": "Could not be checked, so it is left out until it is.",
+  "invoiceMonthUncheckedCount": "{count, plural, one{1 not checked yet: left out of this run} other{{count} not checked yet: left out of this run}}",
+  "@invoiceMonthChecking": {
+    "description": "#4948: a customer's readiness check has not answered yet; not in the batch"
+  },
+  "@invoiceMonthNotChecked": {
+    "description": "#4948: a customer's readiness check failed; not in the batch until checked again"
+  },
+  "@invoiceMonthUncheckedCount": {
+    "description": "#4948: how many customers are left out of the run because they are not checked yet",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

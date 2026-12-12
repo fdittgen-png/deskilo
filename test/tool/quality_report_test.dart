@@ -19,7 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 const _manifest = '''
 # name|job|kind|conditional|paths|evidence
 Tests|code|step|||the whole suite
-Coverage|code|step|||by layer and in total
+Coverage|code|step|coverage||by layer and in total
 Tenant isolation|database|step|conditional||the tenancy sweep
 ''';
 
@@ -27,7 +27,11 @@ late Directory _dir;
 
 /// Runs the real script over [rows] (one `name|outcome|detail` per line)
 /// and optional `classification.txt` lines.
-({int code, String out}) run(String rows, {String? classification}) {
+({int code, String out}) run(
+  String rows, {
+  String? classification,
+  String coverage = 'on',
+}) {
   final reportDir = Directory('${_dir.path}/report')..createSync();
   File('${reportDir.path}/a.psv').writeAsStringSync(rows);
   final classificationFile = File('${reportDir.path}/classification.txt');
@@ -39,6 +43,7 @@ late Directory _dir;
   final r = Process.runSync(
     'bash',
     ['scripts/quality_report.sh', reportDir.path, manifest.path],
+    environment: {'TEST_COVERAGE': coverage},
   );
   reportDir.deleteSync(recursive: true);
   return (code: r.exitCode, out: '${r.stdout}${r.stderr}');
@@ -182,6 +187,27 @@ void main() {
     );
     expect(red.code, 1, reason: red.out);
     expect(red.out, contains("'Lifecycle' regressed"));
+  });
+
+  test('not_measured passes for a coverage row only on a run without '
+      'coverage (a train run); a pull request keeps the gate', () {
+    const rows = 'Tests|success|1 234 tests\n'
+        'Coverage|not_measured|train run\n'
+        'Tenant isolation|success|41 tables\n';
+    final train = run(rows, coverage: 'off');
+    expect(train.code, 0, reason: train.out);
+    expect(train.out, contains('NOT MEASURED'));
+
+    final pullRequest = run(rows);
+    expect(pullRequest.code, 1, reason: pullRequest.out);
+    expect(pullRequest.out, contains('this run keeps coverage'));
+
+    final notACoverageRow = run(
+      'Tests|not_measured|x\nCoverage|success|62%\n'
+      'Tenant isolation|success|41 tables\n',
+      coverage: 'off',
+    );
+    expect(notACoverageRow.code, 1, reason: notACoverageRow.out);
   });
 
   test('every artifact lost is red, not an empty green table', () {

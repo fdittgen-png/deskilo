@@ -75,6 +75,10 @@ void main() {
       (tester) async {
     final workspace = await _pumpMembers(tester);
 
+    // #4795 -- a managed profile is added from the page's More
+    await tester.tap(find.byKey(const ValueKey('members-more')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const ValueKey('members-add-managed')));
     await tester.pumpAndSettle();
     expect(find.textContaining('has no account yet'), findsOneWidget,
