@@ -470,6 +470,8 @@
       "lib/features/reservations/presentation/widgets/month_grid.dart": 1
     },
     "colorLiteral": {
+      "lib/features/me/presentation/kit/me_tokens.dart": 44,
+
       "lib/features/calendar/presentation/screens/calendar_screen.dart": 6,
 
       "lib/features/money/presentation/widgets/report_page_designer.dart": 1,
@@ -483,6 +485,8 @@
       "lib/features/workspace/presentation/widgets/note_check.dart": 1
     },
     "fontWeight": {
+      "lib/features/me/presentation/kit/me_tokens.dart": 3,
+
       "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
 
       "lib/features/calendar/presentation/widgets/day_timeline_cells.dart": 1,
@@ -624,7 +628,6 @@
 
       "lib/features/events/presentation/widgets/validation_trail.dart": 2,
 
-      "lib/features/me/presentation/me_personal_shell.dart": 1,
 
       "lib/features/me/presentation/public_profile_tile.dart": 1,
 
@@ -781,6 +784,8 @@
       "lib/features/workspace/presentation/widgets/ref_picker_filters_panel.dart": 1
     },
     "rawDurationMs": {
+      "lib/features/me/presentation/kit/me_tokens.dart": 6,
+
       "lib/app/shell/shell_bar_visibility.dart": 1,
 
       "lib/app/shell/shell_swipe_coach_mark.dart": 1,
@@ -836,6 +841,8 @@
       "lib/features/workspace/presentation/widgets/setup_choices_bar.dart": 1
     },
     "rawAlpha": {
+      "lib/features/me/presentation/kit/me_tokens.dart": 5,
+
       "lib/app/desk_calendar/desk_day_grid.dart": 1,
 
       "lib/app/desk_calendar/desk_month_grid.dart": 2,

@@ -897,7 +897,10 @@ const walkWithoutWayBack = <String, String>{
 /// what is missing.
 String? wayBackProblem(WidgetTester tester) {
   bool shown(String key) => find.byKey(ValueKey(key)).evaluate().isNotEmpty;
-  if (shown('desk-navigation') || shown('desk-rail') || shown('shell-bar-surface') || shown('me-sidebar')) return null;
+  if (shown('desk-navigation') || shown('desk-rail') || shown('shell-bar-surface') || shown('me-sidebar') ||
+      shown('me-rail') || shown('me-bar')) {
+    return null;
+  }
   // Me's own destinations at the bottom, where its menu preference is off
   if (find.byType(NavigationBar).evaluate().isNotEmpty) return null;
   final icons = {Icons.menu.codePoint, Icons.menu_open.codePoint, Icons.arrow_back.codePoint, Icons.close.codePoint};

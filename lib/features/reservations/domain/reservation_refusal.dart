@@ -13,9 +13,9 @@
 //
 // This is the server's refusal, distinct from the client-side `BookingRefusal`
 // gate (`booking_gate.dart`), which foresees one before asking.
-import 'dart:convert';
 import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
+import 'refusal_detail_from_json.dart';
 
 /// A refusal's kind: a code the server issues, or one of the legacy readings.
 enum ReservationRefusalKind {
@@ -52,13 +52,18 @@ class ReservationRefusal {
     this.code,
     this.minutes,
     this.days,
+    this.limit,
     this.blockedByOther = false,
   });
 
   /// The meaning of a refusal the server issued under [code], with the values
   /// it carried: used by tests and fakes that stand in for a server.
-  const ReservationRefusal.coded(String this.code, {this.minutes, this.days})
-    : kind = ReservationRefusalKind.coded,
+  const ReservationRefusal.coded(
+    String this.code, {
+    this.minutes,
+    this.days,
+    this.limit,
+  }) : kind = ReservationRefusalKind.coded,
       blockedByOther = code == DkCode.dkk26;
 
   /// What the transport could not be read as: no kind, no value, no text.
@@ -78,6 +83,10 @@ class ReservationRefusal {
   /// The number of days the refusal names (a horizon, a series), when it named
   /// a valid one.
   final int? days;
+
+  /// #4841 — how many bookings the member may hold at the same time, when the
+  /// simultaneous-bookings refusal (DKK19) named it.
+  final int? limit;
 
   /// Whether ANOTHER reservation caused it (the occupancy refusals): surfaces
   /// offer contacting the reserver. A member's own booking is not this.
@@ -100,12 +109,13 @@ class ReservationRefusal {
         code == PgCode.exclusionViolation ||
         words.contains('already reserved');
     if (known) {
-      final values = _detail(details);
+      final values = refusalDetailFromJson(details);
       return ReservationRefusal._(
         kind: ReservationRefusalKind.coded,
         code: code,
-        minutes: _whole(values['minutes']),
-        days: _whole(values['days']),
+        minutes: values.minutes,
+        days: values.days,
+        limit: values.limit ?? _limitInWords(code, words),
         blockedByOther: other,
       );
     }
@@ -190,35 +200,16 @@ const Set<String> _knownCodes = {
   DkCode.dkk41, // #4690 not a place of this business, or an end before the start
 };
 
-/// A whole, non-negative number from a detail value (an integer, or a double
-/// with no fraction); anything else — a string, a list, an object, a boolean,
-/// null, a negative or a huge number — is absent.
-int? _whole(Object? value) {
-  final n = switch (value) {
-    final int i => i,
-    final double d when d.isFinite && d == d.truncateToDouble() => d.toInt(),
-    _ => null,
-  };
-  return n == null || n < 0 || n > 1000000 ? null : n;
+/// #4841 — the allowance a DKK19 refusal names in its words
+/// (`… (at most N at a time)`), until the server also carries it in DETAIL
+/// as `limit`: a bounded compatibility reading of that one code.
+int? _limitInWords(String? code, String words) {
+  if (code != DkCode.dkk19) return null;
+  final m = _atMostAtATime.firstMatch(words);
+  return m == null ? null : wholeDetailValue(int.tryParse(m.group(1)!));
 }
 
-/// The refusal's values: DETAIL read as a JSON object (or one already
-/// decoded), or none.
-Map<String, Object?> _detail(Object? details) {
-  if (details is Map) {
-    return {for (final e in details.entries) '${e.key}': e.value};
-  }
-  if (details is! String || details.isEmpty) return const {};
-  try {
-    final decoded = jsonDecode(details);
-    return decoded is Map
-        ? {for (final e in decoded.entries) '${e.key}': e.value}
-        : const {};
-  } on FormatException {
-    // trace-exempt: a DETAIL that is not JSON names no value.
-    return const {};
-  }
-}
+final RegExp _atMostAtATime = RegExp(r'at most (\d+) at a time');
 
 /// Whether [error] is an occupancy refusal caused by ANOTHER member's
 /// reservation (#622): surfaces use it to offer contacting the reserver. The

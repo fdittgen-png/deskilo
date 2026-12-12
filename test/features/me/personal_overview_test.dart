@@ -15,6 +15,7 @@ import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/me/application/personal_overview.dart';
 import 'package:deskilo/features/me/domain/personal_workspace_refs.dart';
+import 'package:deskilo/features/me/providers/me_snooze_provider.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/money/domain/finance_hosts.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
@@ -163,6 +164,7 @@ Future<GoRouter> _pump(
   FakeWorkspaceRepository? workspace,
   Size size = const Size(420, 2600),
   bool shell = true,
+  _Snoozes? snoozes,
 }) async {
   final host = hosts ?? _Hosts();
   final router = await pumpMeApp(
@@ -178,10 +180,22 @@ Future<GoRouter> _pump(
       myReservationsRepositoryProvider.overrideWithValue(host),
       myReservationActionsProvider.overrideWithValue(host),
       myReservationsSourcesProvider.overrideWith((ref) async => sources),
+      meSnoozeStoreProvider.overrideWithValue(snoozes ?? _Snoozes()),
     ],
   );
   await goTo(tester, router, '/me');
   return router;
+}
+
+/// #4921 -- the device's snoozed items, in memory.
+class _Snoozes implements MeSnoozeStore {
+  Map<String, String> until = {};
+
+  @override
+  Future<Map<String, String>> read() async => until;
+
+  @override
+  Future<void> write(Map<String, String> next) async => until = {...next};
 }
 
 /// The Home greeting at [hour] for a person named [name] ('' = none yet).
@@ -413,10 +427,13 @@ void main() {
       expect(_key('me-overview-document|ws-One|eur'), findsOneWidget);
       expect(_key('me-overview-document|ws-Two|chf'), findsOneWidget);
       expect(
-        find.textContaining('CHF'),
+        find.descendant(of: _key('me-overview-attention'), matching: find.textContaining('CHF')),
         findsOneWidget,
         reason: 'each currency is said on its own, never summed',
       );
+      // #4921 -- Money: one pill per currency, never a sum.
+      expect(_key('me-money-pay-EUR'), findsOneWidget);
+      expect(_key('me-money-pay-CHF'), findsOneWidget);
       expect(_key('me-overview-application|$_home:$_pending'), findsOneWidget);
       expect(
         find.text('Your request to join Leipzig Hub is pending.'),
@@ -429,13 +446,22 @@ void main() {
       // second line, a chip for its state; the whole row is one named button.
       expect(find.text('Invoice INV-eur · One'), findsOneWidget);
       expect(find.text('Invoice INV-chf · Two'), findsOneWidget);
-      expect(find.text('To pay'), findsNWidgets(2));
+      expect(find.descendant(of: _key('me-overview-attention'), matching: find.text('To pay')), findsNWidgets(2));
       expect(find.textContaining('Due '), findsNWidgets(2));
       final named = tester.getSemantics(
         _key('me-overview-action-document|ws-One|eur'),
       );
       expect(named.label, 'Invoice INV-eur · One. Due Jan 1, 2999');
       expect(named.getSemanticsData().flagsCollection.isButton, isTrue);
+      // #4921 -- each row names its verb as its own button.
+      expect(
+        find.descendant(of: _key('me-overview-verb-document|ws-One|eur'), matching: find.text('Pay')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: _key('me-overview-verb-conversation||space|c1'), matching: find.text('Reply')),
+        findsOneWidget,
+      );
       // My places: compact rows say where I stand, never the server.
       expect(find.text('Request sent · waiting for an answer'), findsOneWidget);
       expect(find.text('On this server'), findsNothing);
@@ -462,6 +488,12 @@ void main() {
         '/me/data?view=finances&workspace=ws-One',
       );
       await goTo(tester, router, '/me');
+      // The verb leads where the row leads.
+      await tapIn(tester, 'me-home-list', _key('me-overview-verb-document|ws-One|eur'));
+      expect(router.state.uri.toString(), '/me/data?view=finances&workspace=ws-One');
+      await goTo(tester, router, '/me');
+      expect(_key('me-overview-next-details'), findsNothing,
+          reason: 'the action is already Details: no second Details');
       expect(
         find.descendant(
           of: _key('me-overview-next-action'),
@@ -520,6 +552,9 @@ void main() {
         ),
         findsOneWidget,
       );
+      // #4921 -- within the hour, how soon; Details beside the action.
+      expect(find.text('in 5 min'), findsOneWidget);
+      expect(_key('me-overview-next-details'), findsOneWidget);
       await tapIn(tester, 'me-home-list', _key('me-overview-next-action'));
       await tester.pumpAndSettle();
       expect(hosts.checkedIn, ['now']);
@@ -667,6 +702,65 @@ void main() {
       expect(_key('me-overview-document|ws-One|eur'), findsOneWidget);
       expect(_key('me-overview-attention-none'), findsNothing);
       expect(find.textContaining('CHF'), findsNothing);
+    });
+
+    // #4921 S2b -- the Money card.
+    testWidgets('Money: masked by default, the eye shows every amount and hides them again', (tester) async {
+      final documents = FakeAccountActivityRepository()
+        ..financeOverview = FinanceOverview(invoices: [invoice('eur', ws: 'One', due: DateTime(2999))]);
+      await _pump(tester, documents: documents);
+      Finder masked() => find.descendant(of: _key('me-money-pay-EUR'), matching: find.textContaining('••••'));
+      expect(masked(), findsOneWidget);
+      await tapIn(tester, 'me-home-list', _key('me-money-eye'));
+      expect(masked(), findsNothing);
+      await tapIn(tester, 'me-home-list', _key('me-money-eye'));
+      expect(masked(), findsOneWidget);
+      expect(_key('me-money-missing'), findsNothing);
+    });
+
+    testWidgets('Money: a business that did not answer is named, never zero, '
+        'and never "Nothing due"', (tester) async {
+      final documents = FakeAccountActivityRepository()
+        ..financeOverview = const FinanceOverview(
+          hosts: [FinanceHostRead(_lyonDocs, FinanceHostStatus.failed)],
+        );
+      await _pump(tester, documents: documents);
+      expect(_key('me-money-missing'), findsOneWidget);
+      expect(_key('me-money-nothing-due'), findsNothing);
+      expect(_key('me-money-pay-EUR'), findsNothing);
+    });
+
+    testWidgets('Money: every business answered and nothing is open: Nothing due', (tester) async {
+      await _pump(tester, documents: FakeAccountActivityRepository()..financeOverview = const FinanceOverview());
+      expect(_key('me-money-nothing-due'), findsOneWidget);
+      expect(_key('me-money-eye'), findsNothing);
+    });
+
+    // #4921 S2b -- Remind me tomorrow, with Undo.
+    testWidgets('a Needs-you row moved to tomorrow leaves Today, Undo brings it back, '
+        'and the device keeps it until the next day', (tester) async {
+      final documents = FakeAccountActivityRepository()
+        ..financeOverview = FinanceOverview(invoices: [invoice('eur', ws: 'One', due: DateTime(2999))]);
+      final snoozes = _Snoozes();
+      await _pump(tester, documents: documents, snoozes: snoozes);
+      const row = 'me-overview-document|ws-One|eur';
+      await tapIn(tester, 'me-home-list', _key('me-overview-snooze-document|ws-One|eur'));
+      await tester.pumpAndSettle();
+      expect(_key(row), findsNothing);
+      expect(find.text('Moved to tomorrow'), findsOneWidget);
+      expect(snoozes.until.keys, ['document|ws-One|eur']);
+      await tester.tap(_key('me-overview-snooze-undo'));
+      await tester.pumpAndSettle();
+      expect(_key(row), findsOneWidget);
+      expect(snoozes.until, isEmpty);
+    });
+
+    testWidgets('an item snoozed until a time that has come shows again', (tester) async {
+      final documents = FakeAccountActivityRepository()
+        ..financeOverview = FinanceOverview(invoices: [invoice('eur', ws: 'One', due: DateTime(2999))]);
+      final snoozes = _Snoozes()..until = {'document|ws-One|eur': kTestNow.toUtc().toIso8601String()};
+      await _pump(tester, documents: documents, snoozes: snoozes);
+      expect(_key('me-overview-document|ws-One|eur'), findsOneWidget);
     });
 
     testWidgets('a connected host whose documents are still read: reading, '

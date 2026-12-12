@@ -165,10 +165,10 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
       workspaceId: widget.workspaceId,
       period: widget.period,
       // In the order the list shows them.
-      memberIds: [
+      members: {
         for (final e in widget.entries)
-          if (_state.isSelected(e.memberId)) e.memberId,
-      ],
+          if (_state.isSelected(e.memberId)) e.memberId: e.kind,
+      },
       onProgress: _progress,
     );
     _finish(report);

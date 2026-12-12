@@ -184,7 +184,7 @@ void main() {
           startsAt: _dayOffset(1, 10),
           endsAt: _dayOffset(1, 12),
         ),
-        throwsA(predicate((e) => e.toString().contains(_walkUpSubstring))),
+        throwsA(isA<ReservationRefused>().having((e) => e.refusal.code, 'code', DkCode.dkk12)),
       );
       expect(repo.kioskActs, isEmpty,
           reason: 'the refusal happens before the act is recorded');
@@ -202,7 +202,7 @@ void main() {
           startsAt: _dayOffset(-1, 8),
           endsAt: _dayOffset(-1, 12),
         ),
-        throwsA(predicate((e) => e.toString().contains(_pastSubstring))),
+        throwsA(isA<ReservationRefused>().having((e) => e.refusal.code, 'code', DkCode.dkk11)),
       );
       repo.allowPastBookings = true;
       final id = await repo.kioskAct(

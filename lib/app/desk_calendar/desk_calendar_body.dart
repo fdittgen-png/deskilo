@@ -23,8 +23,6 @@ import '../../core/shortcuts/shortcut_scope.dart';
 import '../../core/storage/pane_width_store.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock.dart';
-import '../../core/time/day_axis.dart';
-import '../../core/time/work_hours.dart';
 import '../../core/time/workspace_calendar.dart';
 import '../../core/trace/trace_logger.dart';
 import '../../core/ui/async_read_body.dart';
@@ -214,30 +212,12 @@ class _DeskCalendarBodyState extends ConsumerState<DeskCalendarBody> {
     }
   }
 
-  /// The opening hours of [day], widened to hold every booking of the day, so
-  /// a booking outside the hours is drawn rather than dropped.
-  DayAxis _axisOf(DateTime day, WorkHours hours, List<Reservation> bookings) {
-    var start = hours.startMinutes;
-    var end = hours.endMinutes;
-    for (final r in bookings) {
-      final from = _calendar.wall(r.startsAt);
-      final to = _calendar.wall(r.endsAt);
-      final fromMinutes = _calendar.dateOf(r.startsAt) == day
-          ? from.hour * Duration.minutesPerHour
-          : 0;
-      final toMinutes = _calendar.dateOf(r.endsAt) == day
-          ? (to.hour + (to.minute > 0 ? 1 : 0)) * Duration.minutesPerHour
-          : Duration.minutesPerDay;
-      if (fromMinutes < start) start = fromMinutes;
-      if (toMinutes > end) end = toMinutes;
-    }
-    return buildDayAxis(
-      _calendar.location,
-      day,
-      startMinutes: start,
-      endMinutes: end > Duration.minutesPerDay ? Duration.minutesPerDay : end,
-    );
-  }
+  /// #4842 — New booking is offered from the business's now on, never before,
+  /// unless the workspace takes past bookings (allow_past_bookings).
+  DateTime? get _bookableFrom =>
+      ref.watch(bookingPoliciesProvider).value?.allowPastBookings ?? false
+      ? null
+      : ref.watch(clockProvider).now();
 
   @override
   Widget build(BuildContext context) {
@@ -276,6 +256,12 @@ class _DeskCalendarBodyState extends ConsumerState<DeskCalendarBody> {
     ];
     final selected = _address.reservationId;
     final known = data.reservations.where((r) => r.id == selected).firstOrNull;
+    // #4842 — N and New open on the shown day, or on today once it is over.
+    final firstDay = switch (_bookableFrom) {
+      final from? => _calendar.dateOf(from),
+      null => _address.day,
+    };
+    final newDay = _address.day.isBefore(firstDay) ? firstDay : _address.day;
     final grid = _address.mode == DeskMode.table
         ? DeskBookingsTable(
             bookings: bookings,
@@ -290,7 +276,7 @@ class _DeskCalendarBodyState extends ConsumerState<DeskCalendarBody> {
         AppShortcutId.newRecord: () {
           if (seats.isEmpty) return;
           unawaited(
-            _newBooking(seats, bookings, seats.first, _address.day),
+            _newBooking(seats, bookings, seats.first, newDay),
           );
         },
       },
@@ -305,7 +291,7 @@ class _DeskCalendarBodyState extends ConsumerState<DeskCalendarBody> {
             onNew: seats.isEmpty
                 ? null
                 : () => unawaited(
-                    _newBooking(seats, bookings, seats.first, _address.day),
+                    _newBooking(seats, bookings, seats.first, newDay),
                   ),
             onExport: _exporting || bookings.isEmpty
                 ? null
@@ -369,6 +355,7 @@ class _DeskCalendarBodyState extends ConsumerState<DeskCalendarBody> {
           names: names,
           selectedId: selected,
           today: today,
+          bookableFrom: _bookableFrom,
           isOpen: _calendar.isOpenOn,
           dayStart: _at,
           onOpen: _open,
@@ -437,7 +424,8 @@ class _DeskCalendarBodyState extends ConsumerState<DeskCalendarBody> {
         ),
         Expanded(
           child: DeskDayGrid(
-            axis: _axisOf(day, hours, bookings),
+            axis: deskDayAxisOf(_calendar, day, hours, bookings),
+            bookableFrom: _bookableFrom,
             entries: entries,
             bookings: bookings,
             names: names,

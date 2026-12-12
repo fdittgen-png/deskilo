@@ -43,6 +43,19 @@ not fall back to an earlier attempt. Changed code or workflow is a new normal
 candidate; rerunning an old run runs its old workflow. A deterministic failure
 is fixed, not rerun.
 
+**Bundled test files and train runs.** Each test shard runs through
+`scripts/test_shard_run.sh`: the files that may share an isolate run in a few
+generated entrypoints under `build/test_bundles/` (`tool/test_bundles.dart`
+lists every file it leaves alone, and why), and the stream is read back as one
+suite per file. A red bundled file runs again alone in the same job and that
+run is the verdict; a file red only when bundled is annotated `BUNDLE LEAK`, a
+test to fix, not a failure of the change. The nightly, and a dispatch with
+`bundle=off`, run every file alone. A dispatch on `train/*` or `check/*` runs
+the shards without coverage (`TEST_COVERAGE=off`): its coverage rows read
+`not_measured`, which the report accepts on such a run only. Pull requests (the
+batch PR) and master keep coverage and the 65% gate; a batch below a floor
+names its train members from the `[queue: …]` subjects.
+
 ## What is here today
 
 | Name | File | What it is for |
@@ -131,18 +144,23 @@ cancel only a superseded pull request; caches hold dependencies keyed on
 a lockfile. `test/lint/workflow_source_identity_test.dart` reads the YAML
 and holds that shape (#1446 C4, `docs/ci/CI_BASELINE.md`).
 
-The database job starts its local Supabase stack **once**, through
+The database work runs as two parallel jobs, each with a stack of its own:
+`quality · database` (the replay, pgTAP, policies, contract, races, payments,
+restore drill, MCP) and `quality · database lifecycle` (install/resume/upgrade,
+the populated upgrade, the physical topology). One classifier verdict stands
+both down; `quality · report` needs both and is red unless both succeeded.
+Each job starts its local Supabase stack **once**, through
 `.github/actions/local-stack` — the migration replay from empty (images from GHCR as the job, #3144), with the
 database address as its output — and every discipline after it attaches
 to that stack; nothing under `scripts/` starts one. Fixtures that stay in
 the shared database (the restore seed) run after the steps that expect
-only their own rows there, and the drills that need a database of their
-own come last. A producer added later (MCP, auth) that is an ordinary
+only their own rows there; the drills that need a database of their own
+run in the lifecycle job. A producer added later (MCP, auth) that is an ordinary
 database test is one more step after `migrations`, never a second stack.
 `test/lint/local_stack_harness_test.dart` holds that shape (#1446 C5).
 
 The one exception is the physical topology (#2561 C2). Three projects
-cannot be schemas or endpoint labels on one stack, so the same job starts
+cannot be schemas or endpoint labels on one stack, so the lifecycle job starts
 two more stacks through the same action with a `workdir`: P and W-B, each
 with its own Postgres, Auth and Storage containers, project id, ports,
 volumes and JWT secret (`scripts/topology_stacks.sh` prepares, seeds and

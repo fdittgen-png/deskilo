@@ -13,15 +13,17 @@
 //   gate       everything outside test/features/ except test/core/, test/app/,
 //              test/a11y/ and test/ux/ (lint, tool, i18n, perf and anything a new
 //              root folder adds)
-//   gate2      test/ux/ (#4252: the gate shard reached its 30-minute limit)
+//   gate2      test/ux/ (#4252: the gate shard reached its 30-minute limit) and
+//              test/app/desk_measures_test.dart (moved from core)
 //   money      test/features/money/ files named a..m
 //   reservations  test/features/reservations/ (#4746: "money a-m and reservations" hit its
-//              30-minute limit three times on 9 Dec 2026)
+//              30-minute limit three times on 9 Dec 2026), test/a11y/ and
+//              test/app/shell/ (moved from core by measured weight)
 //   money2     test/features/money/ files named n..z, and me/ and auth/
 //   workspace  test/features/workspace/
 //   rest       the other feature folders (a new one lands here)
-//   core       test/core/, test/app/, test/a11y/ and test/features/profile/,
-//              except the demo files below
+//   core       test/core/, test/app/ and test/features/profile/, except the
+//              demo files below and the folders moved to reservations and UX
 //
 // #3475 step 3 — test/core/demo/ is the heaviest folder of the core shard
 // (run 42715962952: 16.1 of its 46 file-minutes, the shard 16 min against
@@ -73,6 +75,16 @@ const _uxRoot = 'test/ux/';
 const _demoRoot = 'test/core/demo/';
 const _demoToGate = 'demo_h';
 const _demoToWorkspace = 'demo_m';
+/// The heaviest folders of core, moved by measured weight (the 28 full runs
+/// up to 11 Dec 2026; one run's streams: core 4,809 file-seconds, 28.7 min of
+/// tests, against about 20 for the others, UX 11.9 and reservations 8.0).
+/// test/a11y/ (475 s: responsive_matrix, screen_guidelines) and
+/// test/app/shell/ (880 s: desk_place_names and the shell walks) run in
+/// reservations, test/app/desk_measures_test.dart (138 s) in UX: core about
+/// 3,300 file-seconds (about 20 min), reservations about 2,370 (about 15),
+/// UX about 2,410 (about 13). A new file under a moved folder follows it.
+const _coreToReservations = ['test/a11y/', 'test/app/shell/'];
+const _coreToUx = ['test/app/desk_measures_test.dart'];
 const _coreRoots = [
   'test/core/',
   'test/app/',
@@ -105,6 +117,8 @@ String shardOf(String path) {
     if (name.compareTo(_demoToGate) >= 0) return gateShard;
     return coreShard;
   }
+  if (under(_coreToReservations)) return reservationsShard;
+  if (under(_coreToUx)) return gate2Shard;
   if (under(_coreRoots)) return coreShard;
   if (path.startsWith(_uxRoot)) return gate2Shard;
   if (path.startsWith(_moneyRoot)) {
