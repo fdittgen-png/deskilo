@@ -193,6 +193,13 @@ enum MasterDataKind {
     Icons.event_available_outlined,
     [WorkspaceFeature.paymentTermProfiles],
   ),
+  // #4996 -- how each journal numbers its documents
+  numberSequences(
+    MasterDataGroup.organisation,
+    Routes.settingsNumberSequences,
+    Icons.format_list_numbered,
+    [WorkspaceFeature.numberSequences],
+  ),
   bankAccounts(
     MasterDataGroup.organisation,
     Routes.moneyBankAccounts,
@@ -258,6 +265,7 @@ enum MasterDataKind {
     spaceRentalFees => l10n.spaceRentalFeesTitle,
     expenseCategories => l10n.expenseCategoriesTitle,
     paymentTermProfiles => l10n.paymentTermProfilesTitle,
+    numberSequences => l10n.numberSequencesTitle,
     serviceCategories => l10n.serviceCategoriesTitle,
     accountingExportProfiles => l10n.accountingExportProfilesTitle,
     retentionPolicies => l10n.retentionPoliciesTitle,
@@ -294,6 +302,7 @@ enum MasterDataKind {
     spaceRentalFees => l10n.masterDataSpaceRentalDesc,
     expenseCategories => l10n.masterDataExpenseCategoriesDesc,
     paymentTermProfiles => l10n.masterDataPaymentTermProfilesDesc,
+    numberSequences => l10n.masterDataNumberSequencesDesc,
     serviceCategories => l10n.masterDataServiceCategoriesDesc,
     accountingExportProfiles => l10n.masterDataAccountingExportProfilesDesc,
     retentionPolicies => l10n.masterDataRetentionPoliciesDesc,

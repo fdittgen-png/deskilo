@@ -3,7 +3,7 @@
 // The workspace's providers, read through ONE import by every screen (#4746: one file per
 // concern since the split, each with its own generated part; this door keeps every name).
 export 'active_workspace_providers.dart';
-export 'member_display_providers.dart' show accountMemberNameProvider, mayIssueInvoicesProvider, mayManageBillingCustomersProvider, mayViewFinancesProvider, memberNamesProvider, memberProfilesProvider;
+export 'member_display_providers.dart' show accountMemberNameProvider, mayIssueInvoicesProvider, mayManageBillingCustomersProvider, maySeeAllPurchasesProvider, mayViewFinancesProvider, memberNamesProvider, memberProfilesProvider;
 export 'member_notes_providers.dart';
 export 'operation_context_providers.dart'; // #2561 C1: the contexts
 export 'workspace_brand_providers.dart';
