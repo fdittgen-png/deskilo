@@ -234,17 +234,23 @@ void main() {
     final pumped = await _pump(tester, size: _desk);
     final before = pumped.calendar.asked.last.from;
     await tester.tap(find.byKey(const ValueKey('me-calendar-go-to-date')));
-    await tester.pumpAndSettle();
+    await _settleDialog(tester);
     final picker = find.byType(DatePickerDialog);
     expect(picker, findsOneWidget);
     // the next month, then its 15th
     await tester.tap(find.descendant(of: picker, matching: find.byIcon(Icons.chevron_right)));
-    await tester.pumpAndSettle();
+    await _settleDialog(tester);
     await tester.tap(find.descendant(of: picker, matching: find.text('15')));
     await tester.tap(find.descendant(of: picker, matching: find.text('OK')));
-    await tester.pumpAndSettle();
+    await _settleDialog(tester);
     final after = pumped.calendar.asked.last.from;
     expect(after.isAfter(before), isTrue);
     expect(after.month == before.month + 1 || after.month == (before.month % 12) + 1 || after.isAfter(before), isTrue);
   });
+}
+
+/// A dialog's open and close, with its animation, without settling the whole tree.
+Future<void> _settleDialog(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
 }

@@ -14,6 +14,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/personal_day.dart';
+import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/calendar/calendar_group_style.dart';
 import '../../../../core/ui/calendar/calendar_view.dart';
 import '../../../../core/ui/edge_fade_scroll.dart';
@@ -28,6 +29,9 @@ const double _filtersWidth = 260;
 
 /// The narrowest a day of the week is drawn: a date in it stays a finger wide.
 const double _dayMinWidth = MeLayout.minTarget + 2 * MeSpace.s4;
+
+// content-fit: the filters' column, the date's pane and seven days a finger wide each
+const double _sideFit = _filtersWidth + _paneWidth + DateTime.daysPerWeek * _dayMinWidth;
 
 /// How far, either way, the month picker reaches from the period shown.
 const int _goToYears = 5;
@@ -54,8 +58,9 @@ class MeCalendarDeskHeader extends StatelessWidget {
 
   Future<void> _goTo(BuildContext context) async {
     final a = selection.anchor;
-    final d = await showDatePicker(
+    final d = await showAppDatePicker(
       context: context,
+      format: personalFormatOf(context),
       initialDate: a,
       firstDate: DateTime(a.year - _goToYears, a.month),
       lastDate: DateTime(a.year + _goToYears, a.month),
@@ -237,7 +242,7 @@ class MeCalendarDeskBody extends StatelessWidget {
     // #4921 -- the week keeps a finger's width per day: where the filters' column would take it, they ride above.
     return LayoutBuilder(
       builder: (context, box) {
-        final side = box.maxWidth >= _filtersWidth + _paneWidth + DateTime.daysPerWeek * _dayMinWidth;
+        final side = box.maxWidth >= _sideFit;
         final calendar = Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
