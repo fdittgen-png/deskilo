@@ -35570,6 +35570,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Registrata dopo la fine di questo periodo, quindi resta come visita passata.';
 
   @override
+  String get reservationPlaceChangeNote =>
+      'Il posto di una prenotazione non si può cambiare. Per usare un altro posto, prenotalo, poi annulla questa prenotazione.';
+
+  @override
   String get reservationRecurring => 'Prenotazione ricorrente';
 
   @override

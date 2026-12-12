@@ -35677,6 +35677,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Enregistrée après la fin de cette période : conservée comme une visite passée.';
 
   @override
+  String get reservationPlaceChangeNote =>
+      'La place d\'une réservation ne peut pas être modifiée. Pour une autre place, réservez-la, puis annulez cette réservation.';
+
+  @override
   String get reservationRecurring => 'Réservation récurrente';
 
   @override

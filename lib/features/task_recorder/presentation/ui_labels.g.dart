@@ -2356,6 +2356,7 @@ Map<String, _Getter> _part4() => {
   'reportCoversOverview': (l) => l.reportCoversOverview,
   'reportDesignerDesign': (l) => l.reportDesignerDesign,
   'reportDesignerDrag': (l) => l.reportDesignerDrag,
+  'reservationPlaceChangeNote': (l) => l.reservationPlaceChangeNote,
   'reserveParkingStandard': (l) => l.reserveParkingStandard,
   'roleAssignQuorumHint': (l) => l.roleAssignQuorumHint,
   'roleRenameAdministrator': (l) => l.roleRenameAdministrator,

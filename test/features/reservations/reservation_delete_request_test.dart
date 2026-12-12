@@ -170,4 +170,28 @@ void main() {
         hasLength(1));
   });
 
+  testWidgets('#4814 an upcoming booking says its place is changed by booking anew; a past one does not',
+      (tester) async {
+    const note = ValueKey('reservation-place-change-note');
+    const sentence = 'The place of a booking can\'t be changed. To use another place, book it, then cancel this booking.';
+    final past = pastReservation();
+    final now = kTestNow;
+    final upcoming = reservationAt(WorkspaceTime.at(now.year, now.month, now.day + 1, 9), seatId: 'seat-4')
+        .copyWith(id: 'res-2');
+    await pumpCalendarApp(tester, seed: [past, upcoming]);
+
+    await openSheet(tester, upcoming.startsAt);
+    expect(find.byKey(const ValueKey('reservation-edit')), findsOneWidget);
+    expect(find.byKey(note), findsOneWidget);
+    expect(find.text(sentence), findsOneWidget);
+    expect(find.textContaining('Rebook'), findsNothing, reason: 'no cancel + rebook button');
+    Navigator.of(tester.element(find.byKey(note))).pop();
+    await tester.pumpAndSettle();
+
+    await openSheet(tester, past.startsAt);
+    expect(find.byKey(const ValueKey('reservation-cancel')), findsOneWidget, reason: 'the owner still cancels it');
+    expect(find.byKey(const ValueKey('reservation-edit')), findsNothing);
+    expect(find.byKey(note), findsNothing, reason: 'a past booking cannot be changed at all');
+    expect(find.text(sentence), findsNothing);
+  });
 }

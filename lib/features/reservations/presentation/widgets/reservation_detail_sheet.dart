@@ -268,9 +268,7 @@ class _ReservationDetailSheetState
                         key: const ValueKey('reservation-edit'),
                         icon: const Icon(Icons.edit_calendar_outlined),
                         onPressed: () => actions.editTimes(context, ref),
-                        label: Text(
-                          l10n.reservationEditTimes,
-                        ),
+                        label: Text(l10n.reservationEditTimes),
                       ),
                     ),
                     const SizedBox(width: AppSpacing.sm),
@@ -284,13 +282,13 @@ class _ReservationDetailSheetState
                       ),
                       icon: const Icon(Icons.event_busy_outlined),
                       onPressed: () => actions.cancel(context, ref),
-                      label: Text(
-                        l10n.planCancelReservationButton,
-                      ),
+                      label: Text(l10n.planCancelReservationButton),
                     ),
                   ),
                 ],
               ),
+              // #4814 -- a place is never moved by cancel + rebook (#4972): where the time is changed, the sheet says so
+              if (offered.editable) const ReservationPlaceChangeNote(key: ValueKey('reservation-place-change-note')),
             ],
             if (offered.extendable) ...[
               const SizedBox(height: AppSpacing.sm),

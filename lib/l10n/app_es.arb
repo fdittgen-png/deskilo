@@ -20552,6 +20552,7 @@
   },
   "reservationNoteOverNotCheckedIn": "Este periodo terminó sin registro de llegada.",
   "reservationNoteRecordedAfterEnd": "Registrada después de que terminara este periodo, así que se conserva como una visita pasada.",
+  "reservationPlaceChangeNote": "El lugar de una reserva no se puede cambiar. Para usar otro lugar, resérvelo y luego cancele esta reserva.",
   "reservationRecurring": "Reserva recurrente",
   "reservationUnreadable": "Esta reserva existe, pero esta versión de la aplicación no puede mostrarla. Actualiza la aplicación para verla.",
   "reservationUpdatedSnack": "Reserva actualizada.",

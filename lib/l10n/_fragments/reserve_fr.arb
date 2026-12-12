@@ -9,6 +9,7 @@
   "monthFreeCount": "{free}/{total}",
   "reservationRecurring": "Réservation récurrente",
   "reservationEditTimes": "Modifier l'horaire",
+  "reservationPlaceChangeNote": "La place d'une réservation ne peut pas être modifiée. Pour une autre place, réservez-la, puis annulez cette réservation.",
   "reservationUpdatedSnack": "Réservation mise à jour.",
   "reservationCancelledSnack": "Réservation annulée.",
   "bookingMoreOptions": "Plus d'options",

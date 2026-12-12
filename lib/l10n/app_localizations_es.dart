@@ -35529,6 +35529,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Registrada después de que terminara este periodo, así que se conserva como una visita pasada.';
 
   @override
+  String get reservationPlaceChangeNote =>
+      'El lugar de una reserva no se puede cambiar. Para usar otro lugar, resérvelo y luego cancele esta reserva.';
+
+  @override
   String get reservationRecurring => 'Reserva recurrente';
 
   @override

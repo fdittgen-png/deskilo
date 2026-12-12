@@ -46041,6 +46041,10 @@
   "@reservationNoteRecordedAfterEnd": {
     "description": "Reservation details: the booking was made after its period ended"
   },
+  "reservationPlaceChangeNote": "The place of a booking can't be changed. To use another place, book it, then cancel this booking.",
+  "@reservationPlaceChangeNote": {
+    "description": "Detail-sheet note beside Edit times on an upcoming booking: the place is not moved, a new booking is made and this one cancelled (#4814)"
+  },
   "reservationRecurring": "Recurring booking",
   "@reservationRecurring": {
     "description": "Generic repetition label for series bookings whose pattern predates 0034"

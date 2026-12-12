@@ -20552,6 +20552,7 @@
   },
   "reservationNoteOverNotCheckedIn": "Questo periodo è finito senza check-in.",
   "reservationNoteRecordedAfterEnd": "Registrata dopo la fine di questo periodo, quindi resta come visita passata.",
+  "reservationPlaceChangeNote": "Il posto di una prenotazione non si può cambiare. Per usare un altro posto, prenotalo, poi annulla questa prenotazione.",
   "reservationRecurring": "Prenotazione ricorrente",
   "reservationUnreadable": "Questa prenotazione esiste, ma questa versione dell'app non può mostrarla. Aggiorna l'app per vederla.",
   "reservationUpdatedSnack": "Prenotazione aggiornata.",

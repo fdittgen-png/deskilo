@@ -56253,6 +56253,12 @@ abstract class AppLocalizations {
   /// **'Recorded after this period had ended, so it is kept as a past visit.'**
   String get reservationNoteRecordedAfterEnd;
 
+  /// Detail-sheet note beside Edit times on an upcoming booking: the place is not moved, a new booking is made and this one cancelled (#4814)
+  ///
+  /// In en, this message translates to:
+  /// **'The place of a booking can\'t be changed. To use another place, book it, then cancel this booking.'**
+  String get reservationPlaceChangeNote;
+
   /// Generic repetition label for series bookings whose pattern predates 0034
   ///
   /// In en, this message translates to:

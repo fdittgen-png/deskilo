@@ -35635,6 +35635,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nach dem Ende dieses Zeitraums erfasst, daher als vergangener Besuch erhalten.';
 
   @override
+  String get reservationPlaceChangeNote =>
+      'Der Platz einer Buchung lässt sich nicht ändern. Für einen anderen Platz buchen Sie diesen und stornieren dann diese Buchung.';
+
+  @override
   String get reservationRecurring => 'Wiederkehrende Reservierung';
 
   @override
