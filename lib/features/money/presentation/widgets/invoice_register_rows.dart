@@ -12,6 +12,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/kit/records_table_model.dart';
 import '../../../../core/ui/kit/two_line_row.dart';
 import '../invoice_status.dart';
@@ -79,6 +80,8 @@ List<RecordColumn<Invoice>> invoiceRegisterColumns(
       id: 'period',
       label: l10n.invoiceRegisterPeriodColumn,
       flex: 2,
+      // Below a desk the number, date, amount and status keep the room.
+      shownFrom: WindowClass.expanded,
       cell: (context, i) => Text(
         invoiceMonth(context, i) ?? '',
         overflow: TextOverflow.ellipsis,
@@ -99,6 +102,8 @@ List<RecordColumn<Invoice>> invoiceRegisterColumns(
       id: 'status',
       label: l10n.invoiceRegisterStatus,
       flex: 3,
+      // What the register is scanned for: never the column that gives way.
+      hideable: false,
       cell: (_, i) => invoiceStatusChip(
         context,
         invoiceLifecycleOf(i, view.matches[i.id]),
@@ -110,6 +115,7 @@ List<RecordColumn<Invoice>> invoiceRegisterColumns(
       id: 'integrity',
       label: l10n.invoiceRegisterIntegrity,
       flex: 3,
+      shownFrom: WindowClass.expanded,
       cell: (_, i) => InvoiceIntegrityChip(invoiceId: i.id),
     ),
   ];
