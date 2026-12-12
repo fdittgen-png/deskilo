@@ -2902,6 +2902,7 @@ const Set<String> uiKeys = {
   'me-calendar-today',
   'me-calendar-view',
   'me-calendar-week-scroll',
+  'me-canvas',
   'me-command-bar',
   'me-command-field',
   'me-command-none',
