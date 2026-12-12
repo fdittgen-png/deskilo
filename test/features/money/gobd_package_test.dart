@@ -61,6 +61,7 @@ Map<String, List<int>> _package() {
   return buildGobdPackage(
     GobdRequest(
       supplierName: 'Cowork',
+      currency: 'EUR',
     dayOf: WorkspaceTime.dateOf,
       supplierLocation: 'Leopoldstraße 1, 80802 München',
       from: _from,

@@ -78,7 +78,7 @@ class GobdRequest {
     this.taxRates = const [],
     this.vouchers = const {},
     this.procedure = const {},
-    this.currency = 'EUR',
+    required this.currency,
   });
 
   /// #4938 -- the books' currency: every amount is written, and its column declared, at its grain.
@@ -160,7 +160,7 @@ String _cents(int cents) {
 String _rate(double p) => _cents((p * 100).round());
 
 /// [t]'s rows, `;`-separated and CRLF-terminated, as the index declares.
-String gobdTableCsv(GobdTable t, DateTime Function(DateTime) dayOf, {String currency = 'EUR'}) => [
+String gobdTableCsv(GobdTable t, DateTime Function(DateTime) dayOf, {required String currency}) => [
   for (final row in t.rows)
     '${[for (final (i, c) in t.columns.indexed) _cell(row[i], c.type, dayOf, currency)].join(';')}\r\n',
 ].join();
