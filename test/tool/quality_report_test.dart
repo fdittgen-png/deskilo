@@ -140,6 +140,50 @@ void main() {
     expect(r.out, contains('without the classifier'));
   });
 
+  test('a row of the second database job follows the database verdict, '
+      'and is red when that job died', () {
+    const manifest = 'Lifecycle|database-lifecycle|step|conditional||drills\n';
+    const rows = 'Tests|success|1 234 tests\n'
+        'Coverage|success|62%\n'
+        'Tenant isolation|not_applicable|\n';
+    ({int code, String out}) runSplit(String rows, String? classification) {
+      final reportDir = Directory('${_dir.path}/report')..createSync();
+      File('${reportDir.path}/a.psv').writeAsStringSync(rows);
+      if (classification != null) {
+        File('${reportDir.path}/classification.txt')
+            .writeAsStringSync(classification);
+      }
+      final m = File('${_dir.path}/manifest.psv')
+        ..writeAsStringSync('$_manifest$manifest');
+      final r = Process.runSync(
+        'bash',
+        ['scripts/quality_report.sh', reportDir.path, m.path],
+      );
+      reportDir.deleteSync(recursive: true);
+      return (code: r.exitCode, out: '${r.stdout}${r.stderr}');
+    }
+
+    const verdict = 'database|not_applicable|no database path changed|v1\n';
+    final stoodDown =
+        runSplit('${rows}Lifecycle|not_applicable|\n', verdict);
+    expect(stoodDown.code, 0, reason: stoodDown.out);
+
+    final noVerdict = runSplit('${rows}Lifecycle|not_applicable|\n', null);
+    expect(noVerdict.code, 1, reason: noVerdict.out);
+
+    final died = runSplit(rows, verdict);
+    expect(died.code, 1, reason: died.out);
+    expect(died.out, contains("no row for 'Lifecycle'"));
+
+    final red = runSplit(
+      'Tests|success|1\nCoverage|success|62%\n'
+      'Tenant isolation|success|41\nLifecycle|failure|\n',
+      null,
+    );
+    expect(red.code, 1, reason: red.out);
+    expect(red.out, contains("'Lifecycle' regressed"));
+  });
+
   test('every artifact lost is red, not an empty green table', () {
     final r = run('');
     expect(r.code, 1);
