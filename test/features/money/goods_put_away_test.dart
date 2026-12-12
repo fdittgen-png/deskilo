@@ -27,6 +27,7 @@ import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -141,7 +142,7 @@ void main() {
         expect(find.byKey(const ValueKey('putaway-2-not-stock')), findsOneWidget, reason: 'paper towels are not stock: named');
         await _tap(tester, 'purchase-order-receive-confirm');
         final receipt = w.repo.receipts.single;
-        expect(receipt.lines, {1: 20.0}, reason: 'the delivery was recorded');
+        expect(receipt.lines, {1: ExactQuantity.parse('20')}, reason: 'the delivery was recorded');
         final rows = await w.receiving.allocationsOfOrder('ws-1', w.repo.orders.single.id);
         expect(rows.map((a) => (a.lineNo, a.enteredQuantity.text, a.enteredUnit)), [(1, '20', 'kg')]);
         expect(find.text(_en.stockPutAwayProgress('Coffee beans', '20', '0')), findsOneWidget);
