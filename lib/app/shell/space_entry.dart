@@ -42,6 +42,7 @@ Future<void> enterSpace(
   Workspace space, {
   Rect? from,
   bool connected = false,
+  String? recordLocation,
 }) async {
   final router = GoRouter.of(context);
   // #3286 — a notice of the place the person leaves never shows, nor acts,
@@ -74,7 +75,7 @@ Future<void> enterSpace(
       ref.read(selectedWorkspaceHostProvider) != host) {
     return;
   }
-  final destination = landingRouteFor(features);
+  final destination = recordLocation ?? landingRouteFor(features);
   if (!animate) {
     router.go(destination);
     return;

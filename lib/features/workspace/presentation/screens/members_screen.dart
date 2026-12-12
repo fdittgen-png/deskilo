@@ -10,15 +10,14 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/help/help_hint.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
-import '../../../../core/text/initials.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/form_sheet.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../directory/presentation/member_employment_tile.dart';
 import '../../../money/presentation/widgets/consumption_sheet.dart';
 import '../../../money/presentation/widgets/negotiation_card.dart';
@@ -32,6 +31,7 @@ import '../../domain/workspace_permission.dart';
 import '../../providers/workspace_providers.dart';
 import '../member_admin_actions.dart';
 import '../widgets/invite_sheet.dart';
+import '../widgets/member_identity.dart';
 import '../widgets/member_list_chips.dart';
 import '../widgets/member_note_dialog.dart';
 import '../widgets/member_roles_card.dart';
@@ -151,8 +151,9 @@ class MembersScreen extends ConsumerWidget {
     if (desk case final body?
         when WindowClass.of(context).index >= WindowClass.expanded.index) {
       return Scaffold(
-        appBar: AppBar(leading: PageBackButton.fallback(context),
-          title: PageTitle(l10n.membersTitle),
+        appBar: pageBar(
+          context,
+          title: l10n.membersTitle,
           actions: [
             ...deskActions,
             ..._appBarActions(context, ref, me, features, desk: true),
@@ -163,10 +164,7 @@ class MembersScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.membersTitle),
-        actions: _appBarActions(context, ref, me, features),
-      ),
+      appBar: pageBar(context, title: l10n.membersTitle, actions: _appBarActions(context, ref, me, features)),
       body: AsyncReadBody<List<Member>>(
         value: membersAsync,
         onRetry: () => ref.invalidate(workspaceMembersProvider),
@@ -180,9 +178,8 @@ class MembersScreen extends ConsumerWidget {
               for (final member in members)
                 ListTile(
                   key: ValueKey('members-member-kiosk-label-${member.id}'),
-                  leading: CircleAvatar(
-                    child: Text(initialOf(names[member.id] ?? '')),
-                  ),
+                  // #4795 -- the avatar the account uses, the name and the state as a word, as the desk's person cell
+                  leading: MemberIdentityAvatar(member: member, name: names[member.id] ?? '', radius: 20),
                   title: Text(names[member.id] ?? ''),
                   subtitle: Wrap(
                     spacing: 6,
@@ -196,7 +193,10 @@ class MembersScreen extends ConsumerWidget {
                   // the row opens a sheet of named actions instead of a
                   // pile of cryptic icon buttons (which overflowed on
                   // phones) and a hidden long-press.
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [memberStatusChip(l10n, member), const Icon(Icons.chevron_right)],
+                  ),
                   // #825 — the member PAGE holds the same actions, grouped
                   // and with their current values; the sheet stays for
                   // the flag off.
@@ -215,62 +215,52 @@ class MembersScreen extends ConsumerWidget {
     );
   }
 
-  /// The app bar's entry points; owner-only ones gate on [me]'s
-  /// permission, not literal ownership: active co-owners (0058) get the
-  /// full owner surface.
+  /// The bar's entry points (#4795): inviting is the page's one worded action, the others are lines of its More.
+  /// Owner-only ones gate on [me]'s permission, not literal ownership: active co-owners (0058) get the full owner
+  /// surface.
   List<Widget> _appBarActions(BuildContext context, WidgetRef ref,
       Member? me, Set<WorkspaceFeature> features, {bool desk = false}) {
     final l10n = context.l10n;
     final isOwner = me?.actsAsOwner ?? false;
+    final admin = me?.canAdminister ?? false;
     return [
-          // Admin broadcast (#456): one note to ALL admins incl. the
-          // owner — the server re-checks the sender's rights.
-          if ((me?.canAdminister ?? false) &&
-              features.contains(WorkspaceFeature.memberNotifications))
-            IconButton(
+      // Invite entry point (#195): the members list is where owners notice someone is missing. Links to the
+      // owner-only workspace ID & QR and billing surfaces — hidden from plain admins.
+      if (isOwner)
+        pageBarAction(
+          key: const ValueKey('members-invite'),
+          label: l10n.membersInvite,
+          // #3618 — at the desk, the invitation as a short task.
+          onPressed: () => switch (ref.read(currentWorkspaceProvider).value) {
+            final ws? when desk => showInviteSheet(context, workspace: ws, role: InviteRole.user, asTask: true),
+            _ => context.push(Routes.workspaceCode),
+          },
+        ),
+      PageMoreMenu(
+        key: const ValueKey('members-more'),
+        entries: [
+          // Admin broadcast (#456): one note to ALL admins incl. the owner — the server re-checks the sender's rights.
+          if (admin && features.contains(WorkspaceFeature.memberNotifications))
+            PageMoreEntry(
               key: const ValueKey('members-notify-admins'),
-              icon: const Icon(Icons.campaign_outlined),
-              tooltip: l10n.memberNotifyAllAdmins,
-              onPressed: () => showMemberNoteDialog(
-                context,
-                ref,
-                toMemberId: null,
-                recipientName:
-                    l10n.memberAllAdmins,
-              ),
+              label: l10n.memberNotifyAllAdmins,
+              onSelected: () => showMemberNoteDialog(context, ref, toMemberId: null, recipientName: l10n.memberAllAdmins),
             ),
-          // #887 — a member who has no account yet: the admin runs the
-          // profile until the person claims it.
-          if ((me?.canAdminister ?? false) &&
-              features.contains(WorkspaceFeature.managedProfiles))
-            IconButton(
+          // #887 — a member who has no account yet: the admin runs the profile until the person claims it.
+          if (admin && features.contains(WorkspaceFeature.managedProfiles))
+            PageMoreEntry(
               key: const ValueKey('members-add-managed'),
-              icon: const Icon(Icons.person_add_alt_1_outlined),
-              tooltip: l10n.managedProfileAdd,
-              onPressed: () => context.push(Routes.membersManaged),
-            ),
-          // Invite entry point (#195): the members list is where owners
-          // notice someone is missing. Links to the owner-only workspace
-          // ID & QR and billing surfaces — hidden from plain admins.
-          if (isOwner)
-            IconButton(
-              key: const ValueKey('members-invite'),
-              icon: const Icon(Icons.person_add_outlined),
-              tooltip: l10n.membersInvite,
-              // #3618 — at the desk, the invitation as a short task.
-              onPressed: () => switch (ref.read(currentWorkspaceProvider).value) {
-                final ws? when desk => showInviteSheet(context,
-                    workspace: ws, role: InviteRole.user, asTask: true),
-                _ => context.push(Routes.workspaceCode),
-              },
+              label: l10n.managedProfileAdd,
+              onSelected: () => context.push(Routes.membersManaged),
             ),
           if (isOwner && features.contains(WorkspaceFeature.moneyTab))
-          IconButton(
-            key: const ValueKey('members-billing-title'),
-            icon: const Icon(Icons.tune),
-            tooltip: l10n.billingTitle,
-            onPressed: () => context.push(Routes.billing),
-          ),
+            PageMoreEntry(
+              key: const ValueKey('members-billing-title'),
+              label: l10n.billingTitle,
+              onSelected: () => context.push(Routes.billing),
+            ),
+        ],
+      ),
     ];
   }
 
@@ -283,16 +273,6 @@ class MembersScreen extends ConsumerWidget {
       if (member.coOwner == CoOwnerStatus.passive)
         Text(l10n.memberCoOwnerPassiveChip),
       if (member.isAdmin && !member.isOwner) Text(l10n.memberRoleAdmin),
-      if (member.status == MemberStatus.pending)
-        Text(
-          l10n.memberStatusPending,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.error,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      if (member.status == MemberStatus.paused) Text(l10n.memberStatusPaused),
-      if (member.status == MemberStatus.exited) Text(l10n.memberStatusExited),
     ];
   }
 }

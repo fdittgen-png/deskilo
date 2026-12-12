@@ -12,7 +12,10 @@
 //               --profile <text> --sdk <text> --out <json>
 //       The record a shard job leaves beside its stream.
 //   plan        --candidate <sha> --run-id <id> --run-attempt <n> --out <json>
-//       The aggregate job's expectation, re-derived from the tree.
+//               [--coverage on|off]
+//       The aggregate job's expectation, re-derived from the tree. `off` (a
+//       train or check run) promises no LCOV; anything else, or no flag,
+//       requires one from every shard.
 //   merge-lcov  --plan <json> --shards <dir> --out <lcov.info>
 //       The validated shards' coverage as one report. Fails closed on any
 //       contract violation or an LCOV that does not match its envelope.
@@ -173,13 +176,17 @@ int _plan(String? Function(String) option) {
   if (candidate == null || runId == null || attempt == null || out == null) {
     return _usage('plan needs --candidate, --run-id, --run-attempt and --out');
   }
+  final coverage = option('coverage') != 'off';
   final specs = _specs();
   if (specs == null) return 1;
   final plan = ShardPlan(
     candidate: candidate,
     runId: runId,
     runAttempt: attempt,
-    shards: specs,
+    shards: [
+      for (final s in specs)
+        ShardSpec(id: s.id, files: s.files, coverage: coverage),
+    ],
   );
   File(out)
     ..parent.createSync(recursive: true)

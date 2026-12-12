@@ -7,5 +7,7 @@
   "searchKindMember": "Membro",
   "searchActionNewPurchase": "Nuovo acquisto",
   "searchActionInvite": "Invita un membro",
-  "searchRecordUnreadable": "Questa scheda non si può aprire: non esiste o non può leggerla."
+  "searchRecordUnreadable": "Questa scheda non si può aprire: non esiste o non può leggerla.",
+  "searchFieldName": "Cerca ({shortcut})",
+  "searchKindBookingToday": "Prenotazione di oggi"
 }

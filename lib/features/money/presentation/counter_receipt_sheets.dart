@@ -291,8 +291,8 @@ Future<bool> showCounterTenderAnswerSheet(
       submitKey: const ValueKey('counter-answer-submit'),
       onDispose: fields.dispose,
       onSubmit: () {
-        final ref = fields[_refField].text.trim();
-        return _run(l10n, 'tender answer', () => resolve(ids.of('$outcome|$ref'), outcome, ref));
+        final reference = fields[_refField].text.trim();
+        return _run(l10n, 'tender answer', () => resolve(ids.of('$outcome|$reference'), outcome, reference));
       },
       builder: (context, refresh) => [
         Text(l10n.counterSaleCardAskedTitle(money.formatMinor(tender.amountMinor))),

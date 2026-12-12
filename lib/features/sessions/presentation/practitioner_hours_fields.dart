@@ -14,6 +14,7 @@ import '../../../core/time/work_hours.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/help_row.dart';
+import '../../../core/ui/kit/field_pair.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/session_resources.dart';
@@ -129,6 +130,19 @@ class PractitionerHoursDraft extends ChangeNotifier {
   /// Whether the hours may be saved as they stand.
   bool get valid =>
       weeklyProblems.isEmpty && exceptionProblems.isEmpty && undated.isEmpty;
+
+  /// #4804 -- whether a save was tried: an exception just added shows no "date required" before it.
+  bool get checked => _checked;
+  bool _checked = false;
+
+  /// A save is tried: from now on an exception without a date says so. Whether the hours may be saved.
+  bool check() {
+    if (!_checked) {
+      _checked = true;
+      notifyListeners();
+    }
+    return valid;
+  }
 }
 
 String _problemText(AppLocalizations l10n, HoursProblem problem) =>
@@ -223,7 +237,7 @@ class PractitionerHoursFields extends StatelessWidget {
                   label: l10n.sessionHoursExceptionDate,
                   value: row.day,
                   isRequired: true,
-                  error: draft.undated.contains(i)
+                  error: draft.checked && draft.undated.contains(i)
                       ? l10n.sessionHoursDateRequired
                       : null,
                   onChanged: (read) => draft._setException(i, (
@@ -339,29 +353,24 @@ class _SpanRow extends StatelessWidget {
               ],
             ),
             ?below,
-            Row(
-              children: [
-                Expanded(
-                  child: TextButton(
-                    key: ValueKey('$keyPrefix-start'),
-                    onPressed: () async {
-                      final start = await pick(startMinute);
-                      if (start != null) onTimes(start, endMinute);
-                    },
-                    child: Text(l10n.sessionHoursFrom(clock(startMinute))),
-                  ),
-                ),
-                Expanded(
-                  child: TextButton(
-                    key: ValueKey('$keyPrefix-end'),
-                    onPressed: () async {
-                      final end = await pick(endMinute);
-                      if (end != null) onTimes(startMinute, end);
-                    },
-                    child: Text(l10n.sessionHoursTo(clock(endMinute))),
-                  ),
-                ),
-              ],
+            FieldPair(
+              labels: (l10n.sessionHoursFrom(clock(startMinute)), l10n.sessionHoursTo(clock(endMinute))),
+              first: TextButton(
+                key: ValueKey('$keyPrefix-start'),
+                onPressed: () async {
+                  final start = await pick(startMinute);
+                  if (start != null) onTimes(start, endMinute);
+                },
+                child: Text(l10n.sessionHoursFrom(clock(startMinute))),
+              ),
+              second: TextButton(
+                key: ValueKey('$keyPrefix-end'),
+                onPressed: () async {
+                  final end = await pick(endMinute);
+                  if (end != null) onTimes(startMinute, end);
+                },
+                child: Text(l10n.sessionHoursTo(clock(endMinute))),
+              ),
             ),
             if (error case final error?)
               Text(

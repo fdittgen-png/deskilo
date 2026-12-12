@@ -7,7 +7,8 @@
 // the BUSINESS side is the same for everyone and is said once.
 //
 // A read that fails is "unknown", never "ready" and never "blocked": the row
-// stays selectable and the server still refuses at issue time, in words.
+// stays visible with a way to check again, and is left out of the run until
+// a check answers ready (#4948); the server still refuses at issue time.
 
 import '../../../core/trace/trace_logger.dart';
 import '../domain/einvoice_channel_check.dart';
