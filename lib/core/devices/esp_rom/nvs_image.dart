@@ -10,15 +10,17 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:meta/meta.dart' show visibleForTesting;
+
 const int _page = 4096, _entry = 32, _maxEntries = 126, _firstEntry = 64, _bitmap = 32;
 const int _active = 0xFFFFFFFE, _full = 0xFFFFFFFC, _version2 = 0xFE;
 const int _typeU8 = 0x01, _typeString = 0x21, _chunkAny = 0xFF;
 
 /// The longest key the partition holds (15 bytes and its NUL).
-const int nvsKeyMax = 15;
+const int _keyMax = 15;
 
 /// The longest string value a format-2 entry holds, its NUL included.
-const int nvsStringMax = 4000;
+const int _stringMax = 4000;
 
 /// The settings partition of [size] bytes (a multiple of 4 KiB, at least two pages) holding [values] as strings in
 /// [namespace], in their order. Throws [ArgumentError] for a key or value that does not fit, or values that need more pages.
@@ -61,7 +63,7 @@ class _NvsWriter {
 
   Uint8List _header(int ns, int type, int span, String key) {
     final k = utf8.encode(key);
-    if (k.isEmpty || k.length > nvsKeyMax) throw ArgumentError.value(key, 'key', 'not 1 to $nvsKeyMax bytes');
+    if (k.isEmpty || k.length > _keyMax) throw ArgumentError.value(key, 'key', 'not 1 to $_keyMax bytes');
     return Uint8List(_entry)
       ..fillRange(0, _entry, 0xff)
       ..[0] = ns
@@ -93,7 +95,7 @@ class _NvsWriter {
 
   void string(int ns, String key, String value) {
     final data = [...utf8.encode(value), 0];
-    if (data.length > nvsStringMax) throw ArgumentError.value(key, 'value', 'longer than $nvsStringMax bytes');
+    if (data.length > _stringMax) throw ArgumentError.value(key, 'value', 'longer than $_stringMax bytes');
     final dataEntries = (data.length + 31) ~/ 32;
     // as the generator does: a string that would reach the page's last entry starts a new page
     if (_used >= _maxEntries || _used + dataEntries + 1 >= _maxEntries) _newPage();
@@ -124,6 +126,7 @@ final List<int> _table = List.generate(256, (n) {
   return c;
 });
 
+@visibleForTesting
 /// The CRC the partition's checks use: zlib's crc32 seeded with 0xFFFFFFFF, as ESP-IDF's generator computes it.
 int nvsCrc32(List<int> data) {
   // zlib.crc32(data, 0xFFFFFFFF) runs the standard CRC-32 from a register of 0

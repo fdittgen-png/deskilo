@@ -4,11 +4,11 @@
 // board profile, the chip, the version and every image with where it goes, its length and its SHA-256. The app reads it,
 // refuses a package for another board or chip, and checks each image's SHA-256 before a byte is written: a download that
 // is not what was built never reaches the board.
-import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart' show sha256;
 
+import '../../failure/app_failure.dart' show TypedRefusal;
 import 'esp_rom_loader.dart';
 
 /// Why a package is not flashed.
@@ -26,7 +26,7 @@ enum FirmwarePackageProblem {
   imageChanged,
 }
 
-class FirmwarePackageRefused implements Exception {
+class FirmwarePackageRefused implements TypedRefusal {
   const FirmwarePackageRefused(this.problem, [this.detail = '']);
 
   final FirmwarePackageProblem problem;
@@ -39,45 +39,9 @@ class FirmwarePackageRefused implements Exception {
 /// One image the package names.
 typedef FirmwarePackageImage = ({int offset, String file, int size, String sha256});
 
-/// A board's first install, read from its install.json.
+/// A board's first install, read from its install.json (data/firmware_package_json.dart).
 class FirmwarePackage {
   const FirmwarePackage({required this.profile, required this.chip, required this.version, required this.images});
-
-  /// Reads [json] (install.json's text). Throws [FirmwarePackageRefused] when it is not a package of format 1.
-  factory FirmwarePackage.parse(String json) {
-    try {
-      final m = jsonDecode(json) as Map<String, dynamic>;
-      if (m['format'] != 1) throw const FormatException('format');
-      final chip = switch (m['chip']) {
-        'esp32' => EspChip.esp32,
-        'esp32p4' => EspChip.esp32p4,
-        _ => throw const FormatException('chip'),
-      };
-      final images = [
-        for (final i in m['images'] as List)
-          (
-            offset: (i as Map)['offset'] as int,
-            file: i['file'] as String,
-            size: i['size'] as int,
-            sha256: (i['sha256'] as String).toLowerCase(),
-          ),
-      ];
-      if (images.isEmpty ||
-          images.any((i) => i.file.contains('/') || i.file.contains('\\') || i.offset % 0x1000 != 0)) {
-        throw const FormatException('images');
-      }
-      return FirmwarePackage(
-        profile: m['profile'] as String,
-        chip: chip,
-        version: m['version'] as String,
-        images: images,
-      );
-    } on FirmwarePackageRefused {
-      rethrow;
-    } on Object catch (e) {
-      throw FirmwarePackageRefused(FirmwarePackageProblem.unreadable, '$e');
-    }
-  }
 
   /// The board model the images are built for (the firmware's profile name).
   final String profile;

@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart' show sha256;
+import 'package:deskilo/core/devices/data/firmware_package_json.dart';
 import 'package:deskilo/core/devices/esp_rom/board_install.dart';
 import 'package:deskilo/core/devices/esp_rom/board_settings.dart';
 import 'package:deskilo/core/devices/esp_rom/esp_rom_loader.dart';
@@ -24,7 +25,7 @@ final _files = {
 };
 const _offsets = {'bootloader.bin': 0x1000, 'partition-table.bin': 0x8000, 'deskilo_till.bin': 0x20000};
 
-FirmwarePackage _package({int tableAt = 0x8000}) => FirmwarePackage.parse(
+FirmwarePackage _package({int tableAt = 0x8000}) => readFirmwarePackage(
   jsonEncode({
     'format': 1,
     'profile': 'ideaspark_st7789_v1',
@@ -54,14 +55,12 @@ void main() {
   test('the firmware and the settings land where they go, are read back, and the board restarts on them', () async {
     final board = FakeEsp32();
     final steps = <BoardInstallStep>[];
-    await installBoard(
-      serial: board,
+    await installBoard(board, (
       package: _package(),
       files: _files,
       boardProfile: 'ideaspark_st7789_v1',
       settings: _settings,
-      step: steps.add,
-    );
+    ), step: steps.add);
     for (final MapEntry(key: f, value: b) in _files.entries) {
       expect(board.flash.sublist(_offsets[f]!, _offsets[f]! + b.length), b, reason: f);
     }
@@ -75,20 +74,25 @@ void main() {
   test('without settings the board keeps the ones it holds', () async {
     final board = FakeEsp32();
     board.flash.fillRange(boardSettingsOffset, boardSettingsOffset + 16, 0x42);
-    await installBoard(serial: board, package: _package(), files: _files, boardProfile: 'ideaspark_st7789_v1');
+    await installBoard(board, (
+      package: _package(),
+      files: _files,
+      boardProfile: 'ideaspark_st7789_v1',
+      settings: null,
+    ));
     expect(board.flash.sublist(boardSettingsOffset, boardSettingsOffset + 16), List.filled(16, 0x42));
   });
 
   test('a package for another chip or board model writes nothing', () async {
     final other = FakeEsp32()..chipMagic = 0x12345678;
     await expectLater(
-      installBoard(serial: other, package: _package(), files: _files, boardProfile: 'ideaspark_st7789_v1'),
+      installBoard(other, (package: _package(), files: _files, boardProfile: 'ideaspark_st7789_v1', settings: null)),
       throwsA(isA<FirmwarePackageRefused>().having((e) => e.problem, 'problem', FirmwarePackageProblem.otherChip)),
     );
     expect(other.ops, isNot(contains(EspOp.flashBegin)));
     final model = FakeEsp32();
     await expectLater(
-      installBoard(serial: model, package: _package(), files: _files, boardProfile: 'lcdwiki_e32r40t_v1'),
+      installBoard(model, (package: _package(), files: _files, boardProfile: 'lcdwiki_e32r40t_v1', settings: null)),
       throwsA(isA<FirmwarePackageRefused>().having((e) => e.problem, 'problem', FirmwarePackageProblem.otherBoard)),
     );
     expect(model.ops, isNot(contains(EspOp.flashBegin)));
@@ -98,13 +102,12 @@ void main() {
   test('settings that would overwrite an image of the package are refused before a write', () async {
     final board = FakeEsp32();
     await expectLater(
-      installBoard(
-        serial: board,
+      installBoard(board, (
         package: _package(tableAt: 0x9000),
         files: _files,
         boardProfile: 'ideaspark_st7789_v1',
         settings: _settings,
-      ),
+      )),
       throwsA(isA<BoardInstallOverlap>()),
     );
     expect(board.ops, isNot(contains(EspOp.flashBegin)));
@@ -113,7 +116,7 @@ void main() {
   test('a write that does not read back is said, and the board is not restarted on it', () async {
     final board = FakeEsp32()..corrupt = true;
     await expectLater(
-      installBoard(serial: board, package: _package(), files: _files, boardProfile: 'ideaspark_st7789_v1'),
+      installBoard(board, (package: _package(), files: _files, boardProfile: 'ideaspark_st7789_v1', settings: null)),
       throwsA(isA<EspVerifyFailed>()),
     );
     expect(board.restarts, 0);

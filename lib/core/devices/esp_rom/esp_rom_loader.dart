@@ -11,6 +11,8 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart' show md5;
 import 'package:meta/meta.dart' show visibleForTesting;
 
+import '../../failure/app_failure.dart' show TypedRefusal;
+import '../../trace/trace_logger.dart';
 import 'esp_slip.dart';
 
 /// The cable as the loader needs it: the bytes both ways, the two control lines and the speed.
@@ -43,7 +45,7 @@ abstract final class EspOp {
 }
 
 /// The board did not answer: not in download mode, not plugged, or another program holds the port.
-class EspNoAnswer implements Exception {
+class EspNoAnswer implements TypedRefusal {
   const EspNoAnswer(this.op);
 
   final int op;
@@ -53,7 +55,7 @@ class EspNoAnswer implements Exception {
 }
 
 /// The board answered a command with an error.
-class EspRefused implements Exception {
+class EspRefused implements TypedRefusal {
   const EspRefused(this.op, this.error);
 
   final int op;
@@ -64,7 +66,7 @@ class EspRefused implements Exception {
 }
 
 /// What the board holds at [offset] after the write is not the image: the board is not restarted on it.
-class EspVerifyFailed implements Exception {
+class EspVerifyFailed implements TypedRefusal {
   const EspVerifyFailed(this.offset);
 
   final int offset;
@@ -77,6 +79,12 @@ class EspVerifyFailed implements Exception {
 const int _esp32Magic = 0x00f01d83;
 const int _chipDetectReg = 0x40001000;
 const int _esp32p4ChipId = 18;
+
+/// How long a command's answer is waited for, and the steps of the reset into download mode (esptool's timings).
+const _answerTime = Duration(seconds: 3);
+const _syncAnswerTime = Duration(milliseconds: 200);
+const _resetHold = Duration(milliseconds: 100);
+const _bootSettle = Duration(milliseconds: 50);
 
 /// The block a ROM writes at a time.
 @visibleForTesting
@@ -107,14 +115,14 @@ class EspRomLoader {
 
   /// Sends [op] with [data] and waits for its answer: the answer's data without its status bytes. Throws [EspNoAnswer] after
   /// [timeout] and [EspRefused] when the board says no.
-  Future<Uint8List> command(int op, List<int> data, {int checksum = 0, Duration timeout = const Duration(seconds: 3)}) async =>
+  Future<Uint8List> command(int op, List<int> data, {int checksum = 0, Duration timeout = _answerTime}) async =>
       (await _exchange(op, data, checksum: checksum, timeout: timeout)).body;
 
   /// The value a command answers with (READ_REG's register).
   Future<int> _value(int op, List<int> data) async => (await _exchange(op, data)).value;
 
   Future<({int value, Uint8List body})> _exchange(int op, List<int> data,
-      {int checksum = 0, Duration timeout = const Duration(seconds: 3)}) async {
+      {int checksum = 0, Duration timeout = _answerTime}) async {
     final head = ByteData(8)
       ..setUint8(0, 0)
       ..setUint8(1, op)
@@ -161,9 +169,9 @@ class EspRomLoader {
 
   Future<void> _resetIntoLoader() async {
     await serial.setSignals(dtr: false, rts: true);   // EN low: the chip holds in reset
-    await serial.pause(const Duration(milliseconds: 100));
+    await serial.pause(_resetHold);
     await serial.setSignals(dtr: true, rts: false);   // IO0 low while EN rises: the ROM's loader starts
-    await serial.pause(const Duration(milliseconds: 50));
+    await serial.pause(_bootSettle);
     await serial.setSignals(dtr: false, rts: false);
   }
 
@@ -171,9 +179,9 @@ class EspRomLoader {
     final data = [0x07, 0x07, 0x12, 0x20, ...List.filled(32, 0x55)];
     for (var i = 0; ; i++) {
       try {
-        await command(EspOp.sync, data, timeout: const Duration(milliseconds: 200));
+        await command(EspOp.sync, data, timeout: _syncAnswerTime);
         // the loader answers a sync several times: the extra answers are let pass
-        await serial.pause(const Duration(milliseconds: 100));
+        await serial.pause(_resetHold);
         return;
       } on EspNoAnswer {
         if (i >= 6) rethrow;
@@ -187,7 +195,9 @@ class EspRomLoader {
     try {
       final info = await command(EspOp.securityInfo, const []);
       if (info.length >= 16 && ByteData.sublistView(info).getUint32(12, Endian.little) == _esp32p4ChipId) return EspChip.esp32p4;
-    } on Exception {
+    } on TypedRefusal catch (e, st) {
+      // a chip that does not answer this command is one the app does not know
+      TraceLogger.instance.warn('devices', 'the chip did not name itself', error: e, stackTrace: st);
       return EspChip.unknown;
     }
     return EspChip.unknown;
@@ -197,7 +207,7 @@ class EspRomLoader {
   Future<void> changeBaudRate(int baud) async {
     await command(EspOp.changeBaudRate, _words([baud, 0]));
     await serial.setBaudRate(baud);
-    await serial.pause(const Duration(milliseconds: 50));
+    await serial.pause(_bootSettle);
   }
 
   /// Writes [images] in order, [progress] told the bytes written of all; then checks each by the MD5 the board computes.
@@ -241,7 +251,7 @@ class EspRomLoader {
   /// Restarts the board into what it holds (EN pulsed low, IO0 left high).
   Future<void> hardReset() async {
     await serial.setSignals(dtr: false, rts: true);
-    await serial.pause(const Duration(milliseconds: 100));
+    await serial.pause(_resetHold);
     await serial.setSignals(dtr: false, rts: false);
   }
 }

@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart' show sha256;
+import 'package:deskilo/core/devices/data/firmware_package_json.dart';
 import 'package:deskilo/core/devices/esp_rom/esp_rom_loader.dart';
 import 'package:deskilo/core/devices/esp_rom/firmware_package.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -32,7 +33,7 @@ Matcher _refused(FirmwarePackageProblem p) =>
 
 void main() {
   test('a package for the board gives its images in flash order, each where the build put it', () {
-    final p = FirmwarePackage.parse(_json());
+    final p = readFirmwarePackage(_json());
     expect(p.chip, EspChip.esp32);
     final images = p.imagesFor(
       boardProfile: 'ideaspark_st7789_v1',
@@ -44,7 +45,7 @@ void main() {
   });
 
   test('a package for another board model or chip is refused before anything is written', () {
-    final p = FirmwarePackage.parse(_json());
+    final p = readFirmwarePackage(_json());
     final files = {'bootloader.bin': _boot, 'deskilo_till.bin': _app};
     expect(
       () => p.imagesFor(boardProfile: 'lcdwiki_e32r40t_v1', boardChip: EspChip.esp32, files: files),
@@ -57,7 +58,7 @@ void main() {
   });
 
   test('a downloaded image that is not what was built, or is missing, is refused', () {
-    final p = FirmwarePackage.parse(_json());
+    final p = readFirmwarePackage(_json());
     final changed = Uint8List.fromList(_app)..[100] ^= 1;
     expect(
       () => p.imagesFor(
@@ -75,10 +76,10 @@ void main() {
   });
 
   test('a file that is no package of this format is unreadable, never half read', () {
-    expect(() => FirmwarePackage.parse('not json'), _refused(FirmwarePackageProblem.unreadable));
-    expect(() => FirmwarePackage.parse(_json(format: 2)), _refused(FirmwarePackageProblem.unreadable));
-    expect(() => FirmwarePackage.parse(_json(chip: 'esp32s3')), _refused(FirmwarePackageProblem.unreadable));
-    expect(() => FirmwarePackage.parse(_json(bootFile: '../x.bin')), _refused(FirmwarePackageProblem.unreadable));
-    expect(() => FirmwarePackage.parse(_json(bootOffset: 0x1200)), _refused(FirmwarePackageProblem.unreadable));
+    expect(() => readFirmwarePackage('not json'), _refused(FirmwarePackageProblem.unreadable));
+    expect(() => readFirmwarePackage(_json(format: 2)), _refused(FirmwarePackageProblem.unreadable));
+    expect(() => readFirmwarePackage(_json(chip: 'esp32s3')), _refused(FirmwarePackageProblem.unreadable));
+    expect(() => readFirmwarePackage(_json(bootFile: '../x.bin')), _refused(FirmwarePackageProblem.unreadable));
+    expect(() => readFirmwarePackage(_json(bootOffset: 0x1200)), _refused(FirmwarePackageProblem.unreadable));
   });
 }

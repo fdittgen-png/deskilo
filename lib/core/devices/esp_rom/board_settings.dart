@@ -6,6 +6,8 @@
 // checks those of tools/till_provision.py: a value the board cannot hold exactly is refused here, never cut there.
 import 'dart:convert';
 
+import 'package:meta/meta.dart' show visibleForTesting;
+
 import 'esp_rom_loader.dart';
 import 'nvs_image.dart';
 
@@ -13,9 +15,10 @@ import 'nvs_image.dart';
 enum BoardRole { till, roll, tag, seat, kiosk, auto }
 
 /// The languages the board's screen speaks.
-const boardLanguages = ['en', 'de', 'fr', 'es', 'it'];
+const _languages = ['en', 'de', 'fr', 'es', 'it'];
 
 /// Where the settings partition is in every board's partition table, and its size.
+@visibleForTesting
 const int boardSettingsOffset = 0x9000, boardSettingsSize = 0x6000;
 
 /// Why settings are not written.
@@ -50,7 +53,7 @@ class BoardSettings {
     }
     if (!_fits(server, 95) || !boardServerOk(server)) return BoardSettingsProblem.server;
     if (publicKey.isEmpty || !_fits(publicKey, 199)) return BoardSettingsProblem.publicKey;
-    if (!boardLanguages.contains(language)) return BoardSettingsProblem.language;
+    if (!_languages.contains(language)) return BoardSettingsProblem.language;
     return null;
   }
 
@@ -82,6 +85,7 @@ bool _fits(String v, int max) => !v.contains(RegExp('[\r\n\u0000]')) && utf8.enc
 const _label = r'(?!-)[A-Za-z0-9-]{1,63}(?<!-)';
 final _server = RegExp('^https://(?=[^:/]{1,253}(?::|/|\$))$_label(?:\\.$_label)*(?::(\\d{1,5}))?(?:/[!-~]*)?\$');
 
+@visibleForTesting
 /// An address the board accepts as its server (the firmware's server_url_ok): plain https, a host, an optional port and
 /// path, no user, query or fragment.
 bool boardServerOk(String url) {

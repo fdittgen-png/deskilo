@@ -6,6 +6,7 @@
 // did not read back is never restarted on it.
 import 'dart:typed_data';
 
+import '../../failure/app_failure.dart' show TypedRefusal;
 import 'board_settings.dart';
 import 'esp_rom_loader.dart';
 import 'firmware_package.dart';
@@ -14,7 +15,7 @@ import 'firmware_package.dart';
 enum BoardInstallStep { connecting, checking, writing, restarting, done }
 
 /// The settings image overlaps an image of the package: the package is not one this app writes settings beside.
-class BoardInstallOverlap implements Exception {
+class BoardInstallOverlap implements TypedRefusal {
   const BoardInstallOverlap(this.offset);
 
   final int offset;
@@ -23,15 +24,20 @@ class BoardInstallOverlap implements Exception {
   String toString() => 'BoardInstallOverlap: the settings would overwrite the image at 0x${offset.toRadixString(16)}';
 }
 
-/// Installs [package] (its downloaded [files] by name) on the board at the end of [serial], for a board of [boardProfile],
-/// with [settings] when given (none keeps what the board holds). [step] is told each step, [progress] the bytes written.
-/// [baud] is the speed the write runs at once the board answers.
-Future<void> installBoard({
-  required EspSerial serial,
-  required FirmwarePackage package,
-  required Map<String, Uint8List> files,
-  required String boardProfile,
+/// What one install writes: [package] (its downloaded [files] by name) for a board of [boardProfile], with [settings]
+/// when given (none keeps what the board holds).
+typedef BoardInstallJob = ({
+  FirmwarePackage package,
+  Map<String, Uint8List> files,
+  String boardProfile,
   BoardSettings? settings,
+});
+
+/// Installs [job] on the board at the end of [serial]. [step] is told each step, [progress] the bytes written; [baud] is
+/// the speed the write runs at once the board answers.
+Future<void> installBoard(
+  EspSerial serial,
+  BoardInstallJob job, {
   int baud = 460800,
   void Function(BoardInstallStep step)? step,
   void Function(int written, int total)? progress,
@@ -42,8 +48,8 @@ Future<void> installBoard({
     await loader.connect();
     step?.call(BoardInstallStep.checking);
     final images = [
-      ...package.imagesFor(boardProfile: boardProfile, boardChip: loader.chip, files: files),
-      if (settings != null) settings.image(),
+      ...job.package.imagesFor(boardProfile: job.boardProfile, boardChip: loader.chip, files: job.files),
+      if (job.settings case final settings?) settings.image(),
     ];
     _noOverlap(images);
     if (baud != 115200) await loader.changeBaudRate(baud);
