@@ -25284,12 +25284,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meCalendarUndo => 'Deshacer';
 
   @override
-  String get meCommandActions => 'Acciones';
-
-  @override
-  String get meCommandDays => 'Días';
-
-  @override
   String get meCommandHint => 'Lugares, personas, un día, una acción';
 
   @override

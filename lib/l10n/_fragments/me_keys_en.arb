@@ -2,8 +2,6 @@
   "meKeysSwitch": "Single-key shortcuts",
   "meKeysSwitchDetail": "On this device. Off, only keys with Ctrl (⌘ on a Mac) answer, such as Ctrl+K.",
   "meCommandHint": "Places, people, a day, an action",
-  "meCommandActions": "Actions",
-  "meCommandDays": "Days",
   "meCommandNewMessage": "New message",
   "meCommandOpenDay": "The calendar on {date}",
   "meCommandNone": "Nothing matches “{query}”",
@@ -15,12 +13,6 @@
   },
   "@meCommandHint": {
     "description": "#4921 the command bar's field: what it finds"
-  },
-  "@meCommandActions": {
-    "description": "#4921 the command bar: the group of actions"
-  },
-  "@meCommandDays": {
-    "description": "#4921 the command bar: the group of a day typed in"
   },
   "@meCommandNewMessage": {
     "description": "#4921 the command bar: the action that writes a new message"
