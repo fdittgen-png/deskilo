@@ -10423,6 +10423,42 @@
   "@claimRefusedWithdrawn": {
     "description": "#3556 Refusal: retrying a payment whose invoices were withdrawn"
   },
+  "classAudienceMembers": "Members only",
+  "@classAudienceMembers": {
+    "description": "#4993 a class audience: shown to the business members only."
+  },
+  "classAudienceOff": "Hidden",
+  "@classAudienceOff": {
+    "description": "#4993 a class audience: hidden from the directory."
+  },
+  "classAudienceRegistered": "All Deskilo accounts",
+  "@classAudienceRegistered": {
+    "description": "#4993 a class audience: shown to every DesKilo account."
+  },
+  "classDirectoryEmpty": "No upcoming classes here.",
+  "@classDirectoryEmpty": {
+    "description": "#4993 the class directory when no class is coming."
+  },
+  "classNeedsConsent": "Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.",
+  "@classNeedsConsent": {
+    "description": "#4993 the hint under the business switch: public access needs both consents, and where the teacher gives theirs."
+  },
+  "classPublishInMe": "Publish in Me",
+  "@classPublishInMe": {
+    "description": "#4993 the class directory button and title for a business: publish its classes in the person space (Me)."
+  },
+  "classRequiresPass": "Requires a valid pass",
+  "@classRequiresPass": {
+    "description": "#4993 beside the price of a class: a valid pass is needed to book it."
+  },
+  "classTeacherConsent": "Allow my classes to be offered to all Deskilo accounts",
+  "@classTeacherConsent": {
+    "description": "#4993 a teacher switch offering their classes to every DesKilo account."
+  },
+  "classWorkspacePublic": "Allow public classes for registered users",
+  "@classWorkspacePublic": {
+    "description": "#4993 the business switch allowing its classes to be public for registered users."
+  },
   "coOwnerAction": "Co-ownership",
   "@coOwnerAction": {
     "description": "Member-sheet action opening the co-owner dialog (0058)"
@@ -12679,6 +12715,58 @@
   "demoEntryUnavailable": "The demo is not available in this workspace.",
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
+  },
+  "demoExampleConsultancy": "Follow a consultancy's work",
+  "@demoExampleConsultancy": {
+    "description": "#4952 the Demo entry's examples: demoExampleConsultancy"
+  },
+  "demoExampleConsultancyWho": "As a member of a consultancy",
+  "@demoExampleConsultancyWho": {
+    "description": "#4952 the Demo entry's examples: demoExampleConsultancyWho"
+  },
+  "demoExampleCoworking": "Book a desk for tomorrow",
+  "@demoExampleCoworking": {
+    "description": "#4952 the Demo entry's examples: demoExampleCoworking"
+  },
+  "demoExampleCoworkingWho": "As a member of a coworking space",
+  "@demoExampleCoworkingWho": {
+    "description": "#4952 the Demo entry's examples: demoExampleCoworkingWho"
+  },
+  "demoExamplePersonal": "Your own bookings and bills, in every space",
+  "@demoExamplePersonal": {
+    "description": "#4952 the Demo entry's examples: demoExamplePersonal"
+  },
+  "demoExamplePersonalWho": "As a member of several businesses",
+  "@demoExamplePersonalWho": {
+    "description": "#4952 the Demo entry's examples: demoExamplePersonalWho"
+  },
+  "demoExamplePractice": "See the day's appointments",
+  "@demoExamplePractice": {
+    "description": "#4952 the Demo entry's examples: demoExamplePractice"
+  },
+  "demoExamplePracticeWho": "As the owner of a practice",
+  "@demoExamplePracticeWho": {
+    "description": "#4952 the Demo entry's examples: demoExamplePracticeWho"
+  },
+  "demoExampleShop": "Find and count the stock",
+  "@demoExampleShop": {
+    "description": "#4952 the Demo entry's examples: demoExampleShop"
+  },
+  "demoExampleShopWho": "As a member of a grocery shop",
+  "@demoExampleShopWho": {
+    "description": "#4952 the Demo entry's examples: demoExampleShopWho"
+  },
+  "demoExampleStudio": "Plan the week's classes",
+  "@demoExampleStudio": {
+    "description": "#4952 the Demo entry's examples: demoExampleStudio"
+  },
+  "demoExampleStudioWho": "As the owner of a studio",
+  "@demoExampleStudioWho": {
+    "description": "#4952 the Demo entry's examples: demoExampleStudioWho"
+  },
+  "demoExamplesTitle": "Or start with an example",
+  "@demoExamplesTitle": {
+    "description": "#4952 the Demo entry's examples: demoExamplesTitle"
   },
   "demoNewVersion": "A new version of DesKilo was published since this page opened. Reload the page to open the demo.",
   "@demoNewVersion": {
@@ -54395,6 +54483,10 @@
   "@spaceRentalPerHalfDay": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalPlaceToRent": "Space to rent out",
+  "@spaceRentalPlaceToRent": {
+    "description": "#4994 the label of the rental form field choosing the place or site a business rents out."
+  },
   "spaceRentalPrices": "Charged at the lowest total of these prices for the time chosen: {prices}",
   "@spaceRentalPrices": {
     "description": "#4690 renting out a space",
@@ -54465,6 +54557,10 @@
         "type": "String"
       }
     }
+  },
+  "spaceRentalWholeSite": "Whole site",
+  "@spaceRentalWholeSite": {
+    "description": "#4994 a choice of the rental form: the whole site with all its levels, before the site name."
   },
   "spaceRunByAssociation": "Run by an association",
   "@spaceRunByAssociation": {
@@ -63776,6 +63872,15 @@
         "type": "int"
       },
       "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tillOfflineReportSession": "Session offline since {since}",
+  "@tillOfflineReportSession": {
+    "description": "#4941 the answer of the send: the heading of one till session, named by when it went offline",
+    "placeholders": {
+      "since": {
         "type": "String"
       }
     }

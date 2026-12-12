@@ -30,7 +30,7 @@ const _ceilings = <String, int>{
   'popupMenuButton': 25, // slice 2: the invoices' page menus (PageMoreMenu), their row and selection menus (RowMenu), the sort (a menu at its control)
   'rawProgress': 15,
   'rawTabBar': 4,
-  'numericEdgeInsets': 156, // slice 2: the quote editor
+  'numericEdgeInsets': 155, // slice 2: the quote editor; 155 after #4994's line form took AppSpacing
   'tileListScreen': 36, // slice 3: the questions and the roles of the space
 };
 

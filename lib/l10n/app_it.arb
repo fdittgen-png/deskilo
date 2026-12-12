@@ -4468,6 +4468,15 @@
   "claimRefusedRequestChanged": "Questo pagamento è già stato inviato con altri dati. Controlli i pagamenti dichiarati e riprovi.",
   "claimRefusedStandaloneInMonthly": "Una fattura senza mese si paga da sola, separatamente dalle fatture mensili. Non è stato addebitato nulla.",
   "claimRefusedWithdrawn": "Ha ritirato questo pagamento. Selezioni di nuovo le fatture per pagarle.",
+  "classAudienceMembers": "Solo iscritti",
+  "classAudienceOff": "Nascosta",
+  "classAudienceRegistered": "Tutti gli account Deskilo",
+  "classDirectoryEmpty": "Nessun corso in programma.",
+  "classNeedsConsent": "Serve il consenso dello spazio e del docente in Il mio spazio → Scopri → Corsi.",
+  "classPublishInMe": "Pubblica in Il mio spazio",
+  "classRequiresPass": "È necessario un pass valido",
+  "classTeacherConsent": "Offri i miei corsi a tutti gli account Deskilo",
+  "classWorkspacePublic": "Consenti corsi pubblici per utenti registrati",
   "coOwnerAction": "Comproprietà",
   "coOwnerActivate": "Promuovi a proprietario ora",
   "coOwnerActive": "Comproprietario attivo — permessi da proprietario subito, successione automatica",
@@ -5432,6 +5441,19 @@
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
+  "demoExampleConsultancy": "Seguire il lavoro di una consulenza",
+  "demoExampleConsultancyWho": "Come membro di una consulenza",
+  "demoExampleCoworking": "Prenotare una scrivania per domani",
+  "demoExampleCoworkingWho": "Come membro di uno spazio di coworking",
+  "demoExamplePersonal": "Le sue prenotazioni e fatture, in ogni spazio",
+  "demoExamplePersonalWho": "Come membro di più attività",
+  "demoExamplePractice": "Vedere gli appuntamenti del giorno",
+  "demoExamplePracticeWho": "Come titolare di uno studio medico",
+  "demoExampleShop": "Trovare e contare le scorte",
+  "demoExampleShopWho": "Come membro di un negozio di alimentari",
+  "demoExampleStudio": "Pianificare i corsi della settimana",
+  "demoExampleStudioWho": "Come titolare di uno studio",
+  "demoExamplesTitle": "Oppure inizi con un esempio",
   "demoNewVersion": "Da quando questa pagina è stata aperta è stata pubblicata una nuova versione di DesKilo. Ricarichi la pagina per aprire la demo.",
   "demoOrganisationBody": "Questa demo è un’organizzazione: {organisation}, con case in {countries, plural, one{{countries} paese} other{{countries} paesi}} e {currencies, plural, one{{currencies} valuta} other{{currencies} valute}}. Ogni casa conserva le regole del suo paese e la propria valuta; nulla viene sommato tra loro.",
   "@demoOrganisationBody": {
@@ -24078,6 +24100,7 @@
   "spaceRentalNoFee": "Questo spazio non ha una tariffa d’affitto per questa durata. Fissi prima le sue tariffe.",
   "spaceRentalOff": "L’affitto di spazi è disattivato in questa attività.",
   "spaceRentalPerHalfDay": "Per mezza giornata",
+  "spaceRentalPlaceToRent": "Spazio da affittare",
   "spaceRentalPrices": "Addebitato al totale più basso di queste tariffe per il tempo scelto: {prices}",
   "spaceRentalPricesHint": "Addebitato al totale più basso di queste tariffe per il tempo scelto.",
   "spaceRentalRateCardHint": "Ogni riga prezza un numero della sua unità, dalla prima all’ultima (vuoto: senza fine). Un noleggio per una durata è addebitato in quell’unità; uno come scelto, al totale più basso.",
@@ -24092,6 +24115,7 @@
   "spaceRentalUnitWeek": "settimana",
   "spaceRentalUnitYear": "anno",
   "spaceRentalUsesParent": "Prende i prezzi di {parent}",
+  "spaceRentalWholeSite": "Intera sede",
   "spaceRunByAssociation": "Gestito da un'associazione",
   "spaceRunByCompany": "Gestito da un'azienda",
   "spaceRunByPerson": "Gestito da una persona",
@@ -28407,6 +28431,7 @@
       }
     }
   },
+  "tillOfflineReportSession": "Sessione offline dal {since}",
   "tillOfflineReportTitle": "Vendite offline inviate",
   "@tillOfflineReportTitle": {
     "description": "#4373 the answer of the send: title"
