@@ -18,7 +18,7 @@ const Set<String> roomPlaceKinds = {'office', 'desk', 'level'};
 
 @immutable
 class SessionRoom {
-  const SessionRoom({required this.id, required this.name, this.kind = '', this.capacity = 1, this.retired = false, this.place});
+  const SessionRoom({required this.id, required this.name, this.kind = '', this.capacity = 1, this.retired = false, this.place, this.revision = 1});
 
   factory SessionRoom.fromRow(Map<String, Object?> row) {
     final r = JsonReader.of(row, context: 'session_rooms');
@@ -28,6 +28,7 @@ class SessionRoom {
       kind: r.stringOr('kind'),
       capacity: r.intOrNull('capacity') ?? 1,
       retired: r.stringOrNull('retired_at') != null,
+      revision: r.intOrNull('revision') ?? 1,
       place: switch ((r.stringOrNull('place_kind'), r.stringOrNull('place_id'))) {
         (final String kind, final String id) => (kind: kind, id: id),
         _ => null,
@@ -37,6 +38,9 @@ class SessionRoom {
 
   final String id;
   final String name;
+
+  /// #4801 -- the room as it was read: a change is saved over this revision only, never over another manager's.
+  final int revision;
 
   /// '' = any kind.
   final String kind;
@@ -160,10 +164,14 @@ class SessionPractitioner {
     this.hours = const [],
     this.exceptions = const [],
     this.retired = false,
+    this.revision = 1,
   });
 
   final String id;
   final String displayName;
+
+  /// #4801 -- the practitioner as it was read: a change is saved over this revision only, never over another manager's.
+  final int revision;
 
   /// What the public page may show beside the name.
   final String publicLines;
@@ -218,7 +226,9 @@ abstract final class SessionResourceLimits {
 abstract interface class SessionResourceRepository {
   Future<List<SessionRoom>> rooms(String workspaceId);
 
-  Future<SessionRoom> saveRoom(String workspaceId, {String? id, required String name, String kind = '', int capacity = 1, RoomPlace? place});
+  /// #4801 -- a change of [id] is saved over [expectedRevision] only; another one is refused as changed (DKO05).
+  Future<SessionRoom> saveRoom(String workspaceId,
+      {String? id, required String name, String kind = '', int capacity = 1, RoomPlace? place, int? expectedRevision});
 
   /// #4719 -- the bookings in the room's place that meet its planned classes (1117), in the order they happen.
   Future<List<RoomPlaceClash>> roomPlaceClashes(String workspaceId, String roomId);
@@ -228,7 +238,8 @@ abstract interface class SessionResourceRepository {
 
   Future<List<SessionPractitioner>> practitioners(String workspaceId);
 
-  Future<SessionPractitioner> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id});
+  /// #4801 -- a change of [id] is saved over [expectedRevision] only; another one is refused as changed (DKO05).
+  Future<SessionPractitioner> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id, int? expectedRevision});
 
   /// [retiredAt] null brings the practitioner back.
   Future<void> setPractitionerRetired(String workspaceId, String id, {required DateTime? retiredAt});

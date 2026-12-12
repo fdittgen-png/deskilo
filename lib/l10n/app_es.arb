@@ -22026,6 +22026,7 @@
   "sessionProductsEmpty": "Todavía no hay bonos ni membresías.",
   "sessionProductsSubtitle": "Lo que el negocio vende para pagar sus sesiones. Un cambio vale para la próxima venta; lo que una persona ya tiene conserva las condiciones con que se vendió.",
   "sessionProductsTitle": "Bonos y membresías",
+  "sessionResourceChanged": "Otra persona lo cambió mientras tanto; no se guardó nada. Ciérrelo y vuelva a abrirlo para ver lo que contiene ahora.",
   "sessionRestore": "Recuperar",
   "sessionRetire": "Retirar",
   "sessionRetiredSection": "Retirados",

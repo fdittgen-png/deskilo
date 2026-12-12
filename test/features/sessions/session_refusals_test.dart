@@ -28,6 +28,7 @@ class _Resources extends Fake implements SessionResourceRepository {
     String workspaceId,
     PractitionerDraft draft, {
     String? id,
+    int? expectedRevision,
   }) => Future.error(error);
 
   @override
@@ -38,6 +39,7 @@ class _Resources extends Fake implements SessionResourceRepository {
     String kind = '',
     int capacity = 1,
     RoomPlace? place,
+    int? expectedRevision,
   }) => Future.error(error);
 }
 

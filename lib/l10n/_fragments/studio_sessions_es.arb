@@ -454,5 +454,6 @@
   "sessionTimetableAddShort": "Añadir",
   "sessionTimetableAddOn": "Añadir una clase el {day}",
   "sessionPlannerKeptTitle": "Fechas reservadas sin cambios",
-  "sessionPlannerKeptBody": "Alguien reservó estas fechas, así que conservan su hora, su sala y su profesional anteriores. Cámbielas una a una si también deben cambiar."
+  "sessionPlannerKeptBody": "Alguien reservó estas fechas, así que conservan su hora, su sala y su profesional anteriores. Cámbielas una a una si también deben cambiar.",
+  "sessionResourceChanged": "Otra persona lo cambió mientras tanto; no se guardó nada. Ciérrelo y vuelva a abrirlo para ver lo que contiene ahora."
 }

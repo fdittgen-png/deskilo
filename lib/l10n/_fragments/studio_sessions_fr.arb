@@ -454,5 +454,6 @@
   "sessionTimetableAddShort": "Ajouter",
   "sessionTimetableAddOn": "Ajouter un cours le {day}",
   "sessionPlannerKeptTitle": "Dates réservées gardées telles quelles",
-  "sessionPlannerKeptBody": "Quelqu'un a réservé ces dates : elles gardent leur ancienne heure, leur salle et leur intervenant. Modifiez-les une à une si elles doivent changer aussi."
+  "sessionPlannerKeptBody": "Quelqu'un a réservé ces dates : elles gardent leur ancienne heure, leur salle et leur intervenant. Modifiez-les une à une si elles doivent changer aussi.",
+  "sessionResourceChanged": "Quelqu’un d’autre l’a modifié entre-temps ; rien n’a été enregistré. Fermez-le et rouvrez-le pour voir ce qu’il contient maintenant."
 }

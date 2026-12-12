@@ -37925,6 +37925,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionProductsTitle => 'Carnet e abbonamenti';
 
   @override
+  String get sessionResourceChanged =>
+      'Qualcun altro l’ha modificato nel frattempo; non è stato salvato nulla. Lo chiuda e lo riapra per vedere cosa contiene ora.';
+
+  @override
   String get sessionRestore => 'Ripristina';
 
   @override

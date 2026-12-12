@@ -22026,6 +22026,7 @@
   "sessionProductsEmpty": "Noch keine Karte und keine Mitgliedschaft.",
   "sessionProductsSubtitle": "Was das Unternehmen verkauft, um seine Termine zu bezahlen. Eine Änderung gilt ab dem nächsten Verkauf; was jemand bereits besitzt, behält die Bedingungen, zu denen es verkauft wurde.",
   "sessionProductsTitle": "Karten und Mitgliedschaften",
+  "sessionResourceChanged": "Jemand anderes hat dies inzwischen geändert; nichts wurde gespeichert. Schließen Sie es und öffnen Sie es erneut, um den aktuellen Stand zu sehen.",
   "sessionRestore": "Zurückholen",
   "sessionRetire": "Ausmustern",
   "sessionRetiredSection": "Ausgemustert",

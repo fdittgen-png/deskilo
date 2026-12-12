@@ -38043,6 +38043,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionProductsTitle => 'Cartes et abonnements';
 
   @override
+  String get sessionResourceChanged =>
+      'Quelqu’un d’autre l’a modifié entre-temps ; rien n’a été enregistré. Fermez-le et rouvrez-le pour voir ce qu’il contient maintenant.';
+
+  @override
   String get sessionRestore => 'Rétablir';
 
   @override

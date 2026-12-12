@@ -49036,6 +49036,10 @@
   "@sessionProductsTitle": {
     "description": "#3633 the session products editor"
   },
+  "sessionResourceChanged": "Someone else changed this meanwhile; nothing was saved. Close it and open it again to see what it holds now.",
+  "@sessionResourceChanged": {
+    "description": "#4801 a room or practitioner changed by someone else since it was opened"
+  },
   "sessionRestore": "Bring back",
   "@sessionRestore": {
     "description": "#3630 the rooms and practitioners editors: sessionRestore"

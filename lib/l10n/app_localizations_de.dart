@@ -37994,6 +37994,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionProductsTitle => 'Karten und Mitgliedschaften';
 
   @override
+  String get sessionResourceChanged =>
+      'Jemand anderes hat dies inzwischen geändert; nichts wurde gespeichert. Schließen Sie es und öffnen Sie es erneut, um den aktuellen Stand zu sehen.';
+
+  @override
   String get sessionRestore => 'Zurückholen';
 
   @override

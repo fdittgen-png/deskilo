@@ -37880,6 +37880,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionProductsTitle => 'Bonos y membresías';
 
   @override
+  String get sessionResourceChanged =>
+      'Otra persona lo cambió mientras tanto; no se guardó nada. Ciérrelo y vuelva a abrirlo para ver lo que contiene ahora.';
+
+  @override
   String get sessionRestore => 'Recuperar';
 
   @override

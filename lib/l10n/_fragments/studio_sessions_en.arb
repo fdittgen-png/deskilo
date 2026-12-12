@@ -1128,5 +1128,9 @@
   "sessionPlannerKeptBody": "Somebody booked these dates, so they keep their old time, room and practitioner. Change them one by one if they should move too.",
   "@sessionPlannerKeptBody": {
     "description": "#3636 the week planner after Publish: why the listed booked dates did not move"
+  },
+  "sessionResourceChanged": "Someone else changed this meanwhile; nothing was saved. Close it and open it again to see what it holds now.",
+  "@sessionResourceChanged": {
+    "description": "#4801 a room or practitioner changed by someone else since it was opened"
   }
 }

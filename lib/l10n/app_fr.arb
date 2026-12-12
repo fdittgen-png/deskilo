@@ -22026,6 +22026,7 @@
   "sessionProductsEmpty": "Pas encore de carte ni d’abonnement.",
   "sessionProductsSubtitle": "Ce que l’entreprise vend pour payer ses séances. Une modification vaut pour la prochaine vente ; ce qu’une personne détient déjà garde les conditions de sa vente.",
   "sessionProductsTitle": "Cartes et abonnements",
+  "sessionResourceChanged": "Quelqu’un d’autre l’a modifié entre-temps ; rien n’a été enregistré. Fermez-le et rouvrez-le pour voir ce qu’il contient maintenant.",
   "sessionRestore": "Rétablir",
   "sessionRetire": "Retirer",
   "sessionRetiredSection": "Retirés",
