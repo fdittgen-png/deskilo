@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1960" height="960" viewBox="0 0 1960 960" role="img" aria-label="Me, Discover, desktop and phone. A map of the coast between Béziers and Sète with pins for places in the directory, next to a list: Le Quai Numérique, a coworking place in Sète, and La Fabrique des Halles, an association in Béziers. Le Quai Numérique is open in the peek with its conditions, opening hours, hosts and two actions, Ask to join and Write to the hosts. The phone shows the map with a card sheet." font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<defs>
+<linearGradient id="grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D3FE0"/><stop offset="1" stop-color="#3454D1"/></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#6D3FE0"/><stop offset="1" stop-color="#3454D1"/></linearGradient>
+<filter id="e1" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#191A2E" flood-opacity="0.08"/></filter>
+<filter id="e2" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#191A2E" flood-opacity="0.12"/></filter>
+<filter id="e3" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#191A2E" flood-opacity="0.18"/></filter>
+<clipPath id="desk"><rect x="0" y="0" width="1440" height="900" rx="18"/></clipPath>
+<clipPath id="phone"><rect x="0" y="0" width="390" height="844" rx="44"/></clipPath>
+</defs>
+<rect x="0.0" y="0.0" width="1960.0" height="960.0" rx="0" fill="#E9E7F2"/>
+<text x="20.0" y="34.0" font-size="15" font-weight="700" fill="#5B5E78" text-anchor="start" letter-spacing="0.2">DISCOVER · desktop 1440 · from Me</text>
+<g transform="translate(20,52)">
+<rect x="0.0" y="0.0" width="1440.0" height="900.0" rx="18" fill="#F6F5FB" stroke="#E4E2F0" stroke-width="1" filter="url(#e2)"/>
+<g clip-path="url(#desk)">
+<rect x="0.0" y="0.0" width="1440.0" height="900.0" rx="0" fill="#F6F5FB"/>
+<rect x="12.0" y="12.0" width="220.0" height="876.0" rx="28" fill="#FFFFFF" filter="url(#e1)"/>
+<rect x="32.0" y="36.0" width="36.0" height="36.0" rx="12" fill="url(#grad)"/>
+<text x="50.0" y="60.0" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Me</text>
+<text x="80.0" y="52.0" font-size="15" font-weight="800" fill="#191A2E" text-anchor="start">DesKilo</text>
+<text x="80.0" y="69.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">your own space</text>
+<rect x="28.0" y="92.0" width="188.0" height="38.0" rx="12" fill="#EFEDF8"/>
+<circle cx="47.6" cy="108.7" r="5.0" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(40.0,101.0) scale(0.900)" d="M13 13l4 4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64.0" y="116.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Search, go to…</text>
+<rect x="170.0" y="99.0" width="28.3" height="24.0" rx="12.0" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1"/>
+<text x="184.2" y="115.0" font-size="11" font-weight="700" fill="#5B5E78" text-anchor="middle">⌘K</text>
+<path transform="translate(40.0,161.0) scale(1.000)" d="M10 4v-2M10 18v-2M4 10h-2M18 10h-2M5.6 5.6l-1.4-1.4M15.8 15.8l-1.4-1.4M5.6 14.4l-1.4 1.4M15.8 4.2l-1.4 1.4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="50.0" cy="171.0" r="3.6" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72.0" y="176.0" font-size="15" font-weight="500" fill="#191A2E" text-anchor="start">Today</text>
+<path transform="translate(40.0,211.0) scale(1.000)" d="M3 5h14v12h-14zM3 9h14M7 3v4M13 3v4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72.0" y="226.0" font-size="15" font-weight="500" fill="#191A2E" text-anchor="start">Calendar</text>
+<path transform="translate(40.0,261.0) scale(1.000)" d="M3 3h6v6h-6zM11 3h6v6h-6zM3 11h6v6h-6zM11 11h6v6h-6z" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72.0" y="276.0" font-size="15" font-weight="500" fill="#191A2E" text-anchor="start">Places</text>
+<path transform="translate(40.0,311.0) scale(1.000)" d="M3 4h14v10h-8l-4 3v-3h-2z" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72.0" y="326.0" font-size="15" font-weight="500" fill="#191A2E" text-anchor="start">Messages</text>
+<rect x="186.0" y="311.0" width="18.2" height="20.0" rx="10.0" fill="#6D3FE0"/>
+<text x="195.1" y="325.0" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="24.0" y="350.0" width="196.0" height="42.0" rx="14" fill="#EFE9FF"/>
+<circle cx="50.0" cy="371.0" r="8.0" fill="none" stroke="#6D3FE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(40.0,361.0) scale(1.000)" d="M13 7l-2 4-4 2 2-4z" fill="none" stroke="#6D3FE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72.0" y="376.0" font-size="15" font-weight="700" fill="#6D3FE0" text-anchor="start">Discover</text>
+<line x1="28.0" y1="790.0" x2="216.0" y2="790.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<circle cx="52.0" cy="836.0" r="23" fill="url(#grad)"/>
+<circle cx="52.0" cy="836.0" r="21" fill="#FFFFFF"/>
+<circle cx="52.0" cy="836.0" r="20" fill="#6D3FE0"/>
+<text x="52.0" y="843.2" font-size="18.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">AL</text>
+<text x="82.0" y="832.0" font-size="14" font-weight="700" fill="#191A2E" text-anchor="start">Ada Lindqvist</text>
+<text x="82.0" y="850.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">Profile · Who sees me</text>
+<text x="272.0" y="70.0" font-size="28" font-weight="700" fill="#191A2E" text-anchor="start" letter-spacing="-0.5">Discover</text>
+<rect x="422.0" y="46.0" width="602.0" height="40.0" rx="20" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<circle cx="445.6" cy="63.6" r="5.0" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(438.0,56.0) scale(0.900)" d="M13 13l4 4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="466.0" y="71.0" font-size="14" font-weight="500" fill="#5B5E78" text-anchor="start">Yoga, a desk, a massage…</text>
+<rect x="272.0" y="102.0" width="115.4" height="32.0" rx="16.0" fill="#EFE9FF"/>
+<text x="329.7" y="122.7" font-size="13" font-weight="600" fill="#6D3FE0" text-anchor="middle">Near Pézenas</text>
+<rect x="395.4" y="102.0" width="93.5" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<text x="442.1" y="122.7" font-size="13" font-weight="600" fill="#191A2E" text-anchor="middle">Coworking</text>
+<rect x="496.9" y="102.0" width="71.7" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<text x="532.7" y="122.7" font-size="13" font-weight="600" fill="#191A2E" text-anchor="middle">Studio</text>
+<rect x="576.6" y="102.0" width="137.2" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<text x="645.2" y="122.7" font-size="13" font-weight="600" fill="#191A2E" text-anchor="middle">Takes enquiries</text>
+<rect x="721.8" y="102.0" width="93.5" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<text x="768.5" y="122.7" font-size="13" font-weight="600" fill="#191A2E" text-anchor="middle">Step-free</text>
+<rect x="272.0" y="150.0" width="752.0" height="430.0" rx="24" fill="#DDE8F6"/>
+<path d="M272,174 a24 24 0 0 1 24 -24 h704 a24 24 0 0 1 24 24 v120 C892,360 832,400 742,450 S572,480 452,510 S312,550 272,560 z" fill="#EEF0E6"/>
+<path d="M742,450 q30 20 70 10 q40 -10 60 20" fill="none" stroke="#DDE8F6" stroke-width="10"/>
+<line x1="332.0" y1="230.0" x2="572.0" y2="270.0" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+<line x1="472.0" y1="340.0" x2="772.0" y2="380.0" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+<line x1="692.0" y1="210.0" x2="892.0" y2="250.0" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+<text x="602.0" y="270.0" font-size="12" font-weight="700" fill="#5B5E78" text-anchor="middle">Pézenas</text>
+<text x="422.0" y="400.0" font-size="12" font-weight="700" fill="#5B5E78" text-anchor="middle">Béziers</text>
+<text x="832.0" y="400.0" font-size="12" font-weight="700" fill="#5B5E78" text-anchor="middle">Sète</text>
+<path d="M602,260 c-14.4,-17.6 -16,-25.6 0,-38.4 c16,12.8 14.4,20.8 0,38.4 z" fill="#3454D1" stroke="#FFFFFF" stroke-width="3"/>
+<text x="602.0" y="240.0" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">A</text>
+<path d="M422,390 c-14.4,-17.6 -16,-25.6 0,-38.4 c16,12.8 14.4,20.8 0,38.4 z" fill="#0F7B6C" stroke="#FFFFFF" stroke-width="3"/>
+<text x="422.0" y="370.0" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">F</text>
+<path d="M862,390 c-19.8,-24.200000000000003 -22,-35.2 0,-52.8 c22,17.6 19.8,28.6 0,52.8 z" fill="#C2185B" stroke="#FFFFFF" stroke-width="3"/>
+<text x="862.0" y="362.5" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">Q</text>
+<rect x="872.0" y="346.0" width="136.0" height="30.0" rx="15" fill="#FFFFFF" filter="url(#e1)"/>
+<text x="940.0" y="366.0" font-size="11" font-weight="700" fill="#191A2E" text-anchor="middle">Le Quai Numérique</text>
+<rect x="970.0" y="476.0" width="38.0" height="80.0" rx="14" fill="#FFFFFF" filter="url(#e1)"/>
+<text x="989.0" y="506.0" font-size="20" font-weight="600" fill="#191A2E" text-anchor="middle">+</text>
+<text x="989.0" y="542.0" font-size="20" font-weight="600" fill="#191A2E" text-anchor="middle">–</text>
+<rect x="272.0" y="600.0" width="752.0" height="126.0" rx="20" fill="#FFFFFF" stroke="#6D3FE0" stroke-width="2" filter="url(#e1)"/>
+<rect x="288.0" y="616.0" width="94.0" height="94.0" rx="16" fill="#C2185B"/>
+<path d="M288,686 l30 -30 20 20 14 -14 30 30 v8 a16 16 0 0 1 -16 16 h-62 a16 16 0 0 1 -16 -16 z" fill="#FFFFFF" fill-opacity="0.25"/>
+<text x="400.0" y="640.0" font-size="17" font-weight="700" fill="#191A2E" text-anchor="start">Le Quai Numérique</text>
+<rect x="571.8" y="623.0" width="71.4" height="22.0" rx="11.0" fill="#EFE9FF"/>
+<text x="607.6" y="638.0" font-size="11" font-weight="700" fill="#6D3FE0" text-anchor="middle">Coworking</text>
+<text x="400.0" y="664.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Sète · 9 quai des Pêcheurs</text>
+<text x="400.0" y="686.0" font-size="13" font-weight="600" fill="#191A2E" text-anchor="start">Day pass · carnets · monthly</text>
+<rect x="272.0" y="740.0" width="752.0" height="126.0" rx="20" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1"/>
+<rect x="288.0" y="756.0" width="94.0" height="94.0" rx="16" fill="#0F7B6C"/>
+<path d="M288,826 l30 -30 20 20 14 -14 30 30 v8 a16 16 0 0 1 -16 16 h-62 a16 16 0 0 1 -16 -16 z" fill="#FFFFFF" fill-opacity="0.25"/>
+<text x="400.0" y="780.0" font-size="17" font-weight="700" fill="#191A2E" text-anchor="start">La Fabrique des Halles</text>
+<rect x="619.4" y="763.0" width="83.8" height="22.0" rx="11.0" fill="#EFE9FF"/>
+<text x="661.3" y="778.0" font-size="11" font-weight="700" fill="#6D3FE0" text-anchor="middle">Association</text>
+<text x="400.0" y="804.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Béziers · 2 rue des Halles</text>
+<text x="400.0" y="826.0" font-size="13" font-weight="600" fill="#191A2E" text-anchor="start">Workshop by appointment</text>
+<rect x="1048.0" y="12.0" width="380.0" height="876.0" rx="28" fill="#FFFFFF" filter="url(#e2)"/>
+<text x="1076.0" y="52.0" font-size="12" font-weight="700" fill="#5B5E78" text-anchor="start" letter-spacing="0.6">COWORKING · SÈTE</text>
+<text x="1076.0" y="80.0" font-size="20" font-weight="700" fill="#191A2E" text-anchor="start" letter-spacing="-0.2">Le Quai Numérique</text>
+<rect x="1384.0" y="32.0" width="28.0" height="28.0" rx="14" fill="#EFEDF8"/>
+<path transform="translate(1389.0,37.0) scale(0.900)" d="M5 5l10 10M15 5l-10 10" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1076.0" y="100.0" width="324.0" height="150.0" rx="20" fill="#C2185B"/>
+<path d="M1076,220 l80 -70 50 40 40 -30 154 110 v10 a20 20 0 0 1 -20 20 h-284 a20 20 0 0 1 -20 -20 z" fill="#FFFFFF" fill-opacity="0.22"/>
+<text x="1076.0" y="284.0" font-size="13" font-weight="500" fill="#191A2E" text-anchor="start">Twelve desks on the harbour, a meeting room</text>
+<text x="1076.0" y="304.0" font-size="13" font-weight="500" fill="#191A2E" text-anchor="start">and a terrace. Guests are welcome for a day or two.</text>
+<rect x="1076.0" y="322.0" width="42.6" height="24.0" rx="12.0" fill="#EFEDF8"/>
+<text x="1097.3" y="338.0" font-size="11" font-weight="600" fill="#191A2E" text-anchor="middle">wifi</text>
+<rect x="1124.6" y="322.0" width="91.9" height="24.0" rx="12.0" fill="#EFEDF8"/>
+<text x="1170.6" y="338.0" font-size="11" font-weight="600" fill="#191A2E" text-anchor="middle">meeting room</text>
+<rect x="1222.6" y="322.0" width="61.1" height="24.0" rx="12.0" fill="#EFEDF8"/>
+<text x="1253.1" y="338.0" font-size="11" font-weight="600" fill="#191A2E" text-anchor="middle">parking</text>
+<rect x="1289.7" y="322.0" width="73.4" height="24.0" rx="12.0" fill="#EFEDF8"/>
+<text x="1326.4" y="338.0" font-size="11" font-weight="600" fill="#191A2E" text-anchor="middle">step-free</text>
+<text x="1076.0" y="382.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Open</text>
+<text x="1400.0" y="382.0" font-size="14" font-weight="600" fill="#191A2E" text-anchor="end" font-variant-numeric="tabular-nums">Mon – Fri, 08:30 – 19:00</text>
+<line x1="1076.0" y1="395.0" x2="1400.0" y2="395.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<text x="1076.0" y="420.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Day pass</text>
+<text x="1400.0" y="420.0" font-size="14" font-weight="600" fill="#191A2E" text-anchor="end" font-variant-numeric="tabular-nums">EUR 18</text>
+<line x1="1076.0" y1="433.0" x2="1400.0" y2="433.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<text x="1076.0" y="458.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Ten days</text>
+<text x="1400.0" y="458.0" font-size="14" font-weight="600" fill="#191A2E" text-anchor="end" font-variant-numeric="tabular-nums">EUR 150</text>
+<line x1="1076.0" y1="471.0" x2="1400.0" y2="471.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<text x="1076.0" y="496.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Monthly</text>
+<text x="1400.0" y="496.0" font-size="14" font-weight="600" fill="#191A2E" text-anchor="end" font-variant-numeric="tabular-nums">EUR 190</text>
+<line x1="1076.0" y1="509.0" x2="1400.0" y2="509.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<text x="1076.0" y="556.0" font-size="13" font-weight="700" fill="#5B5E78" text-anchor="start" letter-spacing="0.4">Hosts</text>
+<circle cx="1092.0" cy="584.0" r="16" fill="#0F7B6C"/>
+<text x="1092.0" y="589.8" font-size="14.4" font-weight="700" fill="#FFFFFF" text-anchor="middle">IC</text>
+<text x="1116.0" y="589.0" font-size="13" font-weight="600" fill="#191A2E" text-anchor="start">Inès Caradec · owner</text>
+<circle cx="1092.0" cy="622.0" r="16" fill="#2E7D32"/>
+<text x="1092.0" y="627.8" font-size="14.4" font-weight="700" fill="#FFFFFF" text-anchor="middle">MF</text>
+<text x="1116.0" y="627.0" font-size="13" font-weight="600" fill="#191A2E" text-anchor="start">Malo Ferrand</text>
+<rect x="1076.0" y="664.0" width="324.0" height="44.0" rx="22.0" fill="url(#grad)"/>
+<text x="1238.0" y="691.4" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Ask to join</text>
+<rect x="1076.0" y="720.0" width="324.0" height="40.0" rx="20.0" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<text x="1238.0" y="745.0" font-size="14" font-weight="600" fill="#191A2E" text-anchor="middle">Write to the hosts</text>
+<text x="1238.0" y="790.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="middle">A first half-day visit is free: write to the hosts.</text>
+</g></g>
+<text x="1530.0" y="34.0" font-size="15" font-weight="700" fill="#5B5E78" text-anchor="start" letter-spacing="0.2">DISCOVER · phone 390 · map and card sheet</text>
+<g transform="translate(1530,52)">
+<rect x="-6.0" y="-6.0" width="402.0" height="856.0" rx="50" fill="#E9E7F2" stroke="#E4E2F0" stroke-width="1"/>
+<rect x="0.0" y="0.0" width="390.0" height="844.0" rx="44" fill="#F6F5FB" filter="url(#e2)"/>
+<g clip-path="url(#phone)">
+<rect x="0.0" y="0.0" width="390.0" height="844.0" rx="0" fill="#F6F5FB"/>
+<text x="32.0" y="30.0" font-size="14" font-weight="700" fill="#191A2E" text-anchor="start">9:41</text>
+<rect x="150.0" y="12.0" width="90.0" height="26.0" rx="13" fill="#000000"/>
+<rect x="330.0" y="20.0" width="24.0" height="11.0" rx="3" fill="none" stroke="#191A2E" stroke-width="1.4"/>
+<rect x="332.0" y="22.0" width="16.0" height="7.0" rx="1.5" fill="#191A2E"/>
+<text x="20.0" y="92.0" font-size="24" font-weight="800" fill="#191A2E" text-anchor="start" letter-spacing="-0.5">Discover</text>
+<rect x="266.0" y="69.0" width="66.0" height="32.0" rx="16" fill="url(#grad)"/>
+<path transform="translate(276.0,77.0) scale(0.800)" d="M10 4v12M4 10h12" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="296.0" y="90.0" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">New</text>
+<circle cx="358.0" cy="85.0" r="19" fill="url(#grad)"/>
+<circle cx="358.0" cy="85.0" r="17" fill="#FFFFFF"/>
+<circle cx="358.0" cy="85.0" r="16" fill="#6D3FE0"/>
+<text x="358.0" y="90.8" font-size="14.4" font-weight="700" fill="#FFFFFF" text-anchor="middle">AL</text>
+<rect x="0.0" y="758.0" width="390.0" height="86.0" rx="0" fill="#FFFFFF"/>
+<line x1="0.0" y1="758.0" x2="390.0" y2="758.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<path transform="translate(28.0,773.0) scale(1.100)" d="M10 4v-2M10 18v-2M4 10h-2M18 10h-2M5.6 5.6l-1.4-1.4M15.8 15.8l-1.4-1.4M5.6 14.4l-1.4 1.4M15.8 4.2l-1.4 1.4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="39.0" cy="784.0" r="4.0" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.0" y="818.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="middle">Today</text>
+<path transform="translate(106.0,773.0) scale(1.100)" d="M3 5h14v12h-14zM3 9h14M7 3v4M13 3v4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="117.0" y="818.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="middle">Calendar</text>
+<path transform="translate(184.0,773.0) scale(1.100)" d="M3 3h6v6h-6zM11 3h6v6h-6zM3 11h6v6h-6zM11 11h6v6h-6z" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="195.0" y="818.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="middle">Places</text>
+<path transform="translate(262.0,773.0) scale(1.100)" d="M3 4h14v10h-8l-4 3v-3h-2z" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="273.0" y="818.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="middle">Messages</text>
+<rect x="323.0" y="768.0" width="56.0" height="32.0" rx="16" fill="#EFE9FF"/>
+<circle cx="351.0" cy="784.0" r="8.8" fill="none" stroke="#6D3FE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(340.0,773.0) scale(1.100)" d="M13 7l-2 4-4 2 2-4z" fill="none" stroke="#6D3FE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="351.0" y="818.0" font-size="11" font-weight="700" fill="#6D3FE0" text-anchor="middle">Discover</text>
+<rect x="130.0" y="830.0" width="130.0" height="5.0" rx="2.5" fill="#191A2E" fill-opacity="0.8"/>
+<rect x="16.0" y="116.0" width="358.0" height="42.0" rx="21" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<circle cx="38.5" cy="135.5" r="5.5" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(30.0,127.0) scale(1.000)" d="M13 13l4 4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="58.0" y="143.0" font-size="14" font-weight="500" fill="#5B5E78" text-anchor="start">Yoga, a desk, a massage…</text>
+<rect x="0.0" y="172.0" width="390.0" height="600.0" rx="0" fill="#DDE8F6"/>
+<path d="M0,172 h390 v150 C330,360 280,400 210,430 S90,470 0,500 z" fill="#EEF0E6"/>
+<path d="M110,410 c-14.4,-17.6 -16,-25.6 0,-38.4 c16,12.8 14.4,20.8 0,38.4 z" fill="#0F7B6C" stroke="#FFFFFF" stroke-width="3"/>
+<text x="110.0" y="390.0" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">F</text>
+<path d="M300,380 c-19.8,-24.200000000000003 -22,-35.2 0,-52.8 c22,17.6 19.8,28.6 0,52.8 z" fill="#C2185B" stroke="#FFFFFF" stroke-width="3"/>
+<text x="300.0" y="352.5" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">Q</text>
+<path d="M190,270 c-14.4,-17.6 -16,-25.6 0,-38.4 c16,12.8 14.4,20.8 0,38.4 z" fill="#3454D1" stroke="#FFFFFF" stroke-width="3"/>
+<text x="190.0" y="250.0" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">A</text>
+<rect x="0.0" y="476.0" width="390.0" height="282.0" rx="28" fill="#FFFFFF" filter="url(#e3)"/>
+<rect x="171.0" y="488.0" width="48.0" height="5.0" rx="2.5" fill="#7D7F98"/>
+<rect x="20.0" y="508.0" width="76.0" height="76.0" rx="16" fill="#C2185B"/>
+<text x="112.0" y="534.0" font-size="17" font-weight="700" fill="#191A2E" text-anchor="start">Le Quai Numérique</text>
+<text x="112.0" y="556.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Coworking · Sète</text>
+<text x="112.0" y="578.0" font-size="13" font-weight="600" fill="#191A2E" text-anchor="start">Day pass EUR 18 · Mon – Fri</text>
+<rect x="20.0" y="602.0" width="350.0" height="46.0" rx="23.0" fill="url(#grad)"/>
+<text x="195.0" y="630.4" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Ask to join</text>
+<rect x="20.0" y="658.0" width="350.0" height="42.0" rx="21.0" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<text x="195.0" y="684.0" font-size="14" font-weight="600" fill="#191A2E" text-anchor="middle">Write to the hosts</text>
+</g></g>
+</svg>

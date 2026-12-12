@@ -6610,10 +6610,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bookingNotYours => 'Diese Buchung gehört nicht Ihnen.';
 
   @override
-  String get bookingOnePlace =>
-      'Sie haben in diesem Zeitraum bereits eine Buchung — ein Platz zur Zeit.';
-
-  @override
   String get bookingOnlyUpcoming =>
       'Nur bevorstehende Buchungen können geändert werden.';
 
@@ -6764,6 +6760,18 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: 'Eine Serie darf höchstens $days Tage umfassen.',
       one: 'Eine Serie darf höchstens 1 Tag umfassen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bookingSimultaneousLimit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Sie dürfen $count Buchungen gleichzeitig halten, und in diesem Zeitraum haben Sie bereits $count.',
+      one: 'Sie haben in diesem Zeitraum bereits eine Buchung — ein Platz zur Zeit.',
     );
     return '$_temp0';
   }
@@ -37557,7 +37565,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionPractitionerEdit => 'Fachkraft bearbeiten';
 
   @override
+  String get sessionPractitionerMemberTaken =>
+      'Dieses Mitglied ist schon eine Fachkraft des Studios.';
+
+  @override
   String get sessionPractitionerName => 'Angezeigter Name';
+
+  @override
+  String get sessionPractitionerNameTaken =>
+      'Eine andere genutzte Fachkraft trägt schon diesen Namen.';
 
   @override
   String get sessionPractitionerNew => 'Neue Fachkraft';

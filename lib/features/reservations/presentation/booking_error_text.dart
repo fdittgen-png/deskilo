@@ -37,6 +37,11 @@ String? _refusalWords(
   ReservationRefusal refusal,
   int? stepMinutes,
 ) => switch (refusal.kind) {
+  // #4841 — the simultaneous-bookings refusal names the limit in force.
+  ReservationRefusalKind.coded when refusal.code == DkCode.dkk19 =>
+    l10n.bookingSimultaneousLimit(
+      refusal.limit ?? BookingPolicies.defaultSimultaneous,
+    ),
   ReservationRefusalKind.coded => _words[refusal.code]?.call(
     l10n,
     refusal.minutes,
@@ -77,7 +82,7 @@ final Map<String, _Words> _words = {
   DkCode.dkk16: (l, _, _, _) => l.bookingOutsideOffError,
   DkCode.dkk17: (l, _, _, _) => l.planCheckInNotYetError,
   DkCode.dkk18: (l, _, _, _) => l.planCheckInOverError,
-  DkCode.dkk19: (l, _, _, _) => l.bookingOnePlace,
+  // DKK19 names a limit: read above, with it.
   DkCode.dkk20: (l, _, _, _) => l.bookingCheckedInElsewhere,
   DkCode.dkk21: (l, _, _, _) => l.levelNotAllowed,
   DkCode.dkk22: (l, _, _, _) => l.spaceNotWholeBookable,
