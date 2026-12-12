@@ -52,9 +52,12 @@ import 'me_meeting_sheet.dart';
 typedef OpenMeBusiness = Future<void> Function(BuildContext context, WidgetRef ref, String businessId);
 
 class MeCalendarScreen extends ConsumerStatefulWidget {
-  const MeCalendarScreen({super.key, required this.openBusiness});
+  const MeCalendarScreen({super.key, required this.openBusiness, this.day});
 
   final OpenMeBusiness openBusiness;
+
+  /// #4921 S8 -- the day its address names (`?day=`, the command bar): the calendar moves to it.
+  final DateTime? day;
 
   @override
   ConsumerState<MeCalendarScreen> createState() => _MeCalendarScreenState();
@@ -69,8 +72,18 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
   /// At the desk: the key of the date shown beside the calendar (null: the day's dates).
   String? _picked;
 
-  CalendarSelection _current(DateTime today) =>
-      _selection ??= CalendarSelection(view: CalendarView.week, anchor: today, firstWeekday: weekStartOf(personalFormatOf(context)));
+  /// The day of the address last followed: a new one moves the calendar, the same one leaves the person's own moves.
+  DateTime? _linked;
+
+  CalendarSelection _current(DateTime today) {
+    final s = _selection ??= CalendarSelection(view: CalendarView.week, anchor: today, firstWeekday: weekStartOf(personalFormatOf(context)));
+    final day = widget.day;
+    if (day == null || day == _linked) return s;
+    _linked = day;
+    _day = day;
+    _picked = null;
+    return _selection = CalendarSelection(view: s.view, anchor: day, firstWeekday: s.firstWeekday);
+  }
 
   MeCalendarPeriod _period(CalendarSelection s) => switch (s.view) {
     CalendarView.month => (from: s.monthStart, to: s.monthEnd),

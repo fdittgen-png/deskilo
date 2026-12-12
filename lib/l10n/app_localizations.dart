@@ -39645,6 +39645,42 @@ abstract class AppLocalizations {
   /// **'Undo'**
   String get meCalendarUndo;
 
+  /// #4921 the command bar: the group of actions
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get meCommandActions;
+
+  /// #4921 the command bar: the group of a day typed in
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get meCommandDays;
+
+  /// #4921 the command bar's field: what it finds
+  ///
+  /// In en, this message translates to:
+  /// **'Places, people, a day, an action'**
+  String get meCommandHint;
+
+  /// #4921 the command bar: the action that writes a new message
+  ///
+  /// In en, this message translates to:
+  /// **'New message'**
+  String get meCommandNewMessage;
+
+  /// #4921 the command bar: nothing matches what the person typed
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches “{query}”'**
+  String meCommandNone(String query);
+
+  /// #4921 the command bar: opens the calendar on the day typed in
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar on {date}'**
+  String meCommandOpenDay(String date);
+
   /// #3634 Me Next up: the state chip of a class still to come that the person holds a place in
   ///
   /// In en, this message translates to:
@@ -40010,6 +40046,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Join with a code'**
   String get meJoinSpace;
+
+  /// #4921 the Me functions card: the device switch for keys without Ctrl (WCAG 2.1.4)
+  ///
+  /// In en, this message translates to:
+  /// **'Single-key shortcuts'**
+  String get meKeysSwitch;
+
+  /// #4921 under the single-key switch: it is this device's, and what still answers when off
+  ///
+  /// In en, this message translates to:
+  /// **'On this device. Off, only keys with Ctrl (⌘ on a Mac) answer, such as Ctrl+K.'**
+  String get meKeysSwitchDetail;
 
   /// Menu item and confirm button: leave this space.
   ///
@@ -65761,11 +65809,53 @@ abstract class AppLocalizations {
   /// **'Close'**
   String get shortcutClose;
 
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Decline the invitation'**
+  String get shortcutDeclineItem;
+
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Do what the item asks'**
+  String get shortcutDoItem;
+
   /// #3610 a line of the keys overlay: what the key does
   ///
   /// In en, this message translates to:
   /// **'Filter this list'**
   String get shortcutFilter;
+
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the calendar'**
+  String get shortcutGoCalendar;
+
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Discover'**
+  String get shortcutGoDiscover;
+
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the messages'**
+  String get shortcutGoMessages;
+
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Go to my places'**
+  String get shortcutGoPlaces;
+
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Today'**
+  String get shortcutGoToday;
 
   /// #3610 a line of the keys overlay: what the key does
   ///
@@ -65785,6 +65875,12 @@ abstract class AppLocalizations {
   /// **'New'**
   String get shortcutNew;
 
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Next item'**
+  String get shortcutNextItem;
+
   /// #3626 a line of the keys overlay: what the calendar key does
   ///
   /// In en, this message translates to:
@@ -65796,6 +65892,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open a date field\'s calendar'**
   String get shortcutOpenCalendar;
+
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Item before'**
+  String get shortcutPreviousItem;
 
   /// #3626 a line of the keys overlay: what the calendar key does
   ///
@@ -65832,6 +65934,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Find a page, an action or a record'**
   String get shortcutSearch;
+
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me tomorrow'**
+  String get shortcutSnoozeItem;
 
   /// #3610 a line of the keys overlay: what the key does
   ///

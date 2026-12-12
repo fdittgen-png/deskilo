@@ -32848,6 +32848,40 @@
   "@meCalendarUndo": {
     "description": "Action on a Me › Calendar notice: takes the last move back (#4921)."
   },
+  "meCommandActions": "Actions",
+  "@meCommandActions": {
+    "description": "#4921 the command bar: the group of actions"
+  },
+  "meCommandDays": "Days",
+  "@meCommandDays": {
+    "description": "#4921 the command bar: the group of a day typed in"
+  },
+  "meCommandHint": "Places, people, a day, an action",
+  "@meCommandHint": {
+    "description": "#4921 the command bar's field: what it finds"
+  },
+  "meCommandNewMessage": "New message",
+  "@meCommandNewMessage": {
+    "description": "#4921 the command bar: the action that writes a new message"
+  },
+  "meCommandNone": "Nothing matches “{query}”",
+  "@meCommandNone": {
+    "description": "#4921 the command bar: nothing matches what the person typed",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "meCommandOpenDay": "The calendar on {date}",
+  "@meCommandOpenDay": {
+    "description": "#4921 the command bar: opens the calendar on the day typed in",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "meCommitmentBooked": "Booked",
   "@meCommitmentBooked": {
     "description": "#3634 Me Next up: the state chip of a class still to come that the person holds a place in"
@@ -33133,6 +33167,14 @@
   "meJoinSpace": "Join with a code",
   "@meJoinSpace": {
     "description": "Button on the Me home: join a space with an invitation code."
+  },
+  "meKeysSwitch": "Single-key shortcuts",
+  "@meKeysSwitch": {
+    "description": "#4921 the Me functions card: the device switch for keys without Ctrl (WCAG 2.1.4)"
+  },
+  "meKeysSwitchDetail": "On this device. Off, only keys with Ctrl (⌘ on a Mac) answer, such as Ctrl+K.",
+  "@meKeysSwitchDetail": {
+    "description": "#4921 under the single-key switch: it is this device's, and what still answers when off"
   },
   "meLeaveAction": "Leave this place",
   "@meLeaveAction": {
@@ -53719,9 +53761,37 @@
   "@shortcutClose": {
     "description": "#3610 a line of the keys overlay: what the key does"
   },
+  "shortcutDeclineItem": "Decline the invitation",
+  "@shortcutDeclineItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutDoItem": "Do what the item asks",
+  "@shortcutDoItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
   "shortcutFilter": "Filter this list",
   "@shortcutFilter": {
     "description": "#3610 a line of the keys overlay: what the key does"
+  },
+  "shortcutGoCalendar": "Go to the calendar",
+  "@shortcutGoCalendar": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutGoDiscover": "Go to Discover",
+  "@shortcutGoDiscover": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutGoMessages": "Go to the messages",
+  "@shortcutGoMessages": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutGoPlaces": "Go to my places",
+  "@shortcutGoPlaces": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutGoToday": "Go to Today",
+  "@shortcutGoToday": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
   },
   "shortcutKeys": "The keys of this page",
   "@shortcutKeys": {
@@ -53735,6 +53805,10 @@
   "@shortcutNew": {
     "description": "#3610 a line of the keys overlay: what the key does"
   },
+  "shortcutNextItem": "Next item",
+  "@shortcutNextItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
   "shortcutNextPeriod": "Next day, week or month",
   "@shortcutNextPeriod": {
     "description": "#3626 a line of the keys overlay: what the calendar key does"
@@ -53742,6 +53816,10 @@
   "shortcutOpenCalendar": "Open a date field's calendar",
   "@shortcutOpenCalendar": {
     "description": "#3610 a line of the keys overlay: what the key does"
+  },
+  "shortcutPreviousItem": "Item before",
+  "@shortcutPreviousItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
   },
   "shortcutPreviousPeriod": "Previous day, week or month",
   "@shortcutPreviousPeriod": {
@@ -53766,6 +53844,10 @@
   "shortcutSearch": "Find a page, an action or a record",
   "@shortcutSearch": {
     "description": "#3610 the shortcut list: Ctrl/Cmd+K opens search"
+  },
+  "shortcutSnoozeItem": "Remind me tomorrow",
+  "@shortcutSnoozeItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
   },
   "shortcutSubmit": "Save or send",
   "@shortcutSubmit": {

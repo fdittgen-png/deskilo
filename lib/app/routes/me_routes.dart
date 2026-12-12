@@ -130,7 +130,11 @@ PersonalBranchStorage _kept(MeTab tab, Widget page) =>
 GoRoute _calendarRoute(RouteEnv env) => GoRoute(
       path: MeCalendarEntry.path,
       redirect: (context, state) => env.ref.read(meCalendarEnabledProvider) ? null : '/me',
-      builder: (context, state) => const MeCalendarScreen(openBusiness: _openMeBusiness),
+      // #4921 S8 -- `?day=2026-12-15` opens the calendar on that day
+      builder: (context, state) => MeCalendarScreen(
+        openBusiness: _openMeBusiness,
+        day: DateTime.tryParse(_query(state, 'day')),
+      ),
     );
 
 /// Me's bare home, reached again after a stay in a space, lands where the
@@ -247,6 +251,8 @@ StatefulShellRoute _personalShell(RouteEnv env) =>
                   focusSearch: state.uri.queryParameters['focus'] == 'search',
                   // #3554 — `?kind=` opens Discover narrowed to that kind.
                   initialKind: state.uri.queryParameters['kind'],
+                  // #4921 S8 -- `?peek=place:<id>`: the place in the peek
+                  peek: state.uri.queryParameters['peek'],
                 ),
               ),
             ),

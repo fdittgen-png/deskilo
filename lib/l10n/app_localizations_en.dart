@@ -24992,6 +24992,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meCalendarUndo => 'Undo';
 
   @override
+  String get meCommandActions => 'Actions';
+
+  @override
+  String get meCommandDays => 'Days';
+
+  @override
+  String get meCommandHint => 'Places, people, a day, an action';
+
+  @override
+  String get meCommandNewMessage => 'New message';
+
+  @override
+  String meCommandNone(String query) {
+    return 'Nothing matches “$query”';
+  }
+
+  @override
+  String meCommandOpenDay(String date) {
+    return 'The calendar on $date';
+  }
+
+  @override
   String get meCommitmentBooked => 'Booked';
 
   @override
@@ -25205,6 +25227,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meJoinSpace => 'Join with a code';
+
+  @override
+  String get meKeysSwitch => 'Single-key shortcuts';
+
+  @override
+  String get meKeysSwitchDetail =>
+      'On this device. Off, only keys with Ctrl (⌘ on a Mac) answer, such as Ctrl+K.';
 
   @override
   String get meLeaveAction => 'Leave this place';
@@ -41488,7 +41517,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcutClose => 'Close';
 
   @override
+  String get shortcutDeclineItem => 'Decline the invitation';
+
+  @override
+  String get shortcutDoItem => 'Do what the item asks';
+
+  @override
   String get shortcutFilter => 'Filter this list';
+
+  @override
+  String get shortcutGoCalendar => 'Go to the calendar';
+
+  @override
+  String get shortcutGoDiscover => 'Go to Discover';
+
+  @override
+  String get shortcutGoMessages => 'Go to the messages';
+
+  @override
+  String get shortcutGoPlaces => 'Go to my places';
+
+  @override
+  String get shortcutGoToday => 'Go to Today';
 
   @override
   String get shortcutKeys => 'The keys of this page';
@@ -41500,10 +41550,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcutNew => 'New';
 
   @override
+  String get shortcutNextItem => 'Next item';
+
+  @override
   String get shortcutNextPeriod => 'Next day, week or month';
 
   @override
   String get shortcutOpenCalendar => 'Open a date field\'s calendar';
+
+  @override
+  String get shortcutPreviousItem => 'Item before';
 
   @override
   String get shortcutPreviousPeriod => 'Previous day, week or month';
@@ -41522,6 +41578,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shortcutSearch => 'Find a page, an action or a record';
+
+  @override
+  String get shortcutSnoozeItem => 'Remind me tomorrow';
 
   @override
   String get shortcutSubmit => 'Save or send';

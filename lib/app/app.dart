@@ -11,6 +11,7 @@ import '../core/demo/presentation/demo_environment.dart';
 import '../core/l10n/context_l10n.dart';
 import '../core/motion/motion.dart';
 import '../core/privacy/recording_banner.dart';
+import '../core/shortcuts/bare_keys_switch.dart';
 import '../core/shortcuts/shortcut_scope.dart';
 import '../core/ui/app_scroll_behavior.dart';
 import '../core/ui/kit/form_scroll.dart';
@@ -172,6 +173,8 @@ class DeskiloApp extends ConsumerWidget {
                     // and the window title.
                     return ShortcutHost(
                       enabled: keys,
+                      // #4921 — this device's switch for keys without Ctrl/⌘
+                      bareKeys: bareKeysOn(ref),
                       dialogContext: navigator,
                       onSearch: () {
                         final at = navigator();
