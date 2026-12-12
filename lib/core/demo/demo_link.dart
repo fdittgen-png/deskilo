@@ -60,6 +60,7 @@ const demoLinkRoutes = {
   '/sessions/timetable',
   '/sessions/products',
   '/money/space-rental', // #4690 — the rental prices the space_rental step opens
+  '/me', // #4952 -- the personal example: a member's own home across businesses
 };
 
 /// A screen the demo may start on: one of [demoLinkRoutes], or a setup

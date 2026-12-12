@@ -172,5 +172,14 @@
   "tillOfflineManagerDecides": "A manager decides what happens to it.",
   "@tillOfflineManagerDecides": {
     "description": "#4962 shown to a cashier without the till manager permission"
+  },
+  "tillOfflineReportSession": "Session offline since {since}",
+  "@tillOfflineReportSession": {
+    "description": "#4941 the answer of the send: the heading of one till session, named by when it went offline",
+    "placeholders": {
+      "since": {
+        "type": "String"
+      }
+    }
   }
 }
