@@ -77,7 +77,7 @@ En este capítulo:
 - [Perfiles: una cuenta, varios espacios](#perfiles-una-cuenta-varios-espacios)
 - [Orientarse en la app](#orientarse-en-la-app)
 - [La tarjeta Primeros pasos y los consejos](#la-tarjeta-primeros-pasos-y-los-consejos)
-- [Preparar un espacio con el cuestionario de configuración](#preparar-un-espacio-con-el-cuestionario-de-configuración)
+- [Configurar un negocio con la guía de configuración de la aplicación](#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación)
 
 <!-- anchor: user.start.what-is -->
 ### Qué es DesKilo y quién hace qué
@@ -288,7 +288,7 @@ Usted dirige una comunidad y quiere un espacio propio. Se convierte en su propie
 - Si la respuesta se pierde por el camino, la app conserva sus datos y ofrece **Reintentar tal cual**, de modo que nunca crea el espacio dos veces.
 - El nuevo espacio se abre en cuanto existe. Su configuración se explica en los capítulos para propietarios.
 
-**Véase también:** [Preparar un espacio con el cuestionario de configuración](#preparar-un-espacio-con-el-cuestionario-de-configuración) · [El ID del espacio](#el-id-del-espacio)
+**Véase también:** [Configurar un negocio con la guía de configuración de la aplicación](#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación) · [El ID del espacio](#el-id-del-espacio)
 
 <!-- anchor: user.start.find -->
 ### Buscar un espacio
@@ -513,27 +513,25 @@ Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos*
 **Véase también:** [Restaurar los consejos](#restaurar-los-consejos) · [Orientarse en la app](#orientarse-en-la-app)
 
 <!-- anchor: user.start.questionnaire -->
-### Preparar un espacio con el cuestionario de configuración
+### Configurar un negocio con la guía de configuración de la aplicación
 
 **Público:** Propietario
 
-Usted está a punto de abrir un espacio y tiene que tomar muchas decisiones: cómo es una reserva, cuánto cuesta un mes, qué debe decir una factura. El cuestionario de configuración le permite tomarlas todas de una vez, antes de empezar, en una pantalla grande y, si lo desea, con su contable o su junta.
+Configure su negocio directamente en DesKilo. La guía de configuración se adapta al tipo de negocio, a las funciones elegidas y a los ajustes guardados.
 
 **Pasos**
 
-1. Abra el cuestionario en un navegador: [setup.html](https://fdittgen-png.github.io/deskilo/setup.html). No hay nada que instalar y no hace falta cuenta.
-2. Responda a los pasos en orden: *Identidad*, *Funciones*, *Disponibilidad*, *Plano*, *Suscripciones*, *Identidad legal e IVA*, *Servicios y accesorios*, *Instrucciones de pago*, *Roles y validaciones*, *Miembros e invitaciones*. Cada paso solo pregunta lo que sus respuestas anteriores hacen posible.
-3. Lea el *Resumen de funciones* y desmarque lo que no quiera: esa función empieza desactivada en la app y no se exporta nada de ella.
-4. En *Revisar y exportar*, corrija los elementos bloqueantes y toque **Exportar XML**.
-5. En la app, abra los ajustes del espacio y elija **Importar el espacio (XML)** para crear los ajustes, los accesorios y el plano.
-6. Conserve el archivo. *Cargar archivo…* recupera sus respuestas más adelante, y **Restablecer** empieza de nuevo.
+1. Cree o abra su espacio en la aplicación.
+2. Abra la guía de configuración desde el menú del espacio.
+3. Elija el objetivo que le corresponde y revise las tareas necesarias.
+4. Siga la acción recomendada para configurar los ajustes correspondientes y guárdelos.
+5. Revise el estado de preparación y resuelva las tareas bloqueadas o sin verificar antes de empezar a operar de verdad.
 
 **Conviene saber**
 
-- Sus respuestas se guardan en su propio navegador y no se envían a ninguna parte. Puede cerrar la pestaña y volver.
-- El archivo es texto sin formato: deje vacíos los tokens y las claves y escríbalos después en la app.
-- Cada pregunta indica dónde se encuentra el ajuste en la app, de modo que puede terminar el resto pantalla por pantalla.
-- Saltárselo no cuesta nada: cada respuesta es un ajuste que puede hacer o cambiar más adelante en la app.
+- El progreso refleja la configuración guardada, no la simple visita a una tarea.
+- Las tareas dependen del tipo de negocio, los procesos activados y los permisos.
+- La guía de puesta en marcha en línea es documentación, no un formulario de configuración aparte.
 
 **Véase también:** [Crear un espacio](#crear-un-espacio) · [Importar el espacio (XML)](#importar-el-espacio-xml)
 
@@ -8191,6 +8189,7 @@ Los asistentes se aprueban por capas, para que una persona no pueda activar uno 
 - La aprobación caduca; la pantalla le indica los días que quedan y usted vuelve a pedirla.
 - Una solicitud confirmada sigue estando sujeta a las reglas de validación del espacio.
 - Si no hay otro administrador de la base de datos, el operador aprueba el acceso, con un motivo, durante un máximo de 30 días.
+- En **Dirección del visitante**, el operador indica qué cabecera de la petición da la dirección de un visitante de la búsqueda de disponibilidad: **Detrás de Cloudflare**, **Proxy propio** o **Ninguna**. El límite por visitante solo lee esa cabecera; con **Ninguna**, solo se aplica el tope de cada negocio.
 
 **Véase también:** [Qué pueden hacer los asistentes](#qué-pueden-hacer-los-asistentes-en-un-espacio)
 

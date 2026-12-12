@@ -5,8 +5,8 @@
 // in every language here.
 window.DESKILO_I18N = {
   en: {
-    'meta.title': 'DesKilo — the coworking app your community owns',
-    'meta.desc': 'Free, open-source app to run a coworking space together: a live floor plan to book, a transparent account for every member, invoices and shared expenses, approvals by the people you choose. On the shared server or on your own.',
+    'meta.title': 'DesKilo — independent businesses, connected people',
+    'meta.desc': 'Free, open-source app for coworking spaces, studios, practices, shops and associations. “Me” gives every person their own place across every business they belong to; an organisation runs its houses abroad, each in its own currency. On the shared server or on your own.',
     'plan.count': '{n} of {t} places free',
     'plan.booked': '{d} is yours',
     'plan.released': '{d} released',
@@ -19,8 +19,8 @@ window.DESKILO_I18N = {
   },
 
   fr: {
-    'meta.title': 'DesKilo — l’app de coworking qui appartient à votre communauté',
-    'meta.desc': 'Application libre et gratuite pour gérer un espace de coworking ensemble : un plan en direct pour réserver, un compte transparent pour chaque membre, factures et dépenses partagées, validations par les personnes que vous désignez. Sur le serveur partagé ou sur le vôtre.',
+    'meta.title': 'DesKilo — des entreprises indépendantes, des personnes reliées',
+    'meta.desc': 'Application libre et gratuite pour les espaces de coworking, les studios, les cabinets, les commerces et les associations. « Moi » donne à chaque personne son propre espace dans toutes les entreprises dont elle fait partie ; une organisation gère ses maisons à l’étranger, chacune dans sa propre devise. Sur le serveur partagé ou sur le vôtre.',
     'plan.count': '{n} places libres sur {t}',
     'plan.booked': '{d} est à vous',
     'plan.released': '{d} libérée',
@@ -70,8 +70,8 @@ window.DESKILO_I18N = {
     'nav.theme': 'Mode clair ou sombre',
     'nav.menu': 'Menu',
     'hero.chip': 'Libre et open source · sans licence payante',
-    'hero.title': 'Votre espace de coworking,<br><span class="grad">géré ensemble.</span>',
-    'hero.lead': 'Réservez un poste sur un plan en direct, donnez à chaque membre le même compte transparent que voient les admins, et laissez les personnes désignées par votre communauté valider ce qui compte. Sur téléphone, tablette ou navigateur — sur le serveur partagé ou sur le vôtre.',
+    'hero.title': 'Des entreprises indépendantes,<br><span class="grad">des personnes reliées.</span>',
+    'hero.lead': 'Une seule application pour les espaces de coworking, les studios, les cabinets, les commerces et les associations. « Moi » donne à chaque personne son propre espace dans toutes les entreprises dont elle fait partie, et une organisation gère ses maisons à l’étranger, chacune dans sa propre devise. Logiciel libre sous licence AGPL, dans votre langue, sur le serveur partagé ou sur le vôtre.',
     'hero.demo': 'Essayer la démo',
     'hero.start': 'Créer votre espace',
     'hero.hint': 'Aucun compte nécessaire : la démo s’ouvre sur une courte note, et rien de ce que vous y faites ne quitte votre appareil.',
@@ -353,8 +353,8 @@ window.DESKILO_I18N = {
   },
 
   de: {
-    'meta.title': 'DesKilo — die Coworking-App, die eurer Gemeinschaft gehört',
-    'meta.desc': 'Freie, quelloffene App, um einen Coworking-Space gemeinsam zu betreiben: ein Live-Raumplan zum Buchen, ein transparentes Konto für jedes Mitglied, Rechnungen und geteilte Ausgaben, Freigaben durch die Menschen, die ihr bestimmt. Auf dem gemeinsamen Server oder auf eurem eigenen.',
+    'meta.title': 'DesKilo — unabhängige Betriebe, verbundene Menschen',
+    'meta.desc': 'Freie, quelloffene App für Coworking-Spaces, Studios, Praxen, Läden und Vereine. „Ich“ gibt jedem Menschen einen eigenen Ort über alle Betriebe hinweg, zu denen er gehört; eine Organisation führt ihre Häuser im Ausland, jedes in seiner eigenen Währung. Auf dem gemeinsamen Server oder auf eurem eigenen.',
     'plan.count': '{n} von {t} Plätzen frei',
     'plan.booked': '{d} gehört dir',
     'plan.released': '{d} freigegeben',
@@ -404,8 +404,8 @@ window.DESKILO_I18N = {
     'nav.theme': 'Hell oder dunkel',
     'nav.menu': 'Menü',
     'hero.chip': 'Frei und quelloffen · keine Lizenzgebühr',
-    'hero.title': 'Euer Coworking-Space,<br><span class="grad">gemeinsam betrieben.</span>',
-    'hero.lead': 'Bucht einen Platz auf einem Live-Raumplan, gebt jedem Mitglied dasselbe transparente Konto, das die Admins sehen, und lasst die Menschen, die eure Gemeinschaft bestimmt, das Wichtige freigeben. Auf Smartphone, Tablet oder im Browser — auf dem gemeinsamen Server oder auf eurem eigenen.',
+    'hero.title': 'Unabhängige Betriebe,<br><span class="grad">verbundene Menschen.</span>',
+    'hero.lead': 'Eine App für Coworking-Spaces, Studios, Praxen, Läden und Vereine. „Ich“ gibt jedem Menschen einen eigenen Ort über alle Betriebe hinweg, zu denen er gehört, und eine Organisation führt ihre Häuser im Ausland, jedes in seiner eigenen Währung. Freie Software unter der AGPL, in eurer Sprache, auf dem gemeinsamen Server oder auf eurem eigenen.',
     'hero.demo': 'Demo ausprobieren',
     'hero.start': 'Euren Space anlegen',
     'hero.hint': 'Kein Konto nötig: Die Demo öffnet mit einem kurzen Hinweis, und nichts, was ihr dort tut, verlässt euer Gerät.',
@@ -687,8 +687,8 @@ window.DESKILO_I18N = {
   },
 
   es: {
-    'meta.title': 'DesKilo — la app de coworking que pertenece a tu comunidad',
-    'meta.desc': 'App libre y gratuita para gestionar un espacio de coworking en comunidad: un plano en vivo para reservar, una cuenta transparente para cada miembro, facturas y gastos compartidos, aprobaciones por las personas que elijáis. En el servidor compartido o en el vuestro.',
+    'meta.title': 'DesKilo — negocios independientes, personas conectadas',
+    'meta.desc': 'App libre y gratuita para espacios de coworking, estudios, consultas, tiendas y asociaciones. «Yo» da a cada persona su propio lugar en todos los negocios a los que pertenece; una organización gestiona sus casas en el extranjero, cada una en su propia moneda. En el servidor compartido o en el vuestro.',
     'plan.count': '{n} de {t} puestos libres',
     'plan.booked': '{d} es tuyo',
     'plan.released': '{d} liberado',
@@ -738,8 +738,8 @@ window.DESKILO_I18N = {
     'nav.theme': 'Modo claro u oscuro',
     'nav.menu': 'Menú',
     'hero.chip': 'Libre y de código abierto · sin licencia de pago',
-    'hero.title': 'Tu espacio de coworking,<br><span class="grad">gestionado en comunidad.</span>',
-    'hero.lead': 'Reserva un puesto en un plano en vivo, da a cada miembro la misma cuenta transparente que ven los administradores y deja que las personas que tu comunidad designa aprueben lo importante. En el móvil, la tableta o el navegador — en el servidor compartido o en el vuestro.',
+    'hero.title': 'Negocios independientes,<br><span class="grad">personas conectadas.</span>',
+    'hero.lead': 'Una sola app para espacios de coworking, estudios, consultas, tiendas y asociaciones. «Yo» da a cada persona su propio lugar en todos los negocios a los que pertenece, y una organización gestiona sus casas en el extranjero, cada una en su propia moneda. Software libre bajo la AGPL, en tu idioma, en el servidor compartido o en el vuestro.',
     'hero.demo': 'Probar la demo',
     'hero.start': 'Crear tu espacio',
     'hero.hint': 'No hace falta cuenta: la demo se abre con una nota breve, y nada de lo que hagas allí sale de tu dispositivo.',
@@ -1021,8 +1021,8 @@ window.DESKILO_I18N = {
   },
 
   it: {
-    'meta.title': 'DesKilo — l’app di coworking che appartiene alla tua comunità',
-    'meta.desc': 'App libera e gratuita per gestire insieme uno spazio di coworking: una pianta dal vivo per prenotare, un conto trasparente per ogni membro, fatture e spese condivise, approvazioni dalle persone che scegliete. Sul server condiviso o sul vostro.',
+    'meta.title': 'DesKilo — attività indipendenti, persone connesse',
+    'meta.desc': 'App libera e gratuita per spazi di coworking, studi, ambulatori, negozi e associazioni. «Io» dà a ogni persona il suo posto in tutte le attività di cui fa parte; un’organizzazione gestisce le sue case all’estero, ognuna nella propria valuta. Sul server condiviso o sul vostro.',
     'plan.count': '{n} posti liberi su {t}',
     'plan.booked': '{d} è tuo',
     'plan.released': '{d} liberato',
@@ -1072,8 +1072,8 @@ window.DESKILO_I18N = {
     'nav.theme': 'Tema chiaro o scuro',
     'nav.menu': 'Menu',
     'hero.chip': 'Libero e open source · nessuna licenza a pagamento',
-    'hero.title': 'Il tuo spazio di coworking,<br><span class="grad">gestito insieme.</span>',
-    'hero.lead': 'Prenota una postazione su una pianta dal vivo, dai a ogni membro lo stesso conto trasparente che vedono gli amministratori e lascia che le persone indicate dalla tua comunità approvino ciò che conta. Su telefono, tablet o browser — sul server condiviso o sul vostro.',
+    'hero.title': 'Attività indipendenti,<br><span class="grad">persone connesse.</span>',
+    'hero.lead': 'Una sola app per spazi di coworking, studi, ambulatori, negozi e associazioni. «Io» dà a ogni persona il suo posto in tutte le attività di cui fa parte, e un’organizzazione gestisce le sue case all’estero, ognuna nella propria valuta. Software libero con licenza AGPL, nella tua lingua, sul server condiviso o sul vostro.',
     'hero.demo': 'Prova la demo',
     'hero.start': 'Crea il tuo spazio',
     'hero.hint': 'Nessun account necessario: la demo si apre con una breve nota, e nulla di ciò che fai lì lascia il tuo dispositivo.',

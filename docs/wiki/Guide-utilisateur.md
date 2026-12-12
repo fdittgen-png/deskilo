@@ -77,7 +77,7 @@ Dans ce chapitre :
 - [Profils : un compte, plusieurs espaces](#profils--un-compte-plusieurs-espaces)
 - [S'orienter dans l'application](#sorienter-dans-lapplication)
 - [La carte Premiers pas et les astuces](#la-carte-premiers-pas-et-les-astuces)
-- [Préparer un espace avec le questionnaire de mise en place](#préparer-un-espace-avec-le-questionnaire-de-mise-en-place)
+- [Configurer une entreprise avec le guide de configuration de l'application](#configurer-une-entreprise-avec-le-guide-de-configuration-de-lapplication)
 
 <!-- anchor: user.start.what-is -->
 ### Ce qu'est DesKilo et qui fait quoi
@@ -288,7 +288,7 @@ Vous animez une communauté et voulez un espace bien à vous. Vous en devenez au
 - Si la réponse se perd en chemin, l'application conserve votre saisie et propose **Relancer telle quelle** : vous ne créez donc jamais l'espace deux fois.
 - Le nouvel espace s'ouvre dès qu'il existe. Sa mise en place est détaillée dans les chapitres destinés aux propriétaires.
 
-**Voir aussi:** [Préparer un espace avec le questionnaire de mise en place](#préparer-un-espace-avec-le-questionnaire-de-mise-en-place) · [L'identifiant de l'espace](#lid-de-lespace)
+**Voir aussi:** [Configurer une entreprise avec le guide de configuration de l'application](#configurer-une-entreprise-avec-le-guide-de-configuration-de-lapplication) · [L'identifiant de l'espace](#lid-de-lespace)
 
 <!-- anchor: user.start.find -->
 ### Trouver un espace
@@ -513,27 +513,25 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 **Voir aussi:** [Rétablir les astuces](#rétablir-les-astuces) · [S'orienter dans l'application](#sorienter-dans-lapplication)
 
 <!-- anchor: user.start.questionnaire -->
-### Préparer un espace avec le questionnaire de mise en place
+### Configurer une entreprise avec le guide de configuration de l'application
 
 **Public:** Propriétaire
 
-Vous êtes sur le point d'ouvrir un espace et avez beaucoup de décisions à prendre : à quoi ressemble une réservation, combien coûte un mois, ce que doit dire une facture. Le questionnaire de mise en place vous permet de les prendre toutes d'un coup, avant de commencer, sur grand écran et, si vous le souhaitez, avec votre comptable ou votre conseil d'administration.
+Configurez votre entreprise directement dans DesKilo. Le guide de configuration s'adapte au type d'activité, aux fonctionnalités choisies et aux réglages enregistrés.
 
 **Étapes**
 
-1. Ouvrez le questionnaire dans un navigateur : [setup.html](https://fdittgen-png.github.io/deskilo/setup.html). Il n'y a rien à installer et aucun compte à créer.
-2. Répondez aux étapes dans l'ordre : *Identité*, *Fonctionnalités*, *Disponibilité*, *Plan*, *Abonnements*, *Identité légale et TVA*, *Services et accessoires*, *Instructions de paiement*, *Rôles et validations*, *Membres et invitations*. Chaque étape ne pose que les questions que vos réponses précédentes rendent possibles.
-3. Lisez le *Récapitulatif des fonctionnalités* et décochez ce que vous ne voulez pas : cette fonctionnalité démarre désactivée dans l'application et rien à son sujet n'est exporté.
-4. À l'étape *Vérifier et exporter*, corrigez les points bloquants, puis touchez **Exporter le XML**.
-5. Dans l'application, ouvrez les réglages de l'espace et choisissez **Importer l'espace (XML)** pour créer les réglages, les accessoires et le plan.
-6. Conservez le fichier. *Charger un fichier…* rétablit vos réponses plus tard, et **Réinitialiser** repart de zéro.
+1. Créez ou ouvrez votre espace dans l'application.
+2. Ouvrez le guide de configuration depuis le menu de l'espace.
+3. Choisissez l'objectif qui vous concerne et passez en revue les tâches requises.
+4. Suivez l'action recommandée pour configurer les réglages concernés, puis enregistrez-les.
+5. Vérifiez l'état de préparation et résolvez les tâches bloquées ou non vérifiées avant de commencer pour de vrai.
 
 **Bon à savoir**
 
-- Vos réponses sont enregistrées dans votre propre navigateur et ne sont envoyées nulle part. Vous pouvez fermer l'onglet et revenir.
-- Le fichier est en texte brut : laissez les jetons et les clés vides et saisissez-les plutôt dans l'application.
-- Chaque question indique où se trouve le réglage dans l'application, ce qui vous permet de terminer le reste écran par écran.
-- Le sauter ne coûte rien : chaque réponse est un réglage que vous pourrez faire ou modifier plus tard dans l'application.
+- La progression reflète la configuration enregistrée, pas la simple visite d'une tâche.
+- Les tâches dépendent du type d'activité, des processus activés et des droits.
+- Le guide de mise en place en ligne est une documentation, pas un formulaire de configuration séparé.
 
 **Voir aussi:** [Créer un espace](#créer-un-espace) · [Importer l'espace (XML)](#importer-lespace-xml)
 
@@ -8191,6 +8189,7 @@ Les assistants sont autorisés par couches, pour qu'une personne ne puisse pas e
 - L'autorisation expire ; l'écran indique les jours restants et vous la demandez à nouveau.
 - Une demande confirmée suit toujours les règles de validation de l'espace.
 - Sans autre administrateur de la base, l'opérateur autorise l'accès, avec un motif, pour 30 jours au plus.
+- Sous **Adresse de l'appelant**, l'opérateur indique quel en-tête de requête donne l'adresse d'un visiteur de la recherche de disponibilités : **Derrière Cloudflare**, **Votre proxy** ou **Aucun**. La limite par visiteur ne lit que cet en-tête ; avec **Aucun**, seul le plafond de chaque entreprise s'applique.
 
 **Voir aussi:** [Ce que les assistants peuvent faire](#ce-que-les-assistants-peuvent-faire-dans-un-espace)
 
