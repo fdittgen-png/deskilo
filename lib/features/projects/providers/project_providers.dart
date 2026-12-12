@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../workspace/providers/operation_context_providers.dart';
+import '../data/project_command.dart';
+import '../data/project_repository.dart';
+import '../domain/project.dart';
+
+export '../data/project_command.dart' show ProjectCommand, ProjectRow;
+
+/// The projects door of the selected workspace's server; the Demo answers it
+/// from memory.
+final projectCommandProvider = Provider<ProjectCommand>((ref) {
+  final client = ref.watch(selectedWorkspaceClientProvider);
+  return (w, op, data) async => await client.rpc<ProjectRow>(
+    'project_work_v1',
+    params: {'w': w, 'op': op, 'data': data},
+  );
+});
+
+final projectRepositoryProvider = Provider<ProjectRepository>(
+  (ref) => ProjectRepository(ref.watch(projectCommandProvider)),
+);
+
+/// The projects and entries of one workspace.
+final projectBookProvider = FutureProvider.autoDispose
+    .family<ProjectBook, String>(
+      (ref, workspace) => ref.watch(projectRepositoryProvider).book(workspace),
+    );

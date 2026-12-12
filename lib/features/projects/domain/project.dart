@@ -1,0 +1,124 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// A freelance project and what is recorded on it: scheduled events, billable
+// time, sales, purchases and the partners who work on it. Days are the
+// server's `yyyy-mm-dd` strings, so they compare as text.
+
+/// What one editor files: a project, or one kind of entry on a project.
+enum ProjectKind {
+  project('Project'),
+  event('Event'),
+  time('Time'),
+  sale('Sale'),
+  purchase('Purchase'),
+  partner('Partner');
+
+  const ProjectKind(this.wire);
+
+  /// The server's name of the kind.
+  final String wire;
+
+  /// The kinds a person adds to an open project, in the order offered.
+  static const added = [time, sale, purchase, partner];
+
+  /// The entry kind the server named [wire], or null for one this app does
+  /// not know.
+  static ProjectKind? fromWire(String wire) {
+    for (final kind in values) {
+      if (kind.wire == wire) return kind;
+    }
+    return null;
+  }
+}
+
+/// The unit a project's planned length is given in.
+enum ProjectDurationUnit { hours, days, weeks, months }
+
+/// A project of one customer, with its period and its optional limits.
+class Project {
+  const Project({
+    required this.id,
+    required this.title,
+    required this.category,
+    required this.customer,
+    required this.starts,
+    this.ends,
+    this.hours,
+    this.budget,
+  });
+
+  final String id, title, category, starts;
+
+  /// The billing customer's subject id.
+  final String? customer;
+
+  /// The last day, included; null while the project is open-ended.
+  final String? ends;
+
+  /// The planned hours and the net sales budget; null means no limit.
+  final num? hours, budget;
+}
+
+/// One entry on a project.
+class ProjectEntry {
+  const ProjectEntry({
+    required this.id,
+    required this.project,
+    required this.kind,
+    required this.label,
+    required this.day,
+    required this.minutes,
+    this.atTime,
+    this.supplier,
+    this.sell,
+    this.cost,
+    this.invoice,
+    this.bill,
+  });
+
+  final String id, project, label, day;
+  final ProjectKind kind;
+  final int minutes;
+
+  /// When it shows on the calendar; null for an entry with no time.
+  final DateTime? atTime;
+  final String? supplier;
+
+  /// The customer's net price (per hour for time) and the supplier's gross.
+  final num? sell, cost;
+
+  /// The sales draft and the supplier bill made from it, once made.
+  final String? invoice, bill;
+
+  /// No document was made from it yet: it may still be billed or removed.
+  bool get open => invoice == null && bill == null;
+
+  /// A draft may be made from it: time, a sale or a purchase.
+  bool get billable =>
+      open && kind != ProjectKind.partner && kind != ProjectKind.event;
+
+  /// A scheduled event that may become billable time.
+  bool get loggable => open && kind == ProjectKind.event;
+
+  /// Billing it makes a supplier bill beside the sales draft.
+  bool get makesBothDrafts =>
+      supplier != null && kind != ProjectKind.purchase;
+}
+
+/// Every project of a workspace and every entry on them, as read.
+class ProjectBook {
+  const ProjectBook({required this.projects, required this.entries});
+
+  final List<Project> projects;
+  final List<ProjectEntry> entries;
+
+  Project? project(String? id) =>
+      id == null ? null : projects.where((p) => p.id == id).firstOrNull;
+
+  List<ProjectEntry> entriesOf(String? project) =>
+      entries.where((e) => e.project == project).toList();
+
+  /// The entries that show on the calendar on [day] (`yyyy-mm-dd`).
+  List<ProjectEntry> timedOn(String day) =>
+      entries.where((e) => e.atTime != null && e.day == day).toList();
+}

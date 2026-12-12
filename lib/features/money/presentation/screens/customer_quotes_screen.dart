@@ -8,7 +8,6 @@
 // customer, state, validity and amount as columns (cards on a phone), a
 // filter, the states as chips and the total per currency.
 import 'package:flutter/material.dart';
-import '../../../projects/projects.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -26,6 +25,7 @@ import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
+import '../../../projects/presentation/project_button.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/standalone_invoice.dart' show StandaloneLine;
 import '../../providers/billing_customer_providers.dart';

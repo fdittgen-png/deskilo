@@ -6,8 +6,6 @@
 // reload or a link opens the same thing; the keys T, ← →, D / W / M and N come
 // from the registry. Below the large window class the calendar branch draws
 // the phone's hub instead (unchanged).
-import '../../features/reservations/presentation/resource_agenda.dart';
-import '../../features/projects/projects.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -30,6 +28,8 @@ import '../../features/calendar/presentation/screens/calendar_hub_screen.dart';
 import '../../features/calendar/providers/calendar_view_request.dart';
 import '../../features/events/presentation/widgets/calendar_decisions.dart'
     show pendingAlertCount;
+import '../../features/projects/presentation/project_button.dart';
+import '../../features/reservations/presentation/resource_agenda.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import 'desk_calendar.dart';

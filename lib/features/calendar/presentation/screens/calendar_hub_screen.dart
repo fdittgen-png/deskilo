@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo/features/reservations/presentation/resource_agenda.dart';
-import '../../../projects/projects.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -23,6 +22,7 @@ import '../../../../core/ui/controls_feed_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/presentation/widgets/calendar_decisions.dart';
+import '../../../projects/presentation/project_button.dart';
 import '../../../task_recorder/application/booking_observation.dart'
     show dateRelation;
 import '../../../task_recorder/application/calendar_observation.dart';
