@@ -3,11 +3,11 @@
 // #3293 — who the fake's conversations and notes are for: the rules of
 // my_conversations, send_conversation_message (0313) and
 // can_read_member_note, applied to whoever the Demo persona is.
-import 'package:deskilo/features/directory/domain/messenger_kinds.dart' show MessageContextKind;
 import 'package:deskilo/features/workspace/domain/conversation.dart';
 import 'package:deskilo/features/workspace/domain/member_note.dart';
 
 import 'fake_conversations.dart';
+import 'messenger/demo_messenger_domain.dart' show MessageContextKind;
 
 extension DemoConversationVisibility on FakeConversations {
   /// #3293 — [c] as my_conversations answers the signed-in member, or
