@@ -7,6 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../backend/connected_installations.dart';
 import '../../backend/context_clients.dart';
+import '../../data/server_names.dart';
 import '../../net/net_timeouts.dart';
 import '../../public_network/public_network_negotiator.dart';
 import '../instance_network.dart';
@@ -26,7 +27,7 @@ Future<PersonalHomeFacts> probePersonalHome(
   try {
     final profile = readPublicDescriptor(
       await client
-          .rpc<Object?>('public_network_descriptor')
+          .rpc<Object?>(ServerRpc.publicNetworkDescriptor)
           .timeout(NetTimeouts.serverRead),
     );
     final id = await readInstallationId(client)

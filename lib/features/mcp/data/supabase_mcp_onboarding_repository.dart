@@ -86,7 +86,7 @@ class SupabaseMcpOnboardingRepository implements McpOnboardingRepository {
   /// before 1151 has no such key, and states nothing.
   @override
   Future<CallerAddressHeader?> callerAddressHeader() async {
-    final descriptor = await _client.rpc<Object?>('public_network_descriptor');
+    final descriptor = await _client.rpc<Object?>(ServerRpc.publicNetworkDescriptor);
     return descriptor is Map
         ? CallerAddressHeader.fromWire(descriptor['caller_address_header'])
         : null;
