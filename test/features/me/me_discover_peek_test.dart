@@ -2,11 +2,14 @@
 //
 // #4921 S7 -- Me › Discover: Le Quai Numérique opens in Me's peek (a panel beside the list at 1440, a tall sheet at
 // 390), the list stays where it was, Esc closes the panel, and Write to the hosts opens the inquiry sheet from the
-// peek. Every fake is set here.
+// peek. Classes are one of Discover's pills, and their directory opens in the same peek (#4921 S9). Every fake is set
+// here.
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:deskilo/features/me/presentation/kit/me_tokens.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
+import 'package:deskilo/features/sessions/presentation/class_directory_panel.dart';
+import 'package:deskilo/features/sessions/providers/class_directory_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,6 +45,18 @@ Future<void> _discover(WidgetTester tester, Size size) async {
   await tester.pumpAndSettle();
   await tester.tap(_view);
   await tester.pumpAndSettle();
+}
+
+/// A directory with no class yet: what the peek holds is the directory, not its classes.
+class _NoClasses implements ClassDirectory {
+  @override
+  Future<ClassFeed> read(int offset, {String? booking}) async => const ClassFeed();
+
+  @override
+  Future<void> publish(String workspace, String kind, String? id, String value) async {}
+
+  @override
+  Future<void> reserve(String workspace, String id, String? cancel) async {}
 }
 
 Finder _inPeek(Finder finder) =>
@@ -92,4 +107,23 @@ void main() {
     expect(_key('me-peek'), findsNothing);
     expect(_view, findsOneWidget);
   });
+
+  for (final (name, size) in [('a desk (1440)', _desk), ('a phone (390)', _phone)]) {
+    testWidgets('on $name, the Classes pill opens the class directory in the peek', (tester) async {
+      final router = await pumpMeApp(
+        tester,
+        workspace: FakeWorkspaceRepository(workspaces: []),
+        directory: FakeDirectoryRepository()..cards.add(_quai),
+        size: size,
+        extraOverrides: [
+          personalShellEnabledProvider.overrideWithValue(true),
+          classDirectoryProvider.overrideWith((ref, _) => _NoClasses()),
+        ],
+      );
+      await goTo(tester, router, '/me/discover');
+      await tester.tap(_key('me-discover-classes'));
+      await tester.pumpAndSettle();
+      expect(_inPeek(find.byType(ClassDirectoryBody)), findsOneWidget);
+    });
+  }
 }

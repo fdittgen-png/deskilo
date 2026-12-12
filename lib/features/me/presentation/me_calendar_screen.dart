@@ -336,7 +336,10 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
     // A class key names a booking. A teaching key names the session itself.
     final title = meCalendarTitleOf(context.l10n, item);
     if (item.kind == MeCalendarKind.attendedClass && item.at.isAfter(ref.read(clockProvider).now())) {
-      await openClassBooking(context, item.id, title);
+      await MePeek.show<void>(
+        context,
+        builder: (_) => ClassDirectoryBody(workspace: null, title: title, booking: item.id),
+      );
       if (mounted) ref.invalidate(meCalendarProvider);
       return;
     }
