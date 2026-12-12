@@ -305,23 +305,13 @@ class _Week extends ConsumerWidget {
             ).actions,
     );
     // #4837 -- a week of every column that does not fit shows one at a time, picked above the grid
-    final grid = LayoutBuilder(
-      builder: (context, box) {
-        final shown = plannerShownColumns(
-          columns,
-          address.focus,
-          fits: DeskPlannerGrid.fits(box.maxWidth, visible.length, columns.length),
-          held: plannerColumnLoad(read.sessions.where((s) => visible.contains(calendar.dateOf(s.startsAt))), source),
-        );
-        if (columns.length < 2) return gridOf(shown);
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            PlannerColumnPick(columns: columns, shown: shown, onPick: (f) => context.go(address.copyWith(focus: () => f).location)),
-            Expanded(child: gridOf(shown)),
-          ],
-        );
-      },
+    final grid = PlannerColumnsBoard(
+      columns: columns,
+      focus: address.focus,
+      days: visible.length,
+      load: plannerColumnLoad(read.sessions.where((s) => visible.contains(calendar.dateOf(s.startsAt))), source),
+      grid: gridOf,
+      onPick: (f) => context.go(address.copyWith(focus: () => f).location),
     );
     if (!editing.ready) return grid;
     final words = PlanChangeWords(

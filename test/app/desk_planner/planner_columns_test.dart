@@ -3,15 +3,13 @@
 // #4837 -- the week planner at a desk width: a week of every room that does not fit shows one room at a time (the busiest by
 // default, any other or all of them from the strip above the grid, kept in the address by the room's id), every day of the
 // week stays on screen, a class is moved with the draft beside the grid and the move discarded leaves it where it was. With no
-// change in the draft the panel says how many classes are published on the days shown, apart from the draft. A month is read
-// whole, page after page, whatever the server's page size.
+// change in the draft the panel says how many classes are published on the days shown, apart from the draft.
 import 'package:deskilo/app/desk_planner/desk_planner_draft.dart';
 import 'package:deskilo/app/desk_planner/desk_planner_edits.dart';
 import 'package:deskilo/app/desk_planner/desk_planner_page.dart';
 import 'package:deskilo/app/desk_planner/planner_column_pick.dart';
 import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/core/l10n/context_l10n.dart';
-import 'package:deskilo/features/sessions/data/supabase_session_booking.dart' show readEveryPage;
 import 'package:deskilo/features/sessions/domain/session_plan.dart';
 import 'package:deskilo/features/sessions/providers/session_plan_providers.dart';
 import 'package:deskilo/l10n/app_localizations_de.dart';
@@ -126,38 +124,6 @@ void main() {
       expect(find.byKey(const ValueKey('planner-copy-week')), findsOneWidget);
       await panel(3, const Locale('fr'));
       expect(find.text(AppLocalizationsFr().sessionPlannerPublishedCount(3)), findsOneWidget);
-    });
-  });
-
-  group('a month read whole', () {
-    /// A server holding [rows] rows that answers at most [maxRows] per request, counting its requests.
-    ({Future<List<int>> Function(int, int) page, List<int> calls}) server(int rows, int maxRows) {
-      final calls = <int>[];
-      return (
-        calls: calls,
-        page: (from, to) async {
-          calls.add(from);
-          final end = [to + 1, from + maxRows, rows].reduce((x, y) => x < y ? x : y);
-          return from >= end ? <int>[] : [for (var i = from; i < end; i++) i];
-        },
-      );
-    }
-
-    test('2,500 classes past a server page of 1,000 come back whole and in order', () async {
-      final s = server(2500, 1000);
-      final got = await readEveryPage(s.page);
-      expect(got, List.generate(2500, (i) => i));
-      expect(s.calls, [0, 1000, 2000, 2500]);
-    });
-
-    test('a server page smaller than asked only means more pages', () async {
-      final s = server(1200, 500);
-      expect(await readEveryPage(s.page), hasLength(1200));
-    });
-
-    test('nothing to read is one request; past the cap the read is refused, never cut short', () async {
-      expect(await readEveryPage(server(0, 1000).page), isEmpty);
-      await expectLater(readEveryPage(server(30, 10).page, size: 10, cap: 20), throwsStateError);
     });
   });
 

@@ -455,6 +455,6 @@
   "sessionTimetableAddOn": "Ajouter un cours le {day}",
   "sessionPlannerKeptTitle": "Dates réservées gardées telles quelles",
   "sessionPlannerKeptBody": "Quelqu'un a réservé ces dates : elles gardent leur ancienne heure, leur salle et leur intervenant. Modifiez-les une à une si elles doivent changer aussi.",
-  "sessionPlannerPublishedCount": "{count, plural, =0{Aucun cours publié ces jours-là} =1{1 cours publié ces jours-là} other{{count} cours publiés ces jours-là}}",
+  "sessionPlannerPublishedCount": "{count, plural, =0{Aucun cours publié ces jours-là} one{1 cours publié ces jours-là} other{{count} cours publiés ces jours-là}}",
   "sessionPlannerAllColumns": "Tous"
 }

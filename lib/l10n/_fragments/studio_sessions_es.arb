@@ -455,6 +455,6 @@
   "sessionTimetableAddOn": "Añadir una clase el {day}",
   "sessionPlannerKeptTitle": "Fechas reservadas sin cambios",
   "sessionPlannerKeptBody": "Alguien reservó estas fechas, así que conservan su hora, su sala y su profesional anteriores. Cámbielas una a una si también deben cambiar.",
-  "sessionPlannerPublishedCount": "{count, plural, =0{Ninguna clase publicada en estos días} =1{1 clase publicada en estos días} other{{count} clases publicadas en estos días}}",
+  "sessionPlannerPublishedCount": "{count, plural, =0{Ninguna clase publicada en estos días} one{1 clase publicada en estos días} other{{count} clases publicadas en estos días}}",
   "sessionPlannerAllColumns": "Todos"
 }

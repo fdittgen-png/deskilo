@@ -8,6 +8,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/data/paged_fetch.dart' show fetchAllPages;
 import '../../../core/data/retry.dart';
 import '../domain/session_booking.dart';
 import '../domain/session_plan.dart';
@@ -124,28 +125,12 @@ class SupabaseSessionBooking implements SessionBookingPort {
       );
 }
 
-/// #4837 -- how many rows the planner asks for at a time. The server answers at most its own `max_rows` per request (1000 by
-/// default), so a month is read page after page until a page comes back empty: a smaller server limit only means more pages.
-const _planPage = 1000;
-
 /// #4837 -- the most sessions one read of the planner takes: far above a busy month; past it the read fails, never cut short.
 const _planRowCap = 50000;
 
-/// #4837 -- every row [page] answers, read from offset 0 by the pages' own lengths until one is empty; throws [StateError] past
-/// [cap] rows rather than return part of them.
-@visibleForTesting
-Future<List<T>> readEveryPage<T>(Future<List<T>> Function(int from, int to) page, {int size = _planPage, int cap = _planRowCap}) async {
-  final out = <T>[];
-  while (true) {
-    final rows = await page(out.length, out.length + size - 1);
-    if (rows.isEmpty) return out;
-    out.addAll(rows);
-    if (out.length > cap) throw StateError('more than $cap rows: the read is refused rather than cut short');
-  }
-}
-
 /// #3636 -- the planner's week: every member reads the business's sessions (sessions_select), the planner's route asks
-/// the right to manage the services. Drafts are left out. #4837 -- a month is read whole, page by page, in a stable order.
+/// the right to manage the services. Drafts are left out. #4837 -- a month is read whole, page by page in a stable order
+/// ([fetchAllPages]): the server answers at most its own page size per request, so one request could cut a busy month short.
 class SupabaseSessionPlan implements SessionPlanReader {
   SupabaseSessionPlan(this._client);
 
@@ -153,23 +138,21 @@ class SupabaseSessionPlan implements SessionPlanReader {
 
   @override
   Future<List<PlannedSession>> sessions(String workspaceId, {required DateTime from, required DateTime to}) async {
-    final rows = await readEveryPage(
-      (first, last) => retryTransient(
-        'session_plan_week',
-        () => _client
-            .from(sessionsTable)
-            .select(
-              'id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, state, revision, entry_id, '
-              'recurrence_date, services(name)',
-            )
-            .eq('workspace_id', workspaceId)
-            .neq('state', PlannedSessionState.draft.wire)
-            .gte('starts_at', from.toUtc().toIso8601String())
-            .lt('starts_at', to.toUtc().toIso8601String())
-            .order('starts_at', ascending: true)
-            .order('id', ascending: true)
-            .range(first, last),
-      ),
+    final rows = await fetchAllPages(
+      table: sessionsTable,
+      maxRows: _planRowCap,
+      build: () => _client
+          .from(sessionsTable)
+          .select(
+            'id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, state, revision, entry_id, '
+            'recurrence_date, services(name)',
+          )
+          .eq('workspace_id', workspaceId)
+          .neq('state', PlannedSessionState.draft.wire)
+          .gte('starts_at', from.toUtc().toIso8601String())
+          .lt('starts_at', to.toUtc().toIso8601String())
+          .order('starts_at', ascending: true)
+          .order('id', ascending: true),
     );
     return [for (final row in rows) plannedSessionOf(row)];
   }

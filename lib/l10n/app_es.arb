@@ -21979,7 +21979,7 @@
   "sessionPlannerPublish": "Publicar",
   "sessionPlannerPublishLost": "No llegó ninguna respuesta. Publique de nuevo: nada se aplica dos veces.",
   "sessionPlannerPublished": "{count, plural, one{{count} cambio publicado} other{{count} cambios publicados}}",
-  "sessionPlannerPublishedCount": "{count, plural, =0{Ninguna clase publicada en estos días} =1{1 clase publicada en estos días} other{{count} clases publicadas en estos días}}",
+  "sessionPlannerPublishedCount": "{count, plural, =0{Ninguna clase publicada en estos días} one{1 clase publicada en estos días} other{{count} clases publicadas en estos días}}",
   "sessionPlannerRemoveChange": "Quitar este cambio",
   "sessionPlannerRoomBooked": "Sala reservada",
   "sessionPlannerSessionTitle": "{service} el {date}",

@@ -59471,7 +59471,7 @@ abstract class AppLocalizations {
   /// #4837 the week planner at the desk: classes published on the days shown, apart from the draft
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{No class published on these days} =1{1 class published on these days} other{{count} classes published on these days}}'**
+  /// **'{count, plural, =0{No class published on these days} one{1 class published on these days} other{{count} classes published on these days}}'**
   String sessionPlannerPublishedCount(int count);
 
   /// #3636 the week planner at the desk: its draft and its publication

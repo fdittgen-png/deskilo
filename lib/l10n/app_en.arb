@@ -48800,7 +48800,7 @@
       }
     }
   },
-  "sessionPlannerPublishedCount": "{count, plural, =0{No class published on these days} =1{1 class published on these days} other{{count} classes published on these days}}",
+  "sessionPlannerPublishedCount": "{count, plural, =0{No class published on these days} one{1 class published on these days} other{{count} classes published on these days}}",
   "@sessionPlannerPublishedCount": {
     "description": "#4837 the week planner at the desk: classes published on the days shown, apart from the draft",
     "placeholders": {
