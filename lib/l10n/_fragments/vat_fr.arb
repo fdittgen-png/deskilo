@@ -15,6 +15,7 @@
   "vatRatesTile": "Taux de TVA",
   "vatAccountField": "Compte de TVA",
   "vatAccountHint": "Compte où l'export comptable enregistre la TVA collectée. Vide = 445710.",
+  "vatAccountHintOther": "Compte où l'export comptable enregistre la TVA collectée.",
   "vatServiceRate": "Taux de TVA",
   "vatServiceRateDefault": "Taux par défaut de l'espace",
   "vatPdfNet": "Total HT",

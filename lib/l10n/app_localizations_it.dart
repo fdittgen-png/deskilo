@@ -19978,11 +19978,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoiceLegalRegistrationField => 'Registro delle imprese';
 
   @override
-  String get invoiceLegalRegistrationHint => 'es. RCS Saint-Brieuc 680 357 910';
+  String invoiceLegalRegistrationHint(String example) {
+    return 'es. $example';
+  }
 
   @override
   String get invoiceLegalRegistrationHintAssociation =>
       'es. RNA W123456789 · SIRET se assegnato';
+
+  @override
+  String get invoiceLegalRegistrationHintOther =>
+      'es. il registro e il numero con cui l\'impresa è iscritta';
 
   @override
   String get invoiceLegalSection => 'Menzioni di fatturazione';
@@ -51279,6 +51285,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get vatAccountHint =>
       'Conto su cui l\'esportazione contabile registra l\'IVA incassata. Vuoto = 445710.';
+
+  @override
+  String get vatAccountHintOther =>
+      'Conto su cui l\'esportazione contabile registra l\'IVA incassata.';
 
   @override
   String get vatAddRate => 'Aggiungi un\'aliquota';

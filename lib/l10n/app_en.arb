@@ -25983,13 +25983,23 @@
   "@invoiceLegalRegistrationField": {
     "description": "Legal invoice mentions (#480)"
   },
-  "invoiceLegalRegistrationHint": "e.g. RCS Saint-Brieuc 680 357 910",
+  "invoiceLegalRegistrationHint": "e.g. {example}",
   "@invoiceLegalRegistrationHint": {
-    "description": "Legal invoice mentions (#480)"
+    "description": "#4833 the trade register example of the business's country, as its add-on gives it",
+    "placeholders": {
+      "example": {
+        "type": "String",
+        "example": "Amtsgericht Charlottenburg, HRB 123456"
+      }
+    }
   },
   "invoiceLegalRegistrationHintAssociation": "e.g. RNA W123456789 · SIRET if assigned",
   "@invoiceLegalRegistrationHintAssociation": {
     "description": "Association invoicing + VAT regime gate (#484)"
+  },
+  "invoiceLegalRegistrationHintOther": "e.g. the register and the number the business is entered under",
+  "@invoiceLegalRegistrationHintOther": {
+    "description": "#4833 the trade register hint for a business in a country without its own example"
   },
   "invoiceLegalSection": "Invoice mentions",
   "@invoiceLegalSection": {
@@ -65961,6 +65971,10 @@
   "vatAccountHint": "Where the accounting export books collected VAT. Empty = 445710.",
   "@vatAccountHint": {
     "description": "Explains the VAT account and its default"
+  },
+  "vatAccountHintOther": "Where the accounting export books collected VAT.",
+  "@vatAccountHintOther": {
+    "description": "#4833 the VAT account hint outside France, where the export has no default account"
   },
   "vatAddRate": "Add a rate",
   "@vatAddRate": {
