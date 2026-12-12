@@ -9756,7 +9756,6 @@ const Set<String> uiLabelKeys = {
   'bookingNotAllowedError',
   'bookingNotCancellable',
   'bookingNotYours',
-  'bookingOnePlace',
   'bookingOnlyUpcoming',
   'bookingOpenDetails',
   'bookingOutsideHoursError',

@@ -2,7 +2,6 @@
 //
 // #4718 -- the wall device: a badge identified, and the act it asks (kiosk_act, 0043/0050), validated through the same
 // booking contract as every other entry point (#637).
-import '../../../codes/dk_code.dart';
 import '../demo_booking_refusal.dart';
 import 'demo_reservation_book.dart';
 import 'demo_reservation_rules.dart';
@@ -38,9 +37,8 @@ class DemoReservationKiosk {
     // #430: the one-place trigger refusing a kiosk walk-up while the badge member is active elsewhere -- pinned
     // substring.
     if (ask.badgeToken == 'busy-badge') {
-      throw demoBookingRefusal(
-        message: 'you already have a reservation in that period',
-        code: DkCode.dkk19,
+      throw demoOnePlaceRefusal(
+        _b.allowanceFor(_b.kioskMemberId ?? _b.myMemberId),
       );
     }
     final startsAt = ask.startsAt;

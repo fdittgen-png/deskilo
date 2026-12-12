@@ -13,7 +13,7 @@
   "@bookingNotAllowedError": {
     "description": "Refusal when the member does not hold makeReservations (#3269)"
   },
-  "bookingOnePlace": "Ha già una prenotazione in quel periodo — un posto alla volta.",
+  "bookingSimultaneousLimit": "{count, plural, one{Ha già una prenotazione in quel periodo — un posto alla volta.} other{Può avere {count} prenotazioni contemporaneamente, e in quel periodo ne ha già {count}.}}",
   "bookingCheckedInElsewhere": "Ha fatto check-in altrove — faccia prima il check-out lì.",
   "spaceNotWholeBookable": "Questo spazio non è configurato per la prenotazione intera — il proprietario attiva \"Prenotabile per intero\" nell'editor.",
   "levelFeatureOff": "Le prenotazioni di ufficio e piano sono disattivate nelle Funzionalità.",
