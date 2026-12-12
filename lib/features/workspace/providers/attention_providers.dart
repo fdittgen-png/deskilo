@@ -92,7 +92,11 @@ Future<List<Attention>> attention(Ref ref) async {
         subject: event.type.dbName,
         action: AttentionAction.decide,
         waitingSince: event.createdAt,
-        event: event, // #4825
+        about: (
+          memberId: event.subjectMemberId,
+          amountMinor: (event.payload['amount_cents'] as num?)?.toInt(),
+          on: DateTime.tryParse('${event.payload['starts_at'] ?? ''}'),
+        ), // #4825
       ),
     );
   }

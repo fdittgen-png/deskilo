@@ -189,7 +189,7 @@ void main() {
     }
   });
 
-  testWidgets('#4825 -- a decision names its subject: who and how much', (
+  testWidgets('#4825 -- a decision names its subject: how much, beside since when', (
     tester,
   ) async {
     await _pump(tester, [
@@ -198,22 +198,11 @@ void main() {
         subject: 'expense',
         action: AttentionAction.decide,
         waitingSince: _now,
-        event: WorkspaceEvent(
-          id: 'ev-1',
-          workspaceId: 'ws-1',
-          type: EventType.expense,
-          action: EventAction.created,
-          actorMemberId: 'member-2',
-          subjectMemberId: 'member-2',
-          payload: const {'amount_cents': 2450},
-          status: EventStatus.pending,
-          createdAt: _now,
-        ),
+        about: (memberId: 'member-2', amountMinor: 2450, on: null),
       ),
     ]);
     final tile = tester.widget<ListTile>(find.byType(ListTile));
     expect((tile.title! as Text).data, 'Decide: Expense');
-    expect((tile.subtitle! as Text).data, contains('submitted an expense of'));
     expect((tile.subtitle! as Text).data, contains('24.50'));
   });
 

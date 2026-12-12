@@ -33,8 +33,6 @@ import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/dictionary_labels.dart';
-import '../../../events/presentation/event_lines.dart';
-import '../../../plan/providers/floor_plan_providers.dart';
 import '../../domain/attention.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_permission.dart';
@@ -117,18 +115,19 @@ class AttentionRow extends ConsumerWidget {
     // English only where no localization is installed (a bare test app).
     final l10n = context.l10n;
     final since = appFormatOf(context).dates(DateShape.date).format(appFormatOf(context).wall(item.waitingSince));
-    // #4825 -- a decision names its subject: who, which place, how much.
-    final event = item.event;
+    // #4825 -- a decision names its subject: who, how much, which day.
+    final about = item.about;
     final waiting = l10n.attentionWaitingSince(since);
-    final subtitle = event == null
+    final format = appFormatOf(context);
+    final subtitle = about == null
         ? waiting
-        : '${eventLine(
-            l10n,
-            event,
-            ref.watch(memberNamesProvider).value ?? const {},
-            ref.watch(targetNamesProvider).value ?? const {},
-            appFormatOf(context).moneyIn(ref.watch(currentWorkspaceProvider).value?.currencyCode),
-          )} · $waiting';
+        : [
+            ref.watch(memberNamesProvider).value?[about.memberId] ?? '',
+            if (about.amountMinor case final amount?)
+              format.moneyIn(ref.watch(currentWorkspaceProvider).value?.currencyCode).formatMinor(amount),
+            if (about.on case final on?) format.dates(DateShape.date).format(format.wall(on)),
+            waiting,
+          ].where((part) => part.isNotEmpty).join(' · ');
     return ListTile(
       key: const ValueKey('attention-chevron-right'),
       contentPadding: EdgeInsets.zero,

@@ -18,7 +18,6 @@
 // feeds it from the providers that already compute each signal; nothing
 // here fetches anything, so the order — the part somebody has to agree
 // with — is exercised without pumping a widget.
-import '../../events/domain/workspace_event.dart';
 
 /// What kind of thing is waiting, in the order the design ranks them.
 ///
@@ -96,7 +95,7 @@ class Attention {
     required this.waitingSince,
     this.count = 1,
     this.route,
-    this.event,
+    this.about,
   });
 
   final AttentionKind kind;
@@ -111,9 +110,12 @@ class Attention {
   /// Where the line opens, when it is not the action's usual screen.
   final String? route;
 
-  /// #4825 -- the decision's event, so its line names who, what and how much.
-  final WorkspaceEvent? event;
+  /// #4825 -- what the decision is about, so its line names who, how much and when.
+  final AttentionSubject? about;
 }
+
+/// #4825 -- who a decision is about, its amount (minor units) and its day, read off its event.
+typedef AttentionSubject = ({String memberId, int? amountMinor, DateTime? on});
 
 /// The lines in the order a person should meet them.
 ///
