@@ -13,6 +13,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/work_hours.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/kit/field_pair.dart';
 import '../../../core/ui/help_row.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
@@ -352,29 +353,24 @@ class _SpanRow extends StatelessWidget {
               ],
             ),
             ?below,
-            Row(
-              children: [
-                Expanded(
-                  child: TextButton(
-                    key: ValueKey('$keyPrefix-start'),
-                    onPressed: () async {
-                      final start = await pick(startMinute);
-                      if (start != null) onTimes(start, endMinute);
-                    },
-                    child: Text(l10n.sessionHoursFrom(clock(startMinute))),
-                  ),
-                ),
-                Expanded(
-                  child: TextButton(
-                    key: ValueKey('$keyPrefix-end'),
-                    onPressed: () async {
-                      final end = await pick(endMinute);
-                      if (end != null) onTimes(startMinute, end);
-                    },
-                    child: Text(l10n.sessionHoursTo(clock(endMinute))),
-                  ),
-                ),
-              ],
+            FieldPair(
+              labels: (l10n.sessionHoursFrom(clock(startMinute)), l10n.sessionHoursTo(clock(endMinute))),
+              first: TextButton(
+                key: ValueKey('$keyPrefix-start'),
+                onPressed: () async {
+                  final start = await pick(startMinute);
+                  if (start != null) onTimes(start, endMinute);
+                },
+                child: Text(l10n.sessionHoursFrom(clock(startMinute))),
+              ),
+              second: TextButton(
+                key: ValueKey('$keyPrefix-end'),
+                onPressed: () async {
+                  final end = await pick(endMinute);
+                  if (end != null) onTimes(startMinute, end);
+                },
+                child: Text(l10n.sessionHoursTo(clock(endMinute))),
+              ),
             ),
             if (error case final error?)
               Text(

@@ -16,6 +16,7 @@ import '../../features/sessions/presentation/session_timetable_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../catalogue_editors.dart';
+import '../desk_planner/desk_planner.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 
@@ -66,7 +67,9 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
   GoRoute(
     path: Routes.sessionRoster,
     redirect: env.guard(const RouteAccess(permission: WorkspacePermission.viewRoster, features: [WorkspaceFeature.sessions])),
-    builder: (context, state) => const SessionRosterDayScreen(),
+    builder: (context, state) => SessionRosterDayScreen(
+      initialDay: plannerDayOf(state.uri.queryParameters['day']),
+    ),
   ),
   GoRoute(
     path: Routes.sessionRosterOne,

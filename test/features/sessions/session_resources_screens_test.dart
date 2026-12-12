@@ -78,6 +78,31 @@ Future<String> _offeredService(DemoMoney money, String name) async {
 }
 
 void main() {
+  testWidgets('rooms reflow from a phone list to a desk grid and back', (tester) async {
+    await _pump(tester, '/sessions/rooms', size: _phone);
+    for (final name in ['North studio', 'South studio']) {
+      await _tap(tester, _key('session-room-add'));
+      await tester.enterText(_key('session-room-name'), name);
+      await _tap(tester, _key('session-room-save'));
+    }
+
+    Offset position(String name) => tester.getTopLeft(find.text(name));
+    for (final size in [_phone, const Size(1600, 960), _phone]) {
+      tester.view.physicalSize = size;
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final north = position('North studio');
+      final south = position('South studio');
+      if (size == _phone) {
+        expect(north.dx, south.dx);
+        expect(north.dy, isNot(south.dy));
+      } else {
+        expect(north.dy, south.dy);
+        expect(north.dx, isNot(south.dx));
+      }
+    }
+  });
+
   testWidgets('a room is added with its kind and capacity, retired and brought back', (tester) async {
     final (_, resources) = await _pump(tester, '/sessions/rooms');
     expect(_key('session-rooms-none'), findsOneWidget);
