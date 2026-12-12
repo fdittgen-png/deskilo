@@ -22751,7 +22751,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get kitActionBusy => 'En curso…';
 
   @override
-  String get kitCommitFailed => 'No se ha guardado. Inténtalo de nuevo.';
+  String get kitCommitFailed => 'No se ha guardado. Inténtelo de nuevo.';
 
   @override
   String get kitCommitSaved => 'Guardado';

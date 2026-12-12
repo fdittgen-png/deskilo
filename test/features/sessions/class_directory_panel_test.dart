@@ -143,7 +143,7 @@ void main() {
     await _frames(tester);
 
     expect(directory.calls, ['publish ws-1 workspace null on']);
-    expect(find.byKey(CommitKeys.failure), findsOneWidget);
+    expect(_key('kit-commit-failure'), findsOneWidget);
     final row = find.descendant(of: _key('workspace-public-classes'), matching: find.byType(SwitchListTile));
     expect(tester.widget<SwitchListTile>(row).value, isFalse);
   });

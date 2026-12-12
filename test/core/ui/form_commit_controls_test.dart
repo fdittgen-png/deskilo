@@ -37,11 +37,11 @@ void main() {
 
     expect(saved, [true]);
     expect(_switchOn(tester), isTrue);
-    expect(find.byKey(CommitKeys.failure), findsNothing);
+    expect(_key('kit-commit-failure'), findsNothing);
     expect(find.text('Saved'), findsOneWidget);
 
     await tester.pump(const Duration(milliseconds: 500)); // the snackbar has slid in
-    await tester.tap(find.byKey(CommitKeys.undo));
+    await tester.tap(_key('kit-commit-undo'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
@@ -55,10 +55,10 @@ void main() {
     await tester.tap(_key('publish'));
     await tester.pump();
 
-    expect(find.byKey(CommitKeys.failure), findsOneWidget);
+    expect(_key('kit-commit-failure'), findsOneWidget);
     expect(find.text('You may not publish here.'), findsOneWidget);
     expect(_switchOn(tester), isFalse);
-    expect(find.byKey(CommitKeys.undo), findsNothing);
+    expect(_key('kit-commit-undo'), findsNothing);
   });
 
   testWidgets('a change that throws is shown as not saved and reverted', (tester) async {
@@ -82,7 +82,7 @@ void main() {
     await tester.tap(_key('publish'));
     await tester.pump();
 
-    expect(find.byKey(CommitKeys.busy), findsOneWidget);
+    expect(_key('kit-commit-busy'), findsOneWidget);
     expect(tester.widget<SwitchListTile>(find.byType(SwitchListTile)).onChanged, isNull);
     expect(_switchOn(tester), isTrue, reason: 'the value being saved is shown while it saves');
 
@@ -92,7 +92,7 @@ void main() {
 
     answer.complete(null);
     await tester.pump();
-    expect(find.byKey(CommitKeys.busy), findsNothing);
+    expect(_key('kit-commit-busy'), findsNothing);
     expect(tester.widget<SwitchListTile>(find.byType(SwitchListTile)).onChanged, isNotNull);
   });
 

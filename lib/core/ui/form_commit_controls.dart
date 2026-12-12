@@ -19,13 +19,6 @@ import 'form_choice_controls.dart' show AppChoice;
 /// Saves one chosen value: null when it was saved, else the sentence shown under the control.
 typedef CommitChoice<T> = Future<String?> Function(T value);
 
-/// The keys a test or the recorder finds a committing control's parts by.
-abstract final class CommitKeys {
-  static const busy = ValueKey('kit-commit-busy');
-  static const failure = ValueKey('kit-commit-failure');
-  static const undo = ValueKey('kit-commit-undo');
-}
-
 /// A row with a title and a switch that saves the moment it is changed. [onCommit] null shows the switch disabled.
 class AppCommitSwitchRow extends StatefulWidget {
   const AppCommitSwitchRow({
@@ -178,7 +171,7 @@ mixin _ImmediateCommit<T, W extends StatefulWidget> on State<W> {
         l10n.kitCommitSaved,
         replace: true,
         action: SnackBarAction(
-          key: CommitKeys.undo,
+          key: const ValueKey('kit-commit-undo'),
           label: l10n.kitCommitUndo,
           onPressed: () {
             if (mounted) unawaited(commit(previous, undoable: false));
@@ -198,14 +191,14 @@ mixin _ImmediateCommit<T, W extends StatefulWidget> on State<W> {
         Semantics(
           liveRegion: true,
           label: context.l10n.kitActionBusy,
-          child: const LinearProgressIndicator(key: CommitKeys.busy, minHeight: 2),
+          child: const LinearProgressIndicator(key: ValueKey('kit-commit-busy'), minHeight: 2),
         ),
       if (_failure case final failure?)
         Semantics(
           liveRegion: true,
           child: Text(
             failure,
-            key: CommitKeys.failure,
+            key: const ValueKey('kit-commit-failure'),
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
         ),
