@@ -10,16 +10,17 @@
 //
 // A role is never deleted here. It is put aside, because deleting one
 // would take its assignments with it.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/kit/master_list_page.dart';
+import '../../../../core/ui/kit/records_table.dart';
 import '../../../task_recorder/domain/action_registry.dart';
 import '../../../task_recorder/presentation/recorder_seam.dart';
 import '../../domain/workspace_feature.dart';
@@ -50,6 +51,8 @@ class _RolesOfSpaceScreenState extends ConsumerState<RolesOfSpaceScreen> {
     final locale =
         workspace.defaultLocale.isEmpty ? 'en' : workspace.defaultLocale;
     var saved = false; // #1884 B — a sheet closed unsaved is a step too
+    // #4795 -- still a sheet: its editor's switches and choices move to the form kit before it opens as a task
+    // (slice 7 of #4795, the sheets without fields)
     await showAppSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -107,65 +110,53 @@ class _RolesOfSpaceScreenState extends ConsumerState<RolesOfSpaceScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final roles = ref.watch(workspaceRolesProvider);
     final workspace = ref.watch(currentWorkspaceProvider).value;
-    final locale = (workspace?.defaultLocale.isEmpty ?? true)
-        ? 'en'
-        : workspace!.defaultLocale;
-
-    return Scaffold(
-      appBar: pageBar(context,
-        title: l10n.rolesOfSpaceTitle,
-      ),
-      floatingActionButton: FloatingActionButton.extended(
+    final locale = (workspace?.defaultLocale.isEmpty ?? true) ? 'en' : workspace!.defaultLocale;
+    String may(WorkspaceRole role) => role.builtin
+        ? l10n.roleBuiltInSubtitle
+        : role.permissions.isEmpty
+        ? '—'
+        : role.permissions.map((p) => permissionLabel(l10n, p)).join(' · ');
+    String state(WorkspaceRole role) => role.active ? '' : l10n.rolesOfSpaceInactive;
+    // #4795 slice 3 -- a Records page: the space's roles in a table, the worded "Add" in the bar
+    return MasterListPage(
+      title: l10n.rolesOfSpaceTitle,
+      intro: l10n.rolesOfSpaceSubtitle,
+      create: ListNew(
         key: RolesOfSpaceScreen.addKey,
+        label: l10n.rolesOfSpaceAdd,
         onPressed: _saving ? null : () => _edit(null),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.rolesOfSpaceAdd),
       ),
-      body: roles.when(
-        loading: () => const LoadingView(),
-        // A refusal already reached the trace and the snack through
-        // runGuarded; a screen-sized sentence would be a second voice.
-        error: (e, _) => const SizedBox.shrink(), // #4414 kept: said by runGuarded
-        data: (list) => ListView(
-          padding: AppSpacing.gutterAll,
-          children: [
-            Text(
-              l10n.rolesOfSpaceSubtitle,
-              style: theme.textTheme.bodyMedium,
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            if (list.isEmpty)
-              Text(
-                l10n.rolesOfSpaceEmpty,
-                style: theme.textTheme.bodyMedium,
-              ),
-            for (final role in list)
-              ListTile(
-                key: RolesOfSpaceScreen.rowKeyFor(role.key),
-                contentPadding: EdgeInsets.zero,
-                title: Text(role.nameIn(locale)),
-                subtitle: Text(
-                  [
-                    if (role.builtin)
-                      l10n.roleBuiltInSubtitle
-                    else if (role.permissions.isEmpty)
-                      '—'
-                    else
-                      role.permissions
-                          .map((p) => permissionLabel(l10n, p))
-                          .join(' · '),
-                    if (!role.active)
-                      l10n.rolesOfSpaceInactive,
-                  ].join(' — '),
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: _saving ? null : () => _edit(role),
-              ),
-            const SizedBox(height: kFabSafeBottom),
-          ],
+      table: RecordsTable<WorkspaceRole>(
+        tableId: 'roles-of-space',
+        rows: roles.recordRows,
+        state: roles.recordsState,
+        error: roles.error,
+        onRetry: () => ref.invalidate(workspaceRolesProvider),
+        keyOf: (r) => r.key,
+        searchText: (r) => '${r.nameIn(locale)} ${may(r)}',
+        onOpen: (r) {
+          if (!_saving) unawaited(_edit(r));
+        },
+        empty: Center(child: Text(l10n.rolesOfSpaceEmpty)),
+        columns: [
+          RecordColumn(
+            id: 'role',
+            label: l10n.workspaceConfigColRole,
+            flex: 2,
+            hideable: false,
+            sortKey: (r) => r.nameIn(locale).toLowerCase(),
+            cell: (_, r) => Text(r.nameIn(locale), key: RolesOfSpaceScreen.rowKeyFor(r.key), overflow: TextOverflow.ellipsis),
+          ),
+          RecordColumn(id: 'may', label: l10n.rolesOfSpaceColumnMay, flex: 5, cell: (_, r) => Text(may(r))),
+          RecordColumn(id: 'state', label: l10n.masterListState, staysBeside: false, cell: (_, r) => Text(state(r))),
+        ],
+        cardBuilder: (context, r) => RecordCard<WorkspaceRole>(
+          key: RolesOfSpaceScreen.rowKeyFor(r.key),
+          row: r,
+          title: r.nameIn(locale),
+          subtitle: [may(r), if (!r.active) l10n.rolesOfSpaceInactive].join(' — '),
         ),
       ),
     );

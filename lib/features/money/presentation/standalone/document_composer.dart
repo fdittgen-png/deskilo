@@ -9,8 +9,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/field_pair.dart';
 import '../../domain/invoice_goods.dart';
 import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
@@ -170,12 +172,9 @@ class DocumentComposer extends ConsumerWidget {
     final typed = onReferenceChanged ?? () {};
     // #4712 -- the payment-term profiles the document may name
     final terms = documentTermsOffer(ref, workspaceId);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (customers.isEmpty && words.noCustomers != null)
+    final customer = customers.isEmpty && words.noCustomers != null ?
           Text(words.noCustomers!, key: ValueKey('$p-no-customers'))
-        else
+        :
           DropdownButtonFormField<String>(
             key: ValueKey('$p-customer'),
             isExpanded: true,
@@ -191,32 +190,8 @@ class DocumentComposer extends ConsumerWidget {
                     draft.subject = v;
                     onChanged();
                   },
-          ),
-        const FormGap(),
-        AppDateField(
-          key: ValueKey(words.startKey),
-          label: words.startLabel,
-          value: startShown,
-          enabled: !locked,
-          onChanged: (d) {
-            draft.startDate = d.date;
-            onChanged();
-          },
-        ),
-        const FormGap(),
-        AppDateField(
-          key: ValueKey(words.endKey),
-          label: words.endLabel,
-          value: endShown,
-          enabled: !locked,
-          onChanged: (d) {
-            draft.endDate = d.date;
-            onChanged();
-          },
-        ),
-        const FormGap(),
-        if (terms.isNotEmpty) ...[
-          DocumentTermsField(
+          );
+    final payment = DocumentTermsField(
             key: ValueKey('$p-terms'),
             offer: terms,
             profileId: draft.termsProfileId,
@@ -225,32 +200,57 @@ class DocumentComposer extends ConsumerWidget {
               draft.termsProfileId = id;
               onChanged();
             },
-          ),
-          const FormGap(),
-        ],
-        AppTextField(
+          );
+    final reference = AppTextField(
           key: ValueKey('$p-reference'),
           controller: draft.reference,
           label: words.referenceLabel,
           enabled: !locked,
           onChanged: (_) => typed(),
-        ),
-        const FormGap(),
-        if (words.orderLabel case final orderLabel?) ...[
-          AppTextField(
-            key: ValueKey('$p-order'),
-            controller: draft.order,
-            label: orderLabel,
-            enabled: !locked,
-            onChanged: (_) => typed(),
+        );
+    final theme = Theme.of(context);
+    Widget section(IconData icon, String title) => Row(children: [
+      Icon(icon, color: theme.colorScheme.primary),
+      const SizedBox(width: AppSpacing.sm),
+      Expanded(child: Text(title, style: theme.textTheme.titleMedium?.strong)),
+    ]);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Card.outlined(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: AppSpacing.mdAll,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              section(Icons.business_outlined, l.invoicingColCustomer),
+              const FormGap(),
+              if (terms.isEmpty) customer else FieldPair(first: customer, second: payment),
+              const FormGap(),
+              _dates(),
+              const FormGap(),
+              if (words.orderLabel case final orderLabel?)
+                FieldPair(
+                  first: reference,
+                  second: AppTextField(
+                    key: ValueKey('$p-order'),
+                    controller: draft.order,
+                    label: orderLabel,
+                    enabled: !locked,
+                    onChanged: (_) => typed(),
+                  ),
+                )
+              else
+                reference,
+              if (words.notesLabel case final notes?) ...[
+                const FormGap(),
+                AppTextField(key: ValueKey('$p-notes'), controller: draft.notes, label: notes, enabled: !locked),
+              ],
+            ]),
           ),
-          const FormGap(),
-        ],
-        if (words.notesLabel != null) ...[
-          AppTextField(key: ValueKey('$p-notes'), controller: draft.notes, label: words.notesLabel!, enabled: !locked),
-          const FormGap(),
-        ],
-        Text(l.standaloneInvoiceLines, style: Theme.of(context).textTheme.titleMedium?.strong),
+        ),
+        const FormGap.large(),
+        section(Icons.format_list_numbered, l.standaloneInvoiceLines),
+        const FormGap.small(),
         for (final (i, line) in draft.lines.indexed)
           StandaloneLineEditor(
             key: ValueKey('$p-line-editor-$i'),
@@ -271,7 +271,8 @@ class DocumentComposer extends ConsumerWidget {
                   }
                 : null,
           ),
-        TextButton.icon(
+        const FormGap.small(),
+        OutlinedButton.icon(
           key: ValueKey('$p-add-line'),
           onPressed: locked
               ? null
@@ -285,4 +286,28 @@ class DocumentComposer extends ConsumerWidget {
       ],
     );
   }
+
+  /// The document's two dates, side by side.
+  Widget _dates() => FieldPair(
+    first: AppDateField(
+      key: ValueKey(words.startKey),
+      label: words.startLabel,
+      value: startShown,
+      enabled: !locked,
+      onChanged: (d) {
+        draft.startDate = d.date;
+        onChanged();
+      },
+    ),
+    second: AppDateField(
+      key: ValueKey(words.endKey),
+      label: words.endLabel,
+      value: endShown,
+      enabled: !locked,
+      onChanged: (d) {
+        draft.endDate = d.date;
+        onChanged();
+      },
+    ),
+  );
 }

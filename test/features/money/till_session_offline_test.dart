@@ -14,16 +14,7 @@ import 'package:deskilo/features/money/presentation/till_offline_mode.dart';
 import 'package:deskilo/features/money/presentation/till_session.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
-
-class _Mem implements OfflineStore {
-  String? text;
-  @override
-  Future<String?> read() async => text;
-  @override
-  Future<void> write(String json) async => text = json;
-  @override
-  Future<void> wipe() async => text = null;
-}
+import '../../helpers/offline_store_faults.dart';
 
 class _Server implements TillPort, TillOfflinePort {
   bool down = false;
@@ -89,9 +80,9 @@ void main() {
   final t0 = DateTime.utc(2026, 11, 24, 7);
   var n = 0;
 
-  Future<({TillSession session, _Server server, _Mem store, TillOfflineQueue queue})> make({bool offline = true}) async {
+  Future<({TillSession session, _Server server, FaultyOfflineStore store, TillOfflineQueue queue})> make({bool offline = true}) async {
     final server = _Server();
-    final store = _Mem();
+    final store = FaultyOfflineStore();
     final queue = TillOfflineQueue(store: store, newRequestId: () => 'id-${++n}');
     final session = TillSession(port: server, workspaceId: 'w', requestIds: () => 'req-${++n}', callTimeout: const Duration(seconds: 1))..tillId = 'till-1';
     if (offline) {
@@ -230,7 +221,7 @@ void main() {
 
   test('a store that cannot be read stops offline selling: the pricing fails as it did, and recovery drops the store', () async {
     final x = await make();
-    x.store.text = '{"v": 9}';
+    x.store.text = 'not the offline state'; // #4962: a newer app's state is never discarded; text that is not ours is
     final fresh = TillOfflineQueue(store: x.store, newRequestId: () => 'id-${++n}');
     final session = TillSession(port: x.server, workspaceId: 'w', requestIds: () => 'req-${++n}')..tillId = 'till-1';
     addTearDown(session.dispose);

@@ -189,6 +189,23 @@ void main() {
     }
   });
 
+  testWidgets('#4825 -- a decision names its subject: how much, beside since when', (
+    tester,
+  ) async {
+    await _pump(tester, [
+      Attention(
+        kind: AttentionKind.money,
+        subject: 'expense',
+        action: AttentionAction.decide,
+        waitingSince: _now,
+        about: (memberId: 'member-2', amountMinor: 2450, on: null),
+      ),
+    ]);
+    final tile = tester.widget<ListTile>(find.byType(ListTile));
+    expect((tile.title! as Text).data, 'Decide: Expense');
+    expect((tile.subtitle! as Text).data, contains('24.50'));
+  });
+
   testWidgets('a tap opens the screen where the decision is made', (
     tester,
   ) async {

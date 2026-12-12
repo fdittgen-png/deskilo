@@ -263,6 +263,29 @@ class SupabasePurchaseRepository implements PurchaseRepository {
   }
 
   @override
+  Future<PurchaseObligation> releaseHold(
+    String workspaceId, {
+    required String obligationId,
+    required int revision,
+    required String reason,
+    required String requestId,
+  }) async {
+    final json = await _client.rpc<Object?>(
+      'release_purchase_hold_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_obligation_id': obligationId,
+        'p_revision': revision,
+        'p_reason': reason.trim(),
+        'p_request_id': requestId,
+      },
+    );
+    return PurchaseObligation.fromJson(
+      JsonReader.of(json, context: 'release_purchase_hold_v1').raw('obligation'),
+    );
+  }
+
+  @override
   Future<String> saveDraft(
     String workspaceId,
     String requestId,

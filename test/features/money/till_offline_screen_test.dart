@@ -26,18 +26,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/offline_store_faults.dart';
 import '../../helpers/pump_app.dart';
-
-class _Mem implements OfflineStore {
-  _Mem([this.text]);
-  String? text;
-  @override
-  Future<String?> read() async => text;
-  @override
-  Future<void> write(String json) async => text = json;
-  @override
-  Future<void> wipe() async => text = null;
-}
 
 /// A server that refuses the whole send, as it does for a session closed meanwhile.
 class _ClosedSession implements TillOfflinePort {
@@ -87,13 +77,13 @@ Future<void> _tap(WidgetTester tester, String key) async {
   await _settle(tester);
 }
 
-Future<DemoTill> _open(WidgetTester tester, Size size, {_Mem? store, TillOfflinePort? offlinePort}) async {
+Future<DemoTill> _open(WidgetTester tester, Size size, {FaultyOfflineStore? store, TillOfflinePort? offlinePort, String? decider = 'manager-1'}) async {
   final drawer = DemoTillDrawer();
   await drawer.openSession('ws-1', requestId: 'o', tillId: 'demo-till-front', floatMinor: 1000);
   final till = DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20, drawer: drawer);
   final config = DemoStockConfigCommands('ws-1');
   final ledger = DemoStockLedger('ws-1', config);
-  final memory = store ?? _Mem();
+  final memory = store ?? FaultyOfflineStore();
   await pumpApp(
     tester,
     const TillRoute(),
@@ -108,6 +98,7 @@ Future<DemoTill> _open(WidgetTester tester, Size size, {_Mem? store, TillOffline
       tillSessionsEnabledProvider.overrideWithValue(true),
       tillOfflineEnabledProvider.overrideWithValue(true),
       tillOfflineStoreFactoryProvider.overrideWithValue((_) => memory),
+      tillOfflineDeciderProvider.overrideWithValue(decider),
     ],
   );
   await _settle(tester);
@@ -206,17 +197,49 @@ void main() {
       });
 
       testWidgets('offline data that cannot be read stops offline selling until it is dropped after a warning', (tester) async {
-        final store = _Mem('not our data');
+        final store = FaultyOfflineStore('not our data');
         await _open(tester, size, store: store);
-        expect(find.byKey(const ValueKey('till-offline-unreadable')), findsOneWidget);
+        expect(find.byKey(const ValueKey('till-offline-unreadable-corrupt')), findsOneWidget);
         await _tap(tester, 'till-offline-discard');
         expect(find.byKey(const ValueKey('till-offline-discard-confirm')), findsOneWidget);
         await _tap(tester, 'till-offline-discard-cancel');
         expect(store.text, 'not our data');
         await _tap(tester, 'till-offline-discard');
         await _tap(tester, 'till-offline-discard-confirm');
-        expect(find.byKey(const ValueKey('till-offline-unreadable')), findsNothing);
+        expect(find.byKey(const ValueKey('till-offline-unreadable-corrupt')), findsNothing);
         expect(store.text, isNull);
+        expect(store.aside.single.$1, 'not our data', reason: '#4962: the data is kept aside before it is dropped');
+      });
+
+      testWidgets('#4962 a cashier is told that a manager decides, and is offered neither repair nor drop', (tester) async {
+        final store = FaultyOfflineStore('not our data');
+        await _open(tester, size, store: store, decider: null);
+        expect(find.byKey(const ValueKey('till-offline-manager-decides')), findsOneWidget);
+        expect(find.byKey(const ValueKey('till-offline-discard')), findsNothing);
+        expect(find.byKey(const ValueKey('till-offline-repair')), findsNothing);
+      });
+
+      testWidgets("#4962 a newer app's data says to update the app and offers nothing to drop", (tester) async {
+        final store = FaultyOfflineStore('{"v": 9}');
+        await _open(tester, size, store: store);
+        expect(find.text(_en.tillOfflineUnreadableNewer), findsOneWidget);
+        expect(find.byKey(const ValueKey('till-offline-discard')), findsNothing);
+        expect(store.text, '{"v": 9}');
+      });
+
+      testWidgets('#4962 data that does not add up is repaired by a manager, kept aside first', (tester) async {
+        final source = FaultyOfflineStore();
+        final q = TillOfflineQueue(store: source, newRequestId: () => 'r1');
+        await q.cachePrices(const [OfflinePrice(itemId: 'demo-item-milk', name: 'Milk', unit: 'piece', grossMinor: 210)]);
+        await q.goOffline(sessionId: 'other', now: DateTime.utc(2026, 12, 11, 9));
+        await q.record(basket: const [OfflineBasketLine(itemId: 'demo-item-milk', quantity: '1')], cashGivenMinor: 500, now: DateTime.utc(2026, 12, 11, 9));
+        final broken = source.text!.replaceFirst('"next_seq":2', '"next_seq":1');
+        final store = FaultyOfflineStore(broken);
+        await _open(tester, size, store: store);
+        expect(find.text(_en.tillOfflineUnreadableInconsistent), findsOneWidget);
+        await _tap(tester, 'till-offline-repair');
+        expect(find.byKey(const ValueKey('till-offline-unreadable-inconsistent')), findsNothing);
+        expect(store.aside.single.$1, broken);
       });
     });
   }

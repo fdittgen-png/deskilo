@@ -13,7 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/theme/personal_theme.dart';
+import '../../features/me/presentation/kit/me_tokens.dart';
 import '../../features/me/providers/personal_shell_providers.dart';
 import '../route_classes.dart';
 import '../theme.dart';
@@ -102,11 +102,12 @@ class _LayerChromeState extends State<LayerChrome> {
   /// brightness (core/theme/personal_theme.dart).
   ThemeData _meLayerTheme({required bool dark, required bool personal}) {
     final brand = personal
-        ? PersonalTheme.light.primary
+        ? MeTokens.light.accent
         : DeskiloTheme.meLayerSeed;
     final base = dark
         ? DeskiloTheme.dark(animations: widget.animations, brand: brand)
         : DeskiloTheme.light(animations: widget.animations, brand: brand);
-    return personal ? personalThemeFrom(base) : base;
+    // #4921 -- the Me design language's tokens over the personal layer's derivation.
+    return personal ? meThemeFrom(base) : base;
   }
 }

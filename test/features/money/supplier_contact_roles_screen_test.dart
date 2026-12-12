@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
+import '../../helpers/record_row_action.dart';
 
 const _workspace = Workspace(
   id: 'ws-1',
@@ -77,10 +78,10 @@ void main() {
       testWidgets('a role is retired into its own section and brought back', (tester) async {
         final repo = await _pump(tester, size);
         final other = (await repo.roles('ws-1')).firstWhere((r) => r.code == 'other');
-        await _tap(tester, ValueKey('supplier-contact-role-retire-${other.id}'));
-        expect(find.text('Retired roles'), findsOneWidget);
-        await _tap(tester, ValueKey('supplier-contact-role-restore-${other.id}'));
-        expect(find.text('Retired roles'), findsNothing);
+        await tapRowAction(tester, 'supplier-contact-role', 'retire', other.id);
+        expect(find.text('Retired'), findsWidgets); // #4795 -- marked in its row, after those in use
+        await tapRowAction(tester, 'supplier-contact-role', 'restore', other.id);
+        expect(find.text('Retired'), findsNothing);
         expect(tester.takeException(), isNull);
       });
     });

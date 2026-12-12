@@ -13,11 +13,13 @@ import '../../../core/theme/app_spacing.dart';
 import '../../auth/providers/sign_out.dart';
 import '../../profile/presentation/screens/settings_screen.dart';
 import '../../profile/presentation/widgets/settings_section_header.dart';
+import '../providers/personal_shell_providers.dart';
 import 'blocked_people_card.dart';
 import 'business_sees_card.dart';
 import 'linked_visibility_card.dart';
 import 'me_calendar_entry.dart';
 import 'me_functions_card.dart';
+import 'me_who_sees_me.dart';
 import 'task_wizard_entry.dart';
 import 'visibility_card.dart';
 
@@ -107,7 +109,11 @@ class _MeAccountTabState extends ConsumerState<MeAccountTab> {
         ),
       ]),
       _Section(1, l10n.uxPrivacySection, [
-        const VisibilityCard(),
+        // #4921 S5 -- Me's own "Who sees me" in the personal shell; the workspace card elsewhere.
+        if (ref.watch(personalShellEnabledProvider))
+          const MeWhoSeesMe()
+        else
+          const VisibilityCard(),
         const LinkedVisibilityCard(),
         const BusinessSeesCard(),
         const BlockedPeopleCard(),
@@ -155,10 +161,10 @@ class _MeAccountTabState extends ConsumerState<MeAccountTab> {
           )),
           for (final (index, section) in sections.indexed) ...[
             _narrow(_header(section, index)),
-            // #2558 — only the privacy card uses a wide window: its saved
-            // preview sits beside the editor there.
+            // #2558 — only who sees me uses a wide window: its saved
+            // preview (#4921 S5: Me's public card) sits beside the editor there.
             for (final child in section.children)
-              if (child is VisibilityCard) child else _narrow(child),
+              if (child is VisibilityCard || child is MeWhoSeesMe) child else _narrow(child),
           ],
         ]),
       ),

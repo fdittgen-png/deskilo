@@ -28,12 +28,6 @@ class MeSpacesToolbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    String label(SpaceSort s) => switch (s) {
-      SpaceSort.byHand => l10n.meSortHand,
-      SpaceSort.recent => l10n.meSortRecent,
-      SpaceSort.rating => l10n.meSortRating,
-      SpaceSort.alphabet => l10n.meSortAlphabet,
-    };
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: Row(
@@ -55,23 +49,7 @@ class MeSpacesToolbar extends StatelessWidget {
               ),
             ),
           ),
-          PopupMenuButton<SpaceSort>(
-            key: const ValueKey('me-spaces-sort'),
-            tooltip: l10n.meSortTooltip,
-            icon: const Icon(Icons.sort),
-            style: IconButton.styleFrom(side: BorderSide.none),
-            initialValue: sort,
-            onSelected: onSort,
-            itemBuilder: (_) => [
-              for (final s in SpaceSort.values)
-                CheckedPopupMenuItem(
-                  key: ValueKey('me-spaces-sort-${s.wire}'),
-                  value: s,
-                  checked: s == sort,
-                  child: Text(label(s)),
-                ),
-            ],
-          ),
+          MeSpacesSortMenu(sort: sort, onSort: onSort),
           IconButton(
             key: const ValueKey('me-spaces-add-group'),
             tooltip: l10n.meGroupAdd,
@@ -81,6 +59,41 @@ class MeSpacesToolbar extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// #4921 S4 -- the sort of the person's places: by hand, recent, rating, A to Z. Kept on this device.
+class MeSpacesSortMenu extends StatelessWidget {
+  const MeSpacesSortMenu({super.key, required this.sort, required this.onSort});
+
+  final SpaceSort sort;
+  final ValueChanged<SpaceSort> onSort;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    String label(SpaceSort s) => switch (s) {
+      SpaceSort.byHand => l10n.meSortHand,
+      SpaceSort.recent => l10n.meSortRecent,
+      SpaceSort.rating => l10n.meSortRating,
+      SpaceSort.alphabet => l10n.meSortAlphabet,
+    };
+    return PopupMenuButton<SpaceSort>(
+      key: const ValueKey('me-spaces-sort'),
+      tooltip: l10n.meSortTooltip,
+      icon: const Icon(Icons.sort),
+      style: IconButton.styleFrom(side: BorderSide.none),
+      onSelected: onSort,
+      itemBuilder: (_) => [
+        for (final s in SpaceSort.values)
+          CheckedPopupMenuItem(
+            key: ValueKey('me-spaces-sort-${s.wire}'),
+            value: s,
+            checked: s == sort,
+            child: Text(label(s)),
+          ),
+      ],
     );
   }
 }

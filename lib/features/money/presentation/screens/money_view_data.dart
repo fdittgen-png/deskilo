@@ -206,6 +206,10 @@ class MoneyViewData {
   /// #2573 — the purchase documents: a member's own receipts, and the
   /// supplier bills of those who manage them.
   bool get purchasesOn => _on(WorkspaceFeature.purchases);
+  bool get canRentOut => permissionNames.contains('manageBilling') && features.containsAll(const [
+    WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers,
+  ]);
+
   bool get premisesLeaseOn => _on(WorkspaceFeature.premisesLease);
   bool get assetRegisterOn => _on(WorkspaceFeature.assetRegister);
   bool get externalRoomsOn => _on(WorkspaceFeature.externalRooms);

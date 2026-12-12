@@ -27,6 +27,29 @@ final _blocks = find.byWidgetPredicate(
 Finder _board(String label) => find.descendant(of: find.byType(CalendarBoardSwitch), matching: find.text(label));
 
 void main() {
+  test('changing boards keeps civil dates and compatible ranges, dropping private selections', () {
+    final path = calendarBoardLocation(CalendarBoard.sessions, query: const {
+      'day': '2028-02-29', 'view': 'month', 'member': 'private', 'res': 'booking',
+    });
+    expect(path, '/calendar?board=sessions&day=2028-02-29&view=month');
+    final address = DeskPlannerAddress.parse(Uri.parse(path).queryParameters, today: DateTime(2026));
+    expect(address.view, PlannerView.month);
+    expect(address.copyWith(view: PlannerView.agenda).location, '/calendar?board=sessions&day=2028-02-29&view=agenda');
+  });
+
+  for (final view in ['day', 'month', 'agenda']) {
+    testWidgets('the planner opens the $view deep link', (tester) async {
+      await pumpDeskCalendar(
+        tester,
+        size: const Size(1280, 900),
+        query: '?board=sessions&day=${_nextWeek()}&view=$view',
+      );
+      final control = tester.widget<SegmentedButton<PlannerView>>(find.byKey(const ValueKey('planner-view')));
+      expect(control.selected.single.name, view);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   test('the address: the board, the week and the columns, and nothing of a booking', () {
     final a = DeskPlannerAddress.parse(
       {'board': 'sessions', 'day': '2026-12-08', 'cols': 'practitioners', 'res': 'b1'},
@@ -89,6 +112,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(DeskPlannerPage), findsOneWidget);
+    expect(locationOf(tester), contains('day=${_nextWeek()}'));
     await tester.tap(_board('Places'));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pump(const Duration(milliseconds: 300));
