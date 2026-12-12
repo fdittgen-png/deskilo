@@ -27,3 +27,6 @@ class SpaceRentals {
   Future<CommandOutcome<SpaceRented>> rent(String workspaceId, SpaceRentalAsk ask) =>
       runCommand(() => _repository.rent(workspaceId, ask), what: 'a rental was not answered');
 }
+
+Future<CommandOutcome<void>> rentBuilding(SiteRentalRepository repository, SiteRental ask) =>
+    runCommand(() => repository.rentSite(ask), what: 'the site rental was not answered');
