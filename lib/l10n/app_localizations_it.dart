@@ -25956,6 +25956,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Attività di prova: prenotazioni e fatture di prova';
 
   @override
+  String get meThreadShared => 'In comune';
+
+  @override
   String meUpNextIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
