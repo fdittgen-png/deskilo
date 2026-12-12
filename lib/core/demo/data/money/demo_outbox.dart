@@ -12,6 +12,7 @@
 // the same attempt id replaying the same send, and a reminder only for an
 // invoice that still owes. What only the provider could say (an e-mail
 // nobody can confirm) is never produced here: every send is accepted.
+import 'package:deskilo/features/money/domain/invoice_balance.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../../features/money/domain/invoice_mail.dart';
@@ -95,8 +96,11 @@ class DemoOutbox {
   bool _owes(String invoiceId) {
     final invoice = _invoice(invoiceId);
     if (invoice == null) return false;
-    final paid = _fixture.money.invoiceMatchesStore[invoiceId]?.paidCents ?? 0;
-    return invoice.totalCents > paid;
+    final money = _fixture.money;
+    final match = money.invoiceMatchesStore[invoiceId];
+    return !money.dunningHolds.containsKey(invoiceId) &&
+        match?.pending != true &&
+        invoiceBalanceOf(invoice, match, all: money.invoices).remainingCents > 0;
   }
 
   /// Already sent when the Demo opens, on the Demo's day: one invoice e-mailed
@@ -226,6 +230,11 @@ class DemoOutbox {
         'this reminder was already sent by e-mail',
       );
     }
+    final money = _fixture.money;
+    if (level != (money.invoiceReminders[invoiceId]?.length ?? 0) + 1) {
+      throw const ReminderMailLevelChanged();
+    }
+    await money.invoiceCommands.remindInvoice(invoiceId);
     final record = _record(DemoMailKind.reminder, letter, (
       attemptId: attemptId,
       invoiceId: invoiceId,

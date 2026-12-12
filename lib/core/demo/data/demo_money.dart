@@ -212,6 +212,8 @@ class DemoMoney with DemoClaimsStore {
   List<InvoiceAttendance> attendanceSeed = [];
 
   /// invoiceId → reminder instants (0066).
+  // The balance at send time stays fixed even after the next payment.
+  final reminderAmounts = <(String, int), ({int cents, String currency})>{};
   final invoiceReminders = <String, List<DateTime>>{};
 
   /// #1913 — invoiceId → reason of its active hold.
