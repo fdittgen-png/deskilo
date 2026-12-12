@@ -136,7 +136,7 @@ abstract final class _Editor {
             id: held?.id,
           );
           scope.invalidate(sessionPractitionersProvider(workspaceId));
-          return problem == null || !context.mounted ? null : context.l10n.sessionSaveFailed;
+          return problem == null ? null : l10n.sessionSaveFailed;
         },
         builder: (context, refresh) => [
           AppTextField(

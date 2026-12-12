@@ -74,7 +74,7 @@ class _SupplierContactsDialog extends ConsumerWidget {
       context,
       (ref) => AppFormSheet(
         title: contact == null ? l10n.supplierContactAdd : l10n.supplierContactEditTitle,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('supplier-contact-save'),
         onDispose: fields.dispose,
         validate: () => {

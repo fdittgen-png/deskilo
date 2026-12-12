@@ -19,6 +19,7 @@ import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/kit/page_title.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../application/session_resource_commands.dart';
 import '../domain/session_resources.dart';
@@ -72,9 +73,9 @@ class SessionRoomsScreen extends ConsumerWidget {
 }
 
 /// What the refusal of a change says.
-String _problemText(BuildContext context, SessionResourceProblem problem) => switch (problem) {
-  SessionResourceProblem.nameTaken => context.l10n.sessionRoomNameTaken,
-  SessionResourceProblem.failed => context.l10n.sessionSaveFailed,
+String _problemText(AppLocalizations l10n, SessionResourceProblem problem) => switch (problem) {
+  SessionResourceProblem.nameTaken => l10n.sessionRoomNameTaken,
+  SessionResourceProblem.failed => l10n.sessionSaveFailed,
 };
 
 /// What the page does: the sheet of a room, and the changes the cards make.
@@ -82,7 +83,7 @@ abstract final class _Editor {
   /// Says what the server refused, and reads the list again.
   static void done(BuildContext context, WidgetRef ref, String workspaceId, SessionResourceProblem? problem) {
     ref.invalidate(sessionRoomsProvider(workspaceId));
-    if (problem != null && context.mounted) AppSnack.error(context, _problemText(context, problem));
+    if (problem != null && context.mounted) AppSnack.error(context, _problemText(context.l10n, problem));
   }
 
   /// The sheet of a room: its name, kind and capacity; saved as one write.
@@ -126,7 +127,7 @@ abstract final class _Editor {
             place: place,
           );
           scope.invalidate(sessionRoomsProvider(workspaceId));
-          return problem == null || !context.mounted ? null : _problemText(context, problem);
+          return problem == null ? null : _problemText(l10n, problem);
         },
         builder: (context, refresh) => [
           AppTextField(

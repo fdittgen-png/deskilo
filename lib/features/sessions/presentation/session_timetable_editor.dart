@@ -105,7 +105,7 @@ abstract final class TimetableEditor {
       context,
       (ref) => AppFormSheet(
         title: l10n.sessionTimetableWeeksLabel,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('session-timetable-weeks-save'),
         onDispose: fields.dispose,
         validate: () => {
@@ -118,7 +118,7 @@ abstract final class TimetableEditor {
               .read(sessionTimetableCommandsProvider)
               .setWeeksAhead(workspaceId, int.parse(fields.text('weeksAhead')));
           ref.invalidate(sessionWeeksAheadProvider(workspaceId));
-          return ok || !context.mounted ? null : context.l10n.sessionSaveFailed;
+          return ok ? null : l10n.sessionSaveFailed;
         },
         builder: (context, refresh) => [
           AppTextField(
@@ -168,7 +168,7 @@ abstract final class TimetableEditor {
         title: held == null
             ? l10n.sessionTimetableNew
             : l10n.sessionTimetableEdit,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('session-timetable-save'),
         onDispose: fields.dispose,
         validate: () => draft.problems(fields, l10n),
@@ -181,12 +181,11 @@ abstract final class TimetableEditor {
                 id: held?.id,
                 revision: held?.revision,
               );
-          if (!context.mounted) return null;
           if (outcome.saved case final saved?) {
             done = saved;
             return null;
           }
-          return _refusalWords(context.l10n, outcome.refusal);
+          return _refusalWords(l10n, outcome.refusal);
         },
         builder: (context, refresh) => [
           if (held != null) TimetableBookedNote(workspaceId: workspaceId, entryId: held.id),

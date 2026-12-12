@@ -23,6 +23,11 @@ import 'form_kit.dart';
 /// rebuilt under it cannot break them. [sheet] runs once, when the sheet first
 /// builds, as the sheet given to [showAppFormSheet] is made once. True when it
 /// was submitted.
+///
+/// #4943 -- `ref.context` is the sheet's own context, mounted while the sheet
+/// is open: guard a save, show a message or navigate through it, never
+/// through the page's `context`. A format or a string the sheet needs is read
+/// into a local before it opens.
 Future<bool> showScopedFormSheet(
   BuildContext context,
   AppFormSheet Function(WidgetRef ref) sheet,

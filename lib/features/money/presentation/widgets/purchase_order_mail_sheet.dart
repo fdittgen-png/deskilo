@@ -49,7 +49,7 @@ class PurchaseOrderMailSheet {
             : {'sender': l10n.purchaseOrderMailInvalid},
         onSubmit: () async {
           final ok = await runGuarded(
-            context,
+            ref.context,
             domain: 'money',
             message: 'purchase order mail settings save failed',
             errorText: l10n.purchaseOrderRefused,

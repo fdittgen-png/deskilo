@@ -40,7 +40,7 @@ abstract final class SessionProductSheet {
       context,
       (ref) => AppFormSheet(
         title: product == null ? l10n.sessionProductNew : l10n.sessionProductEdit,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('session-product-save'),
         onDispose: form.fields.dispose,
         validate: () => form.problems(l10n),
