@@ -28234,7 +28234,7 @@
   "@tillOfflineDiscard": {
     "description": "#4373 drop the unreadable offline data: the action"
   },
-  "tillOfflineDiscardBody": "Noch nicht gesendete Verkäufe gehen endgültig verloren. Verwerfen Sie die Daten erst, nachdem eine Leitung sie geprüft hat.",
+  "tillOfflineDiscardBody": "Noch nicht gesendete Verkäufe werden nicht mehr gesendet. Eine Kopie bleibt zur Prüfung auf diesem Gerät. Verwerfen Sie die Daten erst, nachdem eine Leitung sie geprüft hat.",
   "@tillOfflineDiscardBody": {
     "description": "#4373 drop the unreadable offline data: the warning"
   },
@@ -28260,6 +28260,7 @@
       }
     }
   },
+  "tillOfflineManagerDecides": "Was damit geschieht, entscheidet eine Leitung.",
   "tillOfflineNoPrice": "Dieser Artikel hat auf diesem Gerät keinen Preis und kann offline nicht verkauft werden.",
   "@tillOfflineNoPrice": {
     "description": "#4373 a line the device holds no price for"
@@ -28268,6 +28269,7 @@
   "@tillOfflineNotSigned": {
     "description": "#4373 the receipt of a sale made offline: not signed yet"
   },
+  "tillOfflineReadAgain": "Erneut lesen",
   "tillOfflineReasonBeforeSession": "Vor dem Öffnen dieser Kasse erfasst.",
   "@tillOfflineReasonBeforeSession": {
     "description": "#4373 why the server refused an offline sale: BeforeSession"
@@ -28309,6 +28311,7 @@
       }
     }
   },
+  "tillOfflineRepair": "Offline-Daten reparieren",
   "tillOfflineReportAccepted": "{count, plural, one{1 Verkauf wurde erfasst.} other{{count} Verkäufe wurden erfasst.}}",
   "@tillOfflineReportAccepted": {
     "description": "#4373 the answer of the send: how many sales were recorded",
@@ -28359,6 +28362,9 @@
   "@tillOfflineUnreadable": {
     "description": "#4373 the offline data of the device cannot be read"
   },
+  "tillOfflineUnreadableInconsistent": "Die Offline-Daten auf diesem Gerät sind lesbar, aber nicht stimmig. Eine Leitung repariert sie: Jeder unterscheidbare Verkauf bleibt einmal erhalten und wird gesendet.",
+  "tillOfflineUnreadableNewer": "Die Offline-Daten auf diesem Gerät stammen von einer neueren Version der App. Aktualisieren Sie die App: Nichts geht verloren, und bis dahin wird offline nichts verkauft.",
+  "tillOfflineUnreadableUnavailable": "Der Speicher dieses Geräts hat nicht geantwortet. Offline wird nichts verkauft, bis die Offline-Daten wieder gelesen sind.",
   "tillOfflineWaiting": "{count, plural, =0{Kein Verkauf wartet auf diesem Gerät} one{1 Verkauf wartet auf diesem Gerät} other{{count} Verkäufe warten auf diesem Gerät}}",
   "@tillOfflineWaiting": {
     "description": "#4373 the till sells offline: how many sales wait on the device",
@@ -28368,6 +28374,7 @@
       }
     }
   },
+  "tillOfflineWriteFailed": "Der Verkauf konnte auf diesem Gerät nicht gespeichert werden. Erneut versuchen: Er wird nur einmal gespeichert.",
   "tillOpCorrectReceipt": "Beleg korrigieren",
   "tillOpExportFiscal": "Fiskaldaten exportieren",
   "tillOpIssueReceipt": "Beleg ausstellen",

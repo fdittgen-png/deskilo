@@ -43,6 +43,19 @@ not fall back to an earlier attempt. Changed code or workflow is a new normal
 candidate; rerunning an old run runs its old workflow. A deterministic failure
 is fixed, not rerun.
 
+**Bundled test files and train runs.** Each test shard runs through
+`scripts/test_shard_run.sh`: the files that may share an isolate run in a few
+generated entrypoints under `build/test_bundles/` (`tool/test_bundles.dart`
+lists every file it leaves alone, and why), and the stream is read back as one
+suite per file. A red bundled file runs again alone in the same job and that
+run is the verdict; a file red only when bundled is annotated `BUNDLE LEAK`, a
+test to fix, not a failure of the change. The nightly, and a dispatch with
+`bundle=off`, run every file alone. A dispatch on `train/*` or `check/*` runs
+the shards without coverage (`TEST_COVERAGE=off`): its coverage rows read
+`not_measured`, which the report accepts on such a run only. Pull requests (the
+batch PR) and master keep coverage and the 65% gate; a batch below a floor
+names its train members from the `[queue: …]` subjects.
+
 ## What is here today
 
 | Name | File | What it is for |

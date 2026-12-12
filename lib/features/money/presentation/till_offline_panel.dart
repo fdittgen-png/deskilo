@@ -3,6 +3,10 @@
 // #4373 (CS11) -- what the till says about selling offline, above the basket: that it is offline and cash only, how many sales wait
 // on the device, a way to look for the connection now, and, when the offline data of the device cannot be read, that nothing is sold
 // offline until a manager decides (and the way to drop the data, after a warning).
+//
+// #4962 -- unreadable data says why: a newer app's data (update the app), storage that did not answer (read again), data that
+// reads but does not add up (a manager repairs or drops it), data that is not readable at all (a manager drops it). Repair and
+// drop are offered only to a manager; anyone else is told that a manager decides.
 import 'package:flutter/material.dart';
 
 import '../../../core/help/help_anchors.dart';
@@ -10,27 +14,52 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/open_modal.dart';
+import '../domain/till_offline_queue.dart' show OfflineUnreadableKind;
 import 'till_offline_mode.dart';
 
 class TillOfflinePanel extends StatelessWidget {
-  const TillOfflinePanel({super.key, required this.status, required this.onSend, required this.onDiscard});
+  const TillOfflinePanel({super.key, required this.status, required this.onSend, required this.onDiscard, this.onRepair, this.onReadAgain});
 
   final TillOfflineStatus status;
   final VoidCallback? onSend;
+
+  /// A manager's decisions on unreadable data; null for anyone else.
   final VoidCallback? onDiscard;
+  final VoidCallback? onRepair;
+  final VoidCallback? onReadAgain;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
-    if (status.unreadable) {
+    if (status.unreadableKind case final kind?) {
+      final manager = onDiscard != null;
+      final canRepair = kind == OfflineUnreadableKind.inconsistent;
+      final canDrop = canRepair || kind == OfflineUnreadableKind.corrupt;
       return _Strip(
-        key: const ValueKey('till-offline-unreadable'),
+        key: ValueKey('till-offline-unreadable-${kind.name}'),
         color: scheme.errorContainer,
         children: [
-          Text(l10n.tillOfflineUnreadable),
+          Text(switch (kind) {
+            OfflineUnreadableKind.newerVersion => l10n.tillOfflineUnreadableNewer,
+            OfflineUnreadableKind.unavailable => l10n.tillOfflineUnreadableUnavailable,
+            OfflineUnreadableKind.inconsistent => l10n.tillOfflineUnreadableInconsistent,
+            OfflineUnreadableKind.corrupt => l10n.tillOfflineUnreadable,
+          }),
+          if (canDrop && !manager) Text(l10n.tillOfflineManagerDecides, key: const ValueKey('till-offline-manager-decides')),
           const SizedBox(height: AppSpacing.sm),
-          OutlinedButton(key: const ValueKey('till-offline-discard'), onPressed: onDiscard, child: Text(l10n.tillOfflineDiscard)),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              if (kind == OfflineUnreadableKind.unavailable)
+                OutlinedButton(key: const ValueKey('till-offline-read-again'), onPressed: onReadAgain, child: Text(l10n.tillOfflineReadAgain)),
+              if (canRepair && manager)
+                FilledButton(key: const ValueKey('till-offline-repair'), onPressed: onRepair, child: Text(l10n.tillOfflineRepair)),
+              if (canDrop && manager)
+                OutlinedButton(key: const ValueKey('till-offline-discard'), onPressed: onDiscard, child: Text(l10n.tillOfflineDiscard)),
+            ],
+          ),
         ],
       );
     }

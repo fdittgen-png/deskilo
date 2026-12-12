@@ -50,17 +50,20 @@ String previousPeriodOf(DateTime now) {
 /// archive changes (issue/void/replace all invalidate invoicesProvider).
 @Riverpod(keepAlive: true)
 Future<InvoicingOverview> invoicingOverview(Ref ref) async {
+  // #4949 -- the month to close is the one before the BUSINESS's today (its own calendar, not the device's), and the
+  // overview is read again at the business's midnight and on resume (businessDateOfProvider renews then).
+  final today = ref.watch(businessDateOfProvider)(ref.read(clockProvider).now());
   final workspace = await ref.watch(currentWorkspaceProvider.future);
   final invoices = await ref.watch(invoicesProvider.future);
   if (workspace == null) {
     return (
-      period: previousPeriodOf(ref.read(clockProvider).now()),
+      period: previousPeriodOf(today),
       toInvoice: const <ToInvoiceEntry>[],
       open: const <OpenInvoiceEntry>[],
     );
   }
   final repo = ref.read(invoiceQueriesProvider);
-  final period = previousPeriodOf(ref.read(clockProvider).now());
+  final period = previousPeriodOf(today);
   final members = (await ref.watch(workspaceMembersProvider.future))
       .where((m) => m.status == MemberStatus.active && !m.isKiosk)
       .toList();
