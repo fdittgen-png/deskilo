@@ -6,9 +6,9 @@
 //   * each charge of the newcomers' invoices (Studio Nord's meeting-room half
 //     days, Farid's 5-day pack) is a row of /billing that names it at its price;
 //   * the place's row is read-only and links to the plan where it is changed.
+import 'package:deskilo/app/billing_place_tariffs.dart';
 import 'package:deskilo/core/demo/seed/demo_newcomers_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
-import 'package:deskilo/features/money/presentation/widgets/billing_place_prices.dart';
 import 'package:deskilo/features/plan/domain/floor_plan.dart';
 import 'package:deskilo/features/plan/domain/grid_geometry.dart';
 import 'package:deskilo/features/plan/domain/level.dart';

@@ -10,54 +10,21 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/two_line_row.dart';
-import '../../../plan/domain/floor_plan.dart';
-import '../../../plan/domain/level.dart';
-import '../../../plan/providers/floor_plan_providers.dart';
 
 /// One place with a price of its own: its key, its name, the level it is on,
 /// its price per half day and where that price is changed.
 typedef PlaceTariff = ({String key, String name, String level, int halfDayCents, String editAt});
 
-/// The places of [plans] booked as a whole with a price, level by level: the
-/// level itself, then its rooms, then its tables. A plan still loading adds
-/// its level's own price only.
-List<PlaceTariff> placeTariffs(Map<Level, FloorPlan?> plans) => [
-  for (final MapEntry(key: level, value: plan) in plans.entries) ...[
-    if (level.bookableAsWhole && level.priceCents > 0)
-      (
-        key: 'level-${level.id}',
-        name: level.name,
-        level: level.name,
-        halfDayCents: level.priceCents,
-        editAt: Routes.editor,
-      ),
-    if (plan != null)
-      for (final o in plan.offices)
-        if (o.bookableAsWhole && o.priceCents > 0)
-          (
-            key: 'office-${o.id}',
-            name: o.name,
-            level: level.name,
-            halfDayCents: o.priceCents,
-            editAt: Routes.editorLevel(level.id),
-          ),
-    if (plan != null)
-      for (final d in plan.desks)
-        if (d.bookableAsWhole && d.priceCents > 0)
-          (
-            key: 'desk-${d.id}',
-            name: d.name,
-            level: level.name,
-            halfDayCents: d.priceCents,
-            editAt: Routes.editorLevel(level.id),
-          ),
-  ],
-];
+/// #4916 -- the places with a price of their own, level by level. The
+/// composition root (lib/app/billing_place_tariffs.dart) reads them from the
+/// plan, so money never imports it; without that wiring, none.
+final billingPlaceTariffsProvider = Provider<List<PlaceTariff>>(
+  (ref) => const [], // empty-ok: no plan wired lists no place, never a wrong price
+);
 
-/// The read-only list of [placeTariffs] in the business's [currencyCode].
+/// The read-only list of [billingPlaceTariffsProvider] in the business's [currencyCode].
 class BillingPlacePrices extends ConsumerWidget {
   const BillingPlacePrices({super.key, required this.currencyCode});
 
@@ -67,10 +34,7 @@ class BillingPlacePrices extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final money = appFormatOf(context).moneyIn(currencyCode);
-    final levels =
-        ref.watch(levelsProvider).value ??
-        const <Level>[]; // empty-ok: no level read yet lists no place, never a wrong price
-    final tariffs = placeTariffs({for (final level in levels) level: ref.watch(floorPlanProvider(level.id)).value});
+    final tariffs = ref.watch(billingPlaceTariffsProvider);
     if (tariffs.isEmpty) {
       return Text(l10n.billingPlacePricesNone, key: const ValueKey('billing-place-prices-none'));
     }
