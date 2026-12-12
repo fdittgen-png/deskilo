@@ -2,8 +2,8 @@
 //
 // #4166 (cut 2) -- the Demo's customer quotes, through its own composition: the
 // head lists a sent quote (EUR 144.00, one reference taken) and a draft that has
-// no number and no amounts; sending the draft takes the next reference of the
-// series and freezes its amounts; an amendment is another revision; another
+// its number (#4996: taken when it was created) and no amounts; sending the draft
+// keeps that number and freezes its amounts; an amendment is another revision; another
 // space starts with none.
 //
 // #4855 -- the business (France) has "Reverse charge for EU businesses" on: a quote to Nordlicht GmbH, a business in
@@ -45,8 +45,8 @@ void main() {
   });
   tearDown(() => container.dispose());
 
-  test('the head lists a sent quote and a draft; sending the draft takes the '
-      'next reference and freezes its amounts; an amendment is a revision',
+  test('the head lists a sent quote and a numbered draft; sending the draft keeps '
+      'its number and freezes its amounts; an amendment is a revision',
       () async {
     final id = (await container.read(currentWorkspaceProvider.future))!.id;
     final quotes = await container.read(customerQuotesProvider(id).future);
@@ -55,7 +55,8 @@ void main() {
     expect(sent.reference, 'QUO-0001');
     // 1.5 h at 80.00 net with the Demo seller's 20 % VAT
     expect(sent.current!.totals!.totalCents, 14400);
-    expect(draft.reference, isNull);
+    expect(draft.reference, matches(RegExp(r'^QUO-\d{4}$')));
+    expect(quotes.where((q) => q.reference == draft.reference), hasLength(1));
     expect(draft.draft!.totals, isNull);
 
     final commands = container.read(customerQuoteCommandProvider);
@@ -65,8 +66,7 @@ void main() {
       revision: draft.draft!.revision,
       version: draft.draft!.draftVersion,
     );
-    // QUO-0002 and QUO-0003 are the two accepted quotes the head seeds (the second became an order, #4623 SO2)
-    expect((sentNow as CommandDone<QuoteSent>).value.reference, 'QUO-0004');
+    expect((sentNow as CommandDone<QuoteSent>).value.reference, draft.reference);
     final after = await container.read(customerQuoteRepositoryProvider).quote(id, draft.id);
     expect(after.current!.totals!.totalCents, 78000);
 

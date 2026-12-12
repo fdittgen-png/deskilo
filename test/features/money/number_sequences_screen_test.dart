@@ -72,6 +72,34 @@ void main() {
     expect(credit.data, contains('2026-0001'));
   });
 
+  Future<void> openSeries(WidgetTester tester, Map<String, dynamic> flags) async {
+    await pumpSettings(tester, featureFlags: flags);
+    await tester.scrollUntilVisible(_tile, 300, scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(_tile);
+    await tester.pumpAndSettle();
+    await tester.tap(_tile);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('#4996 the quotation and sales-order series are absent while '
+      'those documents are off', (tester) async {
+    await openSeries(tester, _on);
+    expect(find.byKey(const ValueKey('number-sequence-quote'), skipOffstage: false), findsNothing);
+    expect(find.byKey(const ValueKey('number-sequence-order'), skipOffstage: false), findsNothing);
+  });
+
+  testWidgets('#4996 the quotation and sales-order series are listed while '
+      'those documents are on, previewed with their own prefix', (tester) async {
+    await openSeries(tester, {..._on, 'customerQuotes': true, 'billingCustomers': true,
+        'standaloneInvoicing': true, 'salesOrders': true});
+    for (final journal in ['quote', 'order']) {
+      final preview = find.byKey(ValueKey('number-sequence-preview-$journal'));
+      await tester.scrollUntilVisible(preview, 300, scrollable: find.byType(Scrollable).first);
+      final prefix = journal == 'quote' ? 'QUO-' : 'ORD-';
+      expect(tester.widget<Text>(preview).data, contains('${prefix}2026-0001'));
+    }
+  });
+
   testWidgets('typing reformats the preview live; save goes through the '
       'repository and never takes a number', (tester) async {
     final money = await pumpSettings(tester, featureFlags: _on);
