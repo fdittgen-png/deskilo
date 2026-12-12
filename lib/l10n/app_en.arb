@@ -48590,6 +48590,10 @@
   "@sessionPlannerAddToDraft": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
+  "sessionPlannerAllColumns": "All",
+  "@sessionPlannerAllColumns": {
+    "description": "#4837 the week planner: the chip that shows every room or practitioner"
+  },
   "sessionPlannerBackToDraft": "Back to the draft",
   "@sessionPlannerBackToDraft": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
@@ -48751,7 +48755,7 @@
       }
     }
   },
-  "sessionPlannerDraftEmpty": "Nothing planned yet. Click a free time, drag a class or press N.",
+  "sessionPlannerDraftEmpty": "No change in the draft. Click a free time, drag a class or press N.",
   "@sessionPlannerDraftEmpty": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
@@ -48790,6 +48794,15 @@
   "sessionPlannerPublished": "{count, plural, one{{count} change published} other{{count} changes published}}",
   "@sessionPlannerPublished": {
     "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionPlannerPublishedCount": "{count, plural, =0{No class published on these days} =1{1 class published on these days} other{{count} classes published on these days}}",
+  "@sessionPlannerPublishedCount": {
+    "description": "#4837 the week planner at the desk: classes published on the days shown, apart from the draft",
     "placeholders": {
       "count": {
         "type": "int"

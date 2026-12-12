@@ -37591,6 +37591,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionPlannerAddToDraft => 'Aggiungi alla bozza';
 
   @override
+  String get sessionPlannerAllColumns => 'Tutti';
+
+  @override
   String get sessionPlannerBackToDraft => 'Torna alla bozza';
 
   @override
@@ -37684,7 +37687,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionPlannerDraftEmpty =>
-      'Ancora nulla di pianificato. Clicchi su un orario libero, trascini un corso o prema N.';
+      'Nessuna modifica nella bozza. Clicchi su un orario libero, trascini un corso o prema N.';
 
   @override
   String get sessionPlannerEmpty =>
@@ -37721,6 +37724,18 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: '$count modifiche pubblicate',
       one: '$count modifica pubblicata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionPlannerPublishedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count corsi pubblicati in questi giorni',
+      one: '1 corso pubblicato in questi giorni',
+      zero: 'Nessun corso pubblicato in questi giorni',
     );
     return '$_temp0';
   }

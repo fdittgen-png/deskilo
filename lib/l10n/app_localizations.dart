@@ -59289,6 +59289,12 @@ abstract class AppLocalizations {
   /// **'Add to the draft'**
   String get sessionPlannerAddToDraft;
 
+  /// #4837 the week planner: the chip that shows every room or practitioner
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get sessionPlannerAllColumns;
+
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
@@ -59405,7 +59411,7 @@ abstract class AppLocalizations {
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
-  /// **'Nothing planned yet. Click a free time, drag a class or press N.'**
+  /// **'No change in the draft. Click a free time, drag a class or press N.'**
   String get sessionPlannerDraftEmpty;
 
   /// #3636 the week planner at the desk
@@ -59461,6 +59467,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} change published} other{{count} changes published}}'**
   String sessionPlannerPublished(int count);
+
+  /// #4837 the week planner at the desk: classes published on the days shown, apart from the draft
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No class published on these days} =1{1 class published on these days} other{{count} classes published on these days}}'**
+  String sessionPlannerPublishedCount(int count);
 
   /// #3636 the week planner at the desk: its draft and its publication
   ///
