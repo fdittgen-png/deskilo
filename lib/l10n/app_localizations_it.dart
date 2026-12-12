@@ -8025,6 +8025,36 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ha ritirato questo pagamento. Selezioni di nuovo le fatture per pagarle.';
 
   @override
+  String get classAudienceMembers => 'Solo iscritti';
+
+  @override
+  String get classAudienceOff => 'Nascosta';
+
+  @override
+  String get classAudienceRegistered => 'Tutti gli account Deskilo';
+
+  @override
+  String get classDirectoryEmpty => 'Nessun corso in programma.';
+
+  @override
+  String get classNeedsConsent =>
+      'Serve il consenso dello spazio e del docente in Il mio spazio → Scopri → Corsi.';
+
+  @override
+  String get classPublishInMe => 'Pubblica in Il mio spazio';
+
+  @override
+  String get classRequiresPass => 'È necessario un pass valido';
+
+  @override
+  String get classTeacherConsent =>
+      'Offri i miei corsi a tutti gli account Deskilo';
+
+  @override
+  String get classWorkspacePublic =>
+      'Consenti corsi pubblici per utenti registrati';
+
+  @override
   String get coOwnerAction => 'Comproprietà';
 
   @override

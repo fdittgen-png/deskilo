@@ -9,6 +9,7 @@ import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock.dart';
 import '../../core/time/work_hours.dart';
+import '../../core/trace/trace_logger.dart';
 import '../../core/ui/app_sheet.dart';
 import '../../core/ui/app_snack.dart';
 import '../../core/ui/dropdown_field.dart';
@@ -200,7 +201,8 @@ class _BusinessRentalState extends ConsumerState<BusinessRental> {
         },
       ));
       if (saved && context.mounted) AppSnack.success(context, l.spaceRentalDone(customers[customer]!));
-    } catch (_) {
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('rental', 'a space rental could not be saved', error: e, stackTrace: st);
       if (context.mounted) AppSnack.error(context, l.bookChartRefused);
     }
   }

@@ -8063,6 +8063,36 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous avez retiré ce paiement. Sélectionnez à nouveau les factures pour les payer.';
 
   @override
+  String get classAudienceMembers => 'Adhérents uniquement';
+
+  @override
+  String get classAudienceOff => 'Masqué';
+
+  @override
+  String get classAudienceRegistered => 'Tous les comptes Deskilo';
+
+  @override
+  String get classDirectoryEmpty => 'Aucun cours à venir.';
+
+  @override
+  String get classNeedsConsent =>
+      'Accès public soumis à l’accord de l’espace et de l’enseignant dans Mon espace → Découvrir → Cours.';
+
+  @override
+  String get classPublishInMe => 'Publier dans Mon espace';
+
+  @override
+  String get classRequiresPass => 'Pass valide requis';
+
+  @override
+  String get classTeacherConsent =>
+      'Ouvrir mes cours à tous les comptes Deskilo';
+
+  @override
+  String get classWorkspacePublic =>
+      'Autoriser les cours ouverts aux utilisateurs inscrits';
+
+  @override
   String get coOwnerAction => 'Copropriété';
 
   @override

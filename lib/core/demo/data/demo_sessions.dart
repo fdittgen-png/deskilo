@@ -21,11 +21,11 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../calendar/calendar_item.dart';
 import '../../codes/dk_code.dart';
-import '../../ids/request_id.dart';
 import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_table.dart';
 import '../seed/demo_session_seed.dart';
+import 'demo_class_directory.dart';
 import 'demo_money.dart';
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
@@ -419,8 +419,9 @@ List<Override> demoMySessionsOverride(DemoMoney money, String Function() memberI
   required String Function(String workspaceId) nameOf,
   required String? Function(String workspaceId) zoneOf,
 }) => [
-  classDirectoryProvider.overrideWith((ref, selected) => _DemoDirectory(
-    _demoSessionBookingOf(money, money.clock), selected ?? workspaceId, nameOf, memberId, selected != null,
+  classDirectoryProvider.overrideWith((ref, selected) => DemoClassDirectory(
+    _demoSessionBookingOf(money, money.clock), money.clock, selected ?? workspaceId, nameOf, memberId,
+    manager: selected != null,
   )),
   mySessionsRepositoryProvider.overrideWithValue(InMemoryMySessions(
     items: () => _demoMySessions(money, memberId(), workspaceId: workspaceId, workspaceName: nameOf(workspaceId)),
@@ -444,59 +445,3 @@ DemoSessionBooking _demoSessionBookingOf(
   Object owner,
   DateTime Function() now,
 ) => _books[owner] ??= DemoSessionBooking(now);
-
-final _audiences = Expando<Map<String, String>>('class audiences');
-
-class _DemoDirectory implements ClassDirectory {
-  _DemoDirectory(this.book, this.ws, this.name, this.member, this.manager);
-  final DemoSessionBooking book;
-  final String ws;
-  final String Function(String) name;
-  final String Function() member;
-  final bool manager;
-
-  Map<String, String> get choices => _audiences[book] ??= {};
-  bool get enabled => choices['$ws/workspace'] == 'on';
-  bool get teacher => choices['$ws/teacher'] == 'on';
-
-  @override
-  Future<ClassRow> read(int offset, {String? booking}) async {
-    final bookings = await book.bookingsOf(ws, member());
-    final now = book._now();
-    final classes = await book.upcoming(ws, from: now, to: now.add(const Duration(days: 15)));
-    final rows = <ClassRow>[];
-    for (final s in classes) {
-      final mine = bookings.where((b) => b.sessionId == s.id && b.state != SessionBookingState.cancelled).firstOrNull;
-      if (booking != null && mine?.id != booking) continue;
-      final audience = choices['$ws/${s.id}'] ?? 'off';
-      if (!manager && audience == 'off' && mine == null) continue;
-      rows.add({
-        'id': s.id, 'workspace': ws, 'name': name(ws), 'service': s.serviceName,
-        'start': s.startsAt.toIso8601String(), 'end': s.endsAt.toIso8601String(),
-        'capacity': s.capacity, 'left': s.capacity - s.taken, 'public': enabled && teacher,
-        'audience': audience, 'booking': mine?.id, 'state': mine?.state.wire,
-        'deadline': mine?.cancelDeadline?.toIso8601String(),
-      });
-    }
-    return {
-      'configure': manager, 'enabled': enabled, 'items': rows.skip(offset).take(51).toList(),
-      'teachers': <ClassRow>[
-        if (!manager && booking == null) {'id': 'teacher', 'workspace': ws, 'name': name(ws), 'enabled': teacher},
-      ],
-    };
-  }
-
-  @override
-  Future<void> publish(String workspace, String kind, String? id, String value) async {
-    choices['$workspace/${id ?? kind}'] = value;
-  }
-
-  @override
-  Future<void> reserve(String workspace, String id, String? cancel) async {
-    if (cancel == null) {
-      await book.book(workspace, requestId: newRequestId(), sessionId: id, memberId: member());
-    } else {
-      await book.cancel(workspace, requestId: newRequestId(), bookingId: cancel);
-    }
-  }
-}

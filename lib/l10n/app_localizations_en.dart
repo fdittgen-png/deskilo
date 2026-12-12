@@ -7967,6 +7967,36 @@ class AppLocalizationsEn extends AppLocalizations {
       'You withdrew this payment. Select the invoices again to pay them.';
 
   @override
+  String get classAudienceMembers => 'Members only';
+
+  @override
+  String get classAudienceOff => 'Hidden';
+
+  @override
+  String get classAudienceRegistered => 'All Deskilo accounts';
+
+  @override
+  String get classDirectoryEmpty => 'No upcoming classes here.';
+
+  @override
+  String get classNeedsConsent =>
+      'Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.';
+
+  @override
+  String get classPublishInMe => 'Publish in Me';
+
+  @override
+  String get classRequiresPass => 'Requires a valid pass';
+
+  @override
+  String get classTeacherConsent =>
+      'Allow my classes to be offered to all Deskilo accounts';
+
+  @override
+  String get classWorkspacePublic =>
+      'Allow public classes for registered users';
+
+  @override
   String get coOwnerAction => 'Co-ownership';
 
   @override
