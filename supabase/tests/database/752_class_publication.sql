@@ -1,4 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
+--
+-- #4993 — a class is seen and booked outside its business only when the business publishes, the teacher consents
+-- and the class is listed for registered accounts; a guest booking creates no access to the business.
 begin;
 select plan(12);
 create function pg_temp.u(n int) returns uuid language sql immutable as $$

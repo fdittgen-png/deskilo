@@ -30,12 +30,18 @@ create table public.class_guest_keys (
   primary key (workspace_id,account_id),
   foreign key (workspace_id,member_id) references public.members(workspace_id,id) on delete cascade
 );
-alter table public.class_public_workspaces enable row level security;
-alter table public.class_teacher_opt_ins enable row level security;
-alter table public.class_listings enable row level security;
-alter table public.class_guest_keys enable row level security;
-revoke all on public.class_public_workspaces, public.class_teacher_opt_ins, public.class_listings, public.class_guest_keys
-  from public, anon, authenticated;
+select public.ensure_system_columns('class_public_workspaces');
+select public.ensure_system_columns('class_teacher_opt_ins');
+select public.ensure_system_columns('class_listings');
+select public.ensure_system_columns('class_guest_keys');
+-- Written only by the class commands below (security definer): no client writes them. Those who configure the
+-- business read whether it publishes; those who manage its services read the teachers' consent and the listings.
+select public.ensure_table_guards('public.class_public_workspaces', array['workspaceSettings'], null);
+select public.ensure_table_guards('public.class_teacher_opt_ins', array['manageServices'], null);
+select public.ensure_table_guards('public.class_listings', array['manageServices'], null);
+-- The guest key links a sign-in account to a roster entry; that link stays private: no client reads it.
+select public.ensure_table_guards('public.class_guest_keys', array['manageMembers'], null);
+revoke select on public.class_guest_keys from authenticated;
 
 create function public.class_account_v1() returns uuid language plpgsql stable security definer set search_path = public as $$
 begin
@@ -45,7 +51,7 @@ begin
   end if;
   return auth.uid();
 end $$;
-revoke all on function public.class_account_v1() from public, anon, authenticated;
+revoke execute on function public.class_account_v1() from public, anon, authenticated;
 
 create function public.class_open_v1(s public.sessions) returns boolean language sql stable security definer set search_path = public as $$
   select exists (select from public.class_public_workspaces w
@@ -54,7 +60,7 @@ create function public.class_open_v1(s public.sessions) returns boolean language
     join public.members m on m.id=t.member_id and m.workspace_id=t.workspace_id and m.user_id=t.account_id
     where w.workspace_id=s.workspace_id and t.practitioner_id=s.practitioner_id and m.status='active' and p.retired_at is null)
 $$;
-revoke all on function public.class_open_v1(public.sessions) from public, anon, authenticated;
+revoke execute on function public.class_open_v1(public.sessions) from public, anon, authenticated;
 
 create function public.class_visible_v1(s public.sessions) returns boolean language sql stable security definer set search_path = public as $$
   select s.state='scheduled' and s.starts_at>now() and public.feature_effective(s.workspace_id,'sessions')
@@ -66,7 +72,7 @@ create function public.class_visible_v1(s public.sessions) returns boolean langu
         or (l.audience='registered' and public.class_open_v1(s)
           and not exists (select from public.members m where m.workspace_id=s.workspace_id and m.user_id=auth.uid()))))
 $$;
-revoke all on function public.class_visible_v1(public.sessions) from public, anon, authenticated;
+revoke execute on function public.class_visible_v1(public.sessions) from public, anon, authenticated;
 
 create function public.class_publish_v1(p_workspace uuid,p_kind text,p_id uuid,p_value text)
 returns void language plpgsql security definer set search_path = public as $$
@@ -178,10 +184,15 @@ begin
   b := public.session_book_core(p_workspace,p_id,subject,false);
   return b.state;
 end $$;
-revoke all on function public.class_publish_v1(uuid,text,uuid,text), public.class_feed_v1(uuid,int,uuid), public.class_reserve_v1(uuid,uuid,uuid) from public,anon;
-grant execute on function public.class_publish_v1(uuid,text,uuid,text), public.class_feed_v1(uuid,int,uuid), public.class_reserve_v1(uuid,uuid,uuid) to authenticated;
+revoke execute on function public.class_publish_v1(uuid,text,uuid,text) from public, anon;
+grant execute on function public.class_publish_v1(uuid,text,uuid,text) to authenticated;
+revoke execute on function public.class_feed_v1(uuid,int,uuid) from public, anon;
+grant execute on function public.class_feed_v1(uuid,int,uuid) to authenticated;
+revoke execute on function public.class_reserve_v1(uuid,uuid,uuid) from public, anon;
+grant execute on function public.class_reserve_v1(uuid,uuid,uuid) to authenticated;
 
 -- Include the caller’s guest bookings in the same paginated calendar, never in the membership CTE.
+-- restates 1134
 CREATE OR REPLACE FUNCTION public.me_calendar_page(p_me uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone DEFAULT NULL::timestamp with time zone, p_after_key text DEFAULT NULL::text, p_limit integer DEFAULT 200)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -287,3 +298,7 @@ begin
   return jsonb_build_object('items', v_items, 'next', null);
 end;
 $function$;
+revoke execute on function public.me_calendar_page(uuid, timestamptz, timestamptz, timestamptz, text, integer)
+  from public, anon, authenticated;
+
+select public.set_deskilo_schema_version(1153);

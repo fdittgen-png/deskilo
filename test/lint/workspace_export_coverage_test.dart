@@ -77,6 +77,10 @@ final Set<String> _exported = {
 /// quietly becomes partial, so each one is an argument somebody has to
 /// disagree with in review.
 const Map<String, String> _notExported = {
+  'class_teacher_opt_ins': 'a teacher\'s consent to be listed in the class directory (#4993): it names a sign-in account of this installation, which a workbook of one business does not carry; each teacher consents again in the directory',
+  'class_public_workspaces': 'whether the business publishes its classes in the class directory (#4993): one switch the business sets again in the directory',
+  'class_listings': 'which classes the business lists in the class directory, and to whom (#4993): each listing is of one future occurrence and lapses with it, so a workbook would carry nothing a fresh space could use; the sessions themselves are exported',
+  'class_guest_keys': 'the key that links a sign-in account to a guest\'s roster entry (#4993): an account id of this installation, private by design and never part of a workbook; the guest\'s member record and bookings are exported',
   'public_availability_reads': 'how often the business was asked whether it has room, per minute (#2833): counters the availability read keeps two minutes to limit itself, nothing the business stated or decided',
   'space_rental_fees': 'a place\'s rental prices (#4690): a few prices the business sets again on the office or level, or on Master data; every rental booked is exported as a booking with its frozen charge (reservation_charges) and the customer\'s ledger entry',
   'price_rule_lines': 'a place\'s rate card (#4720): the prices a business sets again on the level, office, table or seat; every rental booked is exported as a booking with its frozen charge (reservation_charges) and the customer\'s ledger entry',
