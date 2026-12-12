@@ -29,6 +29,7 @@ import '../../directory/presentation/messenger/conversation_pane.dart';
 import '../../directory/providers/conversation_pane_providers.dart';
 import '../../directory/providers/messenger_providers.dart';
 import '../../profile/presentation/widgets/personal_avatar.dart';
+import '../providers/me_calendar_providers.dart' show meCalendarFeedFollowsProvider;
 import '../providers/me_providers.dart' show meHiddenFunctionsProvider;
 import '../providers/personal_return_providers.dart';
 import 'kit/me_dock.dart';
@@ -215,6 +216,8 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
     final l10n = context.l10n;
     final shell = widget.navigationShell;
     final branch = MeTab.destinations[shell.currentIndex];
+    // #4829 -- the calendar address calls busy times by this language's word
+    ref.watch(meCalendarFeedFollowsProvider(l10n.meCalendarFeedBusyWord));
     // #4758 -- the destinations the person did not hide; a hidden one left open goes back to Today
     final tabs = visibleMeTabs(MeTab.navigation, ref.watch(meHiddenFunctionsProvider).value ?? const {}); // empty-ok: every tab shows until the person's own choice is read
     if (!tabs.contains(branch) && branch != MeTab.data) {

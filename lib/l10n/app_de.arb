@@ -14629,6 +14629,7 @@
   "meCalendarFeedAskRemoveTitle": "Adresse entfernen?",
   "meCalendarFeedAskRenewBody": "Kalender, die mit der alten Adresse abonniert sind, erhalten Ihre Termine erst wieder, wenn sie die neue abonnieren.",
   "meCalendarFeedAskRenewTitle": "Neue Adresse erstellen?",
+  "meCalendarFeedBusyShown": "Ihr anderer Kalender nennt diese Zeiten „{word}“, in der Sprache, die Sie hier verwenden.",
   "meCalendarFeedBusyWord": "Belegt",
   "meCalendarFeedCopied": "Adresse kopiert",
   "meCalendarFeedCopy": "Adresse kopieren",
