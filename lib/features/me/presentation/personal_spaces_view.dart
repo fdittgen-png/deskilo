@@ -13,6 +13,10 @@
 // favourite heart and My review as separate actions, Move up/down instead
 // of a drag, and my guest visits on the page.
 //
+// #4921 S4 -- the places sit in the person's groups (Favorites, their own, Other), each in the sort they chose; a
+// place is carried onto a group, or sent there with "Move to group…", and both are the same command. Groups, order and
+// sort are kept on this device and survive a restart.
+//
 // The search filters the loaded records only. Managing this server's spaces
 // (default, home site, environments, the platform tools) stays on its own
 // page, one tap away (`/me/spaces/manage`).
@@ -28,6 +32,7 @@ import '../../../core/storage/space_prefs_store.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/personal_theme.dart';
+import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/form_kit.dart';
@@ -43,7 +48,10 @@ import '../domain/personal_workspace_refs.dart';
 import '../providers/me_providers.dart';
 import '../providers/space_prefs_provider.dart';
 import 'create_host_sheet.dart';
+import 'me_places_group.dart';
 import 'me_shell.dart';
+import 'me_space_group_actions.dart';
+import 'me_spaces_chrome.dart';
 import 'personal_space_card.dart';
 
 /// The page under `/me/spaces` that manages this server's spaces.
@@ -72,12 +80,14 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
   void _retry() =>
       unawaited(ref.refresh(personalWorkspaceRefsProvider.future));
 
-  /// Moves [row] one place among the cards of its rank in [rows].
-  PersonalSpaceMove _move(
+  /// Moves [row] one place among the cards of its rank in [rows] (its group, unfiltered); only while the person
+  /// orders by hand.
+  PersonalSpaceMove? _move(
     List<PersonalSpaceRow> rows,
     PersonalSpaceRow row,
     SpacePrefs prefs,
   ) {
+    if (prefs.sort != SpaceSort.byHand) return null;
     final scope = personalSpaceMoveScope(rows, row, prefs);
     final at = scope.indexOf(row.key);
     final prefsNotifier = ref.read(spacePrefsProvider.notifier);
@@ -99,6 +109,7 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
     required bool loading,
     required bool empty,
     required bool noMatch,
+    required SpaceSort sort,
   }) {
     final l10n = context.l10n;
     return [
@@ -126,12 +137,28 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
           subtitle: l10n.meNoSpaceBody,
         )
       else ...[
-        AppTextField(
-          key: const ValueKey('my-spaces-search'),
-          controller: _search,
-          label: l10n.meSpacesSearch,
-          textInputAction: TextInputAction.search,
-          onChanged: (q) => setState(() => _query = q),
+        Row(
+          children: [
+            Expanded(
+              child: AppTextField(
+                key: const ValueKey('my-spaces-search'),
+                controller: _search,
+                label: l10n.meSpacesSearch,
+                textInputAction: TextInputAction.search,
+                onChanged: (q) => setState(() => _query = q),
+              ),
+            ),
+            MeSpacesSortMenu(
+              sort: sort,
+              onSort: (s) => unawaited(ref.read(spacePrefsProvider.notifier).setSort(s)),
+            ),
+            IconButton(
+              key: const ValueKey('me-spaces-add-group'),
+              tooltip: l10n.meGroupAdd,
+              icon: const Icon(Icons.create_new_folder_outlined),
+              onPressed: () => unawaited(MeSpaceGroupActions(ref).add(context)),
+            ),
+          ],
         ),
         const SizedBox(height: AppSpacing.sm),
         _Filters(
@@ -205,6 +232,7 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
         loading: loaded == null,
         empty: all.isEmpty && visits.isEmpty,
         noMatch: rows.isEmpty && !showVisits,
+        sort: prefs.sort,
       ),
     ];
 
@@ -242,15 +270,28 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
                       constraints.maxWidth - 2 * AppSpacing.screenGutter,
                     )
                   : 1;
-              final lines = [
-                for (var i = 0; i < rows.length; i += columns)
-                  rows.sublist(i, (i + columns).clamp(0, rows.length)),
-              ];
+              // every group while nothing narrows the page, so a place can be carried onto an empty one
+              final groups = rows.isEmpty
+                  ? const <PersonalSpaceGroup>[]
+                  : personalSpaceGroups(
+                      rows,
+                      prefs,
+                      keepEmpty: _query.trim().isEmpty && _filter == PersonalSpaceFilter.all,
+                    );
+              final unfiltered = {
+                for (final g in personalSpaceGroups(ordered, prefs, keepEmpty: false)) g.id: g.rows,
+              };
+              final hold = !WindowClass.ofWidth(constraints.maxWidth).atLeast(WindowClass.medium);
               Widget card(PersonalSpaceRow row) => PersonalSpaceCard(
                 row: row,
                 prefs: prefs,
-                move: _move(ordered, row, prefs),
+                move: _move(unfiltered[personalSpaceGroupOf(row, prefs)] ?? const [], row, prefs),
+                onMoveToGroup: () => unawaited(MeSpaceGroupActions(ref).pick(context, row.key)),
               );
+              final lines = [
+                for (final g in groups)
+                  MePlacesGroup(group: g, prefs: prefs, columns: columns, hold: hold, card: card),
+              ];
               return ListView.builder(
                 key: const ValueKey('my-spaces-list'),
                 padding: AppSpacing.gutterAll,
@@ -259,7 +300,7 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
                   if (i < children.length) return children[i];
                   final l = i - children.length;
                   if (l < lines.length) {
-                    return _Line(columns: columns, cards: lines[l].map(card));
+                    return lines[l];
                   }
                   return footer[l - lines.length];
                 },
@@ -282,29 +323,6 @@ int personalSpaceColumns(double width) =>
     ((width + AppSpacing.md) / (_cardMinWidth + AppSpacing.md))
         .floor()
         .clamp(1, 4);
-
-/// One line of the grid: [columns] equal slots, the last ones left empty.
-class _Line extends StatelessWidget {
-  const _Line({required this.columns, required this.cards});
-
-  final int columns;
-  final Iterable<Widget> cards;
-
-  @override
-  Widget build(BuildContext context) {
-    final list = cards.toList();
-    if (columns == 1) return list.single;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (var i = 0; i < columns; i++) ...[
-          if (i > 0) const SizedBox(width: AppSpacing.md),
-          Expanded(child: i < list.length ? list[i] : const SizedBox.shrink()),
-        ],
-      ],
-    );
-  }
-}
 
 /// The title, the loaded count, and the grid/list choice.
 class _Header extends StatelessWidget {
