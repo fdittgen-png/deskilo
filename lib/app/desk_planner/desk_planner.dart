@@ -10,6 +10,8 @@ import '../../features/sessions/domain/session_plan.dart';
 /// The address' parameters: the board, the week's day and the columns -- apart from a booking's (`res`, `member`).
 const _board = 'board';
 const _day = 'day';
+const _view = 'view';
+const _mode = 'mode';
 const _cols = 'cols';
 const _col = 'col';
 
@@ -66,8 +68,8 @@ class DeskPlannerAddress {
 
   /// The address [query] names; anything missing or malformed reads as the default (the week of [today], by room).
   factory DeskPlannerAddress.parse(Map<String, String> query, {required DateTime today}) => DeskPlannerAddress(
-    explicitWeek: query['view'] == 'week',
-    view: PlannerView.values.where((v) => v.name == query['view']).firstOrNull ?? PlannerView.week,
+    explicitWeek: query[_view] == 'week',
+    view: PlannerView.values.where((v) => v.name == query[_view]).firstOrNull ?? PlannerView.week,
     day: _dayOf(query[_day]) ?? today,
     columns: PlanColumnSource.of(query[_cols]),
     focus: query[_col],
@@ -112,10 +114,10 @@ String calendarBoardLocation(CalendarBoard board, {Map<String, String> query = c
     Uri(path: DeskPlannerAddress.path, queryParameters: {
       _board: board.wire,
       if (DeskPlannerAddress._dayOf(query[_day]) case final day?) _day: isoDay(day),
-      if (board == CalendarBoard.sessions && query['mode'] == 'agenda')
+      if (board == CalendarBoard.sessions && query[_mode] == 'agenda')
         'view': 'agenda'
-      else if (board == CalendarBoard.places && query['view'] == 'agenda')
+      else if (board == CalendarBoard.places && query[_view] == 'agenda')
         'mode': 'agenda'
-      else if (query['view'] == 'day' || query['view'] == 'month')
-        'view': query['view']!,
+      else if (query[_view] == 'day' || query[_view] == 'month')
+        'view': query[_view],
     }).toString();

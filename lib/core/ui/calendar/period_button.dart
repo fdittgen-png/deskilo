@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_radius.dart';
-import '../app_date_picker.dart';
+import '../date_field.dart';
 
 /// Jump from the visible period to a business date without stepping through intervening weeks.
 class PeriodButton extends StatelessWidget {
@@ -22,12 +22,7 @@ class PeriodButton extends StatelessWidget {
     icon: const Icon(Icons.calendar_month_outlined),
     label: child,
     onPressed: () async {
-      final picked = await showAppDatePicker(
-        context: context,
-        initialDate: day,
-        firstDate: DateTime(day.year - 100),
-        lastDate: DateTime(day.year + 100, 12, 31),
-      );
+      final picked = await pickDayAround(context, day);
       if (context.mounted && picked != null) onPick(picked);
     },
   );
