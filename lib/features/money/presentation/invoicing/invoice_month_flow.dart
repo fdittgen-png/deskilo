@@ -39,6 +39,7 @@ import '../../application/issue_invoice.dart';
 import '../../application/issue_month.dart';
 import '../../application/issue_month_readiness.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/money_workspace_seam.dart' show memberNamesProvider;
 import '../invoice_original_document.dart';
 import '../invoice_proforma.dart';
 import '../issue_judgement.dart';
@@ -93,10 +94,25 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
     for (final e in widget.entries) e.memberId,
   ]);
 
+  /// #4945 -- each customer's name as last read: the overview's, or the one given since (a repair).
+  Map<String, String> _names = const {};
+
+  String _nameOf(ToInvoiceEntry e) => (_names[e.memberId] ?? e.name).trim();
+
   @override
   void initState() {
     super.initState();
+    _state.unnamedAre({for (final e in widget.entries) if (e.name.trim().isEmpty) e.memberId});
     unawaited(_read([for (final e in widget.entries) e.memberId]));
+  }
+
+  /// #4945 -- the names read again (after a repair): a customer still without one stays unticked and unissued.
+  Future<void> _readNames() async {
+    ref.invalidate(memberNamesProvider);
+    final names = await ref.read(memberNamesProvider.future);
+    if (!mounted) return;
+    _names = names;
+    _state.unnamedAre({for (final e in widget.entries) if (_nameOf(e).isEmpty) e.memberId});
   }
 
   @override
@@ -113,7 +129,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
 
   /// Rows render at once; their status fills in as each read answers.
   Future<void> _read(List<String> memberIds) {
-    _state.readingAgain(memberIds);
+    final read = _state.readingAgain(memberIds);
     return readMonthReadiness(
       // #4105 -- the essentials, and what each e-invoice will need.
       judge: (id) => judgeIssue(
@@ -130,13 +146,14 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
       ),
       memberIds: memberIds,
       onEach: (id, readiness) {
-        if (mounted) _state.readinessArrived(id, readiness);
+        if (mounted) _state.readinessArrived(id, readiness, read: read); // #4948 a stale answer is dropped
       },
     );
   }
 
   Future<void> _fixCustomer(String memberId) async {
     await widget.onFixCustomer(memberId);
+    if (mounted) await _readNames();
     if (mounted) await _read([memberId]);
   }
 
@@ -152,6 +169,13 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
     );
   }
 
+  /// #4948 -- a check still running or failed says so: that customer is not in the run.
+  Widget _checkCaption(AppLocalizations l10n, String memberId) => _state.isChecking(memberId)
+      ? Text(l10n.invoiceMonthChecking, key: ValueKey('invoice-month-checking-$memberId'))
+      : _state.isUnchecked(memberId)
+      ? Text(l10n.invoiceMonthNotChecked, key: ValueKey('invoice-month-unchecked-$memberId'))
+      : _gapsCaption(l10n, memberId);
+
   Future<void> _fixBusiness() async {
     await widget.onFixBusiness();
     if (mounted) await _read([for (final e in widget.entries) e.memberId]);
@@ -165,10 +189,11 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
       workspaceId: widget.workspaceId,
       period: widget.period,
       // In the order the list shows them.
-      memberIds: [
+      members: {
         for (final e in widget.entries)
-          if (_state.isSelected(e.memberId)) e.memberId,
-      ],
+          // #4945, #4948 -- checked again at submission: only a named customer whose check answered ready
+          if (_state.isSelected(e.memberId)) e.memberId: e.kind,
+      },
       onProgress: _progress,
     );
     _finish(report);
@@ -253,7 +278,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
     final business = _state.readiness.businessMissing;
     final free = [
       for (final e in widget.entries)
-        if (!_state.readiness.needsFix(e.memberId)) e,
+        if (_state.isEligible(e.memberId)) e,
     ];
     final chosen = [
       for (final e in widget.entries)
@@ -297,12 +322,12 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
                   amount,
                 ),
               ),
-              if (_state.readiness.needsFixCount > 0)
+              if (_state.needsFixCount > 0)
                 Padding(
                   padding: const EdgeInsets.only(top: AppSpacing.xs),
                   child: Text(
                     l10n.invoiceMonthNeedsFixCount(
-                      _state.readiness.needsFixCount,
+                      _state.needsFixCount,
                     ),
                     key: const ValueKey('invoice-month-needs-fix-count'),
                     style: TextStyle(
@@ -310,6 +335,8 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
                     ),
                   ),
                 ),
+              if (_state.uncheckedCount > 0) // #4948 who this run leaves out, said before it starts
+                Text(l10n.invoiceMonthUncheckedCount(_state.uncheckedCount), key: const ValueKey('invoice-month-unchecked-count')),
               const SizedBox(height: AppSpacing.sm),
               MonthAllRow(
                 key: const ValueKey('invoice-month-all'),
@@ -345,7 +372,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
 
   Widget _line(BuildContext context, ToInvoiceEntry e, MoneyFormat money) {
     final l10n = context.l10n;
-    final fix = _state.readiness.needsFix(e.memberId);
+    final fix = _state.needsFix(e.memberId);
     final issuing = _state.progressOf(e.memberId) == MonthLineProgress.issuing;
     return Row(
       key: ValueKey('invoice-month-line-${e.memberId}'),
@@ -354,17 +381,17 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
           child: SelectRow(
             key: ValueKey('invoice-month-select-${e.memberId}'),
             selected: _state.isSelected(e.memberId),
-            enabled: !fix,
-            onChanged: _state.busy || fix
+            enabled: _state.isEligible(e.memberId), // #4948 only a verified customer can be ticked
+            onChanged: _state.busy || !_state.isEligible(e.memberId)
                 ? (_) {}
                 : (on) => _state.toggle(e.memberId, on: on),
-            title: e.name,
+            title: _nameOf(e).isEmpty ? l10n.invoiceMissingBuyerName : _nameOf(e), // #4945 never a blank row
             caption: fix
                 ? Text(
                     l10n.invoiceMonthNeedsFixLine(
                       monthMissingWords(
                         l10n,
-                        _state.readiness.customerMissing(e.memberId),
+                        _state.customerMissing(e.memberId),
                       ),
                     ),
                     key: ValueKey('invoice-month-status-${e.memberId}'),
@@ -374,7 +401,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
                   )
                 : issuing
                 ? Text(l10n.invoiceMonthIssuing)
-                : _gapsCaption(l10n, e.memberId),
+                : _checkCaption(l10n, e.memberId),
             amount: money.formatMinor(e.totalCents),
           ),
         ),
@@ -384,6 +411,13 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
             style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
             onPressed: _state.busy ? null : () => _fixCustomer(e.memberId),
             child: Text(l10n.invoiceMonthFix),
+          )
+        else if (_state.isUnchecked(e.memberId))
+          TextButton(
+            key: ValueKey('invoice-month-check-again-${e.memberId}'),
+            style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+            onPressed: _state.busy ? null : () => _read([e.memberId]),
+            child: Text(l10n.invoiceMonthCheckAgain),
           )
         else
           IconButton(

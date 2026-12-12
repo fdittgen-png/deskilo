@@ -75,5 +75,32 @@ List<String> validateDemoFixture({
     problems.add('the plan has no seat to book');
   }
   if (memberIds.length < 2) problems.add('a space of one is not a space');
-  return problems;
+  return [...problems, ..._demoIssuingProblems(workspaces, money)];
+}
+
+/// #4833 -- what a document the space issues would get wrong: lines of no
+/// statement of its own (#4944), a party the
+/// session does not name (the test fake's placeholders would be printed), or
+/// an invoice its own legal-identity page forbids (registered for VAT, with
+/// no default rate in force).
+List<String> _demoIssuingProblems(
+  FakeWorkspaceRepository workspaces,
+  DemoMoney money,
+) {
+  final parties = money.invoiceQueries.buyers;
+  final seller = parties.seller?.call();
+  return [
+    // #4944 -- without its own statements a space bills the test fake's.
+    if (money.accountQueries.statementSource == null)
+      'no statement source: its members would be billed the test fixture\'s subscription and overage',
+    if (seller == null)
+      'no seller: its documents would name the test fixture\'s space and member',
+    if (parties.of == null)
+      'no buyer: its invoices would name the test fixture\'s customer',
+    if (seller != null &&
+        seller.chargesVat &&
+        seller.issuesInvoices &&
+        !money.vatRates.any((r) => r.active && r.isDefault))
+      '${seller.name} charges VAT and issues invoices with no default rate in force',
+  ];
 }

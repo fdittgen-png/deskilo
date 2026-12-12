@@ -10,6 +10,8 @@
 // #4492 -- Save draft and Send stand in the bottom bar, as the actions of the
 // quote's own page do, with what the last one answered above them: both stay
 // in view however long the lines grow.
+// #4795 -- a long task (LongTaskPage): the form in its column and, at the desk,
+// what the lines come to beside it; on a phone that summary follows the fields.
 import 'dart:async';
 import 'dart:convert';
 
@@ -18,13 +20,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/app_failure.dart';
-import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/long_task_page.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
-import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_quote.dart';
@@ -33,6 +34,7 @@ import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/customer_quote_providers.dart';
 import '../../providers/payment_term_profile_providers.dart' show paymentTermProfilesOnProvider;
+import '../quotes/draft_lines_summary.dart';
 import '../quotes/quote_text.dart';
 import '../standalone/document_composer.dart';
 import 'money_view_data.dart';
@@ -164,7 +166,8 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
           ..revision = value.revision;
         final read = await commands.read(workspaceId, value.quoteId);
         _form.doc.takeLineIds(read?.draft?.lines ?? const <StandaloneLine>[]);
-        if (mounted) _form.markClean(context);
+        // the page's close now leads to the quote it made
+        if (mounted) setState(() => _form.markClean(context));
         ref.invalidate(customerQuotesProvider(workspaceId));
         return true;
       case CommandRefused(refusal: Refusal(cause: final QuoteRefusal refusal)):
@@ -222,7 +225,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
       ..invalidate(customerQuoteProvider((workspaceId: workspaceId, quoteId: id)));
     switch (outcome) {
       case CommandDone():
-        context.go('/money/quotes/$id');
+        context.go(Routes.moneyQuote(id));
       case CommandRefused(refusal: Refusal(cause: final QuoteRefusal refusal)):
         _form
           ..busy = false
@@ -269,29 +272,36 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     }
     // #4817 -- leaving with edits never saved asks first (Close, Back, a menu entry): the quote page's own Send would
     // otherwise send the draft as it was last saved
+    // #4795 -- a long task: the form in its column, what the lines come to beside it at the desk
     return UnsavedChangesGuard(
       isDirty: () => _form.dirty(context),
       refreshOn: _form,
-      child: Scaffold(
-      appBar: AppBar(
-        title: PageTitle(_isNew ? l10n.quoteNewTitle : l10n.quoteEditTitle),
-        leading: CloseButton(
-          key: const ValueKey('quote-editor-close'),
-          onPressed: () => context.go(
-            _form.quoteId == null ? '/money/quotes' : '/money/quotes/${_form.quoteId}',
-          ),
+      child: LongTaskPage(
+        title: _isNew ? l10n.quoteNewTitle : l10n.quoteEditTitle,
+        closeKey: const ValueKey('quote-editor-close'),
+        fallbackAddress: switch (_form.quoteId) {
+          final quoteId? => Routes.moneyQuote(quoteId),
+          null => Routes.moneyQuotes,
+        },
+        summary: ListenableBuilder(listenable: _form, builder: (context, _) => _summary()),
+        form: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: body),
+            if (id != null) ListenableBuilder(listenable: _form, builder: (context, _) => _actions(context, id)),
+          ],
         ),
-      ),
-      bottomNavigationBar: id == null
-          ? null
-          : ListenableBuilder(
-              listenable: _form,
-              builder: (context, _) => _actions(context, id),
-            ),
-      body: body,
       ),
     );
   }
+
+  /// What the lines come to as entered, before VAT.
+  Widget _summary() => DraftLinesSummary(
+    draft: _form.doc,
+    keyPrefix: 'quote',
+    note: context.l10n.quoteAmountsOnSend,
+    noteKey: const ValueKey('quote-amounts-on-send'),
+  );
 
   /// Save draft and Send, the main one last, under what the last action
   /// answered. Neither is offered before the quote has a customer.
@@ -325,35 +335,6 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     );
   }
 
-  /// #4817 -- each line as entered with what it comes to, and their sum before VAT; a line not yet a number is left out
-  /// of the sum, which is then not shown.
-  List<Widget> _amounts(BuildContext context) {
-    final l10n = context.l10n;
-    final format = appFormatOf(context);
-    final currency = format.currencyCode;
-    final lines = [
-      for (final line in _form.doc.toLines(context))
-        if (line.description.trim().isNotEmpty || line.quantity.isNotEmpty) line,
-    ];
-    final nets = [for (final line in lines) quoteLineNetMinor(line, currency)];
-    return [
-      for (final (i, line) in lines.indexed)
-        if (nets[i] case final net?)
-          Text(
-            l10n.quoteLineComesTo(
-              l10n.quoteLineWithDetail(line.description, quoteLineText(l10n, format, line, currency)),
-              format.money(net, currency: currency),
-            ),
-            key: ValueKey('quote-line-amount-$i'),
-          ),
-      if (lines.isNotEmpty && !nets.contains(null))
-        Text(
-          l10n.quoteNetSoFar(format.money(nets.fold<int>(0, (a, b) => a + b!), currency: currency)),
-          key: const ValueKey('quote-net-so-far'),
-        ),
-    ];
-  }
-
   Widget _body(BuildContext context, String workspaceId, CustomerQuote? quote) {
     if (quote != null && !_form.loaded) {
       _form
@@ -375,7 +356,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     final validity = ref.watch(quoteValidityProvider);
     final doc = _form.doc;
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: AppSpacing.mdAll,
       children: [
         DocumentComposer(
           key: const ValueKey('quote-composer'),
@@ -403,9 +384,9 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
           locked: locked,
           onChanged: _form.changed,
         ),
-        // #4817 -- the lines as entered and what they come to before VAT, while the quote is edited
-        ..._amounts(context),
-        Text(l10n.quoteAmountsOnSend, key: const ValueKey('quote-amounts-on-send')),
+        // #4817 -- the lines as entered and what they come to before VAT, while the quote is edited: beside the form at
+        // the desk, after its fields below that
+        if (!(LongTaskLayout.maybeOf(context)?.summaryBeside ?? false)) _summary(),
       ],
     );
   }

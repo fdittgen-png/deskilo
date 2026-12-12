@@ -121,6 +121,8 @@ class RetentionHoldsSection extends ConsumerWidget {
     final policies = featureOn(ref.read(enabledFeatureKeysProvider), privacyRecordsKey, byDefault: false)
         ? ref.read(holdRetentionPoliciesProvider(workspaceId)).value ?? const <({String id, String name})>[] // empty-ok: no policy offered, the hold keeps its reason
         : const <({String id, String name})>[];
+    // #4910 -- the sheet reads and saves through the app's providers, not the page under it, which may be built again.
+    final scope = ProviderScope.containerOf(context, listen: false);
     final placed = await showAppFormSheet(
       context,
       AppFormSheet(
@@ -133,7 +135,7 @@ class RetentionHoldsSection extends ConsumerWidget {
             : {'reason': l10n.retentionHoldReasonMissing(retentionHoldReasonMax)},
         onSubmit: () async {
           try {
-            final outcome = await ref
+            final outcome = await scope
                 .read(retentionHoldCommandsProvider)
                 .place(
                   workspaceId: workspaceId,
@@ -220,6 +222,8 @@ class RetentionHoldsSection extends ConsumerWidget {
   ) async {
     final l10n = context.l10n;
     final fields = FormControllers();
+    // #4910 -- the sheet reads and saves through the app's providers, not the page under it, which may be built again.
+    final scope = ProviderScope.containerOf(context, listen: false);
     final released = await showAppFormSheet(
       context,
       AppFormSheet(
@@ -232,7 +236,7 @@ class RetentionHoldsSection extends ConsumerWidget {
             : {'reason': l10n.retentionHoldReasonMissing(retentionHoldReasonMax)},
         onSubmit: () async {
           try {
-            final outcome = await ref
+            final outcome = await scope
                 .read(retentionHoldCommandsProvider)
                 .release(hold.id, fields.text('reason'));
             return outcome == RetentionHoldOutcome.done

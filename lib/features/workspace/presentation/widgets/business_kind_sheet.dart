@@ -406,9 +406,9 @@ class BusinessKindTile extends ConsumerWidget {
       shopType: current.shopType,
       floors: floors,
     );
-    return showAppFormSheet(
+    return showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.businessKindTitle,
         submitLabel: l10n.commonSave,
         submitKey: const ValueKey('business-kind-save'),

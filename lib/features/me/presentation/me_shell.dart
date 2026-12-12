@@ -44,7 +44,9 @@ import 'task_wizard_entry.dart';
 /// and the account utility in the second. Each is one destination of the
 /// bar, the drawer, the rail and the sidebar alike.
 enum MeTab {
-  home('home', 'me-tab-home', Icons.home_outlined, Icons.home, '/me'),
+  home('home', 'me-tab-home', Icons.wb_sunny_outlined, Icons.wb_sunny, '/me'),
+  // #4921 -- the person's calendar is one of the five destinations (owner, 11 Dec).
+  calendar('calendar', 'me-tab-calendar', Icons.calendar_month_outlined, Icons.calendar_month, '/me/calendar'),
   spaces('spaces', 'me-tab-spaces', Icons.workspaces_outline,
       Icons.workspaces, '/me/spaces'),
   discover('discover', 'me-tab-discover', Icons.travel_explore_outlined,
@@ -75,8 +77,13 @@ enum MeTab {
   /// The four-tab shell, in bar order.
   static const List<MeTab> legacy = [home, discover, messages, me];
 
-  /// The five destinations of the personal shell, in branch order.
-  static const List<MeTab> destinations = [home, spaces, discover, messages, data];
+  /// The branches of the personal shell, in branch order: the five of [navigation], then My data, which the avatar
+  /// menu opens (#4921).
+  static const List<MeTab> destinations = [home, calendar, spaces, messages, discover, data];
+
+  /// The five destinations the dock, the rail and the bar show (#4921, owner 11 Dec): Today, Calendar, Places,
+  /// Messages, Discover. My data and the account are in the avatar menu.
+  static const List<MeTab> navigation = [home, calendar, spaces, messages, discover];
 
   /// The four-tab shell's wording.
   String label(AppLocalizations l10n) => switch (this) {
@@ -86,19 +93,20 @@ enum MeTab {
     messages => l10n.messagesTitle,
     data => l10n.meTabData,
     me => l10n.uxProfileAccount,
+    calendar => l10n.meCalendarTitle,
   };
 
   /// The personal shell's wording: Overview leads, and the account is the
   /// Confidentiality-and-account utility.
   String destinationLabel(AppLocalizations l10n) => switch (this) {
-    home => l10n.meTabHome,
+    home => l10n.meTabToday,
     me => l10n.meUtilityAccount,
     _ => label(l10n),
   };
 
   /// The personal shell's wording on a phone's bottom bar.
   String compactLabel(AppLocalizations l10n) => switch (this) {
-    home => l10n.meTabHome,
+    home => l10n.meTabToday,
     spaces => l10n.meTabSpacesShort,
     data => l10n.meTabDataShort,
     _ => destinationLabel(l10n),
@@ -156,6 +164,7 @@ List<MeTab> visibleMeTabs(List<MeTab> tabs, Set<MeFunction> hidden) => [
     if (switch (tab) {
       MeTab.discover => !hidden.contains(MeFunction.discover),
       MeTab.messages => !hidden.contains(MeFunction.messages),
+      MeTab.calendar => !hidden.contains(MeFunction.calendar),
       _ => true,
     })
       tab,
@@ -210,7 +219,7 @@ class _MeShellState extends ConsumerState<MeShell> {
     MeTab.messages => MeMessagesTab(link: widget.link),
     MeTab.me => const MeAccountTab(),
     // Branches of the personal shell only; never a tab of this one.
-    MeTab.spaces || MeTab.data => const SizedBox.shrink(),
+    MeTab.spaces || MeTab.data || MeTab.calendar => const SizedBox.shrink(),
   };
 
   @override

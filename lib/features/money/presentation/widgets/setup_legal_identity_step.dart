@@ -34,6 +34,7 @@ import '../../domain/invoice_report.dart';
 import '../../domain/report_facts.dart';
 import '../../providers/money_providers.dart';
 import 'legal_form_field.dart';
+import 'legal_identity_hints.dart';
 import 'legal_identity_sections.dart';
 import 'setup_sample_invoice.dart';
 
@@ -261,7 +262,7 @@ class _SetupLegalIdentityStepState
               key: const ValueKey('setup-legal-registration'),
               controller: _fields['registration'],
               label: l10n.invoiceLegalRegistrationField,
-              helper: l10n.invoiceLegalRegistrationHint,
+              helper: registrationHintOf(l10n, _stored?.countryCode ?? ''),
             ),
             const FormGap(),
             LegalAddressFields(

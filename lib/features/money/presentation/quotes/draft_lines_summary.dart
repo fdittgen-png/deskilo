@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4817, #4795 -- the live summary of a quote's or an order's editor: each line as entered with what it comes to, and
+// their sum before VAT; a line not yet a number is left out of the sum, which is then not shown. Beside the form at
+// the desk (LongTaskPage), after the fields on a phone. One summary for both editors: the amounts themselves are worked
+// out by the server when the document is sent or confirmed, which [note] says.
+import 'package:flutter/material.dart';
+
+import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../standalone/document_composer.dart';
+import 'quote_text.dart';
+
+/// What the lines of [draft] come to while they are edited. Keys are `<keyPrefix>-line-amount-<i>` and
+/// `<keyPrefix>-net-so-far`; [note] (keyed [noteKey]) closes it.
+class DraftLinesSummary extends StatelessWidget {
+  const DraftLinesSummary({
+    super.key,
+    required this.draft,
+    required this.keyPrefix,
+    required this.note,
+    required this.noteKey,
+  });
+
+  final CommercialDocumentDraft draft;
+  final String keyPrefix;
+  final String note;
+  final ValueKey<String> noteKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final format = appFormatOf(context);
+    final currency = format.currencyCode;
+    final lines = [
+      for (final line in draft.toLines(context))
+        if (line.description.trim().isNotEmpty || line.quantity.isNotEmpty) line,
+    ];
+    final nets = [for (final line in lines) quoteLineNetMinor(line, currency)]; // #4938 the currency's own decimals
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: AppSpacing.sm,
+      children: [
+        for (final (i, line) in lines.indexed)
+          if (nets[i] case final net?)
+            Text(
+              l10n.quoteLineComesTo(
+                l10n.quoteLineWithDetail(line.description, quoteLineText(l10n, format, line, currency)),
+                format.money(net, currency: currency),
+              ),
+              key: ValueKey('$keyPrefix-line-amount-$i'),
+            ),
+        if (lines.isNotEmpty && !nets.contains(null))
+          Text(
+            l10n.quoteNetSoFar(format.money(nets.fold<int>(0, (a, b) => a + b!), currency: currency)),
+            key: ValueKey('$keyPrefix-net-so-far'),
+          ),
+        Text(note, key: noteKey),
+      ],
+    );
+  }
+}

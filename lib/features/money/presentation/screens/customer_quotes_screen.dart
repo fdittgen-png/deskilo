@@ -15,20 +15,22 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/standalone_invoice.dart' show StandaloneLine;
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_quote_providers.dart';
 import '../quotes/quote_text.dart';
+import 'customer_quote_screen.dart';
 import 'money_view_data.dart';
 
 class CustomerQuotesScreen extends ConsumerWidget {
@@ -40,8 +42,9 @@ class CustomerQuotesScreen extends ConsumerWidget {
     final workspace = MoneyViewData.gates(ref).workspace;
     final canIssue = MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices');
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.quotesTitle),
+      appBar: pageBar(
+        context,
+        title: l10n.quotesTitle,
         actions: [
           if (canIssue && workspace != null)
             pageBarAction(
@@ -52,9 +55,25 @@ class CustomerQuotesScreen extends ConsumerWidget {
           HelpDot(l10n.quotesTitle, anchor: MoneyHelpAnchor.moneyQuotes),
         ],
       ),
+      // #4795 -- a quote opens at its address: beside the table on a large window, a page of its own below it
       body: workspace == null
           ? const SizedBox.shrink()
-          : _Body(workspaceId: workspace.id),
+          : OpenRecord(
+              listPath: Routes.moneyQuotes,
+              builder: (context, id) => ListDetailScaffold(
+                id: 'customer-quotes',
+                paneStore: ref.watch(paneWidthStoreProvider),
+                list: _Body(workspaceId: workspace.id),
+                selected: recordBesideList(context) ? id : null,
+                onClose: () => closeRecord(context, Routes.moneyQuotes),
+                onMove: (id) => moveToRecord(context, Routes.moneyQuotes, id),
+                detail: (context, id) => CustomerQuoteScreen(
+                  key: ValueKey('quote-record-$id'),
+                  quoteId: id,
+                  onClose: () => closeRecord(context, Routes.moneyQuotes),
+                ),
+              ),
+            ),
     );
   }
 }
@@ -153,7 +172,7 @@ class _QuotesTable extends StatelessWidget {
       state: state,
       keyOf: (q) => q.id,
       searchText: (q) => '${q.reference ?? ''} ${customer(q)}',
-      onOpen: (q) => context.go(Routes.moneyQuote(q.id)),
+      onOpen: (q) => openRecord(context, Routes.moneyQuotes, q.id),
       empty: EmptyState(
         key: const ValueKey('quotes-empty'),
         icon: Icons.request_quote_outlined,

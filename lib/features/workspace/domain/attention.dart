@@ -95,6 +95,7 @@ class Attention {
     required this.waitingSince,
     this.count = 1,
     this.route,
+    this.about,
   });
 
   final AttentionKind kind;
@@ -108,7 +109,13 @@ class Attention {
 
   /// Where the line opens, when it is not the action's usual screen.
   final String? route;
+
+  /// #4825 -- what the decision is about, so its line names who, how much and when.
+  final AttentionSubject? about;
 }
+
+/// #4825 -- who a decision is about, its amount (minor units) and its day, read off its event.
+typedef AttentionSubject = ({String memberId, int? amountMinor, DateTime? on});
 
 /// The lines in the order a person should meet them.
 ///

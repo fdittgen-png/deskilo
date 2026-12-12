@@ -11,6 +11,8 @@
 // A customer whose answer was lost is never sent again: the same request id
 // is looked up, so a retry can neither double an invoice nor call a
 // committed one a failure.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show InvoiceKind;
+
 import '../../../core/failure/app_failure.dart';
 import '../../../core/ids/request_id.dart';
 import 'issue_invoice.dart';
@@ -81,7 +83,8 @@ final class MonthIssueReport {
       MonthIssueReport({...lines, ...changed});
 }
 
-/// Issues [memberIds]' invoices for [period], one after the other, each once.
+/// Issues [members]' invoices for [period], one after the other in their order, each once: each with what of the month
+/// is still to invoice (#4947: the whole month, or its usage after its subscription).
 /// [onProgress] tells the flow which line is working, so its own button shows
 /// the progress and nothing else waits. Customers whose answer was lost are
 /// looked up once at the end.
@@ -89,12 +92,12 @@ Future<MonthIssueReport> issueMonth({
   required InvoiceIssuance issuance,
   required String workspaceId,
   required String period,
-  required List<String> memberIds,
+  required Map<String, InvoiceKind> members,
   String Function() requestId = newRequestId,
   void Function(String memberId, MonthLineProgress progress)? onProgress,
 }) async {
   final lines = <String, MonthIssueLine>{};
-  for (final memberId in memberIds) {
+  for (final MapEntry(key: memberId, value: kind) in members.entries) {
     onProgress?.call(memberId, MonthLineProgress.issuing);
     final attempt = InvoiceIssueAttempt(
       workspaceId: workspaceId,
@@ -102,6 +105,7 @@ Future<MonthIssueReport> issueMonth({
       period: period,
       requestId: requestId(),
       direct: true,
+      kind: kind, // #4947 what of the month is still to invoice
     );
     lines[memberId] = (attempt: attempt, outcome: await issuance.issue(attempt));
     onProgress?.call(memberId, MonthLineProgress.done);

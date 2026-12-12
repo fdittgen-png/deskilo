@@ -3,20 +3,21 @@
 // #4496 -- Master data › Bank accounts: the accounts bank statements are imported into, each opened to edit it, a new one
 // added, an account no longer used archived. Below them, the names earlier statements were imported under that no
 // account carries yet: each is added to the names of its account, and its statements are then of that account.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/master_list_page.dart';
+import '../../../../core/ui/kit/records_table.dart';
+import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../domain/book_chart.dart';
@@ -32,49 +33,39 @@ class BankAccountsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final workspace = ref.watch(currentWorkspaceProvider).value;
-    return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.bankAccountsTitle),
-        actions: [HelpDot(l10n.bankAccountsTitle, anchor: MoneyHelpAnchor.moneyBankAccounts)],
+    // #4795 slice 3 -- a Records page: the accounts in a table, the worded "Add" in the bar; below them the names
+    // no account carries yet
+    return MasterListPage(
+      title: l10n.bankAccountsTitle,
+      intro: l10n.bankAccountsSubtitle,
+      create: ListNew(
+        key: const ValueKey('bank-account-add'),
+        label: l10n.bankAccountAdd,
+        onPressed: workspace == null
+            ? null
+            : () => _Editor.open(context, ref, workspace.id, workspace.currencyCode, null),
       ),
-      floatingActionButton: workspace == null
-          ? null
-          : FloatingActionButton.extended(
-              key: const ValueKey('bank-account-add'),
-              onPressed: () => _Editor.open(context, ref, workspace.id, workspace.currencyCode, null),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.bankAccountAdd),
-            ),
-      body: workspace == null
-          ? const SizedBox.shrink()
-          : SingleChildScrollView(
-              padding: AppSpacing.gutterAll,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(l10n.bankAccountsSubtitle),
-                      const FormGap(),
-                      AsyncReadBody<List<BankAccount>>.part(
-                        value: ref.watch(bankAccountsProvider(workspace.id)),
-                        onRetry: () => ref.invalidate(bankAccountsProvider(workspace.id)),
-                        data: (accounts) =>
-                            _Accounts(workspaceId: workspace.id, currency: workspace.currencyCode, accounts: accounts),
-                      ),
-                      const FormGap.large(),
-                      AsyncReadBody<List<UnattachedBankName>>.part(
-                        value: ref.watch(unattachedBankNamesProvider(workspace.id)),
-                        onRetry: () => ref.invalidate(unattachedBankNamesProvider(workspace.id)),
-                        data: (names) => names.isEmpty
-                            ? const SizedBox.shrink()
-                            : _Unattached(workspaceId: workspace.id, names: names),
-                      ),
-                    ],
+      actions: [HelpDot(l10n.bankAccountsTitle, anchor: MoneyHelpAnchor.moneyBankAccounts)],
+      table: workspace == null
+          ? const LoadingView()
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  flex: 3,
+                  child: _Accounts(workspaceId: workspace.id, currency: workspace.currencyCode),
+                ),
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: AsyncReadBody<List<UnattachedBankName>>.part(
+                      value: ref.watch(unattachedBankNamesProvider(workspace.id)),
+                      onRetry: () => ref.invalidate(unattachedBankNamesProvider(workspace.id)),
+                      data: (names) =>
+                          names.isEmpty ? const SizedBox.shrink() : _Unattached(workspaceId: workspace.id, names: names),
+                    ),
                   ),
                 ),
-              ),
+              ],
             ),
     );
   }
@@ -115,45 +106,74 @@ abstract final class _Editor {
   }
 }
 
+/// The accounts as a records table: name, IBAN, currency and whether archived; a row opens its account to edit it.
 class _Accounts extends ConsumerWidget {
-  const _Accounts({required this.workspaceId, required this.currency, required this.accounts});
+  const _Accounts({required this.workspaceId, required this.currency});
 
   final String workspaceId;
   final String currency;
-  final List<BankAccount> accounts;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    if (accounts.isEmpty) return Text(l10n.bankAccountsNone, key: const ValueKey('bank-accounts-none'));
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final a in accounts)
-          Card(
-            key: ValueKey('bank-account-${a.id}'),
-            child: ListTile(
-              key: ValueKey('bank-account-open-${a.id}'),
-              leading: const Icon(Icons.account_balance_outlined),
-              title: Text(a.name),
-              subtitle: Text(
-                [if (a.iban.isNotEmpty) a.iban, a.currency, if (a.archived) l10n.bankAccountArchived].join(' · '),
-              ),
-              onTap: a.archived ? null : () => _Editor.open(context, ref, workspaceId, currency, a),
-              trailing: a.archived
-                  ? null
-                  : IconButton(
-                      key: ValueKey('bank-account-archive-${a.id}'),
-                      tooltip: l10n.bankAccountArchive,
-                      icon: const Icon(Icons.archive_outlined),
-                      onPressed: () async {
-                        await ref.read(bankAccountCommandsProvider).archive(workspaceId, a.id);
-                        ref.invalidate(bankAccountsProvider(workspaceId));
-                      },
-                    ),
-            ),
-          ),
+    final read = ref.watch(bankAccountsProvider(workspaceId));
+    void open(BankAccount a) {
+      if (!a.archived) unawaited(_Editor.open(context, ref, workspaceId, currency, a));
+    }
+
+    List<RecordAction<BankAccount>> actions(BankAccount a) => [
+      if (!a.archived)
+        RecordAction(
+          id: 'archive',
+          label: l10n.bankAccountArchive,
+          icon: Icons.archive_outlined,
+          onRun: (a) async {
+            await ref.read(bankAccountCommandsProvider).archive(workspaceId, a.id);
+            ref.invalidate(bankAccountsProvider(workspaceId));
+          },
+        ),
+    ];
+    return RecordsTable<BankAccount>(
+      tableId: 'bank-accounts',
+      rows: read.recordRows,
+      state: read.recordsState,
+      error: read.error,
+      onRetry: () => ref.invalidate(bankAccountsProvider(workspaceId)),
+      keyOf: (a) => a.id,
+      searchText: (a) => '${a.name} ${a.iban} ${a.currency}',
+      onOpen: open,
+      empty: Center(child: Text(l10n.bankAccountsNone, key: const ValueKey('bank-accounts-none'))),
+      chips: [
+        RecordChip(id: 'in-use', label: l10n.masterListInUse, keeps: (a) => !a.archived),
+        RecordChip(id: 'archived', label: l10n.bankAccountArchived, keeps: (a) => a.archived),
       ],
+      columns: [
+        RecordColumn(
+          id: 'name',
+          label: l10n.bankAccountName,
+          flex: 3,
+          hideable: false,
+          sortKey: (a) => a.name.toLowerCase(),
+          cell: (_, a) => Text(a.name, key: ValueKey('bank-account-open-${a.id}'), overflow: TextOverflow.ellipsis),
+        ),
+        RecordColumn(id: 'iban', label: l10n.paymentInstructionsIbanTitle, flex: 4, cell: (_, a) => Text(a.iban)),
+        RecordColumn(id: 'currency', label: l10n.bankAccountCurrency, sortKey: (a) => a.currency, cell: (_, a) => Text(a.currency)),
+        RecordColumn(
+          id: 'state',
+          label: l10n.masterListState,
+          staysBeside: false,
+          cell: (_, a) => Text(a.archived ? l10n.bankAccountArchived : ''),
+        ),
+      ],
+      rowActions: actions,
+      cardBuilder: (context, a) => RecordCard<BankAccount>(
+        key: ValueKey('bank-account-open-${a.id}'),
+        row: a,
+        title: a.name,
+        subtitle: [if (a.iban.isNotEmpty) a.iban, a.currency, if (a.archived) l10n.bankAccountArchived].join(' · '),
+        actions: actions(a),
+        keyOf: (action) => ValueKey('bank-account-${action.id}-${a.id}'),
+      ),
     );
   }
 }

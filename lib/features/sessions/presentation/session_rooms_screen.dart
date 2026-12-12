@@ -102,6 +102,8 @@ abstract final class _Editor {
     final places = [for (final p in plan) if (roomPlaceKinds.contains(p.kind)) p];
     if (!context.mounted) return;
     String wire(RoomPlace? p) => p == null ? '' : '${p.kind}:${p.id}';
+    // #4910 -- the sheet reads and saves through the app's providers, not the page under it, which may be built again.
+    final scope = ProviderScope.containerOf(context, listen: false);
     await showAppFormSheet(
       context,
       AppFormSheet(
@@ -123,7 +125,7 @@ abstract final class _Editor {
             capacity: capacity()!,
             place: place,
           );
-          ref.invalidate(sessionRoomsProvider(workspaceId));
+          scope.invalidate(sessionRoomsProvider(workspaceId));
           return problem == null || !context.mounted
               ? null
               : sessionResourceRefusalText(l10n, problem, nameTaken: l10n.sessionRoomNameTaken);

@@ -97,6 +97,10 @@ void main() {
       '(#456)', (tester) async {
     final workspace = await pumpMembersWithAna(tester);
 
+    // #4795 -- the broadcast is a line of the page's More
+    await tester.tap(find.byKey(const ValueKey('members-more')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester
         .tap(find.byKey(const ValueKey('members-notify-admins')));
     await tester.pumpAndSettle();

@@ -8,6 +8,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import '../../seed/demo_frozen_capacity.dart';
 import '../demo_money.dart';
 import 'demo_buyers.dart';
+import 'demo_member_statement.dart';
 
 /// #2591 — the demo's invoice reads, answered from one space's in-memory
 /// money store ([DemoMoney]); every other port of that space reads
@@ -123,10 +124,13 @@ class DemoInvoiceQueries implements InvoiceQueries {
 
   /// Mirrors invoice_lines_for (0062): positions derive EXCLUSIVELY
   /// from the period's statement + confirmed ledger charges — nothing
-  /// is accepted from the caller.
+  /// is accepted from the caller. #4833 -- from the member's OWN statement
+  /// where the session computes one, never a statement of the test fake.
   List<InvoiceLine> derivedLines(String memberId, String period) {
+    final source = _m.accountQueries.statementSource;
     final s =
         buyers.months['$memberId|$period'] ??
+        (source == null ? null : demoMemberStatement(_m, source, memberId, period)) ??
         _m.statements[period] ??
         _m.statement.copyWith(period: period);
     return [

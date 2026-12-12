@@ -27,8 +27,8 @@ import '../../helpers/pump_app.dart';
 import '../../ux/experience_guards.dart';
 
 const _entries = <ToInvoiceEntry>[
-  (memberId: 'anna', name: 'Anna Alder', totalCents: 12000),
-  (memberId: 'ben', name: 'Ben Birk', totalCents: 4550),
+  (memberId: 'anna', name: 'Anna Alder', totalCents: 12000, kind: InvoiceKind.full),
+  (memberId: 'ben', name: 'Ben Birk', totalCents: 4550, kind: InvoiceKind.full),
 ];
 
 Finder _key(String k) => find.byKey(ValueKey(k));
@@ -99,6 +99,7 @@ void main() {
     Size size = const Size(390, 844),
     Future<void> Function(String memberId)? onFixCustomer,
     Future<void> Function()? onFixBusiness,
+    List<ToInvoiceEntry> entries = _entries,
   }) async {
     await pumpApp(
       tester,
@@ -108,7 +109,7 @@ void main() {
           ref.watch(authStateProvider);
           return InvoiceMonthFlow(
             period: '2026-10',
-            entries: _entries,
+            entries: entries,
             currency: 'EUR',
             workspaceId: 'ws-1',
             onFixCustomer:
@@ -234,8 +235,8 @@ void main() {
     expect(again.onPressed, isNotNull);
   });
 
-  testWidgets('a readiness read that fails leaves the row free; the server '
-      'decides at issue time', (tester) async {
+  testWidgets('#4948 a readiness read that fails leaves the row out until it '
+      'is checked again', (tester) async {
     repo
       ..failing.add('ben')
       ..missing['anna'] = ['buyer_address'];
@@ -246,14 +247,24 @@ void main() {
       reason: 'the read of the other row did mark it',
     );
     expect(_key('invoice-month-status-ben'), findsNothing);
-    expect(find.text('Issue 1 invoice · €45.50'), findsOneWidget);
-    await tester.tap(_key('invoice-month-issue'));
+    expect(_key('invoice-month-unchecked-ben'), findsOneWidget);
+    expect(find.text('1 not checked yet: left out of this run'), findsOneWidget);
+    final off = tester.widget<FilledButton>(find.descendant(of: _key('invoice-month-issue'), matching: find.byType(FilledButton)));
+    expect(off.onPressed, isNull, reason: 'nobody verified is in the run');
+    repo.failing.clear();
+    await tester.ensureVisible(_key('invoice-month-check-again-ben'));
+    await _settle(tester);
+    await tester.tap(_key('invoice-month-check-again-ben'));
     await _settle(tester);
     expect(
-      repo.invoices,
-      hasLength(1),
-      reason: 'Ben: his failed read blocked nothing',
+      find.text('Issue 1 invoice · €45.50'),
+      findsOneWidget,
+      reason: 'checked now: back in the run as first chosen',
     );
+    await tester.tap(_key('invoice-month-issue'));
+    await _settle(tester);
+    expect(repo.invoices, hasLength(1));
+    expect(repo.invoices.single.memberId, 'ben');
   });
 
   testWidgets('a customer the server refused is listed in words, the result '
@@ -287,23 +298,26 @@ void main() {
     expect(repo.invoices, hasLength(2), reason: 'only Ben was added');
   });
 
-  testWidgets('a customer the administrator unticked is never ticked again by '
-      'a read that arrives late', (tester) async {
+  testWidgets('#4948 a check still running keeps its customer out: issuing '
+      'meanwhile sends only the verified ones', (tester) async {
     repo.held['ben'] = Completer<void>();
     await pump(tester);
-    await tester.tap(_key('invoice-month-select-ben'));
-    await _settle(tester);
+    expect(_key('invoice-month-checking-ben'), findsOneWidget);
+    expect(find.text('1 not checked yet: left out of this run'), findsOneWidget);
     expect(find.text('Issue 1 invoice · €120.00'), findsOneWidget);
-    repo.held['ben']!.complete();
-    await _settle(tester);
+    await tester.tap(_key('invoice-month-select-ben'), warnIfMissed: false);
+    await tester.pump();
     expect(
       find.text('Issue 1 invoice · €120.00'),
       findsOneWidget,
-      reason: 'the read said "free"; the untick stands',
+      reason: 'a row not checked yet cannot be ticked',
     );
     await tester.tap(_key('invoice-month-issue'));
     await _settle(tester);
-    expect(repo.invoices, hasLength(1), reason: 'Anna only');
+    expect(repo.invoices, hasLength(1), reason: 'Anna only: Ben was never checked');
+    expect(repo.invoices.single.memberId, 'anna');
+    repo.held['ben']!.complete();
+    await _settle(tester);
   });
 
   testWidgets('a business Fix reads everyone again and undoes no untick', (
@@ -449,5 +463,27 @@ void main() {
     repo.missing['ben'] = ['seller_address'];
     await pump(tester);
     await writeSheet(tester, sheet: 'invoice-month', name: 'review-business');
+  });
+
+  testWidgets('#4945 -- a customer without a name is said so, never ticked, never issued', (tester) async {
+    charge('cara');
+    await pump(tester, entries: const [
+      (memberId: 'anna', name: 'Anna Alder', totalCents: 12000, kind: InvoiceKind.full),
+      (memberId: 'ben', name: '   ', totalCents: 4550, kind: InvoiceKind.full),
+      (memberId: 'cara', name: '', totalCents: 450, kind: InvoiceKind.full),
+    ]);
+    expect(find.text("The customer's name or company"), findsNWidgets(2), reason: 'no blank row');
+    expect(find.text('Issue 1 invoice · €120.00'), findsOneWidget);
+    await tester.tap(_key('invoice-month-select-ben'));
+    await _settle(tester);
+    expect(find.text('Issue 1 invoice · €120.00'), findsOneWidget, reason: 'it cannot be ticked');
+    await tester.tap(_key('invoice-month-all'));
+    await _settle(tester);
+    await tester.tap(_key('invoice-month-all'));
+    await _settle(tester);
+    expect(find.text('Issue 1 invoice · €120.00'), findsOneWidget, reason: 'All ticks only the named');
+    await tester.tap(_key('invoice-month-issue'));
+    await _settle(tester);
+    expect([for (final i in repo.invoices) i.memberId], ['anna'], reason: 'no unnamed customer reaches the command');
   });
 }

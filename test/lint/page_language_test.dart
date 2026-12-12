@@ -25,13 +25,13 @@ import 'lint_sources.dart';
 /// estimates in #4795's plan where a rule counts more than the page files the plan listed: the raw bar counts every
 /// Scaffold of a full-screen dialog too, the insets every presentation file.)
 const _ceilings = <String, int>{
-  'floatingActionButton': 25, // slice 8: the till's reasons, categories and layout
-  'rawAppBar': 82, // slice 1: the stock shell and the desk booking pane; slice 8: the till's back office
-  'popupMenuButton': 30,
+  'floatingActionButton': 16, // slice 8: the till's reasons, categories and layout; slice 3: the money master lists, the questions and the roles of the space
+  'rawAppBar': 68, // slice 1: the stock shell and the desk booking pane; slice 8: the till's back office; slice 2: the quotes, orders, their editors and the members; slice 3: the money master lists
+  'popupMenuButton': 25, // slice 2: the invoices' page menus (PageMoreMenu), their row and selection menus (RowMenu), the sort (a menu at its control)
   'rawProgress': 15,
   'rawTabBar': 4,
-  'numericEdgeInsets': 157,
-  'tileListScreen': 38,
+  'numericEdgeInsets': 156, // slice 2: the quote editor
+  'tileListScreen': 36, // slice 3: the questions and the roles of the space
 };
 
 /// The chrome itself: the shell's bars and Me's, outside the raw-bar count.
@@ -78,7 +78,7 @@ Map<String, int> measure() => {
     for (final (path, text) in _sources())
       if (path.contains('/presentation/') || path.startsWith('lib/app/'))
         for (final m in _numericInsets.allMatches(text))
-          if (_digit.hasMatch(m.group(1)!.replaceAll(RegExp(r'AppSpacing\.\w+'), ''))) m,
+          if (_digit.hasMatch(m.group(1)!.replaceAll(RegExp(r'(AppSpacing|MeSpace|MeLayout)\.\w+'), ''))) m,
   ].length,
   'tileListScreen': [
     for (final (path, text) in _sources())
