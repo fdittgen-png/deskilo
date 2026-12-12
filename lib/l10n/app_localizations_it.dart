@@ -25157,6 +25157,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meCalendarFeedAskRenewTitle => 'Creare un nuovo indirizzo?';
 
   @override
+  String meCalendarFeedBusyShown(String word) {
+    return 'L\'altro tuo calendario chiama questi momenti «$word», nella lingua che usi qui.';
+  }
+
+  @override
   String get meCalendarFeedBusyWord => 'Occupato';
 
   @override

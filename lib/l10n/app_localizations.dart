@@ -39561,6 +39561,12 @@ abstract class AppLocalizations {
   /// **'Make a new address?'**
   String get meCalendarFeedAskRenewTitle;
 
+  /// #4829 the feed sheet: the word the other calendar shows for busy times, in the app language
+  ///
+  /// In en, this message translates to:
+  /// **'Your other calendar calls these times “{word}”, in the language you use here.'**
+  String meCalendarFeedBusyShown(String word);
+
   /// #4735 M2 the title every busy time carries in the other calendar
   ///
   /// In en, this message translates to:
