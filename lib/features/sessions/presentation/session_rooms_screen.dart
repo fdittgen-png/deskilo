@@ -19,7 +19,6 @@ import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/kit/page_title.dart';
-import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../application/session_refused.dart';
 import '../application/session_resource_commands.dart';
