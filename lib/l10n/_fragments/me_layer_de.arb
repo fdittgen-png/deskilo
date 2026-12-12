@@ -66,5 +66,9 @@
   "visibilityProfession": "Beruf",
   "visibilityBio": "Ein paar Worte über Sie",
   "visibilityAboutSaveFailed": "Beruf und Kurzprofil konnten nicht gespeichert werden. Bitte versuchen Sie es erneut.",
-  "portalOpenMe": "Ich: mein Konto und meine Orte"
+  "portalOpenMe": "Ich: mein Konto und meine Orte",
+  "meUpNextIn": "{count, plural, =1{in 1 Min.} other{in {count} Min.}}",
+  "meNeedsVerbPay": "Bezahlen",
+  "meNeedsVerbView": "Ansehen",
+  "meNeedsVerbReply": "Antworten"
 }

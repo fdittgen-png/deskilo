@@ -316,5 +316,27 @@
   "portalOpenMe": "Me: my account and my places",
   "@portalOpenMe": {
     "description": "Menu item on the account menu (globe) that opens the Me layer."
+  },
+  "meUpNextIn": "{count, plural, =1{in 1 min} other{in {count} min}}",
+  "@meUpNextIn": {
+    "description": "Today's Up next card: how soon the next booking starts, shown within the hour before it (#4921).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "meNeedsVerbPay": "Pay",
+  "@meNeedsVerbPay": {
+    "description": "The button on a Needs-you row for a document to pay: opens it with its payment (#4921)."
+  },
+  "meNeedsVerbView": "View",
+  "@meNeedsVerbView": {
+    "description": "The button on a Needs-you row for a request the person sent and that waits for a decision: opens it (#4921)."
+  },
+  "meNeedsVerbReply": "Reply",
+  "@meNeedsVerbReply": {
+    "description": "The button on a Needs-you row for a conversation with unread messages: opens it to reply (#4921)."
   }
 }

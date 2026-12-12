@@ -66,5 +66,9 @@
   "visibilityProfession": "Profesión",
   "visibilityBio": "Unas palabras sobre usted",
   "visibilityAboutSaveFailed": "No se pudieron guardar su profesión y biografía. Inténtelo de nuevo.",
-  "portalOpenMe": "Yo: mi cuenta y mis lugares"
+  "portalOpenMe": "Yo: mi cuenta y mis lugares",
+  "meUpNextIn": "{count, plural, =1{en 1 min} other{en {count} min}}",
+  "meNeedsVerbPay": "Pagar",
+  "meNeedsVerbView": "Ver",
+  "meNeedsVerbReply": "Responder"
 }

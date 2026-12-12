@@ -40239,6 +40239,24 @@ abstract class AppLocalizations {
   /// **'My places'**
   String get meMySpaces;
 
+  /// The button on a Needs-you row for a document to pay: opens it with its payment (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get meNeedsVerbPay;
+
+  /// The button on a Needs-you row for a conversation with unread messages: opens it to reply (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get meNeedsVerbReply;
+
+  /// The button on a Needs-you row for a request the person sent and that waits for a decision: opens it (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get meNeedsVerbView;
+
   /// #3545 D: the one filled action of Next up when nothing is booked: opens the places to book in
   ///
   /// In en, this message translates to:
@@ -40664,6 +40682,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Test business: practice bookings and invoices'**
   String get meTestBusinessHint;
+
+  /// Today's Up next card: how soon the next booking starts, shown within the hour before it (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{in 1 min} other{in {count} min}}'**
+  String meUpNextIn(int count);
 
   /// #2552 utility of the personal shell: who sees what of me, and my account.
   ///

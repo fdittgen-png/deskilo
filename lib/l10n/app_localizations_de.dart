@@ -25609,6 +25609,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meMySpaces => 'Meine Orte';
 
   @override
+  String get meNeedsVerbPay => 'Bezahlen';
+
+  @override
+  String get meNeedsVerbReply => 'Antworten';
+
+  @override
+  String get meNeedsVerbView => 'Ansehen';
+
+  @override
   String get meNextBook => 'Buchen';
 
   @override
@@ -25877,6 +25886,17 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get meTestBusinessHint =>
       'Testbetrieb: Buchungen und Rechnungen zum Ausprobieren';
+
+  @override
+  String meUpNextIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count Min.',
+      one: 'in 1 Min.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get meUtilityAccount => 'Privatsphäre und Konto';

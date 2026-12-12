@@ -33334,6 +33334,18 @@
   "@meMySpaces": {
     "description": "Heading above the list of spaces the person belongs to."
   },
+  "meNeedsVerbPay": "Pay",
+  "@meNeedsVerbPay": {
+    "description": "The button on a Needs-you row for a document to pay: opens it with its payment (#4921)."
+  },
+  "meNeedsVerbReply": "Reply",
+  "@meNeedsVerbReply": {
+    "description": "The button on a Needs-you row for a conversation with unread messages: opens it to reply (#4921)."
+  },
+  "meNeedsVerbView": "View",
+  "@meNeedsVerbView": {
+    "description": "The button on a Needs-you row for a request the person sent and that waits for a decision: opens it (#4921)."
+  },
   "meNextBook": "Book",
   "@meNextBook": {
     "description": "#3545 D: the one filled action of Next up when nothing is booked: opens the places to book in"
@@ -33681,6 +33693,16 @@
   "meTestBusinessHint": "Test business: practice bookings and invoices",
   "@meTestBusinessHint": {
     "description": "Me, a business card: what a test business is for (#3555: the development banner keeps uxTestSpaceHint)"
+  },
+  "meUpNextIn": "{count, plural, =1{in 1 min} other{in {count} min}}",
+  "@meUpNextIn": {
+    "description": "Today's Up next card: how soon the next booking starts, shown within the hour before it (#4921).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "15"
+      }
+    }
   },
   "meUtilityAccount": "Privacy and account",
   "@meUtilityAccount": {

@@ -184,7 +184,8 @@ class _Header extends ConsumerWidget {
               (expanded
                       ? theme.textTheme.displaySmall
                       : theme.textTheme.headlineSmall)
-                  ?.copyWith(color: tokens.text),
+                  // #4921 -- the greeting is the page's headline: bold, by the person's first name.
+                  ?.copyWith(color: tokens.text, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: AppSpacing.xs),
         Text(

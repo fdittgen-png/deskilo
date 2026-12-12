@@ -220,7 +220,7 @@ class _AttentionRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final d = item.document;
-    final (icon, title, detail, chip, onTap) = switch (item.kind) {
+    final (icon, title, detail, chip, onTap, verb) = switch (item.kind) {
       AttentionKind.document => (
         Icons.receipt_long_outlined,
         l10n.meOverviewAttentionDocumentTitle(d!.number, d.workspaceName),
@@ -236,6 +236,7 @@ class _AttentionRow extends ConsumerWidget {
               : l10n.meOverviewAttentionToPay,
         ),
         () => context.push(myFinancesRoute(workspaceId: d.workspaceId)),
+        l10n.meNeedsVerbPay,
       ),
       AttentionKind.application => (
         Icons.hourglass_top_outlined,
@@ -245,6 +246,7 @@ class _AttentionRow extends ConsumerWidget {
         ),
         null,
         () => context.push(Routes.applications),
+        l10n.meNeedsVerbView,
       ),
       AttentionKind.conversation => (
         Icons.forum_outlined,
@@ -254,6 +256,7 @@ class _AttentionRow extends ConsumerWidget {
         l10n.meOverviewAttentionConversation(item.conversation!.unread),
         null,
         () => unawaited(openInboxEntry(context, ref, item.conversation!)),
+        l10n.meNeedsVerbReply,
       ),
     };
     final row = TileRow(
@@ -262,7 +265,8 @@ class _AttentionRow extends ConsumerWidget {
       title: title,
       subtitle: detail,
       semanticLabel: [title, ?detail].join('. '),
-      trailing: chip,
+      // #4921 -- every row names what it asks of the person, as its own button.
+      trailing: _Verb(key: ValueKey('me-overview-verb-${item.key}'), label: verb, onPressed: onTap),
       onTap: onTap,
     );
     return Padding(
@@ -272,7 +276,19 @@ class _AttentionRow extends ConsumerWidget {
           ? row
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [row, _Amount(item: item, document: d)],
+              children: [
+                row,
+                // The document's state beside its amount, under the row.
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: KitMetrics.tile + KitMetrics.gap),
+                  child: Wrap(
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.xs,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [?chip, _Amount(item: item, document: d)],
+                  ),
+                ),
+              ],
             ),
     );
   }
@@ -293,21 +309,34 @@ class _Amount extends ConsumerWidget {
         .watch(personalFormatProvider)
         .moneyNamed(d.currency)
         .formatMinor(d.remainingCents);
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(
-        start: KitMetrics.tile + KitMetrics.gap,
-      ),
-      child: PrivateValue(
-        revealKey: ValueKey('me-overview-amount-${item.key}'),
-        maskedText: l10n.financesAmountMasked(d.currency),
-        hiddenLabel: l10n.financesAmountHidden,
-        showLabel: l10n.financesShowAmount,
-        hideLabel: l10n.financesHideAmount,
-        // #3611 — the copy button is built inside the revealed subtree.
-        child: CopyValue(value: shown, child: Text(shown)),
-      ),
+    return PrivateValue(
+      revealKey: ValueKey('me-overview-amount-${item.key}'),
+      maskedText: l10n.financesAmountMasked(d.currency),
+      hiddenLabel: l10n.financesAmountHidden,
+      showLabel: l10n.financesShowAmount,
+      hideLabel: l10n.financesHideAmount,
+      // #3611 — the copy button is built inside the revealed subtree.
+      child: CopyValue(value: shown, child: Text(shown)),
     );
   }
+}
+
+/// The verb of a Needs-you row: a quiet tonal pill, the same way in as the row itself.
+class _Verb extends StatelessWidget {
+  const _Verb({super.key, required this.label, required this.onPressed});
+
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => FilledButton.tonal(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(0, PersonalShellMetrics.minTarget),
+          shape: const StadiumBorder(),
+        ),
+        onPressed: onPressed,
+        child: Text(label),
+      );
 }
 
 /// The legacy home's (shell off) line of what I owe, across every space,
