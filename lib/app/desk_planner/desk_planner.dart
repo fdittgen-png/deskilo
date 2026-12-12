@@ -108,5 +108,5 @@ String calendarBoardLocation(CalendarBoard board, {Map<String, String> query = c
       else if (board == CalendarBoard.places && query['view'] == 'agenda')
         'mode': 'agenda'
       else if (query['view'] == 'day' || query['view'] == 'month')
-        'view': query['view']!,
+        'view': query['view'],
     }).toString();

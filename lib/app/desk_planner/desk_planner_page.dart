@@ -265,8 +265,8 @@ class _Week extends ConsumerWidget {
         dayOf: calendar.dateOf,
         open: openDay,
         details: (s) => [
-          if (s.roomId == null) online else if (roomNames[s.roomId] case final room?) room,
-          if (practitionerNames[s.practitionerId] case final practitioner?) practitioner,
+          if (s.roomId == null) online else ?roomNames[s.roomId],
+          ?practitionerNames[s.practitionerId],
         ].join(' · '),
       );
     }
