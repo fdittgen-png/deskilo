@@ -67,7 +67,7 @@ void main() {
       issuance: issuance,
       workspaceId: 'ws-1',
       period: '2026-10',
-      memberIds: ['ben', 'anna'],
+      members: {'ben': InvoiceKind.full, 'anna': InvoiceKind.full},
       requestId: id,
       onProgress: (m, p) => progress.add('$m:${p.name}'),
     );
@@ -87,7 +87,7 @@ void main() {
         issuance: issuance,
         workspaceId: 'ws-1',
         period: '2026-10',
-        memberIds: ['anna', 'ben'],
+        members: {'anna': InvoiceKind.full, 'ben': InvoiceKind.full},
         requestId: id,
       );
       expect(
@@ -107,14 +107,14 @@ void main() {
       issuance: issuance,
       workspaceId: 'ws-1',
       period: '2026-10',
-      memberIds: ['anna'],
+      members: {'anna': InvoiceKind.full},
       requestId: id,
     );
     final report = await issueMonth(
       issuance: issuance,
       workspaceId: 'ws-1',
       period: '2026-10',
-      memberIds: ['anna', 'ben'],
+      members: {'anna': InvoiceKind.full, 'ben': InvoiceKind.full},
       requestId: id,
     );
     expect(report.issued, ['ben']);
@@ -138,11 +138,27 @@ void main() {
       issuance: issuance,
       workspaceId: 'ws-1',
       period: '2026-10',
-      memberIds: const [],
+      members: const {},
       requestId: id,
     );
     expect(report.lines, isEmpty);
     expect(report.allIssued, isFalse);
     expect(actions.sent, isEmpty);
+  });
+
+  test('#4947 -- a month whose subscription went ahead is issued as its usage, by the same command', () async {
+    final kinds = <String, InvoiceKind>{};
+    final report = await issueMonth(
+      issuance: issuance,
+      workspaceId: 'ws-1',
+      period: '2026-10',
+      members: {'anna': InvoiceKind.usage, 'ben': InvoiceKind.full},
+      requestId: id,
+    );
+    for (final i in repo.invoices) {
+      kinds[i.memberId] = i.kind;
+    }
+    expect(report.allIssued, isTrue);
+    expect(kinds, {'anna': InvoiceKind.usage, 'ben': InvoiceKind.full}, reason: 'each as its own kind');
   });
 }
