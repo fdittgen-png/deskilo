@@ -17,12 +17,13 @@ import '../../helpers/screens/money_screen.dart' show pumpMoney;
 ExpenseOccurrence occurrence({
   String id = 'occ-1',
   OccurrenceStatus status = OccurrenceStatus.awaitingMember,
+  String memberId = 'member-1',
 }) =>
     ExpenseOccurrence(
       id: id,
       scheduleId: 'schedule-1',
       workspaceId: 'ws-1',
-      memberId: 'member-1',
+      memberId: memberId,
       dueOn: DateTime.utc(2026, 8),
       amountCents: 3999,
       status: status,
@@ -201,6 +202,21 @@ void main() {
       find.byKey(const ValueKey('schedule-submit')).hitTestable(),
       findsOneWidget,
     );
+  });
+
+  testWidgets('#4857 -- awaiting you lists the viewer\'s own occurrences, never another member\'s',
+      (tester) async {
+    await pumpMoney(
+      tester,
+      money: DemoMoney()
+        ..expenseOccurrences.addAll([
+          occurrence(),
+          occurrence(id: 'occ-rent', memberId: 'member-3'),
+        ]),
+    );
+    expect(find.byKey(const ValueKey('occurrence-occ-1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('occurrence-occ-rent')), findsNothing,
+        reason: 'another member\'s expense is not the viewer\'s to confirm');
   });
 
   testWidgets('with the feature off there is no button and no card',
