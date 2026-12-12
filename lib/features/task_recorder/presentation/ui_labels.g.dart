@@ -7917,6 +7917,7 @@ Map<String, _Getter> _part15() => {
   'scheduleNoSupplier': (l) => l.scheduleNoSupplier,
   'scheduleUnitWeeks': (l) => l.scheduleUnitWeeks,
   'schemaUpdateTitle': (l) => l.schemaUpdateTitle,
+  'searchKindBookingToday': (l) => l.searchKindBookingToday,
   'seatDayAhead': (l) => l.seatDayAhead,
   'serviceOfferResourceAppointment': (l) => l.serviceOfferResourceAppointment,
   'sessionBookingFailed': (l) => l.sessionBookingFailed,
