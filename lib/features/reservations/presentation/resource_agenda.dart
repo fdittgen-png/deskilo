@@ -14,9 +14,10 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../providers/reservation_providers.dart';
 
 class ResourceAgenda extends ConsumerWidget {
-  const ResourceAgenda(this.day, {super.key, this.compact = false});
+  const ResourceAgenda(this.day, {super.key, this.compact = false, this.resource});
   final DateTime day;
   final bool compact;
+  final String? resource;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final enabled = ref.watch(enabledFeaturesSyncProvider);
@@ -27,7 +28,7 @@ class ResourceAgenda extends ConsumerWidget {
       isScrollControlled: true,
       useSafeArea: true,
       builder: (_) =>
-          FractionallySizedBox(heightFactor: .82, child: _Panel(day)),
+          FractionallySizedBox(heightFactor: .82, child: _Panel(day, resource)),
     );
     if (compact)
       return IconButton(
@@ -44,20 +45,23 @@ class ResourceAgenda extends ConsumerWidget {
 }
 
 class _Panel extends ConsumerStatefulWidget {
-  const _Panel(this.day);
+  const _Panel(this.day, this.resource);
+  final String? resource;
   final DateTime day;
   @override
   ConsumerState<_Panel> createState() => _PanelState();
 }
 
 class _PanelState extends ConsumerState<_Panel> {
-  String? id;
+  late String? id = widget.resource;
   String time(DateTime t) => WorkspaceTime.wall(t).toString().substring(11, 16);
   @override
   Widget build(BuildContext context) {
     final w = ref.watch(currentWorkspaceProvider).value;
     if (w == null) return const Center(child: CircularProgressIndicator());
     final day = widget.day;
+    final date = day.toIso8601String().split('T').first;
+    final classes = '${Routes.sessionBooking}?day=$date';
     final from = WorkspaceTime.at(day.year, day.month, day.day);
     final to = WorkspaceTime.at(day.year, day.month, day.day + 1);
     final key = (workspaceId: w.id, from: from.toUtc(), to: to.toUtc());
@@ -149,7 +153,7 @@ class _PanelState extends ConsumerState<_Panel> {
         ),
         DropdownButtonFormField<String>(
           isExpanded: true,
-          initialValue: id,
+          initialValue: names.containsKey(id) ? id : '',
           decoration: const InputDecoration(labelText: 'Place or class room'),
           items: [
             const DropdownMenuItem(value: '', child: Text('All resources')),
@@ -179,13 +183,13 @@ class _PanelState extends ConsumerState<_Panel> {
                             .read(planFocusControllerProvider.notifier)
                             .setFocus(target);
                       Navigator.pop(context);
-                      router.go(Routes.plan);
+                      router.go('${Routes.reserve}?day=$date${id == null ? '' : '&resource=${focus.containsKey(id) ? id : parent[id]}'}');
                     },
               child: const Text('Reserve'),
             ),
             if (sessions)
               TextButton(
-                onPressed: () => jump(Routes.sessionBooking),
+                onPressed: () => jump(classes),
                 child: const Text('Classes'),
               ),
             if (sessions && perms.contains(WorkspacePermission.manageServices))
@@ -242,7 +246,7 @@ class _PanelState extends ConsumerState<_Panel> {
               subtitle: Text(
                 '${time(span.startsAt)} – ${time(span.endsAt)} · ${names[span.placeId] ?? "—"}',
               ),
-              onTap: () => jump(Routes.sessionBooking),
+              onTap: () => jump(classes),
             ),
       ],
     );
