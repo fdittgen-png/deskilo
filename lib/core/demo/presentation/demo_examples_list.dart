@@ -9,6 +9,7 @@ import '../../l10n/context_l10n.dart';
 import '../../theme/app_spacing.dart';
 import '../demo_examples.dart';
 import '../demo_link.dart';
+import '../demo_recovery.dart';
 
 /// The examples, one row each; [onPick] receives the chosen example's link.
 class DemoExamplesList extends StatelessWidget {
@@ -37,6 +38,21 @@ class DemoExamplesList extends StatelessWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => onPick(e.link),
           ),
+        ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          leading: const Icon(Icons.rule_outlined),
+          title: Text(l10n.overviewNeedsAttention),
+          children: [
+            for (final item in demoRecoveryCases(l10n))
+              ListTile(
+                key: ValueKey('demo-recovery-${item.link.workspaceId}-${item.link.to}-${item.link.record}'),
+                title: Text(item.task),
+                subtitle: Text(item.context),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => onPick(item.link),
+              ),
+          ],
+        ),
       ],
     );
   }
