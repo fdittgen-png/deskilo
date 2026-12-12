@@ -2983,6 +2983,7 @@ const Set<String> uiKeys = {
   'me-overview-spaces',
   'me-overview-spaces-loading',
   'me-overview-spaces-unavailable',
+  'me-peek',
   'me-privacy',
   'me-profile-settings',
   'me-public-card-viewer',
