@@ -17982,6 +17982,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get instanceCallerHeaderCloudflare => 'Behind Cloudflare';
+
+  @override
+  String get instanceCallerHeaderExplain =>
+      'Which request header names a visitor\'s address, for the per-visitor limit of the availability search. Choose the one your hosting sets and overwrites; with None, only each business\'s ceiling applies.';
+
+  @override
+  String get instanceCallerHeaderNone => 'None';
+
+  @override
+  String get instanceCallerHeaderOwnProxy => 'Own proxy';
+
+  @override
+  String get instanceCallerHeaderTitle => 'Caller address';
+
+  @override
+  String get instanceCallerHeaderUnknown =>
+      'This server does not state it yet.';
+
+  @override
   String get instanceCheckToken => 'Check the token';
 
   @override

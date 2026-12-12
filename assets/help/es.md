@@ -7739,6 +7739,7 @@ Los asistentes se aprueban por capas, para que una persona no pueda activar uno 
 - La aprobación caduca; la pantalla le indica los días que quedan y usted vuelve a pedirla.
 - Una solicitud confirmada sigue estando sujeta a las reglas de validación del espacio.
 - Si no hay otro administrador de la base de datos, el operador aprueba el acceso, con un motivo, durante un máximo de 30 días.
+- En **Dirección del visitante**, el operador indica qué cabecera de la petición da la dirección de un visitante de la búsqueda de disponibilidad: **Detrás de Cloudflare**, **Proxy propio** o **Ninguna**. El límite por visitante solo lee esa cabecera; con **Ninguna**, solo se aplica el tope de cada negocio.
 
 **Véase también:** [Qué pueden hacer los asistentes](help:user.advanced.assistants-policy)
 

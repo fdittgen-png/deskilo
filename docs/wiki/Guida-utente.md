@@ -8189,6 +8189,7 @@ Gli assistenti sono approvati a livelli, così una persona non può attivarne un
 - L'approvazione scade; la schermata indica i giorni rimanenti e Lei chiede di nuovo.
 - Una richiesta confermata segue comunque le regole di convalida dello spazio.
 - Senza un altro amministratore del database, l'operatore approva l'accesso, con un motivo, per un massimo di 30 giorni.
+- In **Indirizzo del visitatore**, l'operatore indica quale intestazione della richiesta dà l'indirizzo di un visitatore della ricerca di disponibilità: **Dietro Cloudflare**, **Proxy proprio** o **Nessuna**. Il limite per visitatore legge solo quell'intestazione; con **Nessuna** vale solo il tetto di ogni attività.
 
 **Vedi anche:** [Che cosa possono fare gli assistenti](#che-cosa-possono-fare-gli-assistenti-in-uno-spazio)
 

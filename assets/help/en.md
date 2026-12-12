@@ -7739,6 +7739,7 @@ Assistants are approved in layers, so a person cannot switch one on alone.
 - Approval expires; the screen tells you the days left and you ask again.
 - A confirmed request still follows the workspace's validation rules.
 - With no other database administrator, the operator approves access, with a reason, for up to 30 days.
+- Under **Caller address**, the operator states which request header names a visitor of the availability search: **Behind Cloudflare**, **Own proxy** or **None**. The per-visitor limit reads only that header; with **None**, only each business's ceiling applies.
 
 **See also:** [What assistants may do](help:user.advanced.assistants-policy)
 

@@ -18171,6 +18171,26 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get instanceCallerHeaderCloudflare => 'Hinter Cloudflare';
+
+  @override
+  String get instanceCallerHeaderExplain =>
+      'Welcher Anfrage-Header die Adresse eines Besuchers nennt, für das Limit pro Besucher der Verfügbarkeitssuche. Wählen Sie den, den Ihr Hosting setzt und überschreibt; mit Keiner gilt nur die Obergrenze jedes Unternehmens.';
+
+  @override
+  String get instanceCallerHeaderNone => 'Keiner';
+
+  @override
+  String get instanceCallerHeaderOwnProxy => 'Eigener Proxy';
+
+  @override
+  String get instanceCallerHeaderTitle => 'Adresse des Aufrufers';
+
+  @override
+  String get instanceCallerHeaderUnknown =>
+      'Dieser Server gibt ihn noch nicht an.';
+
+  @override
   String get instanceCheckToken => 'Token prüfen';
 
   @override

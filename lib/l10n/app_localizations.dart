@@ -28735,6 +28735,42 @@ abstract class AppLocalizations {
   /// **'Still missing: {blockers}'**
   String instanceBlockersList(String blockers);
 
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'Behind Cloudflare'**
+  String get instanceCallerHeaderCloudflare;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'Which request header names a visitor\'s address, for the per-visitor limit of the availability search. Choose the one your hosting sets and overwrites; with None, only each business\'s ceiling applies.'**
+  String get instanceCallerHeaderExplain;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get instanceCallerHeaderNone;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'Own proxy'**
+  String get instanceCallerHeaderOwnProxy;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'Caller address'**
+  String get instanceCallerHeaderTitle;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'This server does not state it yet.'**
+  String get instanceCallerHeaderUnknown;
+
   /// #977 instance wizard: instanceCheckToken
   ///
   /// In en, this message translates to:
