@@ -6,6 +6,7 @@ import '../../../core/codes/pg_code.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/trace/guarded.dart';
 import '../domain/session_products.dart';
+import 'session_refused.dart';
 
 /// Why a change of a product was not made.
 enum SessionProductRefusal {
@@ -25,7 +26,7 @@ class SessionProductCommands {
   final SessionProductRepository _repository;
 
   /// A new product (no [id]) or the new terms of [id], read at [expectedRevision].
-  Future<SessionProductRefusal?> save(
+  Future<SessionRefused<SessionProductRefusal>?> save(
     String workspaceId,
     SessionProductDraft draft, {
     String? id,
@@ -41,7 +42,7 @@ class SessionProductCommands {
   );
 
   /// Archives the product (no new sale; what is held stays), or brings it back.
-  Future<SessionProductRefusal?> setActive(
+  Future<SessionRefused<SessionProductRefusal>?> setActive(
     String workspaceId,
     SessionProduct product, {
     required bool active,
@@ -55,17 +56,18 @@ class SessionProductCommands {
     ),
   );
 
-  Future<SessionProductRefusal?> _do(
+  Future<SessionRefused<SessionProductRefusal>?> _do(
     String message,
     Future<Object?> Function() action,
   ) async {
+    Object? refused;
     final problem = await guardSave(
       domain: 'sessions',
       message: message,
       action: () async {
         await action();
       },
-      problem: (e) => switch (e) {
+      problem: (e) => switch (refused = e) {
         _ when serverErrorCode(e) == sessionProductMovedCode => SessionProductRefusal.moved.name,
         _ when serverErrorCode(e) == PgCode.uniqueViolation =>
           SessionProductRefusal.itemTaken.name,
@@ -74,6 +76,6 @@ class SessionProductCommands {
     );
     return problem == null
         ? null
-        : SessionProductRefusal.values.byName(problem);
+        : SessionRefused(SessionProductRefusal.values.byName(problem), refused);
   }
 }

@@ -6572,10 +6572,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bookingNotYours => 'Esta reserva no es suya.';
 
   @override
-  String get bookingOnePlace =>
-      'Ya tiene una reserva en ese periodo — un sitio a la vez.';
-
-  @override
   String get bookingOnlyUpcoming =>
       'Solo se pueden modificar las reservas futuras.';
 
@@ -6726,6 +6722,18 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: 'Una serie puede abarcar como máximo $days días.',
       one: 'Una serie puede abarcar como máximo 1 día.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bookingSimultaneousLimit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Puede tener $count reservas a la vez, y ya tiene $count en ese periodo.',
+      one: 'Ya tiene una reserva en ese periodo — un sitio a la vez.',
     );
     return '$_temp0';
   }
@@ -37432,7 +37440,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionPractitionerEdit => 'Editar el profesional';
 
   @override
+  String get sessionPractitionerMemberTaken =>
+      'Este miembro ya es profesional del estudio.';
+
+  @override
   String get sessionPractitionerName => 'Nombre mostrado';
+
+  @override
+  String get sessionPractitionerNameTaken =>
+      'Otro profesional en activo ya tiene este nombre.';
 
   @override
   String get sessionPractitionerNew => 'Nuevo profesional';
