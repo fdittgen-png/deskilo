@@ -137,8 +137,9 @@ class _DayColumn extends ConsumerWidget {
     return DecoratedBox(
       key: ValueKey('session-timetable-column-$weekday'),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLow,
-        borderRadius: AppRadius.mdAll,
+        color: entries.isEmpty ? theme.colorScheme.surface : theme.colorScheme.surfaceContainerLow,
+        borderRadius: AppRadius.lgAll,
+        border: Border.all(color: theme.colorScheme.outlineVariant),
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.sm),
@@ -147,7 +148,7 @@ class _DayColumn extends ConsumerWidget {
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs, vertical: AppSpacing.xs),
-              child: Text(name, style: theme.textTheme.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+              child: Text(name, style: theme.textTheme.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
@@ -202,9 +203,8 @@ class TimetableClassCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final material = MaterialLocalizations.of(context);
-    String clock(int minute) =>
-        material.formatTimeOfDay(TimeOfDay(hour: minute ~/ 60 % 24, minute: minute % 60));
+    final format = businessClockFormatOf(context);
+    String clock(int minute) => format.wallTime(DateTime(2000, 1, 1, 0, minute));
     final e = entry;
     final span = '${clock(e.startMinute)} – ${clock(e.startMinute + e.durationMinutes)}';
     final day = showDay ? '${weekdayHeaders(appFormatOf(context))[(e.weekday - weekStartOf(appFormatOf(context)) + 7) % 7].full} · ' : '';
@@ -213,13 +213,13 @@ class TimetableClassCard extends ConsumerWidget {
       key: ValueKey('session-timetable-entry-${e.id}'),
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
-      color: e.retired ? theme.colorScheme.surfaceContainerHighest : null,
+      color: e.retired ? theme.colorScheme.surfaceContainerHighest : theme.colorScheme.surface,
       child: InkWell(
         key: ValueKey('session-timetable-open-${e.id}'),
         onTap: () => TimetableEditor.open(context, ref, workspaceId, e),
         child: DecoratedBox(
           decoration: BoxDecoration(
-            border: BorderDirectional(start: BorderSide(color: theme.colorScheme.primary, width: 4)),
+            border: BorderDirectional(start: BorderSide(color: e.retired ? theme.colorScheme.outline : theme.colorScheme.primary, width: AppSpacing.xs)),
           ),
           child: Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(AppSpacing.sm, AppSpacing.sm, 0, 0),
@@ -228,7 +228,12 @@ class TimetableClassCard extends ConsumerWidget {
               children: [
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-                  child: Text('$day$span', style: theme.textTheme.labelLarge),
+                  child: Text(
+                    '$day$span',
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: e.retired ? theme.colorScheme.onSurfaceVariant : theme.colorScheme.primary,
+                    ),
+                  ),
                 ),
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),

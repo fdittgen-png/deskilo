@@ -4468,6 +4468,15 @@
   "claimRefusedRequestChanged": "Ce paiement a déjà été envoyé sous une autre forme. Vérifiez les paiements déclarés, puis réessayez.",
   "claimRefusedStandaloneInMonthly": "Une facture sans mois se règle seule, séparément des factures mensuelles. Rien n'a été débité.",
   "claimRefusedWithdrawn": "Vous avez retiré ce paiement. Sélectionnez à nouveau les factures pour les payer.",
+  "classAudienceMembers": "Adhérents uniquement",
+  "classAudienceOff": "Masqué",
+  "classAudienceRegistered": "Tous les comptes Deskilo",
+  "classDirectoryEmpty": "Aucun cours à venir.",
+  "classNeedsConsent": "Accès public soumis à l’accord de l’espace et de l’enseignant dans Mon espace → Découvrir → Cours.",
+  "classPublishInMe": "Publier dans Mon espace",
+  "classRequiresPass": "Pass valide requis",
+  "classTeacherConsent": "Ouvrir mes cours à tous les comptes Deskilo",
+  "classWorkspacePublic": "Autoriser les cours ouverts aux utilisateurs inscrits",
   "coOwnerAction": "Copropriété",
   "coOwnerActivate": "Promouvoir propriétaire maintenant",
   "coOwnerActive": "Copropriétaire actif — permissions de propriétaire immédiates, succession automatique",
@@ -5913,6 +5922,14 @@
   "devicesColBoard": "Carte",
   "devicesColContact": "Dernier contact",
   "devicesColStatus": "État",
+  "devicesUsbBoard": "Terminal {id}, micrologiciel {firmware} : connecté par cet ordinateur",
+  "devicesUsbConnect": "Connecter par cet ordinateur",
+  "devicesUsbFailed": "Ce port n'a pas pu être ouvert. Vérifiez le câble ou fermez une autre application qui l'utilise.",
+  "devicesUsbHint": "Un terminal sans Wi-Fi joint votre entreprise par l'ordinateur auquel il est branché, tant que cette application y reste ouverte.",
+  "devicesUsbNone": "Aucun terminal n'est branché sur cet ordinateur.",
+  "devicesUsbStop": "Arrêter",
+  "devicesUsbTitle": "Terminaux sur cet ordinateur",
+  "devicesUsbWaiting": "Connecté par cet ordinateur. En attente que le terminal dise lequel il est.",
   "diagnosticsErrorsTab": "Erreurs",
   "diagnosticsFormLine": "{opened} · d'habitude {p50} · lent {p95}",
   "diagnosticsForms": "Formulaires, les plus lents d'abord",
@@ -11543,6 +11560,7 @@
   "invoiceMonthAll": "Tous",
   "invoiceMonthBusinessFix": "Les informations de votre entreprise sont incomplètes : {missing}",
   "invoiceMonthCheckAgain": "Vérifier à nouveau",
+  "invoiceMonthChecking": "Vérification…",
   "invoiceMonthDone": "Terminé",
   "invoiceMonthEInvoiceGapsLine": "Sa facture électronique aura besoin de : {what}",
   "@invoiceMonthEInvoiceGapsLine": {
@@ -11563,6 +11581,7 @@
   "invoiceMonthNeedsFix": "À compléter",
   "invoiceMonthNeedsFixCount": "{count, plural, one{{count} à compléter} other{{count} à compléter}}",
   "invoiceMonthNeedsFixLine": "À compléter : {missing}",
+  "invoiceMonthNotChecked": "N'a pas pu être vérifié : laissé de côté tant qu'il ne l'est pas.",
   "invoiceMonthNotDone": "Non fait",
   "invoiceMonthNotIssued": "N'a pas pu être émise. Réessayez.",
   "invoiceMonthNote": "Une facture émise ne peut plus être modifiée ; une erreur se corrige par une facture de remplacement.",
@@ -11576,6 +11595,7 @@
   "invoiceMonthSelected": "{count, plural, one{{count} sur {total} sélectionné · {amount}} other{{count} sur {total} sélectionnés · {amount}}}",
   "invoiceMonthStays": "Ce qui n'a pas été fait reste dans « À faire ».",
   "invoiceMonthTitle": "Facturer {month}",
+  "invoiceMonthUncheckedCount": "{count, plural, one{{count} pas encore vérifié : laissé de côté pour cet envoi} other{{count} pas encore vérifiés : laissés de côté pour cet envoi}}",
   "invoiceMonthUnknown": "Non confirmée : elle existe peut-être. Vérifiez à nouveau.",
   "invoiceNoOpen": "Aucune facture en cours.",
   "invoiceNothingToInvoice": "Rien de suivi pour ce mois — rien à facturer.",
@@ -14267,6 +14287,9 @@
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataUnlisted"
   },
   "masterDataVatDesc": "Les taux que vos documents appliquent",
+  "masterListInUse": "En usage",
+  "masterListPlace": "Rang",
+  "masterListState": "État",
   "mcpApiReference": "Référence de l’API",
   "mcpApiReferenceHint": "Ce qu’un assistant peut appeler, et comment c’est autorisé",
   "mcpAssistantsTitle": "Assistants",
@@ -14882,6 +14905,7 @@
   "meTabToday": "Aujourd'hui",
   "meTestBusiness": "Entreprise de test",
   "meTestBusinessHint": "Entreprise de test : réservations et factures d’essai",
+  "meThreadShared": "En commun",
   "meUpNextIn": "{count, plural, =0{maintenant} one{dans {count} min} other{dans {count} min}}",
   "meUtilityAccount": "Confidentialité et compte",
   "meUtilityHelp": "Aide et assistant",
@@ -17827,6 +17851,7 @@
   "purchaseOrderItem": "Article du catalogue",
   "purchaseOrderLine": "Ligne {n}",
   "purchaseOrderLineReceived": "{description} : {received} reçus sur {ordered}",
+  "purchaseOrderLineRejected": "{rejected} refusés",
   "purchaseOrderMailInvalid": "Une adresse d’expédition, un nom sans < > ni guillemets, et au premier enregistrement la clé d’API",
   "purchaseOrderMailKey": "Clé d’API Resend",
   "purchaseOrderMailKeyKept": "Une clé est enregistrée. Laissez vide pour la garder ; elle n’est plus jamais affichée.",
@@ -17874,6 +17899,9 @@
   "purchaseOrderReceiveLine": "{description} ({left} à venir)",
   "purchaseOrderReceiveNote": "Note (facultative)",
   "purchaseOrderReceiveNothing": "Indiquez ce qui est arrivé d’au moins une ligne",
+  "purchaseOrderReceiveRejected": "{description} : refusés",
+  "purchaseOrderReceiveRejectionReason": "Motif du refus",
+  "purchaseOrderReceiveRejectionReasonNeeded": "Indiquez pourquoi ces marchandises sont refusées",
   "purchaseOrderReceiveTitle": "Réception de {reference}",
   "purchaseOrderReceiveTooMany": "Plus que ce qui reste à recevoir de cette ligne",
   "purchaseOrderReceivedOn": "Arrivé le",
@@ -17964,6 +17992,7 @@
   "@purchasesClaimHeld": {
     "description": "#2574 purchase payables"
   },
+  "purchasesClaimHeldVariance": "Bloquée : diffère des marchandises acceptées ({expected} HT)",
   "purchasesClaimOpen": "Ouvert · {amount} restant",
   "@purchasesClaimOpen": {
     "description": "#2574 purchase payables",
@@ -18284,6 +18313,13 @@
   "@purchasesRejectedDone": {
     "description": "#2574 supplier bills"
   },
+  "purchasesReleaseAction": "Débloquer",
+  "purchasesReleaseReason": "Pourquoi elle peut être payée",
+  "purchasesReleaseReasonNeeded": "Indiquez pourquoi la facture est débloquée",
+  "purchasesReleaseRefused": "La facture n’a pas été débloquée",
+  "purchasesReleaseSaved": "Débloquée : la facture peut être payée",
+  "purchasesReleaseTitle": "Débloquer la facture bloquée",
+  "purchasesReleasedBecause": "Débloquée : {reason}",
   "purchasesReversalLine": "Annulation · {amount}",
   "@purchasesReversalLine": {
     "description": "#2574 purchase payments",
@@ -18606,6 +18642,7 @@
   "@questionsAdd": {
     "description": "#1288 the question editor: questionsAdd"
   },
+  "questionsColumn": "Intitulé",
   "questionsEmpty": "Aucune question pour l'instant.",
   "@questionsEmpty": {
     "description": "#1288 the question editor: questionsEmpty"
@@ -18985,6 +19022,9 @@
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"
   },
+  "refusalPayableHeld": "Cette facture est bloquée : elle diffère des marchandises acceptées. Une personne qui approuve les dépenses la débloque avant son paiement.",
+  "refusalPayableRelease": "La facture bloquée n’a pas été débloquée : indiquez pourquoi elle peut être payée.",
+  "refusalPayableReleaseSelf": "Une autre personne débloque une facture bloquée que vous avez saisie ou envoyée en approbation.",
   "refusalPaymentTermProfile": "Ce profil de paiement ne peut pas être utilisé : choisissez un profil actif de l'entreprise.",
   "@refusalPaymentTermProfile": {
     "description": "#4522 payment-term profiles: refusalPaymentTermProfile"
@@ -18998,6 +19038,8 @@
   "@refusalPrivacyRecord": {
     "description": "#4534 privacy records: refusalPrivacyRecord"
   },
+  "refusalReceiptQuantities": "Ligne {line} : acceptés et refusés ensemble ne dépassent pas ce qui reste à recevoir, et quelque chose doit arriver.",
+  "refusalReceiptRejectionReason": "Indiquez pourquoi les marchandises de la ligne {line} sont refusées.",
   "refusalRetentionHold": "Ce gel n'a pas été posé : son émetteur, sa catégorie de documents ou son motif a été refusé.",
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
@@ -19157,6 +19199,7 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierReferenceTaken": "Ce numéro de facture est déjà enregistré pour ce fournisseur, même si cette facture a été annulée ou créditée.",
   "refusalVatRateVersioned": "Ce taux figure déjà sur des factures émises : son pourcentage reste tel quel. Utilisez « Changement par la loi » pour fixer la nouvelle valeur à partir d’une date. Rien n’a été enregistré.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
@@ -21074,6 +21117,7 @@
   "@rolesOfSpaceAdd": {
     "description": "#1528 the roles of a space: rolesOfSpaceAdd"
   },
+  "rolesOfSpaceColumnMay": "Ce qu’il permet",
   "rolesOfSpaceEmpty": "Aucun rôle pour l'instant.",
   "@rolesOfSpaceEmpty": {
     "description": "#1528 the roles of a space: rolesOfSpaceEmpty"
@@ -22466,6 +22510,7 @@
   },
   "settingHintPurchaseSupplierLookupPerMinute": "Le nombre maximal de recherches fournisseur qu’une personne peut faire par minute sur ce serveur. Au-delà, rien n’est envoyé au registre et la recherche est signalée comme occupée.",
   "settingHintPurchaseSupplierLookupTimeoutSeconds": "Durée pendant laquelle le serveur attend le registre des sociétés (VIES) avant qu’une recherche fournisseur soit considérée comme expirée. La personne garde ce qu’elle a saisi et peut réessayer ou continuer à la main.",
+  "settingHintPurchaseVarianceTolerance": "Une facture fournisseur liée à une commande est bloquée quand son montant HT diffère des marchandises acceptées aux prix commandés de plus de ce pourcentage. Rien n’est payé avant qu’une personne qui approuve les dépenses la débloque avec un motif. 0 bloque tout écart.",
   "settingHintQuoteDefaultValidity": "Nombre de jours pendant lesquels un nouveau devis reste valable quand son auteur n’indique pas de date de fin. Jamais plus que la validité maximale.",
   "@settingHintQuoteDefaultValidity": {
     "description": "#4291 hint of the setting quotes.default_validity_days"
@@ -22791,6 +22836,7 @@
   },
   "settingLabelPurchaseSupplierLookupPerMinute": "Recherches fournisseur par personne et par minute",
   "settingLabelPurchaseSupplierLookupTimeoutSeconds": "Attente de la recherche fournisseur (secondes)",
+  "settingLabelPurchaseVarianceTolerance": "Tolérance d’écart des factures",
   "settingLabelQuoteDefaultValidity": "Validité par défaut d’un devis",
   "@settingLabelQuoteDefaultValidity": {
     "description": "#4291 label of the setting quotes.default_validity_days"
@@ -23079,6 +23125,7 @@
   "@settingUnitPerHour": {
     "description": "#2485 settings: Unit."
   },
+  "settingUnitPercent": "pour cent",
   "settingUnitPlaceCode": "code d’emplacement",
   "settingUnitQuarters": "trimestres",
   "settingUnitRequests": "requêtes",
@@ -24053,6 +24100,7 @@
   "spaceRentalNoFee": "Ce lieu n’a pas de tarif de location pour cette durée. Fixez d’abord ses tarifs.",
   "spaceRentalOff": "La location d’espaces est désactivée dans cette entreprise.",
   "spaceRentalPerHalfDay": "Par demi-journée",
+  "spaceRentalPlaceToRent": "Espace à louer",
   "spaceRentalPrices": "Facturé au total le plus bas de ces tarifs pour la durée choisie : {prices}",
   "spaceRentalPricesHint": "Facturé au total le plus bas de ces tarifs pour la durée choisie.",
   "spaceRentalRateCardHint": "Chaque ligne fixe le prix d’un nombre de son unité, de la première à la dernière (vide : sans fin). Une location d’une durée choisie est facturée dans cette unité ; une location comme choisie, au total le plus bas.",
@@ -24067,6 +24115,7 @@
   "spaceRentalUnitWeek": "semaine",
   "spaceRentalUnitYear": "année",
   "spaceRentalUsesParent": "Reprend les tarifs de {parent}",
+  "spaceRentalWholeSite": "Site entier",
   "spaceRunByAssociation": "Géré par une association",
   "spaceRunByCompany": "Géré par une entreprise",
   "spaceRunByPerson": "Géré par un particulier",

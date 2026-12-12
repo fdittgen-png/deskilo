@@ -8049,6 +8049,36 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie haben diese Zahlung zurückgezogen. Wählen Sie die Rechnungen erneut aus, um sie zu bezahlen.';
 
   @override
+  String get classAudienceMembers => 'Nur Mitglieder';
+
+  @override
+  String get classAudienceOff => 'Verborgen';
+
+  @override
+  String get classAudienceRegistered => 'Alle Deskilo-Konten';
+
+  @override
+  String get classDirectoryEmpty => 'Keine bevorstehenden Kurse.';
+
+  @override
+  String get classNeedsConsent =>
+      'Öffentlich nur mit Freigabe des Betriebs und der Lehrkraft unter Mein Bereich → Entdecken → Kurse.';
+
+  @override
+  String get classPublishInMe => 'In Mein Bereich veröffentlichen';
+
+  @override
+  String get classRequiresPass => 'Gültiger Pass erforderlich';
+
+  @override
+  String get classTeacherConsent =>
+      'Meine Kurse für alle Deskilo-Konten freigeben';
+
+  @override
+  String get classWorkspacePublic =>
+      'Öffentliche Kurse für registrierte Nutzer erlauben';
+
+  @override
   String get coOwnerAction => 'Mit-Inhaberschaft';
 
   @override
@@ -10380,6 +10410,36 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get devicesColStatus => 'Zustand';
+
+  @override
+  String devicesUsbBoard(String id, String firmware) {
+    return 'Terminal $id, Firmware $firmware: über diesen Computer verbunden';
+  }
+
+  @override
+  String get devicesUsbConnect => 'Über diesen Computer verbinden';
+
+  @override
+  String get devicesUsbFailed =>
+      'Dieser Anschluss konnte nicht geöffnet werden. Prüfen Sie das Kabel oder schließen Sie eine andere App, die ihn nutzt.';
+
+  @override
+  String get devicesUsbHint =>
+      'Ein Terminal ohne WLAN erreicht Ihr Unternehmen über den Computer, an den es angeschlossen ist, solange diese App dort geöffnet bleibt.';
+
+  @override
+  String get devicesUsbNone =>
+      'An diesem Computer ist kein Terminal angeschlossen.';
+
+  @override
+  String get devicesUsbStop => 'Beenden';
+
+  @override
+  String get devicesUsbTitle => 'Terminals an diesem Computer';
+
+  @override
+  String get devicesUsbWaiting =>
+      'Über diesen Computer verbunden. Es wird gewartet, bis das Terminal sagt, welches es ist.';
 
   @override
   String get diagnosticsErrorsTab => 'Fehler';
@@ -20268,6 +20328,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoiceMonthCheckAgain => 'Erneut prüfen';
 
   @override
+  String get invoiceMonthChecking => 'Wird geprüft…';
+
+  @override
   String get invoiceMonthDone => 'Fertig';
 
   @override
@@ -20321,6 +20384,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String invoiceMonthNeedsFixLine(String missing) {
     return 'Muss ergänzt werden: $missing';
   }
+
+  @override
+  String get invoiceMonthNotChecked =>
+      'Konnte nicht geprüft werden und bleibt außen vor, bis es geprüft ist.';
 
   @override
   String get invoiceMonthNotDone => 'Nicht erledigt';
@@ -20397,6 +20464,17 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String invoiceMonthTitle(String month) {
     return '$month abrechnen';
+  }
+
+  @override
+  String invoiceMonthUncheckedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count noch nicht geprüft: bleiben bei diesem Lauf außen vor',
+      one: '1 noch nicht geprüft: bleibt bei diesem Lauf außen vor',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -24017,6 +24095,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get masterDataVatDesc => 'Die Sätze, die Ihre Belege berechnen';
 
   @override
+  String get masterListInUse => 'In Gebrauch';
+
+  @override
+  String get masterListPlace => 'Platz';
+
+  @override
+  String get masterListState => 'Status';
+
+  @override
   String get mcpApiReference => 'API-Referenz';
 
   @override
@@ -26013,6 +26100,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get meTestBusinessHint =>
       'Testbetrieb: Buchungen und Rechnungen zum Ausprobieren';
+
+  @override
+  String get meThreadShared => 'Gemeinsam';
 
   @override
   String meUpNextIn(int count) {
@@ -32018,6 +32108,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String purchaseOrderLineRejected(String rejected) {
+    return '$rejected abgelehnt';
+  }
+
+  @override
   String get purchaseOrderMailInvalid =>
       'Eine Absenderadresse, ein Name ohne < > oder Anführungszeichen und beim ersten Speichern der API-Schlüssel';
 
@@ -32099,6 +32194,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get purchaseOrderReceiveNothing =>
       'Geben Sie an, was von mindestens einer Position angekommen ist';
+
+  @override
+  String purchaseOrderReceiveRejected(String description) {
+    return '$description: abgelehnt';
+  }
+
+  @override
+  String get purchaseOrderReceiveRejectionReason => 'Grund der Ablehnung';
+
+  @override
+  String get purchaseOrderReceiveRejectionReasonNeeded =>
+      'Geben Sie an, warum diese Ware abgelehnt wird';
 
   @override
   String purchaseOrderReceiveTitle(String reference) {
@@ -32293,6 +32400,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesClaimHeld => 'Gesperrt';
+
+  @override
+  String purchasesClaimHeldVariance(String expected) {
+    return 'Gesperrt: weicht von der angenommenen Ware ab ($expected netto)';
+  }
 
   @override
   String purchasesClaimOpen(String amount) {
@@ -32589,6 +32701,31 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchasesRejectedDone => 'Abgelehnt';
 
   @override
+  String get purchasesReleaseAction => 'Freigeben';
+
+  @override
+  String get purchasesReleaseReason => 'Warum sie bezahlt werden darf';
+
+  @override
+  String get purchasesReleaseReasonNeeded =>
+      'Geben Sie an, warum die Rechnung freigegeben wird';
+
+  @override
+  String get purchasesReleaseRefused => 'Die Rechnung wurde nicht freigegeben';
+
+  @override
+  String get purchasesReleaseSaved =>
+      'Freigegeben: die Rechnung kann bezahlt werden';
+
+  @override
+  String get purchasesReleaseTitle => 'Gesperrte Rechnung freigeben';
+
+  @override
+  String purchasesReleasedBecause(String reason) {
+    return 'Freigegeben: $reason';
+  }
+
+  @override
   String purchasesReversalLine(String amount) {
     return 'Stornierung · $amount';
   }
@@ -32883,6 +33020,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get questionsAdd => 'Frage hinzufügen';
+
+  @override
+  String get questionsColumn => 'Frage';
 
   @override
   String get questionsEmpty => 'Noch keine Fragen.';
@@ -33810,6 +33950,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get refusalOpenStock => 'Lager öffnen';
 
   @override
+  String get refusalPayableHeld =>
+      'Diese Rechnung ist gesperrt: sie weicht von der angenommenen Ware ab. Eine Person, die Ausgaben genehmigt, gibt sie vor der Zahlung frei.';
+
+  @override
+  String get refusalPayableRelease =>
+      'Die gesperrte Rechnung wurde nicht freigegeben: geben Sie an, warum sie bezahlt werden darf.';
+
+  @override
+  String get refusalPayableReleaseSelf =>
+      'Eine andere Person gibt eine gesperrte Rechnung frei, die Sie erfasst oder zur Genehmigung gesendet haben.';
+
+  @override
   String get refusalPaymentTermProfile =>
       'Dieses Zahlungsprofil kann nicht verwendet werden: wählen Sie ein aktives Profil des Unternehmens.';
 
@@ -33824,6 +33976,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalPrivacyRecord =>
       'Nichts wurde gespeichert: Die Aufbewahrungsrichtlinie oder der Datenspeicher ist kein aktiver Eintrag dieses Unternehmens, oder einer seiner Werte wurde abgelehnt.';
+
+  @override
+  String refusalReceiptQuantities(String line) {
+    return 'Zeile $line: angenommen und abgelehnt zusammen übersteigen nicht, was noch aussteht, und etwas muss ankommen.';
+  }
+
+  @override
+  String refusalReceiptRejectionReason(String line) {
+    return 'Geben Sie an, warum die Ware der Zeile $line abgelehnt wird.';
+  }
 
   @override
   String get refusalRetentionHold =>
@@ -34148,6 +34310,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSupplierContact =>
       'Dieser Lieferantenkontakt kann nicht gespeichert werden: Prüfen Sie Name, Rolle und E-Mail, oder bitten Sie den Inhaber, eine stillgelegte Rolle wieder zu aktivieren.';
+
+  @override
+  String get refusalSupplierReferenceTaken =>
+      'Diese Rechnungsnummer ist für diesen Lieferanten bereits erfasst, auch wenn jene Rechnung storniert oder gutgeschrieben wurde.';
 
   @override
   String get refusalVatRateVersioned =>
@@ -36288,6 +36454,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get rolesOfSpaceAdd => 'Rolle hinzufügen';
+
+  @override
+  String get rolesOfSpaceColumnMay => 'Was sie darf';
 
   @override
   String get rolesOfSpaceEmpty => 'Noch keine Rollen.';
@@ -38746,6 +38915,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie lange der Server auf das Unternehmensregister (VIES) wartet, bevor eine Lieferantensuche als abgelaufen gilt. Die Eingaben bleiben erhalten; Sie können es erneut versuchen oder von Hand weitermachen.';
 
   @override
+  String get settingHintPurchaseVarianceTolerance =>
+      'Eine Lieferantenrechnung zu einer Bestellung wird gesperrt, wenn ihr Nettobetrag um mehr als diesen Prozentsatz von der angenommenen Ware zu den bestellten Preisen abweicht. Nichts wird bezahlt, bis eine Person, die Ausgaben genehmigt, sie mit einer Begründung freigibt. 0 sperrt jede Abweichung.';
+
+  @override
   String get settingHintQuoteDefaultValidity =>
       'Wie viele Tage ein neues Angebot gültig bleibt, wenn der Ersteller kein Enddatum angibt. Nie länger als die längste Gültigkeit.';
 
@@ -39297,6 +39470,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wartezeit der Lieferantensuche (Sekunden)';
 
   @override
+  String get settingLabelPurchaseVarianceTolerance =>
+      'Toleranz für Rechnungsabweichungen';
+
+  @override
   String get settingLabelQuoteDefaultValidity =>
       'Standardgültigkeit eines Angebots';
 
@@ -39613,6 +39790,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingUnitPerHour => 'pro Stunde';
+
+  @override
+  String get settingUnitPercent => 'Prozent';
 
   @override
   String get settingUnitPlaceCode => 'Lagerortcode';
@@ -42294,6 +42474,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get spaceRentalPerHalfDay => 'Pro Halbtag';
 
   @override
+  String get spaceRentalPlaceToRent => 'Mietobjekt';
+
+  @override
   String spaceRentalPrices(String prices) {
     return 'Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit: $prices';
   }
@@ -42343,6 +42526,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String spaceRentalUsesParent(String parent) {
     return 'Übernimmt die Preise von $parent';
   }
+
+  @override
+  String get spaceRentalWholeSite => 'Ganzer Standort';
 
   @override
   String get spaceRunByAssociation => 'Betrieben von einem Verein';

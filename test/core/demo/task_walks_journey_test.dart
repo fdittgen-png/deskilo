@@ -317,7 +317,11 @@ void main() {
     await tester.tap(card);
     await _settle(tester);
 
-    final net10 = find.byKey(const ValueKey('payment-term-profile-ws-1-terms-net10'));
+    // #4795 -- the profile's row of the records table at the desk, its card on a phone
+    final net10 = find.byWidgetPredicate(
+      (w) =>
+          w.key == const ValueKey('records-row-ws-1-terms-net10') || w.key == const ValueKey('records-card-ws-1-terms-net10'),
+    );
     expect(find.descendant(of: net10, matching: find.text('Net 10')), findsOneWidget);
     expect(
       find.descendant(of: net10, matching: find.textContaining(en.paymentTermProfileDefaultMark)),

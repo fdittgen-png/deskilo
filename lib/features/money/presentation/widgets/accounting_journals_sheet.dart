@@ -96,9 +96,9 @@ class AccountingJournalsDoor extends ConsumerWidget {
         '$role.label',
       _ => '$role.code',
     };
-    return showAppFormSheet(
+    return showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.accountingJournalsTitle,
         submitLabel: l10n.commonSave,
         submitKey: const ValueKey('accounting-journals-save'),
