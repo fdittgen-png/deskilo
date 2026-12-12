@@ -103,3 +103,10 @@ final mayManageBillingCustomersProvider = Provider<bool>(
 final mayViewFinancesProvider = Provider<bool>(
   (ref) => ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewFinances),
 );
+
+/// #4857 -- whether the viewer reads every purchase of the business, as the server's policy grants it (finances or
+/// purchases rights); anyone else reads only the purchases they submitted.
+final maySeeAllPurchasesProvider = Provider<bool>((ref) {
+  final rights = ref.watch(myPermissionsProvider);
+  return rights.contains(WorkspacePermission.viewFinances) || rights.contains(WorkspacePermission.managePurchases);
+});
