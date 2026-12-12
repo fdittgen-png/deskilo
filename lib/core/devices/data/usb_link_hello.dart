@@ -4,6 +4,8 @@
 // to a person, never trusted for a decision. A hello that is not JSON, or names no board, is no hello.
 import 'dart:convert';
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
+    show JsonReader, JsonShapeException;
 import 'package:meta/meta.dart' show immutable;
 
 import '../../trace/trace_logger.dart';
@@ -21,15 +23,22 @@ class UsbLinkBoardHello {
   /// The hello in [payload], or null when it is not one.
   static UsbLinkBoardHello? fromPayload(List<int> payload) {
     try {
-      final json = jsonDecode(utf8.decode(payload));
-      if (json is! Map) return null;
-      final id = json['id'];
-      if (id is! String || id.isEmpty) return null;
-      final firmware = json['fw'];
-      return UsbLinkBoardHello(
-        id: id,
-        firmware: firmware is String ? firmware : null,
+      final r = JsonReader.orEmpty(
+        jsonDecode(utf8.decode(payload)),
+        context: 'usb_link.hello',
       );
+      final id = r.stringOrNull('id');
+      if (id == null || id.isEmpty) return null;
+      return UsbLinkBoardHello(id: id, firmware: r.stringOrNull('fw'));
+    } on JsonShapeException catch (e, st) {
+      // a field of another type: a board that names nobody (the streams still work)
+      TraceLogger.instance.warn(
+        'devices',
+        'a board hello of another shape',
+        error: e,
+        stackTrace: st,
+      );
+      return null;
     } on FormatException catch (e, st) {
       // not JSON: a board that names nobody (the streams still work)
       TraceLogger.instance.warn(
