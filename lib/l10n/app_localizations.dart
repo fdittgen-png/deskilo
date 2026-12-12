@@ -31782,6 +31782,12 @@ abstract class AppLocalizations {
   /// **'Check again'**
   String get invoiceMonthCheckAgain;
 
+  /// #4948: a customer's readiness check has not answered yet; not in the batch
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get invoiceMonthChecking;
+
   /// #3587 R1-e: leave the result page
   ///
   /// In en, this message translates to:
@@ -31847,6 +31853,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Needs a fix: {missing}'**
   String invoiceMonthNeedsFixLine(String missing);
+
+  /// #4948: a customer's readiness check failed; not in the batch until checked again
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be checked, so it is left out until it is.'**
+  String get invoiceMonthNotChecked;
 
   /// #3587 R1-e: heading of what the server did not issue
   ///
@@ -31925,6 +31937,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invoice {month}'**
   String invoiceMonthTitle(String month);
+
+  /// #4948: how many customers are left out of the run because they are not checked yet
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 not checked yet: left out of this run} other{{count} not checked yet: left out of this run}}'**
+  String invoiceMonthUncheckedCount(int count);
 
   /// #3587 R1-e: reason line when the answer was lost
   ///

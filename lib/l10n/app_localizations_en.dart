@@ -20013,6 +20013,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceMonthCheckAgain => 'Check again';
 
   @override
+  String get invoiceMonthChecking => 'Checking…';
+
+  @override
   String get invoiceMonthDone => 'Done';
 
   @override
@@ -20066,6 +20069,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String invoiceMonthNeedsFixLine(String missing) {
     return 'Needs a fix: $missing';
   }
+
+  @override
+  String get invoiceMonthNotChecked =>
+      'Could not be checked, so it is left out until it is.';
 
   @override
   String get invoiceMonthNotDone => 'Not done';
@@ -20140,6 +20147,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String invoiceMonthTitle(String month) {
     return 'Invoice $month';
+  }
+
+  @override
+  String invoiceMonthUncheckedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count not checked yet: left out of this run',
+      one: '1 not checked yet: left out of this run',
+    );
+    return '$_temp0';
   }
 
   @override
