@@ -206,7 +206,7 @@ abstract final class _Editor {
         title: profile == null
             ? l10n.paymentTermProfileNewTitle
             : l10n.paymentTermProfileEditTitle,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('payment-term-profile-save'),
         onDispose: fields.dispose,
         validate: () {

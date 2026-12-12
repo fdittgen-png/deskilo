@@ -86,7 +86,7 @@ abstract final class _Editor {
       context,
       (ref) => AppFormSheet(
         title: category == null ? l10n.expenseCategoryNewTitle : l10n.expenseCategoryEditTitle,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('expense-category-save'),
         onDispose: fields.dispose,
         validate: () => {

@@ -110,7 +110,7 @@ abstract final class _Editor {
       context,
       (ref) => AppFormSheet(
         title: profile == null ? l10n.accountingExportProfileNewTitle : l10n.accountingExportProfileEditTitle,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('export-profile-save'),
         onDispose: fields.dispose,
         onSubmit: () async {

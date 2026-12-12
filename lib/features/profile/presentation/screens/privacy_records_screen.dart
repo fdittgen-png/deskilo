@@ -123,7 +123,7 @@ abstract final class _Editor {
       context,
       (ref) => AppFormSheet(
         title: policy == null ? l10n.retentionPolicyNewTitle : l10n.retentionPolicyEditTitle,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('privacy-policy-save'),
         onDispose: fields.dispose,
         onSubmit: () async {
@@ -165,7 +165,7 @@ abstract final class _Editor {
       context,
       (ref) => AppFormSheet(
         title: store == null ? l10n.dataStoreNewTitle : l10n.dataStoreEditTitle,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('privacy-store-save'),
         onDispose: fields.dispose,
         onSubmit: () async {

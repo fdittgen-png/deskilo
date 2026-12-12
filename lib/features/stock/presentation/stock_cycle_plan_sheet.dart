@@ -44,15 +44,15 @@ Future<bool> showCountPlanSheet(
       submitLabel: l10n.stockEditSave,
       submitKey: const ValueKey('stock-plan-save'),
       onDispose: draft.fields.dispose,
-      validate: () => draft.validate(context, l10n),
-      onSubmit: () => draft.submit(context, l10n, counts, workspaceId),
+      validate: () => draft.validate(l10n),
+      onSubmit: () => draft.submit(l10n, counts, workspaceId),
       builder: draft.build,
     ),
   );
 }
 
 class _PlanDraft {
-  _PlanDraft(this.choices, this.plan, String today, AppFormat format)
+  _PlanDraft(this.choices, this.plan, String today, this.format)
     : scope = plan?.scope ?? CountScope.places,
       places = {...?plan?.locationIds},
       items = {...?plan?.itemIds},
@@ -71,6 +71,9 @@ class _PlanDraft {
 
   final CountPlanChoices choices;
   final CountPlan? plan;
+
+  /// The member's format, read when the sheet opened (#4943).
+  final AppFormat format;
   final FormControllers fields;
   final String planId = newRequestId();
   final String requestId = newRequestId();
@@ -89,7 +92,7 @@ class _PlanDraft {
   /// The sentence under the chosen places or items (the chips have no field of their own).
   String? _choiceError;
 
-  FieldErrors validate(BuildContext context, AppLocalizations l10n) {
+  FieldErrors validate(AppLocalizations l10n) {
     final errors = <String, String>{};
     _choiceError = null;
     if (fields.text('name').trim().isEmpty) errors['name'] = l10n.stockCyclePlanNameRequired;
@@ -99,7 +102,7 @@ class _PlanDraft {
       errors['scope'] = _choiceError!;
     }
     if (repeating && !_wholeDays(fields.text('every'))) errors['every'] = l10n.stockCycleIntervalInvalid;
-    if (scope == CountScope.highValue && fields.text('threshold').trim().isNotEmpty && _threshold(context) == null) {
+    if (scope == CountScope.highValue && fields.text('threshold').trim().isNotEmpty && _threshold() == null) {
       errors['threshold'] = l10n.stockCycleThresholdInvalid;
     }
     return errors;
@@ -110,14 +113,14 @@ class _PlanDraft {
     return n != null && n >= 1 && n <= 366;
   }
 
-  int? _threshold(BuildContext context) {
+  int? _threshold() {
     final text = fields.text('threshold').trim();
-    final minor = appFormatOf(context).parseMinor(text);
+    final minor = format.parseMinor(text);
     return minor != null && minor >= 1 ? minor : null;
   }
 
-  Future<String?> submit(BuildContext context, AppLocalizations l10n, StockCycleCounts counts, String workspaceId) async {
-    final threshold = scope == CountScope.highValue && fields.text('threshold').trim().isNotEmpty ? _threshold(context) : null;
+  Future<String?> submit(AppLocalizations l10n, StockCycleCounts counts, String workspaceId) async {
+    final threshold = scope == CountScope.highValue && fields.text('threshold').trim().isNotEmpty ? _threshold() : null;
     return guardSave(
       domain: 'stock',
       message: 'a count plan was not saved',

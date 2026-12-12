@@ -141,7 +141,7 @@ abstract final class _Editor {
             id: held?.id,
           );
           scope.invalidate(sessionPractitionersProvider(workspaceId));
-          return problem == null || !context.mounted
+          return problem == null
               ? null
               : sessionResourceRefusalText(l10n, problem, nameTaken: l10n.sessionPractitionerNameTaken);
         },

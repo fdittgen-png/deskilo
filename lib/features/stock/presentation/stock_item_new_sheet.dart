@@ -8,6 +8,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -38,6 +39,8 @@ Future<bool> showNewStockItemSheet(
   required NewStockItemChoices choices,
 }) {
   final l10n = context.l10n;
+  // #4943 -- the format is read when the sheet opens, not through this page afterwards.
+  final format = appFormatOf(context);
   final draft = _NewItemDraft(ports, choices.vat, choices.places, choices.separator, choices.currency, choices.units)
     ..unit = choices.units.any((u) => u.code == choices.unit) ? choices.unit : choices.units.first.code;
   return showAppFormSheet(
@@ -47,8 +50,8 @@ Future<bool> showNewStockItemSheet(
       submitLabel: l10n.stockEditSave,
       submitKey: const ValueKey('stock-new-item-save'),
       onDispose: draft.fields.dispose,
-      validate: () => draft.validate(context, l10n),
-      onSubmit: () => draft.save(context, l10n, workspaceId),
+      validate: () => draft.validate(format, l10n),
+      onSubmit: () => draft.save(format, l10n, workspaceId),
       builder: draft.build,
     ),
   );
@@ -76,24 +79,24 @@ class _NewItemDraft {
   String unit = 'piece';
   String? home;
 
-  FieldErrors validate(BuildContext context, AppLocalizations l10n) {
+  FieldErrors validate(AppFormat format, AppLocalizations l10n) {
     final errors = <String, String>{};
     if (fields.text('name').trim().isEmpty) errors['name'] = l10n.stockItemNewNameRequired;
-    if (_price(context) == null) errors['price'] = l10n.stockItemNewPriceInvalid;
+    if (_price(format) == null) errors['price'] = l10n.stockItemNewPriceInvalid;
     return errors;
   }
 
   /// The price in minor units; an empty field is a price of nothing.
-  int? _price(BuildContext context) {
+  int? _price(AppFormat format) {
     final text = fields.text('price').trim();
-    return text.isEmpty ? 0 : appFormatOf(context).parseMinor(text);
+    return text.isEmpty ? 0 : format.parseMinor(text);
   }
 
-  Future<String?> save(BuildContext context, AppLocalizations l10n, String workspaceId) {
+  Future<String?> save(AppFormat format, AppLocalizations l10n, String workspaceId) {
     final barcode = fields.text('barcode').trim();
     final item = NewStockItemDraft(
       name: fields.text('name').trim(),
-      priceCents: _price(context) ?? 0,
+      priceCents: _price(format) ?? 0,
       vatRateId: vatId,
       inventoryUnit: unit,
       barcode: barcode.isEmpty ? null : barcode,

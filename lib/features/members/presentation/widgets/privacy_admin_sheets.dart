@@ -30,10 +30,9 @@ PrivacyAdminCommands _commands(BuildContext context) =>
 
 /// Runs [action]; null when it worked, the reason when it did not.
 Future<String?> _attempt(
-  BuildContext context,
+  AppLocalizations l10n,
   Future<void> Function() action,
 ) async {
-  final l10n = context.l10n;
   try {
     await action();
     return null;
@@ -52,6 +51,7 @@ Future<void> showRecordRequestSheet(
   required DateTime today,
 }) async {
   final l10n = context.l10n;
+  final commands = _commands(context); // #4943 -- read when the sheet opens
   final fields = FormControllers();
   String? memberId = members.isEmpty ? null : members.first.id;
   var kind = rightsRequestKinds.first;
@@ -67,9 +67,9 @@ Future<void> showRecordRequestSheet(
         if (memberId == null) 'member': l10n.privacyAdminMember,
       },
       onSubmit: () => _attempt(
-        context,
+        l10n,
         () async {
-          await _commands(context).record(
+          await commands.record(
             workspaceId: workspaceId,
             memberId: memberId!,
             kind: kind,
@@ -112,7 +112,7 @@ Future<void> showRecordRequestSheet(
         ListTile(
           key: const ValueKey('privacy-admin-received'),
           contentPadding: EdgeInsets.zero,
-          title: Text(l10n.privacyAdminReceivedOn(appFormatOf(context).calendarDay(received))),
+          title: Text(l10n.privacyAdminReceivedOn(appFormatOf(ctx).calendarDay(received))),
           trailing: const Icon(Icons.calendar_today_outlined),
           onTap: () async {
             final picked = await showAppDatePicker(
@@ -141,6 +141,7 @@ Future<void> showRecordRequestSheet(
 /// Extend the answer date once, with a reason.
 Future<void> showExtendSheet(BuildContext context, RightsRequest request) {
   final l10n = context.l10n;
+  final commands = _commands(context); // #4943 -- read when the sheet opens
   final fields = FormControllers();
   return showAppFormSheet(
     context,
@@ -154,8 +155,8 @@ Future<void> showExtendSheet(BuildContext context, RightsRequest request) {
           'reason': l10n.privacyAdminExtendReason,
       },
       onSubmit: () => _attempt(
-        context,
-        () => _commands(context)
+        l10n,
+        () => commands
             .extend(request, reason: fields.text('reason'))
             .then((_) {}),
       ),
@@ -174,6 +175,7 @@ Future<void> showExtendSheet(BuildContext context, RightsRequest request) {
 /// Refuse a request with its reason.
 Future<void> showRefuseSheet(BuildContext context, RightsRequest request) {
   final l10n = context.l10n;
+  final commands = _commands(context); // #4943 -- read when the sheet opens
   final fields = FormControllers();
   return showAppFormSheet(
     context,
@@ -187,8 +189,8 @@ Future<void> showRefuseSheet(BuildContext context, RightsRequest request) {
           'reason': l10n.privacyAdminRefusalReason,
       },
       onSubmit: () => _attempt(
-        context,
-        () => _commands(context)
+        l10n,
+        () => commands
             .refuse(request, reason: fields.text('reason'))
             .then((_) {}),
       ),
@@ -217,6 +219,7 @@ String _outcomeLabel(AppLocalizations l10n, ErasureOutcome kind) => switch (kind
 /// also says why and for how long, as the server requires).
 Future<void> showCompleteSheet(BuildContext context, RightsRequest request) {
   final l10n = context.l10n;
+  final commands = _commands(context); // #4943 -- read when the sheet opens
   final fields = FormControllers();
   var outcome = ErasureOutcome.values.first;
   return showAppFormSheet(
@@ -234,8 +237,8 @@ Future<void> showCompleteSheet(BuildContext context, RightsRequest request) {
           'period': l10n.privacyAdminPeriod,
       },
       onSubmit: () => _attempt(
-        context,
-        () => _commands(context)
+        l10n,
+        () => commands
             .complete(request, outcome: {
               outcome.wire: [
                 {
@@ -295,6 +298,7 @@ Future<void> showIncidentSheet(
   required String workspaceId,
 }) async {
   final l10n = context.l10n;
+  final commands = _commands(context); // #4943 -- read when the sheet opens
   final fields = FormControllers();
   var kind = privacyIncidentKinds.first;
   int? told;
@@ -306,9 +310,9 @@ Future<void> showIncidentSheet(
       submitKey: const ValueKey('privacy-admin-incident-send'),
       onDispose: fields.dispose,
       onSubmit: () => _attempt(
-        context,
+        l10n,
         () async {
-          told = await _commands(context).recordIncident(
+          told = await commands.recordIncident(
             workspaceId: workspaceId,
             kind: kind,
             note: fields.text('note'),

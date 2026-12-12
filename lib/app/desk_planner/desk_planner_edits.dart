@@ -137,7 +137,7 @@ abstract final class PlannerEdits {
         validate: () => draft.problems(fields, l10n),
         onSubmit: () async {
           final refused = await plan(ref, workspaceId, EntryPlanned(draft.build(fields))) != null;
-          return refused && context.mounted ? context.l10n.sessionSaveFailed : null;
+          return refused ? l10n.sessionSaveFailed : null;
         },
         builder: (context, refresh) => [
           TimetableEntryFields(workspaceId: workspaceId, draft: draft, fields: fields, days: days, refresh: refresh),
@@ -273,20 +273,18 @@ class PlannerEditor {
     if (entry == null) return;
     final l10n = context.l10n;
     final form = _DateForm.of(session, week);
+    final day = businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(form.day);
     await showScopedFormSheet(
       context,
       (ref) => AppFormSheet(
-        title: l10n.sessionPlannerSessionTitle(
-          session.serviceName,
-          businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(form.day),
-        ),
+        title: l10n.sessionPlannerSessionTitle(session.serviceName, day),
         submitLabel: l10n.sessionPlannerAddToDraft,
         submitKey: const ValueKey('planner-session-add'),
         onSubmit: () async {
           final change = form.change(session);
           if (change == null) return null;
           final refused = await PlannerEdits.plan(ref, workspaceId, form.planned(session, entry, change));
-          return refused != null && context.mounted ? context.l10n.sessionSaveFailed : null;
+          return refused != null ? l10n.sessionSaveFailed : null;
         },
         builder: (context, refresh) => [_DateFields(form: form, session: session, week: week, refresh: refresh)],
       ),

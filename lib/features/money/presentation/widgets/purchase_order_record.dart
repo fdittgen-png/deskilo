@@ -178,7 +178,7 @@ class PurchaseOrderDetails extends ConsumerWidget {
             : const {},
         onSubmit: () async {
           final ok = await runGuarded(
-            context,
+            ref.context,
             domain: 'money',
             message: 'purchase order cancel failed',
             errorText: l10n.purchaseOrderRefused,
