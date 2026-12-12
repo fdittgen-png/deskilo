@@ -2,6 +2,7 @@
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
+import 'package:deskilo/features/money/domain/invoice_balance.dart';
 import 'package:deskilo/features/money/domain/invoice_commands.dart';
 import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -191,7 +192,14 @@ class DemoInvoiceCommands implements InvoiceCommands {
     if (_m.dunningHolds.containsKey(invoiceId)) {
       throw StateError('this invoice is on hold');
     }
-    _m.invoiceReminders.putIfAbsent(invoiceId, () => []).add(_m.clock());
+    final match = _m.invoiceMatchesStore[invoiceId];
+    final due = invoiceBalanceOf(invoice, match, all: _m.invoices).remainingCents;
+    if (due <= 0 || match?.pending == true) {
+      throw StateError('no collectible balance');
+    }
+    final history = _m.invoiceReminders.putIfAbsent(invoiceId, () => []);
+    _m.reminderAmounts[(invoiceId, history.length)] = (cents: due, currency: invoice.currency);
+    history.add(_m.clock());
   }
 
   @override

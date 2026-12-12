@@ -27,6 +27,7 @@ import '../demo_link.dart';
 import '../demo_reload_marker_provider.dart';
 import 'demo_entry_sheet.dart';
 import 'demo_environment.dart';
+import 'demo_examples_list.dart';
 
 class DemoEntryScreen extends ConsumerStatefulWidget {
   const DemoEntryScreen({super.key, required this.link});
@@ -34,7 +35,7 @@ class DemoEntryScreen extends ConsumerStatefulWidget {
   /// Where the demo starts once the visitor agreed.
   final DemoLink link;
 
-  static const Key openKey = Key('demo-entry-open');
+  static const Key openKey = Key('demo-entry-start'); // #4824 the one start action, as the sheet's elsewhere
   static const Key leaveKey = Key('demo-entry-leave');
 
   @override
@@ -50,16 +51,16 @@ class _DemoEntryScreenState extends ConsumerState<DemoEntryScreen> {
       if (DemoEnvironment.maybeOf(context) != null) {
         // Already exploring: the entry has nothing to offer.
         context.go(kDefaultHome);
-        return;
       }
-      unawaited(_offer());
+      // #4795 slice 9 (#4824) -- the page is the one explanation; no sheet repeats it.
     });
   }
 
-  Future<bool> _offer() async {
+  /// Starts the Demo at [link] (#4952: an example's), else where the page's own link says.
+  Future<bool> _offer([DemoLink? link]) async {
     final outer = ProviderScope.containerOf(context, listen: false);
     final marker = ref.read(demoReloadMarkerProvider);
-    final entered = await offerDemoEntry(context, ref, link: widget.link);
+    final entered = await offerDemoEntry(context, ref, link: link ?? widget.link, explained: true);
     if (!entered) {
       try {
         // A later cancelled offer must not clear a visit that already won.
@@ -127,6 +128,10 @@ class _DemoEntryScreenState extends ConsumerState<DemoEntryScreen> {
                       ),
                     ],
                   ),
+                  if (available) ...[
+                    const SizedBox(height: AppSpacing.xl),
+                    DemoExamplesList(onPick: _offer), // #4952 start straight in a kind of business
+                  ],
                 ],
               ),
             ),

@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-typedef ClassRow = Map<String, dynamic>;
+import '../domain/class_feed.dart';
+import '../domain/class_feed_from_json.dart';
+
+export '../domain/class_feed.dart';
 
 abstract interface class ClassDirectory {
-  Future<ClassRow> read(int offset, {String? booking});
+  Future<ClassFeed> read(int offset, {String? booking});
   Future<void> publish(String workspace, String kind, String? id, String value);
   Future<void> reserve(String workspace, String id, String? cancel);
 }
@@ -16,10 +19,10 @@ class HostedClassDirectory implements ClassDirectory {
   final String? workspace;
 
   @override
-  Future<ClassRow> read(int offset, {String? booking}) async => await client.rpc<ClassRow>(
+  Future<ClassFeed> read(int offset, {String? booking}) async => classFeedFromJson(await client.rpc<Object?>(
     'class_feed_v1',
     params: {'p_workspace': workspace, 'p_offset': offset, 'p_booking': booking},
-  );
+  ));
 
   @override
   Future<void> publish(String workspace, String kind, String? id, String value) async {

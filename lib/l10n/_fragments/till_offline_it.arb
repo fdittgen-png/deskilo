@@ -151,5 +151,6 @@
   "tillOfflineUnreadableInconsistent": "I dati offline di questo dispositivo sono leggibili ma non coerenti. Un responsabile li ripara: ogni vendita distinguibile viene conservata una volta e inviata.",
   "tillOfflineReadAgain": "Rileggi",
   "tillOfflineRepair": "Ripara i dati offline",
-  "tillOfflineManagerDecides": "Un responsabile decide cosa farne."
+  "tillOfflineManagerDecides": "Un responsabile decide cosa farne.",
+  "tillOfflineReportSession": "Sessione offline dal {since}"
 }

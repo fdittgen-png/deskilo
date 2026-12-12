@@ -203,6 +203,13 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
               : l10n.meCalendarFeedShowFullDesc,
           style: text.bodySmall,
         ),
+        // #4829 -- what the other calendar will call the busy times
+        if (shown == MeCalendarFeedDetail.busy)
+          Text(
+            l10n.meCalendarFeedBusyShown(busyWord),
+            key: const ValueKey('me-calendar-feed-busy-word'),
+            style: text.bodySmall,
+          ),
         const SizedBox(height: AppSpacing.lg),
         if (address != null) ...[
           SelectableText(

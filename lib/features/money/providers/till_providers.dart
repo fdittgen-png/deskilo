@@ -109,9 +109,9 @@ final tillOfflineReviewProvider = FutureProvider.autoDispose.family<OfflineList,
   retry: (_, _) => null,
 );
 
-/// #4373 -- where the offline state of a business's till is kept: the app wires the secure store (`tillOfflineStoreFromApp`); the
+/// #4373 -- where the offline state of a business's till is kept (#4938: one per till): the app wires the secure store (`tillOfflineStoreFromApp`); the
 /// Demo and the tests keep it in memory.
-final tillOfflineStoreFactoryProvider = Provider<OfflineStore Function(String workspaceId)>(
+final tillOfflineStoreFactoryProvider = Provider<OfflineStore Function(String workspaceId, String tillId)>(
   (ref) => throw UnimplementedError('the offline store is wired by the app'),
 );
 
@@ -119,9 +119,10 @@ final tillOfflineStoreFactoryProvider = Provider<OfflineStore Function(String wo
 /// Null for anyone else, and until the app wires it (`tillOfflineDeciderFromApp`): the till then says that a manager decides.
 final tillOfflineDeciderProvider = Provider<String?>((ref) => null);
 
-/// #4373 -- the offline queue of one business's till: its prices, its device name and the sales waiting to be sent.
-final tillOfflineQueueProvider = Provider.family<TillOfflineQueue, String>(
-  (ref, workspaceId) => TillOfflineQueue(store: ref.read(tillOfflineStoreFactoryProvider)(workspaceId), newRequestId: newRequestId),
+/// #4373 -- the offline queue of one till of a business: its prices, its device name and the sales waiting to be sent;
+/// #4938 one per till, so a business's two sites never share one.
+final tillOfflineQueueProvider = Provider.family<TillOfflineQueue, ({String workspaceId, String tillId})>(
+  (ref, k) => TillOfflineQueue(store: ref.read(tillOfflineStoreFactoryProvider)(k.workspaceId, k.tillId), newRequestId: newRequestId),
 );
 
 /// #4373 -- whether this business's till may go on selling for cash when the connection is lost (`counterOfflineCash` on, under
