@@ -21,6 +21,8 @@ begin
     'creditor_id', coalesce(p_ob.creditor_member_id, p_ob.creditor_supplier_id),
     'amount_cents', p_ob.amount_cents, 'currency', p_ob.currency,
     'due_on', p_ob.due_on, 'state', p_ob.state, 'hold_reason', p_ob.hold_reason,
+    'hold_expected_cents', p_ob.hold_expected_cents,
+    'release_reason', p_ob.release_reason, 'released_at', p_ob.released_at,
     'revision', p_ob.revision,
     'paid_cents', v_paid,
     'creditor_name', (select s.name from public.suppliers s

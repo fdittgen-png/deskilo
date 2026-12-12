@@ -4,7 +4,7 @@
 // a delivered quantity the purchase order computed in floats, a reorder level, and a quantity typed without
 // grouping. Each keeps what the float version answered for real inputs, and refuses what the server refuses.
 import 'package:deskilo/core/format/decimal_input.dart';
-import 'package:deskilo/features/stock/domain/put_away_progress.dart';
+import 'package:deskilo/features/money/domain/purchase_match.dart';
 import 'package:deskilo/features/stock/domain/stock_refusal.dart';
 import 'package:deskilo/features/stock/domain/stock_registry.dart';
 import 'package:deskilo/features/stock/domain/stock_reorder.dart';
@@ -31,12 +31,15 @@ void main() {
     expect(_row(null).costMinor, isNull);
   });
 
-  test('a delivered quantity with float noise reads as the column would hold it, and never throws', () {
-    expect(exactOfReceived(0.3 - 0.1).text, '0.2');
-    expect(exactOfReceived(1 - 0.9).text, '0.1');
-    expect(exactOfReceived(40).text, '40');
-    expect(exactOfReceived(123456.789012).text, '123456.789012');
-    expect(exactOfReceived(1e21), ExactQuantity.zero, reason: 'outside the column: no order line holds it');
+  test('a purchase order quantity with float noise reads as the column would hold it; no number is refused', () {
+    expect(orderQuantityOf(0.3 - 0.1).text, '0.2');
+    expect(orderQuantityOf(1 - 0.9).text, '0.1');
+    expect(orderQuantityOf(40).text, '40');
+    expect(orderQuantityOf(123456.789012).text, '123456.789012');
+    expect(orderQuantityOf('0.19999999999999998').text, '0.2', reason: 'a stored value past the scale, as the column rounds');
+    expect(orderQuantityOf(null), ExactQuantity.zero);
+    expect(() => orderQuantityOf(1e21), throwsFormatException, reason: 'outside the column: no order line holds it');
+    expect(() => orderQuantityOf('abc'), throwsFormatException);
   });
 
   test('a reorder level is a quantity the server reads: never signed, at most six decimals, twelve digits', () {

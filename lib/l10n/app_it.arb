@@ -17821,6 +17821,7 @@
   "purchaseOrderItem": "Articolo del catalogo",
   "purchaseOrderLine": "Riga {n}",
   "purchaseOrderLineReceived": "{description}: {received} di {ordered} ricevuti",
+  "purchaseOrderLineRejected": "{rejected} respinti",
   "purchaseOrderMailInvalid": "Un indirizzo del mittente, un nome senza < > o virgolette e, al primo salvataggio, la chiave API",
   "purchaseOrderMailKey": "Chiave API di Resend",
   "purchaseOrderMailKeyKept": "Una chiave è salvata. Lascia vuoto per mantenerla; non viene più mostrata.",
@@ -17868,6 +17869,9 @@
   "purchaseOrderReceiveLine": "{description} ({left} in arrivo)",
   "purchaseOrderReceiveNote": "Nota (facoltativa)",
   "purchaseOrderReceiveNothing": "Indica cosa è arrivato di almeno una riga",
+  "purchaseOrderReceiveRejected": "{description}: respinti",
+  "purchaseOrderReceiveRejectionReason": "Motivo del rifiuto",
+  "purchaseOrderReceiveRejectionReasonNeeded": "Indicate perché questa merce è respinta",
   "purchaseOrderReceiveTitle": "Consegna di {reference}",
   "purchaseOrderReceiveTooMany": "Più di quanto resta di questa riga",
   "purchaseOrderReceivedOn": "Arrivato il",
@@ -17958,6 +17962,7 @@
   "@purchasesClaimHeld": {
     "description": "#2574 purchase payables"
   },
+  "purchasesClaimHeldVariance": "Bloccata: diversa dalla merce accettata ({expected} IVA esclusa)",
   "purchasesClaimOpen": "Aperto · restano {amount}",
   "@purchasesClaimOpen": {
     "description": "#2574 purchase payables",
@@ -18278,6 +18283,13 @@
   "@purchasesRejectedDone": {
     "description": "#2574 supplier bills"
   },
+  "purchasesReleaseAction": "Sblocca",
+  "purchasesReleaseReason": "Perché può essere pagata",
+  "purchasesReleaseReasonNeeded": "Indicate perché la fattura è sbloccata",
+  "purchasesReleaseRefused": "La fattura non è stata sbloccata",
+  "purchasesReleaseSaved": "Sbloccata: la fattura può essere pagata",
+  "purchasesReleaseTitle": "Sblocca la fattura bloccata",
+  "purchasesReleasedBecause": "Sbloccata: {reason}",
   "purchasesReversalLine": "Storno · {amount}",
   "@purchasesReversalLine": {
     "description": "#2574 purchase payments",
@@ -18980,6 +18992,9 @@
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"
   },
+  "refusalPayableHeld": "Questa fattura è bloccata: è diversa dalla merce accettata. Una persona che approva le spese la sblocca prima del pagamento.",
+  "refusalPayableRelease": "La fattura bloccata non è stata sbloccata: indicate perché può essere pagata.",
+  "refusalPayableReleaseSelf": "Un'altra persona sblocca una fattura bloccata che Lei ha registrato o inviato in approvazione.",
   "refusalPaymentTermProfile": "Questo profilo di pagamento non si può usare: scelga uno attivo dell'azienda.",
   "@refusalPaymentTermProfile": {
     "description": "#4522 payment-term profiles: refusalPaymentTermProfile"
@@ -18993,6 +19008,8 @@
   "@refusalPrivacyRecord": {
     "description": "#4534 privacy records: refusalPrivacyRecord"
   },
+  "refusalReceiptQuantities": "Riga {line}: accettati e respinti insieme non superano ciò che resta da ricevere, e qualcosa deve arrivare.",
+  "refusalReceiptRejectionReason": "Indicate perché la merce della riga {line} è respinta.",
   "refusalRetentionHold": "Questo blocco non è stato impostato: il suo emittente, la sua classe di documenti o il suo motivo è stato rifiutato.",
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
@@ -19152,6 +19169,7 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierReferenceTaken": "Questo numero di fattura è già registrato per questo fornitore, anche se quella fattura è stata annullata o stornata.",
   "refusalVatRateVersioned": "Questa aliquota compare già su fatture emesse, quindi la sua percentuale resta invariata. Usi «Modifica per legge» per fissare il nuovo valore da una data. Non è stato salvato nulla.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
@@ -22462,6 +22480,7 @@
   },
   "settingHintPurchaseSupplierLookupPerMinute": "Il numero massimo di ricerche fornitore che una persona può fare al minuto su questo server. Oltre il limite non viene inviato nulla al registro e la ricerca risulta occupata.",
   "settingHintPurchaseSupplierLookupTimeoutSeconds": "Quanto il server attende il registro delle imprese (VIES) prima che una ricerca fornitore sia considerata scaduta. Ciò che Lei ha digitato resta; può riprovare o proseguire a mano.",
+  "settingHintPurchaseVarianceTolerance": "Una fattura fornitore legata a un ordine è bloccata quando il suo importo IVA esclusa differisce dalla merce accettata ai prezzi ordinati di più di questa percentuale. Nulla è pagato finché una persona che approva le spese non la sblocca con un motivo. 0 blocca ogni differenza.",
   "settingHintQuoteDefaultValidity": "Per quanti giorni un nuovo preventivo resta valido quando l’autore non indica una data di fine. Mai oltre la validità massima.",
   "@settingHintQuoteDefaultValidity": {
     "description": "#4291 hint of the setting quotes.default_validity_days"
@@ -22787,6 +22806,7 @@
   },
   "settingLabelPurchaseSupplierLookupPerMinute": "Ricerche fornitore per persona al minuto",
   "settingLabelPurchaseSupplierLookupTimeoutSeconds": "Attesa della ricerca fornitore (secondi)",
+  "settingLabelPurchaseVarianceTolerance": "Tolleranza di scostamento delle fatture",
   "settingLabelQuoteDefaultValidity": "Validità predefinita di un preventivo",
   "@settingLabelQuoteDefaultValidity": {
     "description": "#4291 label of the setting quotes.default_validity_days"
@@ -23075,6 +23095,7 @@
   "@settingUnitPerHour": {
     "description": "#2485 settings: Unit."
   },
+  "settingUnitPercent": "per cento",
   "settingUnitPlaceCode": "codice di ubicazione",
   "settingUnitQuarters": "trimestri",
   "settingUnitRequests": "richieste",

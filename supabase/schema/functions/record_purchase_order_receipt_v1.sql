@@ -16,6 +16,8 @@ declare
   v_line public.purchase_order_lines;
   v_qty numeric;
   v_complete boolean;
+  v_rejected numeric;
+  v_reason text;
 begin
   v_me := public.purchase_order_actor(p_workspace_id);
   if p_request_id is null or p_received_on is null then
@@ -48,19 +50,31 @@ begin
     select * into v_line from public.purchase_order_lines
      where order_id = v_order.id and line_no = (e ->> 'line_no')::int for update;
     if v_line.id is null then raise exception 'unknown order line' using errcode = '22023'; end if;
-    v_qty := nullif(e ->> 'quantity', '')::numeric;
-    if v_qty is null or v_qty <= 0 then
-      raise exception 'a line is received in a quantity above zero' using errcode = '22023';
+    -- #4968: what was accepted, and what was rejected with its reason; only the accepted goods are received
+    v_qty := coalesce(nullif(e ->> 'quantity', '')::numeric, 0);
+    v_rejected := coalesce(nullif(e ->> 'rejected_quantity', '')::numeric, 0);
+    v_reason := left(btrim(coalesce(e ->> 'rejection_reason', '')), 300);
+    if v_qty < 0 or v_rejected < 0 or v_qty + v_rejected <= 0 then
+      perform public.refuse('DKX12', jsonb_build_object('line_no', v_line.line_no, 'problem', 'quantity'),
+        format('line %s is received in a quantity above zero', v_line.line_no));
     end if;
-    if v_line.received_quantity + v_qty > v_line.quantity then
-      raise exception 'line % would receive more than was ordered', v_line.line_no using errcode = '22023';
+    if v_rejected > 0 and v_reason = '' then
+      perform public.refuse('DKX12', jsonb_build_object('line_no', v_line.line_no, 'problem', 'reason'),
+        format('line %s rejects goods without saying why', v_line.line_no));
     end if;
-    insert into public.purchase_order_receipt_lines (workspace_id, receipt_id, order_line_id, quantity)
-    values (p_workspace_id, v_receipt, v_line.id, v_qty);
-    update public.purchase_order_lines set received_quantity = received_quantity + v_qty
+    if v_line.received_quantity + v_line.rejected_quantity + v_qty + v_rejected > v_line.quantity then
+      perform public.refuse('DKX12', jsonb_build_object('line_no', v_line.line_no, 'problem', 'more_than_ordered',
+          'left', v_line.quantity - v_line.received_quantity - v_line.rejected_quantity),
+        format('line %s would receive more than was ordered', v_line.line_no));
+    end if;
+    insert into public.purchase_order_receipt_lines
+      (workspace_id, receipt_id, order_line_id, quantity, rejected_quantity, rejection_reason)
+    values (p_workspace_id, v_receipt, v_line.id, v_qty, v_rejected, v_reason);
+    update public.purchase_order_lines
+       set received_quantity = received_quantity + v_qty, rejected_quantity = rejected_quantity + v_rejected
      where id = v_line.id;
   end loop;
-  select bool_and(l.received_quantity >= l.quantity) into v_complete
+  select bool_and(l.received_quantity + l.rejected_quantity >= l.quantity) into v_complete
     from public.purchase_order_lines l where l.order_id = v_order.id;
   update public.purchase_orders
      set state = case when v_complete then 'received' else 'partly_received' end,

@@ -1,0 +1,23 @@
+{
+  "purchaseOrderLineRejected": "{rejected} refusés",
+  "purchaseOrderReceiveRejected": "{description} : refusés",
+  "purchaseOrderReceiveRejectionReason": "Motif du refus",
+  "purchaseOrderReceiveRejectionReasonNeeded": "Indiquez pourquoi ces marchandises sont refusées",
+  "purchasesClaimHeldVariance": "Bloquée : diffère des marchandises acceptées ({expected} HT)",
+  "purchasesReleaseAction": "Débloquer",
+  "purchasesReleaseTitle": "Débloquer la facture bloquée",
+  "purchasesReleaseReason": "Pourquoi elle peut être payée",
+  "purchasesReleaseReasonNeeded": "Indiquez pourquoi la facture est débloquée",
+  "purchasesReleaseSaved": "Débloquée : la facture peut être payée",
+  "purchasesReleaseRefused": "La facture n’a pas été débloquée",
+  "purchasesReleasedBecause": "Débloquée : {reason}",
+  "refusalSupplierReferenceTaken": "Ce numéro de facture est déjà enregistré pour ce fournisseur, même si cette facture a été annulée ou créditée.",
+  "refusalPayableHeld": "Cette facture est bloquée : elle diffère des marchandises acceptées. Une personne qui approuve les dépenses la débloque avant son paiement.",
+  "refusalPayableRelease": "La facture bloquée n’a pas été débloquée : indiquez pourquoi elle peut être payée.",
+  "refusalReceiptRejectionReason": "Indiquez pourquoi les marchandises de la ligne {line} sont refusées.",
+  "refusalReceiptQuantities": "Ligne {line} : acceptés et refusés ensemble ne dépassent pas ce qui reste à recevoir, et quelque chose doit arriver.",
+  "settingLabelPurchaseVarianceTolerance": "Tolérance d’écart des factures",
+  "settingHintPurchaseVarianceTolerance": "Une facture fournisseur liée à une commande est bloquée quand son montant HT diffère des marchandises acceptées aux prix commandés de plus de ce pourcentage. Rien n’est payé avant qu’une personne qui approuve les dépenses la débloque avec un motif. 0 bloque tout écart.",
+  "settingUnitPercent": "pour cent",
+  "refusalPayableReleaseSelf": "Une autre personne débloque une facture bloquée que vous avez saisie ou envoyée en approbation."
+}

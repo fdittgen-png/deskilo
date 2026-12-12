@@ -139,15 +139,15 @@ class PutAwayDraft {
   ];
 
   /// The put-away may not exceed what the delivery being recorded brings.
-  FieldErrors validateAgainst(AppLocalizations l10n, Map<int, double> delivered) => {
+  FieldErrors validateAgainst(AppLocalizations l10n, Map<int, ExactQuantity> delivered) => {
     for (final p in _parts)
-      if (p.unit == null && (_quantityOf(p, delivered) ?? ExactQuantity.zero) > exactOfReceived(delivered[p.line.lineNo] ?? 0))
+      if (p.unit == null && (_quantityOf(p, delivered) ?? ExactQuantity.zero) > (delivered[p.line.lineNo] ?? ExactQuantity.zero))
         'putaway-${p.line.lineNo}-qty': stockRefusalText(l10n, StockRefusal.overAllocated),
     ..._tagErrors(l10n, delivered),
   };
 
   /// A line tagged piece by piece needs exactly one tag per piece it puts away.
-  FieldErrors _tagErrors(AppLocalizations l10n, Map<int, double>? delivered) => {
+  FieldErrors _tagErrors(AppLocalizations l10n, Map<int, ExactQuantity>? delivered) => {
     for (final p in _parts)
       if (_neededTags(p, delivered) case final needed? when needed != p.tags.codes.length)
         'putaway-${p.line.lineNo}-tags': l10n.stockPutAwayTagsMissing(needed, p.tags.codes.length),
@@ -155,7 +155,7 @@ class PutAwayDraft {
 
   /// How many tags the part's quantity needs; null for a line not tagged piece by piece, or a quantity that is no
   /// whole number of pieces (the quantity's own check says so).
-  int? _neededTags(_Part p, Map<int, double>? delivered) {
+  int? _neededTags(_Part p, Map<int, ExactQuantity>? delivered) {
     if (!context.perUnit.contains(p.line.lineNo)) return null;
     final q = _quantityOf(p, delivered);
     if (q == null || q.isNegative) return null;
@@ -260,16 +260,16 @@ class PutAwayDraft {
 
   /// The quantity of a part: what was typed, or (empty, while recording a
   /// delivery) everything that delivery brings of the line.
-  ExactQuantity? _quantityOf(_Part p, Map<int, double>? delivered) {
+  ExactQuantity? _quantityOf(_Part p, Map<int, ExactQuantity>? delivered) {
     final typed = p.qty.text.trim();
-    return typed.isEmpty && followsDelivery ? exactOfReceived(delivered?[p.line.lineNo] ?? 0) : _typed(typed);
+    return typed.isEmpty && followsDelivery ? (delivered?[p.line.lineNo] ?? ExactQuantity.zero) : _typed(typed);
   }
 
   /// A typed quantity, read exactly in the member's own format (the format the remaining quantity is shown in).
   ExactQuantity? _typed(String text) => stockQuantityOrNull(text, locale: format.locale);
 
   /// [delivered]: the delivery being recorded, by line number.
-  List<PutAwayAllocation> toAllocations({Map<int, double>? delivered}) => [
+  List<PutAwayAllocation> toAllocations({Map<int, ExactQuantity>? delivered}) => [
     for (final p in _parts)
       if (_quantityOf(p, delivered) case final q? when q > ExactQuantity.zero)
         PutAwayAllocation(

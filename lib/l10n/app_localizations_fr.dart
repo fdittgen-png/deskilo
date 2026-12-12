@@ -32050,6 +32050,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String purchaseOrderLineRejected(String rejected) {
+    return '$rejected refusés';
+  }
+
+  @override
   String get purchaseOrderMailInvalid =>
       'Une adresse d’expédition, un nom sans < > ni guillemets, et au premier enregistrement la clé d’API';
 
@@ -32131,6 +32136,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get purchaseOrderReceiveNothing =>
       'Indiquez ce qui est arrivé d’au moins une ligne';
+
+  @override
+  String purchaseOrderReceiveRejected(String description) {
+    return '$description : refusés';
+  }
+
+  @override
+  String get purchaseOrderReceiveRejectionReason => 'Motif du refus';
+
+  @override
+  String get purchaseOrderReceiveRejectionReasonNeeded =>
+      'Indiquez pourquoi ces marchandises sont refusées';
 
   @override
   String purchaseOrderReceiveTitle(String reference) {
@@ -32325,6 +32342,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesClaimHeld => 'En attente';
+
+  @override
+  String purchasesClaimHeldVariance(String expected) {
+    return 'Bloquée : diffère des marchandises acceptées ($expected HT)';
+  }
 
   @override
   String purchasesClaimOpen(String amount) {
@@ -32619,6 +32641,30 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchasesRejectedDone => 'Refusée';
+
+  @override
+  String get purchasesReleaseAction => 'Débloquer';
+
+  @override
+  String get purchasesReleaseReason => 'Pourquoi elle peut être payée';
+
+  @override
+  String get purchasesReleaseReasonNeeded =>
+      'Indiquez pourquoi la facture est débloquée';
+
+  @override
+  String get purchasesReleaseRefused => 'La facture n’a pas été débloquée';
+
+  @override
+  String get purchasesReleaseSaved => 'Débloquée : la facture peut être payée';
+
+  @override
+  String get purchasesReleaseTitle => 'Débloquer la facture bloquée';
+
+  @override
+  String purchasesReleasedBecause(String reason) {
+    return 'Débloquée : $reason';
+  }
 
   @override
   String purchasesReversalLine(String amount) {
@@ -33845,6 +33891,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get refusalOpenStock => 'Ouvrir le stock';
 
   @override
+  String get refusalPayableHeld =>
+      'Cette facture est bloquée : elle diffère des marchandises acceptées. Une personne qui approuve les dépenses la débloque avant son paiement.';
+
+  @override
+  String get refusalPayableRelease =>
+      'La facture bloquée n’a pas été débloquée : indiquez pourquoi elle peut être payée.';
+
+  @override
+  String get refusalPayableReleaseSelf =>
+      'Une autre personne débloque une facture bloquée que vous avez saisie ou envoyée en approbation.';
+
+  @override
   String get refusalPaymentTermProfile =>
       'Ce profil de paiement ne peut pas être utilisé : choisissez un profil actif de l\'entreprise.';
 
@@ -33859,6 +33917,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalPrivacyRecord =>
       'Rien n\'a été enregistré : la politique de conservation ou le stockage de données n\'est pas un registre actif de cette entreprise, ou l\'une de ses valeurs a été refusée.';
+
+  @override
+  String refusalReceiptQuantities(String line) {
+    return 'Ligne $line : acceptés et refusés ensemble ne dépassent pas ce qui reste à recevoir, et quelque chose doit arriver.';
+  }
+
+  @override
+  String refusalReceiptRejectionReason(String line) {
+    return 'Indiquez pourquoi les marchandises de la ligne $line sont refusées.';
+  }
 
   @override
   String get refusalRetentionHold =>
@@ -34181,6 +34249,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSupplierContact =>
       'Ce contact de fournisseur ne peut pas être enregistré : vérifiez son nom, son rôle et son e-mail, ou demandez au propriétaire de rétablir un rôle retiré.';
+
+  @override
+  String get refusalSupplierReferenceTaken =>
+      'Ce numéro de facture est déjà enregistré pour ce fournisseur, même si cette facture a été annulée ou créditée.';
 
   @override
   String get refusalVatRateVersioned =>
@@ -38791,6 +38863,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Durée pendant laquelle le serveur attend le registre des sociétés (VIES) avant qu’une recherche fournisseur soit considérée comme expirée. La personne garde ce qu’elle a saisi et peut réessayer ou continuer à la main.';
 
   @override
+  String get settingHintPurchaseVarianceTolerance =>
+      'Une facture fournisseur liée à une commande est bloquée quand son montant HT diffère des marchandises acceptées aux prix commandés de plus de ce pourcentage. Rien n’est payé avant qu’une personne qui approuve les dépenses la débloque avec un motif. 0 bloque tout écart.';
+
+  @override
   String get settingHintQuoteDefaultValidity =>
       'Nombre de jours pendant lesquels un nouveau devis reste valable quand son auteur n’indique pas de date de fin. Jamais plus que la validité maximale.';
 
@@ -39353,6 +39429,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Attente de la recherche fournisseur (secondes)';
 
   @override
+  String get settingLabelPurchaseVarianceTolerance =>
+      'Tolérance d’écart des factures';
+
+  @override
   String get settingLabelQuoteDefaultValidity =>
       'Validité par défaut d’un devis';
 
@@ -39672,6 +39752,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingUnitPerHour => 'par heure';
+
+  @override
+  String get settingUnitPercent => 'pour cent';
 
   @override
   String get settingUnitPlaceCode => 'code d’emplacement';

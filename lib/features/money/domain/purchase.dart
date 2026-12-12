@@ -6,6 +6,7 @@ import 'purchase_obligation.dart';
 
 export 'document_exchange_rate.dart';
 export 'purchase_draft.dart';
+export 'purchase_match.dart';
 export 'purchase_obligation.dart';
 
 /// The permission that captures supplier bills; pinned to
@@ -431,6 +432,16 @@ abstract interface class PurchaseRepository {
   Future<PurchaseObligation> reverseAllocation(
     String workspaceId, {
     required String allocationId,
+    required int revision,
+    required String reason,
+    required String requestId,
+  });
+
+  /// #4968 -- releases a supplier's payable held for a variance (a person who approves expenses, with a reason, at
+  /// its revision). Returns the payable as it now stands, open to its payments.
+  Future<PurchaseObligation> releaseHold(
+    String workspaceId, {
+    required String obligationId,
     required int revision,
     required String reason,
     required String requestId,

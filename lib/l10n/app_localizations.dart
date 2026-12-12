@@ -50279,6 +50279,12 @@ abstract class AppLocalizations {
     String ordered,
   );
 
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'{rejected} rejected'**
+  String purchaseOrderLineRejected(String rejected);
+
   /// #3307 purchase order e-mail
   ///
   /// In en, this message translates to:
@@ -50414,6 +50420,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter what arrived of at least one line'**
   String get purchaseOrderReceiveNothing;
+
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'{description}: rejected'**
+  String purchaseOrderReceiveRejected(String description);
+
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'Why rejected'**
+  String get purchaseOrderReceiveRejectionReason;
+
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'Say why these goods are rejected'**
+  String get purchaseOrderReceiveRejectionReasonNeeded;
 
   /// #3307 goods receipts
   ///
@@ -50732,6 +50756,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On hold'**
   String get purchasesClaimHeld;
+
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'Held: differs from the goods accepted ({expected} before VAT)'**
+  String purchasesClaimHeldVariance(String expected);
 
   /// #2574 purchase payables
   ///
@@ -51242,6 +51272,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rejected'**
   String get purchasesRejectedDone;
+
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'Release'**
+  String get purchasesReleaseAction;
+
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'Why it may be paid'**
+  String get purchasesReleaseReason;
+
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'Say why the bill is released'**
+  String get purchasesReleaseReasonNeeded;
+
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'The bill was not released'**
+  String get purchasesReleaseRefused;
+
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'Released: the bill can now be paid'**
+  String get purchasesReleaseSaved;
+
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'Release the held bill'**
+  String get purchasesReleaseTitle;
+
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'Released: {reason}'**
+  String purchasesReleasedBecause(String reason);
 
   /// #2574 purchase payments
   ///
@@ -53235,6 +53307,24 @@ abstract class AppLocalizations {
   /// **'Open the stock'**
   String get refusalOpenStock;
 
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'This bill is held: it differs from the goods accepted. A person who approves expenses releases it before it is paid.'**
+  String get refusalPayableHeld;
+
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'The held bill was not released: say why it may be paid.'**
+  String get refusalPayableRelease;
+
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'Another person releases a held bill you captured or sent for approval.'**
+  String get refusalPayableReleaseSelf;
+
   /// #4522 payment-term profiles: refusalPaymentTermProfile
   ///
   /// In en, this message translates to:
@@ -53258,6 +53348,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This was not saved: the retention policy or data store is not an active record of this business, or a value of it was refused.'**
   String get refusalPrivacyRecord;
+
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line}: accepted and rejected together cannot exceed what is left to arrive, and something must arrive.'**
+  String refusalReceiptQuantities(String line);
+
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'Say why the goods of line {line} are rejected.'**
+  String refusalReceiptRejectionReason(String line);
 
   /// #4534 privacy records: refusalRetentionHold
   ///
@@ -53744,6 +53846,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.'**
   String get refusalSupplierContact;
+
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.'**
+  String get refusalSupplierReferenceTaken;
 
   /// #2356: refusalVatRateVersioned
   ///
@@ -60824,6 +60932,12 @@ abstract class AppLocalizations {
   /// **'How long the server waits for the company registry (VIES) before a supplier lookup counts as timed out. The person keeps what they typed and may retry or go on by hand.'**
   String get settingHintPurchaseSupplierLookupTimeoutSeconds;
 
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'A supplier bill charged against a purchase order is held when its amount before VAT differs from the goods accepted at the ordered prices by more than this percentage. Nothing is paid on it until a person who approves expenses releases it with a reason. 0 holds every difference.'**
+  String get settingHintPurchaseVarianceTolerance;
+
   /// #4291 hint of the setting quotes.default_validity_days
   ///
   /// In en, this message translates to:
@@ -61712,6 +61826,12 @@ abstract class AppLocalizations {
   /// **'Supplier lookup wait (seconds)'**
   String get settingLabelPurchaseSupplierLookupTimeoutSeconds;
 
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'Bill variance tolerance'**
+  String get settingLabelPurchaseVarianceTolerance;
+
   /// #4291 label of the setting quotes.default_validity_days
   ///
   /// In en, this message translates to:
@@ -62233,6 +62353,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'per hour'**
   String get settingUnitPerHour;
+
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'percent'**
+  String get settingUnitPercent;
 
   /// #4433 the unit of the selling place setting: a place is named by its code
   ///

@@ -6,6 +6,8 @@
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/purchase_match.dart';
+import '../domain/purchase_refusal_from_json.dart';
 
 /// Registers the bank's and the accounting connection's words.
 void registerMoneyRefusals() => FeatureRefusals.register(_moneyWords);
@@ -47,5 +49,22 @@ String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
       // #4533 (1038): a VAT return refused for its state (filed, overlapping a filed one, a period that is no period, a business not VAT
       // registered) or changed outside its commands; the detail names which.
       DkCode.dkv04 => l10n.refusalVatReturn,
-      _ => null,
+      _ => _purchaseControlWords(l10n, code, details),
     };
+
+/// #4968 (1152): a supplier invoice reference already held, a payable held for its variance, a release without its
+/// reason, and a receipt line refused (its detail names the line and the problem, purchase_refusal_from_json.dart).
+String? _purchaseControlWords(AppLocalizations l10n, String code, String? details) => switch (code) {
+  DkCode.dkx09 => l10n.refusalSupplierReferenceTaken,
+  DkCode.dkx10 => l10n.refusalPayableHeld,
+  DkCode.dkx11 => switch (purchaseRefusalDetailFromJson(details).release) {
+    PayableReleaseProblem.self => l10n.refusalPayableReleaseSelf,
+    PayableReleaseProblem.other => l10n.refusalPayableRelease,
+  },
+  DkCode.dkx12 => _receiptLineWords(l10n, purchaseRefusalDetailFromJson(details)),
+  _ => null,
+};
+
+String _receiptLineWords(AppLocalizations l10n, PurchaseRefusalDetail d) => d.receiptLine == ReceiptLineProblem.reason
+    ? l10n.refusalReceiptRejectionReason(d.lineNo)
+    : l10n.refusalReceiptQuantities(d.lineNo);

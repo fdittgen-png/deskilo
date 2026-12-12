@@ -34,9 +34,9 @@ const _allowed = <String, Map<String, Allowed>>{
       1,
       'a developer audit message naming a contrast ratio, never shown to a member',
     ),
-    'lib/features/stock/domain/put_away_progress.dart': (
-      1,
-      'a delivered float brought to the six-decimal text of a numeric(18,6) column (exactOfReceived, #4393), read by the exact parser, not a display',
+    'lib/features/money/domain/purchase_match.dart': (
+      2,
+      'a purchase order quantity the server sent as a JSON number, brought to the six-decimal text of the ledger scale (orderQuantityOf, #4393, #4963), read by the exact parser, not a display',
     ),
     'lib/core/format/cents.dart': (
       1,
@@ -68,8 +68,6 @@ const _allowed = <String, Map<String, Allowed>>{
       1,
       'the text of a discount input field, not a display',
     ),
-    'lib/features/money/presentation/widgets/purchase_order_receipt_actions.dart':
-        (1, 'a quantity typed into a receipt field, not a display'),
     'lib/features/reservations/presentation/widgets/place_feedback_bar.dart': (
       2,
       'a star average with one decimal; a rating is not a rate or an amount',

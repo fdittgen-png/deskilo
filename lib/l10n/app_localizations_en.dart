@@ -31679,6 +31679,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String purchaseOrderLineRejected(String rejected) {
+    return '$rejected rejected';
+  }
+
+  @override
   String get purchaseOrderMailInvalid =>
       'A sender address, a name without < > or quotes, and on the first save the API key';
 
@@ -31760,6 +31765,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get purchaseOrderReceiveNothing =>
       'Enter what arrived of at least one line';
+
+  @override
+  String purchaseOrderReceiveRejected(String description) {
+    return '$description: rejected';
+  }
+
+  @override
+  String get purchaseOrderReceiveRejectionReason => 'Why rejected';
+
+  @override
+  String get purchaseOrderReceiveRejectionReasonNeeded =>
+      'Say why these goods are rejected';
 
   @override
   String purchaseOrderReceiveTitle(String reference) {
@@ -31953,6 +31970,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesClaimHeld => 'On hold';
+
+  @override
+  String purchasesClaimHeldVariance(String expected) {
+    return 'Held: differs from the goods accepted ($expected before VAT)';
+  }
 
   @override
   String purchasesClaimOpen(String amount) {
@@ -32247,6 +32269,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesRejectedDone => 'Rejected';
+
+  @override
+  String get purchasesReleaseAction => 'Release';
+
+  @override
+  String get purchasesReleaseReason => 'Why it may be paid';
+
+  @override
+  String get purchasesReleaseReasonNeeded => 'Say why the bill is released';
+
+  @override
+  String get purchasesReleaseRefused => 'The bill was not released';
+
+  @override
+  String get purchasesReleaseSaved => 'Released: the bill can now be paid';
+
+  @override
+  String get purchasesReleaseTitle => 'Release the held bill';
+
+  @override
+  String purchasesReleasedBecause(String reason) {
+    return 'Released: $reason';
+  }
 
   @override
   String purchasesReversalLine(String amount) {
@@ -33458,6 +33503,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refusalOpenStock => 'Open the stock';
 
   @override
+  String get refusalPayableHeld =>
+      'This bill is held: it differs from the goods accepted. A person who approves expenses releases it before it is paid.';
+
+  @override
+  String get refusalPayableRelease =>
+      'The held bill was not released: say why it may be paid.';
+
+  @override
+  String get refusalPayableReleaseSelf =>
+      'Another person releases a held bill you captured or sent for approval.';
+
+  @override
   String get refusalPaymentTermProfile =>
       'This payment-term profile cannot be used: pick an active one of the business.';
 
@@ -33472,6 +33529,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalPrivacyRecord =>
       'This was not saved: the retention policy or data store is not an active record of this business, or a value of it was refused.';
+
+  @override
+  String refusalReceiptQuantities(String line) {
+    return 'Line $line: accepted and rejected together cannot exceed what is left to arrive, and something must arrive.';
+  }
+
+  @override
+  String refusalReceiptRejectionReason(String line) {
+    return 'Say why the goods of line $line are rejected.';
+  }
 
   @override
   String get refusalRetentionHold =>
@@ -33792,6 +33859,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSupplierContact =>
       'This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.';
+
+  @override
+  String get refusalSupplierReferenceTaken =>
+      'This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.';
 
   @override
   String get refusalVatRateVersioned =>
@@ -38345,6 +38416,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How long the server waits for the company registry (VIES) before a supplier lookup counts as timed out. The person keeps what they typed and may retry or go on by hand.';
 
   @override
+  String get settingHintPurchaseVarianceTolerance =>
+      'A supplier bill charged against a purchase order is held when its amount before VAT differs from the goods accepted at the ordered prices by more than this percentage. Nothing is paid on it until a person who approves expenses releases it with a reason. 0 holds every difference.';
+
+  @override
   String get settingHintQuoteDefaultValidity =>
       'How many days a new quote stays valid when its author states no end date. Never more than the longest validity.';
 
@@ -38886,6 +38961,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Supplier lookup wait (seconds)';
 
   @override
+  String get settingLabelPurchaseVarianceTolerance => 'Bill variance tolerance';
+
+  @override
   String get settingLabelQuoteDefaultValidity => 'Default validity of a quote';
 
   @override
@@ -39191,6 +39269,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingUnitPerHour => 'per hour';
+
+  @override
+  String get settingUnitPercent => 'percent';
 
   @override
   String get settingUnitPlaceCode => 'place code';

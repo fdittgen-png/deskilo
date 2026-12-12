@@ -1,0 +1,23 @@
+{
+  "purchaseOrderLineRejected": "{rejected} rechazados",
+  "purchaseOrderReceiveRejected": "{description}: rechazados",
+  "purchaseOrderReceiveRejectionReason": "Motivo del rechazo",
+  "purchaseOrderReceiveRejectionReasonNeeded": "Indique por qué se rechazan estas mercancías",
+  "purchasesClaimHeldVariance": "Retenida: difiere de las mercancías aceptadas ({expected} sin IVA)",
+  "purchasesReleaseAction": "Liberar",
+  "purchasesReleaseTitle": "Liberar la factura retenida",
+  "purchasesReleaseReason": "Por qué puede pagarse",
+  "purchasesReleaseReasonNeeded": "Indique por qué se libera la factura",
+  "purchasesReleaseSaved": "Liberada: la factura ya puede pagarse",
+  "purchasesReleaseRefused": "La factura no se ha liberado",
+  "purchasesReleasedBecause": "Liberada: {reason}",
+  "refusalSupplierReferenceTaken": "Este número de factura ya está registrado para este proveedor, aunque esa factura se haya anulado o abonado.",
+  "refusalPayableHeld": "Esta factura está retenida: difiere de las mercancías aceptadas. Una persona que aprueba gastos la libera antes de pagarla.",
+  "refusalPayableRelease": "La factura retenida no se ha liberado: indique por qué puede pagarse.",
+  "refusalReceiptRejectionReason": "Indique por qué se rechazan las mercancías de la línea {line}.",
+  "refusalReceiptQuantities": "Línea {line}: aceptados y rechazados juntos no superan lo que queda por recibir, y algo debe llegar.",
+  "settingLabelPurchaseVarianceTolerance": "Tolerancia de desviación de facturas",
+  "settingHintPurchaseVarianceTolerance": "Una factura de proveedor vinculada a un pedido se retiene cuando su importe sin IVA difiere de las mercancías aceptadas a los precios pedidos en más de este porcentaje. No se paga nada hasta que una persona que aprueba gastos la libera con un motivo. 0 retiene cualquier diferencia.",
+  "settingUnitPercent": "por ciento",
+  "refusalPayableReleaseSelf": "Otra persona libera una factura retenida que usted registró o envió a aprobación."
+}

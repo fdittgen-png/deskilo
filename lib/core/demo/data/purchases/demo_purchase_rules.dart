@@ -2,6 +2,8 @@
 //
 // #4718 -- the purchases' pure rules, as the server states them: a claim of the demo space, an obligation restated
 // after a settlement, a document in another state, a supplier's payable once a bill is approved, a reversal.
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
 import '../../../time/calendar_days.dart';
 import 'demo_purchases_domain.dart';
 
@@ -51,14 +53,17 @@ PurchaseObligation demoRestate(
   PurchaseObligation o, {
   required int paid,
   required List<SettlementAllocation> allocations,
+  ObligationState? state,
+  ObligationHold? hold,
 }) => PurchaseObligation(
   id: o.id,
   purchaseId: o.purchaseId,
   creditorKind: o.creditorKind,
   creditorId: o.creditorId,
+  creditorName: o.creditorName,
   amountCents: o.amountCents,
   currency: o.currency,
-  state: o.state,
+  state: state ?? o.state,
   dueOn: o.dueOn,
   paidCents: paid,
   appliedCents: o.appliedCents,
@@ -67,6 +72,16 @@ PurchaseObligation demoRestate(
   mine: o.mine,
   allocations: allocations,
   appliedInvoice: o.appliedInvoice,
+  hold: hold ?? o.hold,
+);
+
+/// #4968 -- [o] held for a variance, [expectedCents] being what the accepted goods came to.
+PurchaseObligation demoHeld(PurchaseObligation o, int expectedCents) => demoRestate(
+  o,
+  paid: o.paidCents,
+  allocations: o.allocations,
+  state: ObligationState.held,
+  hold: ObligationHold(reason: ObligationHold.variance, expectedCents: expectedCents),
 );
 
 /// [d] in [state], everything else as it was.
@@ -164,3 +179,6 @@ List<SettlementAllocation> demoReversed(
     reference: reason,
   ),
 ];
+
+/// #4968 -- a refusal of the Demo's purchases, coded as the server codes it.
+PostgrestException demoRefused(String code, String message) => PostgrestException(message: message, code: code);

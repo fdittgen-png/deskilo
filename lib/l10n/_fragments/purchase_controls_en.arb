@@ -1,0 +1,116 @@
+{
+  "purchaseOrderLineRejected": "{rejected} rejected",
+  "@purchaseOrderLineRejected": {
+    "description": "#4968 purchase controls",
+    "placeholders": {
+      "rejected": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderReceiveRejected": "{description}: rejected",
+  "@purchaseOrderReceiveRejected": {
+    "description": "#4968 purchase controls",
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderReceiveRejectionReason": "Why rejected",
+  "@purchaseOrderReceiveRejectionReason": {
+    "description": "#4968 purchase controls"
+  },
+  "purchaseOrderReceiveRejectionReasonNeeded": "Say why these goods are rejected",
+  "@purchaseOrderReceiveRejectionReasonNeeded": {
+    "description": "#4968 purchase controls"
+  },
+  "purchasesClaimHeldVariance": "Held: differs from the goods accepted ({expected} before VAT)",
+  "@purchasesClaimHeldVariance": {
+    "description": "#4968 purchase controls",
+    "placeholders": {
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "purchasesReleaseAction": "Release",
+  "@purchasesReleaseAction": {
+    "description": "#4968 purchase controls"
+  },
+  "purchasesReleaseTitle": "Release the held bill",
+  "@purchasesReleaseTitle": {
+    "description": "#4968 purchase controls"
+  },
+  "purchasesReleaseReason": "Why it may be paid",
+  "@purchasesReleaseReason": {
+    "description": "#4968 purchase controls"
+  },
+  "purchasesReleaseReasonNeeded": "Say why the bill is released",
+  "@purchasesReleaseReasonNeeded": {
+    "description": "#4968 purchase controls"
+  },
+  "purchasesReleaseSaved": "Released: the bill can now be paid",
+  "@purchasesReleaseSaved": {
+    "description": "#4968 purchase controls"
+  },
+  "purchasesReleaseRefused": "The bill was not released",
+  "@purchasesReleaseRefused": {
+    "description": "#4968 purchase controls"
+  },
+  "purchasesReleasedBecause": "Released: {reason}",
+  "@purchasesReleasedBecause": {
+    "description": "#4968 purchase controls",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalSupplierReferenceTaken": "This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.",
+  "@refusalSupplierReferenceTaken": {
+    "description": "#4968 purchase controls"
+  },
+  "refusalPayableHeld": "This bill is held: it differs from the goods accepted. A person who approves expenses releases it before it is paid.",
+  "@refusalPayableHeld": {
+    "description": "#4968 purchase controls"
+  },
+  "refusalPayableRelease": "The held bill was not released: say why it may be paid.",
+  "@refusalPayableRelease": {
+    "description": "#4968 purchase controls"
+  },
+  "refusalReceiptRejectionReason": "Say why the goods of line {line} are rejected.",
+  "@refusalReceiptRejectionReason": {
+    "description": "#4968 purchase controls",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalReceiptQuantities": "Line {line}: accepted and rejected together cannot exceed what is left to arrive, and something must arrive.",
+  "@refusalReceiptQuantities": {
+    "description": "#4968 purchase controls",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "settingLabelPurchaseVarianceTolerance": "Bill variance tolerance",
+  "@settingLabelPurchaseVarianceTolerance": {
+    "description": "#4968 purchase controls"
+  },
+  "settingHintPurchaseVarianceTolerance": "A supplier bill charged against a purchase order is held when its amount before VAT differs from the goods accepted at the ordered prices by more than this percentage. Nothing is paid on it until a person who approves expenses releases it with a reason. 0 holds every difference.",
+  "@settingHintPurchaseVarianceTolerance": {
+    "description": "#4968 purchase controls"
+  },
+  "settingUnitPercent": "percent",
+  "@settingUnitPercent": {
+    "description": "#4968 purchase controls"
+  },
+  "refusalPayableReleaseSelf": "Another person releases a held bill you captured or sent for approval.",
+  "@refusalPayableReleaseSelf": {
+    "description": "#4968 purchase controls"
+  }
+}

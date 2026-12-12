@@ -96,6 +96,8 @@ begin
       (workspace_id, purchase_id, creditor_kind, creditor_supplier_id, amount_cents, currency, due_on)
     values (d.workspace_id, d.id, 'supplier', d.supplier_id, v_gross, d.currency, d.due_on)
     returning id into v_obligation;
+    -- #4968: a bill whose amount differs from the goods accepted beyond the tolerance stands held
+    perform public.purchase_variance_hold(v_obligation);
   else
     update public.purchase_documents
        set state = 'rejected', decided_by_member_id = v_me, decided_at = now(),

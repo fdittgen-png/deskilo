@@ -196,6 +196,8 @@ abstract final class SettingDefaults {
   static const int purchaseSupplierLookupPerMinute = 20;
   /// `purchase.supplier_lookup_timeout_seconds`
   static const int purchaseSupplierLookupTimeoutSeconds = 15;
+  /// `purchase.variance_tolerance_percent`
+  static const int purchaseVarianceTolerancePercent = 2;
   /// `quotes.default_validity_days`
   static const int quotesDefaultValidityDays = 30;
   /// `quotes.max_validity_days`

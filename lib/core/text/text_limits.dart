@@ -143,6 +143,12 @@ abstract final class TextLimits {
   /// The note of a goods receipt (record_purchase_order_receipt_v1).
   static const int goodsReceiptNote = 500;
 
+  /// Why goods of a receipt line were rejected (record_purchase_order_receipt_v1, 1152).
+  static const int goodsReceiptRejectionReason = 300;
+
+  /// Why a payable held for a variance is released (release_purchase_hold_v1, 1152).
+  static const int purchaseHoldReleaseReason = 300;
+
   /// The address the business sends its mail from (save_business_mail_sender_v1).
   static const int mailSenderEmail = 254;
 

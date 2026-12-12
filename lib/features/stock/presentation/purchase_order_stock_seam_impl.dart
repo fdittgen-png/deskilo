@@ -83,13 +83,13 @@ class StockPurchaseOrderSeam implements PurchaseOrderStockSeam {
     if (!_allowed(ref)) return null;
     final lines = [
       for (final l in order.lines)
-        if (l.remaining > 0)
+        if (l.remaining > ExactQuantity.zero)
           DeliveredLineProgress(
             lineNo: l.lineNo,
             description: l.description,
             unit: l.unit,
             serviceId: l.serviceId,
-            received: exactOfReceived(l.remaining),
+            received: l.remaining,
             putAway: ExactQuantity.zero,
           ),
     ];
@@ -117,7 +117,7 @@ class _ReceiptPutAway implements ReceiptPutAway {
   List<Widget> buildAlso(BuildContext context, VoidCallback refresh) => _draft.buildAlso(context, refresh);
 
   @override
-  FieldErrors validate(AppLocalizations l10n, Map<int, double> delivered) => !_draft.also
+  FieldErrors validate(AppLocalizations l10n, Map<int, ExactQuantity> delivered) => !_draft.also
       ? const {}
       : {..._draft.validate(l10n), ..._draft.validateAgainst(l10n, delivered)};
 
@@ -140,7 +140,11 @@ class _ReceiptPutAway implements ReceiptPutAway {
             receivedOn: isoDay(delivery.receivedOn),
             lines: [
               for (final e in delivery.delivered.entries)
-                if (e.value > 0) (lineNo: e.key, quantity: exactOfReceived(e.value).text),
+                if (e.value > ExactQuantity.zero) (lineNo: e.key, quantity: e.value.text),
+            ],
+            rejected: [
+              for (final MapEntry(key: lineNo, value: ReceiptRejection(quantity: refused, :reason)) in delivery.rejected.entries)
+                if (refused > ExactQuantity.zero) (lineNo: lineNo, quantity: refused.text, reason: reason),
             ],
             note: delivery.note.trim(),
           ),

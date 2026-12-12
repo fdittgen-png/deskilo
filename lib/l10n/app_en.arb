@@ -41546,6 +41546,15 @@
       }
     }
   },
+  "purchaseOrderLineRejected": "{rejected} rejected",
+  "@purchaseOrderLineRejected": {
+    "description": "#4968 purchase controls",
+    "placeholders": {
+      "rejected": {
+        "type": "String"
+      }
+    }
+  },
   "purchaseOrderMailInvalid": "A sender address, a name without < > or quotes, and on the first save the API key",
   "@purchaseOrderMailInvalid": {
     "description": "#3307 purchase order e-mail"
@@ -41668,6 +41677,23 @@
   "purchaseOrderReceiveNothing": "Enter what arrived of at least one line",
   "@purchaseOrderReceiveNothing": {
     "description": "#3307 goods receipts"
+  },
+  "purchaseOrderReceiveRejected": "{description}: rejected",
+  "@purchaseOrderReceiveRejected": {
+    "description": "#4968 purchase controls",
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderReceiveRejectionReason": "Why rejected",
+  "@purchaseOrderReceiveRejectionReason": {
+    "description": "#4968 purchase controls"
+  },
+  "purchaseOrderReceiveRejectionReasonNeeded": "Say why these goods are rejected",
+  "@purchaseOrderReceiveRejectionReasonNeeded": {
+    "description": "#4968 purchase controls"
   },
   "purchaseOrderReceiveTitle": "Delivery of {reference}",
   "@purchaseOrderReceiveTitle": {
@@ -41928,6 +41954,15 @@
   "purchasesClaimHeld": "On hold",
   "@purchasesClaimHeld": {
     "description": "#2574 purchase payables"
+  },
+  "purchasesClaimHeldVariance": "Held: differs from the goods accepted ({expected} before VAT)",
+  "@purchasesClaimHeldVariance": {
+    "description": "#4968 purchase controls",
+    "placeholders": {
+      "expected": {
+        "type": "String"
+      }
+    }
   },
   "purchasesClaimOpen": "Open · {amount} remaining",
   "@purchasesClaimOpen": {
@@ -42341,6 +42376,39 @@
   "purchasesRejectedDone": "Rejected",
   "@purchasesRejectedDone": {
     "description": "#2574 supplier bills"
+  },
+  "purchasesReleaseAction": "Release",
+  "@purchasesReleaseAction": {
+    "description": "#4968 purchase controls"
+  },
+  "purchasesReleaseReason": "Why it may be paid",
+  "@purchasesReleaseReason": {
+    "description": "#4968 purchase controls"
+  },
+  "purchasesReleaseReasonNeeded": "Say why the bill is released",
+  "@purchasesReleaseReasonNeeded": {
+    "description": "#4968 purchase controls"
+  },
+  "purchasesReleaseRefused": "The bill was not released",
+  "@purchasesReleaseRefused": {
+    "description": "#4968 purchase controls"
+  },
+  "purchasesReleaseSaved": "Released: the bill can now be paid",
+  "@purchasesReleaseSaved": {
+    "description": "#4968 purchase controls"
+  },
+  "purchasesReleaseTitle": "Release the held bill",
+  "@purchasesReleaseTitle": {
+    "description": "#4968 purchase controls"
+  },
+  "purchasesReleasedBecause": "Released: {reason}",
+  "@purchasesReleasedBecause": {
+    "description": "#4968 purchase controls",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
   },
   "purchasesReversalLine": "Reversal · {amount}",
   "@purchasesReversalLine": {
@@ -43905,6 +43973,18 @@
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"
   },
+  "refusalPayableHeld": "This bill is held: it differs from the goods accepted. A person who approves expenses releases it before it is paid.",
+  "@refusalPayableHeld": {
+    "description": "#4968 purchase controls"
+  },
+  "refusalPayableRelease": "The held bill was not released: say why it may be paid.",
+  "@refusalPayableRelease": {
+    "description": "#4968 purchase controls"
+  },
+  "refusalPayableReleaseSelf": "Another person releases a held bill you captured or sent for approval.",
+  "@refusalPayableReleaseSelf": {
+    "description": "#4968 purchase controls"
+  },
   "refusalPaymentTermProfile": "This payment-term profile cannot be used: pick an active one of the business.",
   "@refusalPaymentTermProfile": {
     "description": "#4522 payment-term profiles: refusalPaymentTermProfile"
@@ -43920,6 +44000,24 @@
   "refusalPrivacyRecord": "This was not saved: the retention policy or data store is not an active record of this business, or a value of it was refused.",
   "@refusalPrivacyRecord": {
     "description": "#4534 privacy records: refusalPrivacyRecord"
+  },
+  "refusalReceiptQuantities": "Line {line}: accepted and rejected together cannot exceed what is left to arrive, and something must arrive.",
+  "@refusalReceiptQuantities": {
+    "description": "#4968 purchase controls",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalReceiptRejectionReason": "Say why the goods of line {line} are rejected.",
+  "@refusalReceiptRejectionReason": {
+    "description": "#4968 purchase controls",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
   },
   "refusalRetentionHold": "This hold was not placed: its issuer, its class of record or its reason was refused.",
   "@refusalRetentionHold": {
@@ -44244,6 +44342,10 @@
   "refusalSupplierContact": "This supplier contact cannot be saved: check its name, its role and its e-mail, or ask the owner to bring a retired role back.",
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
+  },
+  "refusalSupplierReferenceTaken": "This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.",
+  "@refusalSupplierReferenceTaken": {
+    "description": "#4968 purchase controls"
   },
   "refusalVatRateVersioned": "This rate is already on issued invoices, so its percentage stays as it is. Use “Change by law” to set the new value from a date. Nothing was saved.",
   "@refusalVatRateVersioned": {
@@ -49892,6 +49994,10 @@
   "@settingHintPurchaseSupplierLookupTimeoutSeconds": {
     "description": "#2863 supplier lookup"
   },
+  "settingHintPurchaseVarianceTolerance": "A supplier bill charged against a purchase order is held when its amount before VAT differs from the goods accepted at the ordered prices by more than this percentage. Nothing is paid on it until a person who approves expenses releases it with a reason. 0 holds every difference.",
+  "@settingHintPurchaseVarianceTolerance": {
+    "description": "#4968 purchase controls"
+  },
   "settingHintQuoteDefaultValidity": "How many days a new quote stays valid when its author states no end date. Never more than the longest validity.",
   "@settingHintQuoteDefaultValidity": {
     "description": "#4291 hint of the setting quotes.default_validity_days"
@@ -50484,6 +50590,10 @@
   "@settingLabelPurchaseSupplierLookupTimeoutSeconds": {
     "description": "#2863 supplier lookup"
   },
+  "settingLabelPurchaseVarianceTolerance": "Bill variance tolerance",
+  "@settingLabelPurchaseVarianceTolerance": {
+    "description": "#4968 purchase controls"
+  },
   "settingLabelQuoteDefaultValidity": "Default validity of a quote",
   "@settingLabelQuoteDefaultValidity": {
     "description": "#4291 label of the setting quotes.default_validity_days"
@@ -50876,6 +50986,10 @@
   "settingUnitPerHour": "per hour",
   "@settingUnitPerHour": {
     "description": "#2485 settings: Unit."
+  },
+  "settingUnitPercent": "percent",
+  "@settingUnitPercent": {
+    "description": "#4968 purchase controls"
   },
   "settingUnitPlaceCode": "place code",
   "@settingUnitPlaceCode": {

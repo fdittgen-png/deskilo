@@ -103,7 +103,7 @@ void main() {
         ('2026-0007', 'Alpha Supplies', PurchaseOrderState.partlyReceived),
       );
       expect(o.lines.map((l) => l.lineNo), [1, 2]);
-      expect(o.lines.first.receivedQuantity, 40);
+      expect(o.lines.first.receivedQuantity.text, '40');
       expect((o.netCents, o.vatCents, o.totalCents), (4300, 500, 4800));
     });
 

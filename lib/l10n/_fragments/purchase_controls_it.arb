@@ -1,0 +1,23 @@
+{
+  "purchaseOrderLineRejected": "{rejected} respinti",
+  "purchaseOrderReceiveRejected": "{description}: respinti",
+  "purchaseOrderReceiveRejectionReason": "Motivo del rifiuto",
+  "purchaseOrderReceiveRejectionReasonNeeded": "Indicate perché questa merce è respinta",
+  "purchasesClaimHeldVariance": "Bloccata: diversa dalla merce accettata ({expected} IVA esclusa)",
+  "purchasesReleaseAction": "Sblocca",
+  "purchasesReleaseTitle": "Sblocca la fattura bloccata",
+  "purchasesReleaseReason": "Perché può essere pagata",
+  "purchasesReleaseReasonNeeded": "Indicate perché la fattura è sbloccata",
+  "purchasesReleaseSaved": "Sbloccata: la fattura può essere pagata",
+  "purchasesReleaseRefused": "La fattura non è stata sbloccata",
+  "purchasesReleasedBecause": "Sbloccata: {reason}",
+  "refusalSupplierReferenceTaken": "Questo numero di fattura è già registrato per questo fornitore, anche se quella fattura è stata annullata o stornata.",
+  "refusalPayableHeld": "Questa fattura è bloccata: è diversa dalla merce accettata. Una persona che approva le spese la sblocca prima del pagamento.",
+  "refusalPayableRelease": "La fattura bloccata non è stata sbloccata: indicate perché può essere pagata.",
+  "refusalReceiptRejectionReason": "Indicate perché la merce della riga {line} è respinta.",
+  "refusalReceiptQuantities": "Riga {line}: accettati e respinti insieme non superano ciò che resta da ricevere, e qualcosa deve arrivare.",
+  "settingLabelPurchaseVarianceTolerance": "Tolleranza di scostamento delle fatture",
+  "settingHintPurchaseVarianceTolerance": "Una fattura fornitore legata a un ordine è bloccata quando il suo importo IVA esclusa differisce dalla merce accettata ai prezzi ordinati di più di questa percentuale. Nulla è pagato finché una persona che approva le spese non la sblocca con un motivo. 0 blocca ogni differenza.",
+  "settingUnitPercent": "per cento",
+  "refusalPayableReleaseSelf": "Un'altra persona sblocca una fattura bloccata che Lei ha registrato o inviato in approvazione."
+}

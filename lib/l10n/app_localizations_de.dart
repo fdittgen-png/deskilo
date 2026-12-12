@@ -32008,6 +32008,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String purchaseOrderLineRejected(String rejected) {
+    return '$rejected abgelehnt';
+  }
+
+  @override
   String get purchaseOrderMailInvalid =>
       'Eine Absenderadresse, ein Name ohne < > oder Anführungszeichen und beim ersten Speichern der API-Schlüssel';
 
@@ -32089,6 +32094,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get purchaseOrderReceiveNothing =>
       'Geben Sie an, was von mindestens einer Position angekommen ist';
+
+  @override
+  String purchaseOrderReceiveRejected(String description) {
+    return '$description: abgelehnt';
+  }
+
+  @override
+  String get purchaseOrderReceiveRejectionReason => 'Grund der Ablehnung';
+
+  @override
+  String get purchaseOrderReceiveRejectionReasonNeeded =>
+      'Geben Sie an, warum diese Ware abgelehnt wird';
 
   @override
   String purchaseOrderReceiveTitle(String reference) {
@@ -32283,6 +32300,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesClaimHeld => 'Gesperrt';
+
+  @override
+  String purchasesClaimHeldVariance(String expected) {
+    return 'Gesperrt: weicht von der angenommenen Ware ab ($expected netto)';
+  }
 
   @override
   String purchasesClaimOpen(String amount) {
@@ -32577,6 +32599,31 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesRejectedDone => 'Abgelehnt';
+
+  @override
+  String get purchasesReleaseAction => 'Freigeben';
+
+  @override
+  String get purchasesReleaseReason => 'Warum sie bezahlt werden darf';
+
+  @override
+  String get purchasesReleaseReasonNeeded =>
+      'Geben Sie an, warum die Rechnung freigegeben wird';
+
+  @override
+  String get purchasesReleaseRefused => 'Die Rechnung wurde nicht freigegeben';
+
+  @override
+  String get purchasesReleaseSaved =>
+      'Freigegeben: die Rechnung kann bezahlt werden';
+
+  @override
+  String get purchasesReleaseTitle => 'Gesperrte Rechnung freigeben';
+
+  @override
+  String purchasesReleasedBecause(String reason) {
+    return 'Freigegeben: $reason';
+  }
 
   @override
   String purchasesReversalLine(String amount) {
@@ -33803,6 +33850,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get refusalOpenStock => 'Lager öffnen';
 
   @override
+  String get refusalPayableHeld =>
+      'Diese Rechnung ist gesperrt: sie weicht von der angenommenen Ware ab. Eine Person, die Ausgaben genehmigt, gibt sie vor der Zahlung frei.';
+
+  @override
+  String get refusalPayableRelease =>
+      'Die gesperrte Rechnung wurde nicht freigegeben: geben Sie an, warum sie bezahlt werden darf.';
+
+  @override
+  String get refusalPayableReleaseSelf =>
+      'Eine andere Person gibt eine gesperrte Rechnung frei, die Sie erfasst oder zur Genehmigung gesendet haben.';
+
+  @override
   String get refusalPaymentTermProfile =>
       'Dieses Zahlungsprofil kann nicht verwendet werden: wählen Sie ein aktives Profil des Unternehmens.';
 
@@ -33817,6 +33876,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalPrivacyRecord =>
       'Nichts wurde gespeichert: Die Aufbewahrungsrichtlinie oder der Datenspeicher ist kein aktiver Eintrag dieses Unternehmens, oder einer seiner Werte wurde abgelehnt.';
+
+  @override
+  String refusalReceiptQuantities(String line) {
+    return 'Zeile $line: angenommen und abgelehnt zusammen übersteigen nicht, was noch aussteht, und etwas muss ankommen.';
+  }
+
+  @override
+  String refusalReceiptRejectionReason(String line) {
+    return 'Geben Sie an, warum die Ware der Zeile $line abgelehnt wird.';
+  }
 
   @override
   String get refusalRetentionHold =>
@@ -34141,6 +34210,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSupplierContact =>
       'Dieser Lieferantenkontakt kann nicht gespeichert werden: Prüfen Sie Name, Rolle und E-Mail, oder bitten Sie den Inhaber, eine stillgelegte Rolle wieder zu aktivieren.';
+
+  @override
+  String get refusalSupplierReferenceTaken =>
+      'Diese Rechnungsnummer ist für diesen Lieferanten bereits erfasst, auch wenn jene Rechnung storniert oder gutgeschrieben wurde.';
 
   @override
   String get refusalVatRateVersioned =>
@@ -38742,6 +38815,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie lange der Server auf das Unternehmensregister (VIES) wartet, bevor eine Lieferantensuche als abgelaufen gilt. Die Eingaben bleiben erhalten; Sie können es erneut versuchen oder von Hand weitermachen.';
 
   @override
+  String get settingHintPurchaseVarianceTolerance =>
+      'Eine Lieferantenrechnung zu einer Bestellung wird gesperrt, wenn ihr Nettobetrag um mehr als diesen Prozentsatz von der angenommenen Ware zu den bestellten Preisen abweicht. Nichts wird bezahlt, bis eine Person, die Ausgaben genehmigt, sie mit einer Begründung freigibt. 0 sperrt jede Abweichung.';
+
+  @override
   String get settingHintQuoteDefaultValidity =>
       'Wie viele Tage ein neues Angebot gültig bleibt, wenn der Ersteller kein Enddatum angibt. Nie länger als die längste Gültigkeit.';
 
@@ -39293,6 +39370,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wartezeit der Lieferantensuche (Sekunden)';
 
   @override
+  String get settingLabelPurchaseVarianceTolerance =>
+      'Toleranz für Rechnungsabweichungen';
+
+  @override
   String get settingLabelQuoteDefaultValidity =>
       'Standardgültigkeit eines Angebots';
 
@@ -39609,6 +39690,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingUnitPerHour => 'pro Stunde';
+
+  @override
+  String get settingUnitPercent => 'Prozent';
 
   @override
   String get settingUnitPlaceCode => 'Lagerortcode';
