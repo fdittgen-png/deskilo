@@ -164,16 +164,16 @@ void main() {
     expect((await c.read(counterBookPortProvider).book(ws)).receipts, isEmpty, reason: 'while this holds, step 8 is not in the shop');
   });
 
-  test('the switches of the shop are those of its kind: stock and orders, without the till, the expiry report and the handling units', () {
+  test('the switches of the shop are those of its kind: stock, orders and the till (#4954), without the expiry report and the handling units', () {
     expect(_flow.toSet().difference(resolveEnabledFeatures(demoShopSpace().featureFlags)),
-        {WorkspaceFeature.stockHandlingUnits, WorkspaceFeature.stockExpiryReport, WorkspaceFeature.counterReceipts},
-        reason: 'the shop kind proposes none of the three (0890): the next skipped line asks for them');
+        {WorkspaceFeature.stockHandlingUnits, WorkspaceFeature.stockExpiryReport},
+        reason: 'the shop kind proposes neither (0890): the next skipped line asks for them');
   });
 
   // ── what the Demo does not hold ──────────────────────────────────────────────────────────────────────────────────────
-  test('GAP shop: the grocery has the till, the expiry report and the handling units switched on', () {
+  test('GAP shop: the grocery has the expiry report and the handling units switched on', () {
     expect(resolveEnabledFeatures(demoShopSpace().featureFlags), containsAll(_flow));
-  }, skip: 'the shop kind (0890, demoShopProfile) proposes stock and orders only: an owner decision, the till has a fiscal side');
+  }, skip: 'the shop kind (0890, demoShopProfile) proposes stock, orders and the till (#4954), not the expiry report or the handling units');
 
   test('GAP step 1-2: a product with a best-before date is on an open order, so its lot and date are captured at the put-away', () {},
       skip: 'the ordered Demo items (mugs, beans) are tracked by nothing: the put-away sheet shows no lot and no date field');
