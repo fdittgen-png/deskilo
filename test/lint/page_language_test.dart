@@ -25,12 +25,12 @@ import 'lint_sources.dart';
 /// estimates in #4795's plan where a rule counts more than the page files the plan listed: the raw bar counts every
 /// Scaffold of a full-screen dialog too, the insets every presentation file.)
 const _ceilings = <String, int>{
-  'floatingActionButton': 8, // slice 6: the library, the levels, the app availability and the accessories; slice 8: the till's reasons, categories and layout; slice 3: the money master lists, the questions and the roles of the space; part 2: the privacy records, the sites, the units and the tax references
-  'rawAppBar': 70, // slice 6: the settings and the wording; slice 1: the stock shell and the desk booking pane; slice 8: the till's back office; slice 3: the money master lists; part 2: the privacy records, the kiosks and the customer links
-  'popupMenuButton': 30,
+  'floatingActionButton': 5, // slice 6: the library, the levels, the app availability and the accessories; slice 8: the till's reasons, categories and layout; slice 3: the money master lists, the questions and the roles of the space; part 2: the privacy records, the sites, the units and the tax references
+  'rawAppBar': 60, // slice 6: the settings and the wording; slice 1: the stock shell and the desk booking pane; slice 8: the till's back office; slice 2: the quotes, orders, their editors and the members; slice 3: the money master lists; part 2: the privacy records, the kiosks and the customer links
+  'popupMenuButton': 25, // slice 2: the invoices' page menus (PageMoreMenu), their row and selection menus (RowMenu), the sort (a menu at its control)
   'rawProgress': 15,
   'rawTabBar': 0, // slice 6: the diagnostics, the chart of accounts, the cycle counts and the member record
-  'numericEdgeInsets': 157,
+  'numericEdgeInsets': 155, // slice 2: the quote editor; 155 after #4994's line form took AppSpacing
   'tileListScreen': 28, // slice 6: the validation rules, the accessories, the setup launch and the wording; slice 3: the questions and the roles of the space; part 2: the kiosks, the customer links, the sites and the tax references
 };
 
@@ -78,7 +78,7 @@ Map<String, int> measure() => {
     for (final (path, text) in _sources())
       if (path.contains('/presentation/') || path.startsWith('lib/app/'))
         for (final m in _numericInsets.allMatches(text))
-          if (_digit.hasMatch(m.group(1)!.replaceAll(RegExp(r'AppSpacing\.\w+'), ''))) m,
+          if (_digit.hasMatch(m.group(1)!.replaceAll(RegExp(r'(AppSpacing|MeSpace|MeLayout)\.\w+'), ''))) m,
   ].length,
   'tileListScreen': [
     for (final (path, text) in _sources())

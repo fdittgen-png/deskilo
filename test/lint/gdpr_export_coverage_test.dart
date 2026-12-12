@@ -53,6 +53,12 @@ String _latestExportBody() {
 /// Tables with a member or user column that `export_my_data` does not
 /// return, and why each is right to leave out.
 const Map<String, String> _notExported = {
+  // #4993 -- the class directory: a teacher's consent and a guest's roster key.
+  'class_teacher_opt_ins': 'a teacher\'s consent to be listed in the class directory: a switch the teacher sees and '
+      'changes in the directory, linking their own practitioner record to their account and holding nothing else',
+  'class_guest_keys': 'the key that links a sign-in account to the guest roster entry its class booking created: '
+      'an id of this installation, holding nothing about the person; the guest\'s classes are shown to them in '
+      'their Me calendar',
   // #4735 M3 -- the person's meetings belong to their account, not to a business.
   'me_meeting_guests': 'in export_my_personal_data_v1 (meeting_invitations)',
   // #4735 M2 -- the person's calendar address: the hash of a secret nobody can read back, and what it shows.

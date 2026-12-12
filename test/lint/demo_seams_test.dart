@@ -13,9 +13,11 @@ import 'lint_sources.dart';
 /// Seams the Demo does not wire, and why: the provider's default is the Demo's behaviour.
 const _demoKeepsTheDefault = {
   'tillOfflineStoreFromApp': "the offline store writes the device's secure storage; a Demo session leaves no secret behind",
+  'tillOfflineDeciderFromApp': 'the Demo keeps no offline store, so there is no unreadable offline data to decide on',
   'tillOfflineEnabledFromApp':
       'offline cash stays off in the Demo, which has no offline store',
   'tillTagReaderFromApp': "the NFC reader is the device's hardware; the Demo sells tagged pieces from its list",
+  'usbLinkHostFromApp': "a board's cable is this computer's hardware; a Demo session shows no port and hosts no board",
   'platformSettingsFromWorkspace': "the personal home's platform settings come from the server; the Demo has no personal home",
 };
 

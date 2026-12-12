@@ -15,8 +15,12 @@ import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/core/theme/personal_theme.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:deskilo/features/directory/presentation/account_messenger_screen.dart';
+import 'package:deskilo/features/me/domain/me_calendar.dart';
+import 'package:deskilo/features/me/presentation/kit/me_dock.dart';
+import 'package:deskilo/features/me/presentation/kit/me_tokens.dart';
 import 'package:deskilo/features/me/presentation/me_personal_shell.dart';
 import 'package:deskilo/features/me/presentation/me_shell.dart';
+import 'package:deskilo/features/me/providers/me_providers.dart' show meCalendarRepositoryProvider;
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -40,7 +44,11 @@ Future<GoRouter> _pumpOn(
       messenger: messenger,
       contacts: contacts,
       size: size,
-      extraOverrides: [personalShellEnabledProvider.overrideWithValue(true)],
+      extraOverrides: [
+        personalShellEnabledProvider.overrideWithValue(true),
+        // #4921 -- Calendar is a destination: the walk opens it, on an empty calendar.
+        meCalendarRepositoryProvider.overrideWithValue(const _EmptyCalendar()),
+      ],
     );
 
 Future<void> _tap(WidgetTester tester, Finder finder) async {
@@ -63,13 +71,20 @@ void main() {
     expect(_key('me-shell'), findsOneWidget);
     expect(_key('me-bar'), findsOneWidget);
     expect(find.byType(MeShell), findsNothing, reason: 'the legacy shell is off');
-    for (final tab in MeTab.destinations) {
+    for (final tab in MeTab.navigation) {
       await _tap(tester, _key(tab.destinationKey));
       expect(router.state.uri.path, tab.path, reason: tab.wire);
       expect(_key(tab.destinationKey), findsOneWidget);
     }
+    // #4921 -- My data is in the avatar menu, not the bar.
+    expect(_key(MeTab.data.destinationKey), findsNothing);
+    await _tap(tester, _key('me-profile-settings'));
+    await _tap(tester, _key('me-menu-data'));
+    expect(router.state.uri.path, MeTab.data.path);
     expect(_key('finances-tabs'), findsOneWidget,
         reason: 'My data opens on the finances');
+    expect(tester.widget<MeBar>(_key('me-bar')).selectedIndex, isNull,
+        reason: 'an avatar-menu page selects no destination');
     // A page over the Messages branch: its own header, no competing bar.
     await goTo(tester, router, '/me/messages/new?source=&name=');
     expect(find.byType(AccountMessengerScreen), findsOneWidget);
@@ -171,6 +186,7 @@ void main() {
     final router = await _pumpOn(tester);
     await goTo(tester, router, '/me/discover');
     await _tap(tester, _key('me-profile-settings'));
+    await _tap(tester, _key('me-menu-account'));
     expect(router.state.uri.path, '/me/account');
     expect(_key('me-account-list'), findsOneWidget);
     expect(_key('me-scope-badge'), findsNothing,
@@ -185,21 +201,24 @@ void main() {
     final router = await _pumpOn(tester, size: const Size(1300, 900));
     expect(_key('me-sidebar'), findsOneWidget);
     expect(_key('me-bar'), findsNothing);
-    expect(_key('me-scope-badge'), findsNWidgets(2),
-        reason: 'the header and the sidebar name the Personal scope');
+    expect(_key('me-scope-badge'), findsOneWidget,
+        reason: 'the dock opens on the person and names the Personal scope');
     await _tap(tester, _key('me-tab-discover'));
     expect(router.state.uri.path, '/me/discover');
-    expect(tester.widget<ListTile>(_key('me-tab-discover')).selected, isTrue);
+    expect(tester.widget<MeDock>(find.byType(MeDock)).current, MeTab.discover);
+    await _tap(tester, _key('me-profile-settings'));
     expect(_key('me-utility-help'), findsOneWidget);
-    expect(_key('me-tab-me'), findsOneWidget);
+    expect(_key('me-menu-account'), findsOneWidget);
+    expect(_key('me-menu-data'), findsOneWidget);
+    await tester.tapAt(const Offset(1200, 800));
+    await tester.pumpAndSettle();
     await _resize(tester, const Size(1000, 900));
     expect(_key('me-sidebar'), findsNothing);
     expect(_key('me-rail'), findsOneWidget);
     expect(_key('me-bar'), findsNothing);
     await _tap(tester, _key('me-tab-messages'));
     expect(router.state.uri.path, '/me/messages');
-    expect(tester.getSize(_key('me-rail')).width,
-        PersonalShellMetrics.railWidth);
+    expect(tester.getSize(_key('me-rail')).width, MeLayout.dockCompactWidth);
     await _resize(tester, _phone);
     expect(_key('me-rail'), findsNothing);
     expect(_key('me-bar'), findsOneWidget);
@@ -215,10 +234,13 @@ void main() {
     expect(_key('me-rail'), findsNothing);
     await _tap(tester, find.byTooltip('Open navigation menu'));
     expect(_key('me-drawer'), findsOneWidget);
-    for (final tab in MeTab.destinations) {
+    for (final tab in MeTab.navigation) {
       expect(_key(tab.destinationKey), findsOneWidget, reason: tab.wire);
     }
-    await _tap(tester, _key('me-tab-data'));
+    // The avatar menu's entries follow the destinations, below the fold of a short window.
+    await tester.scrollUntilVisible(_key('me-menu-data'), 100,
+        scrollable: find.descendant(of: _key('me-drawer'), matching: find.byType(Scrollable)));
+    await _tap(tester, _key('me-menu-data'));
     expect(router.state.uri.path, '/me/data');
     expect(_key('me-drawer'), findsNothing);
   });
@@ -310,13 +332,24 @@ void main() {
     final router = await _pumpOn(tester, workspace: twoSpaces());
     await goTo(tester, router, '/me');
     final me = tester.element(find.byType(MePersonalShell));
-    expect(Theme.of(me).colorScheme.primary, PersonalTheme.light.primary);
-    expect(Theme.of(me).scaffoldBackgroundColor, PersonalTheme.light.canvas);
-    expect(PersonalTheme.of(me), PersonalTheme.light);
+    // #4921 -- Me wears the Me tokens, and the personal table it carries is in Me's colours.
+    expect(Theme.of(me).colorScheme.primary, MeTokens.light.accent);
+    expect(Theme.of(me).scaffoldBackgroundColor, MeTokens.light.canvas);
+    expect(Theme.of(me).extension<MeTokens>(), same(MeTokens.light));
+    expect(PersonalTheme.of(me).primary, MeTokens.light.accent);
     await goTo(tester, router, '/reserve');
     final space = tester.element(find.byType(ShellScreen));
-    expect(Theme.of(space).colorScheme.primary,
-        isNot(PersonalTheme.light.primary));
+    expect(Theme.of(space).colorScheme.primary, isNot(MeTokens.light.accent));
     expect(Theme.of(space).extension<PersonalTheme>(), isNull);
+    expect(Theme.of(space).extension<MeTokens>(), isNull);
   });
+}
+
+/// A calendar with no dates, for the walk through the destinations.
+class _EmptyCalendar implements MeCalendarRepository {
+  const _EmptyCalendar();
+
+  @override
+  Future<MeCalendarPage> page(DateTime from, DateTime to, {MeCalendarCursor? after, int limit = 200}) async =>
+      const MeCalendarPage([]);
 }

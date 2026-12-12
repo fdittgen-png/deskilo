@@ -9,7 +9,6 @@
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/purchase_order_receipt.dart';
-import 'package:deskilo/features/stock/domain/put_away_progress.dart' show exactOfReceived;
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_ledger_rules.dart';
 import 'package:deskilo/features/stock/domain/stock_receiving.dart';
@@ -79,6 +78,9 @@ class DemoStockReceivingCommands implements StockReceivingCommands {
     if (!_mine(workspaceId)) throw _refused('receipt', StockRefusal.receiptUnknown);
     final i = _orders.orders.indexWhere((o) => o.id == delivery.orderId);
     if (i < 0) throw _refused('request', StockRefusal.malformed);
+    if (delivery.namesALineTwice) throw _refused('lines', StockRefusal.malformed);
+    ExactQuantity exact(String text) =>
+        ExactQuantity.tryParse(text).value ?? (throw _refused('lines', StockRefusal.quantityInvalid));
     final savedOrder = _orders.orders[i];
     final savedReceipts = [..._orders.receipts];
     final order = savedOrder;
@@ -90,8 +92,12 @@ class DemoStockReceivingCommands implements StockReceivingCommands {
           order: order,
           receivedOn: DateTime.parse(delivery.receivedOn),
           note: delivery.note,
-          // the purchase order's own numbers (#4177): the one place a Demo quantity leaves the exact type
-          quantities: {for (final l in delivery.lines) l.lineNo: num.parse(l.quantity).toDouble()},
+          // #4963: read exactly, as the server reads the text; a line named twice was refused above, never merged
+          quantities: {for (final l in delivery.lines) l.lineNo: exact(l.quantity)},
+          rejected: {
+            for (final r in delivery.rejected)
+              r.lineNo: ReceiptRejection(quantity: exact(r.quantity), reason: r.reason),
+          },
         ),
       );
       final receipt = _orders.receipts.last;
@@ -207,7 +213,7 @@ class DemoStockReceivingCommands implements StockReceivingCommands {
             .where((r) => r.row.receiptLineId == '${receipt.id}:${a.lineNo}')
             .fold(ExactQuantity.zero, (s, r) => s + inLine(r.row.enteredQuantity, r.row.enteredUnit)) +
         (running[a.lineNo] ?? ExactQuantity.zero);
-    final leftInLine = exactOfReceived(received) - already;
+    final leftInLine = received - already;
     final left = unit == lineUnit || unitFactor == null || lineFactor == null
         ? leftInLine
         : leftInLine.scaled(lineFactor.num * unitFactor.den, lineFactor.den * unitFactor.num, round: true).value ?? leftInLine;

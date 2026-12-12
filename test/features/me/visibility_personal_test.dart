@@ -34,8 +34,16 @@ Future<GoRouter> _account(
   return router;
 }
 
-Future<void> _open(WidgetTester tester, VisibilityField field) =>
-    tapIn(tester, 'me-account-list', _key('visibility-field-${field.wire}'));
+/// #4921 S5 -- taps [audience]'s pill on [field]'s dial: chosen places opens the sheet of places.
+Future<void> _pill(
+  WidgetTester tester,
+  VisibilityField field,
+  VisibilityAudience audience,
+) => tapIn(
+  tester,
+  'me-account-list',
+  _key('me-audience-${field.wire}-${audience.name}'),
+);
 
 Future<void> _save(WidgetTester tester) async {
   await tester.tap(_key('visibility-save'));
@@ -67,27 +75,25 @@ void main() {
 
     expect(_key('visibility-unavailable'), findsNothing);
     expect(
-      find.descendant(
-        of: _key('visibility-field-about'),
-        matching: find.text('Members of my places'),
-      ),
-      findsOneWidget,
+      dialChosen(tester, 'me-audience-about-mySpaces'),
+      isTrue,
       reason: 'the saved value, not the default "nobody"',
     );
 
-    await _open(tester, VisibilityField.identity);
-    await tester.tap(_key('visibility-audience-signed_in'));
+    await _pill(tester, VisibilityField.identity, VisibilityAudience.signedIn);
+    await tester.tap(_key('visibility-widen-confirm'));
     await tester.pumpAndSettle();
-    await _save(tester);
     expect(
       me.accounts['user-1']!.visibility.of(VisibilityField.identity).audience,
       VisibilityAudience.signedIn,
     );
 
     // "Chosen spaces" with no space says so and cannot be saved.
-    await _open(tester, VisibilityField.presence);
-    await tester.tap(_key('visibility-audience-chosen_spaces'));
-    await tester.pumpAndSettle();
+    await _pill(
+      tester,
+      VisibilityField.presence,
+      VisibilityAudience.chosenSpaces,
+    );
     expect(_key('visibility-no-spaces'), findsOneWidget);
     expect(
       tester.widget<FilledButton>(_key('visibility-save')).onPressed,
@@ -142,13 +148,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(_key('visibility-unavailable'), findsNothing);
     await openMoreSharing(tester);
-    expect(
-      find.descendant(
-        of: _key('visibility-field-about'),
-        matching: find.text('Members of my places'),
-      ),
-      findsOneWidget,
-    );
+    expect(dialChosen(tester, 'me-audience-about-mySpaces'), isTrue);
   });
 
   testWidgets('a saved chosen space the list no longer names stays chosen '
@@ -166,7 +166,11 @@ void main() {
       workspace: FakeWorkspaceRepository.withWorkspace(),
     );
 
-    await _open(tester, VisibilityField.contactChannels);
+    await _pill(
+      tester,
+      VisibilityField.contactChannels,
+      VisibilityAudience.chosenSpaces,
+    );
     expect(
       find.descendant(
         of: _key('visibility-space-$gone'),
@@ -187,7 +191,11 @@ void main() {
       {gone},
     );
 
-    await _open(tester, VisibilityField.contactChannels);
+    await _pill(
+      tester,
+      VisibilityField.contactChannels,
+      VisibilityAudience.chosenSpaces,
+    );
     await tester.tap(_key('visibility-space-$gone'));
     await tester.tap(_key('visibility-space-$here'));
     await tester.pumpAndSettle();

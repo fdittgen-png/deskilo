@@ -1,0 +1,8 @@
+{
+  "meKeysSwitch": "Einzeltasten-Kürzel",
+  "meKeysSwitchDetail": "Auf diesem Gerät. Aus: Nur Tasten mit Strg (⌘ auf dem Mac) reagieren, etwa Strg+K.",
+  "meCommandHint": "Orte, Personen, ein Tag, eine Aktion",
+  "meCommandNewMessage": "Neue Nachricht",
+  "meCommandOpenDay": "Der Kalender am {date}",
+  "meCommandNone": "Nichts passt zu „{query}“"
+}

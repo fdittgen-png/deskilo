@@ -14,7 +14,7 @@ import '../adaptive/window_class.dart';
 
 /// The face of a page's More button: the word and its arrow, or on a phone
 /// the ⋮ (its name is the menu's tooltip).
-Widget pageMoreFace(BuildContext context) {
+Widget _pageMoreFace(BuildContext context) {
   if (WindowClass.of(context) == WindowClass.compact) {
     return const SizedBox.square(
       dimension: 48,
@@ -108,7 +108,7 @@ class PageMoreMenu extends StatelessWidget {
               child: Text(e.label),
             ),
       ],
-      child: pageMoreFace(context),
+      child: _pageMoreFace(context),
     );
   }
 }

@@ -63,10 +63,14 @@ void main() {
       expect(run, contains('quality_shard.dart envelope --shard $shard '));
       expect(
         run,
-        contains('flutter test --coverage --concurrency "\$(nproc)"'),
-        reason: 'concurrency is explicit, not the runner default',
+        contains('bash scripts/test_shard_run.sh $shard'),
+        reason: 'one runner: bundles, the lone rerun and the verdict',
       );
-      expect(run, contains('--file-reporter json:shard/tests.jsonl'));
+      expect(
+        run,
+        isNot(contains('cp coverage/lcov.info')),
+        reason: 'the runner writes shard/lcov.info (the union of both runs)',
+      );
       expect('${job['timeout-minutes']}', _timeouts[shard], reason: shard);
       final uploads = [
         for (final s in job['steps'] as YamlList)
@@ -98,6 +102,54 @@ void main() {
       expect(run, contains('steps.tests.outcome'));
     }
     expect(_shardJobs.length, defaultShards(['test/a_test.dart']).length);
+  });
+
+  test('the shard runner runs every file with explicit concurrency, writes '
+      'the stream the envelope reads, and reruns a red bundled file alone', () {
+    final script = File('scripts/test_shard_run.sh').readAsStringSync();
+    expect(script, contains('--concurrency "\$jobs"'));
+    expect(script, contains('jobs=\${TEST_CONCURRENCY:-\$(nproc'));
+    expect(script, contains('--file-reporter "json:\$stream"'));
+    expect(script, contains('run_tests shard/files.txt shard/tests.jsonl'));
+    expect(script, contains('echo "\$1" > shard/tests-exit.txt'));
+    // The condition of bundling: red bundled -> the red files again, alone,
+    // in this job; the verdict is that lone run.
+    expect(script, contains('rcode=\$(run_tests shard/rerun.txt shard/rerun.jsonl)'));
+    expect(script, contains('[ "\$rcode" -ne 0 ] && finish "\$rcode"'));
+    expect(script, contains('test_bundles.dart merge'));
+    expect(
+      File('tool/test_bundles.dart').readAsStringSync(),
+      contains('BUNDLE LEAK'),
+    );
+  });
+
+  test('coverage is off only on a dispatched train or check run, bundles '
+      'off on the nightly; the aggregate and the report read the same '
+      'values', () {
+    final wf =
+        loadYaml(File('.github/workflows/quality.yml').readAsStringSync())
+            as YamlMap;
+    final env = wf['env'] as YamlMap;
+    expect(
+      env['TEST_COVERAGE'],
+      "\${{ github.event_name == 'workflow_dispatch' && "
+      "(startsWith(github.ref, 'refs/heads/train/') || "
+      "startsWith(github.ref, 'refs/heads/check/')) && 'off' || 'on' }}",
+      reason: 'a pull request (the batch) and master keep the 65% gate',
+    );
+    expect(
+      env['TEST_BUNDLES'],
+      "\${{ (github.event_name == 'schedule' || inputs.bundle == 'off') "
+      "&& 'off' || 'on' }}",
+    );
+    final code = _jobs()['code'] as YamlMap;
+    final run = _run(code);
+    expect(run, contains('plan --coverage "\$TEST_COVERAGE"'));
+    expect(run, contains('Coverage|not_measured|'));
+    expect(
+      File('scripts/quality_report.sh').readAsStringSync(),
+      contains('[ "\${TEST_COVERAGE:-on}" = "off" ]'),
+    );
   });
 
   test('the browser startup proof is executed, checked and gates the job', () {

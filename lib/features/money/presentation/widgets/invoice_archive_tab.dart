@@ -332,30 +332,27 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
                 ),
               ),
             ),
-            PopupMenuButton<_InvoiceSort>(
-              key: const ValueKey('invoice-sort'),
-              tooltip: l10n.meSortTooltip,
-              icon: const Icon(Icons.sort),
-              initialValue: _sort,
-              onSelected: (value) => setState(() => _sort = value),
-              itemBuilder: (context) => [
-                PopupMenuItem(
-                  key: const ValueKey('invoice-sort-newest'),
-                  value: _InvoiceSort.newest,
-                  child: Text(l10n.invoiceSortNewest),
-                ),
-                if (widget.showMemberNames)
-                  PopupMenuItem(
-                    key: const ValueKey('invoice-sort-member'),
-                    value: _InvoiceSort.member,
-                    child: Text(l10n.invoiceSortByMember),
+            // #4795 -- a short choice is a menu anchored to its control, the chosen order checked
+            MenuAnchor(
+              menuChildren: [
+                for (final (sort, key, label) in [
+                  (_InvoiceSort.newest, 'invoice-sort-newest', l10n.invoiceSortNewest),
+                  if (widget.showMemberNames) (_InvoiceSort.member, 'invoice-sort-member', l10n.invoiceSortByMember),
+                  (_InvoiceSort.period, 'invoice-sort-period', l10n.invoiceSortByMonth),
+                ])
+                  MenuItemButton(
+                    key: ValueKey(key),
+                    leadingIcon: Icon(sort == _sort ? Icons.check : null),
+                    onPressed: () => setState(() => _sort = sort),
+                    child: Text(label),
                   ),
-                PopupMenuItem(
-                  key: const ValueKey('invoice-sort-period'),
-                  value: _InvoiceSort.period,
-                  child: Text(l10n.invoiceSortByMonth),
-                ),
               ],
+              builder: (context, menu, _) => IconButton(
+                key: const ValueKey('invoice-sort'),
+                tooltip: l10n.meSortTooltip,
+                icon: const Icon(Icons.sort),
+                onPressed: () => menu.isOpen ? menu.close() : menu.open(),
+              ),
             ),
           ]),
           // How much of the archive is on screen, and one tap back to all

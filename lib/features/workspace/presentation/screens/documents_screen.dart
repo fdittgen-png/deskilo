@@ -172,7 +172,7 @@ class DocumentsScreen extends ConsumerWidget {
         validate: () => draft.problems(l10n),
         onSubmit: () async {
           final ok = await runGuarded(
-            context,
+            ref.context,
             domain: 'workspace',
             message: 'document add failed',
             errorText: failed,
