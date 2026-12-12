@@ -12685,6 +12685,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zu dieser Anfrage wurde kein Einkaufsbeleg abgelegt, oder Sie dürfen ihn nicht sehen.';
 
   @override
+  String eventSpaceReservationRequested(String actor, String place) {
+    return '$actor möchte $place ganz buchen';
+  }
+
+  @override
   String eventStockCountOverdue(String plan) {
     return 'Die Inventur „$plan“ ist nach ihrem Fälligkeitstag noch offen.';
   }
@@ -36724,11 +36729,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get searchActionNewPurchase => 'Neuer Einkauf';
 
   @override
+  String searchFieldName(String shortcut) {
+    return 'Suchen ($shortcut)';
+  }
+
+  @override
   String get searchHint =>
       'Eine Seite, eine Aktion, ein Mitglied, eine Rechnung…';
 
   @override
   String get searchKindAction => 'Aktion';
+
+  @override
+  String get searchKindBookingToday => 'Buchung heute';
 
   @override
   String get searchKindMember => 'Mitglied';

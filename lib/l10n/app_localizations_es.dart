@@ -12643,6 +12643,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se archivó ningún documento de compra para esta solicitud, o no puede verlo.';
 
   @override
+  String eventSpaceReservationRequested(String actor, String place) {
+    return '$actor pide reservar todo $place';
+  }
+
+  @override
   String eventStockCountOverdue(String plan) {
     return 'El recuento cíclico «$plan» sigue abierto después de su fecha.';
   }
@@ -36619,10 +36624,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchActionNewPurchase => 'Nueva compra';
 
   @override
+  String searchFieldName(String shortcut) {
+    return 'Buscar ($shortcut)';
+  }
+
+  @override
   String get searchHint => 'Una página, una acción, un miembro, una factura…';
 
   @override
   String get searchKindAction => 'Acción';
+
+  @override
+  String get searchKindBookingToday => 'Reserva de hoy';
 
   @override
   String get searchKindMember => 'Miembro';

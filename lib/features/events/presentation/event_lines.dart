@@ -167,7 +167,7 @@ String eventLine(
             EventType.commitmentVariance,
         _) =>
       _recordOrLeaseLine(l10n, event, actor, currency),
-    _ => _otherLine(l10n, event, actor, names, currency),
+    _ => _otherLine(l10n, event, actor, names, currency, target),
   };
   // Service charges name no actor in the title, so always say whose bill
   // it lands on; other types only when an admin acted for someone else.
@@ -293,7 +293,10 @@ String _otherLine(
   String actor,
   Map<String, String> names,
   MoneyFormat currency,
+  String target,
 ) => switch (event.type) {
+  // #4825 -- who asked for which whole place, never the bare type.
+  EventType.spaceReservation when target.isNotEmpty => l10n.eventSpaceReservationRequested(actor, target),
   EventType.paymentAttemptUnreadable =>
     _paymentAttemptUnreadableLine(l10n, event, names, currency),
   EventType.einvoiceOutcomeUnknown => _einvoiceOutcomeUnknownLine(l10n, event),
