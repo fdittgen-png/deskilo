@@ -132,6 +132,8 @@ insert into listed (sig, tables, reason) values
    'callable by the service role only'),
   ('set_space_rental_fees_v1(uuid,uuid,uuid,jsonb)', 'levels,offices',
    'writes or checks: returns nothing, or a refusal about what the caller acts on, under the billing right (#4690)'),
+  ('site_rental_book_v1(uuid,uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,jsonb)', 'levels',
+   'writes or checks: books every floor of one building through space_rental_book_v2, returns the reservations'' ids and the total, or a refusal, under the billing right (command_actor, #4994)'),
   ('space_rental_book_v1(uuid,uuid,uuid,uuid,uuid,timestamp with time zone,timestamp with time zone)', 'levels,offices',
    'writes or checks: returns the rental''s id and price, or a refusal about what the caller acts on, under the billing right (#4690)'),
   ('till_terminal_kiosk_v1(uuid,text)', 'desks,offices,reservations,seats',
