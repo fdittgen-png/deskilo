@@ -43,7 +43,9 @@ import '../domain/me_calendar_feed.dart';
 import '../domain/me_functions.dart';
 import '../providers/me_calendar_providers.dart';
 import 'desk/me_calendar_desk.dart';
+import 'kit/me_peek.dart';
 import 'me_calendar_feed_sheet.dart';
+import 'me_calendar_item_peek.dart';
 import 'me_calendar_rows.dart';
 import 'me_calendar_style.dart';
 import 'me_meeting_form.dart';
@@ -338,23 +340,15 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
       if (mounted) ref.invalidate(meCalendarProvider);
       return;
     }
-    final format = personalFormatOf(context);
-    await showDialog<void>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        title: Text(title),
-        content: Text([
-          meCalendarKindLabel(context.l10n, item.kind), item.business,
-          format.dateTime(item.at), if (item.until case final end?) format.time(end),
-        ].join(' · ')),
-        actions: [
-          const CloseButton(),
-          if (item.kind == MeCalendarKind.teaching && widget.openRecord != null)
-            TextButton(onPressed: () {
-              Navigator.of(dialog).pop();
-              unawaited(widget.openRecord!(context, ref, item));
-            }, child: Text(context.l10n.sessionRosterTitle)),
-        ],
+    // #4921 S9 -- seen in Me's peek, as every Me item is; a session taught offers its roster
+    final roster = widget.openRecord;
+    await MePeek.show<void>(
+      context,
+      builder: (_) => MeCalendarItemPeek(
+        item: item,
+        onRoster: item.kind == MeCalendarKind.teaching && roster != null
+            ? () => unawaited(roster(context, ref, item))
+            : null,
       ),
     );
   }
