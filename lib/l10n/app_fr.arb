@@ -14069,6 +14069,57 @@
   "libraryVisibilityPublic": "Tout le monde (la bibliothèque)",
   "libraryVisibilityShared": "Les personnes que j'invite",
   "libraryYours": "Vos modèles",
+  "lineNumberFix": "Corrigez d'abord les numéros de ligne",
+  "@lineNumberFix": {
+    "description": "#4996 a save refused while a line number is refused"
+  },
+  "lineNumberLabel": "N° de ligne",
+  "@lineNumberLabel": {
+    "description": "#4996 label of a quotation or order line's number field"
+  },
+  "lineNumberMoveDown": "Descendre la ligne {number}",
+  "@lineNumberMoveDown": {
+    "description": "#4996 tooltip of the move-down control of a line",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "lineNumberMoveUp": "Monter la ligne {number}",
+  "@lineNumberMoveUp": {
+    "description": "#4996 tooltip of the move-up control of a line",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "lineNumberNotDigits": "Chiffres uniquement",
+  "@lineNumberNotDigits": {
+    "description": "#4996 refusal: a typed line number holds something other than digits"
+  },
+  "lineNumberOutOfRange": "Un nombre de 1 à 9999, quatre chiffres au plus",
+  "@lineNumberOutOfRange": {
+    "description": "#4996 refusal: a line number is not 1 to 9999"
+  },
+  "lineNumberRenumber": "Renuméroter les lignes",
+  "@lineNumberRenumber": {
+    "description": "#4996 the action that sets every line number back to the series"
+  },
+  "lineNumberRenumbered": "Renumérotées pour faire de la place : {lines}",
+  "@lineNumberRenumbered": {
+    "description": "#4996 the note naming the lines an insert or move renumbered (from → to, joined)",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "lineNumberTaken": "Une autre ligne de ce document porte ce numéro",
+  "@lineNumberTaken": {
+    "description": "#4996 refusal: another line holds the same number by value"
+  },
   "lineUnitAddConversion": "Ajouter une conversion…",
   "@lineUnitAddConversion": {
     "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"
@@ -19628,6 +19679,10 @@
   "@reportCoaTitle": {
     "description": "#671 - report document text (reportCoaTitle)"
   },
+  "reportColLineNo": "N°",
+  "@reportColLineNo": {
+    "description": "#4996 column header of the line number on a printed quote or order"
+  },
   "reportColQty": "Qté",
   "@reportColQty": {
     "description": "French facture layout: line-table column headers (#482)"
@@ -22510,6 +22565,10 @@
   "@settingHintQuoteDefaultValidity": {
     "description": "#4291 hint of the setting quotes.default_validity_days"
   },
+  "settingHintQuoteLineNumberStep": "L'écart entre deux numéros de ligne d'un devis ou d'une commande client : un nouveau document numérote ses lignes de ce pas, du double, et ainsi de suite (0010, 0020 avec 10). Renuméroter remet chaque ligne sur cette série.",
+  "@settingHintQuoteLineNumberStep": {
+    "description": "#4996 hint of the setting quotes.line_number_step"
+  },
   "settingHintQuoteMaxValidity": "La durée la plus longue pendant laquelle un devis peut rester valable, à compter de sa date d’offre. Une validité plus longue est refusée à l’enregistrement du devis.",
   "@settingHintQuoteMaxValidity": {
     "description": "#4291 hint of the setting quotes.max_validity_days"
@@ -22835,6 +22894,10 @@
   "settingLabelQuoteDefaultValidity": "Validité par défaut d’un devis",
   "@settingLabelQuoteDefaultValidity": {
     "description": "#4291 label of the setting quotes.default_validity_days"
+  },
+  "settingLabelQuoteLineNumberStep": "Pas des numéros de ligne des devis et commandes",
+  "@settingLabelQuoteLineNumberStep": {
+    "description": "#4996 label of the setting quotes.line_number_step"
   },
   "settingLabelQuoteMaxValidity": "Validité maximale d’un devis",
   "@settingLabelQuoteMaxValidity": {

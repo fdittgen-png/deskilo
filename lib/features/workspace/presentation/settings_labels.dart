@@ -130,6 +130,7 @@ String _bankSettingLabel(AppLocalizations l10n, String key) => switch (key) {
 String _quoteSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'quotes.default_validity_days' => l10n.settingLabelQuoteDefaultValidity,
       'quotes.max_validity_days' => l10n.settingLabelQuoteMaxValidity,
+      'quotes.line_number_step' => l10n.settingLabelQuoteLineNumberStep,
       _ => _recordsSettingLabel(l10n, key),
     };
 
@@ -313,6 +314,7 @@ String? _bankSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'bank.match_window_days' => l10n.settingHintBankMatchWindowDays,
       'quotes.default_validity_days' => l10n.settingHintQuoteDefaultValidity,
       'quotes.max_validity_days' => l10n.settingHintQuoteMaxValidity,
+      'quotes.line_number_step' => l10n.settingHintQuoteLineNumberStep,
       'records.hosting_country' => l10n.settingHintRecordsHostingCountry,
       'records.invoice_originals_sweep' => l10n.settingHintRecordsInvoiceOriginalsSweep,
       'business.kind' => l10n.settingHintBusinessKind,

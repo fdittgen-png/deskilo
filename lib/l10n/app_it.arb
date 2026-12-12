@@ -14069,6 +14069,57 @@
   "libraryVisibilityPublic": "Tutti (la biblioteca)",
   "libraryVisibilityShared": "Le persone che invito",
   "libraryYours": "I suoi modelli",
+  "lineNumberFix": "Correggi prima i numeri di riga",
+  "@lineNumberFix": {
+    "description": "#4996 a save refused while a line number is refused"
+  },
+  "lineNumberLabel": "N. riga",
+  "@lineNumberLabel": {
+    "description": "#4996 label of a quotation or order line's number field"
+  },
+  "lineNumberMoveDown": "Sposta giù la riga {number}",
+  "@lineNumberMoveDown": {
+    "description": "#4996 tooltip of the move-down control of a line",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "lineNumberMoveUp": "Sposta su la riga {number}",
+  "@lineNumberMoveUp": {
+    "description": "#4996 tooltip of the move-up control of a line",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "lineNumberNotDigits": "Solo cifre",
+  "@lineNumberNotDigits": {
+    "description": "#4996 refusal: a typed line number holds something other than digits"
+  },
+  "lineNumberOutOfRange": "Un numero da 1 a 9999, al massimo quattro cifre",
+  "@lineNumberOutOfRange": {
+    "description": "#4996 refusal: a line number is not 1 to 9999"
+  },
+  "lineNumberRenumber": "Rinumera le righe",
+  "@lineNumberRenumber": {
+    "description": "#4996 the action that sets every line number back to the series"
+  },
+  "lineNumberRenumbered": "Rinumerate per fare spazio: {lines}",
+  "@lineNumberRenumbered": {
+    "description": "#4996 the note naming the lines an insert or move renumbered (from → to, joined)",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "lineNumberTaken": "Un'altra riga di questo documento ha questo numero",
+  "@lineNumberTaken": {
+    "description": "#4996 refusal: another line holds the same number by value"
+  },
   "lineUnitAddConversion": "Aggiungi una conversione…",
   "@lineUnitAddConversion": {
     "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"
@@ -19628,6 +19679,10 @@
   "@reportCoaTitle": {
     "description": "#671 - report document text (reportCoaTitle)"
   },
+  "reportColLineNo": "N.",
+  "@reportColLineNo": {
+    "description": "#4996 column header of the line number on a printed quote or order"
+  },
   "reportColQty": "Qtà",
   "@reportColQty": {
     "description": "French facture layout: line-table column headers (#482)"
@@ -22510,6 +22565,10 @@
   "@settingHintQuoteDefaultValidity": {
     "description": "#4291 hint of the setting quotes.default_validity_days"
   },
+  "settingHintQuoteLineNumberStep": "Lo scarto tra due numeri di riga di un preventivo o di un ordine: un nuovo documento numera le righe con questo passo, il doppio e così via (0010, 0020 con 10). Rinumera riporta ogni riga a questa serie.",
+  "@settingHintQuoteLineNumberStep": {
+    "description": "#4996 hint of the setting quotes.line_number_step"
+  },
   "settingHintQuoteMaxValidity": "Il periodo più lungo in cui un preventivo può restare valido, a partire dalla data dell’offerta. Una validità maggiore viene rifiutata al salvataggio del preventivo.",
   "@settingHintQuoteMaxValidity": {
     "description": "#4291 hint of the setting quotes.max_validity_days"
@@ -22835,6 +22894,10 @@
   "settingLabelQuoteDefaultValidity": "Validità predefinita di un preventivo",
   "@settingLabelQuoteDefaultValidity": {
     "description": "#4291 label of the setting quotes.default_validity_days"
+  },
+  "settingLabelQuoteLineNumberStep": "Passo dei numeri di riga di preventivi e ordini",
+  "@settingLabelQuoteLineNumberStep": {
+    "description": "#4996 label of the setting quotes.line_number_step"
   },
   "settingLabelQuoteMaxValidity": "Validità massima di un preventivo",
   "@settingLabelQuoteMaxValidity": {

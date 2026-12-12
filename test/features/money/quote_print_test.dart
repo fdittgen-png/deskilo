@@ -15,6 +15,7 @@ import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/payment_term_profile.dart';
 import 'package:deskilo/features/money/domain/quote_report.dart';
+import 'package:deskilo/features/money/domain/report_letter_layouts.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
@@ -286,6 +287,8 @@ void main() {
               line('B', '5000', '500', 10),
               line('C', '2000', '400', 20),
             ],
+            // #4996 -- the reader names each frozen line's number by its identity
+            'line_numbers': const {'L-A': '0010', 'L-B': '007', 'L-C': '0150'},
             'totals': const {'total_cents': 19900, 'currency': 'EUR'},
           },
         ],
@@ -323,6 +326,22 @@ void main() {
         {'rate': '10 %', 'net': '€50.00', 'amount': '€5.00'},
       ]);
       expect((data['lines']! as List).length, 3);
+    });
+
+    test('#4996 each printed line carries its number exactly as stored', () {
+      final quote = quoteOf();
+      expect([for (final l in quote.current!.lines) l.lineNo], ['0010', '007', '0150']);
+      final data = quoteReportData(
+        quote,
+        quote.current!,
+        customer: (name: 'Atelier Lumi', address: 'Pezenas'),
+        format: formats(),
+        issuedBy: 'Seller',
+      );
+      expect([for (final row in data['lines']! as List) (row as Map)['no']], ['0010', '007', '0150']);
+      final xml = defaultLetterLayoutXml('quote', const LetterStrings());
+      expect(xml, contains('{{ line.no }}'));
+      expect(xml, contains('<cell>No.</cell>'));
     });
 
     test('#4715 the builder leaves each payment clause empty for the print to fill', () {

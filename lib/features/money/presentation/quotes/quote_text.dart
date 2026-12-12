@@ -105,3 +105,9 @@ int? quoteLineNetMinor(StandaloneLine line) {
   if (quantity == null || price == null) return null;
   return (quantity * price).round();
 }
+
+/// #4996 -- a quotation's or an order's line as its pages show it: its number as stored, then its description.
+String numberedLineText(StandaloneLine line) => switch (line.lineNo) {
+  final no? when no.isNotEmpty => '$no  ${line.description}',
+  _ => line.description,
+};

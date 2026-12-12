@@ -134,8 +134,9 @@ LineNumbering? moveLineNumber(
   int to, {
   required int step,
 }) {
-  if (from == to || from < 0 || from >= numbers.length)
+  if (from == to || from < 0 || from >= numbers.length) {
     return LineNumbering(numbers);
+  }
   final rest = [...numbers]..removeAt(from);
   return insertLineNumber(rest, to.clamp(0, rest.length), step: step);
 }
@@ -148,8 +149,9 @@ List<String> renumberLines(int count, int step) =>
 ({int value, List<int> others})? _place(List<int> values, int at, int step) {
   final lo = at > 0 ? values[at - 1] : 0;
   final atEnd = at >= values.length;
-  if (atEnd && lo + step <= lineNumberMax)
+  if (atEnd && lo + step <= lineNumberMax) {
     return (value: lo + step, others: values);
+  }
   final hi = atEnd ? lineNumberMax + 1 : values[at];
   final mid = (lo + hi) ~/ 2;
   if (mid > lo && mid < hi) return (value: mid, others: values);

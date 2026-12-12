@@ -23693,6 +23693,41 @@ class AppLocalizationsIt extends AppLocalizations {
   String get libraryYours => 'I suoi modelli';
 
   @override
+  String get lineNumberFix => 'Correggi prima i numeri di riga';
+
+  @override
+  String get lineNumberLabel => 'N. riga';
+
+  @override
+  String lineNumberMoveDown(String number) {
+    return 'Sposta giù la riga $number';
+  }
+
+  @override
+  String lineNumberMoveUp(String number) {
+    return 'Sposta su la riga $number';
+  }
+
+  @override
+  String get lineNumberNotDigits => 'Solo cifre';
+
+  @override
+  String get lineNumberOutOfRange =>
+      'Un numero da 1 a 9999, al massimo quattro cifre';
+
+  @override
+  String get lineNumberRenumber => 'Rinumera le righe';
+
+  @override
+  String lineNumberRenumbered(String lines) {
+    return 'Rinumerate per fare spazio: $lines';
+  }
+
+  @override
+  String get lineNumberTaken =>
+      'Un\'altra riga di questo documento ha questo numero';
+
+  @override
   String get lineUnitAddConversion => 'Aggiungi una conversione…';
 
   @override
@@ -34788,6 +34823,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportCoaTitle => 'Piano dei conti — anteprima';
 
   @override
+  String get reportColLineNo => 'N.';
+
+  @override
   String get reportColQty => 'Qtà';
 
   @override
@@ -38817,6 +38855,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Per quanti giorni un nuovo preventivo resta valido quando l’autore non indica una data di fine. Mai oltre la validità massima.';
 
   @override
+  String get settingHintQuoteLineNumberStep =>
+      'Lo scarto tra due numeri di riga di un preventivo o di un ordine: un nuovo documento numera le righe con questo passo, il doppio e così via (0010, 0020 con 10). Rinumera riporta ogni riga a questa serie.';
+
+  @override
   String get settingHintQuoteMaxValidity =>
       'Il periodo più lungo in cui un preventivo può restare valido, a partire dalla data dell’offerta. Una validità maggiore viene rifiutata al salvataggio del preventivo.';
 
@@ -39383,6 +39425,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelQuoteDefaultValidity =>
       'Validità predefinita di un preventivo';
+
+  @override
+  String get settingLabelQuoteLineNumberStep =>
+      'Passo dei numeri di riga di preventivi e ordini';
 
   @override
   String get settingLabelQuoteMaxValidity =>

@@ -5,6 +5,7 @@ import 'package:deskilo/core/settings/setting_defaults.g.dart';
 import 'package:deskilo/core/settings/settings.dart';
 import 'package:deskilo/features/money/domain/line_numbering.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
+import 'package:deskilo/features/money/domain/standalone_missing.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -207,4 +208,22 @@ void main() {
     expect(back.withLineId('x').lineNo, '007');
     expect(line.copyWith(description: 'Office').lineNo, '007');
   });
+
+  test(
+    'the server names the same three reasons, read as the line\'s own facts',
+    () {
+      expect(
+        standaloneLineMissing('line_2_line_no_taken')?.fact,
+        StandaloneLineFact.lineNoTaken,
+      );
+      expect(
+        standaloneLineMissing('line_1_line_no_digits')?.fact,
+        StandaloneLineFact.lineNoDigits,
+      );
+      expect(
+        standaloneLineMissing('line_1_line_no_range')?.fact,
+        StandaloneLineFact.lineNoRange,
+      );
+    },
+  );
 }

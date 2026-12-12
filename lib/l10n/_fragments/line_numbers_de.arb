@@ -1,0 +1,65 @@
+{
+  "lineNumberLabel": "Positionsnr.",
+  "@lineNumberLabel": {
+    "description": "#4996 label of a quotation or order line's number field"
+  },
+  "lineNumberMoveUp": "Position {number} nach oben",
+  "@lineNumberMoveUp": {
+    "description": "#4996 tooltip of the move-up control of a line",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "lineNumberMoveDown": "Position {number} nach unten",
+  "@lineNumberMoveDown": {
+    "description": "#4996 tooltip of the move-down control of a line",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "lineNumberRenumber": "Positionen neu nummerieren",
+  "@lineNumberRenumber": {
+    "description": "#4996 the action that sets every line number back to the series"
+  },
+  "lineNumberRenumbered": "Neu nummeriert, um Platz zu schaffen: {lines}",
+  "@lineNumberRenumbered": {
+    "description": "#4996 the note naming the lines an insert or move renumbered (from → to, joined)",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "lineNumberNotDigits": "Nur Ziffern",
+  "@lineNumberNotDigits": {
+    "description": "#4996 refusal: a typed line number holds something other than digits"
+  },
+  "lineNumberOutOfRange": "Eine Zahl von 1 bis 9999, höchstens vier Ziffern",
+  "@lineNumberOutOfRange": {
+    "description": "#4996 refusal: a line number is not 1 to 9999"
+  },
+  "lineNumberTaken": "Eine andere Position dieses Dokuments hat diese Nummer",
+  "@lineNumberTaken": {
+    "description": "#4996 refusal: another line holds the same number by value"
+  },
+  "lineNumberFix": "Zuerst die Positionsnummern korrigieren",
+  "@lineNumberFix": {
+    "description": "#4996 a save refused while a line number is refused"
+  },
+  "reportColLineNo": "Nr.",
+  "@reportColLineNo": {
+    "description": "#4996 column header of the line number on a printed quote or order"
+  },
+  "settingLabelQuoteLineNumberStep": "Schrittweite der Positionsnummern von Angeboten und Aufträgen",
+  "@settingLabelQuoteLineNumberStep": {
+    "description": "#4996 label of the setting quotes.line_number_step"
+  },
+  "settingHintQuoteLineNumberStep": "Der Abstand zwischen zwei Positionsnummern eines Angebots oder Auftrags: Ein neues Dokument nummeriert seine Positionen in diesem Schritt, dem Doppelten und so weiter (0010, 0020 bei 10). Neu nummerieren setzt jede Position auf diese Reihe zurück.",
+  "@settingHintQuoteLineNumberStep": {
+    "description": "#4996 hint of the setting quotes.line_number_step"
+  }
+}

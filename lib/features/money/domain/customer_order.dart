@@ -78,7 +78,7 @@ class OrderRevision {
       buyerReference: r.stringOr('buyer_reference'),
       notes: r.stringOr('notes'),
       lines: confirmed
-          ? [for (final l in frozen) frozenQuoteLine(l)]
+          ? [for (final l in frozen) frozenQuoteLine(l, numbers: lineNumbersOf(r))]
           : r.objects('lines', StandaloneLine.fromJson),
       amounts: [for (final l in frozen) QuoteLineAmounts.of(l)],
       totals: r.objectOrNull('totals') == null ? null : QuoteTotals.fromJson(r.objectOrNull('totals')!),

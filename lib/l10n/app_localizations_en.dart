@@ -23501,6 +23501,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryYours => 'Your templates';
 
   @override
+  String get lineNumberFix => 'Correct the line numbers first';
+
+  @override
+  String get lineNumberLabel => 'Line no.';
+
+  @override
+  String lineNumberMoveDown(String number) {
+    return 'Move line $number down';
+  }
+
+  @override
+  String lineNumberMoveUp(String number) {
+    return 'Move line $number up';
+  }
+
+  @override
+  String get lineNumberNotDigits => 'Digits only';
+
+  @override
+  String get lineNumberOutOfRange =>
+      'A number from 1 to 9999, four digits at most';
+
+  @override
+  String get lineNumberRenumber => 'Renumber lines';
+
+  @override
+  String lineNumberRenumbered(String lines) {
+    return 'Renumbered to make room: $lines';
+  }
+
+  @override
+  String get lineNumberTaken => 'Another line of this document has this number';
+
+  @override
   String get lineUnitAddConversion => 'Add a conversion…';
 
   @override
@@ -34496,6 +34530,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportCoaTitle => 'Chart of accounts — preview';
 
   @override
+  String get reportColLineNo => 'No.';
+
+  @override
   String get reportColQty => 'Qty';
 
   @override
@@ -38489,6 +38526,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How many days a new quote stays valid when its author states no end date. Never more than the longest validity.';
 
   @override
+  String get settingHintQuoteLineNumberStep =>
+      'The gap between two line numbers of a quotation or a sales order: a new document numbers its lines this step, twice it and so on (0010, 0020 with 10). Renumber sets every line back to that series.';
+
+  @override
   String get settingHintQuoteMaxValidity =>
       'The longest a quote may stay valid, counted from its offer date. A longer validity is refused when the quote is saved.';
 
@@ -39030,6 +39071,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelQuoteDefaultValidity => 'Default validity of a quote';
+
+  @override
+  String get settingLabelQuoteLineNumberStep =>
+      'Line number step of quotes and orders';
 
   @override
   String get settingLabelQuoteMaxValidity => 'Longest validity of a quote';

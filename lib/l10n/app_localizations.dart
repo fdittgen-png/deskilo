@@ -37137,6 +37137,60 @@ abstract class AppLocalizations {
   /// **'Your templates'**
   String get libraryYours;
 
+  /// #4996 a save refused while a line number is refused
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the line numbers first'**
+  String get lineNumberFix;
+
+  /// #4996 label of a quotation or order line's number field
+  ///
+  /// In en, this message translates to:
+  /// **'Line no.'**
+  String get lineNumberLabel;
+
+  /// #4996 tooltip of the move-down control of a line
+  ///
+  /// In en, this message translates to:
+  /// **'Move line {number} down'**
+  String lineNumberMoveDown(String number);
+
+  /// #4996 tooltip of the move-up control of a line
+  ///
+  /// In en, this message translates to:
+  /// **'Move line {number} up'**
+  String lineNumberMoveUp(String number);
+
+  /// #4996 refusal: a typed line number holds something other than digits
+  ///
+  /// In en, this message translates to:
+  /// **'Digits only'**
+  String get lineNumberNotDigits;
+
+  /// #4996 refusal: a line number is not 1 to 9999
+  ///
+  /// In en, this message translates to:
+  /// **'A number from 1 to 9999, four digits at most'**
+  String get lineNumberOutOfRange;
+
+  /// #4996 the action that sets every line number back to the series
+  ///
+  /// In en, this message translates to:
+  /// **'Renumber lines'**
+  String get lineNumberRenumber;
+
+  /// #4996 the note naming the lines an insert or move renumbered (from → to, joined)
+  ///
+  /// In en, this message translates to:
+  /// **'Renumbered to make room: {lines}'**
+  String lineNumberRenumbered(String lines);
+
+  /// #4996 refusal: another line holds the same number by value
+  ///
+  /// In en, this message translates to:
+  /// **'Another line of this document has this number'**
+  String get lineNumberTaken;
+
   /// #4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet
   ///
   /// In en, this message translates to:
@@ -54837,6 +54891,12 @@ abstract class AppLocalizations {
   /// **'Chart of accounts — preview'**
   String get reportCoaTitle;
 
+  /// #4996 column header of the line number on a printed quote or order
+  ///
+  /// In en, this message translates to:
+  /// **'No.'**
+  String get reportColLineNo;
+
   /// French facture layout: line-table column headers (#482)
   ///
   /// In en, this message translates to:
@@ -61058,6 +61118,12 @@ abstract class AppLocalizations {
   /// **'How many days a new quote stays valid when its author states no end date. Never more than the longest validity.'**
   String get settingHintQuoteDefaultValidity;
 
+  /// #4996 hint of the setting quotes.line_number_step
+  ///
+  /// In en, this message translates to:
+  /// **'The gap between two line numbers of a quotation or a sales order: a new document numbers its lines this step, twice it and so on (0010, 0020 with 10). Renumber sets every line back to that series.'**
+  String get settingHintQuoteLineNumberStep;
+
   /// #4291 hint of the setting quotes.max_validity_days
   ///
   /// In en, this message translates to:
@@ -61951,6 +62017,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Default validity of a quote'**
   String get settingLabelQuoteDefaultValidity;
+
+  /// #4996 label of the setting quotes.line_number_step
+  ///
+  /// In en, this message translates to:
+  /// **'Line number step of quotes and orders'**
+  String get settingLabelQuoteLineNumberStep;
 
   /// #4291 label of the setting quotes.max_validity_days
   ///
