@@ -28403,6 +28403,7 @@
       }
     }
   },
+  "tillOfflineReportSession": "Session hors ligne depuis {since}",
   "tillOfflineReportTitle": "Ventes hors ligne envoyées",
   "@tillOfflineReportTitle": {
     "description": "#4373 the answer of the send: title"

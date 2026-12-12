@@ -28403,6 +28403,7 @@
       }
     }
   },
+  "tillOfflineReportSession": "Sitzung offline seit {since}",
   "tillOfflineReportTitle": "Offline-Verkäufe gesendet",
   "@tillOfflineReportTitle": {
     "description": "#4373 the answer of the send: title"

@@ -49528,6 +49528,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String tillOfflineReportSession(String since) {
+    return 'Sessione offline dal $since';
+  }
+
+  @override
   String get tillOfflineReportTitle => 'Vendite offline inviate';
 
   @override

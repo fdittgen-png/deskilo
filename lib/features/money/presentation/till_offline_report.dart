@@ -10,6 +10,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/open_modal.dart';
+import '../domain/till_offline_sync.dart';
 import 'till_offline_mode.dart';
 import 'till_text.dart';
 
@@ -27,7 +28,8 @@ Future<void> showOfflineReport(BuildContext context, OfflineReport report) => sh
   ),
 );
 
-/// The words of the answer, one line each.
+/// The words of the answer, one line each; #4941 -- session by session when more than one session was sent, each under when it
+/// went offline, so two sales 1 and two lists of missing numbers are never mixed.
 class _OfflineReportBody extends StatelessWidget {
   const _OfflineReportBody({required this.report});
 
@@ -35,20 +37,53 @@ class _OfflineReportBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final failure = report.failure;
+    final sessions = report.sessions;
+    if (sessions.length == 1) return _SessionLines(session: sessions.single);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (report.accepted > 0) Text(l10n.tillOfflineReportAccepted(report.accepted), key: const ValueKey('till-offline-accepted')),
-        for (final r in report.refused) ...[
+        for (var i = 0; i < sessions.length; i++) ...[
+          if (i > 0) const SizedBox(height: AppSpacing.md),
+          _SessionLines(key: ValueKey('till-offline-session-$i'), session: sessions[i], titled: true),
+        ],
+      ],
+    );
+  }
+}
+
+/// What came of one session's send.
+class _SessionLines extends StatelessWidget {
+  const _SessionLines({super.key, required this.session, this.titled = false});
+
+  final OfflineSessionSync session;
+  final bool titled;
+
+  String _since(BuildContext context, DateTime at) {
+    final local = at.toLocal();
+    final m = MaterialLocalizations.of(context);
+    return '${m.formatShortDate(local)} ${m.formatTimeOfDay(TimeOfDay.fromDateTime(local))}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final failure = session.failure;
+    final since = session.offlineSince;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (titled && since != null)
+          Text(l10n.tillOfflineReportSession(_since(context, since)), key: const ValueKey('till-offline-session-title'), style: Theme.of(context).textTheme.titleSmall),
+        if (session.acceptedCount > 0) Text(l10n.tillOfflineReportAccepted(session.acceptedCount), key: const ValueKey('till-offline-accepted')),
+        for (final r in session.refused) ...[
           const SizedBox(height: AppSpacing.sm),
           Text(l10n.tillOfflineReportRefused(r.seq, tillOfflineReasonText(l10n, r.refusal)), key: ValueKey('till-offline-refused-${r.seq}')),
         ],
-        if (report.gaps.isNotEmpty) ...[
+        if (session.gaps.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.sm),
-          Text(l10n.tillOfflineGaps(report.gaps.join(', ')), key: const ValueKey('till-offline-gaps')),
+          Text(l10n.tillOfflineGaps(session.gaps.join(', ')), key: const ValueKey('till-offline-gaps')),
         ],
         if (failure != null) ...[
           const SizedBox(height: AppSpacing.sm),
@@ -58,9 +93,9 @@ class _OfflineReportBody extends StatelessWidget {
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
         ],
-        if (report.kept > 0) ...[
+        if (session.kept > 0) ...[
           const SizedBox(height: AppSpacing.sm),
-          Text(l10n.tillOfflineKept(report.kept), key: const ValueKey('till-offline-kept')),
+          Text(l10n.tillOfflineKept(session.kept), key: const ValueKey('till-offline-kept')),
         ],
       ],
     );

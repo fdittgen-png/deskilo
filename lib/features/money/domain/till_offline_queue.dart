@@ -17,9 +17,11 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import '../../../core/trace/trace_logger.dart';
 import 'till_offline.dart';
 import 'till_offline_store.dart';
+import 'till_offline_sync.dart';
 import 'till_quantity.dart';
 
 export 'till_offline_store.dart';
+export 'till_offline_sync.dart' show OfflineSessionSync, OfflineSyncNoProgress;
 
 /// One line the till asks to ring up offline: an item and its exact quantity text.
 class OfflineBasketLine {
@@ -27,16 +29,6 @@ class OfflineBasketLine {
 
   final String itemId;
   final String quantity;
-}
-
-/// The sales and numbers of one till session on this device.
-class _Lane {
-  _Lane(this.sessionId);
-
-  final String sessionId;
-  int nextSeq = 1;
-  DateTime? since;
-  final List<OfflineSale> pending = [];
 }
 
 class TillOfflineQueue {
@@ -55,7 +47,7 @@ class TillOfflineQueue {
 
   String? _deviceId;
   String? _current;
-  final Map<String, _Lane> _lanes = {};
+  final Map<String, OfflineLane> _lanes = {};
   final Map<String, OfflinePrice> _prices = {};
   bool _loaded = false;
 
@@ -87,7 +79,7 @@ class TillOfflineQueue {
   /// What the sales waiting add up to: the cash that is in the drawer and not yet on the server (every session of the device).
   int get pendingKeptMinor => _lanes.values.fold(0, (a, l) => a + l.pending.fold(0, (b, s) => b + s.totalMinor));
 
-  _Lane? get _lane => _current == null ? null : _lanes[_current];
+  OfflineLane? get _lane => _current == null ? null : _lanes[_current];
 
   Future<void> load() async {
     if (_loaded && !_uncertain) return;
@@ -155,7 +147,7 @@ class TillOfflineQueue {
 
   // #4962 -- a lane holds each sale once, a number per sale, its next number after them, and its offline time when sales wait.
   // Repairing keeps what it can tell apart and holds back two different sales under one number.
-  void _checkLane(_Lane lane, bool repair) {
+  void _checkLane(OfflineLane lane, bool repair) {
     final ids = <String>{};
     final unique = lane.pending.every((s) => ids.add(s.requestId));
     // a sale written twice is one sale; two different sales under one number are ambiguous
@@ -183,7 +175,7 @@ class TillOfflineQueue {
     final twice = _lanes[id];
     if (twice != null && !repair) throw const OfflineStoreUnreadable(OfflineUnreadableKind.inconsistent);
     // a session written twice is one session when repaired: its sales together, its later number and earlier time
-    final lane = twice ?? _Lane(id);
+    final lane = twice ?? OfflineLane(id);
     final next = j.intOrNull('next_seq') ?? 1;
     final at = since == null ? null : DateTime.parse(since).toUtc();
     lane
@@ -192,6 +184,15 @@ class TillOfflineQueue {
     for (final s in j.listOrAbsent('sales')) {
       lane.pending.add(OfflineSale.fromJson(s));
     }
+    for (final r in j.listOrAbsent('told')) {
+      lane.told.add(OfflineSaleResult.fromJson(r));
+    }
+    lane.gaps = [
+      for (final g in j.listOrAbsent('gaps'))
+        if (g is int) g else throw const FormatException('offline gap'),
+    ];
+    final told = j.stringOrNull('told_since');
+    lane.toldSince = told == null ? null : DateTime.parse(told).toUtc();
     _lanes[id] = lane;
   }
 
@@ -269,6 +270,9 @@ class TillOfflineQueue {
           'next_seq': l.nextSeq,
           'offline_since': l.since?.toUtc().toIso8601String(),
           'sales': [for (final s in l.pending) s.toJson()],
+          if (l.told.isNotEmpty) 'told': [for (final r in l.told) r.toJson()],
+          if (l.gaps.isNotEmpty) 'gaps': l.gaps,
+          if (l.toldSince != null) 'told_since': l.toldSince!.toUtc().toIso8601String(),
         },
     ],
   });
@@ -345,7 +349,7 @@ class TillOfflineQueue {
   Future<void> goOffline({required String sessionId, required DateTime now}) async {
     await load();
     await _save(() {
-      _lanes.putIfAbsent(sessionId, () => _Lane(sessionId)).since ??= now.toUtc();
+      _lanes.putIfAbsent(sessionId, () => OfflineLane(sessionId)).since ??= now.toUtc();
       _current = sessionId;
     });
   }
@@ -419,59 +423,58 @@ class TillOfflineQueue {
     });
   }
 
-  /// Sends what waits, session by session and in order, [_batch] at a time. A connection that fails throws and leaves what was not
-  /// answered where it was (the same request ids go again); once the server has answered a sale, accepted or refused, it leaves the
-  /// device. A session the server refuses as a whole (it was closed) keeps its sales and does not hold the others back; its error is
-  /// thrown when every session has been tried. Returns the answers, or null when there was nothing to send.
-  Future<OfflineSyncAnswer?> sync(TillOfflinePort port, {required String workspaceId, required int minorDigits}) async {
+  /// Sends what waits, session by session and in order, [_batch] at a time, under the request id each sale was made with. Once the
+  /// server has answered a sale, accepted or refused, it leaves the device; the rest goes again under the same ids. #4941 -- every
+  /// session is tried and reported on its own: its answers, the numbers the server last found missing in it, and why its send
+  /// stopped (a closed session, a lost connection), which never holds the other sessions back. What the server answered is kept on
+  /// the device until it has been read ([reported]). Returns every session with something to say, or null when nothing was sent.
+  Future<List<OfflineSessionSync>?> sync(TillOfflinePort port, {required String workspaceId, required int minorDigits}) async {
     await load();
-    final tally = _SyncTally();
-    var sent = false;
-    Object? failure;
-    StackTrace? failureTrace;
-    try {
-      for (final lane in _lanes.values.where((l) => l.pending.isNotEmpty && l.since != null).toList()) {
-        sent = true;
-        try {
-          await _syncLane(lane, port, workspaceId, minorDigits, tally);
-        } on Object catch (e, st) {
-          TraceLogger.instance.warn('money', 'the offline sales of a session could not be sent', error: e, stackTrace: st);
-          failure ??= e;
-          failureTrace ??= st;
+    final sends = <String, OfflineLaneSend>{};
+    for (final lane in _lanes.values.where((l) => l.pending.isNotEmpty && l.since != null).toList()) {
+      sends[lane.sessionId] = await sendOfflineSession(
+        port,
+        workspaceId: workspaceId,
+        sessionId: lane.sessionId,
+        offlineSince: lane.since!,
+        sales: List.of(lane.pending),
+        minorDigits: minorDigits,
+        batch: _batch,
+      );
+    }
+    if (sends.isEmpty) return null;
+    await _save(() {
+      for (final lane in _lanes.values) {
+        final send = sends[lane.sessionId];
+        if (send != null && (send.results.isNotEmpty || send.gaps != null)) {
+          lane.toldSince ??= lane.since;
+          lane.pending.removeWhere((s) => send.answered.contains(s.requestId));
+          lane.told
+            ..removeWhere((r) => send.answered.contains(r.requestId))
+            ..addAll(send.results);
+          lane.gaps = send.gaps ?? lane.gaps;
         }
+        if (lane.pending.isEmpty) lane.since = null;
       }
-    } finally {
-      // what the server answered has left the device even when a later batch failed; the rest goes again under its request ids
-      await _save(() {
-        for (final lane in _lanes.values) {
-          lane.pending.removeWhere((s) => tally.answered.contains(s.requestId));
-          if (lane.pending.isEmpty) lane.since = null;
-        }
-      });
-    }
-    if (failure != null) Error.throwWithStackTrace(failure, failureTrace!);
-    return sent ? OfflineSyncAnswer(results: tally.results, gaps: tally.gaps.toList()..sort()) : null;
+    });
+    return [
+      for (final lane in _lanes.values)
+        if (sends.containsKey(lane.sessionId) || lane.unread) lane.report(failure: sends[lane.sessionId]?.failure),
+    ];
   }
 
-  Future<void> _syncLane(_Lane lane, TillOfflinePort port, String workspaceId, int minorDigits, _SyncTally tally) async {
-    while (lane.pending.isNotEmpty) {
-      final batch = lane.pending.take(_batch).toList();
-      final answer = await port.sync(workspaceId, sessionId: lane.sessionId, offlineSince: lane.since!, sales: batch, minorDigits: minorDigits);
-      final answered = {for (final r in answer.results) r.requestId};
-      if (answered.isEmpty) break;
-      lane.pending.removeWhere((s) => answered.contains(s.requestId));
-      tally.answered.addAll(answered);
-      tally.results.addAll(answer.results);
-      tally.gaps
-        ..clear()
-        ..addAll(answer.gaps);
-    }
-  }
-}
+  /// #4941 -- what the server answered and has not been read yet, session by session (it survives closing the app).
+  List<OfflineSessionSync> get unread => [for (final lane in _lanes.values) if (lane.unread) lane.report()];
 
-/// What a send collected: the server's answers, the request ids it answered, and the gaps it saw.
-class _SyncTally {
-  final results = <OfflineSaleResult>[];
-  final answered = <String>{};
-  final gaps = <int>{};
+  /// #4941 -- [shown] has been read: its answers and gaps leave the device; an answer that came after it stays.
+  Future<void> reported(List<OfflineSessionSync> shown) => _save(() {
+    for (final s in shown) {
+      final lane = _lanes[s.sessionId];
+      if (lane == null) continue;
+      final ids = {for (final r in s.results) r.requestId};
+      lane.told.removeWhere((r) => ids.contains(r.requestId));
+      if (lane.gaps.join(',') == s.gaps.join(',')) lane.gaps = const [];
+      if (!lane.unread) lane.toldSince = null;
+    }
+  });
 }
