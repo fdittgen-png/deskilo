@@ -135,11 +135,11 @@ const List<RouteRule> routeRules = [
   // #2833 — the availability search over the businesses Discover lists; opened from Discover.
   RouteRule('/discover-availability', RouteClass.publicEntry, openedFrom: '/discover', measure: PageMeasure.form),
   // #2211 — a published public profile, readable signed in or not.
-  RouteRule('/p/:id', RouteClass.publicEntry),
+  RouteRule('/p/:id', RouteClass.publicEntry, measure: PageMeasure.reading),
   RouteRule('/connections', RouteClass.nativeAccount),
   RouteRule('/account-messages', RouteClass.nativeAccount),
   RouteRule('/settings/public-page', RouteClass.workspace, namesRole: true, place: 'drawer-setup-guide', measure: PageMeasure.form),
-  RouteRule('/auth', RouteClass.publicEntry),
+  RouteRule('/auth', RouteClass.publicEntry, measure: PageMeasure.reading),
   // #3235 — the demo entry: public, for a signed-in person too.
   RouteRule('/demo', RouteClass.publicEntry),
   RouteRule('/help', RouteClass.publicEntry),
@@ -150,11 +150,11 @@ const List<RouteRule> routeRules = [
   // signed-out pages and a consent step.
   RouteRule('/business-privacy', RouteClass.workspace, place: 'drawer-privacy', measure: PageMeasure.work),
   RouteRule('/business-task-wizard', RouteClass.workspace, place: 'drawer-task-wizard', measure: PageMeasure.work),
-  RouteRule('/server', RouteClass.publicEntry),
-  RouteRule(kSchemaUpdateRoute, RouteClass.publicEntry),
+  RouteRule('/server', RouteClass.publicEntry, measure: PageMeasure.reading),
+  RouteRule(kSchemaUpdateRoute, RouteClass.publicEntry, measure: PageMeasure.reading),
   RouteRule(kAppUpdateRoute, RouteClass.publicEntry, measure: PageMeasure.reading),
   RouteRule('/server/new-instance', RouteClass.operator, measure: PageMeasure.reading),
-  RouteRule('/consent', RouteClass.nativeAccount),
+  RouteRule('/consent', RouteClass.nativeAccount, measure: PageMeasure.reading),
   RouteRule('/profiles', RouteClass.nativeAccount),
   RouteRule('/applications', RouteClass.nativeAccount),
   // #1865 — the account's own recordings on this device.
@@ -206,9 +206,9 @@ const List<RouteRule> routeRules = [
   RouteRule('/money/settlement', RouteClass.workspace, namesRole: true, place: 'drawer-tab-${ShellBranch.money}', measure: PageMeasure.work),
   RouteRule('/account-activity/history', RouteClass.nativeAccount, measure: PageMeasure.reading), // a history is read, line after line
   RouteRule('/help/support-bundle', RouteClass.publicEntry, measure: PageMeasure.reading),
-  RouteRule('/server/new-instance/first-start', RouteClass.operator),
-  RouteRule('/onboarding', RouteClass.nativeAccount),
-  RouteRule('/scan-join', RouteClass.nativeAccount),
+  RouteRule('/server/new-instance/first-start', RouteClass.operator, measure: PageMeasure.reading),
+  RouteRule('/onboarding', RouteClass.nativeAccount, measure: PageMeasure.reading),
+  RouteRule('/scan-join', RouteClass.nativeAccount, measure: PageMeasure.reading),
   RouteRule('/mcp/confirm/:id', RouteClass.nativeAccount),
   RouteRule('/oauth/consent', RouteClass.nativeAccount),
   RouteRule('/assistants', RouteClass.nativeAccount),
