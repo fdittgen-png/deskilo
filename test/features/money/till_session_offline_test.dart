@@ -221,7 +221,7 @@ void main() {
 
   test('a store that cannot be read stops offline selling: the pricing fails as it did, and recovery drops the store', () async {
     final x = await make();
-    x.store.text = '{"v": 9}';
+    x.store.text = 'not the offline state'; // #4962: a newer app's state is never discarded; text that is not ours is
     final fresh = TillOfflineQueue(store: x.store, newRequestId: () => 'id-${++n}');
     final session = TillSession(port: x.server, workspaceId: 'w', requestIds: () => 'req-${++n}')..tillId = 'till-1';
     addTearDown(session.dispose);

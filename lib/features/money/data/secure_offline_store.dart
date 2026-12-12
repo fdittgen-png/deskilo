@@ -51,6 +51,17 @@ class SecureOfflineStore implements OfflineStore {
     return true;
   });
 
+  /// #4962 -- the copy and its note go under the first free number: an earlier copy is never written over.
+  @override
+  Future<void> keepAside(String raw, String note) => _inTurn(() async {
+    var n = 1;
+    while (await _secrets.read('$_key.aside.$n') != null) {
+      n++;
+    }
+    await _secrets.write('$_key.aside.$n.note', note);
+    await _secrets.write('$_key.aside.$n', raw);
+  });
+
   @override
   Future<void> wipe() => _inTurn(() async {
     await _secrets.delete(_key);

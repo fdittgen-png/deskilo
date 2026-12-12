@@ -53,6 +53,18 @@ class FaultyOfflineStore implements OfflineStore {
     return true;
   }
 
+  /// What was kept aside, with its note, in order.
+  final List<(String raw, String note)> aside = [];
+
+  /// A copy kept aside fails: the device has no room.
+  bool asideFails = false;
+
+  @override
+  Future<void> keepAside(String raw, String note) async {
+    if (asideFails) throw StateError('no room');
+    aside.add((raw, note));
+  }
+
   @override
   Future<void> wipe() async {
     text = null;
