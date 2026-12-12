@@ -36,7 +36,7 @@ import '../providers/session_booking_providers.dart';
 
 class SessionBookingScreen extends ConsumerWidget {
   const SessionBookingScreen({super.key, this.query = const {}});
-  final Map<String,String> query;
+  final Map<String, String> query;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -46,7 +46,15 @@ class SessionBookingScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: PageTitle(l10n.sessionBookingTitle),
-        actions: [IconButton(icon: const Icon(Icons.calendar_today_outlined), tooltip: l10n.sessionBookingTitle, onPressed: () => context.go('/calendar')), const SessionHoldingsButton(), HelpDot(l10n.sessionBookingTitle, anchor: HelpAnchor.sessionBooking)],
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.calendar_today_outlined),
+            tooltip: l10n.sessionBookingTitle,
+            onPressed: () => context.go('/calendar'),
+          ),
+          const SessionHoldingsButton(),
+          HelpDot(l10n.sessionBookingTitle, anchor: HelpAnchor.sessionBooking),
+        ],
       ),
       body: workspaceId == null || memberId == null
           ? const SizedBox.shrink()
@@ -60,7 +68,7 @@ class SessionBookingScreen extends ConsumerWidget {
 
 class _Sessions extends ConsumerStatefulWidget {
   const _Sessions({required this.workspaceId, required this.memberId, required this.query});
-  final Map<String,String> query;
+  final Map<String, String> query;
 
   final String workspaceId;
   final String memberId;
@@ -105,13 +113,19 @@ class _SessionsState extends ConsumerState<_Sessions> {
     );
   }
 
-  Widget _table(BuildContext context, List<BookableSession> sessions, Map<String, MySessionBooking> mine,
-      Map<String, String> teachers) {
+  Widget _table(
+    BuildContext context,
+    List<BookableSession> sessions,
+    Map<String, MySessionBooking> mine,
+    Map<String, String> teachers,
+  ) {
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
     DateTime dateOf(BookableSession s) => DateUtils.dateOnly(format.wall(s.startsAt));
     final focus = widget.query['session'];
-    final exact = _focused && focus != null ? sessions.where((s) => s.id == focus || mine[s.id]?.id == focus).toList() : const <BookableSession>[];
+    final exact = _focused && focus != null
+        ? sessions.where((s) => s.id == focus || mine[s.id]?.id == focus).toList()
+        : const <BookableSession>[];
     final counts = <DateTime, int>{};
     for (final s in sessions) {
       counts.update(dateOf(s), (n) => n + 1, ifAbsent: () => 1);
@@ -125,32 +139,47 @@ class _SessionsState extends ConsumerState<_Sessions> {
       children: [
         if (exact.isNotEmpty)
           ActionChip(label: Text(l10n.calendarDeskAll), onPressed: () => setState(() => _focused = false))
-        else Text(l10n.sessionBookingSubtitle),
+        else
+          Text(l10n.sessionBookingSubtitle),
         if (days.length > 1 && exact.isEmpty)
           EdgeFadeScroll(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-            child: Row(children: [
-              for (final day in <DateTime?>[null, ...days])
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-                  child: ChoiceChip(
-                    key: ValueKey('class-date-$day'),
-                    showCheckmark: false,
-                    selected: day == selected,
-                    label: Text(day == null ? l10n.calendarDeskAll : format.dates(DateShape.weekdayMonthDay).format(day)),
-                    avatar: CircleAvatar(child: Text('${counts[day] ?? sessions.length}')),
-                    onSelected: (choose) => setState(() => _day = choose ? day : null),
+            child: Row(
+              children: [
+                for (final day in <DateTime?>[null, ...days])
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+                    child: ChoiceChip(
+                      key: ValueKey('class-date-$day'),
+                      showCheckmark: false,
+                      selected: day == selected,
+                      label: Text(
+                        day == null ? l10n.calendarDeskAll : format.dates(DateShape.weekdayMonthDay).format(day),
+                      ),
+                      avatar: CircleAvatar(child: Text('${counts[day] ?? sessions.length}')),
+                      onSelected: (choose) => setState(() => _day = choose ? day : null),
+                    ),
                   ),
-                ),
-            ]),
+              ],
+            ),
           ),
         const FormGap(),
         Expanded(
           child: RecordsTable<BookableSession>(
             tableId: 'session-booking',
-            rows: exact.isNotEmpty ? exact : selected == null ? sessions : sessions.where((s) => dateOf(s) == selected).toList(),
+            rows: exact.isNotEmpty
+                ? exact
+                : selected == null
+                ? sessions
+                : sessions.where((s) => dateOf(s) == selected).toList(),
             keyOf: (s) => s.id,
-            searchText: (s) => [format.shortDate(s.startsAt), format.time(s.startsAt), s.serviceName, s.roomName, ?teachers[s.practitionerId]].join(' '),
+            searchText: (s) => [
+              format.shortDate(s.startsAt),
+              format.time(s.startsAt),
+              s.serviceName,
+              s.roomName,
+              ?teachers[s.practitionerId],
+            ].join(' '),
             // a class has no page of its own: its act is in its row
             onOpen: (s) => context.go('/calendar?day=${dateOf(s).toIso8601String().split('T').first}&board=sessions'),
             empty: Text(l10n.sessionBookingNone, key: const ValueKey('session-booking-none')),
@@ -182,7 +211,8 @@ class _SessionsState extends ConsumerState<_Sessions> {
                 flex: 3,
                 hideable: false,
                 sortKey: (s) => s.serviceName.toLowerCase(),
-                cell: (_, s) => Text(s.serviceName, key: ValueKey('session-class-${s.id}'), overflow: TextOverflow.ellipsis),
+                cell: (_, s) =>
+                    Text(s.serviceName, key: ValueKey('session-class-${s.id}'), overflow: TextOverflow.ellipsis),
               ),
               RecordColumn(
                 id: 'room',
@@ -260,11 +290,13 @@ class _SessionTile extends StatelessWidget {
         ListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(session.serviceName),
-          subtitle: Text([
-            format.datesAndTime(DateShape.weekdayDate, session.startsAt),
-            if (where.isNotEmpty) where,
-            act.status(context),
-          ].join('\n')),
+          subtitle: Text(
+            [
+              format.datesAndTime(DateShape.weekdayDate, session.startsAt),
+              if (where.isNotEmpty) where,
+              act.status(context),
+            ].join('\n'),
+          ),
           isThreeLine: true,
         ),
         Align(alignment: AlignmentDirectional.centerEnd, child: act),
@@ -293,9 +325,10 @@ class _SessionAct extends ConsumerWidget {
       SessionBookingState.offered => l10n.sessionBookingHeldForYou(
         businessClockFormatOf(context).time(booking?.offeredUntil ?? session.startsAt),
       ),
-      _ => session.placesLeft > 0
-          ? l10n.sessionBookingPlacesLeft(session.placesLeft)
-          : l10n.sessionBookingFull(session.waiting),
+      _ =>
+        session.placesLeft > 0
+            ? l10n.sessionBookingPlacesLeft(session.placesLeft)
+            : l10n.sessionBookingFull(session.waiting),
     };
   }
 
@@ -307,7 +340,9 @@ class _SessionAct extends ConsumerWidget {
       SessionBookingState.booked || SessionBookingState.held || SessionBookingState.waiting => TextButton(
         key: ValueKey('session-cancel-${session.id}'),
         onPressed: () => _cancel(context, ref, booking!),
-        child: Text(booking?.state == SessionBookingState.waiting ? l10n.sessionBookingLeaveList : l10n.sessionBookingCancel),
+        child: Text(
+          booking?.state == SessionBookingState.waiting ? l10n.sessionBookingLeaveList : l10n.sessionBookingCancel,
+        ),
       ),
       SessionBookingState.offered => FilledButton(
         key: ValueKey('session-take-${session.id}'),
@@ -366,7 +401,8 @@ class _SessionAct extends ConsumerWidget {
           ..invalidate(memberSessionBookingsProvider((workspaceId: workspaceId, memberId: memberId)));
         AppSnack.success(context, switch (answer.state) {
           SessionBookingState.waiting => sessionWaitingText(l10n, answer.waitingPosition, joined: true),
-          SessionBookingState.cancelled => answer.late ? l10n.sessionBookingCancelledLate : l10n.sessionBookingCancelled,
+          SessionBookingState.cancelled =>
+            answer.late ? l10n.sessionBookingCancelledLate : l10n.sessionBookingCancelled,
           _ => l10n.sessionBookingBooked,
         });
       case SessionCommandRefused(:final error):

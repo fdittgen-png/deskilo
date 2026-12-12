@@ -95,8 +95,7 @@ class PlanChangeWords {
 abstract final class PlannerEdits {
   /// The words of a refusal: the server's, with the day a clash falls on.
   static String refusalWords(AppLocalizations l10n, PublishRefusal? refusal) {
-    final words =
-        FeatureRefusals.wordsFor(l10n, refusal?.code ?? '', refusal?.details) ?? l10n.sessionSaveFailed;
+    final words = FeatureRefusals.wordsFor(l10n, refusal?.code ?? '', refusal?.details) ?? l10n.sessionSaveFailed;
     return switch (refusal?.day) {
       final day? when day.isNotEmpty => l10n.sessionTimetableRefusedOn(words, day),
       _ => words,
@@ -250,12 +249,13 @@ class PlannerEditor {
 
   PlannerActions get actions => PlannerActions(onFreeTap: _newAt, onSessionTap: _open, onDrop: _drop);
 
-  Future<void> _newAt(DateTime day, PlanColumn column, DateTime at) => PlannerEdits.newEntry(context, ref, workspaceId, (
-    day: day,
-    minute: week.minuteOf(at),
-    roomId: week.source == PlanColumnSource.rooms ? column.id : null,
-    practitionerId: week.source == PlanColumnSource.practitioners ? column.id : null,
-  ));
+  Future<void> _newAt(DateTime day, PlanColumn column, DateTime at) =>
+      PlannerEdits.newEntry(context, ref, workspaceId, (
+        day: day,
+        minute: week.minuteOf(at),
+        roomId: week.source == PlanColumnSource.rooms ? column.id : null,
+        practitionerId: week.source == PlanColumnSource.practitioners ? column.id : null,
+      ));
 
   /// [session] dropped on [day] at [at] in [column]: its date moved (or only restaffed when it keeps its time).
   Future<void> _drop(PlannedSession session, DateTime day, PlanColumn column, DateTime at) async {
@@ -425,7 +425,11 @@ class _DateFields extends StatelessWidget {
       child: TextButton.icon(
         key: const ValueKey('planner-session-starts'),
         icon: const Icon(Icons.schedule_outlined),
-        label: Text(context.l10n.sessionTimetableStarts(businessClockFormatOf(context).wallTime(DateTime(2000, 1, 1, at.hour, at.minute)))),
+        label: Text(
+          context.l10n.sessionTimetableStarts(
+            businessClockFormatOf(context).wallTime(DateTime(2000, 1, 1, at.hour, at.minute)),
+          ),
+        ),
         onPressed: () async {
           final picked = await showAppTimePicker(context: context, initialTime: at);
           if (picked == null) return;

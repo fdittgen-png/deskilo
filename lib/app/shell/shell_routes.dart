@@ -2,7 +2,7 @@
 //
 // #2493 — the shell route: its builder and the five destination branches.
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' show ValueKey;
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
@@ -15,7 +15,6 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/screens/inbox_screen.dart';
 import '../../features/workspace/presentation/screens/workspace_overview_screen.dart';
 import '../desk_calendar/desk_calendar_branch.dart';
-import '../projects/projects.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 import 'shell_destinations.dart';
@@ -23,8 +22,7 @@ import 'shell_screen.dart';
 
 /// The shell around the five destinations.
 StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
-  builder: (context, state, navigationShell) =>
-      ShellScreen(navigationShell: navigationShell),
+  builder: (context, state, navigationShell) => ShellScreen(navigationShell: navigationShell),
   branches: [
     // #687 — the first destination is the MESSAGING CENTRE. The
     // plan moved to Réserver, which since #685 carries the editor
@@ -51,11 +49,7 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
         // from every entry (a deep link included).
         GoRoute(
           path: '/workspace-overview',
-          redirect: env.guard(
-            const RouteAccess(
-              features: [WorkspaceFeature.workspaceOverview],
-            ),
-          ),
+          redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.workspaceOverview])),
           builder: (context, state) => const WorkspaceOverviewScreen(),
         ),
         // #3632 — the classes to book: whoever may book books for themselves; the server decides every rule. In the
@@ -65,7 +59,8 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
           redirect: env.guard(
             const RouteAccess(permission: WorkspacePermission.makeReservations, features: [WorkspaceFeature.sessions]),
           ),
-          builder: (context, state) => SessionBookingScreen(key: ValueKey(state.uri.query), query: state.uri.queryParameters),
+          builder: (context, state) =>
+              SessionBookingScreen(key: ValueKey(state.uri.query), query: state.uri.queryParameters),
         ),
       ],
     ),
@@ -73,16 +68,10 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
       routes: [
         GoRoute(
           path: '/calendar',
-          redirect: env.guard(
-            const RouteAccess(features: [WorkspaceFeature.calendarTab]),
-          ),
+          redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.calendarTab])),
           // #718 — the hub when the feature is on, the classic
           // reservations calendar when it is off; picked per build.
-          builder: (context, state) =>
-              Column(children: [
-            ActivityStrip(day: DateTime.tryParse(state.uri.queryParameters['day'] ?? '')),
-            Expanded(child: DeskCalendarBranch(query: state.uri.queryParameters)),
-          ]),
+          builder: (context, state) => DeskCalendarBranch(query: state.uri.queryParameters),
         ),
       ],
     ),
@@ -93,9 +82,7 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
           // inbox face in #702, a tab again in #707) — gated by
           // the membersDirectory feature.
           path: '/directory',
-          redirect: env.guard(
-            const RouteAccess(features: [WorkspaceFeature.membersDirectory]),
-          ),
+          redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.membersDirectory])),
           builder: (context, state) => const DirectoryScreen(),
         ),
       ],
@@ -104,9 +91,7 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
       routes: [
         GoRoute(
           path: '/money',
-          redirect: env.guard(
-            const RouteAccess(features: [WorkspaceFeature.moneyTab]),
-          ),
+          redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.moneyTab])),
           builder: (context, state) => const MoneyScreen(),
         ),
       ],
@@ -121,17 +106,13 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
           path: '/reserve',
           // #3551 — every "home" entry goes through here: a business without
           // places opens where its landing rule says, not on a fallback.
-          redirect: (context, state) =>
-              env.mounted && !env.featureEnabled(WorkspaceFeature.placeBooking)
+          redirect: (context, state) => env.mounted && !env.featureEnabled(WorkspaceFeature.placeBooking)
               ? landingRouteFor(env.enabledFeatures)
-              : env.guard(
-                  const RouteAccess(features: [WorkspaceFeature.placeBooking]),
-                )(context, state),
+              : env.guard(const RouteAccess(features: [WorkspaceFeature.placeBooking]))(context, state),
           builder: (context, state) => ReserveScreen(
             key: ValueKey(state.uri.query),
             resource: state.uri.queryParameters['resource'],
             initialDay: DateTime.tryParse(state.uri.queryParameters['day'] ?? ''),
-            activity: (day) => ActivityStrip(reserve: true, day: day, resource: state.uri.queryParameters['resource']),
           ),
         ),
       ],

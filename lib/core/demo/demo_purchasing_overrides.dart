@@ -10,6 +10,8 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../../features/projects/project_store.dart';
+import 'data/demo_projects.dart';
 import 'data/company_lookup_repository.dart';
 import 'data/purchase_approval_reads.dart';
 import 'data/supplier_balance_repository.dart';
@@ -33,6 +35,7 @@ List<Override> demoPurchasingOverrides(
 }) {
   final DemoSpaces<DemoPurchasing> all = spaces ?? DemoSpaces((_) => purchasing);
   return [
+    projectCommandProvider.overrideWith(demoProjects),
     // #4512 -- the business's expense categories, kept in memory
     expenseCategoryRepositoryProvider.overrideWith((ref) => InMemoryExpenseCategories()),
     // #4529 -- the business's service categories, kept in memory

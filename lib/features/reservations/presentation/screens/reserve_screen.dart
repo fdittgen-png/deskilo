@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:async';
+import '../resource_agenda.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -38,7 +39,6 @@ import 'reserve_hub_recorder.dart';
 import 'reserve_hub_views.dart';
 import 'reserve_window_rules.dart';
 
-
 /// Reserve hub (#208, epic #204): full-screen route pushed by the bottom
 /// bar's raised centre button (#207). Top→bottom: a horizontal date-pill
 /// strip (+ calendar icon for further dates) driving the selected day;
@@ -58,10 +58,9 @@ import 'reserve_window_rules.dart';
 /// (#2494); the header and the views are widgets reading them through
 /// [ReserveHubHost], the window arithmetic is [ReserveWindowRules].
 class ReserveScreen extends ConsumerStatefulWidget {
-  const ReserveScreen({super.key, this.initialDay, this.resource, this.activity});
+  const ReserveScreen({super.key, this.initialDay, this.resource});
   final DateTime? initialDay;
   final String? resource;
-  final Widget Function(DateTime day)? activity;
 
   @override
   ConsumerState<ReserveScreen> createState() => _ReserveScreenState();
@@ -101,9 +100,11 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
     _today = WorkspaceTime.dateOf(now);
     _selectedDay = widget.initialDay ?? _today;
     // #1865 — the task recorder notes that the form was entered.
-    unawaited(Future.microtask(() {
-      if (mounted) ReserveHubRecorder(ref).openedReserve();
-    }));
+    unawaited(
+      Future.microtask(() {
+        if (mounted) ReserveHubRecorder(ref).openedReserve();
+      }),
+    );
     // A focus request may already be pending when this screen is first
     // built — the ref.listen in build only catches later ones. Post-frame
     // so applying it never mutates a provider during build.
@@ -141,48 +142,36 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
   /// someone in for a slot they are not in yet, or refuses to check in
   /// someone who is standing at the desk.
   @override
-  bool get isLive =>
-      _selectedDay.isAtSameMomentAs(_today) && _windowStart == null;
+  bool get isLive => _selectedDay.isAtSameMomentAs(_today) && _windowStart == null;
 
   /// Booking granularity of the active workspace (#200/#201). Loading or
   /// unknown reads as flexible, like the plan header.
   @override
-  BookingGranularity get granularity =>
-      ref.read(bookingGranularityProvider).value ??
-      BookingGranularity.flexible;
+  BookingGranularity get granularity => ref.read(bookingGranularityProvider).value ?? BookingGranularity.flexible;
 
   ReserveWindowRules get _rules => ReserveWindowRules(granularity);
 
   /// The window the hub currently browses/books, always on [_selectedDay].
-  HalfDayWindow _effectiveWindow(BookingGranularity granularity) =>
-      ReserveWindowRules(granularity).effectiveWindow(
-        selectedDay: _selectedDay,
-        now: ref.read(clockProvider).now(),
-        preferredPeriod: granularity.isDayBased
-            ? ref.read(defaultPeriodProvider).value
-            : null,
-        start: _windowStart,
-        end: _windowEnd,
-      );
+  HalfDayWindow _effectiveWindow(BookingGranularity granularity) => ReserveWindowRules(granularity).effectiveWindow(
+    selectedDay: _selectedDay,
+    now: ref.read(clockProvider).now(),
+    preferredPeriod: granularity.isDayBased ? ref.read(defaultPeriodProvider).value : null,
+    start: _windowStart,
+    end: _windowEnd,
+  );
 
   @override
   HalfDayWindow get bookingWindow => _effectiveWindow(granularity);
 
   @override
-  ReserveFocus get focus => (
-        seatId: _focusSeatId,
-        deskId: _focusDeskId,
-        officeId: _focusOfficeId,
-        level: _focusLevel,
-      );
+  ReserveFocus get focus => (seatId: _focusSeatId, deskId: _focusDeskId, officeId: _focusOfficeId, level: _focusLevel);
 
   /// #903 — the OPEN day around [at]: what the divided seat fill and the
   /// seat-day timeline measure themselves against.
   // #908 — anchored on the workspace clock: "08:00–17:00" describes the
   // space, not the device reading it.
   @override
-  ({DateTime start, DateTime end}) dayWindow(DateTime at) =>
-      workDayWindow(at, hours: bookingGateOf(ref)?.hours);
+  ({DateTime start, DateTime end}) dayWindow(DateTime at) => workDayWindow(at, hours: bookingGateOf(ref)?.hours);
 
   @override
   DateTime defaultEndFor(DateTime from) => _rules.defaultEndFor(from);
@@ -206,8 +195,7 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
   /// Detail sheet + "Show on plan" jump — via the shared helper that owns
   /// the popped-target handling (#182/#206/#422).
   @override
-  Future<void> openReservation(Reservation reservation) =>
-      showReservationDetail(context, ref, reservation);
+  Future<void> openReservation(Reservation reservation) => showReservationDetail(context, ref, reservation);
 
   /// #772 — whether the BROWSED window contains this very moment (in
   /// workspace wall time): choosing the Morning chip during the morning
@@ -241,8 +229,7 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
     ReserveHubRecorder(ref).selectedDate(dayOnly, _today); // #1865
     HalfDayWindow? moved;
     if (_windowStart != null && _windowEnd != null) {
-      moved = _rules.remapWindow(bookingWindow,
-          fromDay: _selectedDay, toDay: dayOnly);
+      moved = _rules.remapWindow(bookingWindow, fromDay: _selectedDay, toDay: dayOnly);
     }
     setState(() {
       _selectedDay = dayOnly;
@@ -256,9 +243,7 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
       context: context,
       initialDate: _selectedDay,
       firstDate: _today,
-      lastDate: _today.add(
-        const Duration(days: ReserveHubMetrics.datePickerRangeDays),
-      ),
+      lastDate: _today.add(const Duration(days: ReserveHubMetrics.datePickerRangeDays)),
     );
     if (picked == null) return;
     if (!mounted) return;
@@ -276,13 +261,9 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
     if (picked == null) return;
     if (!mounted) return;
     final rules = _rules;
-    final from = rules.snapToSlot(WorkspaceTime.at(
-      _selectedDay.year,
-      _selectedDay.month,
-      _selectedDay.day,
-      picked.hour,
-      picked.minute,
-    ));
+    final from = rules.snapToSlot(
+      WorkspaceTime.at(_selectedDay.year, _selectedDay.month, _selectedDay.day, picked.hour, picked.minute),
+    );
     final end = rules.endAfter(from, window.end.difference(window.start));
     setState(() {
       _windowStart = from;
@@ -302,19 +283,11 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
     final l10n = context.l10n;
     final from = window.start;
     final fromWall = WorkspaceTime.wall(from);
-    final end = _rules.snapToSlot(WorkspaceTime.at(
-      fromWall.year,
-      fromWall.month,
-      fromWall.day,
-      picked.hour,
-      picked.minute,
-    ));
+    final end = _rules.snapToSlot(
+      WorkspaceTime.at(fromWall.year, fromWall.month, fromWall.day, picked.hour, picked.minute),
+    );
     if (!end.isAfter(from)) {
-      AppSnack.error(
-        context,
-        l10n.planEndBeforeStart,
-        replace: true,
-      );
+      AppSnack.error(context, l10n.planEndBeforeStart, replace: true);
       return;
     }
     setState(() {
@@ -341,10 +314,12 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
         }
         final p = await ref.read(floorPlanProvider(l.id).future);
         if (!mounted) return;
-        final target = PlanFocus(levelId: l.id,
+        final target = PlanFocus(
+          levelId: l.id,
           seatId: p.seats.any((s) => s.id == id) ? id : null,
           deskId: p.desks.any((s) => s.id == id) ? id : null,
-          officeId: p.offices.any((s) => s.id == id) ? id : null);
+          officeId: p.offices.any((s) => s.id == id) ? id : null,
+        );
         if (target.seatId != null || target.deskId != null || target.officeId != null) {
           _applyFocus(target);
           return;
@@ -404,23 +379,17 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
     if (seatId == null) return;
     final List<Reservation> reservations;
     try {
-      reservations =
-          await ref.read(reservationsForDayProvider(dayKeyOf(ref.read(businessDateOfProvider)(from))).future);
+      reservations = await ref.read(
+        reservationsForDayProvider(dayKeyOf(ref.read(businessDateOfProvider)(from))).future,
+      );
     } on Object catch (e, st) {
       debugPrint('focus window resolution failed: $e\n$st');
-      TraceLogger.instance.error(
-        'reservations',
-        'focus window resolution failed',
-        error: e,
-        stackTrace: st,
-      );
+      TraceLogger.instance.error('reservations', 'focus window resolution failed', error: e, stackTrace: st);
       return;
     }
     // They may have moved on while the day was loading.
     if (!mounted || _windowStart != from) return;
-    final covering = reservations
-        .where((r) => r.seatId == seatId && r.coversInstant(from))
-        .firstOrNull;
+    final covering = reservations.where((r) => r.seatId == seatId && r.coversInstant(from)).firstOrNull;
     if (covering == null) return;
     var end = covering.endsAt;
     final last = lastSlotOf(from);
@@ -433,10 +402,7 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
   /// looked at means the question "where is it" has been answered.
   @override
   void clearFocus() {
-    if (_focusSeatId == null &&
-        _focusDeskId == null &&
-        _focusOfficeId == null &&
-        !_focusLevel) {
+    if (_focusSeatId == null && _focusDeskId == null && _focusOfficeId == null && !_focusLevel) {
       return;
     }
     setState(() {
@@ -453,8 +419,7 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
   /// left on today reads as live while past). Only while browsing; on the
   /// view row so #699's two rows hold.
   Widget? _backToNow(AppLocalizations l10n) {
-    if (!_selectedDay.isAtSameMomentAs(_today) ||
-        _windowStart != null) {
+    if (!_selectedDay.isAtSameMomentAs(_today) || _windowStart != null) {
       // A word, not a clock (that read as a time editor); the full action is
       // the tooltip and the screen-reader label.
       return Tooltip(
@@ -470,10 +435,7 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
             minimumSize: const Size(0, kMinInteractiveDimension),
           ),
-          child: Text(
-            l10n.planNowButton,
-            semanticsLabel: l10n.reserveBackToNow,
-          ),
+          child: Text(l10n.planNowButton, semanticsLabel: l10n.reserveBackToNow),
         ),
       );
     }
@@ -490,8 +452,7 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
     final l10n = context.l10n;
     // Watched so the chips swap once the rule resolves (#201) — flexible is
     // also the rule's default, so nothing flashes.
-    final watchedGranularity = ref.watch(bookingGranularityProvider).value ??
-        BookingGranularity.flexible;
+    final watchedGranularity = ref.watch(bookingGranularityProvider).value ?? BookingGranularity.flexible;
     final window = _effectiveWindow(watchedGranularity);
     final dayOpen = reserveDayAvailability(ref, _selectedDay).open;
     // No own AppBar: the hub lives inside the shell (bottom bar always
@@ -512,11 +473,16 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
       ),
     );
     return ReserveHubLayout(
-      header: widget.activity == null ? header : Column(mainAxisSize: MainAxisSize.min, children: [widget.activity!(_selectedDay), header]),
+      header: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ResourceAgenda(_selectedDay, resource: widget.resource),
+          header,
+        ],
+      ),
       view: _view,
       buildView: (view) => switch (view) {
-        ReserveView.plan || ReserveView.list =>
-          ReservePlanView(host: this, window: window, dayOpen: dayOpen),
+        ReserveView.plan || ReserveView.list => ReservePlanView(host: this, window: window, dayOpen: dayOpen),
         ReserveView.day => ReserveDayView(host: this),
         ReserveView.week => ReserveWeekView(host: this),
         ReserveView.month => ReserveMonthView(host: this),
