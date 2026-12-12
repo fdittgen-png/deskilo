@@ -12447,6 +12447,60 @@ abstract class AppLocalizations {
   /// **'You withdrew this payment. Select the invoices again to pay them.'**
   String get claimRefusedWithdrawn;
 
+  /// #4993 a class audience: shown to the business members only.
+  ///
+  /// In en, this message translates to:
+  /// **'Members only'**
+  String get classAudienceMembers;
+
+  /// #4993 a class audience: hidden from the directory.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get classAudienceOff;
+
+  /// #4993 a class audience: shown to every DesKilo account.
+  ///
+  /// In en, this message translates to:
+  /// **'All Deskilo accounts'**
+  String get classAudienceRegistered;
+
+  /// #4993 the class directory when no class is coming.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming classes here.'**
+  String get classDirectoryEmpty;
+
+  /// #4993 the hint under the business switch: public access needs both consents, and where the teacher gives theirs.
+  ///
+  /// In en, this message translates to:
+  /// **'Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.'**
+  String get classNeedsConsent;
+
+  /// #4993 the class directory button and title for a business: publish its classes in the person space (Me).
+  ///
+  /// In en, this message translates to:
+  /// **'Publish in Me'**
+  String get classPublishInMe;
+
+  /// #4993 beside the price of a class: a valid pass is needed to book it.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires a valid pass'**
+  String get classRequiresPass;
+
+  /// #4993 a teacher switch offering their classes to every DesKilo account.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow my classes to be offered to all Deskilo accounts'**
+  String get classTeacherConsent;
+
+  /// #4993 the business switch allowing its classes to be public for registered users.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow public classes for registered users'**
+  String get classWorkspacePublic;
+
   /// Member-sheet action opening the co-owner dialog (0058)
   ///
   /// In en, this message translates to:
@@ -66553,6 +66607,12 @@ abstract class AppLocalizations {
   /// **'Per half day'**
   String get spaceRentalPerHalfDay;
 
+  /// #4994 the label of the rental form field choosing the place or site a business rents out.
+  ///
+  /// In en, this message translates to:
+  /// **'Space to rent out'**
+  String get spaceRentalPlaceToRent;
+
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
@@ -66636,6 +66696,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Takes the prices of {parent}'**
   String spaceRentalUsesParent(String parent);
+
+  /// #4994 a choice of the rental form: the whole site with all its levels, before the site name.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole site'**
+  String get spaceRentalWholeSite;
 
   /// #3545 F: who runs a space, plain text under its address
   ///
