@@ -7,6 +7,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/text/collation.dart';
 import '../../../core/time/clock.dart';
+import '../domain/invoicing_wizard.dart';
 import 'invoice_book_providers.dart';
 import 'money_queries_providers.dart';
 import 'money_workspace_seam.dart';
@@ -15,7 +16,8 @@ part 'invoicing_overview_providers.g.dart';
 
 /// One "ready to invoice" row of the invoicing hub: a member with
 /// derivable positions for the month and no invoice yet.
-typedef ToInvoiceEntry = ({String memberId, String name, int totalCents});
+/// #4947 -- [kind]: what of the month is still to invoice (the whole month, or the usage after its subscription).
+typedef ToInvoiceEntry = ({String memberId, String name, int totalCents, InvoiceKind kind});
 
 /// One OPEN invoice (0067 lifecycle): issued, not voided/replaced and
 /// without a match yet — or with a match still awaiting its validation
@@ -69,35 +71,33 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
       .toList();
   final names = await ref.watch(memberNamesProvider.future);
 
-  final invoicedMemberIds = {
-    for (final invoice in invoices)
-      if (!invoice.isVoided && invoice.period == period) invoice.memberId,
-  };
   final replacedIds = {
     for (final invoice in invoices) ?invoice.replacesInvoiceId,
   };
 
+  // #4947 -- what each member still owes the month, by the server's rule: a month whose subscription went ahead
+  // still lists its usage, and never proposes the subscription again.
+  Future<ToInvoiceEntry?> entryOf(Member member) async {
+    final kind = remainingKindOf(invoices, member.id, period);
+    if (kind == null) return null;
+    final preview = await repo.previewInvoice(workspaceId: workspace.id, memberId: member.id, period: period);
+    final lines = [for (final l in preview.lines) if (lineBelongsTo(l, kind)) l];
+    if (lines.isEmpty) return null;
+    return (
+      memberId: member.id,
+      name: names[member.id] ?? '',
+      totalCents: kind == InvoiceKind.full
+          ? preview.totalCents
+          : lines.fold<int>(0, (sum, l) => sum + l.amountCents + l.taxCents),
+      kind: kind,
+    );
+  }
+
   final toInvoice =
       (await Future.wait([
           for (final member in members)
-            if (!invoicedMemberIds.contains(member.id))
-              repo
-                  .previewInvoice(
-                    workspaceId: workspace.id,
-                    memberId: member.id,
-                    period: period,
-                  )
-                  .then<ToInvoiceEntry?>(
-                    (preview) => preview.lines.isEmpty
-                        ? null
-                        : (
-                            memberId: member.id,
-                            name: names[member.id] ?? '',
-                            totalCents: preview.totalCents,
-                          ),
-                    // A member whose statement fails must not sink the hub.
-                    onError: (Object e, StackTrace st) => null,
-                  ),
+            // A member whose statement fails must not sink the hub.
+            entryOf(member).then<ToInvoiceEntry?>((e) => e, onError: (Object e, StackTrace st) => null),
         ])).whereType<ToInvoiceEntry>().toList()
         ..sort((a, b) => compareNames(a.name, b.name));
 

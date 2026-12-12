@@ -24792,6 +24792,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save your address. Please try again.';
 
   @override
+  String get meAvatarMenu => 'Your account';
+
+  @override
   String get meBusinessSeesAdmins =>
       'Its administrators who invoice you or keep its member records: your name, company, address, phone, e-mail, VAT number, legal id and preferred language, which they need to invoice you, and your birthday if you gave it, for those who keep the member records.';
 
@@ -24935,6 +24938,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String meCalendarNewOn(String day) {
+    return 'New meeting on $day';
+  }
+
+  @override
   String meCalendarOpenBusiness(String business) {
     return 'Open $business';
   }
@@ -24947,6 +24955,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meCalendarTitle => 'Calendar';
+
+  @override
+  String get meCalendarUndo => 'Undo';
 
   @override
   String get meCommitmentBooked => 'Booked';
@@ -25048,6 +25059,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get meDemoSessionBadgeHint =>
       'You are exploring a demonstration business. Nothing here leaves this device.';
+
+  @override
+  String meDockHello(String name) {
+    return 'Hey $name';
+  }
+
+  @override
+  String get meDockHelloNoName => 'Hey there';
 
   @override
   String get meFinanceGlanceOwed => 'To pay:';
@@ -25300,6 +25319,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meMeetingLinkHttps => 'The link starts with https://.';
 
   @override
+  String get meMeetingMoveNotYours =>
+      'Only its organiser can move this meeting';
+
+  @override
+  String meMeetingMoved(String day) {
+    return 'Moved to $day';
+  }
+
+  @override
   String get meMeetingNew => 'New meeting';
 
   @override
@@ -25360,7 +25388,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meMeetingYouOrganise => 'You organise it';
 
   @override
+  String get meMoneyHideAll => 'Hide amounts';
+
+  @override
+  String get meMoneyNothingDue => 'Nothing due';
+
+  @override
+  String get meMoneyOpen => 'My finances';
+
+  @override
+  String get meMoneyShowAll => 'Show amounts';
+
+  @override
+  String get meMoneyTitle => 'Money';
+
+  @override
+  String get meMoneyToReceive => 'To receive';
+
+  @override
+  String meMoneyUnavailable(String names) {
+    return 'Unavailable: $names';
+  }
+
+  @override
   String get meMySpaces => 'My places';
+
+  @override
+  String get meNeedsVerbPay => 'Pay';
+
+  @override
+  String get meNeedsVerbReply => 'Reply';
+
+  @override
+  String get meNeedsVerbView => 'View';
 
   @override
   String get meNextBook => 'Book';
@@ -25527,6 +25587,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meSectionMine => 'My history and data';
 
   @override
+  String get meSnoozeTomorrow => 'Remind me tomorrow';
+
+  @override
+  String get meSnoozeUndo => 'Undo';
+
+  @override
+  String get meSnoozed => 'Moved to tomorrow';
+
+  @override
   String get meSortAlphabet => 'A–Z';
 
   @override
@@ -25621,11 +25690,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meTabSpacesShort => 'Places';
 
   @override
+  String get meTabToday => 'Today';
+
+  @override
   String get meTestBusiness => 'Test business';
 
   @override
   String get meTestBusinessHint =>
       'Test business: practice bookings and invoices';
+
+  @override
+  String meUpNextIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count min',
+      one: 'in $count min',
+      zero: 'starting now',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get meUtilityAccount => 'Privacy and account';

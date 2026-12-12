@@ -324,9 +324,10 @@ TextTheme _personalTextTheme(TextTheme base) {
 /// the header, the cards, the navigation and the type scale. Everything a
 /// screen reads through `Theme.of(context)` is the personal layer's; what
 /// it reads through [PersonalTheme.of] is the same table.
-ThemeData personalThemeFrom(ThemeData base) {
+ThemeData personalThemeFrom(ThemeData base, {PersonalTheme? tokens}) {
   final dark = base.brightness == Brightness.dark;
-  final t = PersonalTheme.forBrightness(base.brightness);
+  // #4921 -- the Me layer passes its own colours as the table (MeTokens.personal); the derivation is the same.
+  final t = tokens ?? PersonalTheme.forBrightness(base.brightness);
   final scheme = base.colorScheme.copyWith(
     primary: t.primary,
     onPrimary: t.onPrimary,
