@@ -115,7 +115,7 @@
 11 test/features/money/asset_register_test.dart
 11 test/features/money/asset_valuations_screen_test.dart
 11 test/features/money/billing_customers_screen_test.dart
-20 test/features/money/billing_party_links_screens_test.dart
+17 test/features/money/billing_party_links_screens_test.dart
 11 test/features/money/billing_v2_integration_test.dart
 14 test/features/money/book_profile_sheet_test.dart
 23 test/features/money/einvoice_send_test.dart
@@ -192,7 +192,7 @@
 14 test/features/workspace/holiday_import_flow_test.dart
 17 test/features/workspace/invitation_journey_test.dart
 16 test/features/workspace/invitation_test.dart
-14 test/features/workspace/kiosk_devices_screen_test.dart
+13 test/features/workspace/kiosk_devices_screen_test.dart
 15 test/features/workspace/member_join_validation_test.dart
 32 test/features/workspace/member_note_flow_test.dart
 13 test/features/workspace/member_notes_test.dart
