@@ -6,12 +6,14 @@
 // edit, a delivery and the cancellation can all be tried. Sending stays in
 // the Demo: nothing is e-mailed. #4968: the partly received order's delivery
 // rejected four bags of beans, torn, which are not received nor charged.
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 
 import '../../../features/money/domain/purchase_order.dart';
 import '../../../features/money/domain/purchase_order_receipt.dart';
 import '../../time/calendar_days.dart';
 import '../data/purchase_order_repository.dart';
+import '../data/supplier_repository.dart';
 
 /// The Demo shop's own items, by order number (the shop keeps them in stock).
 const _shopItem = {3: 'demo-item-mugs', 5: 'demo-item-beans'};
@@ -159,3 +161,54 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
 
 /// A whole number of the Demo's goods, exactly (#4963).
 ExactQuantity _exact(int n) => ExactQuantity.parse('$n');
+
+// #4954 -- the shop's one purchase-to-sale cycle: its coffee roaster, and one order of beans sent and awaited, so the
+// shop's member receives it, puts it on the shelf and sells it at the till, from the same product. No supplier is
+// contacted.
+/// The shop's coffee roaster.
+const _shopRoaster = Supplier(
+  id: 'shop-roaster',
+  number: '1',
+  name: 'Torréfaction du Port (Demo)',
+  countryCode: 'FR',
+);
+
+/// The order of beans the shop awaits.
+const _shopBeansOrderId = 'demo-shop-order-beans';
+
+/// Seeds the roaster and one sent order of 6 kg of beans, awaited the day after [now].
+void seedDemoShopOrder(
+  FakeSupplierRepository suppliers,
+  FakePurchaseOrderRepository orders,
+  DateTime now,
+) {
+  suppliers.suppliers.add(_shopRoaster);
+  final sent = addCalendarDays(now, -2);
+  orders.orders.add(
+    PurchaseOrder(
+      id: _shopBeansOrderId,
+      reference: '${now.year}-0001',
+      supplierId: _shopRoaster.id,
+      supplierName: _shopRoaster.name,
+      state: PurchaseOrderState.sent,
+      currency: orders.currency,
+      revision: 1,
+      createdAt: sent,
+      expectedOn: addCalendarDays(now, 1),
+      sentAt: sent,
+      sentVia: 'print',
+      recipientEmail: 'orders@roaster.example',
+      lines: [
+        PurchaseOrderLine(
+          lineNo: 1,
+          serviceId: 'demo-item-beans',
+          description: 'Coffee beans',
+          quantity: 6,
+          unit: 'kg',
+          unitPriceCents: 1650,
+          vatRatePercent: 5.5,
+        ),
+      ],
+    ),
+  );
+}
