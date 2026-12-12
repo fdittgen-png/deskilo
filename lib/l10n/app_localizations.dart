@@ -60299,8 +60299,8 @@ abstract class AppLocalizations {
   /// #3631 the timetable: sessionTimetableWeeksRange
   ///
   /// In en, this message translates to:
-  /// **'From 1 to 52 weeks.'**
-  String get sessionTimetableWeeksRange;
+  /// **'From {min} to {max} weeks.'**
+  String sessionTimetableWeeksRange(String min, String max);
 
   /// #2484 settings: Snackbar.
   ///

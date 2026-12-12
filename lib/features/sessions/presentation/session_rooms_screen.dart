@@ -74,7 +74,7 @@ abstract final class _Editor {
     final fields = FormControllers({
       'roomName': room?.name ?? '',
       'roomKind': room?.kind ?? '',
-      'roomCapacity': '${room?.capacity ?? 1}',
+      'roomCapacity': '${room?.capacity ?? SessionResourceLimits.minCapacity}',
     });
     int? capacity() => int.tryParse(fields.text('roomCapacity').trim());
     // #4690 -- the offices, tables and levels of the floor plan this room may be, by level; none read (or none wired)
@@ -95,7 +95,7 @@ abstract final class _Editor {
         onDispose: fields.dispose,
         validate: () => {
           if (fields.text('roomName').trim().isEmpty) 'roomName': l10n.sessionNameRequired,
-          if (capacity() case final c when c == null || c < 1 || c > SessionResourceLimits.maxCapacity)
+          if (capacity() case final c when c == null || c < SessionResourceLimits.minCapacity || c > SessionResourceLimits.maxCapacity)
             'roomCapacity': l10n.sessionRoomCapacityRange('${SessionResourceLimits.maxCapacity}'),
         },
         onSubmit: () async {

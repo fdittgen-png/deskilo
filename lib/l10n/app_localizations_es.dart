@@ -38287,7 +38287,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionTimetableWeeksLabel => 'Semanas de antelación';
 
   @override
-  String get sessionTimetableWeeksRange => 'De 1 a 52 semanas.';
+  String sessionTimetableWeeksRange(String min, String max) {
+    return 'De $min a $max semanas.';
+  }
 
   @override
   String get settingCouldNotSave => 'No se pudo guardar el ajuste';

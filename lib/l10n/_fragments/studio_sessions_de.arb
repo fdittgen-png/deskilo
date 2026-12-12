@@ -144,7 +144,7 @@
   "sessionTimetableSaved": "{count, plural, =0{Gespeichert: keine Sitzung in den kommenden Wochen.} one{Gespeichert: 1 Sitzung für die kommenden Wochen.} other{Gespeichert: {count} Sitzungen für die kommenden Wochen.}}",
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Sitzungen werden 1 Woche im Voraus angelegt} other{Sitzungen werden {weeks} Wochen im Voraus angelegt}}",
   "sessionTimetableWeeksLabel": "Wochen im Voraus",
-  "sessionTimetableWeeksRange": "Von 1 bis 52 Wochen.",
+  "sessionTimetableWeeksRange": "Von {min} bis {max} Wochen.",
   "sessionTimetableChooseService": "Wählen Sie einen Kurs.",
   "sessionTimetableChoosePractitioner": "Wählen Sie eine Fachkraft.",
   "sessionTimetableChooseRoom": "Wählen Sie einen Raum.",

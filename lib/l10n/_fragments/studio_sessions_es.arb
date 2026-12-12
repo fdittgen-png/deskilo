@@ -144,7 +144,7 @@
   "sessionTimetableSaved": "{count, plural, =0{Guardado: ninguna sesión en las próximas semanas.} one{Guardado: 1 sesión para las próximas semanas.} other{Guardado: {count} sesiones para las próximas semanas.}}",
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Las sesiones se crean con 1 semana de antelación} other{Las sesiones se crean con {weeks} semanas de antelación}}",
   "sessionTimetableWeeksLabel": "Semanas de antelación",
-  "sessionTimetableWeeksRange": "De 1 a 52 semanas.",
+  "sessionTimetableWeeksRange": "De {min} a {max} semanas.",
   "sessionTimetableChooseService": "Elija una clase.",
   "sessionTimetableChoosePractitioner": "Elija un profesional.",
   "sessionTimetableChooseRoom": "Elija una sala.",

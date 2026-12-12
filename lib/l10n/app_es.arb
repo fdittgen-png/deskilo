@@ -22194,7 +22194,7 @@
   "sessionTimetableWeekday": "Día",
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Las sesiones se crean con 1 semana de antelación} other{Las sesiones se crean con {weeks} semanas de antelación}}",
   "sessionTimetableWeeksLabel": "Semanas de antelación",
-  "sessionTimetableWeeksRange": "De 1 a 52 semanas.",
+  "sessionTimetableWeeksRange": "De {min} a {max} semanas.",
   "settingCouldNotSave": "No se pudo guardar el ajuste",
   "@settingCouldNotSave": {
     "description": "#2484 settings: Snackbar."

@@ -49557,9 +49557,17 @@
   "@sessionTimetableWeeksLabel": {
     "description": "#3631 the timetable: sessionTimetableWeeksLabel"
   },
-  "sessionTimetableWeeksRange": "From 1 to 52 weeks.",
+  "sessionTimetableWeeksRange": "From {min} to {max} weeks.",
   "@sessionTimetableWeeksRange": {
-    "description": "#3631 the timetable: sessionTimetableWeeksRange"
+    "description": "#3631 the timetable: sessionTimetableWeeksRange",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
   },
   "settingCouldNotSave": "The setting could not be saved",
   "@settingCouldNotSave": {
