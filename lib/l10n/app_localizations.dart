@@ -40233,6 +40233,48 @@ abstract class AppLocalizations {
   /// **'You organise it'**
   String get meMeetingYouOrganise;
 
+  /// The Money card's eye: hides every amount on the card again (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Hide amounts'**
+  String get meMoneyHideAll;
+
+  /// Money card, when every business answered and nothing is owed either way (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due'**
+  String get meMoneyNothingDue;
+
+  /// Money card link to Me › My data › Finances (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'My finances'**
+  String get meMoneyOpen;
+
+  /// The Money card's eye: shows every amount on the card, for this view only (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Show amounts'**
+  String get meMoneyShowAll;
+
+  /// Title of the Money card on Me › Today (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get meMoneyTitle;
+
+  /// Money card pill: what businesses still hold for the person (credit), per currency (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'To receive'**
+  String get meMoneyToReceive;
+
+  /// Money card: the businesses whose figures could not be read; never shown as zero (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable: {names}'**
+  String meMoneyUnavailable(String names);
+
   /// Heading above the list of spaces the person belongs to.
   ///
   /// In en, this message translates to:
@@ -40508,6 +40550,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My history and data'**
   String get meSectionMine;
+
+  /// Button on a Needs-you row: hides the item until tomorrow on this device (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me tomorrow'**
+  String get meSnoozeTomorrow;
+
+  /// Action on the notice: brings the snoozed item back to Today (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get meSnoozeUndo;
+
+  /// Notice after a Needs-you item was moved to tomorrow (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to tomorrow'**
+  String get meSnoozed;
 
   /// Shown as a text in me spaces chrome (me).
   ///

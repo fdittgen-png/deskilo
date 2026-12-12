@@ -25529,6 +25529,29 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meMeetingYouOrganise => 'Usted la organiza';
 
   @override
+  String get meMoneyHideAll => 'Ocultar importes';
+
+  @override
+  String get meMoneyNothingDue => 'Nada pendiente';
+
+  @override
+  String get meMoneyOpen => 'Mis finanzas';
+
+  @override
+  String get meMoneyShowAll => 'Mostrar importes';
+
+  @override
+  String get meMoneyTitle => 'Dinero';
+
+  @override
+  String get meMoneyToReceive => 'Por recibir';
+
+  @override
+  String meMoneyUnavailable(String names) {
+    return 'No disponible: $names';
+  }
+
+  @override
   String get meMySpaces => 'Mis lugares';
 
   @override
@@ -25704,6 +25727,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get meSectionMine => 'Mi historial y mis datos';
+
+  @override
+  String get meSnoozeTomorrow => 'Recordármelo mañana';
+
+  @override
+  String get meSnoozeUndo => 'Deshacer';
+
+  @override
+  String get meSnoozed => 'Movido a mañana';
 
   @override
   String get meSortAlphabet => 'A–Z';

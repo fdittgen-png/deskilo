@@ -258,6 +258,9 @@ abstract final class MeLayout {
   /// The peek, pinned from 1440.
   static const double peekWidth = 380;
 
+  /// The narrowest a money pill is, so two currencies line up.
+  static const double pillMinWidth = 140;
+
   /// Every control's hit area on touch, however it is drawn.
   static const double minTarget = 48;
 

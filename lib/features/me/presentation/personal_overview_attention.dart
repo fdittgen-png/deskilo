@@ -34,6 +34,9 @@ import '../../money/providers/finance_overview_provider.dart';
 import '../application/personal_overview.dart';
 import '../domain/personal_workspace_refs.dart';
 import '../providers/me_providers.dart';
+import '../providers/me_snooze_provider.dart' show meSnoozeProvider;
+import 'me_money_card.dart';
+import 'me_needs_actions.dart';
 import 'personal_overview_sections.dart';
 
 /// How many items Needs attention lists before it says how many more wait:
@@ -122,7 +125,7 @@ class NeedsAttentionSection extends ConsumerWidget {
         ?.production(ref.watch(financeDevelopmentWorkspaceIdsProvider))
         .payable;
     // A refresh keeps what was read before; a failure says so beside it.
-    final items = attentionItems(
+    final all = attentionItems(
       documents: owed == null
           ? null
           : [
@@ -141,6 +144,8 @@ class NeedsAttentionSection extends ConsumerWidget {
       refs: refsOfCurrentAccount(refs),
       inbox: inbox.value,
     );
+    // #4921 -- what the person moved to tomorrow leaves Today until then; it still waits where it lives.
+    final items = _notSnoozed(ref, all);
     // #4414 kept: each source's failure is named below (SourceUnavailable)
     bool failed(AsyncValue<Object?> a) => a.hasError && !a.isLoading;
     final sources = [documents, refs, inbox];
@@ -266,7 +271,18 @@ class _AttentionRow extends ConsumerWidget {
       subtitle: detail,
       semanticLabel: [title, ?detail].join('. '),
       // #4921 -- every row names what it asks of the person, as its own button.
-      trailing: _Verb(key: ValueKey('me-overview-verb-${item.key}'), label: verb, onPressed: onTap),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          MeNeedsVerb(key: ValueKey('me-overview-verb-${item.key}'), label: verb, onPressed: onTap),
+          IconButton(
+            key: ValueKey('me-overview-snooze-${item.key}'),
+            tooltip: l10n.meSnoozeTomorrow,
+            icon: const Icon(Icons.snooze_outlined),
+            onPressed: () => meSnoozeItem(context, ref, item.key),
+          ),
+        ],
+      ),
       onTap: onTap,
     );
     return Padding(
@@ -290,6 +306,40 @@ class _AttentionRow extends ConsumerWidget {
                 ),
               ],
             ),
+    );
+  }
+}
+
+/// [all] without what the person moved to tomorrow.
+List<AttentionItem> _notSnoozed(WidgetRef ref, List<AttentionItem> all) {
+  final snoozed = ref.watch(meSnoozeProvider).value ?? const <String, String>{};
+  return [for (final i in all) if (!snoozed.containsKey(i.key)) i];
+}
+
+/// #4921 S2b -- Money on Me › Today, read from the same documents as Needs you: Me is production, so a development
+/// space's test documents never count.
+class MeMoneyCard extends ConsumerWidget {
+  const MeMoneyCard({super.key, required this.expanded});
+
+  final bool expanded;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final read = ref.watch(financeOverviewProvider);
+    final data = read.value?.production(ref.watch(financeDevelopmentWorkspaceIdsProvider));
+    return MeMoneyView(
+      expanded: expanded,
+      read: data == null
+          ? null
+          : (
+              pay: data.owedByCurrency,
+              receive: data.inMyFavourByCurrency,
+              missing: data.notAnswered,
+              stillReading: data.stillReading,
+            ),
+      failed: read.hasError && !read.isLoading,
+      onRetry: () => ref.invalidate(financeOverviewProvider),
+      onOpen: () => context.push(myFinancesRoute()),
     );
   }
 }
@@ -319,24 +369,6 @@ class _Amount extends ConsumerWidget {
       child: CopyValue(value: shown, child: Text(shown)),
     );
   }
-}
-
-/// The verb of a Needs-you row: a quiet tonal pill, the same way in as the row itself.
-class _Verb extends StatelessWidget {
-  const _Verb({super.key, required this.label, required this.onPressed});
-
-  final String label;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => FilledButton.tonal(
-        style: FilledButton.styleFrom(
-          minimumSize: const Size(0, PersonalShellMetrics.minTarget),
-          shape: const StadiumBorder(),
-        ),
-        onPressed: onPressed,
-        child: Text(label),
-      );
 }
 
 /// The legacy home's (shell off) line of what I owe, across every space,

@@ -70,5 +70,15 @@
   "meUpNextIn": "{count, plural, =0{ora} one{tra {count} min} other{tra {count} min}}",
   "meNeedsVerbPay": "Paga",
   "meNeedsVerbView": "Vedi",
-  "meNeedsVerbReply": "Rispondi"
+  "meNeedsVerbReply": "Rispondi",
+  "meMoneyTitle": "Denaro",
+  "meMoneyToReceive": "Da ricevere",
+  "meMoneyNothingDue": "Niente da pagare",
+  "meMoneyUnavailable": "Non disponibile: {names}",
+  "meMoneyShowAll": "Mostra importi",
+  "meMoneyHideAll": "Nascondi importi",
+  "meMoneyOpen": "Le mie finanze",
+  "meSnoozeTomorrow": "Ricordamelo domani",
+  "meSnoozed": "Spostato a domani",
+  "meSnoozeUndo": "Annulla"
 }

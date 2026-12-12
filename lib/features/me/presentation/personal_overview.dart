@@ -103,7 +103,14 @@ class PersonalOverview extends StatelessWidget {
                               ),
                               const SizedBox(width: _columnGap),
                               Expanded(
-                                child: NeedsAttentionSection(expanded: expanded),
+                                child: Column(
+                                  children: [
+                                    NeedsAttentionSection(expanded: expanded),
+                                    const SizedBox(height: _columnGap),
+                                    // #4921 -- money at a glance, beside what needs me.
+                                    MeMoneyCard(expanded: expanded),
+                                  ],
+                                ),
                               ),
                             ],
                           ),
@@ -112,6 +119,8 @@ class PersonalOverview extends StatelessWidget {
                           NextCommitmentSection(expanded: expanded),
                           const SizedBox(height: _columnGap),
                           NeedsAttentionSection(expanded: expanded),
+                          const SizedBox(height: _columnGap),
+                          MeMoneyCard(expanded: expanded),
                           const SizedBox(height: _columnGap),
                           _SpacesSection(expanded: expanded),
                         ];

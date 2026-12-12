@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4921 -- what a Needs-you row of Me › Today offers beside its text: its verb, and Remind me tomorrow with Undo.
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/l10n/context_l10n.dart';
+import '../../../core/theme/personal_theme.dart';
+import '../../../core/ui/app_snack.dart';
+import '../providers/me_snooze_provider.dart';
+
+/// The verb of a Needs-you row: a quiet tonal pill, the same way in as the row itself.
+class MeNeedsVerb extends StatelessWidget {
+  const MeNeedsVerb({super.key, required this.label, required this.onPressed});
+
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => FilledButton.tonal(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(0, PersonalShellMetrics.minTarget),
+          shape: const StadiumBorder(),
+        ),
+        onPressed: onPressed,
+        child: Text(label),
+      );
+}
+
+/// Moves [key] to tomorrow and offers Undo.
+void meSnoozeItem(BuildContext context, WidgetRef ref, String key) {
+  final snooze = ref.read(meSnoozeProvider.notifier);
+  unawaited(snooze.snooze(key));
+  AppSnack.info(
+    context,
+    context.l10n.meSnoozed,
+    replace: true,
+    action: SnackBarAction(
+      key: const ValueKey('me-overview-snooze-undo'),
+      label: context.l10n.meSnoozeUndo,
+      onPressed: () => unawaited(snooze.wake(key)),
+    ),
+  );
+}
