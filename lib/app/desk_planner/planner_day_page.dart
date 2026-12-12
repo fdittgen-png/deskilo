@@ -36,6 +36,9 @@ import 'desk_planner_edits.dart';
 import 'planner_overview.dart';
 import 'planner_view_control.dart';
 
+/// The address' view parameter: absent, the phone opens on one day.
+const _viewParam = 'view';
+
 class PlannerDayPage extends ConsumerWidget {
   const PlannerDayPage({required this.query, super.key});
 
@@ -49,7 +52,7 @@ class PlannerDayPage extends ConsumerWidget {
     if (calendar == null || workspaceId == null) return const LoadingView();
     final today = calendar.dateOf(ref.watch(clockProvider).now());
     final address = DeskPlannerAddress.parse(query, today: today);
-    final view = query['view'] == null ? PlannerView.day : address.view;
+    final view = query[_viewParam] == null ? PlannerView.day : address.view;
     final period = plannerPeriod(view);
     void go(DateTime day) => context.go(address.copyWith(day: day, view: view).location);
     final format = businessClockFormatOf(context);
@@ -184,49 +187,10 @@ class _Day extends ConsumerWidget {
     final roomNames = {for (final r in rooms) r.id: r.name};
     final practitionerNames = {for (final p in practitioners) p.id: p.displayName};
     if (address.view != PlannerView.day) {
-      final today = calendar.dateOf(ref.watch(clockProvider).now());
-      void open(DateTime day) => context.go(address.copyWith(view: PlannerView.day, day: day).location);
-      final counts = <DateTime, int>{};
-      for (final s in sessions.where((s) => !s.state.isOff)) {
-        counts.update(calendar.dateOf(s.startsAt), (n) => n + 1, ifAbsent: () => 1);
-      }
-      final markers = {for (final day in counts.keys) day: {CalendarKind.session.group}};
-      if (address.view == PlannerView.month) {
-        return SingleChildScrollView(
-          child: CalendarMonthGrid(
-            month: address.day,
-            selectedDay: address.day,
-            today: today,
-            groupsByDay: markers,
-            onSelect: open,
-          ),
-        );
-      }
-      return Column(children: [
-        if (address.view == PlannerView.week)
-          CalendarWeekStrip(
-            weekStart: week.from,
-            selectedDay: address.day,
-            today: today,
-            groupsByDay: markers,
-            countsByDay: counts,
-            onSelect: open,
-          ),
-        Expanded(
-          child: PlannerOverview(
-            month: false,
-            anchor: address.day,
-            today: today,
-            sessions: sessions,
-            dayOf: calendar.dateOf,
-            open: open,
-            details: (s) => [
-              if (s.roomId == null) l10n.sessionPlannerOnline else if (roomNames[s.roomId] case final room?) room,
-              if (practitionerNames[s.practitionerId] case final practitioner?) practitioner,
-            ].join(' · '),
-          ),
-        ),
-      ]);
+      return _overview(context, ref, sessions, week.from, (s) => [
+            if (s.roomId == null) l10n.sessionPlannerOnline else ?roomNames[s.roomId],
+            ?practitionerNames[s.practitionerId],
+          ].join(' · '));
     }
     final ordered = [...sessions]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
     final changes = draft?.changes.length ?? 0;
@@ -250,33 +214,93 @@ class _Day extends ConsumerWidget {
                 ),
         ),
         if (draft case final d? when changes > 0)
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(l10n.sessionPlannerDraftCount(changes), key: const ValueKey('planner-draft-count')),
-                ),
-                FilledButton(
-                  key: deskPlannerPublishKey,
-                  onPressed: () => PlannerEdits.publish(
-                    context,
-                    ref,
-                    workspaceId,
-                    d,
-                    PlanChangeWords(
-                      l10n: l10n,
-                      format: format,
-                      services: {for (final s in services) s.id: s.name},
-                      entries: byId,
-                    ),
-                  ),
-                  child: Text(l10n.sessionPlannerPublish),
-                ),
-              ],
+          _publishBar(
+            context,
+            changes,
+            () => PlannerEdits.publish(
+              context,
+              ref,
+              workspaceId,
+              d,
+              PlanChangeWords(
+                l10n: l10n,
+                format: format,
+                services: {for (final s in services) s.id: s.name},
+                entries: byId,
+              ),
             ),
           ),
       ],
+    );
+  }
+
+  /// The week and month views: the days with classes marked, a tap opens that day.
+  Widget _overview(
+    BuildContext context,
+    WidgetRef ref,
+    List<PlannedSession> sessions,
+    DateTime weekStart,
+    String Function(PlannedSession) details,
+  ) {
+    final today = calendar.dateOf(ref.watch(clockProvider).now());
+    void open(DateTime day) => context.go(address.copyWith(view: PlannerView.day, day: day).location);
+    final counts = <DateTime, int>{};
+    for (final s in sessions.where((s) => !s.state.isOff)) {
+      counts.update(calendar.dateOf(s.startsAt), (n) => n + 1, ifAbsent: () => 1);
+    }
+    final markers = {for (final day in counts.keys) day: {CalendarKind.session.group}};
+    if (address.view == PlannerView.month) {
+      return SingleChildScrollView(
+        child: CalendarMonthGrid(
+          month: address.day,
+          selectedDay: address.day,
+          today: today,
+          groupsByDay: markers,
+          onSelect: open,
+        ),
+      );
+    }
+    return Column(children: [
+      if (address.view == PlannerView.week)
+        CalendarWeekStrip(
+          weekStart: weekStart,
+          selectedDay: address.day,
+          today: today,
+          groupsByDay: markers,
+          countsByDay: counts,
+          onSelect: open,
+        ),
+      Expanded(
+        child: PlannerOverview(
+          month: false,
+          anchor: address.day,
+          today: today,
+          sessions: sessions,
+          dayOf: calendar.dateOf,
+          open: open,
+          details: details,
+        ),
+      ),
+    ]);
+  }
+
+  /// The draft's count of changes and its Publish, below the day's list.
+  Widget _publishBar(BuildContext context, int changes, VoidCallback onPublish) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(l10n.sessionPlannerDraftCount(changes), key: const ValueKey('planner-draft-count')),
+          ),
+          FilledButton(
+            key: deskPlannerPublishKey,
+            onPressed: onPublish,
+            child: Text(l10n.sessionPlannerPublish),
+          ),
+        ],
+      ),
     );
   }
 

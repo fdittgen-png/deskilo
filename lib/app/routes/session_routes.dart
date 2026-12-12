@@ -23,6 +23,9 @@ import '../route_env.dart';
 /// The path parameter of [Routes.sessionRosterOne].
 const _sessionIdParam = 'sessionId';
 
+/// The day a session page opens on, from its address.
+const _dayParam = 'day';
+
 /// Routes of the sessions feature.
 List<RouteBase> sessionRoutes(RouteEnv env) => [
   GoRoute(
@@ -68,7 +71,7 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
     path: Routes.sessionRoster,
     redirect: env.guard(const RouteAccess(permission: WorkspacePermission.viewRoster, features: [WorkspaceFeature.sessions])),
     builder: (context, state) => SessionRosterDayScreen(
-      initialDay: plannerDayOf(state.uri.queryParameters['day']),
+      initialDay: plannerDayOf(state.uri.queryParameters[_dayParam]),
     ),
   ),
   GoRoute(

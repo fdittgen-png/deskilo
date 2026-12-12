@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/ui/calendar/calendar_group_style.dart';
 import '../../../core/ui/edge_fade_scroll.dart';
 import '../domain/me_calendar.dart';
 import 'kit/me_source_chip.dart';
@@ -39,7 +38,7 @@ class MeCalendarRow extends StatelessWidget {
         radius: MeLayout.avatarRadiusLarge,
         backgroundColor: color.withValues(alpha: meCalendarTint),
         foregroundColor: color,
-        child: Icon(calendarGroupIcon(meCalendarGroupOf(item.kind))),
+        child: Icon(meDateIcon(item.kind)),
       ),
       title: Text(item.title.isEmpty ? kind : item.title, maxLines: 2, overflow: TextOverflow.ellipsis),
       // the amount on a line of its own: beside the title it would take the tile's width on a narrow phone

@@ -1,0 +1,11 @@
+{
+  "classPublishInMe": "Publier dans Mon espace",
+  "classAudienceOff": "Masqué",
+  "classAudienceMembers": "Adhérents uniquement",
+  "classAudienceRegistered": "Tous les comptes Deskilo",
+  "classWorkspacePublic": "Autoriser les cours ouverts aux utilisateurs inscrits",
+  "classTeacherConsent": "Ouvrir mes cours à tous les comptes Deskilo",
+  "classNeedsConsent": "Accès public soumis à l’accord de l’espace et de l’enseignant dans Mon espace → Découvrir → Cours.",
+  "classDirectoryEmpty": "Aucun cours à venir.",
+  "classRequiresPass": "Pass valide requis"
+}

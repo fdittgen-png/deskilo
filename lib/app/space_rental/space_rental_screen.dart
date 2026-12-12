@@ -7,9 +7,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
+import '../../core/navigation/routes.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/kit/page_bar.dart';
@@ -19,9 +21,20 @@ import '../../features/money/presentation/rental/rental_words.dart';
 import '../../features/money/providers/space_rental_providers.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
+import 'business_rental.dart';
 import 'rate_card_task.dart';
 
 /// A place that may be rented out: the place, its name, where it sits, and the place it may take its prices from.
+/// The query of the page's address that opens it on renting out rather than on its prices (#4994).
+const _modeKey = 'mode';
+const _rentMode = 'rent';
+
+/// The page's address on renting out.
+final String _rentPath = Uri(path: Routes.spaceRental, queryParameters: {_modeKey: _rentMode}).toString();
+
+/// Whether [uri] opens the page on renting out.
+bool spaceRentalRentsOut(Uri uri) => uri.queryParameters[_modeKey] == _rentMode;
+
 typedef RentablePlace = ({RentalPlace place, String name, String path, ({RentalPlace place, String name})? parent});
 
 /// Every level of the business, its offices, their tables and their seats, in the plan's order.
@@ -55,7 +68,9 @@ final _rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>(
 });
 
 class SpaceRentalScreen extends ConsumerWidget {
-  const SpaceRentalScreen({super.key});
+  const SpaceRentalScreen({this.rent = false, super.key});
+
+  final bool rent;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -94,14 +109,24 @@ class SpaceRentalScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: pageBar(context, title: l10n.spaceRentalFeesTitle),
+      appBar: pageBar(
+        context,
+        title: rent ? l10n.featureSpaceRentalTitle : l10n.spaceRentalFeesTitle,
+        actions: [
+          pageBarAction(
+            key: const ValueKey('rental-switch'),
+            label: rent ? l10n.spaceRentalFeesTitle : l10n.spaceRentalRentOut,
+            onPressed: () => context.go(rent ? Routes.spaceRental : _rentPath),
+          ),
+        ],
+      ),
       body: Padding(
         padding: AppSpacing.gutterAll,
         child: AsyncReadBody<List<RentablePlace>>(
           value: places,
           onRetry: () => ref.invalidate(_rentablePlacesProvider),
           retryKey: const ValueKey('space-rental-retry'),
-          data: (rows) => AsyncReadBody<List<PriceRuleLine>>(
+          data: (rows) => rent ? BusinessRental(key: ValueKey(workspace?.id), places: rows) : AsyncReadBody<List<PriceRuleLine>>(
             value: lines ?? const AsyncValue.data([]),
             onRetry: () => workspace == null ? null : ref.invalidate(spaceRentalLinesProvider(workspace.id)),
             data: (all) => RecordsTable<RentablePlace>(
