@@ -11364,14 +11364,21 @@
   "@invoiceLegalRegistrationField": {
     "description": "Legal invoice mentions (#480)"
   },
-  "invoiceLegalRegistrationHint": "p. ej. RCS Saint-Brieuc 680 357 910",
+  "invoiceLegalRegistrationHint": "p. ej. {example}",
   "@invoiceLegalRegistrationHint": {
-    "description": "Legal invoice mentions (#480)"
+    "description": "#4833 the trade register example of the business's country, as its add-on gives it",
+    "placeholders": {
+      "example": {
+        "type": "String",
+        "example": "Amtsgericht Charlottenburg, HRB 123456"
+      }
+    }
   },
   "invoiceLegalRegistrationHintAssociation": "p. ej. RNA W123456789 · SIRET si está asignado",
   "@invoiceLegalRegistrationHintAssociation": {
     "description": "Association invoicing + VAT regime gate (#484)"
   },
+  "invoiceLegalRegistrationHintOther": "p. ej. el registro y el número con que está inscrita la empresa",
   "invoiceLegalSection": "Menciones de facturación",
   "@invoiceLegalSection": {
     "description": "Legal invoice mentions (#480)"
@@ -29473,6 +29480,7 @@
   "valueInParens": "{value} ({note})",
   "vatAccountField": "Cuenta de IVA",
   "vatAccountHint": "Cuenta donde la exportación contable registra el IVA recaudado. Vacío = 445710.",
+  "vatAccountHintOther": "Cuenta donde la exportación contable registra el IVA recaudado.",
   "vatAddRate": "Añadir un tipo",
   "vatAnnualSummaryBase": "Base imponible",
   "@vatAnnualSummaryBase": {

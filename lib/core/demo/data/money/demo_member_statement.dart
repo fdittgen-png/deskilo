@@ -20,16 +20,19 @@ import '../credit_repository.dart';
 import '../demo_money.dart';
 import '../reservation_repository.dart';
 import '../workspace_repository.dart';
+import 'demo_charge_fixture.dart';
 
 /// Where a space's statement reads what is not money: its members, who is
 /// asking, the open days of a month, the half-days a member's reservations
-/// used and the half-days their credits covered.
+/// used and the half-days their credits covered; #4944 -- and whether the
+/// member holds a subscription that month, as the space's charge fixture says.
 typedef DemoStatementSource = ({
   Member? Function(String memberId) member,
   Member? Function() caller,
   int Function(String period) openDays,
   int Function(String memberId, String period) usedHalfDays,
   int Function(String memberId, String period) creditHalfDays,
+  bool Function(String memberId, String period) subscribes,
 });
 
 /// The half-day boundary the server falls back to (`half_boundary_minutes`,
@@ -92,6 +95,11 @@ DemoStatementSource demoStatementSource(
       }
       return days;
     },
+    subscribes: (memberId, period) {
+      final m = memberOf(memberId);
+      return demoHoldsSubscription(workspaceId, period,
+          subscriptionPct: m?.subscriptionPct ?? 100, joinedAt: m?.joinedAt);
+    },
     // One half-day per distinct (day, half) a reservation STARTS in, on the
     // space's clock (0109/0208): a booking across noon counts its morning.
     usedHalfDays: (memberId, period) => {
@@ -117,14 +125,14 @@ Statement demoMemberStatement(
   String period,
 ) {
   final member = source.member(memberId);
-  final pct = member?.subscriptionPct ?? 100;
+  final contractPct = member?.subscriptionPct ?? 100;
   final policy = member?.overagePolicy ?? m.statement.overagePolicy;
   final joined = member?.joinedAt;
   if (joined != null &&
       period.compareTo(yearMonth(joined.year, joined.month)) < 0) {
     return Statement(
       period: period,
-      subscriptionPct: pct,
+      subscriptionPct: contractPct,
       feeCents: 0,
       includedHalfDays: 0,
       openDays: 0,
@@ -136,6 +144,8 @@ Statement demoMemberStatement(
       overagePolicy: policy,
     );
   }
+  // #4944 -- no fee, allowance or overage without a contract of the space.
+  final pct = source.subscribes(memberId, period) ? contractPct : 0;
   final band = m.feeBands
       .where((b) => b.fromPct < pct && pct <= b.toPct)
       .firstOrNull;

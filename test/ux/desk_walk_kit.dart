@@ -38,6 +38,8 @@ import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/application/receivables_answers.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/book_chart.dart';
+import 'package:deskilo/features/money/domain/customer_order.dart';
+import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/fee_band.dart';
 import 'package:deskilo/features/money/domain/guest_pass.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
@@ -577,6 +579,10 @@ const List<Type> walkRowTypes = [
               RecordsHeader<BillingParty>,
               RecordRow<Member>,
               RecordsHeader<Member>,
+              RecordRow<CustomerQuote>, // #4795
+              RecordsHeader<CustomerQuote>,
+              RecordRow<CustomerOrder>,
+              RecordsHeader<CustomerOrder>,
               RecordRow<FeeBand>,
               RecordsHeader<FeeBand>,
               RecordRow<BookExport>,
@@ -617,6 +623,8 @@ const List<Type> walkTableTypes = [
               RecordsHeader<BillingParty>,
               RecordsHeader<BookAccount>, // #4645
               RecordsHeader<RentablePlace>, // #4690
+              RecordsHeader<CustomerQuote>, // #4795
+              RecordsHeader<CustomerOrder>,
               RecordsHeader<Member>,
               RecordsHeader<FeeBand>,
               RecordsHeader<BookExport>,

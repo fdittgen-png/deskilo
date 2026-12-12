@@ -31464,17 +31464,23 @@ abstract class AppLocalizations {
   /// **'Trade register'**
   String get invoiceLegalRegistrationField;
 
-  /// Legal invoice mentions (#480)
+  /// #4833 the trade register example of the business's country, as its add-on gives it
   ///
   /// In en, this message translates to:
-  /// **'e.g. RCS Saint-Brieuc 680 357 910'**
-  String get invoiceLegalRegistrationHint;
+  /// **'e.g. {example}'**
+  String invoiceLegalRegistrationHint(String example);
 
   /// Association invoicing + VAT regime gate (#484)
   ///
   /// In en, this message translates to:
   /// **'e.g. RNA W123456789 · SIRET if assigned'**
   String get invoiceLegalRegistrationHintAssociation;
+
+  /// #4833 the trade register hint for a business in a country without its own example
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. the register and the number the business is entered under'**
+  String get invoiceLegalRegistrationHintOther;
 
   /// Legal invoice mentions (#480)
   ///
@@ -80970,6 +80976,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Where the accounting export books collected VAT. Empty = 445710.'**
   String get vatAccountHint;
+
+  /// #4833 the VAT account hint outside France, where the export has no default account
+  ///
+  /// In en, this message translates to:
+  /// **'Where the accounting export books collected VAT.'**
+  String get vatAccountHintOther;
 
   /// Adds an empty rate row
   ///
