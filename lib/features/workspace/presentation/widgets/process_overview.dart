@@ -116,10 +116,7 @@ class _ProcessOverviewState extends State<ProcessOverview> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final statuses = processStatuses(
-      widget.raw,
-      internal: notSelectableIn(widget.country, widget.raw),
-    );
+    final statuses = processStatuses(widget.raw, internal: notSelectableIn(widget.country, widget.raw));
     final visible = {
       for (final status in statuses)
         if (status.matches(_filter)) status.process.key,
