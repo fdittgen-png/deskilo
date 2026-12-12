@@ -2531,6 +2531,7 @@ Map<String, _Getter> _part4() => {
   'tillLayoutCopyTo': (l) => l.tillLayoutCopyTo,
   'tillLayoutEdit': (l) => l.tillLayoutEdit,
   'tillLayoutStartFrom': (l) => l.tillLayoutStartFrom,
+  'tillNeedsConnectionSale': (l) => l.tillNeedsConnectionSale,
   'tillPriceUnreadable': (l) => l.tillPriceUnreadable,
   'tillPrinterPaper': (l) => l.tillPrinterPaper,
   'tillPrinterTitle': (l) => l.tillPrinterTitle,
