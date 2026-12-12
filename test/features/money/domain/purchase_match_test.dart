@@ -6,9 +6,13 @@
 import 'package:deskilo/features/money/domain/purchase_match.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/purchase_order_receipt.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter_test/flutter_test.dart';
 
-PurchaseOrder _order({double received = 0, double rejected = 0}) => PurchaseOrder(
+/// A quantity, exactly.
+ExactQuantity _q(num n) => ExactQuantity.parse('$n');
+
+PurchaseOrder _order({num received = 0, num rejected = 0}) => PurchaseOrder(
   id: 'o1',
   reference: '2026-0001',
   supplierId: 's1',
@@ -22,8 +26,8 @@ PurchaseOrder _order({double received = 0, double rejected = 0}) => PurchaseOrde
       description: 'Cups',
       quantity: 10,
       unitPriceCents: 100,
-      receivedQuantity: received,
-      rejectedQuantity: rejected,
+      receivedQuantity: _q(received),
+      rejectedQuantity: _q(rejected),
     ),
   ],
 );
@@ -31,12 +35,12 @@ PurchaseOrder _order({double received = 0, double rejected = 0}) => PurchaseOrde
 void main() {
   group('a receipt line', () {
     test('accepts and rejects within what is left of the order line', () {
-      ReceiptLineProblem? check(double accepting, double rejecting, [String reason = 'torn']) => receiptLineProblem(
-        ordered: 10,
-        received: 6,
-        rejected: 2,
-        accepting: accepting,
-        rejecting: rejecting,
+      ReceiptLineProblem? check(num accepting, num rejecting, [String reason = 'torn']) => receiptLineProblem(
+        ordered: _q(10),
+        received: _q(6),
+        rejected: _q(2),
+        accepting: _q(accepting),
+        rejecting: _q(rejecting),
         reason: reason,
       );
       expect(check(2, 0), isNull);
@@ -46,8 +50,8 @@ void main() {
       expect(check(0, 0), ReceiptLineProblem.quantity);
       expect(check(-1, 2), ReceiptLineProblem.quantity);
       expect(check(0, 1, '  '), ReceiptLineProblem.reason);
-      expect(receiptLineLeft(ordered: 10, received: 6, rejected: 2), 2);
-      expect(receiptLineLeft(ordered: 10, received: 9, rejected: 2), 0);
+      expect(receiptLineLeft(ordered: _q(10), received: _q(6), rejected: _q(2)), _q(2));
+      expect(receiptLineLeft(ordered: _q(10), received: _q(9), rejected: _q(2)), ExactQuantity.zero);
     });
 
     test('names the problems as the server details them', () {
@@ -60,7 +64,7 @@ void main() {
 
   group('the amount a bill is matched against', () {
     test('counts only the accepted goods, each line rounded', () {
-      expect(acceptedGoodsCents([(accepted: 6, unitPriceCents: 100), (accepted: 1.5, unitPriceCents: 33)]), 650);
+      expect(acceptedGoodsCents([(accepted: _q(6), unitPriceCents: 100), (accepted: _q(1.5), unitPriceCents: 33)]), 650);
       expect(_order(received: 6, rejected: 2).acceptedCents, 600);
     });
 
@@ -99,33 +103,33 @@ void main() {
 
   group('the receipt draft', () {
     final today = DateTime(2026, 12, 11);
-    PurchaseOrderReceiptDraft draft(double accepted, [ReceiptRejection? rejection]) => PurchaseOrderReceiptDraft(
+    PurchaseOrderReceiptDraft draft(num accepted, [ReceiptRejection? rejection]) => PurchaseOrderReceiptDraft(
       order: _order(received: 6),
       receivedOn: DateTime(2026, 12, 10),
-      quantities: {1: accepted},
+      quantities: {1: _q(accepted)},
       rejected: {1: ?rejection},
     );
 
     test('records what was accepted and what was rejected with its reason', () {
-      final d = draft(2, const ReceiptRejection(quantity: 2, reason: ' broken '));
+      final d = draft(2, ReceiptRejection(quantity: _q(2), reason: ' broken '));
       expect(d.problemsOn(today), isEmpty);
       expect(d.toLines(), [
-        {'line_no': 1, 'quantity': 2.0, 'rejected_quantity': 2.0, 'rejection_reason': 'broken'},
+        {'line_no': 1, 'quantity': '2', 'rejected_quantity': '2', 'rejection_reason': 'broken'},
       ]);
-      expect(draft(0, const ReceiptRejection(quantity: 4, reason: 'wet')).problemsOn(today), isEmpty,
+      expect(draft(0, ReceiptRejection(quantity: _q(4), reason: 'wet')).problemsOn(today), isEmpty,
           reason: 'a line may reject everything that arrived');
     });
 
     test('refuses a rejection without its reason and more than is left', () {
-      expect(draft(1, const ReceiptRejection(quantity: 1, reason: '')).problemsOn(today),
+      expect(draft(1, ReceiptRejection(quantity: _q(1), reason: '')).problemsOn(today),
           [PurchaseOrderReceiptProblem.rejectionReason]);
-      expect(draft(3, const ReceiptRejection(quantity: 2, reason: 'torn')).problemsOn(today),
+      expect(draft(3, ReceiptRejection(quantity: _q(2), reason: 'torn')).problemsOn(today),
           [PurchaseOrderReceiptProblem.tooMany]);
       expect(draft(0).problemsOn(today), [PurchaseOrderReceiptProblem.nothing]);
     });
 
     test('a line that rejected goods has less left to arrive', () {
-      expect(_order(received: 6, rejected: 2).lines.single.remaining, 2);
+      expect(_order(received: 6, rejected: 2).lines.single.remaining, _q(2));
     });
   });
 }

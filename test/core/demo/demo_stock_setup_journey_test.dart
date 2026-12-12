@@ -83,7 +83,7 @@ void main() {
 
       // a delivery of a purchase order, put away by the screen
       final orders = container.read(purchaseOrderRepositoryProvider) as FakePurchaseOrderRepository;
-      final order = orders.orders.firstWhere((o) => o.lines.any((l) => l.serviceId == 'demo-item-beans' && l.receivedQuantity < l.quantity));
+      final order = orders.orders.firstWhere((o) => o.lines.any((l) => l.serviceId == 'demo-item-beans' && l.receivedQuantity < l.ordered));
       router.go('/money/purchase-orders/order/${order.id}');
       await _frames(tester);
       await _tap(tester, find.byKey(ValueKey('purchase-order-receive-${order.reference}')));

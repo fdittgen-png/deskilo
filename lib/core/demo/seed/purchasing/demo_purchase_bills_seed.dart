@@ -5,7 +5,6 @@
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import '../../../../features/money/domain/purchase_match.dart';
 import '../../../time/calendar_days.dart';
 import '../../data/purchase_repository.dart';
 import 'demo_purchase_documents.dart';
@@ -178,7 +177,7 @@ void _seedOwed(FakePurchaseRepository purchases, _Days d) {
         [demoBought(1, 'Coffee beans, 24 bags', 2592, 20)],
       ),
       'demo-supplier-coffee',
-      expectedCents: expectedPayableCents(acceptedCents: acceptedGoodsCents([(accepted: 20, unitPriceCents: 90)])),
+      expectedCents: expectedPayableCents(acceptedCents: acceptedGoodsCents([(accepted: ExactQuantity.parse('20'), unitPriceCents: 90)])),
     )
     // Approved and not paid yet: the first line of To pay.
     ..addApprovedBill(

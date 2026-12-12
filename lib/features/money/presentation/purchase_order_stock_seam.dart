@@ -6,6 +6,7 @@
 // "also put away" part of the delivery form -- and shows nothing when nothing
 // is wired. The composition root (lib/app) wires the stock's own
 // implementation, so money never imports the stock.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -57,7 +58,8 @@ class ReceiptDelivery {
   });
 
   final DateTime receivedOn;
-  final Map<int, double> delivered;
+  /// What each line accepted, exactly (#4963).
+  final Map<int, ExactQuantity> delivered;
 
   /// What each line rejected, with why: recorded with the delivery, never put away (#4968).
   final Map<int, ReceiptRejection> rejected;
@@ -74,7 +76,7 @@ abstract interface class ReceiptPutAway {
   bool get also;
 
   /// What is wrong with the put-away against what the delivery brings.
-  FieldErrors validate(AppLocalizations l10n, Map<int, double> delivered);
+  FieldErrors validate(AppLocalizations l10n, Map<int, ExactQuantity> delivered);
 
   /// Records the delivery and puts it away in one command: null when it was
   /// done, else the problem to say in the form.

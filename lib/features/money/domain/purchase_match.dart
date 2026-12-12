@@ -6,8 +6,12 @@
 // checks, purchase_order_expected_cents, purchase_variance_hold); the app, the Demo and the next steps of the match
 // (#4954, #4963, #4964) call these functions and never restate them.
 //
+// #4963 -- every receipt quantity is an ExactQuantity: decoded once (orderQuantityOf), left, checked and sent exactly.
+//
 // Pure Dart: no Flutter, no l10n.
 library;
+
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity, exactQuantityScale;
 
 /// What keeps a receipt line from being recorded, in the order the server checks it (DKX12's `problem`).
 enum ReceiptLineProblem {
@@ -33,39 +37,64 @@ enum ReceiptLineProblem {
   }
 }
 
+/// #4963 -- a quantity of a purchase order as the server sends it (a JSON number, or its text) in the exact type,
+/// once, here: every receipt quantity is compared and subtracted exactly from then on, so 0.3 less 0.1 leaves 0.2,
+/// never 0.19999999999999998. A number has at most the six decimals of the stock ledger's `numeric(18,6)`; a binary
+/// float carries noise past them, which goes as the column would round it. Absent is none; anything else is no
+/// quantity and is refused, never read as zero.
+ExactQuantity orderQuantityOf(Object? raw) {
+  if (raw == null) return ExactQuantity.zero;
+  final text = switch (raw) {
+    final num n when n.isFinite => n.toStringAsFixed(exactQuantityScale),
+    final String s => ExactQuantity.tryParse(s).value?.text ?? double.tryParse(s)?.toStringAsFixed(exactQuantityScale),
+    _ => null,
+  };
+  if (text == null) throw FormatException('a purchase order quantity is a number', raw);
+  return ExactQuantity.tryParse(text).value ?? (throw FormatException('a purchase order quantity is out of range', raw));
+}
+
 /// What is still to arrive of an order line of [ordered]: neither received nor rejected; never below zero.
-double receiptLineLeft({
-  required double ordered,
-  required double received,
-  required double rejected,
+ExactQuantity receiptLineLeft({
+  required ExactQuantity ordered,
+  required ExactQuantity received,
+  required ExactQuantity rejected,
 }) {
   final left = ordered - received - rejected;
-  return left > 0 ? left : 0;
+  return left.isNegative ? ExactQuantity.zero : left;
 }
 
 /// Whether a delivery may accept [accepting] and reject [rejecting] (with [reason]) of an order line of [ordered]
-/// that has [received] and [rejected] so far; null when it may.
+/// that has [received] and [rejected] so far; null when it may. Exact: what is left is accepted to the last
+/// millionth, and a millionth more is refused, with no tolerance either way (#4963).
 ReceiptLineProblem? receiptLineProblem({
-  required double ordered,
-  required double received,
-  required double rejected,
-  required double accepting,
-  double rejecting = 0,
+  required ExactQuantity ordered,
+  required ExactQuantity received,
+  required ExactQuantity rejected,
+  required ExactQuantity accepting,
+  ExactQuantity? rejecting,
   String reason = '',
 }) {
-  if (accepting < 0 || rejecting < 0 || accepting + rejecting <= 0) return ReceiptLineProblem.quantity;
-  if (rejecting > 0 && reason.trim().isEmpty) return ReceiptLineProblem.reason;
-  if (received + rejected + accepting + rejecting > ordered) return ReceiptLineProblem.moreThanOrdered;
+  final refused = rejecting ?? ExactQuantity.zero;
+  if (accepting.isNegative || refused.isNegative || (accepting + refused) <= ExactQuantity.zero) {
+    return ReceiptLineProblem.quantity;
+  }
+  if (refused > ExactQuantity.zero && reason.trim().isEmpty) return ReceiptLineProblem.reason;
+  if (received + rejected + accepting + refused > ordered) return ReceiptLineProblem.moreThanOrdered;
   return null;
 }
 
 /// One order line as the match reads it: what was accepted, at what unit price (minor units, before VAT).
-typedef AcceptedLine = ({double accepted, int unitPriceCents});
+typedef AcceptedLine = ({ExactQuantity accepted, int unitPriceCents});
 
-/// What the accepted goods come to at the ordered prices, before VAT: each line rounded to the minor unit. Rejected
-/// goods are never counted.
-int acceptedGoodsCents(Iterable<AcceptedLine> lines) =>
-    lines.fold(0, (sum, l) => sum + (l.accepted * l.unitPriceCents).round());
+final BigInt _micro = BigInt.from(10).pow(exactQuantityScale);
+
+/// What the accepted goods come to at the ordered prices, before VAT: each line rounded to the minor unit, half away
+/// from zero as the server's `round(numeric)`, from the exact quantity. Rejected goods are never counted.
+int acceptedGoodsCents(Iterable<AcceptedLine> lines) => lines.fold(0, (sum, l) {
+  final product = l.accepted.micro * BigInt.from(l.unitPriceCents);
+  final rounded = (product.abs() * BigInt.two + _micro) ~/ (_micro * BigInt.two);
+  return sum + (product.isNegative ? -rounded : rounded).toInt();
+});
 
 /// What a supplier bill is matched against: what the accepted goods come to, less what the order's earlier approved
 /// bills already charged ([billedBeforeCents]); never below zero.

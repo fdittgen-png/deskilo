@@ -34,11 +34,16 @@ class PurchaseOrderReceipt {
       (l) => (
         id: l.stringOr('id'),
         no: l.objectOrNull('purchase_order_lines')?.integer('line_no') ?? 0,
-        qty: l.doubleOrNull('quantity') ?? 0,
-        rejected: l.doubleOrNull('rejected_quantity') ?? 0,
+        qty: orderQuantityOf(l.raw('quantity')),
+        rejected: orderQuantityOf(l.raw('rejected_quantity')),
         reason: l.stringOr('rejection_reason'),
       ),
     );
+    // #4963: a line of no order line, or one named twice, is refused, never merged into another
+    final named = <int>{};
+    for (final l in rows) {
+      if (l.no < 1 || !named.add(l.no)) throw FormatException('purchase order receipt: line ${l.no} is unknown or twice');
+    }
     return PurchaseOrderReceipt(
       id: r.string('id'),
       orderId: r.string('order_id'),
@@ -48,7 +53,7 @@ class PurchaseOrderReceipt {
       lineIds: {for (final l in rows) l.no: l.id},
       rejected: {
         for (final l in rows)
-          if (l.rejected > 0) l.no: ReceiptRejection(quantity: l.rejected, reason: l.reason),
+          if (l.rejected > ExactQuantity.zero) l.no: ReceiptRejection(quantity: l.rejected, reason: l.reason),
       },
     );
   }
@@ -58,8 +63,8 @@ class PurchaseOrderReceipt {
   final DateTime receivedOn;
   final String note;
 
-  /// How much of each order line (by its number) arrived.
-  final Map<int, double> lines;
+  /// How much of each order line (by its number) arrived, exactly (#4963).
+  final Map<int, ExactQuantity> lines;
 
   /// The stable id of each receipt line (by the order line's number): what a
   /// put-away names (#4171).
@@ -73,7 +78,7 @@ class PurchaseOrderReceipt {
 class ReceiptRejection {
   const ReceiptRejection({required this.quantity, required this.reason});
 
-  final double quantity;
+  final ExactQuantity quantity;
   final String reason;
 
   @override
@@ -85,18 +90,19 @@ class ReceiptRejection {
 }
 
 /// #4968 -- the lines the server records: `[{line_no, quantity, rejected_quantity?, rejection_reason?}]`, one per line
-/// that accepts or rejects something.
-List<Map<String, Object>> receiptWireLines(
-  Map<int, double> accepted,
+/// that accepts or rejects something. #4963: each quantity is its exact canonical text, which the server reads as
+/// `numeric` digit for digit.
+List<Map<String, Object>> _receiptWireLines(
+  Map<int, ExactQuantity> accepted,
   Map<int, ReceiptRejection> rejected,
 ) => [
   for (final no in {...accepted.keys, ...rejected.keys})
-    if ((accepted[no] ?? 0) > 0 || (rejected[no]?.quantity ?? 0) > 0)
+    if ((accepted[no] ?? ExactQuantity.zero) > ExactQuantity.zero || (rejected[no]?.quantity ?? ExactQuantity.zero) > ExactQuantity.zero)
       {
         'line_no': no,
-        'quantity': accepted[no] ?? 0,
-        if (rejected[no] case final r? when r.quantity > 0) ...{
-          'rejected_quantity': r.quantity,
+        'quantity': (accepted[no] ?? ExactQuantity.zero).text,
+        if (rejected[no] case final r? when r.quantity > ExactQuantity.zero) ...{
+          'rejected_quantity': r.quantity.text,
           'rejection_reason': r.reason.trim(),
         },
       },
@@ -116,6 +122,9 @@ enum PurchaseOrderReceiptProblem {
   /// A line rejects goods without saying why (#4968).
   rejectionReason,
 
+  /// A quantity names a line the order does not have (#4963): refused, never dropped.
+  unknownLine,
+
   /// The day lies after today.
   future,
 }
@@ -128,17 +137,17 @@ extension PurchaseOrderReceiving on PurchaseOrder {
 }
 
 extension PurchaseOrderLineRemaining on PurchaseOrderLine {
-  /// What is still to arrive of the line: what was rejected is not coming (#4968).
-  double get remaining =>
-      receiptLineLeft(ordered: quantity, received: receivedQuantity, rejected: rejectedQuantity);
+  /// What is still to arrive of the line, exactly: what was rejected is not coming (#4968, #4963).
+  ExactQuantity get remaining =>
+      receiptLineLeft(ordered: ordered, received: receivedQuantity, rejected: rejectedQuantity);
 
   /// Whether a delivery may accept [accepting] and reject [rejecting] of the line (purchase_match.dart).
-  ReceiptLineProblem? problemOf(double accepting, ReceiptRejection? rejecting) => receiptLineProblem(
-    ordered: quantity,
+  ReceiptLineProblem? problemOf(ExactQuantity accepting, ReceiptRejection? rejecting) => receiptLineProblem(
+    ordered: ordered,
     received: receivedQuantity,
     rejected: rejectedQuantity,
     accepting: accepting,
-    rejecting: rejecting?.quantity ?? 0,
+    rejecting: rejecting?.quantity,
     reason: rejecting?.reason ?? '',
   );
 }
@@ -157,31 +166,43 @@ class PurchaseOrderReceiptDraft {
   final PurchaseOrder order;
   final DateTime receivedOn;
 
-  /// What each line accepted.
-  final Map<int, double> quantities;
+  /// What each line accepted, exactly (#4963).
+  final Map<int, ExactQuantity> quantities;
 
   /// What each line rejected, with why (#4968).
   final Map<int, ReceiptRejection> rejected;
   final String note;
 
-  Iterable<MapEntry<int, double>> get _brought =>
-      quantities.entries.where((e) => e.value > 0);
+  Iterable<MapEntry<int, ExactQuantity>> get _brought =>
+      quantities.entries.where((e) => e.value > ExactQuantity.zero);
 
   /// The problem of each line that accepts or rejects something, by the one rule (purchase_match.dart).
   Set<ReceiptLineProblem> get _lineProblems => {
     for (final l in order.lines)
-      if ((quantities[l.lineNo] ?? 0) != 0 || (rejected[l.lineNo]?.quantity ?? 0) != 0)
-        ?l.problemOf(quantities[l.lineNo] ?? 0, rejected[l.lineNo]),
+      if (!(quantities[l.lineNo]?.isZero ?? true) || !(rejected[l.lineNo]?.quantity.isZero ?? true))
+        ?l.problemOf(quantities[l.lineNo] ?? ExactQuantity.zero, rejected[l.lineNo]),
   };
+
+  /// A line number that accepts or rejects something and is no line of the order.
+  bool get _namesUnknownLine {
+    final known = {for (final l in order.lines) l.lineNo};
+    return [
+      for (final e in quantities.entries)
+        if (!e.value.isZero) e.key,
+      for (final e in rejected.entries)
+        if (!e.value.quantity.isZero) e.key,
+    ].any((no) => !known.contains(no));
+  }
 
   /// What keeps the delivery from being recorded on [today], in the order
   /// the form shows them.
   List<PurchaseOrderReceiptProblem> problemsOn(DateTime today) => [
     if (!order.receivable) PurchaseOrderReceiptProblem.notReceivable,
-    if (_brought.isEmpty && !rejected.values.any((r) => r.quantity > 0))
+    if (_brought.isEmpty && !rejected.values.any((r) => r.quantity > ExactQuantity.zero))
       PurchaseOrderReceiptProblem.nothing,
-    if (quantities.values.any((q) => q < 0) ||
-        rejected.values.any((r) => r.quantity < 0) ||
+    if (_namesUnknownLine) PurchaseOrderReceiptProblem.unknownLine,
+    if (quantities.values.any((q) => q.isNegative) ||
+        rejected.values.any((r) => r.quantity.isNegative) ||
         _lineProblems.contains(ReceiptLineProblem.moreThanOrdered))
       PurchaseOrderReceiptProblem.tooMany,
     if (_lineProblems.contains(ReceiptLineProblem.reason))
@@ -191,5 +212,5 @@ class PurchaseOrderReceiptDraft {
   ];
 
   /// The lines the server records: `[{line_no, quantity}]`, with what a line rejected and why.
-  List<Map<String, Object>> toLines() => receiptWireLines(quantities, rejected);
+  List<Map<String, Object>> toLines() => _receiptWireLines(quantities, rejected);
 }

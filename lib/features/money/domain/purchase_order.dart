@@ -46,7 +46,7 @@ enum PurchaseOrderState {
 /// One line: a catalogue item or free text, how many, in what unit, at what
 /// unit price (minor units, before VAT) and VAT rate.
 class PurchaseOrderLine {
-  const PurchaseOrderLine({
+  PurchaseOrderLine({
     required this.lineNo,
     required this.description,
     required this.quantity,
@@ -55,9 +55,10 @@ class PurchaseOrderLine {
     this.unit = '',
     this.vatRatePercent,
     this.vatRateId,
-    this.receivedQuantity = 0,
-    this.rejectedQuantity = 0,
-  });
+    ExactQuantity? receivedQuantity,
+    ExactQuantity? rejectedQuantity,
+  }) : receivedQuantity = receivedQuantity ?? ExactQuantity.zero,
+       rejectedQuantity = rejectedQuantity ?? ExactQuantity.zero;
 
   factory PurchaseOrderLine.fromJson(Object? raw) {
     final r = JsonReader.of(raw, context: 'purchase order line');
@@ -70,8 +71,8 @@ class PurchaseOrderLine {
       unitPriceCents: r.integer('unit_price_cents'),
       vatRatePercent: r.doubleOrNull('vat_rate_percent'),
       vatRateId: r.stringOrNull('vat_rate_id'),
-      receivedQuantity: r.doubleOrNull('received_quantity') ?? 0,
-      rejectedQuantity: r.doubleOrNull('rejected_quantity') ?? 0,
+      receivedQuantity: orderQuantityOf(r.raw('received_quantity')),
+      rejectedQuantity: orderQuantityOf(r.raw('rejected_quantity')),
     );
   }
 
@@ -87,10 +88,14 @@ class PurchaseOrderLine {
 
   /// The rate that was picked, when the line names one (#4479); a line stored before holds its percent alone.
   final String? vatRateId;
-  final double receivedQuantity;
+  /// What arrived of the line, exactly (#4963).
+  final ExactQuantity receivedQuantity;
 
   /// #4968 -- what was refused at the door: never received, never put away, never charged.
-  final double rejectedQuantity;
+  final ExactQuantity rejectedQuantity;
+
+  /// #4963 -- what was ordered, exactly: what a delivery is checked against (purchase_match.dart).
+  ExactQuantity get ordered => orderQuantityOf(quantity);
 
   /// The line before VAT, rounded to the minor unit.
   int get netCents => (quantity * unitPriceCents).round();

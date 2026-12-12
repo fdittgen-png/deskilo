@@ -6,6 +6,7 @@ import 'purchase_obligation.dart';
 
 export 'document_exchange_rate.dart';
 export 'purchase_draft.dart';
+export 'purchase_match.dart';
 export 'purchase_obligation.dart';
 
 /// The permission that captures supplier bills; pinned to

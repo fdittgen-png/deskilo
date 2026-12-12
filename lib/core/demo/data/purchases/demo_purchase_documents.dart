@@ -3,7 +3,6 @@
 // #4718 -- a purchase document's life, by the server's rules: a draft saved under its request id, sent for approval
 // (only a draft bill or receipt, at its revision), then approved, standing as a payable to its supplier, or
 // rejected; and the documents a scenario hands the space already approved or waiting.
-import '../../../../features/money/domain/purchase_match.dart';
 import '../../../codes/dk_code.dart';
 import '../purchase_receipt_line.dart';
 import 'demo_purchase_book.dart';

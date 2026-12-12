@@ -6,10 +6,12 @@
 // later), how much of each line (what is left by default) and a note. The
 // server records it and moves the order (0684). #4968: a line also rejects
 // goods with a reason; they are not received, put away or charged.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/format/decimal_input.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
@@ -23,8 +25,8 @@ import '../../domain/purchase_order_receipt.dart';
 import '../../providers/purchase_order_providers.dart';
 import '../purchase_order_stock_seam.dart';
 
-/// A quantity as a person types it: no trailing ".0".
-String _qty(double q) => q == q.roundToDouble() ? q.toStringAsFixed(0) : '$q';
+/// #4963 -- what a field that is not a quantity reads as: below zero, so the line is refused as too many.
+final ExactQuantity _notAQuantity = -ExactQuantity.parse('1');
 
 class PurchaseOrderReceiptActions extends ConsumerWidget {
   const PurchaseOrderReceiptActions({
@@ -41,22 +43,23 @@ class PurchaseOrderReceiptActions extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final format = appFormatOf(context);
     final shown =
         order.state != PurchaseOrderState.draft &&
         order.state != PurchaseOrderState.cancelled;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (shown || order.lines.any((l) => l.receivedQuantity > 0))
+        if (shown || order.lines.any((l) => l.receivedQuantity > ExactQuantity.zero))
           for (final l in order.lines)
             Text(
               [
                 l10n.purchaseOrderLineReceived(
                   l.description,
-                  _qty(l.receivedQuantity),
-                  _qty(l.quantity),
+                  format.quantity(l.receivedQuantity),
+                  format.quantity(l.ordered),
                 ),
-                if (l.rejectedQuantity > 0) l10n.purchaseOrderLineRejected(_qty(l.rejectedQuantity)),
+                if (l.rejectedQuantity > ExactQuantity.zero) l10n.purchaseOrderLineRejected(format.quantity(l.rejectedQuantity)),
               ].join(' · '),
               key: ValueKey(
                 'purchase-order-received-${order.reference}-${l.lineNo}',
@@ -160,12 +163,14 @@ class _ReceiptSheet {
 
   Future<void> open(String workspaceId, PurchaseOrder order) async {
     final l10n = context.l10n;
+    final format = appFormatOf(context);
     final today = ref.read(clockProvider).now();
     var day = DateTime(today.year, today.month, today.day);
     DateRead dayRead = (date: day, problem: null);
     final fields = FormControllers({
       for (final l in order.lines)
-        if (l.remaining > 0) 'line-${l.lineNo}': _qty(l.remaining),
+        // #4963: what is left, exactly, in the member's format; read back by the same exact seam
+        if (l.remaining > ExactQuantity.zero) 'line-${l.lineNo}': format.quantity(l.remaining, grouped: false),
     });
     final requestId = newRequestId();
     // #4171 -- "also put away" into stock: read first, so the form opens with
@@ -174,10 +179,11 @@ class _ReceiptSheet {
         .read(purchaseOrderStockSeamProvider)
         ?.receiptPutAway(context, ref, workspaceId: workspaceId, order: order);
     if (!context.mounted) return;
-    // an empty field brings nothing; one that is not a number is refused as too many
-    double read(String key) =>
-        parseDecimalInput(fields.text(key), grouping: false)?.toDouble() ??
-        (fields.text(key).isEmpty ? 0 : -1);
+    // an empty field brings nothing; one that is no exact quantity (not a number, more than six decimals) is refused
+    // as too many. A comma or a point is the decimal mark, whatever the locale.
+    ExactQuantity read(String key) => fields.text(key).trim().isEmpty
+        ? ExactQuantity.zero
+        : exactQuantityFromInput(fields.text(key), grouping: false).value ?? _notAQuantity;
     PurchaseOrderReceiptDraft draft() => PurchaseOrderReceiptDraft(
       order: order,
       receivedOn: day,
@@ -231,13 +237,13 @@ class _ReceiptSheet {
               fieldKey: 'line-${l.lineNo}',
               label: l10n.purchaseOrderReceiveLine(
                 l.description,
-                _qty(l.remaining),
+                format.quantity(l.remaining),
               ),
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
             ),
-            if (l.remaining > 0) ..._rejectionFields(l10n, fields, l),
+            if (l.remaining > ExactQuantity.zero) ..._rejectionFields(l10n, fields, l),
           ],
           AppTextField(
             key: const ValueKey('purchase-order-receive-note'),
@@ -257,10 +263,10 @@ class _ReceiptSheet {
 Map<int, ReceiptRejection> _rejections(
   PurchaseOrder order,
   FormControllers fields,
-  double Function(String key) read,
+  ExactQuantity Function(String key) read,
 ) => {
   for (final l in order.lines)
-    if (read('rejected-${l.lineNo}') != 0)
+    if (!read('rejected-${l.lineNo}').isZero)
       l.lineNo: ReceiptRejection(quantity: read('rejected-${l.lineNo}'), reason: fields.text('reason-${l.lineNo}')),
 };
 
@@ -277,7 +283,7 @@ Map<String, String> _lineErrors(
     'line-${d.order.lines.first.lineNo}': l10n.purchaseOrderReceiveNothing,
   if (problems.contains(PurchaseOrderReceiptProblem.rejectionReason))
     for (final e in d.rejected.entries)
-      if (e.value.quantity > 0 && e.value.reason.trim().isEmpty)
+      if (e.value.quantity > ExactQuantity.zero && e.value.reason.trim().isEmpty)
         'reason-${e.key}': l10n.purchaseOrderReceiveRejectionReasonNeeded,
 };
 

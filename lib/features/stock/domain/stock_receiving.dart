@@ -213,18 +213,27 @@ class DeliveryDraft {
   final List<RejectedLine> rejected;
   final String note;
 
-  /// The lines the server records: one per line that accepts or rejects something.
-  List<Map<String, Object>> get wireLines => [
-    for (final no in {for (final l in lines) l.lineNo, for (final r in rejected) r.lineNo})
-      {
-        'line_no': no,
-        'quantity': lines.where((l) => l.lineNo == no).firstOrNull?.quantity ?? '0',
-        for (final r in rejected.where((r) => r.lineNo == no)) ...{
-          'rejected_quantity': r.quantity,
-          'rejection_reason': r.reason.trim(),
+  /// #4963 -- a line named twice among the accepted, or twice among the rejected: refused, never merged into one.
+  bool get namesALineTwice =>
+      {for (final l in lines) l.lineNo}.length != lines.length ||
+      {for (final r in rejected) r.lineNo}.length != rejected.length;
+
+  /// The lines the server records: one per line that accepts or rejects something. A line named twice is refused
+  /// here (an [ArgumentError]), never sent as one of the two.
+  List<Map<String, Object>> get wireLines {
+    if (namesALineTwice) throw ArgumentError.value(lines, 'lines', 'a line is named twice');
+    return [
+      for (final no in {for (final l in lines) l.lineNo, for (final r in rejected) r.lineNo})
+        {
+          'line_no': no,
+          'quantity': lines.where((l) => l.lineNo == no).firstOrNull?.quantity ?? '0',
+          for (final r in rejected.where((r) => r.lineNo == no)) ...{
+            'rejected_quantity': r.quantity,
+            'rejection_reason': r.reason.trim(),
+          },
         },
-      },
-  ];
+    ];
+  }
 }
 
 abstract interface class StockReceivingCommands {
