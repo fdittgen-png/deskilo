@@ -3245,6 +3245,11 @@
   "billingPackages": "Paquetes de días",
   "billingPackagesHint": "Los miembros con plan de paquetes los compran cuando se les acaban los días.",
   "billingPackagesNone": "Aún no hay ningún bono de días.",
+  "billingPlaceChangeOnPlan": "Cambiar en el plano",
+  "billingPlaceHalfDay": "{place}, medio día",
+  "billingPlacePrices": "Precios propios de los espacios",
+  "billingPlacePricesHint": "Un espacio reservado entero se cobra al precio fijado en su plano, por medio día. Se lee aquí para comprobar una factura; se cambia en el plano.",
+  "billingPlacePricesNone": "Ningún espacio reservado entero tiene precio propio.",
   "billingPricesVatHint": "Los precios son brutos — el IVA {rate} (tipo por defecto del espacio) está incluido.",
   "@billingPricesVatHint": {
     "description": "Hint under the billing fee-band section under a VAT-charging regime (#537)",

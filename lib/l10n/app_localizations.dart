@@ -9233,6 +9233,36 @@ abstract class AppLocalizations {
   /// **'No day package yet.'**
   String get billingPackagesNone;
 
+  /// #4916 /billing: link from a place's price to the plan editor where it is changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Change on the plan'**
+  String get billingPlaceChangeOnPlan;
+
+  /// #4916 /billing: the tariff a half day of a place is charged at, as an invoice line names it. {place} is the place's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{place}, half day'**
+  String billingPlaceHalfDay(String place);
+
+  /// #4916 /billing: title of the read-only section listing each place's own price from the floor plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Places\' own prices'**
+  String get billingPlacePrices;
+
+  /// #4916 /billing: line under the places' prices title: where the price comes from and where it is changed.
+  ///
+  /// In en, this message translates to:
+  /// **'A place booked as a whole is charged at the price set on its plan, per half day. Read here to check an invoice; changed on the plan.'**
+  String get billingPlacePricesHint;
+
+  /// #4916 /billing: said when no place booked as a whole has a price.
+  ///
+  /// In en, this message translates to:
+  /// **'No place booked as a whole has a price of its own.'**
+  String get billingPlacePricesNone;
+
   /// Hint under the billing fee-band section under a VAT-charging regime (#537)
   ///
   /// In en, this message translates to:

@@ -7699,6 +7699,31 @@
   "@billingPackagesNone": {
     "description": "#4689 the pricing page at the desk"
   },
+  "billingPlaceChangeOnPlan": "Change on the plan",
+  "@billingPlaceChangeOnPlan": {
+    "description": "#4916 /billing: link from a place's price to the plan editor where it is changed."
+  },
+  "billingPlaceHalfDay": "{place}, half day",
+  "@billingPlaceHalfDay": {
+    "description": "#4916 /billing: the tariff a half day of a place is charged at, as an invoice line names it. {place} is the place's name.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "billingPlacePrices": "Places' own prices",
+  "@billingPlacePrices": {
+    "description": "#4916 /billing: title of the read-only section listing each place's own price from the floor plan."
+  },
+  "billingPlacePricesHint": "A place booked as a whole is charged at the price set on its plan, per half day. Read here to check an invoice; changed on the plan.",
+  "@billingPlacePricesHint": {
+    "description": "#4916 /billing: line under the places' prices title: where the price comes from and where it is changed."
+  },
+  "billingPlacePricesNone": "No place booked as a whole has a price of its own.",
+  "@billingPlacePricesNone": {
+    "description": "#4916 /billing: said when no place booked as a whole has a price."
+  },
   "billingPricesVatHint": "Prices are gross — VAT {rate} (the workspace default rate) is included.",
   "@billingPricesVatHint": {
     "description": "Hint under the billing fee-band section under a VAT-charging regime (#537)",

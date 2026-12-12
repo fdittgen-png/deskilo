@@ -3245,6 +3245,11 @@
   "billingPackages": "Forfaits de jours",
   "billingPackagesHint": "Les membres au plan forfait les achètent quand leurs jours sont épuisés.",
   "billingPackagesNone": "Aucun forfait jour pour l’instant.",
+  "billingPlaceChangeOnPlan": "Modifier sur le plan",
+  "billingPlaceHalfDay": "{place}, demi-journée",
+  "billingPlacePrices": "Prix propres des espaces",
+  "billingPlacePricesHint": "Un espace réservé en entier est facturé au prix fixé sur son plan, par demi-journée. Lu ici pour vérifier une facture ; modifié sur le plan.",
+  "billingPlacePricesNone": "Aucun espace réservé en entier n'a de prix propre.",
   "billingPricesVatHint": "Les prix sont TTC — la TVA {rate} (taux par défaut de l’espace) est incluse.",
   "@billingPricesVatHint": {
     "description": "Hint under the billing fee-band section under a VAT-charging regime (#537)",

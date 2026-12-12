@@ -5915,6 +5915,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingPackagesNone => 'Aucun forfait jour pour l’instant.';
 
   @override
+  String get billingPlaceChangeOnPlan => 'Modifier sur le plan';
+
+  @override
+  String billingPlaceHalfDay(String place) {
+    return '$place, demi-journée';
+  }
+
+  @override
+  String get billingPlacePrices => 'Prix propres des espaces';
+
+  @override
+  String get billingPlacePricesHint =>
+      'Un espace réservé en entier est facturé au prix fixé sur son plan, par demi-journée. Lu ici pour vérifier une facture ; modifié sur le plan.';
+
+  @override
+  String get billingPlacePricesNone =>
+      'Aucun espace réservé en entier n\'a de prix propre.';
+
+  @override
   String billingPricesVatHint(String rate) {
     return 'Les prix sont TTC — la TVA $rate (taux par défaut de l’espace) est incluse.';
   }

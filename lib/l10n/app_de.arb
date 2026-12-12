@@ -3245,6 +3245,11 @@
   "billingPackages": "Tagespakete",
   "billingPackagesHint": "Mitglieder im Paket-Tarif kaufen diese, wenn ihre Tage aufgebraucht sind.",
   "billingPackagesNone": "Noch kein Tagespaket.",
+  "billingPlaceChangeOnPlan": "Im Plan ändern",
+  "billingPlaceHalfDay": "{place}, halber Tag",
+  "billingPlacePrices": "Eigene Preise der Plätze",
+  "billingPlacePricesHint": "Ein als Ganzes gebuchter Platz wird zum Preis aus seinem Plan berechnet, je halben Tag. Hier zum Prüfen einer Rechnung; geändert wird er im Plan.",
+  "billingPlacePricesNone": "Kein als Ganzes buchbarer Platz hat einen eigenen Preis.",
   "billingPricesVatHint": "Preise sind brutto — die USt {rate} (Standardsatz des Space) ist enthalten.",
   "@billingPricesVatHint": {
     "description": "Hint under the billing fee-band section under a VAT-charging regime (#537)",
