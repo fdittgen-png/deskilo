@@ -25732,6 +25732,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Test business: practice bookings and invoices';
 
   @override
+  String get meThreadShared => 'In common';
+
+  @override
   String meUpNextIn(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

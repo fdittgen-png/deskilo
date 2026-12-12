@@ -12,7 +12,7 @@ class MeSourceChip extends StatelessWidget {
     required this.chipKey,
     required this.label,
     required this.selected,
-    required this.onSelected,
+    this.onSelected,
     this.hue,
     this.icon,
   });
@@ -20,7 +20,9 @@ class MeSourceChip extends StatelessWidget {
   final Key chipKey;
   final String label;
   final bool selected;
-  final VoidCallback onSelected;
+
+  /// Null for a chip that only says where something comes from, such as a thread's shared businesses.
+  final VoidCallback? onSelected;
 
   /// The business's hue; null for a chip of no one business ("All").
   final Color? hue;
@@ -31,14 +33,17 @@ class MeSourceChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = MeTokens.of(context);
-    final text = Theme.of(context).textTheme.labelLarge?.copyWith(color: selected ? t.accent : t.text);
+    final text = Theme.of(context).textTheme.labelLarge
+        ?.copyWith(color: selected ? t.accent : t.text);
     const dot = MeSpace.s3;
     return Semantics(
       selected: selected,
-      button: true,
+      button: onSelected != null,
       child: Material(
         color: selected ? t.accentTint : t.surface,
-        shape: StadiumBorder(side: BorderSide(color: selected ? t.accent : t.interactiveBorder)),
+        shape: StadiumBorder(
+          side: BorderSide(color: selected ? t.accent : t.interactiveBorder),
+        ),
         child: InkWell(
           key: chipKey,
           customBorder: const StadiumBorder(),
@@ -51,12 +56,28 @@ class MeSourceChip extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (hue case final h?)
-                    Container(width: dot, height: dot, decoration: BoxDecoration(color: h, shape: BoxShape.circle))
+                    Container(
+                      width: dot,
+                      height: dot,
+                      decoration: BoxDecoration(
+                        color: h,
+                        shape: BoxShape.circle,
+                      ),
+                    )
                   else if (icon case final i?)
-                    Icon(i, size: MeSpace.s5, color: selected ? t.accent : t.secondaryText),
+                    Icon(
+                      i,
+                      size: MeSpace.s5,
+                      color: selected ? t.accent : t.secondaryText,
+                    ),
                   const SizedBox(width: MeSpace.s2),
                   Flexible(
-                    child: Text(label, style: selected ? text?.meSelected : text, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    child: Text(
+                      label,
+                      style: selected ? text?.meSelected : text,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ],
               ),
