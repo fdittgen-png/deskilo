@@ -103,22 +103,32 @@ void wireDecisionEffects(
             note, occurredOn: DateTime.tryParse(e.payload['paid_on'] as String? ?? ''));
         await _applyDeclared(money, e, credit, note);
       case EventType.expense:
-        final supply = e.payload['supply'];
-        ledger(e, LedgerKind.credit, LedgerCategory.expense, intOf(e.payload['amount_cents']),
-            e.payload['note'] as String? ?? (supply is Map ? '${supply['name']}' : ''));
+        ledger(e, LedgerKind.credit, LedgerCategory.expense, intOf(e.payload['amount_cents']), _expenseNote(e));
       case EventType.quota:
         _grantExtraHalfDays(e, money, now());
       case EventType.serviceCharge:
-        // #2860 — 0016 writes a unit price; an older row carries the amount.
-        final quantity = intOf(e.payload['quantity']);
-        final cents = e.payload['amount_cents'] != null
-            ? intOf(e.payload['amount_cents'])
-            : intOf(e.payload['price_cents']) * quantity;
+        final (:cents, :quantity) = _serviceCharge(e);
         ledger(e, LedgerKind.charge, LedgerCategory.service, cents, '${e.payload['name']} x$quantity');
       default:
         break;
     }
   };
+}
+
+/// An expense's ledger note: its own, else the supply it names.
+String _expenseNote(WorkspaceEvent e) {
+  final supply = e.payload['supply'];
+  return e.payload['note'] as String? ?? (supply is Map ? '${supply['name']}' : '');
+}
+
+/// #2860 — 0016 writes a unit price; an older row carries the amount.
+({int cents, int quantity}) _serviceCharge(WorkspaceEvent e) {
+  int intOf(Object? v) => (v as num?)?.toInt() ?? 0;
+  final quantity = intOf(e.payload['quantity']);
+  final cents = e.payload['amount_cents'] != null
+      ? intOf(e.payload['amount_cents'])
+      : intOf(e.payload['price_cents']) * quantity;
+  return (cents: cents, quantity: quantity);
 }
 
 /// #4224 — as 0797 on a server: an approved declared payment that names
