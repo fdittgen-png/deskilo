@@ -17,6 +17,8 @@ library;
 
 import 'dart:math' as math;
 
+import 'package:meta/meta.dart';
+
 import 'bi_query.dart';
 import 'bi_result.dart';
 import 'kpi_contract.dart';
@@ -200,6 +202,7 @@ class BiRunRate {
 /// when it does not apply: the measure is a ratio, the period is over or
 /// has not started, too little of it has passed (under [minElapsed]) to say
 /// anything, or the figure is unknown.
+@visibleForTesting
 BiRunRate? runRateOf(
   BiSeriesPoint point, {
   required DateTime from,

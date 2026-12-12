@@ -135,7 +135,14 @@ void main() {
       expect(shardOf('test/core/demo/demo_z_test.dart'), workspaceShard);
       expect(shardOf('test/core/demo_extra/a_test.dart'), coreShard);
       expect(shardOf('test/app/a_test.dart'), coreShard);
-      expect(shardOf('test/a11y/a_test.dart'), coreShard);
+      // The heaviest core folders run where there was room, by measured
+      // weight: a11y and the shell in reservations, the desk measures in UX.
+      expect(shardOf('test/a11y/a_test.dart'), reservationsShard);
+      expect(shardOf('test/a11y/responsive_matrix_test.dart'), reservationsShard);
+      expect(shardOf('test/app/shell/desk_place_names_test.dart'), reservationsShard);
+      expect(shardOf('test/app/shell/sub/a_test.dart'), reservationsShard);
+      expect(shardOf('test/app/desk_measures_test.dart'), gate2Shard);
+      expect(shardOf('test/app/shell_extra/a_test.dart'), coreShard);
       expect(shardOf('test/features/profile/a_test.dart'), coreShard);
       expect(shardOf('test/features/money_extra/a_test.dart'), restShard);
       expect(shardOf('test/features/mcp/a_test.dart'), restShard);

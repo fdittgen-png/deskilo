@@ -37098,6 +37098,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get sessionBookingJoinedUnnumbered =>
+      'Está en la lista de espera. Se le avisará si se libera una plaza.';
+
+  @override
   String get sessionBookingKeep => 'Mantener mi plaza';
 
   @override
@@ -37152,6 +37156,9 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sessionBookingWaitingUnnumbered => 'En la lista de espera';
 
   @override
   String get sessionBookingYouAreIn => 'Tiene una plaza';

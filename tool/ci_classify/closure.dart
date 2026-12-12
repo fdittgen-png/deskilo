@@ -162,22 +162,25 @@ DbClosure computeClosure(String repo, List<String> entries) {
   return DbClosure(seen, null);
 }
 
-/// The text of the database job in [workflow] (quality.yml): from the job key
-/// to the next top-level job key. Null when it cannot be found.
+/// The text of the database jobs in [workflow] (quality.yml): `database` and
+/// every job whose key starts with `database_` (the work is split across jobs
+/// that one verdict stands down together), each from its key to the next
+/// top-level job key. Null when `database` itself cannot be found.
 String? databaseJobText(String workflow) {
   final lines = workflow.split('\n');
-  final start = lines.indexWhere(
-    (l) => RegExp(r'^  database:\s*$').hasMatch(l),
-  );
-  if (start < 0) return null;
-  var end = lines.length;
-  for (var i = start + 1; i < lines.length; i++) {
-    if (RegExp(r'^  [A-Za-z_][\w-]*:\s*$').hasMatch(lines[i])) {
-      end = i;
-      break;
+  final key = RegExp(r'^  ([A-Za-z_][\w-]*):\s*$');
+  if (!lines.any((l) => RegExp(r'^  database:\s*$').hasMatch(l))) return null;
+  final out = <String>[];
+  var inside = false;
+  for (final l in lines) {
+    final m = key.firstMatch(l);
+    if (m != null) {
+      final id = m.group(1)!;
+      inside = id == 'database' || id.startsWith('database_');
     }
+    if (inside) out.add(l);
   }
-  return lines.sublist(start, end).join('\n');
+  return out.join('\n');
 }
 
 /// Options whose next word is their value, not a file (`--reporter expanded`).

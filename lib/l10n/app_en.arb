@@ -47992,6 +47992,10 @@
       }
     }
   },
+  "sessionBookingJoinedUnnumbered": "You are on the waiting list. You are told if a place frees up.",
+  "@sessionBookingJoinedUnnumbered": {
+    "description": "#4804 the booking page: joined a waiting list, the position not known"
+  },
   "sessionBookingKeep": "Keep my place",
   "@sessionBookingKeep": {
     "description": "#3632 the booking page"
@@ -48049,6 +48053,10 @@
         "type": "int"
       }
     }
+  },
+  "sessionBookingWaitingUnnumbered": "On the waiting list",
+  "@sessionBookingWaitingUnnumbered": {
+    "description": "#4804 the booking page: a person on a class's waiting list whose position is not known"
   },
   "sessionBookingYouAreIn": "You have a place",
   "@sessionBookingYouAreIn": {

@@ -36818,6 +36818,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sessionBookingJoinedUnnumbered =>
+      'You are on the waiting list. You are told if a place frees up.';
+
+  @override
   String get sessionBookingKeep => 'Keep my place';
 
   @override
@@ -36871,6 +36875,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sessionBookingWaitingUnnumbered => 'On the waiting list';
 
   @override
   String get sessionBookingYouAreIn => 'You have a place';
