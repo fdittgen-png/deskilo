@@ -25,7 +25,7 @@ RentalPlaceKind? _kindOf(String? wire) {
   return null;
 }
 
-class SupabaseSpaceRentalRepository implements SpaceRentalRepository {
+class SupabaseSpaceRentalRepository implements SpaceRentalRepository, SiteRentalRepository {
   const SupabaseSpaceRentalRepository(this._client);
 
   final SupabaseClient _client;
@@ -155,5 +155,18 @@ class SupabaseSpaceRentalRepository implements SpaceRentalRepository {
       endsAt: r.dateTime('ends_at'),
       amountCents: r.integer('amount_cents'),
     );
+  }
+
+  @override
+  Future<void> rentSite(SiteRental ask) async {
+    await _client.rpc<Object?>('site_rental_book_v1', params: {
+      'p_workspace_id': ask.workspaceId,
+      'p_request_id': ask.requestId,
+      'p_customer_id': ask.customerId,
+      'p_site_id': ask.siteId,
+      'p_starts_at': ask.from.toUtc().toIso8601String(),
+      'p_ends_at': ask.to.toUtc().toIso8601String(),
+      'p_levels': ask.prices,
+    });
   }
 }
