@@ -20026,12 +20026,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoiceLegalRegistrationField => 'Handelsregister';
 
   @override
-  String get invoiceLegalRegistrationHint =>
-      'z. B. RCS Saint-Brieuc 680 357 910';
+  String invoiceLegalRegistrationHint(String example) {
+    return 'z. B. $example';
+  }
 
   @override
   String get invoiceLegalRegistrationHintAssociation =>
       'z. B. RNA W123456789 · SIRET falls vergeben';
+
+  @override
+  String get invoiceLegalRegistrationHintOther =>
+      'z. B. das Register und die Nummer, unter der das Unternehmen eingetragen ist';
 
   @override
   String get invoiceLegalSection => 'Rechnungsangaben';
@@ -51401,6 +51406,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get vatAccountHint =>
       'Konto, auf das der Buchhaltungsexport die vereinnahmte Steuer bucht. Leer = 445710.';
+
+  @override
+  String get vatAccountHintOther =>
+      'Konto, auf das der Buchhaltungsexport die vereinnahmte Steuer bucht.';
 
   @override
   String get vatAddRate => 'Satz hinzufügen';

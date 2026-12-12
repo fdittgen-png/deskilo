@@ -11364,14 +11364,21 @@
   "@invoiceLegalRegistrationField": {
     "description": "Legal invoice mentions (#480)"
   },
-  "invoiceLegalRegistrationHint": "z. B. RCS Saint-Brieuc 680 357 910",
+  "invoiceLegalRegistrationHint": "z. B. {example}",
   "@invoiceLegalRegistrationHint": {
-    "description": "Legal invoice mentions (#480)"
+    "description": "#4833 the trade register example of the business's country, as its add-on gives it",
+    "placeholders": {
+      "example": {
+        "type": "String",
+        "example": "Amtsgericht Charlottenburg, HRB 123456"
+      }
+    }
   },
   "invoiceLegalRegistrationHintAssociation": "z. B. RNA W123456789 · SIRET falls vergeben",
   "@invoiceLegalRegistrationHintAssociation": {
     "description": "Association invoicing + VAT regime gate (#484)"
   },
+  "invoiceLegalRegistrationHintOther": "z. B. das Register und die Nummer, unter der das Unternehmen eingetragen ist",
   "invoiceLegalSection": "Rechnungsangaben",
   "@invoiceLegalSection": {
     "description": "Legal invoice mentions (#480)"
@@ -29471,6 +29478,7 @@
   "valueInParens": "{value} ({note})",
   "vatAccountField": "Steuerkonto",
   "vatAccountHint": "Konto, auf das der Buchhaltungsexport die vereinnahmte Steuer bucht. Leer = 445710.",
+  "vatAccountHintOther": "Konto, auf das der Buchhaltungsexport die vereinnahmte Steuer bucht.",
   "vatAddRate": "Satz hinzufügen",
   "vatAnnualSummaryBase": "Bemessungsgrundlage",
   "@vatAnnualSummaryBase": {

@@ -290,7 +290,6 @@ const _offOnPurpose = <String, String>{
   'ws-7/spaceManagement/structure': _practiceNoPlaces,
   'ws-7/reservationsUsage/attendance': _practiceNoPlaces,
   'ws-7/billingPayments/expenses': _practiceNoPlaces,
-  'ws-7/billingPayments/tax': _practiceNoPlaces,
   'ws-7/documentsInformation/reportDesign': _practiceNoPlaces,
   'ws-2/billingPayments/collection': _leipzigNew,
   'ws-2/billingPayments/expenses': _leipzigNew,

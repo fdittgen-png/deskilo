@@ -11364,14 +11364,21 @@
   "@invoiceLegalRegistrationField": {
     "description": "Legal invoice mentions (#480)"
   },
-  "invoiceLegalRegistrationHint": "ex. RCS Saint-Brieuc 680 357 910",
+  "invoiceLegalRegistrationHint": "ex. {example}",
   "@invoiceLegalRegistrationHint": {
-    "description": "Legal invoice mentions (#480)"
+    "description": "#4833 the trade register example of the business's country, as its add-on gives it",
+    "placeholders": {
+      "example": {
+        "type": "String",
+        "example": "Amtsgericht Charlottenburg, HRB 123456"
+      }
+    }
   },
   "invoiceLegalRegistrationHintAssociation": "ex. RNA W123456789 · SIRET si attribué",
   "@invoiceLegalRegistrationHintAssociation": {
     "description": "Association invoicing + VAT regime gate (#484)"
   },
+  "invoiceLegalRegistrationHintOther": "ex. le registre et le numéro sous lequel l'entreprise est inscrite",
   "invoiceLegalSection": "Mentions de facturation",
   "@invoiceLegalSection": {
     "description": "Legal invoice mentions (#480)"
@@ -29471,6 +29478,7 @@
   "valueInParens": "{value} ({note})",
   "vatAccountField": "Compte de TVA",
   "vatAccountHint": "Compte où l'export comptable enregistre la TVA collectée. Vide = 445710.",
+  "vatAccountHintOther": "Compte où l'export comptable enregistre la TVA collectée.",
   "vatAddRate": "Ajouter un taux",
   "vatAnnualSummaryBase": "Base",
   "@vatAnnualSummaryBase": {

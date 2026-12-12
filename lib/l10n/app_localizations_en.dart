@@ -19812,12 +19812,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceLegalRegistrationField => 'Trade register';
 
   @override
-  String get invoiceLegalRegistrationHint =>
-      'e.g. RCS Saint-Brieuc 680 357 910';
+  String invoiceLegalRegistrationHint(String example) {
+    return 'e.g. $example';
+  }
 
   @override
   String get invoiceLegalRegistrationHintAssociation =>
       'e.g. RNA W123456789 · SIRET if assigned';
+
+  @override
+  String get invoiceLegalRegistrationHintOther =>
+      'e.g. the register and the number the business is entered under';
 
   @override
   String get invoiceLegalSection => 'Invoice mentions';
@@ -50824,6 +50829,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get vatAccountHint =>
       'Where the accounting export books collected VAT. Empty = 445710.';
+
+  @override
+  String get vatAccountHintOther =>
+      'Where the accounting export books collected VAT.';
 
   @override
   String get vatAddRate => 'Add a rate';
