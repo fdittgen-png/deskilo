@@ -5069,7 +5069,7 @@
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
   "customerLinksColumnAsked": "Demandé le",
-  "customerLinksColumnCode": "Code",
+  "customerLinksColumnCode": "Code de liaison",
   "customerLinksColumnRequest": "Demande",
   "customerPageBalance": "Solde : {amount}",
   "customerPageCredit": "Avoir : {amount}",
@@ -18566,7 +18566,7 @@
   "@questionsAdd": {
     "description": "#1288 the question editor: questionsAdd"
   },
-  "questionsColumn": "Question",
+  "questionsColumn": "Intitulé",
   "questionsEmpty": "Aucune question pour l'instant.",
   "@questionsEmpty": {
     "description": "#1288 the question editor: questionsEmpty"

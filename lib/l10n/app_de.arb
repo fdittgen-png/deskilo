@@ -5069,7 +5069,7 @@
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
   "customerLinksColumnAsked": "Angefragt am",
-  "customerLinksColumnCode": "Code",
+  "customerLinksColumnCode": "Verknüpfungscode",
   "customerLinksColumnRequest": "Anfrage",
   "customerPageBalance": "Saldo: {amount}",
   "customerPageCredit": "Guthaben: {amount}",

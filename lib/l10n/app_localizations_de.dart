@@ -9159,7 +9159,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get customerLinksColumnAsked => 'Angefragt am';
 
   @override
-  String get customerLinksColumnCode => 'Code';
+  String get customerLinksColumnCode => 'Verknüpfungscode';
 
   @override
   String get customerLinksColumnRequest => 'Anfrage';

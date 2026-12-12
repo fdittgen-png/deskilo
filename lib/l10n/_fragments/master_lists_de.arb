@@ -10,7 +10,7 @@
   "kioskDevicesColumnUsed": "Zuletzt genutzt",
   "customerLinksColumnRequest": "Anfrage",
   "customerLinksColumnAsked": "Angefragt am",
-  "customerLinksColumnCode": "Code",
+  "customerLinksColumnCode": "Verknüpfungscode",
   "taxRefColumnValue": "Wert",
   "taxRefColumnKey": "Schlüssel",
   "sitesEmpty": "Noch kein Standort: die Adresse des Arbeitsbereichs ist die einzige."

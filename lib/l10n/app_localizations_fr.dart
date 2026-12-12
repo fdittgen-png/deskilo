@@ -9176,7 +9176,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get customerLinksColumnAsked => 'Demandé le';
 
   @override
-  String get customerLinksColumnCode => 'Code';
+  String get customerLinksColumnCode => 'Code de liaison';
 
   @override
   String get customerLinksColumnRequest => 'Demande';
@@ -32800,7 +32800,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get questionsAdd => 'Ajouter une question';
 
   @override
-  String get questionsColumn => 'Question';
+  String get questionsColumn => 'Intitulé';
 
   @override
   String get questionsEmpty => 'Aucune question pour l\'instant.';
