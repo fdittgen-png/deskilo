@@ -14681,8 +14681,6 @@
     "description": "#4735 the Me calendar's page and menu entry"
   },
   "meCalendarUndo": "Rückgängig",
-  "meCommandActions": "Aktionen",
-  "meCommandDays": "Tage",
   "meCommandHint": "Orte, Personen, ein Tag, eine Aktion",
   "meCommandNewMessage": "Neue Nachricht",
   "meCommandNone": "Nichts passt zu „{query}“",

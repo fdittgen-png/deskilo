@@ -2,8 +2,6 @@
   "meKeysSwitch": "Scorciatoie a un tasto",
   "meKeysSwitchDetail": "Su questo dispositivo. Disattivate, rispondono solo i tasti con Ctrl (⌘ su Mac), come Ctrl+K.",
   "meCommandHint": "Posti, persone, un giorno, un'azione",
-  "meCommandActions": "Azioni",
-  "meCommandDays": "Giorni",
   "meCommandNewMessage": "Nuovo messaggio",
   "meCommandOpenDay": "Il calendario al {date}",
   "meCommandNone": "Nessun risultato per «{query}»"

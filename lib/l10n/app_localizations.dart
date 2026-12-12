@@ -39747,18 +39747,6 @@ abstract class AppLocalizations {
   /// **'Undo'**
   String get meCalendarUndo;
 
-  /// #4921 the command bar: the group of actions
-  ///
-  /// In en, this message translates to:
-  /// **'Actions'**
-  String get meCommandActions;
-
-  /// #4921 the command bar: the group of a day typed in
-  ///
-  /// In en, this message translates to:
-  /// **'Days'**
-  String get meCommandDays;
-
   /// #4921 the command bar's field: what it finds
   ///
   /// In en, this message translates to:
