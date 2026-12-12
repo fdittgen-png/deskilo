@@ -31,7 +31,9 @@ import '../providers/session_roster_providers.dart';
 import 'session_roster_screen.dart' show SessionRosterView;
 
 class SessionRosterDayScreen extends ConsumerStatefulWidget {
-  const SessionRosterDayScreen({super.key});
+  const SessionRosterDayScreen({super.key, this.initialDay});
+
+  final DateTime? initialDay;
 
   @override
   ConsumerState<SessionRosterDayScreen> createState() =>
@@ -42,6 +44,15 @@ class _SessionRosterDayScreenState
     extends ConsumerState<SessionRosterDayScreen> {
   /// Days away from today: the picker moves it forward and back.
   int _offset = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initialDay case final initial?) {
+      final today = ref.read(businessDateOfProvider)(ref.read(clockProvider).now());
+      _offset = calendarDaysBetween(today, initial);
+    }
+  }
 
   /// The scope the person chose; until then, theirs when they give classes, all of them when they give none.
   bool? _mine;
@@ -109,10 +120,14 @@ class _SessionRosterDayScreenState
           today: addCalendarDays(day, -_offset),
           groupsByDay: const {},
           countsByDay: const {},
-          onSelect: (date) => _moveDay(_distance(day, date)),
+          onSelect: (date) => _moveDay(calendarDaysBetween(day, date)),
         ),
         if (_offset != 0)
-          TextButton(onPressed: () => _moveDay(-_offset), child: Text(context.l10n.calendarToday)),
+          TextButton(
+            key: const ValueKey('roster-today'),
+            onPressed: () => _moveDay(-_offset),
+            child: Text(context.l10n.calendarToday),
+          ),
         // "Mine" is offered to someone who gives classes: to anyone else it is always empty.
         if (teaches) ...[
           const FormGap(),
@@ -167,8 +182,10 @@ class _SessionRosterDayScreenState
                         child: Column(children: [
                           Icon(Icons.fact_check_outlined, color: Theme.of(context).colorScheme.primary),
                           const FormGap(),
-                          Text(businessClockFormatOf(context).dates(DateShape.weekdayDate).format(day),
-                              style: Theme.of(context).textTheme.titleLarge),
+                          Text(
+                            businessClockFormatOf(context).dates(DateShape.weekdayDate).format(day),
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
                           Text(context.l10n.sessionRosterChooseOne, key: const ValueKey('roster-choose-one')),
                         ]),
                       ),
@@ -192,10 +209,6 @@ const double _besideFrom = 840;
 /// The day's list beside the people.
 const double _listWidth = 400;
 
-// Civil dates may be 23 or 25 hours apart in local time.
-int _distance(DateTime from, DateTime to) => DateTime.utc(to.year, to.month, to.day)
-    .difference(DateTime.utc(from.year, from.month, from.day)).inDays;
-
 class _DaySwitcher extends StatelessWidget {
   const _DaySwitcher({required this.day, required this.onMove});
 
@@ -216,13 +229,13 @@ class _DaySwitcher extends StatelessWidget {
         Expanded(
           child: PeriodButton(
             day: day,
-            onPick: (date) => onMove(_distance(day, date)),
+            onPick: (date) => onMove(calendarDaysBetween(day, date)),
             child: Text(
-            // #4691 -- a business date: the day alone, never a midnight time.
-            businessClockFormatOf(context).dates(DateShape.weekdayDate).format(day),
-            key: const ValueKey('roster-day'),
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium,
+              // #4691 -- a business date: the day alone, never a midnight time.
+              businessClockFormatOf(context).dates(DateShape.weekdayDate).format(day),
+              key: const ValueKey('roster-day'),
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
         ),
@@ -337,18 +350,19 @@ class _SessionTile extends StatelessWidget {
       contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
       selectedTileColor: Theme.of(context).colorScheme.primaryContainer,
       selectedColor: Theme.of(context).colorScheme.onPrimaryContainer,
-      leading: SizedBox.square(
-        dimension: AppSpacing.xl,
-        child: CircularProgressIndicator(
-          value: session.capacity > 0 ? (session.booked / session.capacity).clamp(0.0, 1.0).toDouble() : 0,
-          backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-          semanticsLabel: l10n.sessionRosterCounts(session.attended, session.booked, session.capacity),
-        ),
-      ),
+      leading: Icon(selected ? Icons.check_circle : Icons.groups_outlined),
       title: Text('${format.time(session.startsAt)} · ${session.service}'),
-      subtitle: Text(
-        '${where.where((w) => w.isNotEmpty).join(' · ')}\n'
-        '${l10n.sessionRosterCounts(session.attended, session.booked, session.capacity)}',
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            '${where.where((w) => w.isNotEmpty).join(' · ')}\n'
+            '${l10n.sessionRosterCounts(session.attended, session.booked, session.capacity)}',
+          ),
+          if (session.capacity > 0)
+            LinearProgressIndicator(value: (session.booked / session.capacity).clamp(0.0, 1.0).toDouble()),
+        ],
       ),
       isThreeLine: true,
       selected: selected,

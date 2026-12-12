@@ -42,7 +42,7 @@ class PlannerOverview extends StatelessWidget {
       (grouped[dayOf(item.startsAt)] ??= []).add(item);
     }
     if (!month) {
-      if (grouped.isEmpty) return Center(child: Text(context.l10n.sessionRosterNone));
+      if (grouped.isEmpty) return Center(child: Text(context.l10n.calendarNothingHere));
       return ListView(
         padding: AppSpacing.gutterAll,
         children: [
@@ -56,8 +56,10 @@ class PlannerOverview extends StatelessWidget {
             ),
             for (final item in group.value)
               ListTile(
-                leading: Icon(item.state.isOff ? Icons.event_busy : Icons.schedule,
-                    color: item.state.isOff ? colors.onSurfaceVariant : colors.primary),
+                leading: Icon(
+                  item.state.isOff ? Icons.event_busy : Icons.schedule,
+                  color: item.state.isOff ? colors.onSurfaceVariant : colors.primary,
+                ),
                 title: Text('${format.time(item.startsAt)} – ${format.time(item.endsAt)}   ${item.serviceName}'),
                 subtitle: Text([
                   if (item.state.isOff) context.l10n.sessionPlannerCancelled,
@@ -111,14 +113,25 @@ class PlannerOverview extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(AppSpacing.sm),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text(format.dates(DateShape.day).format(day), style: theme.textTheme.titleMedium,
-                  semanticsLabel: format.dates(DateShape.weekdayDate).format(day)),
-              Text(context.l10n.sessionTimetableDayCount(active.length),
-                  style: theme.textTheme.labelMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
+              Text(
+                format.dates(DateShape.day).format(day),
+                style: theme.textTheme.titleMedium,
+                semanticsLabel: format.dates(DateShape.weekdayDate).format(day),
+              ),
+              Text(
+                context.l10n.sessionTimetableDayCount(active.length),
+                style: theme.textTheme.labelMedium,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
               const SizedBox(height: AppSpacing.xs),
               for (final item in active.take(2))
-                Text('${format.time(item.startsAt)}  ${item.serviceName}',
-                    maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodySmall),
+                Text(
+                  '${format.time(item.startsAt)}  ${item.serviceName}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall,
+                ),
               if (items.length > active.length)
                 Text(context.l10n.sessionPlannerCancelled, style: theme.textTheme.labelSmall),
             ]),

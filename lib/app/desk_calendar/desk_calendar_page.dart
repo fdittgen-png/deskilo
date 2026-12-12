@@ -20,9 +20,9 @@ import '../../core/shortcuts/app_shortcuts.dart';
 import '../../core/shortcuts/shortcut_scope.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock.dart';
-import '../../core/ui/calendar/period_button.dart';
 import '../../core/ui/calendar/calendar_view_bar.dart'
     show CalendarAlertsIcon;
+import '../../core/ui/calendar/period_button.dart';
 import '../../core/ui/loading_view.dart';
 import '../../features/calendar/presentation/screens/calendar_hub_screen.dart';
 import '../../features/calendar/providers/calendar_view_request.dart';
@@ -92,6 +92,8 @@ class DeskCalendarPage extends ConsumerWidget {
             Expanded(
               child: address.mode.isFeed
                   ? CalendarHubScreen(
+                      deskDay: address.day,
+                      onDeskDay: (day) => go(address.copyWith(day: day)),
                       deskAlerts: address.mode == DeskMode.alerts,
                     )
                   : DeskCalendarBody(address: address, calendar: calendar),
@@ -162,9 +164,9 @@ class _Header extends ConsumerWidget {
               day: address.day,
               onPick: (day) => go(address.copyWith(day: day)),
               child: Text(
-              _label(context, format, weekStartOf(format)),
-              key: const ValueKey('calendar-period-label'),
-              style: Theme.of(context).textTheme.titleMedium,
+                _label(context, format, weekStartOf(format)),
+                key: const ValueKey('calendar-period-label'),
+                style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
             IconButton(

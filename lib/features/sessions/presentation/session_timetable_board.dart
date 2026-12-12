@@ -203,9 +203,8 @@ class TimetableClassCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final material = MaterialLocalizations.of(context);
-    String clock(int minute) =>
-        material.formatTimeOfDay(TimeOfDay(hour: minute ~/ 60 % 24, minute: minute % 60));
+    final format = businessClockFormatOf(context);
+    String clock(int minute) => format.wallTime(DateTime(2000, 1, 1, 0, minute));
     final e = entry;
     final span = '${clock(e.startMinute)} – ${clock(e.startMinute + e.durationMinutes)}';
     final day = showDay ? '${weekdayHeaders(appFormatOf(context))[(e.weekday - weekStartOf(appFormatOf(context)) + 7) % 7].full} · ' : '';
@@ -229,8 +228,12 @@ class TimetableClassCard extends ConsumerWidget {
               children: [
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-                  child: Text('$day$span', style: theme.textTheme.labelLarge?.copyWith(
-                    color: e.retired ? theme.colorScheme.onSurfaceVariant : theme.colorScheme.primary)),
+                  child: Text(
+                    '$day$span',
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: e.retired ? theme.colorScheme.onSurfaceVariant : theme.colorScheme.primary,
+                    ),
+                  ),
                 ),
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),

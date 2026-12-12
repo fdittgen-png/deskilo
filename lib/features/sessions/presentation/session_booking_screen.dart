@@ -21,6 +21,7 @@ import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../../core/ui/kit/records_table.dart';
@@ -118,15 +119,15 @@ class _SessionsState extends ConsumerState<_Sessions> {
       children: [
         Text(l10n.sessionBookingSubtitle),
         if (days.length > 1)
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
+          EdgeFadeScroll(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
             child: Row(children: [
               for (final day in <DateTime?>[null, ...days])
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
                   child: ChoiceChip(
-                    key: ValueKey(('class-date', day)),
+                    key: ValueKey('class-date-$day'),
+                    showCheckmark: false,
                     selected: day == selected,
                     label: Text(day == null ? l10n.calendarDeskAll : format.dates(DateShape.weekdayMonthDay).format(day)),
                     avatar: CircleAvatar(child: Text('${counts[day] ?? sessions.length}')),
@@ -202,8 +203,12 @@ class _SessionsState extends ConsumerState<_Sessions> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(act(s).status(context), key: ValueKey('session-places-${s.id}'),
-                        maxLines: 1, overflow: TextOverflow.ellipsis),
+                    Text(
+                      act(s).status(context),
+                      key: ValueKey('session-places-${s.id}'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     if (s.capacity > 0)
                       LinearProgressIndicator(value: (s.taken / s.capacity).clamp(0.0, 1.0).toDouble()),
                   ],

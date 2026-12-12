@@ -180,21 +180,27 @@ class _Headers extends StatelessWidget {
                     child: InkWell(
                       onTap: onDay == null ? null : () => onDay!(day),
                       child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Flexible(child: Text(format.dates(DateShape.weekdayMonthDay).format(day),
-                          maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.titleSmall)),
-                      if (axes[i].hasClockChange)
-                        Padding(
-                          padding: const EdgeInsets.only(left: AppSpacing.xs),
-                          child: Tooltip(
-                            message: l10n.sessionTimetableClockChange,
-                            child: Icon(Icons.schedule, size: 16, color: theme.colorScheme.error),
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              format.dates(DateShape.weekdayMonthDay).format(day),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleSmall,
+                            ),
                           ),
-                        ),
-                    ],
-                  ),
-                ),
+                          if (axes[i].hasClockChange)
+                            Padding(
+                              padding: const EdgeInsets.only(left: AppSpacing.xs),
+                              child: Tooltip(
+                                message: l10n.sessionTimetableClockChange,
+                                child: Icon(Icons.schedule, size: 16, color: theme.colorScheme.error),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
                 SizedBox(
@@ -415,41 +421,45 @@ class _Block extends StatelessWidget {
       color: off ? theme.colorScheme.onSurfaceVariant : theme.colorScheme.onPrimaryContainer,
       decoration: off ? TextDecoration.lineThrough : null,
     );
+    final label = [
+      session.serviceName,
+      hours,
+      if (other.isNotEmpty) other,
+      if (off) l10n.sessionPlannerCancelled,
+    ].join(', ');
     return Semantics(
       key: _sessionKey(session.id),
-      label: [
-        session.serviceName,
-        hours,
-        if (other.isNotEmpty) other,
-        if (off) l10n.sessionPlannerCancelled,
-      ].join(', '),
+      label: label,
       excludeSemantics: true,
       child: Tooltip(
-        message: [session.serviceName, hours, if (other.isNotEmpty) other, if (off) l10n.sessionPlannerCancelled].join(' · '),
+        message: label,
         excludeFromSemantics: true,
         child: Container(
-        padding: const EdgeInsets.all(AppSpacing.xs),
-        decoration: BoxDecoration(
-          color: off ? theme.colorScheme.surfaceContainerHighest : theme.colorScheme.primaryContainer,
-          borderRadius: AppRadius.mdAll,
-          border: BorderDirectional(start: BorderSide(
-            color: off ? theme.colorScheme.outline : theme.colorScheme.primary, width: AppSpacing.xs,
-          )),
-        ),
-        child: ClipRect(
-          child: OverflowBox(
-            alignment: AlignmentDirectional.topStart,
-            maxHeight: double.infinity,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(session.serviceName, maxLines: 1, overflow: TextOverflow.ellipsis, style: style?.emphasised),
-              Text(hours, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
-              if (other.isNotEmpty) Text(other, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
-            ],
+          padding: const EdgeInsets.all(AppSpacing.xs),
+          decoration: BoxDecoration(
+            color: off ? theme.colorScheme.surfaceContainerHighest : theme.colorScheme.primaryContainer,
+            borderRadius: AppRadius.mdAll,
+            border: BorderDirectional(
+              start: BorderSide(
+                color: off ? theme.colorScheme.outline : theme.colorScheme.primary,
+                width: AppSpacing.xs,
+              ),
             ),
           ),
+          child: ClipRect(
+            child: OverflowBox(
+              alignment: AlignmentDirectional.topStart,
+              maxHeight: double.infinity,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(session.serviceName, maxLines: 1, overflow: TextOverflow.ellipsis, style: style?.emphasised),
+                  Text(hours, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
+                  if (other.isNotEmpty) Text(other, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
+                ],
+              ),
+            ),
           ),
         ),
       ),

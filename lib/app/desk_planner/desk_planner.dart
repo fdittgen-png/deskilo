@@ -37,12 +37,21 @@ List<CalendarBoard> calendarBoardsOf({required bool places, required bool sessio
   if (sessions) CalendarBoard.sessions,
 ];
 
-/// The planner's address: `/calendar?board=sessions&day=2026-12-07&cols=rooms`.
 enum PlannerView { day, week, month, agenda }
 
+/// The planner's address: `/calendar?board=sessions&day=2026-12-07&cols=rooms`.
 class DeskPlannerAddress {
+  const DeskPlannerAddress({
+    required this.day,
+    this.view = PlannerView.week,
+    this.explicitWeek = false,
+    this.columns = PlanColumnSource.rooms,
+  });
+
   final PlannerView view;
-  const DeskPlannerAddress({required this.day, this.view = PlannerView.week, this.columns = PlanColumnSource.rooms});
+
+  /// Old unqualified links open a day on phones and a week at the desk.
+  final bool explicitWeek;
 
   static const String path = '/calendar';
 
@@ -52,6 +61,7 @@ class DeskPlannerAddress {
 
   /// The address [query] names; anything missing or malformed reads as the default (the week of [today], by room).
   factory DeskPlannerAddress.parse(Map<String, String> query, {required DateTime today}) => DeskPlannerAddress(
+    explicitWeek: query['view'] == 'week',
     view: PlannerView.values.where((v) => v.name == query['view']).firstOrNull ?? PlannerView.week,
     day: _dayOf(query[_day]) ?? today,
     columns: PlanColumnSource.of(query[_cols]),
@@ -66,7 +76,12 @@ class DeskPlannerAddress {
   }
 
   DeskPlannerAddress copyWith({PlannerView? view, DateTime? day, PlanColumnSource? columns}) =>
-      DeskPlannerAddress(view: view ?? this.view, day: day ?? this.day, columns: columns ?? this.columns);
+      DeskPlannerAddress(
+        view: view ?? this.view,
+        explicitWeek: view == PlannerView.week || (view == null && explicitWeek),
+        day: day ?? this.day,
+        columns: columns ?? this.columns,
+      );
 
   /// The address as a location of the app.
   String get location => Uri(
@@ -74,16 +89,24 @@ class DeskPlannerAddress {
     queryParameters: {
       _board: CalendarBoard.sessions.wire,
       _day: isoDay(day),
-      if (view != PlannerView.week) 'view': view.name,
+      if (view != PlannerView.week || explicitWeek) 'view': view.name,
       if (columns != PlanColumnSource.rooms) _cols: columns.wire,
     },
   ).toString();
 }
+
+/// Validates the shared calendar day before handing it to the attendance page.
+DateTime? plannerDayOf(String? text) => DeskPlannerAddress._dayOf(text);
 
 /// The location of [board] at the desk.
 String calendarBoardLocation(CalendarBoard board, {Map<String, String> query = const {}}) =>
     Uri(path: DeskPlannerAddress.path, queryParameters: {
       _board: board.wire,
       if (DeskPlannerAddress._dayOf(query[_day]) case final day?) _day: isoDay(day),
-      if (query['view'] == 'day' || query['view'] == 'month') 'view': query['view']!,
+      if (board == CalendarBoard.sessions && query['mode'] == 'agenda')
+        'view': 'agenda'
+      else if (board == CalendarBoard.places && query['view'] == 'agenda')
+        'mode': 'agenda'
+      else if (query['view'] == 'day' || query['view'] == 'month')
+        'view': query['view']!,
     }).toString();

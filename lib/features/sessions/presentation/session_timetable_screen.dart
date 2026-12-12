@@ -218,7 +218,6 @@ class _Entries extends ConsumerWidget {
   Widget _list(BuildContext context, WidgetRef ref, List<TimetableEntry> entries, TimetableNames names) {
     final (:services, :practitioners, :rooms) = names;
     final l10n = context.l10n;
-    final material = MaterialLocalizations.of(context);
     final format = appFormatOf(context);
     final first = weekStartOf(format);
     final dayNames = weekdayHeaders(format);
@@ -231,9 +230,7 @@ class _Entries extends ConsumerWidget {
         if (e.retired) e,
     ];
     Widget card(TimetableEntry e) {
-      final clock = material.formatTimeOfDay(
-        TimeOfDay(hour: e.startMinute ~/ 60, minute: e.startMinute % 60),
-      );
+      final clock = businessClockFormatOf(context).wallTime(DateTime(2000, 1, 1, 0, e.startMinute));
       return Card(
         key: ValueKey('session-timetable-entry-${e.id}'),
         child: ListTile(

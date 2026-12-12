@@ -39,8 +39,11 @@ void main() {
 
   for (final view in ['day', 'month', 'agenda']) {
     testWidgets('the planner opens the $view deep link', (tester) async {
-      await pumpDeskCalendar(tester, size: const Size(1280, 900),
-          query: '?board=sessions&day=${_nextWeek()}&view=$view');
+      await pumpDeskCalendar(
+        tester,
+        size: const Size(1280, 900),
+        query: '?board=sessions&day=${_nextWeek()}&view=$view',
+      );
       final control = tester.widget<SegmentedButton<PlannerView>>(find.byKey(const ValueKey('planner-view')));
       expect(control.selected.single.name, view);
       expect(tester.takeException(), isNull);
@@ -109,6 +112,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(DeskPlannerPage), findsOneWidget);
+    expect(locationOf(tester), contains('day=${_nextWeek()}'));
     await tester.tap(_board('Places'));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pump(const Duration(milliseconds: 300));

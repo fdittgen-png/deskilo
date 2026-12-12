@@ -14,6 +14,7 @@ class PeriodButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TextButton.icon(
+    key: const ValueKey('planning-period'),
     style: TextButton.styleFrom(
       backgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
       shape: const RoundedRectangleBorder(borderRadius: AppRadius.lgAll),
