@@ -109,8 +109,8 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
     required bool loading,
     required bool empty,
     required bool noMatch,
-    required SpaceSort sort,
   }) {
+    final sort = ref.watch(spacePrefsProvider).value?.sort ?? SpaceSort.byHand;
     final l10n = context.l10n;
     return [
       if (localFailure != null) ...[
@@ -182,6 +182,32 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
     ];
   }
 
+  /// #4921 S4 -- [rows] in the person's groups: every group while nothing narrows the page, so a place can be carried
+  /// onto an empty one; Move up/down within the group as [ordered] (unfiltered) lays it out.
+  List<Widget> _groups({
+    required List<PersonalSpaceRow> rows,
+    required List<PersonalSpaceRow> ordered,
+    required SpacePrefs prefs,
+    required int columns,
+    required bool hold,
+  }) {
+    if (rows.isEmpty) return const [];
+    final unfiltered = {
+      for (final g in personalSpaceGroups(ordered, prefs, keepEmpty: false)) g.id: g.rows,
+    };
+    Widget card(PersonalSpaceRow row) => PersonalSpaceCard(
+          row: row,
+          prefs: prefs,
+          move: _move(unfiltered[personalSpaceGroupOf(row, prefs)] ?? const [], row, prefs),
+          onMoveToGroup: () => unawaited(MeSpaceGroupActions(ref).pick(context, row.key)),
+        );
+    final narrowed = _query.trim().isNotEmpty || _filter != PersonalSpaceFilter.all;
+    return [
+      for (final g in personalSpaceGroups(rows, prefs, keepEmpty: !narrowed))
+        MePlacesGroup(group: g, prefs: prefs, columns: columns, hold: hold, card: card),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -232,7 +258,6 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
         loading: loaded == null,
         empty: all.isEmpty && visits.isEmpty,
         noMatch: rows.isEmpty && !showVisits,
-        sort: prefs.sort,
       ),
     ];
 
@@ -270,28 +295,13 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
                       constraints.maxWidth - 2 * AppSpacing.screenGutter,
                     )
                   : 1;
-              // every group while nothing narrows the page, so a place can be carried onto an empty one
-              final groups = rows.isEmpty
-                  ? const <PersonalSpaceGroup>[]
-                  : personalSpaceGroups(
-                      rows,
-                      prefs,
-                      keepEmpty: _query.trim().isEmpty && _filter == PersonalSpaceFilter.all,
-                    );
-              final unfiltered = {
-                for (final g in personalSpaceGroups(ordered, prefs, keepEmpty: false)) g.id: g.rows,
-              };
-              final hold = !WindowClass.ofWidth(constraints.maxWidth).atLeast(WindowClass.medium);
-              Widget card(PersonalSpaceRow row) => PersonalSpaceCard(
-                row: row,
+              final lines = _groups(
+                rows: rows,
+                ordered: ordered,
                 prefs: prefs,
-                move: _move(unfiltered[personalSpaceGroupOf(row, prefs)] ?? const [], row, prefs),
-                onMoveToGroup: () => unawaited(MeSpaceGroupActions(ref).pick(context, row.key)),
+                columns: columns,
+                hold: !WindowClass.ofWidth(constraints.maxWidth).atLeast(WindowClass.medium),
               );
-              final lines = [
-                for (final g in groups)
-                  MePlacesGroup(group: g, prefs: prefs, columns: columns, hold: hold, card: card),
-              ];
               return ListView.builder(
                 key: const ValueKey('my-spaces-list'),
                 padding: AppSpacing.gutterAll,

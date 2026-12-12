@@ -104,6 +104,9 @@ Future<double> _leaveForSpace(WidgetTester tester, GoRouter router) async {
 
   await _tap(tester, _key(MeTab.spaces.destinationKey));
   expect(router.state.uri.path, MeTab.spaces.path);
+  // #4921 S4 -- the places sit in their groups below the empty Favorites: scrolled to, as a person would
+  await tester.ensureVisible(_key('my-space-open-$_home:$_two'));
+  await tester.pump();
   await _tap(tester, _key('my-space-open-$_home:$_two'));
   expect(router.state.uri.path, '/reserve');
   final container = ProviderScope.containerOf(

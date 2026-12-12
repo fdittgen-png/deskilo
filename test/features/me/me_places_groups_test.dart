@@ -91,8 +91,9 @@ Future<void> _carry(
   final gesture = await tester.startGesture(
     tester.getTopLeft(_atelier) + const Offset(24, 16),
   );
-  if (hold)
+  if (hold) {
     await tester.pump(kLongPressTimeout + const Duration(milliseconds: 100));
+  }
   await gesture.moveBy(const Offset(0, -24));
   await tester.pump();
   await gesture.moveTo(to);
@@ -104,7 +105,7 @@ Future<void> _carry(
 Future<void> _menu(WidgetTester tester, String group) async {
   final button = _key('my-space-group-space:ws-2');
   await tester.ensureVisible(button);
-  await tester.pumpAndSettle();
+  await tester.pump();
   await tester.tap(button);
   await tester.pumpAndSettle();
   await tester.tap(_key('me-group-pick-$group'));

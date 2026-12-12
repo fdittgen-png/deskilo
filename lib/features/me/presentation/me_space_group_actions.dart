@@ -78,8 +78,9 @@ class MeSpaceGroupActions {
     if (name == null || !context.mounted) return;
     final notifier = ref.read(spacePrefsProvider.notifier);
     final id = await notifier.addGroup(name);
-    if (id != null && thenMove != null)
+    if (id != null && thenMove != null) {
       await notifier.moveToGroup(thenMove, id);
+    }
   }
 
   /// The heart: kept on the account, or on this device only -- then the person is told why.
@@ -106,8 +107,9 @@ class MeSpaceGroupActions {
       FavoriteKept.deviceRefused => l10n.favoriteKeptOnDeviceRefused,
       FavoriteKept.deviceUnreachable => l10n.favoriteKeptOnDeviceUnreachable,
     };
-    if (message != null)
+    if (message != null) {
       messenger?.showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   /// #4921 S4 -- puts [row] in [groupId], the one result of a drag onto a group and of "Move to group…". Favorites
@@ -123,8 +125,9 @@ class MeSpaceGroupActions {
     if (groupId == SpaceGroup.favoritesGroup || favorite) {
       await setFavorite(context, row, on: groupId == SpaceGroup.favoritesGroup);
     }
-    if (groupId != SpaceGroup.favoritesGroup)
+    if (groupId != SpaceGroup.favoritesGroup) {
       await ref.read(spacePrefsProvider.notifier).moveToGroup(row.key, groupId);
+    }
   }
 
   /// "Move to group…": the groups, the current one marked, or a new one.
