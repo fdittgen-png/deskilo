@@ -23669,6 +23669,30 @@
       }
     }
   },
+  "instanceCallerHeaderCloudflare": "Behind Cloudflare",
+  "@instanceCallerHeaderCloudflare": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderExplain": "Which request header names a visitor's address, for the per-visitor limit of the availability search. Choose the one your hosting sets and overwrites; with None, only each business's ceiling applies.",
+  "@instanceCallerHeaderExplain": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderNone": "None",
+  "@instanceCallerHeaderNone": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderOwnProxy": "Own proxy",
+  "@instanceCallerHeaderOwnProxy": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderTitle": "Caller address",
+  "@instanceCallerHeaderTitle": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderUnknown": "This server does not state it yet.",
+  "@instanceCallerHeaderUnknown": {
+    "description": "#4788 installation console: the caller address header section"
+  },
   "instanceCheckToken": "Check the token",
   "@instanceCheckToken": {
     "description": "#977 instance wizard: instanceCheckToken"
@@ -63284,7 +63308,7 @@
   "@tillOfflineDiscard": {
     "description": "#4373 drop the unreadable offline data: the action"
   },
-  "tillOfflineDiscardBody": "Sales that were not sent yet are lost for good. Only discard the data after a manager has checked.",
+  "tillOfflineDiscardBody": "Sales that were not sent yet will not be sent. A copy stays on this device for checking. Only discard the data after a manager has checked.",
   "@tillOfflineDiscardBody": {
     "description": "#4373 drop the unreadable offline data: the warning"
   },
@@ -63310,6 +63334,10 @@
       }
     }
   },
+  "tillOfflineManagerDecides": "A manager decides what happens to it.",
+  "@tillOfflineManagerDecides": {
+    "description": "#4962 shown to a cashier without the till manager permission"
+  },
   "tillOfflineNoPrice": "This item has no price on this device, so it cannot be sold offline.",
   "@tillOfflineNoPrice": {
     "description": "#4373 a line the device holds no price for"
@@ -63317,6 +63345,10 @@
   "tillOfflineNotSigned": "Not signed. It is sent to the server when the connection returns.",
   "@tillOfflineNotSigned": {
     "description": "#4373 the receipt of a sale made offline: not signed yet"
+  },
+  "tillOfflineReadAgain": "Read again",
+  "@tillOfflineReadAgain": {
+    "description": "#4962 read the offline data again"
   },
   "tillOfflineReasonBeforeSession": "Made before this till was opened.",
   "@tillOfflineReasonBeforeSession": {
@@ -63358,6 +63390,10 @@
         "type": "int"
       }
     }
+  },
+  "tillOfflineRepair": "Repair the offline data",
+  "@tillOfflineRepair": {
+    "description": "#4962 repair inconsistent offline data (manager)"
   },
   "tillOfflineReportAccepted": "{count, plural, one{1 sale was recorded.} other{{count} sales were recorded.}}",
   "@tillOfflineReportAccepted": {
@@ -63409,6 +63445,18 @@
   "@tillOfflineUnreadable": {
     "description": "#4373 the offline data of the device cannot be read"
   },
+  "tillOfflineUnreadableInconsistent": "The offline data on this device can be read but does not add up. A manager repairs it: every sale that can be told apart is kept once and sent.",
+  "@tillOfflineUnreadableInconsistent": {
+    "description": "#4962 offline data readable but inconsistent: a manager repairs it"
+  },
+  "tillOfflineUnreadableNewer": "The offline data on this device was written by a newer version of the app. Update the app: nothing is lost, and nothing is sold offline until then.",
+  "@tillOfflineUnreadableNewer": {
+    "description": "#4962 offline data from a newer app: update, nothing lost"
+  },
+  "tillOfflineUnreadableUnavailable": "This device's storage did not answer. Nothing is sold offline until the offline data is read again.",
+  "@tillOfflineUnreadableUnavailable": {
+    "description": "#4962 the device storage did not answer"
+  },
   "tillOfflineWaiting": "{count, plural, =0{No sale waits on this device} one{1 sale waits on this device} other{{count} sales wait on this device}}",
   "@tillOfflineWaiting": {
     "description": "#4373 the till sells offline: how many sales wait on the device",
@@ -63417,6 +63465,10 @@
         "type": "int"
       }
     }
+  },
+  "tillOfflineWriteFailed": "The sale could not be saved on this device. Try again: it is kept only once.",
+  "@tillOfflineWriteFailed": {
+    "description": "#4940 an offline sale could not be saved on the device; paying again keeps it once"
   },
   "tillOpCorrectReceipt": "correcting a receipt",
   "@tillOpCorrectReceipt": {

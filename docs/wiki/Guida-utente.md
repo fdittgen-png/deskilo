@@ -77,7 +77,7 @@ In questo capitolo:
 - [Profili: un account, più spazi](#profili-un-account-più-spazi)
 - [Orientarsi nell'app](#orientarsi-nellapp)
 - [La scheda Primi passi e i suggerimenti](#la-scheda-primi-passi-e-i-suggerimenti)
-- [Preparare uno spazio con il questionario di configurazione](#preparare-uno-spazio-con-il-questionario-di-configurazione)
+- [Configurare un'attività con la configurazione guidata dell'app](#configurare-unattività-con-la-configurazione-guidata-dellapp)
 
 <!-- anchor: user.start.what-is -->
 ### Che cos'è DesKilo e chi fa cosa
@@ -288,7 +288,7 @@ Dirige una comunità e vuole uno spazio tutto suo. Ne diventa subito il propriet
 - Se la risposta si perde lungo il percorso, l'app conserva i suoi dati e propone **Riprova com'era**, così non crea mai lo spazio due volte.
 - Il nuovo spazio si apre non appena esiste. La sua configurazione è trattata nei capitoli per i proprietari.
 
-**Vedi anche:** [Preparare uno spazio con il questionario di configurazione](#preparare-uno-spazio-con-il-questionario-di-configurazione) · [L'ID dello spazio](#lid-dello-spazio-di-lavoro)
+**Vedi anche:** [Configurare un'attività con la configurazione guidata dell'app](#configurare-unattività-con-la-configurazione-guidata-dellapp) · [L'ID dello spazio](#lid-dello-spazio-di-lavoro)
 
 <!-- anchor: user.start.find -->
 ### Trovare uno spazio
@@ -513,27 +513,25 @@ Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica
 **Vedi anche:** [Ripristinare i suggerimenti](#ripristinare-i-suggerimenti) · [Orientarsi nell'app](#orientarsi-nellapp)
 
 <!-- anchor: user.start.questionnaire -->
-### Preparare uno spazio con il questionario di configurazione
+### Configurare un'attività con la configurazione guidata dell'app
 
 **Destinatari:** Proprietario
 
-Sta per aprire uno spazio e ha molte decisioni da prendere: com'è fatta una prenotazione, quanto costa un mese, che cosa deve dire una fattura. Il questionario di configurazione le permette di prenderle tutte insieme, prima di iniziare, su uno schermo grande e, se vuole, con il suo commercialista o il suo consiglio direttivo.
+Configuri la Sua attività direttamente in DesKilo. La configurazione guidata si adatta al tipo di attività, alle funzioni scelte e alle impostazioni salvate.
 
 **Passaggi**
 
-1. Apra il questionario in un browser: [setup.html](https://fdittgen-png.github.io/deskilo/setup.html). Non c'è nulla da installare e nessun account.
-2. Risponda ai passaggi in ordine: *Identità*, *Funzioni*, *Disponibilità*, *Piantina*, *Abbonamenti*, *Identità legale e IVA*, *Servizi e accessori*, *Istruzioni di pagamento*, *Ruoli e convalide*, *Membri e inviti*. Ogni passaggio chiede solo ciò che le risposte precedenti rendono possibile.
-3. Legga il *Riepilogo delle funzioni* e tolga la spunta a ciò che non vuole: quella funzione resta disattivata nell'app e nulla che la riguardi viene esportato.
-4. In *Controlla ed esporta*, risolva le voci bloccanti, poi tocchi **Esporta XML**.
-5. Nell'app, apra le impostazioni dello spazio e scelga **Importa lo spazio (XML)** per creare le impostazioni, gli accessori e la piantina.
-6. Conservi il file. *Carica file…* riporta le sue risposte più tardi e **Azzera** ricomincia da capo.
+1. Crei o apra il Suo spazio nell'app.
+2. Apra la configurazione guidata dal menu dello spazio.
+3. Scelga l'obiettivo pertinente ed esamini le attività richieste.
+4. Segua l'azione consigliata per configurare le impostazioni pertinenti e le salvi.
+5. Verifichi lo stato di preparazione e risolva le attività bloccate o non verificate prima di iniziare a operare davvero.
 
 **Da sapere**
 
-- Le sue risposte sono salvate nel suo browser e non vengono inviate da nessuna parte. Può chiudere la scheda e tornare.
-- Il file è testo semplice: lasci vuoti token e chiavi e li digiti nell'app.
-- Ogni domanda indica dove si trova l'impostazione nell'app, così può completare il resto schermata per schermata.
-- Saltarlo non costa nulla: ogni risposta è un'impostazione che può fare o modificare più tardi nell'app.
+- L'avanzamento riflette la configurazione salvata, non la semplice visita a un'attività.
+- Le attività dipendono dal tipo di attività, dai processi attivati e dai permessi.
+- La guida di avvio online è documentazione, non un modulo di configurazione separato.
 
 **Vedi anche:** [Creare uno spazio](#creare-uno-spazio) · [Importare lo spazio (XML)](#importare-lo-spazio-xml)
 
@@ -3802,7 +3800,7 @@ Attivi **Vendere offline, solo in contanti** (richiede la funzione delle session
 
 La cassa cerca da sola la connessione, e **Cerca subito la connessione** lo fa subito. Quando la connessione torna, le vendite vengono inviate in ordine, ciascuna con il numero con cui è stata fatta, così una vendita già ricevuta non viene mai contata due volte. La cassa dice poi quante sono state registrate e, per ogni vendita rifiutata dal server, perché (ad esempio il prezzo è cambiato oltre il consentito, o l'articolo non è più in vendita); i contanti di una vendita rifiutata restano nel conteggio del cassetto. Se nel frattempo la sessione è stata chiusa, la cassa dice: «La sessione è stata chiusa: queste vendite restano sul dispositivo per un responsabile.» Le vendite restano sul dispositivo finché un responsabile non le ha trattate.
 
-Tre impostazioni dell'attività limitano ciò che viene accettato: **Durata massima offline (minuti)**, **Massimo di vendite offline per sessione di cassa** e **Differenza di prezzo ammessa offline (%)**. Se i dati offline del dispositivo non sono leggibili, non si vende nulla offline finché un responsabile non decide; **Elimina i dati offline** li elimina dopo un avviso, perché le vendite non ancora inviate vanno perse definitivamente.
+Tre impostazioni dell'attività limitano ciò che viene accettato: **Durata massima offline (minuti)**, **Massimo di vendite offline per sessione di cassa** e **Differenza di prezzo ammessa offline (%)**. Se i dati offline del dispositivo non sono leggibili, non si vende nulla offline e la cassa dice perché. I dati scritti da una versione più recente dell'app attendono il suo aggiornamento: non si elimina nulla. Se la memoria del dispositivo non ha risposto, **Rileggi** riprova. I dati leggibili ma non coerenti li ripara un responsabile con **Ripara i dati offline**: ogni vendita distinguibile viene conservata una volta e inviata, e due vendite diverse con lo stesso numero vengono trattenute. I dati del tutto illeggibili li elimina un responsabile con **Elimina i dati offline**, dopo un avviso: le loro vendite non vengono inviate. Prima di una riparazione o di un'eliminazione, i dati vengono messi da parte sul dispositivo così com'erano, con chi ha deciso; se non c'è spazio per questa copia, non si elimina nulla. Solo chi può configurare le casse ripara o elimina; a un cassiere viene detto che decide un responsabile.
 
 <!-- anchor: user.money.till.receipts -->
 ### Scontrini e risposte della carta alla cassa
@@ -8191,6 +8189,7 @@ Gli assistenti sono approvati a livelli, così una persona non può attivarne un
 - L'approvazione scade; la schermata indica i giorni rimanenti e Lei chiede di nuovo.
 - Una richiesta confermata segue comunque le regole di convalida dello spazio.
 - Senza un altro amministratore del database, l'operatore approva l'accesso, con un motivo, per un massimo di 30 giorni.
+- In **Indirizzo del visitatore**, l'operatore indica quale intestazione della richiesta dà l'indirizzo di un visitatore della ricerca di disponibilità: **Dietro Cloudflare**, **Proxy proprio** o **Nessuna**. Il limite per visitatore legge solo quell'intestazione; con **Nessuna** vale solo il tetto di ogni attività.
 
 **Vedi anche:** [Che cosa possono fare gli assistenti](#che-cosa-possono-fare-gli-assistenti-in-uno-spazio)
 

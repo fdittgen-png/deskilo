@@ -12,6 +12,10 @@
 #                 depends on an earlier row of the same job
 #   strict:       (field 4, `tests` rows) a skipped test under `paths` is a
 #                 failure: the row holds required security evidence (#1632)
+#   coverage:     (field 4, coverage rows) `not_measured` is acceptable on a
+#                 run without coverage only: a dispatched train/* or check/*
+#                 run (TEST_COVERAGE=off, decided by the workflow from the
+#                 event and the ref). On a pull request or master it is red.
 #   job:          the job that writes the row; `database-lifecycle` is the
 #                 second database job, stood down by the same `database`
 #                 verdict as `database` (a job `<discipline>-<part>` follows
@@ -23,8 +27,8 @@ Accessibility|code|tests||test/a11y/,test/core/ui/touch_target_guard_test.dart,t
 Localization|code|tests||test/i18n/,test/lint/legal_terms_test.dart|5 locales, screen overflow, pinned legal terms
 MCP conformance|code|tests|strict|test/features/mcp/,test/tool/mcp_contract_test.dart,test/tool/mcp_coverage_test.dart|every implemented tool mapped to executed tests; the multi-target journey names each injected fault; nothing skipped
 Privacy|code|tests||test/lint/privacy_claims_test.dart,test/lint/privacy_policy_version_test.dart|no claim the code does not keep, retention matrix, erasure
-Coverage|code|step|||by layer and in total, scripts/coverage_gate.sh
-Country coverage|code|step|||every changed country-code line of lib/ run by a test of the merged coverage, tool/country_coverage.dart
+Coverage|code|step|coverage||by layer and in total, scripts/coverage_gate.sh
+Country coverage|code|step|coverage||every changed country-code line of lib/ run by a test of the merged coverage, tool/country_coverage.dart
 Migration safety|database|step|||every migration replayed from empty
 Tenant isolation|database|step|conditional||workspace-scoped tables swept for read, update and delete, both roles
 Financial invariants|database|step|conditional||append-only ledger, reconciliation, webhook idempotency
