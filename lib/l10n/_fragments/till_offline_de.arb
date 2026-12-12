@@ -151,5 +151,6 @@
   "tillOfflineUnreadableInconsistent": "Die Offline-Daten auf diesem Gerät sind lesbar, aber nicht stimmig. Eine Leitung repariert sie: Jeder unterscheidbare Verkauf bleibt einmal erhalten und wird gesendet.",
   "tillOfflineReadAgain": "Erneut lesen",
   "tillOfflineRepair": "Offline-Daten reparieren",
-  "tillOfflineManagerDecides": "Was damit geschieht, entscheidet eine Leitung."
+  "tillOfflineManagerDecides": "Was damit geschieht, entscheidet eine Leitung.",
+  "tillOfflineTooLarge": "Diese Summe ist für einen Verkauf zu groß: Teilen Sie sie auf mehrere auf."
 }

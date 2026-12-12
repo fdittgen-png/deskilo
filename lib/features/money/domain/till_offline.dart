@@ -104,7 +104,8 @@ int _taxIn(int gross, int p) {
 const Duration kOfflineReconnectEvery = Duration(seconds: 20);
 
 /// The reasons the device refuses to record a sale itself.
-enum OfflineRefusal { noPrice, badQuantity, empty, cashShort }
+/// #4942 [tooLarge]: the total is above what a sale holds exactly ([tillAmountMax]).
+enum OfflineRefusal { noPrice, badQuantity, empty, cashShort, tooLarge }
 
 /// A sale made offline, as the device keeps it until the server has answered.
 class OfflineSale {

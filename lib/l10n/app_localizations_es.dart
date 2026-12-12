@@ -49487,6 +49487,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get tillOfflineTooLarge =>
+      'Este total es demasiado grande para una sola venta: divídalo en varias.';
+
+  @override
   String get tillOfflineUnreadable =>
       'Los datos sin conexión de este dispositivo no se pueden leer. No se venderá nada sin conexión hasta que un responsable decida.';
 

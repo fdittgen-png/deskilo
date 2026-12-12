@@ -172,5 +172,9 @@
   "tillOfflineManagerDecides": "A manager decides what happens to it.",
   "@tillOfflineManagerDecides": {
     "description": "#4962 shown to a cashier without the till manager permission"
+  },
+  "tillOfflineTooLarge": "This total is too large for one sale: split it into several.",
+  "@tillOfflineTooLarge": {
+    "description": "#4942 an offline sale whose total is above what a sale holds exactly"
   }
 }

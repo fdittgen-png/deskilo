@@ -38,6 +38,7 @@ String tillProblemText(AppLocalizations l10n, Object problem) {
     return switch (problem.refusal) {
       OfflineRefusal.cashShort => l10n.tillCashShort,
       OfflineRefusal.noPrice => l10n.tillOfflineNoPrice,
+      OfflineRefusal.tooLarge => l10n.tillOfflineTooLarge,
       _ => l10n.tillFailed,
     };
   }

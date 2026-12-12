@@ -78298,6 +78298,12 @@ abstract class AppLocalizations {
   /// **'of which tax at {rate}'**
   String tillOfflineTaxAt(String rate);
 
+  /// #4942 an offline sale whose total is above what a sale holds exactly
+  ///
+  /// In en, this message translates to:
+  /// **'This total is too large for one sale: split it into several.'**
+  String get tillOfflineTooLarge;
+
   /// #4373 the offline data of the device cannot be read
   ///
   /// In en, this message translates to:

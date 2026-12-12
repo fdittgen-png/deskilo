@@ -392,8 +392,11 @@ class TillOfflineQueue {
       if (!_prices.containsKey(b.itemId)) throw const OfflineRecordRefused(OfflineRefusal.noPrice);
       if (tillQuantityOf(b.quantity) == null) throw const OfflineRecordRefused(OfflineRefusal.badQuantity);
     }
-    final lines = price(basket)!;
-    final total = lines.fold<int>(0, (a, l) => a + l.amountMinor);
+    final lines = price(basket);
+    if (lines == null) throw const OfflineRecordRefused(OfflineRefusal.badQuantity);
+    // #4942 -- a total above what a sale holds exactly is refused before any cash is taken
+    final total = tillAmountSum(lines.map((l) => l.amountMinor));
+    if (total == null) throw const OfflineRecordRefused(OfflineRefusal.tooLarge);
     if (cashGivenMinor < total) throw const OfflineRecordRefused(OfflineRefusal.cashShort);
     final sale = OfflineSale(
       seq: lane.nextSeq,
