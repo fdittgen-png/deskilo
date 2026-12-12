@@ -4316,6 +4316,7 @@ routine public.create_workspace_once(p_client_request_id uuid, p_name text, p_co
 routine public.create_workspace_twin(p_workspace_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:df10fe1153d4
 routine public.currency_minor_digits(p_currency text) -> integer | function | invoker | stable | exec:authenticated,service_role | body:412ba865763b
 routine public.current_privacy_notice(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f14481ed91a6
+routine public.customer_document_number_at_creation() -> trigger | function | definer | volatile | exec:service_role | body:6bc85abc896a
 routine public.customer_order_actor(p_workspace uuid) -> members | function | definer | stable | exec:service_role | body:b4a4763b2ce3
 routine public.customer_order_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:6d1000d85326
 routine public.customer_order_in_force(p_order_id uuid) -> customer_order_revisions | function | definer | stable | exec:service_role | body:798b0605aab5
@@ -6365,6 +6366,7 @@ trigger customer_order_invoicings.zz_system_columns_stamp CREATE TRIGGER zz_syst
 trigger customer_order_revisions.customer_order_revisions_frozen CREATE TRIGGER customer_order_revisions_frozen BEFORE DELETE OR UPDATE ON public.customer_order_revisions FOR EACH ROW EXECUTE FUNCTION customer_order_frozen()
 trigger customer_order_revisions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_order_revisions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger customer_orders.customer_orders_frozen CREATE TRIGGER customer_orders_frozen BEFORE DELETE ON public.customer_orders FOR EACH ROW EXECUTE FUNCTION customer_order_frozen()
+trigger customer_orders.customer_orders_number CREATE TRIGGER customer_orders_number BEFORE INSERT ON public.customer_orders FOR EACH ROW EXECUTE FUNCTION customer_document_number_at_creation('order')
 trigger customer_orders.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_orders FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger customer_quote_conversions.customer_quote_conversions_frozen CREATE TRIGGER customer_quote_conversions_frozen BEFORE DELETE OR UPDATE ON public.customer_quote_conversions FOR EACH ROW EXECUTE FUNCTION customer_quote_frozen()
 trigger customer_quote_conversions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_quote_conversions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -6374,6 +6376,7 @@ trigger customer_quote_revisions.customer_quote_revisions_archived_unit CREATE T
 trigger customer_quote_revisions.customer_quote_revisions_frozen CREATE TRIGGER customer_quote_revisions_frozen BEFORE DELETE OR UPDATE ON public.customer_quote_revisions FOR EACH ROW EXECUTE FUNCTION customer_quote_frozen()
 trigger customer_quote_revisions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_quote_revisions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger customer_quotes.customer_quotes_frozen CREATE TRIGGER customer_quotes_frozen BEFORE DELETE ON public.customer_quotes FOR EACH ROW EXECUTE FUNCTION customer_quote_frozen()
+trigger customer_quotes.customer_quotes_number CREATE TRIGGER customer_quotes_number BEFORE INSERT ON public.customer_quotes FOR EACH ROW EXECUTE FUNCTION customer_document_number_at_creation('quote')
 trigger customer_quotes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_quotes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger data_access_log.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.data_access_log FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger database_administrators.database_administrator_deleted CREATE TRIGGER database_administrator_deleted AFTER DELETE ON public.database_administrators FOR EACH ROW EXECUTE FUNCTION database_administrator_deleted()

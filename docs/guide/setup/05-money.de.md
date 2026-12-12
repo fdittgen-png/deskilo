@@ -314,12 +314,13 @@ Sie möchten vor der ersten Rechnung wissen, was Sie danach nicht mehr ändern k
 
 **Schritte**
 
-1. Öffnen Sie [Nummernkreise](app:/settings/number-sequences) und legen Sie für jedes Journal (Rechnungen, Gutschriften, Voranmeldungen, Mitglieder, Zahlungen) Präfix, Suffix, Datumsteil, Stellenzahl und Neubeginn fest. Der Bildschirm braucht die Funktion **Nummernkreise**.
+1. Öffnen Sie [Nummernkreise](app:/settings/number-sequences) und legen Sie für jedes Journal (Rechnungen, Gutschriften, Voranmeldungen, Mitglieder, Zahlungen und, wenn das Unternehmen sie erstellt, Angebote und Kundenaufträge) Präfix, Suffix, Datumsteil, Stellenzahl und Neubeginn fest. Der Bildschirm braucht die Funktion **Nummernkreise**.
 2. Zeigen Sie das Ergebnis Ihrem Steuerberater vor der ersten Rechnung.
 3. Wählen Sie Land, Währung und Zeitzone in den [Workspace-Einstellungen](help:user.workspace.settings.country), bevor irgendjemand bucht.
 
 **Gut zu wissen**
 
+- Ein Angebot und ein Kundenauftrag erhalten ihre Nummer aus ihrem eigenen Kreis (standardmäßig QUO-, ORD-), sobald sie angelegt werden: Ein Entwurf zeigt sie bereits, Senden oder Bestätigen behält sie. Die beiden Kreise erscheinen, solange **Kundenangebote** und **Kundenaufträge** eingeschaltet sind (#4996).
 - Nummern gehen nicht verloren: Ein Dokument, dessen Ausstellung scheitert, verbraucht keine.
 - Die zwei Zustände eines Space, Test und Produktion, gibt es, damit nichts hiervon ernsthaft ausprobiert wird; siehe [einen gefahrlosen Probelauf](help:setup.money.dry-run).
 
