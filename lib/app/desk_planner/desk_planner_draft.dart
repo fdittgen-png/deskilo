@@ -76,6 +76,27 @@ class PlannerDraftPanel extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final changes = draft?.changes ?? const <PlanChange>[];
+    final copyButton = OutlinedButton.icon(
+      key: const ValueKey('planner-copy-week'),
+      icon: const Icon(Icons.copy_all_outlined),
+      label: Text(l10n.sessionPlannerCopyWeek),
+      onPressed: () => _copyLastWeek(context, ref),
+    );
+    if (changes.isEmpty) {
+      return Material(
+        key: const ValueKey('planner-draft'),
+        color: theme.colorScheme.surfaceContainerLow,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
+          child: Row(children: [
+            Icon(Icons.edit_calendar_outlined, color: theme.colorScheme.primary),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(child: Text(l10n.sessionPlannerDraftEmpty, key: const ValueKey('planner-draft-count'))),
+            copyButton,
+          ]),
+        ),
+      );
+    }
     return Container(
       key: const ValueKey('planner-draft'),
       width: _Metrics.width,
@@ -87,17 +108,12 @@ class PlannerDraftPanel extends ConsumerWidget {
           Text(l10n.invoicingStatusDraft, style: theme.textTheme.titleMedium),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            changes.isEmpty ? l10n.sessionPlannerDraftEmpty : l10n.sessionPlannerDraftCount(changes.length),
+            l10n.sessionPlannerDraftCount(changes.length),
             key: const ValueKey('planner-draft-count'),
             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: AppSpacing.sm),
-          OutlinedButton.icon(
-            key: const ValueKey('planner-copy-week'),
-            icon: const Icon(Icons.copy_all_outlined),
-            label: Text(l10n.sessionPlannerCopyWeek),
-            onPressed: () => _copyLastWeek(context, ref),
-          ),
+          copyButton,
           const SizedBox(height: AppSpacing.sm),
           Expanded(
             child: ListView(

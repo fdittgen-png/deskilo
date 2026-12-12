@@ -39,13 +39,21 @@ class CustomerQuotesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final workspace = MoneyViewData.gates(ref).workspace;
+    final gates = MoneyViewData.gates(ref);
+    final workspace = gates.workspace;
     final canIssue = MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices');
     return Scaffold(
       appBar: pageBar(
         context,
         title: l10n.quotesTitle,
         actions: [
+          if (workspace != null && gates.canRentOut)
+            IconButton(
+              key: const ValueKey('quotes-rental'),
+              tooltip: l10n.spaceRentalRentOut,
+              icon: const Icon(Icons.key_outlined),
+              onPressed: () => context.push('${Routes.spaceRental}?mode=rent'),
+            ),
           if (canIssue && workspace != null)
             pageBarAction(
               key: const ValueKey('quote-new'),

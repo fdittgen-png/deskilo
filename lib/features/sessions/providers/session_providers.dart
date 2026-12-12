@@ -18,6 +18,7 @@ import '../domain/session_plan.dart';
 import '../domain/session_resources.dart';
 import '../domain/session_timetable.dart';
 
+export '../data/in_memory_class_directory.dart' show InMemoryClassDirectory; // #4993
 export '../data/in_memory_my_sessions.dart' show InMemoryMySessions; // #3634
 export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
 // #3635 -- the roster's fake and its values, for the Demo through the same one import
@@ -35,6 +36,7 @@ export '../domain/session_change_set.dart' show DateChange, DateMoved;
 export '../domain/session_resources.dart' show SessionPractitioner, SessionRoom;
 export '../domain/session_roster.dart';
 export '../domain/session_timetable.dart' show TimetableEntry;
+export 'class_directory_provider.dart';
 export 'my_sessions_providers.dart' show mySessionBookingPortProvider, mySessionsRepositoryProvider; // #3634
 export 'session_booking_providers.dart' show sessionBookingPortProvider;
 export 'session_holding_providers.dart'; // #3633: what a person holds

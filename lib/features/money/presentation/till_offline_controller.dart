@@ -79,7 +79,7 @@ class TillOfflineController {
         for (final k in keys)
           if (k.grossMinor != null) OfflinePrice(itemId: k.id, name: k.name, unit: k.unit, grossMinor: k.grossMinor!, vatPercent: k.vatPercent),
       ]);
-      _put(status.value.copyWith(waiting: kit.queue.pendingCount, unreadable: () => null));
+      _put(status.value.copyWith(waiting: kit.queue.pendingCount, unreadable: () => null, report: () => status.value.report ?? _reportOf(kit.queue.unread)));
       // sales that waited since the app was last closed offline are sent now, if the connection is there
       if (kit.queue.hasPending) unawaited(reconnect(force: true));
     } on OfflineStoreUnreadable catch (e, st) {
@@ -188,30 +188,52 @@ class TillOfflineController {
       _put(status.value.copyWith(syncing: false));
       return;
     }
-    OfflineSyncAnswer? answer;
-    Object? failure;
+    List<OfflineSessionSync>? sessions;
     try {
-      answer = await kit.queue.sync(kit.port, workspaceId: _host.workspaceId, minorDigits: kit.minorDigits).timeout(_host.callTimeout * 4);
+      sessions = await kit.queue.sync(kit.port, workspaceId: _host.workspaceId, minorDigits: kit.minorDigits).timeout(_host.callTimeout * 4);
     } on Object catch (e, st) {
+      // what was answered before is on the device: it is shown once the send is over
       TraceLogger.instance.warn('money', 'the offline sales could not be sent', error: e, stackTrace: st);
-      if (!serverAnswered(e)) {
-        _put(status.value.copyWith(syncing: false, waiting: kit.queue.pendingCount));
-        return;
-      }
-      failure = e;
+      _put(status.value.copyWith(syncing: false, waiting: kit.queue.pendingCount));
+      return;
     }
-    await kit.queue.backOnline();
-    _stopReconnect();
-    final kept = kit.queue.pendingCount;
-    final report = OfflineReport(accepted: answer?.acceptedCount ?? 0, refused: answer?.refused ?? const [], gaps: answer?.gaps ?? const [], failure: failure, kept: kept);
+    // #4941 -- a session whose connection was lost keeps the till offline; the others' answers are shown all the same
+    final lost = sessions?.any((s) => s.failure != null && !serverAnswered(s.failure!)) ?? false;
+    if (!lost) {
+      await kit.queue.backOnline();
+      _stopReconnect();
+    }
+    final report = _reportOf(sessions ?? kit.queue.unread);
     _put(
-      TillOfflineStatus(waiting: kept, sale: status.value.sale, report: report.accepted == 0 && report.clean ? null : report, unreadableKind: status.value.unreadableKind),
+      TillOfflineStatus(
+        active: lost && status.value.active,
+        waiting: kit.queue.pendingCount,
+        sale: status.value.sale,
+        report: report ?? status.value.report,
+        unreadableKind: status.value.unreadableKind,
+      ),
     );
-    if (_host.current.lines.isNotEmpty && _host.current.sold == null) await _host.priceAgain();
+    if (!lost && _host.current.lines.isNotEmpty && _host.current.sold == null) await _host.priceAgain();
   });
 
+  OfflineReport? _reportOf(List<OfflineSessionSync> sessions) {
+    final report = OfflineReport(sessions: sessions);
+    return sessions.isEmpty || (report.accepted == 0 && report.clean) ? null : report;
+  }
+
   /// The result of the last send has been read.
-  void dismissReport() => _put(status.value.copyWith(report: () => null));
+  void dismissReport() {
+    final shown = status.value.report;
+    _put(status.value.copyWith(report: () => null));
+    final kit = _kit;
+    if (kit == null || shown == null) return;
+    // #4941 -- read: it leaves the device; a write that fails shows it again next time, nothing is lost
+    unawaited(
+      kit.queue.reported(shown.sessions).catchError((Object e, StackTrace st) {
+        TraceLogger.instance.warn('money', 'the read offline answer stays on the device', error: e, stackTrace: st);
+      }),
+    );
+  }
 
   /// The offline state on the device could not be read and a manager ([decidedBy]) decided to drop it: it is kept aside with the
   /// decision first, and the till starts its offline state again. A copy that cannot be made drops nothing.

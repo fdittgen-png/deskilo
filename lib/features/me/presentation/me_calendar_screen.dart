@@ -36,6 +36,8 @@ import '../../../core/ui/calendar/calendar_view_bar.dart';
 import '../../../core/ui/calendar/calendar_week_strip.dart';
 import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/kit/page_back_button.dart';
+import '../../../core/ui/open_modal.dart';
+import '../../sessions/presentation/class_directory_panel.dart';
 import '../application/me_meeting_commands.dart';
 import '../domain/me_calendar.dart';
 import '../domain/me_calendar_feed.dart';
@@ -52,7 +54,9 @@ import 'me_meeting_sheet.dart';
 typedef OpenMeBusiness = Future<void> Function(BuildContext context, WidgetRef ref, String businessId);
 
 class MeCalendarScreen extends ConsumerStatefulWidget {
-  const MeCalendarScreen({super.key, required this.openBusiness});
+  const MeCalendarScreen({super.key, required this.openBusiness, this.openRecord});
+
+  final Future<void> Function(BuildContext, WidgetRef, MeCalendarItem)? openRecord;
 
   final OpenMeBusiness openBusiness;
 
@@ -214,7 +218,13 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
                 picked: _picked,
                 onDay: _pickDay,
                 onFilter: _filter,
-                onPick: (i) => setState(() => _picked = i?.key),
+                onPick: (i) {
+                  if (i != null && (i.kind == MeCalendarKind.attendedClass || i.kind == MeCalendarKind.teaching)) {
+                    _open(i);
+                  } else {
+                    setState(() => _picked = i?.key);
+                  }
+                },
                 onOpen: _open,
                 onDraw: meetings ? (d) => unawaited(_newMeeting(d)) : null,
                 onMove: meetings ? (i, d) => unawaited(_move(i, d)) : null,
@@ -297,12 +307,44 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
   void _open(MeCalendarItem item) {
     if (item.kind == MeCalendarKind.meeting) {
       unawaited(showMeMeetingSheet(context, item.id));
+    } else if (item.kind == MeCalendarKind.attendedClass || item.kind == MeCalendarKind.teaching) {
+      unawaited(_openClass(item));
+    } else if (item.kind.received) {
+      unawaited(context.push(Uri(path: '/account-activity', queryParameters: {'workspace': item.businessId}).toString()));
+    } else if (item.member && widget.openRecord != null) {
+      unawaited(widget.openRecord!(context, ref, item));
     } else if (item.member) {
       unawaited(widget.openBusiness(context, ref, item.businessId));
-    } else {
-      // the documents a business sent the person, as they received them
-      unawaited(context.push(Uri(path: '/account-activity', queryParameters: {'workspace': item.businessId}).toString()));
     }
+  }
+
+  Future<void> _openClass(MeCalendarItem item) async {
+    // A class key names a booking. A teaching key names the session itself.
+    final title = meCalendarTitleOf(context.l10n, item);
+    if (item.kind == MeCalendarKind.attendedClass && item.at.isAfter(ref.read(clockProvider).now())) {
+      await openClassBooking(context, item.id, title);
+      if (mounted) ref.invalidate(meCalendarProvider);
+      return;
+    }
+    final format = personalFormatOf(context);
+    await showAppDialog<void>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(title),
+        content: Text([
+          meCalendarKindLabel(context.l10n, item.kind), item.business,
+          format.dateTime(item.at), if (item.until case final end?) format.time(end),
+        ].join(' · ')),
+        actions: [
+          const CloseButton(),
+          if (item.kind == MeCalendarKind.teaching && widget.openRecord != null)
+            TextButton(key: const ValueKey('me-calendar-class-roster'), onPressed: () {
+              Navigator.of(dialog).pop();
+              unawaited(widget.openRecord!(context, ref, item));
+            }, child: Text(context.l10n.sessionRosterTitle)),
+        ],
+      ),
+    );
   }
 }
 

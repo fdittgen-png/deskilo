@@ -4523,6 +4523,8 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 
 **Intervenants** : voir [Intervenants](help:user.sessions.practitioners).
 
+**Séquences de numérotation** : comment chaque journal numérote ses documents (préfixe, date, chiffres, remise à zéro du compteur), quand la fonction **Séquences de numérotation** est active et que vous avez **Gérer les tarifs et règles de facturation**. La carte ouvre [Séquences de numérotation](app:/settings/number-sequences).
+
 **Politiques de conservation** et **Stockages de données**, quand l’entreprise tient ses registres de confidentialité (voir [Registres de confidentialité](help:user.workspace.settings.privacy-records)).
 
 ### Salles des séances
