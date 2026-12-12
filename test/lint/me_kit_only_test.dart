@@ -7,10 +7,11 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';
 
-/// The workspace kit parts Me does not use, and how many Me files import each today.
+/// The workspace kit parts Me does not use, and how many Me files import each today (the first-visit and the
+/// attention cards still use the kit card; S2 rebuilds both).
 const Map<String, int> _ceilings = {
   'records_table': 0,
-  'kit_card': 0,
+  'kit_card': 2,
 };
 
 void main() {

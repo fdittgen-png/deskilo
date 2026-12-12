@@ -153,6 +153,43 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
     );
   }
 
+  /// The room the dock takes beside the page, in a [layout] that has one.
+  static double _dockSpan(PersonalLayout layout) => switch (layout) {
+        PersonalLayout.sidebar => MeLayout.dockWidth + 2 * MeLayout.dockInset,
+        PersonalLayout.rail => MeLayout.dockCompactWidth + 2 * MeLayout.dockInset,
+        _ => 0,
+      };
+
+  /// The phone's header: the Personal badge, the destination's name and the person's avatar.
+  PreferredSizeWidget _header(PersonalLayout layout, {required String title, required bool avatarPage}) {
+    final theme = Theme.of(context);
+    final t = MeTokens.of(context);
+    return AppBar(
+      toolbarHeight: PersonalShellMetrics.headerHeightFor(layout, theme.platform),
+      backgroundColor: t.canvas,
+      shape: const Border(),
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const _MeScopeBadge(),
+          const SizedBox(height: MeSpace.s1),
+          Text(
+            title,
+            style: theme.textTheme.headlineSmall?.copyWith(color: t.text, fontWeight: FontWeight.w800),
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
+      actions: [
+        Padding(
+          padding: const EdgeInsets.only(right: MeSpace.s2),
+          child: MeAvatarMenu(entries: _menu(), selected: avatarPage),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -187,12 +224,7 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
       menuPreferred: ref.watch(webShellProvider),
     );
     final docked = layout == PersonalLayout.sidebar || layout == PersonalLayout.rail;
-    final body = window.width -
-        switch (layout) {
-          PersonalLayout.sidebar => MeLayout.dockWidth + 2 * MeLayout.dockInset,
-          PersonalLayout.rail => MeLayout.dockCompactWidth + 2 * MeLayout.dockInset,
-          _ => 0,
-        };
+    final body = window.width - _dockSpan(layout);
     // A conversation focused on a narrow Messages page is a page over the
     // list: it brings its own header and Back, and no bar competes.
     final focused = branch == MeTab.messages &&
@@ -201,37 +233,13 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
     final nested = MeTab.destinationOf(widget.path).path != widget.path || focused;
     // The calendar brings its own header (its period and its actions); the bar stays, it is a destination.
     final ownHeader = branch == MeTab.calendar;
-    final theme = Theme.of(context);
     final t = MeTokens.of(context);
     return Scaffold(
       key: const ValueKey('me-shell'),
       backgroundColor: t.canvas,
       appBar: nested || docked || ownHeader
           ? null
-          : AppBar(
-              toolbarHeight: PersonalShellMetrics.headerHeightFor(layout, theme.platform),
-              backgroundColor: t.canvas,
-              shape: const Border(),
-              title: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const _MeScopeBadge(),
-                  const SizedBox(height: MeSpace.s1),
-                  Text(
-                    avatarPage ? l10n.meAvatarMenu : branch.destinationLabel(l10n),
-                    style: theme.textTheme.headlineSmall?.copyWith(color: t.text, fontWeight: FontWeight.w800),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-              ),
-              actions: [
-                Padding(
-                  padding: const EdgeInsets.only(right: MeSpace.s2),
-                  child: MeAvatarMenu(entries: _menu(), selected: avatarPage),
-                ),
-              ],
-            ),
+          : _header(layout, title: avatarPage ? l10n.meAvatarMenu : branch.destinationLabel(l10n), avatarPage: avatarPage),
       drawer: layout == PersonalLayout.menu
           ? Drawer(
               key: const ValueKey('me-drawer'),
@@ -257,7 +265,7 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
           ? MeBar(
               key: const ValueKey('me-bar'),
               tabs: tabs,
-              selectedIndex: current != null && tabs.contains(current) ? tabs.indexOf(current) : null,
+              selectedIndex: tabs.contains(current) ? tabs.indexOf(current!) : null,
               unread: unread,
               onOpen: _open,
             )
@@ -275,7 +283,7 @@ class _MeScopeBadge extends StatelessWidget {
     final t = MeTokens.of(context);
     return Container(
       key: const ValueKey('me-scope-badge'),
-      padding: const EdgeInsets.symmetric(horizontal: MeSpace.s2, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: MeSpace.s2, vertical: MeSpace.hair),
       decoration: BoxDecoration(color: t.accentTint, borderRadius: MeRadius.pillAll),
       child: Text(
         context.l10n.meContextPersonal,

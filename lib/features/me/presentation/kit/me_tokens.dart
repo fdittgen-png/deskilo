@@ -217,6 +217,8 @@ class MeTokens extends ThemeExtension<MeTokens> {
 
 /// The 4-point spacing scale (§5.3).
 abstract final class MeSpace {
+  /// The hairline gap: a ring's inset, a badge's vertical padding.
+  static const double hair = 2;
   static const double s1 = 4;
   static const double s2 = 8;
   static const double s3 = 12;

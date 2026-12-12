@@ -336,11 +336,11 @@ class MeAvatarMenu extends ConsumerWidget {
     final ring = DecoratedBox(
       decoration: BoxDecoration(gradient: t.gradient, shape: BoxShape.circle),
       child: Padding(
-        padding: const EdgeInsets.all(MeSpace.s1 / 2),
+        padding: const EdgeInsets.all(MeSpace.hair),
         child: DecoratedBox(
           decoration: BoxDecoration(color: t.surface, shape: BoxShape.circle),
           child: Padding(
-            padding: const EdgeInsets.all(MeSpace.s1 / 2),
+            padding: const EdgeInsets.all(MeSpace.hair),
             child: PersonalAvatar(radius: greet ? MeLayout.avatarRadiusLarge : MeLayout.avatarRadius),
           ),
         ),
@@ -351,7 +351,7 @@ class MeAvatarMenu extends ConsumerWidget {
       key: const ValueKey('me-scope-badge'),
       decoration: BoxDecoration(color: t.accentTint, borderRadius: MeRadius.pillAll),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: MeSpace.s2, vertical: MeSpace.s1 / 2),
+        padding: const EdgeInsets.symmetric(horizontal: MeSpace.s2, vertical: MeSpace.hair),
         child: Text(
           l10n.meContextPersonal,
           style: text.labelSmall?.copyWith(color: t.accent, fontWeight: FontWeight.w700),
