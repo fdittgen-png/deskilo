@@ -18,6 +18,10 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$idf/components/json/cJSON" \
   "$here/usb_link_frame_test.c" "$here/../../main/usb_link_frame.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/usb_link_frame_test"
 "$out/usb_link_frame_test" "$here/../../../../test/fixtures/usb_link_frames.json"
+# #4906 -- the board's side of its USB link: its own target only, nothing before accepted, fixed memory
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
+  "$here/usb_link_mux_test.c" "$here/../../main/usb_link_mux.c" "$here/../../main/usb_link_frame.c" -o "$out/usb_link_mux_test"
+"$out/usb_link_mux_test"
 # #4906 -- the USB link's HTTP/1.1: answers in any pieces, chunked or sized, never read past the buffer
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
   "$here/usb_http_test.c" "$here/../../main/usb_http.c" -o "$out/usb_http_test"
@@ -106,6 +110,27 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" -I"$mbed/includ
   "$here/ota_fault_injection_test.c" "$ota/update_download.c" "$ota/update_controller.c" "$out/mbed/libmbedcrypto.a" \
   -o "$out/ota_fault_injection_test"
 "$out/ota_fault_injection_test"
+# #4906 -- TLS from the board over its USB link, against a real server: its own name on its CA's certificate only, no
+# request byte before the handshake (the certificates are made for the run only)
+bash "$here/usb_tls_certs.sh" "$out/usb_tls"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$mbed/include" \
+  "$here/usb_tls_test.c" "$here/../../main/usb_tls.c" "$here/../../main/usb_link_mux.c" "$here/../../main/usb_link_frame.c" \
+  "$out/mbed/libmbedcrypto.a" -o "$out/usb_tls_test"
+# a server that speaks only TLS 1.1, from an OpenSSL (LibreSSL cannot): the board must refuse it
+ossl=""
+for o in openssl /opt/homebrew/opt/openssl@3/bin/openssl /usr/local/opt/openssl@3/bin/openssl; do
+  if "$o" version 2>/dev/null | grep -q '^OpenSSL'; then ossl=$o; break; fi
+done
+[ -n "$ossl" ] || { echo "usb_tls: no OpenSSL to serve TLS 1.1"; exit 1; }
+port=$((20000 + RANDOM % 20000))
+"$ossl" s_server -accept "$port" -tls1_1 -cipher 'DEFAULT:@SECLEVEL=0' -cert "$out/usb_tls/good.crt" \
+  -key "$out/usb_tls/good.key" -quiet > "$out/usb_tls/old.out" 2>&1 &
+old=$!
+tls=0
+"$out/usb_tls_test" "$out/usb_tls" "$port" || tls=$?
+kill "$old" 2>/dev/null || true
+wait "$old" 2>/dev/null || true
+[ "$tls" = 0 ] || exit "$tls"
 # #4460 -- the release package: signature, slot sizes, release identity (keys made for the run only)
 python3 "$here/../../tools/package_release_test.py"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" \
