@@ -3594,7 +3594,6 @@
   "@bookingNotYours": {
     "description": "#3810 booking refusal DKK29: the booking belongs to someone else"
   },
-  "bookingOnePlace": "Vous avez déjà une réservation sur cette période — une place à la fois.",
   "bookingOnlyUpcoming": "Seules les réservations à venir peuvent être modifiées.",
   "@bookingOnlyUpcoming": {
     "description": "#3810 booking refusal DKK33: only upcoming bookings can be edited"
@@ -3749,6 +3748,7 @@
       }
     }
   },
+  "bookingSimultaneousLimit": "{count, plural, one{Vous pouvez détenir {count} réservation à la fois, et vous l’avez déjà sur cette période.} other{Vous pouvez détenir {count} réservations en même temps, et vous en avez déjà {count} sur cette période.}}",
   "bookingSpaceChainTaken": "Cet espace, ou un espace qui le contient, est déjà réservé sur cette période.",
   "bookingTooLongError": "{minutes, plural, one{Trop long — une réservation dure au plus {minutes} minute.} other{Trop long — une réservation dure au plus {minutes} minutes.}}",
   "@bookingTooLongError": {
@@ -10361,6 +10361,12 @@
   "instanceBlock": "Bloquer",
   "instanceBlockerNoAdmin": "un administrateur de la base",
   "instanceBlockersList": "Il manque encore : {blockers}",
+  "instanceCallerHeaderCloudflare": "Derrière Cloudflare",
+  "instanceCallerHeaderExplain": "Quel en-tête de requête donne l'adresse d'un visiteur, pour la limite par visiteur de la recherche de disponibilités. Choisissez celui que votre hébergement pose et écrase ; avec Aucun, seul le plafond de chaque entreprise s'applique.",
+  "instanceCallerHeaderNone": "Aucun",
+  "instanceCallerHeaderOwnProxy": "Votre proxy",
+  "instanceCallerHeaderTitle": "Adresse de l'appelant",
+  "instanceCallerHeaderUnknown": "Ce serveur ne l'indique pas encore.",
   "instanceCheckToken": "Vérifier le jeton",
   "@instanceCheckToken": {
     "description": "#977 instance wizard: instanceCheckToken"
@@ -21705,6 +21711,7 @@
       }
     }
   },
+  "sessionBookingJoinedUnnumbered": "Vous êtes sur la liste d'attente. Vous serez prévenu si une place se libère.",
   "sessionBookingKeep": "Garder ma place",
   "@sessionBookingKeep": {
     "description": "#3632 the booking page"
@@ -21763,6 +21770,7 @@
       }
     }
   },
+  "sessionBookingWaitingUnnumbered": "Sur la liste d'attente",
   "sessionBookingYouAreIn": "Vous avez une place",
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
@@ -21911,7 +21919,9 @@
   "sessionPlannerTitle": "Planning de la semaine",
   "sessionPractitionerAdd": "Ajouter un intervenant",
   "sessionPractitionerEdit": "Modifier l'intervenant",
+  "sessionPractitionerMemberTaken": "Ce membre est déjà intervenant du studio.",
   "sessionPractitionerName": "Nom affiché",
+  "sessionPractitionerNameTaken": "Un autre intervenant en activité porte déjà ce nom.",
   "sessionPractitionerNew": "Nouvel intervenant",
   "sessionPractitionerNoOfferedServices": "Aucune prestation n'est encore proposée en séance : choisissez-le dans sa fiche.",
   "sessionPractitionerPublicLines": "Quelques lignes de présentation",

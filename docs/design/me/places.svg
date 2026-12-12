@@ -1,0 +1,319 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1960" height="960" viewBox="0 0 1960 960" role="img" aria-label="Me, Places, desktop and phone. A tile grid of Ada's places in groups: Favorites (Pézenas, Studio Brighton), Atelier houses (Leipzig, London, New York, Zurich, Milan) and Other (the Berlin practice). Each tile has its source hue, country and currency, role and last use. Ada drags Milan into Favorites: the tile lifts, and a drop slot shows where it lands. Search, sort and filters sit above. The peek shows Pézenas. The phone shows the same groups as a list." font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<defs>
+<linearGradient id="grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D3FE0"/><stop offset="1" stop-color="#3454D1"/></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#6D3FE0"/><stop offset="1" stop-color="#3454D1"/></linearGradient>
+<filter id="e1" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#191A2E" flood-opacity="0.08"/></filter>
+<filter id="e2" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#191A2E" flood-opacity="0.12"/></filter>
+<filter id="e3" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#191A2E" flood-opacity="0.18"/></filter>
+<clipPath id="desk"><rect x="0" y="0" width="1440" height="900" rx="18"/></clipPath>
+<clipPath id="phone"><rect x="0" y="0" width="390" height="844" rx="44"/></clipPath>
+</defs>
+<rect x="0.0" y="0.0" width="1960.0" height="960.0" rx="0" fill="#E9E7F2"/>
+<text x="20.0" y="34.0" font-size="15" font-weight="700" fill="#5B5E78" text-anchor="start" letter-spacing="0.2">PLACES · desktop 1440 · moving a place into a group</text>
+<g transform="translate(20,52)">
+<rect x="0.0" y="0.0" width="1440.0" height="900.0" rx="18" fill="#F6F5FB" stroke="#E4E2F0" stroke-width="1" filter="url(#e2)"/>
+<g clip-path="url(#desk)">
+<rect x="0.0" y="0.0" width="1440.0" height="900.0" rx="0" fill="#F6F5FB"/>
+<rect x="12.0" y="12.0" width="220.0" height="876.0" rx="28" fill="#FFFFFF" filter="url(#e1)"/>
+<rect x="32.0" y="36.0" width="36.0" height="36.0" rx="12" fill="url(#grad)"/>
+<text x="50.0" y="60.0" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Me</text>
+<text x="80.0" y="52.0" font-size="15" font-weight="800" fill="#191A2E" text-anchor="start">DesKilo</text>
+<text x="80.0" y="69.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">your own space</text>
+<rect x="28.0" y="92.0" width="188.0" height="38.0" rx="12" fill="#EFEDF8"/>
+<circle cx="47.6" cy="108.7" r="5.0" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(40.0,101.0) scale(0.900)" d="M13 13l4 4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64.0" y="116.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Search, go to…</text>
+<rect x="170.0" y="99.0" width="28.3" height="24.0" rx="12.0" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1"/>
+<text x="184.2" y="115.0" font-size="11" font-weight="700" fill="#5B5E78" text-anchor="middle">⌘K</text>
+<path transform="translate(40.0,161.0) scale(1.000)" d="M10 4v-2M10 18v-2M4 10h-2M18 10h-2M5.6 5.6l-1.4-1.4M15.8 15.8l-1.4-1.4M5.6 14.4l-1.4 1.4M15.8 4.2l-1.4 1.4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="50.0" cy="171.0" r="3.6" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72.0" y="176.0" font-size="15" font-weight="500" fill="#191A2E" text-anchor="start">Today</text>
+<path transform="translate(40.0,211.0) scale(1.000)" d="M3 5h14v12h-14zM3 9h14M7 3v4M13 3v4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72.0" y="226.0" font-size="15" font-weight="500" fill="#191A2E" text-anchor="start">Calendar</text>
+<rect x="24.0" y="250.0" width="196.0" height="42.0" rx="14" fill="#EFE9FF"/>
+<path transform="translate(40.0,261.0) scale(1.000)" d="M3 3h6v6h-6zM11 3h6v6h-6zM3 11h6v6h-6zM11 11h6v6h-6z" fill="none" stroke="#6D3FE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72.0" y="276.0" font-size="15" font-weight="700" fill="#6D3FE0" text-anchor="start">Places</text>
+<path transform="translate(40.0,311.0) scale(1.000)" d="M3 4h14v10h-8l-4 3v-3h-2z" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72.0" y="326.0" font-size="15" font-weight="500" fill="#191A2E" text-anchor="start">Messages</text>
+<rect x="186.0" y="311.0" width="18.2" height="20.0" rx="10.0" fill="#6D3FE0"/>
+<text x="195.1" y="325.0" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<circle cx="50.0" cy="371.0" r="8.0" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(40.0,361.0) scale(1.000)" d="M13 7l-2 4-4 2 2-4z" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72.0" y="376.0" font-size="15" font-weight="500" fill="#191A2E" text-anchor="start">Discover</text>
+<line x1="28.0" y1="790.0" x2="216.0" y2="790.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<circle cx="52.0" cy="836.0" r="23" fill="url(#grad)"/>
+<circle cx="52.0" cy="836.0" r="21" fill="#FFFFFF"/>
+<circle cx="52.0" cy="836.0" r="20" fill="#6D3FE0"/>
+<text x="52.0" y="843.2" font-size="18.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">AL</text>
+<text x="82.0" y="832.0" font-size="14" font-weight="700" fill="#191A2E" text-anchor="start">Ada Lindqvist</text>
+<text x="82.0" y="850.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">Profile · Who sees me</text>
+<text x="272.0" y="70.0" font-size="28" font-weight="700" fill="#191A2E" text-anchor="start" letter-spacing="-0.5">My places</text>
+<text x="422.0" y="70.0" font-size="14" font-weight="500" fill="#5B5E78" text-anchor="start">8 places</text>
+<rect x="732.0" y="46.0" width="292.0" height="38.0" rx="19" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<circle cx="753.6" cy="62.6" r="5.0" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(746.0,55.0) scale(0.900)" d="M13 13l4 4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="772.0" y="70.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Search my places</text>
+<rect x="986.0" y="53.0" width="24.2" height="24.0" rx="12.0" fill="#EFEDF8"/>
+<text x="998.1" y="69.0" font-size="11" font-weight="700" fill="#5B5E78" text-anchor="middle">/</text>
+<rect x="272.0" y="102.0" width="49.8" height="32.0" rx="16.0" fill="#191A2E"/>
+<text x="296.9" y="122.7" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">All</text>
+<rect x="329.8" y="102.0" width="71.7" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<text x="365.7" y="122.7" font-size="13" font-weight="600" fill="#191A2E" text-anchor="middle">Active</text>
+<rect x="409.5" y="102.0" width="166.3" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<text x="492.7" y="122.7" font-size="13" font-weight="600" fill="#191A2E" text-anchor="middle">Requests and visits</text>
+<rect x="583.8" y="102.0" width="57.1" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<text x="612.4" y="122.7" font-size="13" font-weight="600" fill="#191A2E" text-anchor="middle">Past</text>
+<text x="1024.0" y="123.0" font-size="13" font-weight="600" fill="#191A2E" text-anchor="end">Sort: My order</text>
+<path transform="translate(272.0,156.0) scale(0.900)" d="M10 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="none" stroke="#6D3FE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="298.0" y="171.0" font-size="16" font-weight="700" fill="#191A2E" text-anchor="start">Favorites</text>
+<rect x="272.0" y="186.0" width="232.0" height="136.0" rx="20" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1"/>
+<path d="M272,206 a20 20 0 0 1 20 -20 h192 a20 20 0 0 1 20 20 v34 h-232 z" fill="#3454D1"/>
+<path d="M414,186 h70 a20 20 0 0 1 20 20 v34 h-120 z" fill="#FFFFFF" fill-opacity="0.12"/>
+<circle cx="302.0" cy="240.0" r="18" fill="#FFFFFF"/>
+<circle cx="302.0" cy="240.0" r="15" fill="#3454D1"/>
+<text x="302.0" y="245.0" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">P</text>
+<text x="288.0" y="280.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">Pézenas</text>
+<text x="288.0" y="300.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">France · EUR</text>
+<text x="490.0" y="300.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="end">Last used</text>
+<rect x="400.1" y="250.0" width="89.9" height="22.0" rx="11.0" fill="#EFE9FF"/>
+<text x="445.0" y="265.0" font-size="11" font-weight="700" fill="#6D3FE0" text-anchor="middle">Owner · head</text>
+<rect x="524.0" y="186.0" width="232.0" height="136.0" rx="20" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1"/>
+<path d="M524,206 a20 20 0 0 1 20 -20 h192 a20 20 0 0 1 20 20 v34 h-232 z" fill="#00737D"/>
+<path d="M666,186 h70 a20 20 0 0 1 20 20 v34 h-120 z" fill="#FFFFFF" fill-opacity="0.12"/>
+<circle cx="554.0" cy="240.0" r="18" fill="#FFFFFF"/>
+<circle cx="554.0" cy="240.0" r="15" fill="#00737D"/>
+<text x="554.0" y="245.0" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text>
+<text x="540.0" y="280.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">Studio Brighton</text>
+<text x="540.0" y="300.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">UK · GBP</text>
+<text x="742.0" y="300.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="end">2 days ago</text>
+<rect x="695.2" y="250.0" width="46.8" height="22.0" rx="11.0" fill="#EFE9FF"/>
+<text x="718.6" y="265.0" font-size="11" font-weight="700" fill="#6D3FE0" text-anchor="middle">Owner</text>
+<rect x="776.0" y="186.0" width="232.0" height="136.0" rx="20" fill="#EFE9FF" stroke="#6D3FE0" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="892.0" y="206.0" font-size="12" font-weight="700" fill="#6D3FE0" text-anchor="middle">Drop to add to Favorites</text>
+<text x="272.0" y="361.0" font-size="16" font-weight="700" fill="#191A2E" text-anchor="start">Atelier houses</text>
+<text x="402.0" y="361.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">a group of mine</text>
+<rect x="272.0" y="376.0" width="232.0" height="136.0" rx="20" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1"/>
+<path d="M272,396 a20 20 0 0 1 20 -20 h192 a20 20 0 0 1 20 20 v34 h-232 z" fill="#0F7B6C"/>
+<path d="M414,376 h70 a20 20 0 0 1 20 20 v34 h-120 z" fill="#FFFFFF" fill-opacity="0.12"/>
+<circle cx="302.0" cy="430.0" r="18" fill="#FFFFFF"/>
+<circle cx="302.0" cy="430.0" r="15" fill="#0F7B6C"/>
+<text x="302.0" y="435.0" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">L</text>
+<text x="288.0" y="470.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">Leipzig</text>
+<text x="288.0" y="490.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">Germany · EUR</text>
+<text x="490.0" y="490.0" font-size="11" font-weight="700" fill="#6D3FE0" text-anchor="end">2 notifications</text>
+<rect x="443.2" y="440.0" width="46.8" height="22.0" rx="11.0" fill="#EFE9FF"/>
+<text x="466.6" y="455.0" font-size="11" font-weight="700" fill="#6D3FE0" text-anchor="middle">Owner</text>
+<rect x="524.0" y="376.0" width="232.0" height="136.0" rx="20" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1"/>
+<path d="M524,396 a20 20 0 0 1 20 -20 h192 a20 20 0 0 1 20 20 v34 h-232 z" fill="#B4540A"/>
+<path d="M666,376 h70 a20 20 0 0 1 20 20 v34 h-120 z" fill="#FFFFFF" fill-opacity="0.12"/>
+<circle cx="554.0" cy="430.0" r="18" fill="#FFFFFF"/>
+<circle cx="554.0" cy="430.0" r="15" fill="#B4540A"/>
+<text x="554.0" y="435.0" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">L</text>
+<text x="540.0" y="470.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">London</text>
+<text x="540.0" y="490.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">UK · GBP</text>
+<text x="742.0" y="490.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="end">1 week ago</text>
+<rect x="695.2" y="440.0" width="46.8" height="22.0" rx="11.0" fill="#EFE9FF"/>
+<text x="718.6" y="455.0" font-size="11" font-weight="700" fill="#6D3FE0" text-anchor="middle">Owner</text>
+<rect x="776.0" y="376.0" width="232.0" height="136.0" rx="20" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1"/>
+<path d="M776,396 a20 20 0 0 1 20 -20 h192 a20 20 0 0 1 20 20 v34 h-232 z" fill="#C2185B"/>
+<path d="M918,376 h70 a20 20 0 0 1 20 20 v34 h-120 z" fill="#FFFFFF" fill-opacity="0.12"/>
+<circle cx="806.0" cy="430.0" r="18" fill="#FFFFFF"/>
+<circle cx="806.0" cy="430.0" r="15" fill="#C2185B"/>
+<text x="806.0" y="435.0" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">N</text>
+<text x="792.0" y="470.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">New York</text>
+<text x="792.0" y="490.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">USA · USD</text>
+<text x="994.0" y="490.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="end">3 weeks ago</text>
+<rect x="947.2" y="440.0" width="46.8" height="22.0" rx="11.0" fill="#EFE9FF"/>
+<text x="970.6" y="455.0" font-size="11" font-weight="700" fill="#6D3FE0" text-anchor="middle">Owner</text>
+<rect x="272.0" y="528.0" width="232.0" height="136.0" rx="20" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1"/>
+<path d="M272,548 a20 20 0 0 1 20 -20 h192 a20 20 0 0 1 20 20 v34 h-232 z" fill="#6D3FE0"/>
+<path d="M414,528 h70 a20 20 0 0 1 20 20 v34 h-120 z" fill="#FFFFFF" fill-opacity="0.12"/>
+<circle cx="302.0" cy="582.0" r="18" fill="#FFFFFF"/>
+<circle cx="302.0" cy="582.0" r="15" fill="#6D3FE0"/>
+<text x="302.0" y="587.0" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">Z</text>
+<text x="288.0" y="622.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">Zurich</text>
+<text x="288.0" y="642.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">Switzerland · CHF</text>
+<text x="490.0" y="642.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="end">1 month ago</text>
+<rect x="443.2" y="592.0" width="46.8" height="22.0" rx="11.0" fill="#EFE9FF"/>
+<text x="466.6" y="607.0" font-size="11" font-weight="700" fill="#6D3FE0" text-anchor="middle">Owner</text>
+<g transform="rotate(-3 912 290)">
+<rect x="770.0" y="222.0" width="232.0" height="136.0" rx="20" fill="#FFFFFF" stroke="#6D3FE0" stroke-width="2" filter="url(#e2)"/>
+<path d="M770,242 a20 20 0 0 1 20 -20 h192 a20 20 0 0 1 20 20 v34 h-232 z" fill="#2E7D32"/>
+<path d="M912,222 h70 a20 20 0 0 1 20 20 v34 h-120 z" fill="#FFFFFF" fill-opacity="0.12"/>
+<circle cx="800.0" cy="276.0" r="18" fill="#FFFFFF"/>
+<circle cx="800.0" cy="276.0" r="15" fill="#2E7D32"/>
+<text x="800.0" y="281.0" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">M</text>
+<text x="786.0" y="316.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">Milan</text>
+<text x="786.0" y="336.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">Italy · EUR</text>
+<text x="988.0" y="336.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="end">1 month ago</text>
+<rect x="941.2" y="286.0" width="46.8" height="22.0" rx="11.0" fill="#EFE9FF"/>
+<text x="964.6" y="301.0" font-size="11" font-weight="700" fill="#6D3FE0" text-anchor="middle">Owner</text>
+</g>
+<path d="M912,326 l0,18 l5,-5 l4,9 l3,-1.5 l-4,-9 l7,0 z" fill="#191A2E" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="272.0" y="717.0" font-size="16" font-weight="700" fill="#191A2E" text-anchor="start">Other</text>
+<rect x="272.0" y="732.0" width="232.0" height="136.0" rx="20" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1"/>
+<path d="M272,752 a20 20 0 0 1 20 -20 h192 a20 20 0 0 1 20 20 v34 h-232 z" fill="#8D5A00"/>
+<path d="M414,732 h70 a20 20 0 0 1 20 20 v34 h-120 z" fill="#FFFFFF" fill-opacity="0.12"/>
+<circle cx="302.0" cy="786.0" r="18" fill="#FFFFFF"/>
+<circle cx="302.0" cy="786.0" r="15" fill="#8D5A00"/>
+<text x="302.0" y="791.0" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">B</text>
+<text x="288.0" y="826.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">Berlin practice</text>
+<text x="288.0" y="846.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">Germany · EUR</text>
+<text x="490.0" y="846.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="end">yesterday</text>
+<rect x="443.2" y="796.0" width="46.8" height="22.0" rx="11.0" fill="#EFE9FF"/>
+<text x="466.6" y="811.0" font-size="11" font-weight="700" fill="#6D3FE0" text-anchor="middle">Owner</text>
+<rect x="524.0" y="732.0" width="232.0" height="136.0" rx="20" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1" stroke-dasharray="6 5"/>
+<circle cx="637.0" cy="783.0" r="10.4" fill="none" stroke="#6D3FE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(624.0,770.0) scale(1.300)" d="M13 7l-2 4-4 2 2-4z" fill="none" stroke="#6D3FE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="640.0" y="822.0" font-size="13" font-weight="700" fill="#6D3FE0" text-anchor="middle">Discover places</text>
+<rect x="1048.0" y="12.0" width="380.0" height="876.0" rx="28" fill="#FFFFFF" filter="url(#e2)"/>
+<text x="1076.0" y="52.0" font-size="12" font-weight="700" fill="#5B5E78" text-anchor="start" letter-spacing="0.6">PLACE · HEAD OF ATELIER DU MARCHÉ</text>
+<text x="1076.0" y="80.0" font-size="20" font-weight="700" fill="#191A2E" text-anchor="start" letter-spacing="-0.2">Pézenas</text>
+<rect x="1384.0" y="32.0" width="28.0" height="28.0" rx="14" fill="#EFEDF8"/>
+<path transform="translate(1389.0,37.0) scale(0.900)" d="M5 5l10 10M15 5l-10 10" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1076.0" y="100.0" width="324.0" height="120.0" rx="20" fill="#3454D1"/>
+<path d="M1300,100 h80 a20 20 0 0 1 20 20 v100 h-150 z" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="1096.0" y="196.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="start">Atelier du Marché</text>
+<text x="1076.0" y="260.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Your role</text>
+<text x="1400.0" y="260.0" font-size="14" font-weight="600" fill="#191A2E" text-anchor="end" font-variant-numeric="tabular-nums">Owner</text>
+<line x1="1076.0" y1="274.0" x2="1400.0" y2="274.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<text x="1076.0" y="300.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Country</text>
+<text x="1400.0" y="300.0" font-size="14" font-weight="600" fill="#191A2E" text-anchor="end" font-variant-numeric="tabular-nums">France · EUR</text>
+<line x1="1076.0" y1="314.0" x2="1400.0" y2="314.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<text x="1076.0" y="340.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Last used</text>
+<text x="1400.0" y="340.0" font-size="14" font-weight="600" fill="#191A2E" text-anchor="end" font-variant-numeric="tabular-nums">today, 09:02</text>
+<line x1="1076.0" y1="354.0" x2="1400.0" y2="354.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<text x="1076.0" y="380.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Bookings to come</text>
+<text x="1400.0" y="380.0" font-size="14" font-weight="600" fill="#191A2E" text-anchor="end" font-variant-numeric="tabular-nums">2</text>
+<line x1="1076.0" y1="394.0" x2="1400.0" y2="394.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<text x="1076.0" y="420.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Notifications</text>
+<text x="1400.0" y="420.0" font-size="14" font-weight="600" fill="#191A2E" text-anchor="end" font-variant-numeric="tabular-nums">none</text>
+<line x1="1076.0" y1="434.0" x2="1400.0" y2="434.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<rect x="1076.0" y="470.0" width="324.0" height="44.0" rx="22.0" fill="url(#grad)"/>
+<text x="1238.0" y="497.4" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Open</text>
+<rect x="1076.0" y="526.0" width="324.0" height="40.0" rx="20.0" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<text x="1238.0" y="551.0" font-size="14" font-weight="600" fill="#191A2E" text-anchor="middle">Move to group…</text>
+<text x="1076.0" y="600.0" font-size="13" font-weight="700" fill="#5B5E78" text-anchor="start" letter-spacing="0.4">My review</text>
+<path transform="translate(1076.0,612.0) scale(1.100)" d="M10 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="none" stroke="#6D3FE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1104.0,612.0) scale(1.100)" d="M10 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="none" stroke="#6D3FE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1132.0,612.0) scale(1.100)" d="M10 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="none" stroke="#6D3FE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1160.0,612.0) scale(1.100)" d="M10 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="none" stroke="#6D3FE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1188.0,612.0) scale(1.100)" d="M10 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="none" stroke="#7D7F98" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1076.0" y="690.0" font-size="13" font-weight="700" fill="#5B5E78" text-anchor="start" letter-spacing="0.4">Other houses of Atelier du Marché</text>
+<rect x="1076.0" y="704.0" width="83.0" height="24.0" rx="12" fill="#EFEDF8"/>
+<circle cx="1088.0" cy="716.0" r="8" fill="#0F7B6C"/>
+<text x="1088.0" y="720.0" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">L</text>
+<text x="1101.0" y="720.5" font-size="12" font-weight="600" fill="#191A2E" text-anchor="start">Leipzig</text>
+<rect x="1076.0" y="736.0" width="76.3" height="24.0" rx="12" fill="#EFEDF8"/>
+<circle cx="1088.0" cy="748.0" r="8" fill="#B4540A"/>
+<text x="1088.0" y="752.0" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">L</text>
+<text x="1101.0" y="752.5" font-size="12" font-weight="600" fill="#191A2E" text-anchor="start">London</text>
+<rect x="1076.0" y="768.0" width="76.3" height="24.0" rx="12" fill="#EFEDF8"/>
+<circle cx="1088.0" cy="780.0" r="8" fill="#6D3FE0"/>
+<text x="1088.0" y="784.0" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">Z</text>
+<text x="1101.0" y="784.5" font-size="12" font-weight="600" fill="#191A2E" text-anchor="start">Zurich</text>
+<text x="1238.0" y="864.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="middle">Owners hand the business over before leaving</text>
+</g></g>
+<text x="1530.0" y="34.0" font-size="15" font-weight="700" fill="#5B5E78" text-anchor="start" letter-spacing="0.2">PLACES · phone 390 · hold to move</text>
+<g transform="translate(1530,52)">
+<rect x="-6.0" y="-6.0" width="402.0" height="856.0" rx="50" fill="#E9E7F2" stroke="#E4E2F0" stroke-width="1"/>
+<rect x="0.0" y="0.0" width="390.0" height="844.0" rx="44" fill="#F6F5FB" filter="url(#e2)"/>
+<g clip-path="url(#phone)">
+<rect x="0.0" y="0.0" width="390.0" height="844.0" rx="0" fill="#F6F5FB"/>
+<text x="32.0" y="30.0" font-size="14" font-weight="700" fill="#191A2E" text-anchor="start">9:41</text>
+<rect x="150.0" y="12.0" width="90.0" height="26.0" rx="13" fill="#000000"/>
+<rect x="330.0" y="20.0" width="24.0" height="11.0" rx="3" fill="none" stroke="#191A2E" stroke-width="1.4"/>
+<rect x="332.0" y="22.0" width="16.0" height="7.0" rx="1.5" fill="#191A2E"/>
+<text x="20.0" y="92.0" font-size="24" font-weight="800" fill="#191A2E" text-anchor="start" letter-spacing="-0.5">My places</text>
+<rect x="266.0" y="69.0" width="66.0" height="32.0" rx="16" fill="url(#grad)"/>
+<path transform="translate(276.0,77.0) scale(0.800)" d="M10 4v12M4 10h12" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="296.0" y="90.0" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">New</text>
+<circle cx="358.0" cy="85.0" r="19" fill="url(#grad)"/>
+<circle cx="358.0" cy="85.0" r="17" fill="#FFFFFF"/>
+<circle cx="358.0" cy="85.0" r="16" fill="#6D3FE0"/>
+<text x="358.0" y="90.8" font-size="14.4" font-weight="700" fill="#FFFFFF" text-anchor="middle">AL</text>
+<rect x="0.0" y="758.0" width="390.0" height="86.0" rx="0" fill="#FFFFFF"/>
+<line x1="0.0" y1="758.0" x2="390.0" y2="758.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<path transform="translate(28.0,773.0) scale(1.100)" d="M10 4v-2M10 18v-2M4 10h-2M18 10h-2M5.6 5.6l-1.4-1.4M15.8 15.8l-1.4-1.4M5.6 14.4l-1.4 1.4M15.8 4.2l-1.4 1.4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="39.0" cy="784.0" r="4.0" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.0" y="818.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="middle">Today</text>
+<path transform="translate(106.0,773.0) scale(1.100)" d="M3 5h14v12h-14zM3 9h14M7 3v4M13 3v4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="117.0" y="818.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="middle">Calendar</text>
+<rect x="167.0" y="768.0" width="56.0" height="32.0" rx="16" fill="#EFE9FF"/>
+<path transform="translate(184.0,773.0) scale(1.100)" d="M3 3h6v6h-6zM11 3h6v6h-6zM3 11h6v6h-6zM11 11h6v6h-6z" fill="none" stroke="#6D3FE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="195.0" y="818.0" font-size="11" font-weight="700" fill="#6D3FE0" text-anchor="middle">Places</text>
+<path transform="translate(262.0,773.0) scale(1.100)" d="M3 4h14v10h-8l-4 3v-3h-2z" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="273.0" y="818.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="middle">Messages</text>
+<circle cx="351.0" cy="784.0" r="8.8" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(340.0,773.0) scale(1.100)" d="M13 7l-2 4-4 2 2-4z" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="351.0" y="818.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="middle">Discover</text>
+<rect x="130.0" y="830.0" width="130.0" height="5.0" rx="2.5" fill="#191A2E" fill-opacity="0.8"/>
+<rect x="16.0" y="116.0" width="358.0" height="42.0" rx="21" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<circle cx="38.5" cy="135.5" r="5.5" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(30.0,127.0) scale(1.000)" d="M13 13l4 4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="58.0" y="143.0" font-size="14" font-weight="500" fill="#5B5E78" text-anchor="start">Search my places</text>
+<rect x="16.0" y="172.0" width="47.8" height="32.0" rx="16.0" fill="#191A2E"/>
+<text x="39.9" y="192.7" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">All</text>
+<rect x="71.8" y="172.0" width="69.7" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<text x="106.7" y="192.7" font-size="13" font-weight="600" fill="#191A2E" text-anchor="middle">Active</text>
+<rect x="149.5" y="172.0" width="164.3" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<text x="231.7" y="192.7" font-size="13" font-weight="600" fill="#191A2E" text-anchor="middle">Requests and visits</text>
+<text x="20.0" y="232.0" font-size="14" font-weight="700" fill="#5B5E78" text-anchor="start" letter-spacing="0.4">Favorites</text>
+<rect x="16.0" y="246.0" width="358.0" height="68.0" rx="18" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1"/>
+<circle cx="48.0" cy="280.0" r="16" fill="#3454D1"/>
+<text x="48.0" y="285.0" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">P</text>
+<text x="76.0" y="276.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">Pézenas</text>
+<text x="76.0" y="296.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">France · EUR · Owner · head</text>
+<circle cx="347.0" cy="275.0" r="1.3" fill="#7D7F98"/>
+<circle cx="347.0" cy="280.0" r="1.3" fill="#7D7F98"/>
+<circle cx="347.0" cy="285.0" r="1.3" fill="#7D7F98"/>
+<circle cx="353.0" cy="275.0" r="1.3" fill="#7D7F98"/>
+<circle cx="353.0" cy="280.0" r="1.3" fill="#7D7F98"/>
+<circle cx="353.0" cy="285.0" r="1.3" fill="#7D7F98"/>
+<rect x="16.0" y="322.0" width="358.0" height="68.0" rx="18" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1"/>
+<circle cx="48.0" cy="356.0" r="16" fill="#00737D"/>
+<text x="48.0" y="361.0" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text>
+<text x="76.0" y="352.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">Studio Brighton</text>
+<text x="76.0" y="372.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">UK · GBP · Owner</text>
+<circle cx="347.0" cy="351.0" r="1.3" fill="#7D7F98"/>
+<circle cx="347.0" cy="356.0" r="1.3" fill="#7D7F98"/>
+<circle cx="347.0" cy="361.0" r="1.3" fill="#7D7F98"/>
+<circle cx="353.0" cy="351.0" r="1.3" fill="#7D7F98"/>
+<circle cx="353.0" cy="356.0" r="1.3" fill="#7D7F98"/>
+<circle cx="353.0" cy="361.0" r="1.3" fill="#7D7F98"/>
+<text x="20.0" y="416.0" font-size="14" font-weight="700" fill="#5B5E78" text-anchor="start" letter-spacing="0.4">Atelier houses</text>
+<rect x="16.0" y="430.0" width="358.0" height="68.0" rx="18" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1"/>
+<circle cx="48.0" cy="464.0" r="16" fill="#0F7B6C"/>
+<text x="48.0" y="469.0" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">L</text>
+<text x="76.0" y="460.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">Leipzig</text>
+<text x="76.0" y="480.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">Germany · EUR · Owner</text>
+<circle cx="347.0" cy="459.0" r="1.3" fill="#7D7F98"/>
+<circle cx="347.0" cy="464.0" r="1.3" fill="#7D7F98"/>
+<circle cx="347.0" cy="469.0" r="1.3" fill="#7D7F98"/>
+<circle cx="353.0" cy="459.0" r="1.3" fill="#7D7F98"/>
+<circle cx="353.0" cy="464.0" r="1.3" fill="#7D7F98"/>
+<circle cx="353.0" cy="469.0" r="1.3" fill="#7D7F98"/>
+<rect x="16.0" y="506.0" width="358.0" height="68.0" rx="18" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1"/>
+<circle cx="48.0" cy="540.0" r="16" fill="#B4540A"/>
+<text x="48.0" y="545.0" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">L</text>
+<text x="76.0" y="536.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">London</text>
+<text x="76.0" y="556.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">UK · GBP · Owner</text>
+<circle cx="347.0" cy="535.0" r="1.3" fill="#7D7F98"/>
+<circle cx="347.0" cy="540.0" r="1.3" fill="#7D7F98"/>
+<circle cx="347.0" cy="545.0" r="1.3" fill="#7D7F98"/>
+<circle cx="353.0" cy="535.0" r="1.3" fill="#7D7F98"/>
+<circle cx="353.0" cy="540.0" r="1.3" fill="#7D7F98"/>
+<circle cx="353.0" cy="545.0" r="1.3" fill="#7D7F98"/>
+<rect x="16.0" y="582.0" width="358.0" height="68.0" rx="18" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1"/>
+<circle cx="48.0" cy="616.0" r="16" fill="#C2185B"/>
+<text x="48.0" y="621.0" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">N</text>
+<text x="76.0" y="612.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">New York</text>
+<text x="76.0" y="632.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">USA · USD · Owner</text>
+<circle cx="347.0" cy="611.0" r="1.3" fill="#7D7F98"/>
+<circle cx="347.0" cy="616.0" r="1.3" fill="#7D7F98"/>
+<circle cx="347.0" cy="621.0" r="1.3" fill="#7D7F98"/>
+<circle cx="353.0" cy="611.0" r="1.3" fill="#7D7F98"/>
+<circle cx="353.0" cy="616.0" r="1.3" fill="#7D7F98"/>
+<circle cx="353.0" cy="621.0" r="1.3" fill="#7D7F98"/>
+</g></g>
+</svg>

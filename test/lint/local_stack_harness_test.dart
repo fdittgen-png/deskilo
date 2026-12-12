@@ -23,21 +23,26 @@ const _actionFile = '.github/actions/local-stack/action.yml';
 const _address = r'${{ steps.migrations.outputs.db-url }}';
 
 /// Steps whose fixtures stay in the shared database (the restore seed
-/// persists; `restore` is the boundary) and the two that work in their
-/// own databases, in the order the job must keep them.
-const _sharedThenOwn = [
+/// persists; `restore` is the boundary), in the order the job must keep
+/// them. The drills that work in databases of their own run in the
+/// lifecycle job, on its own stack: archive reads what lifecycle left.
+const _sharedThenSeed = [
   'race', 'flags', 'payments', 'settlement', // own rows, removed or by run
   'restore', // the seed persists: after the four above
-  'lifecycle', 'archive', // own databases; archive reads lifecycle's
 ];
+const _ownDatabases = ['lifecycle', 'archive'];
 
 YamlMap _yaml(String path) =>
     loadYaml(File(path).readAsStringSync()) as YamlMap;
 /// A job that calls a reusable workflow has no steps of its own.
 List<YamlMap> _steps(YamlMap job) =>
     ((job['steps'] as YamlList?) ?? YamlList()).cast<YamlMap>();
-List<YamlMap> _database() =>
-    _steps((_yaml('.github/workflows/quality.yml')['jobs'] as YamlMap)['database'] as YamlMap);
+List<YamlMap> _job(String id) =>
+    _steps((_yaml('.github/workflows/quality.yml')['jobs'] as YamlMap)[id] as YamlMap);
+List<YamlMap> _database() => _job('database');
+/// The second database job: the lifecycle drills and the topology.
+List<YamlMap> _lifecycle() => _job('database_lifecycle');
+const _databaseJobs = ['database', 'database_lifecycle'];
 Iterable<File> _files(String dir, String ext) =>
     filesWithExtension(dir, ext, recursive: true);
 String _run(YamlMap s) => '${s['run'] ?? ''}';
@@ -59,9 +64,10 @@ void main() {
     }
   });
 
-  test('the database job starts it once, as the replay, and every consumer '
+  for (final id in _databaseJobs) {
+  test('$id: the job starts it once, as the replay, and every consumer '
       'takes the address from that step', () {
-    final steps = _database();
+    final steps = _job(id);
     // #2561 C2: the topology's own stacks pass a workdir; the job's
     // ordinary stack, which every discipline shares, takes none.
     final starts = steps
@@ -87,10 +93,16 @@ void main() {
       }
     }
   });
+  }
 
   test('#2561 C2 the topology starts exactly two more stacks, each of its own '
       'directory, and its consumer needs all of them', () {
-    final steps = _database();
+    expect(
+      _database().where((s) => (s['with'] as YamlMap?)?['workdir'] != null),
+      isEmpty,
+      reason: 'the topology stacks start in the lifecycle job only',
+    );
+    final steps = _lifecycle();
     final extra = steps
         .where((s) => s['uses'] == _action && (s['with'] as YamlMap?)?['workdir'] != null)
         .toList();
@@ -118,12 +130,12 @@ void main() {
       expect(_run(gate), contains('steps.$id.outcome'), reason: 'gate: $id');
     }
     expect(File('.github/quality-manifest.psv').readAsStringSync(),
-        contains('Physical topology|database|step|conditional|'));
+        contains('Physical topology|database-lifecycle|step|conditional|'));
   });
 
   test('#2561 L2 the fault cases run alone, after the other topology files, '
       'and the stop lifts any fault first', () {
-    final consumer = _database().firstWhere((s) => s['id'] == 'topology');
+    final consumer = _lifecycle().firstWhere((s) => s['id'] == 'topology');
     final calls = _run(consumer)
         .split('\n')
         .where((l) => l.trimLeft().startsWith('flutter test '))
@@ -182,16 +194,21 @@ void main() {
   });
 
   test('shared-database fixtures run before the seed that persists, and '
-      'the own-database drills after it', () {
+      'the own-database drills on a stack of their own', () {
     final ids = _database().map((s) => '${s['id']}').toList();
-    final positions = [for (final id in _sharedThenOwn) ids.indexOf(id)];
+    final positions = [for (final id in _sharedThenSeed) ids.indexOf(id)];
     expect(positions, isNot(contains(-1)), reason: '$ids');
     final restore = ids.indexOf('restore');
-    for (final id in _sharedThenOwn.takeWhile((id) => id != 'restore')) {
+    for (final id in _sharedThenSeed.takeWhile((id) => id != 'restore')) {
       expect(ids.indexOf(id), lessThan(restore), reason: '$id after restore');
     }
-    expect(restore, lessThan(ids.indexOf('lifecycle')));
-    expect(ids.indexOf('lifecycle'), lessThan(ids.indexOf('archive')));
+    for (final id in _ownDatabases) {
+      expect(ids, isNot(contains(id)), reason: '$id runs in the lifecycle job');
+    }
+    final own = _lifecycle().map((s) => '${s['id']}').toList();
+    expect(own.indexOf('lifecycle'), greaterThan(own.indexOf('migrations')));
+    expect(own.indexOf('lifecycle'), lessThan(own.indexOf('archive')),
+        reason: 'archive reads the empty project lifecycle leaves behind');
   });
 
   test('every pgTAP file is one transaction that rolls back', () {
@@ -210,7 +227,7 @@ void main() {
       'the shared database as it found it, or says which database is its own',
       () {
     final scripts = {
-      for (final s in _database())
+      for (final s in [..._database(), ..._lifecycle()])
         ...RegExp(r'scripts/[a-z_]+\.sh').allMatches(_run(s)).map((m) => m[0]!),
     };
     expect(scripts, hasLength(greaterThanOrEqualTo(7)), reason: '$scripts');

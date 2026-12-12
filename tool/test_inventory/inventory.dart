@@ -129,9 +129,9 @@ const runnerFamilies = <RunnerFamily>[
     root: 'supabase/tests/database',
     suffix: '.sql',
     recursive: false,
-    owner: 'quality.yml: quality · database (supabase test db)',
+    owner: 'quality.yml: quality · database (scripts/pgtap_run.sh, pg_prove)',
     workflow: 'quality.yml',
-    command: 'supabase test db',
+    command: 'scripts/pgtap_run.sh',
     layer: 'database',
   ),
   RunnerFamily(

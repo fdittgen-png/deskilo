@@ -13,7 +13,7 @@
   "@bookingNotAllowedError": {
     "description": "Refusal when the member does not hold makeReservations (#3269)"
   },
-  "bookingOnePlace": "Sie haben in diesem Zeitraum bereits eine Buchung — ein Platz zur Zeit.",
+  "bookingSimultaneousLimit": "{count, plural, one{Sie haben in diesem Zeitraum bereits eine Buchung — ein Platz zur Zeit.} other{Sie dürfen {count} Buchungen gleichzeitig halten, und in diesem Zeitraum haben Sie bereits {count}.}}",
   "bookingCheckedInElsewhere": "Sie sind woanders eingecheckt — checken Sie dort zuerst aus.",
   "spaceNotWholeBookable": "Dieser Bereich ist nicht für Ganzbuchung eingerichtet — der Inhaber aktiviert dafür „Als Ganzes buchbar“ im Editor.",
   "levelFeatureOff": "Büro- & Etagen-Reservierungen sind in den Funktionen ausgeschaltet.",

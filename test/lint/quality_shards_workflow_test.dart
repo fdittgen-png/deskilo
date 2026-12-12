@@ -135,7 +135,13 @@ void main() {
     const stops = r"${{ !cancelled() && needs.tested.outputs.skip != 'true' }}";
     const reports = "always() && needs.tested.outputs.skip != 'true'";
     final jobs = _jobs();
-    for (final id in [..._shardJobs.values, 'static', 'classify', 'database']) {
+    for (final id in [
+      ..._shardJobs.values,
+      'static',
+      'classify',
+      'database',
+      'database_lifecycle',
+    ]) {
       expect((jobs[id] as YamlMap)['if'], stops, reason: id);
     }
     for (final id in const ['code', 'report']) {
@@ -234,6 +240,7 @@ void main() {
             'testshard-core',
             'quality-code',
             'quality-database',
+            'quality-database-lifecycle',
             'quality-timings',
             'quality-report',
             'test-inventory',
@@ -271,21 +278,51 @@ void main() {
       });
     });
 
-    test('the report reads exactly classification, code and database rows '
-        'and gates on each download', () {
+    test('the report reads exactly classification, code and both database '
+        'jobs\' rows and gates on each download', () {
       expect(downloads('report'), [
         'quality-classification$_attempt',
         'quality-code$_attempt',
         'quality-database$_attempt',
+        'quality-database-lifecycle$_attempt',
       ]);
       final gate = _run(_jobs()['report'] as YamlMap);
-      for (final id in const ['dl_classification', 'dl_code', 'dl_database']) {
+      for (final id in const [
+        'dl_classification',
+        'dl_code',
+        'dl_database',
+        'dl_database_lifecycle',
+      ]) {
         expect(gate, contains('steps.$id.outcome'));
+        expect(gate, contains('steps.earlier.outputs.$id'));
       }
     });
 
-    test('the database job reads this attempt\'s classification', () {
-      expect(downloads('database'), ['quality-classification$_attempt']);
+    test('each database job reads this attempt\'s classification', () {
+      for (final id in const ['database', 'database_lifecycle']) {
+        expect(downloads(id), ['quality-classification$_attempt'], reason: id);
+      }
+    });
+
+    test('the report waits for both database jobs and fails closed on '
+        'either', () {
+      final report = _jobs()['report'] as YamlMap;
+      expect(
+        report['needs'] as YamlList,
+        containsAll(const ['database', 'database_lifecycle']),
+      );
+      final gate = _run(report);
+      expect(gate, contains('needs.database.result'));
+      expect(gate, contains('needs.database_lifecycle.result'));
+      // Both stand down on the one database verdict, and only with it.
+      for (final id in const ['database', 'database_lifecycle']) {
+        final env = (_jobs()[id] as YamlMap)['env'] as YamlMap;
+        expect(
+          env['DB_REQUIRED'],
+          r"${{ needs.classify.outputs.database != 'not_applicable' }}",
+          reason: id,
+        );
+      }
     });
   });
 }

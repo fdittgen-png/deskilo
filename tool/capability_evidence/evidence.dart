@@ -93,7 +93,10 @@ class Context {
 String? ceiling(String ref, Context ctx) {
   if (ref.startsWith('ci:')) {
     final job = ctx.ciJobs[ref.substring(3)];
-    return job == null ? null : scopes[job == 'database' ? 1 : 0];
+    if (job == null) return null;
+    // Both database jobs (`database`, `database-lifecycle`) run on a replay.
+    final replayed = job == 'database' || job.startsWith('database-');
+    return scopes[replayed ? 1 : 0];
   }
   if (!ctx.exists(ref)) return null;
   if (ref.startsWith('test/') && ref.endsWith('_test.dart')) return scopes[0];

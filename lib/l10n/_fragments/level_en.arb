@@ -43,9 +43,14 @@
   "@bookingNotAllowedError": {
     "description": "Refusal when the member does not hold makeReservations (#3269)"
   },
-  "bookingOnePlace": "You already have a booking in that period — one place at a time.",
-  "@bookingOnePlace": {
-    "description": "Refusal when the member already holds an overlapping active reservation (#412)"
+  "bookingSimultaneousLimit": "{count, plural, one{You already have a booking in that period — one place at a time.} other{You may hold {count} bookings at the same time, and you already hold {count} in that period.}}",
+  "@bookingSimultaneousLimit": {
+    "description": "Refusal when the member already holds as many overlapping active reservations as they may hold at the same time (#412, #4841). Placeholders: {count} (int), the limit in force.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "bookingCheckedInElsewhere": "You are checked in elsewhere — check out there first.",
   "@bookingCheckedInElsewhere": {

@@ -3594,7 +3594,6 @@
   "@bookingNotYours": {
     "description": "#3810 booking refusal DKK29: the booking belongs to someone else"
   },
-  "bookingOnePlace": "Ya tiene una reserva en ese periodo — un sitio a la vez.",
   "bookingOnlyUpcoming": "Solo se pueden modificar las reservas futuras.",
   "@bookingOnlyUpcoming": {
     "description": "#3810 booking refusal DKK33: only upcoming bookings can be edited"
@@ -3749,6 +3748,7 @@
       }
     }
   },
+  "bookingSimultaneousLimit": "{count, plural, one{Ya tiene una reserva en ese periodo — un sitio a la vez.} other{Puede tener {count} reservas a la vez, y ya tiene {count} en ese periodo.}}",
   "bookingSpaceChainTaken": "Este espacio, o un espacio que lo contiene, ya está reservado en ese periodo.",
   "bookingTooLongError": "{minutes, plural, one{Demasiado larga — una reserva dura como máximo {minutes} minuto.} other{Demasiado larga — una reserva dura como máximo {minutes} minutos.}}",
   "@bookingTooLongError": {
@@ -10361,6 +10361,12 @@
   "instanceBlock": "Bloquear",
   "instanceBlockerNoAdmin": "un administrador de la base",
   "instanceBlockersList": "Todavía falta: {blockers}",
+  "instanceCallerHeaderCloudflare": "Detrás de Cloudflare",
+  "instanceCallerHeaderExplain": "Qué cabecera de la petición indica la dirección de un visitante, para el límite por visitante de la búsqueda de disponibilidad. Elija la que su alojamiento fija y sobrescribe; con Ninguna, solo se aplica el tope de cada negocio.",
+  "instanceCallerHeaderNone": "Ninguna",
+  "instanceCallerHeaderOwnProxy": "Proxy propio",
+  "instanceCallerHeaderTitle": "Dirección del visitante",
+  "instanceCallerHeaderUnknown": "Este servidor aún no lo indica.",
   "instanceCheckToken": "Comprobar el token",
   "@instanceCheckToken": {
     "description": "#977 instance wizard: instanceCheckToken"
@@ -21705,6 +21711,7 @@
       }
     }
   },
+  "sessionBookingJoinedUnnumbered": "Está en la lista de espera. Se le avisará si se libera una plaza.",
   "sessionBookingKeep": "Mantener mi plaza",
   "@sessionBookingKeep": {
     "description": "#3632 the booking page"
@@ -21763,6 +21770,7 @@
       }
     }
   },
+  "sessionBookingWaitingUnnumbered": "En la lista de espera",
   "sessionBookingYouAreIn": "Tiene una plaza",
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
@@ -21911,7 +21919,9 @@
   "sessionPlannerTitle": "Planificador semanal",
   "sessionPractitionerAdd": "Añadir un profesional",
   "sessionPractitionerEdit": "Editar el profesional",
+  "sessionPractitionerMemberTaken": "Este miembro ya es profesional del estudio.",
   "sessionPractitionerName": "Nombre mostrado",
+  "sessionPractitionerNameTaken": "Otro profesional en activo ya tiene este nombre.",
   "sessionPractitionerNew": "Nuevo profesional",
   "sessionPractitionerNoOfferedServices": "Ningún servicio se ofrece aún como sesión: elíjalo en su ficha.",
   "sessionPractitionerPublicLines": "Unas líneas de presentación",
