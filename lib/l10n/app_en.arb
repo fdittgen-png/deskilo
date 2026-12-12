@@ -56480,9 +56480,17 @@
   "@stockPlaceCode": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlaceCustomer": "Customer",
+  "@stockPlaceCustomer": {
+    "description": "#4812 a place of the server or the road, as the stock lists name it"
+  },
   "stockPlaceEditTitle": "Place",
   "@stockPlaceEditTitle": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockPlaceInTransit": "In transit",
+  "@stockPlaceInTransit": {
+    "description": "#4812 a place of the server or the road, as the stock lists name it"
   },
   "stockPlaceKind": "Kind of place",
   "@stockPlaceKind": {
@@ -56515,6 +56523,10 @@
   "stockPlaceKindZone": "Zone",
   "@stockPlaceKindZone": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockPlaceLoss": "Loss",
+  "@stockPlaceLoss": {
+    "description": "#4812 a place of the server or the road, as the stock lists name it"
   },
   "stockPlaceName": "Name",
   "@stockPlaceName": {
@@ -56559,6 +56571,10 @@
   "stockPlaceRoleReserve": "Reserve (overstock)",
   "@stockPlaceRoleReserve": {
     "description": "#4293 the places of the stock: a label, a message or a setting"
+  },
+  "stockPlaceSupplier": "Supplier",
+  "@stockPlaceSupplier": {
+    "description": "#4812 a place of the server or the road, as the stock lists name it"
   },
   "stockPlaceVirtual": "Kept by the system",
   "@stockPlaceVirtual": {

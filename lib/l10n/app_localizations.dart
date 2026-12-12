@@ -69145,11 +69145,23 @@ abstract class AppLocalizations {
   /// **'Place code'**
   String get stockPlaceCode;
 
+  /// #4812 a place of the server or the road, as the stock lists name it
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get stockPlaceCustomer;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Place'**
   String get stockPlaceEditTitle;
+
+  /// #4812 a place of the server or the road, as the stock lists name it
+  ///
+  /// In en, this message translates to:
+  /// **'In transit'**
+  String get stockPlaceInTransit;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -69198,6 +69210,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Zone'**
   String get stockPlaceKindZone;
+
+  /// #4812 a place of the server or the road, as the stock lists name it
+  ///
+  /// In en, this message translates to:
+  /// **'Loss'**
+  String get stockPlaceLoss;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -69264,6 +69282,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reserve (overstock)'**
   String get stockPlaceRoleReserve;
+
+  /// #4812 a place of the server or the road, as the stock lists name it
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier'**
+  String get stockPlaceSupplier;
 
   /// #4169 the stock editors: a label or message
   ///

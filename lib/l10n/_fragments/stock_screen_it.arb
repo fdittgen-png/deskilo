@@ -17,5 +17,9 @@
   "stockReadFailed": "Non è stato possibile leggere il magazzino. Nulla viene mostrato come vuoto: riprovi.",
   "stockMovementNotFound": "Questo movimento non esiste, oppure non ha il permesso di vederlo.",
   "stockQuantityWithUnit": "{quantity} {unit}",
-  "stockLotTitle": "Lotto"
+  "stockLotTitle": "Lotto",
+  "stockPlaceSupplier": "Fornitore",
+  "stockPlaceCustomer": "Cliente",
+  "stockPlaceLoss": "Perdita",
+  "stockPlaceInTransit": "In transito"
 }

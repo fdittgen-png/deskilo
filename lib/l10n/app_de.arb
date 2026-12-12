@@ -25182,10 +25182,12 @@
   "@stockPlaceCode": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlaceCustomer": "Kunde",
   "stockPlaceEditTitle": "Lagerort",
   "@stockPlaceEditTitle": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlaceInTransit": "Unterwegs",
   "stockPlaceKind": "Art des Lagerorts",
   "@stockPlaceKind": {
     "description": "#4169 the stock editors: a label or message"
@@ -25209,6 +25211,7 @@
   "@stockPlaceKindZone": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlaceLoss": "Verlust",
   "stockPlaceName": "Name",
   "@stockPlaceName": {
     "description": "#4169 the stock editors: a label or message"
@@ -25229,6 +25232,7 @@
   "stockPlaceRoleNone": "Nicht angegeben",
   "stockPlaceRolePicking": "Kommissionierung (Verkaufsfläche)",
   "stockPlaceRoleReserve": "Reserve (Lagerbestand)",
+  "stockPlaceSupplier": "Lieferant",
   "stockPlaceVirtual": "Vom System geführt",
   "@stockPlaceVirtual": {
     "description": "#4169 the stock editors: a label or message"
