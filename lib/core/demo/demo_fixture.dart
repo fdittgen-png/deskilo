@@ -155,6 +155,17 @@ class DemoFixture implements DemoSpaceParts {
     );
   }
 
+  /// The space's feed as seeded: its events, the notices it raised and the decisions it holds. The payment notice
+  /// draws its number from [money]'s series (#4859), so it is seeded after the money.
+  static void _seedDemoFeed(FakeEventRepository events, DemoMoney money, DateTime today) {
+    seedDemoEvents(events, today);
+    seedDemoAttemptNotice(events, money, today); // #4136
+    seedDemoStockLow(events, today); // #4294
+    seedDemoCycleCountOverdue(events, today); // #4295
+    seedDemoDecisions(events, today);
+    seedDemoHistoryDecisions(events, today);
+  }
+
   /// Seeds the session. [now] is the instant the demo believes it is,
   /// so "today" is always a working day inside the opening hours.
   factory DemoFixture.build({DateTime? now}) {
@@ -222,12 +233,7 @@ class DemoFixture implements DemoSpaceParts {
     finishDemoMoney(money, today);
     seedDemoUseCases(workspaces: workspaces, floorPlan: floorPlan, money: money, now: today); // #3958
     seedDemoSites(workspaces, floorPlan);
-    seedDemoEvents(events, today);
-    seedDemoAttemptNotice(events, money, today); // #4136
-    seedDemoStockLow(events, today); // #4294
-    seedDemoCycleCountOverdue(events, today); // #4295
-    seedDemoDecisions(events, today);
-    seedDemoHistoryDecisions(events, today);
+    _seedDemoFeed(events, money, today);
     seedDemoAccessories(accessories, floorPlan);
     seedDemoIdentity(workspaces);
     seedDemoBadges(workspaces, today);
