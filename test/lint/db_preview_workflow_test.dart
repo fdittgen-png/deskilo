@@ -59,7 +59,7 @@ void main() {
     for (final steps in [preview, gate]) {
       final run = _run(_named(steps, 'Database disciplines'));
       expect(run, contains('set -o pipefail'));
-      expect(run, contains('supabase test db 2>&1'));
+      expect(run, contains(r'bash scripts/pgtap_run.sh "$DB_URL" 2>&1'));
       expect(
         run,
         contains(r'python3 -B scripts/workspace_alignment_check.py "$DB_URL"'),
