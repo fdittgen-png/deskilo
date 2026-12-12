@@ -338,7 +338,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
     if (item.kind == MeCalendarKind.attendedClass && item.at.isAfter(ref.read(clockProvider).now())) {
       await MePeek.show<void>(
         context,
-        builder: (_) => ClassDirectoryBody(workspace: null, title: title, booking: item.id),
+        builder: (_) => classDirectoryBody(workspace: null, title: title, booking: item.id),
       );
       if (mounted) ref.invalidate(meCalendarProvider);
       return;

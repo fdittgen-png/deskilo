@@ -1,22 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4993 -- the Demo's class directory: the reference business's classes of the next two weeks, the audience a manager
-// chose for each, the business's switch and its teacher's opt-in, kept per book in memory.
-import 'package:deskilo/features/sessions/providers/session_providers.dart';
-
-import '../../ids/request_id.dart';
+// #4993 -- the class directory answered in memory (the Demo's): a business's classes of the next two weeks from its
+// booking port, the audience a manager chose for each, the business's switch and its teacher's opt-in, kept per book.
+import '../../../core/ids/request_id.dart';
+import '../domain/session_booking.dart';
+import 'class_directory.dart';
 
 final _audiences = Expando<Map<String, String>>('class audiences');
 
-/// How far ahead the Demo's directory lists classes.
-const Duration demoClassHorizon = Duration(days: 15);
+/// How far ahead the directory in memory lists classes.
+const Duration _classHorizon = Duration(days: 15);
 
 /// One page of the directory and one more, so the page knows a next one exists.
 const _pageAndOne = 51;
 
-/// The Demo's directory over [book], as the business [ws] (a manager) or as the member [member] sees it.
-class DemoClassDirectory implements ClassDirectory {
-  DemoClassDirectory(this.book, this.now, this.ws, this.name, this.member, {required this.manager});
+/// The directory over [book], as the business [ws] (a manager) or as the member [member] sees it.
+class InMemoryClassDirectory implements ClassDirectory {
+  InMemoryClassDirectory(this.book, this.now, this.ws, this.name, this.member, {required this.manager});
   final SessionBookingPort book;
   final DateTime Function() now;
   final String ws;
@@ -32,7 +32,7 @@ class DemoClassDirectory implements ClassDirectory {
   Future<ClassFeed> read(int offset, {String? booking}) async {
     final bookings = await book.bookingsOf(ws, member());
     final from = now();
-    final classes = await book.upcoming(ws, from: from, to: from.add(demoClassHorizon));
+    final classes = await book.upcoming(ws, from: from, to: from.add(_classHorizon));
     final rows = <ClassListing>[];
     for (final s in classes) {
       final mine = bookings.where((b) => b.sessionId == s.id && b.state != SessionBookingState.cancelled).firstOrNull;
