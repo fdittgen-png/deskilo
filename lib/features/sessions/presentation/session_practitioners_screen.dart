@@ -15,15 +15,12 @@ import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/lexicon.dart';
 import '../../../core/text/collation.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/work_hours.dart';
-import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/kit/page_back_button.dart';
-import '../../../core/ui/kit/page_title.dart';
+import '../../../core/ui/kit/master_list_page.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, readyWorkspaceContextProvider;
@@ -34,6 +31,7 @@ import '../providers/practitioner_record_cards.dart';
 import '../providers/session_providers.dart';
 import 'practitioner_hours_fields.dart';
 import 'session_refused_text.dart';
+import 'widgets/session_setup_grid.dart';
 
 class SessionPractitionersScreen extends ConsumerWidget {
   const SessionPractitionersScreen({super.key});
@@ -42,41 +40,22 @@ class SessionPractitionersScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final workspace = ref.watch(currentWorkspaceProvider).value;
-    return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(
-          lexiconText(context, key: 'sessionPractitionersTitle', fallback: l10n.sessionPractitionersTitle),
-        ),
-        actions: [HelpDot(l10n.sessionPractitionersTitle, anchor: HelpAnchor.sessionPractitioners)],
+    return MasterListPage(
+      title: lexiconText(context, key: 'sessionPractitionersTitle', fallback: l10n.sessionPractitionersTitle),
+      intro: l10n.sessionPractitionersSubtitle,
+      actions: [HelpDot(l10n.sessionPractitionersTitle, anchor: HelpAnchor.sessionPractitioners)],
+      create: ListNew(
+        key: const ValueKey('session-practitioner-add'),
+        label: l10n.sessionPractitionerAdd,
+        onPressed: workspace == null ? null : () => _Editor.open(context, ref, workspace.id, null),
       ),
-      floatingActionButton: workspace == null
-          ? null
-          : FloatingActionButton.extended(
-              key: const ValueKey('session-practitioner-add'),
-              onPressed: () => _Editor.open(context, ref, workspace.id, null),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.sessionPractitionerAdd),
-            ),
-      body: workspace == null
+      table: workspace == null
           ? const SizedBox.shrink()
           : SingleChildScrollView(
-              padding: AppSpacing.gutterAll,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(l10n.sessionPractitionersSubtitle),
-                      const FormGap(),
-                      AsyncReadBody<List<SessionPractitioner>>.part(
-                        value: ref.watch(sessionPractitionersProvider(workspace.id)),
-                        onRetry: () => ref.invalidate(sessionPractitionersProvider(workspace.id)),
-                        data: (all) => _Practitioners(workspaceId: workspace.id, all: all),
-                      ),
-                    ],
-                  ),
-                ),
+              child: AsyncReadBody<List<SessionPractitioner>>.part(
+                value: ref.watch(sessionPractitionersProvider(workspace.id)),
+                onRetry: () => ref.invalidate(sessionPractitionersProvider(workspace.id)),
+                data: (all) => _Practitioners(workspaceId: workspace.id, all: all),
               ),
             ),
     );
@@ -217,9 +196,8 @@ class _Practitioners extends ConsumerWidget {
       if (context.mounted) _Editor.done(context, ref, workspaceId, problem);
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
+    return SessionSetupGrid(
+      active: [
         for (final p in active)
           Card(
             key: ValueKey('session-practitioner-${p.id}'),
@@ -236,23 +214,21 @@ class _Practitioners extends ConsumerWidget {
               ),
             ),
           ),
-        if (retired.isNotEmpty) ...[
-          const FormGap.large(),
-          Text(l10n.sessionRetiredSection, style: Theme.of(context).textTheme.titleSmall),
-          const FormGap.small(),
-          for (final p in retired)
-            Card(
-              key: ValueKey('session-practitioner-${p.id}'),
-              child: ListTile(
-                title: Text(p.displayName),
-                trailing: TextButton(
-                  key: ValueKey('session-practitioner-restore-${p.id}'),
-                  onPressed: () => retire(p, retired: false),
-                  child: Text(l10n.sessionRestore),
-                ),
+      ],
+      retired: [
+        for (final p in retired)
+          Card(
+            key: ValueKey('session-practitioner-${p.id}'),
+            child: ListTile(
+              title: Text(p.displayName),
+              trailing: IconButton(
+                key: ValueKey('session-practitioner-restore-${p.id}'),
+                onPressed: () => retire(p, retired: false),
+                tooltip: l10n.sessionRestore,
+                icon: const Icon(Icons.unarchive_outlined),
               ),
             ),
-        ],
+          ),
       ],
     );
   }
