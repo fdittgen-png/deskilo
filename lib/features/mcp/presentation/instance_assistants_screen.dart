@@ -27,6 +27,7 @@ import '../providers/assistant_setup_providers.dart';
 import '../providers/mcp_providers.dart';
 import 'eligibility_review_screen.dart' show SecondFactorSheet;
 import 'widgets/instance_assistant_sections.dart';
+import 'widgets/instance_caller_address_section.dart';
 import 'widgets/instance_console_sections.dart';
 import 'widgets/instance_error_reports.dart';
 import 'widgets/instance_grant_dialog.dart';
@@ -262,6 +263,12 @@ class _InstanceAssistantsScreenState
                 const Divider(height: AppSpacing.xl),
                 InstanceClientsSection(o: o, busy: _busy, change: _change),
                 InstanceLoopbackSwitch(o: o, busy: _busy, change: _change),
+                const Divider(height: AppSpacing.xl),
+                // #4788 -- which header names a visitor of the availability read.
+                InstanceCallerAddressSection(
+                  enabled: o.secondFactor && !_busy,
+                  change: _change,
+                ),
                 const Divider(height: AppSpacing.xl),
                 // #4416 — what the apps sent when something went wrong.
                 const InstanceErrorReportsTile(),
