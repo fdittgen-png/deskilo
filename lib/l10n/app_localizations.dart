@@ -59090,11 +59090,23 @@ abstract class AppLocalizations {
   /// **'Edit the practitioner'**
   String get sessionPractitionerEdit;
 
+  /// #4800 a practitioner linked to a member who already is one (one practitioner per member)
+  ///
+  /// In en, this message translates to:
+  /// **'This member is already a practitioner of the studio.'**
+  String get sessionPractitionerMemberTaken;
+
   /// #3630 the rooms and practitioners editors: sessionPractitionerName
   ///
   /// In en, this message translates to:
   /// **'Name shown'**
   String get sessionPractitionerName;
+
+  /// #4800 a practitioner saved under a name another active practitioner has
+  ///
+  /// In en, this message translates to:
+  /// **'Another practitioner in use already has this name.'**
+  String get sessionPractitionerNameTaken;
 
   /// #3630 the rooms and practitioners editors: sessionPractitionerNew
   ///
