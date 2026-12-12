@@ -214,7 +214,7 @@ abstract final class _Editor {
       context,
       (ref) => AppFormSheet(
         title: l10n.vatFilingProfileNewTitle,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('vat-filer-save'),
         onDispose: draft.fields.dispose,
         onSubmit: () async {

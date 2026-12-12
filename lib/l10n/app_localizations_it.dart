@@ -8025,6 +8025,36 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ha ritirato questo pagamento. Selezioni di nuovo le fatture per pagarle.';
 
   @override
+  String get classAudienceMembers => 'Solo iscritti';
+
+  @override
+  String get classAudienceOff => 'Nascosta';
+
+  @override
+  String get classAudienceRegistered => 'Tutti gli account Deskilo';
+
+  @override
+  String get classDirectoryEmpty => 'Nessun corso in programma.';
+
+  @override
+  String get classNeedsConsent =>
+      'Serve il consenso dello spazio e del docente in Il mio spazio → Scopri → Corsi.';
+
+  @override
+  String get classPublishInMe => 'Pubblica in Il mio spazio';
+
+  @override
+  String get classRequiresPass => 'È necessario un pass valido';
+
+  @override
+  String get classTeacherConsent =>
+      'Offri i miei corsi a tutti gli account Deskilo';
+
+  @override
+  String get classWorkspacePublic =>
+      'Consenti corsi pubblici per utenti registrati';
+
+  @override
   String get coOwnerAction => 'Comproprietà';
 
   @override
@@ -10311,6 +10341,36 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get devicesColStatus => 'Stato';
+
+  @override
+  String devicesUsbBoard(String id, String firmware) {
+    return 'Terminale $id, firmware $firmware: collegato tramite questo computer';
+  }
+
+  @override
+  String get devicesUsbConnect => 'Collega tramite questo computer';
+
+  @override
+  String get devicesUsbFailed =>
+      'Non è stato possibile aprire questa porta. Controlli il cavo o chiuda un\'altra app che la usa.';
+
+  @override
+  String get devicesUsbHint =>
+      'Un terminale senza Wi-Fi raggiunge la Sua attività tramite il computer a cui è collegato, finché questa app vi resta aperta.';
+
+  @override
+  String get devicesUsbNone =>
+      'Nessun terminale è collegato a questo computer.';
+
+  @override
+  String get devicesUsbStop => 'Interrompi';
+
+  @override
+  String get devicesUsbTitle => 'Terminali su questo computer';
+
+  @override
+  String get devicesUsbWaiting =>
+      'Collegato tramite questo computer. In attesa che il terminale dica quale è.';
 
   @override
   String get diagnosticsErrorsTab => 'Errori';
@@ -42398,6 +42458,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get spaceRentalPerHalfDay => 'Per mezza giornata';
 
   @override
+  String get spaceRentalPlaceToRent => 'Spazio da affittare';
+
+  @override
   String spaceRentalPrices(String prices) {
     return 'Addebitato al totale più basso di queste tariffe per il tempo scelto: $prices';
   }
@@ -42447,6 +42510,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String spaceRentalUsesParent(String parent) {
     return 'Prende i prezzi di $parent';
   }
+
+  @override
+  String get spaceRentalWholeSite => 'Intera sede';
 
   @override
   String get spaceRunByAssociation => 'Gestito da un\'associazione';

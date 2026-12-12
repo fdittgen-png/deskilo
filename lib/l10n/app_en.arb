@@ -10423,6 +10423,42 @@
   "@claimRefusedWithdrawn": {
     "description": "#3556 Refusal: retrying a payment whose invoices were withdrawn"
   },
+  "classAudienceMembers": "Members only",
+  "@classAudienceMembers": {
+    "description": "#4993 a class audience: shown to the business members only."
+  },
+  "classAudienceOff": "Hidden",
+  "@classAudienceOff": {
+    "description": "#4993 a class audience: hidden from the directory."
+  },
+  "classAudienceRegistered": "All Deskilo accounts",
+  "@classAudienceRegistered": {
+    "description": "#4993 a class audience: shown to every DesKilo account."
+  },
+  "classDirectoryEmpty": "No upcoming classes here.",
+  "@classDirectoryEmpty": {
+    "description": "#4993 the class directory when no class is coming."
+  },
+  "classNeedsConsent": "Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.",
+  "@classNeedsConsent": {
+    "description": "#4993 the hint under the business switch: public access needs both consents, and where the teacher gives theirs."
+  },
+  "classPublishInMe": "Publish in Me",
+  "@classPublishInMe": {
+    "description": "#4993 the class directory button and title for a business: publish its classes in the person space (Me)."
+  },
+  "classRequiresPass": "Requires a valid pass",
+  "@classRequiresPass": {
+    "description": "#4993 beside the price of a class: a valid pass is needed to book it."
+  },
+  "classTeacherConsent": "Allow my classes to be offered to all Deskilo accounts",
+  "@classTeacherConsent": {
+    "description": "#4993 a teacher switch offering their classes to every DesKilo account."
+  },
+  "classWorkspacePublic": "Allow public classes for registered users",
+  "@classWorkspacePublic": {
+    "description": "#4993 the business switch allowing its classes to be public for registered users."
+  },
   "coOwnerAction": "Co-ownership",
   "@coOwnerAction": {
     "description": "Member-sheet action opening the co-owner dialog (0058)"
@@ -13550,6 +13586,46 @@
   "devicesColStatus": "Status",
   "@devicesColStatus": {
     "description": "Column header of the till boards table on Settings › Devices: connected or waiting for approval."
+  },
+  "devicesUsbBoard": "Board {id}, firmware {firmware}: connected through this computer",
+  "@devicesUsbBoard": {
+    "description": "#4906 Settings › Devices: boards connected through this computer over USB",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "firmware": {
+        "type": "String"
+      }
+    }
+  },
+  "devicesUsbConnect": "Connect through this computer",
+  "@devicesUsbConnect": {
+    "description": "#4906 Settings › Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbFailed": "This port could not be opened. Check the cable, or close another app that uses it.",
+  "@devicesUsbFailed": {
+    "description": "#4906 Settings › Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbHint": "A board without Wi-Fi reaches your business through the computer it is plugged into, while this app stays open on it.",
+  "@devicesUsbHint": {
+    "description": "#4906 Settings › Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbNone": "No board is plugged into this computer.",
+  "@devicesUsbNone": {
+    "description": "#4906 Settings › Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbStop": "Stop",
+  "@devicesUsbStop": {
+    "description": "#4906 Settings › Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbTitle": "Boards on this computer",
+  "@devicesUsbTitle": {
+    "description": "#4906 Settings › Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbWaiting": "Connected through this computer. Waiting for the board to say which it is.",
+  "@devicesUsbWaiting": {
+    "description": "#4906 Settings › Devices: boards connected through this computer over USB"
   },
   "diagnosticsErrorsTab": "Errors",
   "@diagnosticsErrorsTab": {
@@ -54505,6 +54581,10 @@
   "@spaceRentalPerHalfDay": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalPlaceToRent": "Space to rent out",
+  "@spaceRentalPlaceToRent": {
+    "description": "#4994 the label of the rental form field choosing the place or site a business rents out."
+  },
   "spaceRentalPrices": "Charged at the lowest total of these prices for the time chosen: {prices}",
   "@spaceRentalPrices": {
     "description": "#4690 renting out a space",
@@ -54575,6 +54655,10 @@
         "type": "String"
       }
     }
+  },
+  "spaceRentalWholeSite": "Whole site",
+  "@spaceRentalWholeSite": {
+    "description": "#4994 a choice of the rental form: the whole site with all its levels, before the site name."
   },
   "spaceRunByAssociation": "Run by an association",
   "@spaceRunByAssociation": {

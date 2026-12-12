@@ -8022,6 +8022,36 @@ class AppLocalizationsEs extends AppLocalizations {
       'Retiró este pago. Vuelva a seleccionar las facturas para pagarlas.';
 
   @override
+  String get classAudienceMembers => 'Solo miembros';
+
+  @override
+  String get classAudienceOff => 'Oculta';
+
+  @override
+  String get classAudienceRegistered => 'Todas las cuentas de Deskilo';
+
+  @override
+  String get classDirectoryEmpty => 'No hay próximas clases.';
+
+  @override
+  String get classNeedsConsent =>
+      'Se requiere permiso del espacio y del docente en Mi espacio → Descubrir → Clases.';
+
+  @override
+  String get classPublishInMe => 'Publicar en Mi espacio';
+
+  @override
+  String get classRequiresPass => 'Se necesita un pase válido';
+
+  @override
+  String get classTeacherConsent =>
+      'Ofrecer mis clases a todas las cuentas de Deskilo';
+
+  @override
+  String get classWorkspacePublic =>
+      'Permitir clases públicas para usuarios registrados';
+
+  @override
   String get coOwnerAction => 'Copropiedad';
 
   @override
@@ -10306,6 +10336,36 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get devicesColStatus => 'Estado';
+
+  @override
+  String devicesUsbBoard(String id, String firmware) {
+    return 'Terminal $id, firmware $firmware: conectado a través de este ordenador';
+  }
+
+  @override
+  String get devicesUsbConnect => 'Conectar a través de este ordenador';
+
+  @override
+  String get devicesUsbFailed =>
+      'No se pudo abrir este puerto. Revise el cable o cierre otra aplicación que lo use.';
+
+  @override
+  String get devicesUsbHint =>
+      'Un terminal sin wifi llega a su negocio a través del ordenador al que está enchufado, mientras esta aplicación siga abierta en él.';
+
+  @override
+  String get devicesUsbNone =>
+      'No hay ningún terminal enchufado a este ordenador.';
+
+  @override
+  String get devicesUsbStop => 'Detener';
+
+  @override
+  String get devicesUsbTitle => 'Terminales en este ordenador';
+
+  @override
+  String get devicesUsbWaiting =>
+      'Conectado a través de este ordenador. Esperando a que el terminal diga cuál es.';
 
   @override
   String get diagnosticsErrorsTab => 'Errores';
@@ -42356,6 +42416,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get spaceRentalPerHalfDay => 'Por media jornada';
 
   @override
+  String get spaceRentalPlaceToRent => 'Espacio de alquiler';
+
+  @override
   String spaceRentalPrices(String prices) {
     return 'Se cobra el total más bajo de estas tarifas para el tiempo elegido: $prices';
   }
@@ -42405,6 +42468,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String spaceRentalUsesParent(String parent) {
     return 'Toma los precios de $parent';
   }
+
+  @override
+  String get spaceRentalWholeSite => 'Sede completa';
 
   @override
   String get spaceRunByAssociation => 'Gestionado por una asociación';
