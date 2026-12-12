@@ -14,6 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'lint_sources.dart';
 
 const _kit = 'lib/core/ui/kit';
+const _meKit = 'lib/features/me/presentation/kit';
 
 final _widget = RegExp(
   r'^class (\w+) extends (?:StatelessWidget|StatefulWidget|ConsumerWidget|'
@@ -48,7 +49,9 @@ void main() {
             when dir.endsWith('kit'))
           dir,
     };
-    expect(kits, {_kit}, reason: 'a second kit is a second look');
+    // #4921 -- the owner's decision (11 Dec 2026): Me, the person's own space, has its own design language. Its
+    // tokens and its dock live in one Me directory, and no screen outside Me may read them (me_kit_only_test).
+    expect(kits, {_kit, _meKit}, reason: 'a second kit is a second look');
   });
 
   test('no widget outside the kit is a twin of a kit widget', () {
