@@ -17,6 +17,7 @@
   "meCalendarFeedRevoke": "Rimuovi l'indirizzo",
   "meCalendarFeedNoBackend": "Questa installazione funziona senza server, quindi non c'è un indirizzo a cui abbonarsi.",
   "meCalendarFeedBusyWord": "Occupato",
+  "meCalendarFeedBusyShown": "L'altro Suo calendario chiama questi momenti «{word}», nella lingua che usa qui.",
   "meCalendarFeedAskFullTitle": "Mostrare tutti i dettagli?",
   "meCalendarFeedAskFullBody": "Chiunque abbia l’indirizzo del suo calendario leggerà ogni data con il titolo e il nome delle attività.",
   "meCalendarFeedAskFullConfirm": "Mostra i dettagli",

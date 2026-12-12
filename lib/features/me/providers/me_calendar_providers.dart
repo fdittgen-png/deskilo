@@ -47,6 +47,13 @@ final meCalendarFeedCommandsProvider = Provider<MeCalendarFeedCommands>(
   (ref) => MeCalendarFeedCommands(ref.watch(meCalendarFeedRepositoryProvider)),
 );
 
+/// #4829 -- the address's busy word follows the language the app is shown in: checked once a session for each word,
+/// renamed only when it differs. A failed read is tried again the next session (nothing else waits on it).
+final meCalendarFeedFollowsProvider = FutureProvider.family<bool, String>(
+  (ref, busyWord) => ref.read(meCalendarFeedCommandsProvider).follow(busyWord: busyWord),
+  retry: (_, _) => null,
+);
+
 /// #4735 M3 -- a meeting as the person may see it.
 final meMeetingProvider = FutureProvider.autoDispose.family<MeMeeting, String>(
   (ref, id) => ref.watch(meMeetingRepositoryProvider).read(id),
