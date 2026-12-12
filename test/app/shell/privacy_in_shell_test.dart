@@ -42,8 +42,8 @@ String _path(ProviderContainer c) =>
     c.read(routerProvider).routeInformationProvider.value.uri.path;
 
 void main() {
-  testWidgets('Documents, Privacy from the sidebar, Back: Documents is in '
-      'the desk again', (tester) async {
+  testWidgets('Documents, Privacy from the sidebar, then Documents from the '
+      'sidebar: Documents is in the desk again (#4821: a menu page has no back)', (tester) async {
     final c = await _pump(tester);
     c.read(routerProvider).go('/documents');
     await tester.pumpAndSettle();
@@ -55,7 +55,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(_path(c), anyOf('/privacy', contains('privacy')));
 
-    await tester.tap(find.byType(BackButton));
+    expect(find.byType(BackButton), findsNothing, reason: 'a menu page is a navigation root');
+    await tester.ensureVisible(_k('drawer-documents'));
+    await tester.pumpAndSettle();
+    await tester.tap(_k('drawer-documents'));
     await tester.pumpAndSettle();
     expect(_path(c), '/documents');
     expect(_k('desk-breadcrumb'), findsOneWidget);
@@ -66,8 +69,8 @@ void main() {
     ('drawer-privacy', '/business-privacy'),
     ('drawer-task-wizard', '/business-task-wizard'),
   ]) {
-    testWidgets('$entry opens $route inside the business\'s shell, and Back '
-        'returns to the page that was left', (tester) async {
+    testWidgets('$entry opens $route inside the business\'s shell, as a '
+        'navigation root, and the sidebar leads back', (tester) async {
       final c = await _pump(tester);
       c.read(routerProvider).go('/documents');
       await tester.pumpAndSettle();
@@ -78,7 +81,10 @@ void main() {
       expect(_path(c), route);
       expect(_k('desk-breadcrumb'), findsOneWidget, reason: 'the breadcrumb');
       expect(_k(entry), findsOneWidget, reason: 'the sidebar, still there');
-      await tester.tap(find.byType(BackButton));
+      expect(find.byType(BackButton), findsNothing, reason: 'a menu page is a navigation root');
+      await tester.ensureVisible(_k('drawer-documents'));
+      await tester.pumpAndSettle();
+      await tester.tap(_k('drawer-documents'));
       await tester.pumpAndSettle();
       expect(_path(c), '/documents');
       expect(_k('desk-breadcrumb'), findsOneWidget);
