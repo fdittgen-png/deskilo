@@ -36,6 +36,7 @@ class VisibilityCard extends ConsumerWidget {
     // The spaces' names, for the widening question; kept while the card is.
     final editing = VisibilityEditing(ref);
     final spaceName = editing.spaceNamer(context,
+        // #4414 kept: the names wait for a read that answered
         answered: read.hasValue && !read.hasError);
 
     Widget row(MyVisibility visibility, VisibilityField field,

@@ -78,6 +78,7 @@ class _Pill<T> extends StatelessWidget {
       inMutuallyExclusiveGroup: true,
       excludeSemantics: true,
       label: option.label,
+      // recorder-key-exempt: the pill keys itself (`<dial id>-<value>`); this is its semantics
       onTap: onTap,
       child: AnimatedContainer(
         duration: MeMotion.quickOf(context),
@@ -92,6 +93,7 @@ class _Pill<T> extends StatelessWidget {
           type: MaterialType.transparency,
           child: InkWell(
             customBorder: const StadiumBorder(),
+            // recorder-key-exempt: the pill keys itself (`<dial id>-<value>`)
             onTap: onTap,
             child: Padding(
               padding: const EdgeInsets.symmetric(

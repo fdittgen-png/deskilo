@@ -43,6 +43,7 @@ class MeWhoSeesMe extends ConsumerWidget {
     // #2558 -- what the personal home saved, or why it cannot be shown: never the defaults dressed as saved.
     final read = ref.watch(myVisibilityProvider);
     final home = ref.watch(activeBackendProvider).value?.url;
+    // #4414 kept: whether the read answered steers the layout; the failure itself is shown below
     final answered = read.hasValue && !read.hasError;
     final editing = VisibilityEditing(ref);
     final spaceName = editing.spaceNamer(context, answered: answered);
