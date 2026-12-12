@@ -17,5 +17,15 @@
   "shortcutViewDay": "Mostra un giorno",
   "shortcutViewWeek": "Mostra una settimana",
   "shortcutViewMonth": "Mostra un mese",
-  "shortcutPreviousStep": "Tornare al passo precedente"
+  "shortcutPreviousStep": "Tornare al passo precedente",
+  "shortcutGoToday": "Andare a Oggi",
+  "shortcutGoCalendar": "Andare al calendario",
+  "shortcutGoPlaces": "Andare ai miei posti",
+  "shortcutGoMessages": "Andare ai messaggi",
+  "shortcutGoDiscover": "Andare a Scopri",
+  "shortcutNextItem": "Elemento successivo",
+  "shortcutPreviousItem": "Elemento precedente",
+  "shortcutDoItem": "Fare ciò che chiede l'elemento",
+  "shortcutSnoozeItem": "Ricordamelo domani",
+  "shortcutDeclineItem": "Rifiutare l'invito"
 }

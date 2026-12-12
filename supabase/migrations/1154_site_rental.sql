@@ -15,8 +15,8 @@ declare
   booked jsonb := '[]'::jsonb;
   total bigint := 0;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or not public.has_permission(p_workspace_id,'manageBilling')
-    or not public.feature_effective(p_workspace_id,'spaceRental') or not public.feature_effective(p_workspace_id,'billingCustomers')
+  perform public.command_actor(p_workspace_id,'manageBilling','spaceRental','rental denied','rental denied');
+  if not public.feature_effective(p_workspace_id,'billingCustomers')
     or not public.feature_effective(p_workspace_id,'placeBooking') then
     raise exception 'rental denied' using errcode='DKN01';
   end if;
@@ -44,5 +44,7 @@ begin
   return public.command_request_end(p_workspace_id,p_request_id,
     jsonb_build_object('reservations',booked,'amount_cents',total,'ends_at',p_ends_at));
 end $$;
-revoke all on function public.site_rental_book_v1(uuid,uuid,uuid,uuid,timestamptz,timestamptz,jsonb) from public,anon;
+revoke execute on function public.site_rental_book_v1(uuid,uuid,uuid,uuid,timestamptz,timestamptz,jsonb) from public, anon;
 grant execute on function public.site_rental_book_v1(uuid,uuid,uuid,uuid,timestamptz,timestamptz,jsonb) to authenticated;
+
+select public.set_deskilo_schema_version(1154);
