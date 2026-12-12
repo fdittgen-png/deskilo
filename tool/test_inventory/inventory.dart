@@ -119,10 +119,11 @@ const runnerFamilies = <RunnerFamily>[
     name: 'root suite',
     root: 'test',
     suffix: '_test.dart',
-    owner: 'quality.yml: flutter test --coverage in four shards '
-        '(tool/quality_shard.dart), one report stream each',
+    owner: 'quality.yml: scripts/test_shard_run.sh in eight shards '
+        '(tool/quality_shard.dart; bundled entrypoints, tool/test_bundles.dart), '
+        'one report stream each',
     workflow: 'quality.yml',
-    command: 'flutter test --coverage',
+    command: 'bash scripts/test_shard_run.sh',
   ),
   RunnerFamily(
     name: 'pgTAP',

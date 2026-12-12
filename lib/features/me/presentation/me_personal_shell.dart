@@ -20,8 +20,6 @@ import 'package:go_router/go_router.dart';
 import '../../../app/shell/shell_drawer.dart';
 import '../../../core/help/guide_site.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/navigation/navigation_style.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/personal_theme.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../directory/presentation/messenger/conversation_pane.dart';
@@ -30,10 +28,10 @@ import '../../directory/providers/messenger_providers.dart';
 import '../../profile/presentation/widgets/personal_avatar.dart';
 import '../providers/me_providers.dart' show meHiddenFunctionsProvider;
 import '../providers/personal_return_providers.dart';
+import 'kit/me_dock.dart';
+import 'kit/me_tokens.dart';
 import 'me_account_tab.dart';
-import 'me_calendar_entry.dart';
 import 'me_shell.dart';
-import 'task_wizard_entry.dart';
 
 /// The Confidentiality-and-account utility at `/me/account`: the account
 /// tab as a page of its own, with a header that leads back to the branch.
@@ -104,17 +102,24 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
           ? Badge.count(count: unread, maxCount: 99, child: Icon(data))
           : Icon(data);
 
-  /// The destinations and the utilities as a list: the drawer and the
-  /// sidebar.
-  Widget _navigation({
-    required bool permanent,
-    required MeTab current,
-    required int unread,
-    required List<MeTab> tabs,
-  }) {
+  /// #4921 -- the avatar menu: the account (with Who sees me), my data, help.
+  List<MeMenuEntry> _menu() {
+    final l10n = context.l10n;
+    return [
+      (key: 'me-menu-account', icon: Icons.manage_accounts_outlined, label: l10n.meUtilityAccount,
+          onSelected: _openAccount),
+      (key: 'me-menu-data', icon: MeTab.data.icon, label: l10n.meTabData,
+          onSelected: () => _open(MeTab.data)),
+      (key: 'me-utility-help', icon: Icons.help_outline, label: l10n.meUtilityHelp,
+          onSelected: () => unawaited(openGuide(ref, context))),
+    ];
+  }
+
+  /// The destinations and the utilities as a list: the navigation menu of a short phone window.
+  Widget _navigation({required MeTab? current, required int unread, required List<MeTab> tabs}) {
     final l10n = context.l10n;
     void go(VoidCallback action) {
-      if (!permanent) Navigator.of(context).pop();
+      Navigator.of(context).pop();
       action();
     }
 
@@ -123,9 +128,8 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
         children: [
           ListTile(
             leading: const PersonalAvatar(radius: 20),
-            title: Text(l10n.appTitle),
-            subtitle: const Row(mainAxisSize: MainAxisSize.min,
-                children: [_MeScopeBadge()]),
+            title: Text(l10n.meTabMe),
+            subtitle: const Row(mainAxisSize: MainAxisSize.min, children: [_MeScopeBadge()]),
           ),
           const Divider(),
           for (final tab in tabs)
@@ -137,27 +141,52 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
               onTap: () => go(() => _open(tab)),
             ),
           const Divider(),
-          ListTile(
-            key: ValueKey(MeTab.me.destinationKey),
-            leading: Icon(MeTab.me.icon),
-            title: Text(MeTab.me.destinationLabel(l10n)),
-            selected: widget.path.startsWith(MeTab.me.path),
-            onTap: () => go(_openAccount),
-          ),
-          MeCalendarEntry(entryKey: 'me-drawer-calendar', closesDrawer: !permanent),
-          TaskWizardEntry(
-              entryKey: 'me-drawer-task-wizard', closesDrawer: !permanent),
-          ListTile(
-            key: const ValueKey('me-utility-help'),
-            leading: const Icon(Icons.help_outline),
-            title: Text(l10n.meUtilityHelp),
-            trailing: const Icon(Icons.open_in_new),
-            // The guide opens from the shell's own context: the row's is
-            // gone once the drawer closes.
-            onTap: () => go(() => unawaited(openGuide(ref, context))),
+          for (final e in _menu())
+            ListTile(
+              key: ValueKey(e.key),
+              leading: Icon(e.icon),
+              title: Text(e.label),
+              onTap: () => go(e.onSelected),
+            ),
+        ],
+      ),
+    );
+  }
+
+  /// The room the dock takes beside the page, in a [layout] that has one.
+  static double _dockSpan(PersonalLayout layout) => switch (layout) {
+        PersonalLayout.sidebar => MeLayout.dockWidth + 2 * MeLayout.dockInset,
+        PersonalLayout.rail => MeLayout.dockCompactWidth + 2 * MeLayout.dockInset,
+        _ => 0,
+      };
+
+  /// The phone's header: the Personal badge, the destination's name and the person's avatar.
+  PreferredSizeWidget _header(PersonalLayout layout, {required String title, required bool avatarPage}) {
+    final theme = Theme.of(context);
+    final t = MeTokens.of(context);
+    return AppBar(
+      toolbarHeight: PersonalShellMetrics.headerHeightFor(layout, theme.platform),
+      backgroundColor: t.canvas,
+      shape: const Border(),
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const _MeScopeBadge(),
+          const SizedBox(height: MeSpace.s1),
+          Text(
+            title,
+            style: theme.textTheme.headlineSmall?.copyWith(color: t.text).meDisplay,
+            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),
+      actions: [
+        Padding(
+          padding: const EdgeInsets.only(right: MeSpace.s2),
+          child: MeAvatarMenu(entries: _menu(), selected: avatarPage),
+        ),
+      ],
     );
   }
 
@@ -165,14 +194,17 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final shell = widget.navigationShell;
-    final current = MeTab.destinations[shell.currentIndex];
-    // #4758 -- the destinations the person did not hide; a hidden one left open goes back to Home
-    final tabs = visibleMeTabs(MeTab.destinations, ref.watch(meHiddenFunctionsProvider).value ?? const {}); // empty-ok: every tab shows until the person's own choice is read
-    if (!tabs.contains(current)) {
+    final branch = MeTab.destinations[shell.currentIndex];
+    // #4758 -- the destinations the person did not hide; a hidden one left open goes back to Today
+    final tabs = visibleMeTabs(MeTab.navigation, ref.watch(meHiddenFunctionsProvider).value ?? const {}); // empty-ok: every tab shows until the person's own choice is read
+    if (!tabs.contains(branch) && branch != MeTab.data) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _open(MeTab.home);
       });
     }
+    // #4921 -- an avatar-menu page (the account under Today's branch, my data) selects the avatar, not a destination.
+    final avatarPage = branch == MeTab.data || widget.path.startsWith(MeTab.me.path);
+    final current = avatarPage ? null : branch;
     _visited.add(shell.currentIndex);
     if (!_visited.contains(MeTab.destinations.indexOf(MeTab.messages))) {
       ref.watch(inboxBadgeRefreshProvider);
@@ -191,101 +223,51 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
       textScalePercent: MediaQuery.textScalerOf(context).scale(100),
       menuPreferred: ref.watch(webShellProvider),
     );
-    final body = window.width -
-        switch (layout) {
-          PersonalLayout.sidebar => PersonalShellMetrics.sidebarWidth + 1,
-          PersonalLayout.rail => PersonalShellMetrics.railWidth + 1,
-          _ => 0,
-        };
+    final docked = layout == PersonalLayout.sidebar || layout == PersonalLayout.rail;
+    final body = window.width - _dockSpan(layout);
     // A conversation focused on a narrow Messages page is a page over the
     // list: it brings its own header and Back, and no bar competes.
-    final focused = current == MeTab.messages &&
+    final focused = branch == MeTab.messages &&
         ref.watch(conversationSelectionProvider) != null &&
         !messengerSplits(body);
-    final nested =
-        MeTab.destinationOf(widget.path).path != widget.path || focused;
-    final theme = Theme.of(context);
-    final tokens = PersonalTheme.of(context);
+    final nested = MeTab.destinationOf(widget.path).path != widget.path || focused;
+    // The calendar brings its own header (its period and its actions); the bar stays, it is a destination.
+    final ownHeader = branch == MeTab.calendar;
+    final t = MeTokens.of(context);
     return Scaffold(
       key: const ValueKey('me-shell'),
-      appBar: nested
+      backgroundColor: t.canvas,
+      appBar: nested || docked || ownHeader
           ? null
-          : AppBar(
-              toolbarHeight:
-                  PersonalShellMetrics.headerHeightFor(layout, theme.platform),
-              title: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(mainAxisSize: MainAxisSize.min, children: [
-                    Flexible(
-                      child: Text(
-                        l10n.appTitle,
-                        style: theme.textTheme.labelLarge,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    const Flexible(child: _MeScopeBadge()),
-                  ]),
-                  Text(current.destinationLabel(l10n),
-                      style: theme.textTheme.titleMedium),
-                ],
-              ),
-              actions: [
-                IconButton(
-                  key: const ValueKey('me-profile-settings'),
-                  tooltip: l10n.meUtilityAccount,
-                  onPressed: _openAccount,
-                  icon: const PersonalAvatar(),
-                ),
-              ],
-            ),
+          : _header(layout, title: avatarPage ? l10n.meAvatarMenu : branch.destinationLabel(l10n), avatarPage: avatarPage),
       drawer: layout == PersonalLayout.menu
           ? Drawer(
               key: const ValueKey('me-drawer'),
-              child: _navigation(
-                  permanent: false, current: current, unread: unread, tabs: tabs))
+              child: _navigation(current: current, unread: unread, tabs: tabs))
           : null,
       body: Row(children: [
-        if (layout == PersonalLayout.sidebar) ...[
-          SizedBox(
-            width: PersonalShellMetrics.sidebarWidth,
-            child: Material(
-              key: const ValueKey('me-sidebar'),
-              color: tokens.subtle,
-              child: FocusTraversalGroup(
-                child: _navigation(
-                    permanent: true, current: current, unread: unread, tabs: tabs),
-              ),
-            ),
+        if (docked)
+          MeDock(
+            tabs: tabs,
+            current: current,
+            avatarSelected: avatarPage,
+            unread: unread,
+            onOpen: _open,
+            menu: _menu(),
+            compact: layout == PersonalLayout.rail,
           ),
-          const VerticalDivider(width: 1),
-        ],
-        if (layout == PersonalLayout.rail) ...[
-          _PersonalRail(current: current, unread: unread, onOpen: _open, tabs: tabs),
-          const VerticalDivider(width: 1),
-        ],
         // A branch's semantics must not hide the navigation beside it.
         Expanded(child: Semantics(container: true, child: shell)),
       ]),
+      // #4921 -- the floating bar rides over the canvas.
+      extendBody: true,
       bottomNavigationBar: layout == PersonalLayout.bar && !nested
-          ? NavigationBar(
+          ? MeBar(
               key: const ValueKey('me-bar'),
-              height: PersonalShellMetrics.barHeightFor(theme.platform,
-                  web: ref.watch(platformIsWebProvider)),
-              selectedIndex: tabs.contains(current) ? tabs.indexOf(current) : 0,
-              onDestinationSelected: (i) => _open(tabs[i]),
-              destinations: [
-                for (final tab in tabs)
-                  NavigationDestination(
-                    key: ValueKey(tab.destinationKey),
-                    icon: _icon(tab, tab.icon, unread),
-                    selectedIcon:
-                        _icon(tab, tab.selectedIcon ?? tab.icon, unread),
-                    label: tab.compactLabel(l10n),
-                  ),
-              ],
+              tabs: tabs,
+              selectedIndex: tabs.contains(current) ? tabs.indexOf(current!) : null,
+              unread: unread,
+              onOpen: _open,
             )
           : null,
     );
@@ -298,130 +280,14 @@ class _MeScopeBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = PersonalTheme.of(context);
+    final t = MeTokens.of(context);
     return Container(
       key: const ValueKey('me-scope-badge'),
-      padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.sm, vertical: AppSpacing.xs / 2),
-      decoration: BoxDecoration(
-        color: tokens.primaryTint,
-        borderRadius: PersonalShellMetrics.controlRadiusAll,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: MeSpace.s2, vertical: MeSpace.hair),
+      decoration: BoxDecoration(color: t.accentTint, borderRadius: MeRadius.pillAll),
       child: Text(
         context.l10n.meContextPersonal,
-        style: Theme.of(context)
-            .textTheme
-            .labelSmall
-            ?.copyWith(color: tokens.primary),
-      ),
-    );
-  }
-}
-
-/// The 80 dp rail of a medium window: the five destinations, icon over
-/// label, each a 48 dp-plus target that names itself and its selection.
-class _PersonalRail extends StatelessWidget {
-  const _PersonalRail({
-    required this.current,
-    required this.unread,
-    required this.onOpen,
-    required this.tabs,
-  });
-
-  /// The destinations the person did not hide (#4758).
-  final List<MeTab> tabs;
-  final MeTab current;
-  final int unread;
-  final ValueChanged<MeTab> onOpen;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final tokens = PersonalTheme.of(context);
-    return Material(
-      key: const ValueKey('me-rail'),
-      color: tokens.subtle,
-      child: SafeArea(
-        child: SizedBox(
-          width: PersonalShellMetrics.railWidth,
-          child: ListView(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-            children: [
-              for (final tab in tabs)
-                _RailItem(
-                  itemKey: tab.destinationKey,
-                  tab: tab,
-                  label: tab.compactLabel(l10n),
-                  selected: tab == current,
-                  unread: tab == MeTab.messages ? unread : 0,
-                  onTap: () => onOpen(tab),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _RailItem extends StatelessWidget {
-  const _RailItem({
-    required this.itemKey,
-    required this.tab,
-    required this.label,
-    required this.selected,
-    required this.unread,
-    required this.onTap,
-  });
-
-  /// The destination's key, on the target itself.
-  final String itemKey;
-  final MeTab tab;
-  final String label;
-  final bool selected;
-  final int unread;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = PersonalTheme.of(context);
-    final ink = selected ? tokens.primary : tokens.secondaryText;
-    final icon = Icon(selected ? tab.selectedIcon ?? tab.icon : tab.icon,
-        color: ink);
-    return Semantics(
-      selected: selected,
-      child: InkWell(
-        key: ValueKey(itemKey),
-        borderRadius: PersonalShellMetrics.controlRadiusAll,
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(
-              minHeight: PersonalShellMetrics.minTarget + AppSpacing.sm),
-          margin: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.xs, vertical: AppSpacing.xs),
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-          decoration: BoxDecoration(
-            color: selected ? tokens.primaryTint : null,
-            borderRadius: PersonalShellMetrics.controlRadiusAll,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (unread > 0)
-                Badge.count(count: unread, maxCount: 99, child: icon)
-              else
-                icon,
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style:
-                    Theme.of(context).textTheme.labelSmall?.copyWith(color: ink),
-              ),
-            ],
-          ),
-        ),
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: t.accent).meSelected,
       ),
     );
   }

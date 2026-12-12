@@ -605,7 +605,8 @@ Map<String, String> _roleCapabilities(Map<String, dynamic> contract) => {
 /// #1847 B, #2561 L1 — what an installation publishes about its external
 /// interface, as a COMBINED installation (the contract's default roles)
 /// answers it: [_descriptorStatic] plus `roles` and `role_capabilities`.
-/// The database fills the two role keys from `installation_identity.roles`.
+/// The database fills the two role keys from `installation_identity.roles`,
+/// and `caller_address_header` from its column (#4788).
 Map<String, Object?> publicNetworkDescriptor(Map<String, dynamic> contract) {
   final roles = ((contract['roles'] as Map)['default'] as List).cast<String>();
   final capabilities = _roleCapabilities(contract);
@@ -613,6 +614,8 @@ Map<String, Object?> publicNetworkDescriptor(Map<String, dynamic> contract) {
     ..._descriptorStatic(contract),
     'roles': roles,
     'role_capabilities': [for (final r in roles) capabilities[r]!],
+    // #4788 -- the header the installation reads a caller's address from.
+    'caller_address_header': 'cf-connecting-ip',
   };
 }
 
@@ -640,7 +643,8 @@ as \$descriptor\$
          'role_capabilities', coalesce((
            select jsonb_agg(c.capability order by c.ordinal)
              from (values $rows) as c (ordinal, role, capability)
-            where c.role = any (i.roles)), '[]'::jsonb))
+            where c.role = any (i.roles)), '[]'::jsonb),
+         'caller_address_header', i.caller_address_header)
     from public.installation_identity i
 \$descriptor\$;''';
 }

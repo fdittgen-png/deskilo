@@ -15,6 +15,7 @@
   "vatRatesTile": "Steuersätze",
   "vatAccountField": "Steuerkonto",
   "vatAccountHint": "Konto, auf das der Buchhaltungsexport die vereinnahmte Steuer bucht. Leer = 445710.",
+  "vatAccountHintOther": "Konto, auf das der Buchhaltungsexport die vereinnahmte Steuer bucht.",
   "vatServiceRate": "Steuersatz",
   "vatServiceRateDefault": "Standard des Spaces",
   "vatPdfNet": "Netto",

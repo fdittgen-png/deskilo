@@ -822,6 +822,14 @@
               "maxLength": 200
             }
           },
+          "caller_address_header": {
+            "type": "string",
+            "enum": [
+              "cf-connecting-ip",
+              "x-forwarded-for",
+              "none"
+            ]
+          },
           "operations": {
             "type": "array",
             "items": {

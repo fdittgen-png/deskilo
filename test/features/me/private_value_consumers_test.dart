@@ -368,7 +368,9 @@ void main() {
       final semantics = tester.ensureSemantics();
       await _pumpOverview(tester, policy: _offered);
       expect(_key('me-overview-document|ws-One|eur'), findsOneWidget);
-      expect(find.text('EUR ••••'), findsOneWidget);
+      expect(find.descendant(of: _key('me-overview-attention'), matching: find.text('EUR ••••')), findsOneWidget);
+      // #4921 -- the Money card follows the same choice: masked, its currency said
+      expect(find.descendant(of: _key('me-money-pay-EUR'), matching: find.text('EUR ••••')), findsOneWidget);
       expect(find.text('Invoice INV-eur · One'), findsOneWidget);
       await _maskedThenRevealed(
         tester,
@@ -385,8 +387,10 @@ void main() {
         policy: _offered,
         device: PrivateValuesChoice.shown,
       );
-      expect(find.textContaining('4,711'), findsOneWidget);
+      expect(find.descendant(of: _key('me-overview-attention'), matching: find.textContaining('4,711')), findsOneWidget);
       expect(_key('me-overview-amount-document|ws-One|eur'), findsNothing);
+      // #4921 -- and the Money card shows it too
+      expect(find.descendant(of: _key('me-money-pay-EUR'), matching: find.textContaining('4,711')), findsOneWidget);
     });
   });
 }

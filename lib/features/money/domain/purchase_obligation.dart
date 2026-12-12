@@ -15,8 +15,9 @@ enum CreditorKind {
       values.firstWhere((v) => v.wire == s, orElse: () => member);
 }
 
-/// Where a claim stands. `held` and `cancelled` have no producer yet; the
-/// server may already say them.
+/// Where a claim stands. `held`: a supplier bill whose amount differs from the
+/// goods accepted beyond the tolerance waits for its release (#4968, 1152);
+/// `cancelled` has no producer yet, the server may already say it.
 enum ObligationState {
   open,
   held,
@@ -122,6 +123,7 @@ class PurchaseObligation {
     this.state = ObligationState.open,
     this.dueOn,
     this.appliedInvoice,
+    this.hold = const ObligationHold(),
   });
 
   factory PurchaseObligation.fromJson(Object? raw) {
@@ -148,6 +150,11 @@ class PurchaseObligation {
       appliedInvoice: invoice == null
           ? null
           : AppliedInvoice.fromJson(r.raw('applied_invoice')),
+      hold: ObligationHold(
+        reason: r.stringOr('hold_reason'),
+        expectedCents: r.intOrNull('hold_expected_cents'),
+        releaseReason: r.stringOr('release_reason'),
+      ),
     );
   }
 
@@ -179,11 +186,34 @@ class PurchaseObligation {
   final List<SettlementAllocation> allocations;
   final AppliedInvoice? appliedInvoice;
 
+  /// Why it is or was held, and its release (#4968).
+  final ObligationHold hold;
+
+  /// Held for a variance: a person who approves expenses may release it, with a reason (#4968).
+  bool get releasable => state == ObligationState.held && hold.reason == ObligationHold.variance;
+
   /// Cash may be recorded: something remains and no invoice has applied it.
   bool get payable =>
       state == ObligationState.open &&
       remainingCents > 0 &&
       appliedInvoice == null;
+}
+
+/// #4968 -- why a payable is (or was) held and how it was released.
+class ObligationHold {
+  const ObligationHold({this.reason = '', this.expectedCents, this.releaseReason = ''});
+
+  /// The hold of a supplier bill whose amount differs from the goods accepted at the ordered prices.
+  static const variance = 'variance';
+
+  /// The server's word for why it was held; empty when it never was.
+  final String reason;
+
+  /// What the accepted goods left to charge when the bill was held.
+  final int? expectedCents;
+
+  /// Why it was released; empty while it is held.
+  final String releaseReason;
 }
 
 /// How a payment was made.
