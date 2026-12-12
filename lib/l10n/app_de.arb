@@ -3594,7 +3594,6 @@
   "@bookingNotYours": {
     "description": "#3810 booking refusal DKK29: the booking belongs to someone else"
   },
-  "bookingOnePlace": "Sie haben in diesem Zeitraum bereits eine Buchung — ein Platz zur Zeit.",
   "bookingOnlyUpcoming": "Nur bevorstehende Buchungen können geändert werden.",
   "@bookingOnlyUpcoming": {
     "description": "#3810 booking refusal DKK33: only upcoming bookings can be edited"
@@ -3749,6 +3748,7 @@
       }
     }
   },
+  "bookingSimultaneousLimit": "{count, plural, one{Sie haben in diesem Zeitraum bereits eine Buchung — ein Platz zur Zeit.} other{Sie dürfen {count} Buchungen gleichzeitig halten, und in diesem Zeitraum haben Sie bereits {count}.}}",
   "bookingSpaceChainTaken": "Dieser Platz oder ein Bereich, zu dem er gehört, ist in diesem Zeitraum bereits reserviert.",
   "bookingTooLongError": "{minutes, plural, one{Zu lang — eine Buchung dauert höchstens {minutes} Minute.} other{Zu lang — eine Buchung dauert höchstens {minutes} Minuten.}}",
   "@bookingTooLongError": {
@@ -21927,7 +21927,9 @@
   "sessionPlannerTitle": "Wochenplanung",
   "sessionPractitionerAdd": "Fachkraft hinzufügen",
   "sessionPractitionerEdit": "Fachkraft bearbeiten",
+  "sessionPractitionerMemberTaken": "Dieses Mitglied ist schon eine Fachkraft des Studios.",
   "sessionPractitionerName": "Angezeigter Name",
+  "sessionPractitionerNameTaken": "Eine andere genutzte Fachkraft trägt schon diesen Namen.",
   "sessionPractitionerNew": "Neue Fachkraft",
   "sessionPractitionerNoOfferedServices": "Noch keine Leistung wird als Sitzung angeboten: wählen Sie es in ihrem Formular.",
   "sessionPractitionerPublicLines": "Ein paar Zeilen zur Person",

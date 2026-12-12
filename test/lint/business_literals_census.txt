@@ -3,4 +3,4 @@
 ceiling|lib/core/demo/data/fake_service_fulfilments.dart|1
 ceiling|lib/core/diagnostics/support_bundle.dart|1
 ceiling|lib/features/money/domain/purchase_order.dart|1
-ceiling|lib/features/reservations/domain/reservation_refusal.dart|1
+ceiling|lib/features/reservations/domain/refusal_detail_from_json.dart|1
