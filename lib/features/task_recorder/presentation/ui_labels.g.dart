@@ -10567,6 +10567,7 @@ Map<String, _Getter> _part20() => {
   'tillLayoutKindTotal': (l) => l.tillLayoutKindTotal,
   'tillLayoutNewPublished': (l) => l.tillLayoutNewPublished,
   'tillLayoutSizeDesk': (l) => l.tillLayoutSizeDesk,
+  'tillOfflineTooLarge': (l) => l.tillOfflineTooLarge,
   'tillOfflineUnreadableUnavailable': (l) => l.tillOfflineUnreadableUnavailable,
   'tillPrinterHost': (l) => l.tillPrinterHost,
   'tillReadinessTitle': (l) => l.tillReadinessTitle,
