@@ -56,7 +56,7 @@ class OfflineReport {
 /// What the till shows of its offline state.
 @immutable
 class TillOfflineStatus {
-  const TillOfflineStatus({this.active = false, this.waiting = 0, this.sale, this.report, this.unreadable = false, this.syncing = false});
+  const TillOfflineStatus({this.active = false, this.waiting = 0, this.sale, this.report, this.unreadableKind, this.syncing = false});
 
   /// The till is selling offline: cash only, at the prices it held.
   final bool active;
@@ -70,8 +70,11 @@ class TillOfflineStatus {
   /// The answer of the last send, until it is dismissed.
   final OfflineReport? report;
 
-  /// The offline state on the device could not be read: nothing is sold offline until someone decides.
-  final bool unreadable;
+  /// #4962 -- why the offline state on the device could not be read, or null: nothing is sold offline until it is read again
+  /// or a manager decides.
+  final OfflineUnreadableKind? unreadableKind;
+
+  bool get unreadable => unreadableKind != null;
   final bool syncing;
 
   TillOfflineStatus copyWith({
@@ -79,14 +82,14 @@ class TillOfflineStatus {
     int? waiting,
     OfflineSale? Function()? sale,
     OfflineReport? Function()? report,
-    bool? unreadable,
+    OfflineUnreadableKind? Function()? unreadable,
     bool? syncing,
   }) => TillOfflineStatus(
     active: active ?? this.active,
     waiting: waiting ?? this.waiting,
     sale: sale == null ? this.sale : sale(),
     report: report == null ? this.report : report(),
-    unreadable: unreadable ?? this.unreadable,
+    unreadableKind: unreadable == null ? unreadableKind : unreadable(),
     syncing: syncing ?? this.syncing,
   );
 }

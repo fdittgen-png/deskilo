@@ -49297,7 +49297,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tillOfflineDiscardBody =>
-      'Les ventes non envoyées sont perdues définitivement. Ne supprimez les données qu\'après vérification par un responsable.';
+      'Les ventes non envoyées ne le seront pas. Une copie reste sur cet appareil pour vérification. Ne supprimez les données qu\'après vérification par un responsable.';
 
   @override
   String get tillOfflineDiscardConfirm => 'Supprimer les données';
@@ -49319,12 +49319,19 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get tillOfflineManagerDecides =>
+      'Un responsable décide de ce qu\'il en advient.';
+
+  @override
   String get tillOfflineNoPrice =>
       'Cet article n\'a pas de prix sur cet appareil : il ne peut pas être vendu hors ligne.';
 
   @override
   String get tillOfflineNotSigned =>
       'Non signé. Il est envoyé au serveur au retour de la connexion.';
+
+  @override
+  String get tillOfflineReadAgain => 'Relire';
 
   @override
   String get tillOfflineReasonBeforeSession =>
@@ -49363,6 +49370,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get tillOfflineRepair => 'Réparer les données hors ligne';
+
+  @override
   String tillOfflineReportAccepted(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -49398,6 +49408,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tillOfflineUnreadable =>
       'Les données hors ligne de cet appareil sont illisibles. Rien ne se vend hors ligne tant qu\'un responsable n\'a pas décidé.';
+
+  @override
+  String get tillOfflineUnreadableInconsistent =>
+      'Les données hors ligne de cet appareil sont lisibles mais incohérentes. Un responsable les répare : chaque vente identifiable est gardée une fois et envoyée.';
+
+  @override
+  String get tillOfflineUnreadableNewer =>
+      'Les données hors ligne de cet appareil ont été écrites par une version plus récente de l\'application. Mettez l\'application à jour : rien n\'est perdu, et rien ne se vend hors ligne d\'ici là.';
+
+  @override
+  String get tillOfflineUnreadableUnavailable =>
+      'Le stockage de cet appareil n\'a pas répondu. Rien ne se vend hors ligne tant que les données hors ligne ne sont pas relues.';
 
   @override
   String tillOfflineWaiting(int count) {

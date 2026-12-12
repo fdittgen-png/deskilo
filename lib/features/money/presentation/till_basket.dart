@@ -45,6 +45,8 @@ class TillBasket extends StatelessWidget {
     this.offline = const TillOfflineStatus(),
     this.onSendOffline,
     this.onDiscardOffline,
+    this.onRepairOffline,
+    this.onReadOfflineAgain,
     this.receiptOffer,
     this.drawerTransport,
     this.onReceipt,
@@ -68,6 +70,8 @@ class TillBasket extends StatelessWidget {
   final TillOfflineStatus offline;
   final VoidCallback? onSendOffline;
   final VoidCallback? onDiscardOffline;
+  final VoidCallback? onRepairOffline;
+  final VoidCallback? onReadOfflineAgain;
 
   /// #4366 -- what this till offers of the receipt once a sale is made; null is the device's printer setting.
   final TillReceiptOffer? receiptOffer;
@@ -112,7 +116,7 @@ class TillBasket extends StatelessWidget {
         Expanded(
           child: ListView(
             children: [
-              TillOfflinePanel(status: offline, onSend: onSendOffline, onDiscard: onDiscardOffline),
+              TillOfflinePanel(status: offline, onSend: onSendOffline, onDiscard: onDiscardOffline, onRepair: onRepairOffline, onReadAgain: onReadOfflineAgain),
               Padding(
                 padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.sm),
                 child: Row(
