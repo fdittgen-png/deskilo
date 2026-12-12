@@ -3715,7 +3715,6 @@ const Set<String> uiKeys = {
   'process-search',
   'process-search-clear',
   'production-banner',
-  'profiles-account-activity-title',
   'profiles-add',
   'profiles-app-availability',
   'profiles-installation-features',
