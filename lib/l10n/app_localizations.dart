@@ -57879,6 +57879,12 @@ abstract class AppLocalizations {
   /// **'New purchase'**
   String get searchActionNewPurchase;
 
+  /// #4936 the desk bar's search field: its accessible name, with the platform's shortcut (Ctrl+K or ⌘K)
+  ///
+  /// In en, this message translates to:
+  /// **'Search ({shortcut})'**
+  String searchFieldName(String shortcut);
+
   /// #3610 search (Ctrl/Cmd+K): searchHint
   ///
   /// In en, this message translates to:
@@ -57890,6 +57896,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Action'**
   String get searchKindAction;
+
+  /// #4936 search (Ctrl/Cmd+K): a booking of today found by the person's name
+  ///
+  /// In en, this message translates to:
+  /// **'Booking today'**
+  String get searchKindBookingToday;
 
   /// #3610 search (Ctrl/Cmd+K): searchKindMember
   ///

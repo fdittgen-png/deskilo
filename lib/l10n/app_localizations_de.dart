@@ -36729,11 +36729,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get searchActionNewPurchase => 'Neuer Einkauf';
 
   @override
+  String searchFieldName(String shortcut) {
+    return 'Suchen ($shortcut)';
+  }
+
+  @override
   String get searchHint =>
       'Eine Seite, eine Aktion, ein Mitglied, eine Rechnung…';
 
   @override
   String get searchKindAction => 'Aktion';
+
+  @override
+  String get searchKindBookingToday => 'Buchung heute';
 
   @override
   String get searchKindMember => 'Mitglied';

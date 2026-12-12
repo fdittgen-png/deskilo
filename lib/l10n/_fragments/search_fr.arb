@@ -7,5 +7,7 @@
   "searchKindMember": "Membre",
   "searchActionNewPurchase": "Nouvel achat",
   "searchActionInvite": "Inviter un membre",
-  "searchRecordUnreadable": "Cette fiche ne peut pas être ouverte : elle n'existe pas ou vous ne pouvez pas la lire."
+  "searchRecordUnreadable": "Cette fiche ne peut pas être ouverte : elle n'existe pas ou vous ne pouvez pas la lire.",
+  "searchFieldName": "Rechercher ({shortcut})",
+  "searchKindBookingToday": "Réservation du jour"
 }

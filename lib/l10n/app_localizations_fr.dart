@@ -36779,10 +36779,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchActionNewPurchase => 'Nouvel achat';
 
   @override
+  String searchFieldName(String shortcut) {
+    return 'Rechercher ($shortcut)';
+  }
+
+  @override
   String get searchHint => 'Une page, une action, un membre, une facture…';
 
   @override
   String get searchKindAction => 'Action';
+
+  @override
+  String get searchKindBookingToday => 'Réservation du jour';
 
   @override
   String get searchKindMember => 'Membre';

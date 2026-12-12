@@ -47407,6 +47407,15 @@
   "@searchActionNewPurchase": {
     "description": "#3610 search (Ctrl/Cmd+K): searchActionNewPurchase"
   },
+  "searchFieldName": "Search ({shortcut})",
+  "@searchFieldName": {
+    "description": "#4936 the desk bar's search field: its accessible name, with the platform's shortcut (Ctrl+K or ⌘K)",
+    "placeholders": {
+      "shortcut": {
+        "type": "String"
+      }
+    }
+  },
   "searchHint": "A page, an action, a member, an invoice…",
   "@searchHint": {
     "description": "#3610 search (Ctrl/Cmd+K): searchHint"
@@ -47414,6 +47423,10 @@
   "searchKindAction": "Action",
   "@searchKindAction": {
     "description": "#3610 search (Ctrl/Cmd+K): searchKindAction"
+  },
+  "searchKindBookingToday": "Booking today",
+  "@searchKindBookingToday": {
+    "description": "#4936 search (Ctrl/Cmd+K): a booking of today found by the person's name"
   },
   "searchKindMember": "Member",
   "@searchKindMember": {
