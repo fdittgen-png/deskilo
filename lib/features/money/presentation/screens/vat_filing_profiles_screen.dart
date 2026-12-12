@@ -4,6 +4,8 @@
 // applies from (the tax office, the country's tax number, the period, the Italian declarant, the Spanish flags). A row is never changed:
 // opening one starts a new row from its facts and a day of its own; a row is retired and brought back. A return keeps the row it was
 // prepared under.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,22 +13,21 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/master_list_page.dart';
+import '../../../../core/ui/kit/records_table.dart';
+import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/jurisdiction/installed_vat_filings.dart';
 import '../../application/vat_filing_profile_commands.dart';
 import '../../domain/vat_filing_profile.dart';
 import '../../providers/bank_statement_providers.dart' show currentWorkspaceProvider;
 import '../../providers/vat_filing_profile_providers.dart';
+import '../widgets/ordered_names_table.dart';
 
 /// What the refusal of a change says.
 String _problemText(AppLocalizations l10n, VatFilingProfileProblem problem) => switch (problem) {
@@ -43,41 +44,21 @@ class VatFilingProfilesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final workspace = ref.watch(currentWorkspaceProvider).value;
-    return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.featureVatFilingProfilesTitle),
-        actions: [HelpDot(l10n.featureVatFilingProfilesTitle, anchor: MoneyHelpAnchor.moneyVatFilingProfiles)],
+    // #4795 slice 3 -- a Records page: a row per country and day in a table, the worded "Add" in the bar
+    return MasterListPage(
+      title: l10n.featureVatFilingProfilesTitle,
+      intro: l10n.vatFilingProfilesSubtitle,
+      create: ListNew(
+        key: const ValueKey('vat-filer-add'),
+        label: l10n.vatFilingProfileAdd,
+        onPressed: workspace == null
+            ? null
+            : () => _Editor.open(context, ref, workspace.id, workspace.countryCode, null),
       ),
-      floatingActionButton: workspace == null
-          ? null
-          : FloatingActionButton.extended(
-              key: const ValueKey('vat-filer-add'),
-              onPressed: () => _Editor.open(context, ref, workspace.id, workspace.countryCode, null),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.vatFilingProfileAdd),
-            ),
-      body: workspace == null
-          ? const SizedBox.shrink()
-          : SingleChildScrollView(
-              padding: AppSpacing.gutterAll,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(l10n.vatFilingProfilesSubtitle),
-                      const FormGap(),
-                      AsyncReadBody<List<VatFilingProfile>>.part(
-                        value: ref.watch(vatFilingProfilesProvider(workspace.id)),
-                        onRetry: () => ref.invalidate(vatFilingProfilesProvider(workspace.id)),
-                        data: (all) => _Lists(workspaceId: workspace.id, businessCountry: workspace.countryCode, all: all),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+      actions: [HelpDot(l10n.featureVatFilingProfilesTitle, anchor: MoneyHelpAnchor.moneyVatFilingProfiles)],
+      table: workspace == null
+          ? const LoadingView()
+          : _Filers(workspaceId: workspace.id, businessCountry: workspace.countryCode),
     );
   }
 }
@@ -217,7 +198,7 @@ List<Widget> _draftFields(_Draft d, AppLocalizations l10n, VoidCallback refresh)
   ];
 }
 
-/// What the page does: the sheet of a new row, and the changes the cards make.
+/// What the page does: the sheet of a new row, and what the server refused of a change.
 abstract final class _Editor {
   static Future<void> done(BuildContext context, WidgetRef ref, String workspaceId, VatFilingProfileProblem? problem) async {
     ref.invalidate(vatFilingProfilesProvider(workspaceId));
@@ -229,9 +210,9 @@ abstract final class _Editor {
     final l10n = context.l10n;
     final commands = ref.read(vatFilingProfileCommandsProvider);
     final draft = _Draft(businessCountry: businessCountry, today: ref.read(clockProvider).now(), from: from?.facts, fromCountry: from?.countryCode);
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.vatFilingProfileNewTitle,
         submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
         submitKey: const ValueKey('vat-filer-save'),
@@ -247,70 +228,85 @@ abstract final class _Editor {
   }
 }
 
-class _Lists extends ConsumerWidget {
-  const _Lists({required this.workspaceId, required this.businessCountry, required this.all});
+/// The rows as a records table: the country, the day the facts apply from, the tax office and whether retired; the
+/// newest day first within a country. A row opens a new row from its facts.
+class _Filers extends ConsumerWidget {
+  const _Filers({required this.workspaceId, required this.businessCountry});
 
   final String workspaceId;
   final String businessCountry;
-  final List<VatFilingProfile> all;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final commands = ref.read(vatFilingProfileCommandsProvider);
-    // the newest day first within a country
-    final active = [for (final p in all) if (!p.retired) p]
-      ..sort((a, b) => a.countryCode == b.countryCode ? b.facts.validFrom.compareTo(a.facts.validFrom) : a.countryCode.compareTo(b.countryCode));
-    final retired = [for (final p in all) if (p.retired) p];
-    if (active.isEmpty && retired.isEmpty) return Text(l10n.vatFilingProfilesEmpty, key: const ValueKey('vat-filers-none'));
-
+    final read = ref.watch(vatFilingProfilesProvider(workspaceId));
+    // the newest day first within a country, the retired after those in use
+    final rows = [...read.recordRows]
+      ..sort((a, b) => a.retired != b.retired
+          ? (a.retired ? 1 : -1)
+          : a.countryCode == b.countryCode
+          ? b.facts.validFrom.compareTo(a.facts.validFrom)
+          : a.countryCode.compareTo(b.countryCode));
     Future<void> retire(VatFilingProfile p, {required bool retired}) async {
       final problem = await commands.setRetired(workspaceId, p.id, retired: retired);
       if (context.mounted) await _Editor.done(context, ref, workspaceId, problem);
     }
 
-    String title(VatFilingProfile p) => l10n.vatFilingProfileSummary(p.countryCode, format.date(p.facts.validFrom));
     String office(VatFilingProfile p) => p.facts.taxOffice.isEmpty ? l10n.vatFilingProfileNoOffice : p.facts.taxOffice;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final p in active)
-          Card(
-            key: ValueKey('vat-filer-${p.id}'),
-            child: ListTile(
-              key: ValueKey('vat-filer-open-${p.id}'),
-              title: Text(title(p)),
-              subtitle: Text(office(p)),
-              onTap: () => _Editor.open(context, ref, workspaceId, businessCountry, p),
-              trailing: IconButton(
-                key: ValueKey('vat-filer-retire-${p.id}'),
-                tooltip: l10n.expenseCategoryRetire,
-                icon: const Icon(Icons.archive_outlined),
-                onPressed: () => retire(p, retired: true),
-              ),
-            ),
-          ),
-        if (retired.isNotEmpty) ...[
-          const FormGap.large(),
-          Text(l10n.accountingExportProfileRetiredSection, style: Theme.of(context).textTheme.titleSmall),
-          const FormGap.small(),
-          for (final p in retired)
-            Card(
-              key: ValueKey('vat-filer-${p.id}'),
-              child: ListTile(
-                title: Text(title(p)),
-                subtitle: Text(l10n.expenseCategoryRetiredMark),
-                trailing: TextButton(
-                  key: ValueKey('vat-filer-restore-${p.id}'),
-                  onPressed: () => retire(p, retired: false),
-                  child: Text(l10n.expenseCategoryRestore),
-                ),
-              ),
-            ),
-        ],
+    List<RecordAction<VatFilingProfile>> actions(VatFilingProfile p) => retireActions(l10n, retired: p.retired, run: retire);
+    return RecordsTable<VatFilingProfile>(
+      tableId: 'vat-filers',
+      rows: rows,
+      state: read.recordsState,
+      error: read.error,
+      onRetry: () => ref.invalidate(vatFilingProfilesProvider(workspaceId)),
+      keyOf: (p) => p.id,
+      searchText: (p) => '${p.countryCode} ${office(p)}',
+      onOpen: (p) {
+        if (!p.retired) unawaited(_Editor.open(context, ref, workspaceId, businessCountry, p));
+      },
+      empty: Center(child: Text(l10n.vatFilingProfilesEmpty, key: const ValueKey('vat-filers-none'))),
+      chips: retiredChips(l10n, (p) => p.retired),
+      columns: [
+        RecordColumn(
+          id: 'country',
+          label: l10n.workspaceCountryLabel,
+          hideable: false,
+          sortKey: (p) => p.countryCode,
+          cell: (_, p) => Text(p.countryCode, key: ValueKey('vat-filer-open-${p.id}')),
+        ),
+        RecordColumn(
+          id: 'from',
+          label: l10n.taxRefValidFrom,
+          flex: 2,
+          sortKey: (p) => p.facts.validFrom,
+          cell: (_, p) => Text(format.date(p.facts.validFrom)),
+        ),
+        RecordColumn(
+          id: 'office',
+          label: l10n.vatFilingProfileTaxOffice,
+          flex: 3,
+          sortKey: (p) => office(p).toLowerCase(),
+          cell: (_, p) => Text(office(p), overflow: TextOverflow.ellipsis),
+        ),
+        RecordColumn(
+          id: 'state',
+          label: l10n.masterListState,
+          staysBeside: false,
+          cell: (_, p) => Text(p.retired ? l10n.expenseCategoryRetiredMark : ''),
+        ),
       ],
+      rowActions: actions,
+      cardBuilder: (context, p) => RecordCard<VatFilingProfile>(
+        key: ValueKey('vat-filer-open-${p.id}'),
+        row: p,
+        title: l10n.vatFilingProfileSummary(p.countryCode, format.date(p.facts.validFrom)),
+        subtitle: p.retired ? l10n.expenseCategoryRetiredMark : office(p),
+        actions: actions(p),
+        keyOf: (a) => ValueKey('vat-filer-${a.id}-${p.id}'),
+      ),
     );
   }
 }

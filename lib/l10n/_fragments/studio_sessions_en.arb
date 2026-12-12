@@ -243,6 +243,14 @@
   "@sessionRoomNameTaken": {
     "description": "#3630 a room's name is unique among the rooms in use"
   },
+  "sessionPractitionerNameTaken": "Another practitioner in use already has this name.",
+  "@sessionPractitionerNameTaken": {
+    "description": "#4800 a practitioner saved under a name another active practitioner has"
+  },
+  "sessionPractitionerMemberTaken": "This member is already a practitioner of the studio.",
+  "@sessionPractitionerMemberTaken": {
+    "description": "#4800 a practitioner linked to a member who already is one (one practitioner per member)"
+  },
   "sessionHoursWeekly": "Weekly hours",
   "@sessionHoursWeekly": {
     "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursWeekly"
@@ -666,6 +674,14 @@
         "type": "int"
       }
     }
+  },
+  "sessionBookingWaitingUnnumbered": "On the waiting list",
+  "@sessionBookingWaitingUnnumbered": {
+    "description": "#4804 the booking page: a person on a class's waiting list whose position is not known"
+  },
+  "sessionBookingJoinedUnnumbered": "You are on the waiting list. You are told if a place frees up.",
+  "@sessionBookingJoinedUnnumbered": {
+    "description": "#4804 the booking page: joined a waiting list, the position not known"
   },
   "sessionBookingHeldForYou": "A place is held for you until {time}",
   "@sessionBookingHeldForYou": {

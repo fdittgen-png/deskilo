@@ -166,9 +166,9 @@ class PurchaseOrderDetails extends ConsumerWidget {
     final l10n = context.l10n;
     final reason = FormControllers();
     final requestId = newRequestId();
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.purchaseOrderCancel,
         submitLabel: l10n.purchaseOrderCancel,
         submitKey: const ValueKey('purchase-order-cancel-confirm'),

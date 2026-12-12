@@ -8,6 +8,7 @@
 // goods with a reason; they are not received, put away or charged.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/format/decimal_input.dart';
@@ -117,7 +118,7 @@ extension on _ReceiptSheet {
       message: 'purchase order receipt failed',
       errorText: l10n.purchaseOrderRefused,
       action: () async {
-        await ref
+        await scope
             .read(purchaseOrderCommandsProvider)
             .recordReceipt(workspaceId, requestId, d);
       },
@@ -146,7 +147,7 @@ extension on _ReceiptSheet {
       ),
     );
     if (problem == null) {
-      ref
+      scope
         ..invalidate(purchaseOrdersProvider(workspaceId))
         ..invalidate(purchaseOrderReceiptsProvider(workspaceId));
     }
@@ -156,10 +157,14 @@ extension on _ReceiptSheet {
 
 /// The "record a delivery" sheet of one order.
 class _ReceiptSheet {
-  _ReceiptSheet(this.context, this.ref);
+  _ReceiptSheet(this.context, this.ref) : scope = ProviderScope.containerOf(context, listen: false);
 
   final BuildContext context;
   final WidgetRef ref;
+
+  /// #4910 -- what the open sheet reads and saves through: the app's providers, not the page under it, which may be
+  /// built again while the sheet is open.
+  final ProviderContainer scope;
 
   Future<void> open(String workspaceId, PurchaseOrder order) async {
     final l10n = context.l10n;
@@ -203,7 +208,7 @@ class _ReceiptSheet {
         },
         validate: () {
           // The day cannot be later than today: the picker ends there.
-          final problems = draft().problemsOn(ref.read(clockProvider).now());
+          final problems = draft().problemsOn(scope.read(clockProvider).now());
           final dayProblem = dayRead.problem;
           return {
             if (dayProblem != null)
@@ -295,6 +300,7 @@ List<Widget> _rejectionFields(AppLocalizations l10n, FormControllers fields, Pur
     fieldKey: 'rejected-${l.lineNo}',
     label: l10n.purchaseOrderReceiveRejected(l.description),
     keyboardType: const TextInputType.numberWithOptions(decimal: true),
+    inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))],
   ),
   AppTextField(
     key: ValueKey('purchase-order-receive-reason-${l.lineNo}'),

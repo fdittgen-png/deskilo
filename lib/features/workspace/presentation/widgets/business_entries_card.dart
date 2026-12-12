@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/business_entries.dart';
 
@@ -60,6 +61,36 @@ class BusinessEntriesCard extends StatelessWidget {
               children: [
                 for (final e in entries)
                   switch (e) {
+                    BusinessEntry.receiving => entry(
+                      'business-entry-receiving',
+                      Icons.local_shipping_outlined,
+                      l10n.purchaseOrdersTitle,
+                      '/money/purchase-orders',
+                    ),
+                    BusinessEntry.stock => entry(
+                      'business-entry-stock',
+                      Icons.inventory_2_outlined,
+                      l10n.permModuleStock,
+                      '/stock',
+                    ),
+                    BusinessEntry.reorder => entry(
+                      'business-entry-reorder',
+                      Icons.trending_down_outlined,
+                      l10n.stockReorderTitle,
+                      '/stock/reorder',
+                    ),
+                    BusinessEntry.roster => entry(
+                      'business-entry-roster',
+                      Icons.fact_check_outlined,
+                      l10n.sessionRosterTitle,
+                      Routes.sessionRoster,
+                    ),
+                    BusinessEntry.timetable => entry(
+                      'business-entry-timetable',
+                      Icons.view_week_outlined,
+                      l10n.sessionTimetableTitle,
+                      Routes.sessionTimetable,
+                    ),
                     BusinessEntry.newInvoice => entry(
                       'business-entry-new-invoice',
                       Icons.post_add_outlined,

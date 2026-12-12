@@ -35,9 +35,7 @@ Solo *Abrir* es obligatorio para empezar. Puede detenerse tras cualquier nivel: 
 
 *Dos compañeros de viaje*
 
-- La *página del asistente de configuración* (`setup.html`) le permite preparar todo en su navegador antes de tocar la aplicación: las respuestas se guardan en el navegador, no se envía nada a ninguna parte y puede exportar un archivo que la aplicación lee. Es el mejor lugar para pensar junto con su contable. Véase [Preparar un espacio con el cuestionario de configuración](Guia-de-usuario#preparar-un-espacio-con-el-cuestionario-de-configuración).
-
-<p><img src="images/setup-guide-wizard.es.b8fa17aa9.jpg" width="280"></p>
+- **La guía de configuración de la aplicación** le permite configurar su negocio directamente en DesKilo. Siga las tareas recomendadas y compruebe el estado de preparación a partir de los ajustes guardados. Véase [Configurar un negocio con la guía de configuración de la aplicación](Guia-de-usuario#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación).
 
 - El *espacio de demostración* le permite practicar primero, sin nada real en juego. Véase [El espacio de demostración](Guia-de-usuario#el-espacio-de-demostración).
 

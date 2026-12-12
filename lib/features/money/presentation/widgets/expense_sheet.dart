@@ -80,9 +80,9 @@ Future<void> showExpenseSheet(
   // sheet; the sheet only closes on a draft the rules accept.
   String? reason(ExpenseOutcome outcome) => expenseOutcomeText(l10n, outcome);
   String? fieldOf(ExpenseOutcome outcome) => expenseOutcomeField(outcome);
-  final failed =
-      l10n.workspaceGenericError;
-
+  final failed = l10n.workspaceGenericError;
+  // #4910 -- the sheet saves through the app's providers, not the page under it, which may be built again.
+  final scope = ProviderScope.containerOf(context, listen: false);
   final submitted = await showAppFormSheet(
     context,
     AppFormSheet(
@@ -98,7 +98,7 @@ Future<void> showExpenseSheet(
       },
       onSubmit: () async {
         try {
-          final outcome = await ref
+          final outcome = await scope
               .read(expensesProvider)
               .submit(workspace.id, draft());
           return reason(outcome);

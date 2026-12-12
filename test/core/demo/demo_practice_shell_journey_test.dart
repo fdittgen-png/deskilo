@@ -16,6 +16,7 @@ import 'package:deskilo/app/shell/shell_drawer_tiles.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_setting_seed.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/seed/demo_practice_seed.dart';
 import 'package:deskilo/core/navigation/navigation_style.dart';
 import 'package:deskilo/features/money/presentation/widgets/carnets_editor.dart';
 import 'package:deskilo/features/money/presentation/widgets/member_carnet_tile.dart';
@@ -99,15 +100,17 @@ void main() {
       findsOneWidget,
     );
     expect(_placeWordsShown(tester), isEmpty);
-    // Issue it for a client and the month the form proposes.
+    // Issue it for the client who came last month (#4833: the month's one
+    // invoice to issue), for the month the form proposes.
     final issued = journey.fixture.practice.money.invoices.length;
+    final newClient =
+        journey.fixture.practice.workspaces.memberNames[demoPracticeNewClient]!;
     await tester.tap(find.byKey(const ValueKey('invoice-member-dropdown')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(DropdownMenuItem<String>).last);
+    final item = find.widgetWithText(DropdownMenuItem<String>, newClient).last;
+    await tester.ensureVisible(item);
     await tester.pumpAndSettle();
-    // Last month is invoiced already in the Demo: this month (a client who
-    // leaves mid-month is invoiced so too).
-    await tester.tap(find.byKey(const ValueKey('invoice-period-next')));
+    await tester.tap(item);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('invoice-submit')));
     await tester.pumpAndSettle();

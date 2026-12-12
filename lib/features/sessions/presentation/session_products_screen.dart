@@ -20,6 +20,7 @@ import '../../workspace/providers/workspace_providers.dart' show currentWorkspac
 import '../providers/session_product_providers.dart';
 import 'session_product_sheet.dart';
 import 'session_product_words.dart';
+import 'session_refused_text.dart';
 
 class SessionProductsScreen extends ConsumerWidget {
   const SessionProductsScreen({super.key});

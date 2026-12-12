@@ -10,7 +10,9 @@
 //
 // It is a function now. No `pumpWidget`, no `BuildContext`, no bottom
 // sheet — and these run in milliseconds.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/reservations/application/book_seat.dart';
+import 'package:deskilo/features/reservations/domain/reservation_refusal.dart';
 import 'package:deskilo/features/reservations/domain/reservation_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -145,10 +147,7 @@ void main() {
     // away the sentence somebody standing at a desk needs.
     await expectLater(
       bookSeat(repo, request(checkIn: true), myMemberId: 'member-1'),
-      throwsA(
-        isA<StateError>().having((e) => e.message, 'message',
-            contains('walk-up check-in must start today')),
-      ),
+      throwsA(isA<ReservationRefused>().having((e) => e.refusal.code, 'code', DkCode.dkk12)),
     );
   });
 }

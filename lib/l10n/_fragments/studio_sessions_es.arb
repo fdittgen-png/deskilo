@@ -53,6 +53,8 @@
   "masterDataSessionRoomsDesc": "Las salas de las sesiones.",
   "masterDataSessionPractitionersDesc": "Quién imparte las sesiones.",
   "sessionRoomNameTaken": "Otra sala en uso ya tiene este nombre.",
+  "sessionPractitionerNameTaken": "Otro profesional en activo ya tiene este nombre.",
+  "sessionPractitionerMemberTaken": "Este miembro ya es profesional del estudio.",
   "sessionHoursWeekly": "Horario semanal",
   "sessionHoursNone": "Aún no hay horario semanal.",
   "sessionHoursAdd": "Añadir horario",
@@ -256,6 +258,8 @@
     "description": "#3632 the booking page"
   },
   "sessionBookingWaitingAt": "{position, plural, one{En la lista de espera, número {position}} other{En la lista de espera, número {position}}}",
+  "sessionBookingWaitingUnnumbered": "En la lista de espera",
+  "sessionBookingJoinedUnnumbered": "Está en la lista de espera. Se le avisará si se libera una plaza.",
   "@sessionBookingWaitingAt": {
     "description": "#3632 the booking page",
     "placeholders": {

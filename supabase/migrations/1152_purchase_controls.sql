@@ -83,6 +83,8 @@ create trigger purchase_documents_reference_unique
   for each row execute function public.purchase_documents_reference_unique();
 
 -- ── 3. the rejected quantity of a receipt line ──────────────────────────────
+-- audience: all row readers (the order, receipt and payable tables grant select to authenticated whole; their row
+-- policies decide who reads a row, and every new column here is read by whoever reads its row)
 alter table public.purchase_order_lines
   add column if not exists rejected_quantity numeric not null default 0;
 alter table public.purchase_order_lines drop constraint if exists purchase_order_lines_rejected_quantity_check;
@@ -195,6 +197,7 @@ end
 $patch$;
 
 -- An order as the app reads it: each line's rejected quantity, and what its accepted goods come to.
+-- restates 0681
 CREATE OR REPLACE FUNCTION public.purchase_order_json(p_order uuid)
  RETURNS jsonb
  LANGUAGE sql
@@ -218,6 +221,7 @@ AS $function$
     from public.purchase_orders o join public.suppliers s on s.id = o.supplier_id
    where o.id = p_order;
 $function$;
+revoke execute on function public.purchase_order_json(uuid) from public, anon, authenticated;
 
 -- ── 2. the variance hold and its release ────────────────────────────────────
 alter table public.purchase_obligations
@@ -257,6 +261,9 @@ begin
   select * into v_order from public.purchase_orders
    where id = d.purchase_order_id and workspace_id = d.workspace_id;
   if v_order.id is null then return; end if;
+  -- one approval of the order at a time: two bills approved together against the same received goods are matched
+  -- one after the other, so the second counts the first as an earlier approved bill
+  perform 1 from public.purchase_orders where id = d.purchase_order_id and workspace_id = d.workspace_id for update;
   -- what the accepted goods leave to charge once the order's earlier approved bills are counted
   v_expected := greatest(public.purchase_order_expected_cents(v_order.id)
     - coalesce((select sum(coalesce(l.net_cents, l.gross_cents - coalesce(l.tax_cents, 0))) from public.purchase_documents b
@@ -325,15 +332,8 @@ declare
   d public.purchase_documents;
   v_result jsonb;
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or public.feature_effective(p_workspace_id, 'purchases') is not true then
-    perform public.refuse('DKN01', '{"reason": "release_hold"}'::jsonb, 'releasing a held payable is not available');
-  end if;
-  select m.id into v_me from public.members m
-   where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
-  if v_me is null or not coalesce(public.has_permission(p_workspace_id, 'approveExpenses'), false) then
-    perform public.refuse('DKN01', '{"reason": "release_hold"}'::jsonb, 'releasing a held payable is not available');
-  end if;
+  v_me := public.command_actor(p_workspace_id, 'approveExpenses', 'purchases',
+    'releasing a held payable is not available', 'releasing a held payable is not available');
   if p_request_id is null then
     perform public.refuse('DKX11', '{"problem": "request"}'::jsonb, 'a release has its request id');
   end if;
@@ -377,6 +377,7 @@ revoke execute on function public.release_purchase_hold_v1(uuid, uuid, int, text
 grant execute on function public.release_purchase_hold_v1(uuid, uuid, int, text, uuid) to authenticated;
 
 -- A payable as the app reads it: why it is held, what was expected, and its release.
+-- restates 0470
 CREATE OR REPLACE FUNCTION public.purchase_obligation_json(p_ob purchase_obligations)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -433,6 +434,8 @@ begin
        where a.workspace_id = p_ob.workspace_id and a.obligation_id = p_ob.id), '[]'::jsonb));
 end;
 $function$;
+revoke execute on function public.purchase_obligation_json(public.purchase_obligations)
+  from public, anon, authenticated;
 
 notify pgrst, 'reload schema';
 select public.set_deskilo_schema_version(1152);

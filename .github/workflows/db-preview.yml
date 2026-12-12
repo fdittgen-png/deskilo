@@ -110,7 +110,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p preview
-          { echo "# source $GITHUB_SHA"; supabase test db 2>&1; } | tee preview/pgtap.log
+          { echo "# source $GITHUB_SHA"; bash scripts/pgtap_run.sh "$DB_URL" 2>&1; } | tee preview/pgtap.log
           python3 -B scripts/workspace_alignment_check.py "$DB_URL" | tee preview/alignment.log
 
       # 22 Nov 2026 — a race script's first real run used to be the full
