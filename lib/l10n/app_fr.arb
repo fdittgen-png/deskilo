@@ -5441,6 +5441,19 @@
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
+  "demoExampleConsultancy": "Suivre le travail d'un cabinet de conseil",
+  "demoExampleConsultancyWho": "En tant que membre d'un cabinet de conseil",
+  "demoExampleCoworking": "Réserver un bureau pour demain",
+  "demoExampleCoworkingWho": "En tant que membre d'un espace de coworking",
+  "demoExamplePersonal": "Vos réservations et factures, dans chaque espace",
+  "demoExamplePersonalWho": "En tant que membre de plusieurs entreprises",
+  "demoExamplePractice": "Voir les rendez-vous du jour",
+  "demoExamplePracticeWho": "En tant que propriétaire d'un cabinet",
+  "demoExampleShop": "Trouver et compter le stock",
+  "demoExampleShopWho": "En tant que membre d'une épicerie",
+  "demoExampleStudio": "Planifier les cours de la semaine",
+  "demoExampleStudioWho": "En tant que propriétaire d'un studio",
+  "demoExamplesTitle": "Ou commencez par un exemple",
   "demoNewVersion": "Une nouvelle version de DesKilo a été publiée depuis l’ouverture de cette page. Rechargez la page pour ouvrir la démo.",
   "demoOrganisationBody": "Cette démo est une organisation : {organisation}, avec des maisons dans {countries, plural, one{{countries} pays} other{{countries} pays}} et {currencies, plural, one{{currencies} devise} other{{currencies} devises}}. Chaque maison garde les règles de son pays et sa propre devise ; rien n’est additionné entre elles.",
   "@demoOrganisationBody": {
@@ -14291,6 +14304,7 @@
   "@masterDataNoVat": {
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataNoVat"
   },
+  "masterDataNumberSequencesDesc": "Comment chaque journal numérote ses documents : préfixe, date, chiffres et remise à zéro",
   "masterDataPaymentTermProfilesDesc": "Quand les factures sont dues : vos profils, dont un par défaut.",
   "@masterDataPaymentTermProfilesDesc": {
     "description": "#4522 payment-term profiles: masterDataPaymentTermProfilesDesc"
@@ -14732,6 +14746,10 @@
     "description": "#4735 the Me calendar's page and menu entry"
   },
   "meCalendarUndo": "Annuler",
+  "meCommandHint": "Lieux, personnes, un jour, une action",
+  "meCommandNewMessage": "Nouveau message",
+  "meCommandNone": "Rien ne correspond à « {query} »",
+  "meCommandOpenDay": "L'agenda au {date}",
   "meCommitmentBooked": "Réservé",
   "meCommitmentCancelBy": "Annulation sans frais jusqu’à {time}",
   "meCommitmentKindSession": "Cours",
@@ -14796,6 +14814,8 @@
   "meInvitationBody": "Rejoignez le lieu qui vous a invité",
   "meInvitationTitle": "J'ai un code d'invitation",
   "meJoinSpace": "Rejoindre avec un code",
+  "meKeysSwitch": "Raccourcis à une touche",
+  "meKeysSwitchDetail": "Sur cet appareil. Désactivés, seules les touches avec Ctrl (⌘ sur Mac) répondent, comme Ctrl+K.",
   "meLeaveAction": "Quitter ce lieu",
   "meLeaveBody": "Vous cessez d'être membre. Vos réservations, factures et messages restent chez l'entreprise. Pour effacer aussi vos données, passez par Confidentialité.",
   "meLeaveDone": "Vous avez quitté {name}.",
@@ -23945,18 +23965,28 @@
   "shopTypeFlorist": "Fleuriste",
   "shopTypeGrocery": "Épicerie",
   "shortcutClose": "Fermer",
+  "shortcutDeclineItem": "Refuser l'invitation",
+  "shortcutDoItem": "Faire ce que l'élément demande",
   "shortcutFilter": "Filtrer cette liste",
+  "shortcutGoCalendar": "Aller à l'agenda",
+  "shortcutGoDiscover": "Aller à Découvrir",
+  "shortcutGoMessages": "Aller aux messages",
+  "shortcutGoPlaces": "Aller à mes lieux",
+  "shortcutGoToday": "Aller à Aujourd'hui",
   "shortcutKeys": "Les touches de cette page",
   "shortcutKeysTitle": "Touches du clavier",
   "shortcutNew": "Nouveau",
+  "shortcutNextItem": "Élément suivant",
   "shortcutNextPeriod": "Jour, semaine ou mois suivant",
   "shortcutOpenCalendar": "Ouvrir le calendrier d'un champ de date",
+  "shortcutPreviousItem": "Élément précédent",
   "shortcutPreviousPeriod": "Jour, semaine ou mois précédent",
   "shortcutPreviousStep": "Revenir à l'étape précédente",
   "shortcutPrint": "Le document de cette page",
   "shortcutRedo": "Rétablir",
   "shortcutSave": "Enregistrer",
   "shortcutSearch": "Trouver une page, une action ou une fiche",
+  "shortcutSnoozeItem": "Me le rappeler demain",
   "shortcutSubmit": "Enregistrer ou envoyer",
   "shortcutToday": "Aller à aujourd'hui",
   "shortcutUndo": "Annuler",
@@ -28481,6 +28511,7 @@
       }
     }
   },
+  "tillOfflineReportSession": "Session hors ligne depuis {since}",
   "tillOfflineReportTitle": "Ventes hors ligne envoyées",
   "@tillOfflineReportTitle": {
     "description": "#4373 the answer of the send: title"

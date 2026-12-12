@@ -4759,6 +4759,8 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Practitioners**: see [Practitioners](#practitioners).
 
+**Number sequences**: how each journal numbers its documents (prefix, date, digits, when the counter restarts), when the **Number sequences** feature is on and you hold **Manage tariffs and billing rules**. The card opens [Number sequences](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences).
+
 **Retention policies** and **Data stores**, when the business keeps its privacy records (see [Privacy records](#privacy-records)).
 
 <!-- anchor: user.sessions.rooms -->

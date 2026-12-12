@@ -225,11 +225,13 @@ void main() {
         secrets,
         workspaceId: 'w',
         installation: 'one.example',
+        tillId: 't1',
       );
       final two = SecureOfflineStore(
         secrets,
         workspaceId: 'w',
         installation: 'two.example',
+        tillId: 't1',
       );
       await one.write('{"v":2}');
       expect(await two.read(), isNull);
@@ -237,19 +239,41 @@ void main() {
     });
 
     test(
-      'a store kept before is read until the first write moves it',
+      'a store kept before goes to the till that reads it first',
       () async {
         final secrets = _Secrets()..values['till.offline.w'] = 'before';
         final store = SecureOfflineStore(
           secrets,
           workspaceId: 'w',
           installation: 'one.example',
+          tillId: 't1',
         );
         expect(await store.read(), 'before');
         expect(await store.writeIf('before', 'after'), isTrue);
-        expect(secrets.values, {'till.offline.one.example.w': 'after'});
+        expect(secrets.values, {'till.offline.one.example.w.t1': 'after'});
       },
     );
+
+    test('two tills of one business keep apart (#4938)', () async {
+      final secrets = _Secrets();
+      SecureOfflineStore till(String id) =>
+          SecureOfflineStore(secrets, workspaceId: 'w', installation: 'one.example', tillId: id);
+      await till('t1').write('{"sales":1}');
+      expect(await till('t2').read(), isNull);
+      await till('t2').write('{"sales":2}');
+      expect(await till('t1').read(), '{"sales":1}');
+      expect(await till('t2').read(), '{"sales":2}');
+    });
+
+    test('a store kept per business goes to one till only, never to two (#4938)', () async {
+      final secrets = _Secrets()..values['till.offline.one.example.w'] = 'unsent';
+      SecureOfflineStore till(String id) =>
+          SecureOfflineStore(secrets, workspaceId: 'w', installation: 'one.example', tillId: id);
+      final read = await Future.wait([till('t1').read(), till('t2').read()]);
+      expect(read.where((r) => r == 'unsent'), hasLength(1));
+      expect(read.where((r) => r == null), hasLength(1));
+      expect(secrets.values.keys, hasLength(1));
+    });
 
     test('of two writers that read the same state, one lands and the other is told', () async {
       final secrets = _Secrets();
@@ -257,11 +281,13 @@ void main() {
         secrets,
         workspaceId: 'w',
         installation: 'one.example',
+        tillId: 't1',
       );
       final b = SecureOfflineStore(
         secrets,
         workspaceId: 'w',
         installation: 'one.example',
+        tillId: 't1',
       );
       final landed = await Future.wait([
         a.writeIf(null, 'a'),

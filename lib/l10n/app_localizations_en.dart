@@ -9606,6 +9606,46 @@ class AppLocalizationsEn extends AppLocalizations {
       'The demo is not available in this workspace.';
 
   @override
+  String get demoExampleConsultancy => 'Follow a consultancy\'s work';
+
+  @override
+  String get demoExampleConsultancyWho => 'As a member of a consultancy';
+
+  @override
+  String get demoExampleCoworking => 'Book a desk for tomorrow';
+
+  @override
+  String get demoExampleCoworkingWho => 'As a member of a coworking space';
+
+  @override
+  String get demoExamplePersonal =>
+      'Your own bookings and bills, in every space';
+
+  @override
+  String get demoExamplePersonalWho => 'As a member of several businesses';
+
+  @override
+  String get demoExamplePractice => 'See the day\'s appointments';
+
+  @override
+  String get demoExamplePracticeWho => 'As the owner of a practice';
+
+  @override
+  String get demoExampleShop => 'Find and count the stock';
+
+  @override
+  String get demoExampleShopWho => 'As a member of a grocery shop';
+
+  @override
+  String get demoExampleStudio => 'Plan the week\'s classes';
+
+  @override
+  String get demoExampleStudioWho => 'As the owner of a studio';
+
+  @override
+  String get demoExamplesTitle => 'Or start with an example';
+
+  @override
   String get demoNewVersion =>
       'A new version of DesKilo was published since this page opened. Reload the page to open the demo.';
 
@@ -23778,6 +23818,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get masterDataNoVat => 'No VAT';
 
   @override
+  String get masterDataNumberSequencesDesc =>
+      'How each journal numbers its documents: prefix, date, digits and restart';
+
+  @override
   String get masterDataPaymentTermProfilesDesc =>
       'When invoices and bills fall due: your profiles, one of them the default.';
 
@@ -25085,6 +25129,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meCalendarUndo => 'Undo';
 
   @override
+  String get meCommandHint => 'Places, people, a day, an action';
+
+  @override
+  String get meCommandNewMessage => 'New message';
+
+  @override
+  String meCommandNone(String query) {
+    return 'Nothing matches “$query”';
+  }
+
+  @override
+  String meCommandOpenDay(String date) {
+    return 'The calendar on $date';
+  }
+
+  @override
   String get meCommitmentBooked => 'Booked';
 
   @override
@@ -25298,6 +25358,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meJoinSpace => 'Join with a code';
+
+  @override
+  String get meKeysSwitch => 'Single-key shortcuts';
+
+  @override
+  String get meKeysSwitchDetail =>
+      'On this device. Off, only keys with Ctrl (⌘ on a Mac) answer, such as Ctrl+K.';
 
   @override
   String get meLeaveAction => 'Leave this place';
@@ -41676,7 +41743,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcutClose => 'Close';
 
   @override
+  String get shortcutDeclineItem => 'Decline the invitation';
+
+  @override
+  String get shortcutDoItem => 'Do what the item asks';
+
+  @override
   String get shortcutFilter => 'Filter this list';
+
+  @override
+  String get shortcutGoCalendar => 'Go to the calendar';
+
+  @override
+  String get shortcutGoDiscover => 'Go to Discover';
+
+  @override
+  String get shortcutGoMessages => 'Go to the messages';
+
+  @override
+  String get shortcutGoPlaces => 'Go to my places';
+
+  @override
+  String get shortcutGoToday => 'Go to Today';
 
   @override
   String get shortcutKeys => 'The keys of this page';
@@ -41688,10 +41776,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcutNew => 'New';
 
   @override
+  String get shortcutNextItem => 'Next item';
+
+  @override
   String get shortcutNextPeriod => 'Next day, week or month';
 
   @override
   String get shortcutOpenCalendar => 'Open a date field\'s calendar';
+
+  @override
+  String get shortcutPreviousItem => 'Item before';
 
   @override
   String get shortcutPreviousPeriod => 'Previous day, week or month';
@@ -41710,6 +41804,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shortcutSearch => 'Find a page, an action or a record';
+
+  @override
+  String get shortcutSnoozeItem => 'Remind me tomorrow';
 
   @override
   String get shortcutSubmit => 'Save or send';
@@ -49149,6 +49246,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String tillOfflineReportRefused(int seq, String reason) {
     return 'Sale $seq was refused: $reason Its cash stays in the drawer count.';
+  }
+
+  @override
+  String tillOfflineReportSession(String since) {
+    return 'Session offline since $since';
   }
 
   @override

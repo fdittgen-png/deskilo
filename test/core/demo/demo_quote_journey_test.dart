@@ -66,6 +66,7 @@ void main() {
       revision: draft.draft!.revision,
       version: draft.draft!.draftVersion,
     );
+    // #4996 the number is taken at creation: sending keeps the draft's own number
     expect((sentNow as CommandDone<QuoteSent>).value.reference, draft.reference);
     final after = await container.read(customerQuoteRepositoryProvider).quote(id, draft.id);
     expect(after.current!.totals!.totalCents, 78000);
