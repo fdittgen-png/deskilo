@@ -33,9 +33,9 @@ import 'lint_sources.dart';
 /// to their own scope (26 `showScopedFormSheet`, 7 the app's container), 0 after.
 const int _pageRefCeiling = 0;
 
-/// Measured 2026-12-11 on fix/4943-sheet-context: 43 before, 1 after. The one
-/// left is lib/features/me/presentation/me_meeting_form.dart (`_afterSave(context,
-/// ...)` in onSubmit): another session owns the Me screens' redesign.
+/// Measured 2026-12-11 on fix/4943-sheet-context: 43 before, 1 after. The Me
+/// meeting form saves through its own scope since 2026-12-12; the one left is
+/// lib/app/space_rental/business_rental.dart (#4994), whose repair takes this to 0.
 const int _pageContextCeiling = 1;
 
 final _scoped = RegExp(r'\bshowScopedFormSheet\s*\(');
