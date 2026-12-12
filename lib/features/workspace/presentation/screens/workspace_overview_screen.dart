@@ -29,6 +29,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/dashboard_grid.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
 import '../../../../core/ui/kit/page_title.dart';
+import '../../../../app/projects/projects.dart' show ProjectEntry;
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/attention.dart';
 import '../../domain/bi_modules.dart';
@@ -142,6 +143,7 @@ class _WorkspaceOverviewScreenState
         padding: AppSpacing.gutterAll,
         children: [
           ?setup,
+          const ProjectEntry(),
           // #4005 — a house's own first task, while its prices are unnamed.
           if (workspace != null) HousePricesCard(workspace: workspace),
           // #4168 — a business without places opens on its own entries.

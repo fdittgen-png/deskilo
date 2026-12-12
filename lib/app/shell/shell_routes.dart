@@ -2,6 +2,7 @@
 //
 // #2493 — the shell route: its builder and the five destination branches.
 
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
@@ -14,6 +15,7 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/screens/inbox_screen.dart';
 import '../../features/workspace/presentation/screens/workspace_overview_screen.dart';
 import '../desk_calendar/desk_calendar_branch.dart';
+import '../projects/projects.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 import 'shell_destinations.dart';
@@ -63,7 +65,7 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
           redirect: env.guard(
             const RouteAccess(permission: WorkspacePermission.makeReservations, features: [WorkspaceFeature.sessions]),
           ),
-          builder: (context, state) => const SessionBookingScreen(),
+          builder: (context, state) => SessionBookingScreen(key: ValueKey(state.uri.query), query: state.uri.queryParameters),
         ),
       ],
     ),
@@ -77,7 +79,10 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
           // #718 — the hub when the feature is on, the classic
           // reservations calendar when it is off; picked per build.
           builder: (context, state) =>
-              DeskCalendarBranch(query: state.uri.queryParameters),
+              Column(children: [
+            ActivityStrip(day: DateTime.tryParse(state.uri.queryParameters['day'] ?? '')),
+            Expanded(child: DeskCalendarBranch(query: state.uri.queryParameters)),
+          ]),
         ),
       ],
     ),
@@ -122,7 +127,12 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
               : env.guard(
                   const RouteAccess(features: [WorkspaceFeature.placeBooking]),
                 )(context, state),
-          builder: (context, state) => const ReserveScreen(),
+          builder: (context, state) => ReserveScreen(
+            key: ValueKey(state.uri.query),
+            resource: state.uri.queryParameters['resource'],
+            initialDay: DateTime.tryParse(state.uri.queryParameters['day'] ?? ''),
+            activity: (day) => ActivityStrip(reserve: true, day: day, resource: state.uri.queryParameters['resource']),
+          ),
         ),
       ],
     ),

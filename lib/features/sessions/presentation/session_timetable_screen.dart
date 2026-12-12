@@ -49,6 +49,8 @@ class SessionTimetableScreen extends ConsumerWidget {
             leading: PageBackButton.fallback(context),
             title: PageTitle(l10n.sessionTimetableTitle),
             actions: [
+              IconButton(icon: const Icon(Icons.calendar_month), tooltip: l10n.sessionTimetableTitle,
+                onPressed: () => context.go('/calendar?board=sessions')),
               if (workspace != null) ClassDirectoryButton(workspace: workspace.id),
               HelpDot(l10n.sessionTimetableTitle, anchor: HelpAnchor.sessionTimetable),
             ],

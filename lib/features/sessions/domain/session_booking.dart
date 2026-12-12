@@ -49,6 +49,7 @@ class BookableSession {
     this.priced = false,
     this.courseSeriesId,
     this.roomName = '',
+    this.placeId,
     this.practitionerId = '',
   });
 
@@ -71,6 +72,7 @@ class BookableSession {
   /// #4689 -- where it is held (empty online), and who gives it: named on Classes only when they agreed to be shown
   /// ([SessionBookingPort.teachers]).
   final String roomName;
+  final String? placeId;
   final String practitionerId;
 
   int get placesLeft => capacity - taken < 0 ? 0 : capacity - taken;

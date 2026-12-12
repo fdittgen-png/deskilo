@@ -31,7 +31,7 @@ class SupabaseSessionBooking implements SessionBookingPort {
       'sessions_upcoming',
       () => _client
           .from(sessionsTable)
-          .select('id, starts_at, ends_at, capacity, offered_price_minor, course_series_id, practitioner_id, services(name), session_rooms(name)')
+          .select('id, starts_at, ends_at, capacity, offered_price_minor, course_series_id, practitioner_id, services(name), session_rooms(name,place_id)')
           .eq('workspace_id', workspaceId)
           .eq('state', 'scheduled')
           .gte('starts_at', from.toUtc().toIso8601String())
@@ -66,6 +66,7 @@ class SupabaseSessionBooking implements SessionBookingPort {
             priced: (r.intOrNull('offered_price_minor') ?? 0) > 0,
             courseSeriesId: r.stringOrNull('course_series_id'),
             roomName: JsonReader.of(row['session_rooms'] ?? const {}, context: 'session_rooms').stringOr('name'),
+            placeId: JsonReader.of(row['session_rooms'] ?? const {}, context: 'session_rooms').stringOrNull('place_id'),
             practitionerId: r.stringOr('practitioner_id'),
           ),
     ];

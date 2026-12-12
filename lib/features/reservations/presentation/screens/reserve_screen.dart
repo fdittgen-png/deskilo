@@ -16,6 +16,7 @@ import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../plan/domain/half_day_windows.dart';
 import '../../../plan/providers/plan_focus_controller.dart';
+import '../../../plan/providers/floor_plan_providers.dart';
 import '../../../workspace/domain/booking_granularity.dart';
 import '../../../workspace/domain/workspace_availability.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -57,7 +58,10 @@ import 'reserve_window_rules.dart';
 /// (#2494); the header and the views are widgets reading them through
 /// [ReserveHubHost], the window arithmetic is [ReserveWindowRules].
 class ReserveScreen extends ConsumerStatefulWidget {
-  const ReserveScreen({super.key});
+  const ReserveScreen({super.key, this.initialDay, this.resource, this.activity});
+  final DateTime? initialDay;
+  final String? resource;
+  final Widget Function(DateTime day)? activity;
 
   @override
   ConsumerState<ReserveScreen> createState() => _ReserveScreenState();
@@ -95,7 +99,7 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
     final now = ref.read(clockProvider).now();
     // #490 — "today" is the WORKSPACE's date, not the device's.
     _today = WorkspaceTime.dateOf(now);
-    _selectedDay = _today;
+    _selectedDay = widget.initialDay ?? _today;
     // #1865 — the task recorder notes that the form was entered.
     unawaited(Future.microtask(() {
       if (mounted) ReserveHubRecorder(ref).openedReserve();
@@ -106,7 +110,11 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final pending = ref.read(planFocusControllerProvider);
-      if (pending != null) _applyFocus(pending);
+      if (pending != null) {
+        _applyFocus(pending);
+      } else if (widget.resource case final id?) {
+        unawaited(_locate(id));
+      }
     });
   }
 
@@ -322,6 +330,32 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
   /// It lands HERE now that the hub is the only map surface. PlanCanvas has
   /// always taken the highlight parameters; the hub simply never passed
   /// them, because the Plan tab owned the jump.
+  Future<void> _locate(String id) async {
+    try {
+      final levels = await ref.read(levelsProvider.future);
+      for (final l in levels) {
+        if (!mounted) return;
+        if (l.id == id) {
+          _applyFocus(PlanFocus(levelId: id, wholeLevel: true));
+          return;
+        }
+        final p = await ref.read(floorPlanProvider(l.id).future);
+        if (!mounted) return;
+        final target = PlanFocus(levelId: l.id,
+          seatId: p.seats.any((s) => s.id == id) ? id : null,
+          deskId: p.desks.any((s) => s.id == id) ? id : null,
+          officeId: p.offices.any((s) => s.id == id) ? id : null);
+        if (target.seatId != null || target.deskId != null || target.officeId != null) {
+          _applyFocus(target);
+          return;
+        }
+      }
+    } on Object catch (e, st) {
+      TraceLogger.instance.error('reserve', 'Resource location failed', error: e, stackTrace: st);
+    }
+    if (mounted) AppSnack.error(context, context.l10n.workspaceGenericError);
+  }
+
   void _applyFocus(PlanFocus focus) {
     // A "show on plan" jump names a floor, and the other views should
     // follow it: the member asked to be taken somewhere.
@@ -478,7 +512,7 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
       ),
     );
     return ReserveHubLayout(
-      header: header,
+      header: widget.activity == null ? header : Column(mainAxisSize: MainAxisSize.min, children: [widget.activity!(_selectedDay), header]),
       view: _view,
       buildView: (view) => switch (view) {
         ReserveView.plan || ReserveView.list =>
