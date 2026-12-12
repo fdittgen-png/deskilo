@@ -53,14 +53,6 @@ bool entryIsCurrent(DrawerEntry e, String path) {
   return route != null && (path == route || path.startsWith('$route/'));
 }
 
-/// Whether the group [id] holding [entries] is where [path] is: one of its
-/// entries is current, or the route names the group itself.
-bool groupIsCurrent(
-  String id,
-  Iterable<DrawerEntry> entries,
-  String path,
-) => placeOf(path) == id || entries.any((e) => entryIsCurrent(e, path));
-
 /// The drawer's entries for one person in one workspace.
 class DrawerEntries {
   DrawerEntries({

@@ -100,7 +100,7 @@ void main() {
   // The five pages of the acceptance, each with the entry it is reached from.
   final pages = {
     '/money/purchases': 'drawer-purchases',
-    '/invoice-register': 'drawer-accounting-export',
+    '/invoice-register': 'drawer-invoice-register', // #4836: its own entry
     '/bi': 'drawer-bi',
     '/money/accounting': 'drawer-accounting',
     '/member/member-1': 'drawer-members',

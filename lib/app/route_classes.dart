@@ -228,6 +228,8 @@ const List<RouteRule> routeRules = [
     '/calendar',
     RouteClass.workspace,
     place: 'drawer-tab-${ShellBranch.calendar}',
+    // #4836 — its view `?board=sessions` is the week planner's: the entry
+    // that opens a view by its query owns it (ShellMenu.crumbsOf).
     // #3626 — the desk calendar: places and days fill the whole work area.
     measure: PageMeasure.work,
   ),
@@ -270,7 +272,7 @@ const List<RouteRule> routeRules = [
   RouteRule(
     '/invoice-register',
     RouteClass.workspace, namesRole: true,
-    place: 'drawer-accounting-export',
+    place: 'drawer-invoice-register', // #4836: its own entry, Sales & collections › Reports
     // #3606 — a records table: the whole work area.
     measure: PageMeasure.work,
   ),
@@ -349,7 +351,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/sessions/book', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.work), // #3632; #4689 the classes as a table at the desk
   RouteRule('/sessions/roster', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.work), // #3635; #4691 the day's list beside a session's people at the desk
   RouteRule('/sessions/roster/:sessionId', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.form), // #3635
-  RouteRule('/sessions/held', RouteClass.workspace, place: 'drawer-reserve', measure: PageMeasure.form), // #3633
+  RouteRule('/sessions/held', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.form), // #3633; #4836 opened from Classes
   RouteRule('/money/payment-term-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4522
   RouteRule('/money/catalogue', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4718
   RouteRule('/money/supplier-contact-roles', RouteClass.workspace, namesRole: true, place: 'drawer-suppliers', measure: PageMeasure.form), // #4518

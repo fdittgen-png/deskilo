@@ -20,7 +20,7 @@ import '../../core/ui/kit/page_title.dart';
 import '../../features/events/providers/event_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_classes.dart';
-import '../route_ownership.dart' show RouteOwnership;
+import '../route_ownership.dart' show RouteOwnership, currentRouteOf;
 import 'chrome_role.dart';
 import 'desk_breadcrumb.dart';
 import 'desk_scaffold.dart';
@@ -135,7 +135,7 @@ String _branchLocation(List<List<String>> tabs, int branch) =>
     ref,
     permanent: true,
     tabs: tabs,
-  ).ownerOf(path).crumbs;
+  ).ownerOf(path, query: _queryAt(router, path)).crumbs;
   // #4060 — a conversation is a page outside the tabs whose place is
   // Messages, even where that entry is folded into the calendar hub: its
   // crumb says so, and the person's name follows it.
@@ -152,6 +152,13 @@ String _branchLocation(List<List<String>> tabs, int branch) =>
         : crumbs,
     tabs: tabs,
   );
+}
+
+/// #4836 — the query of the page shown at [path]: a view a menu entry opens
+/// by its query is that entry's (the week planner).
+Map<String, String> _queryAt(GoRouter router, String path) {
+  final uri = currentRouteOf(router);
+  return uri.path == path ? uri.queryParameters : const {};
 }
 
 /// The desk around [child], the router's navigator, for the page at [path].

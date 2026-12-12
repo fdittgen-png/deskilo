@@ -26,7 +26,7 @@ class DeskRail extends StatelessWidget {
     required this.destinations,
     required this.groups,
     required this.account,
-    required this.path,
+    required this.active,
     required this.badgeOf,
     required this.onBackToMe,
     this.current,
@@ -38,7 +38,8 @@ class DeskRail extends StatelessWidget {
   final List<DrawerEntry> destinations;
   final List<NavGroup> groups;
   final List<DrawerEntry> account;
-  final String path;
+  /// #4836 — the one entry that owns the page shown, and its place.
+  final NavActive active;
   final int Function(DrawerEntry) badgeOf;
   final VoidCallback onBackToMe;
 
@@ -50,7 +51,7 @@ class DeskRail extends StatelessWidget {
   final List<Workspace> houses;
   final ValueChanged<Workspace>? onHouse;
 
-  bool _current(DrawerEntry e) => entryIsCurrent(e, path);
+  bool _current(DrawerEntry e) => e.key == active.entry;
 
   /// A house: its name in whole words, announced and explained as
   /// `Name — Country · CUR`.
@@ -85,29 +86,57 @@ class DeskRail extends StatelessWidget {
       key: const ValueKey('desk-rail'),
       color: theme.colorScheme.surfaceContainerLow,
       child: SafeArea(
-        // Every item stays built: a lazy list drops its first items once Tab has
-        // walked past its cache, and a focus stop that was disposed can no longer
-        // be the one Tab comes back to (#4279).
-        child: ListView(
-          scrollCacheExtent: const ScrollCacheExtent.pixels(_everyItem),
-          padding: AppSpacing.xsAll,
+        // #4836 — the way back to Me and the business one is in stay above
+        // the list: a long rail scrolls under them.
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _RailItem(
-              key: const ValueKey('rail-back-to-me'),
-              icon: const PersonalAvatar(),
-              label: context.l10n.spaceBackToMe,
-              onTap: onBackToMe,
+            FocusTraversalGroup(
+              child: Padding(
+                key: const ValueKey('rail-head'),
+                padding: const EdgeInsetsDirectional.only(
+                  start: AppSpacing.xs,
+                  top: AppSpacing.xs,
+                  end: AppSpacing.xs,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _RailItem(
+                      key: const ValueKey('rail-back-to-me'),
+                      icon: const PersonalAvatar(),
+                      label: context.l10n.spaceBackToMe,
+                      onTap: onBackToMe,
+                    ),
+                    if (houses.isNotEmpty && current != null)
+                      _houseItem(context, current!, selected: true),
+                  ],
+                ),
+              ),
             ),
-            if (houses.isNotEmpty && current != null)
-              _houseItem(context, current!, selected: true),
-            for (final house in houses) _houseItem(context, house),
-            const Divider(),
-            for (final e in destinations) item(e),
-            const Divider(),
-            for (final g in groups)
-              if (!g.isEmpty) _RailGroup(group: g, path: path),
-            const Divider(),
-            for (final e in account) item(e),
+            Expanded(
+              // Its own traversal group: Tab walks the list in its order
+              // while it scrolls under the fixed head. Every item stays built:
+              // a lazy list drops its first items once Tab has walked past its
+              // cache, and a focus stop that was disposed can no longer be the
+              // one Tab comes back to (#4279).
+              child: FocusTraversalGroup(
+                child: ListView(
+                  scrollCacheExtent: const ScrollCacheExtent.pixels(_everyItem),
+                  padding: AppSpacing.xsAll,
+                  children: [
+                    for (final house in houses) _houseItem(context, house),
+                    const Divider(),
+                    for (final e in destinations) item(e),
+                    const Divider(),
+                    for (final g in groups)
+                      if (!g.isEmpty) _RailGroup(group: g, active: active),
+                    const Divider(),
+                    for (final e in account) item(e),
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -179,9 +208,13 @@ class _RailItem extends StatelessWidget {
         ),
       ),
     );
-    return shown == null
-        ? item
-        : Tooltip(message: label, excludeFromSemantics: true, child: item);
+    // Its own node, inside the list or in the fixed head above it (#4836).
+    return Semantics(
+      container: true,
+      child: shown == null
+          ? item
+          : Tooltip(message: label, excludeFromSemantics: true, child: item),
+    );
   }
 }
 
@@ -256,36 +289,45 @@ class _WholeWords extends StatelessWidget {
 /// level the table shows open is a heading with its entries under it; one
 /// that opens when asked is a submenu.
 class _RailGroup extends StatelessWidget {
-  const _RailGroup({required this.group, required this.path});
+  const _RailGroup({required this.group, required this.active});
 
   final NavGroup group;
-  final String path;
+  final NavActive active;
 
-  List<Widget> _children(BuildContext context, NavGroup g) {
+  /// [g]'s entries and levels; [under]: drawn under a level's heading, one
+  /// step further in (#4836). A page in a flyout has no icon: only the first
+  /// level does.
+  List<Widget> _children(BuildContext context, NavGroup g, {bool under = false}) {
     final scheme = Theme.of(context).colorScheme;
+    final indent = under
+        ? const EdgeInsetsDirectional.only(
+            start: AppSpacing.md + AppSpacing.lg,
+            end: AppSpacing.md,
+          )
+        : null;
     return [
       for (final e in g.entries)
         MenuItemButton(
           key: ValueKey('rail-${e.key}'),
-          leadingIcon: Icon(e.icon),
           // The page the person is on, marked as the drawer marks it.
-          style: entryIsCurrent(e, path)
+          style: e.key == active.entry
               ? MenuItemButton.styleFrom(
                   backgroundColor: scheme.secondaryContainer,
                   foregroundColor: scheme.onSecondaryContainer,
                   iconColor: scheme.onSecondaryContainer,
+                  padding: indent,
                 )
-              : null,
+              : MenuItemButton.styleFrom(padding: indent),
           onPressed: e.onTap,
           child: Text(e.label),
         ),
       for (final s in g.sub.where((s) => !s.isEmpty))
-        if (s.opensAt(path)) ...[
+        if (s.opensAt(active)) ...[
           _RailLevelHeading(
             key: ValueKey('rail-group-${s.id}'),
             title: s.title,
           ),
-          ..._children(context, s),
+          ..._children(context, s, under: true),
         ] else
           SubmenuButton(
             key: ValueKey('rail-group-${s.id}'),
@@ -306,7 +348,7 @@ class _RailGroup extends StatelessWidget {
       key: ValueKey('rail-group-${group.id}'),
       icon: Icon(group.icon),
       label: group.title,
-      selected: group.holds(path),
+      selected: group.holds(active),
       onTap: () =>
           controller.isOpen ? controller.close() : controller.open(),
     ),
