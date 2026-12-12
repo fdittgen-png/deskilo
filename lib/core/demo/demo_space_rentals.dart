@@ -6,6 +6,7 @@
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../features/money/domain/space_rental.dart';
+import '../trace/trace_logger.dart';
 import 'data/reservations/demo_reservation_create.dart';
 import 'data/space_rental_repository.dart';
 import 'demo_fixture.dart';
@@ -149,8 +150,9 @@ class _HomeRentals extends FakeSpaceRentalRepository implements SiteRentalReposi
         ));
         rows.last = rows.last.copyWith(memberId: ask.customerId);
       }
-    } on Object {
-      // trace-exempt: the partial booking is taken back and the refusal rethrown unchanged.
+    } on Object catch (e, st) {
+      TraceLogger.instance.log(TraceLevel.info, 'demo', 'site rental refused: the floors booked before it are taken back',
+          error: e, stackTrace: st);
       rows.removeRange(before, rows.length);
       rethrow;
     }
