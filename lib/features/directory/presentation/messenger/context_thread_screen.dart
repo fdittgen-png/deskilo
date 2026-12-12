@@ -52,6 +52,7 @@ class ContextThreadScreen extends ConsumerStatefulWidget {
     this.peer,
     this.onBack,
     this.onClose,
+    this.banner,
   });
 
   final MessageContextKind kind;
@@ -73,6 +74,9 @@ class ContextThreadScreen extends ConsumerStatefulWidget {
   /// Leaves the thread when it ends (blocked, group left) and is not a
   /// route to pop: the messenger's pane closes it instead.
   final VoidCallback? onClose;
+
+  /// A line under the header from the page that holds the thread (Me: the businesses we share); none by default.
+  final Widget? banner;
 
   @override
   ConsumerState<ContextThreadScreen> createState() => _ContextThreadState();
@@ -444,6 +448,7 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
         onScreenshot: _recordCapture,
         child: Column(
           children: [
+            ?widget.banner,
             Expanded(
               child: switch (messages) {
                 AsyncData(value: final newest) => _list([...newest, ..._earlier],

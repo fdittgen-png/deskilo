@@ -59,9 +59,12 @@ Future<WorkspaceStatus> workspaceStatus(Ref ref, String from, String to) async {
   if (workspace == null) {
     throw const CurrencyUnavailable('workspace status');
   }
-  return ref
+  final status = await ref
       .read(billingRulesRepositoryProvider)
       .fetchWorkspaceStatus(workspace.id, from, to);
+  if (!status.hasUnnamedMember) return status;
+  // #4864 -- a member the status leaves unnamed is named as the member lists name them.
+  return status.namedFrom(await ref.read(memberNamesProvider.future));
 }
 
 /// #934 — the remembered repartition rule.

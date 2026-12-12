@@ -130,6 +130,7 @@ void main() {
     );
 
     await _tap(tester, _key('practitioner-exception-add'));
+    expect(find.text('Choose the date.'), findsNothing, reason: '#4804: no error before a save is tried');
     await _tap(tester, _key('session-practitioner-save'));
     expect(find.text('Choose the date.'), findsOneWidget);
     expect(

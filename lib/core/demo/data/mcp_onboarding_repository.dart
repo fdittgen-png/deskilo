@@ -55,6 +55,20 @@ class FakeMcpOnboardingRepository implements McpOnboardingRepository {
     );
   }
 
+  /// #4788 -- what the installation states; the hosted default.
+  CallerAddressHeader? callerHeader = CallerAddressHeader.cloudflare;
+
+  @override
+  Future<CallerAddressHeader?> callerAddressHeader() async => callerHeader;
+
+  @override
+  Future<CallerAddressHeader> setCallerAddressHeader(
+    CallerAddressHeader header,
+  ) async {
+    calls.add('setCallerAddressHeader:${header.wire}');
+    return callerHeader = header;
+  }
+
   @override
   Future<bool> setLoopbackClients({required bool allowed}) async {
     calls.add('setLoopbackClients:$allowed');

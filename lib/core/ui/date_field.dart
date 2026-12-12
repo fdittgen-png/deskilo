@@ -39,6 +39,15 @@ String dateInputProblemText(AppLocalizations l10n, DateInputProblem problem) {
 /// eight digits in that order), or picked from the calendar button. Both
 /// pass [readDateInput]; [onChanged] receives what the text reads as, so
 /// the form can refuse a date it could not read instead of saving none.
+/// A jump to a business day from a navigation control (not a form field): the day picker opened around [day],
+/// a century either side. Null when the person closes it.
+Future<DateTime?> pickDayAround(BuildContext context, DateTime day) => showAppDatePicker(
+  context: context,
+  initialDate: day,
+  firstDate: DateTime(day.year - 100),
+  lastDate: DateTime(day.year + 100, 12, 31),
+);
+
 class AppDateField extends StatefulWidget {
   const AppDateField({
     super.key,

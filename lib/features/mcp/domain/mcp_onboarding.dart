@@ -313,6 +313,22 @@ class InstanceNotices {
   }
 }
 
+/// #4788 -- the one request header an installation reads a caller's address from, for the per-caller limit of the
+/// public availability read: Cloudflare's, its own proxy's last x-forwarded-for hop, or none (only each business's
+/// ceiling applies).
+enum CallerAddressHeader {
+  cloudflare('cf-connecting-ip'),
+  ownProxy('x-forwarded-for'),
+  none('none');
+
+  const CallerAddressHeader(this.wire);
+  final String wire;
+
+  /// The header [wire] names, or null for a value this app does not know.
+  static CallerAddressHeader? fromWire(Object? wire) =>
+      values.where((h) => h.wire == wire).firstOrNull;
+}
+
 abstract interface class McpOnboardingRepository {
   /// The client, status and decider for one pending authorization.
   Future<ConsentStatus> consentStatus(String authorizationId);
@@ -329,6 +345,13 @@ abstract interface class McpOnboardingRepository {
 
   /// The operator sets (or with null clears) the published endpoint; aal2.
   Future<McpEndpointInfo> setEndpoint(String? url);
+
+  /// #4788 -- the header the installation reads a caller's address from;
+  /// null when the server predates 1151.
+  Future<CallerAddressHeader?> callerAddressHeader();
+
+  /// #4788 -- the operator states it; aal2. Answers what is stored.
+  Future<CallerAddressHeader> setCallerAddressHeader(CallerAddressHeader header);
 
   /// The operator asks the deployed endpoint what an assistant would get;
   /// answers `pending` (pg_net is asynchronous: check a moment later).
