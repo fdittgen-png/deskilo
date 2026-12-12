@@ -85,7 +85,8 @@ void main() {
     expect(people.myMember.id, DemoPersona.member.memberId);
     expect(
       people.otherMembers.where((m) => m.id.startsWith('practice-member-')),
-      hasLength(4),
+      hasLength(5),
+      reason: 'its four city clients and the client who came last month (#4833)',
     );
     expect(
       fixture.practice.money.invoices.where(

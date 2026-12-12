@@ -12,6 +12,9 @@
 // #4623 SO2 -- with the sales orders on, an accepted quote becomes an order
 // (Create the order); a quote with an order that stands opens it, and is
 // invoiced from it, never beside it.
+// #4795 -- the quote is a record at its address: beside the quotes table on a
+// large window, a page of its own below it. The action of the moment is the
+// bar's worded main action at the desk, the bottom bar's only on a phone.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -25,9 +28,10 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/kit/bottom_action_bar.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_more_menu.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/record_actions.dart';
+import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../application/customer_quote_commands.dart';
 import '../../domain/customer_order.dart' show OrderRefusal;
@@ -46,9 +50,12 @@ import '../quotes/quote_text.dart';
 import 'money_view_data.dart';
 
 class CustomerQuoteScreen extends ConsumerStatefulWidget {
-  const CustomerQuoteScreen({super.key, required this.quoteId});
+  const CustomerQuoteScreen({super.key, required this.quoteId, this.onClose});
 
   final String quoteId;
+
+  /// Set when the quote stands beside the quotes table: its close.
+  final VoidCallback? onClose;
 
   @override
   ConsumerState<CustomerQuoteScreen> createState() => _CustomerQuoteScreenState();
@@ -198,24 +205,17 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
   /// What the issuer does now, the main action last: a draft is edited and
   /// sent, a sent quote gets its answer, an accepted one becomes an order or
   /// is invoiced, one with an order opens it, an invoiced one opens its invoice.
-  List<Widget> _actions(String workspaceId, CustomerQuote quote) {
+  List<RecordPageAction> _actions(String workspaceId, CustomerQuote quote) {
     final l10n = context.l10n;
     final draft = quote.draft;
     final ordersOn = MoneyViewData.gates(ref).salesOrdersOn;
     final waiting = quote.status == QuoteStatus.accepted && quote.invoiceId == null;
-    Widget filled(String key, String label, VoidCallback onPressed) => FilledButton(
-      key: ValueKey(key),
-      onPressed: _busy ? null : onPressed,
-      child: Text(label, textAlign: TextAlign.center),
-    );
+    RecordPageAction act(String key, String label, VoidCallback onPressed) =>
+        RecordPageAction(key: ValueKey(key), label: label, onPressed: _busy ? null : onPressed);
     return [
       if (draft != null) ...[
-        OutlinedButton(
-          key: const ValueKey('quote-edit'),
-          onPressed: _busy ? null : () => context.go(Routes.moneyQuoteEdit(quote.id)),
-          child: Text(l10n.quoteEditDraft, textAlign: TextAlign.center),
-        ),
-        filled(
+        act('quote-edit', l10n.quoteEditDraft, () => context.go(Routes.moneyQuoteEdit(quote.id))),
+        act(
           'quote-send',
           l10n.quoteSend,
           () => unawaited(() async {
@@ -234,34 +234,30 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
         ),
       ],
       if (draft == null && quote.status == QuoteStatus.sent)
-        filled(
+        act(
           'quote-record-answer',
           l10n.quoteRecordAnswer,
           () => unawaited(_answer(context, workspaceId, quote, convert: false)),
         ),
       if (waiting && !quote.invoicedFromOrder && ordersOn)
-        OutlinedButton(
-          key: const ValueKey('quote-make-order'),
-          onPressed: _busy ? null : () => unawaited(_makeOrder(workspaceId, quote)),
-          child: Text(l10n.quoteMakeOrder, textAlign: TextAlign.center),
-        ),
+        act('quote-make-order', l10n.quoteMakeOrder, () => unawaited(_makeOrder(workspaceId, quote))),
       if (waiting && !quote.invoicedFromOrder)
-        filled(
+        act(
           'quote-convert',
           l10n.quoteConvert,
           () => unawaited(_answer(context, workspaceId, quote, convert: true)),
         ),
       if (quote.order case final order? when !order.cancelled && quote.invoiceId == null)
-        FilledButton(
+        RecordPageAction(
           key: const ValueKey('quote-open-order'),
+          label: l10n.quoteOpenOrder,
           onPressed: () => context.go(Routes.moneyOrder(order.id)),
-          child: Text(l10n.quoteOpenOrder, textAlign: TextAlign.center),
         ),
       if (quote.invoiceId case final invoiceId?)
-        FilledButton(
+        RecordPageAction(
           key: const ValueKey('quote-open-invoice'),
+          label: l10n.quoteConvertOpenInvoice,
           onPressed: () => context.go(Routes.invoice(invoiceId)),
-          child: Text(l10n.quoteConvertOpenInvoice, textAlign: TextAlign.center),
         ),
     ];
   }
@@ -281,34 +277,34 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
     final quote = read == null || read.hasError ? null : read.value;
     final acts =
         id != null && quote != null && canIssue && (quote.openForActions || quote.invoiceId != null);
-    final actions = acts ? _actions(id, quote) : const <Widget>[];
-    return Scaffold(
-      appBar: AppBar(
-        title: switch (quote?.reference) {
-          final reference? => PageTitle(
-            l10n.quotePageTitle(reference),
-            key: const ValueKey('quote-title'),
-            whenCut: reference,
-          ),
-          // A quote nothing was sent of has no number yet.
-          null => PageTitle(l10n.reportDocQuote, key: const ValueKey('quote-title')),
-        },
-        leading: BackButton(
-          key: const ValueKey('quote-back'),
-          onPressed: () => context.go(Routes.moneyQuotes),
+    final actions = acts ? _actions(id, quote) : const <RecordPageAction>[];
+    // A quote nothing was sent of has no number yet.
+    final title = switch (quote?.reference) {
+      final reference? => l10n.quotePageTitle(reference),
+      null => l10n.reportDocQuote,
+    };
+    // #4795 -- the action of the moment in the bar at the desk, under the quote on a phone
+    final barActions = [
+      ...recordBarActions(context, actions),
+      if (acts)
+        PageMoreMenu(
+          key: const ValueKey('quote-more'),
+          enabled: !_busy,
+          entries: [...recordMoreEntries(context, actions), ..._corrections(id, quote)],
         ),
-        actions: [
-          if (acts)
-            PageMoreMenu(
-              key: const ValueKey('quote-more'),
-              enabled: !_busy,
-              entries: _corrections(id, quote),
-            ),
-        ],
-      ),
-      bottomNavigationBar: actions.isEmpty
-          ? null
-          : BottomActionBar(maxWidth: kReadingColumnWidth, actions: actions),
+    ];
+    return Scaffold(
+      appBar: switch (widget.onClose) {
+        // beside the quotes table: the quote's own header and its close
+        final close? => recordPaneBar(
+          context,
+          title: title,
+          onClose: close,
+          bottom: barActions.isEmpty ? null : recordPaneActionRow(barActions),
+        ),
+        null => pageBar(context, title: title, actions: barActions),
+      },
+      bottomNavigationBar: recordBottomBar(context, actions),
       body: id == null || read == null
           ? const SizedBox.shrink()
           : Center(

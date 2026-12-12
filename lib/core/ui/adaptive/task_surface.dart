@@ -79,6 +79,13 @@ _TaskContainer _containerFor(TaskSize size, WindowClass windowClass) =>
 /// returns the one that is open instead of a second.
 final Map<Object, _TaskRoute<Object?>> _openTasks = {};
 
+/// The tasks on screen now, whatever their key.
+int _tasksOnScreen = 0;
+
+/// Whether a task is open (#4795): a record's page keeps its kind under it, so a resize never removes the page the
+/// task stands on, and the task with it.
+bool get taskOnScreen => _tasksOnScreen > 0;
+
 /// Opens [builder] as a task of [size] and resolves with what it pops.
 ///
 /// [sessionKey] names the task (for example its account, workspace and
@@ -133,6 +140,18 @@ class _TaskRoute<T> extends PopupRoute<T> {
 
   /// The container shown now; the scrim follows it.
   _TaskContainer container;
+
+  @override
+  void install() {
+    super.install();
+    _tasksOnScreen++;
+  }
+
+  @override
+  void dispose() {
+    _tasksOnScreen--;
+    super.dispose();
+  }
 
   @override
   final String barrierLabel;

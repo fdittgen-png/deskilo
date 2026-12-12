@@ -59,6 +59,9 @@ class FrInvoiceMentions extends InvoiceMentionsContribution {
   String get legalFormsSource => 'Service-Public.fr « Choisir une forme juridique » and INSEE\'s catégories juridiques des entreprises (nomenclature of legal categories); the association under the loi du 1er juillet 1901';
 
   @override
+  String get registrationExample => 'RCS Saint-Brieuc 680 357 910';
+
+  @override
   List<LegalFormEntry> get legalForms => const [
     LegalFormEntry(code: 'ei', abbreviation: 'EI', name: 'Entreprise individuelle'),
     LegalFormEntry(code: 'eurl', abbreviation: 'EURL', name: 'Entreprise unipersonnelle à responsabilité limitée', takesCapital: true),

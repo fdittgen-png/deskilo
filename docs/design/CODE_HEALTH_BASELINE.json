@@ -29,7 +29,7 @@
 
       "lib/features/workspace/domain/workspace_feature.dart": 580,
 
-      "lib/features/workspace/presentation/screens/members_screen.dart": 540,
+      "lib/features/workspace/presentation/screens/members_screen.dart": 530,
 
 
 
@@ -529,7 +529,6 @@
 
       "lib/features/profile/presentation/widgets/member_avatar.dart": 1,
 
-      "lib/features/workspace/presentation/screens/members_screen.dart": 1,
 
       "lib/features/workspace/presentation/screens/roles_screen.dart": 1,
 
@@ -595,7 +594,6 @@
     },
     "inlineRoute": {
 
-      "lib/features/money/presentation/screens/customer_quote_editor_screen.dart": 1,
 
       "lib/features/money/presentation/screens/vat_declarations_screen.dart": 1,
 
@@ -643,7 +641,6 @@
 
       "lib/features/members/presentation/widgets/member_money_card.dart": 3,
 
-      "lib/features/money/presentation/screens/customer_quote_editor_screen.dart": 1,
 
       "lib/features/money/presentation/screens/invoices_screen.dart": 1,
 
@@ -992,7 +989,7 @@
     {"id":"lib/core/demo/data/reservation_repository.dart#FakeReservationRepository.createSeries({required String workspaceId,String? seatId,String? deskId,String? officeId,String? levelId,required DateTime firstStart,required DateTime firstEnd,required SeriesPattern pattern,required DateTime until})","cog":0,"cyc":1,"len":22,"params":9},
     {"id":"lib/core/demo/demo_scope.dart#demoOverrides(DemoFixture fixture)","cog":3,"cyc":3,"len":151,"params":1},
     {"id":"lib/core/demo/seed/demo_decision_seed.dart#seedDemoDecisions(FakeEventRepository events,DateTime now)","cog":2,"cyc":3,"len":150,"params":2},
-    {"id":"lib/core/demo/seed/demo_money_seed.dart#seedDemoMoneyStory(DemoMoney money,DateTime now,List<Reservation> bookings)","cog":8,"cyc":7,"len":282,"params":3},
+    {"id":"lib/core/demo/seed/demo_money_seed.dart#seedDemoMoneyStory(DemoMoney money,DateTime now,List<Reservation> bookings)","cog":8,"cyc":7,"len":260,"params":3},
     {"id":"lib/core/demo/seed/demo_purchase_history_seed.dart#_paidBill(FakePurchaseRepository purchases,{required String id,required String reference,required DateTime received,required DateTime paidOn,required List<PurchaseLine> lines,String? supplierId,required String supplierName})","cog":0,"cyc":2,"len":62,"params":8},
     {"id":"lib/core/diagnostics/support_bundle.dart#SupportBundle.new({required DateTime from,required DateTime until,required SupportMode mode,required SupportPlatform platform,SupportEvidence? evidence,String appVersion,int? schemaVersion,Map<SupportCheck, SupportStatus> checks,Map<SupportSeverity, int>? eventCounts})","cog":9,"cyc":11,"len":59,"params":9},
     {"id":"lib/core/help/help_hint.dart#_HelpHintState.build(BuildContext context)","cog":19,"cyc":17,"len":202,"params":1},

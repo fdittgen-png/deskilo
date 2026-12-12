@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../application/issue_month.dart';
 import '../../application/issue_month_readiness.dart';
+import '../../domain/invoice_missing.dart';
 
 class MonthFlowState extends ChangeNotifier {
   MonthFlowState(Iterable<String> memberIds) : _selected = {...memberIds};
@@ -40,26 +41,53 @@ class MonthFlowState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// #4945 -- the customers without a name: never ticked, never issued, until they are named.
+  Set<String> _unnamed = const {};
+
+  /// Whether [memberId] cannot be issued yet: no name (#4945), or an essential the server names.
+  bool needsFix(String memberId) => _unnamed.contains(memberId) || _readiness.needsFix(memberId);
+
+  /// What [memberId] still lacks, as the server's stable keys; a missing name first.
+  List<String> customerMissing(String memberId) => [
+    if (_unnamed.contains(memberId)) InvoiceMissing.buyerName.wire,
+    for (final k in _readiness.customerMissing(memberId))
+      if (!_unnamed.contains(memberId) || k != InvoiceMissing.buyerName.wire) k,
+  ];
+
+  /// How many customers cannot be issued yet.
+  int get needsFixCount => {..._unnamed, for (final id in _readiness.lines.keys) if (_readiness.needsFix(id)) id}.length;
+
+  /// #4945 -- the customers whose name is blank, as last read: unticked; a customer named since is ticked again.
+  void unnamedAre(Set<String> memberIds) {
+    _unnamed = {...memberIds};
+    _settle({..._unnamed, ..._blocked, ..._readiness.lines.keys});
+    notifyListeners();
+  }
+
   /// One customer's readiness arrived. Whoever needs a fix cannot be ticked
   /// and is unticked; whoever WAS blocked and no longer is, is ticked again.
   /// Any other read leaves the person's own choice alone: a deliberate
   /// untick is never undone by a read arriving late or by a re-read.
   void readinessArrived(String memberId, LineReadiness readiness) {
     _readiness = _readiness.with_(memberId, readiness);
-    for (final id in _readiness.lines.keys) {
-      if (_readiness.needsFix(id)) {
+    _settle(_readiness.lines.keys);
+    notifyListeners();
+  }
+
+  void _settle(Iterable<String> ids) {
+    for (final id in ids.toList()) {
+      if (needsFix(id)) {
         _selected.remove(id);
         _blocked.add(id);
       } else if (_blocked.remove(id)) {
         _selected.add(id);
       }
     }
-    notifyListeners();
   }
 
   /// Ticks or unticks a customer; a customer who needs a fix stays unticked.
   void toggle(String memberId, {required bool on}) {
-    if (_busy || _readiness.needsFix(memberId)) return;
+    if (_busy || needsFix(memberId)) return;
     on ? _selected.add(memberId) : _selected.remove(memberId);
     notifyListeners();
   }
@@ -67,7 +95,7 @@ class MonthFlowState extends ChangeNotifier {
   /// Ticks every free customer, or none when they all were ticked.
   void toggleAll(Iterable<String> free) {
     if (_busy) return;
-    final ids = free.toList();
+    final ids = [for (final id in free) if (!needsFix(id)) id];
     final all = ids.isNotEmpty && ids.every(_selected.contains);
     _selected
       ..clear()
