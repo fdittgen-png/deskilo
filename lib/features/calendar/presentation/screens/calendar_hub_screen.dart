@@ -54,7 +54,10 @@ import 'calendar_hub/calendar_step_bar.dart';
 /// exactly what the server allows for THAT member; a kind the server declines comes back LOCKED and is shown as
 /// such (#719).
 class CalendarHubScreen extends ConsumerStatefulWidget {
-  const CalendarHubScreen({super.key, this.deskAlerts});
+  const CalendarHubScreen({super.key, this.deskAlerts, this.deskDay, this.onDeskDay});
+
+  final DateTime? deskDay;
+  final ValueChanged<DateTime>? onDeskDay;
 
   /// #4056 — at the desk, whose own header chooses the view and takes a
   /// request for the alerts: whether they are shown (no view bar here).
@@ -87,7 +90,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
   @override
   void initState() {
     super.initState();
-    final today = _today;
+    final today = widget.deskDay ?? _today;
     _from = today;
     _to = today;
     _selection = CalendarSelection(view: CalendarView.agenda, anchor: today, firstWeekday: weekStartOf(ref.read(appFormatProvider)));
@@ -99,6 +102,14 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
       if (widget.deskAlerts == null) _stopView = listenForAddressed(context, hubViewOfAddress, _showAddressed);
       _stopMember = listenForAddressed(context, memberOfAddress, (id) => _whose(id, {CalendarKind.reservation})); // #4069 — "All bookings"
     });
+  }
+
+  @override
+  void didUpdateWidget(CalendarHubScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.deskDay != oldWidget.deskDay && widget.deskDay != null) {
+      _selection = _selection.withAnchor(widget.deskDay!);
+    }
   }
 
   @override
@@ -196,6 +207,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
     if (picked != null) {
       setState(() => _selection = _selection.withAnchor(picked));
       _recordDay(picked);
+      widget.onDeskDay?.call(picked);
     }
   }
 
@@ -404,7 +416,10 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
   }
 
   /// The step bar's arrows: one view back or forward.
-  void _step(int by) => _move(by < 0 ? 'previous' : 'next', () => _selection = _selection.shifted(by));
+  void _step(int by) {
+    _move(by < 0 ? 'previous' : 'next', () => _selection = _selection.shifted(by));
+    widget.onDeskDay?.call(_selection.anchor);
+  }
 
   bool Function(DateTime day)? get _isDayOpen {
     final weekdays = ref.watch(openWeekdaysProvider).value;

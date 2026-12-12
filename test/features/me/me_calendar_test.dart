@@ -73,7 +73,7 @@ class _Calendar implements MeCalendarRepository {
 }
 
 Future<({_Calendar calendar, List<String> opened, GoRouter router})> _pump(WidgetTester tester,
-    {List<MeCalendarItem>? items, Object? fail, Size size = _phone}) async {
+    {List<MeCalendarItem>? items, Object? fail, Size size = _phone, List<String>? records}) async {
   final calendar = _Calendar(items ?? _items)..failNext = fail;
   final opened = <String>[];
   final router = GoRouter(
@@ -81,7 +81,11 @@ Future<({_Calendar calendar, List<String> opened, GoRouter router})> _pump(Widge
     routes: [
       GoRoute(
         path: '/me/calendar',
-        builder: (_, _) => MeCalendarScreen(openBusiness: (_, _, id) async => opened.add(id)),
+        builder: (_, _) => MeCalendarScreen(
+          openBusiness: (_, _, id) async => opened.add(id),
+          // #4921 S9 -- a record opened by its kind and id, only where a test asks for it
+          openRecord: records == null ? null : (_, _, item) async => records.add(item.id),
+        ),
       ),
       GoRoute(path: '/account-activity', builder: (_, state) => Text('received ${state.uri.queryParameters['workspace']}')),
     ],
@@ -104,6 +108,42 @@ Finder _row(MeCalendarItem i) => find.byKey(ValueKey('me-calendar-item-${i.key}'
 Finder _chip(MeCalendarItem i) => find.byKey(ValueKey('me-calendar-desk-item-${i.key}'));
 
 void main() {
+  for (final size in [_phone, _desk]) {
+    testWidgets('a past Yoga class opens its own details at $size', (tester) async {
+      final yoga = _item('yoga-1', MeCalendarKind.attendedClass, 'ws-1', 'Studio',
+          _now.subtract(const Duration(hours: 1)), title: 'Yoga');
+      final result = await _pump(tester, items: [yoga], size: size);
+      await tester.tap(size == _desk ? _chip(yoga).first : _row(yoga));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      // #4921 S9 -- in Me's peek, with its place; a class taken has no roster to open
+      final peek = find.byKey(const ValueKey('me-calendar-peek'));
+      expect(find.descendant(of: peek, matching: find.text('Yoga')), findsOneWidget);
+      expect(find.descendant(of: peek, matching: find.text('Studio')), findsOneWidget);
+      expect(find.byKey(const ValueKey('me-calendar-peek-roster')), findsNothing);
+      expect(result.opened, isEmpty);
+      await tester.tap(find.byKey(const ValueKey('me-calendar-peek-close')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(peek, findsNothing);
+    });
+
+    testWidgets('a session taught opens in the peek, and its one action is the roster, at $size', (tester) async {
+      final taught = _item('session-7', MeCalendarKind.teaching, 'ws-1', 'Studio',
+          _now.subtract(const Duration(hours: 2)), title: 'Pilates');
+      final records = <String>[];
+      await _pump(tester, items: [taught], size: size, records: records);
+      await tester.tap(size == _desk ? _chip(taught).first : _row(taught));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.tap(find.byKey(const ValueKey('me-calendar-peek-roster')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(records, ['session-7']);
+      expect(find.byKey(const ValueKey('me-calendar-peek')), findsNothing);
+    });
+  }
+
   testWidgets('the day shows its dates from each business, an invoice received with its number and amount', (tester) async {
     await _pump(tester);
     for (final i in _items) {

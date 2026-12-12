@@ -3,6 +3,7 @@
 // #4718 -- what settles an obligation, as the server settles it: a reimbursement, an offset against an invoice, a
 // supplier's credit note applied to its bill, a reversal; each guarded by its revision, never beyond what remains,
 // and replayed under its request id.
+import '../../../codes/dk_code.dart';
 import 'demo_purchase_book.dart';
 import 'demo_purchase_rules.dart';
 import 'demo_purchases_domain.dart';
@@ -22,6 +23,9 @@ class DemoPurchaseSettlements {
     if (i < 0) throw StateError('unknown obligation');
     final o = _b.payables[i].obligation;
     if (o.revision != revision) throw StateError('stale revision');
+    if (o.state == ObligationState.held) {
+      throw demoRefused(DkCode.dkx10, 'this payable is held until a person who approves expenses releases it');
+    }
     if (!o.payable || cents <= 0 || cents > o.remainingCents) {
       throw StateError('the amount exceeds what remains of the claim');
     }
@@ -88,6 +92,31 @@ class DemoPurchaseSettlements {
     );
     _b.onOffset?.call(offset.invoiceId, offset.amountCents);
     return next;
+  }
+
+  /// #4968 -- releases a payable held for a variance, as release_purchase_hold_v1 does (DKX11, DKD01, DK409).
+  PurchaseObligation release(
+    String obligationId, {
+    required int revision,
+    required String reason,
+    required String requestId,
+  }) {
+    if (_b.settled[requestId] case final replay?) return replay;
+    if (reason.trim().isEmpty) throw demoRefused(DkCode.dkx11, 'state why the held payable is released');
+    final i = _b.row(obligationId);
+    if (i < 0) throw demoRefused(DkCode.dkx11, 'unknown payable');
+    final o = _b.payables[i].obligation;
+    if (o.state != ObligationState.held) throw demoRefused(DkCode.dkd01, 'this payable is not held');
+    if (o.revision != revision) throw demoRefused(DkCode.dk409, 'stale revision');
+    final next = demoRestate(
+      o,
+      paid: o.paidCents,
+      allocations: o.allocations,
+      state: ObligationState.open,
+      hold: ObligationHold(reason: o.hold.reason, expectedCents: o.hold.expectedCents, releaseReason: reason.trim()),
+    );
+    _b.store(i, next);
+    return _b.settled[requestId] = next;
   }
 
   PurchaseState applyCreditNote(String purchaseId, int revision) {

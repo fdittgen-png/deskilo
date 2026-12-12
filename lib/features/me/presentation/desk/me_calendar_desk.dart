@@ -448,7 +448,7 @@ class _DatePane extends StatelessWidget {
           leading: CircleAvatar(
             backgroundColor: color.withValues(alpha: meCalendarTint),
             foregroundColor: color,
-            child: Icon(calendarGroupIcon(meCalendarGroupOf(item.kind))),
+            child: Icon(meDateIcon(item.kind)),
           ),
           title: Text(meCalendarTitleOf(l10n, item), style: text.titleMedium),
           subtitle: kind.isEmpty || item.title.isEmpty ? null : Text(kind),
@@ -479,7 +479,9 @@ class _DatePane extends StatelessWidget {
           key: const ValueKey('me-calendar-date-open'),
           onPressed: () => onOpen(item),
           child: Text(
-            item.member
+            item.kind == MeCalendarKind.attendedClass || item.kind == MeCalendarKind.teaching
+                ? kind
+                : item.member
                 ? l10n.meCalendarOpenBusiness(item.business)
                 : l10n.meCalendarOpenReceived,
           ),

@@ -36,13 +36,16 @@ import '../../../core/ui/calendar/calendar_view_bar.dart';
 import '../../../core/ui/calendar/calendar_week_strip.dart';
 import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/kit/page_back_button.dart';
+import '../../sessions/presentation/class_directory_panel.dart';
 import '../application/me_meeting_commands.dart';
 import '../domain/me_calendar.dart';
 import '../domain/me_calendar_feed.dart';
 import '../domain/me_functions.dart';
 import '../providers/me_calendar_providers.dart';
 import 'desk/me_calendar_desk.dart';
+import 'kit/me_peek.dart';
 import 'me_calendar_feed_sheet.dart';
+import 'me_calendar_item_peek.dart';
 import 'me_calendar_rows.dart';
 import 'me_calendar_style.dart';
 import 'me_meeting_form.dart';
@@ -52,9 +55,14 @@ import 'me_meeting_sheet.dart';
 typedef OpenMeBusiness = Future<void> Function(BuildContext context, WidgetRef ref, String businessId);
 
 class MeCalendarScreen extends ConsumerStatefulWidget {
-  const MeCalendarScreen({super.key, required this.openBusiness});
+  const MeCalendarScreen({super.key, required this.openBusiness, this.openRecord, this.day});
+
+  final Future<void> Function(BuildContext, WidgetRef, MeCalendarItem)? openRecord;
 
   final OpenMeBusiness openBusiness;
+
+  /// #4921 S8 -- the day its address names (`?day=`, the command bar): the calendar moves to it.
+  final DateTime? day;
 
   @override
   ConsumerState<MeCalendarScreen> createState() => _MeCalendarScreenState();
@@ -69,8 +77,18 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
   /// At the desk: the key of the date shown beside the calendar (null: the day's dates).
   String? _picked;
 
-  CalendarSelection _current(DateTime today) =>
-      _selection ??= CalendarSelection(view: CalendarView.week, anchor: today, firstWeekday: weekStartOf(personalFormatOf(context)));
+  /// The day of the address last followed: a new one moves the calendar, the same one leaves the person's own moves.
+  DateTime? _linked;
+
+  CalendarSelection _current(DateTime today) {
+    final s = _selection ??= CalendarSelection(view: CalendarView.week, anchor: today, firstWeekday: weekStartOf(personalFormatOf(context)));
+    final day = widget.day;
+    if (day == null || day == _linked) return s;
+    _linked = day;
+    _day = day;
+    _picked = null;
+    return _selection = CalendarSelection(view: s.view, anchor: day, firstWeekday: s.firstWeekday);
+  }
 
   MeCalendarPeriod _period(CalendarSelection s) => switch (s.view) {
     CalendarView.month => (from: s.monthStart, to: s.monthEnd),
@@ -214,7 +232,13 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
                 picked: _picked,
                 onDay: _pickDay,
                 onFilter: _filter,
-                onPick: (i) => setState(() => _picked = i?.key),
+                onPick: (i) {
+                  if (i != null && (i.kind == MeCalendarKind.attendedClass || i.kind == MeCalendarKind.teaching)) {
+                    _open(i);
+                  } else {
+                    setState(() => _picked = i?.key);
+                  }
+                },
                 onOpen: _open,
                 onDraw: meetings ? (d) => unawaited(_newMeeting(d)) : null,
                 onMove: meetings ? (i, d) => unawaited(_move(i, d)) : null,
@@ -297,12 +321,39 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
   void _open(MeCalendarItem item) {
     if (item.kind == MeCalendarKind.meeting) {
       unawaited(showMeMeetingSheet(context, item.id));
+    } else if (item.kind == MeCalendarKind.attendedClass || item.kind == MeCalendarKind.teaching) {
+      unawaited(_openClass(item));
+    } else if (item.kind.received) {
+      unawaited(context.push(Uri(path: '/account-activity', queryParameters: {'workspace': item.businessId}).toString()));
+    } else if (item.member && widget.openRecord != null) {
+      unawaited(widget.openRecord!(context, ref, item));
     } else if (item.member) {
       unawaited(widget.openBusiness(context, ref, item.businessId));
-    } else {
-      // the documents a business sent the person, as they received them
-      unawaited(context.push(Uri(path: '/account-activity', queryParameters: {'workspace': item.businessId}).toString()));
     }
+  }
+
+  Future<void> _openClass(MeCalendarItem item) async {
+    // A class key names a booking. A teaching key names the session itself.
+    final title = meCalendarTitleOf(context.l10n, item);
+    if (item.kind == MeCalendarKind.attendedClass && item.at.isAfter(ref.read(clockProvider).now())) {
+      await MePeek.show<void>(
+        context,
+        builder: (_) => classDirectoryBody(workspace: null, title: title, booking: item.id),
+      );
+      if (mounted) ref.invalidate(meCalendarProvider);
+      return;
+    }
+    // #4921 S9 -- seen in Me's peek, as every Me item is; a session taught offers its roster
+    final roster = widget.openRecord;
+    await MePeek.show<void>(
+      context,
+      builder: (_) => MeCalendarItemPeek(
+        item: item,
+        onRoster: item.kind == MeCalendarKind.teaching && roster != null
+            ? () => unawaited(roster(context, ref, item))
+            : null,
+      ),
+    );
   }
 }
 

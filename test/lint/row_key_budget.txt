@@ -5,7 +5,7 @@
 8 lib/app/entry_intents.dart
 1 lib/app/resume_places.dart
 3 lib/app/route_policy.dart
-2 lib/app/routes/customer_quote_routes.dart
+1 lib/app/routes/customer_quote_routes.dart
 3 lib/app/routes/directory_routes.dart
 2 lib/app/routes/help_routes.dart
 2 lib/app/routes/mcp_routes.dart

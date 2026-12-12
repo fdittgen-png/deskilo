@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/backend_settings.dart';
+import '../../../core/demo/presentation/demo_environment.dart';
 import '../../../core/i18n/country_names.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/storage/space_prefs_store.dart';
@@ -26,6 +27,7 @@ import '../../workspace/providers/my_business_kind_providers.dart';
 import '../../workspace/providers/organisation_providers.dart';
 import '../application/me_spaces_layout.dart';
 import '../providers/space_prefs_provider.dart';
+import 'kit/me_tokens.dart';
 import 'me_other_houses.dart';
 import 'me_space_card.dart';
 import 'me_space_group_actions.dart';
@@ -178,7 +180,7 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
           itemCount: keys.length,
           onReorderItem: (from, to) => notifier.reorder(keys, from, to),
           proxyDecorator: (child, _, animation) => Material(
-            color: Colors.transparent,
+            color: MeTokens.none,
             elevation: 8,
             borderRadius: AppRadius.xxlAll,
             child: child,
@@ -223,6 +225,7 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
     final members = [for (final space in group) (space, _memberOf(space))];
     // #4168 — the kind the business set, named; none when it chose none.
     final kind = ref.watch(myBusinessKindsProvider).value?[group.first.id];
+    final demo = DemoEnvironment.maybeOf(context) != null;
     return MeWorkspaceRow(
       key: ValueKey('me-space-pair-${group.first.pairId.isEmpty ? group.first.id : group.first.pairId}'),
       dragIndex: dragIndex,
@@ -235,7 +238,8 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
         onRate: (stars) => notifier.rate(key, stars),
         // #4006 — a house stays in its organisation, in its order.
         onMoveToGroup: housed ? null : () => _groups.pick(context, key),
-        hostedOn: _hostedOn(l10n),
+        // #4832 -- the Demo lives on no server the person should see
+        hostedOn: demo ? null : _hostedOn(l10n),
         leave: [
           for (final (space, member) in members)
             SpaceLeaveItem(
@@ -254,7 +258,10 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
       ),
       // #4071 — every row says which kind it is, so a row's height does not
       // depend on whether the business has a test side.
-      environmentHint: group.any((s) => s.isDevelopment)
+      // #4832 -- a Demo business says Demo, never "real".
+      environmentHint: demo
+          ? l10n.demoSessionBadge
+          : group.any((s) => s.isDevelopment)
           ? l10n.meTestBusinessHint
           : l10n.uxRealSpaceHint,
       avatar: WorkspaceAvatar(workspace: group.first),

@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/calendar/calendar_item.dart' show CalendarGroup;
+import '../../../core/ui/calendar/calendar_group_style.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/me_calendar.dart';
 import 'kit/me_tokens.dart';
@@ -24,6 +25,13 @@ CalendarGroup meCalendarGroupOf(MeCalendarKind kind) => switch (kind) {
   MeCalendarKind.decision ||
   MeCalendarKind.meeting ||
   MeCalendarKind.unknown => CalendarGroup.activity,
+};
+
+IconData meDateIcon(MeCalendarKind kind) => switch (kind) {
+  MeCalendarKind.attendedClass => Icons.self_improvement,
+  MeCalendarKind.teaching => Icons.school_outlined,
+  MeCalendarKind.meeting => Icons.groups_outlined,
+  _ => calendarGroupIcon(meCalendarGroupOf(kind)),
 };
 
 /// What a kind of date is called; a kind this app does not know has no words.

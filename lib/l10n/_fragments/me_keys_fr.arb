@@ -1,0 +1,8 @@
+{
+  "meKeysSwitch": "Raccourcis à une touche",
+  "meKeysSwitchDetail": "Sur cet appareil. Désactivés, seules les touches avec Ctrl (⌘ sur Mac) répondent, comme Ctrl+K.",
+  "meCommandHint": "Lieux, personnes, un jour, une action",
+  "meCommandNewMessage": "Nouveau message",
+  "meCommandOpenDay": "L'agenda au {date}",
+  "meCommandNone": "Rien ne correspond à « {query} »"
+}
