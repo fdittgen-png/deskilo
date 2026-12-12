@@ -162,9 +162,9 @@ class DocumentsScreen extends ConsumerWidget {
     if (workspace == null) return;
     final draft = _AddDraft();
     final failed = l10n.workspaceGenericError;
-    final saved = await showAppFormSheet(
+    final saved = await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.documentsAdd,
         submitLabel: l10n.commonSave,
         submitKey: const ValueKey('document-save'),
@@ -172,7 +172,7 @@ class DocumentsScreen extends ConsumerWidget {
         validate: () => draft.problems(l10n),
         onSubmit: () async {
           final ok = await runGuarded(
-            context,
+            ref.context,
             domain: 'workspace',
             message: 'document add failed',
             errorText: failed,

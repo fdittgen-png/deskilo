@@ -126,7 +126,11 @@ class _DeskDayGridState extends State<DeskDayGrid> {
   Widget _track(BuildContext context, DeskGridEntry entry, DeskDayScale scale) {
     final place = entry.place;
     if (place == null) {
-      return SizedBox(width: scale.width, height: entry.height);
+      return SizedBox(
+        width: scale.width,
+        height: entry.height,
+        child: ColoredBox(color: Theme.of(context).colorScheme.surfaceContainerHigh),
+      );
     }
     final axis = widget.axis;
     final blocks = bookingsOfPlace(place, widget.bookings)

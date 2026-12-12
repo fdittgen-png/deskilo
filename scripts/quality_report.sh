@@ -30,6 +30,12 @@ fi
 status=0
 expected=$(grep -vE '^[[:space:]]*(#|$)' "$MANIFEST" | cut -d'|' -f1)
 conditional=$(grep -vE '^[[:space:]]*(#|$)' "$MANIFEST" | awk -F'|' '$4 == "conditional" {print $1}')
+# A coverage row may say `not_measured` only on a run the workflow ran without
+# coverage (TEST_COVERAGE=off: a dispatched train/* or check/* run). Any other
+# run, a pull request or master above all, keeps the coverage gate: there the
+# outcome is red.
+coverage_rows=$(grep -vE '^[[:space:]]*(#|$)' "$MANIFEST" | awk -F'|' '$4 == "coverage" {print $1}')
+not_measured_ok() { [ "${TEST_COVERAGE:-on}" = "off" ] && grep -qxF "$1" <<<"$coverage_rows"; }
 # #1446 C2 — a row may say `not_applicable` only for a job the checked-in
 # classifier stood down, and the classifier's own verdict travels as
 # report/classification.txt. A row claiming it without that evidence fails.
@@ -59,6 +65,12 @@ stood_down_row() {
           mark='⏭️ SKIPPED (waits on an earlier row)'
         else
           mark='❌ FAIL (did not run)'
+        fi ;;
+      not_measured)
+        if not_measured_ok "$name"; then
+          mark='➖ NOT MEASURED (train run without coverage)'
+        else
+          mark='❌ FAIL (not measured on a run that keeps coverage)'
         fi ;;
       not_applicable)
         if stood_down_row "$name"; then
@@ -135,6 +147,11 @@ while IFS='|' read -r name outcome detail; do
     skipped)
       if ! grep -qxF "$name" <<<"$conditional"; then
         echo "::error::'$name' did not run and is not conditional"
+        status=1
+      fi ;;
+    not_measured)
+      if ! not_measured_ok "$name"; then
+        echo "::error::'$name' was not measured, but this run keeps coverage"
         status=1
       fi ;;
     not_applicable)

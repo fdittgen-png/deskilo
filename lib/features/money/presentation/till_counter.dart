@@ -90,14 +90,15 @@ class _TillCounterState extends ConsumerState<TillCounter> {
 
   /// #4373 -- the till sells offline when the business has it on and a session is open on the till being used.
   void _configureOffline() {
-    final session = widget.till?.session;
-    if (session == null || !ref.read(tillOfflineEnabledProvider)) {
+    final till = widget.till;
+    final session = till?.session;
+    if (till == null || session == null || !ref.read(tillOfflineEnabledProvider)) {
       _session.configureOffline(null);
       return;
     }
     _session.configureOffline(
       TillOfflineKit(
-        queue: ref.read(tillOfflineQueueProvider(widget.workspaceId)),
+        queue: ref.read(tillOfflineQueueProvider((workspaceId: widget.workspaceId, tillId: till.id))),
         port: ref.read(tillOfflinePortProvider),
         currency: widget.currency,
         minorDigits: Currencies.minorDigits(widget.currency),
@@ -127,9 +128,12 @@ class _TillCounterState extends ConsumerState<TillCounter> {
 
   Future<void> _discardOffline() async {
     if (await confirmDiscardOffline(context)) {
-      await _session.discardOfflineStore();
+      await _session.discardOfflineStore(decidedBy: ref.read(tillOfflineDeciderProvider));
     }
   }
+
+  // #4962 -- unreadable offline data is repaired or dropped by a manager only (whoever lays out the tills)
+  bool get _tillManager => ref.watch(tillOfflineDeciderProvider) != null;
 
   /// Leaving with a sale that may have been made asks first: it stays waiting, and is not to be rung up again.
   Future<void> _asked(BuildContext context) async {
@@ -391,7 +395,11 @@ class _TillCounterState extends ConsumerState<TillCounter> {
                     offline: offline,
                     onSendOffline: () =>
                         unawaited(_session.reconnect(force: true)),
-                    onDiscardOffline: () => unawaited(_discardOffline()),
+                    onDiscardOffline: _tillManager ? () => unawaited(_discardOffline()) : null,
+                    onRepairOffline: _tillManager
+                        ? () => unawaited(_session.repairOfflineStore(decidedBy: ref.read(tillOfflineDeciderProvider)))
+                        : null,
+                    onReadOfflineAgain: () => unawaited(_session.readOfflineStoreAgain()),
                     onCard: () => unawaited(
                       _session.payCard().then(
                         (_) => mounted

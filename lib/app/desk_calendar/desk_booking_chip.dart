@@ -85,40 +85,44 @@ class DeskBookingChip extends StatelessWidget {
       selected: selected,
       label: '$label, $placeName, $range',
       excludeSemantics: true,
-      child: Material(
-        color: _tint(scheme),
-        shape: RoundedRectangleBorder(
-          borderRadius: AppRadius.smAll,
-          side: selected
-              ? BorderSide(color: scheme.primary, width: 2)
-              : BorderSide.none,
-        ),
-        clipBehavior: Clip.antiAlias,
-        // #4054 — a tapped booking takes the keyboard, so closing it gives
-        // the keyboard back to it.
-        child: _TapTakesFocus(
-          builder: (focus) => InkWell(
-          key: deskBookingKey(booking.id),
-          focusNode: focus,
-          onTap: () {
-            focus.requestFocus();
-            onOpen();
-          },
-          child: Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-              child: _Words(
-                id: booking.id,
-                range: showHours ? range : null,
-                label: label,
-                style: Theme.of(
-                  context,
-                ).textTheme.labelSmall?.copyWith(color: _ink(scheme)),
+      child: Tooltip(
+        message: '$label · $placeName\n$range',
+        excludeFromSemantics: true,
+        child: Material(
+          color: _tint(scheme),
+          shape: RoundedRectangleBorder(
+            borderRadius: AppRadius.mdAll,
+            side: selected ? BorderSide(color: scheme.primary, width: 2) : BorderSide.none,
+          ),
+          clipBehavior: Clip.antiAlias,
+          // Restore focus to the booking when its pane closes.
+          child: _TapTakesFocus(
+            builder: (focus) => InkWell(
+              key: deskBookingKey(booking.id),
+              focusNode: focus,
+              onTap: () {
+                focus.requestFocus();
+                onOpen();
+              },
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  border: BorderDirectional(start: BorderSide(color: _ink(scheme), width: AppSpacing.xs)),
+                ),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm, end: AppSpacing.xs),
+                    child: _Words(
+                      id: booking.id,
+                      range: showHours ? range : null,
+                      label: label,
+                      style: Theme.of(context).textTheme.labelMedium?.copyWith(color: _ink(scheme)),
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
-        ),
         ),
       ),
     );

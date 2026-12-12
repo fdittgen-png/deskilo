@@ -1,0 +1,274 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4906 -- the serial ports of a computer the app runs on natively: termios through FFI on macOS and Linux. Windows and
+// Android get their own implementation of the same interface; until then they have none here.
+import 'dart:async';
+import 'dart:ffi';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:meta/meta.dart' show visibleForTesting;
+
+import '../trace/trace_logger.dart';
+import 'usb_link_relay.dart';
+import 'usb_serial.dart';
+
+UsbSerialPorts? usbSerialPorts() =>
+    (Platform.isMacOS || Platform.isLinux) ? PosixSerialPorts() : null;
+
+/// #4906 -- a plain TCP connection of this computer to the installation: the board's TLS runs inside it, end to end.
+UsbLinkConnect? usbLinkConnect() =>
+    (host, port) async => _TcpSocket(await Socket.connect(host, port));
+
+class _TcpSocket implements UsbLinkSocket {
+  _TcpSocket(this._socket);
+
+  final Socket _socket;
+
+  @override
+  Stream<List<int>> get bytes => _socket;
+
+  @override
+  Future<void> add(List<int> data) async {
+    _socket.add(data);
+    await _socket.flush();
+  }
+
+  @override
+  Future<void> close() async {
+    await _socket.close();
+    _socket.destroy();
+  }
+}
+
+typedef _OpenC = Int32 Function(Pointer<Uint8> path, Int32 flags);
+typedef _OpenD = int Function(Pointer<Uint8> path, int flags);
+typedef _FdBufC = Int32 Function(Int32 fd, Pointer<Uint8> buf);
+typedef _FdBufD = int Function(int fd, Pointer<Uint8> buf);
+typedef _SetAttrC = Int32 Function(Int32 fd, Int32 when, Pointer<Uint8> buf);
+typedef _SetAttrD = int Function(int fd, int when, Pointer<Uint8> buf);
+typedef _RawC = Void Function(Pointer<Uint8> buf);
+typedef _RawD = void Function(Pointer<Uint8> buf);
+typedef _RwC = IntPtr Function(Int32 fd, Pointer<Uint8> buf, IntPtr n);
+typedef _RwD = int Function(int fd, Pointer<Uint8> buf, int n);
+// fcntl is variadic: its third argument must be passed as one (on arm64 a variadic argument goes on the stack)
+typedef _FcntlC = Int32 Function(Int32 fd, Int32 cmd, VarArgs<(Int32,)> arg);
+typedef _FcntlD = int Function(int fd, int cmd, int arg);
+typedef _CloseC = Int32 Function(Int32 fd);
+typedef _CloseD = int Function(int fd);
+typedef _ErrnoC = Pointer<Int32> Function();
+typedef _ErrnoD = Pointer<Int32> Function();
+typedef _MallocC = Pointer<Uint8> Function(IntPtr n);
+typedef _MallocD = Pointer<Uint8> Function(int n);
+typedef _FreeC = Void Function(Pointer<Uint8> p);
+typedef _FreeD = void Function(Pointer<Uint8> p);
+
+/// The C library calls a serial port needs, and the constants of this platform.
+@visibleForTesting
+class PosixLibc {
+  PosixLibc._(DynamicLibrary l)
+    : _open = l.lookupFunction<_OpenC, _OpenD>('open'),
+      _tcgetattr = l.lookupFunction<_FdBufC, _FdBufD>('tcgetattr'),
+      _tcsetattr = l.lookupFunction<_SetAttrC, _SetAttrD>('tcsetattr'),
+      _cfmakeraw = l.lookupFunction<_RawC, _RawD>('cfmakeraw'),
+      _read = l.lookupFunction<_RwC, _RwD>('read'),
+      _write = l.lookupFunction<_RwC, _RwD>('write'),
+      _close = l.lookupFunction<_CloseC, _CloseD>('close'),
+      _fcntl = l.lookupFunction<_FcntlC, _FcntlD>('fcntl'),
+      _malloc = l.lookupFunction<_MallocC, _MallocD>('malloc'),
+      _free = l.lookupFunction<_FreeC, _FreeD>('free'),
+      _errno = Platform.isMacOS
+          ? l.lookupFunction<_ErrnoC, _ErrnoD>('__error')
+          : l.lookupFunction<_ErrnoC, _ErrnoD>('__errno_location');
+
+  static final PosixLibc instance = PosixLibc._(DynamicLibrary.process());
+
+  final _OpenD _open;
+  final _FdBufD _tcgetattr;
+  final _SetAttrD _tcsetattr;
+  final _RawD _cfmakeraw;
+  final _RwD _read;
+  final _RwD _write;
+  final _CloseD _close;
+  final _FcntlD _fcntl;
+  final _MallocD _malloc;
+  final _FreeD _free;
+  final _ErrnoD _errno;
+
+  int open(Pointer<Uint8> path, int flags) => _open(path, flags);
+  int tcgetattr(int fd, Pointer<Uint8> attrs) => _tcgetattr(fd, attrs);
+  int tcsetattr(int fd, int when, Pointer<Uint8> attrs) =>
+      _tcsetattr(fd, when, attrs);
+  void cfmakeraw(Pointer<Uint8> attrs) => _cfmakeraw(attrs);
+  int read(int fd, Pointer<Uint8> buf, int n) => _read(fd, buf, n);
+  int write(int fd, Pointer<Uint8> buf, int n) => _write(fd, buf, n);
+  int close(int fd) => _close(fd);
+  Pointer<Uint8> malloc(int n) => _malloc(n);
+  void free(Pointer<Uint8> p) => _free(p);
+  int get errno => _errno().value;
+
+  /// The given descriptor made raw (`cfmakeraw`): no byte translated, echoed or taken as a signal. False when refused.
+  bool makeRaw(int fd) {
+    final attrs = malloc(256); // larger than termios on macOS and Linux: only the C library reads its fields
+    try {
+      if (tcgetattr(fd, attrs) != 0) return false;
+      cfmakeraw(attrs);
+      return tcsetattr(fd, 0, attrs) == 0;
+    } finally {
+      free(attrs);
+    }
+  }
+
+  /// The descriptor made non-blocking (`O_NONBLOCK` through `F_GETFL`/`F_SETFL`): a read with nothing to read returns at
+  /// once instead of holding the isolate. False when refused.
+  bool makeNonBlocking(int fd) {
+    final flags = _fcntl(fd, 3, 0);
+    if (flags < 0 || _fcntl(fd, 4, flags | _nonBlock) < 0) return false;
+    // read back: a read on a blocking descriptor would hold the isolate, where no timeout can end it
+    return (_fcntl(fd, 3, 0) & _nonBlock) != 0;
+  }
+
+  int get _nonBlock => Platform.isMacOS ? 0x0004 : 0x800;
+
+  /// `O_RDWR | O_NOCTTY | O_NONBLOCK`, as this platform spells them.
+  int get openFlags =>
+      Platform.isMacOS ? 0x0002 | 0x20000 | 0x0004 : 0x0002 | 0x100 | 0x800;
+
+  /// `EAGAIN`: nothing to read now.
+  int get again => Platform.isMacOS ? 35 : 11;
+
+  /// A C string of [s], to be freed with [free].
+  Pointer<Uint8> cString(String s) {
+    final bytes = Uint8List.fromList([...s.codeUnits, 0]);
+    final p = malloc(bytes.length);
+    p.asTypedList(bytes.length).setAll(0, bytes);
+    return p;
+  }
+}
+
+/// The ports of macOS (`/dev/cu.usbmodem*`, `/dev/cu.usbserial*`) and Linux (`/dev/ttyACM*`, `/dev/ttyUSB*`).
+@visibleForTesting
+class PosixSerialPorts implements UsbSerialPorts {
+  @override
+  List<String> list() {
+    final names = Platform.isMacOS
+        ? (String n) =>
+              n.startsWith('cu.usbmodem') || n.startsWith('cu.usbserial')
+        : (String n) => n.startsWith('ttyACM') || n.startsWith('ttyUSB');
+    try {
+      return [
+        for (final e in Directory('/dev').listSync())
+          if (names(e.uri.pathSegments.last)) e.path,
+      ]..sort();
+    } on FileSystemException catch (e, st) {
+      TraceLogger.instance.warn('devices', 'the serial ports cannot be listed', error: e, stackTrace: st);
+      return const [];
+    }
+  }
+
+  @override
+  UsbSerialPort open(String path) => PosixSerialPort.open(path);
+}
+
+/// One port opened raw: termios' `cfmakeraw`, so no byte is translated, echoed or taken as a signal.
+@visibleForTesting
+class PosixSerialPort implements UsbSerialPort {
+  PosixSerialPort._(this.path, this._fd) {
+    _poll = Timer.periodic(const Duration(milliseconds: 10), (_) => _drain());
+  }
+
+  /// Opens [path] raw and non-blocking; throws a [FileSystemException] when it cannot.
+  factory PosixSerialPort.open(String path) {
+    final c = PosixLibc.instance;
+    final p = c.cString(path);
+    final fd = c.open(p, c.openFlags);
+    c.free(p);
+    if (fd < 0) {
+      throw FileSystemException(
+        'the port cannot be opened (errno ${c.errno})',
+        path,
+      );
+    }
+    if (!c.makeRaw(fd)) {
+      final errno = c.errno;
+      c.close(fd);
+      throw FileSystemException('raw mode refused (errno $errno)', path);
+    }
+    return PosixSerialPort._(path, fd);
+  }
+
+  /// Wraps an already open descriptor (the tests' pseudo-terminal), made raw by its opener; made non-blocking here, or
+  /// a read with nothing to read would hold the isolate.
+  @visibleForTesting
+  PosixSerialPort.ofDescriptor(this.path, this._fd) {
+    if (!PosixLibc.instance.makeNonBlocking(_fd)) {
+      throw FileSystemException('the descriptor stays blocking', path);
+    }
+    _poll = Timer.periodic(const Duration(milliseconds: 10), (_) => _drain());
+  }
+
+  @override
+  final String path;
+  int _fd;
+  late final Timer _poll;
+  final _bytes = StreamController<List<int>>();
+  static const _chunk = 4096;
+
+  @override
+  Stream<List<int>> get bytes => _bytes.stream;
+
+  void _drain() {
+    if (_fd < 0) return;
+    final c = PosixLibc.instance;
+    final buf = c.malloc(_chunk);
+    try {
+      for (;;) {
+        final n = c.read(_fd, buf, _chunk);
+        if (n > 0) {
+          _bytes.add(Uint8List.fromList(buf.asTypedList(n)));
+          continue;
+        }
+        // nothing now: wait for the next tick; the end of the port (0, or an error other than EAGAIN): the cable is gone
+        if (n < 0 && c.errno == c.again) return;
+        unawaited(close());
+        return;
+      }
+    } finally {
+      c.free(buf);
+    }
+  }
+
+  @override
+  void write(List<int> data) {
+    if (_fd < 0) throw StateError('the port is closed');
+    final c = PosixLibc.instance;
+    final buf = c.malloc(data.length);
+    try {
+      buf.asTypedList(data.length).setAll(0, data);
+      var sent = 0;
+      while (sent < data.length) {
+        final n = c.write(_fd, buf + sent, data.length - sent);
+        if (n > 0) {
+          sent += n;
+        } else if (n < 0 && c.errno != c.again) {
+          throw FileSystemException(
+            'the board cannot be written to (errno ${c.errno})',
+            path,
+          );
+        }
+      }
+    } finally {
+      c.free(buf);
+    }
+  }
+
+  @override
+  Future<void> close() async {
+    if (_fd < 0) return;
+    _poll.cancel();
+    PosixLibc.instance.close(_fd);
+    _fd = -1;
+    // not awaited: a stream nobody listened to never delivers its end, and closing the port must not wait for it
+    unawaited(_bytes.close());
+  }
+}

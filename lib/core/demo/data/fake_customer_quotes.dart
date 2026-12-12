@@ -72,6 +72,17 @@ class FakeCustomerQuoteRepository extends DemoQuoteBook
   }) =>
       _seeds.accepted(workspaceId, index, decidedOn: decidedOn, source: source);
 
+  void seedDeclined(String workspaceId, {required DateTime decidedOn}) {
+    final quote = of(workspaceId).last;
+    _decisions.record(workspaceId, quote.id, QuoteDecisionInput(
+      accepted: false,
+      revision: quote.revisions.last.revision,
+      decidedOn: decidedOn,
+      source: 'email',
+      evidence: 'Project postponed by customer',
+    ));
+  }
+
   /// The id of the seeded quote [index] (0-based, in seed order).
   String seededId(String workspaceId, int index) => of(workspaceId)[index].id;
 

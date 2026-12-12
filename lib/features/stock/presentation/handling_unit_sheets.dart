@@ -31,8 +31,7 @@ String unitKindText(AppLocalizations l10n, HandlingUnitKind kind) => switch (kin
 
 /// A quantity typed in the member's format (1,5 or 1.5) as the exact text the server reads; what is no quantity is
 /// sent as typed, for the server to refuse.
-String _typed(BuildContext context, String raw) =>
-    stockQuantityOrNull(raw, locale: appFormatOf(context).locale)?.text ?? raw.trim();
+String _typed(String locale, String raw) => stockQuantityOrNull(raw, locale: locale)?.text ?? raw.trim();
 
 /// What a command of a unit answered, or the words of why it did not: null when it worked.
 Future<String?> _guard(AppLocalizations l10n, Future<void> Function() act) async {
@@ -57,6 +56,7 @@ Future<void> showMakeUnitSheet(
 }) {
   final l10n = context.l10n;
   final fields = FormControllers({'code': '', 'label': '', 'quantity': ''});
+  final locale = appFormatOf(context).locale; // #4943 -- read when the sheet opens
   final requestId = newRequestId();
   var kind = HandlingUnitKind.box;
   String? place = places.firstOrNull?.id;
@@ -77,7 +77,7 @@ Future<void> showMakeUnitSheet(
             labelCode: fields['label'].text.trim(),
             kind: kind,
             locationId: place ?? '',
-            lines: [UnitLineDraft(itemId: item ?? '', quantity: _typed(context, fields['quantity'].text))],
+            lines: [UnitLineDraft(itemId: item ?? '', quantity: _typed(locale, fields['quantity'].text))],
           ),
         );
         await onDone(made);
@@ -179,6 +179,7 @@ Future<void> showRepackSheet(
 }) {
   final l10n = context.l10n;
   final fields = FormControllers({'boxes': '2', 'each': ''});
+  final locale = appFormatOf(context).locale; // #4943 -- read when the sheet opens
   final requestId = newRequestId();
   final lines = [for (final l in detail.lines) if (l.pieces.isEmpty) l];
   HandlingUnitLine? line = lines.firstOrNull;
@@ -192,7 +193,7 @@ Future<void> showRepackSheet(
       onSubmit: () => _guard(l10n, () async {
         final l = line;
         final n = int.tryParse(fields['boxes'].text.trim()) ?? 0;
-        final each = stockQuantityOrNull(fields['each'].text, locale: appFormatOf(context).locale);
+        final each = stockQuantityOrNull(fields['each'].text, locale: locale);
         if (each == null) throw const StockConfigRefused('each', StockRefusal.quantityInvalid);
         var total = ExactQuantity.zero;
         for (var i = 0; i < n; i++) {

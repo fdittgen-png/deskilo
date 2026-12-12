@@ -418,6 +418,10 @@ List<Override> demoMySessionsOverride(DemoMoney money, String Function() memberI
   required String Function(String workspaceId) nameOf,
   required String? Function(String workspaceId) zoneOf,
 }) => [
+  classDirectoryProvider.overrideWith((ref, selected) => InMemoryClassDirectory(
+    _demoSessionBookingOf(money, money.clock), money.clock, selected ?? workspaceId, nameOf, memberId,
+    manager: selected != null,
+  )),
   mySessionsRepositoryProvider.overrideWithValue(InMemoryMySessions(
     items: () => _demoMySessions(money, memberId(), workspaceId: workspaceId, workspaceName: nameOf(workspaceId)),
     zoneOf: zoneOf,
