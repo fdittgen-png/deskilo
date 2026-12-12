@@ -18,6 +18,7 @@
 // report (bi_overview_layout.dart), so two people's layouts are independent
 // and it survives a restart; without one, the registry's grouped layout.
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart' show OrdinalSortKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -26,6 +27,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/dashboard_grid.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
@@ -150,33 +152,60 @@ class _WorkspaceOverviewScreenState
           // #4168 — a business without places opens on its own entries.
           if (!features.contains(WorkspaceFeature.placeBooking) && entries.isNotEmpty)
             BusinessEntriesCard(entries: entries),
-          heading(l10n.overviewNeedsAttention, 'overview-attention'),
-          if (workspace != null &&
-              modules.any((m) => m.id == _pendingActions))
-            _SpacePending(workspaceId: workspace.id),
-          ..._attentionRows(attentionAsync),
-          if (modules.isNotEmpty) ...[
-            heading(l10n.overviewIndicators, 'overview-indicators'),
-            if (workspace != null)
-              ..._indicators(
-                workspace.id,
-                modules,
-                views,
-                canCustomize: canCustomize,
-              ),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                key: const ValueKey('overview-all-indicators'),
-                onPressed: () => context.push(Routes.bi),
-                icon: const Icon(Icons.insights_outlined),
-                label: Text(l10n.overviewAllIndicators),
-              ),
-            ),
-          ],
+          ..._attentionAndFigures(
+            attention: [
+              heading(l10n.overviewNeedsAttention, 'overview-attention'),
+              if (workspace != null && modules.any((m) => m.id == _pendingActions))
+                _SpacePending(workspaceId: workspace.id),
+              ..._attentionRows(attentionAsync),
+            ],
+            figures: [
+              if (modules.isNotEmpty) ...[
+                heading(l10n.overviewIndicators, 'overview-indicators'),
+                if (workspace != null) ..._indicators(workspace.id, modules, views, canCustomize: canCustomize),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    key: const ValueKey('overview-all-indicators'),
+                    onPressed: () => context.push(Routes.bi),
+                    icon: const Icon(Icons.insights_outlined),
+                    label: Text(l10n.overviewAllIndicators),
+                  ),
+                ),
+              ],
+            ],
+          ),
         ],
       ),
     );
+  }
+
+  /// #4935 -- from the large window class the figures and what needs the person stand side by side, what needs the
+  /// person on the right yet first for a screen reader and the keyboard; below it, what needs the person comes first,
+  /// above the figures.
+  List<Widget> _attentionAndFigures({required List<Widget> attention, required List<Widget> figures}) {
+    if (figures.isEmpty || WindowClass.of(context).index < WindowClass.large.index) return [...attention, ...figures];
+    Widget column(List<Widget> children, double order) => FocusTraversalOrder(
+      order: NumericFocusOrder(order),
+      child: Semantics(
+        sortKey: OrdinalSortKey(order),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+      ),
+    );
+    return [
+      FocusTraversalGroup(
+        policy: OrderedTraversalPolicy(),
+        child: Row(
+          key: const ValueKey('overview-side-by-side'),
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(flex: 2, child: column(figures, 1)),
+            const SizedBox(width: AppSpacing.lg),
+            Expanded(child: column(attention, 0)),
+          ],
+        ),
+      ),
+    ];
   }
 
   /// What needs the person: loading, the rows, "nothing" only for a read that
