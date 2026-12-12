@@ -37152,7 +37152,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionPractitionerEdit => 'Edit the practitioner';
 
   @override
+  String get sessionPractitionerMemberTaken =>
+      'This member is already a practitioner of the studio.';
+
+  @override
   String get sessionPractitionerName => 'Name shown';
+
+  @override
+  String get sessionPractitionerNameTaken =>
+      'Another practitioner in use already has this name.';
 
   @override
   String get sessionPractitionerNew => 'New practitioner';
