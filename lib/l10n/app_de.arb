@@ -5441,6 +5441,19 @@
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
+  "demoExampleConsultancy": "Die Arbeit einer Beratung verfolgen",
+  "demoExampleConsultancyWho": "Als Mitglied einer Beratung",
+  "demoExampleCoworking": "Einen Schreibtisch für morgen buchen",
+  "demoExampleCoworkingWho": "Als Mitglied eines Coworking-Space",
+  "demoExamplePersonal": "Ihre eigenen Buchungen und Rechnungen, in jedem Bereich",
+  "demoExamplePersonalWho": "Als Mitglied mehrerer Betriebe",
+  "demoExamplePractice": "Die Termine des Tages sehen",
+  "demoExamplePracticeWho": "Als Inhaber einer Praxis",
+  "demoExampleShop": "Den Bestand finden und zählen",
+  "demoExampleShopWho": "Als Mitglied eines Lebensmittelladens",
+  "demoExampleStudio": "Die Kurse der Woche planen",
+  "demoExampleStudioWho": "Als Inhaber eines Studios",
+  "demoExamplesTitle": "Oder mit einem Beispiel beginnen",
   "demoNewVersion": "Seit dem Öffnen dieser Seite wurde eine neue Version von DesKilo veröffentlicht. Laden Sie die Seite neu, um die Demo zu öffnen.",
   "demoOrganisationBody": "Diese Demo ist eine Organisation: {organisation}, mit Häusern in {countries, plural, one{{countries} Land} other{{countries} Ländern}} und {currencies, plural, one{{currencies} Währung} other{{currencies} Währungen}}. Jedes Haus behält die Regeln seines Landes und seine eigene Währung; nichts wird über sie hinweg addiert.",
   "@demoOrganisationBody": {
@@ -14240,6 +14253,7 @@
   "@masterDataNoVat": {
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataNoVat"
   },
+  "masterDataNumberSequencesDesc": "Wie jedes Journal seine Belege nummeriert: Präfix, Datum, Stellen und Neustart",
   "masterDataPaymentTermProfilesDesc": "Wann Rechnungen fällig sind: Ihre Profile, eines davon der Standard.",
   "@masterDataPaymentTermProfilesDesc": {
     "description": "#4522 payment-term profiles: masterDataPaymentTermProfilesDesc"
@@ -14681,6 +14695,10 @@
     "description": "#4735 the Me calendar's page and menu entry"
   },
   "meCalendarUndo": "Rückgängig",
+  "meCommandHint": "Orte, Personen, ein Tag, eine Aktion",
+  "meCommandNewMessage": "Neue Nachricht",
+  "meCommandNone": "Nichts passt zu „{query}“",
+  "meCommandOpenDay": "Der Kalender am {date}",
   "meCommitmentBooked": "Gebucht",
   "meCommitmentCancelBy": "Kostenlose Stornierung bis {time}",
   "meCommitmentKindSession": "Kurs",
@@ -14745,6 +14763,8 @@
   "meInvitationBody": "Treten Sie dem Ort bei, der Sie eingeladen hat",
   "meInvitationTitle": "Ich habe einen Einladungscode",
   "meJoinSpace": "Mit Code beitreten",
+  "meKeysSwitch": "Einzeltasten-Kürzel",
+  "meKeysSwitchDetail": "Auf diesem Gerät. Aus: Nur Tasten mit Strg (⌘ auf dem Mac) reagieren, etwa Strg+K.",
   "meLeaveAction": "Diesen Ort verlassen",
   "meLeaveBody": "Sie sind dann kein Mitglied mehr. Ihre Buchungen, Rechnungen und Nachrichten bleiben beim Betrieb. Um auch Ihre Daten zu löschen, nutzen Sie Datenschutz.",
   "meLeaveDone": "Sie haben {name} verlassen.",
@@ -23878,18 +23898,28 @@
   "shopTypeFlorist": "Blumenladen",
   "shopTypeGrocery": "Lebensmittelgeschäft",
   "shortcutClose": "Schließen",
+  "shortcutDeclineItem": "Einladung ablehnen",
+  "shortcutDoItem": "Tun, worum der Eintrag bittet",
   "shortcutFilter": "Diese Liste filtern",
+  "shortcutGoCalendar": "Zum Kalender wechseln",
+  "shortcutGoDiscover": "Zu Entdecken wechseln",
+  "shortcutGoMessages": "Zu den Nachrichten wechseln",
+  "shortcutGoPlaces": "Zu meinen Orten wechseln",
+  "shortcutGoToday": "Zu Heute wechseln",
   "shortcutKeys": "Die Tasten dieser Seite",
   "shortcutKeysTitle": "Tastaturtasten",
   "shortcutNew": "Neu",
+  "shortcutNextItem": "Nächster Eintrag",
   "shortcutNextPeriod": "Nächster Tag, nächste Woche oder nächster Monat",
   "shortcutOpenCalendar": "Kalender eines Datumsfelds öffnen",
+  "shortcutPreviousItem": "Vorheriger Eintrag",
   "shortcutPreviousPeriod": "Voriger Tag, vorige Woche oder voriger Monat",
   "shortcutPreviousStep": "Zum vorherigen Schritt zurück",
   "shortcutPrint": "Das Dokument dieser Seite",
   "shortcutRedo": "Wiederholen",
   "shortcutSave": "Speichern",
   "shortcutSearch": "Seite, Aktion oder Eintrag finden",
+  "shortcutSnoozeItem": "Morgen erinnern",
   "shortcutSubmit": "Speichern oder senden",
   "shortcutToday": "Zu heute springen",
   "shortcutUndo": "Rückgängig",
@@ -28414,6 +28444,7 @@
       }
     }
   },
+  "tillOfflineReportSession": "Sitzung offline seit {since}",
   "tillOfflineReportTitle": "Offline-Verkäufe gesendet",
   "@tillOfflineReportTitle": {
     "description": "#4373 the answer of the send: title"

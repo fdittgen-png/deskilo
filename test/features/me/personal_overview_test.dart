@@ -25,6 +25,7 @@ import 'package:deskilo/features/reservations/domain/my_reservations_composition
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -753,6 +754,32 @@ void main() {
       await tester.pumpAndSettle();
       expect(_key(row), findsOneWidget);
       expect(snoozes.until, isEmpty);
+    });
+
+    // #4921 S8 -- the row's keys: S reminds tomorrow, E does what it asks, wherever the keyboard is in the row.
+    testWidgets('S on a Needs-you row moves it to tomorrow; E does its verb', (tester) async {
+      final documents = FakeAccountActivityRepository()
+        ..financeOverview = FinanceOverview(invoices: [invoice('eur', ws: 'One', due: DateTime(2999))]);
+      final snoozes = _Snoozes();
+      final router = await _pump(tester, documents: documents, snoozes: snoozes);
+      const verb = 'me-overview-verb-document|ws-One|eur';
+      Future<void> focusRow() async {
+        await tester.ensureVisible(_key(verb));
+        Focus.of(tester.element(find.descendant(of: _key(verb), matching: find.text('Pay')))).requestFocus();
+        await tester.pump();
+      }
+
+      await focusRow();
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyS);
+      await tester.pumpAndSettle();
+      expect(snoozes.until.keys, ['document|ws-One|eur']);
+      await tester.tap(_key('me-overview-snooze-undo'));
+      await tester.pumpAndSettle();
+      await focusRow();
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+      await tester.pumpAndSettle();
+      // the verb's own way: the finances, which the personal shell keeps under My data
+      expect(router.state.uri.path, '/me/data');
     });
 
     testWidgets('an item snoozed until a time that has come shows again', (tester) async {

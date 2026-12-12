@@ -15147,6 +15147,84 @@ abstract class AppLocalizations {
   /// **'The demo is not available in this workspace.'**
   String get demoEntryUnavailable;
 
+  /// #4952 the Demo entry's examples: demoExampleConsultancy
+  ///
+  /// In en, this message translates to:
+  /// **'Follow a consultancy\'s work'**
+  String get demoExampleConsultancy;
+
+  /// #4952 the Demo entry's examples: demoExampleConsultancyWho
+  ///
+  /// In en, this message translates to:
+  /// **'As a member of a consultancy'**
+  String get demoExampleConsultancyWho;
+
+  /// #4952 the Demo entry's examples: demoExampleCoworking
+  ///
+  /// In en, this message translates to:
+  /// **'Book a desk for tomorrow'**
+  String get demoExampleCoworking;
+
+  /// #4952 the Demo entry's examples: demoExampleCoworkingWho
+  ///
+  /// In en, this message translates to:
+  /// **'As a member of a coworking space'**
+  String get demoExampleCoworkingWho;
+
+  /// #4952 the Demo entry's examples: demoExamplePersonal
+  ///
+  /// In en, this message translates to:
+  /// **'Your own bookings and bills, in every space'**
+  String get demoExamplePersonal;
+
+  /// #4952 the Demo entry's examples: demoExamplePersonalWho
+  ///
+  /// In en, this message translates to:
+  /// **'As a member of several businesses'**
+  String get demoExamplePersonalWho;
+
+  /// #4952 the Demo entry's examples: demoExamplePractice
+  ///
+  /// In en, this message translates to:
+  /// **'See the day\'s appointments'**
+  String get demoExamplePractice;
+
+  /// #4952 the Demo entry's examples: demoExamplePracticeWho
+  ///
+  /// In en, this message translates to:
+  /// **'As the owner of a practice'**
+  String get demoExamplePracticeWho;
+
+  /// #4952 the Demo entry's examples: demoExampleShop
+  ///
+  /// In en, this message translates to:
+  /// **'Find and count the stock'**
+  String get demoExampleShop;
+
+  /// #4952 the Demo entry's examples: demoExampleShopWho
+  ///
+  /// In en, this message translates to:
+  /// **'As a member of a grocery shop'**
+  String get demoExampleShopWho;
+
+  /// #4952 the Demo entry's examples: demoExampleStudio
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the week\'s classes'**
+  String get demoExampleStudio;
+
+  /// #4952 the Demo entry's examples: demoExampleStudioWho
+  ///
+  /// In en, this message translates to:
+  /// **'As the owner of a studio'**
+  String get demoExampleStudioWho;
+
+  /// #4952 the Demo entry's examples: demoExamplesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Or start with an example'**
+  String get demoExamplesTitle;
+
   /// #4831 the demo cannot load because a new build was published since the page was opened.
   ///
   /// In en, this message translates to:
@@ -37527,6 +37605,12 @@ abstract class AppLocalizations {
   /// **'No VAT'**
   String get masterDataNoVat;
 
+  /// #4996 the number sequences card on the Master data page
+  ///
+  /// In en, this message translates to:
+  /// **'How each journal numbers its documents: prefix, date, digits and restart'**
+  String get masterDataNumberSequencesDesc;
+
   /// #4522 payment-term profiles: masterDataPaymentTermProfilesDesc
   ///
   /// In en, this message translates to:
@@ -39747,6 +39831,30 @@ abstract class AppLocalizations {
   /// **'Undo'**
   String get meCalendarUndo;
 
+  /// #4921 the command bar's field: what it finds
+  ///
+  /// In en, this message translates to:
+  /// **'Places, people, a day, an action'**
+  String get meCommandHint;
+
+  /// #4921 the command bar: the action that writes a new message
+  ///
+  /// In en, this message translates to:
+  /// **'New message'**
+  String get meCommandNewMessage;
+
+  /// #4921 the command bar: nothing matches what the person typed
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches “{query}”'**
+  String meCommandNone(String query);
+
+  /// #4921 the command bar: opens the calendar on the day typed in
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar on {date}'**
+  String meCommandOpenDay(String date);
+
   /// #3634 Me Next up: the state chip of a class still to come that the person holds a place in
   ///
   /// In en, this message translates to:
@@ -40112,6 +40220,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Join with a code'**
   String get meJoinSpace;
+
+  /// #4921 the Me functions card: the device switch for keys without Ctrl (WCAG 2.1.4)
+  ///
+  /// In en, this message translates to:
+  /// **'Single-key shortcuts'**
+  String get meKeysSwitch;
+
+  /// #4921 under the single-key switch: it is this device's, and what still answers when off
+  ///
+  /// In en, this message translates to:
+  /// **'On this device. Off, only keys with Ctrl (⌘ on a Mac) answer, such as Ctrl+K.'**
+  String get meKeysSwitchDetail;
 
   /// Menu item and confirm button: leave this space.
   ///
@@ -65989,11 +66109,53 @@ abstract class AppLocalizations {
   /// **'Close'**
   String get shortcutClose;
 
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Decline the invitation'**
+  String get shortcutDeclineItem;
+
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Do what the item asks'**
+  String get shortcutDoItem;
+
   /// #3610 a line of the keys overlay: what the key does
   ///
   /// In en, this message translates to:
   /// **'Filter this list'**
   String get shortcutFilter;
+
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the calendar'**
+  String get shortcutGoCalendar;
+
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Discover'**
+  String get shortcutGoDiscover;
+
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the messages'**
+  String get shortcutGoMessages;
+
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Go to my places'**
+  String get shortcutGoPlaces;
+
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Today'**
+  String get shortcutGoToday;
 
   /// #3610 a line of the keys overlay: what the key does
   ///
@@ -66013,6 +66175,12 @@ abstract class AppLocalizations {
   /// **'New'**
   String get shortcutNew;
 
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Next item'**
+  String get shortcutNextItem;
+
   /// #3626 a line of the keys overlay: what the calendar key does
   ///
   /// In en, this message translates to:
@@ -66024,6 +66192,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open a date field\'s calendar'**
   String get shortcutOpenCalendar;
+
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Item before'**
+  String get shortcutPreviousItem;
 
   /// #3626 a line of the keys overlay: what the calendar key does
   ///
@@ -66060,6 +66234,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Find a page, an action or a record'**
   String get shortcutSearch;
+
+  /// #4921 a line of the keys overlay: what the Me key does
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me tomorrow'**
+  String get shortcutSnoozeItem;
 
   /// #3610 a line of the keys overlay: what the key does
   ///
@@ -78333,6 +78513,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sale {seq} was refused: {reason} Its cash stays in the drawer count.'**
   String tillOfflineReportRefused(int seq, String reason);
+
+  /// #4941 the answer of the send: the heading of one till session, named by when it went offline
+  ///
+  /// In en, this message translates to:
+  /// **'Session offline since {since}'**
+  String tillOfflineReportSession(String since);
 
   /// #4373 the answer of the send: title
   ///
