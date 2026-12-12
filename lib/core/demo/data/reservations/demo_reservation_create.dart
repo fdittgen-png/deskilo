@@ -125,6 +125,8 @@ class DemoReservationCreate {
     if ((seatId == null) == (levelId == null)) {
       throw StateError('exactly one of seat or level required');
     }
+    // #4842: admin_create_reservation_for asks the same booking contract (never a walk-up).
+    _b.enforceBookingRules(startsAt, endsAt, walkUp: false);
     if (_b.overlapsActive(seatId, null, startsAt, endsAt)) {
       throw StateError('conflict');
     }
