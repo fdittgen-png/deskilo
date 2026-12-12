@@ -72,7 +72,7 @@ bool demoTseOffered(String? country) {
 }
 
 /// #4833 -- whether a business with [featureFlags] issues invoices, the feature resolved as the app resolves it.
-bool demoIssuesInvoices(Map<String, dynamic> featureFlags) =>
+bool demoIssuesInvoices(Map<String, Object?> featureFlags) =>
     resolveEnabledFeatures(featureFlags).contains(WorkspaceFeature.invoicing);
 
 /// ws-2: exactly what a space created today is given, and the German TSE at its till with what that needs (#4369): the
