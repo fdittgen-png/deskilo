@@ -49765,6 +49765,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String tillOfflineReportSession(String since) {
+    return 'Session hors ligne depuis $since';
+  }
+
+  @override
   String get tillOfflineReportTitle => 'Ventes hors ligne envoyées';
 
   @override

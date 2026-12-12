@@ -28427,6 +28427,7 @@
       }
     }
   },
+  "tillOfflineReportSession": "Sesión sin conexión desde {since}",
   "tillOfflineReportTitle": "Ventas sin conexión enviadas",
   "@tillOfflineReportTitle": {
     "description": "#4373 the answer of the send: title"
