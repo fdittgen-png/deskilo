@@ -312,9 +312,6 @@ String? _bankSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'bank.import_max_bytes' => l10n.settingHintBankImportMaxBytes,
       'bank.import_max_lines' => l10n.settingHintBankImportMaxLines,
       'bank.match_window_days' => l10n.settingHintBankMatchWindowDays,
-      'quotes.default_validity_days' => l10n.settingHintQuoteDefaultValidity,
-      'quotes.max_validity_days' => l10n.settingHintQuoteMaxValidity,
-      'quotes.line_number_step' => l10n.settingHintQuoteLineNumberStep,
       'records.hosting_country' => l10n.settingHintRecordsHostingCountry,
       'records.invoice_originals_sweep' => l10n.settingHintRecordsInvoiceOriginalsSweep,
       'business.kind' => l10n.settingHintBusinessKind,
@@ -332,6 +329,14 @@ String? _bankSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'security.badge_identify_per_source_limit' => l10n.settingHintSecurityBadgeIdentifyPerSourceLimit,
       'privacy.member_self_service' => l10n.settingHintPrivacyMemberSelfService,
       'purchase.item_cost_method' => l10n.settingHintPurchaseItemCostMethod,
+      _ => _quoteSettingHint(l10n, key),
+    };
+
+/// #4291, #4996 -- the quotes' settings.
+String? _quoteSettingHint(AppLocalizations l10n, String key) => switch (key) {
+      'quotes.default_validity_days' => l10n.settingHintQuoteDefaultValidity,
+      'quotes.max_validity_days' => l10n.settingHintQuoteMaxValidity,
+      'quotes.line_number_step' => l10n.settingHintQuoteLineNumberStep,
       _ => _shopSettingHint(l10n, key),
     };
 
