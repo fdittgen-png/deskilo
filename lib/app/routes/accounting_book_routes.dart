@@ -22,7 +22,7 @@ List<RouteBase> accountingBookRoutes(RouteEnv env) => [
         to: '/money',
       ),
     ),
-    builder: (context, state) => SpaceRentalScreen(rent: state.uri.queryParameters['mode'] == 'rent'),
+    builder: (context, state) => SpaceRentalScreen(rent: spaceRentalRentsOut(state.uri)),
   ),
   // #4645 — the chart of accounts, a page of its own.
   GoRoute(

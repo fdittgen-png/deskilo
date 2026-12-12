@@ -42434,6 +42434,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get spaceRentalPerHalfDay => 'Pro Halbtag';
 
   @override
+  String get spaceRentalPlaceToRent => 'Mietobjekt';
+
+  @override
   String spaceRentalPrices(String prices) {
     return 'Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit: $prices';
   }
@@ -42483,6 +42486,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String spaceRentalUsesParent(String parent) {
     return 'Übernimmt die Preise von $parent';
   }
+
+  @override
+  String get spaceRentalWholeSite => 'Ganzer Standort';
 
   @override
   String get spaceRunByAssociation => 'Betrieben von einem Verein';

@@ -54431,6 +54431,10 @@
   "@spaceRentalPerHalfDay": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalPlaceToRent": "Space to rent out",
+  "@spaceRentalPlaceToRent": {
+    "description": "#4994 the label of the rental form field choosing the place or site a business rents out."
+  },
   "spaceRentalPrices": "Charged at the lowest total of these prices for the time chosen: {prices}",
   "@spaceRentalPrices": {
     "description": "#4690 renting out a space",
@@ -54501,6 +54505,10 @@
         "type": "String"
       }
     }
+  },
+  "spaceRentalWholeSite": "Whole site",
+  "@spaceRentalWholeSite": {
+    "description": "#4994 a choice of the rental form: the whole site with all its levels, before the site name."
   },
   "spaceRunByAssociation": "Run by an association",
   "@spaceRunByAssociation": {

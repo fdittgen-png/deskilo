@@ -45,5 +45,7 @@
   "spaceRentalEnds": "Termina {when}",
   "spaceRentalCharged": "Addebitato {amount}: {line}",
   "spaceRentalChargedOf": "Addebitato {amount}: {line}, ai prezzi dello spazio di cui fa parte",
-  "spaceRentalRateCardHint": "Ogni riga prezza un numero della sua unità, dalla prima all’ultima (vuoto: senza fine). Un noleggio per una durata è addebitato in quell’unità; uno come scelto, al totale più basso."
+  "spaceRentalRateCardHint": "Ogni riga prezza un numero della sua unità, dalla prima all’ultima (vuoto: senza fine). Un noleggio per una durata è addebitato in quell’unità; uno come scelto, al totale più basso.",
+  "spaceRentalWholeSite": "Intera sede",
+  "spaceRentalPlaceToRent": "Spazio da affittare"
 }

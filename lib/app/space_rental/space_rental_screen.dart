@@ -25,6 +25,16 @@ import 'business_rental.dart';
 import 'rate_card_task.dart';
 
 /// A place that may be rented out: the place, its name, where it sits, and the place it may take its prices from.
+/// The query of the page's address that opens it on renting out rather than on its prices (#4994).
+const _modeKey = 'mode';
+const _rentMode = 'rent';
+
+/// The page's address on renting out.
+final String spaceRentalRentPath = Uri(path: Routes.spaceRental, queryParameters: {_modeKey: _rentMode}).toString();
+
+/// Whether [uri] opens the page on renting out.
+bool spaceRentalRentsOut(Uri uri) => uri.queryParameters[_modeKey] == _rentMode;
+
 typedef RentablePlace = ({RentalPlace place, String name, String path, ({RentalPlace place, String name})? parent});
 
 /// Every level of the business, its offices, their tables and their seats, in the plan's order.
@@ -106,7 +116,7 @@ class SpaceRentalScreen extends ConsumerWidget {
           pageBarAction(
             key: const ValueKey('rental-switch'),
             label: rent ? l10n.spaceRentalFeesTitle : l10n.spaceRentalRentOut,
-            onPressed: () => context.go(rent ? Routes.spaceRental : '${Routes.spaceRental}?mode=rent'),
+            onPressed: () => context.go(rent ? Routes.spaceRental : spaceRentalRentPath),
           ),
         ],
       ),

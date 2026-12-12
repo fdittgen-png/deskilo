@@ -66595,6 +66595,12 @@ abstract class AppLocalizations {
   /// **'Per half day'**
   String get spaceRentalPerHalfDay;
 
+  /// #4994 the label of the rental form field choosing the place or site a business rents out.
+  ///
+  /// In en, this message translates to:
+  /// **'Space to rent out'**
+  String get spaceRentalPlaceToRent;
+
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
@@ -66678,6 +66684,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Takes the prices of {parent}'**
   String spaceRentalUsesParent(String parent);
+
+  /// #4994 a choice of the rental form: the whole site with all its levels, before the site name.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole site'**
+  String get spaceRentalWholeSite;
 
   /// #3545 F: who runs a space, plain text under its address
   ///
