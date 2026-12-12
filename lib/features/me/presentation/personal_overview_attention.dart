@@ -34,6 +34,10 @@ import '../../money/providers/finance_overview_provider.dart';
 import '../application/personal_overview.dart';
 import '../domain/personal_workspace_refs.dart';
 import '../providers/me_providers.dart';
+import '../providers/me_snooze_provider.dart' show meSnoozeProvider;
+import 'kit/me_item_keys.dart';
+import 'me_money_card.dart';
+import 'me_needs_actions.dart';
 import 'personal_overview_sections.dart';
 
 /// How many items Needs attention lists before it says how many more wait:
@@ -122,7 +126,7 @@ class NeedsAttentionSection extends ConsumerWidget {
         ?.production(ref.watch(financeDevelopmentWorkspaceIdsProvider))
         .payable;
     // A refresh keeps what was read before; a failure says so beside it.
-    final items = attentionItems(
+    final all = attentionItems(
       documents: owed == null
           ? null
           : [
@@ -141,6 +145,8 @@ class NeedsAttentionSection extends ConsumerWidget {
       refs: refsOfCurrentAccount(refs),
       inbox: inbox.value,
     );
+    // #4921 -- what the person moved to tomorrow leaves Today until then; it still waits where it lives.
+    final items = _notSnoozed(ref, all);
     // #4414 kept: each source's failure is named below (SourceUnavailable)
     bool failed(AsyncValue<Object?> a) => a.hasError && !a.isLoading;
     final sources = [documents, refs, inbox];
@@ -220,7 +226,7 @@ class _AttentionRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final d = item.document;
-    final (icon, title, detail, chip, onTap) = switch (item.kind) {
+    final (icon, title, detail, chip, onTap, verb) = switch (item.kind) {
       AttentionKind.document => (
         Icons.receipt_long_outlined,
         l10n.meOverviewAttentionDocumentTitle(d!.number, d.workspaceName),
@@ -236,6 +242,7 @@ class _AttentionRow extends ConsumerWidget {
               : l10n.meOverviewAttentionToPay,
         ),
         () => context.push(myFinancesRoute(workspaceId: d.workspaceId)),
+        l10n.meNeedsVerbPay,
       ),
       AttentionKind.application => (
         Icons.hourglass_top_outlined,
@@ -245,6 +252,7 @@ class _AttentionRow extends ConsumerWidget {
         ),
         null,
         () => context.push(Routes.applications),
+        l10n.meNeedsVerbView,
       ),
       AttentionKind.conversation => (
         Icons.forum_outlined,
@@ -254,6 +262,7 @@ class _AttentionRow extends ConsumerWidget {
         l10n.meOverviewAttentionConversation(item.conversation!.unread),
         null,
         () => unawaited(openInboxEntry(context, ref, item.conversation!)),
+        l10n.meNeedsVerbReply,
       ),
     };
     final row = TileRow(
@@ -262,18 +271,77 @@ class _AttentionRow extends ConsumerWidget {
       title: title,
       subtitle: detail,
       semanticLabel: [title, ?detail].join('. '),
-      trailing: chip,
+      // #4921 -- every row names what it asks of the person, as its own button.
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          MeNeedsVerb(buttonKey: ValueKey('me-overview-verb-${item.key}'), label: verb, onPressed: onTap),
+          MeSnoozeButton(itemKey: item.key),
+        ],
+      ),
       onTap: onTap,
     );
+    // #4921 S8 -- E does what the row asks, S reminds tomorrow, wherever the keyboard is in the row
+    final keyed = MeItemKeys(acts: {
+      MeItemAct.main: onTap,
+      MeItemAct.snooze: () => MeSnoozeButton.snooze(context, ref, item.key),
+    }, child: row);
     return Padding(
       key: ValueKey('me-overview-${item.key}'),
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: d == null
-          ? row
+          ? keyed
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [row, _Amount(item: item, document: d)],
+              children: [
+                keyed,
+                // The document's state beside its amount, under the row.
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: KitMetrics.tile + KitMetrics.gap),
+                  child: Wrap(
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.xs,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [?chip, _Amount(item: item, document: d)],
+                  ),
+                ),
+              ],
             ),
+    );
+  }
+}
+
+/// [all] without what the person moved to tomorrow.
+List<AttentionItem> _notSnoozed(WidgetRef ref, List<AttentionItem> all) {
+  final snoozed = ref.watch(meSnoozeProvider).value;
+  return snoozed == null ? all : [for (final i in all) if (!snoozed.containsKey(i.key)) i];
+}
+
+/// #4921 S2b -- Money on Me › Today, read from the same documents as Needs you: Me is production, so a development
+/// space's test documents never count.
+class MeMoneyCard extends ConsumerWidget {
+  const MeMoneyCard({super.key, required this.expanded});
+
+  final bool expanded;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final read = ref.watch(financeOverviewProvider);
+    final data = read.value?.production(ref.watch(financeDevelopmentWorkspaceIdsProvider));
+    return MeMoneyView(
+      expanded: expanded,
+      read: data == null
+          ? null
+          : (
+              pay: data.owedByCurrency,
+              receive: data.inMyFavourByCurrency,
+              missing: data.notAnswered,
+              stillReading: data.stillReading,
+            ),
+      // #4414 kept: the card says the read failed with its own Try again (SourceUnavailable), as every Today section
+      failed: read.hasError && !read.isLoading,
+      onRetry: () => ref.invalidate(financeOverviewProvider),
+      onOpen: () => context.push(myFinancesRoute()),
     );
   }
 }
@@ -293,19 +361,14 @@ class _Amount extends ConsumerWidget {
         .watch(personalFormatProvider)
         .moneyNamed(d.currency)
         .formatMinor(d.remainingCents);
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(
-        start: KitMetrics.tile + KitMetrics.gap,
-      ),
-      child: PrivateValue(
-        revealKey: ValueKey('me-overview-amount-${item.key}'),
-        maskedText: l10n.financesAmountMasked(d.currency),
-        hiddenLabel: l10n.financesAmountHidden,
-        showLabel: l10n.financesShowAmount,
-        hideLabel: l10n.financesHideAmount,
-        // #3611 — the copy button is built inside the revealed subtree.
-        child: CopyValue(value: shown, child: Text(shown)),
-      ),
+    return PrivateValue(
+      revealKey: ValueKey('me-overview-amount-${item.key}'),
+      maskedText: l10n.financesAmountMasked(d.currency),
+      hiddenLabel: l10n.financesAmountHidden,
+      showLabel: l10n.financesShowAmount,
+      hideLabel: l10n.financesHideAmount,
+      // #3611 — the copy button is built inside the revealed subtree.
+      child: CopyValue(value: shown, child: Text(shown)),
     );
   }
 }

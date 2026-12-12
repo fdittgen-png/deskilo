@@ -78,12 +78,12 @@ List<String> formSheetCalls() {
 /// dropdown, a segmented button, a choice chip) in a task's body changes a
 /// value without text and without the form kit, so the task cannot know
 /// it was changed. Counted in the arguments of each `showTask`,
-/// `showTaskSurface` and `showAppFormSheet` call outside lib/core/ui, and in
+/// `showTaskSurface`, `showAppFormSheet` and `showScopedFormSheet` (#4910) call outside lib/core/ui, and in
 /// the files that declare a widget such a call builds; each region once.
 const int _rawChoiceCeiling = 14;
 
 final _taskCall = RegExp(
-  r'\b(showTask|showTaskSurface|showAppFormSheet)\s*(<[^(]*>)?\s*\(',
+  r'\b(showTask|showTaskSurface|showAppFormSheet|showScopedFormSheet)\s*(<[^(]*>)?\s*\(',
 );
 final _rawChoice = RegExp(
   r'\b(Switch|SwitchListTile|Checkbox|CheckboxListTile|Radio|RadioListTile|'

@@ -256,3 +256,36 @@ List<PersonalSpaceRow> personalSpacePreview(
     });
   return [for (final (_, r) in indexed.take(count)) r];
 }
+
+/// #4921 S4 -- one group of Me › Places: its id and its cards, in the person's order or their sort.
+typedef PersonalSpaceGroup = ({String id, List<PersonalSpaceRow> rows});
+
+/// The group [row] sits in: Favorites when it is a favourite (on this device or on the account), else its own group.
+String personalSpaceGroupOf(PersonalSpaceRow row, SpacePrefs prefs) =>
+    row.favoriteIn(prefs) ? SpaceGroup.favoritesGroup : prefs.groupIdOf(row.key);
+
+/// [rows] (already in the person's order, [personalSpaceRows]) in their groups: Favorites, the person's own groups,
+/// Other. Each group follows the chosen sort; by hand it keeps [rows]' order. With [keepEmpty] a group with no card
+/// is listed too, so a place can be carried onto it.
+List<PersonalSpaceGroup> personalSpaceGroups(
+  List<PersonalSpaceRow> rows,
+  SpacePrefs prefs, {
+  required bool keepEmpty,
+}) {
+  final byId = {for (final id in prefs.groupIds) id: <PersonalSpaceRow>[]};
+  for (final r in rows) {
+    byId[personalSpaceGroupOf(r, prefs)]!.add(r);
+  }
+  final byKey = {for (final r in rows) r.key: r};
+  String nameOf(String key) => byKey[key]?.main.ref.label ?? '';
+  return [
+    for (final MapEntry(key: id, value: members) in byId.entries)
+      if (keepEmpty || members.isNotEmpty)
+        (
+          id: id,
+          rows: prefs.sort == SpaceSort.byHand
+              ? members
+              : [for (final k in prefs.sorted([for (final r in members) r.key], nameOf)) byKey[k]!],
+        ),
+  ];
+}

@@ -5,6 +5,9 @@
 // hands a page's keys to the ShortcutScope of the page on top, wherever the
 // keyboard is in it. A bare key (`/`, N, Escape, `?`) never fires while a
 // text field has the focus — it is typing; the Ctrl/⌘ ones do.
+// #4921 — a host may answer keys of its own (the Me shell's), a sequence
+// (G then T) is completed by the very next key press, and a host whose
+// [ShortcutHost.bareKeys] is off answers only the Ctrl/⌘ keys (WCAG 2.1.4).
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -20,26 +23,43 @@ bool _typingInTextField() =>
         ?.findAncestorWidgetOfExactType<EditableText>() !=
     null;
 
-/// The registry's shortcut [event] presses among [ids], if any.
-AppShortcut? _pressed(KeyEvent event, Iterable<AppShortcutId> ids) {
+/// The registry's shortcut [event] presses among [ids], if any; [before] is
+/// the key pressed just before it: a sequence it completes comes first.
+AppShortcut? _pressed(
+  KeyEvent event,
+  Iterable<AppShortcutId> ids, {
+  LogicalKeyboardKey? before,
+}) {
   if (event is KeyUpEvent) return null;
   final keyboard = HardwareKeyboard.instance;
-  for (final id in ids) {
-    final s = appShortcut(id);
-    if (s.activators.any((a) => a.accepts(event, keyboard))) return s;
+  final shortcuts = [for (final id in ids) appShortcut(id)];
+  for (final sequence in [true, false]) {
+    for (final s in shortcuts) {
+      final chords = s.chords.where((c) => (c.after != null) == sequence);
+      if (chords.any((c) => c.accepts(event, keyboard, before: before))) return s;
+    }
   }
   return null;
 }
 
+/// Whether [key] is the first key of a sequence among [ids].
+bool _startsSequence(LogicalKeyboardKey key, Iterable<AppShortcutId> ids) =>
+    ids.any((id) => appShortcut(id).chords.any((c) => c.after == key));
+
 /// Runs [handlers]' key for [event]: handled when one fired. A bare key
-/// is left to a focused text field.
+/// is left to a focused text field, and is not answered at all while
+/// [bareKeys] is off. [before] is the key pressed just before [event].
 KeyEventResult runShortcuts(
   KeyEvent event,
-  Map<AppShortcutId, VoidCallback> handlers,
-) {
-  final s = _pressed(event, handlers.keys);
+  Map<AppShortcutId, VoidCallback> handlers, {
+  LogicalKeyboardKey? before,
+  bool bareKeys = true,
+}) {
+  final s = _pressed(event, handlers.keys, before: before);
   if (s == null) return KeyEventResult.ignored;
-  if (!s.whileTyping && _typingInTextField()) return KeyEventResult.ignored;
+  if (!s.whileTyping && (!bareKeys || _typingInTextField())) {
+    return KeyEventResult.ignored;
+  }
   if (event is KeyDownEvent) handlers[s.id]!();
   return KeyEventResult.handled;
 }
@@ -52,10 +72,20 @@ class ShortcutHost extends StatefulWidget {
     required this.dialogContext,
     required this.child,
     this.onSearch,
+    this.handlers = const {},
+    this.bareKeys = true,
     super.key,
   });
 
   final bool enabled;
+
+  /// #4921 — the host's own keys, wherever the keyboard is under it (the
+  /// Me shell's): listed by the keys overlay beside the page's.
+  final Map<AppShortcutId, VoidCallback> handlers;
+
+  /// #4921 — whether keys without Ctrl/⌘ are answered under this host (the
+  /// person's device switch): off, only the Ctrl/⌘ keys are.
+  final bool bareKeys;
 
   /// Opens search from a control (the bar's button): what Ctrl/⌘+K does.
   static void openSearch(BuildContext context) => searchOf(context)?.call();
@@ -81,6 +111,10 @@ class ShortcutHost extends StatefulWidget {
 class _ShortcutHostState extends State<ShortcutHost> {
   final List<_ShortcutScopeState> _scopes = [];
 
+  /// The first key of a sequence, pressed just before: the next key press
+  /// completes the sequence or ends it.
+  LogicalKeyboardKey? _before;
+
   /// The page keys of the page on top, innermost scope first.
   Map<AppShortcutId, VoidCallback> get _pageHandlers {
     final out = <AppShortcutId, VoidCallback>{};
@@ -96,13 +130,15 @@ class _ShortcutHostState extends State<ShortcutHost> {
   /// The keys a person can press here: the app's, the page's and a
   /// field's, in the registry's order.
   List<AppShortcutId> get shown {
-    final page = _pageHandlers.keys.toSet();
+    final page = {..._pageHandlers.keys, ...widget.handlers.keys};
     return [
       for (final s in appShortcuts)
-        if ((s.reach == ShortcutReach.app &&
-                (s.id != AppShortcutId.search || widget.onSearch != null)) ||
-            s.reach == ShortcutReach.field ||
-            page.contains(s.id))
+        if (((s.reach == ShortcutReach.app &&
+                    (s.id != AppShortcutId.search ||
+                        widget.onSearch != null)) ||
+                s.reach == ShortcutReach.field ||
+                page.contains(s.id)) &&
+            (widget.bareKeys || s.whileTyping))
           s.id,
     ];
   }
@@ -118,11 +154,30 @@ class _ShortcutHostState extends State<ShortcutHost> {
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     if (!widget.enabled) return KeyEventResult.ignored;
     final search = widget.onSearch;
-    return runShortcuts(event, {
+    final before = _before;
+    if (event is KeyDownEvent) _before = null;
+    final handlers = {
       ..._pageHandlers,
+      ...widget.handlers,
       AppShortcutId.keys: _showKeys,
       AppShortcutId.search: ?search,
-    });
+    };
+    final answer = runShortcuts(
+      event,
+      handlers,
+      before: before,
+      bareKeys: widget.bareKeys,
+    );
+    if (answer == KeyEventResult.handled) return answer;
+    // the first key of a sequence a key here waits for (G of G then T)
+    if (event is KeyDownEvent &&
+        widget.bareKeys &&
+        !_typingInTextField() &&
+        _startsSequence(event.logicalKey, handlers.keys)) {
+      _before = event.logicalKey;
+      return KeyEventResult.handled;
+    }
+    return answer;
   }
 
   @override
@@ -189,7 +244,14 @@ class _ShortcutScopeState extends State<ShortcutScope> {
   Widget build(BuildContext context) => Focus(
     canRequestFocus: false,
     skipTraversal: true,
-    onKeyEvent: (node, event) => runShortcuts(event, widget.handlers),
+    // a sequence its host began (G of G then T) is the host's to complete
+    onKeyEvent: (node, event) => _host?._before != null
+        ? KeyEventResult.ignored
+        : runShortcuts(
+            event,
+            widget.handlers,
+            bareKeys: _host?.widget.bareKeys ?? true,
+          ),
     child: widget.child,
   );
 }

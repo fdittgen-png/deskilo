@@ -17,6 +17,18 @@ part 'demo_link.g.dart';
 /// The screens a link may open in the demo.
 @visibleForTesting
 const demoLinkRoutes = {
+  '/money/purchase-orders',
+  '/money/quotes',
+  '/money/orders',
+  '/money/purchases/approvals',
+  '/stock/cycle-counts',
+  '/stock/reorder',
+  '/till/receipts',
+  '/till/drawer',
+  '/sessions/roster',
+  '/sessions/book',
+  '/stock/expiry',
+
   '/reserve',
   '/setup',
   '/workspace-settings',
@@ -60,6 +72,7 @@ const demoLinkRoutes = {
   '/sessions/timetable',
   '/sessions/products',
   '/money/space-rental', // #4690 — the rental prices the space_rental step opens
+  '/me', // #4952 -- the personal example: a member's own home across businesses
 };
 
 /// A screen the demo may start on: one of [demoLinkRoutes], or a setup
