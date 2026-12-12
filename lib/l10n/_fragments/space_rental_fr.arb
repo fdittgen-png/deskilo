@@ -45,5 +45,7 @@
   "spaceRentalEnds": "Se termine {when}",
   "spaceRentalCharged": "Facturé {amount} : {line}",
   "spaceRentalChargedOf": "Facturé {amount} : {line}, aux tarifs de l’espace dont il fait partie",
-  "spaceRentalRateCardHint": "Chaque ligne fixe le prix d’un nombre de son unité, de la première à la dernière (vide : sans fin). Une location d’une durée choisie est facturée dans cette unité ; une location comme choisie, au total le plus bas."
+  "spaceRentalRateCardHint": "Chaque ligne fixe le prix d’un nombre de son unité, de la première à la dernière (vide : sans fin). Une location d’une durée choisie est facturée dans cette unité ; une location comme choisie, au total le plus bas.",
+  "spaceRentalWholeSite": "Site entier",
+  "spaceRentalPlaceToRent": "Espace à louer"
 }

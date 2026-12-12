@@ -62,14 +62,22 @@ class LongTaskPage extends StatefulWidget {
     required this.form,
     required this.fallbackAddress,
     this.summary,
+    this.wideForm = false,
+    this.closeKey = const ValueKey('long-task-close'),
     super.key,
   });
+
+  /// The close button's key: a page keeps the key its tests and the recorder press.
+  final Key closeKey;
 
   /// The page's name, in its bar.
   final String title;
 
   /// The form: it brings its own confirm button (an [AppFormSheet]).
   final Widget form;
+
+  /// Commercial documents have several related fields per row.
+  final bool wideForm;
 
   /// What the page shows beside the form, from the expanded class; below it
   /// the form draws the summary itself (it reads [LongTaskLayout]).
@@ -146,6 +154,7 @@ class _LongTaskPageState extends State<LongTaskPage> {
   Widget build(BuildContext context) {
     final form = KeyedSubtree(key: _formKey, child: widget.form);
     final summary = widget.summary;
+    final measured = widget.wideForm ? form : FormColumn(child: form);
     return TaskSessionHost(
       session: _session,
       onContextChanged: _contextChanged,
@@ -154,7 +163,7 @@ class _LongTaskPageState extends State<LongTaskPage> {
         child: Scaffold(
           appBar: AppBar(
             leading: IconButton(
-              key: const ValueKey('long-task-close'),
+              key: widget.closeKey,
               tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
               icon: const Icon(Icons.close),
               onPressed: _close,
@@ -182,9 +191,9 @@ class _LongTaskPageState extends State<LongTaskPage> {
                               // groups, or the reading order would weave
                               // between them row by row.
                               Expanded(
-                                flex: 5,
+                                flex: widget.wideForm ? 7 : 5,
                                 child: FocusTraversalGroup(
-                                  child: FormColumn(child: form),
+                                  child: measured,
                                 ),
                               ),
                               const VerticalDivider(width: 1),
@@ -202,7 +211,7 @@ class _LongTaskPageState extends State<LongTaskPage> {
                               ),
                             ],
                           )
-                        : FormColumn(child: form),
+                        : measured,
                   );
                 },
               ),

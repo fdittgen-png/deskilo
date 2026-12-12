@@ -41,14 +41,13 @@ PersonalWorkspaceRef _elsewhere(
   String id, {
   String? label,
   RefFreshness fresh = RefFreshness.unavailable,
-}) =>
-    PersonalWorkspaceRef(
-      networkId: '$_away:$id',
-      hostedHere: false,
-      freshness: fresh,
-      status: fresh == RefFreshness.unavailable ? null : RefStatus.active,
-      label: label,
-    );
+}) => PersonalWorkspaceRef(
+  networkId: '$_away:$id',
+  hostedHere: false,
+  freshness: fresh,
+  status: fresh == RefFreshness.unavailable ? null : RefStatus.active,
+  label: label,
+);
 
 Future<void> _account(WidgetTester tester, FakeMeRepository me) async {
   final router = await pumpMeApp(
@@ -64,9 +63,8 @@ Future<void> _openContact(WidgetTester tester) async {
   await tapIn(
     tester,
     'me-account-list',
-    _key('visibility-field-contact_channels'),
+    _key('me-audience-contact_channels-chosenSpaces'),
   );
-  await _tap(tester, _key('visibility-audience-chosen_spaces'));
 }
 
 void main() {
@@ -112,7 +110,11 @@ void main() {
         {'audience': 'nobody', 'workspace_refs': <String>[]},
       );
       expect(FieldAudience.isNetworkRef('$home:ws-1'), isTrue);
-      expect(FieldAudience.isNetworkRef('ws-1'), isFalse, reason: 'unqualified');
+      expect(
+        FieldAudience.isNetworkRef('ws-1'),
+        isFalse,
+        reason: 'unqualified',
+      );
     });
 
     test('a space is offered while the home knows an active or paused '
@@ -159,73 +161,88 @@ void main() {
       expect(widened.removed, isEmpty);
     });
 
-    test('the command sends network references to the checked writer: a '
-        'verified space elsewhere is added, an unverified one and an '
-        'unqualified id are refused, a saved one is kept on a narrowing', () async {
-      final actions = MeActions(me, FakeLinkedMeRepository(), me);
-      me.workspaceRefs = PersonalWorkspaceRefs(
-        homeInstallationId: me.homeInstallationId,
-        refs: [
-          _here(me, 'ws-1', 'Atelier'),
-          _elsewhere('ws-1', fresh: RefFreshness.verified),
-          _elsewhere('ws-2', fresh: RefFreshness.stale),
-        ],
-      );
-      final both = FieldAudience(VisibilityAudience.chosenSpaces, {
-        me.refOf('ws-1'),
-        '$_away:ws-1',
-      });
-      final saved = await actions.choose(
-        VisibilityField.contactChannels,
-        both,
-        saved: await me.myVisibility(),
-      );
-      expect(saved!.of(VisibilityField.contactChannels), both,
-          reason: 'the same local id on two installations is two spaces');
+    test(
+      'the command sends network references to the checked writer: a '
+      'verified space elsewhere is added, an unverified one and an '
+      'unqualified id are refused, a saved one is kept on a narrowing',
+      () async {
+        final actions = MeActions(me, FakeLinkedMeRepository(), me);
+        me.workspaceRefs = PersonalWorkspaceRefs(
+          homeInstallationId: me.homeInstallationId,
+          refs: [
+            _here(me, 'ws-1', 'Atelier'),
+            _elsewhere('ws-1', fresh: RefFreshness.verified),
+            _elsewhere('ws-2', fresh: RefFreshness.stale),
+          ],
+        );
+        final both = FieldAudience(VisibilityAudience.chosenSpaces, {
+          me.refOf('ws-1'),
+          '$_away:ws-1',
+        });
+        final saved = await actions.choose(
+          VisibilityField.contactChannels,
+          both,
+          saved: await me.myVisibility(),
+        );
+        expect(
+          saved!.of(VisibilityField.contactChannels),
+          both,
+          reason: 'the same local id on two installations is two spaces',
+        );
 
-      final current = await me.myVisibility();
-      await expectLater(
-        actions.choose(
+        final current = await me.myVisibility();
+        await expectLater(
+          actions.choose(
+            VisibilityField.presence,
+            const FieldAudience(VisibilityAudience.chosenSpaces, {'ws-1'}),
+            saved: current,
+          ),
+          throwsA(
+            isA<MeRefused>().having(
+              (e) => e.reason,
+              'reason',
+              MeRefusal.unqualifiedSpace,
+            ),
+          ),
+        );
+        await expectLater(
+          actions.choose(
+            VisibilityField.presence,
+            const FieldAudience(VisibilityAudience.chosenSpaces, {
+              '$_away:ws-2',
+            }),
+            saved: current,
+          ),
+          throwsA(isA<ArgumentError>()),
+          reason: 'a lapsed fact adds nothing',
+        );
+        expect(me.visibilityWrites, 1);
+
+        // A saved space whose fact lapsed stays on a narrowing.
+        me.accounts['user-1']!.visibility = current.withField(
           VisibilityField.presence,
-          const FieldAudience(VisibilityAudience.chosenSpaces, {'ws-1'}),
-          saved: current,
-        ),
-        throwsA(isA<MeRefused>().having(
-            (e) => e.reason, 'reason', MeRefusal.unqualifiedSpace)),
-      );
-      await expectLater(
-        actions.choose(
+          FieldAudience(VisibilityAudience.chosenSpaces, {
+            '$_away:ws-2',
+            me.refOf('ws-1'),
+          }),
+        );
+        final withStale = await me.myVisibility();
+        await actions.choose(
           VisibilityField.presence,
           const FieldAudience(VisibilityAudience.chosenSpaces, {'$_away:ws-2'}),
-          saved: current,
-        ),
-        throwsA(isA<ArgumentError>()),
-        reason: 'a lapsed fact adds nothing',
-      );
-      expect(me.visibilityWrites, 1);
-
-      // A saved space whose fact lapsed stays on a narrowing.
-      me.accounts['user-1']!.visibility = current.withField(
-        VisibilityField.presence,
-        FieldAudience(VisibilityAudience.chosenSpaces,
-            {'$_away:ws-2', me.refOf('ws-1')}),
-      );
-      final withStale = await me.myVisibility();
-      await actions.choose(
-        VisibilityField.presence,
-        const FieldAudience(VisibilityAudience.chosenSpaces, {'$_away:ws-2'}),
-        saved: withStale,
-      );
-      expect(
-        (await me.myVisibility()).of(VisibilityField.presence).workspaces,
-        {'$_away:ws-2'},
-      );
-    });
+          saved: withStale,
+        );
+        expect(
+          (await me.myVisibility()).of(VisibilityField.presence).workspaces,
+          {'$_away:ws-2'},
+        );
+      },
+    );
   });
 
   group('the privacy card', () {
     testWidgets('names the personal home, asks the three questions first and '
-        'keeps the rest behind More sharing settings', (tester) async {
+        'shows every part with its dial (#4921 S5)', (tester) async {
       await _account(tester, me);
       expect(_key('visibility-home'), findsOneWidget);
       // #3281: words first; the server address is behind a details tile.
@@ -241,9 +258,6 @@ void main() {
       expect(find.text('Who can see my contact details?'), findsOneWidget);
       expect(find.text('Who can write to me?'), findsOneWidget);
       expect(find.text('Is my public profile published?'), findsOneWidget);
-      expect(_key('visibility-field-identity'), findsNothing);
-      expect(_key('visibility-about-edit'), findsNothing);
-      await openMoreSharing(tester);
       expect(_key('visibility-field-identity'), findsOneWidget);
       expect(_key('visibility-field-about'), findsOneWidget);
       expect(_key('visibility-field-presence'), findsOneWidget);
@@ -312,7 +326,7 @@ void main() {
       await tapIn(
         tester,
         'me-account-list',
-        _key('visibility-field-contact_channels'),
+        _key('me-audience-contact_channels-chosenSpaces'),
       );
       await tester.tap(atelierHere);
       await _tap(tester, _key('visibility-space-${me.refOf('ws-2')}'));
@@ -338,10 +352,8 @@ void main() {
       await tapIn(
         tester,
         'me-account-list',
-        _key('visibility-field-contact_channels'),
+        _key('me-audience-contact_channels-nobody'),
       );
-      await _tap(tester, _key('visibility-audience-nobody'));
-      await _tap(tester, _key('visibility-save'));
       expect(
         me.accounts['user-1']!.visibility.of(VisibilityField.contactChannels),
         const FieldAudience(VisibilityAudience.nobody),
@@ -390,7 +402,8 @@ void main() {
       expect(_key('visibility-space-${me.refOf('ws-1')}'), findsNothing);
 
       me.refsFailure = null;
-      await _tap(tester, 
+      await _tap(
+        tester,
         find.descendant(
           of: _key('visibility-spaces-unavailable'),
           matching: find.text('Try again'),

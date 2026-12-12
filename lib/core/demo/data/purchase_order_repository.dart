@@ -17,6 +17,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../../features/money/domain/purchase_order.dart';
 import '../../../features/money/domain/purchase_order_receipt.dart';
 import '../../../features/money/domain/service_item.dart';
+import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../demo_table.dart';
 
@@ -350,15 +351,19 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
       order: o,
       receivedOn: draft.receivedOn,
       quantities: draft.quantities,
+      rejected: draft.rejected,
       note: draft.note,
     ).problemsOn(now());
     if (problems.contains(PurchaseOrderReceiptProblem.notReceivable)) {
       throw _refused('only a sent order receives its goods');
     }
+    // #4963: a quantity of a line the order does not have is refused, as the server refuses it
+    if (problems.contains(PurchaseOrderReceiptProblem.unknownLine)) throw _refused('unknown order line');
     if (o.revision != draft.order.revision) {
       throw _refused('stale revision', PgCode.serializationFailure);
     }
-    if (problems.isNotEmpty) throw _refused('invalid delivery');
+    // #4968: a line's quantities and its rejection are refused as the server refuses them
+    if (problems.isNotEmpty) throw _refused('invalid delivery', DkCode.dkx12);
     final lines = [
       for (final l in o.lines)
         PurchaseOrderLine(
@@ -370,9 +375,9 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
           unitPriceCents: l.unitPriceCents,
           vatRatePercent: l.vatRatePercent,
           vatRateId: l.vatRateId,
-          receivedQuantity:
-              l.receivedQuantity +
-              (draft.quantities[l.lineNo] ?? 0).clamp(0, l.remaining),
+          // #4963: exactly what was checked above, added as the server's numeric adds it
+          receivedQuantity: l.receivedQuantity + (draft.quantities[l.lineNo] ?? ExactQuantity.zero),
+          rejectedQuantity: l.rejectedQuantity + (draft.rejected[l.lineNo]?.quantity ?? ExactQuantity.zero),
         ),
     ];
     receipts.add(
@@ -383,7 +388,11 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
         note: draft.note.trim(),
         lines: {
           for (final e in draft.toLines())
-            e['line_no']! as int: e['quantity']! as double,
+            e['line_no']! as int: ExactQuantity.parse(e['quantity']! as String),
+        },
+        rejected: {
+          for (final e in draft.rejected.entries)
+            if (e.value.quantity > ExactQuantity.zero) e.key: e.value,
         },
         lineIds: {
           for (final e in draft.toLines())
@@ -391,7 +400,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
         },
       ),
     );
-    final complete = lines.every((l) => l.receivedQuantity >= l.quantity);
+    final complete = lines.every((l) => l.remaining.isZero);
     return _requests[requestId] = orders[i] = _with(
       o,
       lines: lines,

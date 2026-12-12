@@ -321,11 +321,11 @@ const List<RouteRule> routeRules = [
   RouteRule('/till/layout/:tillId', RouteClass.workspace, namesRole: true, place: 'drawer-till-drawer', measure: PageMeasure.work), // #4448
   RouteRule('/till/receipts', RouteClass.workspace, namesRole: true, place: 'drawer-till', measure: PageMeasure.reading), // #4185
   RouteRule('/money/quotes', RouteClass.workspace, namesRole: true, place: 'drawer-quotes', measure: PageMeasure.work), // #4166, #4492: a records table
-  RouteRule('/money/quotes/:id', RouteClass.workspace, namesRole: true, place: 'drawer-quotes', measure: PageMeasure.reading), // #4166
-  RouteRule('/money/quotes/:id/edit', RouteClass.workspace, namesRole: true, place: 'drawer-quotes', measure: PageMeasure.reading), // #4166
+  RouteRule('/money/quotes/:id', RouteClass.workspace, namesRole: true, place: 'drawer-quotes', measure: PageMeasure.work), // #4166, #4795: beside its table
+  RouteRule('/money/quotes/:id/edit', RouteClass.workspace, namesRole: true, place: 'drawer-quotes', measure: PageMeasure.work), // #4166, #4795: a long task
   RouteRule('/money/orders', RouteClass.workspace, namesRole: true, place: 'drawer-orders', measure: PageMeasure.work), // #4623: a records table
-  RouteRule('/money/orders/:id', RouteClass.workspace, namesRole: true, place: 'drawer-orders', measure: PageMeasure.reading), // #4623
-  RouteRule('/money/orders/:id/edit', RouteClass.workspace, namesRole: true, place: 'drawer-orders', measure: PageMeasure.reading), // #4623
+  RouteRule('/money/orders/:id', RouteClass.workspace, namesRole: true, place: 'drawer-orders', measure: PageMeasure.work), // #4623, #4795: beside its table
+  RouteRule('/money/orders/:id/edit', RouteClass.workspace, namesRole: true, place: 'drawer-orders', measure: PageMeasure.work), // #4623, #4795: a long task
   RouteRule('/money/engagements', RouteClass.workspace, namesRole: true, place: 'drawer-engagements', measure: PageMeasure.work), // #4178, #4625: a records table
   RouteRule('/money/engagements/:id', RouteClass.workspace, namesRole: true, place: 'drawer-engagements', measure: PageMeasure.work), // #4178, #4625: beside its table
   RouteRule('/money/customers', RouteClass.workspace, namesRole: true, place: 'drawer-billing-customers', measure: PageMeasure.work), // #4164, #4625: a records table
@@ -342,10 +342,10 @@ const List<RouteRule> routeRules = [
   RouteRule('/money/service-categories', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4529; #4795 a records page
   RouteRule('/money/accounting-export-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4532; #4795 a records page
   RouteRule('/money/vat-filing-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4533; #4795 a records page
-  RouteRule('/sessions/rooms', RouteClass.workspace, namesRole: true, place: 'drawer-session-rooms', measure: PageMeasure.form), // #3630
-  RouteRule('/sessions/practitioners', RouteClass.workspace, namesRole: true, place: 'drawer-session-practitioners', measure: PageMeasure.form), // #3630
+  RouteRule('/sessions/rooms', RouteClass.workspace, namesRole: true, place: 'drawer-session-rooms', measure: PageMeasure.work), // #3630
+  RouteRule('/sessions/practitioners', RouteClass.workspace, namesRole: true, place: 'drawer-session-practitioners', measure: PageMeasure.work), // #3630
   RouteRule('/sessions/timetable', RouteClass.workspace, namesRole: true, place: 'drawer-session-timetable', measure: PageMeasure.work), // #3631; #4709 the week board at the desk
-  RouteRule('/sessions/products', RouteClass.workspace, namesRole: true, place: 'drawer-session-products', measure: PageMeasure.form), // #3633
+  RouteRule('/sessions/products', RouteClass.workspace, namesRole: true, place: 'drawer-session-products', measure: PageMeasure.work), // #3633
   RouteRule('/sessions/book', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.work), // #3632; #4689 the classes as a table at the desk
   RouteRule('/sessions/roster', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.work), // #3635; #4691 the day's list beside a session's people at the desk
   RouteRule('/sessions/roster/:sessionId', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.form), // #3635

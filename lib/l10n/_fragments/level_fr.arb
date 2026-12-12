@@ -33,5 +33,6 @@
   "bookingSameDayError": "Une réservation se termine le jour où elle commence — réservez le lendemain séparément.",
   "bookingMembershipPaused": "Votre adhésion est suspendue — un administrateur la réactive dans Membres.",
   "bookingNotAMember": "Vous n'êtes plus membre de cet espace — demandez une invitation à un administrateur.",
-  "levelPriceLine": "{price} / Prix par demi-journée"
+  "levelPriceLine": "{price} / Prix par demi-journée",
+  "eventSpaceReservationRequested": "{actor} demande à réserver tout l'espace {place}"
 }

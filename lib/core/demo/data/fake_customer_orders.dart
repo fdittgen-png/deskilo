@@ -161,6 +161,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ),
     );
     seedDraft(workspaceId, subjectId: 'demo-customer-weiss', lines: const [workshop], orderedOn: today);
+    seedConfirmed(workspaceId, subjectId: 'demo-customer-lumi', lines: const [workshop], orderedOn: monday);
+    _cancel(_of(workspaceId).last, 'Customer cancelled before delivery');
   }
 
   String _newReference(DateTime on) => 'ORD-${on.year}-${(_reference++).toString().padLeft(4, '0')}';
@@ -168,8 +170,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   void _freeze(_Rev rev) {
     rev
       ..confirmed = true
-      ..frozen = [for (final l in rev.lines) demoFrozenLine(l, vatPercent: vatPercent, currency: currency)];
-    rev.totalCents = demoFrozenTotal(rev.frozen);
+      ..frozen = [for (final l in rev.lines) demoFrozenLine(l, vatPercent: vatPercent, currency: currency)]
+      ..totalCents = demoFrozenTotal(rev.frozen);
   }
 
   static String _day(DateTime d) => d.toIso8601String().substring(0, 10);
@@ -313,6 +315,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   Future<void> cancel(String workspaceId, String orderId, {required String reason}) async {
     _check('cancel', write: true);
     final o = _find(workspaceId, orderId);
+    _cancel(o, reason);
+  }
+
+  void _cancel(_Order o, String reason) {
     if (o.status != OrderStatus.confirmed) throw const OrderRefusal(OrderRefusalKind.state);
     o
       ..revisions.removeWhere((r) => !r.confirmed)

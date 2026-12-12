@@ -163,9 +163,11 @@ Future<void> _more(WidgetTester tester, String key) async {
   await _settle(tester);
 }
 
-/// [key] among the buttons of the page's bottom bar.
-Finder _inBar(String key) =>
-    find.descendant(of: find.byType(BottomActionBar), matching: find.byKey(ValueKey(key)));
+/// [key] among the page's actions: the bottom bar's on a phone, the page bar's main action at the desk (#4795).
+Finder _inBar(String key) => find.descendant(
+  of: find.byWidgetPredicate((w) => w is BottomActionBar || w is AppBar),
+  matching: find.byKey(ValueKey(key)),
+);
 
 /// The business's day in these tests is a day no device clock shows: what a screen offers as a date must be it.
 final _businessDay = DateTime(2031, 5, 17);
@@ -334,7 +336,7 @@ void main() {
     // #4492 — the page's name is in its bar, the quote's number in it
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('quote-title')),
+        of: find.byType(AppBar),
         matching: find.text(_en.quotePageTitle('QUO-0001')),
       ),
       findsOneWidget,
@@ -365,7 +367,11 @@ void main() {
     expect(find.byKey(const ValueKey('quote-amounts-on-send')), findsOneWidget);
     expect(find.byKey(const ValueKey('quote-revision-2')), findsOneWidget);
     expect(_inBar('quote-send'), findsOneWidget);
-    expect(_inBar('quote-edit'), findsOneWidget);
+    // #4795 -- at the desk the main action is the bar's; editing the draft is the first line of More
+    expect(_inBar('quote-edit'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('quote-more')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('quote-edit')), findsOneWidget);
   });
 
   testWidgets('a sent quote is cancelled by the issuer; a refusal is said and '
@@ -388,7 +394,7 @@ void main() {
     // #4492 — a draft has no number: the bar names the page, and "Draft" is
     // said once, in its chip
     expect(
-      find.descendant(of: find.byKey(const ValueKey('quote-title')), matching: find.text(_en.reportDocQuote)),
+      find.descendant(of: find.byType(AppBar), matching: find.text(_en.reportDocQuote)),
       findsOneWidget,
     );
     expect(find.text(_en.invoicingStatusDraft), findsOneWidget);
@@ -694,6 +700,8 @@ void main() {
       final setup = await _open(
         tester,
         const CustomerQuoteScreen(quoteId: 'quote-1'),
+        // on a phone every action of the moment stands in the bottom bar
+        size: const Size(390, 1600),
         quotesOf: (clock) {
           final quotes = FakeCustomerQuoteRepository(clock: clock);
           orders.quoteOf = quotes.forOrder;

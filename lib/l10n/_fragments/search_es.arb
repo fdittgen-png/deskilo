@@ -7,5 +7,7 @@
   "searchKindMember": "Miembro",
   "searchActionNewPurchase": "Nueva compra",
   "searchActionInvite": "Invitar a un miembro",
-  "searchRecordUnreadable": "Este registro no se puede abrir: no existe o no puede leerlo."
+  "searchRecordUnreadable": "Este registro no se puede abrir: no existe o no puede leerlo.",
+  "searchFieldName": "Buscar ({shortcut})",
+  "searchKindBookingToday": "Reserva de hoy"
 }

@@ -1,17 +1,6 @@
 {
  "shots": [
   {
-   "id": "setup-guide-wizard",
-   "url": "/setup.html?lang={lang}",
-   "view": "phone",
-   "shows": "the setup wizard page, first screen: prepare everything in the browser",
-   "steps": [
-    {
-     "wait": 800
-    }
-   ]
-  },
-  {
    "id": "setup-before-processes",
    "persona": "owner",
    "full": false,
