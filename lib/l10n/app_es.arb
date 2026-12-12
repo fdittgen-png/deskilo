@@ -14629,6 +14629,7 @@
   "meCalendarFeedAskRemoveTitle": "¿Eliminar la dirección?",
   "meCalendarFeedAskRenewBody": "Los calendarios suscritos con la dirección antigua dejan de recibir sus fechas hasta que se suscriban con la nueva.",
   "meCalendarFeedAskRenewTitle": "¿Crear una dirección nueva?",
+  "meCalendarFeedBusyShown": "Su otro calendario llama a estos momentos «{word}», en el idioma que usa aquí.",
   "meCalendarFeedBusyWord": "Ocupado",
   "meCalendarFeedCopied": "Dirección copiada",
   "meCalendarFeedCopy": "Copiar la dirección",
