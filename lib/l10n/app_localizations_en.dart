@@ -12553,6 +12553,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'No purchase document was filed for this request, or you may not see it.';
 
   @override
+  String eventSpaceReservationRequested(String actor, String place) {
+    return '$actor asked to book the whole of $place';
+  }
+
+  @override
   String eventStockCountOverdue(String plan) {
     return 'The cycle count \"$plan\" is still open past its due day.';
   }
@@ -17980,6 +17985,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String instanceBlockersList(String blockers) {
     return 'Still missing: $blockers';
   }
+
+  @override
+  String get instanceCallerHeaderCloudflare => 'Behind Cloudflare';
+
+  @override
+  String get instanceCallerHeaderExplain =>
+      'Which request header names a visitor\'s address, for the per-visitor limit of the availability search. Choose the one your hosting sets and overwrites; with None, only each business\'s ceiling applies.';
+
+  @override
+  String get instanceCallerHeaderNone => 'None';
+
+  @override
+  String get instanceCallerHeaderOwnProxy => 'Own proxy';
+
+  @override
+  String get instanceCallerHeaderTitle => 'Caller address';
+
+  @override
+  String get instanceCallerHeaderUnknown =>
+      'This server does not state it yet.';
 
   @override
   String get instanceCheckToken => 'Check the token';
@@ -36323,10 +36348,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchActionNewPurchase => 'New purchase';
 
   @override
+  String searchFieldName(String shortcut) {
+    return 'Search ($shortcut)';
+  }
+
+  @override
   String get searchHint => 'A page, an action, a member, an invoice…';
 
   @override
   String get searchKindAction => 'Action';
+
+  @override
+  String get searchKindBookingToday => 'Booking today';
 
   @override
   String get searchKindMember => 'Member';
@@ -48712,7 +48745,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillOfflineDiscardBody =>
-      'Sales that were not sent yet are lost for good. Only discard the data after a manager has checked.';
+      'Sales that were not sent yet will not be sent. A copy stays on this device for checking. Only discard the data after a manager has checked.';
 
   @override
   String get tillOfflineDiscardConfirm => 'Discard the data';
@@ -48734,12 +48767,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tillOfflineManagerDecides =>
+      'A manager decides what happens to it.';
+
+  @override
   String get tillOfflineNoPrice =>
       'This item has no price on this device, so it cannot be sold offline.';
 
   @override
   String get tillOfflineNotSigned =>
       'Not signed. It is sent to the server when the connection returns.';
+
+  @override
+  String get tillOfflineReadAgain => 'Read again';
 
   @override
   String get tillOfflineReasonBeforeSession =>
@@ -48772,6 +48812,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String tillOfflineRecorded(int seq) {
     return 'Recorded offline · sale $seq of this till';
   }
+
+  @override
+  String get tillOfflineRepair => 'Repair the offline data';
 
   @override
   String tillOfflineReportAccepted(int count) {
@@ -48811,6 +48854,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'The offline data on this device cannot be read. Nothing can be sold offline until a manager decides.';
 
   @override
+  String get tillOfflineUnreadableInconsistent =>
+      'The offline data on this device can be read but does not add up. A manager repairs it: every sale that can be told apart is kept once and sent.';
+
+  @override
+  String get tillOfflineUnreadableNewer =>
+      'The offline data on this device was written by a newer version of the app. Update the app: nothing is lost, and nothing is sold offline until then.';
+
+  @override
+  String get tillOfflineUnreadableUnavailable =>
+      'This device\'s storage did not answer. Nothing is sold offline until the offline data is read again.';
+
+  @override
   String tillOfflineWaiting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -48821,6 +48876,10 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tillOfflineWriteFailed =>
+      'The sale could not be saved on this device. Try again: it is kept only once.';
 
   @override
   String get tillOpCorrectReceipt => 'correcting a receipt';

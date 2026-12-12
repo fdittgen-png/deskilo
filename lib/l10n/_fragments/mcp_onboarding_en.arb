@@ -217,5 +217,29 @@
         "type": "int"
       }
     }
+  },
+  "instanceCallerHeaderTitle": "Caller address",
+  "@instanceCallerHeaderTitle": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderExplain": "Which request header names a visitor's address, for the per-visitor limit of the availability search. Choose the one your hosting sets and overwrites; with None, only each business's ceiling applies.",
+  "@instanceCallerHeaderExplain": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderCloudflare": "Behind Cloudflare",
+  "@instanceCallerHeaderCloudflare": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderOwnProxy": "Own proxy",
+  "@instanceCallerHeaderOwnProxy": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderNone": "None",
+  "@instanceCallerHeaderNone": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderUnknown": "This server does not state it yet.",
+  "@instanceCallerHeaderUnknown": {
+    "description": "#4788 installation console: the caller address header section"
   }
 }
