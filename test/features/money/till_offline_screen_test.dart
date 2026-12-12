@@ -97,7 +97,7 @@ Future<DemoTill> _open(WidgetTester tester, Size size, {FaultyOfflineStore? stor
       tillDrawerPortProvider.overrideWithValue(drawer),
       tillSessionsEnabledProvider.overrideWithValue(true),
       tillOfflineEnabledProvider.overrideWithValue(true),
-      tillOfflineStoreFactoryProvider.overrideWithValue((_) => memory),
+      tillOfflineStoreFactoryProvider.overrideWithValue((_, _) => memory),
       tillOfflineDeciderProvider.overrideWithValue(decider),
     ],
   );

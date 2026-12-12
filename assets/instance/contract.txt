@@ -442,6 +442,27 @@ constraint charging_stations.charging_stations_seat_id_key UNIQUE (seat_id)
 constraint charging_stations.charging_stations_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint charging_stations.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint charging_stations.system_company_present CHECK ((company_id IS NOT NULL))
+constraint class_guest_keys.class_guest_keys_account_id_fkey FOREIGN KEY (account_id) REFERENCES auth.users(id) ON DELETE CASCADE
+constraint class_guest_keys.class_guest_keys_member_id_key UNIQUE (member_id)
+constraint class_guest_keys.class_guest_keys_pkey PRIMARY KEY (workspace_id, account_id)
+constraint class_guest_keys.class_guest_keys_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
+constraint class_guest_keys.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint class_guest_keys.system_company_present CHECK ((company_id IS NOT NULL))
+constraint class_listings.class_listings_audience_check CHECK ((audience = ANY (ARRAY['members'::text, 'registered'::text])))
+constraint class_listings.class_listings_pkey PRIMARY KEY (session_id)
+constraint class_listings.class_listings_workspace_id_session_id_fkey FOREIGN KEY (workspace_id, session_id) REFERENCES sessions(workspace_id, id) ON DELETE CASCADE
+constraint class_listings.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint class_listings.system_company_present CHECK ((company_id IS NOT NULL))
+constraint class_public_workspaces.class_public_workspaces_pkey PRIMARY KEY (workspace_id)
+constraint class_public_workspaces.class_public_workspaces_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint class_public_workspaces.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint class_public_workspaces.system_company_present CHECK ((company_id IS NOT NULL))
+constraint class_teacher_opt_ins.class_teacher_opt_ins_account_id_fkey FOREIGN KEY (account_id) REFERENCES auth.users(id) ON DELETE CASCADE
+constraint class_teacher_opt_ins.class_teacher_opt_ins_pkey PRIMARY KEY (practitioner_id)
+constraint class_teacher_opt_ins.class_teacher_opt_ins_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
+constraint class_teacher_opt_ins.class_teacher_opt_ins_workspace_id_practitioner_id_fkey FOREIGN KEY (workspace_id, practitioner_id) REFERENCES session_practitioners(workspace_id, id) ON DELETE CASCADE
+constraint class_teacher_opt_ins.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint class_teacher_opt_ins.system_company_present CHECK ((company_id IS NOT NULL))
 constraint closure_days.closure_days_pkey PRIMARY KEY (id)
 constraint closure_days.closure_days_workspace_id_day_key UNIQUE (workspace_id, day)
 constraint closure_days.closure_days_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
@@ -4121,6 +4142,12 @@ routine public.claim_einvoice_dispatch_v1(p_id uuid, p_owner uuid, p_window_seco
 routine public.claim_hmrc_submission(p_declaration_id uuid, p_holder text, p_seconds integer, p_boxes_sha256 text) -> jsonb | function | definer | volatile | exec:service_role | body:e52b620f7e95
 routine public.claim_hmrc_submission_v2(p_declaration_id uuid, p_holder text, p_seconds integer, p_boxes_sha256 text, p_recovery_marker text) -> jsonb | function | definer | volatile | exec:service_role | body:75167298497f
 routine public.claim_instance_ownership() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:533ed08c3b04
+routine public.class_account_v1() -> uuid | function | definer | stable | exec:service_role | body:9f4fbdc3efb9
+routine public.class_feed_v1(p_workspace uuid, p_offset integer, p_booking uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3bdeccbac434
+routine public.class_open_v1(s sessions) -> boolean | function | definer | stable | exec:service_role | body:4b478cb16015
+routine public.class_publish_v1(p_workspace uuid, p_kind text, p_id uuid, p_value text) -> void | function | definer | volatile | exec:authenticated,service_role | body:4f8f7acce5cf
+routine public.class_reserve_v1(p_workspace uuid, p_id uuid, p_cancel uuid) -> text | function | definer | volatile | exec:authenticated,service_role | body:b0b99dee8f32
+routine public.class_visible_v1(s sessions) -> boolean | function | definer | stable | exec:service_role | body:c7f2ef06517e
 routine public.clear_accounting_credentials(p_connection_id uuid) -> void | function | definer | volatile | exec:service_role | body:4cf41c55f64c
 routine public.clear_badge_pin() -> void | function | definer | volatile | exec:authenticated,service_role | body:257813721688
 routine public.clear_einvoice_credentials(p_workspace_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:1bbd7d79a06a
@@ -4884,7 +4911,7 @@ routine public.me_calendar_feed_revoke_v1() -> jsonb | function | definer | vola
 routine public.me_calendar_feed_rotate_v1(p_detail text, p_busy_label text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f832ae465b39
 routine public.me_calendar_feed_set_v1(p_detail text, p_busy_label text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7480d2dba6ad
 routine public.me_calendar_feed_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:afba9173f5db
-routine public.me_calendar_page(p_me uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:service_role | body:044924c1f38a
+routine public.me_calendar_page(p_me uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:service_role | body:6b411cc2d6d4
 routine public.me_calendar_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3de9c4f4511d
 routine public.me_function_caller() -> uuid | function | definer | stable | exec:service_role | body:a0c8b2c8052c
 routine public.me_hideable_functions() -> text[] | function | invoker | immutable | exec:service_role | body:a992d64b4db9
@@ -5550,7 +5577,7 @@ routine public.services_units_known() -> trigger | function | definer | volatile
 routine public.session_attendance_close_tick() -> integer | function | definer | volatile | exec:service_role | body:d347fae5ff20
 routine public.session_book_core(p_workspace_id uuid, p_session_id uuid, p_member_id uuid, p_may_wait boolean) -> session_bookings | function | definer | volatile | exec:service_role | body:89bf8aeb66e7
 routine public.session_book_once_core(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_member_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:b27c4e0fa747
-routine public.session_booking_rules(p_workspace_id uuid, p_service_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:8a2f5d95bb7c
+routine public.session_booking_rules(p_workspace_id uuid, p_service_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:f9ed10118479
 routine public.session_cancel_core(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:31fc6c9ecfb6
 routine public.session_change_item_check(p_item jsonb, p_position integer) -> void | function | invoker | immutable | exec:service_role | body:b7e7496ffc5f
 routine public.session_change_set_publish(p_workspace_id uuid, p_set_id uuid, p_expected_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:add112a27a9b
@@ -5594,6 +5621,7 @@ routine public.session_room_place_clashes_v1(p_workspace_id uuid, p_room_id uuid
 routine public.session_rooms_place_rule() -> trigger | function | definer | volatile | exec:service_role | body:fd4e7531e881
 routine public.session_rooms_seat_rule() -> trigger | function | invoker | volatile | exec:service_role | body:fc1ae63e2ef2
 routine public.session_roster_v1(p_workspace_id uuid, p_session_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a731eb12692f
+routine public.session_rule_setting(p_workspace_id uuid, p_key text) -> jsonb | function | definer | stable | exec:service_role | body:4754824edb2e
 routine public.session_rule_version(p_workspace_id uuid, p_service_id uuid) -> session_rule_versions | function | definer | volatile | exec:service_role | body:f97a7a75f173
 routine public.session_setting_minutes(p_workspace_id uuid, p_key text) -> interval | function | definer | stable | exec:service_role | body:e2f170987290
 routine public.session_shared_room_guard() -> trigger | function | definer | volatile | exec:service_role | body:3db73989c3c4
@@ -5732,6 +5760,7 @@ routine public.share_party_link_hours_v1(p_link_id uuid, p_share boolean) -> jso
 routine public.shared_workspaces_of_group(p_group uuid) -> TABLE(id uuid, name text) | function | definer | stable | exec:authenticated,service_role | body:1335fc9c3a85
 routine public.shared_workspaces_with(p_user uuid) -> TABLE(id uuid, name text) | function | definer | stable | exec:authenticated,service_role | body:ab5de07c3a62
 routine public.shares_workspace_with(other uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:e85ad0fc6fb5
+routine public.site_rental_book_v1(p_workspace_id uuid, p_request_id uuid, p_customer_id uuid, p_site_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_levels jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c53cde709fc1
 routine public.sold_by_weight_in_force(s services) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:5e707a31941d
 routine public.space_host_roster(p_workspace uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3d97723637de
 routine public.space_rental_book_v1(p_workspace_id uuid, p_request_id uuid, p_customer_id uuid, p_office_id uuid, p_level_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:31e1e2b69555
@@ -6256,6 +6285,10 @@ trigger cash_denominations.zz_system_columns_stamp CREATE TRIGGER zz_system_colu
 trigger charging_stations.charging_stations_fee CREATE TRIGGER charging_stations_fee AFTER INSERT OR DELETE OR UPDATE ON public.charging_stations FOR EACH ROW EXECUTE FUNCTION charging_stations_fee()
 trigger charging_stations.charging_stations_guard CREATE TRIGGER charging_stations_guard BEFORE INSERT OR UPDATE ON public.charging_stations FOR EACH ROW EXECUTE FUNCTION charging_stations_guard()
 trigger charging_stations.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.charging_stations FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger class_guest_keys.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.class_guest_keys FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger class_listings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.class_listings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger class_public_workspaces.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.class_public_workspaces FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger class_teacher_opt_ins.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.class_teacher_opt_ins FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger closure_days.realtime_deletion_signal CREATE TRIGGER realtime_deletion_signal AFTER DELETE ON public.closure_days REFERENCING OLD TABLE AS old_rows FOR EACH STATEMENT EXECUTE FUNCTION realtime_deletion_signal()
 trigger closure_days.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.closure_days FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger command_request.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.command_request FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
