@@ -38,10 +38,22 @@ class DraftLinesSummary extends StatelessWidget {
         if (line.description.trim().isNotEmpty || line.quantity.isNotEmpty) line,
     ];
     final nets = [for (final line in lines) quoteLineNetMinor(line, currency)]; // #4938 the currency's own decimals
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final theme = Theme.of(context);
+    return Card.outlined(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: AppSpacing.mdAll,
+        child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.sm,
       children: [
+        Row(children: [
+          Icon(Icons.receipt_long_outlined, color: theme.colorScheme.primary),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(child: Text(l10n.standaloneInvoiceLines, style: theme.textTheme.titleMedium)),
+          Text('${lines.length}', style: theme.textTheme.titleMedium),
+        ]),
+        const Divider(),
         for (final (i, line) in lines.indexed)
           if (nets[i] case final net?)
             Text(
@@ -55,9 +67,14 @@ class DraftLinesSummary extends StatelessWidget {
           Text(
             l10n.quoteNetSoFar(format.money(nets.fold<int>(0, (a, b) => a + b!), currency: currency)),
             key: ValueKey('$keyPrefix-net-so-far'),
+            style: theme.textTheme.titleLarge?.copyWith(color: theme.colorScheme.primary),
+            textAlign: TextAlign.end,
           ),
-        Text(note, key: noteKey),
+        const Divider(),
+        Text(note, key: noteKey, style: theme.textTheme.bodySmall),
       ],
+        ),
+      ),
     );
   }
 }

@@ -15,7 +15,9 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/field_pair.dart';
 import '../../domain/invoice_goods.dart';
 import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
@@ -308,10 +310,22 @@ class StandaloneLineEditor extends StatelessWidget {
     return Card(
       key: ValueKey('standalone-line-$index'),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: AppSpacing.mdAll,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Row(children: [
+              Expanded(child: Text('${l.standaloneInvoiceLines} · ${index + 1}',
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(color: Theme.of(context).colorScheme.primary))),
+            if (onRemove != null)
+              IconButton(
+                  key: ValueKey('standalone-line-$index-remove'),
+                  tooltip: l.standaloneInvoiceRemoveLine,
+                  icon: const Icon(Icons.delete_outline),
+                  onPressed: enabled ? onRemove : null,
+              ),
+            ]),
+            const FormGap.small(),
             AppTextField(
               key: ValueKey('standalone-line-$index-description'),
               controller: form.description,
@@ -348,20 +362,25 @@ class StandaloneLineEditor extends StatelessWidget {
               _serviceField(context),
             ],
             const FormGap(),
-            Row(
-              children: [
-                Expanded(
-                  child: AppTextField(
-                    key: ValueKey('standalone-line-$index-quantity'),
-                    controller: form.quantityField,
-                    label: l.standaloneInvoiceLineQuantity,
-                    enabled: enabled,
-                    onChanged: (_) => onChanged(),
-                  ),
+            FieldPair(
+              first: FieldPair(
+                labels: (l.standaloneInvoiceLineQuantity, l.standaloneInvoiceLineUnit),
+                first: AppTextField(
+                  key: ValueKey('standalone-line-$index-quantity'),
+                  controller: form.quantityField,
+                  label: l.standaloneInvoiceLineQuantity,
+                  enabled: enabled,
+                  onChanged: (_) => onChanged(),
                 ),
-                const SizedBox(width: 12),
-                Expanded(child: _unitField(context)),
-              ],
+                second: _unitField(context),
+              ),
+              second: AppTextField(
+                key: ValueKey('standalone-line-$index-price'),
+                controller: form.price,
+                label: l.standaloneInvoiceLinePrice,
+                enabled: enabled,
+                onChanged: (_) => onChanged(),
+              ),
             ),
             if (pieces && (sold?.byPiece ?? form.tags.text.isNotEmpty)) ...[
               const FormGap(),
@@ -375,13 +394,6 @@ class StandaloneLineEditor extends StatelessWidget {
               ),
             ],
             const FormGap(),
-            AppTextField(
-              key: ValueKey('standalone-line-$index-price'),
-              controller: form.price,
-              label: l.standaloneInvoiceLinePrice,
-              enabled: enabled,
-              onChanged: (_) => onChanged(),
-            ),
             SwitchListTile(
               key: ValueKey('standalone-line-$index-gross'),
               contentPadding: EdgeInsets.zero,
@@ -413,16 +425,6 @@ class StandaloneLineEditor extends StatelessWidget {
                         onChanged();
                       }
                     : null,
-              ),
-            if (onRemove != null)
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: IconButton(
-                  key: ValueKey('standalone-line-$index-remove'),
-                  tooltip: l.standaloneInvoiceRemoveLine,
-                  icon: const Icon(Icons.delete_outline),
-                  onPressed: enabled ? onRemove : null,
-                ),
               ),
           ],
         ),
