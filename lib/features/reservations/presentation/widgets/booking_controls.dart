@@ -14,7 +14,6 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../plan/domain/half_day_windows.dart';
 import '../../../plan/domain/level.dart';
-import '../../../plan/domain/level_labels.dart';
 import '../../../workspace/domain/booking_granularity.dart';
 
 /// Granularity-aware window picker, inline-compact: Morning/Afternoon/

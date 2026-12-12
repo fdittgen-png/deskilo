@@ -51,7 +51,7 @@
 
       "lib/features/auth/presentation/widgets/badge_sign_in_sheet.dart": 6,
 
-      "lib/features/calendar/presentation/screens/calendar_hub_screen.dart": 12,
+      "lib/features/calendar/presentation/screens/calendar_hub_screen.dart": 9,
 
       "lib/features/directory/presentation/connect_with_identity_sheet.dart": 8,
 

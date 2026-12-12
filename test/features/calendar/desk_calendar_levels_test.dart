@@ -9,7 +9,6 @@ import 'package:deskilo/app/desk_calendar/desk_calendar.dart';
 import 'package:deskilo/app/desk_calendar/desk_grid_rows.dart';
 import 'package:deskilo/features/plan/domain/floor_plan.dart';
 import 'package:deskilo/features/plan/domain/level.dart';
-import 'package:deskilo/features/plan/domain/level_labels.dart';
 import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:flutter_test/flutter_test.dart';

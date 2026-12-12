@@ -97,8 +97,8 @@ class CalendarViewBar extends StatelessWidget {
                 final switcher = SegmentedButton<Object>(
                   key: const ValueKey('calendar-view-switch'),
                   showSelectedIcon: false,
-                  // Icons alone: each segment a 48 dp square, so the name
-                  // beside keeps the rest of the row.
+                  // Icons alone: each segment a 48 dp square; the name
+                  // beside takes what is left of the row.
                   style: labelled ? null : _iconSegments,
                   segments: [
                     ButtonSegment(
@@ -141,19 +141,27 @@ class CalendarViewBar extends StatelessWidget {
                   },
                 );
                 if (labelled) return switcher;
-                // The name keeps its whole width; the icons share the rest.
+                // The icons keep their 48 dp each; the name beside gives
+                // way first (a phone at 320 with large text left each
+                // segment 46 wide when the icons took only the rest).
+                // Material pads an icon segment to 64; held to one 48 dp
+                // square each, the name has room beside them at 390.
+                final segments = alertsAvailable ? 4 : 3;
                 return Row(children: [
-                  Flexible(child: switcher),
-                  const SizedBox(width: AppSpacing.sm),
-                  ExcludeSemantics(
+                  SizedBox(width: segments * kMinInteractiveDimension, child: switcher),
+                  const SizedBox(width: AppSpacing.xs),
+                  Flexible(
+                    child: ExcludeSemantics(
                       // The selected segment already names itself to a
                       // screen reader; this is its name for the eye.
                       child: Text(
                         _nameOf(l10n),
                         key: const ValueKey('calendar-view-name'),
                         maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
+                    ),
                   ),
                 ]);
               },

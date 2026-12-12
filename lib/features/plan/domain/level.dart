@@ -36,3 +36,30 @@ sealed class Level with _$Level implements SystemStamped {
   /// Whether a background image is set for this level.
   bool get hasBackground => backgroundPath != null;
 }
+
+// #4847 -- what a level is called on screen. A level is its id, never its
+// name: two levels may share a name ("First floor" at two sites), and each
+// surface that lists levels -- Reserve's level menu and chips, the desk
+// calendar's groups -- tells them apart the same way. It stands beside
+// [Level] so every surface that already reads a level has it, with no
+// further import.
+
+/// Level id → the name shown for it, among [levels] (in their order): its
+/// own name, or, when another level of [levels] has the same name, that name
+/// with its place among them ("First floor (2)").
+Map<String, String> levelLabels(Iterable<Level> levels) {
+  final counts = <String, int>{};
+  for (final level in levels) {
+    counts.update(_levelNameKey(level.name), (n) => n + 1, ifAbsent: () => 1);
+  }
+  final seen = <String, int>{};
+  return {
+    for (final level in levels)
+      level.id: counts[_levelNameKey(level.name)]! < 2
+          ? level.name
+          : '${level.name} (${seen.update(_levelNameKey(level.name), (n) => n + 1, ifAbsent: () => 1)})',
+  };
+}
+
+/// Two names a reader takes for the same one are the same name.
+String _levelNameKey(String name) => name.trim().toLowerCase();

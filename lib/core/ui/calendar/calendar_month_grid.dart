@@ -28,8 +28,10 @@ class CalendarMonthGrid extends StatelessWidget {
     this.locale,
   });
 
-  /// Compact: the grid is a picker, not the content (#478 phone audit).
-  static const double cellHeight = 40;
+  /// Compact: the grid is a picker, not the content (#478 phone audit) --
+  /// but each day is a target, so a cell is the 48 dp a finger needs
+  /// (#4847: the hub's month view at 768 drew 40 dp cells).
+  static const double cellHeight = kMinInteractiveDimension;
 
   /// Any day of the month to draw.
   final DateTime month;

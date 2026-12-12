@@ -32,7 +32,7 @@ import '../../core/ui/inline_banner.dart';
 import '../../core/ui/kit/list_detail_scaffold.dart';
 import '../../core/ui/loading_view.dart';
 import '../../core/ui/open_modal.dart';
-import '../../features/plan/domain/level_labels.dart';
+import '../../features/plan/domain/level.dart' show levelLabels;
 import '../../features/reservations/domain/booking_price.dart';
 import '../../features/reservations/domain/reservation.dart';
 import '../../features/reservations/presentation/widgets/my_reservations_layout.dart' show myReservationStatusWords;

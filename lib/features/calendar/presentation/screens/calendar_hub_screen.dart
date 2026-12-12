@@ -104,9 +104,12 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
   @override
   void dispose() { _stopMember?.call(); _stopView?.call(); super.dispose(); }
 
-  void _showAddressed(HubAddressView asked) => setState(() {
-        _alerts = asked.alerts;
-        if (asked.view case final view?) _selection = _selection.withView(view);
+  void _showAddressed(HubAddressView asked) => _show(alerts: asked.alerts, view: asked.view);
+
+  /// The Alerts view, or the calendar on [view] (null keeps the one on screen).
+  void _show({required bool alerts, CalendarView? view}) => setState(() {
+        _alerts = alerts;
+        if (view != null) _selection = _selection.withView(view);
       });
 
   /// Whose bookings and which kinds the calendar shows.
@@ -209,9 +212,9 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
   CalendarViewBar? _viewBar(bool alertsOffered) => widget.deskAlerts != null ? null : CalendarViewBar(
       view: _selection.view, alertsAvailable: alertsOffered, alertsSelected: _alerts && alertsOffered,
       alertsCount: pendingAlertCount(ref),
-      onAlerts: () { recordTaskStep(ref, RecorderActions.calendarSwitchView, payload: {'view_mode': 'alerts'}); setState(() => _alerts = true); },
+      onAlerts: () { recordTaskStep(ref, RecorderActions.calendarSwitchView, payload: {'view_mode': 'alerts'}); _show(alerts: true); },
       onView: (CalendarView v) { recordTaskStep(ref, RecorderActions.calendarSwitchView, payload: {'view_mode': v.name}); // #1881 B
-        setState(() { _alerts = false; _selection = _selection.withView(v); }); },
+        _show(alerts: false, view: v); },
       onToday: () => _move('today', () => _selection = _selection.withAnchor(_today)));
 
   /// #4055 — on a phone, where the calendar holds the alerts, the decisions are one row that opens them.
@@ -221,7 +224,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
   void _takeAlertsRequest() => Future.microtask(() {
         if (!mounted) return;
         ref.read(calendarAlertsRequestProvider.notifier).consume();
-        setState(() => _alerts = true);
+        _show(alerts: true);
       });
 
   void _move(String direction, VoidCallback change) {
@@ -239,7 +242,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
           payload: {'item_kind': opened});
     }
     await openCalendarItem(item,
-        showAlerts: () => setState(() => _alerts = true),
+        showAlerts: () => _show(alerts: true),
         country: () => ref.read(currentWorkspaceProvider).value?.countryCode ?? '');
   }
 
