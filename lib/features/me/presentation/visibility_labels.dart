@@ -39,6 +39,14 @@ String audienceLabel(AppLocalizations l10n, VisibilityAudience audience) =>
         l10n.visibilitySignedIn,
     };
 
+/// #4921 S5 -- the glyph of an audience on Me's dial, narrow to wide.
+IconData audienceIcon(VisibilityAudience audience) => switch (audience) {
+      VisibilityAudience.nobody => Icons.lock_outline,
+      VisibilityAudience.chosenSpaces => Icons.checklist_rtl,
+      VisibilityAudience.mySpaces => Icons.diversity_3_outlined,
+      VisibilityAudience.signedIn => Icons.person_search_outlined,
+    };
+
 /// The audience, and how many spaces when they were chosen.
 String audienceSummary(AppLocalizations l10n, FieldAudience choice) =>
     choice.audience == VisibilityAudience.chosenSpaces

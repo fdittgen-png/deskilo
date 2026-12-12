@@ -84,28 +84,30 @@ Future<GoRouter> pumpMeApp(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(
-        workspace: workspace,
-        auth: auth,
-        me: me,
-        linkedMe: linkedMe,
-        personalPreferences: preferences,
-        directory: directory,
-        accountActivity: accountActivity,
-        connectedSources: connectedSources,
-        identityConnector: identityConnector,
-        messenger: messenger,
-        contacts: contacts,
-        guestVisits: guestVisits,
-        resumePlaces: resumePlaces,
-        spacePrefs: spacePrefs,
-        profile: profile,
-        clock: clock,
-        timeZoneMode: timeZoneMode ?? TimeZoneMode.workspace,
-      )..addAll([
-        if (launcher != null) linkLauncherProvider.overrideWithValue(launcher),
-        ...extraOverrides,
-      ]),
+      overrides:
+          standardTestOverrides(
+            workspace: workspace,
+            auth: auth,
+            me: me,
+            linkedMe: linkedMe,
+            personalPreferences: preferences,
+            directory: directory,
+            accountActivity: accountActivity,
+            connectedSources: connectedSources,
+            identityConnector: identityConnector,
+            messenger: messenger,
+            contacts: contacts,
+            guestVisits: guestVisits,
+            resumePlaces: resumePlaces,
+            spacePrefs: spacePrefs,
+            profile: profile,
+            clock: clock,
+            timeZoneMode: timeZoneMode ?? TimeZoneMode.workspace,
+          )..addAll([
+            if (launcher != null)
+              linkLauncherProvider.overrideWithValue(launcher),
+            ...extraOverrides,
+          ]),
       child: const DeskiloApp(),
     ),
   );
@@ -130,7 +132,10 @@ Future<void> tapIn(WidgetTester tester, String list, Finder finder) async {
     finder,
     200,
     scrollable: find
-        .descendant(of: find.byKey(ValueKey(list)), matching: find.byType(Scrollable))
+        .descendant(
+          of: find.byKey(ValueKey(list)),
+          matching: find.byType(Scrollable),
+        )
         .first,
   );
   await tester.pumpAndSettle();
@@ -142,9 +147,31 @@ Future<void> tapIn(WidgetTester tester, String list, Finder finder) async {
 /// and photo, profession and bio, presence and About me live; a no-op when
 /// it is already open.
 Future<void> openMoreSharing(WidgetTester tester) async {
-  if (find.byKey(const ValueKey('visibility-about-edit')).evaluate().isNotEmpty ||
+  if (find
+          .byKey(const ValueKey('visibility-about-edit'))
+          .evaluate()
+          .isNotEmpty ||
       find.byKey(const ValueKey('visibility-more')).evaluate().isEmpty) {
     return;
   }
-  await tapIn(tester, 'me-account-list', find.byKey(const ValueKey('visibility-more')));
+  await tapIn(
+    tester,
+    'me-account-list',
+    find.byKey(const ValueKey('visibility-more')),
+  );
 }
+
+/// #4921 S5 -- whether the pill [key] of a Me dial is the chosen one.
+bool dialChosen(WidgetTester tester, String key) =>
+    tester
+        .widget<Semantics>(
+          find
+              .descendant(
+                of: find.byKey(ValueKey(key)),
+                matching: find.byType(Semantics),
+              )
+              .first,
+        )
+        .properties
+        .selected ==
+    true;
