@@ -420,7 +420,7 @@ List<Override> demoMySessionsOverride(DemoMoney money, String Function() memberI
   required String? Function(String workspaceId) zoneOf,
 }) => [
   classDirectoryProvider.overrideWith((ref, selected) => _DemoDirectory(
-    _demoSessionBookingOf(money, money.clock), selected ?? workspaceId, nameOf, memberId, selected != null,
+    _demoSessionBookingOf(money, money.clock), selected ?? workspaceId, nameOf, memberId, manager: selected != null,
   )),
   mySessionsRepositoryProvider.overrideWithValue(InMemoryMySessions(
     items: () => _demoMySessions(money, memberId(), workspaceId: workspaceId, workspaceName: nameOf(workspaceId)),
@@ -448,7 +448,7 @@ DemoSessionBooking _demoSessionBookingOf(
 final _audiences = Expando<Map<String, String>>('class audiences');
 
 class _DemoDirectory implements ClassDirectory {
-  _DemoDirectory(this.book, this.ws, this.name, this.member, this.manager);
+  _DemoDirectory(this.book, this.ws, this.name, this.member, {required this.manager});
   final DemoSessionBooking book;
   final String ws;
   final String Function(String) name;

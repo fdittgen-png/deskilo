@@ -8,6 +8,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
 import '../providers/class_directory_provider.dart';
@@ -84,11 +85,13 @@ class _DirectoryState extends ConsumerState<_Directory> {
     try {
       await command();
       if (!mounted) return;
-      ref.invalidate(upcomingSessionsProvider);
-      ref.invalidate(memberSessionBookingsProvider);
-      ref.invalidate(mySessionsComposerProvider);
+      ref
+        ..invalidate(upcomingSessionsProvider)
+        ..invalidate(memberSessionBookingsProvider)
+        ..invalidate(mySessionsComposerProvider);
       if (success != null) AppSnack.success(context, success);
-    } catch (error) {
+    } on Object catch (error, st) {
+      TraceLogger.instance.warn('sessions', 'a class directory command failed', error: error, stackTrace: st);
       if (mounted) AppSnack.error(context, knownRefusalText(context.l10n, error) ?? context.l10n.sessionBookingFailed);
     } finally {
       if (mounted) {
@@ -110,7 +113,7 @@ class _DirectoryState extends ConsumerState<_Directory> {
             leading: const CloseButton(),
             title: Text(widget.title, style: Theme.of(context).textTheme.titleLarge),
             trailing: IconButton(tooltip: context.l10n.biRefresh, icon: const Icon(Icons.refresh),
-                onPressed: busy ? null : () => reload()),
+                onPressed: busy ? null : reload),
           ),
           if (busy) const LinearProgressIndicator(),
           Expanded(child: FutureBuilder<ClassRow>(
@@ -119,7 +122,7 @@ class _DirectoryState extends ConsumerState<_Directory> {
               if (snapshot.connectionState != ConnectionState.done) return const Center(child: CircularProgressIndicator());
               final data = snapshot.data;
               if (data == null) {
-                return Center(child: TextButton(onPressed: () => reload(), child: Text(context.l10n.commonRetry)));
+                return Center(child: TextButton(onPressed: reload, child: Text(context.l10n.commonRetry)));
               }
               final items = (data['items'] as List).cast<ClassRow>();
               return AbsorbPointer(
