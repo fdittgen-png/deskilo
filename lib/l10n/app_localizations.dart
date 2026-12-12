@@ -77767,7 +77767,7 @@ abstract class AppLocalizations {
   /// #4373 drop the unreadable offline data: the warning
   ///
   /// In en, this message translates to:
-  /// **'Sales that were not sent yet are lost for good. Only discard the data after a manager has checked.'**
+  /// **'Sales that were not sent yet will not be sent. A copy stays on this device for checking. Only discard the data after a manager has checked.'**
   String get tillOfflineDiscardBody;
 
   /// #4373 drop the unreadable offline data: confirm
@@ -77788,6 +77788,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 sale stays} other{{count} sales stay}} on this device for a manager.'**
   String tillOfflineKept(int count);
 
+  /// #4962 shown to a cashier without the till manager permission
+  ///
+  /// In en, this message translates to:
+  /// **'A manager decides what happens to it.'**
+  String get tillOfflineManagerDecides;
+
   /// #4373 a line the device holds no price for
   ///
   /// In en, this message translates to:
@@ -77799,6 +77805,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not signed. It is sent to the server when the connection returns.'**
   String get tillOfflineNotSigned;
+
+  /// #4962 read the offline data again
+  ///
+  /// In en, this message translates to:
+  /// **'Read again'**
+  String get tillOfflineReadAgain;
 
   /// #4373 why the server refused an offline sale: BeforeSession
   ///
@@ -77854,6 +77866,12 @@ abstract class AppLocalizations {
   /// **'Recorded offline · sale {seq} of this till'**
   String tillOfflineRecorded(int seq);
 
+  /// #4962 repair inconsistent offline data (manager)
+  ///
+  /// In en, this message translates to:
+  /// **'Repair the offline data'**
+  String get tillOfflineRepair;
+
   /// #4373 the answer of the send: how many sales were recorded
   ///
   /// In en, this message translates to:
@@ -77902,11 +77920,35 @@ abstract class AppLocalizations {
   /// **'The offline data on this device cannot be read. Nothing can be sold offline until a manager decides.'**
   String get tillOfflineUnreadable;
 
+  /// #4962 offline data readable but inconsistent: a manager repairs it
+  ///
+  /// In en, this message translates to:
+  /// **'The offline data on this device can be read but does not add up. A manager repairs it: every sale that can be told apart is kept once and sent.'**
+  String get tillOfflineUnreadableInconsistent;
+
+  /// #4962 offline data from a newer app: update, nothing lost
+  ///
+  /// In en, this message translates to:
+  /// **'The offline data on this device was written by a newer version of the app. Update the app: nothing is lost, and nothing is sold offline until then.'**
+  String get tillOfflineUnreadableNewer;
+
+  /// #4962 the device storage did not answer
+  ///
+  /// In en, this message translates to:
+  /// **'This device\'s storage did not answer. Nothing is sold offline until the offline data is read again.'**
+  String get tillOfflineUnreadableUnavailable;
+
   /// #4373 the till sells offline: how many sales wait on the device
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =0{No sale waits on this device} one{1 sale waits on this device} other{{count} sales wait on this device}}'**
   String tillOfflineWaiting(int count);
+
+  /// #4940 an offline sale could not be saved on the device; paying again keeps it once
+  ///
+  /// In en, this message translates to:
+  /// **'The sale could not be saved on this device. Try again: it is kept only once.'**
+  String get tillOfflineWriteFailed;
 
   /// #4366 the till
   ///
