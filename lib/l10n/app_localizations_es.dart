@@ -10308,6 +10308,36 @@ class AppLocalizationsEs extends AppLocalizations {
   String get devicesColStatus => 'Estado';
 
   @override
+  String devicesUsbBoard(String id, String firmware) {
+    return 'Terminal $id, firmware $firmware: conectado a través de este ordenador';
+  }
+
+  @override
+  String get devicesUsbConnect => 'Conectar a través de este ordenador';
+
+  @override
+  String get devicesUsbFailed =>
+      'No se pudo abrir este puerto. Revise el cable o cierre otra aplicación que lo use.';
+
+  @override
+  String get devicesUsbHint =>
+      'Un terminal sin wifi llega a su negocio a través del ordenador al que está enchufado, mientras esta aplicación siga abierta en él.';
+
+  @override
+  String get devicesUsbNone =>
+      'No hay ningún terminal enchufado a este ordenador.';
+
+  @override
+  String get devicesUsbStop => 'Detener';
+
+  @override
+  String get devicesUsbTitle => 'Terminales en este ordenador';
+
+  @override
+  String get devicesUsbWaiting =>
+      'Conectado a través de este ordenador. Esperando a que el terminal diga cuál es.';
+
+  @override
   String get diagnosticsErrorsTab => 'Errores';
 
   @override

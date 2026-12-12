@@ -16143,6 +16143,54 @@ abstract class AppLocalizations {
   /// **'Status'**
   String get devicesColStatus;
 
+  /// #4906 Settings › Devices: boards connected through this computer over USB
+  ///
+  /// In en, this message translates to:
+  /// **'Board {id}, firmware {firmware}: connected through this computer'**
+  String devicesUsbBoard(String id, String firmware);
+
+  /// #4906 Settings › Devices: boards connected through this computer over USB
+  ///
+  /// In en, this message translates to:
+  /// **'Connect through this computer'**
+  String get devicesUsbConnect;
+
+  /// #4906 Settings › Devices: boards connected through this computer over USB
+  ///
+  /// In en, this message translates to:
+  /// **'This port could not be opened. Check the cable, or close another app that uses it.'**
+  String get devicesUsbFailed;
+
+  /// #4906 Settings › Devices: boards connected through this computer over USB
+  ///
+  /// In en, this message translates to:
+  /// **'A board without Wi-Fi reaches your business through the computer it is plugged into, while this app stays open on it.'**
+  String get devicesUsbHint;
+
+  /// #4906 Settings › Devices: boards connected through this computer over USB
+  ///
+  /// In en, this message translates to:
+  /// **'No board is plugged into this computer.'**
+  String get devicesUsbNone;
+
+  /// #4906 Settings › Devices: boards connected through this computer over USB
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get devicesUsbStop;
+
+  /// #4906 Settings › Devices: boards connected through this computer over USB
+  ///
+  /// In en, this message translates to:
+  /// **'Boards on this computer'**
+  String get devicesUsbTitle;
+
+  /// #4906 Settings › Devices: boards connected through this computer over USB
+  ///
+  /// In en, this message translates to:
+  /// **'Connected through this computer. Waiting for the board to say which it is.'**
+  String get devicesUsbWaiting;
+
   /// #4731 Diagnostics page (platform admin): diagnosticsErrorsTab.
   ///
   /// In en, this message translates to:
