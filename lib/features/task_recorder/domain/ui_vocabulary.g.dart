@@ -2856,7 +2856,7 @@ const Set<String> uiKeys = {
   'me-calendar-feed-revoke',
   'me-calendar-feed-rotate',
   'me-calendar-filters',
-  'me-calendar-mini-month',
+  'me-calendar-go-to-date',
   'me-calendar-new-meeting',
   'me-calendar-next',
   'me-calendar-period',

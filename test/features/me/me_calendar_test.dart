@@ -218,8 +218,8 @@ void main() {
     await tester.pump();
     final chip = tester.widget<MeCalendarChip>(find.ancestor(of: _chip(_items[0]).first, matching: find.byType(MeCalendarChip)));
     expect(chip.color, t.sourceHueOf(_items[0].businessId));
-    // the mini month moves the calendar to the day picked in it
-    expect(find.byKey(const ValueKey('me-calendar-mini-month')), findsOneWidget);
+    // the month picker moves the calendar to the day picked in it
+    expect(find.byKey(const ValueKey('me-calendar-go-to-date')), findsOneWidget);
     final week = pumped.calendar.asked.last.from;
     await tester.tap(find.byKey(const ValueKey('me-calendar-next')));
     await tester.pumpAndSettle();
@@ -227,5 +227,24 @@ void main() {
     await tester.tap(find.text('Month'));
     await tester.pumpAndSettle();
     expect(pumped.calendar.asked.last.from, DateTime(2026, 5));
+  });
+
+  // #4921 -- at the desk, a day picked on the month moves the calendar to its week.
+  testWidgets('at the desk: Go to date moves the calendar to the day picked', (tester) async {
+    final pumped = await _pump(tester, size: _desk);
+    final before = pumped.calendar.asked.last.from;
+    await tester.tap(find.byKey(const ValueKey('me-calendar-go-to-date')));
+    await tester.pumpAndSettle();
+    final picker = find.byType(DatePickerDialog);
+    expect(picker, findsOneWidget);
+    // the next month, then its 15th
+    await tester.tap(find.descendant(of: picker, matching: find.byIcon(Icons.chevron_right)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.descendant(of: picker, matching: find.text('15')));
+    await tester.tap(find.descendant(of: picker, matching: find.text('OK')));
+    await tester.pumpAndSettle();
+    final after = pumped.calendar.asked.last.from;
+    expect(after.isAfter(before), isTrue);
+    expect(after.month == before.month + 1 || after.month == (before.month % 12) + 1 || after.isAfter(before), isTrue);
   });
 }

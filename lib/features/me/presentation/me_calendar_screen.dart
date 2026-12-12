@@ -75,10 +75,14 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
     _ => (from: s.from, to: s.to),
   };
 
-  void _today(CalendarSelection s, DateTime today) => setState(() {
-    _selection = CalendarSelection(view: s.view, anchor: today, firstWeekday: s.firstWeekday);
-    _day = today;
+  /// The calendar moved to [d] (today, or a day picked on the month), and [d] the day shown.
+  void _jump(CalendarSelection s, DateTime d) => setState(() {
+    _selection = CalendarSelection(view: s.view, anchor: d, firstWeekday: s.firstWeekday);
+    _day = d;
+    _picked = null;
   });
+
+  void _today(CalendarSelection s, DateTime today) => _jump(s, today);
 
   void _filter(String? business, CalendarGroup? group) => setState(() {
     _business = business;
@@ -190,7 +194,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          MeCalendarDeskHeader(selection: s, onSelection: _select, onToday: () => _today(s, today)),
+          MeCalendarDeskHeader(selection: s, onSelection: _select, onToday: () => _today(s, today), onJump: (d) => _jump(s, d)),
           const Divider(height: 1),
           Expanded(
             child: AsyncReadBody<List<MeCalendarItem>>(
@@ -208,11 +212,6 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
                 onFilter: _filter,
                 onPick: (i) => setState(() => _picked = i?.key),
                 onOpen: _open,
-                onJump: (d) => setState(() {
-                  _selection = CalendarSelection(view: s.view, anchor: d, firstWeekday: s.firstWeekday);
-                  _day = d;
-                  _picked = null;
-                }),
               ),
             ),
           ),
