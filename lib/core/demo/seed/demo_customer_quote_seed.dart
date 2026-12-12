@@ -91,7 +91,15 @@ FakeCustomerQuoteRepository seedDemoCustomerQuotes(
       issuedOn: addCalendarDays(today, -14),
       validUntil: addCalendarDays(today, 16),
     )
-    ..seedAccepted(workspaceId, 3, decidedOn: addCalendarDays(today, -7));
+    ..seedAccepted(workspaceId, 3, decidedOn: addCalendarDays(today, -7))
+    ..seedSent(
+      workspaceId,
+      subjectId: 'demo-customer-weiss',
+      lines: const [_consulting],
+      issuedOn: addCalendarDays(today, -9),
+      validUntil: addCalendarDays(today, 21),
+    )
+    ..seedDeclined(workspaceId, decidedOn: addCalendarDays(today, -2));
 }
 
 /// The index, in seed order, of the accepted quote that became an order.

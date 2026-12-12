@@ -91,6 +91,8 @@ class DemoInvoiceQueries implements InvoiceQueries {
         origin: 'manual',
         status: 'declared_delivered',
         preparedAt: at,
+        collectibleCents: _m.reminderAmounts[(invoiceId, i)]?.cents,
+        currency: _m.reminderAmounts[(invoiceId, i)]?.currency,
       ),
   ];
 

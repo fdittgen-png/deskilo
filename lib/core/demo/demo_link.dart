@@ -17,6 +17,19 @@ part 'demo_link.g.dart';
 /// The screens a link may open in the demo.
 @visibleForTesting
 const demoLinkRoutes = {
+  '/money/purchase-orders',
+  '/money/quotes',
+  '/money/orders',
+  '/money/purchases/approvals',
+  '/stock/cycle-counts',
+  '/stock/reorder',
+  '/till/receipts',
+  '/till/drawer',
+  '/sessions/roster',
+  '/sessions/book',
+  '/money/quotes',
+  '/stock/expiry',
+
   '/reserve',
   '/setup',
   '/workspace-settings',
