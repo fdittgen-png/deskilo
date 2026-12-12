@@ -14855,6 +14855,8 @@
   "meTabToday": "Oggi",
   "meTestBusiness": "Attività di prova",
   "meTestBusinessHint": "Attività di prova: prenotazioni e fatture di prova",
+  "meThreadShared": "In comune",
+  "meThreadSharedFailed": "Impossibile leggere le attività che condivide",
   "meUpNextIn": "{count, plural, =0{ora} one{tra {count} min} other{tra {count} min}}",
   "meUtilityAccount": "Privacy e account",
   "meUtilityHelp": "Aiuto e assistente",
