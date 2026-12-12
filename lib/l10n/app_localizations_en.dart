@@ -12553,6 +12553,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'No purchase document was filed for this request, or you may not see it.';
 
   @override
+  String eventSpaceReservationRequested(String actor, String place) {
+    return '$actor asked to book the whole of $place';
+  }
+
+  @override
   String eventStockCountOverdue(String plan) {
     return 'The cycle count \"$plan\" is still open past its due day.';
   }

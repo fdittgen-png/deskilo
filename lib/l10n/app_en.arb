@@ -16670,6 +16670,18 @@
   "@eventSourceNotFound": {
     "description": "#2573 open the purchase an expense request was filed as"
   },
+  "eventSpaceReservationRequested": "{actor} asked to book the whole of {place}",
+  "@eventSpaceReservationRequested": {
+    "description": "#4825: a pending request for a whole space, as the decision lists name it",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "eventStockCountOverdue": "The cycle count \"{plan}\" is still open past its due day.",
   "@eventStockCountOverdue": {
     "description": "#4295 the notice of a cycle count task open past its due day.",

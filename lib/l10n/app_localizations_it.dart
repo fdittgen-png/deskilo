@@ -12652,6 +12652,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nessun documento di acquisto è stato archiviato per questa richiesta, oppure non può vederlo.';
 
   @override
+  String eventSpaceReservationRequested(String actor, String place) {
+    return '$actor chiede di prenotare tutto $place';
+  }
+
+  @override
   String eventStockCountOverdue(String plan) {
     return 'L’inventario ciclico «$plan» è ancora aperto dopo la scadenza.';
   }
