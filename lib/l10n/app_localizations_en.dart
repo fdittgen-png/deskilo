@@ -49144,6 +49144,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String tillOfflineReportSession(String since) {
+    return 'Session offline since $since';
+  }
+
+  @override
   String get tillOfflineReportTitle => 'Offline sales sent';
 
   @override
