@@ -14253,6 +14253,7 @@
   "@masterDataNoVat": {
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataNoVat"
   },
+  "masterDataNumberSequencesDesc": "Wie jedes Journal seine Belege nummeriert: Präfix, Datum, Stellen und Neustart",
   "masterDataPaymentTermProfilesDesc": "Wann Rechnungen fällig sind: Ihre Profile, eines davon der Standard.",
   "@masterDataPaymentTermProfilesDesc": {
     "description": "#4522 payment-term profiles: masterDataPaymentTermProfilesDesc"

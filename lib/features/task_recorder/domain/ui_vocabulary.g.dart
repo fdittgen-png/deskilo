@@ -13642,6 +13642,7 @@ const Set<String> uiLabelKeys = {
   'masterDataNoMatch',
   'masterDataNoUnit',
   'masterDataNoVat',
+  'masterDataNumberSequencesDesc',
   'masterDataPaymentTermProfilesDesc',
   'masterDataPlacesDesc',
   'masterDataRetentionPoliciesDesc',

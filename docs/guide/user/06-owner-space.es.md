@@ -669,6 +669,8 @@ Los datos maestros son las listas con las que está configurada su empresa y que
 
 **Profesionales**: véase [Profesionales](help:user.sessions.practitioners).
 
+**Series de numeración**: cómo numera cada diario sus documentos (prefijo, fecha, dígitos, reinicio del contador), cuando la función **Series de numeración** está activa y tiene **Gestionar tarifas y reglas de facturación**. La tarjeta abre [Series de numeración](app:/settings/number-sequences).
+
 **Políticas de conservación** y **Almacenes de datos**, cuando la empresa lleva sus registros de privacidad (consulte [Registros de privacidad](help:user.workspace.settings.privacy-records)).
 
 <!-- anchor: user.sessions.rooms -->
