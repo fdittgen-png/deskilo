@@ -10,11 +10,15 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/providers/workspace_providers.dart';
+import 'closed_page_notice.dart';
 import 'route_access.dart';
 import 'shell/desk_scaffold.dart' show deskShownAt;
+import 'shell/main_activities.dart' show startPageFor;
+import 'shell/main_activity_lead.dart';
 
 /// The router's view of the app: an [AccessContext] over providers, read
-/// at the moment a redirect asks (nothing is cached, nothing is written).
+/// at the moment a redirect asks (nothing is cached; the one thing written
+/// is why a page was closed, for the page the person lands on: #4866).
 class RouteEnv implements AccessContext {
   RouteEnv(this.ref);
 
@@ -49,12 +53,29 @@ class RouteEnv implements AccessContext {
   bool get hasPairedTwin =>
       ref.read(currentWorkspaceProvider).value?.pairId.isNotEmpty ?? false;
 
+  @override
+  String get startPage => startPageFor(
+    enabledFeatures,
+    permissions,
+    lead: ref.read(mainActivityLeadProvider),
+  );
+
+  /// #4866 — a page closed for [reason]: the person is told why where they
+  /// land, [to] or their own start page.
+  String closed(RouteRefusal reason, {String? to}) {
+    ref.read(closedPageNoticesProvider).hold(reason);
+    return to ?? startPage;
+  }
+
   /// #1085 — the redirect of a route declared with [access]. The door asks
   /// EXACTLY what the entry point's tile asks: `myPermissions` is the one
   /// client-side gate, and a route that reads a role flag instead drifts
   /// from its own menu entry the moment an owner delegates.
-  GoRouterRedirect guard(RouteAccess access) =>
-      (context, state) => !ref.mounted ? null : access.redirectFor(this);
+  GoRouterRedirect guard(RouteAccess access) => (context, state) {
+    if (!ref.mounted) return null;
+    final refusal = access.refusalFor(this);
+    return refusal == null ? null : closed(refusal, to: access.to);
+  };
 
   /// #3926 — `/money/cash`: refused without the money tab; at the desk,
   /// where its doors are the Cash group's entries, the first one the person
@@ -63,9 +84,8 @@ class RouteEnv implements AccessContext {
     if (!ref.mounted) return null;
     final refused = const RouteAccess(
       features: [WorkspaceFeature.moneyTab],
-      to: '/money',
-    ).redirectFor(this);
-    if (refused != null) return refused;
+    ).refusalFor(this);
+    if (refused != null) return closed(refused);
     return deskShownAt(context, '/money/cash', inBusiness: true)
         ? cashDeskLanding(this)
         : null;

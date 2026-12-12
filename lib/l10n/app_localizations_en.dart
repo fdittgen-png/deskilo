@@ -7967,6 +7967,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'You withdrew this payment. Select the invoices again to pay them.';
 
   @override
+  String get closedPageNotOpen => 'This page isn\'t open to you.';
+
+  @override
+  String get closedPageSwitchedOff =>
+      'This function is switched off in this business.';
+
+  @override
   String get coOwnerAction => 'Co-ownership';
 
   @override
@@ -31392,6 +31399,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseApprovalsEmpty => 'No supplier bills await your approval.';
+
+  @override
+  String purchaseApprovalsOwnWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count supplier bills you submitted wait for another approver.',
+      one: '$count supplier bill you submitted waits for another approver.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get purchaseApprovalsRefused =>

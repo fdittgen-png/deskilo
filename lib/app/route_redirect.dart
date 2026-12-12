@@ -3,9 +3,9 @@
 // #2493 — the router's one global redirect. The rules live in
 // route_policy.dart as a pure function over facts, and who may open which
 // workspace screen in route_access.dart; this file only collects the facts
-// and asks. Building them reads; nothing here writes except the two things
-// a redirect has always done (hold an invitation link or an accounting
-// sign-in, keep a signed-out request).
+// and asks. Building them reads; nothing here writes except what a redirect
+// holds for the page it lands on (an invitation link, an accounting
+// sign-in, the reason a page was closed: #4866) and a signed-out request.
 //
 // Navigation policy, not security: the backend stays authoritative.
 import 'package:go_router/go_router.dart';
@@ -76,9 +76,11 @@ String? appRedirect(RouteEnv env, GoRouterState state) {
   if (decision.reason == RouteReason.signInRequired) {
     captureRequest(ref, state.uri, intent);
   }
+  // #4866 — a page the person's role does not open: their own start page,
+  // with the word why.
   if (decision.redirect == null &&
       _refusedByPermissions(env, facts, state.uri.path)) {
-    return landingFor(env.permissions);
+    return env.closed(RouteRefusal.notOpen);
   }
   return decision.redirect;
 }

@@ -228,9 +228,9 @@ String cashDeskLanding(AccessContext access) {
   return '/money';
 }
 
-/// Where someone lands when the screen they asked for is not theirs: the
-/// first everyday screen they hold, and their own account (which every
-/// member has) when they hold none.
+/// The first everyday screen [held] opens, and their own account (which
+/// every member has) when they hold none: where a person with no main
+/// activity starts (main_activities.dart `startPageFor`).
 String landingFor(Set<WorkspacePermission> held) {
   for (final entry in const [
     ('/messages', _P.useMessages),
@@ -270,12 +270,26 @@ abstract interface class AccessContext {
 
   /// Whether the active workspace is one half of a dev/prod pair.
   bool get hasPairedTwin;
+
+  /// #4866 — the person's own start page, where a page closed to them
+  /// lands (main_activities.dart `startPageFor`).
+  String get startPage;
+}
+
+/// #4866 — why a page is closed to the person: the word they are given
+/// where they land.
+enum RouteRefusal {
+  /// Their role does not open it.
+  notOpen,
+
+  /// The business switched its function off.
+  switchedOff,
 }
 
 /// Who may open a route, declared beside the route and evaluated by ONE
 /// function ([redirectFor]): every listed feature enabled, the person
 /// holding [permission] (or being [bypass]), and [when] true; otherwise
-/// the route sends the person to [to].
+/// the route sends the person to [to], or to their own start page.
 ///
 /// This is NAVIGATION policy, not security: it keeps a person from a
 /// screen their menu would not offer. The backend (RLS and the RPCs) stays
@@ -287,7 +301,7 @@ class RouteAccess {
     this.permission,
     this.bypass = RoleBypass.none,
     this.when,
-    this.to = '/messages',
+    this.to,
   });
 
   /// Every one of these must be enabled.
@@ -302,16 +316,20 @@ class RouteAccess {
   /// A further condition no table can state (a twin, a report registry).
   final bool Function(AccessContext)? when;
 
-  /// Where a refused person goes.
-  final String to;
+  /// Where a refused person goes; null: their own start page (#4866).
+  final String? to;
 
-  /// The redirect for [context]: null to open, [to] to refuse.
-  String? redirectFor(AccessContext context) {
-    final allowed =
-        features.every(context.featureEnabled) &&
-        _personMay(context) &&
-        (when?.call(context) ?? true);
-    return allowed ? null : to;
+  /// The redirect for [context]: null to open, else where to go.
+  String? redirectFor(AccessContext context) =>
+      refusalFor(context) == null ? null : to ?? context.startPage;
+
+  /// Why [context] may not open the route, or null when it opens: a
+  /// switched-off function first, since no role opens it then.
+  RouteRefusal? refusalFor(AccessContext context) {
+    if (!features.every(context.featureEnabled)) return RouteRefusal.switchedOff;
+    return _personMay(context) && (when?.call(context) ?? true)
+        ? null
+        : RouteRefusal.notOpen;
   }
 
   bool _personMay(AccessContext c) {

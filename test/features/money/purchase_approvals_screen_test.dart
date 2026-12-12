@@ -309,4 +309,45 @@ void main() {
       expect(find.byKey(const ValueKey('approval-load-more')), findsOneWidget);
     },
   );
+
+  // #4866 — the owner's own bills above the single-approval amount are left
+  // out of their queue (another approver decides them): the page says so,
+  // never that none wait.
+  for (final desk in [false, true]) {
+    testWidgets('the approver\'s own waiting bills are named, not hidden '
+        '(${desk ? 'desk' : 'phone'})', (tester) async {
+      tester.view.physicalSize = desk ? const Size(1440, 900) : const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            purchasesProvider.overrideWith(
+              (ref, id) async => [
+                _doc('own-1', PurchaseState.pending),
+                _doc('own-2', PurchaseState.pending),
+                _doc('own-3', PurchaseState.pending),
+                _doc('done', PurchaseState.approved),
+              ],
+            ),
+            purchaseApprovalPageProvider.overrideWith(
+              (ref, key) async => const PurchaseApprovalPage(rows: [], count: 0, version: 'v'),
+            ),
+          ],
+          child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(body: PurchaseApprovalsView(workspaceId: 'ws')),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
+      expect(
+        find.text('3 supplier bills you submitted wait for another approver.'),
+        findsOneWidget,
+      );
+      expect(find.text('No supplier bills await your approval.'), findsNothing);
+    });
+  }
 }

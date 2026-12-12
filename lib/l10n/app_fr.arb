@@ -4468,6 +4468,8 @@
   "claimRefusedRequestChanged": "Ce paiement a déjà été envoyé sous une autre forme. Vérifiez les paiements déclarés, puis réessayez.",
   "claimRefusedStandaloneInMonthly": "Une facture sans mois se règle seule, séparément des factures mensuelles. Rien n'a été débité.",
   "claimRefusedWithdrawn": "Vous avez retiré ce paiement. Sélectionnez à nouveau les factures pour les payer.",
+  "closedPageNotOpen": "Cette page ne vous est pas ouverte.",
+  "closedPageSwitchedOff": "Cette fonction est désactivée dans cette entreprise.",
   "coOwnerAction": "Copropriété",
   "coOwnerActivate": "Promouvoir propriétaire maintenant",
   "coOwnerActive": "Copropriétaire actif — permissions de propriétaire immédiates, succession automatique",
@@ -17734,6 +17736,7 @@
   "@purchaseApprovalsEmpty": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"
   },
+  "purchaseApprovalsOwnWaiting": "{count, plural, one{{count} facture fournisseur que vous avez soumise attend un autre approbateur.} other{{count} factures fournisseur que vous avez soumises attendent un autre approbateur.}}",
   "purchaseApprovalsRefused": "Les factures fournisseurs à approuver n’ont pas pu être lues.",
   "@purchaseApprovalsRefused": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"

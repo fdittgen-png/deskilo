@@ -8049,6 +8049,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie haben diese Zahlung zurückgezogen. Wählen Sie die Rechnungen erneut aus, um sie zu bezahlen.';
 
   @override
+  String get closedPageNotOpen => 'Diese Seite ist für Sie nicht geöffnet.';
+
+  @override
+  String get closedPageSwitchedOff =>
+      'Diese Funktion ist in diesem Betrieb ausgeschaltet.';
+
+  @override
   String get coOwnerAction => 'Mit-Inhaberschaft';
 
   @override
@@ -31720,6 +31727,19 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get purchaseApprovalsEmpty =>
       'Keine Lieferantenrechnung wartet auf Ihre Genehmigung.';
+
+  @override
+  String purchaseApprovalsOwnWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count von Ihnen eingereichte Lieferantenrechnungen warten auf eine andere Genehmigung.',
+      one:
+          '$count von Ihnen eingereichte Lieferantenrechnung wartet auf eine andere Genehmigung.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get purchaseApprovalsRefused =>

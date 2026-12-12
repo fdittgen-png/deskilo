@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "closedPageNotOpen": "This page isn't open to you.",
+  "@closedPageNotOpen": {
+    "description": "#4866 the notice on a person's start page after they asked for a page their role does not open"
+  },
+  "closedPageSwitchedOff": "This function is switched off in this business.",
+  "@closedPageSwitchedOff": {
+    "description": "#4866 the notice on a person's start page after they asked for a page whose function the business switched off"
+  }
+}

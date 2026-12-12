@@ -25,6 +25,7 @@ import '../features/workspace/providers/workspace_providers.dart';
 import '../l10n/app_localizations.dart';
 import 'active_tax_reference.dart';
 import 'boot_splash.dart';
+import 'closed_page_notice.dart';
 import 'notification_tap_routing.dart';
 import 'page_frame.dart';
 import 'route_classes.dart';
@@ -139,7 +140,7 @@ class DeskiloApp extends ConsumerWidget {
             child: LayerChrome(
               router: router,
               animations: animations,
-              child: BootSplash(child: SystemInsetsGuard(child: RoutedBuilder(
+              child: ClosedPageNoticeHost(router: router, child: BootSplash(child: SystemInsetsGuard(child: RoutedBuilder(
                 router: router,
                 builder: (context) => Consumer(
                   builder: (context, ref, _) {
@@ -200,7 +201,7 @@ class DeskiloApp extends ConsumerWidget {
                     );
                   },
                 ),
-              ))),
+              )))),
             ),
             ),
           ),

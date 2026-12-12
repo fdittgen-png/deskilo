@@ -180,7 +180,10 @@ class AccountingHubScreen extends ConsumerWidget {
               shown: (
                 periods: data.accountingPeriodsOn,
                 vat: data.invoicingOn && data.vatDeclarationsOn,
-                numbers: data.numberSequencesOn,
+                // #4866 — the card opens the sequences: shown as their door is.
+                numbers: data.numberSequencesOn &&
+                    ((data.member?.isOwner ?? false) ||
+                        data.permissionNames.contains('manageBilling')),
               ),
             ),
             // #4066 — the doors follow the Reference block.

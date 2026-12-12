@@ -8063,6 +8063,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous avez retiré ce paiement. Sélectionnez à nouveau les factures pour les payer.';
 
   @override
+  String get closedPageNotOpen => 'Cette page ne vous est pas ouverte.';
+
+  @override
+  String get closedPageSwitchedOff =>
+      'Cette fonction est désactivée dans cette entreprise.';
+
+  @override
   String get coOwnerAction => 'Copropriété';
 
   @override
@@ -31762,6 +31769,19 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get purchaseApprovalsEmpty =>
       'Aucune facture fournisseur n’attend votre approbation.';
+
+  @override
+  String purchaseApprovalsOwnWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count factures fournisseur que vous avez soumises attendent un autre approbateur.',
+      one:
+          '$count facture fournisseur que vous avez soumise attend un autre approbateur.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get purchaseApprovalsRefused =>
