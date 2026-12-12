@@ -2,7 +2,7 @@
 //
 // Bundled test entrypoints for one quality shard (scripts/test_shard_run.sh).
 //
-//   generate  --files <list> --shard <id> --bundles <n> --dir <test/_bundles>
+//   generate  --files <list> --shard <id> --bundles <n> --dir <build/test_bundles>
 //             --manifest <json> --args <list>
 //       Writes up to n entrypoints under dir for the files that may share an
 //       isolate, the manifest that maps each entrypoint to its files, and the
@@ -49,11 +49,14 @@ int run(List<String> args) {
     case 'lcov':
       final out = option('out');
       final ins = options('in').where((p) => File(p).existsSync()).toList();
-      if (out == null || ins.isEmpty) return _usage('lcov needs --in and --out');
+      if (out == null || ins.isEmpty) {
+        return _usage('lcov needs --in and --out');
+      }
       try {
         File(out).writeAsStringSync(
-          mergeLcov([for (final p in ins) File(p).readAsStringSync()],
-              root: Directory.current.path),
+          mergeLcov([
+            for (final p in ins) File(p).readAsStringSync(),
+          ], root: Directory.current.path),
         );
         return 0;
       } on LcovFormatException catch (e) {
@@ -92,7 +95,14 @@ int _generate(String? Function(String) option) {
       'generate needs --files, --shard, --bundles, --dir, --manifest, --args',
     );
   }
-  if (!dir!.startsWith('test/')) return _usage('--dir must be under test/');
+  if (dir!.startsWith('test/')) {
+    return _usage(
+      '--dir must be outside test/: the checks of the test tree would read '
+      'the entrypoints',
+    );
+  }
+  const configPath = 'test/flutter_test_config.dart';
+  final config = File(configPath).existsSync() ? configPath : null;
   final files = _lines(filesPath!)..sort();
   final dirs = configDirs();
   final alone = <String, String>{};
@@ -112,7 +122,7 @@ int _generate(String? Function(String) option) {
       continue;
     }
     final path = '$dir/${shard}_$i.dart';
-    _write(path, bundleSource(path, members));
+    _write(path, bundleSource(path, members, config: config));
     bundles[path] = members;
   }
   _write(
@@ -144,7 +154,11 @@ int _unbundle(String? Function(String) option) {
   }
   final manifest = _manifest(manifestPath!);
   final f = File(streamPath!);
-  final r = unbundle(manifest, f.existsSync() ? f.readAsStringSync() : null, exit!);
+  final r = unbundle(
+    manifest,
+    f.existsSync() ? f.readAsStringSync() : null,
+    exit!,
+  );
   if (r.stream != null) _write(out!, r.stream!);
   _write(rerun!, r.rerun.map((p) => '$p\n').join());
   for (final p in r.problems) {

@@ -53,9 +53,9 @@ if [ "${TEST_BUNDLES:-on}" = "off" ]; then
   finish "$code"
 fi
 
-rm -rf test/_bundles
+rm -rf build/test_bundles
 dart run tool/test_bundles.dart generate --files shard/files.txt --shard "$shard" \
-  --bundles "$(( jobs * ${TEST_BUNDLES_PER_CORE:-2} ))" --dir test/_bundles \
+  --bundles "$(( jobs * ${TEST_BUNDLES_PER_CORE:-2} ))" --dir build/test_bundles \
   --manifest shard/bundles.json --args shard/bundled-args.txt \
   || { echo "::error::the bundle generator failed"; finish 1; }
 

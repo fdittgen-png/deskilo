@@ -113,11 +113,13 @@ UnbundleResult unbundle(BundleManifest manifest, String? text, int exitCode) {
 
   int suiteFor(String file, Object? time, [Object? platform]) =>
       fileSuite.putIfAbsent(file, () {
-        out.add(jsonEncode({
-          'suite': {'id': nextSuite, 'platform': platform, 'path': file},
-          'type': 'suite',
-          'time': time,
-        }));
+        out.add(
+          jsonEncode({
+            'suite': {'id': nextSuite, 'platform': platform, 'path': file},
+            'type': 'suite',
+            'time': time,
+          }),
+        );
         return nextSuite++;
       });
 
@@ -131,7 +133,12 @@ UnbundleResult unbundle(BundleManifest manifest, String? text, int exitCode) {
           out.add(jsonEncode({...e, 'count': manifest.files.length}));
         case 'suite':
           final suite = e['suite'] as Map<String, dynamic>;
-          final path = relativeTestPath('${suite['path']}');
+          final raw = '${suite['path']}';
+          final path =
+              manifest.bundles.keys
+                  .where((k) => raw == k || raw.endsWith('/$k'))
+                  .firstOrNull ??
+              relativeTestPath(raw);
           suiteOf[suite['id'] as int] = path;
           for (final f in manifest.bundles[path] ?? [path]) {
             if (!state.containsKey(f)) {
@@ -145,7 +152,8 @@ UnbundleResult unbundle(BundleManifest manifest, String? text, int exitCode) {
           if (members == null) continue;
           final name = '${g['name']}';
           final file =
-              groupFile[g['parentID']] ?? (members.contains(name) ? name : null);
+              groupFile[g['parentID']] ??
+              (members.contains(name) ? name : null);
           if (file != null) groupFile[g['id'] as int] = file;
         case 'testStart':
           final t = e['test'] as Map<String, dynamic>;
@@ -179,15 +187,17 @@ UnbundleResult unbundle(BundleManifest manifest, String? text, int exitCode) {
           }
           testFile[id] = file;
           state[file]?.started++;
-          out.add(jsonEncode({
-            ...e,
-            'test': {
-              ...t,
-              'name': newName,
-              'suiteID': suiteFor(file, time),
-              'groupIDs': const <int>[],
-            },
-          }));
+          out.add(
+            jsonEncode({
+              ...e,
+              'test': {
+                ...t,
+                'name': newName,
+                'suiteID': suiteFor(file, time),
+                'groupIDs': const <int>[],
+              },
+            }),
+          );
         case 'testDone':
           final id = e['testID'] as int;
           final file = testFile[id];
@@ -206,16 +216,18 @@ UnbundleResult unbundle(BundleManifest manifest, String? text, int exitCode) {
               if (f == file) continue;
               final replica = nextTest++;
               out
-                ..add(jsonEncode({
-                  'test': {
-                    'id': replica,
-                    'name': 'loading $f',
-                    'suiteID': suiteFor(f, time),
-                    'groupIDs': const <int>[],
-                  },
-                  'type': 'testStart',
-                  'time': time,
-                }))
+                ..add(
+                  jsonEncode({
+                    'test': {
+                      'id': replica,
+                      'name': 'loading $f',
+                      'suiteID': suiteFor(f, time),
+                      'groupIDs': const <int>[],
+                    },
+                    'type': 'testStart',
+                    'time': time,
+                  }),
+                )
                 ..add(jsonEncode({...e, 'testID': replica}));
             }
           }
@@ -323,15 +335,11 @@ MergeResult merge({
   bool greenAlone(String f) => alone[f]?.green ?? false;
   if (bundled == null || again.length == manifest.files.length) {
     final allGreen = again.isNotEmpty && again.every(greenAlone);
-    return MergeResult(
-      rerun,
-      [
-        if (allGreen)
-          'the bundled run of ${manifest.files.length} files: it could not be '
-              'read or was red with no red file, and every file is green alone',
-      ],
-      keptGreen: true,
-    );
+    return MergeResult(rerun, [
+      if (allGreen)
+        'the bundled run of ${manifest.files.length} files: it could not be '
+            'read or was red with no red file, and every file is green alone',
+    ], keptGreen: true);
   }
   final before = fileStates(bundled);
   final bundleOf = manifest.bundleOf;
@@ -343,7 +351,9 @@ MergeResult merge({
     // error unless every member loads alone.
     if (before[f]!.loadFailed &&
         b != null &&
-        manifest.bundles[b]!.any((m) => again.contains(m) && alone[m]?.loadFailed != false)) {
+        manifest.bundles[b]!.any(
+          (m) => again.contains(m) && alone[m]?.loadFailed != false,
+        )) {
       continue;
     }
     leaks.add(
@@ -399,39 +409,47 @@ MergeResult merge({
     switch (e['type']) {
       case 'suite':
         final s = e['suite'] as Map<String, dynamic>;
-        out.add(jsonEncode({
-          ...e,
-          'suite': {...s, 'id': shift(s['id'], suiteBase)},
-          'time': later(e['time']),
-        }));
+        out.add(
+          jsonEncode({
+            ...e,
+            'suite': {...s, 'id': shift(s['id'], suiteBase)},
+            'time': later(e['time']),
+          }),
+        );
       case 'testStart':
         final t = e['test'] as Map<String, dynamic>;
-        out.add(jsonEncode({
-          ...e,
-          'test': {
-            ...t,
-            'id': shift(t['id'], testBase),
-            'suiteID': shift(t['suiteID'], suiteBase),
-            'groupIDs': const <int>[],
-          },
-          'time': later(e['time']),
-        }));
+        out.add(
+          jsonEncode({
+            ...e,
+            'test': {
+              ...t,
+              'id': shift(t['id'], testBase),
+              'suiteID': shift(t['suiteID'], suiteBase),
+              'groupIDs': const <int>[],
+            },
+            'time': later(e['time']),
+          }),
+        );
       case 'testDone' || 'print' || 'error':
         if (e['testID'] == null) {
           out.add(jsonEncode({...e, 'time': later(e['time'])}));
         } else {
-          out.add(jsonEncode({
-            ...e,
-            'testID': shift(e['testID'], testBase),
-            'time': later(e['time']),
-          }));
+          out.add(
+            jsonEncode({
+              ...e,
+              'testID': shift(e['testID'], testBase),
+              'time': later(e['time']),
+            }),
+          );
         }
       case 'done':
-        out.add(jsonEncode({
-          ...e,
-          'success': e['success'] == true && keptGreen,
-          'time': later(e['time']),
-        }));
+        out.add(
+          jsonEncode({
+            ...e,
+            'success': e['success'] == true && keptGreen,
+            'time': later(e['time']),
+          }),
+        );
     }
   }
   return MergeResult('${out.join('\n')}\n', leaks, keptGreen: keptGreen);
