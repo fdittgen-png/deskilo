@@ -3,10 +3,12 @@
 // #4718 -- the invoicing hub's overview: what to invoice for the month before, and what is still open.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:meta/meta.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/text/collation.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/invoicing_wizard.dart';
 import 'invoice_book_providers.dart';
 import 'money_queries_providers.dart';
@@ -30,7 +32,15 @@ typedef InvoicingOverview = ({
   String period,
   List<ToInvoiceEntry> toInvoice,
   List<OpenInvoiceEntry> open,
+
+  /// #4946 -- the members whose preview FAILED: never read as "nothing to bill"; while any is listed, [toInvoice] is
+  /// incomplete and no total of it is complete.
+  Set<String> unchecked,
 });
+
+/// #4946 -- how many previews are read at once: a business of 250 members is read eight at a time, not 250 at once.
+@visibleForTesting
+const previewConcurrency = 8;
 
 /// yyyy-MM of the month BEFORE [now] — the natural billing moment: a
 /// completed month whose positions no longer move.
@@ -62,6 +72,7 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
       period: previousPeriodOf(today),
       toInvoice: const <ToInvoiceEntry>[],
       open: const <OpenInvoiceEntry>[],
+      unchecked: const <String>{},
     );
   }
   final repo = ref.read(invoiceQueriesProvider);
@@ -93,13 +104,7 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
     );
   }
 
-  final toInvoice =
-      (await Future.wait([
-          for (final member in members)
-            // A member whose statement fails must not sink the hub.
-            entryOf(member).then<ToInvoiceEntry?>((e) => e, onError: (Object e, StackTrace st) => null),
-        ])).whereType<ToInvoiceEntry>().toList()
-        ..sort((a, b) => compareNames(a.name, b.name));
+  final (:toInvoice, :unchecked) = await _previewAll(members, entryOf);
 
   // 0067/#504 — the lifecycle is EXPLICIT: an invoice stays open until
   // FULLY settled. A pending match awaits its quorum here; a standing
@@ -124,5 +129,30 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
         (invoice: invoice, pendingMatch: matches[invoice.id]),
   ]..sort((a, b) => a.invoice.issuedAt.compareTo(b.invoice.issuedAt));
 
-  return (period: period, toInvoice: toInvoice, open: open);
+  return (period: period, toInvoice: toInvoice, open: open, unchecked: unchecked);
+}
+
+/// #4946 -- every member's entry, [previewConcurrency] at a time: a member whose preview fails does not sink the hub,
+/// and is listed in `unchecked`, never read as a member with nothing to bill.
+Future<({List<ToInvoiceEntry> toInvoice, Set<String> unchecked})> _previewAll(
+  List<Member> members,
+  Future<ToInvoiceEntry?> Function(Member member) entryOf,
+) async {
+  final toInvoice = <ToInvoiceEntry>[];
+  final unchecked = <String>{};
+  for (var at = 0; at < members.length; at += previewConcurrency) {
+    final batch = members.skip(at).take(previewConcurrency).toList();
+    final outcomes = await Future.wait([
+      for (final member in batch)
+        entryOf(member).then<(ToInvoiceEntry?, bool)>((e) => (e, false), onError: (Object e, StackTrace st) {
+          TraceLogger.instance.warn('invoicing', 'overview: a member\'s preview failed', error: e, stackTrace: st);
+          return (null, true);
+        }),
+    ]);
+    for (final (i, (entry, failed)) in outcomes.indexed) {
+      if (failed) unchecked.add(batch[i].id);
+      if (entry != null) toInvoice.add(entry);
+    }
+  }
+  return (toInvoice: toInvoice..sort((a, b) => compareNames(a.name, b.name)), unchecked: unchecked);
 }

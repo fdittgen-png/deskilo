@@ -19,6 +19,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
@@ -240,7 +241,7 @@ class _Content extends ConsumerWidget {
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.engagementFromQuote(quote.reference ?? '')),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.push(Routes.moneyQuote(quote.quoteId)),
+            onTap: () => openRecordFrom(context, Routes.moneyQuote(quote.quoteId)),
           ),
         Align(
           alignment: AlignmentDirectional.centerStart,

@@ -16,21 +16,32 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../ui/adaptive/task_surface.dart' show taskOnScreen;
 import '../ui/adaptive/window_class.dart';
 
 /// Whether the window holds a record beside its list: a large window.
 bool recordBesideList(BuildContext context) =>
     WindowClass.of(context).index >= WindowClass.large.index;
 
+/// The record page last built and whether it was drawn beside its list.
+({LocalKey key, bool beside})? _lastRecord;
+
 /// The page of the record [state] names: nothing drawn beside a list on a
-/// large window, else [page] as a page of its own.
+/// large window, else [page] as a page of its own. #4795 -- while a task is
+/// open over it the record keeps the kind it has: a new kind is a new route,
+/// and the navigator would close the task standing on the old one.
 Page<void> recordPage(
   BuildContext context,
   GoRouterState state,
   Widget Function(String id) page,
 ) {
   final id = state.pathParameters['id'] ?? '';
-  if (recordBesideList(context)) return besidePage(state);
+  final last = _lastRecord;
+  final beside = taskOnScreen && last != null && last.key == state.pageKey
+      ? last.beside
+      : recordBesideList(context);
+  _lastRecord = (key: state.pageKey, beside: beside);
+  if (beside) return besidePage(state);
   return MaterialPage<void>(key: state.pageKey, child: page(id));
 }
 
