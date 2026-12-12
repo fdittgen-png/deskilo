@@ -162,8 +162,10 @@ Future<DemoLink?> _explain(BuildContext context, {required bool signedOut}) {
     context: context,
     showDragHandle: true,
     isScrollControlled: true,
+    // #4952 -- the examples make the sheet taller than a small window: it scrolls, its start action first
     builder: (context) => SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
+        child: Padding(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.xl,
           0,
@@ -195,6 +197,7 @@ Future<DemoLink?> _explain(BuildContext context, {required bool signedOut}) {
             DemoExamplesList(onPick: (link) => Navigator.of(context).pop(link)),
           ],
         ),
+      ),
       ),
     ),
   );
