@@ -23,7 +23,7 @@
   },
   "purchaseMatchUnmatched": "{quantity} not covered by accepted goods · {amount} net exposure",
   "@purchaseMatchUnmatched": {
-    "description": "#4964 bill line comparison",
+    "description": "#4964 bill line comparison: what the bill asks beyond what was received; the quantity arrives formatted with its unit and the amount already formatted in the bill's currency",
     "placeholders": {
       "quantity": {
         "type": "String"
@@ -35,7 +35,7 @@
   },
   "purchaseMatchPrice": "Price differs from the order by {amount} net",
   "@purchaseMatchPrice": {
-    "description": "#4964 bill line comparison",
+    "description": "#4964 bill line comparison: the unit price of the order line; the amount arrives already formatted in the bill's currency",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -44,7 +44,7 @@
   },
   "purchaseMatchPending": "Other bills awaiting approval also charge {quantity}",
   "@purchaseMatchPending": {
-    "description": "#4964 bill line comparison",
+    "description": "#4964 bill line comparison: the quantity on other bills still waiting for approval; the quantity arrives already formatted with its unit",
     "placeholders": {
       "quantity": {
         "type": "String"
@@ -57,7 +57,7 @@
   },
   "purchaseMatchExposure": "Net exposure of this bill: {amount}",
   "@purchaseMatchExposure": {
-    "description": "#4964 bill line comparison",
+    "description": "#4964 bill line comparison: the money not yet covered by received goods; the amount arrives already formatted in the bill's currency",
     "placeholders": {
       "amount": {
         "type": "String"

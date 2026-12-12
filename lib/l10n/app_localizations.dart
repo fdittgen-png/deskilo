@@ -50317,7 +50317,7 @@ abstract class AppLocalizations {
   /// **'Delivery of {date}'**
   String purchaseMatchDelivery(String date);
 
-  /// #4964 bill line comparison
+  /// #4964 bill line comparison: the money not yet covered by received goods; the amount arrives already formatted in the bill's currency
   ///
   /// In en, this message translates to:
   /// **'Net exposure of this bill: {amount}'**
@@ -50352,13 +50352,13 @@ abstract class AppLocalizations {
   /// **'Order {reference}'**
   String purchaseMatchOrder(String reference);
 
-  /// #4964 bill line comparison
+  /// #4964 bill line comparison: the quantity on other bills still waiting for approval; the quantity arrives already formatted with its unit
   ///
   /// In en, this message translates to:
   /// **'Other bills awaiting approval also charge {quantity}'**
   String purchaseMatchPending(String quantity);
 
-  /// #4964 bill line comparison
+  /// #4964 bill line comparison: the unit price of the order line; the amount arrives already formatted in the bill's currency
   ///
   /// In en, this message translates to:
   /// **'Price differs from the order by {amount} net'**
@@ -50406,7 +50406,7 @@ abstract class AppLocalizations {
   /// **'Compared with the order'**
   String get purchaseMatchTitle;
 
-  /// #4964 bill line comparison
+  /// #4964 bill line comparison: what the bill asks beyond what was received; the quantity arrives formatted with its unit and the amount already formatted in the bill's currency
   ///
   /// In en, this message translates to:
   /// **'{quantity} not covered by accepted goods · {amount} net exposure'**
