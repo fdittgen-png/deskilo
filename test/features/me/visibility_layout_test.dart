@@ -47,9 +47,8 @@ Future<void> _pickAtelier(WidgetTester tester, FakeMeRepository me) async {
   await tapIn(
     tester,
     'me-account-list',
-    _key('visibility-field-contact_channels'),
+    _key('me-audience-contact_channels-chosenSpaces'),
   );
-  await _tap(tester, 'visibility-audience-chosen_spaces');
   await _tap(tester, 'visibility-space-${me.refOf('ws-1')}');
   await _tap(tester, 'visibility-save');
 }
@@ -88,8 +87,11 @@ void main() {
 
       await _tap(tester, 'visibility-widen-confirm');
       expect(me.visibilityWrites, 1);
-      expect(_previewShowsEmail(), isTrue,
-          reason: 'the confirmed save re-reads the preview');
+      expect(
+        _previewShowsEmail(),
+        isTrue,
+        reason: 'the confirmed save re-reads the preview',
+      );
     });
 
     testWidgets('a failed save leaves the preview as it was', (tester) async {
@@ -169,17 +171,34 @@ void main() {
         'refusal stays the server\'s', () {
       PostgrestException refusal(String code, [String message = 'x']) =>
           PostgrestException(message: message, code: code);
-      expect(visibilityWriteRefusal(refusal(PgCode.pgrstFunctionNotFound)),
-          isA<VisibilityUnsupported>());
-      expect(visibilityWriteRefusal(refusal(PgCode.undefinedFunction)),
-          isA<VisibilityUnsupported>());
-      expect(visibilityWriteRefusal(refusal('PT409')),
-          isA<VisibilityConflict>());
-      expect(visibilityWriteRefusal(refusal(PgCode.raiseException, 'visibility_conflict')),
-          isA<VisibilityConflict>());
-      expect(visibilityWriteRefusal(refusal(PgCode.insufficientPrivilege, 'permission denied')),
-          isNull);
-      expect(visibilityWriteRefusal(refusal(PgCode.raiseException, 'stale_fact')), isNull);
+      expect(
+        visibilityWriteRefusal(refusal(PgCode.pgrstFunctionNotFound)),
+        isA<VisibilityUnsupported>(),
+      );
+      expect(
+        visibilityWriteRefusal(refusal(PgCode.undefinedFunction)),
+        isA<VisibilityUnsupported>(),
+      );
+      expect(
+        visibilityWriteRefusal(refusal('PT409')),
+        isA<VisibilityConflict>(),
+      );
+      expect(
+        visibilityWriteRefusal(
+          refusal(PgCode.raiseException, 'visibility_conflict'),
+        ),
+        isA<VisibilityConflict>(),
+      );
+      expect(
+        visibilityWriteRefusal(
+          refusal(PgCode.insufficientPrivilege, 'permission denied'),
+        ),
+        isNull,
+      );
+      expect(
+        visibilityWriteRefusal(refusal(PgCode.raiseException, 'stale_fact')),
+        isNull,
+      );
     });
   });
 }
