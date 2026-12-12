@@ -74,4 +74,4 @@ final class AttentionProvider
   }
 }
 
-String _$attentionHash() => r'5af09c50fe1cdc4358a31f7ba0cbca6839d4124e';
+String _$attentionHash() => r'e9e57128e0e9b774aa12e55c1c91d727e05bc954';
