@@ -6770,6 +6770,7 @@ const List<String> uiKeyPatterns = [
   'me-space-pair-{}',
   'me-space-{}',
   'me-spaces-sort-{}',
+  'me-stagger-{}',
   'me-started-{}',
   'me-thread-shared-chip-{}',
   'me-thread-shared-{}',
