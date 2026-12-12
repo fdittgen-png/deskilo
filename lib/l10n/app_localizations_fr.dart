@@ -24067,6 +24067,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get masterDataNoVat => 'Sans TVA';
 
   @override
+  String get masterDataNumberSequencesDesc =>
+      'Comment chaque journal numérote ses documents : préfixe, date, chiffres et remise à zéro';
+
+  @override
   String get masterDataPaymentTermProfilesDesc =>
       'Quand les factures sont dues : vos profils, dont un par défaut.';
 
@@ -49820,6 +49824,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String tillOfflineReportRefused(int seq, String reason) {
     return 'La vente $seq a été refusée : $reason Ses espèces restent dans le comptage du tiroir.';
+  }
+
+  @override
+  String tillOfflineReportSession(String since) {
+    return 'Session hors ligne depuis $since';
   }
 
   @override

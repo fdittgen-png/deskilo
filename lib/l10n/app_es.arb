@@ -14253,6 +14253,7 @@
   "@masterDataNoVat": {
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataNoVat"
   },
+  "masterDataNumberSequencesDesc": "Cómo numera cada diario sus documentos: prefijo, fecha, dígitos y reinicio",
   "masterDataPaymentTermProfilesDesc": "Cuándo vencen las facturas: sus perfiles, uno de ellos el predeterminado.",
   "@masterDataPaymentTermProfilesDesc": {
     "description": "#4522 payment-term profiles: masterDataPaymentTermProfilesDesc"
@@ -28444,6 +28445,7 @@
       }
     }
   },
+  "tillOfflineReportSession": "Sesión sin conexión desde {since}",
   "tillOfflineReportTitle": "Ventas sin conexión enviadas",
   "@tillOfflineReportTitle": {
     "description": "#4373 the answer of the send: title"

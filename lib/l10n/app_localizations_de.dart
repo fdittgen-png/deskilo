@@ -24027,6 +24027,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get masterDataNoVat => 'Keine MwSt.';
 
   @override
+  String get masterDataNumberSequencesDesc =>
+      'Wie jedes Journal seine Belege nummeriert: Präfix, Datum, Stellen und Neustart';
+
+  @override
   String get masterDataPaymentTermProfilesDesc =>
       'Wann Rechnungen fällig sind: Ihre Profile, eines davon der Standard.';
 
@@ -49767,6 +49771,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String tillOfflineReportRefused(int seq, String reason) {
     return 'Verkauf $seq wurde abgelehnt: $reason Das Bargeld bleibt in der Kassenzählung.';
+  }
+
+  @override
+  String tillOfflineReportSession(String since) {
+    return 'Sitzung offline seit $since';
   }
 
   @override

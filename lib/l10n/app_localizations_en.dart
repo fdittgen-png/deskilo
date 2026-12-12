@@ -23784,6 +23784,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get masterDataNoVat => 'No VAT';
 
   @override
+  String get masterDataNumberSequencesDesc =>
+      'How each journal numbers its documents: prefix, date, digits and restart';
+
+  @override
   String get masterDataPaymentTermProfilesDesc =>
       'When invoices and bills fall due: your profiles, one of them the default.';
 
@@ -49199,6 +49203,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String tillOfflineReportRefused(int seq, String reason) {
     return 'Sale $seq was refused: $reason Its cash stays in the drawer count.';
+  }
+
+  @override
+  String tillOfflineReportSession(String since) {
+    return 'Session offline since $since';
   }
 
   @override

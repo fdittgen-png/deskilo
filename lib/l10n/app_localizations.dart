@@ -37605,6 +37605,12 @@ abstract class AppLocalizations {
   /// **'No VAT'**
   String get masterDataNoVat;
 
+  /// #4996 the number sequences card on the Master data page
+  ///
+  /// In en, this message translates to:
+  /// **'How each journal numbers its documents: prefix, date, digits and restart'**
+  String get masterDataNumberSequencesDesc;
+
   /// #4522 payment-term profiles: masterDataPaymentTermProfilesDesc
   ///
   /// In en, this message translates to:
@@ -78513,6 +78519,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sale {seq} was refused: {reason} Its cash stays in the drawer count.'**
   String tillOfflineReportRefused(int seq, String reason);
+
+  /// #4941 the answer of the send: the heading of one till session, named by when it went offline
+  ///
+  /// In en, this message translates to:
+  /// **'Session offline since {since}'**
+  String tillOfflineReportSession(String since);
 
   /// #4373 the answer of the send: title
   ///

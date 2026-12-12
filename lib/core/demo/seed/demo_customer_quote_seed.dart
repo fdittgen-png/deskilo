@@ -91,7 +91,15 @@ FakeCustomerQuoteRepository seedDemoCustomerQuotes(
       issuedOn: addCalendarDays(today, -14),
       validUntil: addCalendarDays(today, 16),
     )
-    ..seedAccepted(workspaceId, 3, decidedOn: addCalendarDays(today, -7));
+    ..seedAccepted(workspaceId, 3, decidedOn: addCalendarDays(today, -7))
+    ..seedSent(
+      workspaceId,
+      subjectId: 'demo-customer-weiss',
+      lines: const [_consulting],
+      issuedOn: addCalendarDays(today, -9),
+      validUntil: addCalendarDays(today, 21),
+    )
+    ..seedDeclined(workspaceId, decidedOn: addCalendarDays(today, -2));
 }
 
 /// The index, in seed order, of the accepted quote that became an order.
@@ -148,6 +156,9 @@ Future<void> seedDemoCreditedGoods(
 
 /// #4561 -- the request ids of the goods delivered apart: a second seed of the session writes nothing twice.
 const _deliveredGoodsRequests = (invoice: 'demo-seed-delivery-invoice', delivery: 'demo-seed-delivery-1');
+
+String? demoDeliveredInvoiceId(DemoMoney money, String workspaceId) =>
+    money.invoiceReceipts['$workspaceId|${_deliveredGoodsRequests.invoice}'];
 
 const _mugs = StandaloneLine(
   description: 'Mugs',

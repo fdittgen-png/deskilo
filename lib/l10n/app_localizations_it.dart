@@ -23982,6 +23982,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get masterDataNoVat => 'Senza IVA';
 
   @override
+  String get masterDataNumberSequencesDesc =>
+      'Come ogni registro numera i suoi documenti: prefisso, data, cifre e azzeramento';
+
+  @override
   String get masterDataPaymentTermProfilesDesc =>
       'Quando scadono le fatture: i Suoi profili, uno dei quali predefinito.';
 
@@ -49660,6 +49664,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String tillOfflineReportRefused(int seq, String reason) {
     return 'La vendita $seq è stata rifiutata: $reason I contanti restano nel conteggio del cassetto.';
+  }
+
+  @override
+  String tillOfflineReportSession(String since) {
+    return 'Sessione offline dal $since';
   }
 
   @override
