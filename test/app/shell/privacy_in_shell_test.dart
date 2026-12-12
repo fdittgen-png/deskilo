@@ -57,9 +57,11 @@ void main() {
 
     expect(find.byType(BackButton), findsNothing, reason: 'a menu page is a navigation root');
     await tester.ensureVisible(_k('drawer-documents'));
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.tap(_k('drawer-documents'));
-    await tester.pumpAndSettle();
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
     expect(_path(c), '/documents');
     expect(_k('desk-breadcrumb'), findsOneWidget);
     expect(_k('desk-page'), findsOneWidget);
@@ -83,9 +85,11 @@ void main() {
       expect(_k(entry), findsOneWidget, reason: 'the sidebar, still there');
       expect(find.byType(BackButton), findsNothing, reason: 'a menu page is a navigation root');
       await tester.ensureVisible(_k('drawer-documents'));
-      await tester.pumpAndSettle();
+      await tester.pump();
       await tester.tap(_k('drawer-documents'));
-      await tester.pumpAndSettle();
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
       expect(_path(c), '/documents');
       expect(_k('desk-breadcrumb'), findsOneWidget);
     });
