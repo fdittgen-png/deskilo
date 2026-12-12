@@ -33,7 +33,7 @@ typedef InvoiceRegisterView = ({
 
 /// The name that means something to THIS reader: an issuer scans members, a
 /// member scans their own invoice numbers.
-String invoiceRegisterNameOf(Invoice i, InvoiceRegisterView view) =>
+String _nameOf(Invoice i, InvoiceRegisterView view) =>
     view.showMemberNames ? i.memberName : i.number;
 
 /// The register's columns: the number first; the member's name only for a
@@ -136,7 +136,7 @@ Widget invoiceRegisterCard(
   ].join(' · ');
   return Card(
     child: TwoLineRow(
-      title: invoiceRegisterNameOf(i, view),
+      title: _nameOf(i, view),
       caption: Text(caption),
       amount: appFormatOf(context).moneyIn(i.currency).formatMinor(i.totalCents),
       onTap: null, // the table's card opens the invoice
