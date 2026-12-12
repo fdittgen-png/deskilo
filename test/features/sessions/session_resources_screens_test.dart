@@ -89,7 +89,7 @@ void main() {
     Offset position(String name) => tester.getTopLeft(find.text(name));
     for (final size in [_phone, const Size(1600, 960), _phone]) {
       tester.view.physicalSize = size;
-      await tester.pumpAndSettle();
+      await _frames(tester);
       expect(tester.takeException(), isNull);
       final north = position('North studio');
       final south = position('South studio');

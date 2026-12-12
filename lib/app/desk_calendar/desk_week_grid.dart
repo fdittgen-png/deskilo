@@ -205,7 +205,7 @@ class DeskWeekGrid extends StatelessWidget {
             : scheme.surfaceContainerHighest.withValues(alpha: 0.5),
         border: Border(
           left: BorderSide(color: scheme.outlineVariant),
-          bottom: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.45)),
+          bottom: BorderSide(color: scheme.outlineVariant),
         ),
       ),
       child: here.isEmpty
