@@ -53,6 +53,8 @@
   "masterDataSessionRoomsDesc": "Die Räume der Sitzungen.",
   "masterDataSessionPractitionersDesc": "Wer die Sitzungen gibt.",
   "sessionRoomNameTaken": "Ein anderer genutzter Raum trägt schon diesen Namen.",
+  "sessionPractitionerNameTaken": "Eine andere genutzte Fachkraft trägt schon diesen Namen.",
+  "sessionPractitionerMemberTaken": "Dieses Mitglied ist schon eine Fachkraft des Studios.",
   "sessionHoursWeekly": "Wochenzeiten",
   "sessionHoursNone": "Noch keine Wochenzeiten.",
   "sessionHoursAdd": "Zeiten hinzufügen",
