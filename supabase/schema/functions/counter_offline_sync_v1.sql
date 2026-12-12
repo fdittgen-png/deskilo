@@ -155,7 +155,7 @@ begin
           perform public.refuse('DKL06', null, 'tender_sum');
         end if;
         v_final := public.counter_receipt_finalize_v1(p_workspace_id, md5(v_req::text || ':finalize')::uuid, (v_draft ->> 'receipt_id')::uuid, (v_draft ->> 'revision')::int,
-          jsonb_build_array(jsonb_build_object('kind', 'cash', 'amount_minor', v_total)));
+          jsonb_build_array(jsonb_build_object('kind', 'cash', 'amount_minor', v_total, 'cash_given_minor', v_given)));
         insert into public.counter_offline_sales (workspace_id, till_session_id, device_id, seq, request_id, digest, occurred_at, offline_since, state,
                                                   receipt_id, number, total_minor, cash_given_minor, change_minor, body, synced_by_member_id)
         values (p_workspace_id, p_session_id, v_dev, v_seq, v_req, v_digest, v_at, p_offline_since, 'accepted',
