@@ -211,6 +211,8 @@ void seedDemoDocuments(FakeWorkspaceRepository workspaces, DateTime now) {
 /// The week's conversations: a direct thread with Bruno, one message
 /// unread, and the studio's group.
 void seedDemoConversations(FakeWorkspaceRepository workspaces, DateTime now) {
+  // #4838 -- a message sent from here on is dated the Demo's day
+  workspaces.conversationClock = () => now;
   MemberNote note(
     String id,
     String conv,
