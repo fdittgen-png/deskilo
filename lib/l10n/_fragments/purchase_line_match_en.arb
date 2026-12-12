@@ -1,0 +1,152 @@
+{
+  "purchaseMatchTitle": "Compared with the order",
+  "@purchaseMatchTitle": {
+    "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchLine": "Ordered {ordered} · accepted {accepted} · billed before {billed} · this bill {proposed}",
+  "@purchaseMatchLine": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "ordered": {
+        "type": "String"
+      },
+      "accepted": {
+        "type": "String"
+      },
+      "billed": {
+        "type": "String"
+      },
+      "proposed": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchUnmatched": "{quantity} not covered by accepted goods · {amount} net exposure",
+  "@purchaseMatchUnmatched": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchPrice": "Price differs from the order by {amount} net",
+  "@purchaseMatchPrice": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchPending": "Other bills awaiting approval also charge {quantity}",
+  "@purchaseMatchPending": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchOk": "Every line is covered by the goods accepted, at the ordered prices.",
+  "@purchaseMatchOk": {
+    "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchExposure": "Net exposure of this bill: {amount}",
+  "@purchaseMatchExposure": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchWhole": "This bill is not compared with an order: {reason}.",
+  "@purchaseMatchWhole": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchNotCompared": "{line} is not compared: {reason}.",
+  "@purchaseMatchNotCompared": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchSkipNoOrder": "it charges no order",
+  "@purchaseMatchSkipNoOrder": {
+    "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchSkipOtherCurrency": "it is in another currency than the order, which is not supported yet",
+  "@purchaseMatchSkipOtherCurrency": {
+    "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchSkipAdvance": "it is an advance or a deposit",
+  "@purchaseMatchSkipAdvance": {
+    "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchSkipNotOnOrder": "the order has no such line (a service, freight or another charge)",
+  "@purchaseMatchSkipNotOnOrder": {
+    "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchSkipUnit": "its unit has no exact conversion to the order line's",
+  "@purchaseMatchSkipUnit": {
+    "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchOrder": "Order {reference}",
+  "@purchaseMatchOrder": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchDelivery": "Delivery of {date}",
+  "@purchaseMatchDelivery": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchBillApproved": "Approved bill {reference}",
+  "@purchaseMatchBillApproved": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchBillPending": "Bill awaiting approval {reference}",
+  "@purchaseMatchBillPending": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchChanged": "Another bill was approved against the same goods meanwhile. Review the comparison again before approving.",
+  "@purchaseMatchChanged": {
+    "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchReadFailed": "The comparison with the order could not be read.",
+  "@purchaseMatchReadFailed": {
+    "description": "#4964 bill line comparison"
+  }
+}

@@ -229,6 +229,31 @@ class FakePurchaseRepository extends DemoPurchaseBook
     store(0, demoHeld(o, expectedCents));
   }
 
+  /// #4964 -- the bills [billOrders] files under [orderId], as the comparison with that order reads them.
+  List<MatchBill> orderBills(Map<String, String> billOrders, String orderId) => [
+    for (final d in held)
+      if (billOrders[d.summary.id] == orderId) _matchBill(d),
+  ];
+
+  static MatchBill _matchBill(PurchaseDetail d) => MatchBill(
+    id: d.summary.id,
+    reference: d.summary.reference,
+    approved: d.summary.state == PurchaseState.approved,
+    pending: d.summary.state == PurchaseState.pending,
+    credit: d.summary.kind == PurchaseKind.creditNote,
+    lines: [
+      for (final l in d.lines)
+        MatchBillLine(
+          serviceId: l.serviceId,
+          description: l.description,
+          quantity: orderQuantityOf(l.quantity),
+          unit: l.unit,
+          netCents: lineNetCents(netCents: l.netCents, grossCents: l.grossCents, taxCents: l.taxCents),
+          advance: l.purpose == PurchasePurpose.prepayment || l.purpose == PurchasePurpose.deposit,
+        ),
+    ],
+  );
+
   @override
   Future<String> saveDraft(
     String workspaceId,

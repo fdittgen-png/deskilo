@@ -22,6 +22,7 @@ import 'purchase_decision_bar.dart';
 import 'purchase_dialogs.dart';
 import 'purchase_exchange_rate.dart';
 import 'purchase_labels.dart';
+import 'purchase_line_match_section.dart';
 import 'purchase_link_inbox.dart';
 import 'purchase_payables.dart';
 import 'purchase_receipt_sheet.dart';
@@ -412,6 +413,7 @@ class _PurchaseDetailView extends ConsumerWidget {
           ApprovalExchangeRateTile(fx: scoped.fx),
         ],
         _decisionBar(detail),
+        PurchaseLineMatchSection(workspaceId: workspaceId, bill: s, canCapture: canCapture, canDecide: canDecide), // #4964
         // #4173 — the goods put away against this bill's order, each opening its movement.
         ?ref.watch(purchaseOrderStockSeamProvider)?.goodsOfDocument(context, ref, workspaceId: workspaceId, kind: 'bill', id: purchaseId),
         const SizedBox(height: AppSpacing.sm),

@@ -49969,6 +49969,131 @@ abstract class AppLocalizations {
   /// **'Received invoices'**
   String get purchaseLinkInboxTitle;
 
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Approved bill {reference}'**
+  String purchaseMatchBillApproved(String reference);
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Bill awaiting approval {reference}'**
+  String purchaseMatchBillPending(String reference);
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Another bill was approved against the same goods meanwhile. Review the comparison again before approving.'**
+  String get purchaseMatchChanged;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery of {date}'**
+  String purchaseMatchDelivery(String date);
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Net exposure of this bill: {amount}'**
+  String purchaseMatchExposure(String amount);
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered {ordered} · accepted {accepted} · billed before {billed} · this bill {proposed}'**
+  String purchaseMatchLine(
+    String ordered,
+    String accepted,
+    String billed,
+    String proposed,
+  );
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'{line} is not compared: {reason}.'**
+  String purchaseMatchNotCompared(String line, String reason);
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Every line is covered by the goods accepted, at the ordered prices.'**
+  String get purchaseMatchOk;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Order {reference}'**
+  String purchaseMatchOrder(String reference);
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Other bills awaiting approval also charge {quantity}'**
+  String purchaseMatchPending(String quantity);
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Price differs from the order by {amount} net'**
+  String purchaseMatchPrice(String amount);
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'The comparison with the order could not be read.'**
+  String get purchaseMatchReadFailed;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'it is an advance or a deposit'**
+  String get purchaseMatchSkipAdvance;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'it charges no order'**
+  String get purchaseMatchSkipNoOrder;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'the order has no such line (a service, freight or another charge)'**
+  String get purchaseMatchSkipNotOnOrder;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'it is in another currency than the order, which is not supported yet'**
+  String get purchaseMatchSkipOtherCurrency;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'its unit has no exact conversion to the order line\'s'**
+  String get purchaseMatchSkipUnit;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Compared with the order'**
+  String get purchaseMatchTitle;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} not covered by accepted goods · {amount} net exposure'**
+  String purchaseMatchUnmatched(String quantity, String amount);
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'This bill is not compared with an order: {reason}.'**
+  String purchaseMatchWhole(String reason);
+
   /// #2577 the three status chips of a purchase document
   ///
   /// In en, this message translates to:

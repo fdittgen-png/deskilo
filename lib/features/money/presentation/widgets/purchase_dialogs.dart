@@ -28,6 +28,7 @@ import 'purchase_bill_order_field.dart';
 import 'purchase_exchange_rate.dart';
 import 'purchase_item_fields.dart';
 import 'purchase_labels.dart';
+import 'purchase_line_match_section.dart';
 import 'purchase_place_field.dart';
 import 'supplier_order_defaults.dart';
 
@@ -58,6 +59,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
   final _description = TextEditingController();
   final _gross = TextEditingController();
   final _tax = TextEditingController();
+  final _itemChanged = ValueNotifier<int>(0);
   String? _supplierId;
 
   /// #3307 — the order the bill charges, when one is picked.
@@ -87,6 +89,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     for (final c in [_reference, _description, _gross, _tax]) {
       c.dispose();
     }
+    _itemChanged.dispose();
     for (final node in _focus.values) {
       node.dispose();
     }
@@ -163,6 +166,22 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
       currency: _money.currency,
       exchangeRate: _money.rate,
       item: item,
+    );
+  }
+
+  /// #4964 -- the one line as entered, as the comparison reads it; null before its amount is.
+  MatchBillLine? _proposedLine() {
+    final format = appFormatOf(context);
+    final gross = format.readAmount(_gross.text, currency: _currency, allowNegative: false).minor;
+    if (gross == null) return null;
+    final tax = format.readAmount(_tax.text, currency: _currency, allowNegative: false).minor;
+    return MatchBillLine(
+      serviceId: _item.itemId,
+      description: _description.text,
+      quantity: orderQuantityOf(_item.itemId == null ? 1 : _quantity ?? 0),
+      unit: _item.unit.trim(),
+      netCents: lineNetCents(grossCents: gross, taxCents: tax),
+      advance: const {PurchasePurpose.prepayment, PurchasePurpose.deposit}.contains(PurchasePurpose.fromWire(_purpose)),
     );
   }
 
@@ -383,6 +402,17 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
                 // recorder-key-exempt: a data callback; the dropdown is keyed.
                 onChanged: _takeOrder,
               ),
+              // #4964 -- the bill as entered, compared with the order's lines.
+              if (_orderId case final order?)
+                ListenableBuilder(
+                  listenable: Listenable.merge([_gross, _tax, _description, _itemChanged]),
+                  builder: (context, _) => PurchaseBillEntryMatch(
+                    workspaceId: widget.workspaceId,
+                    orderId: order,
+                    currency: _currency,
+                    proposed: _proposedLine(),
+                  ),
+                ),
             ]),
             _section(l10n.purchaseBillSectionAmount, [
               // A bill in another currency, with its rate (when switched on);
@@ -440,7 +470,10 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
               PurchaseItemFields(
                 workspaceId: widget.workspaceId,
                 // recorder-key-exempt: a data callback; the fields are keyed.
-                onChanged: (entry) => _item = entry,
+                onChanged: (entry) {
+                  _item = entry;
+                  _itemChanged.value++; // #4964: the comparison reads the item as entered
+                },
               ),
             ]),
           ],

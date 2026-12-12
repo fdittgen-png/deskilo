@@ -11,37 +11,25 @@ import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_receiving_commands.dart';
 import 'package:deskilo/core/demo/data/demo_unit_conversions.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
-import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/format/decimal_input.dart';
 import 'package:deskilo/features/money/domain/purchase_match.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/purchase_order_receipt.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_receiving.dart';
-import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show SupplierDraft;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-final _today = DateTime(2026, 12, 11);
+import 'fixtures/partial_delivery.dart';
+
+final _today = partialDeliveryDay;
 
 ExactQuantity _q(String text) => ExactQuantity.parse(text);
 
-/// A sent order of [quantity] [unit] of [item] (free text when null), in the Demo.
-Future<FakePurchaseOrderRepository> _sent(double quantity, {String? item = 'demo-item-beans', String unit = 'kg'}) async {
-  final suppliers = FakeSupplierRepository();
-  final alpha = await suppliers.save('ws-1', const SupplierDraft(name: 'Alpha'));
-  final repo = FakePurchaseOrderRepository(suppliers: () => suppliers.suppliers, services: () => const [], now: () => _today);
-  final o = await repo.save(
-    'ws-1',
-    'seed',
-    PurchaseOrderDraft(
-      supplierId: alpha,
-      lines: [PurchaseOrderLineDraft(serviceId: item, description: 'Goods', quantity: quantity, unit: unit, unitPriceCents: 900)],
-    ),
-  );
-  await repo.markSent('ws-1', o.id, o.revision, 'sent');
-  return repo;
-}
+/// A sent order of [quantity] [unit] of [item] (free text when null), in the Demo: the shared partial-delivery
+/// fixture (#4964).
+Future<FakePurchaseOrderRepository> _sent(double quantity, {String? item = 'demo-item-beans', String unit = 'kg'}) async =>
+    (await sentDemoOrder(quantity, item: item, unit: unit)).orders;
 
 PurchaseOrderReceiptDraft _delivery(PurchaseOrder o, String accepted) =>
     PurchaseOrderReceiptDraft(order: o, receivedOn: _today, quantities: {1: _q(accepted)});

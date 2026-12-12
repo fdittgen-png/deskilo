@@ -31845,6 +31845,99 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseLinkInboxTitle => 'Factures reçues';
 
   @override
+  String purchaseMatchBillApproved(String reference) {
+    return 'Facture approuvée $reference';
+  }
+
+  @override
+  String purchaseMatchBillPending(String reference) {
+    return 'Facture en attente d\'approbation $reference';
+  }
+
+  @override
+  String get purchaseMatchChanged =>
+      'Une autre facture a été approuvée entre-temps pour les mêmes marchandises. Revoyez la comparaison avant d\'approuver.';
+
+  @override
+  String purchaseMatchDelivery(String date) {
+    return 'Livraison du $date';
+  }
+
+  @override
+  String purchaseMatchExposure(String amount) {
+    return 'Exposition HT de cette facture : $amount';
+  }
+
+  @override
+  String purchaseMatchLine(
+    String ordered,
+    String accepted,
+    String billed,
+    String proposed,
+  ) {
+    return 'Commandé $ordered · accepté $accepted · déjà facturé $billed · cette facture $proposed';
+  }
+
+  @override
+  String purchaseMatchNotCompared(String line, String reason) {
+    return '$line n\'est pas comparé : $reason.';
+  }
+
+  @override
+  String get purchaseMatchOk =>
+      'Chaque ligne est couverte par les marchandises acceptées, aux prix commandés.';
+
+  @override
+  String purchaseMatchOrder(String reference) {
+    return 'Commande $reference';
+  }
+
+  @override
+  String purchaseMatchPending(String quantity) {
+    return 'D\'autres factures en attente d\'approbation facturent aussi $quantity';
+  }
+
+  @override
+  String purchaseMatchPrice(String amount) {
+    return 'Le prix diffère de la commande de $amount HT';
+  }
+
+  @override
+  String get purchaseMatchReadFailed =>
+      'La comparaison avec la commande n\'a pas pu être lue.';
+
+  @override
+  String get purchaseMatchSkipAdvance => 'c\'est un acompte ou un dépôt';
+
+  @override
+  String get purchaseMatchSkipNoOrder => 'elle ne porte sur aucune commande';
+
+  @override
+  String get purchaseMatchSkipNotOnOrder =>
+      'la commande n\'a pas cette ligne (un service, du fret ou un autre frais)';
+
+  @override
+  String get purchaseMatchSkipOtherCurrency =>
+      'elle est dans une autre devise que la commande, ce qui n\'est pas encore pris en charge';
+
+  @override
+  String get purchaseMatchSkipUnit =>
+      'son unité n\'a pas de conversion exacte vers celle de la ligne de commande';
+
+  @override
+  String get purchaseMatchTitle => 'Comparaison avec la commande';
+
+  @override
+  String purchaseMatchUnmatched(String quantity, String amount) {
+    return '$quantity non couvert par des marchandises acceptées · $amount HT d\'exposition';
+  }
+
+  @override
+  String purchaseMatchWhole(String reason) {
+    return 'Cette facture n\'est comparée à aucune commande : $reason.';
+  }
+
+  @override
   String get purchaseNeedsReview => 'À revoir';
 
   @override

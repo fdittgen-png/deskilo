@@ -25,6 +25,7 @@ abstract final class ServerTable {
   static const offices = 'offices';
   static const planImages = 'plan_images';
   static const profiles = 'profiles';
+  static const purchaseDocuments = 'purchase_documents';
   static const reservations = 'reservations';
   static const seats = 'seats';
   static const services = 'services';

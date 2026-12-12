@@ -7,11 +7,14 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
+import '../../application/purchase_bill_match.dart';
 import '../../domain/purchase.dart';
 import '../../providers/purchase_approval_provider.dart';
+import '../../providers/purchase_order_providers.dart';
 import '../../providers/purchase_providers.dart';
 
 /// What can be done to a supplier bill from its detail: send a captured
@@ -88,6 +91,11 @@ class PurchaseDecisionBar extends ConsumerWidget {
     final reason = approve ? '' : await _askReason(context);
     if (!approve && (reason == null || reason.trim().isEmpty)) return;
     if (!context.mounted) return;
+    if (approve && await _matchWorsened(ref)) {
+      if (context.mounted) AppSnack.error(context, context.l10n.purchaseMatchChanged);
+      return;
+    }
+    if (!context.mounted) return;
     final reads = closeOnDecision
         ? ref.read(purchaseApprovalReadsProvider)
         : null;
@@ -127,6 +135,26 @@ class PurchaseDecisionBar extends ConsumerWidget {
         approve ? l10n.purchasesApprovedDone : l10n.purchasesRejectedDone,
       );
     }
+  }
+
+  /// #4964 -- the comparison the person saw, read again before approving: a bill approved meanwhile against the
+  /// same goods stops the approval, and the comparison is shown anew. The server decides again (its variance hold).
+  Future<bool> _matchWorsened(WidgetRef ref) async {
+    final s = detail.summary;
+    final key = (workspaceId: workspaceId, purchaseId: s.id, currency: s.currency);
+    final seen = ref.read(billMatchProvider(key)).value;
+    if (seen == null || seen.of == null) return false;
+    final BillMatchView fresh;
+    try {
+      fresh = await ref.read(billMatchNowProvider)(key, ref.read(purchaseUnitStepProvider(workspaceId)).value);
+    } on Object catch (e, st) {
+      // not read again: the server's variance hold still decides the approval
+      TraceLogger.instance.warn('money', 'the bill comparison was not read again', error: e, stackTrace: st);
+      return false;
+    }
+    if (!billMatchWorsened(seen.comparison, fresh.comparison)) return false;
+    ref.invalidate(billMatchProvider(key));
+    return true;
   }
 
   Future<String?> _askReason(BuildContext context) {

@@ -1,0 +1,22 @@
+{
+  "purchaseMatchTitle": "Abgleich mit der Bestellung",
+  "purchaseMatchLine": "Bestellt {ordered} · angenommen {accepted} · bereits berechnet {billed} · diese Rechnung {proposed}",
+  "purchaseMatchUnmatched": "{quantity} nicht durch angenommene Ware gedeckt · {amount} netto Risiko",
+  "purchaseMatchPrice": "Preis weicht um {amount} netto von der Bestellung ab",
+  "purchaseMatchPending": "Andere Rechnungen in Freigabe berechnen ebenfalls {quantity}",
+  "purchaseMatchOk": "Jede Zeile ist durch angenommene Ware zu den bestellten Preisen gedeckt.",
+  "purchaseMatchExposure": "Netto-Risiko dieser Rechnung: {amount}",
+  "purchaseMatchWhole": "Diese Rechnung wird mit keiner Bestellung abgeglichen: {reason}.",
+  "purchaseMatchNotCompared": "{line} wird nicht abgeglichen: {reason}.",
+  "purchaseMatchSkipNoOrder": "sie bezieht sich auf keine Bestellung",
+  "purchaseMatchSkipOtherCurrency": "sie lautet auf eine andere Währung als die Bestellung, was noch nicht unterstützt wird",
+  "purchaseMatchSkipAdvance": "es ist eine Anzahlung oder Kaution",
+  "purchaseMatchSkipNotOnOrder": "die Bestellung hat keine solche Zeile (eine Leistung, Fracht oder andere Kosten)",
+  "purchaseMatchSkipUnit": "ihre Einheit lässt sich nicht exakt in die der Bestellzeile umrechnen",
+  "purchaseMatchOrder": "Bestellung {reference}",
+  "purchaseMatchDelivery": "Lieferung vom {date}",
+  "purchaseMatchBillApproved": "Freigegebene Rechnung {reference}",
+  "purchaseMatchBillPending": "Rechnung in Freigabe {reference}",
+  "purchaseMatchChanged": "Inzwischen wurde eine andere Rechnung für dieselbe Ware freigegeben. Prüfen Sie den Abgleich erneut, bevor Sie freigeben.",
+  "purchaseMatchReadFailed": "Der Abgleich mit der Bestellung konnte nicht gelesen werden."
+}

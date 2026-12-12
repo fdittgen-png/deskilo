@@ -13,6 +13,9 @@ library;
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity, exactQuantityScale;
 
+// #4964 -- the line-level comparison of a bill with its order, beneath the variance.
+export 'purchase_line_match.dart';
+
 /// What keeps a receipt line from being recorded, in the order the server checks it (DKX12's `problem`).
 enum ReceiptLineProblem {
   /// Nothing accepted nor rejected, or a quantity below zero.

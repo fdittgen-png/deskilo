@@ -32,7 +32,7 @@ FakePurchaseOrderRepository demoPurchaseOrders(
     services: () => money.services,
     now: () => fixture.seededAt,
     currency: currency,
-  );
+  )..orderBills = purchasing.purchases.orderBills;
   if (seeded) seedDemoPurchaseOrders(repo, fixture.seededAt);
   return repo;
 }

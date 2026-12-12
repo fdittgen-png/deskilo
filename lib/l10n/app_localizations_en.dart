@@ -31476,6 +31476,99 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseLinkInboxTitle => 'Received invoices';
 
   @override
+  String purchaseMatchBillApproved(String reference) {
+    return 'Approved bill $reference';
+  }
+
+  @override
+  String purchaseMatchBillPending(String reference) {
+    return 'Bill awaiting approval $reference';
+  }
+
+  @override
+  String get purchaseMatchChanged =>
+      'Another bill was approved against the same goods meanwhile. Review the comparison again before approving.';
+
+  @override
+  String purchaseMatchDelivery(String date) {
+    return 'Delivery of $date';
+  }
+
+  @override
+  String purchaseMatchExposure(String amount) {
+    return 'Net exposure of this bill: $amount';
+  }
+
+  @override
+  String purchaseMatchLine(
+    String ordered,
+    String accepted,
+    String billed,
+    String proposed,
+  ) {
+    return 'Ordered $ordered · accepted $accepted · billed before $billed · this bill $proposed';
+  }
+
+  @override
+  String purchaseMatchNotCompared(String line, String reason) {
+    return '$line is not compared: $reason.';
+  }
+
+  @override
+  String get purchaseMatchOk =>
+      'Every line is covered by the goods accepted, at the ordered prices.';
+
+  @override
+  String purchaseMatchOrder(String reference) {
+    return 'Order $reference';
+  }
+
+  @override
+  String purchaseMatchPending(String quantity) {
+    return 'Other bills awaiting approval also charge $quantity';
+  }
+
+  @override
+  String purchaseMatchPrice(String amount) {
+    return 'Price differs from the order by $amount net';
+  }
+
+  @override
+  String get purchaseMatchReadFailed =>
+      'The comparison with the order could not be read.';
+
+  @override
+  String get purchaseMatchSkipAdvance => 'it is an advance or a deposit';
+
+  @override
+  String get purchaseMatchSkipNoOrder => 'it charges no order';
+
+  @override
+  String get purchaseMatchSkipNotOnOrder =>
+      'the order has no such line (a service, freight or another charge)';
+
+  @override
+  String get purchaseMatchSkipOtherCurrency =>
+      'it is in another currency than the order, which is not supported yet';
+
+  @override
+  String get purchaseMatchSkipUnit =>
+      'its unit has no exact conversion to the order line\'s';
+
+  @override
+  String get purchaseMatchTitle => 'Compared with the order';
+
+  @override
+  String purchaseMatchUnmatched(String quantity, String amount) {
+    return '$quantity not covered by accepted goods · $amount net exposure';
+  }
+
+  @override
+  String purchaseMatchWhole(String reason) {
+    return 'This bill is not compared with an order: $reason.';
+  }
+
+  @override
   String get purchaseNeedsReview => 'Needs review';
 
   @override
