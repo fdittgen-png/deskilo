@@ -85,10 +85,13 @@ class DeskBookingChip extends StatelessWidget {
       selected: selected,
       label: '$label, $placeName, $range',
       excludeSemantics: true,
-      child: Material(
+      child: Tooltip(
+        message: '$label · $placeName\n$range',
+        excludeFromSemantics: true,
+        child: Material(
         color: _tint(scheme),
         shape: RoundedRectangleBorder(
-          borderRadius: AppRadius.smAll,
+          borderRadius: AppRadius.mdAll,
           side: selected
               ? BorderSide(color: scheme.primary, width: 2)
               : BorderSide.none,
@@ -104,22 +107,29 @@ class DeskBookingChip extends StatelessWidget {
             focus.requestFocus();
             onOpen();
           },
-          child: Align(
+          child: DecoratedBox(
+            decoration: BoxDecoration(border: BorderDirectional(
+              start: BorderSide(color: _ink(scheme), width: AppSpacing.xs),
+            )),
+            child: Align(
             alignment: AlignmentDirectional.centerStart,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
               child: _Words(
                 id: booking.id,
                 range: showHours ? range : null,
                 label: label,
                 style: Theme.of(
                   context,
-                ).textTheme.labelSmall?.copyWith(color: _ink(scheme)),
+                ).textTheme.labelMedium?.copyWith(color: _ink(scheme)),
+              ),
+
               ),
             ),
           ),
         ),
         ),
+      ),
       ),
     );
   }

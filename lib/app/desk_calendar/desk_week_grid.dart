@@ -38,6 +38,7 @@ class DeskWeekGrid extends StatelessWidget {
     required this.dayStart,
     required this.onOpen,
     required this.onFree,
+    this.onDay,
     this.bookableFrom,
     super.key,
   });
@@ -49,6 +50,7 @@ class DeskWeekGrid extends StatelessWidget {
   final Map<String, String> names;
   final String? selectedId;
   final DateTime today;
+  final ValueChanged<DateTime>? onDay;
 
   /// Whether the business opens on a day.
   final bool Function(DateTime day) isOpen;
@@ -120,15 +122,18 @@ class DeskWeekGrid extends StatelessWidget {
             SizedBox(
               key: _deskDayHeaderKey(day),
               width: dayWidth,
-              child: Semantics(
+              child: InkWell(
+                onTap: onDay == null ? null : () => onDay!(day),
+                child: Semantics(
+                button: onDay != null,
                 label: format.dates(DateShape.weekdayMonthDay).format(day),
                 selected: day == today,
                 excludeSemantics: true,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: day == today
-                        ? theme.colorScheme.primaryContainer
-                        : null,
+                        ? theme.colorScheme.primary
+                        : theme.colorScheme.surfaceContainerLow,
                   ),
                   child: Center(
                     child: Text(
@@ -137,12 +142,13 @@ class DeskWeekGrid extends StatelessWidget {
                       maxLines: 1,
                       style: theme.textTheme.labelLarge?.copyWith(
                         color: day == today
-                            ? theme.colorScheme.onPrimaryContainer
+                            ? theme.colorScheme.onPrimary
                             : theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ),
                 ),
+              ),
               ),
             ),
         ],

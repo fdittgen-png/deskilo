@@ -38,8 +38,11 @@ List<CalendarBoard> calendarBoardsOf({required bool places, required bool sessio
 ];
 
 /// The planner's address: `/calendar?board=sessions&day=2026-12-07&cols=rooms`.
+enum PlannerView { day, week, month, agenda }
+
 class DeskPlannerAddress {
-  const DeskPlannerAddress({required this.day, this.columns = PlanColumnSource.rooms});
+  final PlannerView view;
+  const DeskPlannerAddress({required this.day, this.view = PlannerView.week, this.columns = PlanColumnSource.rooms});
 
   static const String path = '/calendar';
 
@@ -49,6 +52,7 @@ class DeskPlannerAddress {
 
   /// The address [query] names; anything missing or malformed reads as the default (the week of [today], by room).
   factory DeskPlannerAddress.parse(Map<String, String> query, {required DateTime today}) => DeskPlannerAddress(
+    view: PlannerView.values.where((v) => v.name == query['view']).firstOrNull ?? PlannerView.week,
     day: _dayOf(query[_day]) ?? today,
     columns: PlanColumnSource.of(query[_cols]),
   );
@@ -61,8 +65,8 @@ class DeskPlannerAddress {
     return day.year == y && day.month == mo && day.day == d ? day : null;
   }
 
-  DeskPlannerAddress copyWith({DateTime? day, PlanColumnSource? columns}) =>
-      DeskPlannerAddress(day: day ?? this.day, columns: columns ?? this.columns);
+  DeskPlannerAddress copyWith({PlannerView? view, DateTime? day, PlanColumnSource? columns}) =>
+      DeskPlannerAddress(view: view ?? this.view, day: day ?? this.day, columns: columns ?? this.columns);
 
   /// The address as a location of the app.
   String get location => Uri(
@@ -70,11 +74,16 @@ class DeskPlannerAddress {
     queryParameters: {
       _board: CalendarBoard.sessions.wire,
       _day: isoDay(day),
+      if (view != PlannerView.week) 'view': view.name,
       if (columns != PlanColumnSource.rooms) _cols: columns.wire,
     },
   ).toString();
 }
 
 /// The location of [board] at the desk.
-String calendarBoardLocation(CalendarBoard board) =>
-    Uri(path: DeskPlannerAddress.path, queryParameters: {_board: board.wire}).toString();
+String calendarBoardLocation(CalendarBoard board, {Map<String, String> query = const {}}) =>
+    Uri(path: DeskPlannerAddress.path, queryParameters: {
+      _board: board.wire,
+      if (DeskPlannerAddress._dayOf(query[_day]) case final day?) _day: isoDay(day),
+      if (query['view'] == 'day' || query['view'] == 'month') 'view': query['view']!,
+    }).toString();

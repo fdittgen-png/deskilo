@@ -19,6 +19,7 @@ import '../../core/time/clock.dart';
 import '../../core/time/day_axis.dart';
 import '../../core/time/work_hours.dart';
 import '../../core/time/workspace_calendar.dart';
+import '../../core/ui/calendar/period_button.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/loading_view.dart';
 import '../../features/money/domain/service_item.dart';
@@ -34,6 +35,13 @@ import 'desk_planner.dart';
 import 'desk_planner_draft.dart';
 import 'desk_planner_edits.dart';
 import 'desk_planner_grid.dart';
+import 'planner_overview.dart';
+
+DeskView _period(PlannerView view) => switch (view) {
+  PlannerView.day => DeskView.day,
+  PlannerView.month => DeskView.month,
+  PlannerView.week || PlannerView.agenda => DeskView.week,
+};
 
 /// The key of the column source choice (rooms, practitioners).
 @visibleForTesting
@@ -56,7 +64,7 @@ class DeskPlannerPage extends ConsumerWidget {
     final today = calendar.dateOf(ref.watch(clockProvider).now());
     final address = DeskPlannerAddress.parse(query, today: today);
     void go(DeskPlannerAddress next) => context.go(next.location);
-    DateTime shift(int steps) => shiftDeskAnchor(DeskView.week, address.day, steps);
+    DateTime shift(int steps) => shiftDeskAnchor(_period(address.view), address.day, steps);
     return ShortcutScope(
       handlers: {
         AppShortcutId.today: () => go(address.copyWith(day: today)),
@@ -90,7 +98,7 @@ class _Header extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = ref.watch(appFormatProvider);
-    final span = deskSpanOf(DeskView.week, address.day, weekStartOf(format));
+    final span = deskSpanOf(_period(address.view), address.day, weekStartOf(format));
     final last = DateTime(span.to.year, span.to.month, span.to.day - 1);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.sm),
@@ -104,24 +112,46 @@ class _Header extends ConsumerWidget {
             key: const ValueKey('planner-prev'),
             tooltip: l10n.calendarPrevious,
             icon: const Icon(Icons.chevron_left),
-            onPressed: () => go(address.copyWith(day: shiftDeskAnchor(DeskView.week, address.day, -1))),
+            onPressed: () => go(address.copyWith(day: shiftDeskAnchor(_period(address.view), address.day, -1))),
           ),
-          Text(
-            '${format.dates(DateShape.monthDay).format(span.from)} – ${format.dates(DateShape.monthDay).format(last)}',
-            key: const ValueKey('planner-period-label'),
-            style: Theme.of(context).textTheme.titleMedium,
+          PeriodButton(
+            day: address.day,
+            onPick: (day) => go(address.copyWith(day: day)),
+            child: Text(
+              switch (_period(address.view)) {
+                DeskView.day => format.dates(DateShape.weekdayMonthDay).format(address.day),
+                DeskView.month => format.dates(DateShape.monthYear).format(address.day),
+                DeskView.week =>
+                  '${format.dates(DateShape.monthDay).format(span.from)} – ${format.dates(DateShape.monthDay).format(last)}',
+              },
+              key: const ValueKey('planner-period-label'),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
           ),
           IconButton(
             key: const ValueKey('planner-next'),
             tooltip: l10n.calendarNext,
             icon: const Icon(Icons.chevron_right),
-            onPressed: () => go(address.copyWith(day: shiftDeskAnchor(DeskView.week, address.day, 1))),
+            onPressed: () => go(address.copyWith(day: shiftDeskAnchor(_period(address.view), address.day, 1))),
           ),
           TextButton(
             key: const ValueKey('planner-today'),
             onPressed: () => go(address.copyWith(day: today)),
             child: Text(l10n.calendarToday),
           ),
+          SegmentedButton<PlannerView>(
+            key: const ValueKey('planner-view'),
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(value: PlannerView.day, label: Text(l10n.calendarDay)),
+              ButtonSegment(value: PlannerView.week, label: Text(l10n.calendarViewWeek)),
+              ButtonSegment(value: PlannerView.month, label: Text(l10n.reserveMonthView)),
+              ButtonSegment(value: PlannerView.agenda, label: Text(l10n.calendarViewAgenda)),
+            ],
+            selected: {address.view},
+            onSelectionChanged: (views) => go(address.copyWith(view: views.first)),
+          ),
+          if (address.view == PlannerView.day || address.view == PlannerView.week)
           SegmentedButton<PlanColumnSource>(
             key: deskPlannerColumnsKey,
             showSelectedIcon: false,
@@ -156,7 +186,7 @@ class _Week extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final format = ref.watch(appFormatProvider);
-    final span = deskSpanOf(DeskView.week, address.day, weekStartOf(format));
+    final span = deskSpanOf(address.view == PlannerView.month ? DeskView.month : DeskView.week, address.day, weekStartOf(format));
     DateTime at(DateTime day) => calendar.at(day.year, day.month, day.day);
     final key = (workspaceId: workspaceId, from: at(span.from), to: at(span.to));
     final week = ref.watch(sessionPlanWeekProvider(key));
@@ -178,7 +208,7 @@ class _Week extends ConsumerWidget {
             rooms: rooms,
             practitioners: practitioners,
             // #4690: no booked room until read, and none for whoever may not read them
-            booked: ref.watch(roomBookedSpansProvider(key)).value ?? const [], // empty-ok: shown once read
+            booked: address.view == PlannerView.month || address.view == PlannerView.agenda ? const [] : ref.watch(roomBookedSpansProvider(key)).value ?? const [], // empty-ok: shown once read
           ),
           hours,
           (
@@ -216,9 +246,28 @@ class _Week extends ConsumerWidget {
     final roomNames = {for (final r in read.rooms) r.id: r.name};
     final practitionerNames = {for (final p in read.practitioners) p.id: p.displayName};
     final online = context.l10n.sessionPlannerOnline;
+    void openDay(DateTime day) => context.go(address.copyWith(view: PlannerView.day, day: day).location);
+    if (address.view == PlannerView.month || address.view == PlannerView.agenda) {
+      return PlannerOverview(
+        month: address.view == PlannerView.month,
+        anchor: address.day,
+        today: calendar.dateOf(ref.watch(clockProvider).now()),
+        sessions: read.sessions,
+        dayOf: calendar.dateOf,
+        open: openDay,
+        details: (s) => [
+          if (s.roomId == null) online else if (roomNames[s.roomId] case final room?) room,
+          if (practitionerNames[s.practitionerId] case final practitioner?) practitioner,
+        ].join(' · '),
+      );
+    }
+    // Focus one day without narrowing the week available to the move and copy commands.
+    final visible = address.view == PlannerView.day ? [address.day] : days;
     final grid = DeskPlannerGrid(
-      days: days,
-      axes: _axes(days, read.sessions, hours),
+      days: visible,
+      onDay: openDay,
+      focusDay: address.day,
+      axes: _axes(visible, read.sessions, hours),
       columns: columns,
       source: source,
       sessions: read.sessions,
@@ -321,9 +370,10 @@ typedef _Editing = ({
 
 /// The places-or-sessions switch at the head of either board, when the business has both.
 class CalendarBoardSwitch extends StatelessWidget {
-  const CalendarBoardSwitch({required this.board, super.key});
+  const CalendarBoardSwitch({required this.board, this.query = const {}, super.key});
 
   final CalendarBoard board;
+  final Map<String, String> query;
 
   @override
   Widget build(BuildContext context) {
@@ -344,7 +394,7 @@ class CalendarBoardSwitch extends StatelessWidget {
         ),
       ],
       selected: {board},
-      onSelectionChanged: (s) => context.go(calendarBoardLocation(s.first)),
+      onSelectionChanged: (s) => context.go(calendarBoardLocation(s.first, query: query)),
     );
   }
 }

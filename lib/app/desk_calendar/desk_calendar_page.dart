@@ -20,6 +20,7 @@ import '../../core/shortcuts/app_shortcuts.dart';
 import '../../core/shortcuts/shortcut_scope.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock.dart';
+import '../../core/ui/calendar/period_button.dart';
 import '../../core/ui/calendar/calendar_view_bar.dart'
     show CalendarAlertsIcon;
 import '../../core/ui/loading_view.dart';
@@ -157,10 +158,14 @@ class _Header extends ConsumerWidget {
                 ),
               ),
             ),
-            Text(
+            PeriodButton(
+              day: address.day,
+              onPick: (day) => go(address.copyWith(day: day)),
+              child: Text(
               _label(context, format, weekStartOf(format)),
               key: const ValueKey('calendar-period-label'),
               style: Theme.of(context).textTheme.titleMedium,
+              ),
             ),
             IconButton(
               key: const ValueKey('calendar-next'),
