@@ -214,6 +214,7 @@ class _LevelCanvasScreenState extends ConsumerState<LevelCanvasScreen> {
           plan: shownPlan,
           controller: _viewTransform,
           gestures: _gestures(plan),
+          onObjectTap: (id) { if (elementKindOf(shownPlan, id) case final k?) _select(k, id); },
           overlay: (
             marquee: _marquee,
             marqueeValid: _marqueeValid,
@@ -410,6 +411,14 @@ class _LevelCanvasScreenState extends ConsumerState<LevelCanvasScreen> {
     }
   }
 
+  /// The element [id] of [kind] selected, by a tap on it or (#4878) by a screen reader naming it.
+  void _select(ElementKind kind, String id) => setState(() {
+        _selectedKind = kind;
+        _selectedId = id;
+        _draft = null;
+        _draftValid = true;
+      });
+
   Future<void> _handleTap(FloorPlan plan, Offset position) async {
     final cell = _cellAt(position);
     if (_tool == EditorTool.seat) {
@@ -444,12 +453,7 @@ class _LevelCanvasScreenState extends ConsumerState<LevelCanvasScreen> {
       await _flows.editElement(context, plan, kind, id);
       return;
     }
-    setState(() {
-      _selectedKind = kind;
-      _selectedId = id;
-      _draft = null;
-      _draftValid = true;
-    });
+    _select(kind, id);
   }
 
   /// The shape the next tap draws (#3074), chosen from the palette.
