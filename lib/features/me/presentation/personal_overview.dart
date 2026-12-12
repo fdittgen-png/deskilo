@@ -41,6 +41,7 @@ import '../domain/getting_started.dart';
 import '../domain/greeting.dart';
 import '../providers/me_providers.dart';
 import '../providers/space_prefs_provider.dart';
+import 'kit/me_tokens.dart' show MeTextWeight;
 import 'me_shell.dart';
 import 'personal_first_visit.dart';
 import 'personal_overview_attention.dart';
@@ -103,7 +104,14 @@ class PersonalOverview extends StatelessWidget {
                               ),
                               const SizedBox(width: _columnGap),
                               Expanded(
-                                child: NeedsAttentionSection(expanded: expanded),
+                                child: Column(
+                                  children: [
+                                    NeedsAttentionSection(expanded: expanded),
+                                    const SizedBox(height: _columnGap),
+                                    // #4921 -- money at a glance, beside what needs me.
+                                    MeMoneyCard(expanded: expanded),
+                                  ],
+                                ),
                               ),
                             ],
                           ),
@@ -112,6 +120,8 @@ class PersonalOverview extends StatelessWidget {
                           NextCommitmentSection(expanded: expanded),
                           const SizedBox(height: _columnGap),
                           NeedsAttentionSection(expanded: expanded),
+                          const SizedBox(height: _columnGap),
+                          MeMoneyCard(expanded: expanded),
                           const SizedBox(height: _columnGap),
                           _SpacesSection(expanded: expanded),
                         ];
@@ -184,7 +194,8 @@ class _Header extends ConsumerWidget {
               (expanded
                       ? theme.textTheme.displaySmall
                       : theme.textTheme.headlineSmall)
-                  ?.copyWith(color: tokens.text),
+                  // #4921 -- the greeting is the page's headline: bold, by the person's first name.
+                  ?.copyWith(color: tokens.text).meDisplay,
         ),
         const SizedBox(height: AppSpacing.xs),
         Text(

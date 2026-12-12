@@ -4,7 +4,8 @@
 // features meet: the pages of the business's navigation (the entries the
 // sidebar and the drawer show, so a page the person may not open is never
 // offered), three actions, and one record source per kind (members,
-// invoices by number, customers, suppliers) on the repositories that exist.
+// invoices by number, customers, suppliers; #4936 places and today's
+// bookings, search_place_sources.dart) on the repositories that exist.
 // Each is asked whether the person may use it every time the search window
 // builds; a record is opened at its address, through the route's own guard
 // and the page's own read.
@@ -29,6 +30,7 @@ import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/presentation/widgets/invite_sheet.dart';
 import '../features/workspace/presentation/widgets/report_pages.dart';
 import '../features/workspace/providers/workspace_providers.dart';
+import 'search_place_sources.dart';
 import 'shell/desk_frame.dart';
 import 'shell/shell_drawer_entries.dart';
 import 'shell/shell_menu.dart';
@@ -49,7 +51,12 @@ Future<void> openSearch(
   context,
   offers: (context, ref) =>
       _searchOffers(context, ref, router, later: later, appRef: appRef),
-  openRoute: (route) => _openFound(context, router, route),
+  openRoute: (route) {
+    // #4936 — a place opens on Reserve's plan.
+    if (!openFoundPlace(appRef, router, route)) {
+      _openFound(context, router, route);
+    }
+  },
 );
 
 /// Opens the address the search found. On a large window a record's own
@@ -235,6 +242,7 @@ List<SearchSource> _sources(BuildContext context, WidgetRef ref) {
         features.contains(_F.purchases) &&
         perms.any({_P.viewFinances, _P.managePurchases}.contains))
       _SupplierSource(ref, wsId, l10n.purchasesSupplier),
+    ...placeSearchSources(context, ref),
   ];
 }
 

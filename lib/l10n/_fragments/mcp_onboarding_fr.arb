@@ -41,5 +41,11 @@
   "instanceGrant": "Approuver l'accès",
   "instanceGrantTitle": "Approuver l'accès aux assistants pour {name}",
   "instanceGrantReason": "Raison",
-  "instanceGrantDaysLabel": "Pour {days, plural, one{{days} jour} other{{days} jours}}"
+  "instanceGrantDaysLabel": "Pour {days, plural, one{{days} jour} other{{days} jours}}",
+  "instanceCallerHeaderTitle": "Adresse de l'appelant",
+  "instanceCallerHeaderExplain": "Quel en-tête de requête donne l'adresse d'un visiteur, pour la limite par visiteur de la recherche de disponibilités. Choisissez celui que votre hébergement pose et écrase ; avec Aucun, seul le plafond de chaque entreprise s'applique.",
+  "instanceCallerHeaderCloudflare": "Derrière Cloudflare",
+  "instanceCallerHeaderOwnProxy": "Votre proxy",
+  "instanceCallerHeaderNone": "Aucun",
+  "instanceCallerHeaderUnknown": "Ce serveur ne l'indique pas encore."
 }

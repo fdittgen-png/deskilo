@@ -66,7 +66,7 @@ void main() {
       version: draft.draft!.draftVersion,
     );
     // QUO-0002 and QUO-0003 are the two accepted quotes the head seeds (the second became an order, #4623 SO2)
-    expect((sentNow as CommandDone<QuoteSent>).value.reference, 'QUO-0004');
+    expect((sentNow as CommandDone<QuoteSent>).value.reference, 'QUO-0005');
     final after = await container.read(customerQuoteRepositoryProvider).quote(id, draft.id);
     expect(after.current!.totals!.totalCents, 78000);
 

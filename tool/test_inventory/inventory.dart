@@ -119,19 +119,20 @@ const runnerFamilies = <RunnerFamily>[
     name: 'root suite',
     root: 'test',
     suffix: '_test.dart',
-    owner: 'quality.yml: flutter test --coverage in four shards '
-        '(tool/quality_shard.dart), one report stream each',
+    owner: 'quality.yml: scripts/test_shard_run.sh in eight shards '
+        '(tool/quality_shard.dart; bundled entrypoints, tool/test_bundles.dart), '
+        'one report stream each',
     workflow: 'quality.yml',
-    command: 'flutter test --coverage',
+    command: 'bash scripts/test_shard_run.sh',
   ),
   RunnerFamily(
     name: 'pgTAP',
     root: 'supabase/tests/database',
     suffix: '.sql',
     recursive: false,
-    owner: 'quality.yml: quality · database (supabase test db)',
+    owner: 'quality.yml: quality · database (scripts/pgtap_run.sh, pg_prove)',
     workflow: 'quality.yml',
-    command: 'supabase test db',
+    command: 'scripts/pgtap_run.sh',
     layer: 'database',
   ),
   RunnerFamily(

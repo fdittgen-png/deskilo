@@ -27,6 +27,7 @@ import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -109,12 +110,12 @@ Widget _app(
 
 PurchaseOrderReceiptDraft _delivery(
   PurchaseOrder order,
-  Map<int, double> quantities, {
+  Map<int, num> quantities, {
   DateTime? on,
 }) => PurchaseOrderReceiptDraft(
   order: order,
   receivedOn: on ?? _today,
-  quantities: quantities,
+  quantities: {for (final e in quantities.entries) e.key: ExactQuantity.parse('${e.value}')},
 );
 
 void main() {
@@ -138,7 +139,7 @@ void main() {
           [PurchaseOrderReceiptProblem.future],
         );
         expect(_delivery(o, {1: 60, 2: 0}).toLines(), [
-          {'line_no': 1, 'quantity': 60.0},
+          {'line_no': 1, 'quantity': '60'},
         ]);
       },
     );
@@ -161,7 +162,7 @@ void main() {
         _delivery(repo.orders.single, {1: 60}),
       );
       expect(o.state, PurchaseOrderState.partlyReceived);
-      expect(o.lines.first.receivedQuantity, 60);
+      expect(o.lines.first.receivedQuantity.text, '60');
       expect(_delivery(o, {1: 41}).problemsOn(_today), [
         PurchaseOrderReceiptProblem.tooMany,
       ], reason: 'what arrived before counts against what was ordered');
@@ -176,10 +177,10 @@ void main() {
       expect(o.state, PurchaseOrderState.received);
       expect(o.receivable, isFalse);
       expect(
-        (await repo.fetchReceipts('ws')).map((r) => r.lines),
+        (await repo.fetchReceipts('ws')).map((r) => {for (final e in r.lines.entries) e.key: e.value.text}),
         containsAll([
-          {1: 60.0},
-          {1: 40.0, 2: 12.0},
+          {1: '60'},
+          {1: '40', 2: '12'},
         ]),
       );
     });
@@ -232,12 +233,12 @@ void main() {
     seedDemoPurchaseOrders(repo, _today);
     expect(repo.receipts, hasLength(3));
     for (final o in repo.orders) {
-      final arrived = <int, double>{};
+      final arrived = <int, ExactQuantity>{};
       for (final r in repo.receipts.where((r) => r.orderId == o.id)) {
-        r.lines.forEach((n, q) => arrived[n] = (arrived[n] ?? 0) + q);
+        r.lines.forEach((n, q) => arrived[n] = (arrived[n] ?? ExactQuantity.zero) + q);
       }
       for (final l in o.lines) {
-        expect(l.receivedQuantity, arrived[l.lineNo] ?? 0, reason: o.reference);
+        expect(l.receivedQuantity, arrived[l.lineNo] ?? ExactQuantity.zero, reason: o.reference);
       }
     }
     expect(
@@ -265,7 +266,7 @@ void main() {
       ],
     });
     expect((r.receivedOn, r.note), (DateTime(2026, 11), 'short'));
-    expect(r.lines, {2: 6.0});
+    expect(r.lines, {2: ExactQuantity.parse('6')});
     expect(r.lineIds, {2: 'rl-2'}, reason: 'a put-away names the receipt line, not its position');
   });
 
@@ -314,7 +315,7 @@ void main() {
         find.byKey(const ValueKey('purchase-order-receive-confirm')),
       );
       await settle(tester);
-      expect(repo.receipts.single.lines, {1: 60.0});
+      expect(repo.receipts.single.lines, {1: ExactQuantity.parse('60')});
       expect(repo.orders.single.state, PurchaseOrderState.partlyReceived);
       expect(find.text('Capsules: 60 of 100 received'), findsOneWidget);
     });

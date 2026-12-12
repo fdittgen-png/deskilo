@@ -8,11 +8,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/kit/master_list_page.dart';
+import '../../../core/ui/kit/records_table.dart';
+import '../../../core/ui/loading_view.dart';
+import '../../workspace/providers/workspace_providers.dart';
 import '../domain/measure_unit_form.dart';
 import '../domain/stock_config.dart';
 import '../domain/workspace_units.dart';
@@ -20,7 +24,6 @@ import '../providers/workspace_units_providers.dart';
 import 'measure_unit_sheet.dart';
 import 'measure_unit_text.dart';
 import 'stock_config_text.dart';
-import 'stock_page_shell.dart';
 import 'unit_conversions_section.dart';
 
 class UnitsOfMeasureScreen extends ConsumerWidget {
@@ -29,30 +32,42 @@ class UnitsOfMeasureScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    return StockPageShell(
+    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+    final read = workspaceId == null ? null : ref.watch(workspaceUnitListProvider(workspaceId));
+    // #4795 slice 3 -- a Records page: the units in a table grouped by what they measure, "New unit" worded in the bar (once
+    // the units are read: a new one is checked against them), what converts to what below
+    return MasterListPage(
       title: l10n.featureUnitsOfMeasureTitle,
-      anchor: HelpAnchor.settingsUnits,
-      // a unit is added once the units are read: a new one is checked against them
-      floatingActionButton: (ref, workspaceId) => switch (ref.watch(workspaceUnitListProvider(workspaceId)).value) {
-        null => null,
-        final all => FloatingActionButton.extended(
-          key: const ValueKey('measure-units-new'),
-          onPressed: () => _edit(context, ref, workspaceId, all, null),
-          icon: const Icon(Icons.add),
-          label: Text(l10n.measureUnitNew),
-        ),
-      },
-      body: (context, ref, workspaceId) => StockRead(
-        keyName: 'measure-units',
-        value: ref.watch(workspaceUnitListProvider(workspaceId)),
-        onRetry: () => ref.invalidate(workspaceUnitListProvider(workspaceId)),
-        data: (value) => _Units(
-          workspaceId: workspaceId,
-          units: value,
-          onEdit: (u) => _edit(context, ref, workspaceId, value, u),
-          onArchive: (u) => _archive(context, ref, workspaceId, u),
-        ),
+      intro: l10n.measureUnitsIntro,
+      create: ListNew(
+        key: const ValueKey('measure-units-new'),
+        label: l10n.measureUnitNew,
+        onPressed: switch ((workspaceId, read?.value)) {
+          (final id?, final all?) => () => _edit(context, ref, id, all, null),
+          _ => null,
+        },
       ),
+      actions: [HelpDot(l10n.featureUnitsOfMeasureTitle, anchor: HelpAnchor.settingsUnits)],
+      table: switch ((workspaceId, read)) {
+        (final id?, final units?) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              flex: 3,
+              child: _Units(
+                read: units,
+                onRetry: () => ref.invalidate(workspaceUnitListProvider(id)),
+                onEdit: (u) => _edit(context, ref, id, units.value ?? const [], u), // empty-ok: a row is read
+                onArchive: (u) => _archive(context, ref, id, u),
+              ),
+            ),
+            // #4479 -- what converts to what is defined, never implied
+            if (units.value case final all?)
+              Flexible(child: SingleChildScrollView(child: UnitConversionsSection(workspaceId: id, units: all))),
+          ],
+        ),
+        _ => const LoadingView(),
+      },
     );
   }
 
@@ -78,65 +93,79 @@ class UnitsOfMeasureScreen extends ConsumerWidget {
   }
 }
 
+/// The units as a records table, grouped by what they measure: the name, what it measures, its conversion
+/// line and whether it is built in or archived. A row opens the unit; a unit of the business's own is archived or
+/// shown again from its row.
 class _Units extends StatelessWidget {
-  const _Units({required this.workspaceId, required this.units, required this.onEdit, required this.onArchive});
+  const _Units({required this.read, required this.onRetry, required this.onEdit, required this.onArchive});
 
-  final String workspaceId;
-  final List<WorkspaceUnit> units;
+  final AsyncValue<List<WorkspaceUnit>> read;
+  final VoidCallback onRetry;
   final void Function(WorkspaceUnit unit) onEdit;
   final void Function(WorkspaceUnit unit) onArchive;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.md).add(const EdgeInsets.only(bottom: kFabSafeBottom)),
-      children: [
-        Text(l10n.measureUnitsIntro),
-        for (final d in UnitDimension.values) ...[
-          if (units.any((u) => u.dimension == d)) ...[
-            const SizedBox(height: AppSpacing.md),
-            Text(measureDimensionText(l10n, d), style: Theme.of(context).textTheme.titleSmall, key: ValueKey('measure-dimension-${d.name}')),
-            for (final u in units.where((u) => u.dimension == d))
-              _UnitTile(unit: u, base: baseUnitOf(units, d), onEdit: () => onEdit(u), onArchive: () => onArchive(u)),
-          ],
-        ],
-        // #4479 -- what converts to what is defined, never implied
-        UnitConversionsSection(workspaceId: workspaceId, units: units),
+    final units = read.recordRows;
+    // grouped by what they measure, in the order of the dimensions, each group as it was read
+    final rows = [
+      for (final d in UnitDimension.values) ...units.where((u) => u.dimension == d),
+    ];
+    String line(WorkspaceUnit u) {
+      final base = baseUnitOf(units, u.dimension);
+      return l10n.measureUnitLine(u.code, factorText(u), base == null ? '' : measureUnitName(l10n, base));
+    }
+
+    String tags(WorkspaceUnit u) =>
+        [if (u.builtIn) l10n.measureUnitBuiltIn, if (u.archived) l10n.measureUnitArchivedTag].join(' · ');
+    List<RecordAction<WorkspaceUnit>> actions(WorkspaceUnit u) => [
+      if (!u.builtIn)
+        RecordAction(
+          id: 'archive',
+          label: u.archived ? l10n.measureUnitRestore : l10n.measureUnitArchive,
+          icon: u.archived ? Icons.unarchive_outlined : Icons.archive_outlined,
+          onRun: onArchive,
+        ),
+    ];
+    return RecordsTable<WorkspaceUnit>(
+      tableId: 'measure-units',
+      rows: rows,
+      state: read.recordsState,
+      error: read.error,
+      onRetry: onRetry,
+      keyOf: (u) => u.code,
+      searchText: (u) => '${u.code} ${measureUnitName(l10n, u)} ${measureDimensionText(l10n, u.dimension)}',
+      onOpen: onEdit,
+      empty: const SizedBox.shrink(),
+      columns: [
+        RecordColumn(
+          id: 'name',
+          label: l10n.measureUnitNameField,
+          flex: 3,
+          hideable: false,
+          sortKey: (u) => measureUnitName(l10n, u).toLowerCase(),
+          cell: (_, u) => Text(measureUnitName(l10n, u), overflow: TextOverflow.ellipsis),
+        ),
+        RecordColumn(
+          id: 'dimension',
+          label: l10n.measureUnitDimensionField,
+          flex: 2,
+          sortKey: (u) => u.dimension.index,
+          cell: (_, u) => Text(measureDimensionText(l10n, u.dimension)),
+        ),
+        RecordColumn(id: 'line', label: l10n.measureUnitFactorField, flex: 3, cell: (_, u) => Text(line(u))),
+        RecordColumn(id: 'state', label: l10n.masterListState, flex: 2, staysBeside: false, cell: (_, u) => Text(tags(u))),
       ],
-    );
-  }
-}
-
-class _UnitTile extends StatelessWidget {
-  const _UnitTile({required this.unit, required this.base, required this.onEdit, required this.onArchive});
-
-  final WorkspaceUnit unit;
-  final WorkspaceUnit? base;
-  final VoidCallback onEdit;
-  final VoidCallback onArchive;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final tags = [if (unit.builtIn) l10n.measureUnitBuiltIn, if (unit.archived) l10n.measureUnitArchivedTag];
-    return ListTile(
-      key: ValueKey('measure-unit-${unit.code}'),
-      contentPadding: EdgeInsets.zero,
-      title: Text(measureUnitName(l10n, unit)),
-      subtitle: Text([
-        l10n.measureUnitLine(unit.code, factorText(unit), base == null ? '' : measureUnitName(l10n, base!)),
-        ...tags,
-      ].join(' · ')),
-      onTap: onEdit,
-      trailing: unit.builtIn
-          ? null
-          : IconButton(
-              key: ValueKey('measure-unit-archive-${unit.code}'),
-              tooltip: unit.archived ? l10n.measureUnitRestore : l10n.measureUnitArchive,
-              icon: Icon(unit.archived ? Icons.unarchive_outlined : Icons.archive_outlined),
-              onPressed: onArchive,
-            ),
+      rowActions: actions,
+      cardBuilder: (context, u) => RecordCard<WorkspaceUnit>(
+        key: ValueKey('measure-unit-${u.code}'),
+        row: u,
+        title: measureUnitName(l10n, u),
+        subtitle: [measureDimensionText(l10n, u.dimension), line(u), if (tags(u).isNotEmpty) tags(u)].join(' · '),
+        actions: actions(u),
+        keyOf: (a) => ValueKey('measure-unit-${a.id}-${u.code}'),
+      ),
     );
   }
 }

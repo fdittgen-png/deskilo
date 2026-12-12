@@ -14,6 +14,7 @@
 // no setting, no UI point. The source of each is the migration named below.
 import 'dart:io';
 
+import 'package:deskilo/core/text/text_limits.dart';
 import 'package:deskilo/features/money/domain/capability_state.dart';
 import 'package:deskilo/features/money/domain/credit_move.dart';
 import 'package:deskilo/features/money/domain/einvoice_resolution.dart';
@@ -94,6 +95,7 @@ void main() {
     ('resolve_einvoice_manually_v1', 'p_reason', einvoiceReasonWidth),
     ('resolve_einvoice_manually_v1', 'p_evidence', einvoiceEvidenceWidth),
     ('set_capability_state_v1', 'p_reason', capabilityReasonWidth),
+    ('release_purchase_hold_v1', 'p_reason', TextLimits.purchaseHoldReleaseReason),
   ];
 
   for (final (function, parameter, width) in pairs) {

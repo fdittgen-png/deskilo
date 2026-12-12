@@ -21,10 +21,12 @@ import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../../core/ui/kit/records_table.dart';
 import '../../../core/ui/open_modal.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../money/presentation/widgets/session_holdings_button.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myMemberProvider;
 import '../application/session_booking_commands.dart';
@@ -54,14 +56,29 @@ class SessionBookingScreen extends ConsumerWidget {
   }
 }
 
-class _Sessions extends ConsumerWidget {
+class _Sessions extends ConsumerStatefulWidget {
   const _Sessions({required this.workspaceId, required this.memberId});
 
   final String workspaceId;
   final String memberId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_Sessions> createState() => _SessionsState();
+}
+
+class _SessionsState extends ConsumerState<_Sessions> {
+  DateTime? _day;
+  String get workspaceId => widget.workspaceId;
+  String get memberId => widget.memberId;
+
+  @override
+  void didUpdateWidget(_Sessions oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.workspaceId != workspaceId || oldWidget.memberId != memberId) _day = null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final key = (workspaceId: workspaceId, memberId: memberId);
     // the table fills the page, so each read fills it too
     return AsyncReadBody<List<BookableSession>>(
@@ -88,19 +105,44 @@ class _Sessions extends ConsumerWidget {
       Map<String, String> teachers) {
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
+    DateTime dateOf(BookableSession s) => DateUtils.dateOnly(format.wall(s.startsAt));
+    final counts = <DateTime, int>{};
+    for (final s in sessions) {
+      counts.update(dateOf(s), (n) => n + 1, ifAbsent: () => 1);
+    }
+    final days = counts.keys.toList()..sort();
+    final selected = counts.containsKey(_day) ? _day : null;
     _SessionAct act(BookableSession s) =>
         _SessionAct(session: s, mine: mine[s.id], workspaceId: workspaceId, memberId: memberId);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(l10n.sessionBookingSubtitle),
+        if (days.length > 1)
+          EdgeFadeScroll(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+            child: Row(children: [
+              for (final day in <DateTime?>[null, ...days])
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+                  child: ChoiceChip(
+                    key: ValueKey('class-date-$day'),
+                    showCheckmark: false,
+                    selected: day == selected,
+                    label: Text(day == null ? l10n.calendarDeskAll : format.dates(DateShape.weekdayMonthDay).format(day)),
+                    avatar: CircleAvatar(child: Text('${counts[day] ?? sessions.length}')),
+                    onSelected: (choose) => setState(() => _day = choose ? day : null),
+                  ),
+                ),
+            ]),
+          ),
         const FormGap(),
         Expanded(
           child: RecordsTable<BookableSession>(
             tableId: 'session-booking',
-            rows: sessions,
+            rows: selected == null ? sessions : sessions.where((s) => dateOf(s) == selected).toList(),
             keyOf: (s) => s.id,
-            searchText: (s) => [s.serviceName, s.roomName, ?teachers[s.practitionerId]].join(' '),
+            searchText: (s) => [format.shortDate(s.startsAt), format.time(s.startsAt), s.serviceName, s.roomName, ?teachers[s.practitionerId]].join(' '),
             // a class has no page of its own: its act is in its row
             onOpen: (_) {},
             empty: Text(l10n.sessionBookingNone, key: const ValueKey('session-booking-none')),
@@ -157,7 +199,20 @@ class _Sessions extends ConsumerWidget {
                 id: 'places',
                 label: l10n.sessionBookingColumnPlaces,
                 flex: 3,
-                cell: (_, s) => Text(act(s).status(context), key: ValueKey('session-places-${s.id}'), overflow: TextOverflow.ellipsis),
+                cell: (_, s) => Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      act(s).status(context),
+                      key: ValueKey('session-places-${s.id}'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (s.capacity > 0)
+                      LinearProgressIndicator(value: (s.taken / s.capacity).clamp(0.0, 1.0).toDouble()),
+                  ],
+                ),
               ),
               RecordColumn(id: 'act', label: '', flex: 3, hideable: false, cell: (_, s) => act(s)),
             ],
@@ -226,7 +281,7 @@ class _SessionAct extends ConsumerWidget {
     final booking = mine;
     return switch (booking?.state) {
       SessionBookingState.booked || SessionBookingState.held => l10n.sessionBookingYouAreIn,
-      SessionBookingState.waiting => l10n.sessionBookingWaitingAt(booking?.waitingPosition ?? 0),
+      SessionBookingState.waiting => sessionWaitingText(l10n, booking?.waitingPosition),
       SessionBookingState.offered => l10n.sessionBookingHeldForYou(
         businessClockFormatOf(context).time(booking?.offeredUntil ?? session.startsAt),
       ),
@@ -302,7 +357,7 @@ class _SessionAct extends ConsumerWidget {
           ..invalidate(upcomingSessionsProvider(workspaceId))
           ..invalidate(memberSessionBookingsProvider((workspaceId: workspaceId, memberId: memberId)));
         AppSnack.success(context, switch (answer.state) {
-          SessionBookingState.waiting => l10n.sessionBookingJoined(answer.waitingPosition ?? 0),
+          SessionBookingState.waiting => sessionWaitingText(l10n, answer.waitingPosition, joined: true),
           SessionBookingState.cancelled => answer.late ? l10n.sessionBookingCancelledLate : l10n.sessionBookingCancelled,
           _ => l10n.sessionBookingBooked,
         });
@@ -321,3 +376,11 @@ class _SessionAct extends ConsumerWidget {
     }
   }
 }
+
+/// #4804 -- where a person stands on a waiting list: their number when it is known, never "number 0"; [joined] the
+/// sentence said as they join it.
+@visibleForTesting
+String sessionWaitingText(AppLocalizations l10n, int? position, {bool joined = false}) => switch (position) {
+  final int at when at > 0 => joined ? l10n.sessionBookingJoined(at) : l10n.sessionBookingWaitingAt(at),
+  _ => joined ? l10n.sessionBookingJoinedUnnumbered : l10n.sessionBookingWaitingUnnumbered,
+};

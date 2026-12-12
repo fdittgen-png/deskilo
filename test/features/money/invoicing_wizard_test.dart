@@ -487,4 +487,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(DeskiloApp), findsOneWidget);
   });
+
+  group('#4947 -- what of a month is still to invoice, by the server\'s rule', () {
+    InvoiceKind? left(List<Invoice> invoices) => remainingKindOf(invoices, 'member-1', '2026-08');
+    test('nothing issued: the whole month', () => expect(left(const []), InvoiceKind.full));
+    test('the subscription went ahead: its usage, never the subscription again', () {
+      expect(left([_invoice('s', kind: InvoiceKind.subscription)]), InvoiceKind.usage);
+    });
+    test('the usage alone: its subscription', () {
+      expect(left([_invoice('u', kind: InvoiceKind.usage)]), InvoiceKind.subscription);
+    });
+    test('both, or a full invoice: nothing', () {
+      expect(left([_invoice('s', kind: InvoiceKind.subscription), _invoice('u', kind: InvoiceKind.usage)]), isNull);
+      expect(left([_invoice('f')]), isNull);
+    });
+    test('a voided invoice reopens the month; a credit note does not', () {
+      expect(left([_invoice('s', kind: InvoiceKind.subscription, voidedAt: DateTime.utc(2026, 8, 2))]), InvoiceKind.full);
+      expect(left([_invoice('f'), _invoice('c', total: -10000)]), isNull);
+    });
+    test('another member or month changes nothing', () {
+      expect(left([_invoice('x', member: 'member-2'), _invoice('y', period: '2026-07')]), InvoiceKind.full);
+    });
+  });
 }

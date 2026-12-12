@@ -2,6 +2,7 @@
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
+import 'package:deskilo/features/money/domain/invoice_balance.dart';
 import 'package:deskilo/features/money/domain/invoice_commands.dart';
 import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -10,6 +11,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
 import '../demo_money.dart';
+import 'demo_issuing.dart';
 import 'demo_payment_apply.dart';
 
 /// #2591 — what a person does to an invoice, in the demo: answered from one
@@ -25,7 +27,8 @@ class DemoInvoiceCommands implements InvoiceCommands {
   String currency = 'EUR';
 
   /// Distinguishable snapshots for the archive filters, unless the session
-  /// names its buyers (the Demo does, #3674).
+  /// names its buyers: a test fake only, every Demo space names them (#3674,
+  /// #4833: the fixture check refuses a space that does not).
   ({String name, String address}) _buyerOf(String memberId) =>
       _m.invoiceQueries.buyers.of?.call(memberId) ??
       (
@@ -76,10 +79,10 @@ class DemoInvoiceCommands implements InvoiceCommands {
       throw const PostgrestException(message: 'period already invoiced for this member', code: DkCode.dki07);
     }
     // #827 — the kind narrows the lines the way invoice_lines_for does.
-    final lines = [
+    final lines = demoTaxedLines(_m, [
       for (final l in _m.derivedLines(memberId, period))
         if (lineBelongsTo(l, kind)) l,
-    ];
+    ]); // #4833 at the space's rate in force
     if (lines.isEmpty) throw StateError('nothing to invoice for this period');
     var replacesNumber = '';
     if (replacesId != null) {
@@ -92,13 +95,13 @@ class DemoInvoiceCommands implements InvoiceCommands {
         throw const PostgrestException(message: 'invoice already replaced', code: DkCode.dki05);
       }
       if (!_m.invoices[i].isVoided) {
-        _m.invoices[i] = _m.invoices[i].copyWith(voidedAt: _m.clock(), voidedByName: 'Flo');
+        _m.invoices[i] = _m.invoices[i].copyWith(voidedAt: _m.clock(), voidedByName: demoActorOf(_m));
       }
       replacesNumber = _m.invoices[i].number;
     }
     // #3292 / #4880 — numbered by the space's one series and dated by its
     // clock, exactly as the numbering preview reads them.
-    final buyer = _buyerOf(memberId);
+    final (buyer, seller) = (_buyerOf(memberId), demoIssuerOf(_m)); // #4833 the space's own row, who acts
     final total = lines.fold(0, (sum, l) => sum + l.amountCents);
     final invoice = Invoice(
       id: 'inv-${_m.nextInvoiceId++}',
@@ -114,10 +117,10 @@ class DemoInvoiceCommands implements InvoiceCommands {
       currency: currency,
       memberName: buyer.name,
       memberAddress: buyer.address,
-      workspaceName: 'Test Space',
-      workspaceAddress: '2 Place du Marché, 34120 Pézenas',
-      issuerName: 'Flo',
-      signature: 'f' * 64,
+      workspaceName: seller.name,
+      workspaceAddress: seller.address,
+      issuerName: seller.issuer,
+      signature: 'f' * 64, vatTotals: demoGrossVatTotals(lines), // #4833 frozen as the server does
       replacesInvoiceId: replacesId,
       replacesNumber: replacesNumber,
       detailed: detailed,
@@ -176,7 +179,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
     }
     _m.invoices[i] = _m.invoices[i].copyWith(
       voidedAt: _m.clock(),
-      voidedByName: 'Flo',
+      voidedByName: demoActorOf(_m),
     );
   }
 
@@ -189,7 +192,14 @@ class DemoInvoiceCommands implements InvoiceCommands {
     if (_m.dunningHolds.containsKey(invoiceId)) {
       throw StateError('this invoice is on hold');
     }
-    _m.invoiceReminders.putIfAbsent(invoiceId, () => []).add(_m.clock());
+    final match = _m.invoiceMatchesStore[invoiceId];
+    final due = invoiceBalanceOf(invoice, match, all: _m.invoices).remainingCents;
+    if (due <= 0 || match?.pending == true) {
+      throw StateError('no collectible balance');
+    }
+    final history = _m.invoiceReminders.putIfAbsent(invoiceId, () => []);
+    _m.reminderAmounts[(invoiceId, history.length)] = (cents: due, currency: invoice.currency);
+    history.add(_m.clock());
   }
 
   @override
@@ -222,7 +232,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
       note: trimmed,
       status: (_m.matchPolicyConfigured ? MatchStatus.pending : MatchStatus.confirmed).wire,
       matchedAt: _m.clock(),
-      byName: 'Flo',
+      byName: demoActorOf(_m),
     );
   }
 
@@ -263,7 +273,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
       memberAddress: sources.first.memberAddress,
       workspaceName: sources.first.workspaceName,
       workspaceAddress: sources.first.workspaceAddress,
-      issuerName: 'Flo',
+      issuerName: demoActorOf(_m),
       signature: 's' * 64,
       kind: InvoiceKind.settlement,
       settles: [
@@ -407,7 +417,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
         note: trimmed.isEmpty ? existing.note : trimmed,
         paymentLedgerId: paymentLedgerId,
         matchedAt: _m.clock(),
-        byName: 'Flo',
+        byName: demoActorOf(_m),
       );
       return;
     }
@@ -420,7 +430,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
       status: (_m.matchPolicyConfigured ? MatchStatus.pending : MatchStatus.confirmed).wire,
       paymentLedgerId: paymentLedgerId,
       matchedAt: _m.clock(),
-      byName: 'Flo',
+      byName: demoActorOf(_m),
       eventId: eventId,
     );
   }

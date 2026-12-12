@@ -65,6 +65,22 @@ enum AppShortcutId {
 
   /// Alt+←: a guide goes back to its step before (#3629).
   previousStep,
+
+  /// #4921 -- G then T, C, P, M, D: Me goes to Today, Calendar, Places, Messages, Discover.
+  goToday,
+  goCalendar,
+  goPlaces,
+  goMessages,
+  goDiscover,
+
+  /// J and K: the next or the item before in Me (↑ and ↓ move as everywhere).
+  nextItem,
+  previousItem,
+
+  /// E, S, X: the focused item's own action, Remind me tomorrow, decline (Needs you, an invitation).
+  doItem,
+  snoozeItem,
+  declineItem,
 }
 
 /// Where a key works.
@@ -74,6 +90,9 @@ enum ShortcutReach {
 
   /// On a page that offers it (through ShortcutScope).
   page,
+
+  /// #4921 -- in the Me space, from its shell (a host's own keys).
+  me,
 
   /// On the focused field.
   field,
@@ -92,6 +111,7 @@ class KeyChord {
     this.shift = false,
     this.alt = false,
     this.control = false,
+    this.after,
   }) : character = null;
 
   /// A typed character (`?`, `/`), whatever keys produce it.
@@ -100,9 +120,13 @@ class KeyChord {
       primary = false,
       shift = false,
       alt = false,
-      control = false;
+      control = false,
+      after = null;
 
   final LogicalKeyboardKey? key;
+
+  /// #4921 -- the key pressed just before this one, for a sequence (G then T): the very next key completes it.
+  final LogicalKeyboardKey? after;
   final String? character;
 
   /// Ctrl, or ⌘ on a Mac.
@@ -116,6 +140,10 @@ class KeyChord {
   /// Whether the chord holds Ctrl or ⌘: such a key works while a text
   /// field has the focus; a bare key never does.
   bool get modified => primary || control || alt;
+
+  /// Whether a key event [event] (with [before], the key pressed just before it) presses this chord.
+  bool accepts(KeyEvent event, HardwareKeyboard keyboard, {LogicalKeyboardKey? before}) =>
+      (after == null || after == before) && activators.any((a) => a.accepts(event, keyboard));
 
   /// The activators that press it: both Ctrl and ⌘ for a [primary] chord.
   List<ShortcutActivator> get activators {
@@ -135,6 +163,8 @@ class KeyChord {
   String label(TargetPlatform platform) {
     final c = character;
     if (c != null) return c;
+    final first = after;
+    if (first != null) return '${_keyName(first)} ${_keyName(key!)}';
     final mac = _usesCommandKey(platform);
     final parts = [
       if (control && mac) '⌃' else if (control) 'Ctrl',
@@ -179,6 +209,10 @@ class AppShortcut {
 
   /// Whether it works while a text field has the focus.
   bool get whileTyping => chords.first.modified;
+
+  /// Whether [event], with [before] the key pressed just before it, presses it.
+  bool accepts(KeyEvent event, HardwareKeyboard keyboard, {LogicalKeyboardKey? before}) =>
+      chords.any((c) => c.accepts(event, keyboard, before: before));
 }
 
 /// The app's keys, in the order the keys overlay lists them.
@@ -237,6 +271,37 @@ const List<AppShortcut> appShortcuts = [
   AppShortcut(AppShortcutId.previousStep, ShortcutReach.page, [
     KeyChord(LogicalKeyboardKey.arrowLeft, alt: true),
   ]),
+  // #4921 -- the Me space's keys (ME_DESIGN_LANGUAGE.md §7.5).
+  AppShortcut(AppShortcutId.goToday, ShortcutReach.me, [
+    KeyChord(LogicalKeyboardKey.keyT, after: LogicalKeyboardKey.keyG),
+  ]),
+  AppShortcut(AppShortcutId.goCalendar, ShortcutReach.me, [
+    KeyChord(LogicalKeyboardKey.keyC, after: LogicalKeyboardKey.keyG),
+  ]),
+  AppShortcut(AppShortcutId.goPlaces, ShortcutReach.me, [
+    KeyChord(LogicalKeyboardKey.keyP, after: LogicalKeyboardKey.keyG),
+  ]),
+  AppShortcut(AppShortcutId.goMessages, ShortcutReach.me, [
+    KeyChord(LogicalKeyboardKey.keyM, after: LogicalKeyboardKey.keyG),
+  ]),
+  AppShortcut(AppShortcutId.goDiscover, ShortcutReach.me, [
+    KeyChord(LogicalKeyboardKey.keyD, after: LogicalKeyboardKey.keyG),
+  ]),
+  AppShortcut(AppShortcutId.nextItem, ShortcutReach.me, [
+    KeyChord(LogicalKeyboardKey.keyJ),
+  ]),
+  AppShortcut(AppShortcutId.previousItem, ShortcutReach.me, [
+    KeyChord(LogicalKeyboardKey.keyK),
+  ]),
+  AppShortcut(AppShortcutId.doItem, ShortcutReach.me, [
+    KeyChord(LogicalKeyboardKey.keyE),
+  ]),
+  AppShortcut(AppShortcutId.snoozeItem, ShortcutReach.me, [
+    KeyChord(LogicalKeyboardKey.keyS),
+  ]),
+  AppShortcut(AppShortcutId.declineItem, ShortcutReach.me, [
+    KeyChord(LogicalKeyboardKey.keyX),
+  ]),
 ];
 
 /// The registry's line for [id].
@@ -272,4 +337,14 @@ String shortcutLabel(AppLocalizations l10n, AppShortcutId id) => switch (id) {
   AppShortcutId.viewWeek => l10n.shortcutViewWeek,
   AppShortcutId.viewMonth => l10n.shortcutViewMonth,
   AppShortcutId.previousStep => l10n.shortcutPreviousStep,
+  AppShortcutId.goToday => l10n.shortcutGoToday,
+  AppShortcutId.goCalendar => l10n.shortcutGoCalendar,
+  AppShortcutId.goPlaces => l10n.shortcutGoPlaces,
+  AppShortcutId.goMessages => l10n.shortcutGoMessages,
+  AppShortcutId.goDiscover => l10n.shortcutGoDiscover,
+  AppShortcutId.nextItem => l10n.shortcutNextItem,
+  AppShortcutId.previousItem => l10n.shortcutPreviousItem,
+  AppShortcutId.doItem => l10n.shortcutDoItem,
+  AppShortcutId.snoozeItem => l10n.shortcutSnoozeItem,
+  AppShortcutId.declineItem => l10n.shortcutDeclineItem,
 };

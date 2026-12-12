@@ -24,10 +24,14 @@ void main() {
       'lib/features/reservations/domain/reservation_refusal.dart',
     );
     expect(_imports(value).toList(), [
-      'dart:convert',
       '../../../core/codes/dk_code.dart', // pure constants (#4417)
       '../../../core/codes/pg_code.dart', // pure constants (#4417)
+      'refusal_detail_from_json.dart', // the DETAIL reader (#4841)
     ]);
+    final detail = File(
+      'lib/features/reservations/domain/refusal_detail_from_json.dart',
+    );
+    expect(_imports(detail).toList(), ['dart:convert']);
   });
 
   test('reservation application code imports no SDK, localisation or logger '

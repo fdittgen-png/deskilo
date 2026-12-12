@@ -1,0 +1,36 @@
+{
+  "meKeysSwitch": "Single-key shortcuts",
+  "meKeysSwitchDetail": "On this device. Off, only keys with Ctrl (⌘ on a Mac) answer, such as Ctrl+K.",
+  "meCommandHint": "Places, people, a day, an action",
+  "meCommandNewMessage": "New message",
+  "meCommandOpenDay": "The calendar on {date}",
+  "meCommandNone": "Nothing matches “{query}”",
+  "@meKeysSwitch": {
+    "description": "#4921 the Me functions card: the device switch for keys without Ctrl (WCAG 2.1.4)"
+  },
+  "@meKeysSwitchDetail": {
+    "description": "#4921 under the single-key switch: it is this device's, and what still answers when off"
+  },
+  "@meCommandHint": {
+    "description": "#4921 the command bar's field: what it finds"
+  },
+  "@meCommandNewMessage": {
+    "description": "#4921 the command bar: the action that writes a new message"
+  },
+  "@meCommandOpenDay": {
+    "description": "#4921 the command bar: opens the calendar on the day typed in",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@meCommandNone": {
+    "description": "#4921 the command bar: nothing matches what the person typed",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  }
+}

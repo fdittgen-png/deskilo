@@ -34,6 +34,7 @@ import 'data/workspace_roles_repository.dart';
 import 'demo_space_listing.dart';
 import 'demo_spaces.dart';
 import 'seed/demo_calendar_seed.dart';
+import 'seed/demo_money_seed.dart' show demoFrenchVatRates;
 import 'seed/demo_purchase_seed.dart';
 import 'seed/demo_twin_seed.dart';
 
@@ -123,7 +124,8 @@ class DemoTwinData implements DemoSpaceParts {
       clock: () => now,
       decider: () => space.memberOf(actor()),
     );
-    final money = DemoMoney(events: events);
+    // #4833 -- the twin issues as the business it copies, registered for VAT in France: at its rates
+    final money = DemoMoney(events: events)..vatRates = List.of(demoFrenchVatRates);
     final calendar = FakeCalendarRepository(actor: actor);
     seedDemoCalendar(calendar, reservations: reservations, money: money, events: events);
     wireDecisionEffects(events, reservations: reservations, workspaces: space, money: money, now: () => now);

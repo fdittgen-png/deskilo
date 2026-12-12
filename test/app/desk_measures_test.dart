@@ -56,7 +56,7 @@ const _measured = <(String, PageMeasure, String)>[
   ('/roles', _work, '/roles'),
   ('/settings/personal-info', _form, '/settings/personal-info'),
   ('/settings/payment-terms', _form, '/settings/payment-terms'),
-  ('/settings/sites', _form, '/settings/sites'),
+  ('/settings/sites', _work, '/settings/sites'), // #4795 a records page
   ('/money/status', _work, '/money/status'),
   ('/money/purchase-orders', _work, '/money/purchase-orders'),
   ('/suppliers', _work, ''),
@@ -65,10 +65,10 @@ const _measured = <(String, PageMeasure, String)>[
   ('/money/repartition-wizard', _form, '/money/repartition-wizard'),
   ('/settings/wording', _form, '/settings/wording'),
   ('/settings/colours', _form, '/settings/colours'),
-  ('/settings/roles-of-this-space', _reading, '/settings/roles-of-this-space'),
+  ('/settings/roles-of-this-space', _work, '/settings/roles-of-this-space'), // #4795 a records page
   ('/settings/what-you-can-do', _reading, '/settings/what-you-can-do'),
-  ('/settings/questions', _form, '/settings/questions'),
-  ('/settings/units', _form, '/settings/units'),
+  ('/settings/questions', _work, '/settings/questions'), // #4795 a records page
+  ('/settings/units', _work, '/settings/units'), // #4795 a records page
   ('/attention', _work, '/attention'),
   ('/reservations/period', _work, '/reservations/period'),
   ('/setup', _work, '/setup'),

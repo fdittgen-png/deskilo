@@ -5,6 +5,7 @@
 // the wide frame; a phone and a medium window draw it exactly as before; the
 // routes still on today's frame only fall.
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/app/page_frame.dart';
 import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/ui/adaptive/page_measure.dart';
@@ -27,7 +28,7 @@ const _framedByClass = {
   RouteClass.workspace: 0,
 };
 const _framedPublicEntry = 10;
-const _framedNativeAccount = 37;
+const _framedNativeAccount = 21; // #4795 slice 9: Me's 16 routes are on their own shell measure
 const _framedOperator = 1;
 
 Future<Rect> _invoicesAt(WidgetTester tester, Size size) async {
@@ -77,6 +78,34 @@ Future<double> _width(WidgetTester tester, Widget measure, double room) async {
 
 void main() {
   const measured = SizedBox.expand(key: ValueKey('measured'));
+
+  testWidgets('#4795 slice 9: a shell route is drawn edge to edge, with no '
+      'frame, gutter or cap; only Me\'s routes are shell routes', (
+    tester,
+  ) async {
+    for (final room in [390.0, 1440.0, 1920.0]) {
+      for (final inside in [false, true]) {
+        final width = await _width(
+          tester,
+          framePage('/me/calendar', measured, inside: inside),
+          room,
+        );
+        expect(width, room, reason: '$room, inside: $inside');
+      }
+    }
+    expect(
+      tester.getTopLeft(find.byKey(const ValueKey('measured'))),
+      Offset.zero,
+    );
+    for (final r in routeRules) {
+      if (r.measure != PageMeasure.shell) continue;
+      expect(
+        r.pattern == kMeHome || r.pattern.startsWith('/me/'),
+        isTrue,
+        reason: r.pattern,
+      );
+    }
+  });
 
   testWidgets('each measure keeps its named limit at 1920', (tester) async {
     expect(
@@ -145,7 +174,8 @@ void main() {
       expect(
         framed.length,
         lessThanOrEqualTo(pinned),
-        reason: '${kind.name}: a route given its own measure is not given '
+        reason:
+            '${kind.name}: a route given its own measure is not given '
             'back the frame: $framed',
       );
       if (framed.length < pinned) {

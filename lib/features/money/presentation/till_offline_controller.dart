@@ -45,6 +45,8 @@ class TillOfflineController {
   TillOfflineKit? _kit;
   String? _sessionId;
   Timer? _timer;
+  // #4940 -- the attempt id of the basket on screen: a try again records the same sale once, a new basket gets a new one
+  String? _attempt;
   bool _disposed = false;
 
   void _put(TillOfflineStatus next) {
@@ -77,12 +79,12 @@ class TillOfflineController {
         for (final k in keys)
           if (k.grossMinor != null) OfflinePrice(itemId: k.id, name: k.name, unit: k.unit, grossMinor: k.grossMinor!, vatPercent: k.vatPercent),
       ]);
-      _put(status.value.copyWith(waiting: kit.queue.pendingCount, unreadable: false));
+      _put(status.value.copyWith(waiting: kit.queue.pendingCount, unreadable: () => null, report: () => status.value.report ?? _reportOf(kit.queue.unread)));
       // sales that waited since the app was last closed offline are sent now, if the connection is there
       if (kit.queue.hasPending) unawaited(reconnect(force: true));
     } on OfflineStoreUnreadable catch (e, st) {
       TraceLogger.instance.warn('money', 'the offline state of the device cannot be read', error: e, stackTrace: st);
-      _put(status.value.copyWith(unreadable: true));
+      _put(status.value.copyWith(unreadable: () => e.kind));
     }
   }
 
@@ -95,7 +97,7 @@ class TillOfflineController {
       await kit.queue.goOffline(sessionId: _sessionId!, now: kit.now());
     } on OfflineStoreUnreadable catch (e, st) {
       TraceLogger.instance.warn('money', 'the offline state of the device cannot be read', error: e, stackTrace: st);
-      _put(status.value.copyWith(unreadable: true));
+      _put(status.value.copyWith(unreadable: () => e.kind));
       return false;
     }
     _put(status.value.copyWith(active: true, waiting: kit.queue.pendingCount));
@@ -119,6 +121,7 @@ class TillOfflineController {
       lines: [for (final l in priced) TillPricedLine(label: l.name, grossMinor: l.amountMinor, quantity: l.quantity)],
       issueReceipt: 'supported',
     );
+    _attempt = null;
     _host.show(_host.current.copyWith(draft: () => draft, problem: () => null));
   }
 
@@ -136,7 +139,9 @@ class TillOfflineController {
         basket: [for (final l in _host.current.lines) OfflineBasketLine(itemId: l.itemId, quantity: l.quantity)],
         cashGivenMinor: givenMinor,
         now: kit.now(),
+        attemptId: _attempt ??= kit.queue.newRequestId(),
       );
+      _attempt = null;
       _put(status.value.copyWith(sale: () => sale, waiting: kit.queue.pendingCount));
       _host.show(
         _host.current.copyWith(
@@ -148,9 +153,13 @@ class TillOfflineController {
     } on OfflineRecordRefused catch (e, st) {
       TraceLogger.instance.warn('money', 'an offline sale was refused by the device', error: e, stackTrace: st);
       _host.show(_host.current.copyWith(problem: () => e));
+    } on OfflineStoreWriteFailed catch (e, st) {
+      // the basket and its attempt stay: paying again keeps the sale once
+      TraceLogger.instance.warn('money', 'an offline sale could not be kept on the device', error: e, stackTrace: st);
+      _host.show(_host.current.copyWith(problem: () => e));
     } on OfflineStoreUnreadable catch (e, st) {
       TraceLogger.instance.warn('money', 'the offline state of the device cannot be read', error: e, stackTrace: st);
-      _put(status.value.copyWith(unreadable: true));
+      _put(status.value.copyWith(unreadable: () => e.kind));
     }
   }
 
@@ -179,36 +188,93 @@ class TillOfflineController {
       _put(status.value.copyWith(syncing: false));
       return;
     }
-    OfflineSyncAnswer? answer;
-    Object? failure;
+    List<OfflineSessionSync>? sessions;
     try {
-      answer = await kit.queue.sync(kit.port, workspaceId: _host.workspaceId, minorDigits: kit.minorDigits).timeout(_host.callTimeout * 4);
+      sessions = await kit.queue.sync(kit.port, workspaceId: _host.workspaceId, minorDigits: kit.minorDigits).timeout(_host.callTimeout * 4);
     } on Object catch (e, st) {
+      // what was answered before is on the device: it is shown once the send is over
       TraceLogger.instance.warn('money', 'the offline sales could not be sent', error: e, stackTrace: st);
-      if (!serverAnswered(e)) {
-        _put(status.value.copyWith(syncing: false, waiting: kit.queue.pendingCount));
-        return;
-      }
-      failure = e;
+      _put(status.value.copyWith(syncing: false, waiting: kit.queue.pendingCount));
+      return;
     }
-    await kit.queue.backOnline();
-    _stopReconnect();
-    final kept = kit.queue.pendingCount;
-    final report = OfflineReport(accepted: answer?.acceptedCount ?? 0, refused: answer?.refused ?? const [], gaps: answer?.gaps ?? const [], failure: failure, kept: kept);
+    // #4941 -- a session whose connection was lost keeps the till offline; the others' answers are shown all the same
+    final lost = sessions?.any((s) => s.failure != null && !serverAnswered(s.failure!)) ?? false;
+    if (!lost) {
+      await kit.queue.backOnline();
+      _stopReconnect();
+    }
+    final report = _reportOf(sessions ?? kit.queue.unread);
     _put(
-      TillOfflineStatus(waiting: kept, sale: status.value.sale, report: report.accepted == 0 && report.clean ? null : report, unreadable: status.value.unreadable),
+      TillOfflineStatus(
+        active: lost && status.value.active,
+        waiting: kit.queue.pendingCount,
+        sale: status.value.sale,
+        report: report ?? status.value.report,
+        unreadableKind: status.value.unreadableKind,
+      ),
     );
-    if (_host.current.lines.isNotEmpty && _host.current.sold == null) await _host.priceAgain();
+    if (!lost && _host.current.lines.isNotEmpty && _host.current.sold == null) await _host.priceAgain();
   });
 
-  /// The result of the last send has been read.
-  void dismissReport() => _put(status.value.copyWith(report: () => null));
+  OfflineReport? _reportOf(List<OfflineSessionSync> sessions) {
+    final report = OfflineReport(sessions: sessions);
+    return sessions.isEmpty || (report.accepted == 0 && report.clean) ? null : report;
+  }
 
-  /// The offline state on the device could not be read and someone decided to drop it: the till starts its offline state again.
-  Future<void> discardStore() async {
+  /// The result of the last send has been read.
+  void dismissReport() {
+    final shown = status.value.report;
+    _put(status.value.copyWith(report: () => null));
+    final kit = _kit;
+    if (kit == null || shown == null) return;
+    // #4941 -- read: it leaves the device; a write that fails shows it again next time, nothing is lost
+    unawaited(
+      kit.queue.reported(shown.sessions).catchError((Object e, StackTrace st) {
+        TraceLogger.instance.warn('money', 'the read offline answer stays on the device', error: e, stackTrace: st);
+      }),
+    );
+  }
+
+  /// The offline state on the device could not be read and a manager ([decidedBy]) decided to drop it: it is kept aside with the
+  /// decision first, and the till starts its offline state again. A copy that cannot be made drops nothing.
+  Future<void> discardStore({String? decidedBy}) async {
     final kit = _kit;
     if (kit == null) return;
-    await kit.queue.discardUnreadable();
-    _put(status.value.copyWith(unreadable: false, waiting: 0));
+    try {
+      await kit.queue.discardUnreadable(decidedBy: decidedBy);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the unreadable offline state was not dropped', error: e, stackTrace: st);
+      return;
+    }
+    _put(status.value.copyWith(unreadable: () => null, waiting: 0));
+  }
+
+  /// #4962 -- a manager ([decidedBy]) repairs a state that reads but is not consistent: it is kept aside first, every sale told
+  /// apart waits once and is sent when the connection is there.
+  Future<void> repairStore({String? decidedBy}) async {
+    final kit = _kit;
+    if (kit == null) return;
+    try {
+      await kit.queue.repairInconsistent(decidedBy: decidedBy);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the offline state could not be repaired', error: e, stackTrace: st);
+      return;
+    }
+    _put(status.value.copyWith(unreadable: () => null, waiting: kit.queue.pendingCount));
+    if (kit.queue.hasPending) unawaited(reconnect(force: true));
+  }
+
+  /// #4962 -- the device's storage did not answer: it is read again.
+  Future<void> readAgain() async {
+    final kit = _kit;
+    if (kit == null) return;
+    try {
+      await kit.queue.load();
+    } on OfflineStoreUnreadable catch (e, st) {
+      TraceLogger.instance.warn('money', 'the offline state still cannot be read', error: e, stackTrace: st);
+      _put(status.value.copyWith(unreadable: () => e.kind));
+      return;
+    }
+    _put(status.value.copyWith(unreadable: () => null, waiting: kit.queue.pendingCount));
   }
 }

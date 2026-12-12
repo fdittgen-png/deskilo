@@ -27,13 +27,16 @@ import '../../../app/router.dart';
 import '../../../app/till_wiring.dart' show counterCustomerRequiredFromApp, deviceScopeFromApp, tillCustomersFromApp;
 import '../../../features/workspace/providers/active_workspace_providers.dart';
 import '../../locale/locale_controller.dart';
+import '../data/demo_stock_queries.dart';
 import '../demo_entry.dart';
 import '../demo_fixture.dart';
 import '../demo_link.dart';
+import '../demo_recovery.dart';
 import '../demo_reload_marker_provider.dart';
 import '../demo_scope.dart';
 import '../demo_session.dart';
 import '../demo_space_ids.dart';
+import '../routing/demo_routing_features.dart' show stockQueriesProvider;
 import 'demo_environment.dart';
 
 // Tests and the Demo's own files have always found these here.
@@ -105,7 +108,16 @@ class _DemoWorkspaceState extends ConsumerState<DemoWorkspace> {
       await container.read(activeWorkspaceIdProvider.notifier).select(id);
     }
     if (!current()) return;
-    if (link.to case final to?) container.read(routerProvider).go(to);
+    if (link is RecoveryLink) {
+      if (link.record == DemoRecord.dispatch) {
+        final queries = container.read(stockQueriesProvider);
+        if (queries is DemoStockQueries) await queries.ready;
+        if (!current()) return;
+      }
+      container.read(routerProvider).go(link.destination(fixture));
+    } else if (link.to case final to?) {
+      container.read(routerProvider).go(to);
+    }
   }
 
   /// Leaves the demonstration space, and forgets the session with it: the
