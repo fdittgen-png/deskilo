@@ -15881,6 +15881,14 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalOrder": "Pedidos de clientes",
+  "@numberSequenceJournalOrder": {
+    "description": "#4996 number sequences: the series of sales orders"
+  },
+  "numberSequenceJournalQuote": "Presupuestos",
+  "@numberSequenceJournalQuote": {
+    "description": "#4996 number sequences: the series of quotations"
+  },
   "numberSequenceJournalUnknown": "Otra serie de numeración",
   "numberSequenceJournalVatDeclaration": "Declaraciones de IVA",
   "@numberSequenceJournalVatDeclaration": {
@@ -15920,7 +15928,7 @@
   "@numberSequenceSuffix": {
     "description": "#925 number sequences: numberSequenceSuffix"
   },
-  "numberSequencesIntro": "Una serie por diario, sin huecos: el número se toma en la base de datos al emitir el documento, y un documento que falla no consume nada. Cambiar el formato nunca toca un documento ya emitido.",
+  "numberSequencesIntro": "Una serie por diario, sin huecos: el número se toma en la base de datos al emitir el documento, y un documento que falla no consume nada. Cambiar el formato nunca toca un documento ya emitido. Los presupuestos y los pedidos de clientes toman el suyo al crearse.",
   "@numberSequencesIntro": {
     "description": "#925 number sequences: numberSequencesIntro"
   },

@@ -44205,6 +44205,18 @@ abstract class AppLocalizations {
   /// **'Members'**
   String get numberSequenceJournalMember;
 
+  /// #4996 number sequences: the series of sales orders
+  ///
+  /// In en, this message translates to:
+  /// **'Sales orders'**
+  String get numberSequenceJournalOrder;
+
+  /// #4996 number sequences: the series of quotations
+  ///
+  /// In en, this message translates to:
+  /// **'Quotations'**
+  String get numberSequenceJournalQuote;
+
   /// The name of a number series a newer server keeps and this app does not know
   ///
   /// In en, this message translates to:
@@ -44280,7 +44292,7 @@ abstract class AppLocalizations {
   /// #925 number sequences: numberSequencesIntro
   ///
   /// In en, this message translates to:
-  /// **'One series per journal, gapless: the number is taken in the database the moment the document is issued, and a document that fails takes nothing. Changing the format never touches a document already issued.'**
+  /// **'One series per journal, gapless: the number is taken in the database the moment the document is issued, and a document that fails takes nothing. Changing the format never touches a document already issued. Quotations and sales orders take theirs when they are created.'**
   String get numberSequencesIntro;
 
   /// #925 number sequences: numberSequencesSubtitle

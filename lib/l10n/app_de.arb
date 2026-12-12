@@ -15881,6 +15881,14 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalOrder": "Kundenaufträge",
+  "@numberSequenceJournalOrder": {
+    "description": "#4996 number sequences: the series of sales orders"
+  },
+  "numberSequenceJournalQuote": "Angebote",
+  "@numberSequenceJournalQuote": {
+    "description": "#4996 number sequences: the series of quotations"
+  },
   "numberSequenceJournalUnknown": "Ein anderer Nummernkreis",
   "numberSequenceJournalVatDeclaration": "USt-Voranmeldungen",
   "@numberSequenceJournalVatDeclaration": {
@@ -15920,7 +15928,7 @@
   "@numberSequenceSuffix": {
     "description": "#925 number sequences: numberSequenceSuffix"
   },
-  "numberSequencesIntro": "Ein Kreis je Journal, lückenlos: Die Nummer wird in der Datenbank genommen, sobald der Beleg ausgestellt wird, und ein Beleg, der scheitert, verbraucht nichts. Eine Formatänderung berührt nie einen bereits ausgestellten Beleg.",
+  "numberSequencesIntro": "Ein Kreis je Journal, lückenlos: Die Nummer wird in der Datenbank genommen, sobald der Beleg ausgestellt wird, und ein Beleg, der scheitert, verbraucht nichts. Eine Formatänderung berührt nie einen bereits ausgestellten Beleg. Angebote und Kundenaufträge erhalten ihre Nummer schon beim Anlegen.",
   "@numberSequencesIntro": {
     "description": "#925 number sequences: numberSequencesIntro"
   },

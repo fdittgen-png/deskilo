@@ -28092,6 +28092,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get numberSequenceJournalMember => 'Mitglieder';
 
   @override
+  String get numberSequenceJournalOrder => 'Kundenaufträge';
+
+  @override
+  String get numberSequenceJournalQuote => 'Angebote';
+
+  @override
   String get numberSequenceJournalUnknown => 'Ein anderer Nummernkreis';
 
   @override
@@ -28131,7 +28137,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get numberSequencesIntro =>
-      'Ein Kreis je Journal, lückenlos: Die Nummer wird in der Datenbank genommen, sobald der Beleg ausgestellt wird, und ein Beleg, der scheitert, verbraucht nichts. Eine Formatänderung berührt nie einen bereits ausgestellten Beleg.';
+      'Ein Kreis je Journal, lückenlos: Die Nummer wird in der Datenbank genommen, sobald der Beleg ausgestellt wird, und ein Beleg, der scheitert, verbraucht nichts. Eine Formatänderung berührt nie einen bereits ausgestellten Beleg. Angebote und Kundenaufträge erhalten ihre Nummer schon beim Anlegen.';
 
   @override
   String get numberSequencesSubtitle =>

@@ -27808,6 +27808,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get numberSequenceJournalMember => 'Members';
 
   @override
+  String get numberSequenceJournalOrder => 'Sales orders';
+
+  @override
+  String get numberSequenceJournalQuote => 'Quotations';
+
+  @override
   String get numberSequenceJournalUnknown => 'Another numbering series';
 
   @override
@@ -27847,7 +27853,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get numberSequencesIntro =>
-      'One series per journal, gapless: the number is taken in the database the moment the document is issued, and a document that fails takes nothing. Changing the format never touches a document already issued.';
+      'One series per journal, gapless: the number is taken in the database the moment the document is issued, and a document that fails takes nothing. Changing the format never touches a document already issued. Quotations and sales orders take theirs when they are created.';
 
   @override
   String get numberSequencesSubtitle =>

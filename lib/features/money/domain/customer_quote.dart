@@ -222,7 +222,7 @@ class CustomerQuote {
   /// The billing customer (the financial subject) the offer is made to.
   final String subjectId;
 
-  /// Null until the first send: a draft takes no number.
+  /// #4996 — taken when the quote is created; null only from a server before 1160.
   final String? reference;
   final QuoteStatus status;
 

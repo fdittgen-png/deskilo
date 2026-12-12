@@ -28134,6 +28134,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get numberSequenceJournalMember => 'Adhérents';
 
   @override
+  String get numberSequenceJournalOrder => 'Commandes clients';
+
+  @override
+  String get numberSequenceJournalQuote => 'Devis';
+
+  @override
   String get numberSequenceJournalUnknown => 'Une autre série de numérotation';
 
   @override
@@ -28173,7 +28179,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get numberSequencesIntro =>
-      'Une série par journal, sans trou : le numéro est pris dans la base au moment où le document est émis, et un document qui n\'aboutit pas ne consomme rien. Modifier le format ne change jamais un document déjà émis.';
+      'Une série par journal, sans trou : le numéro est pris dans la base au moment où le document est émis, et un document qui n\'aboutit pas ne consomme rien. Modifier le format ne change jamais un document déjà émis. Les devis et les commandes clients prennent le leur dès leur création.';
 
   @override
   String get numberSequencesSubtitle =>

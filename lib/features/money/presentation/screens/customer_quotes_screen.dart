@@ -256,7 +256,7 @@ class _QuotesTable extends StatelessWidget {
         ),
       ],
       cardBuilder: (context, q) {
-        // A draft has no number yet: its customer names the card. The state
+        // Its number and its customer name the card (#4996: a draft has its number too). The state
         // is said once, in its chip under the amount, as the row says it.
         final head = [?q.reference, if (customer(q).isNotEmpty) customer(q)];
         return ListTile(

@@ -28049,6 +28049,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get numberSequenceJournalMember => 'Soci';
 
   @override
+  String get numberSequenceJournalOrder => 'Ordini clienti';
+
+  @override
+  String get numberSequenceJournalQuote => 'Preventivi';
+
+  @override
   String get numberSequenceJournalUnknown => 'Un\'altra serie di numerazione';
 
   @override
@@ -28088,7 +28094,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get numberSequencesIntro =>
-      'Una serie per registro, senza buchi: il numero è preso nel database al momento dell’emissione, e un documento che fallisce non consuma nulla. Cambiare il formato non tocca mai un documento già emesso.';
+      'Una serie per registro, senza buchi: il numero è preso nel database al momento dell’emissione, e un documento che fallisce non consuma nulla. Cambiare il formato non tocca mai un documento già emesso. I preventivi e gli ordini clienti prendono il loro alla creazione.';
 
   @override
   String get numberSequencesSubtitle =>

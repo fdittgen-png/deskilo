@@ -28007,6 +28007,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get numberSequenceJournalMember => 'Socios';
 
   @override
+  String get numberSequenceJournalOrder => 'Pedidos de clientes';
+
+  @override
+  String get numberSequenceJournalQuote => 'Presupuestos';
+
+  @override
   String get numberSequenceJournalUnknown => 'Otra serie de numeración';
 
   @override
@@ -28046,7 +28052,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get numberSequencesIntro =>
-      'Una serie por diario, sin huecos: el número se toma en la base de datos al emitir el documento, y un documento que falla no consume nada. Cambiar el formato nunca toca un documento ya emitido.';
+      'Una serie por diario, sin huecos: el número se toma en la base de datos al emitir el documento, y un documento que falla no consume nada. Cambiar el formato nunca toca un documento ya emitido. Los presupuestos y los pedidos de clientes toman el suyo al crearse.';
 
   @override
   String get numberSequencesSubtitle => 'Cómo se numeran facturas y abonos.';
