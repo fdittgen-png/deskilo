@@ -6526,10 +6526,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookingNotYours => 'This booking is not yours.';
 
   @override
-  String get bookingOnePlace =>
-      'You already have a booking in that period — one place at a time.';
-
-  @override
   String get bookingOnlyUpcoming => 'Only upcoming bookings can be changed.';
 
   @override
@@ -6677,6 +6673,18 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'A series can cover at most $days days.',
       one: 'A series can cover at most 1 day.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bookingSimultaneousLimit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'You may hold $count bookings at the same time, and you already hold $count in that period.',
+      one: 'You already have a booking in that period — one place at a time.',
     );
     return '$_temp0';
   }
@@ -17972,6 +17980,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String instanceBlockersList(String blockers) {
     return 'Still missing: $blockers';
   }
+
+  @override
+  String get instanceCallerHeaderCloudflare => 'Behind Cloudflare';
+
+  @override
+  String get instanceCallerHeaderExplain =>
+      'Which request header names a visitor\'s address, for the per-visitor limit of the availability search. Choose the one your hosting sets and overwrites; with None, only each business\'s ceiling applies.';
+
+  @override
+  String get instanceCallerHeaderNone => 'None';
+
+  @override
+  String get instanceCallerHeaderOwnProxy => 'Own proxy';
+
+  @override
+  String get instanceCallerHeaderTitle => 'Caller address';
+
+  @override
+  String get instanceCallerHeaderUnknown =>
+      'This server does not state it yet.';
 
   @override
   String get instanceCheckToken => 'Check the token';
@@ -36810,6 +36838,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sessionBookingJoinedUnnumbered =>
+      'You are on the waiting list. You are told if a place frees up.';
+
+  @override
   String get sessionBookingKeep => 'Keep my place';
 
   @override
@@ -36863,6 +36895,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sessionBookingWaitingUnnumbered => 'On the waiting list';
 
   @override
   String get sessionBookingYouAreIn => 'You have a place';
@@ -37146,7 +37181,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionPractitionerEdit => 'Edit the practitioner';
 
   @override
+  String get sessionPractitionerMemberTaken =>
+      'This member is already a practitioner of the studio.';
+
+  @override
   String get sessionPractitionerName => 'Name shown';
+
+  @override
+  String get sessionPractitionerNameTaken =>
+      'Another practitioner in use already has this name.';
 
   @override
   String get sessionPractitionerNew => 'New practitioner';

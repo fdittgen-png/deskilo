@@ -10355,12 +10355,6 @@ abstract class AppLocalizations {
   /// **'This booking is not yours.'**
   String get bookingNotYours;
 
-  /// Refusal when the member already holds an overlapping active reservation (#412)
-  ///
-  /// In en, this message translates to:
-  /// **'You already have a booking in that period — one place at a time.'**
-  String get bookingOnePlace;
-
   /// #3810 booking refusal DKK33: only upcoming bookings can be edited
   ///
   /// In en, this message translates to:
@@ -10594,6 +10588,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{days, plural, one{A series can cover at most 1 day.} other{A series can cover at most {days} days.}}'**
   String bookingSeriesTooLong(int days);
+
+  /// Refusal when the member already holds as many overlapping active reservations as they may hold at the same time (#412, #4841). Placeholders: {count} (int), the limit in force.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{You already have a booking in that period — one place at a time.} other{You may hold {count} bookings at the same time, and you already hold {count} in that period.}}'**
+  String bookingSimultaneousLimit(int count);
 
   /// #1908 — the hierarchy guard refused: the seat/desk/office/level or a space containing it is reserved in that period
   ///
@@ -28734,6 +28734,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Still missing: {blockers}'**
   String instanceBlockersList(String blockers);
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'Behind Cloudflare'**
+  String get instanceCallerHeaderCloudflare;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'Which request header names a visitor\'s address, for the per-visitor limit of the availability search. Choose the one your hosting sets and overwrites; with None, only each business\'s ceiling applies.'**
+  String get instanceCallerHeaderExplain;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get instanceCallerHeaderNone;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'Own proxy'**
+  String get instanceCallerHeaderOwnProxy;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'Caller address'**
+  String get instanceCallerHeaderTitle;
+
+  /// #4788 installation console: the caller address header section
+  ///
+  /// In en, this message translates to:
+  /// **'This server does not state it yet.'**
+  String get instanceCallerHeaderUnknown;
 
   /// #977 instance wizard: instanceCheckToken
   ///
@@ -58623,6 +58659,12 @@ abstract class AppLocalizations {
   /// **'{position, plural, one{You are on the waiting list, number {position}. You are told if a place frees up.} other{You are on the waiting list, number {position}. You are told if a place frees up.}}'**
   String sessionBookingJoined(int position);
 
+  /// #4804 the booking page: joined a waiting list, the position not known
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the waiting list. You are told if a place frees up.'**
+  String get sessionBookingJoinedUnnumbered;
+
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
@@ -58694,6 +58736,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{position, plural, one{On the waiting list, number {position}} other{On the waiting list, number {position}}}'**
   String sessionBookingWaitingAt(int position);
+
+  /// #4804 the booking page: a person on a class's waiting list whose position is not known
+  ///
+  /// In en, this message translates to:
+  /// **'On the waiting list'**
+  String get sessionBookingWaitingUnnumbered;
 
   /// #3632 the booking page
   ///
@@ -59084,11 +59132,23 @@ abstract class AppLocalizations {
   /// **'Edit the practitioner'**
   String get sessionPractitionerEdit;
 
+  /// #4800 a practitioner linked to a member who already is one (one practitioner per member)
+  ///
+  /// In en, this message translates to:
+  /// **'This member is already a practitioner of the studio.'**
+  String get sessionPractitionerMemberTaken;
+
   /// #3630 the rooms and practitioners editors: sessionPractitionerName
   ///
   /// In en, this message translates to:
   /// **'Name shown'**
   String get sessionPractitionerName;
+
+  /// #4800 a practitioner saved under a name another active practitioner has
+  ///
+  /// In en, this message translates to:
+  /// **'Another practitioner in use already has this name.'**
+  String get sessionPractitionerNameTaken;
 
   /// #3630 the rooms and practitioners editors: sessionPractitionerNew
   ///

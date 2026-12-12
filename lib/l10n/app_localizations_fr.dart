@@ -6599,10 +6599,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bookingNotYours => 'Cette réservation n\'est pas la vôtre.';
 
   @override
-  String get bookingOnePlace =>
-      'Vous avez déjà une réservation sur cette période — une place à la fois.';
-
-  @override
   String get bookingOnlyUpcoming =>
       'Seules les réservations à venir peuvent être modifiées.';
 
@@ -6753,6 +6749,19 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Une série peut couvrir au plus $days jours.',
       one: 'Une série peut couvrir au plus $days jour.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bookingSimultaneousLimit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Vous pouvez détenir $count réservations en même temps, et vous en avez déjà $count sur cette période.',
+      one:
+          'Vous pouvez détenir $count réservation à la fois, et vous l’avez déjà sur cette période.',
     );
     return '$_temp0';
   }
@@ -18190,6 +18199,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String instanceBlockersList(String blockers) {
     return 'Il manque encore : $blockers';
   }
+
+  @override
+  String get instanceCallerHeaderCloudflare => 'Derrière Cloudflare';
+
+  @override
+  String get instanceCallerHeaderExplain =>
+      'Quel en-tête de requête donne l\'adresse d\'un visiteur, pour la limite par visiteur de la recherche de disponibilités. Choisissez celui que votre hébergement pose et écrase ; avec Aucun, seul le plafond de chaque entreprise s\'applique.';
+
+  @override
+  String get instanceCallerHeaderNone => 'Aucun';
+
+  @override
+  String get instanceCallerHeaderOwnProxy => 'Votre proxy';
+
+  @override
+  String get instanceCallerHeaderTitle => 'Adresse de l\'appelant';
+
+  @override
+  String get instanceCallerHeaderUnknown =>
+      'Ce serveur ne l\'indique pas encore.';
 
   @override
   String get instanceCheckToken => 'Vérifier le jeton';
@@ -37246,6 +37275,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get sessionBookingJoinedUnnumbered =>
+      'Vous êtes sur la liste d\'attente. Vous serez prévenu si une place se libère.';
+
+  @override
   String get sessionBookingKeep => 'Garder ma place';
 
   @override
@@ -37300,6 +37333,9 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sessionBookingWaitingUnnumbered => 'Sur la liste d\'attente';
 
   @override
   String get sessionBookingYouAreIn => 'Vous avez une place';
@@ -37585,7 +37621,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionPractitionerEdit => 'Modifier l\'intervenant';
 
   @override
+  String get sessionPractitionerMemberTaken =>
+      'Ce membre est déjà intervenant du studio.';
+
+  @override
   String get sessionPractitionerName => 'Nom affiché';
+
+  @override
+  String get sessionPractitionerNameTaken =>
+      'Un autre intervenant en activité porte déjà ce nom.';
 
   @override
   String get sessionPractitionerNew => 'Nouvel intervenant';

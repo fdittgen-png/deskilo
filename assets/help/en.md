@@ -7739,6 +7739,7 @@ Assistants are approved in layers, so a person cannot switch one on alone.
 - Approval expires; the screen tells you the days left and you ask again.
 - A confirmed request still follows the workspace's validation rules.
 - With no other database administrator, the operator approves access, with a reason, for up to 30 days.
+- Under **Caller address**, the operator states which request header names a visitor of the availability search: **Behind Cloudflare**, **Own proxy** or **None**. The per-visitor limit reads only that header; with **None**, only each business's ceiling applies.
 
 **See also:** [What assistants may do](help:user.advanced.assistants-policy)
 
@@ -8208,8 +8209,6 @@ Only **Open** is required to start. Stop after any level: nothing forces you on.
 *Two companions*
 
 - **The in-app setup guide** lets you configure your business directly in DesKilo. Follow the recommended tasks and verify readiness from saved settings. See [Configure a business with the in-app setup guide](help:user.start.questionnaire).
-
-![](assets/help/images/setup-guide-wizard.en.b8fa17aa9.jpg)
 
 - **The demo workspace** lets you practise first, with nothing real at stake. See [The demo workspace](help:user.advanced.demo).
 

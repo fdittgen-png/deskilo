@@ -18,10 +18,10 @@ import '../../money/domain/service_category.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../money/providers/service_category_providers.dart' show serviceCategoriesProvider;
-import '../application/session_product_commands.dart';
 import '../domain/session_products.dart';
 import '../providers/session_product_providers.dart';
 import 'session_product_words.dart';
+import 'session_refused_text.dart';
 
 /// The sheet of a product.
 abstract final class SessionProductSheet {
@@ -232,10 +232,3 @@ class _ProductForm {
     ),
   );
 }
-
-/// What a refusal says.
-String sessionProductRefusalText(AppLocalizations l10n, SessionProductRefusal refusal) => switch (refusal) {
-  SessionProductRefusal.itemTaken => l10n.sessionProductItemTaken,
-  SessionProductRefusal.moved => l10n.sessionProductMoved,
-  SessionProductRefusal.failed => l10n.sessionSaveFailed,
-};

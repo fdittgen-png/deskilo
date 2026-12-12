@@ -97,6 +97,47 @@ void main() {
     });
   });
 
+  group('#4953 -- a shop\'s goods and a studio\'s classes come first', () {
+    const shop = {
+      ..._selling,
+      WorkspaceFeature.stockManagement,
+      WorkspaceFeature.purchases,
+      WorkspaceFeature.purchaseOrders,
+      WorkspaceFeature.stockReceiving,
+      WorkspaceFeature.stockReorder,
+    };
+    test('the owner of a shop receives, reads the stock and reorders before selling', () {
+      final entries = businessEntriesFor(shop, {
+        ..._issuer,
+        WorkspacePermission.managePurchases,
+        WorkspacePermission.manageStock,
+      });
+      expect(entries.take(3), [BusinessEntry.receiving, BusinessEntry.stock, BusinessEntry.reorder]);
+      expect(entries, contains(BusinessEntry.newInvoice));
+    });
+    test('a cashier who only reads the stock neither receives nor buys', () {
+      final entries = businessEntriesFor(shop, {WorkspacePermission.viewStock});
+      expect(entries, [BusinessEntry.stock, BusinessEntry.reorder]);
+    });
+    test('a studio\'s instructor reads the roster; who plans also opens the timetable', () {
+      const studio = {WorkspaceFeature.sessions};
+      expect(businessEntriesFor(studio, {WorkspacePermission.viewRoster}), [BusinessEntry.roster]);
+      expect(
+        businessEntriesFor(studio, {WorkspacePermission.viewRoster, WorkspacePermission.manageServices}),
+        [BusinessEntry.roster, BusinessEntry.timetable],
+      );
+    });
+    test('a customer, holding no right, is offered nothing, whatever the business keeps', () {
+      expect(businessEntriesFor({...shop, WorkspaceFeature.sessions}, const {}), isEmpty);
+    });
+    test('the right without the feature offers nothing: never inferred from the kind', () {
+      expect(
+        businessEntriesFor(const {}, {WorkspacePermission.manageStock, WorkspacePermission.viewRoster}),
+        isEmpty,
+      );
+    });
+  });
+
   group('the overview', () {
     Future<GoRouter> open(
       WidgetTester tester, {

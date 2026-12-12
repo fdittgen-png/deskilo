@@ -35,6 +35,16 @@ conditional=$(grep -vE '^[[:space:]]*(#|$)' "$MANIFEST" | awk -F'|' '$4 == "cond
 # report/classification.txt. A row claiming it without that evidence fails.
 stood_down=$( [ -f "$DIR/classification.txt" ] && awk -F'|' '$2 == "not_applicable" {print $1}' "$DIR/classification.txt" || true)
 job_of() { grep -vE '^[[:space:]]*(#|$)' "$MANIFEST" | awk -F'|' -v n="$1" '$1 == n {print $2}'; }
+# The classifier discipline whose verdict may stand a row's job down: a job
+# `<discipline>-<part>` (database-lifecycle) is one part of that discipline's
+# work and follows its verdict, never a verdict of its own.
+discipline_of() { local j; j=$(job_of "$1"); printf '%s\n' "${j%%-*}"; }
+# True when the classifier stood down the discipline of row $1's job. A row
+# the manifest does not know has no discipline and is never stood down.
+stood_down_row() {
+  local d; d=$(discipline_of "$1")
+  [ -n "$d" ] && grep -qxF "$d" <<<"$stood_down"
+}
 
 {
   echo '## DESKILO QUALITY REPORT'
@@ -51,7 +61,7 @@ job_of() { grep -vE '^[[:space:]]*(#|$)' "$MANIFEST" | awk -F'|' -v n="$1" '$1 =
           mark='❌ FAIL (did not run)'
         fi ;;
       not_applicable)
-        if grep -qxF "$(job_of "$name")" <<<"$stood_down"; then
+        if stood_down_row "$name"; then
           mark='➖ NOT APPLICABLE (classifier)'
         else
           mark='❌ FAIL (claims not applicable without the classifier)'
@@ -128,7 +138,7 @@ while IFS='|' read -r name outcome detail; do
         status=1
       fi ;;
     not_applicable)
-      if ! grep -qxF "$(job_of "$name")" <<<"$stood_down"; then
+      if ! stood_down_row "$name"; then
         echo "::error::'$name' claims not applicable, but the classifier did not stand its job down"
         status=1
       fi ;;

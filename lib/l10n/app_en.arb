@@ -8607,10 +8607,6 @@
   "@bookingNotYours": {
     "description": "#3810 booking refusal DKK29: the booking belongs to someone else"
   },
-  "bookingOnePlace": "You already have a booking in that period — one place at a time.",
-  "@bookingOnePlace": {
-    "description": "Refusal when the member already holds an overlapping active reservation (#412)"
-  },
   "bookingOnlyUpcoming": "Only upcoming bookings can be changed.",
   "@bookingOnlyUpcoming": {
     "description": "#3810 booking refusal DKK33: only upcoming bookings can be edited"
@@ -8811,6 +8807,15 @@
     "description": "#3810 booking refusal DKK34: a series longer than the allowed days",
     "placeholders": {
       "days": {
+        "type": "int"
+      }
+    }
+  },
+  "bookingSimultaneousLimit": "{count, plural, one{You already have a booking in that period — one place at a time.} other{You may hold {count} bookings at the same time, and you already hold {count} in that period.}}",
+  "@bookingSimultaneousLimit": {
+    "description": "Refusal when the member already holds as many overlapping active reservations as they may hold at the same time (#412, #4841). Placeholders: {count} (int), the limit in force.",
+    "placeholders": {
+      "count": {
         "type": "int"
       }
     }
@@ -23663,6 +23668,30 @@
         "type": "String"
       }
     }
+  },
+  "instanceCallerHeaderCloudflare": "Behind Cloudflare",
+  "@instanceCallerHeaderCloudflare": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderExplain": "Which request header names a visitor's address, for the per-visitor limit of the availability search. Choose the one your hosting sets and overwrites; with None, only each business's ceiling applies.",
+  "@instanceCallerHeaderExplain": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderNone": "None",
+  "@instanceCallerHeaderNone": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderOwnProxy": "Own proxy",
+  "@instanceCallerHeaderOwnProxy": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderTitle": "Caller address",
+  "@instanceCallerHeaderTitle": {
+    "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCallerHeaderUnknown": "This server does not state it yet.",
+  "@instanceCallerHeaderUnknown": {
+    "description": "#4788 installation console: the caller address header section"
   },
   "instanceCheckToken": "Check the token",
   "@instanceCheckToken": {
@@ -47987,6 +48016,10 @@
       }
     }
   },
+  "sessionBookingJoinedUnnumbered": "You are on the waiting list. You are told if a place frees up.",
+  "@sessionBookingJoinedUnnumbered": {
+    "description": "#4804 the booking page: joined a waiting list, the position not known"
+  },
   "sessionBookingKeep": "Keep my place",
   "@sessionBookingKeep": {
     "description": "#3632 the booking page"
@@ -48044,6 +48077,10 @@
         "type": "int"
       }
     }
+  },
+  "sessionBookingWaitingUnnumbered": "On the waiting list",
+  "@sessionBookingWaitingUnnumbered": {
+    "description": "#4804 the booking page: a person on a class's waiting list whose position is not known"
   },
   "sessionBookingYouAreIn": "You have a place",
   "@sessionBookingYouAreIn": {
@@ -48455,9 +48492,17 @@
   "@sessionPractitionerEdit": {
     "description": "#3630 the rooms and practitioners editors: sessionPractitionerEdit"
   },
+  "sessionPractitionerMemberTaken": "This member is already a practitioner of the studio.",
+  "@sessionPractitionerMemberTaken": {
+    "description": "#4800 a practitioner linked to a member who already is one (one practitioner per member)"
+  },
   "sessionPractitionerName": "Name shown",
   "@sessionPractitionerName": {
     "description": "#3630 the rooms and practitioners editors: sessionPractitionerName"
+  },
+  "sessionPractitionerNameTaken": "Another practitioner in use already has this name.",
+  "@sessionPractitionerNameTaken": {
+    "description": "#4800 a practitioner saved under a name another active practitioner has"
   },
   "sessionPractitionerNew": "New practitioner",
   "@sessionPractitionerNew": {
