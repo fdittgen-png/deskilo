@@ -6,6 +6,8 @@
 // reload or a link opens the same thing; the keys T, ← →, D / W / M and N come
 // from the registry. Below the large window class the calendar branch draws
 // the phone's hub instead (unchanged).
+import '../../features/reservations/presentation/resource_agenda.dart';
+import '../../features/projects/projects.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -149,6 +151,7 @@ class _Header extends ConsumerWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           ?boardSwitch,
+          if(!agenda)...[ResourceAgenda(address.day,compact:true),ProjectButton(day:address.day)],
           if (!agenda) ...[
             IconButton(
               key: const ValueKey('calendar-prev'),

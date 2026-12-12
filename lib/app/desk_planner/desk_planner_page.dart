@@ -4,6 +4,8 @@
 // columns and the hours down, read from the sessions the timetable made. The week and the columns are the address
 // (`/calendar?board=sessions&day=…&cols=…`); the keys T and ← → come from the registry the place calendar uses, N plans a
 // new class. The week is edited into the business's draft (desk_planner_edits.dart) and published from the panel beside it.
+import '../../features/projects/projects.dart' show ProjectButton;
+import 'package:deskilo/features/reservations/presentation/resource_agenda.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -109,6 +111,8 @@ class _Header extends ConsumerWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           ?boardSwitch,
+          ResourceAgenda(address.day, compact: true),
+          ProjectButton(day: address.day),
           IconButton(
             key: const ValueKey('planner-prev'),
             tooltip: l10n.calendarPrevious,
