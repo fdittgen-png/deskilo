@@ -3,7 +3,7 @@
 -- #4993 — a class is seen and booked outside its business only when the business publishes, the teacher consents
 -- and the class is listed for registered accounts; a guest booking creates no access to the business.
 begin;
-select plan(12);
+select plan(15);
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003632' || lpad(n::text, 4, '0'))::uuid;
 $$;
@@ -89,5 +89,13 @@ select ok(not exists(select from public.members where user_id=pg_temp.u(5) and w
 select ok(pg_temp.take(3) like 'ERR DKO08%', 'no overselling or implicit waiting list');
 select pg_temp.act(2,'teacher','off');
 select is(pg_temp.sees(5),'true','guest retains own booking after withdrawal');
+-- the guest's booking read the business's booking rules through the private read, which no person reaches, and which
+-- answers the booking-rule keys and no other; a person outside the business still reads none of its settings
+select ok(pg_temp.run_as(5,format('select public.setting_value(%L,%L)',pg_temp.u(101),'sessions.booking_opens_days')) like 'ERR P0001%',
+  'a non-member reads no setting of the business');
+select ok(pg_temp.run_as(5,format('select public.session_rule_setting(%L,%L)',pg_temp.u(101),'sessions.booking_opens_days')) like 'ERR 42501%',
+  'no person reaches the private booking-rule read');
+select throws_ok(format('select public.session_rule_setting(%L,%L)',pg_temp.u(101),'apps.promises_ios'),'22023',null,
+  'the private read refuses a key that is no booking rule');
 select * from finish();
 rollback;
