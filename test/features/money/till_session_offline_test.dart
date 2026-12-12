@@ -19,6 +19,7 @@ import '../../helpers/offline_store_faults.dart';
 class _Server implements TillPort, TillOfflinePort {
   bool down = false;
   Exception? refuseSync;
+  String? lostSession;
   final Set<int> refuseSeq = {};
   final List<OfflineSale> received = [];
 
@@ -58,7 +59,7 @@ class _Server implements TillPort, TillOfflinePort {
 
   @override
   Future<OfflineSyncAnswer> sync(String workspaceId, {required String sessionId, required DateTime offlineSince, required List<OfflineSale> sales, required int minorDigits}) async {
-    if (down) throw StateError('no connection');
+    if (down || sessionId == lostSession) throw StateError('no connection');
     if (refuseSync case final e?) throw e;
     received.addAll(sales);
     return OfflineSyncAnswer(
@@ -187,7 +188,7 @@ void main() {
     expect(status.waiting, 0);
     expect(x.server.received.map((s) => s.seq), [1, 2]);
     expect(status.report!.accepted, 1);
-    expect(status.report!.refused.single.reason, 'price');
+    expect(status.report!.sessions.single.refused.single.reason, 'price');
     x.session.dismissOfflineReport();
     expect(x.session.offline.value.report, isNull);
   });
@@ -205,8 +206,35 @@ void main() {
     final status = x.session.offline.value;
     expect(status.active, false);
     expect(status.waiting, 1);
-    expect(status.report!.failure, isA<PostgrestException>());
+    expect(status.report!.sessions.single.failure, isA<PostgrestException>());
     expect(status.report!.kept, 1);
+  });
+
+  test('#4941 a session whose send gets no answer keeps the till offline, and the other session\'s answer is shown and kept until read', () async {
+    final x = await make();
+    // a sale of an earlier session of this device waits beside the current one
+    await x.queue.goOffline(sessionId: 'sess-0', now: t0);
+    await x.queue.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '1')], cashGivenMinor: 120, now: t0);
+    x.server.down = true;
+    await ring(x.session, bread);
+    await x.session.payCash(120);
+    x.session.next();
+    x.server
+      ..down = false
+      ..lostSession = 'sess-0';
+    await x.session.reconnect();
+    final status = x.session.offline.value;
+    expect(status.active, true, reason: 'a session still without an answer keeps the till offline');
+    expect(status.waiting, 1);
+    final sessions = status.report!.sessions;
+    expect(sessions.map((s) => s.sessionId), ['sess-0', 'sess-1']);
+    expect(sessions.first.failure, isA<StateError>());
+    expect(sessions.first.kept, 1);
+    expect(sessions.last.acceptedCount, 1);
+    expect(x.queue.unread.single.sessionId, 'sess-1');
+    x.session.dismissOfflineReport();
+    await pumpEventQueue();
+    expect(x.queue.unread, isEmpty);
   });
 
   test('a basket in progress when the connection returns is priced again by the server', () async {

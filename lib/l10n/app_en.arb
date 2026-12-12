@@ -10423,6 +10423,42 @@
   "@claimRefusedWithdrawn": {
     "description": "#3556 Refusal: retrying a payment whose invoices were withdrawn"
   },
+  "classAudienceMembers": "Members only",
+  "@classAudienceMembers": {
+    "description": "#4993 a class audience: shown to the business members only."
+  },
+  "classAudienceOff": "Hidden",
+  "@classAudienceOff": {
+    "description": "#4993 a class audience: hidden from the directory."
+  },
+  "classAudienceRegistered": "All Deskilo accounts",
+  "@classAudienceRegistered": {
+    "description": "#4993 a class audience: shown to every DesKilo account."
+  },
+  "classDirectoryEmpty": "No upcoming classes here.",
+  "@classDirectoryEmpty": {
+    "description": "#4993 the class directory when no class is coming."
+  },
+  "classNeedsConsent": "Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.",
+  "@classNeedsConsent": {
+    "description": "#4993 the hint under the business switch: public access needs both consents, and where the teacher gives theirs."
+  },
+  "classPublishInMe": "Publish in Me",
+  "@classPublishInMe": {
+    "description": "#4993 the class directory button and title for a business: publish its classes in the person space (Me)."
+  },
+  "classRequiresPass": "Requires a valid pass",
+  "@classRequiresPass": {
+    "description": "#4993 beside the price of a class: a valid pass is needed to book it."
+  },
+  "classTeacherConsent": "Allow my classes to be offered to all Deskilo accounts",
+  "@classTeacherConsent": {
+    "description": "#4993 a teacher switch offering their classes to every DesKilo account."
+  },
+  "classWorkspacePublic": "Allow public classes for registered users",
+  "@classWorkspacePublic": {
+    "description": "#4993 the business switch allowing its classes to be public for registered users."
+  },
   "coOwnerAction": "Co-ownership",
   "@coOwnerAction": {
     "description": "Member-sheet action opening the co-owner dialog (0058)"
@@ -12679,6 +12715,58 @@
   "demoEntryUnavailable": "The demo is not available in this workspace.",
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
+  },
+  "demoExampleConsultancy": "Follow a consultancy's work",
+  "@demoExampleConsultancy": {
+    "description": "#4952 the Demo entry's examples: demoExampleConsultancy"
+  },
+  "demoExampleConsultancyWho": "As a member of a consultancy",
+  "@demoExampleConsultancyWho": {
+    "description": "#4952 the Demo entry's examples: demoExampleConsultancyWho"
+  },
+  "demoExampleCoworking": "Book a desk for tomorrow",
+  "@demoExampleCoworking": {
+    "description": "#4952 the Demo entry's examples: demoExampleCoworking"
+  },
+  "demoExampleCoworkingWho": "As a member of a coworking space",
+  "@demoExampleCoworkingWho": {
+    "description": "#4952 the Demo entry's examples: demoExampleCoworkingWho"
+  },
+  "demoExamplePersonal": "Your own bookings and bills, in every space",
+  "@demoExamplePersonal": {
+    "description": "#4952 the Demo entry's examples: demoExamplePersonal"
+  },
+  "demoExamplePersonalWho": "As a member of several businesses",
+  "@demoExamplePersonalWho": {
+    "description": "#4952 the Demo entry's examples: demoExamplePersonalWho"
+  },
+  "demoExamplePractice": "See the day's appointments",
+  "@demoExamplePractice": {
+    "description": "#4952 the Demo entry's examples: demoExamplePractice"
+  },
+  "demoExamplePracticeWho": "As the owner of a practice",
+  "@demoExamplePracticeWho": {
+    "description": "#4952 the Demo entry's examples: demoExamplePracticeWho"
+  },
+  "demoExampleShop": "Find and count the stock",
+  "@demoExampleShop": {
+    "description": "#4952 the Demo entry's examples: demoExampleShop"
+  },
+  "demoExampleShopWho": "As a member of a grocery shop",
+  "@demoExampleShopWho": {
+    "description": "#4952 the Demo entry's examples: demoExampleShopWho"
+  },
+  "demoExampleStudio": "Plan the week's classes",
+  "@demoExampleStudio": {
+    "description": "#4952 the Demo entry's examples: demoExampleStudio"
+  },
+  "demoExampleStudioWho": "As the owner of a studio",
+  "@demoExampleStudioWho": {
+    "description": "#4952 the Demo entry's examples: demoExampleStudioWho"
+  },
+  "demoExamplesTitle": "Or start with an example",
+  "@demoExamplesTitle": {
+    "description": "#4952 the Demo entry's examples: demoExamplesTitle"
   },
   "demoNewVersion": "A new version of DesKilo was published since this page opened. Reload the page to open the demo.",
   "@demoNewVersion": {
@@ -31217,6 +31305,10 @@
   "@masterDataNoVat": {
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataNoVat"
   },
+  "masterDataNumberSequencesDesc": "How each journal numbers its documents: prefix, date, digits and restart",
+  "@masterDataNumberSequencesDesc": {
+    "description": "#4996 the number sequences card on the Master data page"
+  },
   "masterDataPaymentTermProfilesDesc": "When invoices and bills fall due: your profiles, one of them the default.",
   "@masterDataPaymentTermProfilesDesc": {
     "description": "#4522 payment-term profiles: masterDataPaymentTermProfilesDesc"
@@ -32740,6 +32832,15 @@
   "@meCalendarFeedAskRenewTitle": {
     "description": "#4808 confirmation before the feed address is renewed."
   },
+  "meCalendarFeedBusyShown": "Your other calendar calls these times “{word}”, in the language you use here.",
+  "@meCalendarFeedBusyShown": {
+    "description": "#4829 the feed sheet: the word the other calendar shows for busy times, in the app language",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "meCalendarFeedBusyWord": "Busy",
   "@meCalendarFeedBusyWord": {
     "description": "#4735 M2 the title every busy time carries in the other calendar"
@@ -32887,6 +32988,32 @@
   "meCalendarUndo": "Undo",
   "@meCalendarUndo": {
     "description": "Action on a Me › Calendar notice: takes the last move back (#4921)."
+  },
+  "meCommandHint": "Places, people, a day, an action",
+  "@meCommandHint": {
+    "description": "#4921 the command bar's field: what it finds"
+  },
+  "meCommandNewMessage": "New message",
+  "@meCommandNewMessage": {
+    "description": "#4921 the command bar: the action that writes a new message"
+  },
+  "meCommandNone": "Nothing matches “{query}”",
+  "@meCommandNone": {
+    "description": "#4921 the command bar: nothing matches what the person typed",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "meCommandOpenDay": "The calendar on {date}",
+  "@meCommandOpenDay": {
+    "description": "#4921 the command bar: opens the calendar on the day typed in",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "meCommitmentBooked": "Booked",
   "@meCommitmentBooked": {
@@ -33173,6 +33300,14 @@
   "meJoinSpace": "Join with a code",
   "@meJoinSpace": {
     "description": "Button on the Me home: join a space with an invitation code."
+  },
+  "meKeysSwitch": "Single-key shortcuts",
+  "@meKeysSwitch": {
+    "description": "#4921 the Me functions card: the device switch for keys without Ctrl (WCAG 2.1.4)"
+  },
+  "meKeysSwitchDetail": "On this device. Off, only keys with Ctrl (⌘ on a Mac) answer, such as Ctrl+K.",
+  "@meKeysSwitchDetail": {
+    "description": "#4921 under the single-key switch: it is this device's, and what still answers when off"
   },
   "meLeaveAction": "Leave this place",
   "@meLeaveAction": {
@@ -53873,9 +54008,37 @@
   "@shortcutClose": {
     "description": "#3610 a line of the keys overlay: what the key does"
   },
+  "shortcutDeclineItem": "Decline the invitation",
+  "@shortcutDeclineItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutDoItem": "Do what the item asks",
+  "@shortcutDoItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
   "shortcutFilter": "Filter this list",
   "@shortcutFilter": {
     "description": "#3610 a line of the keys overlay: what the key does"
+  },
+  "shortcutGoCalendar": "Go to the calendar",
+  "@shortcutGoCalendar": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutGoDiscover": "Go to Discover",
+  "@shortcutGoDiscover": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutGoMessages": "Go to the messages",
+  "@shortcutGoMessages": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutGoPlaces": "Go to my places",
+  "@shortcutGoPlaces": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutGoToday": "Go to Today",
+  "@shortcutGoToday": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
   },
   "shortcutKeys": "The keys of this page",
   "@shortcutKeys": {
@@ -53889,6 +54052,10 @@
   "@shortcutNew": {
     "description": "#3610 a line of the keys overlay: what the key does"
   },
+  "shortcutNextItem": "Next item",
+  "@shortcutNextItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
   "shortcutNextPeriod": "Next day, week or month",
   "@shortcutNextPeriod": {
     "description": "#3626 a line of the keys overlay: what the calendar key does"
@@ -53896,6 +54063,10 @@
   "shortcutOpenCalendar": "Open a date field's calendar",
   "@shortcutOpenCalendar": {
     "description": "#3610 a line of the keys overlay: what the key does"
+  },
+  "shortcutPreviousItem": "Item before",
+  "@shortcutPreviousItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
   },
   "shortcutPreviousPeriod": "Previous day, week or month",
   "@shortcutPreviousPeriod": {
@@ -53920,6 +54091,10 @@
   "shortcutSearch": "Find a page, an action or a record",
   "@shortcutSearch": {
     "description": "#3610 the shortcut list: Ctrl/Cmd+K opens search"
+  },
+  "shortcutSnoozeItem": "Remind me tomorrow",
+  "@shortcutSnoozeItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
   },
   "shortcutSubmit": "Save or send",
   "@shortcutSubmit": {
@@ -54395,6 +54570,10 @@
   "@spaceRentalPerHalfDay": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalPlaceToRent": "Space to rent out",
+  "@spaceRentalPlaceToRent": {
+    "description": "#4994 the label of the rental form field choosing the place or site a business rents out."
+  },
   "spaceRentalPrices": "Charged at the lowest total of these prices for the time chosen: {prices}",
   "@spaceRentalPrices": {
     "description": "#4690 renting out a space",
@@ -54465,6 +54644,10 @@
         "type": "String"
       }
     }
+  },
+  "spaceRentalWholeSite": "Whole site",
+  "@spaceRentalWholeSite": {
+    "description": "#4994 a choice of the rental form: the whole site with all its levels, before the site name."
   },
   "spaceRunByAssociation": "Run by an association",
   "@spaceRunByAssociation": {
@@ -63773,6 +63956,15 @@
         "type": "int"
       },
       "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tillOfflineReportSession": "Session offline since {since}",
+  "@tillOfflineReportSession": {
+    "description": "#4941 the answer of the send: the heading of one till session, named by when it went offline",
+    "placeholders": {
+      "since": {
         "type": "String"
       }
     }

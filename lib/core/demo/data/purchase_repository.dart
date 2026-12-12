@@ -130,9 +130,23 @@ class FakePurchaseRepository extends DemoPurchaseBook
   void addPendingBill(PurchaseDetail bill) =>
       add(demoInState(bill, PurchaseState.pending));
 
+  /// #4857 -- every purchase of the business, whoever reads: what the approval queue's own read sees.
+  List<PurchaseSummary> allPurchases(String workspaceId) => _reads.purchases(workspaceId);
+
   @override
-  Future<List<PurchaseSummary>> fetchPurchases(String workspaceId) async =>
-      _reads.purchases(workspaceId);
+  Future<List<PurchaseSummary>> fetchPurchases(String workspaceId) async {
+    final all = allPurchases(workspaceId);
+    final me = ownOnlyFor?.call();
+    if (me == null) return all;
+    // #4857 -- a member without finances or purchases rights reads what they submitted: their own receipts, the
+    // bills they sent
+    bool mine(String id) =>
+        billSubmitter[id] == me ||
+        billMaker[id] == me ||
+        payables.any((p) => p.obligation.purchaseId == id && p.obligation.creditorKind == CreditorKind.member &&
+            p.obligation.creditorId == me);
+    return [for (final p in all) if (mine(p.id)) p];
+  }
 
   @override
   Future<PurchaseDetail> fetchDetail(

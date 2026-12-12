@@ -85,6 +85,7 @@ List<Override> _reads({Exception? unitsFail}) => [
   creditProductsProvider.overrideWith((ref) async => const []),
   feeBandsProvider.overrideWith((ref) async => const []),
   spaceRentalLinesProvider(_ws).overrideWith((ref) async => const []), // #4690, #4720
+  numberSequencesProvider.overrideWith((ref) async => const []), // #4996
 ];
 
 Future<GoRouter> _open(
@@ -221,6 +222,21 @@ void main() {
       },
     );
   }
+
+  // #4996 -- the number sequences are on the page, under Organisation
+  testWidgets('the number sequences card opens their screen, and is absent with the feature off', (tester) async {
+    await _open(tester, _sizes.first);
+    final card = _card(MasterDataKind.numberSequences);
+    await _reveal(tester, card);
+    expect(find.descendant(of: card, matching: find.text(_en.numberSequencesTitle)), findsOneWidget);
+    expect(find.descendant(of: card, matching: find.text(_en.masterDataNumberSequencesDesc)), findsOneWidget);
+    await tester.tap(card);
+    await tester.pumpAndSettle();
+    expect(find.text('opened ${Routes.settingsNumberSequences}'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await _open(tester, _sizes.first, features: WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.numberSequences));
+    expect(card, findsNothing);
+  });
 
   testWidgets('the search narrows the cards by name', (tester) async {
     await _open(tester, _sizes.first);

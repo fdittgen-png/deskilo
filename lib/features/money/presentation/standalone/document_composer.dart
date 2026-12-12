@@ -226,28 +226,7 @@ class DocumentComposer extends ConsumerWidget {
               const FormGap(),
               if (terms.isEmpty) customer else FieldPair(first: customer, second: payment),
               const FormGap(),
-              FieldPair(
-                first: AppDateField(
-                          key: ValueKey(words.startKey),
-                          label: words.startLabel,
-                          value: startShown,
-                          enabled: !locked,
-                          onChanged: (d) {
-                            draft.startDate = d.date;
-                            onChanged();
-                          },
-                        ),
-                second: AppDateField(
-                          key: ValueKey(words.endKey),
-                          label: words.endLabel,
-                          value: endShown,
-                          enabled: !locked,
-                          onChanged: (d) {
-                            draft.endDate = d.date;
-                            onChanged();
-                          },
-                        ),
-              ),
+              _dates(),
               const FormGap(),
               if (words.orderLabel case final orderLabel?)
                 FieldPair(
@@ -307,4 +286,28 @@ class DocumentComposer extends ConsumerWidget {
       ],
     );
   }
+
+  /// The document's two dates, side by side.
+  Widget _dates() => FieldPair(
+    first: AppDateField(
+      key: ValueKey(words.startKey),
+      label: words.startLabel,
+      value: startShown,
+      enabled: !locked,
+      onChanged: (d) {
+        draft.startDate = d.date;
+        onChanged();
+      },
+    ),
+    second: AppDateField(
+      key: ValueKey(words.endKey),
+      label: words.endLabel,
+      value: endShown,
+      enabled: !locked,
+      onChanged: (d) {
+        draft.endDate = d.date;
+        onChanged();
+      },
+    ),
+  );
 }
