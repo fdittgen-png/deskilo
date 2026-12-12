@@ -7667,7 +7667,7 @@ Tutte le fatture in un unico elenco ordinabile.
 
 1. Apra [Registro fatture](https://fdittgen-png.github.io/deskilo/#/invoice-register).
 2. Scelga l'**Anno** o **Tutti gli anni**.
-3. Ordini per **Data**, **Nome** o **Importo**; il totale è in fondo.
+3. Ordini per **Numero**, **Data**, **Nome** o **Importo**; il totale è in fondo.
 
 **Da sapere**
 

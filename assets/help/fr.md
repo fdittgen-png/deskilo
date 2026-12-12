@@ -7240,7 +7240,7 @@ Toutes les factures dans une seule liste triable.
 
 1. Ouvrez [Registre des factures](app:/invoice-register).
 2. Choisissez l'**Année** ou **Toutes les années**.
-3. Triez par **Date**, **Nom** ou **Montant** ; le total est en bas.
+3. Triez par **Numéro**, **Date**, **Nom** ou **Montant** ; le total est en bas.
 
 **Bon à savoir**
 
