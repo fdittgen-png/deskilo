@@ -3,9 +3,9 @@
 **DesKilo — tu espacio, en común.** *Otros idiomas: [English](User-Guide) · [Français](Guide-utilisateur) · [Deutsch](Benutzerhandbuch) · [Italiano](Guida-utente).*
 
 <!-- anchor: user.guide.about -->
-## Un espacio de coworking llevado por quienes lo usan
+## Empresas independientes, personas conectadas
 
-Imagine una sala donde autónomos, artesanos y pequeños equipos comparten mesas, un hervidor y la contraseña del wifi — y donde solo hay tres preguntas que hacerse: *¿dónde puedo sentarme hoy, qué debo y quién tiene que decir que sí?* DesKilo responde a esas tres preguntas para las comunidades que gestionan su propio espacio.
+DesKilo es un ERP configurable para autónomos, tiendas de alimentación, comercios, estudios de yoga y fitness, escuelas de idiomas, coworking, alquileres, aparcamientos y pequeñas organizaciones con sedes en distintos países. Un espacio de trabajo representa una empresa, con sedes y recursos opcionales. El espacio personal Me conecta actividades entre empresas sin fusionar sus datos ni permisos. Según la configuración, las empresas gestionan clases, reservas, compras, existencias, ventas en caja y finanzas.
 
 - **Saber dónde sentarse.** Un plano vivo del espacio, reservas por medias jornadas o por horas, entrada y salida, un calendario compartido.
 - **Saber lo que se debe.** Una cuenta honesta por miembro: cuota, días extra, gastos comunes, pagos, extractos y facturas — las mismas cifras para el miembro y para quien dirige el espacio.
@@ -77,7 +77,7 @@ En este capítulo:
 - [Perfiles: una cuenta, varios espacios](#perfiles-una-cuenta-varios-espacios)
 - [Orientarse en la app](#orientarse-en-la-app)
 - [La tarjeta Primeros pasos y los consejos](#la-tarjeta-primeros-pasos-y-los-consejos)
-- [Preparar un espacio con el cuestionario de configuración](#preparar-un-espacio-con-el-cuestionario-de-configuración)
+- [Configurar un negocio con la guía de configuración de la aplicación](#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación)
 
 <!-- anchor: user.start.what-is -->
 ### Qué es DesKilo y quién hace qué
@@ -288,7 +288,7 @@ Usted dirige una comunidad y quiere un espacio propio. Se convierte en su propie
 - Si la respuesta se pierde por el camino, la app conserva sus datos y ofrece **Reintentar tal cual**, de modo que nunca crea el espacio dos veces.
 - El nuevo espacio se abre en cuanto existe. Su configuración se explica en los capítulos para propietarios.
 
-**Véase también:** [Preparar un espacio con el cuestionario de configuración](#preparar-un-espacio-con-el-cuestionario-de-configuración) · [El ID del espacio](#el-id-del-espacio)
+**Véase también:** [Configurar un negocio con la guía de configuración de la aplicación](#configurar-un-negocio-con-la-guía-de-configuración-de-la-aplicación) · [El ID del espacio](#el-id-del-espacio)
 
 <!-- anchor: user.start.find -->
 ### Buscar un espacio
@@ -513,27 +513,25 @@ Usted abre un espacio y no sabe por dónde empezar. La tarjeta **Primeros pasos*
 **Véase también:** [Restaurar los consejos](#restaurar-los-consejos) · [Orientarse en la app](#orientarse-en-la-app)
 
 <!-- anchor: user.start.questionnaire -->
-### Preparar un espacio con el cuestionario de configuración
+### Configurar un negocio con la guía de configuración de la aplicación
 
 **Público:** Propietario
 
-Usted está a punto de abrir un espacio y tiene que tomar muchas decisiones: cómo es una reserva, cuánto cuesta un mes, qué debe decir una factura. El cuestionario de configuración le permite tomarlas todas de una vez, antes de empezar, en una pantalla grande y, si lo desea, con su contable o su junta.
+Configure su negocio directamente en DesKilo. La guía de configuración se adapta al tipo de negocio, a las funciones elegidas y a los ajustes guardados.
 
 **Pasos**
 
-1. Abra el cuestionario en un navegador: [setup.html](https://fdittgen-png.github.io/deskilo/setup.html). No hay nada que instalar y no hace falta cuenta.
-2. Responda a los pasos en orden: *Identidad*, *Funciones*, *Disponibilidad*, *Plano*, *Suscripciones*, *Identidad legal e IVA*, *Servicios y accesorios*, *Instrucciones de pago*, *Roles y validaciones*, *Miembros e invitaciones*. Cada paso solo pregunta lo que sus respuestas anteriores hacen posible.
-3. Lea el *Resumen de funciones* y desmarque lo que no quiera: esa función empieza desactivada en la app y no se exporta nada de ella.
-4. En *Revisar y exportar*, corrija los elementos bloqueantes y toque **Exportar XML**.
-5. En la app, abra los ajustes del espacio y elija **Importar el espacio (XML)** para crear los ajustes, los accesorios y el plano.
-6. Conserve el archivo. *Cargar archivo…* recupera sus respuestas más adelante, y **Restablecer** empieza de nuevo.
+1. Cree o abra su espacio en la aplicación.
+2. Abra la guía de configuración desde el menú del espacio.
+3. Elija el objetivo que le corresponde y revise las tareas necesarias.
+4. Siga la acción recomendada para configurar los ajustes correspondientes y guárdelos.
+5. Revise el estado de preparación y resuelva las tareas bloqueadas o sin verificar antes de empezar a operar de verdad.
 
 **Conviene saber**
 
-- Sus respuestas se guardan en su propio navegador y no se envían a ninguna parte. Puede cerrar la pestaña y volver.
-- El archivo es texto sin formato: deje vacíos los tokens y las claves y escríbalos después en la app.
-- Cada pregunta indica dónde se encuentra el ajuste en la app, de modo que puede terminar el resto pantalla por pantalla.
-- Saltárselo no cuesta nada: cada respuesta es un ajuste que puede hacer o cambiar más adelante en la app.
+- El progreso refleja la configuración guardada, no la simple visita a una tarea.
+- Las tareas dependen del tipo de negocio, los procesos activados y los permisos.
+- La guía de puesta en marcha en línea es documentación, no un formulario de configuración aparte.
 
 **Véase también:** [Crear un espacio](#crear-un-espacio) · [Importar el espacio (XML)](#importar-el-espacio-xml)
 
@@ -3802,7 +3800,7 @@ Active **Vender sin conexión, solo en efectivo** (requiere la función de sesio
 
 La caja vuelve a buscar la conexión sola, y **Buscar la conexión ahora** lo hace al instante. Cuando vuelve la conexión, las ventas se envían en orden, cada una con el número con que se hizo, de modo que una venta ya recibida nunca se cuenta dos veces. Entonces la caja dice cuántas se registraron y, de cada venta que el servidor rechazó, por qué (por ejemplo, el precio cambió más de lo permitido o el artículo ya no se vende); el efectivo de una venta rechazada permanece en el recuento del cajón. Si la sesión se cerró entretanto, la caja dice: «La sesión se cerró: estas ventas permanecen en el dispositivo para un responsable.» Las ventas permanecen en el dispositivo hasta que un responsable las haya tratado.
 
-Tres ajustes del negocio acotan lo que se acepta: **Tiempo máximo sin conexión (minutos)**, **Máximo de ventas sin conexión por sesión de caja** y **Diferencia de precio admitida sin conexión (%)**. Si los datos sin conexión del dispositivo no se pueden leer, no se vende nada sin conexión hasta que un responsable decida; **Descartar los datos sin conexión** los descarta tras una advertencia, porque las ventas aún no enviadas se pierden para siempre.
+Tres ajustes del negocio acotan lo que se acepta: **Tiempo máximo sin conexión (minutos)**, **Máximo de ventas sin conexión por sesión de caja** y **Diferencia de precio admitida sin conexión (%)**. Si los datos sin conexión del dispositivo no se pueden leer, no se vende nada sin conexión y la caja dice por qué. Los datos escritos por una versión más reciente de la aplicación esperan a que se actualice: no se descarta nada. Si el almacenamiento del dispositivo no respondió, **Volver a leer** lo intenta de nuevo. Los datos legibles que no cuadran los repara un responsable con **Reparar los datos sin conexión**: cada venta que se puede distinguir se conserva una vez y se envía, y dos ventas distintas con un mismo número se retienen. Los datos que no se pueden leer en absoluto los descarta un responsable con **Descartar los datos sin conexión**, tras una advertencia: sus ventas no se envían. Antes de una reparación o un descarte, los datos se guardan aparte en el dispositivo tal como estaban, con quién decidió; si no hay espacio para esa copia, no se descarta nada. Solo quien puede configurar las cajas repara o descarta; a un cajero se le indica que decide un responsable.
 
 <!-- anchor: user.money.till.receipts -->
 ### Tickets y respuestas de tarjeta en la caja
@@ -5403,7 +5401,7 @@ Usted quiere que los miembros registren su llegada acercando una tarjeta, sin te
 - El gestor de credenciales también permite emitir una **Nueva credencial**, **Revocar** una y **Guardar como PDF** para imprimir. Una credencial revocada puede eliminarse definitivamente.
 - **Inicia mi sesión** está desactivado por defecto: una credencial que registra la llegada no inicia la sesión hasta que el miembro lo decida.
 - Cada miembro también puede crear su propia credencial en sus ajustes personales.
-- Seguridad del acceso con credencial: los PIN fallidos de todas las tarjetas del espacio comparten un límite, 50 por defecto durante la ventana de bloqueo (15 minutos por defecto). En los ajustes del espacio → Seguridad, un propietario puede reducirlo a 1–50. Al alcanzarlo, se pausa el acceso con credencial hasta que los intentos salgan de esa ventana y los propietarios reciben una alerta en los eventos. Los demás espacios siguen disponibles. El cuestionario guarda el límite elegido como respuesta para introducir en la aplicación.
+- Seguridad del acceso con credencial: los PIN fallidos de todas las tarjetas del espacio comparten un límite, 50 por defecto durante la ventana de bloqueo (15 minutos por defecto). En los ajustes del espacio → Seguridad, un propietario puede reducirlo a 1–50. Al alcanzarlo, se pausa el acceso con credencial hasta que los intentos salgan de esa ventana y los propietarios reciben una alerta en los eventos. Los demás espacios siguen disponibles.
 - Al gestionar las credenciales de un miembro, un aviso pide renovar el PIN si su longitud registrada está por debajo del mínimo actual o se desconoce porque se creó antes del registro de longitud. Los PIN antiguos siguen funcionando hasta que su titular los cambie; el gestor no muestra el PIN ni su hash.
 
 **Véase también:** [Una tableta de pared para registrar la llegada](#modo-quiosco-una-tableta-de-pared-para-registrar-la-llegada)
@@ -8191,6 +8189,7 @@ Los asistentes se aprueban por capas, para que una persona no pueda activar uno 
 - La aprobación caduca; la pantalla le indica los días que quedan y usted vuelve a pedirla.
 - Una solicitud confirmada sigue estando sujeta a las reglas de validación del espacio.
 - Si no hay otro administrador de la base de datos, el operador aprueba el acceso, con un motivo, durante un máximo de 30 días.
+- En **Dirección del visitante**, el operador indica qué cabecera de la petición da la dirección de un visitante de la búsqueda de disponibilidad: **Detrás de Cloudflare**, **Proxy propio** o **Ninguna**. El límite por visitante solo lee esa cabecera; con **Ninguna**, solo se aplica el tope de cada negocio.
 
 **Véase también:** [Qué pueden hacer los asistentes](#qué-pueden-hacer-los-asistentes-en-un-espacio)
 

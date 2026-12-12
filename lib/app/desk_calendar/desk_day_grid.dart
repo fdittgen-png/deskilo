@@ -13,6 +13,8 @@ import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/time/day_axis.dart';
+import '../../core/time/work_hours.dart';
+import '../../core/time/workspace_calendar.dart';
 import '../../features/reservations/domain/reservation.dart';
 import 'desk_booking_chip.dart';
 import 'desk_calendar.dart';
@@ -39,6 +41,7 @@ class DeskDayGrid extends StatefulWidget {
     required this.open,
     required this.onOpen,
     required this.onFree,
+    this.bookableFrom,
     super.key,
   });
 
@@ -57,6 +60,10 @@ class DeskDayGrid extends StatefulWidget {
 
   /// A free place was chosen at [instant].
   final void Function(DeskPlace place, DateTime instant) onFree;
+
+  /// #4842 — the business's now: time before it offers no booking (null when
+  /// the workspace takes past bookings).
+  final DateTime? bookableFrom;
 
   @override
   State<DeskDayGrid> createState() => _DeskDayGridState();
@@ -135,8 +142,13 @@ class _DeskDayGridState extends State<DeskDayGrid> {
         !place.seat!.isBlockedAt(axis.start);
     // The free stretches between the blocks: each its own target, so a block
     // and the free time beside it never share one.
+    // #4842 — what lies before the business's now is not offered.
+    final floor = switch (widget.bookableFrom) {
+      final from? => axis.offsetOf(from),
+      null => 0,
+    };
     final free = <({int from, int to})>[];
-    var cursor = 0;
+    var cursor = floor;
     for (final r in blocks) {
       final from = axis.offsetOf(r.startsAt);
       if (from > cursor) free.add((from: cursor, to: from));
@@ -209,6 +221,36 @@ class _DeskDayGridState extends State<DeskDayGrid> {
     );
   }
 
+}
+
+/// The opening hours of [day] on [calendar], widened to hold every booking of
+/// the day, so a booking outside the hours is drawn rather than dropped.
+DayAxis deskDayAxisOf(
+  WorkspaceCalendar calendar,
+  DateTime day,
+  WorkHours hours,
+  List<Reservation> bookings,
+) {
+  var start = hours.startMinutes;
+  var end = hours.endMinutes;
+  for (final r in bookings) {
+    final from = calendar.wall(r.startsAt);
+    final to = calendar.wall(r.endsAt);
+    final fromMinutes = calendar.dateOf(r.startsAt) == day
+        ? from.hour * Duration.minutesPerHour
+        : 0;
+    final toMinutes = calendar.dateOf(r.endsAt) == day
+        ? (to.hour + (to.minute > 0 ? 1 : 0)) * Duration.minutesPerHour
+        : Duration.minutesPerDay;
+    if (fromMinutes < start) start = fromMinutes;
+    if (toMinutes > end) end = toMinutes;
+  }
+  return buildDayAxis(
+    calendar.location,
+    day,
+    startMinutes: start,
+    endMinutes: end > Duration.minutesPerDay ? Duration.minutesPerDay : end,
+  );
 }
 
 /// The hour marks across the top.

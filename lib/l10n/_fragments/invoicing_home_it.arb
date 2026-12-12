@@ -438,5 +438,7 @@
   "invoicingTodoShareReminders": "Condividere i solleciti",
   "invoicingTodoFixRejected": "Correggere le fatture elettroniche",
   "invoicingCreditAmount": "credito {amount}",
-  "invoicingSummaryToReview": "{count, plural, =0{niente da controllare} one{1 da controllare} other{{count} da controllare}}"
+  "invoicingSummaryToReview": "{count, plural, =0{niente da controllare} one{1 da controllare} other{{count} da controllare}}",
+  "invoicingMonthInvoices": "{count, plural, one{1 fattura {amount}} other{{count} fatture {amount}}}",
+  "invoicingMonthCreditNotes": "{count, plural, one{1 nota di credito {amount}} other{{count} note di credito {amount}}}"
 }

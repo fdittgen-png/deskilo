@@ -103,7 +103,7 @@ the list of what needs me*, budget **1**.
   gates its data, and a surface that needs every feature to be useful is
   the wrong surface;
 * `workspaceProcesses` — under *Operations & administration*;
-* ARB ×5, `web/setup.html`, the guides ×5 and a help anchor;
+* ARB ×5, its point in the configurator, the guides ×5 and a help anchor;
 * tests: the ranking (a fixture with one of each row, asserted in order),
   the permission trim, the empty state, and the two tap budgets.
 

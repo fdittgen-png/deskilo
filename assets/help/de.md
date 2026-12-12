@@ -2,9 +2,9 @@
 
 **DesKilo — Ihr Raum, gemeinsam genutzt.**
 
-## Ein Coworking-Space, geführt von denen, die ihn nutzen
+## Unabhängige Unternehmen, vernetzte Menschen
 
-Stellen Sie sich einen Raum vor, in dem Freiberufler, Macherinnen und kleine Teams Tische, einen Wasserkocher und ein WLAN-Passwort teilen — und in dem nur drei Fragen zählen: *Wo kann ich heute sitzen, was schulde ich, und wer muss zustimmen?* DesKilo beantwortet diese drei Fragen für Gemeinschaften, die ihren eigenen Raum betreiben.
+DesKilo ist ein konfigurierbares ERP für Selbstständige, Lebensmittelgeschäfte, Einzelhandel, Yoga- und Fitnessstudios, Sprachschulen, Coworking, Vermietung, Parkplätze und kleine Organisationen mit Standorten in verschiedenen Ländern. Ein Workspace steht für ein Unternehmen mit optionalen Standorten und Ressourcen. Der persönliche Me-Bereich verbindet Aktivitäten über Unternehmen hinweg, ohne deren Daten oder Berechtigungen zusammenzuführen. Je nach Konfiguration verwalten Unternehmen Kurse, Buchungen, Einkauf, Lager, Kassenverkäufe und Finanzen.
 
 - **Wissen, wo man sitzen kann.** Ein lebendiger Raumplan, Buchungen für halbe Tage oder Stunden, Ein- und Auschecken, ein gemeinsamer Kalender.
 - **Wissen, was man schuldet.** Ein ehrliches Konto pro Mitglied: Beitrag, zusätzliche Tage, gemeinsame Ausgaben, Zahlungen, Abrechnungen und Rechnungen — dieselben Zahlen für das Mitglied und für die Person, die den Raum führt.
@@ -72,7 +72,7 @@ In diesem Kapitel:
 - [Profile: ein Konto, mehrere Spaces](help:user.profile.profiles)
 - [Sich zurechtfinden](help:user.start.navigation)
 - [Die Karte „Erste Schritte“ und die Tipps](help:user.start.get-started)
-- [Einen Space mit dem Einrichtungsfragebogen vorbereiten](help:user.start.questionnaire)
+- [Ein Unternehmen mit der Einrichtungsführung der App einrichten](help:user.start.questionnaire)
 
 ### Was DesKilo ist und wer was tut
 
@@ -275,7 +275,7 @@ Sie leiten eine Gemeinschaft und möchten einen eigenen Space. Sie werden sofort
 - Geht die Antwort unterwegs verloren, behält die App Ihre Eingaben und bietet **Wie gesendet wiederholen** an, damit Sie den Space nie doppelt anlegen.
 - Der neue Space öffnet sich, sobald er existiert. Seine Einrichtung behandeln die Kapitel für Inhaber.
 
-**Siehe auch:** [Einen Space mit dem Einrichtungsfragebogen vorbereiten](help:user.start.questionnaire) · [Die Workspace-ID](help:user.workspace.code)
+**Siehe auch:** [Ein Unternehmen mit der Einrichtungsführung der App einrichten](help:user.start.questionnaire) · [Die Workspace-ID](help:user.workspace.code)
 
 ### Einen Workspace finden
 
@@ -491,27 +491,25 @@ Sie öffnen einen Space und wissen nicht, was Sie zuerst tun sollen. Die Karte *
 
 **Siehe auch:** [Hinweise wiederherstellen](help:user.profile.settings.restore-hints) · [Sich zurechtfinden](help:user.start.navigation)
 
-### Einen Space mit dem Einrichtungsfragebogen vorbereiten
+### Ein Unternehmen mit der Einrichtungsführung der App einrichten
 
 **Zielgruppe:** Inhaber
 
-Sie stehen kurz davor, einen Space zu eröffnen, und müssen viele Entscheidungen treffen: wie eine Buchung aussieht, was ein Monat kostet, was eine Rechnung enthalten muss. Der Einrichtungsfragebogen lässt Sie alle auf einmal treffen, vor dem Start, auf einem großen Bildschirm und, wenn Sie möchten, gemeinsam mit Ihrer Steuerberatung oder Ihrem Vorstand.
+Richten Sie Ihr Unternehmen direkt in DesKilo ein. Die Einrichtungsführung passt sich der Art des Unternehmens, den gewählten Funktionen und den gespeicherten Einstellungen an.
 
 **Schritte**
 
-1. Öffnen Sie den Fragebogen im Browser: [setup.html](https://fdittgen-png.github.io/deskilo/setup.html). Es ist nichts zu installieren und kein Konto nötig.
-2. Beantworten Sie die Schritte der Reihe nach: *Identität*, *Funktionen*, *Verfügbarkeit*, *Raumplan*, *Abonnements*, *Rechtliche Identität und USt*, *Leistungen und Zubehör*, *Zahlungsanweisungen*, *Rollen und Freigaben*, *Mitglieder und Einladungen*. Jeder Schritt fragt nur, was Ihre früheren Antworten möglich machen.
-3. Lesen Sie die *Funktionsübersicht* und entfernen Sie das Häkchen bei dem, was Sie nicht möchten: Diese Funktion bleibt in der App ausgeschaltet und nichts dazu wird exportiert.
-4. Beheben Sie bei *Prüfen und exportieren* die blockierenden Punkte und tippen Sie dann auf **XML exportieren**.
-5. Öffnen Sie in der App die Workspace-Einstellungen und wählen Sie **Workspace importieren (XML)**, um die Einstellungen, das Zubehör und den Raumplan anzulegen.
-6. Bewahren Sie die Datei auf. *Datei laden…* bringt Ihre Antworten später zurück, und **Zurücksetzen** beginnt von vorn.
+1. Legen Sie Ihren Space in der App an oder öffnen Sie ihn.
+2. Öffnen Sie die Einrichtungsführung über das Menü des Space.
+3. Wählen Sie das passende Ziel und sehen Sie sich die nötigen Aufgaben an.
+4. Folgen Sie der empfohlenen Aktion, nehmen Sie die betreffenden Einstellungen vor und speichern Sie sie.
+5. Prüfen Sie die Bereitschaft und klären Sie blockierte oder ungeprüfte Aufgaben, bevor Sie den echten Betrieb aufnehmen.
 
 **Gut zu wissen**
 
-- Ihre Antworten werden in Ihrem eigenen Browser gespeichert und nirgendwohin gesendet. Sie können den Tab schließen und später wiederkommen.
-- Die Datei ist reiner Text: Lassen Sie Token und Schlüssel leer und tragen Sie sie stattdessen in der App ein.
-- Jede Frage sagt, wo die Einstellung in der App liegt, sodass Sie den Rest Bildschirm für Bildschirm abschließen können.
-- Es zu überspringen kostet nichts: Jede Antwort ist eine Einstellung, die Sie später in der App vornehmen oder ändern können.
+- Der Fortschritt zeigt die gespeicherte Konfiguration, nicht den bloßen Besuch einer Aufgabe.
+- Die Aufgaben hängen von der Art des Unternehmens, den aktivierten Prozessen und den Berechtigungen ab.
+- Die Online-Einrichtungsanleitung ist Dokumentation, kein eigenes Konfigurationsformular.
 
 **Siehe auch:** [Einen Workspace erstellen](help:user.start.create) · [Den Space importieren (XML)](help:user.workspace.export.space-import)
 
@@ -3623,7 +3621,7 @@ Schalten Sie **Offline verkaufen, nur bar** ein (die Funktion Kassensitzungen wi
 
 Die Kasse sucht ihre Verbindung von selbst wieder, **Verbindung jetzt suchen** tut es sofort. Ist die Verbindung zurück, werden die Verkäufe der Reihe nach gesendet, jeder unter der Nummer, mit der er entstand; ein bereits empfangener Verkauf wird also nie doppelt gezählt. Die Kasse sagt dann, wie viele erfasst wurden und, für jeden vom Server abgelehnten Verkauf, warum (zum Beispiel: der Preis hat sich stärker geändert als erlaubt, oder der Artikel wird nicht mehr verkauft); das Bargeld eines abgelehnten Verkaufs bleibt in der Kassenzählung. Wurde die Sitzung inzwischen geschlossen, sagt die Kasse: „Die Sitzung wurde geschlossen: Diese Verkäufe bleiben für eine Leitung auf dem Gerät.“ Die Verkäufe bleiben auf dem Gerät, bis eine Leitung sie bearbeitet hat.
 
-Drei Einstellungen des Betriebs begrenzen, was angenommen wird: **Längste Offline-Zeit (Minuten)**, **Höchstzahl Offline-Verkäufe je Kassensitzung** und **Erlaubte Preisabweichung offline (%)**. Sind die Offline-Daten des Geräts nicht lesbar, wird offline nichts verkauft, bis eine Leitung entscheidet; **Offline-Daten verwerfen** verwirft sie nach einer Warnung, denn noch nicht gesendete Verkäufe gehen endgültig verloren.
+Drei Einstellungen des Betriebs begrenzen, was angenommen wird: **Längste Offline-Zeit (Minuten)**, **Höchstzahl Offline-Verkäufe je Kassensitzung** und **Erlaubte Preisabweichung offline (%)**. Sind die Offline-Daten des Geräts nicht lesbar, wird offline nichts verkauft, und die Kasse sagt, warum. Daten einer neueren Version der App warten, bis die App aktualisiert ist: Nichts wird verworfen. Hat der Speicher des Geräts nicht geantwortet, versucht **Erneut lesen** es noch einmal. Lesbare, aber nicht stimmige Daten repariert eine Leitung mit **Offline-Daten reparieren**: Jeder unterscheidbare Verkauf bleibt einmal erhalten und wird gesendet, zwei verschiedene Verkäufe unter einer Nummer werden zurückgehalten. Gar nicht lesbare Daten verwirft eine Leitung mit **Offline-Daten verwerfen**, nach einer Warnung: Die Verkäufe darin werden nicht gesendet. Vor einer Reparatur oder einem Verwerfen werden die Daten so, wie sie waren, mit der entscheidenden Person auf dem Gerät beiseitegelegt; ist dafür kein Platz, wird nichts verworfen. Reparieren oder verwerfen kann nur, wer die Kassen gestalten darf; eine Kassenkraft erfährt, dass eine Leitung entscheidet.
 
 ### Belege und Kartenantworten an der Kasse
 
@@ -5141,7 +5139,7 @@ Sie möchten, dass Mitglieder sich mit dem Antippen einer Karte einchecken, ohne
 - Die Badge-Verwaltung lässt Sie auch einen **Neuer Badge** ausstellen, einen **Widerrufen** und **Als PDF speichern** zum Drucken. Ein widerrufenes Badge lässt sich endgültig löschen.
 - **Meldet mich an** ist standardmäßig aus: Ein Badge, das Sie eincheckt, meldet Sie nicht an, bis das Mitglied es wählt.
 - Jedes Mitglied kann sein eigenes Badge auch in seinen persönlichen Einstellungen erstellen.
-- Sicherheit der Badge-Anmeldung: Fehlgeschlagene PIN-Versuche aller Karten eines Workspaces teilen ein Limit, standardmäßig 50 innerhalb des Sperrfensters (standardmäßig 15 Minuten). In den Workspace-Einstellungen → Sicherheit kann ein Eigentümer das Limit auf 1–50 senken. Sobald es erreicht ist, pausiert die Badge-Anmeldung, bis die Versuche aus dem Zeitfenster fallen; Eigentümer erhalten eine Warnung in den Ereignissen. Andere Workspaces bleiben verfügbar. Der Fragebogen hält das gewählte Limit als Antwort zur Eingabe in der App fest.
+- Sicherheit der Badge-Anmeldung: Fehlgeschlagene PIN-Versuche aller Karten eines Workspaces teilen ein Limit, standardmäßig 50 innerhalb des Sperrfensters (standardmäßig 15 Minuten). In den Workspace-Einstellungen → Sicherheit kann ein Eigentümer das Limit auf 1–50 senken. Sobald es erreicht ist, pausiert die Badge-Anmeldung, bis die Versuche aus dem Zeitfenster fallen; Eigentümer erhalten eine Warnung in den Ereignissen. Andere Workspaces bleiben verfügbar.
 - Beim Verwalten der Badges eines Mitglieds erscheint ein Hinweis zur PIN-Erneuerung, wenn die erfasste Länge unter dem aktuellen Minimum liegt oder unbekannt ist, weil die PIN vor der Längenerfassung gesetzt wurde. Ältere PINs bleiben bis zur Änderung durch ihren Inhaber gültig; die Verwaltung zeigt weder PIN noch Hash an.
 
 **Siehe auch:** [Ein Wand-Tablet für den Check-in](help:user.kiosk.mode)
@@ -7741,6 +7739,7 @@ Assistenten werden in Schichten freigegeben, damit eine Person nicht allein eine
 - Die Freigabe läuft ab; der Bildschirm nennt die verbleibenden Tage, und Sie fragen erneut an.
 - Eine bestätigte Anfrage folgt weiterhin den Validierungsregeln des Workspace.
 - Gibt es keine andere Datenbankadministratorin, gibt der Betreiber den Zugang mit einer Begründung für bis zu 30 Tage frei.
+- Unter **Adresse des Aufrufers** gibt der Betreiber an, welcher Anfrage-Header die Adresse eines Besuchers der Verfügbarkeitssuche nennt: **Hinter Cloudflare**, **Eigener Proxy** oder **Keiner**. Das Limit pro Besucher liest nur diesen Header; mit **Keiner** gilt nur die Obergrenze jedes Unternehmens.
 
 **Siehe auch:** [Was Assistenten dürfen](help:user.advanced.assistants-policy)
 
@@ -8209,9 +8208,7 @@ Nur die Stufe *Öffnen* ist zum Start nötig. Sie können nach jeder Stufe aufh�
 
 *Zwei Begleiter*
 
-- **Die Einrichtungsseite** (`setup.html`) lässt Sie alles in Ihrem Browser vorbereiten, bevor Sie die App anfassen: Die Antworten bleiben im Browser gespeichert, nichts wird irgendwohin gesendet, und Sie können eine Datei exportieren, die die App einliest. Hier können Sie am besten gemeinsam mit Ihrer Steuerberatung nachdenken. Siehe [Einen Space mit dem Einrichtungsfragebogen vorbereiten](help:user.start.questionnaire).
-
-![](assets/help/images/setup-guide-wizard.de.b8fa17aa9.jpg)
+- **Die Einrichtungsführung der App** lässt Sie Ihr Unternehmen direkt in DesKilo einrichten. Folgen Sie den empfohlenen Aufgaben und prüfen Sie die Bereitschaft anhand der gespeicherten Einstellungen. Siehe [Ein Unternehmen mit der Einrichtungsführung der App einrichten](help:user.start.questionnaire).
 
 - **Der Demobereich** lässt Sie zuerst üben, ohne dass etwas Echtes auf dem Spiel steht. Siehe [Der Demobereich](help:user.advanced.demo).
 
@@ -8466,7 +8463,7 @@ Sie möchten die Fakten griffbereit haben, damit die Einrichtung Minuten statt T
 - Sie können ohne rechtliche Identität und Bankdaten öffnen; vor der ersten Rechnung brauchen Sie beides.
 - Zeichnen Sie die Skizze zuerst auf Papier. Die App zeichnet Etagen, Räume, Tische und Plätze; einen Plan, den Sie sich schon überlegt haben, geben Sie schneller ein.
 
-**Siehe auch:** [Einen Space mit dem Einrichtungsfragebogen vorbereiten](help:user.start.questionnaire)
+**Siehe auch:** [Die Einrichtungsfragen in der App beantworten](help:setup.features.profiles)
 
 ### Entscheidungen, die sich schwer rückgängig machen lassen
 
@@ -8842,7 +8839,7 @@ Zum Zeitpunkt dieses Textes stehen die meisten Funktionen auf **Nicht bewertet**
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
-Wählen Sie den Funktionsumfang mit den Fragen zu Buchungen, Geld und täglichem Betrieb. Prüfen und Übernehmen bleiben beim Scrollen sichtbar. Prüfen Sie die Anzahl der betroffenen Einstellungen und ihre konkreten Folgen vor dem Übernehmen; allein das Antworten ändert den Arbeitsbereich nicht. Detaillierte Prozessstufen und Schnellstarts stehen im erweiterten Abschnitt. Eine bewusst gewählte Stufe bleibt beim Beantworten weiterer Fragen erhalten; mit der Aktion für empfohlene Stufen kehren Sie zu den Empfehlungen zurück. „Noch nicht sicher“ behält die bisherige Antwort bei und verhindert das Übernehmen, bis Sie sie geklärt haben; diese Wahl wird mit Ihren Antworten gespeichert. Eine Antwort, die Sie nicht selbst gegeben haben, nennt unter ihrer Frage ihre Herkunft (angenommen nach dem, was das Unternehmen schon tut, beantwortet, bevor Antworten ihre Herkunft behielten, vorgeschlagen von Ihrer Art von Unternehmen oder aus den eigenen Angaben des Unternehmens gelesen), bis Sie sie bestätigen oder ändern. Sobald Sie das Umsatzsteuerregime auf der Seite der rechtlichen Identität gespeichert haben, beantwortet es, ob das Unternehmen umsatzsteuerpflichtig ist. Antworten aus einer Datei (etwa aus dem Offline-Fragebogen) kommen zum Bestätigen an, nie als Ihre eigenen. Der Offline-Fragebogen verwendet dieselbe Regel und sperrt den Export bei ungeklärten Antworten.
+Wählen Sie den Funktionsumfang mit den Fragen zu Buchungen, Geld und täglichem Betrieb. Prüfen und Übernehmen bleiben beim Scrollen sichtbar. Prüfen Sie die Anzahl der betroffenen Einstellungen und ihre konkreten Folgen vor dem Übernehmen; allein das Antworten ändert den Arbeitsbereich nicht. Detaillierte Prozessstufen und Schnellstarts stehen im erweiterten Abschnitt. Eine bewusst gewählte Stufe bleibt beim Beantworten weiterer Fragen erhalten; mit der Aktion für empfohlene Stufen kehren Sie zu den Empfehlungen zurück. „Noch nicht sicher“ behält die bisherige Antwort bei und verhindert das Übernehmen, bis Sie sie geklärt haben; diese Wahl wird mit Ihren Antworten gespeichert. Eine Antwort, die Sie nicht selbst gegeben haben, nennt unter ihrer Frage ihre Herkunft (angenommen nach dem, was das Unternehmen schon tut, beantwortet, bevor Antworten ihre Herkunft behielten, vorgeschlagen von Ihrer Art von Unternehmen oder aus den eigenen Angaben des Unternehmens gelesen), bis Sie sie bestätigen oder ändern. Sobald Sie das Umsatzsteuerregime auf der Seite der rechtlichen Identität gespeichert haben, beantwortet es, ob das Unternehmen umsatzsteuerpflichtig ist. Antworten aus einer Datei (etwa aus einer importierten Workspace-Datei) kommen zum Bestätigen an, nie als Ihre eigenen.
 
 Sie möchten nicht hundert Dinge entscheiden. Hier sind drei realistische Ausgangspunkte; jeder nennt genau, was an ist. Wählen Sie den nächstliegenden und passen Sie ihn dann an.
 
@@ -8859,7 +8856,7 @@ Eine Stufe ist ein Schritt innerhalb eines Prozesses; eine Ergänzung ist eine F
 - **Zuerst nötig.** Eine Ergänzung, deren übergeordnete Funktion aus bleibt, wird nicht angewendet; sie nennt, was zuerst nötig ist.
 - **Frühere Entscheidungen.** Ein Bereich, eine Datei oder eine Vorlage aus der Zeit vor den Ergänzungen behält alles: Ihre Stufen werden so gelesen, wie sie damals gemeint waren, samt ihrer Ergänzungen, und ein Schnellstart schaltet diese Ergänzungen mit den Stufen ein.
 - **Der Assistent.** Ein verbundener Assistent kann eine Ergänzung ebenfalls umschalten, über ihren Namen; wie bei den Stufen bestätigen Sie die Änderung zuerst in der App.
-- **Dateien.** Der Offline-Fragebogen schreibt den Zustand jeder Ergänzung in seine Datei; eine dieser App-Version unbekannte Ergänzung bleibt, wie sie ist.
+- **Dateien.** Eine importierte Workspace-Datei nennt den Zustand jeder Ergänzung; eine dieser App unbekannte Ergänzung bleibt, wie sie ist.
 
 ### Ein paar gemeinsame Plätze
 
@@ -9825,7 +9822,7 @@ Sie möchten wissen, was die Umsatzsteuer von Ihnen verlangt, bevor Sie sie eins
 - Der Server berechnet jede Voranmeldung aus Ihren Rechnungen, Zahlungseingängen und Steuerzeitpunkten. Geben Sie sie selbst beim Finanzamt ab und markieren Sie sie dann mit der Referenz der Eingangsbestätigung als abgegeben: Die App übermittelt nichts.
 - Wählen Sie unter **Voranmeldungszeitraum** in der rechtlichen Identität, wie oft Sie melden. Ein abgegebener Zeitraum ist gesperrt: Was sich darin später ändert, wird in der nächsten Meldung als Berichtigung erklärt.
 - Das Journal der Voranmeldungen hat einen eigenen Nummernkreis.
-- Im Einrichtungsfragebogen sagt ein Satz von 0 %, ob er **Nullsatz**, **Steuerbefreit** oder **Nicht steuerbar** ist; ein befreiter oder nicht steuerbarer Satz wählt seinen **Befreiungsgrund** aus einer Liste; jede Leistung wählt einen der Sätze, und zwei Sätze tragen nie denselben Namen. Der Export wartet, bis jede Leistung ihren Satz hat.
+- Beim MwSt.-Satz sagt ein Satz von 0 %, ob er **Nullsatz**, **Steuerbefreit** oder **Nicht steuerbar** ist; ein befreiter oder nicht steuerbarer Satz wählt seinen **Befreiungsgrund** aus einer Liste; jede Leistung wählt einen der Sätze, und zwei Sätze tragen nie denselben Namen.
 
 **Siehe auch:** [Steuerregime](help:user.money.vat.regime) · [Wann die Umsatzsteuer fällig wird](help:user.money.vat.due)
 

@@ -60,6 +60,7 @@ mixin FakeWorkspaceMembers on FakeWorkspaceState
   }) async {
     joinDecisions[memberId] = approve;
     joinComments[memberId] = comment;
+    if (await decideJoinRequest?.call(memberId, approve: approve) ?? false) return;
     final i = otherMembers.indexWhere((m) => m.id == memberId);
     if (i != -1) {
       otherMembers[i] = otherMembers[i].copyWith(

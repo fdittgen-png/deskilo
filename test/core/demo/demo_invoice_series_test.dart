@@ -10,6 +10,7 @@ import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_newcomers_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_practice_seed.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
@@ -92,7 +93,7 @@ void main() {
       kind: InvoiceKind.usage,
     );
     final issued = money.invoices.singleWhere((i) => i.id == id);
-    expect(issued.totalCents, -demoReleasedPackCents, reason: 'the pack paid, then released and credited back');
+    expect(issued.totalCents, -demoReleasedPack.priceCents, reason: 'the pack paid, then released and credited back');
     expect(issued.isCreditNote, isTrue);
     expect(issued.number, expected, reason: 'a negative month is numbered as a credit note');
     expect(issued.number, isNot(startsWith('INV-')));
@@ -142,7 +143,7 @@ void main() {
     expect(counters, [for (var n = 1; n <= counters.length; n++) n], reason: 'still one gapless series');
   });
 
-  test('#4833 the practice invoices the member reviewed under its own series, never a test placeholder', () async {
+  test('#4833 the practice invoices the client reviewed under its own series, never a test placeholder', () async {
     final practice = fixture.space(DemoSpaceKey.practice).money;
     final now = practice.clock();
     final last = DateTime(now.year, now.month - 1);
@@ -150,7 +151,7 @@ void main() {
     expect(next, startsWith('PRACTICE-'), reason: 'the series its 180 seeded invoices were numbered by');
     final invoiceId = await practice.invoiceCommands.createInvoice(
       workspaceId: demoPracticeSpaceId,
-      memberId: 'member-1',
+      memberId: demoPracticeNewClient, // last month's one invoice to issue: the owner is not her own client
       period: yearMonth(last.year, last.month),
     );
     final issued = practice.invoices.firstWhere((i) => i.id == invoiceId);

@@ -149,7 +149,7 @@ Usted quiere tener los datos a mano para que configurar lleve minutos y no días
 - Puede abrir sin la identidad legal ni los datos bancarios; los necesitará antes de la primera factura.
 - Haga primero el croquis en papel. La aplicación dibuja plantas, salas, mesas y asientos; es más rápido introducir un plano que ya ha pensado.
 
-**Véase también:** [Preparar un espacio con el cuestionario de configuración](help:user.start.questionnaire)
+**Véase también:** [Responder a las preguntas de configuración en la aplicación](help:setup.features.profiles)
 
 <!-- anchor: setup.before.permanent -->
 ### Decisiones difíciles de deshacer

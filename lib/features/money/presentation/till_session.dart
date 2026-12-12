@@ -56,7 +56,9 @@ class TillSession {
   Future<void> cacheOfflinePrices(List<TillKey> keys) => _offlineMode.cachePrices(keys);
   Future<void> reconnect({bool force = false}) => _offlineMode.reconnect(force: force);
   void dismissOfflineReport() => _offlineMode.dismissReport();
-  Future<void> discardOfflineStore() => _offlineMode.discardStore();
+  Future<void> discardOfflineStore({String? decidedBy}) => _offlineMode.discardStore(decidedBy: decidedBy);
+  Future<void> repairOfflineStore({String? decidedBy}) => _offlineMode.repairStore(decidedBy: decidedBy);
+  Future<void> readOfflineStoreAgain() => _offlineMode.readAgain();
 
   /// Every act runs after the one before it: two taps never send the same receipt and revision, and the answer of a sale
   /// is never dropped for a tap that came after it.

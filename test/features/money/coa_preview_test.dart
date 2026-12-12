@@ -62,7 +62,7 @@ void main() {
     });
 
     test('every supported country resolves to a chart with all roles', () {
-      // The 14 countries the setup questionnaire offers.
+      // 14 countries a space can be set up in.
       for (final country in [
         'FR', 'DE', 'BE', 'ES', 'IT', 'LU', 'CH', 'AT',
         'NL', 'PT', 'GB', 'NO', 'US', 'CA',

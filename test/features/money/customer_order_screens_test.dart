@@ -145,7 +145,11 @@ Future<void> _more(WidgetTester tester, String key) async {
 }
 
 /// [key] among the buttons of the page's bottom bar.
-Finder _inBar(String key) => find.descendant(of: find.byType(BottomActionBar), matching: find.byKey(ValueKey(key)));
+/// [key] among the page's actions: the bottom bar's on a phone, the page bar's main action at the desk (#4795).
+Finder _inBar(String key) => find.descendant(
+  of: find.byWidgetPredicate((w) => w is BottomActionBar || w is AppBar),
+  matching: find.byKey(ValueKey(key)),
+);
 
 void main() {
   testWidgets('the list shows each order with its number, state and the amount its confirmed revision froze', (

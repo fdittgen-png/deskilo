@@ -1,6 +1,6 @@
 ---
 name: deskilo-documentation
-description: How DesKilo's user documentation is made — the one anchor id that is a help symbol, a guide heading comment, a screenshot and its crops; the four guide families in five languages under docs/wiki and the generated assets/help; writing a guide section (facts from the app, image slots); help symbols, topic needles and help-card hosts; the screenshot pipeline (tool/media.dart, English, Demo workspace, no personal data); the doc lints. Trigger for any change to docs/wiki, assets/help, documentation images, HelpDot/HelpAnchor/HelpHint, or the help links of web/setup.html — and before running any /doc-* command. Not for ADRs or code comments.
+description: How DesKilo's user documentation is made — the one anchor id that is a help symbol, a guide heading comment, a screenshot and its crops; the four guide families in five languages under docs/wiki and the generated assets/help; writing a guide section (facts from the app, image slots); help symbols, topic needles and help-card hosts; the screenshot pipeline (tool/media.dart, English, Demo workspace, no personal data); the doc lints. Trigger for any change to docs/wiki, assets/help, documentation images, HelpDot/HelpAnchor/HelpHint — and before running any /doc-* command. Not for ADRs or code comments.
 ---
 # Documentation and help (DesKilo)
 
@@ -63,9 +63,7 @@ describes in one section, more only where the guide has a section per part.
    fills them without touching a sentence. Never an `<img>` to a file that does not
    exist (`help_screen_test`). Whole-form stitches live inside `<details>`, which
    `build_help` strips.
-5. **Five languages**, prose translated, structure identical; a parameter with a help
-   symbol in the app carries one in `web/setup.html` too: its `HELP` row (`web/setup_params.js`) names the anchor, and
-   the page links the guide site's section (`guide/<lang>.html#<anchor>`).
+5. **Five languages**, prose translated, structure identical.
 6. **Check** (below), then one PR per module; body: the module, the new anchors, the
    image slots still empty. Mirror the wiki with `/doc-wiki` after the merge.
 

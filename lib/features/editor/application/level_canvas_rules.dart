@@ -111,6 +111,13 @@ GridRect? selectionRectOf(
 }
 
 /// What a tap on [cell] hits, topmost first: seat, desk, office, image.
+/// #4878 -- the kind of the plan's element [id] (a seat, a desk or an office), or null when the plan has none.
+ElementKind? elementKindOf(FloorPlan plan, String id) => plan.seats.any((s) => s.id == id)
+    ? ElementKind.seat
+    : plan.desks.any((d) => d.id == id)
+        ? ElementKind.desk
+        : plan.offices.any((o) => o.id == id) ? ElementKind.office : null;
+
 (ElementKind, String)? hitAt(FloorPlan plan, CanvasCell cell) {
   final seat = plan.seatAtCell(cell.x, cell.y);
   if (seat != null) return (ElementKind.seat, seat.id);

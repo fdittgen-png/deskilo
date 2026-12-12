@@ -3,9 +3,9 @@
 **DesKilo — your space, working together.** *Other languages: [Français](Guide-utilisateur) · [Deutsch](Benutzerhandbuch) · [Español](Guia-de-usuario) · [Italiano](Guida-utente).*
 
 <!-- anchor: user.guide.about -->
-## A coworking space run by the people who use it
+## Independent businesses, connected people
 
-Picture a room where freelancers, makers and small teams share tables, a kettle and a Wi-Fi password — and the only things anyone has to ask are *where can I sit today, what do I owe, and who needs to say yes?* DesKilo answers those three questions for communities that run their own space.
+DesKilo is configurable ERP software for freelancers, grocery stores, shops, yoga and fitness studios, language schools, coworking, rentals, parking and small organizations with sites in different countries. A workspace represents a business, with optional sites and resources. Me Space connects personal activities across businesses without merging their records or permissions. Depending on configuration, businesses manage classes, bookings, purchasing, inventory, till sales and finances.
 
 - **Know where you can sit.** A live floor plan, bookings by half-day or by the hour, check-in and check-out, a shared calendar.
 - **Know what you owe.** One honest account per member: subscription, extra days, shared expenses, payments, statements and invoices — the same figures for the member and for the person who runs the space.

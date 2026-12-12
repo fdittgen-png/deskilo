@@ -3,9 +3,9 @@
 **DesKilo — your space, working together.** *Other languages: [Français](Guide-utilisateur) · [Deutsch](Benutzerhandbuch) · [Español](Guia-de-usuario) · [Italiano](Guida-utente).*
 
 <!-- anchor: user.guide.about -->
-## A coworking space run by the people who use it
+## Independent businesses, connected people
 
-Picture a room where freelancers, makers and small teams share tables, a kettle and a Wi-Fi password — and the only things anyone has to ask are *where can I sit today, what do I owe, and who needs to say yes?* DesKilo answers those three questions for communities that run their own space.
+DesKilo is configurable ERP software for freelancers, grocery stores, shops, yoga and fitness studios, language schools, coworking, rentals, parking and small organizations with sites in different countries. A workspace represents a business, with optional sites and resources. Me Space connects personal activities across businesses without merging their records or permissions. Depending on configuration, businesses manage classes, bookings, purchasing, inventory, till sales and finances.
 
 - **Know where you can sit.** A live floor plan, bookings by half-day or by the hour, check-in and check-out, a shared calendar.
 - **Know what you owe.** One honest account per member: subscription, extra days, shared expenses, payments, statements and invoices — the same figures for the member and for the person who runs the space.
@@ -62,7 +62,7 @@ Every section answers one question — *"how do I…?"* — and opens with the p
 <!-- anchor: user.start.overview -->
 ## Getting started
 
-DesKilo is where a community that shares a workspace books its places, keeps its memberships and settles what is owed. This chapter takes you from the first launch to a space you can work in.
+DesKilo helps small businesses and independent professionals manage configured workflows: sales, stock, purchases, classes, appointments, rentals, bookings and finances. This chapter introduces your personal account and business workspaces.
 
 In this chapter:
 - [What DesKilo is and who does what](#what-deskilo-is-and-who-does-what)
@@ -77,14 +77,14 @@ In this chapter:
 - [Profiles: one account, several spaces](#profiles-one-account-several-spaces)
 - [Find your way around](#find-your-way-around)
 - [The Get started card and the tips](#the-get-started-card-and-the-tips)
-- [Prepare a space with the setup questionnaire](#prepare-a-space-with-the-setup-questionnaire)
+- [Configure a business with the in-app setup guide](#configure-a-business-with-the-in-app-setup-guide)
 
 <!-- anchor: user.start.what-is -->
 ### What DesKilo is and who does what
 
 **Audience:** Everyone
 
-You want to know what the app is for and what you may do in it. DesKilo answers three everyday questions of a shared workspace: where can I work, what do I owe, and who needs to approve this. Around the spaces sits **Me**, your own account, which follows you into every space you belong to.
+You want to know what the app is for and what you may do in it. A workspace represents a business, not necessarily a building. A grocery store, freelancer, yoga studio, language school or coworking operator selects the processes it needs. A small organization may have sites in different countries. **Me** connects your personal activities across businesses: for example, an independent teacher may run a business, teach for a studio and rent a coworking desk. Business records and permissions remain separate.
 
 <p><img src="images/user-start-what-is.en.b8fa17aa9.jpg" width="280"></p>
 
@@ -266,7 +266,7 @@ You were given a workspace ID, a QR code or an invitation message, and you want 
 
 **Audience:** Everyone
 
-You run a community and want a space of your own. You become its owner at once.
+You run a small business or community and want a workspace of your own. You become its owner at once.
 
 <p><img src="images/user-start-create.en.b8fa17aa9.jpg" width="280"></p>
 
@@ -288,7 +288,7 @@ You run a community and want a space of your own. You become its owner at once.
 - If the answer is lost on the way, the app keeps your entries and offers **Retry as sent**, so you never create the space twice.
 - The new space opens as soon as it exists. Setting it up is covered in the owner chapters.
 
-**See also:** [Prepare a space with the setup questionnaire](#prepare-a-space-with-the-setup-questionnaire) · [The workspace ID](#the-workspace-id)
+**See also:** [Configure a business with the in-app setup guide](#configure-a-business-with-the-in-app-setup-guide) · [The workspace ID](#the-workspace-id)
 
 <!-- anchor: user.start.find -->
 ### Find a workspace
@@ -513,27 +513,25 @@ You open a space and are not sure what to do first. The **Get started** card nam
 **See also:** [Restore the hints](#restore-the-hints) · [Find your way around](#find-your-way-around)
 
 <!-- anchor: user.start.questionnaire -->
-### Prepare a space with the setup questionnaire
+### Configure a business with the in-app setup guide
 
 **Audience:** Owner
 
-You are about to open a space and have many decisions to make: what a booking looks like, what a month costs, what an invoice must say. The setup questionnaire lets you make them all at once, before you start, on a big screen and with your accountant or your board if you like.
+Configure your business directly in DesKilo. The setup guide adapts to the business kind, selected features and saved settings.
 
 **Steps**
 
-1. Open the questionnaire in a browser: [setup.html](https://fdittgen-png.github.io/deskilo/setup.html). There is nothing to install and no account.
-2. Answer the steps in order: *Identity*, *Features*, *Availability*, *Floor plan*, *Subscriptions*, *Legal identity and VAT*, *Services and accessories*, *Payment instructions*, *Roles and validations*, *Members and invitations*. Each step only asks what your earlier answers make possible.
-3. Read the *Feature summary* and untick what you do not want: that feature starts switched off in the app and nothing about it is exported.
-4. On *Check and export*, fix the blocking items, then tap **Export XML**.
-5. In the app, open the workspace settings and choose **Import workspace (XML)** to create the settings, accessories and floor plan.
-6. Keep the file. *Load file…* brings your answers back later, and **Reset** starts over.
+1. Create or open your workspace in the app.
+2. Open the setup guide from the workspace menu.
+3. Choose the relevant business goal and review the required tasks.
+4. Follow the recommended action to configure the relevant settings and save them.
+5. Review readiness and resolve blocked or unverified tasks before starting real operations.
 
 **Good to know**
 
-- Your answers are saved in your own browser and sent nowhere. You can close the tab and come back.
-- The file is plain text: leave tokens and keys empty and type them in the app instead.
-- Each question says where the setting lives in the app, so you can finish the rest screen by screen.
-- Skipping it costs nothing: every answer is a setting you can make or change later in the app.
+- Progress reflects saved configuration, not merely visiting a task.
+- Tasks depend on the business kind, enabled processes and permissions.
+- The online Setup Guide is documentation, not a separate configuration form.
 
 **See also:** [Create a workspace](#create-a-workspace) · [Import the space (XML)](#import-the-space-xml)
 
@@ -3802,7 +3800,7 @@ Turn on **Selling offline, cash only** (it needs the till sessions feature). Whe
 
 The till looks for its connection again by itself, and **Look for the connection now** does it at once. When the connection is back, the sales are sent in order, each under the number it was made with, so a sale already received is never counted twice. The till then says how many were recorded and, for each sale the server refused, why (for example the price changed beyond what is allowed, or the item is no longer sold); the cash of a refused sale stays in the drawer count. If the session was closed meanwhile, the till says: "The session was closed: these sales stay on the device for a manager." The sales stay on the device until a manager has dealt with them.
 
-Three settings of the business bound what is accepted: **Longest offline period (minutes)**, **Most offline sales per till session** and **Price difference allowed offline (%)**. If the offline data of the device cannot be read, nothing is sold offline until a manager decides; **Discard the offline data** drops it after a warning, because sales not yet sent are lost for good.
+Three settings of the business bound what is accepted: **Longest offline period (minutes)**, **Most offline sales per till session** and **Price difference allowed offline (%)**. If the offline data of the device cannot be read, nothing is sold offline, and the till says why. Data written by a newer version of the app waits for the app to be updated: nothing is dropped. If the device's storage did not answer, **Read again** tries once more. Data that can be read but does not add up is repaired by a manager with **Repair the offline data**: every sale that can be told apart is kept once and sent, and two different sales under one number are held back. Data that cannot be read at all is dropped by a manager with **Discard the offline data**, after a warning: the sales in it are not sent. Before a repair or a discard, the data is kept aside on the device as it was, with who decided; if there is no room for that copy, nothing is dropped. Only someone who may lay out the tills repairs or discards; a cashier is told that a manager decides.
 
 <!-- anchor: user.money.till.receipts -->
 ### Receipts and card answers at the till
@@ -5403,7 +5401,7 @@ You want members to check in by tapping a card, with no phone.
 - The badge manager also lets you issue a **New badge**, **Revoke** one, and **Save as PDF** for printing. A revoked badge can be deleted for good.
 - **Signs me in** is off by default: a badge that checks you in does not log you in until the member chooses to.
 - Each member can also make their own badge in their personal settings.
-- Badge sign-in security: failed PIN attempts across all cards of the workspace share a ceiling, 50 by default during the badge lockout window (15 minutes by default). Workspace settings → Security lets an owner tighten the ceiling to 1–50. Reaching it pauses badge sign-in until attempts leave that window and sends the owners an alert in Events. Other workspaces keep working. The setup questionnaire records the chosen ceiling as an answer to enter in the app.
+- Badge sign-in security: failed PIN attempts across all cards of the workspace share a ceiling, 50 by default during the badge lockout window (15 minutes by default). Workspace settings → Security lets an owner tighten the ceiling to 1–50. Reaching it pauses badge sign-in until attempts leave that window and sends the owners an alert in Events. Other workspaces keep working.
 - When you manage a member’s badges, a notice asks for a PIN refresh if its recorded length is below the current minimum or its length is unknown because it was set before length tracking. Older PINs keep working until their owner changes them; the badge manager never reveals the PIN or its hash.
 
 **See also:** [A wall tablet for check-in](#kiosk-mode-a-wall-tablet-for-check-in)
@@ -8191,6 +8189,7 @@ Assistants are approved in layers, so a person cannot switch one on alone.
 - Approval expires; the screen tells you the days left and you ask again.
 - A confirmed request still follows the workspace's validation rules.
 - With no other database administrator, the operator approves access, with a reason, for up to 30 days.
+- Under **Caller address**, the operator states which request header names a visitor of the availability search: **Behind Cloudflare**, **Own proxy** or **None**. The per-visitor limit reads only that header; with **None**, only each business's ceiling applies.
 
 **See also:** [What assistants may do](#what-assistants-may-do-in-a-workspace)
 

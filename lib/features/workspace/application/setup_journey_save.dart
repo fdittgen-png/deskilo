@@ -36,8 +36,8 @@ Future<void> saveSetupJourney(
   }
 }
 
-/// #2868 — the workspace import keeps the `<profile>` of a file
-/// web/setup.html wrote as the workspace's journey: one save against the
+/// #2868 — the workspace import keeps the `<profile>` of an imported
+/// workspace file as the workspace's journey: one save against the
 /// version read just before. A file without a profile leaves the journey
 /// as it is. Answers someone else saved in between are kept, not
 /// overwritten: the import's features are applied either way.

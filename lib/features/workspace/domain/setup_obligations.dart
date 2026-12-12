@@ -7,8 +7,7 @@
 // it. Nothing here knows a country or a date: a country without rows has
 // none listed, and the owner is told to ask an accountant, never that
 // nothing applies. The answers never change because of these rows; they
-// explain the questions they belong to. `web/setup.html` shows the same
-// rows, written out from the bundled copy by `tool/build_setup_l10n.dart`.
+// explain the questions they belong to.
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:meta/meta.dart';
 import '../../../core/vat/tax_reference_active.dart';

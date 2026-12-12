@@ -3,6 +3,28 @@
   "@meTabHome": {
     "description": "Me layer bottom tab: the person's home with their spaces."
   },
+  "meTabToday": "Today",
+  "@meTabToday": {
+    "description": "Me's first destination in the dock and the bar: today's personal overview across every business (#4921)."
+  },
+  "meAvatarMenu": "Your account",
+  "@meAvatarMenu": {
+    "description": "The person's avatar in the Me dock and header, which opens the menu with the account, my data and help (#4921)."
+  },
+  "meDockHello": "Hey {name}",
+  "@meDockHello": {
+    "description": "The greeting at the head of the Me dock, by the person's first name (#4921): friendly and short.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ada"
+      }
+    }
+  },
+  "meDockHelloNoName": "Hey there",
+  "@meDockHelloNoName": {
+    "description": "The greeting at the head of the Me dock while the person has no name in their profile (#4921)."
+  },
   "meTabDiscover": "Discover",
   "@meTabDiscover": {
     "description": "Me layer bottom tab: find published spaces."
@@ -294,5 +316,101 @@
   "portalOpenMe": "Me: my account and my places",
   "@portalOpenMe": {
     "description": "Menu item on the account menu (globe) that opens the Me layer."
+  },
+  "meUpNextIn": "{count, plural, =0{starting now} one{in {count} min} other{in {count} min}}",
+  "@meUpNextIn": {
+    "description": "Today's Up next card: how soon the next booking starts, shown within the hour before it (#4921).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "meNeedsVerbPay": "Pay",
+  "@meNeedsVerbPay": {
+    "description": "The button on a Needs-you row for a document to pay: opens it with its payment (#4921)."
+  },
+  "meNeedsVerbView": "View",
+  "@meNeedsVerbView": {
+    "description": "The button on a Needs-you row for a request the person sent and that waits for a decision: opens it (#4921)."
+  },
+  "meNeedsVerbReply": "Reply",
+  "@meNeedsVerbReply": {
+    "description": "The button on a Needs-you row for a conversation with unread messages: opens it to reply (#4921)."
+  },
+  "meMoneyTitle": "Money",
+  "@meMoneyTitle": {
+    "description": "Title of the Money card on Me › Today (#4921)."
+  },
+  "meMoneyToReceive": "To receive",
+  "@meMoneyToReceive": {
+    "description": "Money card pill: what businesses still hold for the person (credit), per currency (#4921)."
+  },
+  "meMoneyNothingDue": "Nothing due",
+  "@meMoneyNothingDue": {
+    "description": "Money card, when every business answered and nothing is owed either way (#4921)."
+  },
+  "meMoneyUnavailable": "Unavailable: {names}",
+  "@meMoneyUnavailable": {
+    "description": "Money card: the businesses whose figures could not be read; never shown as zero (#4921).",
+    "placeholders": {
+      "names": {
+        "type": "String",
+        "example": "Limmat Cowork Zurich"
+      }
+    }
+  },
+  "meMoneyShowAll": "Show amounts",
+  "@meMoneyShowAll": {
+    "description": "The Money card's eye: shows every amount on the card, for this view only (#4921)."
+  },
+  "meMoneyHideAll": "Hide amounts",
+  "@meMoneyHideAll": {
+    "description": "The Money card's eye: hides every amount on the card again (#4921)."
+  },
+  "meMoneyOpen": "My finances",
+  "@meMoneyOpen": {
+    "description": "Money card link to Me › My data › Finances (#4921)."
+  },
+  "meSnoozeTomorrow": "Remind me tomorrow",
+  "@meSnoozeTomorrow": {
+    "description": "Button on a Needs-you row: hides the item until tomorrow on this device (#4921)."
+  },
+  "meSnoozed": "Moved to tomorrow",
+  "@meSnoozed": {
+    "description": "Notice after a Needs-you item was moved to tomorrow (#4921)."
+  },
+  "meSnoozeUndo": "Undo",
+  "@meSnoozeUndo": {
+    "description": "Action on the notice: brings the snoozed item back to Today (#4921)."
+  },
+  "meMeetingMoved": "Moved to {day}",
+  "@meMeetingMoved": {
+    "description": "Notice after a meeting was dragged to another day of Me › Calendar; offers Undo (#4921).",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Tue, Dec 16"
+      }
+    }
+  },
+  "meMeetingMoveNotYours": "Only its organiser can move this meeting",
+  "@meMeetingMoveNotYours": {
+    "description": "Notice when a meeting the person is only a guest of is dragged: only the organiser moves it (#4921)."
+  },
+  "meCalendarUndo": "Undo",
+  "@meCalendarUndo": {
+    "description": "Action on a Me › Calendar notice: takes the last move back (#4921)."
+  },
+  "meCalendarNewOn": "New meeting on {day}",
+  "@meCalendarNewOn": {
+    "description": "Name of the empty part of a day on the Me › Calendar week: tapping it sets a new meeting that day (#4921).",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Tue, Dec 16"
+      }
+    }
   }
 }

@@ -94,6 +94,7 @@ Set<String> _headers(WidgetTester tester) => {
     'Plan fee',
     'Open',
     'Plan and share',
+    // #4795 -- the state is a word in the person cell, no column of its own
     'Status',
   ])
     if (find.text(label.toUpperCase()).evaluate().isNotEmpty) label,
@@ -109,7 +110,6 @@ void main() {
       'Plan fee',
       'Open',
       'Plan and share',
-      'Status',
     });
     expect(find.text('bob@example.test'), findsOneWidget);
   });
@@ -119,7 +119,7 @@ void main() {
   ) async {
     await _open(tester, owner: false);
     // Absent, not empty: no header, and no chip that would filter on it.
-    expect(_headers(tester), {'Plan and share', 'Status'});
+    expect(_headers(tester), {'Plan and share'});
     expect(find.text('With an open amount'), findsNothing);
     expect(find.byKey(const ValueKey('records-row-member-2')), findsOneWidget);
   });
@@ -128,6 +128,13 @@ void main() {
     await _open(tester, owner: true);
     await tester.tap(find.byKey(const ValueKey('records-chip-pending')));
     await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('records-row-member-3')), findsOneWidget);
+    expect(find.byKey(const ValueKey('records-row-member-2')), findsNothing);
+  });
+
+  testWidgets('#4840 -- "What needs you" opens the list on the pending members',
+      (tester) async {
+    await _open(tester, owner: true, path: '/members?chip=pending');
     expect(find.byKey(const ValueKey('records-row-member-3')), findsOneWidget);
     expect(find.byKey(const ValueKey('records-row-member-2')), findsNothing);
   });

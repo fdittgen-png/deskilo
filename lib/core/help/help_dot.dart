@@ -8,9 +8,7 @@ import 'guide_site.dart';
 
 /// #763 — the little ? beside a parameter or entry field: one tap opens
 /// the guide site at [anchor] (the section whose element id it is), in the
-/// reader's language; the [topic] names the symbol and its key. The SAME symbols exist on the setup questionnaire
-/// (web/setup.html `helpIcon`) — the two are kept in sync by rule
-/// (docs/AGENT_RULES.md).
+/// reader's language; the [topic] names the symbol and its key.
 ///
 /// Rides [WorkspaceFeature.formHelpHints] like the hint cards: gating
 /// lives HERE, so every form just drops the widget in.

@@ -36,6 +36,12 @@ abstract class FakeWorkspaceState {
   String? serverDefaultWorkspaceId;
 
   /// Membership returned by [fetchMyMember]; owner of ws-1 by default.
+  /// #4840 -- as decide_workspace_application, approving or refusing a join
+  /// decides its pending request (respond_to_event), so the feed closes it
+  /// too. Wired by the Demo to its event store; returns false when no
+  /// request is pending, and the status is set directly then.
+  Future<bool> Function(String memberId, {required bool approve})? decideJoinRequest;
+
   Member myMember = const Member(
     id: 'member-1',
     workspaceId: 'ws-1',

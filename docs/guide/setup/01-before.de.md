@@ -149,7 +149,7 @@ Sie möchten die Fakten griffbereit haben, damit die Einrichtung Minuten statt T
 - Sie können ohne rechtliche Identität und Bankdaten öffnen; vor der ersten Rechnung brauchen Sie beides.
 - Zeichnen Sie die Skizze zuerst auf Papier. Die App zeichnet Etagen, Räume, Tische und Plätze; einen Plan, den Sie sich schon überlegt haben, geben Sie schneller ein.
 
-**Siehe auch:** [Einen Space mit dem Einrichtungsfragebogen vorbereiten](help:user.start.questionnaire)
+**Siehe auch:** [Die Einrichtungsfragen in der App beantworten](help:setup.features.profiles)
 
 <!-- anchor: setup.before.permanent -->
 ### Entscheidungen, die sich schwer rückgängig machen lassen

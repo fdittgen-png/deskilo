@@ -1,6 +1,6 @@
 # Setup Guide
 
-**DesKilo — build your space, step by step.** For the person who is about to set up a business with places to book (a coworking space, an association's room, a shared office) or without places (a practice, a studio, a salon, a freelancer, another service business), and wants to know what is possible, what is necessary and in which order. *Other languages: [Français](Guide-de-demarrage) · [Deutsch](Einrichtungsanleitung) · [Español](Guia-de-puesta-en-marcha) · [Italiano](Guida-di-avvio).*
+**DesKilo — build your space, step by step.** For the person who is about to set up a business with places to book (a coworking space, an association's room, a shared office) or without bookable places (a grocery store, shop, practice, studio, salon, freelancer or another service business), and wants to know what is possible, what is necessary and in which order. *Other languages: [Français](Guide-de-demarrage) · [Deutsch](Einrichtungsanleitung) · [Español](Guia-de-puesta-en-marcha) · [Italiano](Guida-di-avvio).*
 
 <!-- anchor: setup.guide.how-to-read -->
 ## How to use this guide
@@ -13,8 +13,8 @@ This guide explains the *why*, the *order* and the *consequences* of setting a s
 
 | Level | What you do | How long |
 |---|---|---|
-| **Open** | A place, opening times, the people who approve, an invitation. At the end members can book. | about 20 minutes |
-| **Run** | Roles, tariffs, payments, notifications. At the end the space can live from day to day. | an afternoon, spread over days |
+| **Open** | Choose the business kind, essential processes, roles and sites or resources where needed. Test the first relevant workflow. | about 20 minutes |
+| **Run** | Roles, tariffs, payments, notifications and relevant purchasing, inventory, sales or service processes. | an afternoon, spread over days |
 | **Grow** | Invoicing and tax, reports, a kiosk at the door, analytics, assistants. Only when you need them. | when the time comes |
 
 Only **Open** is required to start. Stop after any level: nothing forces you on.
@@ -35,9 +35,7 @@ Only **Open** is required to start. Stop after any level: nothing forces you on.
 
 *Two companions*
 
-- **The setup wizard page** (`setup.html`) lets you prepare everything in your browser before you touch the app: answers are saved in the browser, nothing is sent anywhere, and you can export a file the app reads. It is the best place to think with your accountant. See [Prepare a space with the setup questionnaire](help:user.start.questionnaire).
-
-<p><img src="images/setup-guide-wizard.en.jpg" width="280"></p>
+- **The in-app setup guide** lets you configure your business directly in DesKilo. Follow the recommended tasks and verify readiness from saved settings. See [Configure a business with the in-app setup guide](help:user.start.questionnaire).
 
 - **The demo workspace** lets you practise first, with nothing real at stake. See [The demo workspace](help:user.advanced.demo).
 

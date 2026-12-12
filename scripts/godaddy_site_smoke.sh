@@ -33,7 +33,7 @@ if ! grep -qi '^Location: /welcome/#top$' "$scratch/root.normalized"; then
   echo 'root redirect does not target the welcome page' >&2
   exit 1
 fi
-for path in /welcome/ /guide/en.html /guide/setup-en.html /setup.html /app/ /app/main.dart.js /app/money /healthz /BUILD.txt; do
+for path in /welcome/ /guide/en.html /guide/setup-en.html /app/ /app/main.dart.js /app/money /healthz /BUILD.txt; do
   code=$(curl -sS --max-time 5 -o /dev/null -w '%{http_code}' "$base$path")
   echo "$path -> $code"
   [ "$code" = 200 ] || { echo "$path: expected 200, got $code" >&2; exit 1; }

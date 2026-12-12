@@ -2,9 +2,9 @@
 
 **DesKilo — il tuo spazio, insieme.**
 
-## Uno spazio di coworking gestito da chi lo usa
+## Imprese indipendenti, persone connesse
 
-Immagini una sala dove freelance, artigiani e piccoli team condividono tavoli, un bollitore e la password del wifi — e dove le uniche domande da farsi sono *dove posso sedermi oggi, quanto devo e chi deve dire di sì?* DesKilo risponde a queste tre domande per le comunità che gestiscono il proprio spazio.
+DesKilo è un ERP configurabile per freelance, negozi alimentari, attività commerciali, studi di yoga e fitness, scuole di lingue, coworking, noleggi, parcheggi e piccole organizzazioni con sedi in diversi Paesi. Uno spazio di lavoro rappresenta un'impresa, con sedi e risorse facoltative. Lo spazio personale Me collega le attività tra imprese senza unificarne dati o autorizzazioni. Secondo la configurazione, le imprese gestiscono corsi, prenotazioni, acquisti, scorte, vendite alla cassa e finanze.
 
 - **Sapere dove sedersi.** Una pianta viva degli spazi, prenotazioni per mezze giornate o per ore, check-in e check-out, un calendario condiviso.
 - **Sapere quanto si deve.** Un conto onesto per ogni membro: quota, giorni in più, spese comuni, pagamenti, estratti e fatture — le stesse cifre per il membro e per chi gestisce lo spazio.
@@ -72,7 +72,7 @@ In questo capitolo:
 - [Profili: un account, più spazi](help:user.profile.profiles)
 - [Orientarsi nell'app](help:user.start.navigation)
 - [La scheda Primi passi e i suggerimenti](help:user.start.get-started)
-- [Preparare uno spazio con il questionario di configurazione](help:user.start.questionnaire)
+- [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire)
 
 ### Che cos'è DesKilo e chi fa cosa
 
@@ -275,7 +275,7 @@ Dirige una comunità e vuole uno spazio tutto suo. Ne diventa subito il propriet
 - Se la risposta si perde lungo il percorso, l'app conserva i suoi dati e propone **Riprova com'era**, così non crea mai lo spazio due volte.
 - Il nuovo spazio si apre non appena esiste. La sua configurazione è trattata nei capitoli per i proprietari.
 
-**Vedi anche:** [Preparare uno spazio con il questionario di configurazione](help:user.start.questionnaire) · [L'ID dello spazio](help:user.workspace.code)
+**Vedi anche:** [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire) · [L'ID dello spazio](help:user.workspace.code)
 
 ### Trovare uno spazio
 
@@ -491,27 +491,25 @@ Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica
 
 **Vedi anche:** [Ripristinare i suggerimenti](help:user.profile.settings.restore-hints) · [Orientarsi nell'app](help:user.start.navigation)
 
-### Preparare uno spazio con il questionario di configurazione
+### Configurare un'attività con la configurazione guidata dell'app
 
 **Destinatari:** Proprietario
 
-Sta per aprire uno spazio e ha molte decisioni da prendere: com'è fatta una prenotazione, quanto costa un mese, che cosa deve dire una fattura. Il questionario di configurazione le permette di prenderle tutte insieme, prima di iniziare, su uno schermo grande e, se vuole, con il suo commercialista o il suo consiglio direttivo.
+Configuri la Sua attività direttamente in DesKilo. La configurazione guidata si adatta al tipo di attività, alle funzioni scelte e alle impostazioni salvate.
 
 **Passaggi**
 
-1. Apra il questionario in un browser: [setup.html](https://fdittgen-png.github.io/deskilo/setup.html). Non c'è nulla da installare e nessun account.
-2. Risponda ai passaggi in ordine: *Identità*, *Funzioni*, *Disponibilità*, *Piantina*, *Abbonamenti*, *Identità legale e IVA*, *Servizi e accessori*, *Istruzioni di pagamento*, *Ruoli e convalide*, *Membri e inviti*. Ogni passaggio chiede solo ciò che le risposte precedenti rendono possibile.
-3. Legga il *Riepilogo delle funzioni* e tolga la spunta a ciò che non vuole: quella funzione resta disattivata nell'app e nulla che la riguardi viene esportato.
-4. In *Controlla ed esporta*, risolva le voci bloccanti, poi tocchi **Esporta XML**.
-5. Nell'app, apra le impostazioni dello spazio e scelga **Importa lo spazio (XML)** per creare le impostazioni, gli accessori e la piantina.
-6. Conservi il file. *Carica file…* riporta le sue risposte più tardi e **Azzera** ricomincia da capo.
+1. Crei o apra il Suo spazio nell'app.
+2. Apra la configurazione guidata dal menu dello spazio.
+3. Scelga l'obiettivo pertinente ed esamini le attività richieste.
+4. Segua l'azione consigliata per configurare le impostazioni pertinenti e le salvi.
+5. Verifichi lo stato di preparazione e risolva le attività bloccate o non verificate prima di iniziare a operare davvero.
 
 **Da sapere**
 
-- Le sue risposte sono salvate nel suo browser e non vengono inviate da nessuna parte. Può chiudere la scheda e tornare.
-- Il file è testo semplice: lasci vuoti token e chiavi e li digiti nell'app.
-- Ogni domanda indica dove si trova l'impostazione nell'app, così può completare il resto schermata per schermata.
-- Saltarlo non costa nulla: ogni risposta è un'impostazione che può fare o modificare più tardi nell'app.
+- L'avanzamento riflette la configurazione salvata, non la semplice visita a un'attività.
+- Le attività dipendono dal tipo di attività, dai processi attivati e dai permessi.
+- La guida di avvio online è documentazione, non un modulo di configurazione separato.
 
 **Vedi anche:** [Creare uno spazio](help:user.start.create) · [Importare lo spazio (XML)](help:user.workspace.export.space-import)
 
@@ -3623,7 +3621,7 @@ Attivi **Vendere offline, solo in contanti** (richiede la funzione delle session
 
 La cassa cerca da sola la connessione, e **Cerca subito la connessione** lo fa subito. Quando la connessione torna, le vendite vengono inviate in ordine, ciascuna con il numero con cui è stata fatta, così una vendita già ricevuta non viene mai contata due volte. La cassa dice poi quante sono state registrate e, per ogni vendita rifiutata dal server, perché (ad esempio il prezzo è cambiato oltre il consentito, o l'articolo non è più in vendita); i contanti di una vendita rifiutata restano nel conteggio del cassetto. Se nel frattempo la sessione è stata chiusa, la cassa dice: «La sessione è stata chiusa: queste vendite restano sul dispositivo per un responsabile.» Le vendite restano sul dispositivo finché un responsabile non le ha trattate.
 
-Tre impostazioni dell'attività limitano ciò che viene accettato: **Durata massima offline (minuti)**, **Massimo di vendite offline per sessione di cassa** e **Differenza di prezzo ammessa offline (%)**. Se i dati offline del dispositivo non sono leggibili, non si vende nulla offline finché un responsabile non decide; **Elimina i dati offline** li elimina dopo un avviso, perché le vendite non ancora inviate vanno perse definitivamente.
+Tre impostazioni dell'attività limitano ciò che viene accettato: **Durata massima offline (minuti)**, **Massimo di vendite offline per sessione di cassa** e **Differenza di prezzo ammessa offline (%)**. Se i dati offline del dispositivo non sono leggibili, non si vende nulla offline e la cassa dice perché. I dati scritti da una versione più recente dell'app attendono il suo aggiornamento: non si elimina nulla. Se la memoria del dispositivo non ha risposto, **Rileggi** riprova. I dati leggibili ma non coerenti li ripara un responsabile con **Ripara i dati offline**: ogni vendita distinguibile viene conservata una volta e inviata, e due vendite diverse con lo stesso numero vengono trattenute. I dati del tutto illeggibili li elimina un responsabile con **Elimina i dati offline**, dopo un avviso: le loro vendite non vengono inviate. Prima di una riparazione o di un'eliminazione, i dati vengono messi da parte sul dispositivo così com'erano, con chi ha deciso; se non c'è spazio per questa copia, non si elimina nulla. Solo chi può configurare le casse ripara o elimina; a un cassiere viene detto che decide un responsabile.
 
 ### Scontrini e risposte della carta alla cassa
 
@@ -5141,7 +5139,7 @@ Vuole che i membri facciano il check-in avvicinando una tessera, senza telefono.
 - Il gestore dei badge permette anche di emettere un **Nuovo badge**, di ritirarne uno con **Revoca** e di usare **Salva come PDF** per stamparlo. Un badge revocato può essere eliminato definitivamente.
 - **Mi fa accedere** è disattivato per impostazione predefinita: un badge che registra il check-in non fa accedere finché il membro non lo sceglie.
 - Ogni membro può anche creare il proprio badge nelle sue impostazioni personali.
-- Sicurezza dell’accesso con badge: i PIN errati di tutte le carte dello spazio condividono un limite, 50 per impostazione predefinita nella finestra di blocco (15 minuti per impostazione predefinita). Nelle impostazioni dello spazio → Sicurezza un proprietario può ridurlo a 1–50. Quando viene raggiunto, l’accesso con badge si sospende finché i tentativi escono dalla finestra e i proprietari ricevono un avviso negli eventi. Gli altri spazi restano disponibili. Il questionario conserva il limite scelto come risposta da inserire nell’app.
+- Sicurezza dell’accesso con badge: i PIN errati di tutte le carte dello spazio condividono un limite, 50 per impostazione predefinita nella finestra di blocco (15 minuti per impostazione predefinita). Nelle impostazioni dello spazio → Sicurezza un proprietario può ridurlo a 1–50. Quando viene raggiunto, l’accesso con badge si sospende finché i tentativi escono dalla finestra e i proprietari ricevono un avviso negli eventi. Gli altri spazi restano disponibili.
 - Quando si gestiscono i badge di un membro, un avviso chiede di rinnovare il PIN se la lunghezza registrata è inferiore al minimo attuale o sconosciuta perché il PIN precede la registrazione della lunghezza. I vecchi PIN funzionano fino alla modifica da parte del titolare; la gestione non rivela né il PIN né il suo hash.
 
 **Vedi anche:** [Un tablet a muro per il check-in](help:user.kiosk.mode)
@@ -7741,6 +7739,7 @@ Gli assistenti sono approvati a livelli, così una persona non può attivarne un
 - L'approvazione scade; la schermata indica i giorni rimanenti e Lei chiede di nuovo.
 - Una richiesta confermata segue comunque le regole di convalida dello spazio.
 - Senza un altro amministratore del database, l'operatore approva l'accesso, con un motivo, per un massimo di 30 giorni.
+- In **Indirizzo del visitatore**, l'operatore indica quale intestazione della richiesta dà l'indirizzo di un visitatore della ricerca di disponibilità: **Dietro Cloudflare**, **Proxy proprio** o **Nessuna**. Il limite per visitatore legge solo quell'intestazione; con **Nessuna** vale solo il tetto di ogni attività.
 
 **Vedi anche:** [Che cosa possono fare gli assistenti](help:user.advanced.assistants-policy)
 
@@ -8209,9 +8208,7 @@ Per cominciare è richiesto solo **Aprire**. Può fermarsi dopo qualsiasi livell
 
 *Due compagni di viaggio*
 
-- **La pagina della configurazione guidata** (`setup.html`) permette di preparare tutto nel browser prima di toccare l’app: le risposte restano nel browser, nulla viene inviato altrove e può esportare un file che l’app legge. È il posto migliore per ragionare insieme al suo commercialista. Veda [Preparare uno spazio con il questionario di configurazione](help:user.start.questionnaire).
-
-![](assets/help/images/setup-guide-wizard.it.b8fa17aa9.jpg)
+- **La configurazione guidata dell'app** Le permette di configurare la Sua attività direttamente in DesKilo. Segua le attività consigliate e verifichi lo stato di preparazione dalle impostazioni salvate. Veda [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire).
 
 - **Lo spazio dimostrativo** permette di fare pratica prima, senza rischi. Veda [Lo spazio dimostrativo](help:user.advanced.demo).
 
@@ -8466,7 +8463,7 @@ Vuole avere i dati a portata di mano, così che la configurazione richieda minut
 - Può aprire senza identità legale e senza coordinate bancarie; le servono prima della prima fattura.
 - Faccia prima lo schizzo su carta. L’app disegna piani, sale, scrivanie e posti; è più veloce inserire una pianta a cui ha già pensato.
 
-**Vedi anche:** [Preparare uno spazio con il questionario di configurazione](help:user.start.questionnaire)
+**Vedi anche:** [Rispondere alle domande di configurazione nell'app](help:setup.features.profiles)
 
 ### Decisioni difficili da annullare
 
@@ -8842,7 +8839,7 @@ Al momento in cui scriviamo, la maggior parte delle funzionalità risulta **Non 
 
 **Destinatari:** Proprietario · Comproprietario
 
-Scelga cosa fa lo spazio rispondendo alle domande raggruppate su prenotazioni, denaro e attività quotidiane. I comandi per verificare e applicare restano visibili durante lo scorrimento. Controlli quanti parametri cambierebbero e gli effetti concreti prima di applicare; rispondere non modifica lo spazio. I livelli dettagliati e gli avvii rapidi sono nella sezione avanzata. Un livello scelto esplicitamente resta invariato quando risponde ad altre domande; l’azione per i livelli consigliati ripristina le raccomandazioni. «Non so ancora» mantiene la risposta precedente e impedisce di applicare finché non la chiarisce; questa scelta viene salvata con le Sue risposte. Una risposta che non ha dato Lei stesso indica la sua origine sotto la domanda (supposta da ciò che l’attività già fa, data prima che le risposte conservassero la loro origine, proposta dal Suo tipo di attività o letta dalla scheda dell’attività) finché non la conferma o la cambia. Una volta salvato il regime IVA nella pagina dell’identità legale, è esso a dire se l’attività è soggetta a IVA. Le risposte portate da un file (quello del questionario offline, per esempio) arrivano da confermare, mai come Sue. Il questionario offline segue la stessa regola e blocca l’esportazione se una risposta resta incerta.
+Scelga cosa fa lo spazio rispondendo alle domande raggruppate su prenotazioni, denaro e attività quotidiane. I comandi per verificare e applicare restano visibili durante lo scorrimento. Controlli quanti parametri cambierebbero e gli effetti concreti prima di applicare; rispondere non modifica lo spazio. I livelli dettagliati e gli avvii rapidi sono nella sezione avanzata. Un livello scelto esplicitamente resta invariato quando risponde ad altre domande; l’azione per i livelli consigliati ripristina le raccomandazioni. «Non so ancora» mantiene la risposta precedente e impedisce di applicare finché non la chiarisce; questa scelta viene salvata con le Sue risposte. Una risposta che non ha dato Lei stesso indica la sua origine sotto la domanda (supposta da ciò che l’attività già fa, data prima che le risposte conservassero la loro origine, proposta dal Suo tipo di attività o letta dalla scheda dell’attività) finché non la conferma o la cambia. Una volta salvato il regime IVA nella pagina dell’identità legale, è esso a dire se l’attività è soggetta a IVA. Le risposte portate da un file (quello di uno spazio importato, per esempio) arrivano da confermare, mai come Sue.
 
 Non vuole decidere cento cose. Ecco tre punti di partenza realistici; ciascuno elenca esattamente che cosa è attivo. Scelga il più vicino, poi adatti.
 
@@ -8859,7 +8856,7 @@ Un livello è un passo dentro un processo; un'aggiunta è una capacità che si a
 - **Serve prima.** Un'aggiunta la cui funzione principale resta disattivata non viene applicata; indica ciò che serve prima.
 - **Scelte precedenti.** Uno spazio, un file o un modello creato prima delle aggiunte conserva tutto ciò che aveva: i suoi livelli sono letti come erano intesi allora, comprese le aggiunte che portavano, e un avvio rapido attiva quelle aggiunte con i suoi livelli.
 - **L'assistente.** Un assistente collegato può anch'esso attivare o disattivare un'aggiunta, con il suo nome; come per i livelli, Lei conferma prima la modifica nell'app.
-- **File.** Il questionario offline scrive lo stato di ogni aggiunta nel suo file; un'aggiunta sconosciuta a questa versione dell'app è conservata così com'è.
+- **File.** Un file di spazio importato indica lo stato di ogni aggiunta; un'aggiunta sconosciuta a quest'app è conservata così com'è.
 
 ### Pochi posti condivisi
 
@@ -9825,7 +9822,7 @@ Vuole sapere che cosa l'IVA Le chiederà prima di attivarla.
 - Il server calcola ogni dichiarazione dalle Sue fatture, dagli incassi e dall'esigibilità. La presenti Lei stesso all'amministrazione finanziaria, poi la segni come presentata con il riferimento della ricevuta: l'app non trasmette nulla.
 - Scelga la periodicità in **Periodicità della dichiarazione IVA** nell'identità legale. Un periodo presentato è bloccato: ciò che vi cambia in seguito è dichiarato come rettifica nella dichiarazione successiva.
 - Il giornale delle dichiarazioni ha una propria serie di numerazione.
-- Nel questionario di configurazione, un'aliquota dello 0 % dice se è **Aliquota zero**, **Esente** o **Fuori campo IVA**; un'aliquota esente o fuori campo sceglie il suo **Motivo dell'esenzione** da un elenco; ogni servizio sceglie una delle aliquote, e due aliquote non hanno mai lo stesso nome. L'esportazione attende che ogni servizio abbia la sua aliquota.
+- Sull'aliquota IVA, un'aliquota dello 0 % dice se è **Aliquota zero**, **Esente** o **Fuori campo IVA**; un'aliquota esente o fuori campo sceglie il suo **Motivo dell'esenzione** da un elenco; ogni servizio sceglie una delle aliquote, e due aliquote non hanno mai lo stesso nome.
 
 **Vedi anche:** [Regime IVA](help:user.money.vat.regime) · [Quando l'IVA diventa esigibile](help:user.money.vat.due)
 

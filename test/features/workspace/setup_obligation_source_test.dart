@@ -2,8 +2,7 @@
 //
 // #3283 — the country panel cites the law, never the reference store's notes
 // for its maintainers: no code file name and no issue number reaches an
-// owner, in the app or on the setup page (whose data comes from the same
-// rows), and the citation itself stays word for word.
+// owner in the app, and the citation itself stays word for word.
 import 'dart:convert';
 import 'dart:io';
 
@@ -60,12 +59,4 @@ void main() {
     );
   });
 
-  test('the setup page reads the same clean rows', () {
-    final page = File('web/setup_catalogue.js').readAsStringSync();
-    final sources = RegExp(r'"source": "([^"]*)"').allMatches(page);
-    expect(sources, isNotEmpty);
-    for (final m in sources) {
-      expect(m.group(1), isNot(matches(RegExp(r'\.dart\b|#\d'))));
-    }
-  });
 }

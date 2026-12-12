@@ -13,6 +13,7 @@ import '../../../../core/ui/kit/field_pair.dart';
 import '../../domain/clause_rules.dart' show automaticClausesOf;
 import '../../providers/credit_providers.dart' show invoicingBusinessProvider;
 import 'legal_form_field.dart';
+import 'legal_identity_hints.dart';
 
 /// #480 -- the statutory mention lines the documents print, one controller
 /// per line.
@@ -158,7 +159,7 @@ class LegalMentionFields extends ConsumerWidget {
           l10n.invoiceLegalRegistrationField,
           hint: association
               ? (l10n.invoiceLegalRegistrationHintAssociation)
-              : l10n.invoiceLegalRegistrationHint,
+              : registrationHintOf(l10n, business.country),
           anchor: HelpAnchor.legalRegistration,
         ),
         _mentionField(

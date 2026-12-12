@@ -298,8 +298,7 @@ abstract final class DeskiloTheme {
   /// checker the accessibility lint runs. Empty means it may be used.
   ///
   /// This is the refusal itself: a colour is measured at the moment it is
-  /// chosen (a questionnaire's document, an import, a template, later a
-  /// picker) rather than stored and discovered by a member who cannot
+  /// chosen (an import, a template, later a picker) rather than stored and discovered by a member who cannot
   /// read the screen.
   static List<ContrastFailure> refusals(Color brand) => [
         for (final scheme in [

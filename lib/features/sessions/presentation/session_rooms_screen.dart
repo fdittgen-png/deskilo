@@ -20,9 +20,11 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
+import '../application/session_refused.dart';
 import '../application/session_resource_commands.dart';
 import '../domain/session_resources.dart';
 import '../providers/session_providers.dart';
+import 'session_refused_text.dart';
 import 'widgets/room_place_clashes.dart';
 
 class SessionRoomsScreen extends ConsumerWidget {
@@ -71,18 +73,16 @@ class SessionRoomsScreen extends ConsumerWidget {
   }
 }
 
-/// What the refusal of a change says.
-String _problemText(BuildContext context, SessionResourceProblem problem) => switch (problem) {
-  SessionResourceProblem.nameTaken => context.l10n.sessionRoomNameTaken,
-  SessionResourceProblem.failed => context.l10n.sessionSaveFailed,
-};
 
 /// What the page does: the sheet of a room, and the changes the cards make.
 abstract final class _Editor {
   /// Says what the server refused, and reads the list again.
-  static void done(BuildContext context, WidgetRef ref, String workspaceId, SessionResourceProblem? problem) {
+  static void done(BuildContext context, WidgetRef ref, String workspaceId, SessionRefused<SessionResourceProblem>? problem) {
     ref.invalidate(sessionRoomsProvider(workspaceId));
-    if (problem != null && context.mounted) AppSnack.error(context, _problemText(context, problem));
+    if (problem != null && context.mounted) {
+      final l10n = context.l10n;
+      AppSnack.error(context, sessionResourceRefusalText(l10n, problem, nameTaken: l10n.sessionRoomNameTaken));
+    }
   }
 
   /// The sheet of a room: its name, kind and capacity; saved as one write.
@@ -102,6 +102,8 @@ abstract final class _Editor {
     final places = [for (final p in plan) if (roomPlaceKinds.contains(p.kind)) p];
     if (!context.mounted) return;
     String wire(RoomPlace? p) => p == null ? '' : '${p.kind}:${p.id}';
+    // #4910 -- the sheet reads and saves through the app's providers, not the page under it, which may be built again.
+    final scope = ProviderScope.containerOf(context, listen: false);
     await showAppFormSheet(
       context,
       AppFormSheet(
@@ -123,8 +125,10 @@ abstract final class _Editor {
             capacity: capacity()!,
             place: place,
           );
-          ref.invalidate(sessionRoomsProvider(workspaceId));
-          return problem == null || !context.mounted ? null : _problemText(context, problem);
+          scope.invalidate(sessionRoomsProvider(workspaceId));
+          return problem == null || !context.mounted
+              ? null
+              : sessionResourceRefusalText(l10n, problem, nameTaken: l10n.sessionRoomNameTaken);
         },
         builder: (context, refresh) => [
           AppTextField(

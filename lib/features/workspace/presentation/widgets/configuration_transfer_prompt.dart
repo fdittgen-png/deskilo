@@ -6,7 +6,7 @@
 // The XML import applies a file's `<configuration>` (tariffs, legal
 // identity, booking and validation rules, roles) only while the space has
 // "Configuration in the space file" on. That flag is a platform feature,
-// off on a new space, so the very first import — the setup questionnaire's
+// off on a new space, so the very first import — a prepared workspace
 // file onto the space its owner just created — used to apply the plan and
 // the settings and skip the rest without a word. This dialog says so
 // before anything is applied, and lets somebody who may change the

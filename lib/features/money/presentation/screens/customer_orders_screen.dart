@@ -13,14 +13,15 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/customer_quote.dart' show QuoteTotals;
@@ -28,6 +29,7 @@ import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../orders/order_text.dart';
 import '../quotes/quote_text.dart';
+import 'customer_order_screen.dart';
 import 'money_view_data.dart';
 
 class CustomerOrdersScreen extends ConsumerWidget {
@@ -39,9 +41,9 @@ class CustomerOrdersScreen extends ConsumerWidget {
     final workspace = MoneyViewData.gates(ref).workspace;
     final canIssue = MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices');
     return Scaffold(
-      appBar: AppBar(
-        leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.ordersTitle),
+      appBar: pageBar(
+        context,
+        title: l10n.ordersTitle,
         actions: [
           if (canIssue && workspace != null)
             pageBarAction(
@@ -52,7 +54,25 @@ class CustomerOrdersScreen extends ConsumerWidget {
           HelpDot(l10n.ordersTitle, anchor: MoneyHelpAnchor.moneyOrders),
         ],
       ),
-      body: workspace == null ? const SizedBox.shrink() : _Body(workspaceId: workspace.id),
+      // #4795 -- a order opens at its address: beside the table on a large window, a page of its own below it
+      body: workspace == null
+          ? const SizedBox.shrink()
+          : OpenRecord(
+              listPath: Routes.moneyOrders,
+              builder: (context, id) => ListDetailScaffold(
+                id: 'customer-orders',
+                paneStore: ref.watch(paneWidthStoreProvider),
+                list: _Body(workspaceId: workspace.id),
+                selected: recordBesideList(context) ? id : null,
+                onClose: () => closeRecord(context, Routes.moneyOrders),
+                onMove: (id) => moveToRecord(context, Routes.moneyOrders, id),
+                detail: (context, id) => CustomerOrderScreen(
+                  key: ValueKey('order-record-$id'),
+                  orderId: id,
+                  onClose: () => closeRecord(context, Routes.moneyOrders),
+                ),
+              ),
+            ),
     );
   }
 }
@@ -137,7 +157,7 @@ class _OrdersTable extends StatelessWidget {
       state: state,
       keyOf: (o) => o.id,
       searchText: (o) => '${o.reference ?? ''} ${customer(o)}',
-      onOpen: (o) => context.go(Routes.moneyOrder(o.id)),
+      onOpen: (o) => openRecord(context, Routes.moneyOrders, o.id),
       empty: EmptyState(key: const ValueKey('orders-empty'), icon: Icons.shopping_bag_outlined, title: l10n.ordersEmpty),
       chips: [
         RecordChip(id: 'draft', label: l10n.invoicingStatusDraft, keeps: (o) => o.status == OrderStatus.draft),

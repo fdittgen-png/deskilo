@@ -3,8 +3,6 @@
 // stored platform value changes a device with no workspace and nothing
 // else; a workspace's own currency still wins; the seeded choices cover
 // exactly the catalogue and the format locales the app knows.
-import 'dart:io';
-
 import 'package:deskilo/core/country/country_catalog.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/workspace_currency.dart';
@@ -89,12 +87,5 @@ void main() {
       final row = settingSeeds.singleWhere((s) => s.row.key == key).row;
       expect(_choices(key), contains(row.defaultValue), reason: key);
     }
-  });
-
-  test('the setup questionnaire offers the same format locales', () {
-    final js = File('web/setup_params.js').readAsStringSync();
-    final listed = RegExp(r"const FORMAT_LOCALES=\[(.*?)\]").firstMatch(js)!.group(1)!;
-    expect(RegExp(r"'([a-zA-Z_]+)'").allMatches(listed).map((m) => m.group(1)).toList(),
-        kFormatLocales);
   });
 }

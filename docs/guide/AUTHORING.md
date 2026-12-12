@@ -334,7 +334,7 @@ in the language of the guide), with these differences:
 - Legal and tax statements: describe what the app does and which choices the owner confirms with an accountant;
   never certify anything; the app issues invoices in France and Germany only today.
 - Screenshots: same runner and spec format. The setup wizard page of the build can be photographed too:
-  `{"id": "setup-wizard-identity", "url": "/setup.html?lang={lang}", "view": "phone", "steps": [{"css": "…"}], …}`
+  `{"id": "setup-wizard-identity", "url": "#/features", "view": "phone", "steps": [{"css": "…"}], …}`
   (steps `css`, `eval` and the usual ones; no demo is entered for a `url` shot). Prefer cut-outs (`parts`) that show
   one decision.
 - Where a fact differs between the old documents and the code, the code wins; mention nothing you cannot find in

@@ -5,7 +5,7 @@ import 'package:meta/meta.dart';
 import '../../../core/text/collation.dart';
 import '../../events/domain/workspace_event.dart';
 import 'billing_rules.dart';
-import 'dunning.dart';
+import 'invoice_balance.dart';
 
 /// #827 — the invoicing wizard's pure side: which RUN the calendar
 /// calls for, which PERIOD and invoice KIND it works on, and the plan of
@@ -79,6 +79,23 @@ bool lineBelongsTo(InvoiceLine line, InvoiceKind kind) => switch (kind) {
       // #3730 — a kind this app does not know claims no line.
       InvoiceKind.unknown => false,
     };
+
+/// #4947 -- what of [period] is still to invoice for [memberId], by the server's own rule (create_invoice, DKI07: a
+/// month's non-voided invoice refuses another of its kind and a full one; a full one refuses every other): the whole
+/// month, its usage once its subscription went ahead, its subscription, or nothing. A credit note or a replacement
+/// does not reopen a month; a voided invoice does.
+InvoiceKind? remainingKindOf(Iterable<Invoice> invoices, String memberId, String period) {
+  final covered = {
+    for (final i in invoices)
+      if (!i.isVoided && i.memberId == memberId && i.period == period) i.kind,
+  };
+  if (covered.isEmpty) return InvoiceKind.full;
+  final subscription = covered.contains(InvoiceKind.subscription);
+  final usage = covered.contains(InvoiceKind.usage);
+  if (covered.length == 1 && subscription) return InvoiceKind.usage;
+  if (covered.length == 1 && usage) return InvoiceKind.subscription;
+  return null;
+}
 
 /// One member on the issue step: what would be issued, or what already
 /// was.
@@ -165,49 +182,27 @@ List<Invoice> openInvoicesOf(
             i.totalCents > 0 &&
             i.settledByInvoiceId == null &&
             i.kind != InvoiceKind.settlement &&
-            !_closedBy(matches[i.id]))
+            !_closedBy(i, matches[i.id]))
           i,
     ];
 
-bool _closedBy(InvoiceMatch? match) =>
-    match != null &&
-    match.standing == MatchStatus.confirmed &&
-    match.settles != MatchResolution.underAccepted;
+/// #4860 — closed by a CONFIRMED match (a status this app does not know
+/// never closes an invoice) as [invoiceLifecycleOf] says it: paid, or partly
+/// paid with its remainder cancelled (nothing is owed on it any more).
+bool _closedBy(Invoice invoice, InvoiceMatch? match) =>
+    match?.standing == MatchStatus.confirmed &&
+    switch (invoiceLifecycleOf(invoice, match)) {
+      InvoiceLifecycle.paid || InvoiceLifecycle.remainderCancelled => true,
+      _ => false,
+    };
 
-/// A reminder the rules say is due.
+/// A reminder the rules say is due: #4860 — exactly a line of the reminder
+/// queue the invoicing home counts under "Share reminders by hand"
+/// (`reminderQueueOf`), read back as its invoice.
 class WizardRemindItem {
   const WizardRemindItem({required this.invoice, required this.level});
   final Invoice invoice;
   final int level;
-}
-
-/// Everything overdue by the dunning rules, with the level the next
-/// reminder carries. Partially paid invoices stay in: the remainder is
-/// still owed (the auto sweep skips them, the person should not).
-List<WizardRemindItem> remindPlan({
-  required List<Invoice> invoices,
-  required Map<String, InvoiceMatch> matches,
-  required Map<String, ({int count, DateTime last})> reminders,
-  required DunningRules rules,
-  required DateTime now,
-  required DateTime today,
-}) {
-  final due = <WizardRemindItem>[];
-  for (final invoice in openInvoicesOf(invoices, matches)) {
-    final match = matches[invoice.id];
-    if (match?.pending ?? false) continue;
-    final sent = reminders[invoice.id];
-    final level = dueReminderLevel(
-      dueOn: invoice.dueOn,
-      issuedAt: invoice.issuedAt,
-      reminderCount: sent?.count ?? 0,
-      lastReminderAt: sent?.last,
-      rules: rules,
-      at: (now: now, today: today),
-    );
-    if (level != null) due.add(WizardRemindItem(invoice: invoice, level: level));
-  }
-  return due..sort((a, b) => a.invoice.issuedAt.compareTo(b.invoice.issuedAt));
 }
 
 /// Payments members declared that still wait for a decision.

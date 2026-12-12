@@ -3,7 +3,6 @@
 // #4718 -- the Demo's reservations as a book: the rows, the request claims and the settings a test turns (the
 // server's booking rules it mirrors), with the rules asked of that state. The repository extends it, so a test sets
 // these on the repository as before; the units under reservations/ act on it.
-import '../../../codes/dk_code.dart';
 import '../demo_booking_refusal.dart';
 import '../fixture_clock.dart';
 import 'demo_reservation_rules.dart';
@@ -124,7 +123,7 @@ class DemoReservationBook {
   );
 
   /// One place at a time (#412, `enforce_one_place` v2): a member whose ACTIVE reservations already cover the window
-  /// [allowanceFor] times over cannot take another -- pinned substring, like the server.
+  /// [allowanceFor] times over cannot take another -- pinned substring and the allowance, like the server (#4841).
   void assertMemberFree(
     String memberId,
     DateTime start,
@@ -132,6 +131,7 @@ class DemoReservationBook {
     String? seatId,
   }) {
     if (resourceSeatIds.contains(seatId)) return;
+    final allowance = allowanceFor(memberId);
     if (demoMemberBusy(
           reservations,
           memberId,
@@ -139,11 +139,8 @@ class DemoReservationBook {
           end,
           resources: resourceSeatIds,
         ) >=
-        allowanceFor(memberId)) {
-      throw demoBookingRefusal(
-        message: 'you already have a reservation in that period',
-        code: DkCode.dkk19,
-      );
+        allowance) {
+      throw demoOnePlaceRefusal(allowance);
     }
   }
 
