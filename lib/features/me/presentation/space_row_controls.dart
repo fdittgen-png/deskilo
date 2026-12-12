@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import 'kit/me_tokens.dart';
 
 /// One way out of a space: the menu lists one per side of the row.
 class SpaceLeaveItem {
@@ -106,7 +107,7 @@ class SpaceRowControls extends StatelessWidget {
           ),
         if (rating != null) ...[
           const SizedBox(width: 6),
-          Icon(Icons.star_rounded, size: 18, color: Colors.amber.shade700),
+          const Icon(Icons.star_rounded, size: 18, color: MeTokens.star),
           const SizedBox(width: 2),
           Text(
             '$rating',
@@ -117,7 +118,7 @@ class SpaceRowControls extends StatelessWidget {
         PopupMenuButton<_MenuAction>(
           style: IconButton.styleFrom(
             foregroundColor: scheme.onSurfaceVariant,
-            backgroundColor: Colors.transparent,
+            backgroundColor: MeTokens.none,
             side: BorderSide.none,
           ),
           key: ValueKey(key),
@@ -233,7 +234,7 @@ class SpaceStars extends StatelessWidget {
               i <= n ? Icons.star_rounded : Icons.star_outline_rounded,
               size: 22,
               color: i <= n
-                  ? Colors.amber.shade600
+                  ? MeTokens.star
                   : scheme.onSurfaceVariant.withValues(alpha: .45),
             ),
           const SizedBox(width: 10),

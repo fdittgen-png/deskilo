@@ -36,7 +36,6 @@ import '../../../core/ui/calendar/calendar_view_bar.dart';
 import '../../../core/ui/calendar/calendar_week_strip.dart';
 import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/kit/page_back_button.dart';
-import '../../../core/ui/open_modal.dart';
 import '../../sessions/presentation/class_directory_panel.dart';
 import '../application/me_meeting_commands.dart';
 import '../domain/me_calendar.dart';
@@ -44,7 +43,9 @@ import '../domain/me_calendar_feed.dart';
 import '../domain/me_functions.dart';
 import '../providers/me_calendar_providers.dart';
 import 'desk/me_calendar_desk.dart';
+import 'kit/me_peek.dart';
 import 'me_calendar_feed_sheet.dart';
+import 'me_calendar_item_peek.dart';
 import 'me_calendar_rows.dart';
 import 'me_calendar_style.dart';
 import 'me_meeting_form.dart';
@@ -335,27 +336,22 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
     // A class key names a booking. A teaching key names the session itself.
     final title = meCalendarTitleOf(context.l10n, item);
     if (item.kind == MeCalendarKind.attendedClass && item.at.isAfter(ref.read(clockProvider).now())) {
-      await openClassBooking(context, item.id, title);
+      await MePeek.show<void>(
+        context,
+        builder: (_) => classDirectoryBody(workspace: null, title: title, booking: item.id),
+      );
       if (mounted) ref.invalidate(meCalendarProvider);
       return;
     }
-    final format = personalFormatOf(context);
-    await showAppDialog<void>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        title: Text(title),
-        content: Text([
-          meCalendarKindLabel(context.l10n, item.kind), item.business,
-          format.dateTime(item.at), if (item.until case final end?) format.time(end),
-        ].join(' · ')),
-        actions: [
-          const CloseButton(),
-          if (item.kind == MeCalendarKind.teaching && widget.openRecord != null)
-            TextButton(key: const ValueKey('me-calendar-class-roster'), onPressed: () {
-              Navigator.of(dialog).pop();
-              unawaited(widget.openRecord!(context, ref, item));
-            }, child: Text(context.l10n.sessionRosterTitle)),
-        ],
+    // #4921 S9 -- seen in Me's peek, as every Me item is; a session taught offers its roster
+    final roster = widget.openRecord;
+    await MePeek.show<void>(
+      context,
+      builder: (_) => MeCalendarItemPeek(
+        item: item,
+        onRoster: item.kind == MeCalendarKind.teaching && roster != null
+            ? () => unawaited(roster(context, ref, item))
+            : null,
       ),
     );
   }
