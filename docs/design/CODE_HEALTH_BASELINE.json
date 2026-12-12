@@ -537,8 +537,6 @@
     "rawSpinner": {
       "lib/features/auth/presentation/screens/auth_screen.dart": 1,
 
-      "lib/features/auth/presentation/screens/linked_accounts_screen.dart": 1,
-
       "lib/features/auth/presentation/widgets/badge_sign_in_sheet.dart": 1,
 
       "lib/features/money/presentation/screens/report_editor_screen.dart": 1,

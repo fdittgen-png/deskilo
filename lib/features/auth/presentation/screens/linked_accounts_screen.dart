@@ -11,6 +11,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/loading_view.dart';
 import '../../application/federation_handoff_controller.dart';
 import '../../domain/auth_outcome.dart';
 import '../../domain/social_provider.dart';
@@ -141,7 +142,7 @@ class _LinkedAccountsScreenState
         title: l10n.linkedAccountsTitle,
       ),
       body: identities == null
-          ? const Center(child: CircularProgressIndicator())
+          ? const LoadingView()
           : ListView(
               padding: AppSpacing.gutterAll,
               children: [
