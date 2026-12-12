@@ -20,18 +20,30 @@ import '../../features/money/presentation/rental/rental_words.dart';
 import '../../features/money/presentation/widgets/premises_lease_sheet.dart';
 import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/money/providers/space_rental_providers.dart';
+import '../../features/plan/domain/level.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/reservations/presentation/widgets/booking_sheet.dart';
 import '../../features/reservations/presentation/widgets/space_rent_out.dart';
+import '../../features/workspace/domain/site.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import 'space_rental_screen.dart' show RentablePlace;
 
 typedef _Building = ({String id, String label, Map<String, String> levels});
 
-String _whole(BuildContext context) => switch (Localizations.localeOf(context).languageCode) {
-  'fr' => 'Site entier', 'it' => 'Intera sede', 'es' => 'Sede completa', 'de' => 'Ganzer Standort', _ => 'Whole site',
-};
+/// The sites of [sites] that have levels, each with its levels; a level without a site belongs to the default one.
+List<_Building> _buildingsOf(List<Site> sites, List<Level> levels) => [
+  for (final site in sites)
+    if ({
+      for (final level in levels)
+        if (level.siteId == site.id || (level.siteId == null && site.isDefault)) level.id: level.name,
+    } case final floors when floors.isNotEmpty)
+      (id: site.id, label: site.name, levels: floors),
+];
+
+String _placeKey(RentablePlace p) => '${p.place.kind.wire}/${p.place.id}';
+
+String _siteKey(_Building b) => 'site/${b.id}';
 
 class BusinessRental extends ConsumerStatefulWidget {
   const BusinessRental({required this.places, super.key});
@@ -49,75 +61,16 @@ class _BusinessRentalState extends ConsumerState<BusinessRental> {
     final ws = ref.watch(currentWorkspaceProvider).value;
     if (ws == null) return const SizedBox.shrink();
     final l = context.l10n;
-    final theme = Theme.of(context);
     final permissions = ref.watch(myPermissionsProvider);
     final lease = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.premisesLease) &&
         permissions.any((p) => p.wireName == 'manageLease');
-    final sites = ref.watch(sitesProvider).value;
-    final levels = ref.watch(levelsProvider).value;
-    final repository = ref.watch(spaceRentalRepositoryProvider);
-    final buildings = <_Building>[];
-    if (sites != null && levels != null && repository is SiteRentalRepository) {
-      for (final site in sites) {
-        final floors = {
-          for (final level in levels)
-            if (level.siteId == site.id || (level.siteId == null && site.isDefault)) level.id: level.name,
-        };
-        if (floors.isNotEmpty) buildings.add((id: site.id, label: site.name, levels: floors));
-      }
-    }
-    final options = <String, String>{
-      for (final b in buildings) 'site/${b.id}': '${_whole(context)} · ${b.label}',
-      for (final p in widget.places) '${p.place.kind.wire}/${p.place.id}': p.path,
-    };
-    final picked = widget.places.where((p) => '${p.place.kind.wire}/${p.place.id}' == selection).firstOrNull;
-    final building = buildings.where((b) => 'site/${b.id}' == selection).firstOrNull;
-    final now = ref.watch(clockProvider).now();
-    final start = now.add(const Duration(hours: 1));
-    final end = start.add(const Duration(hours: 1));
     final RentalBusiness business = (
       id: ws.id, name: ws.name, timezone: ws.timezone, currency: ws.currencyCode,
       granularity: ref.watch(bookingGranularityProvider).value?.wireName,
-      hours: ref.watch(workHoursProvider).value ?? WorkHours.defaults,
+      hours: ref.watch(workHoursProvider).value ?? WorkHours.defaults, // empty-ok: default hours bound the booking sheet, as on the place's own sheet
     );
     return ListView(children: [
-      Card.outlined(child: Padding(
-        padding: AppSpacing.mdAll,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.key_outlined),
-            title: Text(l.featureSpaceRentalTitle, style: theme.textTheme.titleLarge),
-            subtitle: Text(l.billingCustomersTitle),
-          ),
-          const FormGap(),
-          if (options.isEmpty) Text(l.spaceRentalBadPlace) else
-            AppDropdownField<String>(
-              key: const ValueKey('business-rental-place'),
-              label: switch (Localizations.localeOf(context).languageCode) {
-                'fr' => 'Espace à louer', 'de' => 'Mietobjekt', 'es' => 'Espacio de alquiler',
-                'it' => 'Spazio da affittare', _ => 'Space to rent out',
-              },
-              value: options.containsKey(selection) ? selection : null,
-              items: [for (final e in options.entries) (e.key, e.value)],
-              onChanged: (v) => setState(() => selection = v),
-            ),
-          const FormGap(),
-          if (picked != null)
-            SpaceRentOutButton(place: picked.place, title: picked.path, offered: true,
-                initial: (start: start, end: end), business: business),
-          if (building != null && repository is SiteRentalRepository) ...[
-            Text(building.levels.values.join(' · ')),
-            const FormGap(),
-            FilledButton.icon(
-              key: const ValueKey('business-rental-site'),
-              onPressed: () => _rent(context, business, building, repository as SiteRentalRepository, start, end),
-              icon: const Icon(Icons.apartment_outlined),
-              label: Text(l.spaceRentalRentOut),
-            ),
-          ],
-        ]),
-      )),
+      Card.outlined(child: Padding(padding: AppSpacing.mdAll, child: _rentOut(context, business))),
       if (lease)
         Card.outlined(child: ListTile(
           key: const ValueKey('business-rental-tenant'),
@@ -131,8 +84,59 @@ class _BusinessRentalState extends ConsumerState<BusinessRental> {
     ]);
   }
 
+  /// The places and whole sites this business rents out, the one chosen and its way to rent it.
+  Widget _rentOut(BuildContext context, RentalBusiness business) {
+    final l = context.l10n;
+    final sites = ref.watch(sitesProvider).value;
+    final levels = ref.watch(levelsProvider).value;
+    final repository = ref.watch(spaceRentalRepositoryProvider);
+    final buildings = sites != null && levels != null && repository is SiteRentalRepository
+        ? _buildingsOf(sites, levels)
+        : const <_Building>[];
+    final options = <String, String>{
+      for (final b in buildings) _siteKey(b): '${l.spaceRentalWholeSite} · ${b.label}',
+      for (final p in widget.places) _placeKey(p): p.path,
+    };
+    final picked = widget.places.where((p) => _placeKey(p) == selection).firstOrNull;
+    final building = buildings.where((b) => _siteKey(b) == selection).firstOrNull;
+    final start = ref.watch(clockProvider).now().add(const Duration(hours: 1));
+    final end = start.add(const Duration(hours: 1));
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.key_outlined),
+        title: Text(l.featureSpaceRentalTitle, style: Theme.of(context).textTheme.titleLarge),
+        subtitle: Text(l.billingCustomersTitle),
+      ),
+      const FormGap(),
+      if (options.isEmpty) Text(l.spaceRentalBadPlace) else
+        AppDropdownField<String>(
+          key: const ValueKey('business-rental-place'),
+          label: l.spaceRentalPlaceToRent,
+          value: options.containsKey(selection) ? selection : null,
+          items: [for (final e in options.entries) (e.key, e.value)],
+          onChanged: (v) => setState(() => selection = v),
+        ),
+      const FormGap(),
+      if (picked != null)
+        SpaceRentOutButton(place: picked.place, title: picked.path, offered: true,
+            initial: (start: start, end: end), business: business),
+      if ((building, repository) case (final building?, final SiteRentalRepository sites)) ...[
+        Text(building.levels.values.join(' · ')),
+        const FormGap(),
+        FilledButton.icon(
+          key: const ValueKey('business-rental-site'),
+          onPressed: () => _rent(context, business, building, sites, (start: start, end: end)),
+          icon: const Icon(Icons.apartment_outlined),
+          label: Text(l.spaceRentalRentOut),
+        ),
+      ],
+    ]);
+  }
+
   Future<void> _rent(BuildContext context, RentalBusiness business, _Building building,
-      SiteRentalRepository repository, DateTime start, DateTime end) async {
+      SiteRentalRepository repository, ({DateTime start, DateTime end}) initial) async {
+    final (:start, :end) = initial;
     final choice = await showAppSheet<BookingChoice>(
       context: context, isScrollControlled: true,
       builder: (_) => BookingSheet(
@@ -168,6 +172,7 @@ class _BusinessRentalState extends ConsumerState<BusinessRental> {
         return;
       }
       final total = prices.values.fold<int>(0, (a, b) => a + b);
+      final totalStyle = Theme.of(context).textTheme.titleLarge;
       final saved = await showAppFormSheet(context, AppFormSheet(
         title: l.spaceRentalTaskTitle(building.label),
         submitLabel: l.spaceRentalRentOut,
@@ -186,7 +191,7 @@ class _BusinessRentalState extends ConsumerState<BusinessRental> {
           for (final e in prices.entries)
             Text('${building.levels[e.key]} · ${format.money(e.value, currency: business.currency)}'),
           const Divider(),
-          Text(format.money(total, currency: business.currency), style: Theme.of(context).textTheme.titleLarge),
+          Text(format.money(total, currency: business.currency), style: totalStyle),
         ],
         onSubmit: () async {
           final outcome = await rentBuilding(repository, (

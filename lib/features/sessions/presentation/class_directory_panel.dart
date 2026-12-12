@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,10 +13,12 @@ import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/open_modal.dart';
+import '../domain/session_booking.dart';
 import '../providers/class_directory_provider.dart';
 import '../providers/my_sessions_providers.dart';
 import '../providers/session_booking_providers.dart';
-import 'class_words.dart';
 
 Future<void> openClassBooking(BuildContext context, String booking, String title) async {
   await showTask<void>(
@@ -32,7 +36,7 @@ class ClassDirectoryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = workspace == null ? context.l10n.sessionBookingTitle : ClassWords(context).publish;
+    final title = workspace == null ? context.l10n.sessionBookingTitle : context.l10n.classPublishInMe;
     Future<void> open() async {
       await showTask<void>(
       context,
@@ -63,21 +67,30 @@ class _DirectoryState extends ConsumerState<_Directory> {
   static const page = 50;
   int offset = 0;
   bool busy = false;
-  late Future<ClassRow> result;
+  AsyncValue<ClassFeed> feed = const AsyncLoading();
   ClassDirectory get directory => ref.read(classDirectoryProvider(widget.workspace));
 
   @override
   void initState() {
     super.initState();
-    result = load();
+    unawaited(load());
   }
 
-  Future<ClassRow> load() async => directory.read(offset, booking: widget.booking);
+  Future<void> load() async {
+    final next = await AsyncValue.guard(() => directory.read(offset, booking: widget.booking));
+    if (next case AsyncError(:final error, :final stackTrace)) {
+      TraceLogger.instance.warn('sessions', 'the class directory read failed', error: error, stackTrace: stackTrace);
+    }
+    if (mounted) setState(() => feed = next);
+  }
 
-  void reload([int delta = 0]) => setState(() {
-    offset += delta;
-    result = load();
-  });
+  void reload([int delta = 0]) {
+    setState(() {
+      offset += delta;
+      feed = const AsyncLoading();
+    });
+    unawaited(load());
+  }
 
   Future<void> send(Future<void> Function() command, {String? success}) async {
     if (busy) return;
@@ -101,137 +114,149 @@ class _DirectoryState extends ConsumerState<_Directory> {
     }
   }
 
+  void publish(String workspace, String kind, String? id, String value) =>
+      unawaited(send(() => directory.publish(workspace, kind, id, value)));
+
   @override
   Widget build(BuildContext context) {
-    final words = ClassWords(context);
-    final ws = widget.workspace;
-    final material = MaterialLocalizations.of(context);
     return Material(
       child: SafeArea(
         child: Column(children: [
           ListTile(
             leading: const CloseButton(),
             title: Text(widget.title, style: Theme.of(context).textTheme.titleLarge),
-            trailing: IconButton(tooltip: context.l10n.biRefresh, icon: const Icon(Icons.refresh),
-                onPressed: busy ? null : reload),
+            trailing: IconButton(key: const ValueKey('class-directory-refresh'), tooltip: context.l10n.biRefresh,
+                icon: const Icon(Icons.refresh), onPressed: busy ? null : reload),
           ),
           if (busy) const LinearProgressIndicator(),
-          Expanded(child: FutureBuilder<ClassRow>(
-            future: result,
-            builder: (context, snapshot) {
-              if (snapshot.connectionState != ConnectionState.done) return const Center(child: CircularProgressIndicator());
-              final data = snapshot.data;
-              if (data == null) {
-                return Center(child: TextButton(onPressed: reload, child: Text(context.l10n.commonRetry)));
-              }
-              final items = (data['items'] as List).cast<ClassRow>();
-              return AbsorbPointer(
-                absorbing: busy,
-                child: ListView(
-                  key: ValueKey(offset),
-                  padding: AppSpacing.gutterAll,
-                  children: [
-                    if (ws != null) ...[
-                      SwitchListTile(
-                        key: const ValueKey('workspace-public-classes'),
-                        title: Text(words.workspace),
-                        value: data['enabled'] == true,
-                        onChanged: data['configure'] == true
-                            ? (v) => send(() => directory.publish(ws, 'workspace', null, v ? 'on' : 'off'))
-                            : null,
-                      ),
-                      Text(words.needsConsent),
-                    ],
-                    for (final t in (data['teachers'] as List).cast<ClassRow>())
-                      SwitchListTile(
-                        key: ValueKey('class-teacher-${t['id']}'),
-                        title: Text(words.consent),
-                        subtitle: Text(t['name'] as String),
-                        value: t['enabled'] == true,
-                        onChanged: (v) => send(() => directory.publish(t['workspace'] as String, 'teacher',
-                            t['id'] as String, v ? 'on' : 'off')),
-                      ),
-                    if (items.isEmpty) Text(words.empty),
-                    for (final row in items.take(page)) item(row, words),
-                    Wrap(alignment: WrapAlignment.spaceBetween, children: [
-                      if (offset > 0) TextButton(onPressed: () => reload(-page), child: Text(material.previousPageTooltip)),
-                      if (items.length > page) TextButton(onPressed: () => reload(page), child: Text(material.nextPageTooltip)),
-                    ]),
-                  ],
-                ),
-              );
-            },
+          Expanded(child: AsyncReadBody<ClassFeed>(
+            value: feed,
+            onRetry: reload,
+            retryKey: const ValueKey('class-directory-retry'),
+            data: (data) => AbsorbPointer(absorbing: busy, child: list(data)),
           )),
         ]),
       ),
     );
   }
 
-  Widget item(ClassRow row, ClassWords words) {
+  Widget list(ClassFeed data) {
+    final material = MaterialLocalizations.of(context);
+    final l = context.l10n;
+    final ws = widget.workspace;
+    return ListView(
+      key: ValueKey(offset),
+      padding: AppSpacing.gutterAll,
+      children: [
+        if (ws != null) ...[
+          SwitchListTile(
+            key: const ValueKey('workspace-public-classes'),
+            title: Text(l.classWorkspacePublic),
+            value: data.enabled,
+            onChanged: data.configure ? (v) => publish(ws, 'workspace', null, v ? 'on' : 'off') : null,
+          ),
+          Text(l.classNeedsConsent),
+        ],
+        for (final t in data.teachers)
+          SwitchListTile(
+            key: ValueKey('class-teacher-${t.id}'),
+            title: Text(l.classTeacherConsent),
+            subtitle: Text(t.name),
+            value: t.enabled,
+            onChanged: (v) => publish(t.workspace, 'teacher', t.id, v ? 'on' : 'off'),
+          ),
+        if (data.items.isEmpty) Text(l.classDirectoryEmpty),
+        for (final row in data.items.take(page)) item(row),
+        Wrap(alignment: WrapAlignment.spaceBetween, children: [
+          if (offset > 0) TextButton(key: const ValueKey('class-directory-previous'),
+              onPressed: () => reload(-page), child: Text(material.previousPageTooltip)),
+          if (data.items.length > page) TextButton(key: const ValueKey('class-directory-next'),
+              onPressed: () => reload(page), child: Text(material.nextPageTooltip)),
+        ]),
+      ],
+    );
+  }
+
+  Widget item(ClassListing row) {
     final l = context.l10n;
     final format = widget.workspace == null ? personalFormatOf(context) : appFormatOf(context);
-    final id = row['id'] as String;
-    final ws = row['workspace'] as String;
-    final left = row['left'] as int;
-    final start = DateTime.parse(row['start'] as String);
-    final end = DateTime.parse(row['end'] as String);
-    final price = row['price'] as int? ?? 0;
-    final open = row['public'] == true;
-    final audience = row['audience'];
     return Card(
-      key: ValueKey('published-class-$id'),
+      key: ValueKey('published-class-${row.id}'),
       child: Padding(
         padding: AppSpacing.smAll,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(row['service'] as String, style: Theme.of(context).textTheme.titleMedium),
-          Text([row['name'], row['teacher']].whereType<String>().join(' · ')),
-          Text('${format.datesAndTime(DateShape.weekdayDate, start)} – ${format.time(end)}'),
-          Text('${l.sessionBookingPlacesLeft(left)} · ${l.sessionRoomCapacity} ${row['capacity']}'),
-          if (price > 0) Text('${format.money(price, currency: row['currency'] as String?)} · ${words.paid}'),
-          if (widget.workspace != null)
-            Wrap(spacing: AppSpacing.sm, children: [
-              for (final option in {'off': words.off, 'members': words.members, 'registered': words.registered}.entries)
-                ChoiceChip(
-                  key: ValueKey('class-$id-${option.key}'),
-                  label: Text(option.value),
-                  selected: (audience == 'registered' && !open ? 'members' : audience) == option.key,
-                  onSelected: option.key == 'registered' && !open ? null :
-                      (_) => send(() => directory.publish(ws, 'listing', id, option.key)),
-                ),
-            ])
-          else if (row['state'] == 'booked') ...[
-            Text(l.sessionBookingYouAreIn),
-            TextButton(key: ValueKey('class-cancel-$id'), onPressed: () => cancel(row), child: Text(l.sessionBookingCancel)),
-          ] else if (row['state'] == 'waiting')
-            Text(l.sessionBookingJoinedUnnumbered)
-          else if (row['state'] == 'held')
-            Text(l.sessionBookingYouAreIn)
-          else
-            FilledButton(
-              key: ValueKey('class-book-$id'),
-              onPressed: left == 0 && row['state'] != 'offered' ? null :
-                  () => send(() => directory.reserve(ws, id, null), success: l.sessionBookingBooked),
-              child: Text(row['state'] == 'offered' ? l.sessionBookingTakePlace : left == 0 ? l.sessionBookingFull(0) : l.sessionBookingBook),
-            ),
+          Text(row.service, style: Theme.of(context).textTheme.titleMedium),
+          Text([row.name, row.teacher].whereType<String>().join(' · ')),
+          Text('${format.datesAndTime(DateShape.weekdayDate, row.start)} – ${format.time(row.end)}'),
+          Text('${l.sessionBookingPlacesLeft(row.left)} · ${l.sessionRoomCapacity} ${row.capacity}'),
+          if (row.price > 0) Text('${format.money(row.price, currency: row.currency)} · ${l.classRequiresPass}'),
+          if (widget.workspace != null) audience(row) else ...booking(row),
         ]),
       ),
     );
   }
 
-  Future<void> cancel(ClassRow row) async {
+  Widget audience(ClassListing row) {
     final l = context.l10n;
-    final deadline = DateTime.tryParse(row['deadline'] as String? ?? '');
+    String label(ClassAudience a) => switch (a) {
+      ClassAudience.members => l.classAudienceMembers,
+      ClassAudience.registered => l.classAudienceRegistered,
+      ClassAudience.off || ClassAudience.unknown => l.classAudienceOff,
+    };
+    return Wrap(spacing: AppSpacing.sm, children: [
+      for (final option in ClassAudience.choices)
+        ChoiceChip(
+          key: ValueKey('class-${row.id}-${option.wire}'),
+          label: Text(label(option)),
+          selected: row.shownAudience == option,
+          onSelected: option == ClassAudience.registered && !row.public
+              ? null
+              : (_) => publish(row.workspace, 'listing', row.id, option.wire),
+        ),
+    ]);
+  }
+
+  List<Widget> booking(ClassListing row) {
+    final l = context.l10n;
+    return switch (row.state) {
+      SessionBookingState.booked => [
+        Text(l.sessionBookingYouAreIn),
+        TextButton(key: ValueKey('class-cancel-${row.id}'), onPressed: () => cancel(row), child: Text(l.sessionBookingCancel)),
+      ],
+      SessionBookingState.waiting => [Text(l.sessionBookingJoinedUnnumbered)],
+      SessionBookingState.held => [Text(l.sessionBookingYouAreIn)],
+      _ => [
+        FilledButton(
+          key: ValueKey('class-book-${row.id}'),
+          onPressed: row.bookable
+              ? () => send(() => directory.reserve(row.workspace, row.id, null), success: l.sessionBookingBooked)
+              : null,
+          child: Text(switch (row.state) {
+            SessionBookingState.offered => l.sessionBookingTakePlace,
+            _ when row.left == 0 => l.sessionBookingFull(0),
+            _ => l.sessionBookingBook,
+          }),
+        ),
+      ],
+    };
+  }
+
+  Future<void> cancel(ClassListing row) async {
+    final l = context.l10n;
+    final deadline = row.deadline;
     final late = deadline != null && ref.read(clockProvider).now().isAfter(deadline);
-    final yes = await showDialog<bool>(context: context, builder: (dialog) => AlertDialog(
+    final yes = await showAppDialog<bool>(context: context, builder: (dialog) => AlertDialog(
       title: Text(late ? l.sessionBookingLateTitle : l.sessionBookingCancel),
-      content: late ? Text(l.sessionBookingLateBody) : Text(row['service'] as String),
+      content: late ? Text(l.sessionBookingLateBody) : Text(row.service),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l.sessionBookingKeep)),
-        FilledButton(onPressed: () => Navigator.pop(dialog, true), child: Text(l.sessionBookingCancel)),
+        TextButton(key: const ValueKey('class-cancel-keep'), onPressed: () => Navigator.pop(dialog, false),
+            child: Text(l.sessionBookingKeep)),
+        FilledButton(key: const ValueKey('class-cancel-confirm'), onPressed: () => Navigator.pop(dialog, true),
+            child: Text(l.sessionBookingCancel)),
       ],
     ));
     if (yes == true && mounted) {
-      await send(() => directory.reserve(row['workspace'] as String, row['id'] as String, row['booking'] as String));
+      await send(() => directory.reserve(row.workspace, row.id, row.booking));
     }
   }
 }

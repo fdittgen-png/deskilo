@@ -1,0 +1,11 @@
+{
+  "classPublishInMe": "In Mein Bereich veröffentlichen",
+  "classAudienceOff": "Verborgen",
+  "classAudienceMembers": "Nur Mitglieder",
+  "classAudienceRegistered": "Alle Deskilo-Konten",
+  "classWorkspacePublic": "Öffentliche Kurse für registrierte Nutzer erlauben",
+  "classTeacherConsent": "Meine Kurse für alle Deskilo-Konten freigeben",
+  "classNeedsConsent": "Öffentlich nur mit Freigabe des Betriebs und der Lehrkraft unter Mein Bereich → Entdecken → Kurse.",
+  "classDirectoryEmpty": "Keine bevorstehenden Kurse.",
+  "classRequiresPass": "Gültiger Pass erforderlich"
+}
