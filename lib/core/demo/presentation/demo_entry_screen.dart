@@ -27,6 +27,7 @@ import '../demo_link.dart';
 import '../demo_reload_marker_provider.dart';
 import 'demo_entry_sheet.dart';
 import 'demo_environment.dart';
+import 'demo_examples_list.dart';
 
 class DemoEntryScreen extends ConsumerStatefulWidget {
   const DemoEntryScreen({super.key, required this.link});
@@ -55,10 +56,11 @@ class _DemoEntryScreenState extends ConsumerState<DemoEntryScreen> {
     });
   }
 
-  Future<bool> _offer() async {
+  /// Starts the Demo at [link] (#4952: an example's), else where the page's own link says.
+  Future<bool> _offer([DemoLink? link]) async {
     final outer = ProviderScope.containerOf(context, listen: false);
     final marker = ref.read(demoReloadMarkerProvider);
-    final entered = await offerDemoEntry(context, ref, link: widget.link, explained: true);
+    final entered = await offerDemoEntry(context, ref, link: link ?? widget.link, explained: true);
     if (!entered) {
       try {
         // A later cancelled offer must not clear a visit that already won.
@@ -126,6 +128,10 @@ class _DemoEntryScreenState extends ConsumerState<DemoEntryScreen> {
                       ),
                     ],
                   ),
+                  if (available) ...[
+                    const SizedBox(height: AppSpacing.xl),
+                    DemoExamplesList(onPick: _offer), // #4952 start straight in a kind of business
+                  ],
                 ],
               ),
             ),

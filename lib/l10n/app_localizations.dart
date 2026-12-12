@@ -15093,6 +15093,84 @@ abstract class AppLocalizations {
   /// **'The demo is not available in this workspace.'**
   String get demoEntryUnavailable;
 
+  /// #4952 the Demo entry's examples: demoExampleConsultancy
+  ///
+  /// In en, this message translates to:
+  /// **'Follow a consultancy\'s work'**
+  String get demoExampleConsultancy;
+
+  /// #4952 the Demo entry's examples: demoExampleConsultancyWho
+  ///
+  /// In en, this message translates to:
+  /// **'As a member of a consultancy'**
+  String get demoExampleConsultancyWho;
+
+  /// #4952 the Demo entry's examples: demoExampleCoworking
+  ///
+  /// In en, this message translates to:
+  /// **'Book a desk for tomorrow'**
+  String get demoExampleCoworking;
+
+  /// #4952 the Demo entry's examples: demoExampleCoworkingWho
+  ///
+  /// In en, this message translates to:
+  /// **'As a member of a coworking space'**
+  String get demoExampleCoworkingWho;
+
+  /// #4952 the Demo entry's examples: demoExamplePersonal
+  ///
+  /// In en, this message translates to:
+  /// **'Your own bookings and bills, in every space'**
+  String get demoExamplePersonal;
+
+  /// #4952 the Demo entry's examples: demoExamplePersonalWho
+  ///
+  /// In en, this message translates to:
+  /// **'As a member of several businesses'**
+  String get demoExamplePersonalWho;
+
+  /// #4952 the Demo entry's examples: demoExamplePractice
+  ///
+  /// In en, this message translates to:
+  /// **'See the day\'s appointments'**
+  String get demoExamplePractice;
+
+  /// #4952 the Demo entry's examples: demoExamplePracticeWho
+  ///
+  /// In en, this message translates to:
+  /// **'As the owner of a practice'**
+  String get demoExamplePracticeWho;
+
+  /// #4952 the Demo entry's examples: demoExampleShop
+  ///
+  /// In en, this message translates to:
+  /// **'Find and count the stock'**
+  String get demoExampleShop;
+
+  /// #4952 the Demo entry's examples: demoExampleShopWho
+  ///
+  /// In en, this message translates to:
+  /// **'As a member of a grocery shop'**
+  String get demoExampleShopWho;
+
+  /// #4952 the Demo entry's examples: demoExampleStudio
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the week\'s classes'**
+  String get demoExampleStudio;
+
+  /// #4952 the Demo entry's examples: demoExampleStudioWho
+  ///
+  /// In en, this message translates to:
+  /// **'As the owner of a studio'**
+  String get demoExampleStudioWho;
+
+  /// #4952 the Demo entry's examples: demoExamplesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Or start with an example'**
+  String get demoExamplesTitle;
+
   /// #4831 the demo cannot load because a new build was published since the page was opened.
   ///
   /// In en, this message translates to:

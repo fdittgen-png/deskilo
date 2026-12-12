@@ -9641,6 +9641,47 @@ class AppLocalizationsIt extends AppLocalizations {
       'La demo non è disponibile in questo spazio.';
 
   @override
+  String get demoExampleConsultancy => 'Seguire il lavoro di una consulenza';
+
+  @override
+  String get demoExampleConsultancyWho => 'Come membro di una consulenza';
+
+  @override
+  String get demoExampleCoworking => 'Prenotare una scrivania per domani';
+
+  @override
+  String get demoExampleCoworkingWho =>
+      'Come membro di uno spazio di coworking';
+
+  @override
+  String get demoExamplePersonal =>
+      'Le sue prenotazioni e fatture, in ogni spazio';
+
+  @override
+  String get demoExamplePersonalWho => 'Come membro di più attività';
+
+  @override
+  String get demoExamplePractice => 'Vedere gli appuntamenti del giorno';
+
+  @override
+  String get demoExamplePracticeWho => 'Come titolare di uno studio medico';
+
+  @override
+  String get demoExampleShop => 'Trovare e contare le scorte';
+
+  @override
+  String get demoExampleShopWho => 'Come membro di un negozio di alimentari';
+
+  @override
+  String get demoExampleStudio => 'Pianificare i corsi della settimana';
+
+  @override
+  String get demoExampleStudioWho => 'Come titolare di uno studio';
+
+  @override
+  String get demoExamplesTitle => 'Oppure inizi con un esempio';
+
+  @override
   String get demoNewVersion =>
       'Da quando questa pagina è stata aperta è stata pubblicata una nuova versione di DesKilo. Ricarichi la pagina per aprire la demo.';
 

@@ -22,6 +22,7 @@ import '../demo_entry.dart';
 import '../demo_link.dart';
 import '../demo_loader.dart';
 import '../demo_reload_marker_provider.dart';
+import 'demo_examples_list.dart';
 
 /// The button that offers the demonstration space.
 class DemoEntryButton extends ConsumerWidget {
@@ -91,9 +92,10 @@ Future<bool> _showDemoEntrySheet(
   if (!context.mounted) return false;
   final route = before == null ? null : visit.currentRoute();
   // #4795 slice 9 (#4824) -- a page that already explains the Demo (the entry page) enters at once; elsewhere the
-  // sheet explains it and asks. Consent is asked either way.
-  final start = explained || (await _explain(context, signedOut: before == null) ?? false);
-  if (!start || !context.mounted) return false;
+  // sheet explains it and asks. Consent is asked either way. #4952 -- the sheet may answer with an example's link.
+  final chosen = explained ? const DemoLink() : await _explain(context, signedOut: before == null);
+  if (chosen == null || !context.mounted) return false;
+  final target = chosen.isEmpty ? link : chosen;
   if (ref.read(demoEntryProvider)) return false;
   if (!await _Consent.holds(context, ref, visit, before)) return false;
   if (!context.mounted) return false;
@@ -107,7 +109,7 @@ Future<bool> _showDemoEntrySheet(
     // #3848 — the Demo's library is fetched first; a failed fetch is a
     // Demo that cannot start. #2872 — the link's viewpoint is taken now, its
     // space and screen once the demo scope exists (DemoWorkspace applies them).
-    await startDemoSession(ref, link?.persona);
+    await startDemoSession(ref, target?.persona);
   } on Object catch (e, st) {
     TraceLogger.instance.log(TraceLevel.info, 'demo', 'demo_entry_sheet: Object handled', error: e, stackTrace: st);
     visit.cancel();
@@ -147,15 +149,16 @@ Future<bool> _showDemoEntrySheet(
     return false;
   }
   beforeEnter?.call();
-  if (link != null) ref.read(pendingDemoLinkProvider.notifier).hold(link);
+  if (target != null) ref.read(pendingDemoLinkProvider.notifier).hold(target);
   ref.read(demoEntryProvider.notifier).enter();
   return true;
 }
 
-/// The sheet that explains the Demo and asks to start it: true when the visitor starts.
-Future<bool?> _explain(BuildContext context, {required bool signedOut}) {
+/// The sheet that explains the Demo and asks to start it: an empty link for the plain start, an example's link
+/// (#4952), or null when the visitor leaves.
+Future<DemoLink?> _explain(BuildContext context, {required bool signedOut}) {
   final l10n = context.l10n;
-  return showAppSheet<bool>(
+  return showAppSheet<DemoLink>(
     context: context,
     showDragHandle: true,
     isScrollControlled: true,
@@ -184,10 +187,12 @@ Future<bool?> _explain(BuildContext context, {required bool signedOut}) {
               alignment: AlignmentDirectional.centerEnd,
               child: FilledButton(
                 key: const Key('demo-entry-start'),
-                onPressed: () => Navigator.of(context).pop(true),
+                onPressed: () => Navigator.of(context).pop(const DemoLink()),
                 child: Text(l10n.demoEntryStart),
               ),
             ),
+            const SizedBox(height: AppSpacing.lg),
+            DemoExamplesList(onPick: (link) => Navigator.of(context).pop(link)),
           ],
         ),
       ),

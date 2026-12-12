@@ -200,5 +200,57 @@
   "demoReloadPage": "Reload",
   "@demoReloadPage": {
     "description": "#4831 reloads the page to fetch the published build."
+  },
+  "demoExamplesTitle": "Or start with an example",
+  "demoExampleCoworking": "Book a desk for tomorrow",
+  "demoExampleCoworkingWho": "As a member of a coworking space",
+  "demoExampleShop": "Find and count the stock",
+  "demoExampleShopWho": "As a member of a grocery shop",
+  "demoExampleStudio": "Plan the week's classes",
+  "demoExampleStudioWho": "As the owner of a studio",
+  "demoExamplePractice": "See the day's appointments",
+  "demoExamplePracticeWho": "As the owner of a practice",
+  "demoExampleConsultancy": "Follow a consultancy's work",
+  "demoExampleConsultancyWho": "As a member of a consultancy",
+  "demoExamplePersonal": "Your own bookings and bills, in every space",
+  "demoExamplePersonalWho": "As a member of several businesses",
+  "@demoExamplesTitle": {
+    "description": "#4952 the Demo entry's examples: demoExamplesTitle"
+  },
+  "@demoExampleCoworking": {
+    "description": "#4952 the Demo entry's examples: demoExampleCoworking"
+  },
+  "@demoExampleCoworkingWho": {
+    "description": "#4952 the Demo entry's examples: demoExampleCoworkingWho"
+  },
+  "@demoExampleShop": {
+    "description": "#4952 the Demo entry's examples: demoExampleShop"
+  },
+  "@demoExampleShopWho": {
+    "description": "#4952 the Demo entry's examples: demoExampleShopWho"
+  },
+  "@demoExampleStudio": {
+    "description": "#4952 the Demo entry's examples: demoExampleStudio"
+  },
+  "@demoExampleStudioWho": {
+    "description": "#4952 the Demo entry's examples: demoExampleStudioWho"
+  },
+  "@demoExamplePractice": {
+    "description": "#4952 the Demo entry's examples: demoExamplePractice"
+  },
+  "@demoExamplePracticeWho": {
+    "description": "#4952 the Demo entry's examples: demoExamplePracticeWho"
+  },
+  "@demoExampleConsultancy": {
+    "description": "#4952 the Demo entry's examples: demoExampleConsultancy"
+  },
+  "@demoExampleConsultancyWho": {
+    "description": "#4952 the Demo entry's examples: demoExampleConsultancyWho"
+  },
+  "@demoExamplePersonal": {
+    "description": "#4952 the Demo entry's examples: demoExamplePersonal"
+  },
+  "@demoExamplePersonalWho": {
+    "description": "#4952 the Demo entry's examples: demoExamplePersonalWho"
   }
 }

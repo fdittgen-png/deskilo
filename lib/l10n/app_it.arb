@@ -5432,6 +5432,19 @@
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
+  "demoExampleConsultancy": "Seguire il lavoro di una consulenza",
+  "demoExampleConsultancyWho": "Come membro di una consulenza",
+  "demoExampleCoworking": "Prenotare una scrivania per domani",
+  "demoExampleCoworkingWho": "Come membro di uno spazio di coworking",
+  "demoExamplePersonal": "Le sue prenotazioni e fatture, in ogni spazio",
+  "demoExamplePersonalWho": "Come membro di più attività",
+  "demoExamplePractice": "Vedere gli appuntamenti del giorno",
+  "demoExamplePracticeWho": "Come titolare di uno studio medico",
+  "demoExampleShop": "Trovare e contare le scorte",
+  "demoExampleShopWho": "Come membro di un negozio di alimentari",
+  "demoExampleStudio": "Pianificare i corsi della settimana",
+  "demoExampleStudioWho": "Come titolare di uno studio",
+  "demoExamplesTitle": "Oppure inizi con un esempio",
   "demoNewVersion": "Da quando questa pagina è stata aperta è stata pubblicata una nuova versione di DesKilo. Ricarichi la pagina per aprire la demo.",
   "demoOrganisationBody": "Questa demo è un’organizzazione: {organisation}, con case in {countries, plural, one{{countries} paese} other{{countries} paesi}} e {currencies, plural, one{{currencies} valuta} other{{currencies} valute}}. Ogni casa conserva le regole del suo paese e la propria valuta; nulla viene sommato tra loro.",
   "@demoOrganisationBody": {

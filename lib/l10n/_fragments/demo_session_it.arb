@@ -170,5 +170,18 @@
     }
   },
   "demoNewVersion": "Da quando questa pagina è stata aperta è stata pubblicata una nuova versione di DesKilo. Ricarichi la pagina per aprire la demo.",
-  "demoReloadPage": "Ricarica"
+  "demoReloadPage": "Ricarica",
+  "demoExamplesTitle": "Oppure inizi con un esempio",
+  "demoExampleCoworking": "Prenotare una scrivania per domani",
+  "demoExampleCoworkingWho": "Come membro di uno spazio di coworking",
+  "demoExampleShop": "Trovare e contare le scorte",
+  "demoExampleShopWho": "Come membro di un negozio di alimentari",
+  "demoExampleStudio": "Pianificare i corsi della settimana",
+  "demoExampleStudioWho": "Come titolare di uno studio",
+  "demoExamplePractice": "Vedere gli appuntamenti del giorno",
+  "demoExamplePracticeWho": "Come titolare di uno studio medico",
+  "demoExampleConsultancy": "Seguire il lavoro di una consulenza",
+  "demoExampleConsultancyWho": "Come membro di una consulenza",
+  "demoExamplePersonal": "Le sue prenotazioni e fatture, in ogni spazio",
+  "demoExamplePersonalWho": "Come membro di più attività"
 }
