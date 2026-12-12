@@ -25199,7 +25199,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String meCalendarFeedBusyShown(String word) {
-    return 'L\'altro tuo calendario chiama questi momenti «$word», nella lingua che usi qui.';
+    return 'L\'altro Suo calendario chiama questi momenti «$word», nella lingua che usa qui.';
   }
 
   @override

@@ -25168,7 +25168,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String meCalendarFeedBusyShown(String word) {
-    return 'Tu otro calendario llama a estos momentos «$word», en el idioma que usas aquí.';
+    return 'Su otro calendario llama a estos momentos «$word», en el idioma que usa aquí.';
   }
 
   @override
