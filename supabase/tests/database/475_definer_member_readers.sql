@@ -22,6 +22,10 @@ select plan(7);
 
 create temp table listed (sig text primary key, reason text not null check (length(reason) > 0));
 insert into listed (sig, reason) values
+  ('class_feed_v1(uuid,integer,uuid)',
+   'the classes the caller may see: members are joined only to name a class''s teacher and to find the caller''s own bookings; no other member''s data is returned (#4993)'),
+  ('class_reserve_v1(uuid,uuid,uuid)',
+   'the caller''s own member row, or the guest record keyed to their account (class_guest_keys), to book one place; returns the booking state only (#4993)'),
   ('counter_discount_approve_v1(uuid,uuid,integer,uuid,text,uuid,text)',
    'a cashier of the business (counter_actor) names an active approver of the same business holding approveCounterDiscounts; the approver''s memberships elsewhere are joined only to count their wrong PINs for the lockout'),
   ('my_finance_overview_v2()',
@@ -234,7 +238,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 71, 'the list holds 71 reasoned exceptions');
+select ok((select count(*) from listed) = 73, 'the list holds 73 reasoned exceptions');
 
 select * from finish();
 rollback;
