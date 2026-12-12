@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4971 (1154): a tender keeps what it was beside what it counts. A cash tender keeps the cash given and the change, the
+-- #4971 (1156): a tender keeps what it was beside what it counts. A cash tender keeps the cash given and the change, the
 -- change exactly what is over and never counted; cash given short of the tender, or with a tender that is not cash, is
 -- refused before a number is drawn; a tender without it is taken as before. A card tender keeps what was authorised beside
 -- what it captured (its amount): an authorised amount below the capture, or on a refused answer, is refused, and above it

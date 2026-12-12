@@ -48,7 +48,7 @@ begin
       raise exception 'the cash given does not cover this tender' using errcode = 'DKL06', detail = 'cash_given';
     end if;
     v_sum := v_sum + (v_t ->> 'amount_minor')::bigint;$n$);
-  if v_new is null then raise exception '1154: counter_receipt_finalize_v1 check anchor not found' using errcode = 'P0001'; end if;
+  if v_new is null then raise exception '1156: counter_receipt_finalize_v1 check anchor not found' using errcode = 'P0001'; end if;
   v_def := v_new;
   v_new := pg_temp.anchor_replace(v_def,
     $o$    insert into public.counter_tenders (workspace_id, receipt_id, part, kind, amount_minor, state, request_id, resolved_at, recorded_by_member_id)
@@ -57,7 +57,7 @@ begin
                                         cash_given_minor, change_minor)
     values (p_workspace_id, v_rec.id, v_part, v_t ->> 'kind', (v_t ->> 'amount_minor')::bigint, 'accepted', p_request_id, now(), v_me,
             (v_t ->> 'cash_given_minor')::bigint, (v_t ->> 'cash_given_minor')::bigint - (v_t ->> 'amount_minor')::bigint);$n$);
-  if v_new is null then raise exception '1154: counter_receipt_finalize_v1 insert anchor not found' using errcode = 'P0001'; end if;
+  if v_new is null then raise exception '1156: counter_receipt_finalize_v1 insert anchor not found' using errcode = 'P0001'; end if;
   execute v_new;
 end
 $patch$;
@@ -70,7 +70,7 @@ begin
   v_new := pg_temp.anchor_replace(v_def,
     $o$jsonb_build_array(jsonb_build_object('kind', 'cash', 'amount_minor', v_total)));$o$,
     $n$jsonb_build_array(jsonb_build_object('kind', 'cash', 'amount_minor', v_total, 'cash_given_minor', v_given)));$n$);
-  if v_new is null then raise exception '1154: counter_offline_sync_v1 tender anchor not found' using errcode = 'P0001'; end if;
+  if v_new is null then raise exception '1156: counter_offline_sync_v1 tender anchor not found' using errcode = 'P0001'; end if;
   execute v_new;
 end
 $patch$;
@@ -138,4 +138,4 @@ $fn$;
 revoke execute on function public.counter_tender_resolve_v1(uuid, uuid, uuid, text, text, bigint) from public, anon;
 grant execute on function public.counter_tender_resolve_v1(uuid, uuid, uuid, text, text, bigint) to authenticated;
 
-select public.set_deskilo_schema_version(1154);
+select public.set_deskilo_schema_version(1156);
