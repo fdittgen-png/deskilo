@@ -13,15 +13,15 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/workspace_time.dart';
-import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/kit/master_list_page.dart' show RecordsOfRead;
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/loading_view.dart';
-import '../../../workspace/providers/workspace_providers.dart';
-import '../../domain/reservation.dart';
+import '../../../../core/ui/kit/records_table.dart';
+import '../../domain/reservation.dart' show reservationsArea;
 import '../../providers/reservation_providers.dart';
+import '../widgets/resource_row_info.dart' show BookedPlaceKindCell, placeKindOf;
+import 'period_reservation_rows.dart';
 
 class PeriodReservationsScreen extends ConsumerWidget {
   const PeriodReservationsScreen({
@@ -42,11 +42,6 @@ class PeriodReservationsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final level = levelId;
-    final rows = ref.watch(
-      level == null
-          ? periodReservationsProvider(fromMonth, toMonth)
-          : levelPeriodReservationsProvider(fromMonth, toMonth, level),
-    );
     final named = level == null
         ? null
         : ref.watch(bookingLevelNameProvider(level));
@@ -55,12 +50,8 @@ class PeriodReservationsScreen extends ConsumerWidget {
     // its place.
     final foreign = named is AsyncData<String?> && named.value == null;
     final levelName = named?.value;
-    final names = ref.watch(memberNamesProvider).value ?? const {};
-    final targets = ref.watch(bookingTargetNamesProvider).value ?? const {};
-    final format = ref.watch(appFormatProvider);
-    String target(Reservation r) =>
-        targets[r.seatId ?? r.officeId ?? r.levelId ?? ''] ??
-        l10n.periodReservationsUnnamed;
+    final ask = (from: fromMonth, to: toMonth, level: level);
+    final read = ref.watch(periodRowsProvider(ask));
     return Scaffold(
       appBar: pageBar(context,
         title: fromMonth == toMonth
@@ -79,67 +70,94 @@ class PeriodReservationsScreen extends ConsumerWidget {
                 ),
               ),
       ),
-      body: switch (rows) {
-        _ when foreign => EmptyState(
-          key: const ValueKey('period-reservations-unknown-level'),
-          icon: Icons.layers_clear_outlined,
-          title: l10n.periodReservationsUnknownLevel,
-        ),
-        AsyncData(:final value) when value.isEmpty => Column(
-          children: [
-            const UnreadableRowsNotice(areas: [reservationsArea]), // #3884 — empty is not unreadable
-            Expanded(
-              child: EmptyState(
-                key: const ValueKey('period-reservations-empty'),
-                icon: Icons.event_busy_outlined,
-                title: l10n.periodReservationsEmpty,
+      body: foreign
+          ? EmptyState(
+              key: const ValueKey('period-reservations-unknown-level'),
+              icon: Icons.layers_clear_outlined,
+              title: l10n.periodReservationsUnknownLevel,
+            )
+          : Padding(
+              padding: AppSpacing.gutterAll,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const UnreadableRowsNotice(areas: [reservationsArea]), // #3884 — empty is not unreadable
+                  Expanded(child: _table(context, ref, read, ask)),
+                ],
               ),
             ),
-          ],
+    );
+  }
+
+  /// #4795 slice 6 -- the bookings as a Records page: a table at the desk, cards on a phone, sorted by when they
+  /// start, filtered by the place's kind; a row opens its booking.
+  Widget _table(BuildContext context, WidgetRef ref, AsyncValue<List<PeriodRow>> read, PeriodAsk ask) {
+    final l10n = context.l10n;
+    final format = ref.watch(appFormatProvider);
+    final rows = read.recordRows;
+    String when(PeriodRow r) =>
+        '${format.date(r.booking.startsAt)} · ${format.time(r.booking.startsAt)}–${format.time(r.booking.endsAt)}';
+    String place(PeriodRow r) => r.place ?? l10n.periodReservationsUnnamed;
+    final kinds = {for (final r in rows) r.booking.id: placeKindOf(l10n, r.booking, r.seat)};
+    final chips = {for (final k in kinds.values) k.id: k.words};
+    return RecordsTable<PeriodRow>(
+      tableId: 'period-reservations',
+      rows: rows,
+      state: read.recordsState,
+      error: read.error,
+      onRetry: () => ref.invalidate(periodRowsProvider(ask)),
+      keyOf: (r) => r.booking.id,
+      searchText: (r) => '${place(r)} ${kinds[r.booking.id]!.words} ${r.member}',
+      onOpen: (r) => context.push(Routes.reservation(r.booking.id)),
+      initialQuery: const RecordsQuery(sortColumn: 'when'),
+      empty: Text(l10n.periodReservationsEmpty, key: const ValueKey('period-reservations-empty')),
+      chips: [
+        for (final MapEntry(key: id, value: words) in chips.entries)
+          RecordChip(id: 'kind-$id', label: words, keeps: (r) => kinds[r.booking.id]!.id == id),
+      ],
+      columns: [
+        RecordColumn(
+          id: 'when',
+          label: l10n.myReservationsColumnWhen,
+          flex: 3,
+          sortKey: (r) => r.booking.startsAt,
+          cell: (context, r) => Text(when(r)),
         ),
-        AsyncData(:final value) => ListView(
-          key: const ValueKey('period-reservations'),
-          padding: AppSpacing.gutterAll,
+        RecordColumn(
+          id: 'place',
+          label: l10n.calendarDeskColumnPlace,
+          flex: 2,
+          sortKey: (r) => place(r).toLowerCase(),
+          cell: (context, r) => Text(place(r), key: ValueKey('period-reservation-${r.booking.id}')),
+        ),
+        RecordColumn(
+          id: 'kind',
+          label: l10n.myReservationsColumnKind,
+          flex: 3,
+          sortKey: (r) => kinds[r.booking.id]!.words,
+          cell: (context, r) => BookedPlaceKindCell(kind: kinds[r.booking.id]!),
+        ),
+        RecordColumn(
+          id: 'member',
+          label: l10n.calendarDeskColumnMember,
+          flex: 2,
+          sortKey: (r) => r.member.toLowerCase(),
+          cell: (context, r) => Text(r.member),
+        ),
+      ],
+      cardBuilder: (context, r) => ListTile(
+        key: ValueKey('period-reservation-${r.booking.id}'),
+        contentPadding: EdgeInsets.zero,
+        title: Text(place(r)),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const UnreadableRowsNotice(areas: [reservationsArea]), // #3884
-            for (final (i, r) in value.indexed) ...[
-              if (i == 0 ||
-                  WorkspaceTime.dateOf(value[i - 1].startsAt) !=
-                      WorkspaceTime.dateOf(r.startsAt))
-                Padding(
-                  padding: const EdgeInsets.only(
-                    top: AppSpacing.md,
-                    bottom: AppSpacing.xs,
-                  ),
-                  child: Text(
-                    format.date(r.startsAt),
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                ),
-              ListTile(
-                key: ValueKey('period-reservation-${r.id}'),
-                contentPadding: EdgeInsets.zero,
-                title: Text(target(r)),
-                subtitle: Text(
-                  '${names[r.memberId] ?? ''} · '
-                  '${format.time(r.startsAt)}–${format.time(r.endsAt)}',
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push(Routes.reservation(r.id)),
-              ),
-            ],
+            BookedPlaceKindCell(kind: kinds[r.booking.id]!),
+            Text('${r.member} · ${when(r)}'),
           ],
         ),
-        AsyncError(:final error) => ReadFailureBanner(
-          error: error,
-          onRetry: () => ref.invalidate(
-            level == null
-                ? periodReservationsProvider(fromMonth, toMonth)
-                : levelPeriodReservationsProvider(fromMonth, toMonth, level),
-          ),
-        ),
-        _ => const LoadingView(),
-      },
+        trailing: const Icon(Icons.chevron_right),
+      ),
     );
   }
 }

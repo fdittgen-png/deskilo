@@ -30,11 +30,11 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/loading_view.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/workspace_feature.dart';
 import '../../providers/workspace_providers.dart';
@@ -122,11 +122,12 @@ class _WordingScreenState extends ConsumerState<WordingScreen> {
     final locale = _locale ?? locales.first;
 
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.wordingTitle),
+      appBar: pageBar(
+        context,
+        title: l10n.wordingTitle,
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: AppSpacing.md),
+            padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
             // #3947 — the language picker is a target of the kit's size.
             child: ConstrainedBox(
               constraints: const BoxConstraints(minWidth: KitMetrics.minTarget),
@@ -145,14 +146,11 @@ class _WordingScreenState extends ConsumerState<WordingScreen> {
           ),
         ],
       ),
-      body: switch (overrides) {
-        AsyncData(value: final raw) => _body(context, l10n, raw, locale),
-        AsyncError(:final error) => ReadFailureBanner(
-          error: error,
-          onRetry: () => ref.invalidate(lexiconProvider),
-        ),
-        _ => const LoadingView(),
-      },
+      body: AsyncReadBody(
+        value: overrides,
+        onRetry: () => ref.invalidate(lexiconProvider),
+        data: (raw) => _body(context, l10n, raw, locale),
+      ),
     );
   }
 
@@ -191,55 +189,53 @@ class _WordingScreenState extends ConsumerState<WordingScreen> {
 
         final bySurface = _bySurface(matches, sessionsOn: sessionsOn);
 
-        return ListView(
-          padding: AppSpacing.lgAll,
-          children: [
-            Text(
-              l10n.wordingIntro,
-              style: theme.textTheme.bodyMedium,
-            ),
-            const SizedBox(height: AppSpacing.md),
-            TextField(
+        // #4795 slice 6 -- a settings page: each surface a section, its name beside its words at the desk.
+        return SectionedPage(
+          id: 'wording',
+          header: [
+            Text(l10n.wordingIntro, style: theme.textTheme.bodyMedium),
+            const FormGap(),
+            AppTextField(
               key: const ValueKey('wording-search'),
               controller: _search,
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
-                labelText: l10n.wordingSearch,
-              ),
+              prefixIcon: const Icon(Icons.search),
+              label: l10n.wordingSearch,
               onChanged: (_) => setState(() {}),
             ),
             const SizedBox(height: AppSpacing.sm),
-            FilterChip(
-              key: const ValueKey('wording-changed-only'),
-              label: Text(l10n.wordingChangedOnly),
-              selected: _changedOnly,
-              onSelected: (value) => setState(() => _changedOnly = value),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            if (bySurface.isEmpty)
-              Text(
-                l10n.wordingNone,
-                style: theme.textTheme.bodyMedium,
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FilterChip(
+                key: const ValueKey('wording-changed-only'),
+                label: Text(l10n.wordingChangedOnly),
+                selected: _changedOnly,
+                onSelected: (value) => setState(() => _changedOnly = value),
               ),
+            ),
+            if (bySurface.isEmpty) ...[
+              const FormGap(),
+              Text(l10n.wordingNone, style: theme.textTheme.bodyMedium),
+            ],
+          ],
+          sections: [
             for (final surface in LexiconSurface.values)
-              if (bySurface[surface] != null) ...[
-                Text(
-                  _surfaceName(l10n, surface),
-                  style: theme.textTheme.titleSmall,
+              if (bySurface[surface] case final keys?)
+                PageSection(
+                  id: surface.name,
+                  title: _surfaceName(l10n, surface),
+                  children: [
+                    for (final key in keys)
+                      _TermTile(
+                        termKey: key,
+                        product: _shown(defaults, key),
+                        fromKind: Lexicon.kindWord(defaults, key) != null,
+                        word: mine[key] as String?,
+                        l10n: l10n,
+                        onSave: (text) => _write(locale, key, text),
+                        onReset: () => _write(locale, key, null),
+                      ),
+                  ],
                 ),
-                const SizedBox(height: AppSpacing.sm),
-                for (final key in bySurface[surface]!)
-                  _TermTile(
-                    termKey: key,
-                    product: _shown(defaults, key),
-                    fromKind: Lexicon.kindWord(defaults, key) != null,
-                    word: mine[key] as String?,
-                    l10n: l10n,
-                    onSave: (text) => _write(locale, key, text),
-                    onReset: () => _write(locale, key, null),
-                  ),
-                const SizedBox(height: AppSpacing.md),
-              ],
           ],
         );
       },
@@ -300,15 +296,14 @@ class _TermTile extends StatelessWidget {
   /// product's. NOT named `override`: that is the annotation.
   final String? word;
   final AppLocalizations l10n;
-  final ValueChanged<String> onSave;
-  final VoidCallback onReset;
+  final Future<void> Function(String text) onSave;
+  final Future<void> Function() onReset;
 
   @override
   Widget build(BuildContext context) {
     final renamed = (word ?? '').isNotEmpty;
     return ListTile(
       key: ValueKey('wording-term-$termKey'),
-      contentPadding: EdgeInsets.zero,
       title: Text(renamed ? word! : product),
       subtitle: Text(
         l10n.labelWithValue(
@@ -329,44 +324,35 @@ class _TermTile extends StatelessWidget {
     );
   }
 
+  /// #4795 slice 6 -- the word's editor on the kit's task surface: a sheet on a phone, the side panel at the desk.
   Future<void> _edit(BuildContext context) async {
-    final controller = TextEditingController(text: word ?? product);
-    final text = await showAppDialog<String>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(product),
-        content: TextField(
-          key: const ValueKey('wording-field'),
-          controller: controller,
-          autofocus: true,
-          maxLength: TextLimits.lexiconTerm,
-          decoration: InputDecoration(
-            labelText: l10n.wordingTitle,
-            helperText: l10n.wordingResetHint,
-          ),
-        ),
-        actions: [
-          TextButton(
-            key: const ValueKey('wording-text-button'),
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-          ),
-          FilledButton(
-            key: const ValueKey('wording-save'),
-            onPressed: () => Navigator.of(context).pop(controller.text.trim()),
-            child: Text(MaterialLocalizations.of(context).okButtonLabel),
+    final fields = FormControllers({'wordingText': word ?? product});
+    await showAppFormSheet(
+      context,
+      AppFormSheet(
+        title: product,
+        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitKey: const ValueKey('wording-save'),
+        onDispose: fields.dispose,
+        onSubmit: () async {
+          final text = fields.text('wordingText').trim();
+          // An empty box means "no word of my own", which is the same statement as Reset — and the server takes
+          // null for it.
+          await (text.isEmpty || text == product ? onReset() : onSave(text));
+          return null;
+        },
+        builder: (context, refresh) => [
+          AppTextField(
+            key: const ValueKey('wording-field'),
+            controller: fields['wordingText'],
+            fieldKey: 'wordingText',
+            autofocus: true,
+            maxLength: TextLimits.lexiconTerm,
+            label: l10n.wordingTitle,
+            helper: l10n.wordingResetHint,
           ),
         ],
       ),
     );
-    controller.dispose();
-    if (text == null) return;
-    // An empty box means "no word of my own", which is the same
-    // statement as Reset — and the server takes null for it.
-    if (text.isEmpty || text == product) {
-      onReset();
-    } else {
-      onSave(text);
-    }
   }
 }

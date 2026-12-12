@@ -44,5 +44,9 @@
   "accessoriesActive": "Active",
   "@accessoriesActive": {
     "description": "Label of the activate/deactivate switch in the edit sheet"
+  },
+  "accessoriesNameRequired": "Give the accessory a name.",
+  "@accessoriesNameRequired": {
+    "description": "#4795 the accessory editor: the name was left empty"
   }
 }

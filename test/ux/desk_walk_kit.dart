@@ -59,8 +59,10 @@ import 'package:deskilo/features/money/providers/space_rental_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/vat_declaration_providers.dart';
+import 'package:deskilo/features/plan/domain/accessory.dart';
 import 'package:deskilo/features/profile/domain/rights_request.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
+import 'package:deskilo/features/reservations/presentation/screens/period_reservation_rows.dart' show PeriodRow;
 import 'package:deskilo/features/workspace/domain/bi_query.dart';
 import 'package:deskilo/features/workspace/domain/bi_report_definition.dart';
 import 'package:deskilo/features/workspace/domain/bi_saved_view.dart';
@@ -86,6 +88,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/demo_money.dart';
+import '../helpers/fake_accessory_repository.dart';
 import '../helpers/fake_profile_repository.dart';
 import '../helpers/mock_providers.dart';
 import 'experience_guards.dart';
@@ -382,6 +385,8 @@ Future<void> openWalkPage(
         spaceRentalRepositoryProvider.overrideWithValue(FakeSpaceRentalRepository()),
       ...standardTestOverrides(
         money: money,
+        // #4795 slice 6 -- the catalogue's three accessories, so its records page has rows.
+        accessories: path == '/accessories' ? (FakeAccessoryRepository()..seedSmallCatalog()) : null,
         // #4007 — an organisation of two houses in two currencies.
         organisations: _twoHouses(),
         floorPlan: records ? plan : null,
@@ -608,6 +613,8 @@ const List<Type> walkRowTypes = [
               RecordsHeader<Site>,
               RecordRow<KioskDevice>,
               RecordsHeader<KioskDevice>,
+              RecordsHeader<Accessory>, // #4795 slice 6
+              RecordsHeader<PeriodRow>,
             ];
 
 const List<Type> walkTableTypes = [
@@ -638,6 +645,8 @@ const List<Type> walkTableTypes = [
               RecordsHeader<WorkspaceRole>,
               RecordsHeader<Site>, // #4795 slice 3, part 2
               RecordsHeader<KioskDevice>,
+              RecordsHeader<Accessory>, // #4795 slice 6
+              RecordsHeader<PeriodRow>,
             ];
 
 /// The address the router holds after the page was opened.

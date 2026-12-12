@@ -29,10 +29,8 @@ class ValidationPolicyCard extends StatelessWidget {
     final theme = Theme.of(context);
     final steps = validationSteps(l10n, effective);
     return Card(
-      margin: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.xs,
-      ),
+      // #4795 -- its section gives the gutters: a rule's card is as wide as its section
+      margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
       child: InkWell(
         key: const ValueKey('validation-policy-card-help-hint-validation-topic'),
         borderRadius: AppRadius.mdAll,

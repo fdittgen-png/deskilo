@@ -24,6 +24,7 @@ import '../../features/plan/domain/level.dart';
 import '../../features/plan/domain/seat.dart';
 import '../../features/reservations/domain/reservation.dart';
 import '../../features/reservations/presentation/widgets/my_reservations_layout.dart' show myReservationStatusWords;
+import '../../features/reservations/presentation/widgets/resource_row_info.dart' show deskKindWords;
 import '../../l10n/app_localizations.dart';
 import 'desk_calendar.dart';
 import 'desk_metrics.dart';
@@ -60,13 +61,6 @@ double? deskFilterWidth(double room, {int count = 4}) {
   if (each < DeskCalendarMetrics.filterMin) return null;
   return each > KitMetrics.dropdownMaxWidth ? KitMetrics.dropdownMaxWidth : each;
 }
-
-/// The word of a place's kind (#4815: also before a place named by a number alone).
-String deskKindWords(AppLocalizations l10n, ResourceKind kind) => switch (kind) {
-  ResourceKind.seat => l10n.spaceKindSeat,
-  ResourceKind.room => l10n.reserveMeetingRoom,
-  ResourceKind.parking => l10n.reserveParkingStandard,
-};
 
 /// A filter in use: its name, what it keeps, and the filter without it.
 typedef _InUse = ({String name, String words, DeskFilter cleared});

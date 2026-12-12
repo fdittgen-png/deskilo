@@ -66,12 +66,14 @@ class EditorScreen extends ConsumerWidget {
     final workspace = ref.watch(currentWorkspaceProvider).value;
 
     return Scaffold(
+      // #4795 -- the page's one main action is worded in its bar, never a floating button
       appBar: pageBar(context,
         title: l10n.editorTitle,
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        key: const ValueKey('editor-add-level'),
-        onPressed: workspace == null
+        actions: [
+          pageBarAction(
+            key: const ValueKey('editor-add-level'),
+            label: l10n.editorAddLevel,
+            onPressed: workspace == null
             ? null
             : () async {
                 final name = await _promptName(
@@ -85,8 +87,8 @@ class EditorScreen extends ConsumerWidget {
                     .createLevel(workspace.id, name, count);
                 ref.invalidate(levelsProvider);
               },
-        icon: const Icon(Icons.add),
-        label: Text(l10n.editorAddLevel),
+          ),
+        ],
       ),
       // #606 — the editor's contextual how-to; gated inside the widget.
       body: Column(children: [
@@ -122,8 +124,6 @@ class _LevelList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     return ReorderableListView.builder(
-      // #1181 — the add button overlays this list; it ends above it.
-      padding: const EdgeInsets.only(bottom: kFabSafeBottom),
       itemCount: levels.length,
       buildDefaultDragHandles: false,
       // #667 — onReorder was deprecated after Flutter 3.41. onReorderItem

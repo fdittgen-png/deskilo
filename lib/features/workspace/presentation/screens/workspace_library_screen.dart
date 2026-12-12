@@ -42,22 +42,24 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
     final canPublish = me?.actsAsOwner ?? false;
 
     return Scaffold(
-      appBar: pageBar(context, title: l10n.libraryTitle),
-      floatingActionButton: canPublish && workspace != null
-          ? FloatingActionButton.extended(
+      // #4795 -- the page's one main action is worded in its bar, never a floating button
+      appBar: pageBar(
+        context,
+        title: l10n.libraryTitle,
+        actions: [
+          if (canPublish && workspace != null)
+            pageBarAction(
               key: const ValueKey('library-save'),
+              label: l10n.librarySave,
               onPressed: () => showSaveTemplateSheet(context, ref, workspace.id),
-              icon: const Icon(Icons.bookmark_add_outlined),
-              label: Text(l10n.librarySave),
-            )
-          : null,
+            ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md)
             .add(const EdgeInsets.only(top: AppSpacing.md)),
         // #1280 S1 — the shared gallery: lazy, searchable, tag-filtered.
         child: TemplateGallery(
-          // #1181 — the publish button overlays this list; it ends above it.
-          padding: const EdgeInsets.only(bottom: kFabSafeBottom),
           sections: [
             TemplateGallerySection(
               title: l10n.libraryStartFrom,

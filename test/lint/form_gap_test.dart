@@ -20,7 +20,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'lint_sources.dart';
 
 /// The pairs of fields without a gap when #3782 landed.
-const _budget = 37; // #4662 the book chart's code and name stand apart (38 -> 37); #4657 the legal identity address and identifiers are the kit's, with their gaps (42 -> 38)
+const _budget = 35; // #4795 slice 6 the accessory's and the wording's fields are the kit's, with their gaps (37 -> 35); #4662 the book chart's code and name stand apart (38 -> 37); #4657 the legal identity address and identifiers are the kit's, with their gaps (42 -> 38)
 
 final _field = RegExp(r'(Field|Fields)$');
 

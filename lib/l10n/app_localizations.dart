@@ -338,6 +338,12 @@ abstract class AppLocalizations {
   /// **'Name'**
   String get accessoriesName;
 
+  /// #4795 the accessory editor: the name was left empty
+  ///
+  /// In en, this message translates to:
+  /// **'Give the accessory a name.'**
+  String get accessoriesNameRequired;
+
   /// FAB tooltip and sheet title when creating an accessory
   ///
   /// In en, this message translates to:

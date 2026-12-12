@@ -143,6 +143,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accessoriesName => 'Nome';
 
   @override
+  String get accessoriesNameRequired => 'Dare un nome all’accessorio.';
+
+  @override
   String get accessoriesNew => 'Nuovo accessorio';
 
   @override

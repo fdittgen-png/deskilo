@@ -71,7 +71,7 @@ void main() {
       'to the catalog order (#167)', (tester) async {
     final accessories = await pumpAccessories(tester);
 
-    await tester.tap(find.byType(FloatingActionButton));
+    await tester.tap(find.byKey(const ValueKey('accessories-new')));
     await tester.pumpAndSettle();
 
     await tester.enterText(
@@ -126,7 +126,7 @@ void main() {
     await tester.tap(find.text('Standing desk'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Active'));
+    await tester.tap(find.byKey(const ValueKey('accessories-active')));
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
@@ -144,7 +144,7 @@ void main() {
     await tester.tap(find.text('Docking station'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Active'));
+    await tester.tap(find.byKey(const ValueKey('accessories-active')));
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 

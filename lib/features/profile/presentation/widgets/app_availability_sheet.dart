@@ -55,21 +55,19 @@ class AppAvailabilityScreen extends ConsumerWidget {
       appBar: pageBar(
         context,
         title: l10n.appAvailabilityTitle,
+        // #4795 -- the page's one main action is worded in its bar, never a floating button
         actions: [
+          pageBarAction(
+            key: const ValueKey('app-availability-add'),
+            label: l10n.appAvailabilityAdd,
+            onPressed: value.hasValue ? () => _openForm(context, ref, value.requireValue) : null,
+          ),
           HelpDot(
             l10n.appAvailabilityTitle,
             anchor: HelpAnchor.advancedAppAvailability,
           ),
         ],
       ),
-      floatingActionButton: value.hasValue
-          ? FloatingActionButton.extended(
-              key: const ValueKey('app-availability-add'),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.appAvailabilityAdd),
-              onPressed: () => _openForm(context, ref, value.requireValue),
-            )
-          : null,
       body: AsyncReadBody<AppAvailability>(
         value: value,
         onRetry: () => ref.invalidate(appAvailabilityProvider),

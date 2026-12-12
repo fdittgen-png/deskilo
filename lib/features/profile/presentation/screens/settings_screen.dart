@@ -32,8 +32,7 @@ import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/app_tab_bar.dart';
 import '../../../../core/ui/help_row.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/widgets/badge_pin_tile.dart';
@@ -170,11 +169,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       // have asked the permission matrix since #1307, so a member who
       // administers nothing was always shown their account alone — this
       // stops calling that page Settings.
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(showsMemberAccountMenu(
+      // #4795 -- the kit's page bar: the desk's crumbs and window title read its name.
+      appBar: pageBar(context,
+        title: showsMemberAccountMenu(
                 features: features, permissions: perms)
             ? (l10n.memberAccountTitle)
-            : (l10n.settingsTitle)),
+            : (l10n.settingsTitle),
         // #3068 — Help from the header, not only from the last row.
         actions: [
           IconButton(

@@ -9,5 +9,6 @@
   "accessoriesPerHalfDay": "{amount} / demi-journée",
   "accessoriesNoSupplement": "Sans supplément",
   "accessoriesInactive": "Inactif",
-  "accessoriesActive": "Actif"
+  "accessoriesActive": "Actif",
+  "accessoriesNameRequired": "Donnez un nom à l’accessoire."
 }

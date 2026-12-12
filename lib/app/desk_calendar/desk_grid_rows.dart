@@ -7,9 +7,9 @@ import 'package:flutter/material.dart';
 
 import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../features/reservations/presentation/widgets/resource_row_info.dart' show deskKindWords;
 import '../../l10n/app_localizations.dart';
 import 'desk_calendar.dart';
-import 'desk_filter_row.dart' show deskKindWords;
 import 'desk_metrics.dart';
 
 /// One line of a places-down grid: a level's header or a place.
