@@ -12748,6 +12748,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucun document d\'achat n\'a été classé pour cette demande, ou vous ne pouvez pas le voir.';
 
   @override
+  String eventSpaceReservationRequested(String actor, String place) {
+    return '$actor demande à réserver tout l\'espace $place';
+  }
+
+  @override
   String eventStockCountOverdue(String plan) {
     return 'L’inventaire tournant « $plan » est toujours ouvert après son échéance.';
   }
@@ -18245,6 +18250,26 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get instanceCallerHeaderCloudflare => 'Derrière Cloudflare';
+
+  @override
+  String get instanceCallerHeaderExplain =>
+      'Quel en-tête de requête donne l\'adresse d\'un visiteur, pour la limite par visiteur de la recherche de disponibilités. Choisissez celui que votre hébergement pose et écrase ; avec Aucun, seul le plafond de chaque entreprise s\'applique.';
+
+  @override
+  String get instanceCallerHeaderNone => 'Aucun';
+
+  @override
+  String get instanceCallerHeaderOwnProxy => 'Votre proxy';
+
+  @override
+  String get instanceCallerHeaderTitle => 'Adresse de l\'appelant';
+
+  @override
+  String get instanceCallerHeaderUnknown =>
+      'Ce serveur ne l\'indique pas encore.';
+
+  @override
   String get instanceCheckToken => 'Vérifier le jeton';
 
   @override
@@ -20075,11 +20100,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get invoiceLegalRegistrationField => 'Registre du commerce (RCS)';
 
   @override
-  String get invoiceLegalRegistrationHint => 'ex. RCS Saint-Brieuc 680 357 910';
+  String invoiceLegalRegistrationHint(String example) {
+    return 'ex. $example';
+  }
 
   @override
   String get invoiceLegalRegistrationHintAssociation =>
       'ex. RNA W123456789 · SIRET si attribué';
+
+  @override
+  String get invoiceLegalRegistrationHintOther =>
+      'ex. le registre et le numéro sous lequel l\'entreprise est inscrite';
 
   @override
   String get invoiceLegalSection => 'Mentions de facturation';
@@ -25113,6 +25144,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible d\'enregistrer votre adresse. Veuillez réessayer.';
 
   @override
+  String get meAvatarMenu => 'Votre compte';
+
+  @override
   String get meBusinessSeesAdmins =>
       'Ses administrateurs qui vous facturent ou tiennent le registre des membres : votre nom, votre société, votre adresse, votre téléphone, votre e-mail, votre numéro de TVA, votre identifiant légal et votre langue préférée, dont ils ont besoin pour vous facturer, et votre date d’anniversaire si vous l’avez indiquée, pour ceux qui tiennent le registre des membres.';
 
@@ -25259,6 +25293,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String meCalendarNewOn(String day) {
+    return 'Nouvelle réunion le $day';
+  }
+
+  @override
   String meCalendarOpenBusiness(String business) {
     return 'Ouvrir $business';
   }
@@ -25271,6 +25310,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get meCalendarTitle => 'Agenda';
+
+  @override
+  String get meCalendarUndo => 'Annuler';
 
   @override
   String get meCommitmentBooked => 'Réservé';
@@ -25373,6 +25415,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get meDemoSessionBadgeHint =>
       'Vous explorez une entreprise de démonstration. Rien ici ne quitte cet appareil.';
+
+  @override
+  String meDockHello(String name) {
+    return 'Salut $name';
+  }
+
+  @override
+  String get meDockHelloNoName => 'Salut !';
 
   @override
   String get meFinanceGlanceOwed => 'À payer :';
@@ -25628,6 +25678,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meMeetingLinkHttps => 'Le lien commence par https://.';
 
   @override
+  String get meMeetingMoveNotYours =>
+      'Seul son organisateur peut déplacer cette réunion';
+
+  @override
+  String meMeetingMoved(String day) {
+    return 'Déplacée au $day';
+  }
+
+  @override
   String get meMeetingNew => 'Nouvelle réunion';
 
   @override
@@ -25689,7 +25748,39 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meMeetingYouOrganise => 'Vous l\'organisez';
 
   @override
+  String get meMoneyHideAll => 'Masquer les montants';
+
+  @override
+  String get meMoneyNothingDue => 'Rien à payer';
+
+  @override
+  String get meMoneyOpen => 'Mes finances';
+
+  @override
+  String get meMoneyShowAll => 'Afficher les montants';
+
+  @override
+  String get meMoneyTitle => 'Argent';
+
+  @override
+  String get meMoneyToReceive => 'À recevoir';
+
+  @override
+  String meMoneyUnavailable(String names) {
+    return 'Indisponible : $names';
+  }
+
+  @override
   String get meMySpaces => 'Mes lieux';
+
+  @override
+  String get meNeedsVerbPay => 'Payer';
+
+  @override
+  String get meNeedsVerbReply => 'Répondre';
+
+  @override
+  String get meNeedsVerbView => 'Voir';
 
   @override
   String get meNextBook => 'Réserver';
@@ -25858,6 +25949,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meSectionMine => 'Mon historique et mes données';
 
   @override
+  String get meSnoozeTomorrow => 'Me le rappeler demain';
+
+  @override
+  String get meSnoozeUndo => 'Annuler';
+
+  @override
+  String get meSnoozed => 'Reporté à demain';
+
+  @override
   String get meSortAlphabet => 'A–Z';
 
   @override
@@ -25953,11 +26053,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meTabSpacesShort => 'Lieux';
 
   @override
+  String get meTabToday => 'Aujourd\'hui';
+
+  @override
   String get meTestBusiness => 'Entreprise de test';
 
   @override
   String get meTestBusinessHint =>
       'Entreprise de test : réservations et factures d’essai';
+
+  @override
+  String meUpNextIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dans $count min',
+      one: 'dans $count min',
+      zero: 'maintenant',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get meUtilityAccount => 'Confidentialité et compte';
@@ -36798,10 +36913,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchActionNewPurchase => 'Nouvel achat';
 
   @override
+  String searchFieldName(String shortcut) {
+    return 'Rechercher ($shortcut)';
+  }
+
+  @override
   String get searchHint => 'Une page, une action, un membre, une facture…';
 
   @override
   String get searchKindAction => 'Action';
+
+  @override
+  String get searchKindBookingToday => 'Réservation du jour';
 
   @override
   String get searchKindMember => 'Membre';
@@ -37299,6 +37422,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get sessionBookingJoinedUnnumbered =>
+      'Vous êtes sur la liste d\'attente. Vous serez prévenu si une place se libère.';
+
+  @override
   String get sessionBookingKeep => 'Garder ma place';
 
   @override
@@ -37353,6 +37480,9 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sessionBookingWaitingUnnumbered => 'Sur la liste d\'attente';
 
   @override
   String get sessionBookingYouAreIn => 'Vous avez une place';
@@ -49358,7 +49488,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tillOfflineDiscardBody =>
-      'Les ventes non envoyées sont perdues définitivement. Ne supprimez les données qu\'après vérification par un responsable.';
+      'Les ventes non envoyées ne le seront pas. Une copie reste sur cet appareil pour vérification. Ne supprimez les données qu\'après vérification par un responsable.';
 
   @override
   String get tillOfflineDiscardConfirm => 'Supprimer les données';
@@ -49380,12 +49510,19 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get tillOfflineManagerDecides =>
+      'Un responsable décide de ce qu\'il en advient.';
+
+  @override
   String get tillOfflineNoPrice =>
       'Cet article n\'a pas de prix sur cet appareil : il ne peut pas être vendu hors ligne.';
 
   @override
   String get tillOfflineNotSigned =>
       'Non signé. Il est envoyé au serveur au retour de la connexion.';
+
+  @override
+  String get tillOfflineReadAgain => 'Relire';
 
   @override
   String get tillOfflineReasonBeforeSession =>
@@ -49422,6 +49559,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String tillOfflineRecorded(int seq) {
     return 'Enregistrée hors ligne · vente $seq de cette caisse';
   }
+
+  @override
+  String get tillOfflineRepair => 'Réparer les données hors ligne';
 
   @override
   String tillOfflineReportAccepted(int count) {
@@ -49461,6 +49601,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les données hors ligne de cet appareil sont illisibles. Rien ne se vend hors ligne tant qu\'un responsable n\'a pas décidé.';
 
   @override
+  String get tillOfflineUnreadableInconsistent =>
+      'Les données hors ligne de cet appareil sont lisibles mais incohérentes. Un responsable les répare : chaque vente identifiable est gardée une fois et envoyée.';
+
+  @override
+  String get tillOfflineUnreadableNewer =>
+      'Les données hors ligne de cet appareil ont été écrites par une version plus récente de l\'application. Mettez l\'application à jour : rien n\'est perdu, et rien ne se vend hors ligne d\'ici là.';
+
+  @override
+  String get tillOfflineUnreadableUnavailable =>
+      'Le stockage de cet appareil n\'a pas répondu. Rien ne se vend hors ligne tant que les données hors ligne ne sont pas relues.';
+
+  @override
   String tillOfflineWaiting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -49471,6 +49623,10 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tillOfflineWriteFailed =>
+      'La vente n\'a pas pu être enregistrée sur cet appareil. Réessayez : elle n\'est enregistrée qu\'une seule fois.';
 
   @override
   String get tillOpCorrectReceipt => 'correction d\'un ticket';
@@ -51333,6 +51489,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get vatAccountHint =>
       'Compte où l\'export comptable enregistre la TVA collectée. Vide = 445710.';
+
+  @override
+  String get vatAccountHintOther =>
+      'Compte où l\'export comptable enregistre la TVA collectée.';
 
   @override
   String get vatAddRate => 'Ajouter un taux';

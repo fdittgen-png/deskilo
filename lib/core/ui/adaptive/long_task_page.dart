@@ -62,8 +62,12 @@ class LongTaskPage extends StatefulWidget {
     required this.form,
     required this.fallbackAddress,
     this.summary,
+    this.closeKey = const ValueKey('long-task-close'),
     super.key,
   });
+
+  /// The close button's key: a page keeps the key its tests and the recorder press.
+  final Key closeKey;
 
   /// The page's name, in its bar.
   final String title;
@@ -154,7 +158,7 @@ class _LongTaskPageState extends State<LongTaskPage> {
         child: Scaffold(
           appBar: AppBar(
             leading: IconButton(
-              key: const ValueKey('long-task-close'),
+              key: widget.closeKey,
               tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
               icon: const Icon(Icons.close),
               onPressed: _close,

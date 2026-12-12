@@ -137,12 +137,40 @@
   "@tillOfflineDiscard": {
     "description": "#4373 drop the unreadable offline data: the action"
   },
-  "tillOfflineDiscardBody": "Sales that were not sent yet are lost for good. Only discard the data after a manager has checked.",
+  "tillOfflineDiscardBody": "Sales that were not sent yet will not be sent. A copy stays on this device for checking. Only discard the data after a manager has checked.",
   "@tillOfflineDiscardBody": {
     "description": "#4373 drop the unreadable offline data: the warning"
   },
   "tillOfflineDiscardConfirm": "Discard the data",
   "@tillOfflineDiscardConfirm": {
     "description": "#4373 drop the unreadable offline data: confirm"
+  },
+  "tillOfflineWriteFailed": "The sale could not be saved on this device. Try again: it is kept only once.",
+  "@tillOfflineWriteFailed": {
+    "description": "#4940 an offline sale could not be saved on the device; paying again keeps it once"
+  },
+  "tillOfflineUnreadableNewer": "The offline data on this device was written by a newer version of the app. Update the app: nothing is lost, and nothing is sold offline until then.",
+  "@tillOfflineUnreadableNewer": {
+    "description": "#4962 offline data from a newer app: update, nothing lost"
+  },
+  "tillOfflineUnreadableUnavailable": "This device's storage did not answer. Nothing is sold offline until the offline data is read again.",
+  "@tillOfflineUnreadableUnavailable": {
+    "description": "#4962 the device storage did not answer"
+  },
+  "tillOfflineUnreadableInconsistent": "The offline data on this device can be read but does not add up. A manager repairs it: every sale that can be told apart is kept once and sent.",
+  "@tillOfflineUnreadableInconsistent": {
+    "description": "#4962 offline data readable but inconsistent: a manager repairs it"
+  },
+  "tillOfflineReadAgain": "Read again",
+  "@tillOfflineReadAgain": {
+    "description": "#4962 read the offline data again"
+  },
+  "tillOfflineRepair": "Repair the offline data",
+  "@tillOfflineRepair": {
+    "description": "#4962 repair inconsistent offline data (manager)"
+  },
+  "tillOfflineManagerDecides": "A manager decides what happens to it.",
+  "@tillOfflineManagerDecides": {
+    "description": "#4962 shown to a cashier without the till manager permission"
   }
 }

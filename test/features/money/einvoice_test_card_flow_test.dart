@@ -37,8 +37,9 @@ Future<DemoMoney> _pump(WidgetTester tester) async {
       invoicingOverviewProvider.overrideWith(
         (ref) async => (
           period: '2026-10',
-          toInvoice: const [(memberId: 'm-1', name: 'Ada', totalCents: 1200)],
+          toInvoice: const [(memberId: 'm-1', name: 'Ada', totalCents: 1200, kind: InvoiceKind.full)],
           open: const <OpenInvoiceEntry>[],
+          unchecked: const <String>{},
         ),
       ),
       eInvoiceTestDocumentBuilderProvider.overrideWithValue(

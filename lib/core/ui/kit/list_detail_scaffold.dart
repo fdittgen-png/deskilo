@@ -153,7 +153,9 @@ class _ListDetailScaffoldState extends State<ListDetailScaffold> {
     _before = null;
     if (back == null) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (back.context != null && back.canRequestFocus) back.requestFocus();
+      // a node whose place is gone (the page the record was opened from) is not given the keyboard: it is no longer
+      // in any scope
+      if ((back.context?.mounted ?? false) && back.canRequestFocus) back.requestFocus();
     });
   }
 

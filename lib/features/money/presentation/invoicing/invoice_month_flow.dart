@@ -39,6 +39,7 @@ import '../../application/issue_invoice.dart';
 import '../../application/issue_month.dart';
 import '../../application/issue_month_readiness.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/money_workspace_seam.dart' show memberNamesProvider;
 import '../invoice_original_document.dart';
 import '../invoice_proforma.dart';
 import '../issue_judgement.dart';
@@ -93,10 +94,25 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
     for (final e in widget.entries) e.memberId,
   ]);
 
+  /// #4945 -- each customer's name as last read: the overview's, or the one given since (a repair).
+  Map<String, String> _names = const {};
+
+  String _nameOf(ToInvoiceEntry e) => (_names[e.memberId] ?? e.name).trim();
+
   @override
   void initState() {
     super.initState();
+    _state.unnamedAre({for (final e in widget.entries) if (e.name.trim().isEmpty) e.memberId});
     unawaited(_read([for (final e in widget.entries) e.memberId]));
+  }
+
+  /// #4945 -- the names read again (after a repair): a customer still without one stays unticked and unissued.
+  Future<void> _readNames() async {
+    ref.invalidate(memberNamesProvider);
+    final names = await ref.read(memberNamesProvider.future);
+    if (!mounted) return;
+    _names = names;
+    _state.unnamedAre({for (final e in widget.entries) if (_nameOf(e).isEmpty) e.memberId});
   }
 
   @override
@@ -137,6 +153,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
 
   Future<void> _fixCustomer(String memberId) async {
     await widget.onFixCustomer(memberId);
+    if (mounted) await _readNames();
     if (mounted) await _read([memberId]);
   }
 
@@ -165,10 +182,11 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
       workspaceId: widget.workspaceId,
       period: widget.period,
       // In the order the list shows them.
-      memberIds: [
+      members: {
         for (final e in widget.entries)
-          if (_state.isSelected(e.memberId)) e.memberId,
-      ],
+          // #4945 -- checked again at submission: no customer without a name is ever issued
+          if (_state.isSelected(e.memberId) && !_state.needsFix(e.memberId)) e.memberId: e.kind,
+      },
       onProgress: _progress,
     );
     _finish(report);
@@ -253,7 +271,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
     final business = _state.readiness.businessMissing;
     final free = [
       for (final e in widget.entries)
-        if (!_state.readiness.needsFix(e.memberId)) e,
+        if (!_state.needsFix(e.memberId)) e,
     ];
     final chosen = [
       for (final e in widget.entries)
@@ -297,12 +315,12 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
                   amount,
                 ),
               ),
-              if (_state.readiness.needsFixCount > 0)
+              if (_state.needsFixCount > 0)
                 Padding(
                   padding: const EdgeInsets.only(top: AppSpacing.xs),
                   child: Text(
                     l10n.invoiceMonthNeedsFixCount(
-                      _state.readiness.needsFixCount,
+                      _state.needsFixCount,
                     ),
                     key: const ValueKey('invoice-month-needs-fix-count'),
                     style: TextStyle(
@@ -345,7 +363,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
 
   Widget _line(BuildContext context, ToInvoiceEntry e, MoneyFormat money) {
     final l10n = context.l10n;
-    final fix = _state.readiness.needsFix(e.memberId);
+    final fix = _state.needsFix(e.memberId);
     final issuing = _state.progressOf(e.memberId) == MonthLineProgress.issuing;
     return Row(
       key: ValueKey('invoice-month-line-${e.memberId}'),
@@ -358,13 +376,13 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
             onChanged: _state.busy || fix
                 ? (_) {}
                 : (on) => _state.toggle(e.memberId, on: on),
-            title: e.name,
+            title: _nameOf(e).isEmpty ? l10n.invoiceMissingBuyerName : _nameOf(e), // #4945 never a blank row
             caption: fix
                 ? Text(
                     l10n.invoiceMonthNeedsFixLine(
                       monthMissingWords(
                         l10n,
-                        _state.readiness.customerMissing(e.memberId),
+                        _state.customerMissing(e.memberId),
                       ),
                     ),
                     key: ValueKey('invoice-month-status-${e.memberId}'),

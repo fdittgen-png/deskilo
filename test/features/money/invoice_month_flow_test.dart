@@ -27,8 +27,8 @@ import '../../helpers/pump_app.dart';
 import '../../ux/experience_guards.dart';
 
 const _entries = <ToInvoiceEntry>[
-  (memberId: 'anna', name: 'Anna Alder', totalCents: 12000),
-  (memberId: 'ben', name: 'Ben Birk', totalCents: 4550),
+  (memberId: 'anna', name: 'Anna Alder', totalCents: 12000, kind: InvoiceKind.full),
+  (memberId: 'ben', name: 'Ben Birk', totalCents: 4550, kind: InvoiceKind.full),
 ];
 
 Finder _key(String k) => find.byKey(ValueKey(k));
@@ -99,6 +99,7 @@ void main() {
     Size size = const Size(390, 844),
     Future<void> Function(String memberId)? onFixCustomer,
     Future<void> Function()? onFixBusiness,
+    List<ToInvoiceEntry> entries = _entries,
   }) async {
     await pumpApp(
       tester,
@@ -108,7 +109,7 @@ void main() {
           ref.watch(authStateProvider);
           return InvoiceMonthFlow(
             period: '2026-10',
-            entries: _entries,
+            entries: entries,
             currency: 'EUR',
             workspaceId: 'ws-1',
             onFixCustomer:
@@ -449,5 +450,27 @@ void main() {
     repo.missing['ben'] = ['seller_address'];
     await pump(tester);
     await writeSheet(tester, sheet: 'invoice-month', name: 'review-business');
+  });
+
+  testWidgets('#4945 -- a customer without a name is said so, never ticked, never issued', (tester) async {
+    charge('cara');
+    await pump(tester, entries: const [
+      (memberId: 'anna', name: 'Anna Alder', totalCents: 12000, kind: InvoiceKind.full),
+      (memberId: 'ben', name: '   ', totalCents: 4550, kind: InvoiceKind.full),
+      (memberId: 'cara', name: '', totalCents: 450, kind: InvoiceKind.full),
+    ]);
+    expect(find.text("The customer's name or company"), findsNWidgets(2), reason: 'no blank row');
+    expect(find.text('Issue 1 invoice · €120.00'), findsOneWidget);
+    await tester.tap(_key('invoice-month-select-ben'));
+    await _settle(tester);
+    expect(find.text('Issue 1 invoice · €120.00'), findsOneWidget, reason: 'it cannot be ticked');
+    await tester.tap(_key('invoice-month-all'));
+    await _settle(tester);
+    await tester.tap(_key('invoice-month-all'));
+    await _settle(tester);
+    expect(find.text('Issue 1 invoice · €120.00'), findsOneWidget, reason: 'All ticks only the named');
+    await tester.tap(_key('invoice-month-issue'));
+    await _settle(tester);
+    expect([for (final i in repo.invoices) i.memberId], ['anna'], reason: 'no unnamed customer reaches the command');
   });
 }

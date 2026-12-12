@@ -16,7 +16,6 @@ import '../../../core/i18n/time_zones.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/personal_theme.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -26,11 +25,13 @@ import '../application/personal_commitments.dart';
 import '../application/personal_overview.dart';
 import '../domain/personal_commitment.dart';
 import 'commitment_words.dart';
+import 'kit/me_tokens.dart';
 import 'me_calendar_entry.dart' show MeCalendarEntry;
 import 'me_data_tab.dart';
 import 'personal_waiting_places.dart';
 
-/// One section of the Overview: a titled surface, never a button itself.
+/// One section of the Overview: a titled surface, never a button itself. #4921 -- a Me card: soft elevation, no
+/// hairline in the light scheme; [hero] is the tinted card that leads the page (Up next).
 class OverviewSection extends StatelessWidget {
   const OverviewSection({
     super.key,
@@ -38,25 +39,29 @@ class OverviewSection extends StatelessWidget {
     required this.title,
     required this.expanded,
     required this.children,
+    this.hero = false,
   });
 
   final String sectionKey;
   final String title;
   final bool expanded;
   final List<Widget> children;
+  final bool hero;
 
   @override
   Widget build(BuildContext context) {
     final tokens = PersonalTheme.of(context);
+    final me = MeTokens.of(context);
     final theme = Theme.of(context);
     return Container(
       key: ValueKey(sectionKey),
       width: double.infinity,
       padding: EdgeInsets.all(expanded ? AppSpacing.xl : AppSpacing.lg),
       decoration: BoxDecoration(
-        color: tokens.surface,
-        borderRadius: PersonalShellMetrics.cardRadiusAll,
-        border: Border.all(color: tokens.decorativeBorder),
+        color: hero ? me.accentTint : me.surface,
+        borderRadius: hero ? MeRadius.panelAll : MeRadius.cardAll,
+        boxShadow: hero ? null : MeElevation.e1(me),
+        border: me.isDark && !hero ? Border.all(color: me.decorativeBorder) : null,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -65,7 +70,9 @@ class OverviewSection extends StatelessWidget {
             header: true,
             child: Text(
               title,
-              style: theme.textTheme.titleLarge?.copyWith(color: tokens.text),
+              style: hero
+                  ? theme.textTheme.labelLarge?.copyWith(color: me.accent).meDisplay
+                  : theme.textTheme.titleLarge?.copyWith(color: tokens.text).meDisplay,
             ),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -125,6 +132,7 @@ class NextCommitmentSection extends ConsumerWidget {
       sectionKey: 'me-overview-next',
       title: l10n.meOverviewNextTitle,
       expanded: expanded,
+      hero: true,
       children: [
         if (value != null)
           _NextBody(window: value)
@@ -193,7 +201,12 @@ class _NextBody extends ConsumerWidget {
         if (next.reading)
           const SectionLoading(key: ValueKey('me-overview-next-loading'))
         else if (commitment != null)
-          _Commitment(commitment: commitment, format: format, checkIn: composer.checkIn)
+          _Commitment(
+            commitment: commitment,
+            format: format,
+            checkIn: composer.checkIn,
+            now: ref.watch(clockProvider).now(),
+          )
         else if (next.complete)
           const _NothingBooked(key: ValueKey('me-overview-next-none'))
         else if (next.failed.isEmpty)
@@ -219,10 +232,12 @@ class _Commitment extends StatelessWidget {
     required this.commitment,
     required this.format,
     required this.checkIn,
+    required this.now,
   });
 
   final PersonalCommitment commitment;
   final AppFormat format;
+  final DateTime now;
   final Future<void> Function(String source, String id) checkIn;
 
   @override
@@ -246,6 +261,9 @@ class _Commitment extends StatelessWidget {
       color: tokens.secondaryText,
     );
     final kind = commitmentKindWords(l10n, c);
+    // #4921 -- within the hour before it starts, how soon.
+    final until = c.startsAt.difference(now).inMinutes;
+    final soon = c.state == CommitmentState.upcoming && until >= 0 && until < 60 ? until : null;
     return Column(
       key: ValueKey('me-overview-next-${c.source}-${c.id}'),
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -255,7 +273,11 @@ class _Commitment extends StatelessWidget {
             Icon(commitmentIcon(c), color: tokens.primary),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
-              child: Text(place, style: theme.textTheme.titleMedium?.strong),
+              child: Text(
+                place,
+                style: (theme.textTheme.headlineSmall ?? theme.textTheme.titleMedium)
+                    ?.copyWith(color: tokens.text).meDisplay,
+              ),
             ),
             // Flexible: at twice the text on a narrow phone the state word
             // gives way instead of pushing the row past the edge (#4022).
@@ -269,6 +291,12 @@ class _Commitment extends StatelessWidget {
             ),
           ],
         ),
+        if (soon case final minutes?)
+          Text(
+            context.l10n.meUpNextIn(minutes),
+            key: ValueKey('me-overview-next-soon-${c.id}'),
+            style: theme.textTheme.labelLarge?.copyWith(color: MeTokens.of(context).accent).meDisplay,
+          ),
         const SizedBox(height: AppSpacing.xs),
         Text(
           '$day · ${format.wallTime(start)}–${format.wallTime(end)}',
@@ -289,9 +317,21 @@ class _Commitment extends StatelessWidget {
             style: secondary,
           ),
         const SizedBox(height: AppSpacing.sm),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: _NextAction(commitment: c, checkIn: checkIn),
+        // #4921 -- the action itself, first; Details beside it while the action is not already Details.
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            _NextAction(commitment: c, checkIn: checkIn),
+            if (c.canCheckIn && c.kind != CommitmentKind.session)
+              TextButton(
+                key: const ValueKey('me-overview-next-details'),
+                style: TextButton.styleFrom(minimumSize: const Size(0, PersonalShellMetrics.minTarget)),
+                onPressed: () => context.go(meDataRoute(view: MeDataView.reservations)),
+                child: Text(l10n.bookingOpenDetails),
+              ),
+          ],
         ),
       ],
     );
@@ -340,10 +380,15 @@ class _NextActionState extends State<_NextAction> {
     // #3634 -- a class is checked in from its own place (S6); its details are in the person's calendar.
     final session = widget.commitment.kind == CommitmentKind.session;
     final open = widget.commitment.canCheckIn && !session;
+    final me = MeTokens.of(context);
     return FilledButton(
       key: const ValueKey('me-overview-next-action'),
+      // #4921 -- the primary action is an ink pill (ME_DESIGN_LANGUAGE §5.1).
       style: FilledButton.styleFrom(
         minimumSize: const Size(0, PersonalShellMetrics.minTarget),
+        backgroundColor: me.text,
+        foregroundColor: me.surface,
+        shape: const StadiumBorder(),
       ),
       onPressed: _busy
           ? null

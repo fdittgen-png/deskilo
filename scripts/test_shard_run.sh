@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# One quality shard's tests: scripts/test_shard_run.sh <shard>
+#
+# Reads shard/files.txt (tool/quality_shard.dart select) and leaves what the
+# envelope step reads: shard/tests.jsonl (one suite per test file),
+# shard/tests-exit.txt (the verdict) and, with coverage, shard/lcov.info.
+#
+#   TEST_COVERAGE=on|off   `--coverage` or not (off on train and check runs)
+#   TEST_BUNDLES=on|off    bundled entrypoints or every file alone (off on the
+#                          nightly and on a dispatch with bundle=off)
+#   FLUTTER_TEST           the test command (default `flutter test`; on a
+#                          workstation, the guarded wrapper)
+#
+# Bundled: the files that may share an isolate run in a few compiled
+# entrypoints (tool/test_bundles.dart), which saves a compile and a process
+# start per file. When the bundled run is red, every red bundled file runs
+# AGAIN ALONE in this job, and the verdict is that lone run: a file red only
+# when bundled is a BUNDLE LEAK, a warning to fix in the tests, never a failure
+# of the change. A stream that cannot be read reruns the whole shard alone.
+set -uo pipefail
+
+shard=${1:?usage: test_shard_run.sh <shard>}
+mkdir -p shard
+rm -f shard/tests.jsonl shard/lcov.info shard/tests-exit.txt
+cov=()
+[ "${TEST_COVERAGE:-on}" = "off" ] || cov=(--coverage)
+jobs=${TEST_CONCURRENCY:-$(nproc 2>/dev/null || sysctl -n hw.ncpu)}
+read -r -a tester <<< "${FLUTTER_TEST:-flutter test}"
+
+# flutter test over the files in list $1, stream to $2; prints the exit code.
+run_tests() {
+  local list=$1 stream=$2 files=() line
+  while IFS= read -r line; do [ -n "$line" ] && files+=("$line"); done < "$list"
+  rm -rf coverage
+  "${tester[@]}" ${cov[@]+"${cov[@]}"} --concurrency "$jobs" --file-reporter "json:$stream" "${files[@]}" >&2
+  echo $?
+}
+
+finish() {
+  echo "$1" > shard/tests-exit.txt
+  echo "shard $shard: exit $1"
+  exit "$1"
+}
+
+keep_lcov() { [ ${#cov[@]} -eq 0 ] || cp coverage/lcov.info "$1" 2>/dev/null || true; }
+
+if [ "${TEST_BUNDLES:-on}" = "off" ]; then
+  echo "shard $shard: every file alone"
+  code=$(run_tests shard/files.txt shard/tests.jsonl)
+  keep_lcov shard/lcov.info
+  finish "$code"
+fi
+
+rm -rf build/test_bundles
+dart run tool/test_bundles.dart generate --files shard/files.txt --shard "$shard" \
+  --bundles "$(( jobs * ${TEST_BUNDLES_PER_CORE:-2} ))" --dir build/test_bundles \
+  --manifest shard/bundles.json --args shard/bundled-args.txt \
+  || { echo "::error::the bundle generator failed"; finish 1; }
+
+code=$(run_tests shard/bundled-args.txt shard/bundled.jsonl)
+keep_lcov shard/bundled-lcov.info
+if ! dart run tool/test_bundles.dart unbundle --manifest shard/bundles.json \
+    --stream shard/bundled.jsonl --exit-code "$code" \
+    --out shard/tests.jsonl --rerun shard/rerun.txt; then
+  echo "the unbundler failed: the whole shard runs again alone"
+  rm -f shard/tests.jsonl
+  cp shard/files.txt shard/rerun.txt
+fi
+
+if [ ! -s shard/rerun.txt ]; then
+  # Nothing to rerun: green, or red only in files that already ran alone.
+  cp shard/bundled-lcov.info shard/lcov.info 2>/dev/null || true
+  finish "$code"
+fi
+
+echo "::group::$(wc -l < shard/rerun.txt) files again, alone"
+rcode=$(run_tests shard/rerun.txt shard/rerun.jsonl)
+echo "::endgroup::"
+bundled=(--manifest shard/bundles.json)
+[ -f shard/tests.jsonl ] && bundled+=(--bundled shard/tests.jsonl)
+dart run tool/test_bundles.dart merge "${bundled[@]}" \
+  --rerun-stream shard/rerun.jsonl --rerun shard/rerun.txt --out shard/merged.jsonl
+kept=$?
+mv shard/merged.jsonl shard/tests.jsonl
+if [ ${#cov[@]} -gt 0 ]; then
+  dart run tool/test_bundles.dart lcov --in shard/bundled-lcov.info \
+    --in coverage/lcov.info --out shard/lcov.info || rm -f shard/lcov.info
+fi
+# The verdict is the lone run's, and red when a file that ran alone the first
+# time was red.
+[ "$rcode" -ne 0 ] && finish "$rcode"
+[ "$kept" -ne 0 ] && finish 1
+finish 0

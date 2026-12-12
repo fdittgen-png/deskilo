@@ -57,6 +57,7 @@ LetterStrings _letterStringsOf(AppLocalizations l10n, {bool salesTax = false}) =
       deliveredFor: l10n.deliveryNoteForLabel,
       left: l10n.deliveryNoteLeftLabel,
       // #4892 — the words the bill and the invoice sheet already say it with.
+      statusNet: l10n.statusNet,
       invoiceTotal: l10n.billInvoiceTotal,
       paidSoFar: l10n.billInvoicePaid,
       credited: l10n.billInvoiceCredited,
