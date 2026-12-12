@@ -16,7 +16,7 @@ In questo capitolo:
 - [Profili: un account, più spazi](help:user.profile.profiles)
 - [Orientarsi nell'app](help:user.start.navigation)
 - [La scheda Primi passi e i suggerimenti](help:user.start.get-started)
-- [Preparare uno spazio con il questionario di configurazione](help:user.start.questionnaire)
+- [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire)
 
 <!-- anchor: user.start.what-is -->
 ### Che cos'è DesKilo e chi fa cosa
@@ -227,7 +227,7 @@ Dirige una comunità e vuole uno spazio tutto suo. Ne diventa subito il propriet
 - Se la risposta si perde lungo il percorso, l'app conserva i suoi dati e propone **Riprova com'era**, così non crea mai lo spazio due volte.
 - Il nuovo spazio si apre non appena esiste. La sua configurazione è trattata nei capitoli per i proprietari.
 
-**Vedi anche:** [Preparare uno spazio con il questionario di configurazione](help:user.start.questionnaire) · [L'ID dello spazio](help:user.workspace.code)
+**Vedi anche:** [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire) · [L'ID dello spazio](help:user.workspace.code)
 
 <!-- anchor: user.start.find -->
 ### Trovare uno spazio
@@ -452,26 +452,24 @@ Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica
 **Vedi anche:** [Ripristinare i suggerimenti](help:user.profile.settings.restore-hints) · [Orientarsi nell'app](help:user.start.navigation)
 
 <!-- anchor: user.start.questionnaire -->
-### Preparare uno spazio con il questionario di configurazione
+### Configurare un'attività con la configurazione guidata dell'app
 
 **Destinatari:** Proprietario
 
-Sta per aprire uno spazio e ha molte decisioni da prendere: com'è fatta una prenotazione, quanto costa un mese, che cosa deve dire una fattura. Il questionario di configurazione le permette di prenderle tutte insieme, prima di iniziare, su uno schermo grande e, se vuole, con il suo commercialista o il suo consiglio direttivo.
+Configuri la Sua attività direttamente in DesKilo. La configurazione guidata si adatta al tipo di attività, alle funzioni scelte e alle impostazioni salvate.
 
 **Passaggi**
 
-1. Apra il questionario in un browser: [setup.html](https://fdittgen-png.github.io/deskilo/setup.html). Non c'è nulla da installare e nessun account.
-2. Risponda ai passaggi in ordine: *Identità*, *Funzioni*, *Disponibilità*, *Piantina*, *Abbonamenti*, *Identità legale e IVA*, *Servizi e accessori*, *Istruzioni di pagamento*, *Ruoli e convalide*, *Membri e inviti*. Ogni passaggio chiede solo ciò che le risposte precedenti rendono possibile.
-3. Legga il *Riepilogo delle funzioni* e tolga la spunta a ciò che non vuole: quella funzione resta disattivata nell'app e nulla che la riguardi viene esportato.
-4. In *Controlla ed esporta*, risolva le voci bloccanti, poi tocchi **Esporta XML**.
-5. Nell'app, apra le impostazioni dello spazio e scelga **Importa lo spazio (XML)** per creare le impostazioni, gli accessori e la piantina.
-6. Conservi il file. *Carica file…* riporta le sue risposte più tardi e **Azzera** ricomincia da capo.
+1. Crei o apra il Suo spazio nell'app.
+2. Apra la configurazione guidata dal menu dello spazio.
+3. Scelga l'obiettivo pertinente ed esamini le attività richieste.
+4. Segua l'azione consigliata per configurare le impostazioni pertinenti e le salvi.
+5. Verifichi lo stato di preparazione e risolva le attività bloccate o non verificate prima di iniziare a operare davvero.
 
 **Da sapere**
 
-- Le sue risposte sono salvate nel suo browser e non vengono inviate da nessuna parte. Può chiudere la scheda e tornare.
-- Il file è testo semplice: lasci vuoti token e chiavi e li digiti nell'app.
-- Ogni domanda indica dove si trova l'impostazione nell'app, così può completare il resto schermata per schermata.
-- Saltarlo non costa nulla: ogni risposta è un'impostazione che può fare o modificare più tardi nell'app.
+- L'avanzamento riflette la configurazione salvata, non la semplice visita a un'attività.
+- Le attività dipendono dal tipo di attività, dai processi attivati e dai permessi.
+- La guida di avvio online è documentazione, non un modulo di configurazione separato.
 
 **Vedi anche:** [Creare uno spazio](help:user.start.create) · [Importare lo spazio (XML)](help:user.workspace.export.space-import)
