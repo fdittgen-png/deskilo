@@ -29,6 +29,12 @@ on:
     # image changes; a nightly run says so before a branch does.
     - cron: '30 4 * * *'
   workflow_dispatch:
+    inputs:
+      bundle:
+        description: 'Run test files in bundled entrypoints (off: every file alone, as the nightly)'
+        type: choice
+        options: ['on', 'off']
+        default: 'on'
 
 concurrency:
   group: quality-${{ github.ref }}-${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.event_name || 'change' }}
@@ -46,6 +52,16 @@ concurrency:
 
 env:
   FLUTTER_VERSION: "3.47.5"
+  # A train or check run (a dispatch on train/* or check/*) runs its tests
+  # without coverage: the batch pull request and master measure it, and keep
+  # the 65% gate. Every other run, a pull request above all, measures it; the
+  # aggregate and the report read this same value, so a pull request can never
+  # skip the gate (scripts/quality_report.sh accepts `not_measured` only here).
+  TEST_COVERAGE: ${{ github.event_name == 'workflow_dispatch' && (startsWith(github.ref, 'refs/heads/train/') || startsWith(github.ref, 'refs/heads/check/')) && 'off' || 'on' }}
+  # Test files run in bundled entrypoints (scripts/test_shard_run.sh: a red
+  # bundled file runs again alone and the lone run is the verdict), except on
+  # the nightly and a dispatch with bundle=off, which run every file alone.
+  TEST_BUNDLES: ${{ (github.event_name == 'schedule' || inputs.bundle == 'off') && 'off' || 'on' }}
 
 jobs:
   # #3670 — a push to master whose tree a pull request already tested green
@@ -364,28 +380,19 @@ jobs:
       - name: Tests with coverage (fast gate)
         id: tests
         continue-on-error: true
-        run: |
-          mkdir -p shard
-          mapfile -t files < shard/files.txt
-          set +e
-          flutter test --coverage --concurrency "$(nproc)" --file-reporter json:shard/tests.jsonl "${files[@]}"
-          code=$?
-          set -e
-          echo "$code" > shard/tests-exit.txt
-          exit "$code"
+        run: bash scripts/test_shard_run.sh gate
 
       - name: Shard envelope
         id: envelope
         if: always()
         run: |
           mkdir -p shard
-          cp coverage/lcov.info shard/lcov.info 2>/dev/null || true
           dart run tool/quality_shard.dart envelope --shard gate \
             --exit-code "$(cat shard/tests-exit.txt 2>/dev/null || echo 1)" \
             --stream shard/tests.jsonl --lcov shard/lcov.info \
             --candidate "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
             --run-attempt "$GITHUB_RUN_ATTEMPT" \
-            --profile 'quality.yml: flutter test --coverage (shard gate)' \
+            --profile "quality.yml: flutter test (shard gate; coverage $TEST_COVERAGE, bundles $TEST_BUNDLES)" \
             --sdk "$(flutter --version | head -n 1)" \
             --out shard/envelope.json
 
@@ -446,28 +453,19 @@ jobs:
       - name: Tests with coverage (UX)
         id: tests
         continue-on-error: true
-        run: |
-          mkdir -p shard
-          mapfile -t files < shard/files.txt
-          set +e
-          flutter test --coverage --concurrency "$(nproc)" --file-reporter json:shard/tests.jsonl "${files[@]}"
-          code=$?
-          set -e
-          echo "$code" > shard/tests-exit.txt
-          exit "$code"
+        run: bash scripts/test_shard_run.sh gate2
 
       - name: Shard envelope
         id: envelope
         if: always()
         run: |
           mkdir -p shard
-          cp coverage/lcov.info shard/lcov.info 2>/dev/null || true
           dart run tool/quality_shard.dart envelope --shard gate2 \
             --exit-code "$(cat shard/tests-exit.txt 2>/dev/null || echo 1)" \
             --stream shard/tests.jsonl --lcov shard/lcov.info \
             --candidate "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
             --run-attempt "$GITHUB_RUN_ATTEMPT" \
-            --profile 'quality.yml: flutter test --coverage (shard gate2)' \
+            --profile "quality.yml: flutter test (shard gate2; coverage $TEST_COVERAGE, bundles $TEST_BUNDLES)" \
             --sdk "$(flutter --version | head -n 1)" \
             --out shard/envelope.json
 
@@ -533,28 +531,19 @@ jobs:
       - name: Tests with coverage (money a-m)
         id: tests
         continue-on-error: true
-        run: |
-          mkdir -p shard
-          mapfile -t files < shard/files.txt
-          set +e
-          flutter test --coverage --concurrency "$(nproc)" --file-reporter json:shard/tests.jsonl "${files[@]}"
-          code=$?
-          set -e
-          echo "$code" > shard/tests-exit.txt
-          exit "$code"
+        run: bash scripts/test_shard_run.sh money
 
       - name: Shard envelope
         id: envelope
         if: always()
         run: |
           mkdir -p shard
-          cp coverage/lcov.info shard/lcov.info 2>/dev/null || true
           dart run tool/quality_shard.dart envelope --shard money \
             --exit-code "$(cat shard/tests-exit.txt 2>/dev/null || echo 1)" \
             --stream shard/tests.jsonl --lcov shard/lcov.info \
             --candidate "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
             --run-attempt "$GITHUB_RUN_ATTEMPT" \
-            --profile 'quality.yml: flutter test --coverage (shard money)' \
+            --profile "quality.yml: flutter test (shard money; coverage $TEST_COVERAGE, bundles $TEST_BUNDLES)" \
             --sdk "$(flutter --version | head -n 1)" \
             --out shard/envelope.json
 
@@ -616,28 +605,19 @@ jobs:
       - name: Tests with coverage (reservations)
         id: tests
         continue-on-error: true
-        run: |
-          mkdir -p shard
-          mapfile -t files < shard/files.txt
-          set +e
-          flutter test --coverage --concurrency "$(nproc)" --file-reporter json:shard/tests.jsonl "${files[@]}"
-          code=$?
-          set -e
-          echo "$code" > shard/tests-exit.txt
-          exit "$code"
+        run: bash scripts/test_shard_run.sh reservations
 
       - name: Shard envelope
         id: envelope
         if: always()
         run: |
           mkdir -p shard
-          cp coverage/lcov.info shard/lcov.info 2>/dev/null || true
           dart run tool/quality_shard.dart envelope --shard reservations \
             --exit-code "$(cat shard/tests-exit.txt 2>/dev/null || echo 1)" \
             --stream shard/tests.jsonl --lcov shard/lcov.info \
             --candidate "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
             --run-attempt "$GITHUB_RUN_ATTEMPT" \
-            --profile 'quality.yml: flutter test --coverage (shard reservations)' \
+            --profile "quality.yml: flutter test (shard reservations; coverage $TEST_COVERAGE, bundles $TEST_BUNDLES)" \
             --sdk "$(flutter --version | head -n 1)" \
             --out shard/envelope.json
 
@@ -702,28 +682,19 @@ jobs:
       - name: Tests with coverage (workspace)
         id: tests
         continue-on-error: true
-        run: |
-          mkdir -p shard
-          mapfile -t files < shard/files.txt
-          set +e
-          flutter test --coverage --concurrency "$(nproc)" --file-reporter json:shard/tests.jsonl "${files[@]}"
-          code=$?
-          set -e
-          echo "$code" > shard/tests-exit.txt
-          exit "$code"
+        run: bash scripts/test_shard_run.sh workspace
 
       - name: Shard envelope
         id: envelope
         if: always()
         run: |
           mkdir -p shard
-          cp coverage/lcov.info shard/lcov.info 2>/dev/null || true
           dart run tool/quality_shard.dart envelope --shard workspace \
             --exit-code "$(cat shard/tests-exit.txt 2>/dev/null || echo 1)" \
             --stream shard/tests.jsonl --lcov shard/lcov.info \
             --candidate "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
             --run-attempt "$GITHUB_RUN_ATTEMPT" \
-            --profile 'quality.yml: flutter test --coverage (shard workspace)' \
+            --profile "quality.yml: flutter test (shard workspace; coverage $TEST_COVERAGE, bundles $TEST_BUNDLES)" \
             --sdk "$(flutter --version | head -n 1)" \
             --out shard/envelope.json
 
@@ -787,28 +758,19 @@ jobs:
       - name: Tests with coverage (other features)
         id: tests
         continue-on-error: true
-        run: |
-          mkdir -p shard
-          mapfile -t files < shard/files.txt
-          set +e
-          flutter test --coverage --concurrency "$(nproc)" --file-reporter json:shard/tests.jsonl "${files[@]}"
-          code=$?
-          set -e
-          echo "$code" > shard/tests-exit.txt
-          exit "$code"
+        run: bash scripts/test_shard_run.sh rest
 
       - name: Shard envelope
         id: envelope
         if: always()
         run: |
           mkdir -p shard
-          cp coverage/lcov.info shard/lcov.info 2>/dev/null || true
           dart run tool/quality_shard.dart envelope --shard rest \
             --exit-code "$(cat shard/tests-exit.txt 2>/dev/null || echo 1)" \
             --stream shard/tests.jsonl --lcov shard/lcov.info \
             --candidate "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
             --run-attempt "$GITHUB_RUN_ATTEMPT" \
-            --profile 'quality.yml: flutter test --coverage (shard rest)' \
+            --profile "quality.yml: flutter test (shard rest; coverage $TEST_COVERAGE, bundles $TEST_BUNDLES)" \
             --sdk "$(flutter --version | head -n 1)" \
             --out shard/envelope.json
 
@@ -876,28 +838,19 @@ jobs:
       - name: Tests with coverage (money n-z, me, auth)
         id: tests
         continue-on-error: true
-        run: |
-          mkdir -p shard
-          mapfile -t files < shard/files.txt
-          set +e
-          flutter test --coverage --concurrency "$(nproc)" --file-reporter json:shard/tests.jsonl "${files[@]}"
-          code=$?
-          set -e
-          echo "$code" > shard/tests-exit.txt
-          exit "$code"
+        run: bash scripts/test_shard_run.sh money2
 
       - name: Shard envelope
         id: envelope
         if: always()
         run: |
           mkdir -p shard
-          cp coverage/lcov.info shard/lcov.info 2>/dev/null || true
           dart run tool/quality_shard.dart envelope --shard money2 \
             --exit-code "$(cat shard/tests-exit.txt 2>/dev/null || echo 1)" \
             --stream shard/tests.jsonl --lcov shard/lcov.info \
             --candidate "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
             --run-attempt "$GITHUB_RUN_ATTEMPT" \
-            --profile 'quality.yml: flutter test --coverage (shard money2)' \
+            --profile "quality.yml: flutter test (shard money2; coverage $TEST_COVERAGE, bundles $TEST_BUNDLES)" \
             --sdk "$(flutter --version | head -n 1)" \
             --out shard/envelope.json
 
@@ -961,28 +914,19 @@ jobs:
       - name: Tests with coverage (core, app, profile, a11y)
         id: tests
         continue-on-error: true
-        run: |
-          mkdir -p shard
-          mapfile -t files < shard/files.txt
-          set +e
-          flutter test --coverage --concurrency "$(nproc)" --file-reporter json:shard/tests.jsonl "${files[@]}"
-          code=$?
-          set -e
-          echo "$code" > shard/tests-exit.txt
-          exit "$code"
+        run: bash scripts/test_shard_run.sh core
 
       - name: Shard envelope
         id: envelope
         if: always()
         run: |
           mkdir -p shard
-          cp coverage/lcov.info shard/lcov.info 2>/dev/null || true
           dart run tool/quality_shard.dart envelope --shard core \
             --exit-code "$(cat shard/tests-exit.txt 2>/dev/null || echo 1)" \
             --stream shard/tests.jsonl --lcov shard/lcov.info \
             --candidate "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
             --run-attempt "$GITHUB_RUN_ATTEMPT" \
-            --profile 'quality.yml: flutter test --coverage (shard core)' \
+            --profile "quality.yml: flutter test (shard core; coverage $TEST_COVERAGE, bundles $TEST_BUNDLES)" \
             --sdk "$(flutter --version | head -n 1)" \
             --out shard/envelope.json
 
@@ -1144,7 +1088,7 @@ jobs:
         if: always()
         run: |
           mkdir -p report
-          dart run tool/quality_shard.dart plan \
+          dart run tool/quality_shard.dart plan --coverage "$TEST_COVERAGE" \
             --candidate "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
             --run-attempt "$GITHUB_RUN_ATTEMPT" --out report/plan.json
 
@@ -1163,11 +1107,17 @@ jobs:
             --manifest .github/quality-manifest.psv \
             --out report/tests.psv
 
+      # A train or check run measures no coverage (TEST_COVERAGE, the
+      # workflow's env): the three coverage steps stand down and the rows say
+      # `not_measured`, which the report accepts on such a run only. Every
+      # other run, the batch pull request and master above all, measures and
+      # gates as before.
       - name: Merge the shards' coverage
         id: lcov
         if: always()
         continue-on-error: true
         run: |
+          if [ "$TEST_COVERAGE" = "off" ]; then echo "train run: no coverage to merge"; exit 0; fi
           dart run tool/quality_shard.dart merge-lcov \
             --plan report/plan.json --shards shards --out coverage/lcov.info
 
@@ -1175,7 +1125,23 @@ jobs:
         id: coverage
         if: always()
         continue-on-error: true
-        run: bash scripts/coverage_gate.sh
+        run: |
+          if [ "$TEST_COVERAGE" = "off" ]; then echo "train run: coverage is measured on the batch pull request"; exit 0; fi
+          bash scripts/coverage_gate.sh
+
+      # A batch pull request whose coverage is below a floor names the train
+      # members it carries (the "[queue: <branch>, …]" subjects since its base),
+      # so the drop is attributable. Advisory: it never decides a verdict.
+      - name: Train members of a batch below a coverage floor
+        if: always() && steps.coverage.outcome == 'failure' && github.event_name == 'pull_request'
+        continue-on-error: true
+        run: |
+          git fetch --quiet --unshallow --filter=tree:0 origin || true
+          members=$(git log --format=%s 'HEAD^1..HEAD^2' | grep -o '\[queue: [^],]*' | sed 's/^\[queue: //' | sort -u | paste -sd, - | sed 's/,/, /g')
+          [ -n "$members" ] || exit 0
+          echo "::warning title=Coverage below a floor::train members in this batch: $members"
+          printf '\n### Coverage below a floor: train members in this batch\n\n%s\n' "$members" >> "$GITHUB_STEP_SUMMARY"
+          printf '%s; train members: %s\n' "$(cat report/coverage-line.txt 2>/dev/null || echo 'below a floor')" "$members" > report/coverage-line.txt
 
       # #3516 -- a changed line of lib/ that decides by a country code must be
       # run by a test of the merged coverage. Fail-closed on the evidence it
@@ -1187,6 +1153,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p report
+          if [ "$TEST_COVERAGE" = "off" ]; then echo "train run: no coverage to read"; exit 0; fi
           dart run tool/country_coverage.dart --lcov coverage/lcov.info \
             --base "$(git rev-parse HEAD^1)" --candidate "$GITHUB_SHA" \
             --line-out report/country-coverage-line.txt
@@ -1203,7 +1170,7 @@ jobs:
           dart run tool/test_timings.dart \
             --plan report/plan.json --shards shards \
             --candidate "$GITHUB_SHA" \
-            --profile 'quality.yml: flutter test --coverage, 6 shards' \
+            --profile "quality.yml: flutter test, 8 shards; coverage $TEST_COVERAGE, bundles $TEST_BUNDLES" \
             --runtime "$(flutter --version | head -n 1)" \
             --out report/test-timings.md \
             --raw-out report/test-events.jsonl
@@ -1242,10 +1209,15 @@ jobs:
           # step that could not run leaves a red Tests row so the report
           # still says what happened.
           [ -f report/tests.psv ] || echo 'Tests|failure|the rows step did not run' > report/tests.psv
-          printf 'Coverage|%s|%s\n' "${{ steps.coverage.outcome }}" \
-            "$(cat report/coverage-line.txt 2>/dev/null || echo 'not measured')" > report/code.psv
-          printf 'Country coverage|%s|%s\n' "${{ steps.countrycov.outcome }}" \
-            "$(cat report/country-coverage-line.txt 2>/dev/null || echo 'not measured')" >> report/code.psv
+          if [ "$TEST_COVERAGE" = "off" ]; then
+            echo 'Coverage|not_measured|train run without coverage: measured and gated on the batch pull request' > report/code.psv
+            echo 'Country coverage|not_measured|train run without coverage: measured on the batch pull request' >> report/code.psv
+          else
+            printf 'Coverage|%s|%s\n' "${{ steps.coverage.outcome }}" \
+              "$(cat report/coverage-line.txt 2>/dev/null || echo 'not measured')" > report/code.psv
+            printf 'Country coverage|%s|%s\n' "${{ steps.countrycov.outcome }}" \
+              "$(cat report/country-coverage-line.txt 2>/dev/null || echo 'not measured')" >> report/code.psv
+          fi
           cat report/tests.psv report/code.psv
 
       # #2121 — the test inventory is generated, never committed (a
