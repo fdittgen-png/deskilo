@@ -30,6 +30,7 @@ const Map<String, String> _masterDataEditors = {
   '/money/bank-accounts': '#4496 the bank accounts statements are imported into',
   '/money/expense-categories': '#4512 the categories an expense or a receipt is filed under',
   '/money/payment-term-profiles': '#4522 when invoices and bills fall due',
+  '/settings/number-sequences': '#4996 how each journal numbers its documents',
   '/money/service-categories': '#4529 the categories the services are listed under',
   '/money/accounting-export-profiles': '#4532 the numbers an accountant\'s file needs, kept per issuer',
   '/money/vat-filing-profiles': '#4533 who files the VAT returns, dated per country',

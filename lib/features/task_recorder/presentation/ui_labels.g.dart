@@ -4795,6 +4795,7 @@ Map<String, _Getter> _part9() => {
   'libraryVisibilityShared': (l) => l.libraryVisibilityShared,
   'localSlotEinvoicePlatform': (l) => l.localSlotEinvoicePlatform,
   'managedProfileRevoke': (l) => l.managedProfileRevoke,
+  'masterDataNumberSequencesDesc': (l) => l.masterDataNumberSequencesDesc,
   'masterDataSessionTimetableDesc': (l) => l.masterDataSessionTimetableDesc,
   'mcpConfirmDecline': (l) => l.mcpConfirmDecline,
   'mcpConfirmDone': (l) => l.mcpConfirmDone,
