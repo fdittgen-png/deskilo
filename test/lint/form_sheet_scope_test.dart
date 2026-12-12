@@ -34,8 +34,8 @@ import 'lint_sources.dart';
 const int _pageRefCeiling = 0;
 
 /// Measured 2026-12-11 on fix/4943-sheet-context: 43 before, 1 after. The Me
-/// meeting form saves through its own scope since 2026-12-12; the one left is
-/// lib/app/space_rental/business_rental.dart (#4994), whose repair takes this to 0.
+/// meeting form saves through its own scope since 2026-12-12 and the business
+/// rental (#4994) was repaired: 0 since 2026-12-12.
 const int _pageContextCeiling = 0;
 
 final _scoped = RegExp(r'\bshowScopedFormSheet\s*\(');
