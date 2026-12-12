@@ -151,8 +151,13 @@ class _HomeRentals extends FakeSpaceRentalRepository implements SiteRentalReposi
         rows.last = rows.last.copyWith(memberId: ask.customerId);
       }
     } on Object catch (e, st) {
-      TraceLogger.instance.log(TraceLevel.info, 'demo', 'site rental refused: the floors booked before it are taken back',
-          error: e, stackTrace: st);
+      TraceLogger.instance.log(
+        TraceLevel.info,
+        'demo',
+        'site rental refused: the floors booked before it are taken back',
+        error: e,
+        stackTrace: st,
+      );
       rows.removeRange(before, rows.length);
       rethrow;
     }
