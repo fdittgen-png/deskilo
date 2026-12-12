@@ -24027,6 +24027,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get masterDataNoVat => 'Keine MwSt.';
 
   @override
+  String get masterDataNumberSequencesDesc =>
+      'Wie jedes Journal seine Belege nummeriert: Präfix, Datum, Stellen und Neustart';
+
+  @override
   String get masterDataPaymentTermProfilesDesc =>
       'Wann Rechnungen fällig sind: Ihre Profile, eines davon der Standard.';
 
@@ -25354,6 +25358,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meCalendarUndo => 'Rückgängig';
 
   @override
+  String get meCommandHint => 'Orte, Personen, ein Tag, eine Aktion';
+
+  @override
+  String get meCommandNewMessage => 'Neue Nachricht';
+
+  @override
+  String meCommandNone(String query) {
+    return 'Nichts passt zu „$query“';
+  }
+
+  @override
+  String meCommandOpenDay(String date) {
+    return 'Der Kalender am $date';
+  }
+
+  @override
   String get meCommitmentBooked => 'Gebucht';
 
   @override
@@ -25569,6 +25589,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meJoinSpace => 'Mit Code beitreten';
+
+  @override
+  String get meKeysSwitch => 'Einzeltasten-Kürzel';
+
+  @override
+  String get meKeysSwitchDetail =>
+      'Auf diesem Gerät. Aus: Nur Tasten mit Strg (⌘ auf dem Mac) reagieren, etwa Strg+K.';
 
   @override
   String get meLeaveAction => 'Diesen Ort verlassen';
@@ -42118,7 +42145,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shortcutClose => 'Schließen';
 
   @override
+  String get shortcutDeclineItem => 'Einladung ablehnen';
+
+  @override
+  String get shortcutDoItem => 'Tun, worum der Eintrag bittet';
+
+  @override
   String get shortcutFilter => 'Diese Liste filtern';
+
+  @override
+  String get shortcutGoCalendar => 'Zum Kalender wechseln';
+
+  @override
+  String get shortcutGoDiscover => 'Zu Entdecken wechseln';
+
+  @override
+  String get shortcutGoMessages => 'Zu den Nachrichten wechseln';
+
+  @override
+  String get shortcutGoPlaces => 'Zu meinen Orten wechseln';
+
+  @override
+  String get shortcutGoToday => 'Zu Heute wechseln';
 
   @override
   String get shortcutKeys => 'Die Tasten dieser Seite';
@@ -42130,11 +42178,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shortcutNew => 'Neu';
 
   @override
+  String get shortcutNextItem => 'Nächster Eintrag';
+
+  @override
   String get shortcutNextPeriod =>
       'Nächster Tag, nächste Woche oder nächster Monat';
 
   @override
   String get shortcutOpenCalendar => 'Kalender eines Datumsfelds öffnen';
+
+  @override
+  String get shortcutPreviousItem => 'Vorheriger Eintrag';
 
   @override
   String get shortcutPreviousPeriod =>
@@ -42154,6 +42208,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shortcutSearch => 'Seite, Aktion oder Eintrag finden';
+
+  @override
+  String get shortcutSnoozeItem => 'Morgen erinnern';
 
   @override
   String get shortcutSubmit => 'Speichern oder senden';
