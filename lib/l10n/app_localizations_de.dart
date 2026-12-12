@@ -25893,7 +25893,8 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: 'in $count Min.',
-      one: 'in 1 Min.',
+      one: 'in $count Min.',
+      zero: 'jetzt',
     );
     return '$_temp0';
   }

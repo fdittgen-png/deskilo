@@ -25815,7 +25815,8 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other: 'en $count min',
-      one: 'en 1 min',
+      one: 'en $count min',
+      zero: 'ahora',
     );
     return '$_temp0';
   }

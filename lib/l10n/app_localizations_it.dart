@@ -25846,7 +25846,8 @@ class AppLocalizationsIt extends AppLocalizations {
       count,
       locale: localeName,
       other: 'tra $count min',
-      one: 'tra 1 min',
+      one: 'tra $count min',
+      zero: 'ora',
     );
     return '$_temp0';
   }

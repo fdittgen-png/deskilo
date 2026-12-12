@@ -14841,7 +14841,7 @@
   "meTabToday": "Aujourd'hui",
   "meTestBusiness": "Entreprise de test",
   "meTestBusinessHint": "Entreprise de test : réservations et factures d’essai",
-  "meUpNextIn": "{count, plural, =1{dans 1 min} other{dans {count} min}}",
+  "meUpNextIn": "{count, plural, =0{maintenant} one{dans {count} min} other{dans {count} min}}",
   "meUtilityAccount": "Confidentialité et compte",
   "meUtilityHelp": "Aide et assistant",
   "meWaitingGiveUp": "Renoncer",

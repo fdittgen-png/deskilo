@@ -25935,7 +25935,8 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'dans $count min',
-      one: 'dans 1 min',
+      one: 'dans $count min',
+      zero: 'maintenant',
     );
     return '$_temp0';
   }

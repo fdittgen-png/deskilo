@@ -33694,7 +33694,7 @@
   "@meTestBusinessHint": {
     "description": "Me, a business card: what a test business is for (#3555: the development banner keeps uxTestSpaceHint)"
   },
-  "meUpNextIn": "{count, plural, =1{in 1 min} other{in {count} min}}",
+  "meUpNextIn": "{count, plural, =0{starting now} one{in {count} min} other{in {count} min}}",
   "@meUpNextIn": {
     "description": "Today's Up next card: how soon the next booking starts, shown within the hour before it (#4921).",
     "placeholders": {

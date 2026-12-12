@@ -40686,7 +40686,7 @@ abstract class AppLocalizations {
   /// Today's Up next card: how soon the next booking starts, shown within the hour before it (#4921).
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{in 1 min} other{in {count} min}}'**
+  /// **'{count, plural, =0{starting now} one{in {count} min} other{in {count} min}}'**
   String meUpNextIn(int count);
 
   /// #2552 utility of the personal shell: who sees what of me, and my account.

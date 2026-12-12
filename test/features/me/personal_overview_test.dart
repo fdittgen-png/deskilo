@@ -436,6 +436,15 @@ void main() {
       );
       expect(named.label, 'Invoice INV-eur · One. Due Jan 1, 2999');
       expect(named.getSemanticsData().flagsCollection.isButton, isTrue);
+      // #4921 -- each row names its verb as its own button.
+      expect(
+        find.descendant(of: _key('me-overview-verb-document|ws-One|eur'), matching: find.text('Pay')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: _key('me-overview-verb-conversation||space|c1'), matching: find.text('Reply')),
+        findsOneWidget,
+      );
       // My places: compact rows say where I stand, never the server.
       expect(find.text('Request sent · waiting for an answer'), findsOneWidget);
       expect(find.text('On this server'), findsNothing);
@@ -462,6 +471,12 @@ void main() {
         '/me/data?view=finances&workspace=ws-One',
       );
       await goTo(tester, router, '/me');
+      // The verb leads where the row leads.
+      await tapIn(tester, 'me-home-list', _key('me-overview-verb-document|ws-One|eur'));
+      expect(router.state.uri.toString(), '/me/data?view=finances&workspace=ws-One');
+      await goTo(tester, router, '/me');
+      expect(_key('me-overview-next-details'), findsNothing,
+          reason: 'the action is already Details: no second Details');
       expect(
         find.descendant(
           of: _key('me-overview-next-action'),
@@ -520,6 +535,9 @@ void main() {
         ),
         findsOneWidget,
       );
+      // #4921 -- within the hour, how soon; Details beside the action.
+      expect(find.text('in 5 min'), findsOneWidget);
+      expect(_key('me-overview-next-details'), findsOneWidget);
       await tapIn(tester, 'me-home-list', _key('me-overview-next-action'));
       await tester.pumpAndSettle();
       expect(hosts.checkedIn, ['now']);

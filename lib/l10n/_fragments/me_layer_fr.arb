@@ -67,7 +67,7 @@
   "visibilityBio": "Quelques mots sur vous",
   "visibilityAboutSaveFailed": "Impossible d'enregistrer votre métier et votre présentation. Veuillez réessayer.",
   "portalOpenMe": "Moi : mon compte et mes lieux",
-  "meUpNextIn": "{count, plural, =1{dans 1 min} other{dans {count} min}}",
+  "meUpNextIn": "{count, plural, =0{maintenant} one{dans {count} min} other{dans {count} min}}",
   "meNeedsVerbPay": "Payer",
   "meNeedsVerbView": "Voir",
   "meNeedsVerbReply": "Répondre"
