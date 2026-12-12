@@ -9,6 +9,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
@@ -196,41 +197,11 @@ List<MoreEntry> _moreEntries(
   ];
 }
 
-/// A member's menu: the same worded entries their permissions allow.
-Widget _memberMenu(BuildContext context, List<MoreEntry> entries) =>
-    PopupMenuButton<int>(
-      key: const ValueKey('invoicing-tools'),
-      tooltip: context.l10n.invoicingTools,
-      onSelected: (i) => entries[i].$4(),
-      itemBuilder: (_) => [
-        for (final (i, e) in entries.indexed)
-          PopupMenuItem<int>(
-            key: ValueKey(e.$1),
-            value: i,
-            child: Row(
-              children: [
-                Icon(e.$2, size: 20),
-                const SizedBox(width: AppSpacing.md),
-                Flexible(child: Text(e.$3)),
-              ],
-            ),
-          ),
-      ],
-      child: ConstrainedBox(
-        // The worded button is a whole target, not just its words.
-        constraints: const BoxConstraints(minHeight: 48),
-        child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(MaterialLocalizations.of(context).moreButtonTooltip),
-            const Icon(Icons.arrow_drop_down),
-          ],
-        ),
-      ),
-      ),
-    );
+/// A member's menu: the same worded entries their permissions allow, behind the page's More (#4795).
+Widget _memberMenu(BuildContext context, List<MoreEntry> entries) => PageMoreMenu(
+  key: const ValueKey('invoicing-tools'),
+  entries: [for (final e in entries) PageMoreEntry(key: ValueKey(e.$1), label: e.$3, onSelected: e.$4)],
+);
 
 /// Says which of the two money jobs this screen is, and where the other
 /// one lives: a member must never confuse their invoices with invoicing.

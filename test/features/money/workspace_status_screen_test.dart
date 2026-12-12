@@ -41,6 +41,49 @@ void main() {
     expect(find.byKey(const ValueKey('status-print')), findsOneWidget);
   });
 
+  testWidgets('#4864 — a member the status leaves unnamed is named as the '
+      'member lists name them; a named one keeps its name', (tester) async {
+    final money = DemoMoney()
+      ..status = const WorkspaceStatus(
+        from: '2026-03', to: '2026-05', currency: 'EUR',
+        creditsGrantedCents: 12000,
+        members: [
+          StatusMemberRow(memberId: 'm1', name: 'Ada Lovelace'),
+          StatusMemberRow(memberId: 'm2', name: ''),
+          StatusMemberRow(memberId: 'm3', name: ' ', creditsCents: 12000),
+        ],
+      );
+    final workspace = FakeWorkspaceRepository.withWorkspace()
+      ..memberNames = {'m1': 'Someone else', 'm2': 'Studio Nord', 'm3': 'Farid Haddad'};
+    await tester.pumpWidget(ProviderScope(
+      overrides: standardTestOverrides(money: money, workspace: workspace),
+      child: const MaterialApp(home: WorkspaceStatusScreen()),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Ada Lovelace'), findsOneWidget);
+    expect(find.text('Someone else'), findsNothing, reason: 'the status named her');
+    expect(find.text('Studio Nord'), findsOneWidget);
+    expect(find.text('Farid Haddad'), findsOneWidget);
+  });
+
+  test('#4864 — namedFrom fills only the blank rows and keeps every figure', () {
+    const status = WorkspaceStatus(
+      from: '2026-03', to: '2026-05', currency: 'EUR', invoicedCents: 167365,
+      creditsGrantedCents: 12000, reimbursedCents: 2000,
+      members: [
+        StatusMemberRow(memberId: 'm1', name: 'Ada'),
+        StatusMemberRow(memberId: 'm2', name: '', invoicedCents: 12000),
+        StatusMemberRow(memberId: 'm4', name: ''),
+      ],
+    );
+    expect(status.hasUnnamedMember, isTrue);
+    final named = status.namedFrom({'m2': 'Studio Nord'});
+    expect([for (final m in named.members) m.name], ['Ada', 'Studio Nord', '']);
+    expect(named.members[1].invoicedCents, 12000);
+    expect(named.netCents, status.netCents);
+    expect(named.hasUnnamedMember, isTrue, reason: 'a member nobody can name stays blank, never invented');
+  });
+
   testWidgets('#3742 — the first print of a session reads the template it '
       'never read, then prints: no exception, no message', (tester) async {
     var reads = 0;

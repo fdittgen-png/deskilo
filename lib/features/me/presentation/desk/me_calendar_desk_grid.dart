@@ -2,6 +2,7 @@
 //
 // #4735 M1 -- the person's calendar at the desk: a week as seven columns, a month as its weeks, and the agenda as its
 // days, each date a chip in its business's colour. A day's header picks the day; a chip picks the date.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/app_format.dart';
@@ -10,8 +11,10 @@ import '../../../../core/i18n/week_start.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/personal_day.dart';
 import '../../../../core/ui/calendar/calendar_group_style.dart';
 import '../../domain/me_calendar.dart';
+import '../kit/me_tokens.dart';
 import '../me_calendar_style.dart';
 
 /// A date drawn as a chip; [compact] in a month's cell.
@@ -144,7 +147,15 @@ class MeCalendarWeekColumns extends StatelessWidget {
     required this.byDay,
     required this.chip,
     required this.onDay,
+    this.onDraw,
+    this.onMove,
   });
+
+  /// #4921 -- a new meeting on the day tapped (its empty end); null where meetings are hidden.
+  final ValueChanged<DateTime>? onDraw;
+
+  /// #4921 -- one of the person's meetings dropped on another day.
+  final void Function(MeCalendarItem item, DateTime day)? onMove;
 
   final DateTime weekStart;
   final DateTime today;
@@ -179,13 +190,20 @@ class MeCalendarWeekColumns extends StatelessWidget {
                     ),
                     const Divider(height: 1),
                     Expanded(
-                      child: ListView(
-                        padding: AppSpacing.xsAll,
-                        children: [
-                          for (final i
-                              in byDay[date] ?? const <MeCalendarItem>[])
-                            chip(i),
-                        ],
+                      child: DragTarget<MeCalendarItem>(
+                        key: ValueKey('me-calendar-drop-${isoDay(date)}'),
+                        onWillAcceptWithDetails: (d) => onMove != null && personalDateOf(d.data.at) != date,
+                        onAcceptWithDetails: (d) => onMove?.call(d.data, date),
+                        builder: (context, over, _) => ColoredBox(
+                          color: over.isEmpty ? meClear(MeTokens.of(context).accentTint) : MeTokens.of(context).accentTint,
+                          child: ListView(
+                            padding: AppSpacing.xsAll,
+                            children: [
+                              for (final i in byDay[date] ?? const <MeCalendarItem>[]) chip(i),
+                              if (onDraw case final draw?) _DrawHere(date: date, onDraw: draw),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -349,6 +367,35 @@ class MeCalendarAgendaDays extends StatelessWidget {
           for (final i in byDay[date]!) chip(i),
         ],
       ],
+    );
+  }
+}
+
+/// #4921 -- the empty end of a day: a new meeting that day.
+class _DrawHere extends StatelessWidget {
+  const _DrawHere({required this.date, required this.onDraw});
+
+  final DateTime date;
+  final ValueChanged<DateTime> onDraw;
+
+  @override
+  Widget build(BuildContext context) {
+    final key = ValueKey('me-calendar-draw-${isoDay(date)}');
+    final t = MeTokens.of(context);
+    final day = personalFormatOf(context).dates(DateShape.weekdayMonthDay).format(date);
+    return Semantics(
+      button: true,
+      label: context.l10n.meCalendarNewOn(day),
+      excludeSemantics: true,
+      child: InkWell(
+        key: key,
+        borderRadius: MeRadius.controlAll,
+        onTap: () => onDraw(date),
+        child: SizedBox(
+          height: MeLayout.minTarget,
+          child: Icon(Icons.add, color: t.secondaryText),
+        ),
+      ),
     );
   }
 }

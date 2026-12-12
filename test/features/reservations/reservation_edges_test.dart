@@ -8,8 +8,10 @@
 // are refused unless the owner switched allow_past_bookings on; and the
 // client presence gate mirrors the server's day-based same-day rule
 // instead of the flat 15-minute leeway.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
+import 'package:deskilo/features/reservations/domain/reservation_refusal.dart';
 import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -103,8 +105,7 @@ void main() {
                 tomorrow.year, tomorrow.month, tomorrow.day, 12),
             checkIn: true,
           ),
-          throwsA(predicate((e) =>
-              e.toString().contains('must start today'))),
+          throwsA(isA<ReservationRefused>().having((e) => e.refusal.code, 'code', DkCode.dkk12)),
         );
       }
     });
@@ -125,8 +126,7 @@ void main() {
           startsAt: y(8),
           endsAt: y(12),
         ),
-        throwsA(predicate(
-            (e) => e.toString().contains('lies entirely in the past'))),
+        throwsA(isA<ReservationRefused>().having((e) => e.refusal.code, 'code', DkCode.dkk11)),
       );
       repo.allowPastBookings = true;
       final id = await repo.create(

@@ -3,7 +3,8 @@
 // #3626 (desk M7) — the week at the desk: places down, the seven days across,
 // filling the room the grid has. The place column stays; today is marked. A
 // day cell lists the bookings of that place on that day, each its own target;
-// an empty cell of a seat on an open day opens New booking for that day.
+// an empty cell of a seat on an open day not yet over opens New booking for
+// that day.
 import 'package:flutter/material.dart';
 
 import '../../core/i18n/app_format.dart';
@@ -37,6 +38,8 @@ class DeskWeekGrid extends StatelessWidget {
     required this.dayStart,
     required this.onOpen,
     required this.onFree,
+    this.onDay,
+    this.bookableFrom,
     super.key,
   });
 
@@ -47,6 +50,7 @@ class DeskWeekGrid extends StatelessWidget {
   final Map<String, String> names;
   final String? selectedId;
   final DateTime today;
+  final ValueChanged<DateTime>? onDay;
 
   /// Whether the business opens on a day.
   final bool Function(DateTime day) isOpen;
@@ -57,6 +61,10 @@ class DeskWeekGrid extends StatelessWidget {
 
   /// A free seat's cell on [day] was chosen.
   final void Function(DeskPlace place, DateTime day) onFree;
+
+  /// #4842 — the business's now: a day over before it offers no booking (null
+  /// when the workspace takes past bookings).
+  final DateTime? bookableFrom;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -114,25 +122,29 @@ class DeskWeekGrid extends StatelessWidget {
             SizedBox(
               key: _deskDayHeaderKey(day),
               width: dayWidth,
-              child: Semantics(
-                label: format.dates(DateShape.weekdayMonthDay).format(day),
-                selected: day == today,
-                excludeSemantics: true,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: day == today
-                        ? theme.colorScheme.primaryContainer
-                        : null,
-                  ),
-                  child: Center(
-                    child: Text(
-                      '${format.dates(DateShape.weekday).format(day)} '
-                      '${format.dates(DateShape.day).format(day)}',
-                      maxLines: 1,
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: day == today
-                            ? theme.colorScheme.onPrimaryContainer
-                            : theme.colorScheme.onSurfaceVariant,
+              child: InkWell(
+                onTap: onDay == null ? null : () => onDay!(day),
+                child: Semantics(
+                  button: onDay != null,
+                  label: format.dates(DateShape.weekdayMonthDay).format(day),
+                  selected: day == today,
+                  excludeSemantics: true,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: day == today
+                          ? theme.colorScheme.primary
+                          : theme.colorScheme.surfaceContainerLow,
+                    ),
+                    child: Center(
+                      child: Text(
+                        '${format.dates(DateShape.weekday).format(day)} '
+                        '${format.dates(DateShape.day).format(day)}',
+                        maxLines: 1,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: day == today
+                              ? theme.colorScheme.onPrimary
+                              : theme.colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ),
                   ),
@@ -147,7 +159,11 @@ class DeskWeekGrid extends StatelessWidget {
   Widget _line(BuildContext context, DeskGridEntry entry, double dayWidth) {
     final place = entry.place;
     if (place == null) {
-      return SizedBox(width: dayWidth * days.length, height: entry.height);
+      return SizedBox(
+        width: dayWidth * days.length,
+        height: entry.height,
+        child: ColoredBox(color: Theme.of(context).colorScheme.surfaceContainerHigh),
+      );
     }
     return DeskGridRow(
       placeId: place.id,
@@ -175,7 +191,11 @@ class DeskWeekGrid extends StatelessWidget {
         ).where((r) => r.startsAt.isBefore(to) && r.endsAt.isAfter(from)).toList()
           ..sort((a, b) => a.startsAt.compareTo(b.startsAt));
     final seat = place.seat;
-    final bookable = here.isEmpty && isOpen(day) && seat != null && !seat.isBlockedAt(from);
+    final over = switch (bookableFrom) {
+      final now? => !to.isAfter(now),
+      null => false,
+    };
+    final bookable = here.isEmpty && isOpen(day) && !over && seat != null && !seat.isBlockedAt(from);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: day == today
@@ -183,7 +203,10 @@ class DeskWeekGrid extends StatelessWidget {
             : isOpen(day)
             ? null
             : scheme.surfaceContainerHighest.withValues(alpha: 0.5),
-        border: Border(left: BorderSide(color: scheme.outlineVariant)),
+        border: Border(
+          left: BorderSide(color: scheme.outlineVariant),
+          bottom: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.45)),
+        ),
       ),
       child: here.isEmpty
           ? bookable

@@ -7,6 +7,15 @@
 // booking, no floor plan, no seat. Its people are the cast's first three and
 // a few clients; its money is three years of monthly invoices for its own
 // services, in euros with German VAT.
+// #4833 -- its legal identity is complete (VAT number, trade register, the
+// German rates in force, VAT management on): what its own page asks for is
+// what its invoices carry. No tariff band charges a subscription and its
+// owner holds no half-day allowance; last month's one invoice to issue is a
+// new client's.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:meta/meta.dart';
+
 import '../../../features/workspace/domain/business_kind_proposal.dart';
 import '../../../features/workspace/domain/member.dart';
 import '../../../features/workspace/domain/workspace.dart';
@@ -20,11 +29,35 @@ import '../demo_persona.dart';
 import '../demo_space_ids.dart';
 import 'demo_city_money_seed.dart';
 import 'demo_city_people_seed.dart';
+import 'demo_money_seed.dart' show demoFrenchVatRates;
 
 const demoPracticeName = 'Lindner Beratung';
 
 /// The practice's country: Leipzig's, reused (#3863).
 const demoPracticeCountry = 'DE';
+
+/// #4833 -- the practice's entry in the trade register: its company
+/// identifier and the register line its documents print.
+@visibleForTesting
+const demoPracticeTradeRegister = 'HRB 228410';
+
+/// #4833 -- the German rates the practice charges, the standard one its
+/// default: every invoice it issues is taxed at the default rate in force.
+/// Each is named as the Demo names that kind of rate: one label per kind.
+final demoPracticeVatRates = [
+  _rateOfKind('demo-vat-20', id: 'practice-vat-19', percent: 19),
+  _rateOfKind('demo-vat-55', id: 'practice-vat-7', percent: 7),
+];
+
+/// A rate of [percent] of the same kind (label, group, default) as the Demo's French rate [kindId].
+VatRate _rateOfKind(String kindId, {required String id, required double percent}) {
+  final kind = demoFrenchVatRates.firstWhere((r) => r.id == kindId);
+  return VatRate(id: id, label: kind.label, percent: percent, isDefault: kind.isDefault, groupKey: kind.groupKey);
+}
+
+/// #4833 -- the client who came to the practice last month.
+@visibleForTesting
+const demoPracticeNewClient = 'practice-member-5';
 
 /// The practice's features: a new space's, the kind's profile applied on top
 /// (with the parents it needs), and the Overview it opens on.
@@ -38,6 +71,8 @@ Map<String, bool> _practiceFlags() {
       country: demoPracticeCountry,
     ).flags,
     WorkspaceFeature.workspaceOverview.dbKey: true,
+    // #4833 -- its rates are its own, kept on the VAT page
+    WorkspaceFeature.vatManagement.dbKey: true,
   };
 }
 
@@ -57,7 +92,9 @@ Workspace demoPracticeSpace() => Workspace(
   postalCode: '10435',
   city: 'Berlin',
   vatRegime: 'vat_registered',
-  legalId: 'HRB 228410',
+  vatId: 'DE294718365',
+  legalId: demoPracticeTradeRegister,
+  invoiceLegal: const {'registration': demoPracticeTradeRegister},
   branding: const {
     'seed_color': '#0F766E',
     'pattern': 'dots',
@@ -82,7 +119,8 @@ void seedPracticePeople(FakeWorkspaceRepository space) {
       isAdmin: true,
       isOwner: true,
       status: MemberStatus.active,
-      subscriptionPct: owner.subscriptionPct,
+      // #4833 -- a business without places: no subscription, no half-day
+      subscriptionPct: 0,
     )
     ..memberNames[owner.memberId] = owner.name
     ..memberEmails[owner.memberId] = owner.email;
@@ -147,3 +185,50 @@ const CityMoneyWords demoPracticeMoneyWords = (
     ('Express handling', 5000, false),
   ],
 );
+
+/// #4833 -- the practice's money as a business without places keeps it: no
+/// subscription tariff, and the German rates in force.
+void seedPracticeTaxes(DemoMoney money) {
+  money
+    ..feeBands.clear()
+    ..vatRates = List.of(demoPracticeVatRates);
+}
+
+/// #4833 -- a client who came last month: their consultations of that month,
+/// each a service of the practice's catalogue at its price, wait to be
+/// invoiced (the month's one invoice to issue, after the seeded ones).
+void seedPracticeNewClient(
+  FakeWorkspaceRepository space,
+  DemoMoney money,
+  DateTime now,
+) {
+  final month = DateTime(now.year, now.month - 1);
+  final period = yearMonth(month.year, month.month);
+  space.otherMembers.add(Member(
+    id: demoPracticeNewClient,
+    workspaceId: demoPracticeSpaceId,
+    userId: 'practice-user-${_clients + 1}',
+    isAdmin: false,
+    isOwner: false,
+    status: MemberStatus.active,
+    subscriptionPct: 0,
+    joinedAt: month,
+  ));
+  space.memberNames[demoPracticeNewClient] = demoCityPersonName(40 + _clients);
+  space.memberEmails[demoPracticeNewClient] =
+      'practice.client${_clients + 1}@example.test';
+  const sessions = [('practice-service-1', 8), ('practice-service-0', 22)];
+  for (final (i, (serviceId, day)) in sessions.indexed) {
+    final service = money.services.firstWhere((s) => s.id == serviceId);
+    money.ledger.add(LedgerEntry(
+      id: 'practice-new-client-$i',
+      memberId: demoPracticeNewClient,
+      kind: LedgerKind.charge,
+      category: LedgerCategory.service,
+      amountCents: service.priceCents,
+      description: service.name,
+      period: period,
+      createdAt: DateTime(month.year, month.month, day, 10),
+    ));
+  }
+}

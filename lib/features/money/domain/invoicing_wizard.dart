@@ -80,6 +80,23 @@ bool lineBelongsTo(InvoiceLine line, InvoiceKind kind) => switch (kind) {
       InvoiceKind.unknown => false,
     };
 
+/// #4947 -- what of [period] is still to invoice for [memberId], by the server's own rule (create_invoice, DKI07: a
+/// month's non-voided invoice refuses another of its kind and a full one; a full one refuses every other): the whole
+/// month, its usage once its subscription went ahead, its subscription, or nothing. A credit note or a replacement
+/// does not reopen a month; a voided invoice does.
+InvoiceKind? remainingKindOf(Iterable<Invoice> invoices, String memberId, String period) {
+  final covered = {
+    for (final i in invoices)
+      if (!i.isVoided && i.memberId == memberId && i.period == period) i.kind,
+  };
+  if (covered.isEmpty) return InvoiceKind.full;
+  final subscription = covered.contains(InvoiceKind.subscription);
+  final usage = covered.contains(InvoiceKind.usage);
+  if (covered.length == 1 && subscription) return InvoiceKind.usage;
+  if (covered.length == 1 && usage) return InvoiceKind.subscription;
+  return null;
+}
+
 /// One member on the issue step: what would be issued, or what already
 /// was.
 class WizardIssueItem {

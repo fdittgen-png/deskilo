@@ -115,6 +115,10 @@ final tillOfflineStoreFactoryProvider = Provider<OfflineStore Function(String wo
   (ref) => throw UnimplementedError('the offline store is wired by the app'),
 );
 
+/// #4962 -- the member who may decide on offline data the till cannot read (repair it or drop it): whoever lays out the tills.
+/// Null for anyone else, and until the app wires it (`tillOfflineDeciderFromApp`): the till then says that a manager decides.
+final tillOfflineDeciderProvider = Provider<String?>((ref) => null);
+
 /// #4373 -- the offline queue of one business's till: its prices, its device name and the sales waiting to be sent.
 final tillOfflineQueueProvider = Provider.family<TillOfflineQueue, String>(
   (ref, workspaceId) => TillOfflineQueue(store: ref.read(tillOfflineStoreFactoryProvider)(workspaceId), newRequestId: newRequestId),

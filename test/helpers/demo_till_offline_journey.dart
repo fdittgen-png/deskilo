@@ -16,16 +16,7 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import 'demo_outbox_journeys.dart' show withDemoSession;
-
-class _Mem implements OfflineStore {
-  String? text;
-  @override
-  Future<String?> read() async => text;
-  @override
-  Future<void> write(String json) async => text = json;
-  @override
-  Future<void> wipe() async => text = null;
-}
+import 'offline_store_faults.dart';
 
 /// The facts the journey ends on, for the test to read.
 typedef TillOfflineFacts = ({
@@ -49,7 +40,7 @@ Future<TillOfflineFacts> tillOfflineFacts() => withDemoSession((fixture, outbox,
   final opened = await drawer.openSession(ws, requestId: 'o-open', tillId: 'demo-till-front', floatMinor: 15000);
 
   var n = 0;
-  final queue = TillOfflineQueue(store: _Mem(), newRequestId: () => 'offline-${++n}');
+  final queue = TillOfflineQueue(store: FaultyOfflineStore(), newRequestId: () => 'offline-${++n}');
   await queue.cachePrices(const [
     OfflinePrice(itemId: 'demo-item-milk', name: 'Milk', unit: 'l', grossMinor: 210),
     OfflinePrice(itemId: 'demo-item-mugs', name: 'Mug', unit: 'piece', grossMinor: 890),

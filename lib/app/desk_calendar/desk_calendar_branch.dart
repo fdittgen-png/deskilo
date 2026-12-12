@@ -47,7 +47,7 @@ class DeskCalendarBranch extends ConsumerWidget {
     }
     if (!desk || boards.isEmpty) return const CalendarBranch();
     final board = CalendarBoard.of(query, boards);
-    final boardSwitch = boards.length > 1 ? CalendarBoardSwitch(board: board) : null;
+    final boardSwitch = boards.length > 1 ? CalendarBoardSwitch(board: board, query: query) : null;
     return switch (board) {
       CalendarBoard.places => DeskCalendarPage(query: query, boardSwitch: boardSwitch),
       CalendarBoard.sessions => DeskPlannerPage(query: query, boardSwitch: boardSwitch),

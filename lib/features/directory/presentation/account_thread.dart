@@ -32,6 +32,7 @@ class AccountThread extends ConsumerStatefulWidget {
     this.conversation,
     this.onBack,
     this.onClose,
+    this.banner,
   });
   final String source, recipient, name, account;
   final String? conversation;
@@ -39,6 +40,9 @@ class AccountThread extends ConsumerStatefulWidget {
   /// In the messenger's pane: its Back, and how the thread is left
   /// (ContextThreadScreen.onBack / onClose).
   final VoidCallback? onBack, onClose;
+
+  /// ContextThreadScreen.banner.
+  final Widget? banner;
   @override
   ConsumerState<AccountThread> createState() => _ThreadState();
 }
@@ -133,6 +137,7 @@ class _ThreadState extends ConsumerState<AccountThread> {
       peer: widget.recipient,
       onBack: widget.onBack,
       onClose: widget.onClose,
+      banner: widget.banner,
     );
   }
 }
