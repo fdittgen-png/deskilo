@@ -10355,12 +10355,6 @@ abstract class AppLocalizations {
   /// **'This booking is not yours.'**
   String get bookingNotYours;
 
-  /// Refusal when the member already holds an overlapping active reservation (#412)
-  ///
-  /// In en, this message translates to:
-  /// **'You already have a booking in that period — one place at a time.'**
-  String get bookingOnePlace;
-
   /// #3810 booking refusal DKK33: only upcoming bookings can be edited
   ///
   /// In en, this message translates to:
@@ -10594,6 +10588,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{days, plural, one{A series can cover at most 1 day.} other{A series can cover at most {days} days.}}'**
   String bookingSeriesTooLong(int days);
+
+  /// Refusal when the member already holds as many overlapping active reservations as they may hold at the same time (#412, #4841). Placeholders: {count} (int), the limit in force.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{You already have a booking in that period — one place at a time.} other{You may hold {count} bookings at the same time, and you already hold {count} in that period.}}'**
+  String bookingSimultaneousLimit(int count);
 
   /// #1908 — the hierarchy guard refused: the seat/desk/office/level or a space containing it is reserved in that period
   ///

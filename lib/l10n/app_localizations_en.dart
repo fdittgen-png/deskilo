@@ -6526,10 +6526,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookingNotYours => 'This booking is not yours.';
 
   @override
-  String get bookingOnePlace =>
-      'You already have a booking in that period — one place at a time.';
-
-  @override
   String get bookingOnlyUpcoming => 'Only upcoming bookings can be changed.';
 
   @override
@@ -6677,6 +6673,18 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'A series can cover at most $days days.',
       one: 'A series can cover at most 1 day.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bookingSimultaneousLimit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'You may hold $count bookings at the same time, and you already hold $count in that period.',
+      one: 'You already have a booking in that period — one place at a time.',
     );
     return '$_temp0';
   }
