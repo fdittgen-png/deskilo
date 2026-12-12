@@ -380,6 +380,7 @@ class _DrawHere extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final key = ValueKey('me-calendar-draw-${isoDay(date)}');
     final t = MeTokens.of(context);
     final day = personalFormatOf(context).dates(DateShape.weekdayMonthDay).format(date);
     return Semantics(
@@ -387,7 +388,7 @@ class _DrawHere extends StatelessWidget {
       label: context.l10n.meCalendarNewOn(day),
       excludeSemantics: true,
       child: InkWell(
-        key: ValueKey('me-calendar-draw-${isoDay(date)}'),
+        key: key,
         borderRadius: MeRadius.controlAll,
         onTap: () => onDraw(date),
         child: SizedBox(

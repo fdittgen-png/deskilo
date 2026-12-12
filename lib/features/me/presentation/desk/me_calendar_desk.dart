@@ -4,8 +4,6 @@
 // above; the businesses and the groups down the left; the week, the month or the agenda across the monitor; and beside
 // it the day picked, or the date picked with what it is and where it opens. The keys T, ← → and W / M come from the
 // registry.
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 import '../../../../core/calendar/calendar_item.dart' show CalendarGroup;
@@ -14,9 +12,9 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/personal_day.dart';
-import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/calendar/calendar_group_style.dart';
 import '../../../../core/ui/calendar/calendar_view.dart';
+import '../../../../core/ui/date_field.dart';
 import '../../../../core/ui/edge_fade_scroll.dart';
 import '../../domain/me_calendar.dart';
 import '../kit/me_source_chip.dart';
@@ -35,6 +33,9 @@ const double _dayMinWidth = MeLayout.minTarget + 2 * MeSpace.s4;
 
 // content-fit: the filters' column, the date's pane and seven days a finger wide each
 const double _sideFit = _filtersWidth + _paneWidth + DateTime.daysPerWeek * _dayMinWidth;
+
+/// How wide the day to go to is drawn in the header.
+const double _goToWidth = 220;
 
 /// How far, either way, the month picker reaches from the period shown.
 const int _goToYears = 5;
@@ -58,18 +59,6 @@ class MeCalendarDeskHeader extends StatelessWidget {
 
   /// #4921 -- a day picked on the month: the calendar moves to it, and it is the day shown.
   final ValueChanged<DateTime> onJump;
-
-  Future<void> _goTo(BuildContext context) async {
-    final a = selection.anchor;
-    final d = await showAppDatePicker(
-      context: context,
-      format: personalFormatOf(context),
-      initialDate: a,
-      firstDate: DateTime(a.year - _goToYears, a.month),
-      lastDate: DateTime(a.year + _goToYears, a.month),
-    );
-    if (d != null) onJump(d);
-  }
 
   String _label(BuildContext context, AppFormat format) {
     final s = selection;
@@ -118,11 +107,19 @@ class MeCalendarDeskHeader extends StatelessWidget {
             onPressed: onToday,
             child: Text(l10n.calendarToday),
           ),
-          IconButton(
-            key: const ValueKey('me-calendar-go-to-date'),
-            tooltip: MaterialLocalizations.of(context).datePickerHelpText,
-            icon: const Icon(Icons.calendar_month_outlined),
-            onPressed: () => unawaited(_goTo(context)),
+          // #4921 -- the day to go to, typed or picked on the month: the calendar moves there.
+          SizedBox(
+            width: _goToWidth,
+            child: AppDateField(
+              key: const ValueKey('me-calendar-go-to-date'),
+              label: MaterialLocalizations.of(context).datePickerHelpText,
+              value: selection.anchor,
+              first: DateTime(selection.anchor.year - _goToYears),
+              last: DateTime(selection.anchor.year + _goToYears),
+              onChanged: (read) {
+                if (read.date case final d?) onJump(d);
+              },
+            ),
           ),
           SegmentedButton<CalendarView>(
             key: const ValueKey('me-calendar-view'),
