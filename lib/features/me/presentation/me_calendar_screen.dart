@@ -36,6 +36,7 @@ import '../../../core/ui/calendar/calendar_view_bar.dart';
 import '../../../core/ui/calendar/calendar_week_strip.dart';
 import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/kit/page_back_button.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../sessions/presentation/class_directory_panel.dart';
 import '../application/me_meeting_commands.dart';
 import '../domain/me_calendar.dart';
@@ -326,7 +327,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
       return;
     }
     final format = personalFormatOf(context);
-    await showDialog<void>(
+    await showAppDialog<void>(
       context: context,
       builder: (dialog) => AlertDialog(
         title: Text(title),
@@ -337,7 +338,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
         actions: [
           const CloseButton(),
           if (item.kind == MeCalendarKind.teaching && widget.openRecord != null)
-            TextButton(onPressed: () {
+            TextButton(key: const ValueKey('me-calendar-class-roster'), onPressed: () {
               Navigator.of(dialog).pop();
               unawaited(widget.openRecord!(context, ref, item));
             }, child: Text(context.l10n.sessionRosterTitle)),

@@ -8022,6 +8022,36 @@ class AppLocalizationsEs extends AppLocalizations {
       'Retiró este pago. Vuelva a seleccionar las facturas para pagarlas.';
 
   @override
+  String get classAudienceMembers => 'Solo miembros';
+
+  @override
+  String get classAudienceOff => 'Oculta';
+
+  @override
+  String get classAudienceRegistered => 'Todas las cuentas de Deskilo';
+
+  @override
+  String get classDirectoryEmpty => 'No hay próximas clases.';
+
+  @override
+  String get classNeedsConsent =>
+      'Se requiere permiso del espacio y del docente en Mi espacio → Descubrir → Clases.';
+
+  @override
+  String get classPublishInMe => 'Publicar en Mi espacio';
+
+  @override
+  String get classRequiresPass => 'Se necesita un pase válido';
+
+  @override
+  String get classTeacherConsent =>
+      'Ofrecer mis clases a todas las cuentas de Deskilo';
+
+  @override
+  String get classWorkspacePublic =>
+      'Permitir clases públicas para usuarios registrados';
+
+  @override
   String get coOwnerAction => 'Copropiedad';
 
   @override
@@ -9633,6 +9663,47 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get demoEntryUnavailable =>
       'La demo no está disponible en este espacio.';
+
+  @override
+  String get demoExampleConsultancy => 'Seguir el trabajo de una consultoría';
+
+  @override
+  String get demoExampleConsultancyWho => 'Como miembro de una consultoría';
+
+  @override
+  String get demoExampleCoworking => 'Reservar un escritorio para mañana';
+
+  @override
+  String get demoExampleCoworkingWho =>
+      'Como miembro de un espacio de coworking';
+
+  @override
+  String get demoExamplePersonal =>
+      'Sus propias reservas y facturas, en cada espacio';
+
+  @override
+  String get demoExamplePersonalWho => 'Como miembro de varios negocios';
+
+  @override
+  String get demoExamplePractice => 'Ver las citas del día';
+
+  @override
+  String get demoExamplePracticeWho => 'Como propietario de una consulta';
+
+  @override
+  String get demoExampleShop => 'Encontrar y contar el stock';
+
+  @override
+  String get demoExampleShopWho => 'Como miembro de una tienda de comestibles';
+
+  @override
+  String get demoExampleStudio => 'Planificar las clases de la semana';
+
+  @override
+  String get demoExampleStudioWho => 'Como propietario de un estudio';
+
+  @override
+  String get demoExamplesTitle => 'O empiece con un ejemplo';
 
   @override
   String get demoNewVersion =>
@@ -42293,6 +42364,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get spaceRentalPerHalfDay => 'Por media jornada';
 
   @override
+  String get spaceRentalPlaceToRent => 'Espacio de alquiler';
+
+  @override
   String spaceRentalPrices(String prices) {
     return 'Se cobra el total más bajo de estas tarifas para el tiempo elegido: $prices';
   }
@@ -42342,6 +42416,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String spaceRentalUsesParent(String parent) {
     return 'Toma los precios de $parent';
   }
+
+  @override
+  String get spaceRentalWholeSite => 'Sede completa';
 
   @override
   String get spaceRunByAssociation => 'Gestionado por una asociación';

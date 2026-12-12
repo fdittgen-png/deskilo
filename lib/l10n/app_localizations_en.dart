@@ -7967,6 +7967,36 @@ class AppLocalizationsEn extends AppLocalizations {
       'You withdrew this payment. Select the invoices again to pay them.';
 
   @override
+  String get classAudienceMembers => 'Members only';
+
+  @override
+  String get classAudienceOff => 'Hidden';
+
+  @override
+  String get classAudienceRegistered => 'All Deskilo accounts';
+
+  @override
+  String get classDirectoryEmpty => 'No upcoming classes here.';
+
+  @override
+  String get classNeedsConsent =>
+      'Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.';
+
+  @override
+  String get classPublishInMe => 'Publish in Me';
+
+  @override
+  String get classRequiresPass => 'Requires a valid pass';
+
+  @override
+  String get classTeacherConsent =>
+      'Allow my classes to be offered to all Deskilo accounts';
+
+  @override
+  String get classWorkspacePublic =>
+      'Allow public classes for registered users';
+
+  @override
   String get coOwnerAction => 'Co-ownership';
 
   @override
@@ -9574,6 +9604,46 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get demoEntryUnavailable =>
       'The demo is not available in this workspace.';
+
+  @override
+  String get demoExampleConsultancy => 'Follow a consultancy\'s work';
+
+  @override
+  String get demoExampleConsultancyWho => 'As a member of a consultancy';
+
+  @override
+  String get demoExampleCoworking => 'Book a desk for tomorrow';
+
+  @override
+  String get demoExampleCoworkingWho => 'As a member of a coworking space';
+
+  @override
+  String get demoExamplePersonal =>
+      'Your own bookings and bills, in every space';
+
+  @override
+  String get demoExamplePersonalWho => 'As a member of several businesses';
+
+  @override
+  String get demoExamplePractice => 'See the day\'s appointments';
+
+  @override
+  String get demoExamplePracticeWho => 'As the owner of a practice';
+
+  @override
+  String get demoExampleShop => 'Find and count the stock';
+
+  @override
+  String get demoExampleShopWho => 'As a member of a grocery shop';
+
+  @override
+  String get demoExampleStudio => 'Plan the week\'s classes';
+
+  @override
+  String get demoExampleStudioWho => 'As the owner of a studio';
+
+  @override
+  String get demoExamplesTitle => 'Or start with an example';
 
   @override
   String get demoNewVersion =>
@@ -41952,6 +42022,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spaceRentalPerHalfDay => 'Per half day';
 
   @override
+  String get spaceRentalPlaceToRent => 'Space to rent out';
+
+  @override
   String spaceRentalPrices(String prices) {
     return 'Charged at the lowest total of these prices for the time chosen: $prices';
   }
@@ -42001,6 +42074,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String spaceRentalUsesParent(String parent) {
     return 'Takes the prices of $parent';
   }
+
+  @override
+  String get spaceRentalWholeSite => 'Whole site';
 
   @override
   String get spaceRunByAssociation => 'Run by an association';
