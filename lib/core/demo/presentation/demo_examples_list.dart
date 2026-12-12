@@ -45,7 +45,7 @@ class DemoExamplesList extends StatelessWidget {
           children: [
             for (final item in demoRecoveryCases(l10n))
               ListTile(
-                key: ValueKey('demo-recovery-${item.link.workspaceId}-${item.link.to}'),
+                key: ValueKey('demo-recovery-${item.link.workspaceId}-${item.link.to}-${item.link.record}'),
                 title: Text(item.task),
                 subtitle: Text(item.context),
                 trailing: const Icon(Icons.chevron_right),

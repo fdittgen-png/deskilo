@@ -157,6 +157,9 @@ Future<void> seedDemoCreditedGoods(
 /// #4561 -- the request ids of the goods delivered apart: a second seed of the session writes nothing twice.
 const _deliveredGoodsRequests = (invoice: 'demo-seed-delivery-invoice', delivery: 'demo-seed-delivery-1');
 
+String? demoDeliveredInvoiceId(DemoMoney money, String workspaceId) =>
+    money.invoiceReceipts['$workspaceId|${_deliveredGoodsRequests.invoice}'];
+
 const _mugs = StandaloneLine(
   description: 'Mugs',
   quantity: '20',

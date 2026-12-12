@@ -27,7 +27,6 @@ const demoLinkRoutes = {
   '/till/drawer',
   '/sessions/roster',
   '/sessions/book',
-  '/money/quotes',
   '/stock/expiry',
 
   '/reserve',

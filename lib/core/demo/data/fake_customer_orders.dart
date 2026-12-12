@@ -170,8 +170,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   void _freeze(_Rev rev) {
     rev
       ..confirmed = true
-      ..frozen = [for (final l in rev.lines) demoFrozenLine(l, vatPercent: vatPercent, currency: currency)];
-    rev.totalCents = demoFrozenTotal(rev.frozen);
+      ..frozen = [for (final l in rev.lines) demoFrozenLine(l, vatPercent: vatPercent, currency: currency)]
+      ..totalCents = demoFrozenTotal(rev.frozen);
   }
 
   static String _day(DateTime d) => d.toIso8601String().substring(0, 10);

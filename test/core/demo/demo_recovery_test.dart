@@ -15,7 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('every recovery case opens a distinct permitted demo destination', () {
     final cases = demoRecoveryCases(AppLocalizationsEn());
-    expect({for (final c in cases) (c.link.workspaceId, c.link.to)}, hasLength(cases.length));
+    expect({for (final c in cases) (c.link.workspaceId, c.link.to, c.link.record)}, hasLength(cases.length));
     for (final c in cases) {
       expect(demoLinkRoutes, contains(c.link.to));
     }
@@ -24,13 +24,17 @@ void main() {
   test('a second delivery accepts only the open quantities, and a retry is harmless', () async {
     final f = DemoFixture.build();
     final orders = f.stores.at(DemoSpaceKey.home).orders;
-    final order = (await orders.fetchOrders(demoFirstSpaceId))
-        .singleWhere((o) => o.state == PurchaseOrderState.partlyReceived);
+    final order = (await orders.fetchOrders(
+      demoFirstSpaceId,
+    )).singleWhere((o) => o.state == PurchaseOrderState.partlyReceived);
     final beans = order.lines.first;
     expect((beans.receivedQuantity.text, beans.rejectedQuantity.text, beans.remaining.text), ('20', '4', '16'));
     Future<PurchaseOrder> receive(String key, String units) => orders.recordReceipt(
-      demoFirstSpaceId, key, PurchaseOrderReceiptDraft(
-        order: order, receivedOn: f.seededAt,
+      demoFirstSpaceId,
+      key,
+      PurchaseOrderReceiptDraft(
+        order: order,
+        receivedOn: f.seededAt,
         quantities: {1: ExactQuantity.parse(units), 2: order.lines.last.remaining},
       ),
     );
@@ -62,7 +66,9 @@ void main() {
     final payment = money.ledger.singleWhere((e) => e.id == match.paymentLedgerId);
     money.ledger.add(payment.copyWith(id: 'last-transfer', amountCents: due));
     await money.invoiceCommands.matchInvoice(
-      invoiceId: id, paymentLedgerId: 'last-transfer', resolution: MatchResolution.exact,
+      invoiceId: id,
+      paymentLedgerId: 'last-transfer',
+      resolution: MatchResolution.exact,
     );
     expect(money.invoiceMatchesStore[id]!.paidCents, invoice.totalCents);
     await expectLater(money.invoiceCommands.remindInvoice(id), throwsStateError);
