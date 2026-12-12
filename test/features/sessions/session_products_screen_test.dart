@@ -250,4 +250,40 @@ void main() {
     await _tap(tester, _key('session-product-kind-membership'));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('#4794 products reflow from a phone list to a desk grid and back', (tester) async {
+    const five = SessionProduct(
+      id: 'p-five',
+      kind: SessionProductKind.sessionPass,
+      name: 'Five classes',
+      sessions: 5,
+      validityDays: 90,
+      priceMinor: 6500,
+      currency: 'EUR',
+    );
+    await _pump(tester, size: _phone, products: InMemorySessionProducts(products: {'ws-1': [_ten, five]}));
+
+    // A resize settles in a few bounded frames.
+    Future<void> frames() async {
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    Offset position(String name) => tester.getTopLeft(find.text(name));
+    for (final size in [_phone, const Size(1600, 960), _phone]) {
+      tester.view.physicalSize = size;
+      await frames();
+      expect(tester.takeException(), isNull);
+      final ten = position('Ten classes');
+      final fiveAt = position('Five classes');
+      if (size == _phone) {
+        expect(ten.dx, fiveAt.dx);
+        expect(ten.dy, isNot(fiveAt.dy));
+      } else {
+        expect(ten.dy, fiveAt.dy);
+        expect(ten.dx, isNot(fiveAt.dx));
+      }
+    }
+  });
 }
