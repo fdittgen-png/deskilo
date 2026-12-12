@@ -10,12 +10,14 @@ import '../../../../core/calendar/calendar_item.dart' show CalendarGroup;
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/personal_day.dart';
 import '../../../../core/ui/calendar/calendar_group_style.dart';
+import '../../../../core/ui/calendar/calendar_month_grid.dart';
 import '../../../../core/ui/calendar/calendar_view.dart';
 import '../../domain/me_calendar.dart';
+import '../kit/me_source_chip.dart';
+import '../kit/me_tokens.dart';
 import '../me_calendar_style.dart';
 import 'me_calendar_desk_grid.dart';
 
@@ -126,7 +128,11 @@ class MeCalendarDeskBody extends StatelessWidget {
     required this.onFilter,
     required this.onPick,
     required this.onOpen,
+    required this.onJump,
   });
+
+  /// #4921 -- a day picked on the mini month: the calendar moves to it.
+  final ValueChanged<DateTime> onJump;
 
   final CalendarSelection selection;
   final DateTime today;
@@ -145,9 +151,7 @@ class MeCalendarDeskBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final businesses = meCalendarBusinesses(items);
-    final order = businesses.keys.toList();
-    final scheme = Theme.of(context).colorScheme;
-    Color colorOf(String id) => meCalendarBusinessColor(scheme, order, id);
+    Color colorOf(String id) => meCalendarBusinessColor(context, id);
     final byDay = <DateTime, List<MeCalendarItem>>{};
     for (final i in meCalendarShown(items, business, group)) {
       (byDay[personalDateOf(i.at)] ??= []).add(i);
@@ -171,6 +175,10 @@ class MeCalendarDeskBody extends StatelessWidget {
         SizedBox(
           width: _filtersWidth,
           child: _Filters(
+            today: today,
+            day: day,
+            groupsByDay: {for (final e in byDay.entries) e.key: {for (final i in e.value) meCalendarGroupOf(i.kind)}},
+            onJump: onJump,
             businesses: businesses,
             colorOf: colorOf,
             business: business,
@@ -224,6 +232,10 @@ class MeCalendarDeskBody extends StatelessWidget {
 /// The businesses, each in its colour, and the groups: what the calendar is narrowed to.
 class _Filters extends StatelessWidget {
   const _Filters({
+    required this.today,
+    required this.day,
+    required this.groupsByDay,
+    required this.onJump,
     required this.businesses,
     required this.colorOf,
     required this.business,
@@ -231,6 +243,10 @@ class _Filters extends StatelessWidget {
     required this.onFilter,
   });
 
+  final DateTime today;
+  final DateTime day;
+  final Map<DateTime, Set<CalendarGroup>> groupsByDay;
+  final ValueChanged<DateTime> onJump;
   final Map<String, String> businesses;
   final Color Function(String id) colorOf;
   final String? business;
@@ -245,29 +261,42 @@ class _Filters extends StatelessWidget {
       key: const ValueKey('me-calendar-filters'),
       padding: AppSpacing.smAll,
       children: [
+        // #4921 -- the mini month: a day anywhere in it moves the calendar there.
+        CalendarMonthGrid(
+          key: const ValueKey('me-calendar-mini-month'),
+          month: DateTime(day.year, day.month),
+          selectedDay: day,
+          today: today,
+          groupsByDay: groupsByDay,
+          onSelect: onJump,
+        ),
+        const Divider(),
         Padding(
           padding: AppSpacing.smAll,
           child: Text(l10n.meCalendarBusinessFilter, style: text.titleSmall),
         ),
-        ListTile(
-          key: const ValueKey('me-calendar-business-all'),
-          dense: true,
-          selected: business == null,
-          shape: const RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
-          leading: const Icon(Icons.layers_outlined),
-          title: Text(l10n.meCalendarAllBusinesses),
-          onTap: () => onFilter(null, group),
+        // #4921 -- each business a chip in its own hue, the hue its dates wear on the grid.
+        Wrap(
+          spacing: MeSpace.s2,
+          runSpacing: MeSpace.s2,
+          children: [
+            MeSourceChip(
+              chipKey: const ValueKey('me-calendar-business-all'),
+              label: l10n.meCalendarAllBusinesses,
+              icon: Icons.layers_outlined,
+              selected: business == null,
+              onSelected: () => onFilter(null, group),
+            ),
+            for (final e in businesses.entries)
+              MeSourceChip(
+                chipKey: ValueKey('me-calendar-business-${e.key}'),
+                label: e.value,
+                hue: colorOf(e.key),
+                selected: business == e.key,
+                onSelected: () => onFilter(e.key, group),
+              ),
+          ],
         ),
-        for (final e in businesses.entries)
-          ListTile(
-            key: ValueKey('me-calendar-business-${e.key}'),
-            dense: true,
-            selected: business == e.key,
-            shape: const RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
-            leading: Icon(Icons.circle, color: colorOf(e.key), size: 14),
-            title: Text(e.value, maxLines: 2, overflow: TextOverflow.ellipsis),
-            onTap: () => onFilter(e.key, group),
-          ),
         const Divider(),
         Wrap(
           spacing: AppSpacing.sm,

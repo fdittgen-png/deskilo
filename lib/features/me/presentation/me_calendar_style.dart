@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../../core/calendar/calendar_item.dart' show CalendarGroup;
 import '../../../l10n/app_localizations.dart';
 import '../domain/me_calendar.dart';
+import 'kit/me_tokens.dart';
 
 /// How strongly a date is tinted by its business's colour.
 const meCalendarTint = 0.15;
@@ -44,22 +45,10 @@ String meCalendarKindLabel(AppLocalizations l10n, MeCalendarKind kind) =>
 String meCalendarTitleOf(AppLocalizations l10n, MeCalendarItem item) =>
     item.title.isEmpty ? meCalendarKindLabel(l10n, item.kind) : item.title;
 
-/// A business's colour on the calendar: one of the scheme's accents, the same for a business wherever it is drawn.
-Color meCalendarBusinessColor(
-  ColorScheme scheme,
-  List<String> businesses,
-  String businessId,
-) {
-  final palette = [
-    scheme.primary,
-    scheme.tertiary,
-    scheme.secondary,
-    scheme.error,
-    scheme.inversePrimary,
-  ];
-  final i = businesses.indexOf(businessId);
-  return palette[(i < 0 ? 0 : i) % palette.length];
-}
+/// A business's colour on the calendar: its Me hue (#4921), the same for a business on every Me surface and device,
+/// whatever the order its dates come in.
+Color meCalendarBusinessColor(BuildContext context, String businessId) =>
+    MeTokens.of(context).sourceHueOf(businessId);
 
 /// The businesses of [items] by id, in the order they first come (a date of no business names none).
 Map<String, String> meCalendarBusinesses(List<MeCalendarItem> items) => {

@@ -10,6 +10,8 @@ import 'package:deskilo/core/shortcuts/app_shortcuts.dart';
 import 'package:deskilo/core/shortcuts/shortcut_scope.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
+import 'package:deskilo/features/me/presentation/desk/me_calendar_desk_grid.dart';
+import 'package:deskilo/features/me/presentation/kit/me_tokens.dart';
 import 'package:deskilo/features/me/presentation/me_calendar_entry.dart';
 import 'package:deskilo/features/me/presentation/me_calendar_screen.dart';
 import 'package:deskilo/features/me/providers/me_calendar_providers.dart';
@@ -114,9 +116,9 @@ void main() {
 
   testWidgets('narrowed by business, then by group', (tester) async {
     await _pump(tester);
-    await tester.tap(find.byKey(const ValueKey('me-calendar-business')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Kessler Conseil').last);
+    // #4921 -- each business is a chip in its own hue.
+    await tester.ensureVisible(find.byKey(const ValueKey('me-calendar-business-ws-10')));
+    await tester.tap(find.byKey(const ValueKey('me-calendar-business-ws-10')));
     await tester.pumpAndSettle();
     expect(_row(_items[2]), findsOneWidget);
     expect(_row(_items[0]), findsNothing);
@@ -210,6 +212,14 @@ void main() {
       tester.widget<ShortcutScope>(find.byType(ShortcutScope)).handlers.keys,
       containsAll([AppShortcutId.today, AppShortcutId.previousPeriod, AppShortcutId.nextPeriod]),
     );
+    // #4921 -- a business keeps one hue wherever it is drawn, whatever order its dates come in.
+    final t = MeTokens.of(tester.element(find.byKey(const ValueKey('me-calendar-desk'))));
+    await tester.tap(find.byKey(const ValueKey('me-calendar-business-all')));
+    await tester.pump();
+    final chip = tester.widget<MeCalendarChip>(find.ancestor(of: _chip(_items[0]).first, matching: find.byType(MeCalendarChip)));
+    expect(chip.color, t.sourceHueOf(_items[0].businessId));
+    // the mini month moves the calendar to the day picked in it
+    expect(find.byKey(const ValueKey('me-calendar-mini-month')), findsOneWidget);
     final week = pumped.calendar.asked.last.from;
     await tester.tap(find.byKey(const ValueKey('me-calendar-next')));
     await tester.pumpAndSettle();

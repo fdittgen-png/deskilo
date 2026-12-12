@@ -32,7 +32,6 @@ import '../../../core/ui/calendar/calendar_month_grid.dart';
 import '../../../core/ui/calendar/calendar_view.dart';
 import '../../../core/ui/calendar/calendar_view_bar.dart';
 import '../../../core/ui/calendar/calendar_week_strip.dart';
-import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/kit/page_back_button.dart';
 import '../domain/me_calendar.dart';
@@ -40,6 +39,8 @@ import '../domain/me_calendar_feed.dart';
 import '../domain/me_functions.dart';
 import '../providers/me_calendar_providers.dart';
 import 'desk/me_calendar_desk.dart';
+import 'kit/me_source_chip.dart';
+import 'kit/me_tokens.dart';
 import 'me_calendar_feed_sheet.dart';
 import 'me_calendar_style.dart';
 import 'me_meeting_form.dart';
@@ -207,6 +208,11 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
                 onFilter: _filter,
                 onPick: (i) => setState(() => _picked = i?.key),
                 onOpen: _open,
+                onJump: (d) => setState(() {
+                  _selection = CalendarSelection(view: s.view, anchor: d, firstWeekday: s.firstWeekday);
+                  _day = d;
+                  _picked = null;
+                }),
               ),
             ),
           ),
@@ -303,7 +309,6 @@ class _MeCalendarBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final businesses = meCalendarBusinesses(items);
-    final order = businesses.keys.toList();
     final shown = meCalendarShown(items, business, group);
     final groupsByDay = <DateTime, Set<CalendarGroup>>{};
     final countsByDay = <DateTime, int>{};
@@ -317,13 +322,8 @@ class _MeCalendarBody extends StatelessWidget {
       key: const ValueKey('me-calendar'),
       padding: AppSpacing.smH,
       children: [
-        AppDropdownField<String?>(
-          key: const ValueKey('me-calendar-business'),
-          label: l10n.meCalendarBusinessFilter,
-          value: business,
-          items: [(null, l10n.meCalendarAllBusinesses), for (final e in businesses.entries) (e.key, e.value)],
-          onChanged: (b) => onFilter(b, group),
-        ),
+        // #4921 -- each business a chip in its own hue, the same hue its dates wear below.
+        _BusinessChips(businesses: businesses, business: business, onBusiness: (b) => onFilter(b, group)),
         Wrap(
           spacing: AppSpacing.sm,
           children: [
@@ -370,7 +370,7 @@ class _MeCalendarBody extends StatelessWidget {
             padding: AppSpacing.mdAll,
             child: Text(l10n.meCalendarEmpty, key: const ValueKey('me-calendar-empty')),
           ),
-        for (final i in listed) _MeCalendarRow(item: i, color: meCalendarBusinessColor(Theme.of(context).colorScheme, order, i.businessId), onOpen: onOpen),
+        for (final i in listed) _MeCalendarRow(item: i, color: meCalendarBusinessColor(context, i.businessId), onOpen: onOpen),
       ],
     );
   }
@@ -393,13 +393,16 @@ class _MeCalendarRow extends StatelessWidget {
     final amount = item.amountMinor;
     final number = item.number;
     final money = amount == null ? null : format.moneyNamed(item.currency ?? '').formatMinor(amount);
-    return ListTile(
+    final t = MeTokens.of(context);
+    // #4921 -- a Me card: the business's hue as a stripe at its start, the date's kind in that hue.
+    final tile = ListTile(
       key: ValueKey('me-calendar-item-${item.key}'),
+      shape: const RoundedRectangleBorder(borderRadius: MeRadius.cardAll),
       leading: CircleAvatar(
-        radius: 18,
+        radius: MeLayout.avatarRadiusLarge,
         backgroundColor: color.withValues(alpha: meCalendarTint),
         foregroundColor: color,
-        child: Icon(calendarGroupIcon(meCalendarGroupOf(item.kind)), size: 20),
+        child: Icon(calendarGroupIcon(meCalendarGroupOf(item.kind))),
       ),
       title: Text(item.title.isEmpty ? kind : item.title, maxLines: 2, overflow: TextOverflow.ellipsis),
       // the amount on a line of its own: beside the title it would take the tile's width on a narrow phone
@@ -411,6 +414,65 @@ class _MeCalendarRow extends StatelessWidget {
       ),
       trailing: const Icon(Icons.chevron_right),
       onTap: () => onOpen(item),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: MeSpace.s2),
+      child: Material(
+        color: t.surface,
+        borderRadius: MeRadius.cardAll,
+        clipBehavior: Clip.antiAlias,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            border: BorderDirectional(start: BorderSide(color: color, width: MeSpace.s1)),
+          ),
+          child: tile,
+        ),
+      ),
+    );
+  }
+}
+
+/// The businesses as chips in their hues, "All" first; scrolled sideways when they do not fit.
+class _BusinessChips extends StatelessWidget {
+  const _BusinessChips({required this.businesses, required this.business, required this.onBusiness});
+
+  final Map<String, String> businesses;
+  final String? business;
+  final ValueChanged<String?> onBusiness;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Semantics(
+      label: l10n.meCalendarBusinessFilter,
+      container: true,
+      child: EdgeFadeScroll(
+        key: const ValueKey('me-calendar-business'),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: MeSpace.s2),
+          child: Row(
+            children: [
+              MeSourceChip(
+                chipKey: const ValueKey('me-calendar-business-all'),
+                label: l10n.meCalendarAllBusinesses,
+                icon: Icons.layers_outlined,
+                selected: business == null,
+                onSelected: () => onBusiness(null),
+              ),
+              for (final e in businesses.entries) ...[
+                const SizedBox(width: MeSpace.s2),
+                MeSourceChip(
+                  chipKey: ValueKey('me-calendar-business-${e.key}'),
+                  label: e.value,
+                  hue: meCalendarBusinessColor(context, e.key),
+                  selected: business == e.key,
+                  onSelected: () => onBusiness(e.key),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
