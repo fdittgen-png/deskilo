@@ -16,10 +16,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/navigation/routes.dart';
 import '../../features/auth/providers/auth_providers.dart';
 import '../../features/directory/domain/conversation_link.dart';
 import '../../features/directory/presentation/account_messenger_screen.dart';
 import '../../features/directory/presentation/connections_screen.dart';
+import '../../features/me/domain/me_calendar.dart';
 import '../../features/me/presentation/me_calendar_entry.dart';
 import '../../features/me/presentation/me_calendar_screen.dart';
 import '../../features/me/presentation/me_data_tab.dart';
@@ -65,6 +67,21 @@ Future<void> _openMeBusiness(BuildContext context, WidgetRef ref, String busines
   if (!context.mounted) return;
   for (final space in spaces) {
     if (space.id == businessId) return enterSpace(context, ref, space);
+  }
+}
+
+Future<void> _openMeRecord(BuildContext context, WidgetRef ref, MeCalendarItem item) async {
+  final location = switch (item.kind) {
+    MeCalendarKind.booking => Routes.reservation(Uri.encodeComponent(item.id)),
+    MeCalendarKind.teaching => Routes.sessionRosterOf(Uri.encodeComponent(item.id)),
+    MeCalendarKind.request || MeCalendarKind.decision => Routes.events,
+    _ => null,
+  };
+  if (location == null) return;
+  final spaces = await ref.read(myWorkspacesProvider.future);
+  if (!context.mounted) return;
+  for (final space in spaces) {
+    if (space.id == item.businessId) return enterSpace(context, ref, space, recordLocation: location);
   }
 }
 
@@ -133,6 +150,7 @@ GoRoute _calendarRoute(RouteEnv env) => GoRoute(
       // #4921 S8 -- `?day=2026-12-15` opens the calendar on that day
       builder: (context, state) => MeCalendarScreen(
         openBusiness: _openMeBusiness,
+        openRecord: _openMeRecord,
         day: DateTime.tryParse(_query(state, 'day')),
       ),
     );

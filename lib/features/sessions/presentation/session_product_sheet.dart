@@ -13,6 +13,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/kit/field_pair.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/service_category.dart';
 import '../../money/domain/service_item.dart';
@@ -40,7 +41,7 @@ abstract final class SessionProductSheet {
       context,
       (ref) => AppFormSheet(
         title: product == null ? l10n.sessionProductNew : l10n.sessionProductEdit,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('session-product-save'),
         onDispose: form.fields.dispose,
         validate: () => form.problems(l10n),
@@ -121,8 +122,13 @@ class _ProductForm {
         maxLength: SessionProductLimits.nameMaxLength,
       ),
       if (kind == SessionProductKind.sessionPass || kind == SessionProductKind.trial)
-        _numberField('productSessions', l10n.sessionProductSessions),
-      if (kind.counted) _numberField('productValidity', l10n.sessionProductValidity),
+        FieldPair(
+          labels: (l10n.sessionProductSessions, l10n.sessionProductValidity),
+          first: _numberField('productSessions', l10n.sessionProductSessions),
+          second: _numberField('productValidity', l10n.sessionProductValidity),
+        )
+      else if (kind.counted)
+        _numberField('productValidity', l10n.sessionProductValidity),
       if (kind == SessionProductKind.membership) ..._quota(context, refresh),
       AppAmountField(
         key: const ValueKey('session-product-price'),

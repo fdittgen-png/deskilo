@@ -85,5 +85,13 @@
         "type": "String"
       }
     }
-  }
+  },
+  "devicesUsbTitle": "Terminaux sur cet ordinateur",
+  "devicesUsbHint": "Un terminal sans Wi-Fi joint votre entreprise par l'ordinateur auquel il est branché, tant que cette application y reste ouverte.",
+  "devicesUsbNone": "Aucun terminal n'est branché sur cet ordinateur.",
+  "devicesUsbConnect": "Connecter par cet ordinateur",
+  "devicesUsbStop": "Arrêter",
+  "devicesUsbWaiting": "Connecté par cet ordinateur. En attente que le terminal dise lequel il est.",
+  "devicesUsbBoard": "Terminal {id}, micrologiciel {firmware} : connecté par cet ordinateur",
+  "devicesUsbFailed": "Ce port n'a pas pu être ouvert. Vérifiez le câble ou fermez une autre application qui l'utilise."
 }
