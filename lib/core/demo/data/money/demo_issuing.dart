@@ -9,23 +9,18 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 
-import '../../../../features/workspace/domain/member.dart';
-import '../../../../features/workspace/domain/workspace.dart';
+import '../../seed/demo_flags.dart' show demoIssuesInvoices;
 import '../demo_money.dart';
 import '../workspace_repository.dart';
 
-/// The business an issued document comes from and the person who issued it.
-typedef DemoSeller = ({Workspace business, String issuer});
+/// The business an issued document comes from (its name and address, whether it charges VAT and issues invoices)
+/// and the person who issued it.
+typedef DemoSeller = ({String name, String address, bool chargesVat, bool issuesInvoices, String issuer});
 
 /// What a document issued from [m] names as its seller and issuer, and whether it charges VAT.
 ({String name, String address, String issuer, bool chargesVat}) demoIssuerOf(DemoMoney m) =>
     switch (m.invoiceQueries.buyers.seller?.call()) {
-      final s? => (
-        name: s.business.name,
-        address: s.business.address,
-        issuer: s.issuer,
-        chargesVat: vatRegimeFromWire(s.business.vatRegime) == VatRegime.vatRegistered,
-      ),
+      final s? => (name: s.name, address: s.address, issuer: s.issuer, chargesVat: s.chargesVat),
       // the test fake's own space and member (FakeWorkspaceRepository.withWorkspace)
       null => (name: 'Test Space', address: '2 Place du Marché, 34120 Pézenas', issuer: 'Flo', chargesVat: false),
     };
@@ -59,12 +54,19 @@ List<InvoiceVatTotal> demoGrossVatTotals(List<InvoiceLine> lines) => lines.any((
 /// Sets the parties of [money] from [workspaces], unless the session's seed already named them: the space's own row
 /// and the member acting in it, and each member as the buyer.
 void wireDemoParties(DemoMoney money, FakeWorkspaceRepository workspaces) {
-  DemoSeller seller() => (
+  DemoSeller seller() {
     // the space's own row; the development twin, which lists none of its own, issues as the business it copies
-    business: workspaces.workspaces.where((w) => w.id == workspaces.myMember.workspaceId).firstOrNull ??
-        workspaces.workspaces.first,
-    issuer: workspaces.memberNames[workspaces.myMember.id] ?? '',
-  );
+    final business = workspaces.workspaces.where((w) => w.id == workspaces.myMember.workspaceId).firstOrNull ??
+        workspaces.workspaces.first;
+    return (
+      name: business.name,
+      address: business.address,
+      chargesVat: vatRegimeFromWire(business.vatRegime) == VatRegime.vatRegistered,
+      issuesInvoices: demoIssuesInvoices(business.featureFlags),
+      issuer: workspaces.memberNames[workspaces.myMember.id] ?? '',
+    );
+  }
+
   money.invoiceQueries.buyers
     ..seller ??= seller
     ..of ??= demoMemberBuyer(workspaces);
@@ -74,7 +76,7 @@ void wireDemoParties(DemoMoney money, FakeWorkspaceRepository workspaces) {
 /// manages, the address on its identity.
 ({String name, String address}) Function(String memberId) demoMemberBuyer(FakeWorkspaceRepository workspaces) =>
     (memberId) {
-      final m = demoMemberIn(workspaces, memberId);
+      final m = workspaces.memberOf(memberId);
       final who = m != null && m.isManaged ? m.managedIdentity : null;
       final address = who == null
           ? ''
@@ -84,9 +86,3 @@ void wireDemoParties(DemoMoney money, FakeWorkspaceRepository workspaces) {
             ].where((p) => p.isNotEmpty).join(', ');
       return (name: workspaces.memberNames[memberId] ?? '', address: address);
     };
-
-/// The member [memberId] of [workspaces], or null.
-Member? demoMemberIn(FakeWorkspaceRepository workspaces, String memberId) => [
-  workspaces.myMember,
-  ...workspaces.otherMembers,
-].where((m) => m.id == memberId).firstOrNull;

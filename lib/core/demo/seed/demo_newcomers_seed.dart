@@ -231,7 +231,7 @@ void _money(
     // As the server reads the buyer (invoice essentials): a business customer
     // needs a postal address.
     ..missing = (memberId) {
-      final m = demoMemberIn(workspaces, memberId);
+      final m = workspaces.memberOf(memberId);
       if (m == null || m.customerCapacity != 'business') return const [];
       final who = m.isManaged ? m.managedIdentity : PersonalInfo.empty;
       final noAddress = who.street.trim().isEmpty && who.city.trim().isEmpty;

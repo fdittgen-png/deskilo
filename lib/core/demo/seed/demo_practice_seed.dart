@@ -14,6 +14,7 @@
 // new client's.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:meta/meta.dart';
 
 import '../../../features/workspace/domain/business_kind_proposal.dart';
 import '../../../features/workspace/domain/member.dart';
@@ -36,6 +37,7 @@ const demoPracticeCountry = 'DE';
 
 /// #4833 -- the practice's entry in the trade register: its company
 /// identifier and the register line its documents print.
+@visibleForTesting
 const demoPracticeTradeRegister = 'HRB 228410';
 
 /// #4833 -- the German rates the practice charges, the standard one its
@@ -46,6 +48,7 @@ const demoPracticeVatRates = [
 ];
 
 /// #4833 -- the client who came to the practice last month.
+@visibleForTesting
 const demoPracticeNewClient = 'practice-member-5';
 
 /// The practice's features: a new space's, the kind's profile applied on top
