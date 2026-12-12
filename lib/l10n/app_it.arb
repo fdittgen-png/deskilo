@@ -11530,6 +11530,7 @@
   "invoiceMonthAll": "Tutti",
   "invoiceMonthBusinessFix": "I dati della sua attività sono incompleti: {missing}",
   "invoiceMonthCheckAgain": "Controlla di nuovo",
+  "invoiceMonthChecking": "Verifica in corso…",
   "invoiceMonthDone": "Fatto",
   "invoiceMonthEInvoiceGapsLine": "La sua fattura elettronica avrà bisogno di: {what}",
   "@invoiceMonthEInvoiceGapsLine": {
@@ -11550,6 +11551,7 @@
   "invoiceMonthNeedsFix": "Da completare",
   "invoiceMonthNeedsFixCount": "{count, plural, one{1 da completare} other{{count} da completare}}",
   "invoiceMonthNeedsFixLine": "Da completare: {missing}",
+  "invoiceMonthNotChecked": "Non è stato possibile verificarlo: resta escluso finché non lo è.",
   "invoiceMonthNotDone": "Non fatto",
   "invoiceMonthNotIssued": "Non è stato possibile emetterla. Riprovi.",
   "invoiceMonthNote": "Una fattura emessa non può più essere modificata; un errore si corregge con una fattura sostitutiva.",
@@ -11563,6 +11565,7 @@
   "invoiceMonthSelected": "{count, plural, one{1 di {total} selezionato · {amount}} other{{count} di {total} selezionati · {amount}}}",
   "invoiceMonthStays": "Ciò che non è stato fatto resta in «Da fare».",
   "invoiceMonthTitle": "Fattura {month}",
+  "invoiceMonthUncheckedCount": "{count, plural, one{1 non ancora verificato: escluso da questa emissione} other{{count} non ancora verificati: esclusi da questa emissione}}",
   "invoiceMonthUnknown": "Non confermata: potrebbe esistere. Controlli di nuovo.",
   "invoiceNoOpen": "Nessuna fattura aperta.",
   "invoiceNothingToInvoice": "Nessun dato registrato per questo mese — niente da fatturare.",
