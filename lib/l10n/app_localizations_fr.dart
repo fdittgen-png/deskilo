@@ -24067,6 +24067,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get masterDataNoVat => 'Sans TVA';
 
   @override
+  String get masterDataNumberSequencesDesc =>
+      'Comment chaque journal numérote ses documents : préfixe, date, chiffres et remise à zéro';
+
+  @override
   String get masterDataPaymentTermProfilesDesc =>
       'Quand les factures sont dues : vos profils, dont un par défaut.';
 
