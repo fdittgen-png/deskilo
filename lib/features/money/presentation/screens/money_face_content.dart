@@ -154,10 +154,13 @@ class MoneyFaceContent {
     ref.watch(expenseScheduleSweepProvider(workspace.id));
     final mine = ref.watch(expenseOccurrencesProvider(workspace.id)).value ??
         const <ExpenseOccurrence>[];
+    // #4857 -- "awaiting you": the viewer's own occurrences only; the read answers a manager with everyone's.
+    final me = data.member?.id;
     final awaiting = [
       for (final o in mine)
-        if (o.status == OccurrenceStatus.awaitingMember ||
-            o.status == OccurrenceStatus.rejected)
+        if (o.memberId == me &&
+            (o.status == OccurrenceStatus.awaitingMember ||
+                o.status == OccurrenceStatus.rejected))
           o,
     ];
     if (awaiting.isEmpty) return const <Widget>[];

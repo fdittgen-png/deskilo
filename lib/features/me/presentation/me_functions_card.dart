@@ -4,10 +4,13 @@
 // leaves their Me menu and pages, on every device they use; switching it back shows it again with nothing lost. Home,
 // their spaces, My data and Me itself are always there and are not listed. Meetings and the calendar's export live in
 // the calendar: while the calendar is hidden, they are hidden with it and their switches wait.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/shortcuts/bare_keys_switch.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../l10n/app_localizations.dart';
@@ -92,6 +95,14 @@ class _MeFunctionsCardState extends ConsumerState<MeFunctionsCard> {
               _ => (shown) => change(function, shown: shown),
             },
           ),
+        // #4921 S8 -- the keys without Ctrl (⌘): this device's, not the account's, so it acts at once (WCAG 2.1.4)
+        SwitchListTile(
+          key: const ValueKey('me-function-single-keys'),
+          title: Text(l10n.meKeysSwitch),
+          subtitle: Text(l10n.meKeysSwitchDetail),
+          value: bareKeysOn(ref),
+          onChanged: (on) => unawaited(ref.read(bareKeysSwitchProvider.notifier).set(on: on)),
+        ),
       ],
     );
   }

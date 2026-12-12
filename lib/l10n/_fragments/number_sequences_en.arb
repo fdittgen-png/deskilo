@@ -111,5 +111,9 @@
   "numberSequenceCreditNoteUnsaved": "Not saved yet: until this series is saved, credit notes take invoice numbers.",
   "@numberSequenceCreditNoteUnsaved": {
     "description": "#2356 number sequences: numberSequenceCreditNoteUnsaved"
+  },
+  "masterDataNumberSequencesDesc": "How each journal numbers its documents: prefix, date, digits and restart",
+  "@masterDataNumberSequencesDesc": {
+    "description": "#4996 the number sequences card on the Master data page"
   }
 }

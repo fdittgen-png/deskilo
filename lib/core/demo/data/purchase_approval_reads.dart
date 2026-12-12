@@ -24,7 +24,9 @@ class FakePurchaseApprovalReads implements PurchaseApprovalReads {
     if (workspaceId != allowedWorkspaceId) {
       throw StateError('purchase approvals are not available');
     }
-    final rows = await purchases.fetchPurchases(workspaceId);
+    // #4857 -- the queue is read with the approver's own right (the server's definer read), never narrowed to
+    // the purchases they submitted
+    final rows = purchases.allPurchases(workspaceId);
     final threshold = await thresholdUnits?.call(workspaceId) ?? 0;
     return [
       for (final d in rows)
