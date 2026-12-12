@@ -28,6 +28,7 @@ import 'boot_splash.dart';
 import 'notification_tap_routing.dart';
 import 'page_frame.dart';
 import 'route_classes.dart';
+import 'route_ownership.dart' show currentRouteOf;
 import 'routed_builder.dart';
 import 'router.dart';
 import 'search_wiring.dart';
@@ -142,7 +143,7 @@ class DeskiloApp extends ConsumerWidget {
                 router: router,
                 builder: (context) => Consumer(
                   builder: (context, ref, _) {
-                    final path = router.routeInformationProvider.value.uri.path;
+                    final path = currentRouteOf(router).path; // #4821: after every redirect
                     // #3603 — on the desk the window is the desk's, drawn
                     // around the navigator; its page area takes the column
                     // (desk_frame.dart).

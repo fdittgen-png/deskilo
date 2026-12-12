@@ -187,6 +187,7 @@ class DrawerEntries {
           Icons.assistant_navigation,
           l10n.taskWizardTitle,
           () => go(businessTaskWizardRoute),
+          route: businessTaskWizardRoute,
         ),
     ];
   }

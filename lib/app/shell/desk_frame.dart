@@ -20,6 +20,7 @@ import '../../core/ui/kit/page_title.dart';
 import '../../features/events/providers/event_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_classes.dart';
+import '../route_ownership.dart' show RouteOwnership;
 import 'chrome_role.dart';
 import 'desk_breadcrumb.dart';
 import 'desk_scaffold.dart';
@@ -128,12 +129,13 @@ String _branchLocation(List<List<String>> tabs, int branch) =>
     currentIndex: branch,
     onBranch: (b) => router.go(_branchLocation(paths, b)),
   );
+  // #4821 — named by the route-ownership map, for the route shown now.
   final crumbs = ShellMenu.of(
     context,
     ref,
     permanent: true,
     tabs: tabs,
-  ).crumbsOf(path);
+  ).ownerOf(path).crumbs;
   // #4060 — a conversation is a page outside the tabs whose place is
   // Messages, even where that entry is folded into the calendar hub: its
   // crumb says so, and the person's name follows it.
