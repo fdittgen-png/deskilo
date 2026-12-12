@@ -17,6 +17,7 @@
   "meCalendarFeedRevoke": "Remove the address",
   "meCalendarFeedNoBackend": "This installation runs without a server, so there is no address to subscribe to.",
   "meCalendarFeedBusyWord": "Busy",
+  "meCalendarFeedBusyShown": "Your other calendar calls these times “{word}”, in the language you use here.",
   "@meCalendarDownload": {
     "description": "#4735 M2 the person's calendar: save the period on screen as an .ics file"
   },
@@ -70,6 +71,10 @@
   },
   "@meCalendarFeedBusyWord": {
     "description": "#4735 M2 the title every busy time carries in the other calendar"
+  },
+  "@meCalendarFeedBusyShown": {
+    "description": "#4829 the feed sheet: the word the other calendar shows for busy times, in the app language",
+    "placeholders": {"word": {"type": "String"}}
   },
   "meCalendarFeedAskFullTitle": "Show every detail?",
   "@meCalendarFeedAskFullTitle": {
