@@ -6572,10 +6572,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bookingNotYours => 'Questa prenotazione non Le appartiene.';
 
   @override
-  String get bookingOnePlace =>
-      'Ha già una prenotazione in quel periodo — un posto alla volta.';
-
-  @override
   String get bookingOnlyUpcoming =>
       'Solo le prenotazioni future possono essere modificate.';
 
@@ -6726,6 +6722,18 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: 'Una serie può coprire al massimo $days giorni.',
       one: 'Una serie può coprire al massimo 1 giorno.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bookingSimultaneousLimit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Può avere $count prenotazioni contemporaneamente, e in quel periodo ne ha già $count.',
+      one: 'Ha già una prenotazione in quel periodo — un posto alla volta.',
     );
     return '$_temp0';
   }
@@ -18138,6 +18146,26 @@ class AppLocalizationsIt extends AppLocalizations {
   String instanceBlockersList(String blockers) {
     return 'Manca ancora: $blockers';
   }
+
+  @override
+  String get instanceCallerHeaderCloudflare => 'Dietro Cloudflare';
+
+  @override
+  String get instanceCallerHeaderExplain =>
+      'Quale intestazione della richiesta indica l\'indirizzo di un visitatore, per il limite per visitatore della ricerca di disponibilità. Scelga quella che il Suo hosting imposta e sovrascrive; con Nessuna vale solo il tetto di ogni attività.';
+
+  @override
+  String get instanceCallerHeaderNone => 'Nessuna';
+
+  @override
+  String get instanceCallerHeaderOwnProxy => 'Proxy proprio';
+
+  @override
+  String get instanceCallerHeaderTitle => 'Indirizzo del visitatore';
+
+  @override
+  String get instanceCallerHeaderUnknown =>
+      'Questo server non lo indica ancora.';
 
   @override
   String get instanceCheckToken => 'Verifica il token';
@@ -37166,6 +37194,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get sessionBookingJoinedUnnumbered =>
+      'È in lista d\'attesa. Sarà avvisato se si libera un posto.';
+
+  @override
   String get sessionBookingKeep => 'Tenere il posto';
 
   @override
@@ -37220,6 +37252,9 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get sessionBookingWaitingUnnumbered => 'In lista d\'attesa';
 
   @override
   String get sessionBookingYouAreIn => 'Ha un posto';
@@ -37503,7 +37538,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionPractitionerEdit => 'Modifica il professionista';
 
   @override
+  String get sessionPractitionerMemberTaken =>
+      'Questo membro è già un professionista dello studio.';
+
+  @override
   String get sessionPractitionerName => 'Nome mostrato';
+
+  @override
+  String get sessionPractitionerNameTaken =>
+      'Un altro professionista in attività ha già questo nome.';
 
   @override
   String get sessionPractitionerNew => 'Nuovo professionista';

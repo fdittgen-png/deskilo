@@ -8,11 +8,15 @@ import '../../../core/data/server_error.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/guarded.dart';
 import '../domain/session_resources.dart';
+import 'session_refused.dart';
 
 /// Why a change of a room or a practitioner was not made.
 enum SessionResourceProblem {
-  /// Another room in use already has the name.
+  /// Another room, or practitioner, in use already has the name.
   nameTaken,
+
+  /// #4800 -- the member is already a practitioner: one practitioner per member (session_practitioners_one_member).
+  memberTaken,
 
   /// Anything else: no right, no connection, the sessions off, a rule of the server.
   failed,
@@ -25,36 +29,48 @@ class SessionResourceCommands {
   final Clock _clock;
 
   /// A new room (no [id]) or the new name, kind, capacity and place (#4690) of [id].
-  Future<SessionResourceProblem?> saveRoom(String workspaceId,
+  Future<SessionRefused<SessionResourceProblem>?> saveRoom(String workspaceId,
           {String? id, required String name, String kind = '', required int capacity, RoomPlace? place}) =>
       _do('save session room failed',
           () => _repository.saveRoom(workspaceId, id: id, name: name.trim(), kind: kind.trim(), capacity: capacity, place: place));
 
   /// Retires the room [id], or brings it back.
-  Future<SessionResourceProblem?> setRoomRetired(String workspaceId, String id, {required bool retired}) =>
+  Future<SessionRefused<SessionResourceProblem>?> setRoomRetired(String workspaceId, String id, {required bool retired}) =>
       _do('retire session room failed',
           () => _repository.setRoomRetired(workspaceId, id, retiredAt: retired ? _clock.now() : null));
 
   /// A new practitioner (no [id]) or what [draft] says of [id].
-  Future<SessionResourceProblem?> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id}) =>
+  Future<SessionRefused<SessionResourceProblem>?> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id}) =>
       _do('save session practitioner failed', () => _repository.savePractitioner(workspaceId, draft, id: id));
 
   /// Retires the practitioner [id], or brings them back.
-  Future<SessionResourceProblem?> setPractitionerRetired(String workspaceId, String id, {required bool retired}) =>
+  Future<SessionRefused<SessionResourceProblem>?> setPractitionerRetired(String workspaceId, String id, {required bool retired}) =>
       _do('retire session practitioner failed',
           () => _repository.setPractitionerRetired(workspaceId, id, retiredAt: retired ? _clock.now() : null));
 
-  Future<SessionResourceProblem?> _do(String message, Future<Object?> Function() action) async {
+  Future<SessionRefused<SessionResourceProblem>?> _do(String message, Future<Object?> Function() action) async {
+    Object? refused;
     final problem = await guardSave(
       domain: 'sessions',
       message: message,
       action: () async {
         await action();
       },
-      problem: (e) => serverErrorCode(e) == PgCode.uniqueViolation
-          ? SessionResourceProblem.nameTaken.name
-          : SessionResourceProblem.failed.name,
+      problem: (e) => switch (refused = e) {
+        // the index a unique violation names tells which: one practitioner per member, else the name
+        _ when serverErrorCode(e) == PgCode.uniqueViolation && _names(e, _oneMemberIndex) =>
+          SessionResourceProblem.memberTaken.name,
+        _ when serverErrorCode(e) == PgCode.uniqueViolation => SessionResourceProblem.nameTaken.name,
+        _ => SessionResourceProblem.failed.name,
+      },
     );
-    return problem == null ? null : SessionResourceProblem.values.byName(problem);
+    return problem == null ? null : SessionRefused(SessionResourceProblem.values.byName(problem), refused);
   }
 }
+
+/// The unique index of one practitioner per member (1065).
+const _oneMemberIndex = 'session_practitioners_one_member';
+
+/// Whether [e]'s message or details name [index].
+bool _names(Object e, String index) =>
+    (serverErrorMessage(e) ?? '').contains(index) || (serverErrorDetails(e) ?? '').contains(index);

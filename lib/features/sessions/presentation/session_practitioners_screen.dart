@@ -27,11 +27,13 @@ import '../../../core/ui/kit/page_title.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, readyWorkspaceContextProvider;
+import '../application/session_refused.dart';
 import '../application/session_resource_commands.dart';
 import '../domain/session_resources.dart';
 import '../providers/practitioner_record_cards.dart';
 import '../providers/session_providers.dart';
 import 'practitioner_hours_fields.dart';
+import 'session_refused_text.dart';
 
 class SessionPractitionersScreen extends ConsumerWidget {
   const SessionPractitionersScreen({super.key});
@@ -89,9 +91,12 @@ List<ServiceItem> _givable(List<ServiceItem> services, Set<String> held) =>
 /// What the page does: the sheet of a practitioner, and the changes the cards make.
 abstract final class _Editor {
   /// Says what the server refused, and reads the list again.
-  static void done(BuildContext context, WidgetRef ref, String workspaceId, SessionResourceProblem? problem) {
+  static void done(BuildContext context, WidgetRef ref, String workspaceId, SessionRefused<SessionResourceProblem>? problem) {
     ref.invalidate(sessionPractitionersProvider(workspaceId));
-    if (problem != null && context.mounted) AppSnack.error(context, context.l10n.sessionSaveFailed);
+    if (problem != null && context.mounted) {
+      final l10n = context.l10n;
+      AppSnack.error(context, sessionResourceRefusalText(l10n, problem, nameTaken: l10n.sessionPractitionerNameTaken));
+    }
   }
 
   /// The sheet of a practitioner: the name shown, the public lines and the services given; saved as one write.
@@ -119,7 +124,7 @@ abstract final class _Editor {
         validate: () => {
           if (fields.text('practitionerName').trim().isEmpty) 'practitionerName': l10n.sessionNameRequired,
           // each span says its own problem under it
-          if (!hours.valid) 'practitionerHours': l10n.sessionHoursInvalid,
+          if (!hours.check()) 'practitionerHours': l10n.sessionHoursInvalid,
         },
         onSubmit: () async {
           final problem = await commands.savePractitioner(
@@ -134,7 +139,9 @@ abstract final class _Editor {
             id: held?.id,
           );
           ref.invalidate(sessionPractitionersProvider(workspaceId));
-          return problem == null || !context.mounted ? null : context.l10n.sessionSaveFailed;
+          return problem == null || !context.mounted
+              ? null
+              : sessionResourceRefusalText(l10n, problem, nameTaken: l10n.sessionPractitionerNameTaken);
         },
         builder: (context, refresh) => [
           AppTextField(

@@ -72,7 +72,7 @@ Dans ce chapitre :
 - [Profils : un compte, plusieurs espaces](help:user.profile.profiles)
 - [S'orienter dans l'application](help:user.start.navigation)
 - [La carte Premiers pas et les astuces](help:user.start.get-started)
-- [Préparer un espace avec le questionnaire de mise en place](help:user.start.questionnaire)
+- [Configurer une entreprise avec le guide de configuration de l'application](help:user.start.questionnaire)
 
 ### Ce qu'est DesKilo et qui fait quoi
 
@@ -275,7 +275,7 @@ Vous animez une communauté et voulez un espace bien à vous. Vous en devenez au
 - Si la réponse se perd en chemin, l'application conserve votre saisie et propose **Relancer telle quelle** : vous ne créez donc jamais l'espace deux fois.
 - Le nouvel espace s'ouvre dès qu'il existe. Sa mise en place est détaillée dans les chapitres destinés aux propriétaires.
 
-**Voir aussi:** [Préparer un espace avec le questionnaire de mise en place](help:user.start.questionnaire) · [L'identifiant de l'espace](help:user.workspace.code)
+**Voir aussi:** [Configurer une entreprise avec le guide de configuration de l'application](help:user.start.questionnaire) · [L'identifiant de l'espace](help:user.workspace.code)
 
 ### Trouver un espace
 
@@ -491,27 +491,25 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 
 **Voir aussi:** [Rétablir les astuces](help:user.profile.settings.restore-hints) · [S'orienter dans l'application](help:user.start.navigation)
 
-### Préparer un espace avec le questionnaire de mise en place
+### Configurer une entreprise avec le guide de configuration de l'application
 
 **Public:** Propriétaire
 
-Vous êtes sur le point d'ouvrir un espace et avez beaucoup de décisions à prendre : à quoi ressemble une réservation, combien coûte un mois, ce que doit dire une facture. Le questionnaire de mise en place vous permet de les prendre toutes d'un coup, avant de commencer, sur grand écran et, si vous le souhaitez, avec votre comptable ou votre conseil d'administration.
+Configurez votre entreprise directement dans DesKilo. Le guide de configuration s'adapte au type d'activité, aux fonctionnalités choisies et aux réglages enregistrés.
 
 **Étapes**
 
-1. Ouvrez le questionnaire dans un navigateur : [setup.html](https://fdittgen-png.github.io/deskilo/setup.html). Il n'y a rien à installer et aucun compte à créer.
-2. Répondez aux étapes dans l'ordre : *Identité*, *Fonctionnalités*, *Disponibilité*, *Plan*, *Abonnements*, *Identité légale et TVA*, *Services et accessoires*, *Instructions de paiement*, *Rôles et validations*, *Membres et invitations*. Chaque étape ne pose que les questions que vos réponses précédentes rendent possibles.
-3. Lisez le *Récapitulatif des fonctionnalités* et décochez ce que vous ne voulez pas : cette fonctionnalité démarre désactivée dans l'application et rien à son sujet n'est exporté.
-4. À l'étape *Vérifier et exporter*, corrigez les points bloquants, puis touchez **Exporter le XML**.
-5. Dans l'application, ouvrez les réglages de l'espace et choisissez **Importer l'espace (XML)** pour créer les réglages, les accessoires et le plan.
-6. Conservez le fichier. *Charger un fichier…* rétablit vos réponses plus tard, et **Réinitialiser** repart de zéro.
+1. Créez ou ouvrez votre espace dans l'application.
+2. Ouvrez le guide de configuration depuis le menu de l'espace.
+3. Choisissez l'objectif qui vous concerne et passez en revue les tâches requises.
+4. Suivez l'action recommandée pour configurer les réglages concernés, puis enregistrez-les.
+5. Vérifiez l'état de préparation et résolvez les tâches bloquées ou non vérifiées avant de commencer pour de vrai.
 
 **Bon à savoir**
 
-- Vos réponses sont enregistrées dans votre propre navigateur et ne sont envoyées nulle part. Vous pouvez fermer l'onglet et revenir.
-- Le fichier est en texte brut : laissez les jetons et les clés vides et saisissez-les plutôt dans l'application.
-- Chaque question indique où se trouve le réglage dans l'application, ce qui vous permet de terminer le reste écran par écran.
-- Le sauter ne coûte rien : chaque réponse est un réglage que vous pourrez faire ou modifier plus tard dans l'application.
+- La progression reflète la configuration enregistrée, pas la simple visite d'une tâche.
+- Les tâches dépendent du type d'activité, des processus activés et des droits.
+- Le guide de mise en place en ligne est une documentation, pas un formulaire de configuration séparé.
 
 **Voir aussi:** [Créer un espace](help:user.start.create) · [Importer l'espace (XML)](help:user.workspace.export.space-import)
 
@@ -7741,6 +7739,7 @@ Les assistants sont autorisés par couches, pour qu'une personne ne puisse pas e
 - L'autorisation expire ; l'écran indique les jours restants et vous la demandez à nouveau.
 - Une demande confirmée suit toujours les règles de validation de l'espace.
 - Sans autre administrateur de la base, l'opérateur autorise l'accès, avec un motif, pour 30 jours au plus.
+- Sous **Adresse de l'appelant**, l'opérateur indique quel en-tête de requête donne l'adresse d'un visiteur de la recherche de disponibilités : **Derrière Cloudflare**, **Votre proxy** ou **Aucun**. La limite par visiteur ne lit que cet en-tête ; avec **Aucun**, seul le plafond de chaque entreprise s'applique.
 
 **Voir aussi:** [Ce que les assistants peuvent faire](help:user.advanced.assistants-policy)
 
@@ -8209,9 +8208,7 @@ Seul le niveau *Ouvrir* est indispensable pour démarrer. Arrêtez-vous après n
 
 *Deux compagnons*
 
-- La page de l’assistant de configuration (`setup.html`) vous permet de tout préparer dans votre navigateur avant de toucher à l’application : les réponses sont enregistrées dans le navigateur, rien n’est envoyé ailleurs, et vous pouvez exporter un fichier que l’application lit. C’est le meilleur endroit pour réfléchir avec votre comptable. Voir [Préparer un espace avec le questionnaire de configuration](help:user.start.questionnaire).
-
-![](assets/help/images/setup-guide-wizard.fr.b8fa17aa9.jpg)
+- **Le guide de configuration de l'application** vous permet de configurer votre entreprise directement dans DesKilo. Suivez les tâches recommandées et vérifiez l'état de préparation à partir des réglages enregistrés. Voir [Configurer une entreprise avec le guide de configuration de l'application](help:user.start.questionnaire).
 
 - L’**espace de démonstration** vous laisse vous exercer d’abord, sans rien risquer de réel. Voir [L’espace de démonstration](help:user.advanced.demo).
 

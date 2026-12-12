@@ -35,9 +35,7 @@ Per cominciare è richiesto solo **Aprire**. Può fermarsi dopo qualsiasi livell
 
 *Due compagni di viaggio*
 
-- **La pagina della configurazione guidata** (`setup.html`) permette di preparare tutto nel browser prima di toccare l’app: le risposte restano nel browser, nulla viene inviato altrove e può esportare un file che l’app legge. È il posto migliore per ragionare insieme al suo commercialista. Veda [Preparare uno spazio con il questionario di configurazione](Guida-utente#preparare-uno-spazio-con-il-questionario-di-configurazione).
-
-<p><img src="images/setup-guide-wizard.it.b8fa17aa9.jpg" width="280"></p>
+- **La configurazione guidata dell'app** Le permette di configurare la Sua attività direttamente in DesKilo. Segua le attività consigliate e verifichi lo stato di preparazione dalle impostazioni salvate. Veda [Configurare un'attività con la configurazione guidata dell'app](Guida-utente#configurare-unattività-con-la-configurazione-guidata-dellapp).
 
 - **Lo spazio dimostrativo** permette di fare pratica prima, senza rischi. Veda [Lo spazio dimostrativo](Guida-utente#lo-spazio-dimostrativo).
 

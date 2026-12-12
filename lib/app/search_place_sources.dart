@@ -62,23 +62,28 @@ List<SearchSource> placeSearchSources(BuildContext context, WidgetRef ref) {
 /// Reserve) with the level and the place it shows.
 String _placeRoute(String levelId, {String? seatId, String? officeId}) => Uri(
   path: Routes.plan,
-  queryParameters: {'level': levelId, 'seat': ?seatId, 'office': ?officeId},
+  queryParameters: {_levelWord: levelId, _seatWord: ?seatId, _officeWord: ?officeId},
 ).toString();
+
+// The words of a found place's address on the plan, written and read here.
+const _levelWord = 'level';
+const _seatWord = 'seat';
+const _officeWord = 'office';
 
 /// Opens [route] when it is a place found by search: the place is focused
 /// on Reserve's plan, as "Show on plan" focuses it, and the plan is gone
 /// to (its own guard applies). False for any other address.
 bool openFoundPlace(WidgetRef ref, GoRouter router, String route) {
   final uri = Uri.parse(route);
-  final level = uri.queryParameters['level'];
+  final level = uri.queryParameters[_levelWord];
   if (uri.path != Routes.plan || level == null) return false;
   ref
       .read(planFocusControllerProvider.notifier)
       .setFocus(
         PlanFocus(
           levelId: level,
-          seatId: uri.queryParameters['seat'],
-          officeId: uri.queryParameters['office'],
+          seatId: uri.queryParameters[_seatWord],
+          officeId: uri.queryParameters[_officeWord],
         ),
       );
   router.go(Routes.plan);

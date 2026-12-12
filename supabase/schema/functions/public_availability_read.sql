@@ -13,6 +13,7 @@ declare
   v_answer jsonb;
   v_minute timestamptz;
   v_headers jsonb;
+  v_source text;
   v_address text;
   v_caller text;
   v_reads integer;
@@ -41,12 +42,17 @@ begin
 
   -- counted for the caller first, then, only while the caller is within its own limit, for the business
   v_minute := date_trunc('minute', v_now);
-  -- the caller's address: cf-connecting-ip, which the hosted edge sets and overwrites, else the last x-forwarded-for
-  -- hop, the one this installation's own gateway appends (a client may prepend values, never choose that one). It
-  -- must be an address; without one, every such request shares the one caller 'unknown' and its limit.
+  -- #4788 -- the caller's address comes from the ONE header the installation states, never from another a client could
+  -- set: cf-connecting-ip (Cloudflare sets and overwrites it), or the last x-forwarded-for hop (the one this
+  -- installation's own proxy appends; a client may prepend values, never choose that one), or none. It must be an
+  -- address; without one, every such request shares the one caller 'unknown' and its limit.
+  select i.caller_address_header into v_source from public.installation_identity i;
   v_headers := coalesce(nullif(current_setting('request.headers', true), '')::jsonb, '{}'::jsonb);
-  v_address := coalesce(nullif(btrim(v_headers ->> 'cf-connecting-ip'), ''),
-                        nullif(btrim(regexp_replace(coalesce(v_headers ->> 'x-forwarded-for', ''), '^.*,', '')), ''));
+  v_address := case v_source
+    when 'cf-connecting-ip' then nullif(btrim(v_headers ->> 'cf-connecting-ip'), '')
+    when 'x-forwarded-for' then
+      nullif(btrim(regexp_replace(coalesce(v_headers ->> 'x-forwarded-for', ''), '^.*,', '')), '')
+    end;
   begin
     -- an IPv4 address written as IPv6 (::ffff:a.b.c.d) is that IPv4 address; any other IPv6 caller is its /64, the
     -- block one subscriber holds: rotating addresses inside it is not another caller
@@ -57,12 +63,17 @@ begin
   exception when invalid_text_representation then
     v_address := null;
   end;
-  v_caller := md5(v_minute::text || '|' || coalesce(v_address, 'unknown'));
   delete from public.public_availability_reads where minute < v_minute - make_interval(mins => 2);
-  insert into public.public_availability_reads as r (workspace_id, minute, caller, reads)
-  values (p_workspace, v_minute, v_caller, 1)
-  on conflict (workspace_id, minute, caller) do update set reads = r.reads + 1
-  returning r.reads into v_reads;
+  if v_source = 'none' then
+    -- #4788 -- no header names the caller: no per-caller count, only the business's ceiling applies
+    v_reads := 0;
+  else
+    v_caller := md5(v_minute::text || '|' || coalesce(v_address, 'unknown'));
+    insert into public.public_availability_reads as r (workspace_id, minute, caller, reads)
+    values (p_workspace, v_minute, v_caller, 1)
+    on conflict (workspace_id, minute, caller) do update set reads = r.reads + 1
+    returning r.reads into v_reads;
+  end if;
   if v_reads <= (v_limits ->> 'reads_per_minute')::integer then
     insert into public.public_availability_reads as r (workspace_id, minute, caller, reads)
     values (p_workspace, v_minute, '*', 1)
