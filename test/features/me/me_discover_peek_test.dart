@@ -3,7 +3,7 @@
 // #4921 S7 -- Me › Discover: Le Quai Numérique opens in Me's peek (a panel beside the list at 1440, a tall sheet at
 // 390), the list stays where it was, Esc closes the panel, and Write to the hosts opens the inquiry sheet from the
 // peek. Classes are one of Discover's pills, and their directory opens in the same peek (#4921 S9). Every fake is set
-// here.
+// here. A link to a place opens it in a fresh app, read from its source; one no longer listed says so (#4992).
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:deskilo/features/me/presentation/kit/me_tokens.dart';
@@ -125,4 +125,40 @@ void main() {
       expect(_inPeek(_key('class-directory-refresh')), findsOneWidget);
     });
   }
+
+  group('#4992 a link to a place, opened in a fresh app', () {
+    Future<void> open(WidgetTester tester, String id) async {
+      final router = await pumpMeApp(
+        tester,
+        workspace: FakeWorkspaceRepository(workspaces: []),
+        directory: FakeDirectoryRepository()..cards.add(_quai),
+        size: _desk,
+        extraOverrides: [personalShellEnabledProvider.overrideWithValue(true)],
+      );
+      await goTo(tester, router, '/me/discover?peek=place:$_origin/$id');
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('opens the place in the peek, read from its source', (
+      tester,
+    ) async {
+      await open(tester, _quai.id);
+      expect(_key('me-peek'), findsOneWidget);
+      expect(_inPeek(find.text('Le Quai Numérique')), findsWidgets);
+      expect(_inPeek(_key('me-peek-place-gone')), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a place its source no longer lists says so, never an '
+        'empty card', (tester) async {
+      await open(tester, 'demo-gone');
+      expect(_key('me-peek'), findsOneWidget);
+      expect(_inPeek(_key('me-peek-place-gone')), findsOneWidget);
+      expect(
+        _inPeek(find.text('This place is no longer published.')),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  });
 }
