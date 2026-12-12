@@ -140,7 +140,7 @@ class _Pill extends ConsumerWidget {
         : '$currency $privateValueMask';
     final word = pay ? l10n.meOverviewAttentionToPay : l10n.meMoneyToReceive;
     return Semantics(
-      label: shown ? '$word: $amount' : '$word: ${l10n.financesAmountHidden}',
+      label: l10n.labelWithValue(word, shown ? amount : l10n.financesAmountHidden),
       excludeSemantics: true,
       child: Container(
         constraints: const BoxConstraints(minWidth: MeLayout.pillMinWidth),
@@ -156,16 +156,14 @@ class _Pill extends ConsumerWidget {
             Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(pay ? Icons.south_east : Icons.north_west, size: MeSpace.s4, color: ink),
               const SizedBox(width: MeSpace.s1),
-              Text(word, style: text.labelLarge?.copyWith(color: ink, fontWeight: FontWeight.w700)),
+              Text(word, style: text.labelLarge?.copyWith(color: ink).meSelected),
             ]),
             const SizedBox(height: MeSpace.s1),
             Text(
               amount,
-              style: text.headlineSmall?.copyWith(
-                color: ink,
-                fontWeight: FontWeight.w800,
-                fontFeatures: const [FontFeature.tabularFigures()],
-              ),
+              style: text.headlineSmall
+                  ?.copyWith(color: ink, fontFeatures: const [FontFeature.tabularFigures()])
+                  .meDisplay,
             ),
           ],
         ),

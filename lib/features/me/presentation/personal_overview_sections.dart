@@ -71,8 +71,8 @@ class OverviewSection extends StatelessWidget {
             child: Text(
               title,
               style: hero
-                  ? theme.textTheme.labelLarge?.copyWith(color: me.accent, fontWeight: FontWeight.w800)
-                  : theme.textTheme.titleLarge?.copyWith(color: tokens.text, fontWeight: FontWeight.w800),
+                  ? theme.textTheme.labelLarge?.copyWith(color: me.accent).meDisplay
+                  : theme.textTheme.titleLarge?.copyWith(color: tokens.text).meDisplay,
             ),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -276,7 +276,7 @@ class _Commitment extends StatelessWidget {
               child: Text(
                 place,
                 style: (theme.textTheme.headlineSmall ?? theme.textTheme.titleMedium)
-                    ?.copyWith(fontWeight: FontWeight.w800, color: tokens.text),
+                    ?.copyWith(color: tokens.text).meDisplay,
               ),
             ),
             // Flexible: at twice the text on a narrow phone the state word
@@ -295,7 +295,7 @@ class _Commitment extends StatelessWidget {
           Text(
             context.l10n.meUpNextIn(minutes),
             key: ValueKey('me-overview-next-soon-${c.id}'),
-            style: theme.textTheme.labelLarge?.copyWith(color: MeTokens.of(context).accent, fontWeight: FontWeight.w800),
+            style: theme.textTheme.labelLarge?.copyWith(color: MeTokens.of(context).accent).meDisplay,
           ),
         const SizedBox(height: AppSpacing.xs),
         Text(

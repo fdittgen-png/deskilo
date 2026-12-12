@@ -755,10 +755,10 @@ void main() {
       expect(snoozes.until, isEmpty);
     });
 
-    testWidgets('an item snoozed until a day that has come shows again', (tester) async {
+    testWidgets('an item snoozed until a time that has come shows again', (tester) async {
       final documents = FakeAccountActivityRepository()
         ..financeOverview = FinanceOverview(invoices: [invoice('eur', ws: 'One', due: DateTime(2999))]);
-      final snoozes = _Snoozes()..until = {'document|ws-One|eur': meSnoozeDay(kTestNow)};
+      final snoozes = _Snoozes()..until = {'document|ws-One|eur': kTestNow.toUtc().toIso8601String()};
       await _pump(tester, documents: documents, snoozes: snoozes);
       expect(_key('me-overview-document|ws-One|eur'), findsOneWidget);
     });

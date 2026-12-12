@@ -176,7 +176,7 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
           const SizedBox(height: MeSpace.s1),
           Text(
             title,
-            style: theme.textTheme.headlineSmall?.copyWith(color: t.text, fontWeight: FontWeight.w800),
+            style: theme.textTheme.headlineSmall?.copyWith(color: t.text).meDisplay,
             overflow: TextOverflow.ellipsis,
           ),
         ],
@@ -287,7 +287,7 @@ class _MeScopeBadge extends StatelessWidget {
       decoration: BoxDecoration(color: t.accentTint, borderRadius: MeRadius.pillAll),
       child: Text(
         context.l10n.meContextPersonal,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: t.accent, fontWeight: FontWeight.w700),
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: t.accent).meSelected,
       ),
     );
   }

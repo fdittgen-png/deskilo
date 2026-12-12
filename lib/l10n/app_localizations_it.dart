@@ -24974,7 +24974,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Impossibile salvare il suo indirizzo. Riprovi.';
 
   @override
-  String get meAvatarMenu => 'Il tuo account';
+  String get meAvatarMenu => 'Il Suo account';
 
   @override
   String get meBusinessSeesAdmins =>

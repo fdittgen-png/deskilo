@@ -13,13 +13,15 @@ import '../providers/me_snooze_provider.dart';
 
 /// The verb of a Needs-you row: a quiet tonal pill, the same way in as the row itself.
 class MeNeedsVerb extends StatelessWidget {
-  const MeNeedsVerb({super.key, required this.label, required this.onPressed});
+  const MeNeedsVerb({super.key, required this.buttonKey, required this.label, required this.onPressed});
 
+  final Key buttonKey;
   final String label;
   final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) => FilledButton.tonal(
+        key: buttonKey,
         style: FilledButton.styleFrom(
           minimumSize: const Size(0, PersonalShellMetrics.minTarget),
           shape: const StadiumBorder(),
@@ -29,18 +31,32 @@ class MeNeedsVerb extends StatelessWidget {
       );
 }
 
-/// Moves [key] to tomorrow and offers Undo.
-void meSnoozeItem(BuildContext context, WidgetRef ref, String key) {
-  final snooze = ref.read(meSnoozeProvider.notifier);
-  unawaited(snooze.snooze(key));
-  AppSnack.info(
-    context,
-    context.l10n.meSnoozed,
-    replace: true,
-    action: SnackBarAction(
-      key: const ValueKey('me-overview-snooze-undo'),
-      label: context.l10n.meSnoozeUndo,
-      onPressed: () => unawaited(snooze.wake(key)),
-    ),
-  );
+/// Remind me tomorrow: the row leaves Today for a day, with Undo.
+class MeSnoozeButton extends ConsumerWidget {
+  const MeSnoozeButton({super.key, required this.itemKey});
+
+  final String itemKey;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => IconButton(
+        key: ValueKey('me-overview-snooze-$itemKey'),
+        tooltip: context.l10n.meSnoozeTomorrow,
+        icon: const Icon(Icons.snooze_outlined),
+        onPressed: () => _snooze(context, ref),
+      );
+
+  void _snooze(BuildContext context, WidgetRef ref) {
+    final snooze = ref.read(meSnoozeProvider.notifier);
+    unawaited(snooze.snooze(itemKey));
+    AppSnack.info(
+      context,
+      context.l10n.meSnoozed,
+      replace: true,
+      action: SnackBarAction(
+        key: const ValueKey('me-overview-snooze-undo'),
+        label: context.l10n.meSnoozeUndo,
+        onPressed: () => unawaited(snooze.wake(itemKey)),
+      ),
+    );
+  }
 }

@@ -91,6 +91,7 @@ class MeDock extends StatelessWidget {
                                       selected: tab == current,
                                       unread: tab == MeTab.messages ? unread : 0,
                                       compact: compact,
+                                      // recorder-key-exempt: the item keys its own InkWell with tab.destinationKey
                                       onTap: () => onOpen(tab),
                                     ),
                                   ),
@@ -199,10 +200,10 @@ class _DockItemState extends State<_DockItem> {
     final text = Theme.of(context).textTheme;
     final label = Text(
       widget.label,
-      style: (widget.compact ? text.labelSmall : text.labelMedium)?.copyWith(
-        color: selected ? t.accent : t.text,
-        fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-      ),
+      style: switch ((widget.compact ? text.labelSmall : text.labelMedium)?.copyWith(color: selected ? t.accent : t.text)) {
+        final s? => selected ? s.meSelected : s.meResting,
+        null => null,
+      },
       textAlign: widget.compact ? TextAlign.center : TextAlign.start,
       overflow: TextOverflow.ellipsis,
       maxLines: 1,
@@ -290,10 +291,10 @@ class MeBar extends StatelessWidget {
                               const SizedBox(height: MeSpace.s1),
                               Text(
                                 tab.compactLabel(l10n),
-                                style: text.labelSmall?.copyWith(
-                                  color: i == at ? t.accent : t.secondaryText,
-                                  fontWeight: i == at ? FontWeight.w700 : FontWeight.w500,
-                                ),
+                                style: switch (text.labelSmall?.copyWith(color: i == at ? t.accent : t.secondaryText)) {
+                                  final s? => i == at ? s.meSelected : s.meResting,
+                                  null => null,
+                                },
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -354,7 +355,7 @@ class MeAvatarMenu extends ConsumerWidget {
         padding: const EdgeInsets.symmetric(horizontal: MeSpace.s2, vertical: MeSpace.hair),
         child: Text(
           l10n.meContextPersonal,
-          style: text.labelSmall?.copyWith(color: t.accent, fontWeight: FontWeight.w700),
+          style: text.labelSmall?.copyWith(color: t.accent).meSelected,
           overflow: TextOverflow.ellipsis,
         ),
       ),
@@ -367,7 +368,7 @@ class MeAvatarMenu extends ConsumerWidget {
       builder: (context, controller, _) => Semantics(
         button: true,
         selected: selected,
-        label: '$greeting, ${l10n.meAvatarMenu}',
+        label: l10n.meAvatarMenu,
         excludeSemantics: true,
         child: InkWell(
           key: const ValueKey('me-profile-settings'),
@@ -379,7 +380,7 @@ class MeAvatarMenu extends ConsumerWidget {
             constraints: const BoxConstraints(minHeight: MeLayout.minTarget, minWidth: MeLayout.minTarget),
             padding: EdgeInsets.all(greet ? MeSpace.s2 : MeSpace.s1),
             decoration: BoxDecoration(
-              color: selected ? t.accentTint : t.accentTint.withValues(alpha: 0),
+              color: selected ? t.accentTint : meClear(t.accentTint),
               borderRadius: MeRadius.cardAll,
             ),
             child: greet
@@ -390,7 +391,7 @@ class MeAvatarMenu extends ConsumerWidget {
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                         Text(
                           greeting,
-                          style: text.titleMedium?.copyWith(color: t.text, fontWeight: FontWeight.w800),
+                          style: text.titleMedium?.copyWith(color: t.text).meDisplay,
                           overflow: TextOverflow.ellipsis,
                         ),
                         const SizedBox(height: MeSpace.s1),

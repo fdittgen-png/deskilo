@@ -303,6 +303,7 @@ abstract final class MeMotion {
   static const Duration standard = Duration(milliseconds: 240);
   static const Duration emphasis = Duration(milliseconds: 360);
   static const Duration staggerStep = Duration(milliseconds: 30);
+  // not-mirrored: how many list items stagger in on entry; a look, never a bound the server holds
   static const int staggerMaxItems = 6;
   static const Duration celebrate = Duration(milliseconds: 600);
 
@@ -329,3 +330,14 @@ ThemeData meThemeFrom(ThemeData base) {
   final derived = personalThemeFrom(base, tokens: t.personal);
   return derived.copyWith(extensions: [...derived.extensions.values, t]);
 }
+
+/// #4921 -- Me's type weights: the display weight of a headline (bold and round, the young voice of Me), the label
+/// weight of a selected item, and the resting weight beside it.
+extension MeTextWeight on TextStyle {
+  TextStyle get meDisplay => copyWith(fontWeight: FontWeight.w800);
+  TextStyle get meSelected => copyWith(fontWeight: FontWeight.w700);
+  TextStyle get meResting => copyWith(fontWeight: FontWeight.w500);
+}
+
+/// #4921 -- a colour at no opacity: the start of a fade, never seen as itself.
+Color meClear(Color c) => c.withValues(alpha: 0);

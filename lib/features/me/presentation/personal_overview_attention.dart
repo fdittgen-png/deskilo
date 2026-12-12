@@ -274,13 +274,8 @@ class _AttentionRow extends ConsumerWidget {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          MeNeedsVerb(key: ValueKey('me-overview-verb-${item.key}'), label: verb, onPressed: onTap),
-          IconButton(
-            key: ValueKey('me-overview-snooze-${item.key}'),
-            tooltip: l10n.meSnoozeTomorrow,
-            icon: const Icon(Icons.snooze_outlined),
-            onPressed: () => meSnoozeItem(context, ref, item.key),
-          ),
+          MeNeedsVerb(buttonKey: ValueKey('me-overview-verb-${item.key}'), label: verb, onPressed: onTap),
+          MeSnoozeButton(itemKey: item.key),
         ],
       ),
       onTap: onTap,
@@ -312,8 +307,8 @@ class _AttentionRow extends ConsumerWidget {
 
 /// [all] without what the person moved to tomorrow.
 List<AttentionItem> _notSnoozed(WidgetRef ref, List<AttentionItem> all) {
-  final snoozed = ref.watch(meSnoozeProvider).value ?? const <String, String>{};
-  return [for (final i in all) if (!snoozed.containsKey(i.key)) i];
+  final snoozed = ref.watch(meSnoozeProvider).value;
+  return snoozed == null ? all : [for (final i in all) if (!snoozed.containsKey(i.key)) i];
 }
 
 /// #4921 S2b -- Money on Me › Today, read from the same documents as Needs you: Me is production, so a development
@@ -337,6 +332,7 @@ class MeMoneyCard extends ConsumerWidget {
               missing: data.notAnswered,
               stillReading: data.stillReading,
             ),
+      // #4414 kept: the card says the read failed with its own Try again (SourceUnavailable), as every Today section
       failed: read.hasError && !read.isLoading,
       onRetry: () => ref.invalidate(financeOverviewProvider),
       onOpen: () => context.push(myFinancesRoute()),

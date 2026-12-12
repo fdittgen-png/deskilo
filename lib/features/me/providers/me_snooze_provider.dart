@@ -1,17 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4921 S2b -- "Remind me tomorrow" on a Needs-you row of Me › Today. The row leaves Today until the next local day;
-// nothing changes on the server, and the item itself still waits where it lives (Finances, Applications, Messages).
-// The choice is kept on this device only. A store that cannot be read hides nothing: Today shows every item.
+// #4921 S2b -- "Remind me tomorrow" on a Needs-you row of Me › Today. The row leaves Today for a day; nothing changes
+// on the server, and the item itself still waits where it lives (Finances, Applications, Messages). The choice is kept
+// on this device only, as the instant the row shows again. A store that cannot be read hides nothing.
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/storage/prefs_stores.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 
-/// The device's copy: item key → the first local day (yyyy-mm-dd) it shows again.
+/// How long a snoozed row stays away: until the same time tomorrow.
+const Duration _snoozeFor = Duration(days: 1);
+
+/// The device's copy: item key → the instant (UTC, ISO 8601) it shows again.
+@visibleForTesting
 abstract class MeSnoozeStore {
   Future<Map<String, String>> read();
   Future<void> write(Map<String, String> until);
@@ -34,24 +39,21 @@ class _PrefsMeSnoozeStore implements MeSnoozeStore {
   Future<void> write(Map<String, String> until) => _prefs.write(until.isEmpty ? null : jsonEncode(until));
 }
 
+@visibleForTesting
 final meSnoozeStoreProvider = Provider<MeSnoozeStore>((ref) => const _PrefsMeSnoozeStore());
 
-/// The day key of [at] in local time.
-String meSnoozeDay(DateTime at) =>
-    '${at.year.toString().padLeft(4, '0')}-${at.month.toString().padLeft(2, '0')}-${at.day.toString().padLeft(2, '0')}';
+/// The item keys hidden from Today right now, each with the instant it shows again.
+final meSnoozeProvider = AsyncNotifierProvider<_MeSnoozeNotifier, Map<String, String>>(_MeSnoozeNotifier.new);
 
-/// The item keys hidden from Today right now.
-final meSnoozeProvider = AsyncNotifierProvider<MeSnoozeNotifier, Map<String, String>>(MeSnoozeNotifier.new);
-
-class MeSnoozeNotifier extends AsyncNotifier<Map<String, String>> {
+class _MeSnoozeNotifier extends AsyncNotifier<Map<String, String>> {
   @override
   Future<Map<String, String>> build() async {
     try {
-      final today = meSnoozeDay(ref.watch(clockProvider).now());
-      // A day that has come is forgotten: the store never grows with old choices.
+      final now = ref.watch(clockProvider).now();
+      // A row whose day has passed is forgotten: the store never grows with old choices.
       return {
         for (final e in (await ref.watch(meSnoozeStoreProvider).read()).entries)
-          if (e.value.compareTo(today) > 0) e.key: e.value,
+          if (DateTime.tryParse(e.value)?.isAfter(now) ?? false) e.key: e.value,
       };
     } on Object catch (e, st) {
       TraceLogger.instance.log(TraceLevel.debug, 'me', 'me_snooze: unreadable store shows everything', error: e, stackTrace: st);
@@ -59,14 +61,9 @@ class MeSnoozeNotifier extends AsyncNotifier<Map<String, String>> {
     }
   }
 
-  /// Whether [key] is hidden today.
-  bool hides(String key) => state.value?.containsKey(key) ?? false;
-
-  /// Hides [key] until the next local day.
-  Future<void> snooze(String key) async {
-    final now = ref.read(clockProvider).now();
-    await _set({...?state.value, key: meSnoozeDay(DateTime(now.year, now.month, now.day + 1))});
-  }
+  /// Hides [key] until the same time tomorrow.
+  Future<void> snooze(String key) async =>
+      _set({...?state.value, key: ref.read(clockProvider).now().add(_snoozeFor).toUtc().toIso8601String()});
 
   /// Shows [key] again (Undo).
   Future<void> wake(String key) async => _set({...?state.value}..remove(key));

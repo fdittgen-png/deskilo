@@ -24946,7 +24946,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo guardar su dirección. Inténtelo de nuevo.';
 
   @override
-  String get meAvatarMenu => 'Tu cuenta';
+  String get meAvatarMenu => 'Su cuenta';
 
   @override
   String get meBusinessSeesAdmins =>

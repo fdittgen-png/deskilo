@@ -41,6 +41,7 @@ import '../domain/getting_started.dart';
 import '../domain/greeting.dart';
 import '../providers/me_providers.dart';
 import '../providers/space_prefs_provider.dart';
+import 'kit/me_tokens.dart' show MeTextWeight;
 import 'me_shell.dart';
 import 'personal_first_visit.dart';
 import 'personal_overview_attention.dart';
@@ -194,7 +195,7 @@ class _Header extends ConsumerWidget {
                       ? theme.textTheme.displaySmall
                       : theme.textTheme.headlineSmall)
                   // #4921 -- the greeting is the page's headline: bold, by the person's first name.
-                  ?.copyWith(color: tokens.text, fontWeight: FontWeight.w800),
+                  ?.copyWith(color: tokens.text).meDisplay,
         ),
         const SizedBox(height: AppSpacing.xs),
         Text(
