@@ -34890,9 +34890,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportCoaTitle => 'Kontenrahmen — Vorschau';
 
   @override
-  String get reportColLineNo => 'Nr.';
-
-  @override
   String get reportColQty => 'Menge';
 
   @override

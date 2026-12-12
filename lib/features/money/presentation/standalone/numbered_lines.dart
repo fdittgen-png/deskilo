@@ -16,7 +16,7 @@ import 'document_composer.dart';
 import 'standalone_line_form.dart';
 
 /// Why a typed number is refused, in words.
-String lineNumberProblemText(AppLocalizations l, LineNumberProblem problem) =>
+String _lineNumberProblemText(AppLocalizations l, LineNumberProblem problem) =>
     switch (problem) {
       LineNumberProblem.notDigits => l.lineNumberNotDigits,
       LineNumberProblem.outOfRange => l.lineNumberOutOfRange,
@@ -169,7 +169,7 @@ class LineNumberBar extends StatelessWidget {
               key: ValueKey('$keyPrefix-line-$index-no'),
               controller: draft.lines[index].lineNo,
               label: l.lineNumberLabel,
-              error: problem == null ? null : lineNumberProblemText(l, problem),
+              error: problem == null ? null : _lineNumberProblemText(l, problem),
               keyboardType: TextInputType.number,
               inputFormatters: [
                 LengthLimitingTextInputFormatter(lineNumberWidth + 1),

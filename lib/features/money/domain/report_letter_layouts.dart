@@ -61,7 +61,6 @@ class LetterStrings {
     this.credited = 'Credited',
     this.remaining = 'Remaining to pay',
     this.statusNet = 'Net',
-    this.lineNo = 'No.',
   });
 
   final String invoice, proforma, statement, agreement, payments, usage, status,
@@ -75,9 +74,7 @@ class LetterStrings {
       // #4892 — what an invoice still owes once something was paid or credited
       invoiceTotal, paidSoFar, credited, remaining,
       // the status report's net figure, never a balance due
-      statusNet,
-      // #4996 — the line number column of a quotation and an order
-      lineNo;
+      statusNet;
 }
 
 /// The kinds a person receives — the ones the standard binds.
@@ -177,7 +174,7 @@ String defaultLetterLayoutXml(String kindId, LetterStrings s,
       <col w="18%" align="right"/>
       <row bold="true"><cell>$description</cell><cell>$colQty</cell><cell>$colUnit</cell><cell>$colTotal</cell></row>
       {% for line in lines %}
-      <row><cell>{{ line.label }}{% if line.track_ids != nil and line.track_ids != "" %} ({{ line.track_ids }}){% endif %}</cell><cell>{{ line.qty }}</cell><cell>{{ line.unit_price }}</cell><cell>{{ line.amount }}</cell></row>
+      <row><cell>{% if line.no != nil and line.no != "" %}{{ line.no }} {% endif %}{{ line.label }}{% if line.track_ids != nil and line.track_ids != "" %} ({{ line.track_ids }}){% endif %}</cell><cell>{{ line.qty }}</cell><cell>{{ line.unit_price }}</cell><cell>{{ line.amount }}</cell></row>
       {% endfor %}
     </table>''';
   const simpleLines = '''
@@ -375,25 +372,11 @@ String _letterTitle(String kindId, LetterStrings s, int level) =>
 /// The body of the document a business sends before or after trading: a
 /// purchase order to a supplier, a quote to a customer, the note that goes with goods delivered.
 String _salesBody(String kindId, LetterStrings s, String title, String lines) => switch (kindId) {
-  'quote' => _quoteBody(s, title, _numberedLines(s)),
-  'order' => _orderBody(s, title, _numberedLines(s)), // #4623
+  'quote' => _quoteBody(s, title, lines),
+  'order' => _orderBody(s, title, lines), // #4623
   'delivery_note' => _deliveryNoteBody(s, title), // #4561
   _ => _purchaseOrderBody(s, title, lines),
 };
-
-/// #4996 — the lines of a quotation or an order: each one's number before its description.
-String _numberedLines(LetterStrings s) => '''
-    <table>
-      <col w="9%"/>
-      <col w="46%"/>
-      <col w="10%" align="right"/>
-      <col w="17%" align="right"/>
-      <col w="18%" align="right"/>
-      <row bold="true"><cell>${_esc(s.lineNo)}</cell><cell>${_esc(s.description)}</cell><cell>${_esc(s.qty)}</cell><cell>${_esc(s.unitPrice)}</cell><cell>${_esc(s.total)}</cell></row>
-      {% for line in lines %}
-      <row><cell>{{ line.no }}</cell><cell>{{ line.label }}</cell><cell>{{ line.qty }}</cell><cell>{{ line.unit_price }}</cell><cell>{{ line.amount }}</cell></row>
-      {% endfor %}
-    </table>''';
 
 /// The two columns of a totals table: the label and its amount.
 const _valueColumns = '''

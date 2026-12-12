@@ -450,29 +450,26 @@ void main() {
 
   testWidgets('#4996 the editor numbers the lines, moves one up, renumbers and refuses a taken number', (tester) async {
     await _open(tester, const CustomerQuoteEditorScreen(quoteId: 'new'));
-    String no(int i) => tester
-        .widget<TextField>(find.descendant(of: find.byKey(ValueKey('quote-line-$i-no')), matching: find.byType(TextField)))
-        .controller!
-        .text;
-    expect(no(0), '0010');
+    // what each line's number field and description show
+    Finder shows(String key, String text) => find.descendant(of: find.byKey(ValueKey(key)), matching: find.text(text));
+    expect(shows('quote-line-0-no', '0010'), findsOneWidget);
     await tester.ensureVisible(find.byKey(const ValueKey('quote-add-line')));
     await tester.tap(find.byKey(const ValueKey('quote-add-line')));
     await _settle(tester);
-    expect(no(1), '0020');
+    expect(shows('quote-line-1-no', '0020'), findsOneWidget);
     await tester.enterText(find.byKey(const ValueKey('standalone-line-1-description')), 'Second');
     await tester.ensureVisible(find.byKey(const ValueKey('quote-line-1-up')));
     await tester.tap(find.byKey(const ValueKey('quote-line-1-up')));
     await _settle(tester);
     // moved to the top: half of the first number, the other line keeps its own
-    expect([no(0), no(1)], ['0005', '0010']);
-    expect(
-      tester.widget<TextField>(find.descendant(of: find.byKey(const ValueKey('standalone-line-0-description')), matching: find.byType(TextField))).controller!.text,
-      'Second',
-    );
+    expect(shows('quote-line-0-no', '0005'), findsOneWidget);
+    expect(shows('quote-line-1-no', '0010'), findsOneWidget);
+    expect(shows('standalone-line-0-description', 'Second'), findsOneWidget);
     await tester.ensureVisible(find.byKey(const ValueKey('quote-renumber')));
     await tester.tap(find.byKey(const ValueKey('quote-renumber')));
     await _settle(tester);
-    expect([no(0), no(1)], ['0010', '0020']);
+    expect(shows('quote-line-0-no', '0010'), findsOneWidget);
+    expect(shows('quote-line-1-no', '0020'), findsOneWidget);
     await tester.enterText(find.byKey(const ValueKey('quote-line-1-no')), '010');
     await _settle(tester);
     expect(find.text(_en.lineNumberTaken), findsWidgets);

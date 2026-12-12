@@ -341,7 +341,6 @@ void main() {
       expect([for (final row in data['lines']! as List) (row as Map)['no']], ['0010', '007', '0150']);
       final xml = defaultLetterLayoutXml('quote', const LetterStrings());
       expect(xml, contains('{{ line.no }}'));
-      expect(xml, contains('<cell>No.</cell>'));
     });
 
     test('#4715 the builder leaves each payment clause empty for the print to fill', () {

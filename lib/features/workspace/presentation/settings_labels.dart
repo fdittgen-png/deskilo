@@ -8,6 +8,7 @@
 import '../../../core/settings/setting_group.dart';
 import '../../../core/settings/settings.dart';
 import '../../../l10n/app_localizations.dart';
+import 'quote_setting_words.dart';
 
 String settingLabel(AppLocalizations l10n, String key) => switch (key) {
       'messaging.edit_window_minutes' => l10n.settingLabelMessagingEditWindowMinutes,
@@ -123,15 +124,7 @@ String _bankSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'bank.import_max_bytes' => l10n.settingLabelBankImportMaxBytes,
       'bank.import_max_lines' => l10n.settingLabelBankImportMaxLines,
       'bank.match_window_days' => l10n.settingLabelBankMatchWindowDays,
-      _ => _quoteSettingLabel(l10n, key),
-    };
-
-/// #4291 -- how long a quote stays valid.
-String _quoteSettingLabel(AppLocalizations l10n, String key) => switch (key) {
-      'quotes.default_validity_days' => l10n.settingLabelQuoteDefaultValidity,
-      'quotes.max_validity_days' => l10n.settingLabelQuoteMaxValidity,
-      'quotes.line_number_step' => l10n.settingLabelQuoteLineNumberStep,
-      _ => _recordsSettingLabel(l10n, key),
+      _ => quoteSettingLabel(l10n, key, _recordsSettingLabel),
     };
 
 /// #2378 -- where the records are kept: the operator's declaration and the
@@ -329,15 +322,7 @@ String? _bankSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'security.badge_identify_per_source_limit' => l10n.settingHintSecurityBadgeIdentifyPerSourceLimit,
       'privacy.member_self_service' => l10n.settingHintPrivacyMemberSelfService,
       'purchase.item_cost_method' => l10n.settingHintPurchaseItemCostMethod,
-      _ => _quoteSettingHint(l10n, key),
-    };
-
-/// #4291, #4996 -- the quotes' settings.
-String? _quoteSettingHint(AppLocalizations l10n, String key) => switch (key) {
-      'quotes.default_validity_days' => l10n.settingHintQuoteDefaultValidity,
-      'quotes.max_validity_days' => l10n.settingHintQuoteMaxValidity,
-      'quotes.line_number_step' => l10n.settingHintQuoteLineNumberStep,
-      _ => _shopSettingHint(l10n, key),
+      _ => quoteSettingHint(l10n, key, _shopSettingHint),
     };
 
 /// #2488 -- the map's tile server and the directory's geocoder.

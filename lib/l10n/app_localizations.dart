@@ -54891,12 +54891,6 @@ abstract class AppLocalizations {
   /// **'Chart of accounts — preview'**
   String get reportCoaTitle;
 
-  /// #4996 column header of the line number on a printed quote or order
-  ///
-  /// In en, this message translates to:
-  /// **'No.'**
-  String get reportColLineNo;
-
   /// French facture layout: line-table column headers (#482)
   ///
   /// In en, this message translates to:

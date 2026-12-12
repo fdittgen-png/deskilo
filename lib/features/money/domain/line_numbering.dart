@@ -20,6 +20,7 @@ import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/settings/settings.dart';
 
 /// The highest line number: four digits.
+@visibleForTesting
 const lineNumberMax = 9999;
 
 /// How many digits a number this unit gives is written with.
@@ -28,6 +29,7 @@ const lineNumberWidth = 4;
 final _digits = RegExp(r'^[0-9]+$');
 
 /// The setting that holds the step between two numbers.
+@visibleForTesting
 const lineNumberStepKey = 'quotes.line_number_step';
 
 /// The step the business set ([lineNumberStepKey]); the registry's default until it sets one.

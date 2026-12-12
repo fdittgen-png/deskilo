@@ -34530,9 +34530,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportCoaTitle => 'Chart of accounts — preview';
 
   @override
-  String get reportColLineNo => 'No.';
-
-  @override
   String get reportColQty => 'Qty';
 
   @override

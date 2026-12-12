@@ -264,7 +264,7 @@ class DocumentComposer extends ConsumerWidget {
         const FormGap.small(),
         for (final (i, line) in draft.lines.indexed) ...[
           // #4996 -- a quotation's or an order's line shows its number and moves up and down
-          if (draft.numberStep != null) LineNumberBar(keyPrefix: p, draft: draft, index: i, enabled: !locked, onChanged: onChanged),
+          if (draft.numberStep != null) LineNumberBar(key: ValueKey('$p-line-number-$i'), keyPrefix: p, draft: draft, index: i, enabled: !locked, onChanged: onChanged),
           StandaloneLineEditor(
             key: ValueKey('$p-line-editor-$i'),
             index: i,
@@ -297,7 +297,7 @@ class DocumentComposer extends ConsumerWidget {
           icon: const Icon(Icons.add),
           label: Text(l.standaloneInvoiceAddLine),
         ),
-        if (draft.numberStep != null) NumberedLinesFooter(keyPrefix: p, draft: draft, enabled: !locked, onChanged: onChanged),
+        if (draft.numberStep != null) NumberedLinesFooter(key: ValueKey('$p-line-numbers'), keyPrefix: p, draft: draft, enabled: !locked, onChanged: onChanged),
       ],
     );
   }

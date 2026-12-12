@@ -45167,10 +45167,6 @@
   "@reportCoaTitle": {
     "description": "#671 - report document text (reportCoaTitle)"
   },
-  "reportColLineNo": "No.",
-  "@reportColLineNo": {
-    "description": "#4996 column header of the line number on a printed quote or order"
-  },
   "reportColQty": "Qty",
   "@reportColQty": {
     "description": "French facture layout: line-table column headers (#482)"

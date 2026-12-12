@@ -34928,9 +34928,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportCoaTitle => 'Plan comptable — aperçu';
 
   @override
-  String get reportColLineNo => 'N°';
-
-  @override
   String get reportColQty => 'Qté';
 
   @override

@@ -35,6 +35,7 @@ values
 on conflict (key) do nothing;
 -- END GENERATED SEED
 
+-- restates 0996
 create or replace function public.customer_quote_line_clean(p_line jsonb, p_index integer)
 returns jsonb language plpgsql stable set search_path = public as $fn$
 declare
@@ -102,6 +103,7 @@ begin
     'line_no', nullif(btrim(coalesce(p_line ->> 'line_no', '')), ''))));
 end
 $fn$;
+revoke execute on function public.customer_quote_line_clean(jsonb, integer) from public, anon, authenticated;
 
 -- The lines of one document, numbered and checked (see the header); the lines in the order of their numbers.
 create or replace function public.document_lines_numbered(p_workspace_id uuid, p_lines jsonb)
@@ -196,6 +198,7 @@ create trigger customer_quote_revisions_line_numbers before insert or update of 
 create trigger customer_order_revisions_line_numbers before insert or update of lines on public.customer_order_revisions
   for each row execute function public.document_revision_lines_numbered();
 
+-- restates 0828
 create or replace function public.customer_quote_json(q public.customer_quotes)
 returns jsonb language sql stable security definer set search_path = public as $fn$
   select jsonb_build_object(
@@ -228,7 +231,9 @@ returns jsonb language sql stable security definer set search_path = public as $
     'conversion', (select jsonb_build_object('invoice_id', c.invoice_id, 'converted_at', c.converted_at)
       from public.customer_quote_conversions c where c.quote_id = q.id));
 $fn$;
+revoke execute on function public.customer_quote_json(public.customer_quotes) from public, anon, authenticated;
 
+-- restates 1125
 create or replace function public.customer_order_json(o public.customer_orders)
 returns jsonb language sql stable security definer set search_path = public as $fn$
   select jsonb_build_object(
@@ -260,6 +265,7 @@ returns jsonb language sql stable security definer set search_path = public as $
                select g.delivered from public.goods_delivered(o.workspace_id, 'order', o.id) g
                 where g.line_id::text = e ->> 'line_id'), 0)));
 $fn$;
+revoke execute on function public.customer_order_json(public.customer_orders) from public, anon, authenticated;
 
 notify pgrst, 'reload schema';
 select public.set_deskilo_schema_version(1161);

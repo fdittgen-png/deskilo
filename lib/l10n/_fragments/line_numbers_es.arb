@@ -50,10 +50,6 @@
   "@lineNumberFix": {
     "description": "#4996 a save refused while a line number is refused"
   },
-  "reportColLineNo": "N.º",
-  "@reportColLineNo": {
-    "description": "#4996 column header of the line number on a printed quote or order"
-  },
   "settingLabelQuoteLineNumberStep": "Paso de los números de línea de presupuestos y pedidos",
   "@settingLabelQuoteLineNumberStep": {
     "description": "#4996 label of the setting quotes.line_number_step"
