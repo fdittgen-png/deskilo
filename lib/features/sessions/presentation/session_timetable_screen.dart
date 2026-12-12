@@ -24,6 +24,7 @@ import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../workspace/providers/workspace_providers.dart'
     show currentWorkspaceProvider;
 import '../providers/session_providers.dart';
+import 'class_directory_panel.dart';
 import 'session_timetable_board.dart';
 import 'session_timetable_editor.dart';
 
@@ -48,6 +49,7 @@ class SessionTimetableScreen extends ConsumerWidget {
             leading: PageBackButton.fallback(context),
             title: PageTitle(l10n.sessionTimetableTitle),
             actions: [
+              if (workspace != null) ClassDirectoryButton(workspace: workspace.id),
               HelpDot(l10n.sessionTimetableTitle, anchor: HelpAnchor.sessionTimetable),
             ],
           ),
