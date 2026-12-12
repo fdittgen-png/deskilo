@@ -30,7 +30,7 @@ const _modeKey = 'mode';
 const _rentMode = 'rent';
 
 /// The page's address on renting out.
-final String spaceRentalRentPath = Uri(path: Routes.spaceRental, queryParameters: {_modeKey: _rentMode}).toString();
+final String _rentPath = Uri(path: Routes.spaceRental, queryParameters: {_modeKey: _rentMode}).toString();
 
 /// Whether [uri] opens the page on renting out.
 bool spaceRentalRentsOut(Uri uri) => uri.queryParameters[_modeKey] == _rentMode;
@@ -116,7 +116,7 @@ class SpaceRentalScreen extends ConsumerWidget {
           pageBarAction(
             key: const ValueKey('rental-switch'),
             label: rent ? l10n.spaceRentalFeesTitle : l10n.spaceRentalRentOut,
-            onPressed: () => context.go(rent ? Routes.spaceRental : spaceRentalRentPath),
+            onPressed: () => context.go(rent ? Routes.spaceRental : _rentPath),
           ),
         ],
       ),

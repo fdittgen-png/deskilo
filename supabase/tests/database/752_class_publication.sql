@@ -95,7 +95,7 @@ select ok(pg_temp.run_as(5,format('select public.setting_value(%L,%L)',pg_temp.u
   'a non-member reads no setting of the business');
 select ok(pg_temp.run_as(5,format('select public.session_rule_setting(%L,%L)',pg_temp.u(101),'sessions.booking_opens_days')) like 'ERR 42501%',
   'no person reaches the private booking-rule read');
-select throws_ok(format('select public.session_rule_setting(%L,%L)',pg_temp.u(101),'apps.promises_ios'),'22023',null,
-  'the private read refuses a key that is no booking rule');
+select is(public.session_rule_setting(pg_temp.u(101),'apps.promises_ios'),null::jsonb,
+  'the private read answers nothing for a key that is no booking rule');
 select * from finish();
 rollback;

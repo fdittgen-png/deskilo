@@ -9,7 +9,7 @@ import 'class_directory.dart';
 final _audiences = Expando<Map<String, String>>('class audiences');
 
 /// How far ahead the directory in memory lists classes.
-const Duration inMemoryClassHorizon = Duration(days: 15);
+const Duration _classHorizon = Duration(days: 15);
 
 /// One page of the directory and one more, so the page knows a next one exists.
 const _pageAndOne = 51;
@@ -32,7 +32,7 @@ class InMemoryClassDirectory implements ClassDirectory {
   Future<ClassFeed> read(int offset, {String? booking}) async {
     final bookings = await book.bookingsOf(ws, member());
     final from = now();
-    final classes = await book.upcoming(ws, from: from, to: from.add(inMemoryClassHorizon));
+    final classes = await book.upcoming(ws, from: from, to: from.add(_classHorizon));
     final rows = <ClassListing>[];
     for (final s in classes) {
       final mine = bookings.where((b) => b.sessionId == s.id && b.state != SessionBookingState.cancelled).firstOrNull;

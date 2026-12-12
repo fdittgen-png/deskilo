@@ -204,10 +204,10 @@ begin
       'sessions.cancel_deadline_hours', 'sessions.late_cancel_cost', 'sessions.no_show_cost', 'sessions.min_participants',
       'sessions.min_participants_check_hours', 'sessions.max_places_per_person', 'sessions.waiting_list',
       'sessions.waiting_promote_until_minutes', 'sessions.offer_hold_minutes']) then
-    raise exception 'not a booking rule: %', p_key using errcode = '22023';
+    return null; -- not a booking rule: never another setting's value
   end if;
   select * into d from public.setting_definitions where key = p_key;
-  if not found then raise exception 'unknown setting %', p_key; end if;
+  if not found then return null; end if;
   if p_workspace_id is not null and 'workspace' = any (d.scopes) then
     select s.value into v from public.setting_values s
      where s.scope = 'workspace' and s.workspace_id = p_workspace_id and s.key = p_key and s.valid_to is null;
