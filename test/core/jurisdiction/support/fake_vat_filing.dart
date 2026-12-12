@@ -32,6 +32,9 @@ class FakeVatFilingContribution extends VatFilingContribution {
   );
 
   @override
+  String get returnCurrency => 'EUR';
+
+  @override
   Set<FilingSource> get requiredSources => const {FilingSource.declaration};
 
   @override

@@ -101,7 +101,7 @@ void main() {
         expect(state.code, 'sarl');
         await tester.enterText(find.byKey(const ValueKey('legal-identity-capital')), '7500');
         await tester.pumpAndSettle();
-        expect(state.capitalCents, 750000);
+        expect(state.capitalCentsIn('EUR'), 750000);
         expect(state.text.text.replaceAll(RegExp(r'\s'), ' '), 'SARL au capital de 7 500 €');
         expect(find.byKey(const ValueKey('legal-identity-form-preview')), findsOneWidget);
         expect(tester.takeException(), isNull);
@@ -142,7 +142,7 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('legal-identity-form-suggest-use')));
         await tester.pumpAndSettle();
         expect(state.code, 'sarl');
-        expect(state.capitalCents, 750000);
+        expect(state.capitalCentsIn('EUR'), 750000);
         expect(state.text.text.replaceAll(RegExp(r'\s'), ' '), 'SARL au capital de 7 500 €');
         expect(find.byKey(const ValueKey('legal-identity-form-suggestion')), findsNothing);
       });
@@ -180,5 +180,13 @@ void main() {
     });
     expect(legal.legalFormCode, 'sarl');
     expect(legal.shareCapitalCents, 750000);
+  });
+
+  test('#4938 -- a share capital is kept at its currency\'s grain', () {
+    final state = LegalFormState()..capital.text = '7500';
+    expect(state.capitalCentsIn('EUR'), 750000);
+    expect(state.capitalCentsIn('JPY'), 7500);
+    expect(state.capitalCentsIn('BHD'), 7500000);
+    expect(capitalGrainOf(''), 100, reason: 'a capital stored before its currency was, in hundredths');
   });
 }

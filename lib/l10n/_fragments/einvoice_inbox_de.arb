@@ -84,5 +84,7 @@
   "eInvoiceInboxRejected": "Abgelehnt.",
   "@eInvoiceInboxRejected": {
     "description": "#2358 supplier e-invoice inbox"
-  }
+  },
+  "eInvoiceInboxUnknownCurrency": "Die Währung der Rechnung kennt DesKilo nicht, ihre Beträge können nicht gelesen werden.",
+  "eInvoiceInboxTooManyDecimals": "Ein Betrag ({field}) hat mehr Nachkommastellen, als seine Währung zulässt; er wurde nicht gerundet."
 }

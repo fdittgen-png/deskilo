@@ -174,7 +174,7 @@ Object? _recordCell(String column, Object? value, String currencyCode) =>
     switch (value) {
       final Map<Object?, Object?> _ || final List<Object?> _ => jsonEncode(value),
       final int cents when column.endsWith('_cents') =>
-        XlsxAmount(cents / Currencies.minorPerMajor(currencyCode)),
+        XlsxAmount(cents / Currencies.minorPerMajor(currencyCode), digits: Currencies.minorDigits(currencyCode)),
       final String text when _instant.hasMatch(text) =>
         switch (DateTime.tryParse(text)) {
           final instant? => WorkspaceTime.wall(instant),

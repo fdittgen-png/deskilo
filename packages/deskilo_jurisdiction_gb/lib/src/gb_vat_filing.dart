@@ -39,6 +39,9 @@ class GbVatFilingContribution extends VatFilingContribution {
   Set<String> get legalIdentityFields => const {'ukLandTax'};
 
   @override
+  String get returnCurrency => 'GBP'; // #4938
+
+  @override
   Set<FilingSource> get requiredSources => const {
     FilingSource.declaration,
     FilingSource.party,

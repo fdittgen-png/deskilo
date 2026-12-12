@@ -39,6 +39,9 @@ class EsVatFilingContribution extends VatFilingContribution {
   Set<String> get registers => const {'esLibro', 'esSii', 'es347'};
 
   @override
+  String get returnCurrency => 'EUR'; // #4938
+
+  @override
   Set<FilingSource> get requiredSources => const {
     FilingSource.declaration,
     FilingSource.party,

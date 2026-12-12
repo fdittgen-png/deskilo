@@ -70,7 +70,7 @@ class _SetupLegalIdentityStepState
     'legalId': _stored?.legalId ?? '',
     'legalFormOwn': _legal.legalForm,
     'legalFormCode': _legal.legalFormCode,
-    'shareCapital': _legal.shareCapitalCents == null ? '' : '${_legal.shareCapitalCents! ~/ 100}',
+    'shareCapital': _legal.shareCapitalCents == null ? '' : '${_legal.shareCapitalCents! ~/ capitalGrainOf(_legal.shareCapitalCurrency)}',
     'registration': _legal.registration,
     // The structured street starts from the free-text address, as on the
     // legal identity screen, so the owner completes rather than retypes.
@@ -169,7 +169,7 @@ class _SetupLegalIdentityStepState
           legalForm: _draft.legalForm,
           registration: _draft.registration,
           legalFormCode: _form.code,
-          shareCapitalCents: _form.capitalCents,
+          shareCapitalCents: _form.capitalCentsIn(stored.currencyCode), // #4938 the currency's grain
           shareCapitalCurrency: stored.currencyCode,
         ),
         addressWindow: template.addressWindow,

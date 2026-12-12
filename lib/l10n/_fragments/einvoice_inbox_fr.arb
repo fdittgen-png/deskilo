@@ -84,5 +84,7 @@
   "eInvoiceInboxRejected": "Rejetée.",
   "@eInvoiceInboxRejected": {
     "description": "#2358 supplier e-invoice inbox"
-  }
+  },
+  "eInvoiceInboxUnknownCurrency": "La devise de la facture n'est pas connue de DesKilo : ses montants ne peuvent pas être lus.",
+  "eInvoiceInboxTooManyDecimals": "Un montant ({field}) a plus de décimales que sa devise n'en permet ; il n'a pas été arrondi."
 }

@@ -14592,6 +14592,19 @@
   "@eInvoiceInboxTitle": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxTooManyDecimals": "An amount ({field}) has more decimals than its currency allows; it was not rounded.",
+  "@eInvoiceInboxTooManyDecimals": {
+    "description": "#4938 supplier e-invoice inbox: an amount finer than its currency's grain, refused",
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "eInvoiceInboxUnknownCurrency": "The invoice's currency is not one DesKilo knows, so its amounts cannot be read.",
+  "@eInvoiceInboxUnknownCurrency": {
+    "description": "#4938 supplier e-invoice inbox: the document currency (BT-5) is unknown"
+  },
   "eInvoiceInboxUnreadable": "This file is not a UBL or CII invoice the inbox can read.",
   "@eInvoiceInboxUnreadable": {
     "description": "#2358 supplier e-invoice inbox"
@@ -65881,6 +65894,10 @@
   "vatDeclFilingBn": "Enter the GST/HST business number of the workspace with its RT account (123456789 RT0001): the file names it.",
   "@vatDeclFilingBn": {
     "description": "#2361 VAT filing files: vatDeclFilingBn"
+  },
+  "vatDeclFilingCurrency": "The return is filed in the country's own currency, and these figures are in another; DesKilo does not convert them.",
+  "@vatDeclFilingCurrency": {
+    "description": "#4938: a VAT return or register refused because its figures are not in the country's currency"
   },
   "vatDeclFilingDeclarant": "The declarant needs both a valid codice fiscale and a codice carica from 1 to 9 or 11 to 15.",
   "@vatDeclFilingDeclarant": {

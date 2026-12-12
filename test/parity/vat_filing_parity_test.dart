@@ -47,8 +47,9 @@ VatDeclarationLine _line(
 VatDeclaration _declaration(
   DateTime start,
   DateTime end,
-  List<VatDeclarationLine> lines,
-) => VatDeclaration(
+  List<VatDeclarationLine> lines, {
+  String currency = 'EUR',
+}) => VatDeclaration(
   id: 'parity-declaration',
   workspaceId: 'parity-workspace',
   periodStart: start,
@@ -57,7 +58,7 @@ VatDeclaration _declaration(
   lines: lines,
   totalNetCents: 0,
   totalVatCents: 0,
-  currency: 'EUR',
+  currency: currency,
   invoiceCount: 1,
   createdAt: DateTime.utc(2026, 10, 2),
   number: 'PARITY-1',
@@ -258,7 +259,7 @@ List<_Case> _cases() {
       ));
     }
 
-    final month = _declaration(
+    final month = _declaration(currency: _currencyOf(c.party.countryCode), 
       DateTime(2026, 3),
       DateTime(2026, 3, 31),
       _owing(c.rates),
@@ -266,21 +267,21 @@ List<_Case> _cases() {
     add('month', month);
     add(
       'quarter',
-      _declaration(DateTime(2026, 7), DateTime(2026, 9, 30), _owing(c.rates)),
+      _declaration(currency: _currencyOf(c.party.countryCode), DateTime(2026, 7), DateTime(2026, 9, 30), _owing(c.rates)),
     );
     add(
       'credit',
-      _declaration(DateTime(2026, 2), DateTime(2026, 2, 28), _credit(c.rates)),
+      _declaration(currency: _currencyOf(c.party.countryCode), DateTime(2026, 2), DateTime(2026, 2, 28), _credit(c.rates)),
     );
     add(
       'empty',
-      _declaration(DateTime(2026, 4), DateTime(2026, 4, 30), const []),
+      _declaration(currency: _currencyOf(c.party.countryCode), DateTime(2026, 4), DateTime(2026, 4, 30), const []),
     );
     // The refusals: the whole year is no monthly or quarterly period, and a
     // party with no identification at all.
     add(
       'year_refused',
-      _declaration(DateTime(2026), DateTime(2026, 12, 31), _owing(c.rates)),
+      _declaration(currency: _currencyOf(c.party.countryCode), DateTime(2026), DateTime(2026, 12, 31), _owing(c.rates)),
     );
     add(
       'unidentified_refused',
@@ -333,14 +334,14 @@ List<_Case> _cases() {
     (
       name: 'ch_bad_uid_refused',
       country: 'CH',
-      declaration: quarter,
+      declaration: _inCurrency(quarter, 'CHF'),
       party: with_(_countries['CH']!.party, vatId: 'CHE-123.456.789'),
       facts: const VatFilingFacts(),
     ),
     (
       name: 'ca_quebec_qst',
       country: 'CA',
-      declaration: _declaration(
+      declaration: _declaration(currency: 'CAD', 
         DateTime(2026, 7),
         DateTime(2026, 9, 30),
         _quebec(),
@@ -351,14 +352,14 @@ List<_Case> _cases() {
     (
       name: 'ca_bad_business_number_refused',
       country: 'CA',
-      declaration: quarter,
+      declaration: _inCurrency(quarter, 'CAD'),
       party: with_(_countries['CA']!.party, vatId: '123456789'),
       facts: const VatFilingFacts(),
     ),
     (
       name: 'gb_bad_vrn_refused',
       country: 'GB',
-      declaration: quarter,
+      declaration: _inCurrency(quarter, 'GBP'),
       party: with_(_countries['GB']!.party, vatId: 'GB12'),
       facts: const VatFilingFacts(),
     ),
@@ -439,3 +440,10 @@ void main() {
     );
   });
 }
+
+/// #4938 -- the currency a country's return is filed in, so each case declares in it.
+String _currencyOf(String country) => const {'GB': 'GBP', 'CH': 'CHF', 'CA': 'CAD'}[country] ?? 'EUR';
+
+/// #4938 -- [d] declared in [currency], so a case refused for its party keeps that reason.
+VatDeclaration _inCurrency(VatDeclaration d, String currency) =>
+    _declaration(d.periodStart, d.periodEnd, d.lines, currency: currency);

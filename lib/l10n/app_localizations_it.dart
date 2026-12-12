@@ -11145,6 +11145,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get eInvoiceInboxTitle => 'Fatture dei fornitori';
 
   @override
+  String eInvoiceInboxTooManyDecimals(String field) {
+    return 'Un importo ($field) ha più decimali di quanti ne consenta la sua valuta; non è stato arrotondato.';
+  }
+
+  @override
+  String get eInvoiceInboxUnknownCurrency =>
+      'DesKilo non conosce la valuta della fattura, quindi non può leggerne gli importi.';
+
+  @override
   String get eInvoiceInboxUnreadable =>
       'Questo file non è una fattura UBL o CII che la casella possa leggere.';
 
@@ -51220,6 +51229,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get vatDeclFilingBn =>
       'Inserisca il numero d\'impresa GST/HST dello spazio con il conto RT (123456789 RT0001): il file lo riporta.';
+
+  @override
+  String get vatDeclFilingCurrency =>
+      'La dichiarazione si presenta nella valuta del paese e questi importi sono in un\'altra; DesKilo non li converte.';
 
   @override
   String get vatDeclFilingDeclarant =>

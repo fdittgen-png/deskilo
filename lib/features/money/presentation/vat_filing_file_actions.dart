@@ -95,6 +95,7 @@ String vatFilingProblemText(AppLocalizations l10n, VatFilingFileProblem p) =>
       VatFilingFileProblem.negativeAmount => l10n.vatDeclFilingNegative,
       VatFilingFileProblem.annualVolume => l10n.vatDeclFilingAnnualVolume,
       VatFilingFileProblem.exoneratedBySii => l10n.vatRegister347Sii,
+      VatFilingFileProblem.currency => l10n.vatDeclFilingCurrency,
     };
 
 /// What the file of [save]'s country asks beyond the settings (the add-on

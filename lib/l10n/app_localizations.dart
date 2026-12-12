@@ -17396,6 +17396,18 @@ abstract class AppLocalizations {
   /// **'Supplier invoices'**
   String get eInvoiceInboxTitle;
 
+  /// #4938 supplier e-invoice inbox: an amount finer than its currency's grain, refused
+  ///
+  /// In en, this message translates to:
+  /// **'An amount ({field}) has more decimals than its currency allows; it was not rounded.'**
+  String eInvoiceInboxTooManyDecimals(String field);
+
+  /// #4938 supplier e-invoice inbox: the document currency (BT-5) is unknown
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice\'s currency is not one DesKilo knows, so its amounts cannot be read.'**
+  String get eInvoiceInboxUnknownCurrency;
+
   /// #2358 supplier e-invoice inbox
   ///
   /// In en, this message translates to:
@@ -80850,6 +80862,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the GST/HST business number of the workspace with its RT account (123456789 RT0001): the file names it.'**
   String get vatDeclFilingBn;
+
+  /// #4938: a VAT return or register refused because its figures are not in the country's currency
+  ///
+  /// In en, this message translates to:
+  /// **'The return is filed in the country\'s own currency, and these figures are in another; DesKilo does not convert them.'**
+  String get vatDeclFilingCurrency;
 
   /// #2363 VAT filing files (ES, IT): vatDeclFilingDeclarant
   ///

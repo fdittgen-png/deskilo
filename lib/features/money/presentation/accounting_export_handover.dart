@@ -28,6 +28,7 @@ extension ReadableHandoverExport on AccountingExportRun {
     return readableHandoverFiles(
       GobdRequest(
         supplierName: company.name,
+            currency: workspace.currencyCode, // #4938
         supplierLocation: workspace.address,
         dayOf: workspaceDayOf,
         from: DateTime(year),

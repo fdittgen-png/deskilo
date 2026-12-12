@@ -44,10 +44,12 @@ class XlsxDate {
   final DateTime value;
 }
 
-/// #2861 — a money amount, written as a number with two decimals.
+/// #2861 — a money amount, written as a number with its currency's decimals: [digits] is 2 for the euro, 0 for the
+/// yen, 3 for the Bahraini dinar (#4938).
 class XlsxAmount {
-  const XlsxAmount(this.value);
+  const XlsxAmount(this.value, {this.digits = 2});
   final num value;
+  final int digits;
 }
 
 /// Builds the workbook bytes, ready for the [FileSaver] seam.
@@ -62,7 +64,10 @@ Uint8List buildXlsx(List<XlsxSheet> sheets) {
   add('_rels/.rels', _rootRels);
   add('xl/workbook.xml', _workbook(sheets));
   add('xl/_rels/workbook.xml.rels', _workbookRels(sheets.length));
-  add('xl/styles.xml', _styles);
+  // #4938 -- the 0- and 3-decimal amount styles only where such an amount is: a workbook of 2-decimal amounts is as
+  // it always was.
+  final otherDigits = sheets.any((s) => s.rows.any((r) => r.any((v) => v is XlsxAmount && v.digits != 2)));
+  add('xl/styles.xml', otherDigits ? _stylesWithDigits : _styles);
   for (var i = 0; i < sheets.length; i++) {
     add('xl/worksheets/sheet${i + 1}.xml', _worksheet(sheets[i]));
   }
@@ -103,6 +108,13 @@ const _amount = 4;
 const _total = 5;
 const _totalAmount = 6;
 
+/// #4938 -- the style of an amount (or a total of amounts) with [digits] decimals; 2 is the workbook's own.
+int _amountStyle(int digits, {bool total = false}) => switch (digits) {
+  0 => total ? 8 : 7,
+  3 => total ? 10 : 9,
+  _ => total ? _totalAmount : _amount,
+};
+
 /// Days since Excel's epoch (1899-12-30) at [d]'s wall-clock time.
 num _serial(DateTime d) =>
     DateTime.utc(d.year, d.month, d.day, d.hour, d.minute, d.second,
@@ -121,7 +133,7 @@ String _cell(String ref, Object? value) => switch (value) {
       final bool b => '<c r="$ref" t="b"><v>${b ? 1 : 0}</v></c>',
       final DateTime d => '<c r="$ref" s="$_dateTime"><v>${_serial(d)}</v></c>',
       final XlsxDate d => '<c r="$ref" s="$_date"><v>${_serial(d.value)}</v></c>',
-      final XlsxAmount a => '<c r="$ref" s="$_amount"><v>${a.value}</v></c>',
+      final XlsxAmount a => '<c r="$ref" s="${_amountStyle(a.digits)}"><v>${a.value}</v></c>',
       _ => _text(ref, value.toString()),
     };
 
@@ -173,7 +185,8 @@ String _totalsRow(XlsxSheet sheet, String label) {
             : s,
       );
       final column = _column(c);
-      cells.write('<c r="$ref" s="$_totalAmount"><f>SUBTOTAL(109,'
+      final digits = sheet.rows.skip(1).map((row) => c < row.length ? row[c] : null).whereType<XlsxAmount>().first.digits;
+      cells.write('<c r="$ref" s="${_amountStyle(digits, total: true)}"><f>SUBTOTAL(109,'
           '${column}2:$column${sheet.rows.length})</f>'
           '<v>${num.parse(sum.toStringAsFixed(6))}</v></c>');
     } else if (!labelled) {
@@ -322,6 +335,48 @@ const _styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" '
     'applyFont="1"/>'
     '<xf numFmtId="4" fontId="1" fillId="0" borderId="0" xfId="0" '
+    'applyFont="1" applyNumberFormat="1"/>'
+    '</cellXfs>'
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/>'
+    '</cellStyles></styleSheet>';
+
+/// #4938 -- [_styles] with the amounts of 0 decimals (7, totals 8: #,##0) and of 3 (9, totals 10: #,##0.000).
+const _stylesWithDigits = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/'
+    '2006/main">'
+    '<numFmts count="3"><numFmt numFmtId="164" formatCode="yyyy-mm-dd hh:mm"/>'
+    '<numFmt numFmtId="165" formatCode="yyyy-mm-dd"/>'
+    '<numFmt numFmtId="166" formatCode="#,##0.000"/></numFmts>'
+    '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font>'
+    '<font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'
+    '<fills count="3"><fill><patternFill patternType="none"/></fill>'
+    '<fill><patternFill patternType="gray125"/></fill>'
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFE8EEF4"/>'
+    '<bgColor indexed="64"/></patternFill></fill></fills>'
+    '<borders count="1"><border/></borders>'
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" '
+    'borderId="0"/></cellStyleXfs>'
+    '<cellXfs count="11">'
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" '
+    'applyFont="1" applyFill="1"/>'
+    '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" '
+    'applyNumberFormat="1"/>'
+    '<xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" '
+    'applyNumberFormat="1"/>'
+    '<xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" '
+    'applyNumberFormat="1"/>'
+    '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" '
+    'applyFont="1"/>'
+    '<xf numFmtId="4" fontId="1" fillId="0" borderId="0" xfId="0" '
+    'applyFont="1" applyNumberFormat="1"/>'
+    '<xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" '
+    'applyNumberFormat="1"/>'
+    '<xf numFmtId="3" fontId="1" fillId="0" borderId="0" xfId="0" '
+    'applyFont="1" applyNumberFormat="1"/>'
+    '<xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" '
+    'applyNumberFormat="1"/>'
+    '<xf numFmtId="166" fontId="1" fillId="0" borderId="0" xfId="0" '
     'applyFont="1" applyNumberFormat="1"/>'
     '</cellXfs>'
     '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/>'

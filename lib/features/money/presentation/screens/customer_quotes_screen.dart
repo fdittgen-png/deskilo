@@ -138,7 +138,7 @@ class _QuotesTable extends StatelessWidget {
     // never a sum's)
     String amount(CustomerQuote q) => switch (q.shown?.totals) {
       final totals? => quoteAmount(context, totals),
-      null => switch ([for (final line in q.draft?.lines ?? const <StandaloneLine>[]) quoteLineNetMinor(line)]) {
+      null => switch ([for (final line in q.draft?.lines ?? const <StandaloneLine>[]) quoteLineNetMinor(line, appFormatOf(context).currencyCode)]) {
         final nets when nets.isNotEmpty && !nets.contains(null) => l10n.quoteNetSoFar(
           appFormatOf(context).money(nets.fold<int>(0, (a, b) => a + b!), currency: appFormatOf(context).currencyCode),
         ),

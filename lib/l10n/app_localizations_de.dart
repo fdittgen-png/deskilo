@@ -11175,6 +11175,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eInvoiceInboxTitle => 'Lieferantenrechnungen';
 
   @override
+  String eInvoiceInboxTooManyDecimals(String field) {
+    return 'Ein Betrag ($field) hat mehr Nachkommastellen, als seine Währung zulässt; er wurde nicht gerundet.';
+  }
+
+  @override
+  String get eInvoiceInboxUnknownCurrency =>
+      'Die Währung der Rechnung kennt DesKilo nicht, ihre Beträge können nicht gelesen werden.';
+
+  @override
   String get eInvoiceInboxUnreadable =>
       'Diese Datei ist keine UBL- oder CII-Rechnung, die der Eingang lesen kann.';
 
@@ -51323,6 +51332,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get vatDeclFilingBn =>
       'Tragen Sie die GST/HST-Geschäftsnummer des Arbeitsbereichs mit RT-Konto ein (123456789 RT0001): die Datei nennt sie.';
+
+  @override
+  String get vatDeclFilingCurrency =>
+      'Die Erklärung wird in der Landeswährung abgegeben, diese Beträge sind in einer anderen; DesKilo rechnet sie nicht um.';
 
   @override
   String get vatDeclFilingDeclarant =>

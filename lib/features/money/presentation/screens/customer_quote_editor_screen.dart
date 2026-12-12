@@ -335,7 +335,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
       for (final line in _form.doc.toLines(context))
         if (line.description.trim().isNotEmpty || line.quantity.isNotEmpty) line,
     ];
-    final nets = [for (final line in lines) quoteLineNetMinor(line)];
+    final nets = [for (final line in lines) quoteLineNetMinor(line, currency)];
     return [
       for (final (i, line) in lines.indexed)
         if (nets[i] case final net?)

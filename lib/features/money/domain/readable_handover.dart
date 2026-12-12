@@ -316,6 +316,6 @@ Map<String, List<int>> readableHandoverFiles(
   return {
     _readmePath: utf8.encode(_readme(r, tables, location)),
     for (final t in tables)
-      '$_handoverFolder/${t.url}': utf8.encode(gobdTableCsv(t, r.dayOf)),
+      '$_handoverFolder/${t.url}': utf8.encode(gobdTableCsv(t, r.dayOf, currency: r.currency)),
   };
 }

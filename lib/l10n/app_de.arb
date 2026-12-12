@@ -6359,6 +6359,8 @@
   "@eInvoiceInboxTitle": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxTooManyDecimals": "Ein Betrag ({field}) hat mehr Nachkommastellen, als seine Währung zulässt; er wurde nicht gerundet.",
+  "eInvoiceInboxUnknownCurrency": "Die Währung der Rechnung kennt DesKilo nicht, ihre Beträge können nicht gelesen werden.",
   "eInvoiceInboxUnreadable": "Diese Datei ist keine UBL- oder CII-Rechnung, die der Eingang lesen kann.",
   "@eInvoiceInboxUnreadable": {
     "description": "#2358 supplier e-invoice inbox"
@@ -29537,6 +29539,7 @@
   "@vatDeclFilingBn": {
     "description": "#2361 VAT filing files: vatDeclFilingBn"
   },
+  "vatDeclFilingCurrency": "Die Erklärung wird in der Landeswährung abgegeben, diese Beträge sind in einer anderen; DesKilo rechnet sie nicht um.",
   "vatDeclFilingDeclarant": "Der Erklärende braucht einen gültigen codice fiscale und einen codice carica von 1 bis 9 oder 11 bis 15.",
   "@vatDeclFilingDeclarant": {
     "description": "#2363 VAT filing files (ES, IT): vatDeclFilingDeclarant"

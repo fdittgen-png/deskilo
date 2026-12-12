@@ -11068,6 +11068,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eInvoiceInboxTitle => 'Supplier invoices';
 
   @override
+  String eInvoiceInboxTooManyDecimals(String field) {
+    return 'An amount ($field) has more decimals than its currency allows; it was not rounded.';
+  }
+
+  @override
+  String get eInvoiceInboxUnknownCurrency =>
+      'The invoice\'s currency is not one DesKilo knows, so its amounts cannot be read.';
+
+  @override
   String get eInvoiceInboxUnreadable =>
       'This file is not a UBL or CII invoice the inbox can read.';
 
@@ -50746,6 +50755,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get vatDeclFilingBn =>
       'Enter the GST/HST business number of the workspace with its RT account (123456789 RT0001): the file names it.';
+
+  @override
+  String get vatDeclFilingCurrency =>
+      'The return is filed in the country\'s own currency, and these figures are in another; DesKilo does not convert them.';
 
   @override
   String get vatDeclFilingDeclarant =>

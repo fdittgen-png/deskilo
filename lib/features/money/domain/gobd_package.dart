@@ -78,7 +78,11 @@ class GobdRequest {
     this.taxRates = const [],
     this.vouchers = const {},
     this.procedure = const {},
+    this.currency = 'EUR',
   });
+
+  /// #4938 -- the books' currency: every amount is written, and its column declared, at its grain.
+  final String currency;
 
   final String supplierName;
   final String supplierLocation;
@@ -119,7 +123,7 @@ Map<String, List<int>> buildGobdPackage(GobdRequest r) {
   return {
     _gobdIndexFileName: utf8.encode(_gobdIndexXml(r, tables)),
     gobdDtdFileName: utf8.encode(gobdDtd),
-    for (final t in tables) t.url: utf8.encode(gobdTableCsv(t, r.dayOf)),
+    for (final t in tables) t.url: utf8.encode(gobdTableCsv(t, r.dayOf, currency: r.currency)),
     for (final files in r.vouchers.values) ...files,
     ...r.procedure,
   };
@@ -132,21 +136,20 @@ String _day(DateTime d) => dmy(d, separator: '.');
 /// The cell of [value] in a column of [type]: text quoted with its quotes
 /// doubled and control characters as spaces, an amount in cents as a comma
 /// decimal with two places, a date as DD.MM.YYYY, nothing for null.
-String _cell(Object? value, GobdType type, DateTime Function(DateTime) dayOf) {
+String _cell(Object? value, GobdType type, DateTime Function(DateTime) dayOf, String currency) {
   if (value == null) return '';
   return switch (type) {
     GobdType.text =>
       '"${'$value'.replaceAll(RegExp(r'[\x00-\x1F\x7F]+'), ' ').replaceAll('"', '""')}"',
-    GobdType.amount => _cents(value as int),
+    GobdType.amount => minorToText(value as int, currency, decimalSeparator: ','), // #4938 the currency's grain
     GobdType.number => '$value',
     GobdType.percent => _rate(value as double),
     GobdType.date => _day(dayOf(value as DateTime)),
   };
 }
 
-/// An amount in cents as a comma decimal with two places, '-' when
-/// negative: the index declares every amount column with Accuracy 2,
-/// whatever the document's currency.
+/// A rate's hundredths as a comma decimal with two places, '-' when negative: the index declares every percent column
+/// with Accuracy 2.
 String _cents(int cents) {
   final sign = cents < 0 ? '-' : '';
   final abs = cents.abs();
@@ -157,9 +160,9 @@ String _cents(int cents) {
 String _rate(double p) => _cents((p * 100).round());
 
 /// [t]'s rows, `;`-separated and CRLF-terminated, as the index declares.
-String gobdTableCsv(GobdTable t, DateTime Function(DateTime) dayOf) => [
+String gobdTableCsv(GobdTable t, DateTime Function(DateTime) dayOf, {String currency = 'EUR'}) => [
   for (final row in t.rows)
-    '${[for (final (i, c) in t.columns.indexed) _cell(row[i], c.type, dayOf)].join(';')}\r\n',
+    '${[for (final (i, c) in t.columns.indexed) _cell(row[i], c.type, dayOf, currency)].join(';')}\r\n',
 ].join();
 
 String _x(String text) => text
@@ -168,9 +171,10 @@ String _x(String text) => text
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 
-String _type(GobdType type) => switch (type) {
+String _type(GobdType type, String currency) => switch (type) {
   GobdType.text => '<AlphaNumeric/>',
-  GobdType.amount ||
+  // #4938 -- an amount column is as precise as the books' currency (0 for JPY, 3 for BHD)
+  GobdType.amount => '<Numeric><Accuracy>${Currencies.minorDigits(currency)}</Accuracy></Numeric>',
   GobdType.percent => '<Numeric><Accuracy>2</Accuracy></Numeric>',
   GobdType.number => '<Numeric/>',
   GobdType.date => '<Date><Format>$_d</Format></Date>',
@@ -215,7 +219,7 @@ String _gobdIndexXml(GobdRequest r, List<GobdTable> tables) {
       b.write(
         '        <$tag><Name>${_x(c.name)}</Name>'
         '<Description>${_x(c.description)}</Description>'
-        '${_type(c.type)}</$tag>\r\n',
+        '${_type(c.type, r.currency)}</$tag>\r\n',
       );
     }
     for (final (columns, table) in t.foreignKeys) {

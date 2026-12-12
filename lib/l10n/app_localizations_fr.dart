@@ -11197,6 +11197,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get eInvoiceInboxTitle => 'Factures fournisseurs';
 
   @override
+  String eInvoiceInboxTooManyDecimals(String field) {
+    return 'Un montant ($field) a plus de décimales que sa devise n\'en permet ; il n\'a pas été arrondi.';
+  }
+
+  @override
+  String get eInvoiceInboxUnknownCurrency =>
+      'La devise de la facture n\'est pas connue de DesKilo : ses montants ne peuvent pas être lus.';
+
+  @override
   String get eInvoiceInboxUnreadable =>
       'Ce fichier n’est pas une facture UBL ou CII que la boîte peut lire.';
 
@@ -51379,6 +51388,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get vatDeclFilingBn =>
       'Saisissez le numéro d\'entreprise de TPS/TVH de l\'espace avec son compte RT (123456789 RT0001) : le fichier le mentionne.';
+
+  @override
+  String get vatDeclFilingCurrency =>
+      'La déclaration se dépose dans la monnaie du pays, et ces montants sont dans une autre ; DesKilo ne les convertit pas.';
 
   @override
   String get vatDeclFilingDeclarant =>

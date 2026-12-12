@@ -6359,6 +6359,8 @@
   "@eInvoiceInboxTitle": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxTooManyDecimals": "Un importo ({field}) ha più decimali di quanti ne consenta la sua valuta; non è stato arrotondato.",
+  "eInvoiceInboxUnknownCurrency": "DesKilo non conosce la valuta della fattura, quindi non può leggerne gli importi.",
   "eInvoiceInboxUnreadable": "Questo file non è una fattura UBL o CII che la casella possa leggere.",
   "@eInvoiceInboxUnreadable": {
     "description": "#2358 supplier e-invoice inbox"
@@ -29537,6 +29539,7 @@
   "@vatDeclFilingBn": {
     "description": "#2361 VAT filing files: vatDeclFilingBn"
   },
+  "vatDeclFilingCurrency": "La dichiarazione si presenta nella valuta del paese e questi importi sono in un'altra; DesKilo non li converte.",
   "vatDeclFilingDeclarant": "Il dichiarante richiede un codice fiscale valido e un codice carica da 1 a 9 o da 11 a 15.",
   "@vatDeclFilingDeclarant": {
     "description": "#2363 VAT filing files (ES, IT): vatDeclFilingDeclarant"

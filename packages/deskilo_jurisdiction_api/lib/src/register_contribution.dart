@@ -151,6 +151,9 @@ enum RegisterProblem {
   /// The space keeps its books through the immediate-supply system and files
   /// no such list.
   exoneratedByImmediateSupply,
+
+  /// #4938 -- a document is not in the register's own currency (Verifactu: EUR); refused, never converted.
+  currency,
 }
 
 class RegisterRefusal implements Exception {

@@ -47,7 +47,7 @@ VatDeclarationLine _line(
   direction: direction,
 );
 
-VatDeclaration _declaration(DateTime start, DateTime end, double rate) =>
+VatDeclaration _declaration(DateTime start, DateTime end, double rate, {String currency = 'EUR'}) =>
     VatDeclaration(
       id: 'd',
       workspaceId: 'w',
@@ -60,14 +60,14 @@ VatDeclaration _declaration(DateTime start, DateTime end, double rate) =>
       ],
       totalNetCents: 0,
       totalVatCents: 0,
-      currency: 'EUR',
+      currency: currency,
       invoiceCount: 1,
       createdAt: DateTime.utc(2026, 10, 2),
       number: 'ROW-1',
     );
 
-VatDeclaration _month(double rate) =>
-    _declaration(DateTime(2026, 3), DateTime(2026, 3, 31), rate);
+VatDeclaration _month(double rate, {String currency = 'EUR'}) =>
+    _declaration(DateTime(2026, 3), DateTime(2026, 3, 31), rate, currency: currency);
 
 VatFilingParty _party(
   String country, {
@@ -160,17 +160,17 @@ void main() {
           ),
           'GB no VRN': (
             party: _party('GB'),
-            d: _month(20),
+            d: _month(20, currency: 'GBP'),
             facts: const VatFilingFacts(),
           ),
           'CH bad UID': (
             party: _party('CH', vatId: 'CHE-123.456.789'),
-            d: _month(8.1),
+            d: _month(8.1, currency: 'CHF'),
             facts: const VatFilingFacts(),
           ),
           'CA bad business number': (
             party: _party('CA', vatId: '123456789'),
-            d: _month(5),
+            d: _month(5, currency: 'CAD'),
             facts: const VatFilingFacts(),
           ),
           'ES no VAT id': (
@@ -254,7 +254,7 @@ void main() {
     test('GB: the CSV keeps its CRLF', () async {
       await check(
         _party('GB', vatId: 'GB123456789'),
-        _month(20),
+        _month(20, currency: 'GBP'),
         const VatFilingFacts(),
         (bytes) {
           final text = latin1.decode(bytes);
@@ -332,6 +332,34 @@ void main() {
           reason: 'the first snapshot writes the same bytes again',
         );
       });
+    }
+  });
+
+  group('#4938 -- a return is filed in its own currency: one in another is refused, never converted', () {
+    for (final (country, vatId) in [
+      ('DE', 'DE123456789'),
+      ('FR', 'FR40303265045'),
+      ('IT', 'IT12345678903'),
+      ('GB', 'GB123456789'),
+      ('CH', 'CHE-123.456.788'),
+      ('CA', '123456789RT0001'),
+      ('ES', 'ESB12345674'),
+    ]) {
+      for (final currency in ['JPY', 'BHD']) {
+        test('$country: a $currency declaration', () async {
+          final saver = _Saver();
+          VatFilingFileException? thrown;
+          try {
+            await _save(saver, _party(country, vatId: vatId))(
+              _declaration(DateTime(2026, 3), DateTime(2026, 3, 31), 20, currency: currency),
+            );
+          } on VatFilingFileException catch (e) {
+            thrown = e;
+          }
+          expect(thrown?.problem, VatFilingFileProblem.currency);
+          expect(saver.calls, isEmpty);
+        });
+      }
     }
   });
 }

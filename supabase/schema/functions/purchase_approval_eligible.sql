@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.purchase_approval_eligible(p_workspace_id uuid
 AS $function$
   select d.id, d.created_datetime, d.revision,
          (not maker.is_maker or totals.gross_cents < coalesce(
-           (public.setting_value(p_workspace_id, 'purchase.single_approval_below_units') #>> '{}')::bigint, 0) * 100),
+           (public.setting_value(p_workspace_id, 'purchase.single_approval_below_units') #>> '{}')::bigint, 0) * power(10, public.currency_minor_digits((select w.currency_code from public.workspaces w where w.id = p_workspace_id)))::bigint),
          not maker.is_maker, totals.gross_cents
     from public.purchase_documents d
     cross join lateral (select coalesce(sum(l.gross_cents), 0)::bigint as gross_cents
@@ -17,5 +17,5 @@ AS $function$
                                or coalesce(d.submitted_by_member_id = p_member_id, false) as is_maker) maker
    where d.workspace_id = p_workspace_id and d.kind = 'bill' and d.state = 'pending'
      and (not maker.is_maker or totals.gross_cents < coalesce(
-       (public.setting_value(p_workspace_id, 'purchase.single_approval_below_units') #>> '{}')::bigint, 0) * 100)
+       (public.setting_value(p_workspace_id, 'purchase.single_approval_below_units') #>> '{}')::bigint, 0) * power(10, public.currency_minor_digits((select w.currency_code from public.workspaces w where w.id = p_workspace_id)))::bigint)
 $function$

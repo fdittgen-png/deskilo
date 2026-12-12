@@ -43,6 +43,9 @@ enum VatFilingFileProblem {
   /// A Spanish space that keeps its books through SII files no modelo 347:
   /// the AEAT has its invoices already.
   exoneratedBySii,
+
+  /// #4938 -- the declaration is not in the return's own currency (EUR, GBP, CHF, CAD): refused, never converted.
+  currency,
 }
 
 class VatFilingFileException implements Exception {

@@ -216,7 +216,7 @@ export const INSTRUCTIONS = [
   "To book a whole morning, afternoon or working day, call deskilo_get_capabilities once for booking_periods (morning, afternoon, full_day, each with its exact local from/to), then pass date (YYYY-MM-DD) and period to deskilo_create_reservation instead of computing times: the workspace applies its own hours exactly.",
   "A person's favourite places: deskilo_list_my_favorites lists them with their ids; to book one, pass its id to deskilo_create_reservation (seat_id, desk_id, office_id or level_id by its kind) with date and period. Mark or unmark a favourite with deskilo_set_favorite and rate a place 0-5 stars with deskilo_rate_place only when the person asks.",
   "Only when the person explicitly asks to SEE a place (image, picture, plan, map), call deskilo_get_place with include_image true; otherwise describe it in words.",
-  "Amounts are integer minor units (cents) with a separate currency; divide by 100 to show them.",
+  "Amounts are integer minor units of their currency, given beside them; divide by 10^digits of that currency to show them: 100 for EUR, 1 for JPY, 1000 for BHD.",
   "For every write, generate a new random UUID as request_id. Reuse the same request_id with the same arguments only to retry that same intent: it never acts twice.",
   "Read the status of every answer: completed = done; pending_validation = submitted, NOT done yet, a validator decides; requires_confirmation = nothing happened yet, the person must confirm in the DesKilo app, then call the same tool again with the same request_id and arguments; anything else = not done, and the first text says why and what to do next.",
   "When a tool is missing or refused, deskilo_get_capabilities says what this assistant may do in that workspace.",
