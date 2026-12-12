@@ -129,7 +129,7 @@ void main() {
             .writeAsStringSync(text);
     const header = '// SPDX-License-Identifier: AGPL-3.0-or-later\n//\n';
     write('.github/workflows/quality.yml',
-        'run: flutter test --coverage\nrun: supabase test db\n'
+        'run: flutter test --coverage\nrun: bash scripts/pgtap_run.sh\n'
         'working-directory: packages/deskilo_push\n'
         'working-directory: packages/deskilo_document_model\n'
         'working-directory: packages/deskilo_document_pdf\n'

@@ -34,6 +34,12 @@ const _legs = {
 const _sha = r'${{ steps.source.outputs.sha }}';
 const _prOnly = r"${{ github.event_name == 'pull_request' }}";
 
+/// The quality workflow's one exception: a superseded pull request (not a
+/// milestone/* train) and a superseded dispatch on the same ref (never on
+/// master or milestone/*). A push and the nightly are never cancelled.
+const _qualityCancel =
+    r"${{ (github.event_name == 'pull_request' && !startsWith(github.head_ref, 'milestone/')) || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/master' && !startsWith(github.ref, 'refs/heads/milestone/')) }}";
+
 /// #3584, #3750 — pushes to one ref share a group, so of several waiting
 /// merges only the newest runs; the run in flight finishes. The group keeps
 /// the nightly and a dispatched run apart, so a waiting push never takes
@@ -203,7 +209,9 @@ void main() {
       // #3750: a push is never cancelled. A master run the next merge
       // cancelled marked its commit as failed although nothing had failed
       // (its summary jobs run after a cancellation and report a failure).
-      expect(block['cancel-in-progress'], anyOf(isFalse, _prOnly),
+      expect(
+          block['cancel-in-progress'],
+          stem == 'quality' ? _qualityCancel : anyOf(isFalse, _prOnly),
           reason: '$stem: only a superseded pull request may be cancelled; '
               'a cancelled push marks its commit as failed, and a bare '
               '`true` cancels a dispatch or a release someone started on '

@@ -21721,6 +21721,7 @@
       }
     }
   },
+  "sessionBookingJoinedUnnumbered": "È in lista d'attesa. Sarà avvisato se si libera un posto.",
   "sessionBookingKeep": "Tenere il posto",
   "@sessionBookingKeep": {
     "description": "#3632 the booking page"
@@ -21779,6 +21780,7 @@
       }
     }
   },
+  "sessionBookingWaitingUnnumbered": "In lista d'attesa",
   "sessionBookingYouAreIn": "Ha un posto",
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"

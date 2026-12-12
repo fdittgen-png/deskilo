@@ -58731,6 +58731,12 @@ abstract class AppLocalizations {
   /// **'{position, plural, one{You are on the waiting list, number {position}. You are told if a place frees up.} other{You are on the waiting list, number {position}. You are told if a place frees up.}}'**
   String sessionBookingJoined(int position);
 
+  /// #4804 the booking page: joined a waiting list, the position not known
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the waiting list. You are told if a place frees up.'**
+  String get sessionBookingJoinedUnnumbered;
+
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
@@ -58802,6 +58808,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{position, plural, one{On the waiting list, number {position}} other{On the waiting list, number {position}}}'**
   String sessionBookingWaitingAt(int position);
+
+  /// #4804 the booking page: a person on a class's waiting list whose position is not known
+  ///
+  /// In en, this message translates to:
+  /// **'On the waiting list'**
+  String get sessionBookingWaitingUnnumbered;
 
   /// #3632 the booking page
   ///

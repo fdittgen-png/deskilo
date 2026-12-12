@@ -25,6 +25,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../../core/ui/kit/records_table.dart';
 import '../../../core/ui/open_modal.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../money/presentation/widgets/session_holdings_button.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myMemberProvider;
 import '../application/session_booking_commands.dart';
@@ -226,7 +227,7 @@ class _SessionAct extends ConsumerWidget {
     final booking = mine;
     return switch (booking?.state) {
       SessionBookingState.booked || SessionBookingState.held => l10n.sessionBookingYouAreIn,
-      SessionBookingState.waiting => l10n.sessionBookingWaitingAt(booking?.waitingPosition ?? 0),
+      SessionBookingState.waiting => sessionWaitingText(l10n, booking?.waitingPosition),
       SessionBookingState.offered => l10n.sessionBookingHeldForYou(
         businessClockFormatOf(context).time(booking?.offeredUntil ?? session.startsAt),
       ),
@@ -302,7 +303,7 @@ class _SessionAct extends ConsumerWidget {
           ..invalidate(upcomingSessionsProvider(workspaceId))
           ..invalidate(memberSessionBookingsProvider((workspaceId: workspaceId, memberId: memberId)));
         AppSnack.success(context, switch (answer.state) {
-          SessionBookingState.waiting => l10n.sessionBookingJoined(answer.waitingPosition ?? 0),
+          SessionBookingState.waiting => sessionWaitingText(l10n, answer.waitingPosition, joined: true),
           SessionBookingState.cancelled => answer.late ? l10n.sessionBookingCancelledLate : l10n.sessionBookingCancelled,
           _ => l10n.sessionBookingBooked,
         });
@@ -321,3 +322,11 @@ class _SessionAct extends ConsumerWidget {
     }
   }
 }
+
+/// #4804 -- where a person stands on a waiting list: their number when it is known, never "number 0"; [joined] the
+/// sentence said as they join it.
+@visibleForTesting
+String sessionWaitingText(AppLocalizations l10n, int? position, {bool joined = false}) => switch (position) {
+  final int at when at > 0 => joined ? l10n.sessionBookingJoined(at) : l10n.sessionBookingWaitingAt(at),
+  _ => joined ? l10n.sessionBookingJoinedUnnumbered : l10n.sessionBookingWaitingUnnumbered,
+};
