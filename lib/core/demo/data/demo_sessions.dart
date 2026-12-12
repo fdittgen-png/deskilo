@@ -25,7 +25,6 @@ import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_table.dart';
 import '../seed/demo_session_seed.dart';
-import 'demo_class_directory.dart';
 import 'demo_money.dart';
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
@@ -419,7 +418,7 @@ List<Override> demoMySessionsOverride(DemoMoney money, String Function() memberI
   required String Function(String workspaceId) nameOf,
   required String? Function(String workspaceId) zoneOf,
 }) => [
-  classDirectoryProvider.overrideWith((ref, selected) => DemoClassDirectory(
+  classDirectoryProvider.overrideWith((ref, selected) => InMemoryClassDirectory(
     _demoSessionBookingOf(money, money.clock), money.clock, selected ?? workspaceId, nameOf, memberId,
     manager: selected != null,
   )),

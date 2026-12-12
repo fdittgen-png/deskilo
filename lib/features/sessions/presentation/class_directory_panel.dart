@@ -72,8 +72,9 @@ class _ClassDirectoryBodyState extends ConsumerState<ClassDirectoryBody> {
 
   Future<void> load() async {
     final next = await AsyncValue.guard(() => directory.read(offset, booking: widget.booking));
-    if (next case AsyncError(:final error, :final stackTrace)) {
-      TraceLogger.instance.warn('sessions', 'the class directory read failed', error: error, stackTrace: stackTrace);
+    // the failure is shown by the read body; here it is only traced
+    if (next.error case final error?) {
+      TraceLogger.instance.warn('sessions', 'the class directory read failed', error: error, stackTrace: next.stackTrace);
     }
     if (mounted) setState(() => feed = next);
   }
