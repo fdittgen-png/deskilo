@@ -174,10 +174,7 @@ class _Header extends ConsumerWidget {
               key: const ValueKey('planner-roster'),
               tooltip: '${l10n.sessionRosterTitle} · ${format.calendarDay(address.day)}',
               icon: const Icon(Icons.fact_check_outlined),
-              onPressed: () => context.push(Uri(
-                path: Routes.sessionRoster,
-                queryParameters: {'day': isoDay(address.day)},
-              ).toString()),
+              onPressed: () => context.push(_rosterOf(address.day)),
             ),
         ],
       ),
@@ -408,3 +405,6 @@ class CalendarBoardSwitch extends StatelessWidget {
     );
   }
 }
+
+/// The roster's address for one day.
+String _rosterOf(DateTime day) => Uri(path: Routes.sessionRoster, queryParameters: {'day': isoDay(day)}).toString();

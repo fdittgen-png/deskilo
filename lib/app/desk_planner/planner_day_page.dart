@@ -36,6 +36,9 @@ import 'desk_planner_edits.dart';
 import 'planner_overview.dart';
 import 'planner_view_control.dart';
 
+/// The address' view parameter: absent, the phone opens on one day.
+const _viewParam = 'view';
+
 class PlannerDayPage extends ConsumerWidget {
   const PlannerDayPage({required this.query, super.key});
 
@@ -49,7 +52,7 @@ class PlannerDayPage extends ConsumerWidget {
     if (calendar == null || workspaceId == null) return const LoadingView();
     final today = calendar.dateOf(ref.watch(clockProvider).now());
     final address = DeskPlannerAddress.parse(query, today: today);
-    final view = query['view'] == null ? PlannerView.day : address.view;
+    final view = query[_viewParam] == null ? PlannerView.day : address.view;
     final period = plannerPeriod(view);
     void go(DateTime day) => context.go(address.copyWith(day: day, view: view).location);
     final format = businessClockFormatOf(context);
