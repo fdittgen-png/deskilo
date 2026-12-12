@@ -27487,6 +27487,42 @@ abstract class AppLocalizations {
   /// **'Workspace settings'**
   String get helpHintWorkspaceTopic;
 
+  /// #4834 the help screen: empties the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get helpSearchClear;
+
+  /// #4834 the help screen: the search field's hint
+  ///
+  /// In en, this message translates to:
+  /// **'A word or a heading'**
+  String get helpSearchHint;
+
+  /// #4834 the help screen: the search field's label
+  ///
+  /// In en, this message translates to:
+  /// **'Search the guide'**
+  String get helpSearchLabel;
+
+  /// #4834 the help screen: moves to the next match (also Enter)
+  ///
+  /// In en, this message translates to:
+  /// **'Next match'**
+  String get helpSearchNext;
+
+  /// #4834 the help screen: no heading or text of the guide matches the query
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in the guide matches “{query}”.'**
+  String helpSearchNothing(String query);
+
+  /// #4834 the help screen: which match is shown, of how many [not a count: current, total]
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {total}'**
+  String helpSearchPosition(int current, int total);
+
   /// Shown as a tooltip in settings screen (profile), and 3 other places.
   ///
   /// In en, this message translates to:
@@ -57860,6 +57896,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booking today'**
   String get searchKindBookingToday;
+
+  /// #4834 search (Ctrl/Cmd+K): a section of the guide
+  ///
+  /// In en, this message translates to:
+  /// **'Guide'**
+  String get searchKindGuide;
 
   /// #3610 search (Ctrl/Cmd+K): searchKindMember
   ///

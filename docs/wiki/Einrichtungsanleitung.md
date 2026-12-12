@@ -2662,7 +2662,7 @@ Sie stecken bei einem Feld oder einer Entscheidung fest.
 **Schritte**
 
 1. Tippen Sie auf das **?** neben einem Feld. Die Anleitung öffnet sich an diesem Feld.
-2. Öffnen Sie die [Hilfe](https://fdittgen-png.github.io/deskilo/#/help) und springen Sie über **Inhalt**. Tipps auf Bildschirmen lassen sich mit **Nächster Tipp** durchblättern.
+2. Öffnen Sie die [Hilfe](https://fdittgen-png.github.io/deskilo/#/help) und suchen Sie darin, oder springen Sie über **Inhalt**. Tipps auf Bildschirmen lassen sich mit **Nächster Tipp** durchblättern.
 3. Wenn die App selbst versagt, öffnen Sie **Supportdetails** und senden Sie die Vorschau. Siehe [Supportdetails](Benutzerhandbuch#supportdetails).
 4. Bei einer Entscheidung zu Recht oder Steuern fragen Sie Ihren Steuerberater. Bei Ihrer Installation fragen Sie deren Betreiber. Wie andere Inhaber es gemacht haben, fragen Sie Ihre Community.
 

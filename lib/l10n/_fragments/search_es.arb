@@ -9,5 +9,6 @@
   "searchActionInvite": "Invitar a un miembro",
   "searchRecordUnreadable": "Este registro no se puede abrir: no existe o no puede leerlo.",
   "searchFieldName": "Buscar ({shortcut})",
-  "searchKindBookingToday": "Reserva de hoy"
+  "searchKindBookingToday": "Reserva de hoy",
+  "searchKindGuide": "Guía"
 }

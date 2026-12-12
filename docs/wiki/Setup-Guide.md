@@ -2662,7 +2662,7 @@ You are stuck on one field or one decision.
 **Steps**
 
 1. Tap the **?** next to a field. The guide opens at that field.
-2. Open [Help](https://fdittgen-png.github.io/deskilo/#/help) and use **Contents** to jump. Tips on screens can be paged with **Next tip**.
+2. Open [Help](https://fdittgen-png.github.io/deskilo/#/help) and search it, or use **Contents** to jump. Tips on screens can be paged with **Next tip**.
 3. When it is the app that fails, open **Support details** and send the preview. See [Support details](User-Guide#support-details).
 4. For a decision about law or tax, ask your accountant. For your installation, ask its operator. For the way other owners did it, ask your community.
 

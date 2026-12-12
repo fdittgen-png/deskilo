@@ -26,5 +26,42 @@
   "helpHintMessagesTip5": "Link a reservation or a space in a message instead of describing it; the reader taps it and lands on the right one.",
   "@helpHintMessagesTip5": {
     "description": "#695 - messaging help hints"
+  },
+  "helpSearchLabel": "Search the guide",
+  "@helpSearchLabel": {
+    "description": "#4834 the help screen: the search field's label"
+  },
+  "helpSearchHint": "A word or a heading",
+  "@helpSearchHint": {
+    "description": "#4834 the help screen: the search field's hint"
+  },
+  "helpSearchNothing": "Nothing in the guide matches “{query}”.",
+  "@helpSearchNothing": {
+    "description": "#4834 the help screen: no heading or text of the guide matches the query",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "helpSearchPosition": "{current} of {total}",
+  "@helpSearchPosition": {
+    "description": "#4834 the help screen: which match is shown, of how many [not a count: current, total]",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "helpSearchNext": "Next match",
+  "@helpSearchNext": {
+    "description": "#4834 the help screen: moves to the next match (also Enter)"
+  },
+  "helpSearchClear": "Clear the search",
+  "@helpSearchClear": {
+    "description": "#4834 the help screen: empties the search field"
   }
 }

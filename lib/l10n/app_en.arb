@@ -22612,6 +22612,43 @@
   "@helpHintWorkspaceTopic": {
     "description": "Shown as a text in help tips (core), and 1 other place."
   },
+  "helpSearchClear": "Clear the search",
+  "@helpSearchClear": {
+    "description": "#4834 the help screen: empties the search field"
+  },
+  "helpSearchHint": "A word or a heading",
+  "@helpSearchHint": {
+    "description": "#4834 the help screen: the search field's hint"
+  },
+  "helpSearchLabel": "Search the guide",
+  "@helpSearchLabel": {
+    "description": "#4834 the help screen: the search field's label"
+  },
+  "helpSearchNext": "Next match",
+  "@helpSearchNext": {
+    "description": "#4834 the help screen: moves to the next match (also Enter)"
+  },
+  "helpSearchNothing": "Nothing in the guide matches “{query}”.",
+  "@helpSearchNothing": {
+    "description": "#4834 the help screen: no heading or text of the guide matches the query",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "helpSearchPosition": "{current} of {total}",
+  "@helpSearchPosition": {
+    "description": "#4834 the help screen: which match is shown, of how many [not a count: current, total]",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "helpTitle": "Help",
   "@helpTitle": {
     "description": "Shown as a tooltip in settings screen (profile), and 3 other places."
@@ -47386,6 +47423,10 @@
   "searchKindBookingToday": "Booking today",
   "@searchKindBookingToday": {
     "description": "#4936 search (Ctrl/Cmd+K): a booking of today found by the person's name"
+  },
+  "searchKindGuide": "Guide",
+  "@searchKindGuide": {
+    "description": "#4834 search (Ctrl/Cmd+K): a section of the guide"
   },
   "searchKindMember": "Member",
   "@searchKindMember": {

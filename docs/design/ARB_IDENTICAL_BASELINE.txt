@@ -464,6 +464,7 @@ fr reportLineSection
 fr reportPresetSimple
 fr scheduleStatusActive
 fr searchKindAction
+fr searchKindGuide
 fr searchKindPage
 fr servicesDescription
 fr servicesTitle

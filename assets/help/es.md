@@ -10747,7 +10747,7 @@ Se ha atascado en un campo o en una decisión.
 **Pasos**
 
 1. Pulse el **?** junto a un campo. La guía se abre en ese campo.
-2. Abra la [Ayuda](app:/help) y use el **Índice** para saltar. Los consejos de las pantallas se pueden pasar con **Consejo siguiente**.
+2. Abra la [Ayuda](app:/help) y busque en ella, o use el **Índice** para saltar. Los consejos de las pantallas se pueden pasar con **Consejo siguiente**.
 3. Cuando falla la aplicación, abra **Detalles de soporte** y envíe la vista previa. Véase [Detalles de soporte](help:user.advanced.support).
 4. Para una decisión legal o fiscal, pregunte a su gestor. Para su instalación, pregunte a su operador. Para saber cómo lo hicieron otros propietarios, pregunte a su comunidad.
 

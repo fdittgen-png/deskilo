@@ -20,5 +20,11 @@
   "helpHintMessagesTip5": "Enlace una reserva o un espacio en el mensaje en vez de describirlo; quien lo lea lo toca y llega al correcto.",
   "@helpHintMessagesTip5": {
     "description": "#695 - messaging help hints"
-  }
+  },
+  "helpSearchLabel": "Buscar en la guía",
+  "helpSearchHint": "Una palabra o un título",
+  "helpSearchNothing": "Nada en la guía coincide con «{query}».",
+  "helpSearchPosition": "{current} de {total}",
+  "helpSearchNext": "Siguiente coincidencia",
+  "helpSearchClear": "Borrar la búsqueda"
 }

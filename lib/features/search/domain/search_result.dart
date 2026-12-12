@@ -3,8 +3,18 @@
 // #3610 — what search finds: a page, an action or a record, and where it
 // is. Pure Dart: the sources that fill it live with the app.
 
-/// What a result is.
-enum SearchKind { page, action, record }
+/// What a result is. A guide section (#4834) is found by its source like a
+/// record, and listed after the pages and the records.
+enum SearchKind {
+  page,
+  action,
+  record,
+  guide;
+
+  /// Whether a source finds it (a record, a guide section); a page or an
+  /// action is offered as it is.
+  bool get found => this == record || this == guide;
+}
 
 /// Whose search it is: the account, the server and the workspace. An answer
 /// or a recent item belongs to one and is never shown under another.

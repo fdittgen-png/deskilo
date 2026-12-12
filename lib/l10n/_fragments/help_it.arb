@@ -20,5 +20,11 @@
   "helpHintMessagesTip5": "Inserisca una prenotazione o uno spazio nel messaggio invece di descriverlo; chi legge lo tocca e arriva a quello giusto.",
   "@helpHintMessagesTip5": {
     "description": "#695 - messaging help hints"
-  }
+  },
+  "helpSearchLabel": "Cerca nella guida",
+  "helpSearchHint": "Una parola o un titolo",
+  "helpSearchNothing": "Nulla nella guida corrisponde a «{query}».",
+  "helpSearchPosition": "{current} di {total}",
+  "helpSearchNext": "Risultato successivo",
+  "helpSearchClear": "Cancella la ricerca"
 }

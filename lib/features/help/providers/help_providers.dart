@@ -2,9 +2,11 @@
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/trace/trace_logger.dart';
+import '../domain/guide_index.dart';
 import '../presentation/help_assets.dart';
 
 part 'help_providers.g.dart';
@@ -41,3 +43,12 @@ Future<Map<String, String>> helpAnchors(Ref ref, String languageCode) async {
     return const {};
   }
 }
+
+/// #4834 — [languageCode]'s guide as an index to search: read once per
+/// language and kept (the help screen and the app's search share it).
+final guideIndexProvider = FutureProvider.family<GuideIndex, String>(
+  (ref, languageCode) async => GuideIndex.parse(
+    await ref.watch(helpContentProvider(languageCode).future),
+    anchors: await ref.watch(helpAnchorsProvider(languageCode).future),
+  ),
+);

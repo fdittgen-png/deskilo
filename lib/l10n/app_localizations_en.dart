@@ -17178,6 +17178,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpHintWorkspaceTopic => 'Workspace settings';
 
   @override
+  String get helpSearchClear => 'Clear the search';
+
+  @override
+  String get helpSearchHint => 'A word or a heading';
+
+  @override
+  String get helpSearchLabel => 'Search the guide';
+
+  @override
+  String get helpSearchNext => 'Next match';
+
+  @override
+  String helpSearchNothing(String query) {
+    return 'Nothing in the guide matches “$query”.';
+  }
+
+  @override
+  String helpSearchPosition(int current, int total) {
+    return '$current of $total';
+  }
+
+  @override
   String get helpTitle => 'Help';
 
   @override
@@ -36327,6 +36349,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchKindBookingToday => 'Booking today';
+
+  @override
+  String get searchKindGuide => 'Guide';
 
   @override
   String get searchKindMember => 'Member';

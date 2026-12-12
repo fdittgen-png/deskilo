@@ -112,6 +112,8 @@ import 'package:deskilo/features/directory/providers/saved_places_providers.dart
 import 'package:deskilo/features/events/domain/event_repository.dart';
 import 'package:deskilo/features/events/providers/attention_providers.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
+import 'package:deskilo/features/help/domain/guide_index.dart';
+import 'package:deskilo/features/help/providers/help_providers.dart';
 import 'package:deskilo/features/mcp/providers/assistant_setup_providers.dart';
 import 'package:deskilo/features/mcp/providers/mcp_providers.dart';
 import 'package:deskilo/features/me/providers/me_providers.dart';
@@ -408,6 +410,10 @@ List<Override> standardTestOverrides({
   Locale? deviceLocale,
   KioskDeviceRepository? kioskDevices,
   KioskCredentialStore? kioskCredentials,
+  // #4834 — the guide the app's search reads; empty unless a test brings
+  // one (the bundled guide comes through the asset bundle, which a
+  // widget test's fake time never answers).
+  GuideIndex? guide,
 }) {
   // One home messenger per scope, so a rebuilt provider keeps its state.
   final homeMessenger = messenger ?? FakeMessengerRepository();
@@ -421,6 +427,9 @@ List<Override> standardTestOverrides({
   final planRepo = floorPlan ?? FakeFloorPlanRepository();
   final moneyRepo = money ?? DemoMoney();
   return [
+    guideIndexProvider.overrideWith(
+      (ref, languageCode) async => guide ?? GuideIndex.parse(''),
+    ),
     // No disk in a widget test: a recording lives in memory.
     recorderLogBackendProvider.overrideWithValue(MemoryRecorderLogBackend()),
     // #4512 — the business's expense categories, in memory: the five a business starts with.

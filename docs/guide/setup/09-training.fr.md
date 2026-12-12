@@ -218,7 +218,7 @@ Vous butez sur un champ ou sur une décision.
 **Étapes**
 
 1. Touchez le **?** à côté d'un champ. Le guide s'ouvre à ce champ.
-2. Ouvrez l'[Aide](app:/help) et utilisez le **Sommaire** pour sauter à un sujet. Les astuces affichées sur les écrans se feuillettent avec **Astuce suivante**.
+2. Ouvrez l'[Aide](app:/help) et cherchez-y un mot, ou utilisez le **Sommaire** pour sauter à un sujet. Les astuces affichées sur les écrans se feuillettent avec **Astuce suivante**.
 3. Quand c'est l'app qui échoue, ouvrez **Détails pour l’assistance** et envoyez l'aperçu. Voir [Détails pour l'assistance](help:user.advanced.support).
 4. Pour une décision de droit ou de fiscalité, demandez à votre expert-comptable. Pour votre installation, demandez à son opérateur. Pour savoir comment d'autres propriétaires ont fait, demandez à votre communauté.
 

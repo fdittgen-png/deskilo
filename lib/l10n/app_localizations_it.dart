@@ -17315,6 +17315,28 @@ class AppLocalizationsIt extends AppLocalizations {
   String get helpHintWorkspaceTopic => 'Impostazioni dello spazio';
 
   @override
+  String get helpSearchClear => 'Cancella la ricerca';
+
+  @override
+  String get helpSearchHint => 'Una parola o un titolo';
+
+  @override
+  String get helpSearchLabel => 'Cerca nella guida';
+
+  @override
+  String get helpSearchNext => 'Risultato successivo';
+
+  @override
+  String helpSearchNothing(String query) {
+    return 'Nulla nella guida corrisponde a «$query».';
+  }
+
+  @override
+  String helpSearchPosition(int current, int total) {
+    return '$current di $total';
+  }
+
+  @override
   String get helpTitle => 'Aiuto';
 
   @override
@@ -36645,6 +36667,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchKindBookingToday => 'Prenotazione di oggi';
+
+  @override
+  String get searchKindGuide => 'Guida';
 
   @override
   String get searchKindMember => 'Membro';
