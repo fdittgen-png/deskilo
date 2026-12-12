@@ -20,14 +20,6 @@ import '../providers/class_directory_provider.dart';
 import '../providers/my_sessions_providers.dart';
 import '../providers/session_booking_providers.dart';
 
-Future<void> openClassBooking(BuildContext context, String booking, String title) async {
-  await showTask<void>(
-    context,
-    size: TaskSize.standard,
-    builder: (_) => _Directory(workspace: null, title: title, booking: booking),
-  );
-}
-
 class ClassDirectoryButton extends StatelessWidget {
   const ClassDirectoryButton({this.workspace, this.onClosed, super.key});
   final VoidCallback? onClosed;
@@ -52,6 +44,11 @@ class ClassDirectoryButton extends StatelessWidget {
             onPressed: open, icon: const Icon(Icons.publish_outlined));
   }
 }
+
+/// The class directory itself, with its own close and refresh row: the workspace opens it in a task window, Me in its
+/// peek (#4921). [workspace] null is the person's directory of classes to book; [booking] opens on that booking.
+Widget classDirectoryBody({required String? workspace, required String title, String? booking}) =>
+    _Directory(workspace: workspace, title: title, booking: booking);
 
 class _Directory extends ConsumerStatefulWidget {
   const _Directory({required this.workspace, required this.title, this.booking});

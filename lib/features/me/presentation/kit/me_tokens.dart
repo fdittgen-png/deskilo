@@ -34,6 +34,12 @@ class MeTokens extends ThemeExtension<MeTokens> {
     required this.states,
   });
 
+  /// #4921 S9 -- nothing painted: a surface that only takes taps, a button without its own fill.
+  static const Color none = Colors.transparent;
+
+  /// A place's stars, the one warm mark Me keeps from the places' own rating: one amber, given and being chosen.
+  static const Color star = Colors.amber;
+
   static const MeTokens light = MeTokens(
     canvas: Color(0xFFF6F5FB),
     surface: Color(0xFFFFFFFF),
@@ -315,6 +321,10 @@ abstract final class MeMotion {
   // not-mirrored: how many list items stagger in on entry; a look, never a bound the server holds
   static const int staggerMaxItems = 6;
   static const Duration celebrate = Duration(milliseconds: 600);
+
+  /// How long a place is held before it can be carried to a group: a gesture's threshold, not motion, so it is the
+  /// same under reduced motion (zero would make every tap a hold).
+  static const Duration holdToMove = Duration(seconds: 1);
 
   static const Curve tapCurve = Curves.easeOut;
   static const Curve quickCurve = Curves.easeOutCubic;
