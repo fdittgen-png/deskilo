@@ -7,6 +7,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../../../core/trace/tse_refusal.dart';
 import '../domain/counter_receipt_document.dart';
 import '../domain/counter_till.dart';
+import '../domain/till_basket.dart' show tillLineIdsFor;
 
 /// #4366 -- `counter_readiness_v1`, `counter_receipt_draft_v1` and `counter_receipt_finalize_v1` behind the port; #4185 the
 /// card authorization asked of the terminal and its answer (`counter_tender_request_v1`, `counter_tender_resolve_v1`).
@@ -115,8 +116,13 @@ class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillS
         'p_request_id': requestId,
         'p_receipt_id': receiptId,
         'p_expected_revision': expectedRevision,
-        'p_body': {'lines': [for (final l in lines) l.toJson()], ...header.toJson()},
+        // #4955 -- each line under an id of this call, which the answer names back
+        'p_body': {'lines': _withIds(lines, tillLineIdsFor(requestId, lines.length)), ...header.toJson()},
       }));
+
+  static List<Map<String, Object?>> _withIds(List<TillLine> lines, List<String>? ids) => [
+    for (var i = 0; i < lines.length; i++) {...lines[i].toJson(), 'line_id': ?ids?[i]},
+  ];
 
   /// #4369 -- the finalize; a German sale the TSE has not signed yet is signed once (`counter-tse-de`) and finalized
   /// once more. Still unsigned, the second refusal is the answer: never a loop.
