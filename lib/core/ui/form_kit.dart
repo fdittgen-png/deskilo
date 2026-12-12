@@ -38,6 +38,7 @@ import 'inline_banner.dart';
 export 'amount_field.dart';
 export 'date_field.dart';
 export 'form_controllers.dart';
+export 'scoped_form_sheet.dart';
 
 /// Per-field problems: the field's key → the localized sentence shown
 /// under it. What [AppFormSheet.validate] returns; empty = valid.
@@ -487,6 +488,7 @@ class _AppFormSheetState extends State<AppFormSheet> {
 
 /// Opens an [AppFormSheet] as a standard task (a sheet on a phone, a side
 /// panel at the desk, #3608); true when it was submitted successfully.
+/// A sheet that reads providers opens with [showScopedFormSheet] (#4910).
 Future<bool> showAppFormSheet(BuildContext context, AppFormSheet sheet) async =>
     await showTask<bool>(
       context,

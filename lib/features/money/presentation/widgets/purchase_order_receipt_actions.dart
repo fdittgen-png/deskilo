@@ -110,7 +110,7 @@ extension on _ReceiptSheet {
       message: 'purchase order receipt failed',
       errorText: l10n.purchaseOrderRefused,
       action: () async {
-        await ref
+        await scope
             .read(purchaseOrderCommandsProvider)
             .recordReceipt(workspaceId, requestId, d);
       },
@@ -133,7 +133,7 @@ extension on _ReceiptSheet {
       ReceiptDelivery(receivedOn: d.receivedOn, delivered: d.quantities, note: d.note, requestId: requestId),
     );
     if (problem == null) {
-      ref
+      scope
         ..invalidate(purchaseOrdersProvider(workspaceId))
         ..invalidate(purchaseOrderReceiptsProvider(workspaceId));
     }
@@ -143,10 +143,14 @@ extension on _ReceiptSheet {
 
 /// The "record a delivery" sheet of one order.
 class _ReceiptSheet {
-  _ReceiptSheet(this.context, this.ref);
+  _ReceiptSheet(this.context, this.ref) : scope = ProviderScope.containerOf(context, listen: false);
 
   final BuildContext context;
   final WidgetRef ref;
+
+  /// #4910 -- what the open sheet reads and saves through: the app's providers, not the page under it, which may be
+  /// built again while the sheet is open.
+  final ProviderContainer scope;
 
   Future<void> open(String workspaceId, PurchaseOrder order) async {
     final l10n = context.l10n;
@@ -190,7 +194,7 @@ class _ReceiptSheet {
         },
         validate: () {
           // The day cannot be later than today: the picker ends there.
-          final problems = draft().problemsOn(ref.read(clockProvider).now());
+          final problems = draft().problemsOn(scope.read(clockProvider).now());
           final dayProblem = dayRead.problem;
           return {
             if (dayProblem != null)

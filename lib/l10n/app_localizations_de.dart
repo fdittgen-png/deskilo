@@ -23995,6 +23995,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get masterDataVatDesc => 'Die Sätze, die Ihre Belege berechnen';
 
   @override
+  String get masterListInUse => 'In Gebrauch';
+
+  @override
+  String get masterListPlace => 'Platz';
+
+  @override
+  String get masterListState => 'Status';
+
+  @override
   String get mcpApiReference => 'API-Referenz';
 
   @override
@@ -32863,6 +32872,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get questionsAdd => 'Frage hinzufügen';
 
   @override
+  String get questionsColumn => 'Frage';
+
+  @override
   String get questionsEmpty => 'Noch keine Fragen.';
 
   @override
@@ -36266,6 +36278,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get rolesOfSpaceAdd => 'Rolle hinzufügen';
+
+  @override
+  String get rolesOfSpaceColumnMay => 'Was sie darf';
 
   @override
   String get rolesOfSpaceEmpty => 'Noch keine Rollen.';

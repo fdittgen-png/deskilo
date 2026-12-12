@@ -111,6 +111,8 @@ abstract final class _Editor {
       hours: held?.hours ?? const [],
       exceptions: held?.exceptions ?? const [],
     );
+    // #4910 -- the sheet reads and saves through the app's providers, not the page under it, which may be built again.
+    final scope = ProviderScope.containerOf(context, listen: false);
     await showAppFormSheet(
       context,
       AppFormSheet(
@@ -138,7 +140,7 @@ abstract final class _Editor {
             ),
             id: held?.id,
           );
-          ref.invalidate(sessionPractitionersProvider(workspaceId));
+          scope.invalidate(sessionPractitionersProvider(workspaceId));
           return problem == null || !context.mounted
               ? null
               : sessionResourceRefusalText(l10n, problem, nameTaken: l10n.sessionPractitionerNameTaken);
@@ -190,7 +192,7 @@ abstract final class _Editor {
           PractitionerHoursFields(draft: hours),
           // #4690 -- what other features draw on a teacher's record (the business the teacher is)
           if (held != null)
-            for (final card in ref.read(practitionerRecordCardsProvider)) card(workspaceId, held.id, held.displayName),
+            for (final card in scope.read(practitionerRecordCardsProvider)) card(workspaceId, held.id, held.displayName),
         ],
       ),
     );

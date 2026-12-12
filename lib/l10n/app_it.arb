@@ -14257,6 +14257,9 @@
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataUnlisted"
   },
   "masterDataVatDesc": "Le aliquote applicate dai documenti",
+  "masterListInUse": "In uso",
+  "masterListPlace": "Posizione",
+  "masterListState": "Stato",
   "mcpApiReference": "Riferimento API",
   "mcpApiReferenceHint": "Cosa può chiamare un assistente e come viene autorizzato",
   "mcpAssistantsTitle": "Assistenti",
@@ -18596,6 +18599,7 @@
   "@questionsAdd": {
     "description": "#1288 the question editor: questionsAdd"
   },
+  "questionsColumn": "Domanda",
   "questionsEmpty": "Ancora nessuna domanda.",
   "@questionsEmpty": {
     "description": "#1288 the question editor: questionsEmpty"
@@ -21064,6 +21068,7 @@
   "@rolesOfSpaceAdd": {
     "description": "#1528 the roles of a space: rolesOfSpaceAdd"
   },
+  "rolesOfSpaceColumnMay": "Cosa può fare",
   "rolesOfSpaceEmpty": "Ancora nessun ruolo.",
   "@rolesOfSpaceEmpty": {
     "description": "#1528 the roles of a space: rolesOfSpaceEmpty"

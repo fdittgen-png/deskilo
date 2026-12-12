@@ -37,9 +37,9 @@ class PurchaseOrderMailSheet {
       apiKey: fields['key'].text,
       revision: current?.revision ?? 0,
     );
-    return showAppFormSheet(
+    return showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.purchaseOrderMailSettings,
         submitLabel: l10n.commonSave,
         submitKey: const ValueKey('purchase-order-mail-save'),

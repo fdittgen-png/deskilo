@@ -38,9 +38,8 @@ Future<void> _chooseAtelier(WidgetTester tester, FakeMeRepository me) async {
   await tapIn(
     tester,
     'me-account-list',
-    _key('visibility-field-contact_channels'),
+    _key('me-audience-contact_channels-chosenSpaces'),
   );
-  await _tap(tester, _key('visibility-audience-chosen_spaces'));
   await _tap(tester, _key('visibility-space-${me.refOf('ws-1')}'));
   await _tap(tester, _key('visibility-save'));
   await _tap(tester, _key('visibility-widen-confirm'));
@@ -118,11 +117,8 @@ void main() {
       await _tap(tester, _key('visibility-conflict-keep'));
       expect(contact(), const FieldAudience(VisibilityAudience.mySpaces));
       expect(
-        find.descendant(
-          of: _key('visibility-field-contact_channels'),
-          matching: find.text('Members of my places'),
-        ),
-        findsOneWidget,
+        dialChosen(tester, 'me-audience-contact_channels-mySpaces'),
+        isTrue,
         reason: 'the card rereads what is saved now',
       );
     });
