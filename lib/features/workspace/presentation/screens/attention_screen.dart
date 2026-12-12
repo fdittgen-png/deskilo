@@ -104,23 +104,36 @@ class AttentionScreen extends ConsumerWidget {
 /// The line IS the button — the design forbids a detail page between a
 /// person and the decision — so a tap opens the screen where it is made.
 /// #2583 — the overview shows the same lines.
-class AttentionRow extends StatelessWidget {
+class AttentionRow extends ConsumerWidget {
   const AttentionRow({super.key, required this.item});
 
   final Attention item;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     // English only where no localization is installed (a bare test app).
     final l10n = context.l10n;
     final since = appFormatOf(context).dates(DateShape.date).format(appFormatOf(context).wall(item.waitingSince));
+    // #4825 -- a decision names its subject: who, how much, which day.
+    final about = item.about;
+    final waiting = l10n.attentionWaitingSince(since);
+    final format = appFormatOf(context);
+    final subtitle = about == null
+        ? waiting
+        : [
+            ref.watch(memberNamesProvider).value?[about.memberId] ?? '',
+            if (about.amountMinor case final amount?)
+              format.moneyIn(ref.watch(currentWorkspaceProvider).value?.currencyCode).formatMinor(amount),
+            if (about.on case final on?) format.dates(DateShape.date).format(format.wall(on)),
+            waiting,
+          ].where((part) => part.isNotEmpty).join(' · ');
     return ListTile(
       key: const ValueKey('attention-chevron-right'),
       contentPadding: EdgeInsets.zero,
       leading: Icon(_iconFor(item.kind)),
       title: Text(_attentionTitle(l10n, item), style: theme.textTheme.bodyLarge),
-      subtitle: Text(l10n.attentionWaitingSince(since)),
+      subtitle: Text(subtitle),
       trailing: const Icon(Icons.chevron_right),
       onTap: () => context.push(attentionRoute(item)),
     );

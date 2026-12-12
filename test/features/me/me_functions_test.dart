@@ -113,11 +113,12 @@ void main() {
     expect(c.read(meFunctionShownProvider(MeFunction.discover)), isTrue);
   });
 
-  test('a hidden Discover or Messages leaves the tabs; Home, Spaces, My data and Me stay', () {
+  test('a hidden Discover or Messages leaves the tabs; Today, Calendar, Spaces, My data and Me stay', () {
     final hidden = {MeFunction.discover, MeFunction.messages};
     expect(visibleMeTabs(MeTab.legacy, hidden), [MeTab.home, MeTab.me]);
     expect(visibleMeTabs(MeTab.destinations, hidden), [
       MeTab.home,
+      MeTab.calendar,
       MeTab.spaces,
       MeTab.data,
     ]);

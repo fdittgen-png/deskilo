@@ -7519,6 +7519,7 @@
   "eventServiceChargeTitle": "{name} ×{quantity} — {amount}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{il fornitore ha modificato i costi dopo la registrazione} amount_changed{il fornitore ha modificato l'importo dopo la registrazione} currency_mismatch{un costo è in una valuta diversa da quella della liquidazione} other{il resoconto differisce da quanto registrato}}. Nulla è stato contabilizzato; attende una verifica.",
   "eventSourceNotFound": "Nessun documento di acquisto è stato archiviato per questa richiesta, oppure non può vederlo.",
+  "eventSpaceReservationRequested": "{actor} chiede di prenotare tutto {place}",
   "eventStockCountOverdue": "L’inventario ciclico «{plan}» è ancora aperto dopo la scadenza.",
   "eventStockCountOverdueEnded": "Fatto",
   "eventStockLow": "{item} è basso in {site}: {onHand} disponibili, punto di riordino {point}",
@@ -10361,6 +10362,12 @@
   "instanceBlock": "Blocca",
   "instanceBlockerNoAdmin": "un amministratore della base",
   "instanceBlockersList": "Manca ancora: {blockers}",
+  "instanceCallerHeaderCloudflare": "Dietro Cloudflare",
+  "instanceCallerHeaderExplain": "Quale intestazione della richiesta indica l'indirizzo di un visitatore, per il limite per visitatore della ricerca di disponibilità. Scelga quella che il Suo hosting imposta e sovrascrive; con Nessuna vale solo il tetto di ogni attività.",
+  "instanceCallerHeaderNone": "Nessuna",
+  "instanceCallerHeaderOwnProxy": "Proxy proprio",
+  "instanceCallerHeaderTitle": "Indirizzo del visitatore",
+  "instanceCallerHeaderUnknown": "Questo server non lo indica ancora.",
   "instanceCheckToken": "Verifica il token",
   "@instanceCheckToken": {
     "description": "#977 instance wizard: instanceCheckToken"
@@ -14540,6 +14547,7 @@
   "meAccountInMe": "Il mio account è in Io",
   "meAccountInMeBody": "Foto, lingua, tema e accessi sono suoi in ogni spazio.",
   "meAddressSaveFailed": "Impossibile salvare il suo indirizzo. Riprovi.",
+  "meAvatarMenu": "Il Suo account",
   "meBusinessSeesAdmins": "I suoi amministratori che le fatturano o tengono il registro dei soci: il suo nome, la società, l’indirizzo, il telefono, l’e-mail, la partita IVA, l’identificativo legale e la lingua preferita, necessari per fatturarle, e il suo compleanno se lo ha indicato, per chi tiene il registro dei soci.",
   "@meBusinessSeesAdmins": {
     "description": "#3594 what the administrators who invoice or keep the member records see"
@@ -14634,6 +14642,7 @@
     "description": "#4735 an item's kind"
   },
   "meCalendarMore": "{count, plural, one{altro {count}} other{altri {count}}}",
+  "meCalendarNewOn": "Nuova riunione il {day}",
   "meCalendarOpenBusiness": "Apri {business}",
   "meCalendarOpenReceived": "Apri come ricevuto",
   "meCalendarSubscribe": "Si abboni da un altro calendario",
@@ -14641,6 +14650,7 @@
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"
   },
+  "meCalendarUndo": "Annulla",
   "meCommitmentBooked": "Prenotata",
   "meCommitmentCancelBy": "Cancellazione gratuita fino alle {time}",
   "meCommitmentKindSession": "Lezione",
@@ -14667,6 +14677,8 @@
   "meDataWorkspacesScope": "Ogni attività esporta ciò che conserva su di Lei — iscrizione, prenotazioni, conto e fatture — dal proprio server, un file per attività. La parte del Suo account personale è la scheda qui sopra.",
   "meDataWorkspacesTitle": "I Suoi dati in ogni attività",
   "meDemoSessionBadgeHint": "Sta esplorando un’attività dimostrativa. Nulla di tutto questo lascia questo dispositivo.",
+  "meDockHello": "Ciao {name}",
+  "meDockHelloNoName": "Ciao!",
   "meFinanceGlanceOwed": "Da pagare:",
   "@meFinanceGlanceOwed": {
     "description": "The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)"
@@ -14748,6 +14760,8 @@
   "meMeetingLink": "Link per partecipare",
   "meMeetingLinkHelp": "Un indirizzo che inizia con https://, oppure niente",
   "meMeetingLinkHttps": "Il link inizia con https://.",
+  "meMeetingMoveNotYours": "Solo chi la organizza può spostare questa riunione",
+  "meMeetingMoved": "Spostata al {day}",
   "meMeetingNew": "Nuova riunione",
   "meMeetingNoOneToInvite": "Nessuno da invitare: si possono invitare solo le persone con cui condivide un'attività e che lo consentono.",
   "meMeetingNote": "Nota",
@@ -14763,7 +14777,17 @@
   "meMeetingTooMany": "Ha già il numero massimo di riunioni in programma. Ne rimuova una prima di aggiungerne un’altra.",
   "meMeetingTooManyGuests": "Al massimo 50 ospiti.",
   "meMeetingYouOrganise": "La organizza Lei",
+  "meMoneyHideAll": "Nascondi importi",
+  "meMoneyNothingDue": "Niente da pagare",
+  "meMoneyOpen": "Le mie finanze",
+  "meMoneyShowAll": "Mostra importi",
+  "meMoneyTitle": "Denaro",
+  "meMoneyToReceive": "Da ricevere",
+  "meMoneyUnavailable": "Non disponibile: {names}",
   "meMySpaces": "I miei posti",
+  "meNeedsVerbPay": "Paga",
+  "meNeedsVerbReply": "Rispondi",
+  "meNeedsVerbView": "Vedi",
   "meNextBook": "Prenota",
   "meNextNothingWeek": "Niente prenotato questa settimana.",
   "meNoSpaceBody": "Ne trovi uno vicino a Lei, entri con un codice di invito o ne crei uno suo.",
@@ -14806,6 +14830,9 @@
   "meRunASpace": "Gestisce un’attività in proprio?",
   "meRunASpaceAction": "Configurala",
   "meSectionMine": "Cronologia e dati personali",
+  "meSnoozeTomorrow": "Ricordamelo domani",
+  "meSnoozeUndo": "Annulla",
+  "meSnoozed": "Spostato a domani",
   "meSortAlphabet": "A–Z",
   "meSortHand": "Il mio ordine",
   "meSortRating": "Meglio valutati",
@@ -14832,8 +14859,10 @@
   "meTabHome": "Home",
   "meTabMe": "Io",
   "meTabSpacesShort": "Posti",
+  "meTabToday": "Oggi",
   "meTestBusiness": "Attività di prova",
   "meTestBusinessHint": "Attività di prova: prenotazioni e fatture di prova",
+  "meUpNextIn": "{count, plural, =0{ora} one{tra {count} min} other{tra {count} min}}",
   "meUtilityAccount": "Privacy e account",
   "meUtilityHelp": "Aiuto e assistente",
   "meWaitingGiveUp": "Rinuncia",
@@ -21396,8 +21425,10 @@
   "schemaUpdateTitle": "Questo server deve essere aggiornato",
   "searchActionInvite": "Invita un membro",
   "searchActionNewPurchase": "Nuovo acquisto",
+  "searchFieldName": "Cerca ({shortcut})",
   "searchHint": "Una pagina, un'azione, un membro, una fattura…",
   "searchKindAction": "Azione",
+  "searchKindBookingToday": "Prenotazione di oggi",
   "searchKindMember": "Membro",
   "searchKindPage": "Pagina",
   "searchNothing": "Nessun risultato per «{query}».",
@@ -21703,6 +21734,7 @@
       }
     }
   },
+  "sessionBookingJoinedUnnumbered": "È in lista d'attesa. Sarà avvisato se si libera un posto.",
   "sessionBookingKeep": "Tenere il posto",
   "@sessionBookingKeep": {
     "description": "#3632 the booking page"
@@ -21761,6 +21793,7 @@
       }
     }
   },
+  "sessionBookingWaitingUnnumbered": "In lista d'attesa",
   "sessionBookingYouAreIn": "Ha un posto",
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
@@ -28226,7 +28259,7 @@
   "@tillOfflineDiscard": {
     "description": "#4373 drop the unreadable offline data: the action"
   },
-  "tillOfflineDiscardBody": "Le vendite non ancora inviate vanno perse definitivamente. Elimini i dati solo dopo il controllo di un responsabile.",
+  "tillOfflineDiscardBody": "Le vendite non ancora inviate non verranno inviate. Una copia resta su questo dispositivo per la verifica. Scarta i dati solo dopo la verifica di un responsabile.",
   "@tillOfflineDiscardBody": {
     "description": "#4373 drop the unreadable offline data: the warning"
   },
@@ -28252,6 +28285,7 @@
       }
     }
   },
+  "tillOfflineManagerDecides": "Un responsabile decide cosa farne.",
   "tillOfflineNoPrice": "Questo articolo non ha un prezzo su questo dispositivo e non può essere venduto offline.",
   "@tillOfflineNoPrice": {
     "description": "#4373 a line the device holds no price for"
@@ -28260,6 +28294,7 @@
   "@tillOfflineNotSigned": {
     "description": "#4373 the receipt of a sale made offline: not signed yet"
   },
+  "tillOfflineReadAgain": "Rileggi",
   "tillOfflineReasonBeforeSession": "Effettuata prima dell'apertura di questa cassa.",
   "@tillOfflineReasonBeforeSession": {
     "description": "#4373 why the server refused an offline sale: BeforeSession"
@@ -28301,6 +28336,7 @@
       }
     }
   },
+  "tillOfflineRepair": "Ripara i dati offline",
   "tillOfflineReportAccepted": "{count, plural, one{1 vendita è stata registrata.} other{{count} vendite sono state registrate.}}",
   "@tillOfflineReportAccepted": {
     "description": "#4373 the answer of the send: how many sales were recorded",
@@ -28351,6 +28387,9 @@
   "@tillOfflineUnreadable": {
     "description": "#4373 the offline data of the device cannot be read"
   },
+  "tillOfflineUnreadableInconsistent": "I dati offline di questo dispositivo sono leggibili ma non coerenti. Un responsabile li ripara: ogni vendita distinguibile viene conservata una volta e inviata.",
+  "tillOfflineUnreadableNewer": "I dati offline di questo dispositivo sono stati scritti da una versione più recente dell'app. Aggiorna l'app: non si perde nulla e fino ad allora non si vende nulla offline.",
+  "tillOfflineUnreadableUnavailable": "La memoria di questo dispositivo non ha risposto. Non si vende nulla offline finché i dati offline non vengono riletti.",
   "tillOfflineWaiting": "{count, plural, =0{Nessuna vendita in attesa su questo dispositivo} one{1 vendita in attesa su questo dispositivo} other{{count} vendite in attesa su questo dispositivo}}",
   "@tillOfflineWaiting": {
     "description": "#4373 the till sells offline: how many sales wait on the device",
@@ -28360,6 +28399,7 @@
       }
     }
   },
+  "tillOfflineWriteFailed": "Non è stato possibile salvare la vendita su questo dispositivo. Riprova: viene salvata una sola volta.",
   "tillOpCorrectReceipt": "correzione di uno scontrino",
   "tillOpExportFiscal": "esportazione dei dati fiscali",
   "tillOpIssueReceipt": "emissione di uno scontrino",

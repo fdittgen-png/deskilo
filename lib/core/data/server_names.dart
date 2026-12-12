@@ -11,6 +11,7 @@ abstract final class ServerRpc {
   static const finalizeIdentityBinding = 'finalize_identity_binding';
   static const mcpConsentOptions = 'mcp_consent_options';
   static const publicIdentityAuthority = 'public_identity_authority';
+  static const publicNetworkDescriptor = 'public_network_descriptor';
   static const roomOfferV1 = 'room_offer_v1';
   static const sendAccountMessage = 'send_account_message';
 }

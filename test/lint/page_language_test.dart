@@ -78,7 +78,7 @@ Map<String, int> measure() => {
     for (final (path, text) in _sources())
       if (path.contains('/presentation/') || path.startsWith('lib/app/'))
         for (final m in _numericInsets.allMatches(text))
-          if (_digit.hasMatch(m.group(1)!.replaceAll(RegExp(r'AppSpacing\.\w+'), ''))) m,
+          if (_digit.hasMatch(m.group(1)!.replaceAll(RegExp(r'(AppSpacing|MeSpace|MeLayout)\.\w+'), ''))) m,
   ].length,
   'tileListScreen': [
     for (final (path, text) in _sources())
