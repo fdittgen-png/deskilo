@@ -6,5 +6,8 @@
   "kitCopyValue": "Copiar {value}",
   "kitCopied": "Copiado al portapapeles",
   "shellBarHideAction": "Ocultar la barra de navegación",
-  "shellBarShowAction": "Mostrar la barra de navegación"
+  "shellBarShowAction": "Mostrar la barra de navegación",
+  "kitCommitSaved": "Guardado",
+  "kitCommitUndo": "Deshacer",
+  "kitCommitFailed": "No se ha guardado. Inténtalo de nuevo."
 }

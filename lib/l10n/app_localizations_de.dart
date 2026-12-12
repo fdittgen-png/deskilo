@@ -8049,6 +8049,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie haben diese Zahlung zurückgezogen. Wählen Sie die Rechnungen erneut aus, um sie zu bezahlen.';
 
   @override
+  String get classAudienceLabel => 'Sichtbar für';
+
+  @override
   String get classAudienceMembers => 'Nur Mitglieder';
 
   @override
@@ -22810,6 +22813,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get kitActionBusy => 'Läuft …';
+
+  @override
+  String get kitCommitFailed => 'Nicht gespeichert. Bitte erneut versuchen.';
+
+  @override
+  String get kitCommitSaved => 'Gespeichert';
+
+  @override
+  String get kitCommitUndo => 'Rückgängig';
 
   @override
   String get kitCopied => 'In die Zwischenablage kopiert';

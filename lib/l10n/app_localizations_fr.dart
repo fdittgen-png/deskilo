@@ -8063,6 +8063,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous avez retiré ce paiement. Sélectionnez à nouveau les factures pour les payer.';
 
   @override
+  String get classAudienceLabel => 'Visible pour';
+
+  @override
   String get classAudienceMembers => 'Adhérents uniquement';
 
   @override
@@ -22850,6 +22853,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get kitActionBusy => 'En cours…';
+
+  @override
+  String get kitCommitFailed => 'Non enregistré. Réessayez.';
+
+  @override
+  String get kitCommitSaved => 'Enregistré';
+
+  @override
+  String get kitCommitUndo => 'Annuler';
 
   @override
   String get kitCopied => 'Copié dans le presse-papiers';

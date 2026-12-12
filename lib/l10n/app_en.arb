@@ -10423,6 +10423,10 @@
   "@claimRefusedWithdrawn": {
     "description": "#3556 Refusal: retrying a payment whose invoices were withdrawn"
   },
+  "classAudienceLabel": "Shown to",
+  "@classAudienceLabel": {
+    "description": "#5000 Label of the row of choices that sets who sees a published class (hidden, members only, all accounts)."
+  },
   "classAudienceMembers": "Members only",
   "@classAudienceMembers": {
     "description": "#4993 a class audience: shown to the business members only."
@@ -29691,6 +29695,18 @@
   "kitActionBusy": "Working…",
   "@kitActionBusy": {
     "description": "Spoken by a screen reader on a button whose action is running; the button cannot be pressed again until it completes."
+  },
+  "kitCommitFailed": "Not saved. Try again.",
+  "@kitCommitFailed": {
+    "description": "#5000 Shown under a choice that saves on change when saving it failed without a reason; the choice shows its previous value again."
+  },
+  "kitCommitSaved": "Saved",
+  "@kitCommitSaved": {
+    "description": "#5000 Confirmation shown the moment a choice that saves on change (a switch, a choice chip) was saved; it offers Undo."
+  },
+  "kitCommitUndo": "Undo",
+  "@kitCommitUndo": {
+    "description": "#5000 Action on the confirmation of a choice that was saved on change: puts back the value it had before."
   },
   "kitCopied": "Copied to the clipboard",
   "@kitCopied": {

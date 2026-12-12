@@ -7,5 +7,6 @@
   "classTeacherConsent": "Offri i miei corsi a tutti gli account Deskilo",
   "classNeedsConsent": "Serve il consenso dello spazio e del docente in Il mio spazio → Scopri → Corsi.",
   "classDirectoryEmpty": "Nessun corso in programma.",
-  "classRequiresPass": "È necessario un pass valido"
+  "classRequiresPass": "È necessario un pass valido",
+  "classAudienceLabel": "Visibile a"
 }

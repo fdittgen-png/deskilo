@@ -12447,6 +12447,12 @@ abstract class AppLocalizations {
   /// **'You withdrew this payment. Select the invoices again to pay them.'**
   String get claimRefusedWithdrawn;
 
+  /// #5000 Label of the row of choices that sets who sees a published class (hidden, members only, all accounts).
+  ///
+  /// In en, this message translates to:
+  /// **'Shown to'**
+  String get classAudienceLabel;
+
   /// #4993 a class audience: shown to the business members only.
   ///
   /// In en, this message translates to:
@@ -35619,6 +35625,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Working…'**
   String get kitActionBusy;
+
+  /// #5000 Shown under a choice that saves on change when saving it failed without a reason; the choice shows its previous value again.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved. Try again.'**
+  String get kitCommitFailed;
+
+  /// #5000 Confirmation shown the moment a choice that saves on change (a switch, a choice chip) was saved; it offers Undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get kitCommitSaved;
+
+  /// #5000 Action on the confirmation of a choice that was saved on change: puts back the value it had before.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get kitCommitUndo;
 
   /// Confirmation shown after a value was copied to the clipboard.
   ///

@@ -7967,6 +7967,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'You withdrew this payment. Select the invoices again to pay them.';
 
   @override
+  String get classAudienceLabel => 'Shown to';
+
+  @override
   String get classAudienceMembers => 'Members only';
 
   @override
@@ -22578,6 +22581,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kitActionBusy => 'Working…';
+
+  @override
+  String get kitCommitFailed => 'Not saved. Try again.';
+
+  @override
+  String get kitCommitSaved => 'Saved';
+
+  @override
+  String get kitCommitUndo => 'Undo';
 
   @override
   String get kitCopied => 'Copied to the clipboard';

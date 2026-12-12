@@ -35,5 +35,17 @@
   "shellBarShowAction": "Show the navigation bar",
   "@shellBarShowAction": {
     "description": "Tooltip and name of the visible button that brings the hidden bottom navigation bar back; shown while a mouse is the pointer (#3611)."
+  },
+  "kitCommitSaved": "Saved",
+  "@kitCommitSaved": {
+    "description": "#5000 Confirmation shown the moment a choice that saves on change (a switch, a choice chip) was saved; it offers Undo."
+  },
+  "kitCommitUndo": "Undo",
+  "@kitCommitUndo": {
+    "description": "#5000 Action on the confirmation of a choice that was saved on change: puts back the value it had before."
+  },
+  "kitCommitFailed": "Not saved. Try again.",
+  "@kitCommitFailed": {
+    "description": "#5000 Shown under a choice that saves on change when saving it failed without a reason; the choice shows its previous value again."
   }
 }
