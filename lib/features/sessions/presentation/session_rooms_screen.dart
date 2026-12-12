@@ -126,7 +126,7 @@ abstract final class _Editor {
             place: place,
           );
           scope.invalidate(sessionRoomsProvider(workspaceId));
-          return problem == null || !context.mounted
+          return problem == null
               ? null
               : sessionResourceRefusalText(l10n, problem, nameTaken: l10n.sessionRoomNameTaken);
         },

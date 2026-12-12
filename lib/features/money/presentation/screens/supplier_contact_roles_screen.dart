@@ -86,7 +86,7 @@ abstract final class _Editor {
       context,
       (ref) => AppFormSheet(
         title: role == null ? l10n.supplierContactRoleNewTitle : l10n.supplierContactRoleEditTitle,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('supplier-contact-role-save'),
         onDispose: fields.dispose,
         validate: () => {

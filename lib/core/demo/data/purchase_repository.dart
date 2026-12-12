@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import '../../codes/dk_code.dart';
+import '../../settings/setting_defaults.g.dart';
 import '../../time/calendar_days.dart';
 import 'purchase_exchange_rates.dart';
 import 'purchase_maker_tracking.dart';
@@ -9,6 +11,9 @@ import 'purchases/demo_purchase_reads.dart';
 import 'purchases/demo_purchase_rules.dart';
 import 'purchases/demo_purchase_settlements.dart';
 import 'purchases/demo_purchases_domain.dart';
+
+/// #4968 -- the order a Demo bill charges: its id, what its accepted goods come to, and its currency.
+typedef DemoBillOrder = ({String orderId, int acceptedCents, String currency});
 
 /// Purchase documents in memory. The server derives the totals and files a
 /// member's expense as a receipt through the same bridge; the demo only keeps
@@ -175,7 +180,46 @@ class FakePurchaseRepository extends DemoPurchaseBook
     required String requestId,
   }) async {
     requireDemoDecisionAccess(workspaceId);
-    return _documents.decide(purchaseId, revision, approve: approve);
+    final state = _documents.decide(purchaseId, revision, approve: approve);
+    if (approve) _holdOnVariance(purchaseId);
+    return state;
+  }
+
+  /// #4968 -- the Demo's `purchase.variance_tolerance_percent`.
+  int varianceTolerancePercent = SettingDefaults.purchaseVarianceTolerancePercent;
+
+  /// #4968 -- the order a bill charges, with what its accepted goods come to and its currency; null for a bill that
+  /// charges none. The Demo space wires it to its purchase orders.
+  DemoBillOrder? Function(String purchaseId)? orderOfBill;
+
+  /// #4968 -- as the server's purchase_variance_hold: the payable of the bill [purchaseId], just approved, stands held
+  /// when its net differs from what the order's accepted goods leave to charge beyond the tolerance.
+  void _holdOnVariance(String purchaseId) {
+    final order = orderOfBill?.call(purchaseId);
+    final i = doc(purchaseId);
+    if (order == null || i < 0 || payables.isEmpty) return;
+    int netOf(PurchaseDetail d) => d.lines.fold(
+      0,
+      (sum, l) => sum + lineNetCents(netCents: l.netCents, grossCents: l.grossCents, taxCents: l.taxCents),
+    );
+    final billedBefore = held
+        .where(
+          (d) =>
+              d.summary.id != purchaseId &&
+              d.summary.kind == PurchaseKind.bill &&
+              d.summary.state == PurchaseState.approved &&
+              orderOfBill?.call(d.summary.id)?.orderId == order.orderId,
+        )
+        .fold(0, (sum, d) => sum + netOf(d));
+    final expected = expectedPayableCents(acceptedCents: order.acceptedCents, billedBeforeCents: billedBefore);
+    final bill = held[i];
+    final hold = varianceHeld(
+      billedNetCents: netOf(bill),
+      expectedCents: expected,
+      tolerancePercent: varianceTolerancePercent,
+      sameCurrency: bill.summary.currency.isEmpty || bill.summary.currency == order.currency,
+    );
+    if (hold) store(0, demoHeld(payables.first.obligation, expected));
   }
 
   @override
@@ -199,6 +243,34 @@ class FakePurchaseRepository extends DemoPurchaseBook
     reason: reason,
     requestId: requestId,
   );
+
+  @override
+  Future<PurchaseObligation> releaseHold(
+    String workspaceId, {
+    required String obligationId,
+    required int revision,
+    required String reason,
+    required String requestId,
+  }) async {
+    requireDemoDecisionAccess(workspaceId);
+    // four eyes, as the server: the maker of the bill releases it only below the single-approval amount
+    final i = row(obligationId);
+    if (i >= 0 && settled[requestId] == null) {
+      final o = payables[i].obligation;
+      if (isDemoMaker(o.purchaseId) && o.amountCents >= singleApprovalBelowUnits * 100) {
+        throw demoRefused(DkCode.dkx11, 'another person releases a bill you submitted');
+      }
+    }
+    return _settlements.release(obligationId, revision: revision, reason: reason, requestId: requestId);
+  }
+
+  /// #4968 -- a supplier bill the demo space approved against an order whose accepted goods it exceeds: its payable
+  /// stands held for the variance, [expectedCents] being what the goods came to.
+  void addHeldBill(PurchaseDetail bill, String supplierId, {required int expectedCents}) {
+    _documents.addApproved(bill, supplierId, const []);
+    final o = payables.first.obligation;
+    store(0, demoHeld(o, expectedCents));
+  }
 
   @override
   Future<String> saveDraft(
