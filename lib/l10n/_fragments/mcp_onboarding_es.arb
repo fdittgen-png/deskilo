@@ -44,7 +44,7 @@
   "instanceGrantDaysLabel": "Durante {days, plural, one{1 día} other{{days} días}}",
   "instanceCallerHeaderTitle": "Dirección del visitante",
   "instanceCallerHeaderExplain": "Qué cabecera de la petición indica la dirección de un visitante, para el límite por visitante de la búsqueda de disponibilidad. Elija la que su alojamiento fija y sobrescribe; con Ninguna, solo se aplica el tope de cada negocio.",
-  "instanceCallerHeaderCloudflare": "Cloudflare",
+  "instanceCallerHeaderCloudflare": "Detrás de Cloudflare",
   "instanceCallerHeaderOwnProxy": "Proxy propio",
   "instanceCallerHeaderNone": "Ninguna",
   "instanceCallerHeaderUnknown": "Este servidor aún no lo indica."

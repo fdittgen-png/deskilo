@@ -226,7 +226,7 @@
   "@instanceCallerHeaderExplain": {
     "description": "#4788 installation console: the caller address header section"
   },
-  "instanceCallerHeaderCloudflare": "Cloudflare",
+  "instanceCallerHeaderCloudflare": "Behind Cloudflare",
   "@instanceCallerHeaderCloudflare": {
     "description": "#4788 installation console: the caller address header section"
   },

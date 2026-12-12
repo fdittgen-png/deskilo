@@ -18115,7 +18115,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get instanceCallerHeaderCloudflare => 'Cloudflare';
+  String get instanceCallerHeaderCloudflare => 'Detrás de Cloudflare';
 
   @override
   String get instanceCallerHeaderExplain =>

@@ -10361,7 +10361,7 @@
   "instanceBlock": "Blocca",
   "instanceBlockerNoAdmin": "un amministratore della base",
   "instanceBlockersList": "Manca ancora: {blockers}",
-  "instanceCallerHeaderCloudflare": "Cloudflare",
+  "instanceCallerHeaderCloudflare": "Dietro Cloudflare",
   "instanceCallerHeaderExplain": "Quale intestazione della richiesta indica l'indirizzo di un visitatore, per il limite per visitatore della ricerca di disponibilità. Scelga quella che il Suo hosting imposta e sovrascrive; con Nessuna vale solo il tetto di ogni attività.",
   "instanceCallerHeaderNone": "Nessuna",
   "instanceCallerHeaderOwnProxy": "Proxy proprio",

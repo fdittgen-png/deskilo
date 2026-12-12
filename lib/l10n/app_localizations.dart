@@ -28738,7 +28738,7 @@ abstract class AppLocalizations {
   /// #4788 installation console: the caller address header section
   ///
   /// In en, this message translates to:
-  /// **'Cloudflare'**
+  /// **'Behind Cloudflare'**
   String get instanceCallerHeaderCloudflare;
 
   /// #4788 installation console: the caller address header section

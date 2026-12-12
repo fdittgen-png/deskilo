@@ -10361,7 +10361,7 @@
   "instanceBlock": "Bloquear",
   "instanceBlockerNoAdmin": "un administrador de la base",
   "instanceBlockersList": "Todavía falta: {blockers}",
-  "instanceCallerHeaderCloudflare": "Cloudflare",
+  "instanceCallerHeaderCloudflare": "Detrás de Cloudflare",
   "instanceCallerHeaderExplain": "Qué cabecera de la petición indica la dirección de un visitante, para el límite por visitante de la búsqueda de disponibilidad. Elija la que su alojamiento fija y sobrescribe; con Ninguna, solo se aplica el tope de cada negocio.",
   "instanceCallerHeaderNone": "Ninguna",
   "instanceCallerHeaderOwnProxy": "Proxy propio",
