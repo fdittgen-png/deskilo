@@ -71,7 +71,9 @@ Widget _text(
 /// The rates used on the project, one tap filling the work type and price.
 Widget _rates(AppLocalizations l10n, ProjectEditorState editor) => Wrap(
   children: [
-    for (final e in projectRates(editor.request.scope.book.entriesOf(editor.project)))
+    for (final e in projectRates(
+      editor.request.scope.book.entriesOf(editor.project),
+    ))
       ActionChip(
         key: ValueKey('project-rate-${e.id}'),
         label: Text(l10n.projectsRate(e.label, '${e.sell}')),
@@ -128,9 +130,7 @@ Widget _projectPicker(
   fieldKey: 'project',
   label: l10n.projectsFieldProject,
   value: editor.project,
-  items: [
-    for (final p in editor.request.scope.book.projects) (p.id, p.title),
-  ],
+  items: [for (final p in editor.request.scope.book.projects) (p.id, p.title)],
   onChanged: (v) {
     editor.project = v;
     refresh();

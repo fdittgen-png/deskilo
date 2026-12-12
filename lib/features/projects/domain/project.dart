@@ -101,8 +101,7 @@ class ProjectEntry {
   bool get loggable => open && kind == ProjectKind.event;
 
   /// Billing it makes a supplier bill beside the sales draft.
-  bool get makesBothDrafts =>
-      supplier != null && kind != ProjectKind.purchase;
+  bool get makesBothDrafts => supplier != null && kind != ProjectKind.purchase;
 }
 
 /// Every project of a workspace and every entry on them, as read.

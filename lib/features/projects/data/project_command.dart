@@ -8,9 +8,8 @@ typedef ProjectRow = Map<String, dynamic>;
 
 /// Runs [operation] with [data] in [workspace] and answers the server's
 /// object.
-typedef ProjectCommand =
-    Future<ProjectRow> Function(
-      String workspace,
-      String operation,
-      ProjectRow data,
-    );
+typedef ProjectCommand = Future<ProjectRow> Function(
+  String workspace,
+  String operation,
+  ProjectRow data,
+);

@@ -43,7 +43,9 @@ class ProjectButton extends ConsumerWidget {
       label: Text(
         events.isEmpty
             ? context.l10n.projectsButton
-            : events.map((e) => '${projectEntryClock(e)} ${e.label}').join(' · '),
+            : events
+                  .map((e) => '${projectEntryClock(e)} ${e.label}')
+                  .join(' · '),
         overflow: TextOverflow.ellipsis,
       ),
       onPressed: () => projectsPage.open<void>(

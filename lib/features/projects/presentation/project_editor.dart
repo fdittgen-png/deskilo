@@ -71,11 +71,8 @@ Future<bool> openProjectEditor(
       onDispose: editor.fields.dispose,
       validate: () => editor.problems(ref.context.l10n),
       onSubmit: () => _file(ref, editor),
-      builder: (context, refresh) => projectEditorFields(
-        context,
-        editor,
-        refresh,
-      ),
+      builder: (context, refresh) =>
+          projectEditorFields(context, editor, refresh),
     );
   });
 }
@@ -141,7 +138,13 @@ class ProjectEditorState {
 
   /// The start the chosen day and time make in the workspace's zone.
   DateTime? get start => switch (at) {
-    final t? => WorkspaceTime.at(day.year, day.month, day.day, t.hour, t.minute),
+    final t? => WorkspaceTime.at(
+      day.year,
+      day.month,
+      day.day,
+      t.hour,
+      t.minute,
+    ),
     null => null,
   };
 

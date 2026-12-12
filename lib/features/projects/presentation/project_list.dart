@@ -57,6 +57,11 @@ class ProjectList extends StatelessWidget {
 
   String _line(AppLocalizations l10n, Project p) {
     final parts = projectLineParts(l10n, p, customers);
-    return l10n.projectsListLine(p.category, parts.customer, p.starts, parts.ends);
+    return l10n.projectsListLine(
+      p.category,
+      parts.customer,
+      p.starts,
+      parts.ends,
+    );
   }
 }
