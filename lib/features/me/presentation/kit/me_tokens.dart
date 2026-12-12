@@ -35,11 +35,10 @@ class MeTokens extends ThemeExtension<MeTokens> {
   });
 
   /// #4921 S9 -- nothing painted: a surface that only takes taps, a button without its own fill.
-  static const Color none = Color(0x00000000);
+  static const Color none = Colors.transparent;
 
-  /// A place's stars, the one warm mark Me keeps from the places' own rating: drawn and lit (a star being chosen).
-  static const Color star = Color(0xFFFFA000);
-  static const Color starLit = Color(0xFFFFB300);
+  /// A place's stars, the one warm mark Me keeps from the places' own rating: one amber, given and being chosen.
+  static const Color star = Colors.amber;
 
   static const MeTokens light = MeTokens(
     canvas: Color(0xFFF6F5FB),

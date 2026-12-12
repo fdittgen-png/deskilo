@@ -234,7 +234,7 @@ class SpaceStars extends StatelessWidget {
               i <= n ? Icons.star_rounded : Icons.star_outline_rounded,
               size: 22,
               color: i <= n
-                  ? MeTokens.starLit
+                  ? MeTokens.star
                   : scheme.onSurfaceVariant.withValues(alpha: .45),
             ),
           const SizedBox(width: 10),
