@@ -19773,6 +19773,12 @@ abstract class AppLocalizations {
   /// **'No purchase document was filed for this request, or you may not see it.'**
   String get eventSourceNotFound;
 
+  /// #4825: a pending request for a whole space, as the decision lists name it
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} asked to book the whole of {place}'**
+  String eventSpaceReservationRequested(String actor, String place);
+
   /// #4295 the notice of a cycle count task open past its due day.
   ///
   /// In en, this message translates to:

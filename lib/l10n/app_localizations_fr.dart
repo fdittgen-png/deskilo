@@ -12704,6 +12704,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucun document d\'achat n\'a été classé pour cette demande, ou vous ne pouvez pas le voir.';
 
   @override
+  String eventSpaceReservationRequested(String actor, String place) {
+    return '$actor demande à réserver tout l\'espace $place';
+  }
+
+  @override
   String eventStockCountOverdue(String plan) {
     return 'L’inventaire tournant « $plan » est toujours ouvert après son échéance.';
   }

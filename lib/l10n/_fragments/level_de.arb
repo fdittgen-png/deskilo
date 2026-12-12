@@ -33,5 +33,6 @@
   "bookingSameDayError": "Eine Buchung endet an dem Tag, an dem sie beginnt — den nächsten Tag separat buchen.",
   "bookingMembershipPaused": "Ihre Mitgliedschaft ist pausiert — ein Admin reaktiviert sie unter Mitglieder.",
   "bookingNotAMember": "Sie sind kein Mitglied dieses Raums mehr — bitten Sie einen Admin um eine Einladung.",
-  "levelPriceLine": "{price} / Preis je Halbtag"
+  "levelPriceLine": "{price} / Preis je Halbtag",
+  "eventSpaceReservationRequested": "{actor} möchte {place} ganz buchen"
 }
