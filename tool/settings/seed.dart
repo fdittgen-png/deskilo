@@ -1296,6 +1296,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
     ),
   ),
   (
+    since: 'quote_order_line_numbers',
+    row: (
+      key: 'quotes.line_number_step',
+      type: 'int',
+      defaultValue: 10,
+      min: 1,
+      max: 99,
+      unit: '',
+      group: 'billing',
+      scopes: ['platform', 'workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'quote and order line numbers (#4996)',
+      note: 'The gap between two line numbers of a quotation or a sales order: a new document numbers its lines this step, twice it and so on (0010, 0020 with 10), a line added at the end takes the last number plus this step, and Renumber sets every line back to that series.',
+    ),
+  ),
+  (
     since: 'quote_validity',
     row: (
       key: 'quotes.max_validity_days',
