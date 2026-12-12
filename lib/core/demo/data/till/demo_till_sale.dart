@@ -270,16 +270,7 @@ class DemoTillSale {
         'gross_minor': '${t.grossMinor}',
         'currency': _t.currency,
       },
-      'tax_breakdown': [
-        for (final e in rates.entries)
-          {
-            'percent': e.key,
-            'category': 'S',
-            'gross_minor': '${e.value.gross}',
-            'net_minor': '${e.value.gross - e.value.tax}',
-            'tax_minor': '${e.value.tax}',
-          },
-      ],
+      'tax_breakdown': demoTillBreakdown(rates),
       'source': {'kind': 'counter', 'ref': ''},
       'financial_subject_id': _s.book[receiptId]?.subjectId,
       'operation': {
@@ -304,25 +295,29 @@ class DemoTillSale {
     if (till != null) {
       // #4867 -- the whole sale reaches the day: its cash into the drawer, the rest by card, and its tax by rate
       _s.soldOn[receiptId] = till;
-      // #4819 -- by rate: the cash is counted against the rates in turn, so the drawer's cash and the day's
-      // sales by rate both add up to the receipt
-      var cash = tenders.where((t) => t.kind == 'cash').fold(0, (a, t) => a + t.amountMinor);
-      var first = true;
-      for (final e in rates.entries) {
-        final inCash = cash < e.value.gross ? cash : e.value.gross;
-        cash -= inCash;
-        _t.drawer?.recordSale(
-          till,
-          grossMinor: e.value.gross,
-          taxMinor: e.value.tax,
-          vatPercent: e.key,
-          cashMinor: inCash,
-          number: first ? sold.number : '',
-        );
-        first = false;
-      }
+      _recordByRate(till, rates, tenders, sold.number);
     }
     return _s.done[requestId] = sold;
+  }
+
+  /// #4819 -- the sale reaches [till]'s day by rate: the cash is counted against the rates in turn, so the drawer's
+  /// cash and the day's sales by rate both add up to the receipt.
+  void _recordByRate(String till, Map<num, ({int gross, int tax})> rates, List<TillTender> tenders, String number) {
+    var cash = tenders.where((t) => t.kind == 'cash').fold(0, (a, t) => a + t.amountMinor);
+    var first = true;
+    for (final e in rates.entries) {
+      final inCash = cash < e.value.gross ? cash : e.value.gross;
+      cash -= inCash;
+      _t.drawer?.recordSale(
+        till,
+        grossMinor: e.value.gross,
+        taxMinor: e.value.tax,
+        vatPercent: e.key,
+        cashMinor: inCash,
+        number: first ? number : '',
+      );
+      first = false;
+    }
   }
 
   /// #4369 -- one piece of [itemId] sold for cash, drafted and finalized as a cashier does; the receipt's id.

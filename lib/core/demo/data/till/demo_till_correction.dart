@@ -159,10 +159,7 @@ class DemoTillCorrection {
       'number': rec.number,
       'lines': lines,
       'totals': {...amounts, 'currency': _t.currency},
-      'tax_breakdown': [
-        for (final e in demoTillRatesOf(lines).entries) // #4819 by the rates the lines were sold at
-          {'percent': e.key, 'category': 'S', 'gross_minor': '${e.value.gross}', 'net_minor': '${e.value.gross - e.value.tax}', 'tax_minor': '${e.value.tax}'},
-      ],
+      'tax_breakdown': demoTillBreakdown(demoTillRatesOf(lines)), // #4819 by the rates the lines were sold at
       'corrects': {
         'receipt_id': orig.id,
         'number': orig.number,

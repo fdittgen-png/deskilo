@@ -118,7 +118,8 @@ class DemoTillCopies {
 }
 
 /// The line a Demo receipt freezes: its gross and tax at [vatPercent], in [currency].
-Map<String, Object?> demoTillFrozenLine(TillLine l, int gross, int tax, {required num vatPercent, required String currency}) => {
+Map<String, Object?> demoTillFrozenLine(TillLine l, int gross, int tax, {required num vatPercent,
+    required String currency}) => {
   'kind': 'goods',
   'label': l.name,
   'amount_cents': gross,
@@ -262,3 +263,15 @@ Map<num, ({int gross, int tax})> demoTillRatesOf(List<Map<String, Object?>> line
   }
   return Map.fromEntries(by.entries.toList()..sort((a, b) => b.key.compareTo(a.key)));
 }
+
+/// #4819 -- a receipt's tax breakdown: one entry per rate of [rates].
+List<Map<String, Object?>> demoTillBreakdown(Map<num, ({int gross, int tax})> rates) => [
+  for (final e in rates.entries)
+    {
+      'percent': e.key,
+      'category': 'S',
+      'gross_minor': '${e.value.gross}',
+      'net_minor': '${e.value.gross - e.value.tax}',
+      'tax_minor': '${e.value.tax}',
+    },
+];
