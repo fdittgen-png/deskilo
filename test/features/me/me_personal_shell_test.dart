@@ -15,10 +15,12 @@ import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/core/theme/personal_theme.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:deskilo/features/directory/presentation/account_messenger_screen.dart';
+import 'package:deskilo/features/me/domain/me_calendar.dart';
 import 'package:deskilo/features/me/presentation/kit/me_dock.dart';
 import 'package:deskilo/features/me/presentation/kit/me_tokens.dart';
 import 'package:deskilo/features/me/presentation/me_personal_shell.dart';
 import 'package:deskilo/features/me/presentation/me_shell.dart';
+import 'package:deskilo/features/me/providers/me_providers.dart' show meCalendarRepositoryProvider;
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,7 +44,11 @@ Future<GoRouter> _pumpOn(
       messenger: messenger,
       contacts: contacts,
       size: size,
-      extraOverrides: [personalShellEnabledProvider.overrideWithValue(true)],
+      extraOverrides: [
+        personalShellEnabledProvider.overrideWithValue(true),
+        // #4921 -- Calendar is a destination: the walk opens it, on an empty calendar.
+        meCalendarRepositoryProvider.overrideWithValue(const _EmptyCalendar()),
+      ],
     );
 
 Future<void> _tap(WidgetTester tester, Finder finder) async {
@@ -332,4 +338,13 @@ void main() {
         isNot(PersonalTheme.light.primary));
     expect(Theme.of(space).extension<PersonalTheme>(), isNull);
   });
+}
+
+/// A calendar with no dates, for the walk through the destinations.
+class _EmptyCalendar implements MeCalendarRepository {
+  const _EmptyCalendar();
+
+  @override
+  Future<MeCalendarPage> page(DateTime from, DateTime to, {MeCalendarCursor? after, int limit = 200}) async =>
+      const MeCalendarPage([]);
 }
