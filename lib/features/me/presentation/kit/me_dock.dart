@@ -249,6 +249,11 @@ class MeBar extends StatelessWidget {
     final t = MeTokens.of(context);
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
+    // #4921 -- the bar grows with the person's text size: a label set larger never runs out of its slot.
+    final label = text.labelSmall;
+    final size = label?.fontSize ?? 0;
+    final grown = (MediaQuery.textScalerOf(context).scale(size) - size) * (label?.height ?? 1);
+    final height = MeLayout.barItemHeight + (grown > 0 ? grown : 0);
     return SafeArea(
       top: false,
       child: Padding(
@@ -266,13 +271,13 @@ class MeBar extends StatelessWidget {
               final width = box.maxWidth / tabs.length;
               final at = selectedIndex;
               return SizedBox(
-                height: MeLayout.barItemHeight,
+                height: height,
                 child: Stack(children: [
                   _GlidingPill(
                     top: 0,
                     left: (at ?? 0) * width,
                     width: width,
-                    height: MeLayout.barItemHeight,
+                    height: height,
                     visible: at != null,
                   ),
                   Row(children: [
