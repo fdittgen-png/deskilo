@@ -19,7 +19,7 @@
 <text x="595.0" y="226" text-anchor="middle" font-size="13" fill="#5a6277">guides, ADRs, wiki sources, design notes</text>
 <rect x="800" y="178" width="350" height="84" rx="14" fill="#ffffff" stroke="#d8e0de" stroke-width="1.8"/>
 <text x="975.0" y="204" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2236">web/</text>
-<text x="975.0" y="226" text-anchor="middle" font-size="13" fill="#5a6277">browser target, setup.html and its l10n</text>
+<text x="975.0" y="226" text-anchor="middle" font-size="13" fill="#5a6277">browser target: the web app and its assets</text>
 <rect x="40" y="280" width="350" height="84" rx="14" fill="#ffffff" stroke="#d8e0de" stroke-width="1.8"/>
 <text x="215.0" y="306" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2236">android/ ios/ macos/ windows/</text>
 <text x="215.0" y="328" text-anchor="middle" font-size="13" fill="#5a6277">platform runners and installers</text>

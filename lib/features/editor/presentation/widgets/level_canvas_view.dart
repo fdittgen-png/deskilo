@@ -43,6 +43,7 @@ class LevelCanvasView extends ConsumerWidget {
     required this.overlay,
     required this.controller,
     required this.gestures,
+    required this.onObjectTap,
     super.key,
   });
 
@@ -55,6 +56,9 @@ class LevelCanvasView extends ConsumerWidget {
   /// Owned by the screen so the pan/zoom survives every plan refetch.
   final TransformationController controller;
   final CanvasGestures gestures;
+
+  /// #4878 -- an office, a desk or a seat a screen reader names and taps: the editor selects it as a tap on it does.
+  final ValueChanged<String> onObjectTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -77,8 +81,9 @@ class LevelCanvasView extends ConsumerWidget {
         // #1235 — the drawing surface used to reach a screen reader as
         // an anonymous button the size of the floor: a tap action with
         // no name, and a coordinate nobody navigating by voice can aim
-        // at. It is a canvas, so it says so, and the objects on it are
-        // reached through the objects panel instead.
+        // at. It is a canvas, so it says so; #4878 — and each office,
+        // desk and seat on it is a node named by its name, which a tap
+        // selects (the painter's semantics).
         label: l10n.editorCanvasSemantics,
         child: GestureDetector(
           excludeFromSemantics: true,
@@ -106,6 +111,9 @@ class LevelCanvasView extends ConsumerWidget {
                   (ref.watch(currentWorkspaceProvider).value?.deskOpacity ??
                       100) /
                   100,
+              semanticLabels: {for (final s in plan.seats) s.id: s.name},
+              onSeatSemanticTap: (seat) => onObjectTap(seat.id),
+              onObjectSemanticTap: onObjectTap,
               marquee: overlay.marquee,
               marqueeValid: overlay.marqueeValid,
               selection: overlay.selection,

@@ -16,7 +16,7 @@
 <text x="102" y="281" font-size="16" font-weight="600" fill="#eef1f8">Demo workspace</text>
 <rect x="64" y="308" width="302" height="42" rx="12" fill="#2dd4bf" fill-opacity="0.12"/>
 <circle cx="86" cy="329" r="5" fill="#2dd4bf"/>
-<text x="102" y="335" font-size="16" font-weight="600" fill="#eef1f8">Setup questionnaire</text>
+<text x="102" y="335" font-size="16" font-weight="600" fill="#eef1f8">In-app configurator</text>
 <rect x="425" y="40" width="350" height="340" rx="18" fill="#1b2434" stroke="#2f3d52" stroke-width="1.5"/>
 <rect x="425" y="40" width="350" height="6" rx="3" fill="#2dd4bf"/>
 <text x="453" y="92" font-size="26" font-weight="800" fill="#eef1f8">Understand it</text>
