@@ -82,4 +82,4 @@ final class InvoicingOverviewProvider
   }
 }
 
-String _$invoicingOverviewHash() => r'2bd43ea5da2ade2aab1ef3db052d728e73217ad9';
+String _$invoicingOverviewHash() => r'801cd51f49076d4a7409c69c435d032630f4f881';

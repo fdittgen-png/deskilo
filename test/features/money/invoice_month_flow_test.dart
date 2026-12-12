@@ -27,8 +27,8 @@ import '../../helpers/pump_app.dart';
 import '../../ux/experience_guards.dart';
 
 const _entries = <ToInvoiceEntry>[
-  (memberId: 'anna', name: 'Anna Alder', totalCents: 12000),
-  (memberId: 'ben', name: 'Ben Birk', totalCents: 4550),
+  (memberId: 'anna', name: 'Anna Alder', totalCents: 12000, kind: InvoiceKind.full),
+  (memberId: 'ben', name: 'Ben Birk', totalCents: 4550, kind: InvoiceKind.full),
 ];
 
 Finder _key(String k) => find.byKey(ValueKey(k));
