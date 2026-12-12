@@ -26,6 +26,7 @@ import '../../events/domain/workspace_event.dart';
 import '../../events/providers/event_providers.dart';
 import '../../money/providers/money_providers.dart';
 import '../application/process_status.dart';
+import '../data/attention_event_facts.dart';
 import '../domain/attention.dart';
 import '../domain/business_kind.dart';
 import '../domain/business_profile.dart';
@@ -94,8 +95,8 @@ Future<List<Attention>> attention(Ref ref) async {
         waitingSince: event.createdAt,
         about: (
           memberId: event.subjectMemberId,
-          amountMinor: (event.payload['amount_cents'] as num?)?.toInt(),
-          on: DateTime.tryParse('${event.payload['starts_at'] ?? ''}'),
+          amountMinor: event.askedAmountMinor,
+          on: event.askedStart,
         ), // #4825
       ),
     );
