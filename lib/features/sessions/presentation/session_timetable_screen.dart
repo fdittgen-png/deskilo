@@ -3,6 +3,9 @@
 // #3631 (studio S2) -- Master data › Timetable: the weekly classes by day, how many weeks ahead their sessions are made, and
 // the sheet that adds or changes an entry (session_timetable_editor.dart). Whoever manages the services adds an entry,
 // changes it, retires it (its sessions nobody booked go with it) and brings it back.
+import 'package:deskilo/features/reservations/presentation/resource_agenda.dart';
+import '../../../core/time/clock.dart';
+import '../../../core/time/workspace_time.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -49,6 +52,7 @@ class SessionTimetableScreen extends ConsumerWidget {
             leading: PageBackButton.fallback(context),
             title: PageTitle(l10n.sessionTimetableTitle),
             actions: [
+              ResourceAgenda(WorkspaceTime.dateOf(ref.watch(clockProvider).now()), compact: true),
               if (workspace != null) ClassDirectoryButton(workspace: workspace.id),
               HelpDot(l10n.sessionTimetableTitle, anchor: HelpAnchor.sessionTimetable),
             ],
