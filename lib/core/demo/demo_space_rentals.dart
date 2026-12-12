@@ -63,8 +63,7 @@ class _HomeRentals extends FakeSpaceRentalRepository implements SiteRentalReposi
 
   @override
   Future<void> rentSite(SiteRental ask) async {
-    final plan = fixture.floorPlan;
-    final targets = await plan.fetchTargetLevels(ask.workspaceId);
+    final targets = await fixture.floorPlan.fetchTargetLevels(ask.workspaceId);
     final amounts = <String, int>{};
     for (final id in ask.prices.keys) {
       final result = await quote(ask.workspaceId, (kind: RentalPlaceKind.level, id: id), ask.from, ask.to);
@@ -73,44 +72,54 @@ class _HomeRentals extends FakeSpaceRentalRepository implements SiteRentalReposi
     // No yield below this point. A retry or competing request sees the entire
     // batch, and even a refusal on the last floor leaves no earlier booking.
     if (_completed[ask.requestId] case final previous?) {
-      if (previous.customerId != ask.customerId ||
-          previous.siteId != ask.siteId ||
-          previous.workspaceId != ask.workspaceId ||
-          previous.from != ask.from ||
-          previous.to != ask.to ||
-          previous.prices.length != ask.prices.length ||
-          previous.prices.entries.any((e) => ask.prices[e.key] != e.value)) {
-        throw StateError('Request already used');
-      }
+      if (!_sameAsk(previous, ask)) throw StateError('Request already used');
       return;
     }
-    final site = fixture.workspaces.sites
-        .where((s) => s.id == ask.siteId && s.workspaceId == ask.workspaceId)
-        .firstOrNull;
-    if (ask.workspaceId != demoFirstSpaceId ||
-        site == null ||
-        !ask.to.isAfter(ask.from) ||
-        !fixture.stores
-            .at(DemoSpaceKey.home)
-            .billingCustomers
-            .of(ask.workspaceId)
-            .any((p) => p.subjectId == ask.customerId && !p.archived)) {
-      throw StateError('Invalid rental');
-    }
-    final floors = {
-      for (final level in plan.levels)
-        if (level.workspaceId == ask.workspaceId &&
-            (level.siteId == site.id || (level.siteId == null && site.isDefault)))
-          level.id,
-    };
+    final floors = _floorsOf(ask);
     if (floors.isEmpty ||
         floors.length != ask.prices.length ||
         floors.any((id) => !amounts.containsKey(id) || amounts[id] != ask.prices[id])) {
       throw StateError('DKK38: check the rental prices');
     }
-    final book = fixture.reservations;
-    final rows = book.reservations;
-    if (rows.any(
+    _refuseConflict(ask, floors, targets);
+    _book(ask, floors);
+    _record(ask, floors, amounts);
+  }
+
+  /// Whether [b] asks exactly what [a] asked: the same request id again is answered, never booked twice.
+  static bool _sameAsk(SiteRental a, SiteRental b) =>
+      a.customerId == b.customerId &&
+      a.siteId == b.siteId &&
+      a.workspaceId == b.workspaceId &&
+      a.from == b.from &&
+      a.to == b.to &&
+      a.prices.length == b.prices.length &&
+      a.prices.entries.every((e) => b.prices[e.key] == e.value);
+
+  /// The floors of the site [ask] rents, once the rental itself is valid: the reference space, a known site, a range
+  /// that ends after it starts, and a live billing customer.
+  Set<String> _floorsOf(SiteRental ask) {
+    final site = fixture.workspaces.sites
+        .where((s) => s.id == ask.siteId && s.workspaceId == ask.workspaceId)
+        .firstOrNull;
+    final customers = fixture.stores.at(DemoSpaceKey.home).billingCustomers.of(ask.workspaceId);
+    if (ask.workspaceId != demoFirstSpaceId ||
+        site == null ||
+        !ask.to.isAfter(ask.from) ||
+        !customers.any((p) => p.subjectId == ask.customerId && !p.archived)) {
+      throw StateError('Invalid rental');
+    }
+    return {
+      for (final level in fixture.floorPlan.levels)
+        if (level.workspaceId == ask.workspaceId &&
+            (level.siteId == site.id || (level.siteId == null && site.isDefault)))
+          level.id,
+    };
+  }
+
+  /// Refuses the rental when any place of its [floors] is booked in its range.
+  void _refuseConflict(SiteRental ask, Set<String> floors, Map<String, String> targets) {
+    if (fixture.reservations.reservations.any(
       (r) =>
           r.workspaceId == ask.workspaceId &&
           r.coversRange(ask.from, ask.to) &&
@@ -118,8 +127,13 @@ class _HomeRentals extends FakeSpaceRentalRepository implements SiteRentalReposi
     )) {
       throw StateError('conflict');
     }
+  }
+
+  /// Books every floor for the customer, or none: a refusal on one floor takes back the floors booked before it.
+  void _book(SiteRental ask, Set<String> floors) {
+    final rows = fixture.reservations.reservations;
     final before = rows.length;
-    final create = DemoReservationCreate(book);
+    final create = DemoReservationCreate(fixture.reservations);
     try {
       for (final id in floors) {
         create.create((
@@ -135,10 +149,15 @@ class _HomeRentals extends FakeSpaceRentalRepository implements SiteRentalReposi
         ));
         rows.last = rows.last.copyWith(memberId: ask.customerId);
       }
-    } catch (_) {
+    } on Object {
+      // trace-exempt: the partial booking is taken back and the refusal rethrown unchanged.
       rows.removeRange(before, rows.length);
       rethrow;
     }
+  }
+
+  /// Records each floor's rental at its quoted amount, and the request as answered.
+  void _record(SiteRental ask, Set<String> floors, Map<String, int> amounts) {
     for (final id in floors) {
       rentals.add((
         requestId: '${ask.requestId}/$id',
