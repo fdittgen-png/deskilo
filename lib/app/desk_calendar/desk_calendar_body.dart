@@ -359,6 +359,7 @@ class _DeskCalendarBodyState extends ConsumerState<DeskCalendarBody> {
           isOpen: _calendar.isOpenOn,
           dayStart: _at,
           onOpen: _open,
+          onDay: (day) => _go(_address.copyWith(view: DeskView.day, day: day)),
           onFree: (place, day) =>
               unawaited(_newBooking(seats, bookings, place, day)),
         );
