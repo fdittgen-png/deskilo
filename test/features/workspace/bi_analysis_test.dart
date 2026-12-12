@@ -338,4 +338,40 @@ void main() {
       );
     });
   });
+
+  group('#4935 -- this month against the one before, as the overview tile says it', () {
+    const may = BiPeriod(BiGrain.month, 2026, 5);
+    const april = BiPeriod(BiGrain.month, 2026, 4);
+    final from = DateTime.utc(2026, 5);
+    final to = DateTime.utc(2026, 6);
+    ({BiChange change, bool provisional})? compare(List<BiSeriesPoint> points, DateTime now) =>
+        biChangeVsPrevious(BiSeries(points), from: from, to: to, now: now, aggregation: KpiAggregation.sum);
+
+    test('a finished month is compared as it is', () {
+      final c = compare(const [
+        BiSeriesPoint(period: april, value: 100),
+        BiSeriesPoint(period: may, value: 118),
+      ], DateTime.utc(2026, 6, 2));
+      expect(c?.provisional, isFalse);
+      expect(c?.change.relative, closeTo(0.18, 1e-9));
+    });
+
+    test('a running month is judged by its pace, and says so', () {
+      // Half-way through May with 60 so far: heading for 120 against April's 100.
+      final c = compare(const [
+        BiSeriesPoint(period: april, value: 100),
+        BiSeriesPoint(period: may, value: 60, partial: true),
+      ], DateTime.utc(2026, 5, 16, 12));
+      expect(c?.provisional, isTrue);
+      expect(c?.change.relative, closeTo(0.2, 0.01));
+    });
+
+    test('a month without a figure before it compares nothing: a gap is never a zero', () {
+      expect(
+        compare(const [BiSeriesPoint(period: april), BiSeriesPoint(period: may, value: 50)], DateTime.utc(2026, 6, 2)),
+        isNull,
+      );
+      expect(compare(const [BiSeriesPoint(period: may, value: 50)], DateTime.utc(2026, 6, 2)), isNull);
+    });
+  });
 }

@@ -144,6 +144,43 @@ List<BiComparisonBar> comparisonBars(BiSeries series) {
   ];
 }
 
+/// What a period's figure is judged by: a finished figure, or, for a running period, its pace (an additive figure,
+/// [runRateOf]) or its figure so far (a ratio), which is then [provisional] (#4935: the dashboard and the overview
+/// tile judge it alike).
+({num? basis, bool provisional, BiRunRate? rate}) biBasis(
+  BiSeriesPoint current, {
+  required DateTime from,
+  required DateTime to,
+  required DateTime now,
+  required KpiAggregation aggregation,
+}) {
+  final rate = runRateOf(current, from: from, to: to, now: now, aggregation: aggregation);
+  final basis = !current.partial
+      ? current.value
+      : aggregation == KpiAggregation.sum
+      ? rate?.projected
+      : current.value;
+  return (basis: basis, provisional: current.partial && basis != null, rate: rate);
+}
+
+/// #4935 -- how the current period of [series] compares with the period before it, judged by [biBasis]; null when
+/// the previous period is missing or unfinished (a gap is never a zero).
+({BiChange change, bool provisional})? biChangeVsPrevious(
+  BiSeries series, {
+  required DateTime from,
+  required DateTime to,
+  required DateTime now,
+  required KpiAggregation aggregation,
+}) {
+  if (series.isEmpty) return null;
+  final past = series.previous;
+  if (past == null || !past.complete) return null;
+  final (:basis, :provisional, rate: _) =
+      biBasis(series.current, from: from, to: to, now: now, aggregation: aggregation);
+  final change = changeBetween(basis, past.value, aggregation);
+  return change.undefined ? null : (change: change, provisional: provisional);
+}
+
 /// Where an additive figure of the RUNNING period is heading at its
 /// present pace: what has accumulated, scaled to the whole period.
 class BiRunRate {

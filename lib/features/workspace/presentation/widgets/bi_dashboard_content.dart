@@ -78,17 +78,11 @@ class _DashboardBuilder {
     required this.to,
     required this.now,
   }) : agg = module.aggregation {
-    final current = series.current;
-    rate = runRateOf(current, from: from, to: to, now: now, aggregation: agg);
-    // What the present is judged by: a finished figure, or — for a running
-    // period — its pace (additive) or its figure so far (a ratio), which is
-    // marked provisional wherever it is used.
-    basis = !current.partial
-        ? current.value
-        : agg == KpiAggregation.sum
-        ? rate?.projected
-        : current.value;
-    provisional = current.partial && basis != null;
+    // What the present is judged by (biBasis, shared with the overview's tiles).
+    final judged = biBasis(series.current, from: from, to: to, now: now, aggregation: agg);
+    rate = judged.rate;
+    basis = judged.basis;
+    provisional = judged.provisional;
   }
 
   static const _need = 4;
