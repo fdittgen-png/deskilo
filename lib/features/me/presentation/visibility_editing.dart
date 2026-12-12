@@ -22,46 +22,63 @@ import '../providers/visibility_epoch_provider.dart';
 import 'about_dialog.dart';
 import 'visibility_labels.dart';
 
-/// Profession and bio, written by set_my_about; the card rereads what it changed.
-Future<void> editAboutMe(
-  BuildContext context, WidgetRef ref, MyVisibility current) async {
-  final l10n = context.l10n;
-  final about = await showAppDialog<(String, String)>(
-    context: context,
-    builder: (_) =>
-        AboutMeDialog(profession: current.profession, bio: current.bio),
-  );
-  if (about == null || !context.mounted) return;
-  final ok = await runGuarded(
-    context,
-    domain: 'me',
-    message: 'save about failed',
-    errorText: l10n.visibilityAboutSaveFailed,
-    action: () => ref.read(meActionsProvider).saveAbout(about.$1, about.$2),
-  );
-  if (ok) ref.invalidate(myVisibilityProvider);
-}
+/// The commands of a "who sees me" editor that holds [ref].
+class VisibilityEditing {
+  const VisibilityEditing(this.ref);
 
-/// #2558 C2 — the checked write: [read] holds the value the person last
-/// read (or reviewed after a conflict) for [field]. A reply of an older
-/// account or home is ignored; a conflict rereads the card and goes on to
-/// the review.
-Future<void> saveAudience(BuildContext context, WidgetRef ref,
-  VisibilityField field, MyVisibility read, FieldAudience picked) async {
-  try {
-    final saved = await ref.read(meActionsProvider).choose(
-          field,
-          picked,
-          saved: read,
-          epoch: () =>
-              context.mounted ? ref.read(visibilityEpochProvider) : '',
-        );
-    if (saved != null && context.mounted) {
-      ref.invalidate(myVisibilityProvider);
+  final WidgetRef ref;
+
+  /// The name of a chosen space, for the widening question: from the home's list once [answered] (the card's own
+  /// read came back), else what kind of space it is. #4414 kept: the names wait for a read that answered.
+  String Function(String id) spaceNamer(BuildContext context, {required bool answered}) {
+    final l10n = context.l10n;
+    final listed = answered
+        // only names the spaces in the widening question: an unread list says "a place", never "none"
+        ? ref.watch(audienceSpacesProvider).value ?? const <AudienceSpace>[]
+        : const <AudienceSpace>[];
+    return (id) => audienceSpaceLabel(l10n, listed.where((space) => space.id == id).firstOrNull);
+  }
+
+  /// Profession and bio, written by set_my_about; the card rereads what it changed.
+  Future<void> editAbout(BuildContext context, MyVisibility current) async {
+    final l10n = context.l10n;
+    final about = await showAppDialog<(String, String)>(
+      context: context,
+      builder: (_) =>
+          AboutMeDialog(profession: current.profession, bio: current.bio),
+    );
+    if (about == null || !context.mounted) return;
+    final ok = await runGuarded(
+      context,
+      domain: 'me',
+      message: 'save about failed',
+      errorText: l10n.visibilityAboutSaveFailed,
+      action: () => ref.read(meActionsProvider).saveAbout(about.$1, about.$2),
+    );
+    if (ok) ref.invalidate(myVisibilityProvider);
+  }
+
+  /// #2558 C2 — the checked write: [read] holds the value the person last
+  /// read (or reviewed after a conflict) for [field]. A reply of an older
+  /// account or home is ignored; a conflict rereads the card and goes on to
+  /// the review.
+  Future<void> save(BuildContext context, VisibilityField field,
+      MyVisibility read, FieldAudience picked) async {
+    try {
+      final saved = await ref.read(meActionsProvider).choose(
+            field,
+            picked,
+            saved: read,
+            epoch: () =>
+                context.mounted ? ref.read(visibilityEpochProvider) : '',
+          );
+      if (saved != null && context.mounted) {
+        ref.invalidate(myVisibilityProvider);
+      }
+    } on VisibilityConflict {
+      if (context.mounted) ref.invalidate(myVisibilityProvider);
+      rethrow;
     }
-  } on VisibilityConflict {
-    if (context.mounted) ref.invalidate(myVisibilityProvider);
-    rethrow;
   }
 }
 

@@ -13,9 +13,7 @@ import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
-import '../domain/audience_space.dart';
 import '../domain/visibility.dart';
-import '../providers/audience_spaces_provider.dart';
 import '../providers/me_providers.dart';
 import 'public_profile_tile.dart';
 import 'visibility_editing.dart';
@@ -36,12 +34,9 @@ class VisibilityCard extends ConsumerWidget {
     // The home's own address names it: the account, not a selected space.
     final home = ref.watch(activeBackendProvider).value?.url;
     // The spaces' names, for the widening question; kept while the card is.
-    // #4414 kept: the names wait for a read that answered
-    final listed = read.hasValue && !read.hasError
-        ? ref.watch(audienceSpacesProvider).value ?? const <AudienceSpace>[]
-        : const <AudienceSpace>[];
-    String spaceName(String id) => audienceSpaceLabel(
-        l10n, listed.where((space) => space.id == id).firstOrNull);
+    final editing = VisibilityEditing(ref);
+    final spaceName = editing.spaceNamer(context,
+        answered: read.hasValue && !read.hasError);
 
     Widget row(MyVisibility visibility, VisibilityField field,
         {String? question}) {
@@ -64,7 +59,7 @@ class VisibilityCard extends ConsumerWidget {
             builder: (_) => AudienceSheet(field: field, current: start),
           ),
           save: (picked, expected) =>
-              saveAudience(context, ref, field, visibility.withField(field, expected), picked),
+              editing.save(context, field, visibility.withField(field, expected), picked),
           spaceName: spaceName,
         ),
       );
@@ -124,7 +119,7 @@ class VisibilityCard extends ConsumerWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   trailing: const Icon(Icons.chevron_right),
-                  onTap: () => editAboutMe(context, ref, visibility),
+                  onTap: () => editing.editAbout(context, visibility),
                 ),
                 for (final field in VisibilityField.seen)
                   if (field != VisibilityField.contactChannels)

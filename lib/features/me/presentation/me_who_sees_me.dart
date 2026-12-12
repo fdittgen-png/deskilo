@@ -13,9 +13,7 @@ import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
-import '../domain/audience_space.dart';
 import '../domain/visibility.dart';
-import '../providers/audience_spaces_provider.dart';
 import '../providers/me_providers.dart';
 import 'kit/me_tokens.dart';
 import 'me_audience_dial.dart';
@@ -23,7 +21,6 @@ import 'me_public_card.dart';
 import 'public_profile_tile.dart';
 import 'visibility_editing.dart';
 import 'visibility_flow.dart';
-import 'visibility_labels.dart';
 
 class MeWhoSeesMe extends ConsumerWidget {
   const MeWhoSeesMe({super.key});
@@ -47,13 +44,8 @@ class MeWhoSeesMe extends ConsumerWidget {
     final read = ref.watch(myVisibilityProvider);
     final home = ref.watch(activeBackendProvider).value?.url;
     final answered = read.hasValue && !read.hasError;
-    final listed = answered
-        ? ref.watch(audienceSpacesProvider).value ?? const <AudienceSpace>[]
-        : const <AudienceSpace>[];
-    String spaceName(String id) => audienceSpaceLabel(
-      l10n,
-      listed.where((space) => space.id == id).firstOrNull,
-    );
+    final editing = VisibilityEditing(ref);
+    final spaceName = editing.spaceNamer(context, answered: answered);
 
     final parts = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -88,7 +80,7 @@ class MeWhoSeesMe extends ConsumerWidget {
                   _ => null,
                 },
                 onEditAbout: field == VisibilityField.about
-                    ? () => editAboutMe(context, ref, visibility)
+                    ? () => editing.editAbout(context, visibility)
                     : null,
                 onPick: (audience) => _change(
                   context,
@@ -183,13 +175,8 @@ class MeWhoSeesMe extends ConsumerWidget {
           FieldAudience(VisibilityAudience.chosenSpaces, current.workspaces),
         );
       },
-      save: (picked, expected) => saveAudience(
-        context,
-        ref,
-        field,
-        visibility.withField(field, expected),
-        picked,
-      ),
+      save: (picked, expected) => VisibilityEditing(ref)
+          .save(context, field, visibility.withField(field, expected), picked),
       spaceName: spaceName,
     );
   }
