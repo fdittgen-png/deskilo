@@ -5,6 +5,7 @@
 // parents with the business's separator), never the bare code of its last level, which repeats
 // from bay to bay. A place the lists do not know falls back to the code the answer carries.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../../l10n/app_localizations.dart';
 import '../../money/presentation/standalone/line_unit_text.dart' show lineUnitName;
@@ -21,6 +22,7 @@ String stockPlaceTitle(StockPlaceConfig p, String separator) {
 
 /// #4812 -- a place as the stock's lists show it: the server's places (a supplier, a customer, a loss, the opening stock)
 /// and the road by the app's word in the reader's language, never their code; a place of the business by its title.
+@visibleForTesting
 String stockPlaceShown(AppLocalizations l10n, StockPlaceConfig p, String separator) => switch (p.kind) {
   'supplier' => l10n.stockPlaceSupplier,
   'customer' => l10n.stockPlaceCustomer,
