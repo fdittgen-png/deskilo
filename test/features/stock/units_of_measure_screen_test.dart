@@ -7,6 +7,7 @@
 import 'package:deskilo/core/demo/data/demo_unit_conversions.dart';
 import 'package:deskilo/core/demo/data/demo_workspace_units.dart';
 import 'package:deskilo/core/ui/form_kit.dart';
+import 'package:deskilo/core/ui/kit/records_table_cells.dart';
 import 'package:deskilo/features/stock/domain/workspace_units.dart';
 import 'package:deskilo/features/stock/presentation/units_of_measure_screen.dart';
 import 'package:deskilo/features/stock/providers/workspace_units_providers.dart';
@@ -16,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/record_row_action.dart';
 
 final _en = AppLocalizationsEn();
 
@@ -55,9 +57,16 @@ Future<void> _enter(WidgetTester tester, String key, String text) async {
   await tester.pump();
 }
 
-/// Brings the element under [key] fully into view, then lets the frame settle.
-Future<void> _reveal(WidgetTester tester, String key) async {
-  await tester.ensureVisible(find.byKey(ValueKey(key)));
+/// #4795 -- the unit [code]'s row at the desk, its card on a phone.
+Finder _unit(String code) => find.byWidgetPredicate(
+  (w) => w.key == ValueKey('records-row-$code') || w.key == ValueKey('measure-unit-$code'),
+);
+
+/// Brings the unit [code] into the table: its code typed in the table's filter.
+Future<void> _show(WidgetTester tester, String code) async {
+  await tester.enterText(find.descendant(of: find.byType(RecordsFilterField), matching: find.byType(EditableText)), code);
+  await _frames(tester);
+  await tester.ensureVisible(_unit(code).first);
   await tester.pump();
 }
 
@@ -95,11 +104,13 @@ void main() {
     group('on $name', () {
       testWidgets('the units are listed by what they measure, each with its conversion line', (tester) async {
         await _open(tester, size);
-        expect(find.byKey(const ValueKey('measure-dimension-length')), findsOneWidget);
-        expect(find.byKey(const ValueKey('measure-dimension-mass')), findsOneWidget);
-        await tester.scrollUntilVisible(find.byKey(const ValueKey('measure-unit-km')), 200, scrollable: find.byType(Scrollable).first);
-        expect(find.descendant(of: find.byKey(const ValueKey('measure-unit-km')), matching: find.textContaining('1 km = 1000 m')), findsOneWidget);
-        expect(find.descendant(of: find.byKey(const ValueKey('measure-unit-km')), matching: find.textContaining(_en.measureUnitBuiltIn)), findsOneWidget);
+        // #4795 -- what each unit measures, in its row (brought into the table by its code)
+        await _show(tester, 'kg');
+        expect(find.textContaining(_en.measureDimensionMass), findsWidgets);
+        await _show(tester, 'km');
+        expect(find.textContaining(_en.measureDimensionLength), findsWidgets);
+        expect(find.descendant(of: _unit('km'), matching: find.textContaining('1 km = 1000 m')), findsOneWidget);
+        expect(find.descendant(of: _unit('km'), matching: find.textContaining(_en.measureUnitBuiltIn)), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
 
@@ -115,8 +126,8 @@ void main() {
         await _frames(tester);
         final drum = (await units.units('ws-1')).firstWhere((u) => u.code == 'drum');
         expect([drum.label, drum.dimension, drum.factorNum, drum.factorDen], ['Cable drum', UnitDimension.length, 50, 1]);
-        await tester.scrollUntilVisible(find.byKey(const ValueKey('measure-unit-drum')), 200, scrollable: find.byType(Scrollable).first);
-        expect(find.descendant(of: find.byKey(const ValueKey('measure-unit-drum')), matching: find.textContaining('1 drum = 50 m')), findsOneWidget);
+        await _show(tester, 'drum');
+        expect(find.descendant(of: _unit('drum'), matching: find.textContaining('1 drum = 50 m')), findsOneWidget);
       });
 
       testWidgets('an empty form names each of its problems and saves nothing', (tester) async {
@@ -133,9 +144,8 @@ void main() {
 
       testWidgets('a built-in takes the business\'s own word, and its factor cannot be typed', (tester) async {
         final units = await _open(tester, size);
-        await tester.scrollUntilVisible(find.byKey(const ValueKey('measure-unit-km')), 200, scrollable: find.byType(Scrollable).first);
-        await _reveal(tester, 'measure-unit-km');
-        await tester.tap(find.byKey(const ValueKey('measure-unit-km')));
+        await _show(tester, 'km');
+        await tester.tap(_unit('km'));
         await _frames(tester);
         expect(tester.widget<AppTextField>(find.byKey(const ValueKey('measure-unit-factor'))).enabled, isFalse);
         await _enter(tester, 'measure-unit-name', 'Kilometre');
@@ -147,14 +157,11 @@ void main() {
 
       testWidgets('an unused unit is archived and shown again', (tester) async {
         final units = await _open(tester, size, seed: _drum);
-        await tester.scrollUntilVisible(find.byKey(const ValueKey('measure-unit-archive-drum')), 200, scrollable: find.byType(Scrollable).first);
-        await _reveal(tester, 'measure-unit-archive-drum');
-        await tester.tap(find.byKey(const ValueKey('measure-unit-archive-drum')));
-        await _frames(tester);
+        await _show(tester, 'drum');
+        await tapRowAction(tester, 'measure-unit', 'archive', 'drum');
         expect((await units.units('ws-1')).firstWhere((u) => u.code == 'drum').archived, isTrue);
-        expect(find.descendant(of: find.byKey(const ValueKey('measure-unit-drum')), matching: find.textContaining(_en.measureUnitArchivedTag)), findsOneWidget);
-        await tester.tap(find.byKey(const ValueKey('measure-unit-archive-drum')));
-        await _frames(tester);
+        expect(find.descendant(of: _unit('drum'), matching: find.textContaining(_en.measureUnitArchivedTag)), findsOneWidget);
+        await tapRowAction(tester, 'measure-unit', 'archive', 'drum');
         expect((await units.units('ws-1')).firstWhere((u) => u.code == 'drum').archived, isFalse);
       });
 
@@ -163,20 +170,19 @@ void main() {
           await _drum(u);
           u.usedBy = (workspaceId, code) => code == 'drum';
         });
-        await tester.scrollUntilVisible(find.byKey(const ValueKey('measure-unit-archive-drum')), 200, scrollable: find.byType(Scrollable).first);
-        await _reveal(tester, 'measure-unit-archive-drum');
-        await tester.tap(find.byKey(const ValueKey('measure-unit-archive-drum')));
-        await _frames(tester);
+        await _show(tester, 'drum');
+        await tapRowAction(tester, 'measure-unit', 'archive', 'drum');
         expect(find.text(_en.measureReasonInUse), findsOneWidget);
         expect((await units.units('ws-1')).firstWhere((u) => u.code == 'drum').archived, isFalse);
       });
 
       testWidgets('a failed read says so, and reads again', (tester) async {
         await _open(tester, size, wrap: _Flaky.new);
-        expect(find.byKey(const ValueKey('measure-units-failed')), findsOneWidget);
-        await tester.tap(find.byKey(const ValueKey('measure-units-retry')));
+        expect(find.byKey(const ValueKey('records-failed')), findsOneWidget); // #4795 -- the records table says it
+        await tester.tap(find.byKey(const ValueKey('records-retry')));
         await _frames(tester);
-        expect(find.byKey(const ValueKey('measure-dimension-length')), findsOneWidget);
+        expect(find.byKey(const ValueKey('records-failed')), findsNothing);
+        await _show(tester, 'km'); // the units are read again
       });
     });
   }

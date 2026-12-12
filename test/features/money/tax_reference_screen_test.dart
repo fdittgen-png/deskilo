@@ -16,6 +16,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/record_row_action.dart';
+
 FakeTaxReferenceRepository _store() => FakeTaxReferenceRepository([
       const TaxReferenceRow(
         id: 't1',
@@ -76,7 +78,7 @@ void main() {
       (tester) async {
     final store = _storeWithPlanned();
     await _pump(tester, store, owner: true);
-    await tester.tap(find.byKey(const ValueKey('tax-reference-history-rate-FR-standard')));
+    await tapRowAction(tester, 'tax-reference', 'history', 'rate-FR-standard');
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('tax-ref-withdraw-t1')), findsNothing,
         reason: 'a confirmed version in force offers nothing');
@@ -95,7 +97,7 @@ void main() {
       (tester) async {
     final store = _storeWithPlanned();
     await _pump(tester, store, owner: true);
-    await tester.tap(find.byKey(const ValueKey('tax-reference-history-rate-FR-standard')));
+    await tapRowAction(tester, 'tax-reference', 'history', 'rate-FR-standard');
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('tax-ref-confirm-t2')));
     await tester.pumpAndSettle();
@@ -128,7 +130,7 @@ void main() {
     // Today is 2026-10-13: the list still shows the version in force.
     expect(find.textContaining('Standard 20 %'), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('tax-reference-history-rate-FR-standard')));
+    await tapRowAction(tester, 'tax-reference', 'history', 'rate-FR-standard');
     await tester.pumpAndSettle();
     expect(find.textContaining('Standard 21 %'), findsOneWidget);
     expect(find.textContaining('until Jan 1, 2027'), findsOneWidget);

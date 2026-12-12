@@ -5068,6 +5068,9 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
+  "customerLinksColumnAsked": "Angefragt am",
+  "customerLinksColumnCode": "Code",
+  "customerLinksColumnRequest": "Anfrage",
   "customerPageBalance": "Saldo: {amount}",
   "customerPageCredit": "Guthaben: {amount}",
   "customerPageCreditHint": "Zahlungen, die noch keine Rechnung beglichen haben.",
@@ -13139,6 +13142,9 @@
   "kioskDeviceRevokeDone": "„{name}“ ist widerrufen.",
   "kioskDeviceRevokeFailed": "Das Gerät konnte nicht widerrufen werden. Versuchen Sie es erneut.",
   "kioskDeviceRevokedOn": "Widerrufen am {date}",
+  "kioskDevicesColumnDevice": "Gerät",
+  "kioskDevicesColumnEnrolled": "Angemeldet",
+  "kioskDevicesColumnUsed": "Zuletzt genutzt",
   "kioskDevicesEmpty": "Noch ist kein Gerät registriert.",
   "kioskDevicesEntryHint": "Dieses Gerät registrieren, die Kioske des Unternehmens sehen und widerrufen",
   "kioskDevicesIntro": "Die Geräte, die dieses Unternehmen als Kiosk nutzt. Die Anmeldung per Ausweis begrüßt dort jede Person mit Namen und lässt sich auf sie beschränken.",
@@ -23870,6 +23876,7 @@
   "@sitesDefault": {
     "description": "#945 sites: sitesDefault"
   },
+  "sitesEmpty": "Noch kein Standort: die Adresse des Arbeitsbereichs ist die einzige.",
   "sitesIntro": "Jede Ebene gehört zu einem Standort; der Standard-Standort trägt die Adresse des Arbeitsbereichs. Ein Mitglied hat einen Heimatstandort: das ist die Adresse auf seinen Belegen.",
   "@sitesIntro": {
     "description": "#945 sites: sitesIntro"
@@ -27300,6 +27307,8 @@
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },
+  "taxRefColumnKey": "Schlüssel",
+  "taxRefColumnValue": "Wert",
   "taxRefComponents": "Jurisdiktionen, eine je Zeile: Ebene, Name, Prozent (Ebene: state, county, city oder district)",
   "@taxRefComponents": {
     "description": "#2362 sales tax: taxRefComponents"

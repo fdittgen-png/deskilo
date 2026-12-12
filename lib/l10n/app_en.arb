@@ -11935,6 +11935,18 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
+  "customerLinksColumnAsked": "Asked on",
+  "@customerLinksColumnAsked": {
+    "description": "#4795 the customer links table: the day it was asked"
+  },
+  "customerLinksColumnCode": "Code",
+  "@customerLinksColumnCode": {
+    "description": "#4795 the link codes table: the code, named by the day it was made"
+  },
+  "customerLinksColumnRequest": "Request",
+  "@customerLinksColumnRequest": {
+    "description": "#4795 the customer links table: who asks for which customer"
+  },
   "customerPageBalance": "Balance: {amount}",
   "@customerPageBalance": {
     "description": "#3840: the customer page, one currency's balance = still due minus not yet applied (the statement's)",
@@ -29315,6 +29327,18 @@
         "type": "String"
       }
     }
+  },
+  "kioskDevicesColumnDevice": "Device",
+  "@kioskDevicesColumnDevice": {
+    "description": "#4795 the kiosk devices table: the column naming each device"
+  },
+  "kioskDevicesColumnEnrolled": "Enrolled",
+  "@kioskDevicesColumnEnrolled": {
+    "description": "#4795 the kiosk devices table: who enrolled the device and when"
+  },
+  "kioskDevicesColumnUsed": "Last use",
+  "@kioskDevicesColumnUsed": {
+    "description": "#4795 the kiosk devices table: its last use, or when it was revoked"
   },
   "kioskDevicesEmpty": "No device is enrolled yet.",
   "@kioskDevicesEmpty": {
@@ -53641,6 +53665,10 @@
   "@sitesDefault": {
     "description": "#945 sites: sitesDefault"
   },
+  "sitesEmpty": "No site yet: the workspace’s own address is the only one.",
+  "@sitesEmpty": {
+    "description": "#4795 the sites table when it holds no site"
+  },
   "sitesIntro": "Every level belongs to a site; the default site carries the workspace's address. A member has a home site: that is the address on their documents.",
   "@sitesIntro": {
     "description": "#945 sites: sitesIntro"
@@ -60998,6 +61026,14 @@
   "taxRefChargeCents": "Charged once passed (minor units, stamp duty)",
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
+  },
+  "taxRefColumnKey": "Key",
+  "@taxRefColumnKey": {
+    "description": "#4795 the tax reference table: the value's key"
+  },
+  "taxRefColumnValue": "Value",
+  "@taxRefColumnValue": {
+    "description": "#4795 the tax reference table: the value in force"
   },
   "taxRefComponents": "Jurisdictions, one per line: level, name, percent (level: state, county, city or district)",
   "@taxRefComponents": {

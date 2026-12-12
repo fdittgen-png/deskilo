@@ -25,7 +25,6 @@ import '../../domain/accounting_export_profile.dart';
 import '../../providers/accounting_export_profile_providers.dart';
 import '../../providers/bank_statement_providers.dart' show currentWorkspaceProvider;
 import '../../providers/book_profile_providers.dart' show accountingSystemsScopeProvider;
-import '../widgets/ordered_names_table.dart';
 
 /// What the refusal of a change says.
 String _problemText(AppLocalizations l10n, AccountingExportProfileProblem problem) => switch (problem) {

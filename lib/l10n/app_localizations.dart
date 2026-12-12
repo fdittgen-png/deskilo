@@ -14253,6 +14253,24 @@ abstract class AppLocalizations {
   /// **'The customer capacity was not saved.'**
   String get customerCapacitySaveError;
 
+  /// #4795 the customer links table: the day it was asked
+  ///
+  /// In en, this message translates to:
+  /// **'Asked on'**
+  String get customerLinksColumnAsked;
+
+  /// #4795 the link codes table: the code, named by the day it was made
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get customerLinksColumnCode;
+
+  /// #4795 the customer links table: who asks for which customer
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get customerLinksColumnRequest;
+
   /// #3840: the customer page, one currency's balance = still due minus not yet applied (the statement's)
   ///
   /// In en, this message translates to:
@@ -35103,6 +35121,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Revoked on {date}'**
   String kioskDeviceRevokedOn(String date);
+
+  /// #4795 the kiosk devices table: the column naming each device
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get kioskDevicesColumnDevice;
+
+  /// #4795 the kiosk devices table: who enrolled the device and when
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled'**
+  String get kioskDevicesColumnEnrolled;
+
+  /// #4795 the kiosk devices table: its last use, or when it was revoked
+  ///
+  /// In en, this message translates to:
+  /// **'Last use'**
+  String get kioskDevicesColumnUsed;
 
   /// #3675 — the kiosk devices screen.
   ///
@@ -65725,6 +65761,12 @@ abstract class AppLocalizations {
   /// **'Default site'**
   String get sitesDefault;
 
+  /// #4795 the sites table when it holds no site
+  ///
+  /// In en, this message translates to:
+  /// **'No site yet: the workspace’s own address is the only one.'**
+  String get sitesEmpty;
+
   /// #945 sites: sitesIntro
   ///
   /// In en, this message translates to:
@@ -74981,6 +75023,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Charged once passed (minor units, stamp duty)'**
   String get taxRefChargeCents;
+
+  /// #4795 the tax reference table: the value's key
+  ///
+  /// In en, this message translates to:
+  /// **'Key'**
+  String get taxRefColumnKey;
+
+  /// #4795 the tax reference table: the value in force
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get taxRefColumnValue;
 
   /// #2362 sales tax: taxRefComponents
   ///

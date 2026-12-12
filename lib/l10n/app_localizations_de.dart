@@ -9156,6 +9156,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Kundeneigenschaft wurde nicht gespeichert.';
 
   @override
+  String get customerLinksColumnAsked => 'Angefragt am';
+
+  @override
+  String get customerLinksColumnCode => 'Code';
+
+  @override
+  String get customerLinksColumnRequest => 'Anfrage';
+
+  @override
   String customerPageBalance(String amount) {
     return 'Saldo: $amount';
   }
@@ -22506,6 +22515,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String kioskDeviceRevokedOn(String date) {
     return 'Widerrufen am $date';
   }
+
+  @override
+  String get kioskDevicesColumnDevice => 'Gerät';
+
+  @override
+  String get kioskDevicesColumnEnrolled => 'Angemeldet';
+
+  @override
+  String get kioskDevicesColumnUsed => 'Zuletzt genutzt';
 
   @override
   String get kioskDevicesEmpty => 'Noch ist kein Gerät registriert.';
@@ -41884,6 +41902,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sitesDefault => 'Standard-Standort';
 
   @override
+  String get sitesEmpty =>
+      'Noch kein Standort: die Adresse des Arbeitsbereichs ist die einzige.';
+
+  @override
   String get sitesIntro =>
       'Jede Ebene gehört zu einem Standort; der Standard-Standort trägt die Adresse des Arbeitsbereichs. Ein Mitglied hat einen Heimatstandort: das ist die Adresse auf seinen Belegen.';
 
@@ -47555,6 +47577,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get taxRefChargeCents =>
       'Darüber fälliger Betrag (kleinste Einheit, Stempelsteuer)';
+
+  @override
+  String get taxRefColumnKey => 'Schlüssel';
+
+  @override
+  String get taxRefColumnValue => 'Wert';
 
   @override
   String get taxRefComponents =>

@@ -19,5 +19,41 @@
   "rolesOfSpaceColumnMay": "What it may do",
   "@rolesOfSpaceColumnMay": {
     "description": "#4795 the column of the space's roles table saying what each role may do"
+  },
+  "kioskDevicesColumnDevice": "Device",
+  "@kioskDevicesColumnDevice": {
+    "description": "#4795 the kiosk devices table: the column naming each device"
+  },
+  "kioskDevicesColumnEnrolled": "Enrolled",
+  "@kioskDevicesColumnEnrolled": {
+    "description": "#4795 the kiosk devices table: who enrolled the device and when"
+  },
+  "kioskDevicesColumnUsed": "Last use",
+  "@kioskDevicesColumnUsed": {
+    "description": "#4795 the kiosk devices table: its last use, or when it was revoked"
+  },
+  "customerLinksColumnRequest": "Request",
+  "@customerLinksColumnRequest": {
+    "description": "#4795 the customer links table: who asks for which customer"
+  },
+  "customerLinksColumnAsked": "Asked on",
+  "@customerLinksColumnAsked": {
+    "description": "#4795 the customer links table: the day it was asked"
+  },
+  "customerLinksColumnCode": "Code",
+  "@customerLinksColumnCode": {
+    "description": "#4795 the link codes table: the code, named by the day it was made"
+  },
+  "taxRefColumnValue": "Value",
+  "@taxRefColumnValue": {
+    "description": "#4795 the tax reference table: the value in force"
+  },
+  "taxRefColumnKey": "Key",
+  "@taxRefColumnKey": {
+    "description": "#4795 the tax reference table: the value's key"
+  },
+  "sitesEmpty": "No site yet: the workspace’s own address is the only one.",
+  "@sitesEmpty": {
+    "description": "#4795 the sites table when it holds no site"
   }
 }

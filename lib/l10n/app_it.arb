@@ -5068,6 +5068,9 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
+  "customerLinksColumnAsked": "Richiesto il",
+  "customerLinksColumnCode": "Codice",
+  "customerLinksColumnRequest": "Richiesta",
   "customerPageBalance": "Saldo: {amount}",
   "customerPageCredit": "Credito: {amount}",
   "customerPageCreditHint": "Pagamenti che nessuna fattura ha ancora preso.",
@@ -13139,6 +13142,9 @@
   "kioskDeviceRevokeDone": "«{name}» è revocato.",
   "kioskDeviceRevokeFailed": "Non è stato possibile revocare il dispositivo. Riprovi.",
   "kioskDeviceRevokedOn": "Revocato il {date}",
+  "kioskDevicesColumnDevice": "Dispositivo",
+  "kioskDevicesColumnEnrolled": "Registrato",
+  "kioskDevicesColumnUsed": "Ultimo utilizzo",
   "kioskDevicesEmpty": "Nessun dispositivo è ancora registrato.",
   "kioskDevicesEntryHint": "Registri questo dispositivo, veda e revochi i chioschi dell’azienda",
   "kioskDevicesIntro": "I dispositivi che questa azienda usa come chioschi. L’accesso con badge vi saluta ogni persona per nome e può essere limitato a essi.",
@@ -23870,6 +23876,7 @@
   "@sitesDefault": {
     "description": "#945 sites: sitesDefault"
   },
+  "sitesEmpty": "Ancora nessuna sede: l’indirizzo dello spazio è l’unico.",
   "sitesIntro": "Ogni piano appartiene a una sede; la sede predefinita porta l'indirizzo dello spazio. Un socio ha una sede di riferimento: è l'indirizzo sui suoi documenti.",
   "@sitesIntro": {
     "description": "#945 sites: sitesIntro"
@@ -27300,6 +27307,8 @@
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },
+  "taxRefColumnKey": "Chiave",
+  "taxRefColumnValue": "Valore",
   "taxRefComponents": "Giurisdizioni, una per riga: livello, nome, percentuale (livello: state, county, city o district)",
   "@taxRefComponents": {
     "description": "#2362 sales tax: taxRefComponents"

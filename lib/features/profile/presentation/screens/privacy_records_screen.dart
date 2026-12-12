@@ -3,6 +3,8 @@
 // #4534 -- Master data › Retention policies and Master data › Data stores: what the business keeps on record about its own processing.
 // The owner adds a policy (a period and its basis) or a store (a purpose and the policy it follows), changes one, retires one and brings it
 // back. Nothing is deleted: a privacy notice, a store or a retention hold that named a policy keeps naming it.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,14 +12,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/master_list_page.dart';
+import '../../../../core/ui/kit/records_table.dart';
+import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/privacy_records.dart';
 import '../../providers/profile_providers.dart';
@@ -49,49 +49,23 @@ class PrivacyRecordsScreen extends ConsumerWidget {
     final ws = workspaceId;
     final policies = kind == PrivacyRecordKind.policies;
     final title = policies ? l10n.retentionPoliciesTitle : l10n.dataStoresTitle;
-    return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(title),
-        actions: [HelpDot(title, anchor: HelpAnchor.settingsPrivacyRecords)],
+    // #4795 slice 3 -- a Records page: the records in a table, the worded "Add" in the bar
+    return MasterListPage(
+      title: title,
+      intro: policies ? l10n.retentionPoliciesSubtitle : l10n.dataStoresSubtitle,
+      create: ListNew(
+        key: ValueKey('privacy-${kind.name}-add'),
+        label: policies ? l10n.retentionPolicyAdd : l10n.dataStoreAdd,
+        onPressed: ws == null
+            ? null
+            : () => policies ? _Editor.policy(context, ref, ws, null) : _Editor.store(context, ref, ws, null),
       ),
-      floatingActionButton: ws == null
-          ? null
-          : FloatingActionButton.extended(
-              key: ValueKey('privacy-${kind.name}-add'),
-              onPressed: () => policies
-                  ? _Editor.policy(context, ref, ws, null)
-                  : _Editor.store(context, ref, ws, null),
-              icon: const Icon(Icons.add),
-              label: Text(policies ? l10n.retentionPolicyAdd : l10n.dataStoreAdd),
-            ),
-      body: ws == null
-          ? const SizedBox.shrink()
-          : SingleChildScrollView(
-              padding: AppSpacing.gutterAll,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(policies ? l10n.retentionPoliciesSubtitle : l10n.dataStoresSubtitle),
-                      const FormGap(),
-                      AsyncReadBody<List<RetentionPolicy>>.part(
-                        value: ref.watch(retentionPoliciesProvider(ws)),
-                        onRetry: () => ref.invalidate(retentionPoliciesProvider(ws)),
-                        data: (all) => policies
-                            ? _PolicyList(workspaceId: ws, all: all)
-                            : AsyncReadBody<List<PrivacyDataStore>>.part(
-                                value: ref.watch(privacyDataStoresProvider(ws)),
-                                onRetry: () => ref.invalidate(privacyDataStoresProvider(ws)),
-                                data: (stores) => _StoreList(workspaceId: ws, all: stores, policies: all),
-                              ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+      actions: [HelpDot(title, anchor: HelpAnchor.settingsPrivacyRecords)],
+      table: ws == null
+          ? const LoadingView()
+          : policies
+          ? _PolicyList(workspaceId: ws)
+          : _StoreList(workspaceId: ws),
     );
   }
 }
@@ -100,7 +74,7 @@ const _fName = 'name';
 const _fPeriod = 'period';
 const _fText = 'text';
 
-/// What the page does: the sheet of a record, and the changes the cards make.
+/// What the page does: the sheet of a record, and what the server refused of a change.
 abstract final class _Editor {
   static void refresh(WidgetRef ref, String workspaceId) => ref
     ..invalidate(retentionPoliciesProvider(workspaceId))
@@ -198,89 +172,92 @@ abstract final class _Editor {
   }
 }
 
-/// The active records as cards that open their sheet and retire, the retired ones below with a way back.
+/// How a kind of record reads in the table: its read, its two facts beside its name, and its changes.
+@immutable
+class _Shape<T> {
+  const _Shape({required this.read, required this.idName, required this.facts, required this.changes});
+
+  final AsyncValue<List<T>> read;
+  final (String, String, bool) Function(T row) idName;
+
+  /// The two columns after the name: their words, and each row's value.
+  final List<(String, String Function(T row))> facts;
+
+  /// Opens a record, retires or brings one back, reads them again.
+  final ({void Function(T row) open, Future<PrivacyRecordProblem?> Function(T row, {required bool retired}) retire, VoidCallback retry})
+  changes;
+}
+
+/// The records of [shape] as a records table, the retired after those in use.
 class _Records<T> extends ConsumerWidget {
-  const _Records({
-    required this.workspaceId,
-    required this.all,
-    required this.idOf,
-    required this.retiredOf,
-    required this.title,
-    required this.subtitle,
-    required this.open,
-    required this.setRetired,
-    required this.empty,
-  });
+  const _Records({required this.workspaceId, required this.shape, required this.empty});
 
   final String workspaceId;
-  final List<T> all;
-  final String Function(T) idOf;
-  final bool Function(T) retiredOf;
-  final String Function(T) title;
-  final String Function(T) subtitle;
-  final void Function(T) open;
-  final Future<PrivacyRecordProblem?> Function(T, {required bool retired}) setRetired;
+  final _Shape<T> shape;
   final String empty;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final active = [for (final r in all) if (!retiredOf(r)) r];
-    final retired = [for (final r in all) if (retiredOf(r)) r];
-    if (all.isEmpty) return Text(empty, key: const ValueKey('privacy-records-none'));
-
+    String id(T r) => shape.idName(r).$1;
+    String name(T r) => shape.idName(r).$2;
+    bool retired(T r) => shape.idName(r).$3;
+    final all = shape.read.recordRows;
+    final rows = [for (final r in all) if (!retired(r)) r, for (final r in all) if (retired(r)) r];
     Future<void> retire(T r, {required bool retired}) async {
-      final problem = await setRetired(r, retired: retired);
+      final problem = await shape.changes.retire(r, retired: retired);
       if (context.mounted) await _Editor.done(context, ref, workspaceId, problem);
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final r in active)
-          Card(
-            key: ValueKey('privacy-record-${idOf(r)}'),
-            child: ListTile(
-              key: ValueKey('privacy-record-open-${idOf(r)}'),
-              title: Text(title(r)),
-              subtitle: Text(subtitle(r)),
-              onTap: () => open(r),
-              trailing: IconButton(
-                key: ValueKey('privacy-record-retire-${idOf(r)}'),
-                tooltip: l10n.expenseCategoryRetire,
-                icon: const Icon(Icons.archive_outlined),
-                onPressed: () => retire(r, retired: true),
-              ),
-            ),
-          ),
-        if (retired.isNotEmpty) ...[
-          const FormGap.large(),
-          Text(l10n.privacyRecordsRetiredSection, style: Theme.of(context).textTheme.titleSmall),
-          const FormGap.small(),
-          for (final r in retired)
-            Card(
-              key: ValueKey('privacy-record-${idOf(r)}'),
-              child: ListTile(
-                title: Text(title(r)),
-                subtitle: Text(l10n.expenseCategoryRetiredMark),
-                trailing: TextButton(
-                  key: ValueKey('privacy-record-restore-${idOf(r)}'),
-                  onPressed: () => retire(r, retired: false),
-                  child: Text(l10n.expenseCategoryRestore),
-                ),
-              ),
-            ),
-        ],
+    List<RecordAction<T>> actions(T r) => retireActions<T>(l10n, retired: retired(r), run: retire);
+    return RecordsTable<T>(
+      tableId: 'privacy-records',
+      rows: rows,
+      state: shape.read.recordsState,
+      error: shape.read.error,
+      onRetry: shape.changes.retry,
+      keyOf: id,
+      searchText: (r) => [name(r), for (final (_, of) in shape.facts) of(r)].join(' '),
+      onOpen: (r) {
+        if (!retired(r)) shape.changes.open(r);
+      },
+      empty: Center(child: Text(empty, key: const ValueKey('privacy-records-none'))),
+      chips: retiredChips(l10n, retired),
+      columns: [
+        RecordColumn(
+          id: 'name',
+          label: l10n.servicesName,
+          flex: 3,
+          hideable: false,
+          sortKey: (r) => name(r).toLowerCase(),
+          cell: (_, r) => Text(name(r), key: ValueKey('privacy-record-open-${id(r)}'), overflow: TextOverflow.ellipsis),
+        ),
+        for (final (i, (label, of)) in shape.facts.indexed)
+          RecordColumn(id: 'fact-$i', label: label, flex: 3, cell: (_, r) => Text(of(r), overflow: TextOverflow.ellipsis)),
+        RecordColumn(
+          id: 'state',
+          label: l10n.masterListState,
+          staysBeside: false,
+          cell: (_, r) => Text(retired(r) ? l10n.expenseCategoryRetiredMark : ''),
+        ),
       ],
+      rowActions: actions,
+      cardBuilder: (context, r) => RecordCard<T>(
+        key: ValueKey('privacy-record-open-${id(r)}'),
+        row: r,
+        title: name(r),
+        subtitle: retired(r) ? l10n.expenseCategoryRetiredMark : [for (final (_, of) in shape.facts) of(r)].join(' · '),
+        actions: actions(r),
+        keyOf: (a) => ValueKey('privacy-record-${a.id}-${id(r)}'),
+      ),
     );
   }
 }
 
 class _PolicyList extends ConsumerWidget {
-  const _PolicyList({required this.workspaceId, required this.all});
+  const _PolicyList({required this.workspaceId});
 
   final String workspaceId;
-  final List<RetentionPolicy> all;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -288,40 +265,54 @@ class _PolicyList extends ConsumerWidget {
     final commands = ref.read(privacyRecordCommandsProvider);
     return _Records<RetentionPolicy>(
       workspaceId: workspaceId,
-      all: all,
-      idOf: (p) => p.id,
-      retiredOf: (p) => p.retired,
-      title: (p) => p.name,
-      subtitle: (p) => '${retentionPeriodText(l10n, p.periodMonths)} · ${p.basis}',
-      open: (p) => _Editor.policy(context, ref, workspaceId, p),
-      setRetired: (p, {required retired}) => commands.setPolicyRetired(workspaceId, p.id, retired: retired),
       empty: l10n.retentionPoliciesEmpty,
+      shape: _Shape(
+        read: ref.watch(retentionPoliciesProvider(workspaceId)),
+        idName: (p) => (p.id, p.name, p.retired),
+        facts: [
+          (l10n.retentionPolicyPeriod, (p) => retentionPeriodText(l10n, p.periodMonths)),
+          (l10n.retentionPolicyBasis, (p) => p.basis),
+        ],
+        changes: (
+          open: (p) => unawaited(_Editor.policy(context, ref, workspaceId, p)),
+          retire: (p, {required retired}) => commands.setPolicyRetired(workspaceId, p.id, retired: retired),
+          retry: () => _Editor.refresh(ref, workspaceId),
+        ),
+      ),
     );
   }
 }
 
 class _StoreList extends ConsumerWidget {
-  const _StoreList({required this.workspaceId, required this.all, required this.policies});
+  const _StoreList({required this.workspaceId});
 
   final String workspaceId;
-  final List<PrivacyDataStore> all;
-  final List<RetentionPolicy> policies;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final commands = ref.read(privacyRecordCommandsProvider);
-    final names = {for (final p in policies) p.id: p.name};
+    // the policies name a store's; unread, a store reads as naming none until they are
+    final names = {
+      for (final p in ref.watch(retentionPoliciesProvider(workspaceId)).value ?? const <RetentionPolicy>[]) // empty-ok: names only
+        p.id: p.name,
+    };
     return _Records<PrivacyDataStore>(
       workspaceId: workspaceId,
-      all: all,
-      idOf: (s) => s.id,
-      retiredOf: (s) => s.retired,
-      title: (s) => s.name,
-      subtitle: (s) => '${s.purpose} · ${names[s.policyId] ?? l10n.privacyRetentionPolicyNone}',
-      open: (s) => _Editor.store(context, ref, workspaceId, s),
-      setRetired: (s, {required retired}) => commands.setStoreRetired(workspaceId, s.id, retired: retired),
       empty: l10n.dataStoresEmpty,
+      shape: _Shape(
+        read: ref.watch(privacyDataStoresProvider(workspaceId)),
+        idName: (s) => (s.id, s.name, s.retired),
+        facts: [
+          (l10n.dataStorePurpose, (s) => s.purpose),
+          (l10n.privacyRetentionPolicyField, (s) => names[s.policyId] ?? l10n.privacyRetentionPolicyNone),
+        ],
+        changes: (
+          open: (s) => unawaited(_Editor.store(context, ref, workspaceId, s)),
+          retire: (s, {required retired}) => commands.setStoreRetired(workspaceId, s.id, retired: retired),
+          retry: () => _Editor.refresh(ref, workspaceId),
+        ),
+      ),
     );
   }
 }

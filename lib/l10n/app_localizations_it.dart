@@ -9130,6 +9130,15 @@ class AppLocalizationsIt extends AppLocalizations {
       'La qualità del cliente non è stata salvata.';
 
   @override
+  String get customerLinksColumnAsked => 'Richiesto il';
+
+  @override
+  String get customerLinksColumnCode => 'Codice';
+
+  @override
+  String get customerLinksColumnRequest => 'Richiesta';
+
+  @override
   String customerPageBalance(String amount) {
     return 'Saldo: $amount';
   }
@@ -22461,6 +22470,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String kioskDeviceRevokedOn(String date) {
     return 'Revocato il $date';
   }
+
+  @override
+  String get kioskDevicesColumnDevice => 'Dispositivo';
+
+  @override
+  String get kioskDevicesColumnEnrolled => 'Registrato';
+
+  @override
+  String get kioskDevicesColumnUsed => 'Ultimo utilizzo';
 
   @override
   String get kioskDevicesEmpty => 'Nessun dispositivo è ancora registrato.';
@@ -41816,6 +41834,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sitesDefault => 'Sede predefinita';
 
   @override
+  String get sitesEmpty =>
+      'Ancora nessuna sede: l’indirizzo dello spazio è l’unico.';
+
+  @override
   String get sitesIntro =>
       'Ogni piano appartiene a una sede; la sede predefinita porta l\'indirizzo dello spazio. Un socio ha una sede di riferimento: è l\'indirizzo sui suoi documenti.';
 
@@ -47454,6 +47476,12 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get taxRefChargeCents =>
       'Importo dovuto oltre la soglia (unità minore, imposta di bollo)';
+
+  @override
+  String get taxRefColumnKey => 'Chiave';
+
+  @override
+  String get taxRefColumnValue => 'Valore';
 
   @override
   String get taxRefComponents =>

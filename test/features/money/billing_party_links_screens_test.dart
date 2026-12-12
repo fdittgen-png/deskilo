@@ -30,6 +30,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/record_row_action.dart';
 
 final _en = AppLocalizationsEn();
 
@@ -102,14 +103,12 @@ void main() {
         expect(find.textContaining(_en.businessLinkStateRequested), findsOneWidget);
         expect(tester.takeException(), isNull, reason: 'nothing overflows');
 
-        await tester.tap(find.byKey(const ValueKey('customer-link-confirm-link-1')));
-        await tester.pumpAndSettle();
+        await tapRowAction(tester, 'customer-link', 'confirm', 'link-1');
         expect(links.calls, contains('decide'));
         expect(find.textContaining(_en.businessLinkStateConfirmed), findsOneWidget);
-        expect(find.byKey(const ValueKey('customer-link-confirm-link-1')), findsNothing);
+        expect(await rowOffers(tester, 'customer-link', 'confirm', 'link-1'), isFalse);
 
-        await tester.tap(find.byKey(const ValueKey('customer-link-end-link-1')));
-        await tester.pumpAndSettle();
+        await tapRowAction(tester, 'customer-link', 'end', 'link-1');
         expect(find.textContaining(_en.businessLinkStateRevoked), findsOneWidget);
       });
 
@@ -141,10 +140,9 @@ void main() {
           ],
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.byKey(const ValueKey('customer-link-refuse-link-2')));
-        await tester.pumpAndSettle();
+        await tapRowAction(tester, 'customer-link', 'refuse', 'link-2');
         expect(find.textContaining(_en.businessLinkStateRefused), findsOneWidget);
-        expect(find.byKey(const ValueKey('customer-link-end-link-2')), findsNothing);
+        expect(await rowOffers(tester, 'customer-link', 'end', 'link-2'), isFalse);
 
         links.isAdminOf = (_) => false;
         ProviderScope.containerOf(
@@ -206,11 +204,10 @@ void main() {
         expect(tester.takeException(), isNull, reason: 'nothing overflows');
 
         final id = (await links.codesOf(_workspaceOf(tester, CustomerLinksScreen))).single.id;
-        await tester.tap(find.byKey(ValueKey('customer-link-code-revoke-$id')));
-        await _frames(tester);
+        await tapRowAction(tester, 'customer-link-code', 'revoke', id);
         expect(links.calls, contains('revokeCode'));
         expect(find.text(_en.businessLinkCodeRevoked), findsOneWidget);
-        expect(find.byKey(ValueKey('customer-link-code-revoke-$id')), findsNothing);
+        expect(await rowOffers(tester, 'customer-link-code', 'revoke', id), isFalse);
       });
 
       testWidgets('the seller asks from the customer\'s row; a text that is no '

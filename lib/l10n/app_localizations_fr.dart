@@ -9173,6 +9173,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'La qualité du client n\'a pas été enregistrée.';
 
   @override
+  String get customerLinksColumnAsked => 'Demandé le';
+
+  @override
+  String get customerLinksColumnCode => 'Code';
+
+  @override
+  String get customerLinksColumnRequest => 'Demande';
+
+  @override
   String customerPageBalance(String amount) {
     return 'Solde : $amount';
   }
@@ -22541,6 +22550,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String kioskDeviceRevokedOn(String date) {
     return 'Révoqué le $date';
   }
+
+  @override
+  String get kioskDevicesColumnDevice => 'Appareil';
+
+  @override
+  String get kioskDevicesColumnEnrolled => 'Enregistré';
+
+  @override
+  String get kioskDevicesColumnUsed => 'Dernière utilisation';
 
   @override
   String get kioskDevicesEmpty => 'Aucun appareil n’est encore enregistré.';
@@ -41958,6 +41976,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sitesDefault => 'Site par défaut';
 
   @override
+  String get sitesEmpty =>
+      'Aucun site pour l’instant : l’adresse de l’espace est la seule.';
+
+  @override
   String get sitesIntro =>
       'Chaque étage appartient à un site ; le site par défaut porte l\'adresse de l\'espace. Un adhérent a un site de rattachement : c\'est son adresse sur ses documents.';
 
@@ -47602,6 +47624,12 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get taxRefChargeCents =>
       'Montant dû au-delà (plus petite unité, droit de timbre)';
+
+  @override
+  String get taxRefColumnKey => 'Clé';
+
+  @override
+  String get taxRefColumnValue => 'Valeur';
 
   @override
   String get taxRefComponents =>

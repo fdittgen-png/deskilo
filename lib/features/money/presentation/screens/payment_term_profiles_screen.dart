@@ -27,7 +27,6 @@ import '../../providers/bank_statement_providers.dart'
     show currentWorkspaceProvider;
 import '../../providers/payment_term_profile_providers.dart';
 import '../payment_term_profile_names.dart';
-import '../widgets/ordered_names_table.dart';
 
 /// What the refusal of a change says.
 String _problemText(

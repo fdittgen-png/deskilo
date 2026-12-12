@@ -18,14 +18,12 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/master_list_page.dart';
+import '../../../../core/ui/kit/records_in_section.dart';
+import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/open_modal.dart';
-import '../../../../l10n/app_localizations.dart';
-import '../../application/billing_party_link_commands.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../widgets/asked_party_links.dart';
@@ -65,26 +63,17 @@ class _CustomerLinksScreenState extends ConsumerState<CustomerLinksScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final workspace = MoneyViewData.gates(ref).workspace;
-    return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.businessLinksAskedTitle),
-        actions: [
-          HelpDot(
-            l10n.businessLinksAskedTitle,
-            anchor: MoneyHelpAnchor.moneyBillingLink,
-          ),
-        ],
+    // #4795 slice 3 -- a Records page: "Make a code" worded in the bar, the codes and the requests as tables in
+    // sections, the teachers' and suppliers' links below them
+    return MasterListPage(
+      title: l10n.businessLinksAskedTitle,
+      create: ListNew(
+        key: const ValueKey('customer-link-code-make'),
+        label: l10n.businessLinkCodeMake,
+        onPressed: workspace == null || _busy ? null : () => _makeCode(workspace.id),
       ),
-      body: workspace == null
-          ? const SizedBox.shrink()
-          : Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: kReadingColumnWidth,
-                ),
-                child: _body(context, workspace.id),
-              ),
-            ),
+      actions: [HelpDot(l10n.businessLinksAskedTitle, anchor: MoneyHelpAnchor.moneyBillingLink)],
+      table: workspace == null ? const SizedBox.shrink() : _body(context, workspace.id),
     );
   }
 
@@ -152,158 +141,187 @@ class _CustomerLinksScreenState extends ConsumerState<CustomerLinksScreen> {
   Widget _codes(BuildContext context, String workspaceId) {
     final l10n = context.l10n;
     final codes = ref.watch(billingPartyLinkCodesProvider(workspaceId));
-    final dates = personalFormatOf(context).dates(DateShape.date);
+    final date = personalFormatOf(context).dates(DateShape.date).format;
     final now = ref.watch(clockProvider).now();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ListTile(
-          title: Text(l10n.businessLinkCodesTitle, style: Theme.of(context).textTheme.titleMedium),
-          trailing: FilledButton(
-            key: const ValueKey('customer-link-code-make'),
-            onPressed: _busy ? null : () => _makeCode(workspaceId),
-            child: Text(l10n.businessLinkCodeMake),
-          ),
-        ),
-        AsyncReadBody.part(
-          value: codes,
-          retryKey: const ValueKey('customer-link-codes-retry'),
-          onRetry: () => ref.invalidate(billingPartyLinkCodesProvider(workspaceId)),
-          refusal: (error) => billingPartyLinkReadRefusalText(l10n, error),
-          data: (all) => all.isEmpty
-              ? ListTile(
-                  key: const ValueKey('customer-link-codes-empty'),
-                  title: Text(l10n.businessLinkCodesEmpty),
-                )
-              : Column(
-                  children: [
-                    for (final code in all)
-                      _codeTile(l10n, workspaceId, code, code.stateAt(now), dates.format),
-                  ],
-                ),
-        ),
-      ],
-    );
-  }
-
-  Widget _codeTile(
-    AppLocalizations l10n,
-    String workspaceId,
-    BillingPartyLinkCode code,
-    BillingPartyLinkCodeState state,
-    String Function(DateTime) date,
-  ) => ListTile(
-    key: ValueKey('customer-link-code-${code.id}'),
-    title: Text(l10n.businessLinkCodeMadeOn(date(code.createdAt))),
-    subtitle: Text(switch (state) {
+    String state(BillingPartyLinkCode code) => switch (code.stateAt(now)) {
       BillingPartyLinkCodeState.open => l10n.businessLinkCodeOpen(date(code.expiresAt)),
       BillingPartyLinkCodeState.used => l10n.businessLinkCodeUsed,
       BillingPartyLinkCodeState.revoked => l10n.businessLinkCodeRevoked,
       BillingPartyLinkCodeState.expired => l10n.businessLinkCodeExpired,
-    }),
-    trailing: state == BillingPartyLinkCodeState.open
-        ? TextButton(
-            key: ValueKey('customer-link-code-revoke-${code.id}'),
-            onPressed: _busy
-                ? null
-                : () async {
-                    await _run(
-                      workspaceId,
-                      () => ref.read(billingPartyLinkCommandProvider).revokeCode(code.id),
-                    );
-                    ref.invalidate(billingPartyLinkCodesProvider(workspaceId));
-                  },
-            child: Text(l10n.badgeRevoke),
-          )
-        : null,
-  );
+    };
+    List<RecordAction<BillingPartyLinkCode>> actions(BillingPartyLinkCode code) => [
+      if (code.stateAt(now) == BillingPartyLinkCodeState.open)
+        RecordAction(
+          id: 'revoke',
+          label: l10n.badgeRevoke,
+          icon: Icons.block_outlined,
+          onRun: (code) async {
+            await _run(workspaceId, () => ref.read(billingPartyLinkCommandProvider).revokeCode(code.id));
+            ref.invalidate(billingPartyLinkCodesProvider(workspaceId));
+          },
+        ),
+    ];
+    return _Section(
+      title: l10n.businessLinkCodesTitle,
+      child: AsyncReadBody.part(
+        value: codes,
+        retryKey: const ValueKey('customer-link-codes-retry'),
+        onRetry: () => ref.invalidate(billingPartyLinkCodesProvider(workspaceId)),
+        refusal: (error) => billingPartyLinkReadRefusalText(l10n, error),
+        // none made: the sentence alone, never an empty table's height
+        data: (all) => all.isEmpty
+            ? Text(l10n.businessLinkCodesEmpty, key: const ValueKey('customer-link-codes-empty'))
+            : RecordsInSection(
+          // a card on a phone holds two lines and its buttons: one row's room more
+          rows: all.length + 1,
+          table: RecordsTable<BillingPartyLinkCode>(
+            tableId: 'customer-link-codes',
+            rows: all,
+            keyOf: (c) => c.id,
+            searchText: state,
+            onOpen: (_) {},
+            empty: Center(child: Text(l10n.businessLinkCodesEmpty, key: const ValueKey('customer-link-codes-empty'))),
+            columns: [
+              RecordColumn(
+                id: 'made',
+                label: l10n.customerLinksColumnCode,
+                flex: 2,
+                hideable: false,
+                sortKey: (c) => c.createdAt,
+                cell: (_, c) => Text(l10n.businessLinkCodeMadeOn(date(c.createdAt))),
+              ),
+              RecordColumn(id: 'state', label: l10n.masterListState, flex: 3, cell: (_, c) => Text(state(c))),
+            ],
+            rowActions: actions,
+            cardBuilder: (context, c) => RecordCard<BillingPartyLinkCode>(
+              key: ValueKey('customer-link-code-${c.id}'),
+              row: c,
+              title: l10n.businessLinkCodeMadeOn(date(c.createdAt)),
+              subtitle: state(c),
+              actions: actions(c),
+              keyOf: (a) => ValueKey('customer-link-code-${a.id}-${c.id}'),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   Widget _body(BuildContext context, String workspaceId) {
     final l10n = context.l10n;
-    final commands = ref.read(billingPartyLinkCommandProvider);
     final asked = ref.watch(askedBillingPartyLinksProvider(workspaceId));
-    final dates = personalFormatOf(context).dates(DateShape.date);
-    return ListView(
-      children: [
-        _codes(context, workspaceId),
-        const Divider(),
-        Padding(
-          padding: AppSpacing.mdAll,
-          child: Text(l10n.businessLinksAskedIntro),
-        ),
-        AsyncReadBody.part(
-          value: asked,
-          refusal: (error) => billingPartyLinkReadRefusalText(l10n, error),
-          retryKey: const ValueKey('customer-links-retry'),
-          onRetry: () =>
-              ref.invalidate(askedBillingPartyLinksProvider(workspaceId)),
-          data: (all) => all.isEmpty
-              ? ListTile(
-                  key: const ValueKey('customer-links-empty'),
-                  leading: const Icon(Icons.link_off_outlined),
-                  title: Text(l10n.businessLinksAskedEmpty),
-                )
-              : Column(
-                  children: [
-                    for (final link in all)
-                      _askedTile(l10n, workspaceId, commands, link, dates.format),
-                  ],
-                ),
-        ),
-        const Divider(), AskedPartyLinks(workspaceId: workspaceId), // #4690 the teachers' and suppliers' links
-      ],
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _codes(context, workspaceId),
+          const Divider(),
+          _Section(
+            title: l10n.businessLinksAskedTitle,
+            intro: l10n.businessLinksAskedIntro,
+            child: AsyncReadBody.part(
+              value: asked,
+              refusal: (error) => billingPartyLinkReadRefusalText(l10n, error),
+              retryKey: const ValueKey('customer-links-retry'),
+              onRetry: () => ref.invalidate(askedBillingPartyLinksProvider(workspaceId)),
+              data: (all) => all.isEmpty
+                  ? Text(l10n.businessLinksAskedEmpty, key: const ValueKey('customer-links-empty'))
+                  // a card on a phone holds the request, its state and its buttons: one row's room more
+                  : RecordsInSection(rows: all.length + 1, table: _asked(context, workspaceId, all)),
+            ),
+          ),
+          const Divider(),
+          AskedPartyLinks(workspaceId: workspaceId), // #4690 the teachers' and suppliers' links
+        ],
+      ),
     );
   }
 
-  Widget _askedTile(
-    AppLocalizations l10n,
-    String workspaceId,
-    BillingPartyLinkCommands commands,
-    AskedBillingPartyLink link,
-    String Function(DateTime) date,
-  ) {
-    final status =
-        '${billingPartyLinkStateText(l10n, link.state)} · '
-        '${l10n.businessLinkAskedOn(date(link.requestedAt))}';
-    void decide({required bool accept}) => _run(
-      workspaceId,
-      () => commands.decide(link.id, accept: accept),
-    );
-    return ListTile(
-      key: ValueKey('customer-link-${link.id}'),
-      title: Text(l10n.businessLinkAskedLine(link.seller, link.customer)),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(status),
-          if (link.state == BillingPartyLinkState.requested)
-            OverflowBar(
-              alignment: MainAxisAlignment.end,
-              spacing: AppSpacing.sm,
-              children: [
-                TextButton(
-                  key: ValueKey('customer-link-refuse-${link.id}'),
-                  onPressed: _busy ? null : () => decide(accept: false),
-                  child: Text(l10n.businessLinkRefuse),
-                ),
-                FilledButton(
-                  key: ValueKey('customer-link-confirm-${link.id}'),
-                  onPressed: _busy ? null : () => decide(accept: true),
-                  child: Text(l10n.businessLinkConfirm),
-                ),
-              ],
-            ),
-        ],
+  /// The requests other businesses made of this one: who asks for which customer, its state and day; confirm or
+  /// refuse a request, end a confirmed link.
+  Widget _asked(BuildContext context, String workspaceId, List<AskedBillingPartyLink> all) {
+    final l10n = context.l10n;
+    final commands = ref.read(billingPartyLinkCommandProvider);
+    final date = personalFormatOf(context).dates(DateShape.date).format;
+    String line(AskedBillingPartyLink link) => l10n.businessLinkAskedLine(link.seller, link.customer);
+    void decide(AskedBillingPartyLink link, {required bool accept}) =>
+        _run(workspaceId, () => commands.decide(link.id, accept: accept));
+    List<RecordAction<AskedBillingPartyLink>> actions(AskedBillingPartyLink link) => [
+      if (link.state == BillingPartyLinkState.requested) ...[
+        RecordAction(
+          id: 'confirm',
+          label: l10n.businessLinkConfirm,
+          icon: Icons.check_circle_outline,
+          onRun: (link) => decide(link, accept: true),
+        ),
+        RecordAction(
+          id: 'refuse',
+          label: l10n.businessLinkRefuse,
+          icon: Icons.cancel_outlined,
+          onRun: (link) => decide(link, accept: false),
+        ),
+      ],
+      if (link.state == BillingPartyLinkState.confirmed)
+        RecordAction(
+          id: 'end',
+          label: l10n.businessLinkEnd,
+          icon: Icons.link_off_outlined,
+          onRun: (link) => _run(workspaceId, () => commands.revoke(link.id)),
+        ),
+    ];
+    return RecordsTable<AskedBillingPartyLink>(
+      tableId: 'customer-links',
+      rows: all,
+      keyOf: (link) => link.id,
+      searchText: line,
+      onOpen: (_) {},
+      empty: Center(child: Text(l10n.businessLinksAskedEmpty, key: const ValueKey('customer-links-empty'))),
+      columns: [
+        RecordColumn(id: 'request', label: l10n.customerLinksColumnRequest, flex: 4, hideable: false, cell: (_, link) => Text(line(link))),
+        RecordColumn(
+          id: 'state',
+          label: l10n.masterListState,
+          flex: 2,
+          cell: (_, link) => Text(billingPartyLinkStateText(l10n, link.state)),
+        ),
+        RecordColumn(
+          id: 'asked',
+          label: l10n.customerLinksColumnAsked,
+          flex: 2,
+          staysBeside: false,
+          sortKey: (link) => link.requestedAt,
+          cell: (_, link) => Text(date(link.requestedAt)),
+        ),
+      ],
+      rowActions: actions,
+      cardBuilder: (context, link) => RecordCard<AskedBillingPartyLink>(
+        key: ValueKey('customer-link-${link.id}'),
+        row: link,
+        title: line(link),
+        subtitle: '${billingPartyLinkStateText(l10n, link.state)} · ${l10n.businessLinkAskedOn(date(link.requestedAt))}',
+        actions: actions(link),
+        keyOf: (a) => ValueKey('customer-link-${a.id}-${link.id}'),
       ),
-      trailing: link.state == BillingPartyLinkState.confirmed
-          ? TextButton(
-              key: ValueKey('customer-link-end-${link.id}'),
-              onPressed: _busy
-                  ? null
-                  : () => _run(workspaceId, () => commands.revoke(link.id)),
-              child: Text(l10n.businessLinkEnd),
-            )
-          : null,
     );
   }
+}
+
+/// A part of the page: its name, what it is for, and its table.
+class _Section extends StatelessWidget {
+  const _Section({required this.title, required this.child, this.intro});
+
+  final String title;
+  final String? intro;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Text(title, style: Theme.of(context).textTheme.titleMedium),
+      if (intro case final words?) Text(words),
+      const SizedBox(height: AppSpacing.sm),
+      child,
+    ],
+  );
 }

@@ -4,5 +4,14 @@
   "masterListPlace": "Platz",
   "masterListState": "Status",
   "questionsColumn": "Frage",
-  "rolesOfSpaceColumnMay": "Was sie darf"
+  "rolesOfSpaceColumnMay": "Was sie darf",
+  "kioskDevicesColumnDevice": "Gerät",
+  "kioskDevicesColumnEnrolled": "Angemeldet",
+  "kioskDevicesColumnUsed": "Zuletzt genutzt",
+  "customerLinksColumnRequest": "Anfrage",
+  "customerLinksColumnAsked": "Angefragt am",
+  "customerLinksColumnCode": "Code",
+  "taxRefColumnValue": "Wert",
+  "taxRefColumnKey": "Schlüssel",
+  "sitesEmpty": "Noch kein Standort: die Adresse des Arbeitsbereichs ist die einzige."
 }
