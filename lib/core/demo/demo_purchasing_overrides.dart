@@ -53,9 +53,15 @@ List<Override> demoPurchasingOverrides(
       FakeCompanyLookupRepository(),
     ),
     purchaseRepositoryProvider.overrideWith((ref) {
+      // #4857 -- watched, so the repository and the lists read through it follow the viewer and their rights
+      final seesAll = ref.watch(maySeeAllPurchasesProvider);
+      final me = ref.watch(myMemberProvider).value?.id;
       final purchases = demoPickSpace(ref, all).purchases
-        ..mayDecide = (workspaceId) =>
-            ref.read(purchaseApprovalAccessProvider(workspaceId));
+        ..mayDecide = ((workspaceId) =>
+            ref.read(purchaseApprovalAccessProvider(workspaceId)))
+        // #4857 -- as the server's policy: all of them for finances or purchases rights, else the viewer's own (all
+        // until the viewer is known; the repository is built again once they are)
+        ..ownOnlyFor = () => seesAll || me == null ? null : me;
       return purchases;
     }),
     purchaseApprovalReadsProvider.overrideWith(

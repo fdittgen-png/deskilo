@@ -22,6 +22,7 @@ import '../demo_entry.dart';
 import '../demo_link.dart';
 import '../demo_loader.dart';
 import '../demo_reload_marker_provider.dart';
+import 'demo_examples_list.dart';
 
 /// The button that offers the demonstration space.
 class DemoEntryButton extends ConsumerWidget {
@@ -59,13 +60,14 @@ Future<bool> offerDemoEntry(
   WidgetRef ref, {
   DemoLink? link,
   VoidCallback? beforeEnter,
+  bool explained = false,
 }) async {
   if (!ref
       .read(enabledFeaturesSyncProvider)
       .contains(WorkspaceFeature.demoMode)) {
     return false;
   }
-  return _showDemoEntrySheet(context, ref, link, beforeEnter);
+  return _showDemoEntrySheet(context, ref, link, beforeEnter, explained: explained);
 }
 
 /// Explains the demonstration space, and enters it if the visitor agrees.
@@ -78,8 +80,9 @@ Future<bool> _showDemoEntrySheet(
   BuildContext context,
   WidgetRef ref,
   DemoLink? link,
-  VoidCallback? beforeEnter,
-) async {
+  VoidCallback? beforeEnter, {
+  bool explained = false,
+}) async {
   // Already inside the demo, or a visit is open: no second one, and the
   // first return target stands.
   if (ref.read(demoEntryProvider)) return false;
@@ -88,45 +91,11 @@ Future<bool> _showDemoEntrySheet(
   final before = await _identityOrNull(visit);
   if (!context.mounted) return false;
   final route = before == null ? null : visit.currentRoute();
-  final start = await showAppSheet<bool>(
-    context: context,
-    showDragHandle: true,
-    isScrollControlled: true,
-    builder: (context) => SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.xl,
-          0,
-          AppSpacing.xl,
-          AppSpacing.xl,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.demoEntryTitle,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              before == null ? l10n.demoEntryBody : l10n.demoEntryBodySignedIn,
-            ),
-            const SizedBox(height: AppSpacing.xl),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: FilledButton(
-                key: const Key('demo-entry-start'),
-                onPressed: () => Navigator.of(context).pop(true),
-                child: Text(l10n.demoEntryStart),
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
-  if (!(start ?? false) || !context.mounted) return false;
+  // #4795 slice 9 (#4824) -- a page that already explains the Demo (the entry page) enters at once; elsewhere the
+  // sheet explains it and asks. Consent is asked either way. #4952 -- the sheet may answer with an example's link.
+  final chosen = explained ? const DemoLink() : await _explain(context, signedOut: before == null);
+  if (chosen == null || !context.mounted) return false;
+  final target = chosen.isEmpty ? link : chosen;
   if (ref.read(demoEntryProvider)) return false;
   if (!await _Consent.holds(context, ref, visit, before)) return false;
   if (!context.mounted) return false;
@@ -140,7 +109,7 @@ Future<bool> _showDemoEntrySheet(
     // #3848 — the Demo's library is fetched first; a failed fetch is a
     // Demo that cannot start. #2872 — the link's viewpoint is taken now, its
     // space and screen once the demo scope exists (DemoWorkspace applies them).
-    await startDemoSession(ref, link?.persona);
+    await startDemoSession(ref, target?.persona);
   } on Object catch (e, st) {
     TraceLogger.instance.log(TraceLevel.info, 'demo', 'demo_entry_sheet: Object handled', error: e, stackTrace: st);
     visit.cancel();
@@ -180,9 +149,58 @@ Future<bool> _showDemoEntrySheet(
     return false;
   }
   beforeEnter?.call();
-  if (link != null) ref.read(pendingDemoLinkProvider.notifier).hold(link);
+  if (target != null) ref.read(pendingDemoLinkProvider.notifier).hold(target);
   ref.read(demoEntryProvider.notifier).enter();
   return true;
+}
+
+/// The sheet that explains the Demo and asks to start it: an empty link for the plain start, an example's link
+/// (#4952), or null when the visitor leaves.
+Future<DemoLink?> _explain(BuildContext context, {required bool signedOut}) {
+  final l10n = context.l10n;
+  return showAppSheet<DemoLink>(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    // #4952 -- the examples make the sheet taller than a small window: it scrolls, its start action first
+    builder: (context) => SafeArea(
+      child: SingleChildScrollView(
+        child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.xl,
+          0,
+          AppSpacing.xl,
+          AppSpacing.xl,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.demoEntryTitle,
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Text(
+              signedOut ? l10n.demoEntryBody : l10n.demoEntryBodySignedIn,
+            ),
+            const SizedBox(height: AppSpacing.xl),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: FilledButton(
+                key: const Key('demo-entry-start'),
+                onPressed: () => Navigator.of(context).pop(const DemoLink()),
+                child: Text(l10n.demoEntryStart),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            DemoExamplesList(onPick: (link) => Navigator.of(context).pop(link)),
+          ],
+        ),
+      ),
+      ),
+    ),
+  );
 }
 
 /// #3235 — the checks that must still pass after consent.
