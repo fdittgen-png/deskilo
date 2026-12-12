@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
+import 'project_dates.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/ids/request_id.dart';
@@ -17,16 +18,13 @@ import '../money/presentation/standalone/standalone_invoice_screen.dart';
 
 import '../workspace/providers/workspace_providers.dart';
 
+import 'project_store.dart';
+
 typedef _Row = Map<String, dynamic>;
 String _date(DateTime d) => d.toIso8601String().substring(0, 10);
 List<_Row> _rows(_Row data, String key) => (data[key] as List).cast<_Row>();
 final _projects = FutureProvider.autoDispose.family<_Row, String>(
-  (ref, w) async => await ref
-      .watch(selectedWorkspaceClientProvider)
-      .rpc<_Row>(
-        'project_work_v1',
-        params: {'w': w, 'op': 'list', 'data': <String, Object?>{}},
-      ),
+  (ref, w) => ref.watch(projectCommandProvider)(w, 'list', {}),
 );
 
 class ProjectButton extends ConsumerWidget {
@@ -87,12 +85,7 @@ class _State extends ConsumerState<_Projects> {
     if (busy || ref.read(currentWorkspaceProvider).value?.id != w) return;
     setState(() => busy = true);
     try {
-      final result = await ref
-          .read(selectedWorkspaceClientProvider)
-          .rpc<_Row>(
-            'project_work_v1',
-            params: {'w': w, 'op': op, 'data': data},
-          );
+      final result = await ref.read(projectCommandProvider)(w, op, data);
       if (!mounted || ref.read(currentWorkspaceProvider).value?.id != w) return;
       if (op == 'draft' && result['issued'] != null) {
         await context.push<void>('$invoicesPath/${result["issued"]}');
@@ -687,18 +680,4 @@ class _Form extends State<_Editor> {
       ],
     );
   }
-}
-
-DateTime projectEnd(DateTime day, int count, String unit) {
-  if (unit == 'Months') {
-    final last = DateTime(day.year, day.month + count + 1, 0);
-    return day.day > last.day
-        ? last
-        : DateTime(last.year, last.month, day.day - 1);
-  }
-  return DateTime(
-    day.year,
-    day.month,
-    day.day + count * (unit == 'Weeks' ? 7 : 1) - 1,
-  );
 }

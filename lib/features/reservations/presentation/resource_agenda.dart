@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
+import 'place_relationship.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/navigation/routes.dart';
@@ -40,19 +41,6 @@ class ResourceAgenda extends ConsumerWidget {
       label: const Text('Reservations & classes'),
     );
   }
-}
-
-bool relatedPlace(Map<String, String> parent, String? a, String? b) {
-  bool ancestor(String? id, String? child) {
-    final seen = <String>{};
-    while (child != null && seen.add(child)) {
-      if (child == id) return true;
-      child = parent[child];
-    }
-    return false;
-  }
-
-  return a == null || ancestor(a, b) || ancestor(b, a);
 }
 
 class _Panel extends ConsumerStatefulWidget {

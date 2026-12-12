@@ -6,7 +6,7 @@ create table public.freelance_projects (
  customer uuid not null, title text not null check(length(trim(title)) between 1 and 90),
  category text not null check(length(trim(category)) between 1 and 60),
  starts date not null, ends date check(ends>=starts), hours numeric(10,2) check(hours>0),
- budget numeric(14,2) check(budget>0), unique(workspace_id,id)
+ budget numeric(14,2) check(budget>0), foreign key(workspace_id,customer) references public.members(workspace_id,id), unique(workspace_id,id)
 );
 create table public.project_entries (
  id uuid primary key, workspace_id uuid not null, project uuid not null,
@@ -19,7 +19,8 @@ create table public.project_entries (
  check(kind not in ('Partner','Purchase') or supplier is not null),
  check(kind not in ('Time','Sale') or sell is not null),
  check(kind not in ('Purchase','Time','Sale') or (supplier is null)=(cost is null)),
- check(kind<>'Event' or at_time is not null)
+ check(kind<>'Event' or (at_time is not null and supplier is null)),
+ check(kind in ('Time','Sale') or sell is null), check(kind not in ('Partner','Event') or cost is null)
 );
 create index project_entries_by_project on public.project_entries(workspace_id,project);
 alter table public.freelance_projects enable row level security;
@@ -43,7 +44,8 @@ begin
  if not public.feature_effective(w,'standaloneInvoicing') then raise exception 'Invoicing unavailable'; end if;
  if op='list' then
   return jsonb_build_object('projects',(select coalesce(jsonb_agg(a order by starts desc),'[]') from public.freelance_projects a where workspace_id=w),
-   'entries',(select coalesce(jsonb_agg(b order by day desc,at_time),'[]') from public.project_entries b where workspace_id=w));
+   'entries',(select coalesce(jsonb_agg(case when public.has_permission(w,'managePurchases') then to_jsonb(b)
+      else to_jsonb(b)-'bill'-'cost'-'supplier' end order by day desc,at_time),'[]') from public.project_entries b where workspace_id=w and (b.supplier is null or public.has_permission(w,'managePurchases'))));
  elsif op='create' then
   perform public.standalone_invoice_subject(w,(data->>'customer')::uuid);
   insert into public.freelance_projects values(key_id,w,(data->>'customer')::uuid,data->>'title',data->>'category',
@@ -53,9 +55,10 @@ begin
  select * into strict p from public.freelance_projects where workspace_id=w and id=(data->>'project')::uuid for update;
  if op in ('add','convert') then
   if op='convert' then
-   delete from public.project_entries where workspace_id=w and project=p.id and id=key_id and kind='Event' and data->>'kind'='Time';
+   delete from public.project_entries where workspace_id=w and project=p.id and id=key_id and kind='Event' and supplier is null and data->>'kind'='Time';
    if not found then raise exception 'Event changed'; end if;
   end if;
+  if sid is not null and not public.has_permission(w,'managePurchases') then raise exception 'Purchase access required'; end if;
   if sid is not null and not exists(select from public.suppliers where workspace_id=w and id=sid and status='active') then raise exception 'Unknown supplier'; end if;
   insert into public.project_entries(id,workspace_id,project,kind,label,supplier,day,at_time,minutes,sell,cost)
    values(key_id,w,p.id,data->>'kind',data->>'label',sid,(data->>'day')::date,(data->>'at_time')::timestamptz,
@@ -68,6 +71,7 @@ begin
   return '{}';
  end if;
  select * into strict e from public.project_entries where workspace_id=w and project=p.id and id=key_id for update;
+ if e.supplier is not null and not public.has_permission(w,'managePurchases') then raise exception 'Purchase access required'; end if;
  if op='remove' and e.invoice is null and e.bill is null then
   delete from public.project_entries where id=e.id;
   return '{}';
