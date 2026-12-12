@@ -104,6 +104,19 @@ Finder _row(MeCalendarItem i) => find.byKey(ValueKey('me-calendar-item-${i.key}'
 Finder _chip(MeCalendarItem i) => find.byKey(ValueKey('me-calendar-desk-item-${i.key}'));
 
 void main() {
+  for (final size in [_phone, _desk]) {
+    testWidgets('a past Yoga class opens its own details at $size', (tester) async {
+      final yoga = _item('yoga-1', MeCalendarKind.attendedClass, 'ws-1', 'Studio',
+          _now.subtract(const Duration(hours: 1)), title: 'Yoga');
+      final result = await _pump(tester, items: [yoga], size: size);
+      await tester.tap(size == _desk ? _chip(yoga).first : _row(yoga));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.descendant(of: find.byType(AlertDialog), matching: find.text('Yoga')), findsOneWidget);
+      expect(result.opened, isEmpty);
+    });
+  }
+
   testWidgets('the day shows its dates from each business, an invoice received with its number and amount', (tester) async {
     await _pump(tester);
     for (final i in _items) {

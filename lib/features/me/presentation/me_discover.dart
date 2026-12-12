@@ -7,8 +7,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../directory/presentation/directory_screen.dart';
 import '../../directory/presentation/public_workspace_view.dart';
+import '../../sessions/presentation/class_directory_panel.dart';
+import '../providers/me_calendar_providers.dart';
 import 'kit/me_peek.dart';
 
 class MeDiscover extends StatelessWidget {
@@ -21,15 +25,23 @@ class MeDiscover extends StatelessWidget {
   final String? initialKind;
 
   @override
-  Widget build(BuildContext context) => DirectoryScreen(
-    embedded: true,
-    focusSearch: focusSearch,
-    initialKind: initialKind,
-    onOpenPlace: (context, place) => unawaited(
-      MePeek.show<void>(
-        context,
-        builder: (_) => PublicWorkspaceView(workspace: place, personal: true),
-      ),
-    ),
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Align(alignment: AlignmentDirectional.centerEnd, child: Consumer(
+        builder: (_, ref, _) => ClassDirectoryButton(onClosed: () => ref.invalidate(meCalendarProvider)),
+      )),
+      Expanded(child: DirectoryScreen(
+        embedded: true,
+        focusSearch: focusSearch,
+        initialKind: initialKind,
+        onOpenPlace: (context, place) => unawaited(
+          MePeek.show<void>(
+            context,
+            builder: (_) => PublicWorkspaceView(workspace: place, personal: true),
+          ),
+        ),
+      )),
+    ],
   );
 }

@@ -12,7 +12,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/personal_day.dart';
-import '../../../../core/ui/calendar/calendar_group_style.dart';
 import '../../domain/me_calendar.dart';
 import '../kit/me_tokens.dart';
 import '../me_calendar_style.dart';
@@ -68,7 +67,7 @@ class MeCalendarChip extends StatelessWidget {
               child: Row(
                 children: [
                   Icon(
-                    calendarGroupIcon(meCalendarGroupOf(item.kind)),
+                    meDateIcon(item.kind),
                     size: 14,
                     color: color,
                   ),

@@ -143,3 +143,13 @@ abstract interface class SpaceRentalRepository {
   /// Rents a place as [ask] says.
   Future<SpaceRented> rent(String workspaceId, SpaceRentalAsk ask);
 }
+
+/// A site is booked in a single transaction, using the amounts displayed for every level.
+typedef SiteRental = ({
+  String workspaceId, String requestId, String customerId, String siteId,
+  DateTime from, DateTime to, Map<String, int> prices,
+});
+
+abstract interface class SiteRentalRepository {
+  Future<void> rentSite(SiteRental ask);
+}
