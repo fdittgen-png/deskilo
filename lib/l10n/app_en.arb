@@ -36961,6 +36961,10 @@
   "@organisationOverviewTotals": {
     "description": "#4007 Heading of the totals: one per currency, never added across currencies"
   },
+  "organisationOverviewUnknown": "unknown",
+  "@organisationOverviewUnknown": {
+    "description": "#4938: an amount of a currency total the server did not give, in place of the figure"
+  },
   "organisationRefusedAlreadyInOne": "This business is already in an organisation.",
   "@organisationRefusedAlreadyInOne": {
     "description": "#4006 — the organisation page: organisationRefusedAlreadyInOne."

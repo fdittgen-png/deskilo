@@ -16013,6 +16013,7 @@
   "organisationOverviewTitle": "Panoramica",
   "organisationOverviewTotalLine": "{currency}: fatturato {invoiced} · incassato {collected} · scaduto {overdue}",
   "organisationOverviewTotals": "Totali per valuta",
+  "organisationOverviewUnknown": "sconosciuto",
   "organisationRefusedAlreadyInOne": "Questa attività fa già parte di un’organizzazione.",
   "organisationRefusedDemoOneHouse": "La demo aggiunge una casa all’estero: in Polonia, in złoty. Scelga la Polonia per aggiungerla.",
   "organisationRefusedFeatureOff": "L’organizzazione è disattivata in questa attività: la attivi prima nelle sue funzioni.",

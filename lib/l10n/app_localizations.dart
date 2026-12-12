@@ -44600,6 +44600,12 @@ abstract class AppLocalizations {
   /// **'Totals per currency'**
   String get organisationOverviewTotals;
 
+  /// #4938: an amount of a currency total the server did not give, in place of the figure
+  ///
+  /// In en, this message translates to:
+  /// **'unknown'**
+  String get organisationOverviewUnknown;
+
   /// #4006 — the organisation page: organisationRefusedAlreadyInOne.
   ///
   /// In en, this message translates to:

@@ -369,9 +369,9 @@ class _Totals extends StatelessWidget {
           Text(
             l10n.organisationOverviewTotalLine(
               t.currencyCode,
-              format.moneyIn(t.currencyCode).formatMinor(t.invoiced),
-              format.moneyIn(t.currencyCode).formatMinor(t.collected),
-              format.moneyIn(t.currencyCode).formatMinor(t.overdue),
+              _amount(l10n, format, t.currencyCode, t.invoiced),
+              _amount(l10n, format, t.currencyCode, t.collected),
+              _amount(l10n, format, t.currencyCode, t.overdue),
             ),
             key: ValueKey('organisation-total-${t.currencyCode}'),
           ),
@@ -391,3 +391,7 @@ class _Totals extends StatelessWidget {
     );
   }
 }
+
+/// #4938 -- a total's amount in its currency, or "unknown" when the server gave none (never 0).
+String _amount(AppLocalizations l10n, AppFormat format, String currency, int? minor) =>
+    minor == null ? l10n.organisationOverviewUnknown : format.moneyIn(currency).formatMinor(minor);

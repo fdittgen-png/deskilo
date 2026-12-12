@@ -16013,6 +16013,7 @@
   "organisationOverviewTitle": "Vista general",
   "organisationOverviewTotalLine": "{currency}: facturado {invoiced} · cobrado {collected} · vencido {overdue}",
   "organisationOverviewTotals": "Totales por moneda",
+  "organisationOverviewUnknown": "desconocido",
   "organisationRefusedAlreadyInOne": "Este negocio ya está en una organización.",
   "organisationRefusedDemoOneHouse": "La demo añade una casa en el extranjero: en Polonia, en esloti. Elija Polonia para añadirla.",
   "organisationRefusedFeatureOff": "La organización está desactivada en este negocio: actívela primero en sus funciones.",

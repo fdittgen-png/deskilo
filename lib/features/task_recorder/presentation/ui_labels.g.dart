@@ -9242,6 +9242,7 @@ Map<String, _Getter> _part18() => {
   'onboardingWithTwin': (l) => l.onboardingWithTwin,
   'organisationOverviewNone': (l) => l.organisationOverviewNone,
   'organisationOverviewNotEnabled': (l) => l.organisationOverviewNotEnabled,
+  'organisationOverviewUnknown': (l) => l.organisationOverviewUnknown,
   'organisationRefusedNoHouse': (l) => l.organisationRefusedNoHouse,
   'overviewLayoutLost': (l) => l.overviewLayoutLost,
   'paymentAttemptReasonMismatch': (l) => l.paymentAttemptReasonMismatch,

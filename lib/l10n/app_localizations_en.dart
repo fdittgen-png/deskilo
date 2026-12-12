@@ -28049,6 +28049,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get organisationOverviewTotals => 'Totals per currency';
 
   @override
+  String get organisationOverviewUnknown => 'unknown';
+
+  @override
   String get organisationRefusedAlreadyInOne =>
       'This business is already in an organisation.';
 
