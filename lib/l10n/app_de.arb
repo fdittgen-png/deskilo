@@ -14875,6 +14875,7 @@
   "meTabToday": "Heute",
   "meTestBusiness": "Testbetrieb",
   "meTestBusinessHint": "Testbetrieb: Buchungen und Rechnungen zum Ausprobieren",
+  "meThreadShared": "Gemeinsam",
   "meUpNextIn": "{count, plural, =0{jetzt} one{in {count} Min.} other{in {count} Min.}}",
   "meUtilityAccount": "Privatsphäre und Konto",
   "meUtilityHelp": "Hilfe und Assistent",
