@@ -15,6 +15,7 @@ import 'package:deskilo/features/me/domain/me_meeting.dart';
 import 'package:deskilo/features/me/presentation/me_calendar_screen.dart';
 import 'package:deskilo/features/me/providers/me_calendar_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -245,6 +246,20 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('me-meeting-accept')));
     await _settle(tester);
     expect(meetings.answers, [MeMeetingAnswer.accepted]);
+  });
+
+  // #4921 S8 -- an invitation's keys: E accepts it, X declines it.
+  testWidgets('a guest accepts with E and declines with X', (tester) async {
+    final meetings = _Meetings(_meeting());
+    await _screen(tester, meetings);
+    await tester.tap(find.byKey(const ValueKey('me-calendar-item-meeting:m-1')));
+    await _settle(tester);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+    await _settle(tester);
+    expect(meetings.answers, [MeMeetingAnswer.accepted]);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyX);
+    await _settle(tester);
+    expect(meetings.answers, [MeMeetingAnswer.accepted, MeMeetingAnswer.declined]);
   });
 
   testWidgets('its organiser calls it off once they said so', (tester) async {

@@ -13,6 +13,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/storage/space_prefs_store.dart';
 import '../application/personal_spaces_view.dart';
 import '../providers/space_prefs_provider.dart';
+import 'kit/me_stagger.dart';
 import 'kit/me_tokens.dart';
 import 'me_space_group_actions.dart';
 import 'me_spaces_chrome.dart';
@@ -92,7 +93,9 @@ class MePlacesGroup extends ConsumerWidget {
                   child: _Line(
                     columns: columns,
                     tiles: [
-                      for (final r in rows.skip(i).take(columns)) _carried(r),
+                      // #4921 S9 -- the tiles arrive one after the other the first time
+                      for (final (j, r) in rows.skip(i).take(columns).indexed)
+                        MeStagger(key: ValueKey('me-stagger-${r.key}'), index: i + j, child: _carried(r)),
                     ],
                   ),
                 ),
