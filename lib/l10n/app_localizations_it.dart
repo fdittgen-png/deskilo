@@ -25013,6 +25013,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Impossibile salvare il suo indirizzo. Riprovi.';
 
   @override
+  String get meAvatarMenu => 'Il Suo account';
+
+  @override
   String get meBusinessSeesAdmins =>
       'I suoi amministratori che le fatturano o tengono il registro dei soci: il suo nome, la società, l’indirizzo, il telefono, l’e-mail, la partita IVA, l’identificativo legale e la lingua preferita, necessari per fatturarle, e il suo compleanno se lo ha indicato, per chi tiene il registro dei soci.';
 
@@ -25158,6 +25161,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String meCalendarNewOn(String day) {
+    return 'Nuova riunione il $day';
+  }
+
+  @override
   String meCalendarOpenBusiness(String business) {
     return 'Apri $business';
   }
@@ -25170,6 +25178,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meCalendarTitle => 'Calendario';
+
+  @override
+  String get meCalendarUndo => 'Annulla';
 
   @override
   String get meCommitmentBooked => 'Prenotata';
@@ -25272,6 +25283,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get meDemoSessionBadgeHint =>
       'Sta esplorando un’attività dimostrativa. Nulla di tutto questo lascia questo dispositivo.';
+
+  @override
+  String meDockHello(String name) {
+    return 'Ciao $name';
+  }
+
+  @override
+  String get meDockHelloNoName => 'Ciao!';
 
   @override
   String get meFinanceGlanceOwed => 'Da pagare:';
@@ -25527,6 +25546,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meMeetingLinkHttps => 'Il link inizia con https://.';
 
   @override
+  String get meMeetingMoveNotYours =>
+      'Solo chi la organizza può spostare questa riunione';
+
+  @override
+  String meMeetingMoved(String day) {
+    return 'Spostata al $day';
+  }
+
+  @override
   String get meMeetingNew => 'Nuova riunione';
 
   @override
@@ -25587,7 +25615,39 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meMeetingYouOrganise => 'La organizza Lei';
 
   @override
+  String get meMoneyHideAll => 'Nascondi importi';
+
+  @override
+  String get meMoneyNothingDue => 'Niente da pagare';
+
+  @override
+  String get meMoneyOpen => 'Le mie finanze';
+
+  @override
+  String get meMoneyShowAll => 'Mostra importi';
+
+  @override
+  String get meMoneyTitle => 'Denaro';
+
+  @override
+  String get meMoneyToReceive => 'Da ricevere';
+
+  @override
+  String meMoneyUnavailable(String names) {
+    return 'Non disponibile: $names';
+  }
+
+  @override
   String get meMySpaces => 'I miei posti';
+
+  @override
+  String get meNeedsVerbPay => 'Paga';
+
+  @override
+  String get meNeedsVerbReply => 'Rispondi';
+
+  @override
+  String get meNeedsVerbView => 'Vedi';
 
   @override
   String get meNextBook => 'Prenota';
@@ -25756,6 +25816,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meSectionMine => 'Cronologia e dati personali';
 
   @override
+  String get meSnoozeTomorrow => 'Ricordamelo domani';
+
+  @override
+  String get meSnoozeUndo => 'Annulla';
+
+  @override
+  String get meSnoozed => 'Spostato a domani';
+
+  @override
   String get meSortAlphabet => 'A–Z';
 
   @override
@@ -25850,11 +25919,26 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meTabSpacesShort => 'Posti';
 
   @override
+  String get meTabToday => 'Oggi';
+
+  @override
   String get meTestBusiness => 'Attività di prova';
 
   @override
   String get meTestBusinessHint =>
       'Attività di prova: prenotazioni e fatture di prova';
+
+  @override
+  String meUpNextIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tra $count min',
+      one: 'tra $count min',
+      zero: 'ora',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get meUtilityAccount => 'Privacy e account';
@@ -36672,10 +36756,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get searchActionNewPurchase => 'Nuovo acquisto';
 
   @override
+  String searchFieldName(String shortcut) {
+    return 'Cerca ($shortcut)';
+  }
+
+  @override
   String get searchHint => 'Una pagina, un\'azione, un membro, una fattura…';
 
   @override
   String get searchKindAction => 'Azione';
+
+  @override
+  String get searchKindBookingToday => 'Prenotazione di oggi';
 
   @override
   String get searchKindMember => 'Membro';

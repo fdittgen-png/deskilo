@@ -39321,6 +39321,12 @@ abstract class AppLocalizations {
   /// **'Could not save your address. Please try again.'**
   String get meAddressSaveFailed;
 
+  /// The person's avatar in the Me dock and header, which opens the menu with the account, my data and help (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Your account'**
+  String get meAvatarMenu;
+
   /// #3594 what the administrators who invoice or keep the member records see
   ///
   /// In en, this message translates to:
@@ -39567,6 +39573,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} more} other{{count} more}}'**
   String meCalendarMore(int count);
 
+  /// Name of the empty part of a day on the Me › Calendar week: tapping it sets a new meeting that day (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'New meeting on {day}'**
+  String meCalendarNewOn(String day);
+
   /// #4735 the date pane at the desk: open the business the date belongs to
   ///
   /// In en, this message translates to:
@@ -39590,6 +39602,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calendar'**
   String get meCalendarTitle;
+
+  /// Action on a Me › Calendar notice: takes the last move back (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get meCalendarUndo;
 
   /// #3634 Me Next up: the state chip of a class still to come that the person holds a place in
   ///
@@ -39746,6 +39764,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are exploring a demonstration business. Nothing here leaves this device.'**
   String get meDemoSessionBadgeHint;
+
+  /// The greeting at the head of the Me dock, by the person's first name (#4921): friendly and short.
+  ///
+  /// In en, this message translates to:
+  /// **'Hey {name}'**
+  String meDockHello(String name);
+
+  /// The greeting at the head of the Me dock while the person has no name in their profile (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Hey there'**
+  String get meDockHelloNoName;
 
   /// The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)
   ///
@@ -40173,6 +40203,18 @@ abstract class AppLocalizations {
   /// **'The link starts with https://.'**
   String get meMeetingLinkHttps;
 
+  /// Notice when a meeting the person is only a guest of is dragged: only the organiser moves it (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Only its organiser can move this meeting'**
+  String get meMeetingMoveNotYours;
+
+  /// Notice after a meeting was dragged to another day of Me › Calendar; offers Undo (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {day}'**
+  String meMeetingMoved(String day);
+
   /// #4735 M3 the calendar's action and the form's title: set a new meeting
   ///
   /// In en, this message translates to:
@@ -40263,11 +40305,71 @@ abstract class AppLocalizations {
   /// **'You organise it'**
   String get meMeetingYouOrganise;
 
+  /// The Money card's eye: hides every amount on the card again (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Hide amounts'**
+  String get meMoneyHideAll;
+
+  /// Money card, when every business answered and nothing is owed either way (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due'**
+  String get meMoneyNothingDue;
+
+  /// Money card link to Me › My data › Finances (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'My finances'**
+  String get meMoneyOpen;
+
+  /// The Money card's eye: shows every amount on the card, for this view only (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Show amounts'**
+  String get meMoneyShowAll;
+
+  /// Title of the Money card on Me › Today (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get meMoneyTitle;
+
+  /// Money card pill: what businesses still hold for the person (credit), per currency (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'To receive'**
+  String get meMoneyToReceive;
+
+  /// Money card: the businesses whose figures could not be read; never shown as zero (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable: {names}'**
+  String meMoneyUnavailable(String names);
+
   /// Heading above the list of spaces the person belongs to.
   ///
   /// In en, this message translates to:
   /// **'My places'**
   String get meMySpaces;
+
+  /// The button on a Needs-you row for a document to pay: opens it with its payment (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get meNeedsVerbPay;
+
+  /// The button on a Needs-you row for a conversation with unread messages: opens it to reply (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get meNeedsVerbReply;
+
+  /// The button on a Needs-you row for a request the person sent and that waits for a decision: opens it (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get meNeedsVerbView;
 
   /// #3545 D: the one filled action of Next up when nothing is booked: opens the places to book in
   ///
@@ -40521,6 +40623,24 @@ abstract class AppLocalizations {
   /// **'My history and data'**
   String get meSectionMine;
 
+  /// Button on a Needs-you row: hides the item until tomorrow on this device (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me tomorrow'**
+  String get meSnoozeTomorrow;
+
+  /// Action on the notice: brings the snoozed item back to Today (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get meSnoozeUndo;
+
+  /// Notice after a Needs-you item was moved to tomorrow (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to tomorrow'**
+  String get meSnoozed;
+
   /// Shown as a text in me spaces chrome (me).
   ///
   /// In en, this message translates to:
@@ -40677,6 +40797,12 @@ abstract class AppLocalizations {
   /// **'Places'**
   String get meTabSpacesShort;
 
+  /// Me's first destination in the dock and the bar: today's personal overview across every business (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get meTabToday;
+
   /// Me, a business card: label of a test business (#3555: the development banner keeps uxTestSpace)
   ///
   /// In en, this message translates to:
@@ -40688,6 +40814,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Test business: practice bookings and invoices'**
   String get meTestBusinessHint;
+
+  /// Today's Up next card: how soon the next booking starts, shown within the hour before it (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{starting now} one{in {count} min} other{in {count} min}}'**
+  String meUpNextIn(int count);
 
   /// #2552 utility of the personal shell: who sees what of me, and my account.
   ///
@@ -57885,6 +58017,12 @@ abstract class AppLocalizations {
   /// **'New purchase'**
   String get searchActionNewPurchase;
 
+  /// #4936 the desk bar's search field: its accessible name, with the platform's shortcut (Ctrl+K or ⌘K)
+  ///
+  /// In en, this message translates to:
+  /// **'Search ({shortcut})'**
+  String searchFieldName(String shortcut);
+
   /// #3610 search (Ctrl/Cmd+K): searchHint
   ///
   /// In en, this message translates to:
@@ -57896,6 +58034,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Action'**
   String get searchKindAction;
+
+  /// #4936 search (Ctrl/Cmd+K): a booking of today found by the person's name
+  ///
+  /// In en, this message translates to:
+  /// **'Booking today'**
+  String get searchKindBookingToday;
 
   /// #3610 search (Ctrl/Cmd+K): searchKindMember
   ///
