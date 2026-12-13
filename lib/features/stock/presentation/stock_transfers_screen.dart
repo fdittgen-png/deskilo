@@ -145,7 +145,7 @@ class _OnTheWay extends ConsumerWidget {
           RecordColumn(id: 'goods', label: l10n.stockColGoods, flex: 3, cell: (context, t) => _TransferLines(transfer: t)),
           RecordColumn(id: 'state', label: l10n.stockColState, cell: (context, t) => _TransferState(transfer: t)),
           if (mayManage)
-            RecordColumn(id: 'receive', label: l10n.stockTransferReceive, cell: (context, t) => _ReceiveButton(transfer: t, onPressed: () => receive(t))),
+            RecordColumn(id: 'receive', label: l10n.stockTransferReceive, cell: (context, t) => _ReceiveButton(transfer: t, onReceive: () => receive(t))),
         ],
         cardBuilder: (context, t) => _TransferCard(
           transfer: t,
@@ -212,16 +212,16 @@ class _TransferState extends StatelessWidget {
 }
 
 class _ReceiveButton extends StatelessWidget {
-  const _ReceiveButton({required this.transfer, required this.onPressed});
+  const _ReceiveButton({required this.transfer, required this.onReceive});
 
   final StockTransfer transfer;
-  final VoidCallback onPressed;
+  final VoidCallback onReceive;
 
   @override
   // outlined: the page's one filled action is "Move goods" in its bar
   Widget build(BuildContext context) => OutlinedButton(
     key: ValueKey('stock-transfer-receive-${transfer.id}'),
-    onPressed: onPressed,
+    onPressed: onReceive,
     child: Text(context.l10n.stockTransferReceive),
   );
 }
@@ -255,7 +255,7 @@ class _TransferCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           _TransferLines(transfer: transfer),
           if (onReceive != null)
-            Align(alignment: AlignmentDirectional.centerEnd, child: _ReceiveButton(transfer: transfer, onPressed: onReceive)),
+            Align(alignment: AlignmentDirectional.centerEnd, child: _ReceiveButton(transfer: transfer, onReceive: onReceive)),
         ],
       ),
     );

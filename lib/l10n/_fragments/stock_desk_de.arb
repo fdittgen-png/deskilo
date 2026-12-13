@@ -1,22 +1,16 @@
 {
   "stockColAccuracy": "Genauigkeit",
   "stockColCause": "Verlust",
-  "stockColCode": "Code",
   "stockColCount": "Zählung",
-  "stockColDay": "Datum",
-  "stockColDecision": "Entscheidung",
   "stockColExpires": "Ablauf",
   "stockColGoods": "Waren",
-  "stockColItem": "Artikel",
   "stockColLabel": "Etikett",
   "stockColLastCounted": "Zuletzt gezählt",
   "stockColLoaded": "Verladen",
   "stockColLot": "Charge oder Stück",
   "stockColPlan": "Was und wann",
-  "stockColQuantity": "Menge",
   "stockColRoute": "Weg",
   "stockColSettings": "Einstellungen",
   "stockColState": "Status",
-  "stockColValue": "Wert",
   "stockColWhere": "Ort und Charge"
 }

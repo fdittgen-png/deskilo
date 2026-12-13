@@ -240,7 +240,7 @@ class _History extends ConsumerWidget {
         columns: [
           RecordColumn(
             id: 'what',
-            label: l10n.stockColItem,
+            label: l10n.acctMapKindItem,
             flex: 3,
             cell: (context, r) => Text(row(r), key: ValueKey('stock-cycle-history-${r.itemId}-${r.locationId}')),
             sortKey: row,

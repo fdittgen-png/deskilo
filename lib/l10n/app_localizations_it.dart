@@ -43822,25 +43822,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockColCause => 'Perdita';
 
   @override
-  String get stockColCode => 'Codice';
-
-  @override
   String get stockColCount => 'Conteggio';
-
-  @override
-  String get stockColDay => 'Data';
-
-  @override
-  String get stockColDecision => 'Decisione';
 
   @override
   String get stockColExpires => 'Scadenza';
 
   @override
   String get stockColGoods => 'Merci';
-
-  @override
-  String get stockColItem => 'Articolo';
 
   @override
   String get stockColLabel => 'Etichetta';
@@ -43858,9 +43846,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockColPlan => 'Cosa e quando';
 
   @override
-  String get stockColQuantity => 'Quantità';
-
-  @override
   String get stockColRoute => 'Tragitto';
 
   @override
@@ -43868,9 +43853,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockColState => 'Stato';
-
-  @override
-  String get stockColValue => 'Valore';
 
   @override
   String get stockColWhere => 'Posto e lotto';

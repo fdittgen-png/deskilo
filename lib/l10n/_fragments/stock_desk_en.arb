@@ -7,21 +7,9 @@
   "@stockColCause": {
     "description": "#4795 slice 4: a column of the movements table: why a movement was a loss, empty for other movements"
   },
-  "stockColCode": "Code",
-  "@stockColCode": {
-    "description": "#4795 slice 4: a column of a stock table: the code of a handling unit"
-  },
   "stockColCount": "Count",
   "@stockColCount": {
     "description": "#4795 slice 4: a column of the counts table: what was counted against what the ledger held (a noun)"
-  },
-  "stockColDay": "Date",
-  "@stockColDay": {
-    "description": "#4795 slice 4: a column of the movements table: the day a movement took place"
-  },
-  "stockColDecision": "Decision",
-  "@stockColDecision": {
-    "description": "#4795 slice 4: a column of the counts table: the buttons that apply, reject or cancel a count"
   },
   "stockColExpires": "Expiry",
   "@stockColExpires": {
@@ -30,10 +18,6 @@
   "stockColGoods": "Goods",
   "@stockColGoods": {
     "description": "#4795 slice 4: a column of a stock table: the goods a load or a line holds"
-  },
-  "stockColItem": "Item",
-  "@stockColItem": {
-    "description": "#4795 slice 4: a column of a stock table: the item"
   },
   "stockColLabel": "Label",
   "@stockColLabel": {
@@ -55,10 +39,6 @@
   "@stockColPlan": {
     "description": "#4795 slice 4: a column of the cycle count plans table: what a plan counts, how often and when next"
   },
-  "stockColQuantity": "Quantity",
-  "@stockColQuantity": {
-    "description": "#4795 slice 4: a column of a stock table: the quantity with its unit"
-  },
   "stockColRoute": "Route",
   "@stockColRoute": {
     "description": "#4795 slice 4: a column of the transfers table: from which place to which place the goods go"
@@ -70,10 +50,6 @@
   "stockColState": "State",
   "@stockColState": {
     "description": "#4795 slice 4: a column of a stock table: the state of a load, a count or a task"
-  },
-  "stockColValue": "Value",
-  "@stockColValue": {
-    "description": "#4795 slice 4: a column of the stock value table: what a lot is worth at its recorded cost, or why its cost is unknown"
   },
   "stockColWhere": "Place and lot",
   "@stockColWhere": {
