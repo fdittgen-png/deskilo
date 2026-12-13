@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3635 -- the state rules of a roster (in memory, as 1097 keeps them) and the recovery after a lost answer: the same tap
-// is sent again with the same request id and the first answer comes back; an answer or a refusal ends the intent.
+// is sent again with the same request id and the first answer comes back; an answer or a refusal ends the intent. A
+// no-show of a closed session is reported as checked in late (1174): a request that waits for a decision, one per intent.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/features/sessions/application/session_roster_commands.dart';
@@ -27,6 +28,8 @@ const _hugo = 'demo-roster-booking-hugo'; // no_show
 const _jade = 'demo-roster-booking-jade'; // booked
 const _nina =
     'demo-roster-booking-nina'; // held, in a session that has not started
+const _lea = 'demo-roster-booking-lea'; // no_show, in a closed session
+const _max = 'demo-roster-booking-max'; // attended, in a closed session
 
 Future<RosterPlaceState> _stateOf(
   InMemorySessionRoster r,
@@ -48,7 +51,8 @@ void main() {
     final mine = await r.day('ws-1', from: from, to: to);
     final all = await r.day('ws-1', from: from, to: to, mine: false);
     expect(mine, hasLength(2));
-    expect(all, hasLength(3));
+    expect(all, hasLength(4));
+    expect(all.where((s) => s.state == RosterSessionState.completed), hasLength(1));
     final yoga = mine.firstWhere((s) => s.id == _yoga);
     expect((yoga.attended, yoga.booked, yoga.capacity), (1, 3, 12));
   });
@@ -165,6 +169,42 @@ void main() {
     );
   });
 
+  test('a late check-in is reported for a no-show of a closed session only, and waits for a decision', () async {
+    final r = _roster();
+    final sent = await r.reportLateCheckIn('ws-1', requestId: 'l1', bookingId: _lea);
+    expect((sent.pending, sent.state), (true, RosterPlaceState.noShow));
+    final again = await r.reportLateCheckIn('ws-1', requestId: 'l1', bookingId: _lea);
+    expect((again.replayed, again.pending), (true, true), reason: 'the same request answers the same');
+    expect(
+      (await r.roster('ws-1', 'demo-roster-session-stretch')).places.firstWhere((p) => p.bookingId == _lea).state,
+      RosterPlaceState.noShow,
+      reason: 'nothing moves before validators decide',
+    );
+    await expectLater(
+      r.reportLateCheckIn('ws-1', requestId: 'l2', bookingId: _max),
+      throwsA(_refusedWith('not_no_show')),
+    );
+    await expectLater(
+      r.reportLateCheckIn('ws-1', requestId: 'l3', bookingId: _hugo),
+      throwsA(_refusedWith('not_closed')),
+      reason: 'while the attendance is open the person is checked in instead',
+    );
+  });
+
+  test('a late check-in whose answer was lost is sent again with the same request', () async {
+    final port = _Dropping(_roster());
+    var n = 0;
+    final commands = SessionRosterCommands(port, newId: () => 'id-${n++}', isLost: (e) => e is _Lost);
+    port.drops = 1;
+    expect(await commands.reportLateCheckIn('ws-1', bookingId: _lea), isA<RosterCommandLost>());
+    expect(commands.awaitsAnswer('late:$_lea'), isTrue);
+    final done = await commands.reportLateCheckIn('ws-1', bookingId: _lea);
+    expect((done as RosterCommandDone).answer.pending, isTrue);
+    expect(port.requestIds, ['id-0', 'id-0']);
+    expect(await commands.reportLateCheckIn('ws-1', bookingId: _max), isA<RosterCommandRefused>());
+    expect(commands.awaitsAnswer('late:$_max'), isFalse);
+  });
+
   test('a lost answer keeps the request id; the resend gets the first answer; a refusal ends the intent', () async {
     final inner = _roster();
     final port = _Dropping(inner);
@@ -244,6 +284,21 @@ class _Dropping implements SessionRosterPort {
     bookingId: bookingId,
     came: came,
   );
+
+  @override
+  Future<RosterAnswer> reportLateCheckIn(
+    String w, {
+    required String requestId,
+    required String bookingId,
+  }) async {
+    requestIds.add(requestId);
+    final answer = await inner.reportLateCheckIn(w, requestId: requestId, bookingId: bookingId);
+    if (drops > 0) {
+      drops--;
+      throw const _Lost();
+    }
+    return answer;
+  }
 }
 
 class _Lost implements Exception {

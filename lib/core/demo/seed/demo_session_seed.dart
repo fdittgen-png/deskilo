@@ -13,6 +13,8 @@ import 'demo_space_seed.dart' show DemoSpace;
 /// The Demo roster's class started this long ago; its first person arrived this much before it.
 const _rosterUnderWay = Duration(minutes: 30);
 const _rosterArrivedEarly = Duration(minutes: 5);
+/// The closed class started this long before now: it ended, and its attendance closed, before the class under way
+const _rosterClosedAgo = Duration(hours: 3);
 
 /// The rooms of the reference business.
 const demoSessionRooms = <String, List<SessionRoom>>{
@@ -200,7 +202,8 @@ Map<String, bool> demoSessionSetupEvidence(String workspaceId, DateTime today) =
 
 /// #3635 -- the rosters of the reference business on [now]'s day: a class under way whose roster holds each state once
 /// (one person who checked themselves in from the app, one marked as not come, one still booked), a later class of the
-/// same practitioner, and one of the other practitioner that only "All" lists. [mine] holds the ids of the sessions of
+/// same practitioner, one of the other practitioner that only "All" lists, and an earlier class of theirs whose
+/// attendance is closed, with a no-show whose late check-in can be reported. [mine] holds the ids of the sessions of
 /// the practitioner the signed-in person is.
 ({List<SessionRoster> sessions, Set<String> mine}) demoSessionRosters(DateTime now) {
   final minute = DateTime(now.year, now.month, now.day, now.hour, now.minute);
@@ -219,12 +222,13 @@ Map<String, bool> demoSessionSetupEvidence(String workspaceId, DateTime today) =
     String practitioner,
     DateTime start,
     int capacity,
-    List<RosterPlace> places,
-  ) => SessionRoster(
+    List<RosterPlace> places, {
+    RosterSessionState state = RosterSessionState.scheduled,
+  }) => SessionRoster(
     sessionId: 'demo-roster-session-$id',
     startsAt: start,
     endsAt: start.add(const Duration(hours: 1)),
-    state: RosterSessionState.scheduled,
+    state: state,
     service: service,
     practitioner: practitioner,
     room: 'Studio Lumière',
@@ -246,6 +250,10 @@ Map<String, bool> demoSessionSetupEvidence(String workspaceId, DateTime today) =
       session('barre', 'Barre', 'Tom Vidal', minute.add(const Duration(hours: 5)), 8, [
         place('emma', 'Emma Colin', RosterPlaceState.booked),
       ]),
+      session('stretch', 'Stretching', 'Tom Vidal', minute.subtract(_rosterClosedAgo), 8, [
+        place('lea', 'Léa Marchand', RosterPlaceState.noShow),
+        place('max', 'Max Bertin', RosterPlaceState.attended, at: minute.subtract(_rosterClosedAgo)),
+      ], state: RosterSessionState.completed),
     ],
     mine: {'demo-roster-session-yoga', 'demo-roster-session-pilates'},
   );

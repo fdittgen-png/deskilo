@@ -3,7 +3,8 @@
 // #3635 (studio S6) -- one session's people: who is booked, who came, and the three things staff do: check a person in,
 // mark them as not come (after the start), bring a no-show back. Every rule is the server's (1097); a refusal is worded by
 // the sessions' refusal table, and an answer that never came is sent again with the same request (nobody acts twice).
-// Once the attendance is closed the page says so and offers nothing.
+// Once the attendance is closed the page says so, and a person left as not come can only be reported as checked in late:
+// a request validators decide (1174), the place unchanged until they do.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -148,6 +149,7 @@ class _Places extends ConsumerWidget {
               place: p,
               workspaceId: workspaceId,
               acts: mayCheckIn && !roster.closed,
+              reportsLate: mayCheckIn && roster.closed,
               started: started,
             ),
       ],
@@ -160,6 +162,7 @@ class _PlaceTile extends ConsumerWidget {
     required this.place,
     required this.workspaceId,
     required this.acts,
+    required this.reportsLate,
     required this.started,
   });
 
@@ -168,6 +171,9 @@ class _PlaceTile extends ConsumerWidget {
 
   /// The person may act and the attendance is open.
   final bool acts;
+
+  /// The person may act and the attendance is closed: a no-show can be reported as checked in late.
+  final bool reportsLate;
 
   /// The session has started: only then is anyone marked as not come.
   final bool started;
@@ -223,6 +229,24 @@ class _PlaceTile extends ConsumerWidget {
                       child: Text(l10n.sessionRosterUndo),
                     ),
                 ],
+              ),
+            ],
+            if (reportsLate && state == RosterPlaceState.noShow) ...[
+              const SizedBox(height: AppSpacing.sm),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton(
+                  key: ValueKey('roster-late-${place.bookingId}'),
+                  onPressed: () => _run(
+                    context,
+                    ref,
+                    () => ref
+                        .read(sessionRosterCommandsProvider)
+                        .reportLateCheckIn(workspaceId, bookingId: place.bookingId),
+                    (l10n) => l10n.sessionRosterLateSent(place.person),
+                  ),
+                  child: Text(l10n.sessionRosterReportLate),
+                ),
               ),
             ],
           ],

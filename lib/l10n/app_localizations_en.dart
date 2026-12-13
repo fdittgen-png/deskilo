@@ -12924,6 +12924,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventSessionCalledOff => 'A session you booked was called off';
 
   @override
+  String eventSessionLateCheckInLine(String actor, String service) {
+    return '$actor reports a late check-in to $service';
+  }
+
+  @override
   String get eventSessionMoved =>
       'A session you booked has moved: your place stays yours';
 
@@ -13099,6 +13104,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Session called off';
+
+  @override
+  String get eventTypeSessionLateCheckIn => 'Late check-in to a class';
 
   @override
   String get eventTypeSessionMoved => 'Session moved';
@@ -34678,6 +34686,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This person has no booked place in this session.';
 
   @override
+  String get refusalSessionRosterNotClosed =>
+      'The attendance of this class is still open: check the person in instead.';
+
+  @override
   String get refusalSessionRosterNotFromMe =>
       'Checking in from the app is not open for this session.';
 
@@ -34686,8 +34698,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'This place is not held, so nobody can check in to it.';
 
   @override
+  String get refusalSessionRosterNotNoShow =>
+      'Only a person marked as not come can be reported as checked in late.';
+
+  @override
   String get refusalSessionRosterRefused =>
       'The roster refused this. Nothing was changed.';
+
+  @override
+  String get refusalSessionRosterReviewed =>
+      'This late check-in was already reviewed.';
 
   @override
   String get refusalSessionRosterSpan =>
@@ -38824,6 +38844,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionRosterFailed => 'That did not work. Nothing was changed.';
 
   @override
+  String sessionRosterLateSent(String person) {
+    return 'Sent for review: $person\'s late check-in. Nothing changes until it is accepted.';
+  }
+
+  @override
   String get sessionRosterLost =>
       'The answer did not arrive. Sending it again is safe: nobody is checked in twice.';
 
@@ -38850,6 +38875,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRosterPreviousDay => 'Previous day';
+
+  @override
+  String get sessionRosterReportLate => 'Report a late check-in';
 
   @override
   String get sessionRosterSendAgain => 'Send again';

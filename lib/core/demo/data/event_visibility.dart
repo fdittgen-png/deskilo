@@ -58,6 +58,7 @@ Set<WorkspacePermission> eventTypeViewPermissions(String type) {
     'payment_terms_change' => const ['paymentTermsEdit', 'viewNegotiations'],
     'lease_change' => const ['manageLease', 'viewFinances'],
     'commitment_variance' => const ['managePurchases', 'viewFinances'],
+    'session_late_check_in' => const ['checkInSessions'],
     'badge_security_alert' || 'kiosk_device' => const ['workspaceSettings'],
     'payment_instructions_change' || 'credential_change' => const [
       'manageIntegrations',

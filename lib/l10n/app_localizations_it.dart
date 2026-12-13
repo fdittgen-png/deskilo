@@ -13024,6 +13024,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una sessione che ha prenotato è stata annullata';
 
   @override
+  String eventSessionLateCheckInLine(String actor, String service) {
+    return '$actor segnala un check-in in ritardo a $service';
+  }
+
+  @override
   String get eventSessionMoved =>
       'Una sessione che ha prenotato è stata spostata: il suo posto resta suo';
 
@@ -13208,6 +13213,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Sessione annullata';
+
+  @override
+  String get eventTypeSessionLateCheckIn => 'Check-in in ritardo a un corso';
 
   @override
   String get eventTypeSessionMoved => 'Sessione spostata';
@@ -34976,6 +34984,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa persona non ha un posto prenotato in questa sessione.';
 
   @override
+  String get refusalSessionRosterNotClosed =>
+      'Le presenze di questo corso sono ancora aperte: registra invece la persona.';
+
+  @override
   String get refusalSessionRosterNotFromMe =>
       'La registrazione dall\'app non è aperta per questa sessione.';
 
@@ -34984,8 +34996,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo posto non è riservato, quindi nessuno può registrarsi.';
 
   @override
+  String get refusalSessionRosterNotNoShow =>
+      'Solo una persona segnata come assente può essere segnalata come arrivata in ritardo.';
+
+  @override
   String get refusalSessionRosterRefused =>
       'L\'elenco lo ha rifiutato. Non è stato modificato nulla.';
+
+  @override
+  String get refusalSessionRosterReviewed =>
+      'Questo check-in in ritardo è già stato esaminato.';
 
   @override
   String get refusalSessionRosterSpan =>
@@ -39162,6 +39182,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non ha funzionato. Non è stato modificato nulla.';
 
   @override
+  String sessionRosterLateSent(String person) {
+    return 'Inviato per la revisione: il check-in in ritardo di $person. Nulla cambia finché non viene accettato.';
+  }
+
+  @override
   String get sessionRosterLost =>
       'La risposta non è arrivata. Reinviare è sicuro: nessuno viene registrato due volte.';
 
@@ -39188,6 +39213,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionRosterPreviousDay => 'Giorno precedente';
+
+  @override
+  String get sessionRosterReportLate => 'Segnala un check-in in ritardo';
 
   @override
   String get sessionRosterSendAgain => 'Invia di nuovo';

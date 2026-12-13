@@ -66,6 +66,8 @@ const _cardTypes = [
   EventType.leaseChange,
   // #2575 — a bill above the rent a contract expects.
   EventType.commitmentVariance,
+  // #3635 -- a late check-in to a class, reviewed before it counts
+  EventType.sessionLateCheckIn,
 ];
 
 /// A pickable validator: an active non-owner admin (owners always may
