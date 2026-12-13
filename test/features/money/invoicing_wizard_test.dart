@@ -546,4 +546,50 @@ void main() {
       expect(c.periodMoved, isTrue);
     });
   });
+
+  group('#4947 -- the overview and the wizard read one coverage, after an issue and its replay', () {
+    // The wizard's run of [kind] shows the member done exactly when the overview no longer lists that part to invoice.
+    void agree(List<Invoice> archive, String why) {
+      final left = remainingKindOf(archive, 'member-1', '2026-08');
+      for (final kind in [InvoiceKind.subscription, InvoiceKind.usage]) {
+        final plan = issuePlan(
+          members: const [(id: 'member-1', name: 'Anna')],
+          previews: {'member-1': (lines: const <InvoiceLine>[], totalCents: 0)},
+          invoices: archive,
+          period: '2026-08',
+          kind: kind,
+        );
+        final done = plan.any((i) => i.done);
+        final listed = left == InvoiceKind.full || left == kind;
+        expect(done, !listed, reason: '$why: the ${kind.name} run');
+      }
+    }
+
+    // What the archive holds once the overview's remaining part is issued, then the same request replayed: the server
+    // answers a replay with the invoice it already made, so the archive holds it once.
+    List<Invoice> issueAndReplay(List<Invoice> archive, String id) {
+      final kind = remainingKindOf(archive, 'member-1', '2026-08');
+      if (kind == null) return archive;
+      final made = _invoice(id, kind: kind);
+      final once = {for (final i in [...archive, made, made]) i.id: i};
+      return once.values.toList();
+    }
+
+    final starts = <String, List<Invoice>>{
+      'nothing issued': const [],
+      'the subscription went ahead': [_invoice('s', kind: InvoiceKind.subscription)],
+      'the usage alone': [_invoice('u', kind: InvoiceKind.usage)],
+      'a voided full invoice': [_invoice('v', voidedAt: DateTime.utc(2026, 8, 2))],
+      'a full invoice and its credit note': [_invoice('f'), _invoice('c', total: -10000)],
+    };
+    for (final MapEntry(key: why, value: archive) in starts.entries) {
+      test(why, () {
+        agree(archive, '$why, before');
+        final after = issueAndReplay(archive, 'new');
+        agree(after, '$why, after the issue and its replay');
+        expect(remainingKindOf(after, 'member-1', '2026-08'), isNull, reason: 'nothing of the month is left');
+        expect(after.where((i) => i.id == 'new').length, lessThanOrEqualTo(1), reason: 'a replay issues nothing twice');
+      });
+    }
+  });
 }
