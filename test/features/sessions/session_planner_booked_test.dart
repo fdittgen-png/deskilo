@@ -5,12 +5,12 @@
 // moved and called off; the command keeps the answer on its change; the Demo's drafts move or cancel only what the
 // answer says, refuse a removed class that would move (applying nothing), and answer a retry after a lost answer with
 // the first publication, letting nobody go twice. The refusals are said in their words.
+import 'package:deskilo/app/desk_planner/desk_planner_booked.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/time/workspace_calendar.dart'
     show workspaceLocationOf;
 import 'package:deskilo/core/trace/feature_refusals.dart';
-import 'package:deskilo/app/desk_planner/desk_planner_booked.dart';
 import 'package:deskilo/features/sessions/application/session_plan_commands.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_change_sets.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_timetable.dart';

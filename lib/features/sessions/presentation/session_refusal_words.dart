@@ -35,11 +35,7 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   },
   DkCode.dko05 => l10n.refusalSessionEntryChanged,
   // #3636 (1168): the notices are off, or a class taken off the timetable cannot move with its people
-  DkCode.dko06 => switch (details) {
-    _bookedMoveRemoved => l10n.refusalSessionBookedMoveRemoved,
-    _noticesOff => l10n.refusalSessionBookedNoticesOff,
-    _ => l10n.refusalSessionBookedChangeWaits,
-  },
+  DkCode.dko06 => _bookedWords(l10n, details),
   // #3632 (1078): a booking refused, the reason naming why; a cancellation refused; a request id reused
   DkCode.dko08 => _bookingWords(l10n, details),
   DkCode.dko09 => l10n.refusalSessionCancelUnknown,
@@ -50,6 +46,13 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   // #4690 (shared-room guard): the room's place, or a place above or below it, is booked then
   DkCode.dko15 => l10n.refusalSessionRoomPlaceBooked,
   _ => null,
+};
+
+/// What became of a booked class refused (1168): the notices are off, or a class taken off cannot move.
+String _bookedWords(AppLocalizations l10n, String? details) => switch (details) {
+  _bookedMoveRemoved => l10n.refusalSessionBookedMoveRemoved,
+  _noticesOff => l10n.refusalSessionBookedNoticesOff,
+  _ => l10n.refusalSessionBookedChangeWaits,
 };
 
 /// A booking refused (1078): the reason the detail names.
