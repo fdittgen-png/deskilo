@@ -510,6 +510,33 @@ void main() {
     });
   });
 
+  group('#4945 -- identifiableNames', () {
+    Map<String, String> shown(Map<String, String> names, [Map<String, String> details = const {}]) =>
+        identifiableNames(names.keys.toList(), (id) => names[id]!, details);
+
+    test('a name no one shares is shown as it is, trimmed', () {
+      expect(shown({'a': ' Anna Alder ', 'b': 'Ben Birk'}), {'a': 'Anna Alder', 'b': 'Ben Birk'});
+    });
+
+    test('two customers of one name, and the owner of it too, are told apart by their e-mail', () {
+      final names = shown(
+        {'a': 'Sam Lee', 'b': 'sam lee ', 'owner': 'Sam Lee'},
+        {'a': 'sam@studio.example', 'b': 'lee@work.example', 'owner': 'owner@space.example'},
+      );
+      expect(names.values.toSet(), hasLength(3), reason: 'no two rows read the same');
+      expect(names['a'], 'Sam Lee · sam@studio.example');
+      expect(names['b'], 'sam lee · lee@work.example');
+    });
+
+    test('without an e-mail, their place among those sharing the name tells them apart', () {
+      expect(shown({'a': 'Sam Lee', 'b': 'Sam Lee', 'c': 'Ben Birk'}), {'a': 'Sam Lee · 1', 'b': 'Sam Lee · 2', 'c': 'Ben Birk'});
+    });
+
+    test('blank names stay blank: the row says it needs a name', () {
+      expect(shown({'a': '', 'b': '  '}), {'a': '', 'b': ''});
+    });
+  });
+
   group('#4949 -- monthReviewChange', () {
     const anna = (totalCents: 12000, kind: InvoiceKind.full);
     const ben = (totalCents: 4550, kind: InvoiceKind.full);
