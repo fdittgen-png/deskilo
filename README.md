@@ -19,6 +19,8 @@
 
 </div>
 
+<a name="the-studio-network"></a>
+
 ## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> The studio network
 
 **Willow Yoga is a fictional business that runs yoga classes.** Its team uses a DesKilo **workspace** to schedule teachers, manage rooms, track bookings and order equipment. A shop, a supplier or a freelancer can run their own workspace too.
@@ -39,6 +41,8 @@ Sam sees a 09:00 desk reservation at North Desk and the 18:00 class at Willow in
 After class, Sam switches to the Sam Yoga freelance workspace to invoice Willow. The studio records the supplier bill. Sam can teach at Willow without access to its accounts.
 
 [Meet the demo businesses →](docs/wiki/Me-Space-and-Organisations.md)
+
+<a name="deskilo-by-industry"></a>
 
 ## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> DesKilo by industry
 
@@ -69,6 +73,8 @@ Availability depends on workspace settings, hardware and connected services. See
 
 </details>
 
+<a name="configure-your-erp-in-the-app"></a>
+
 ## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> Configure your ERP in the app
 
 <img src="docs/readme/icon-documents.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Start with a template**
@@ -84,6 +90,8 @@ Use short explanations to decide which features fit your business. Open the rele
 <img src="docs/readme/icon-roles.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Choose when to enable new features**
 
 New optional features arrive unchecked. Review their maturity (**Unreviewed**, **Alpha**, **Beta** or **Stable**) before enabling them. Where available, the number of active production workspaces using a feature gives you a separate measure of adoption.
+
+<a name="test-changes-before-going-live"></a>
 
 ## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> Test changes before going live
 
@@ -101,6 +109,8 @@ Deployment requires paired workspaces, the Deployments feature and the appropria
 [Read the deployment guide](https://fdittgen-png.github.io/deskilo/guide/en.html#user.advanced.deploy)
 
 </details>
+
+<a name="privacy-and-ownership"></a>
 
 ## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> Privacy and ownership
 
@@ -122,6 +132,8 @@ Store builds use Firebase Cloud Messaging for push notifications. A separate bui
 The software is free and stays free: there is no software license fee. Hosting by the author, the reference deployment included, is free for everyone until 31 December 2027. From 1 January 2028 it stays free up to five active subscribers (eight for nonprofits) and is paid above that (planned: from €29 a month on the shared server, from €79 on an isolated project); running your own instance never has a fee. Customisations, including exclusive features, can be commissioned from the author. Your own hosting, payment processing and other external services may have their own costs. The shared directory on the reference deployment is run by one person on a best-effort basis: if you need guarantees about availability or data location, run your own instance.
 
 </details>
+
+<a name="get-started"></a>
 
 ## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> Get started
 
@@ -150,6 +162,8 @@ The software is free and stays free: there is no software license fee. Hosting b
 
 </details>
 
+<a name="documentation"></a>
+
 ## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> Documentation
 
 <img src="docs/readme/icon-plan.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**User guide** · [English](https://fdittgen-png.github.io/deskilo/guide/en.html) · [Français](https://fdittgen-png.github.io/deskilo/guide/fr.html) · [Deutsch](https://fdittgen-png.github.io/deskilo/guide/de.html) · [Español](https://fdittgen-png.github.io/deskilo/guide/es.html) · [Italiano](https://fdittgen-png.github.io/deskilo/guide/it.html)
@@ -164,6 +178,8 @@ The software is free and stays free: there is no software license fee. Hosting b
 | Architects | [Architecture](docs/wiki/Architecture.md) · [Decision records](docs/decisions/) |
 
 [Browse the project wiki](https://github.com/fdittgen-png/deskilo/wiki)
+
+<a name="development"></a>
 
 ## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> Development
 
@@ -196,6 +212,8 @@ The test inventory (`dart run tool/test_inventory.dart`, published with every CI
 
 </details>
 
+<a name="contribute"></a>
+
 ## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> Contribute
 
 <img src="docs/readme/icon-heart.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Share a workspace template.** Help others find the right setup by describing who your template is for and which workflows it supports.
@@ -205,6 +223,8 @@ Test a workflow, translate a guide or [report an issue](https://github.com/fditt
 Before opening a pull request, read the [contribution guide](CONTRIBUTING.md) and [project rules](docs/AGENT_RULES.md).
 
 [Roadmap](https://github.com/fdittgen-png/deskilo/issues?q=is%3Aissue+is%3Aopen+label%3Aepic) · [Quality checks](https://github.com/fdittgen-png/deskilo/actions/workflows/quality.yml) · [Release history](https://github.com/fdittgen-png/deskilo/releases) · [Sibling project · Sparkilo](https://github.com/fdittgen-png/tankstellen)
+
+<a name="license"></a>
 
 ## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> License
 
