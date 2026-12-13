@@ -62,7 +62,8 @@ class ClassFilterRows extends StatelessWidget {
         padding: const EdgeInsets.only(top: AppSpacing.sm, bottom: AppSpacing.xs),
         child: Text(label, style: Theme.of(context).textTheme.labelLarge),
       ),
-      FilterChips<String>(
+      // one semantics node per filter: its chips are read as one group, never merged into the classes around them
+      Semantics(container: true, child: FilterChips<String>(
         key: ValueKey('class-filter-$id'),
         selected: chosen ?? '',
         onSelected: (v) => onChosen(v.isEmpty ? null : v),
@@ -70,7 +71,7 @@ class ClassFilterRows extends StatelessWidget {
           (value: '', label: context.l10n.calendarDeskAll, key: ValueKey('class-filter-$id-all')),
           for (final o in options) (value: o.key, label: o.label, key: ValueKey('class-filter-$id-${o.key}')),
         ],
-      ),
+      )),
     ];
   }
 }
