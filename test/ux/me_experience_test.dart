@@ -17,6 +17,7 @@
 import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
+import 'package:deskilo/features/me/presentation/kit/me_dock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -128,12 +129,17 @@ void main() {
                 size: Size(width, 9000),
                 extraOverrides: scenario.overrides,
               );
-              await goTo(tester, router, screen.route);
+              final at = await goTo(tester, router, screen.route, extra: screen.extra?.call());
               var thrown = false;
               while (tester.takeException() != null) {
                 thrown = true;
               }
               if (thrown) flag('overflow or exception', tag);
+              // #4795 slice 9c -- the screen is drawn at its own address, and on the desk beside Me's dock.
+              if (Uri.parse(at).path != Uri.parse(screen.route).path ||
+                  (width >= 1280 && find.byType(MeDock).evaluate().isEmpty)) {
+                flag("not in Me's shell", tag);
+              }
               if (width < 600 && _visibleFilled(tester).length > 1) {
                 flag('more than one filled button', tag);
               }
@@ -195,7 +201,7 @@ void main() {
               size: const Size(390, 844),
               extraOverrides: scenario.overrides,
             );
-            await goTo(tester, router, screen.route);
+            await goTo(tester, router, screen.route, extra: screen.extra?.call());
             var thrown = false;
             while (tester.takeException() != null) {
               thrown = true;

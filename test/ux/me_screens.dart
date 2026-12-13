@@ -7,7 +7,10 @@
 // fails when a Scaffold under lib/features/me/presentation is not listed.
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
+import 'package:deskilo/features/directory/domain/messenger_kinds.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
+import 'package:deskilo/features/directory/presentation/messenger/context_thread_screen.dart';
+import 'package:deskilo/features/directory/presentation/messenger/space_inquiries_screen.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
 import 'package:deskilo/features/me/providers/me_providers.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
@@ -59,10 +62,15 @@ class MeScreen {
     required this.route,
     required this.sources,
     required this.states,
+    this.extra,
   });
 
   final String id;
   final String route;
+
+  /// #4795 slice 9c -- what a page opened with an object is opened with (its
+  /// PageSpec's extra); null for a page reached by its address alone.
+  final Object? Function()? extra;
 
   /// The files under lib/features/me/presentation that build its Scaffold.
   final List<String> sources;
@@ -347,6 +355,20 @@ MeScenario _spacesSourceFailed() => MeScenario(
   documents: twoCurrencies(),
 );
 
+/// #4795 slice 9c -- a conversation about an inquiry, as Discover opens it.
+Object _inquiryThread() => const ContextThreadScreen(
+  kind: MessageContextKind.inquiryOut,
+  contextId: 'inq-1',
+  title: 'Atelier du Marché',
+  subtitle: 'Your question to Atelier du Marché',
+);
+
+/// #4795 slice 9c -- a space's inquiries, as its answerers open them.
+Object _spaceInquiries() => const SpaceInquiriesScreen(
+  workspaceId: 'ws-1',
+  workspaceName: 'Atelier du Marché',
+);
+
 const Map<String, MeStateBuilder> _states = {
   'populated': _populated,
   'empty': _empty,
@@ -401,6 +423,53 @@ final List<MeScreen> meScreens = [
     sources: [],
     states: {'populated': _populated, 'empty': _empty},
   ),
+  // #4795 slice 9c -- the pages Messages opens, beside the dock.
+  const MeScreen(
+    id: 'messages · new',
+    route: '/me/messages/new',
+    sources: [],
+    states: {'populated': _populated},
+  ),
+  const MeScreen(
+    id: 'messages · a person',
+    route: '/me/messages/user-2?name=Ana',
+    sources: [],
+    states: {'populated': _populated},
+  ),
+  const MeScreen(
+    id: 'messages · a thread',
+    route: '/me/messages/thread',
+    sources: [],
+    states: {'populated': _populated},
+    extra: _inquiryThread,
+  ),
+  const MeScreen(
+    id: 'messages · inquiries',
+    route: '/me/messages/inquiries',
+    sources: [],
+    states: {'populated': _populated},
+    extra: _spaceInquiries,
+  ),
+  // #4795 slice 9d -- the starred messages and a new group, from the inbox.
+  const MeScreen(
+    id: 'messages · starred',
+    route: '/me/messages/starred',
+    sources: [],
+    states: {'populated': _populated},
+  ),
+  const MeScreen(
+    id: 'messages · new group',
+    route: '/me/messages/new-group',
+    sources: [],
+    states: {'populated': _populated},
+  ),
+  // #4795 slice 9c -- the spaces this server manages, opened from Places.
+  const MeScreen(
+    id: 'spaces · manage',
+    route: '/me/spaces/manage',
+    sources: [],
+    states: {'populated': _populated},
+  ),
   const MeScreen(
     id: 'data',
     route: '/me/data',
@@ -434,6 +503,13 @@ final List<MeScreen> meScreens = [
     route: '/me/account',
     sources: ['me_account_tab.dart'],
     states: {'populated': _populated, 'empty': _empty},
+  ),
+  // #4795 slice 9c -- the connected installations, from the avatar menu.
+  const MeScreen(
+    id: 'account · connections',
+    route: '/me/account/connections',
+    sources: [],
+    states: {'populated': _populated},
   ),
 ];
 
