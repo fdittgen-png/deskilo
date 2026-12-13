@@ -196,7 +196,8 @@ begin
   -- one review per place: a decided request (accepted or refused) is never asked again
   if exists (select 1 from public.events e
               where e.workspace_id = p_workspace_id and e.type = 'session_late_check_in'
-                and e.payload ->> 'booking_id' = p_booking_id::text and e.status in ('confirmed', 'rejected')) then
+                and e.payload ->> 'booking_id' = p_booking_id::text and e.status in ('confirmed', 'rejected')
+                and public.event_readable(p_workspace_id, e.type, e.actor_member_id, e.subject_member_id)) then
     perform public.refuse('DKO14', '{"reason": "reviewed"}'::jsonb, 'this late check-in was already reviewed');
   end if;
   if v_b.state <> 'no_show' then
@@ -209,7 +210,9 @@ begin
   end if;
   select e.id into v_event from public.events e
    where e.workspace_id = p_workspace_id and e.type = 'session_late_check_in' and e.status = 'pending'
-     and e.payload ->> 'booking_id' = p_booking_id::text;
+     and e.payload ->> 'booking_id' = p_booking_id::text
+     -- the person and staff who check people in both read it: the reading rule changes nothing for them
+     and public.event_readable(p_workspace_id, e.type, e.actor_member_id, e.subject_member_id);
   if v_event is null then
     insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
     values (p_workspace_id, 'session_late_check_in', 'submitted', v_me.id, v_b.member_id,

@@ -86,8 +86,6 @@ insert into listed (sig, reason) values
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on'),
   ('send_workspace_application_message(uuid,text,uuid)',
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on, after can_discuss_workspace_application, which applies the rule'),
-  ('session_late_check_in_v1(uuid,uuid,uuid,text)',
-   'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on (the open request for the place it names, or a refusal; a reviewed one only as a refusal)'),
   ('stock_low_rows(uuid,uuid)',
    'callable by the service role only; the reorder points at or below their level, from the ledger: no event'),
   ('stock_reorder_check(uuid)',
