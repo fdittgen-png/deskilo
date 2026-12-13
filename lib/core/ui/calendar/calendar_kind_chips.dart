@@ -35,7 +35,9 @@ class CalendarKindChips extends StatelessWidget {
 
   /// Null when the member chip is not on offer for this viewer.
   final String? memberLabel;
-  final VoidCallback onPickMember;
+
+  /// Opens whose calendar under [anchor], the member chip (#4795 slice 7).
+  final void Function(BuildContext anchor) onPickMember;
   final bool myBookings;
   final VoidCallback onMyBookings, onReset;
 
@@ -125,10 +127,10 @@ class CalendarKindChips extends StatelessWidget {
               showCheckmark: false, avatar: const Icon(Icons.event_seat_outlined, size: 18),
               label: Text(words.uxMyBookings), selected: myBookings,
               onSelected: (_) => onMyBookings()),
-          if (memberLabel != null) ActionChip(
+          if (memberLabel != null) Builder(builder: (chip) => ActionChip(
             key: const ValueKey('calendar-member-chip'),
             avatar: const Icon(Icons.person_search_outlined, size: 18),
-            label: Text(memberLabel!), onPressed: onPickMember),
+            label: Text(memberLabel!), onPressed: () => onPickMember(chip))),
           // #4021 — the kinds sit behind one control that says how many are
           // chosen; the summary line below says which.
           ActionChip(
