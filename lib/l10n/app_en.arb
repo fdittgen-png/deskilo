@@ -41875,17 +41875,9 @@
       }
     }
   },
-  "projectsAll": "All projects",
-  "@projectsAll": {
-    "description": "Button that leaves the open project and shows the list of all projects."
-  },
   "projectsAmount": "Use a positive amount with up to two decimals",
   "@projectsAmount": {
     "description": "Shown under a project amount field whose value is not a positive amount with up to two decimals."
-  },
-  "projectsButton": "Projects",
-  "@projectsButton": {
-    "description": "Projects button on the calendar and the quotes list; opens the freelance projects."
   },
   "projectsCategoryNotListed": "{category} · not a category",
   "@projectsCategoryNotListed": {
@@ -41920,6 +41912,10 @@
   "@projectsChooseSupplier": {
     "description": "Shown under the supplier picker of a purchase or partner when none is chosen."
   },
+  "projectsColPeriod": "Period",
+  "@projectsColPeriod": {
+    "description": "Column of the projects table: the project's start and end."
+  },
   "projectsContactsPartial": "Some contacts could not be loaded.",
   "@projectsContactsPartial": {
     "description": "Shown above the projects when the customers or suppliers could not be read."
@@ -41939,6 +41935,10 @@
   "projectsEditProject": "Edit project",
   "@projectsEditProject": {
     "description": "The action on an open project, and the title of its form, that changes the project on the form it was created with."
+  },
+  "projectsEmpty": "No projects yet.",
+  "@projectsEmpty": {
+    "description": "Shown in the projects table when the business has no project."
   },
   "projectsEndHelper": "Optional: a duration, when given, takes priority.",
   "@projectsEndHelper": {
@@ -42041,6 +42041,10 @@
   "@projectsFieldWorkType": {
     "description": "Label of the field naming the kind of work of billable time."
   },
+  "projectsGone": "This project no longer exists.",
+  "@projectsGone": {
+    "description": "Shown on a project's page when the project it names is not among the business's projects."
+  },
   "projectsHeaderLine": "{customer} · {category} · {starts} → {ends}",
   "@projectsHeaderLine": {
     "description": "Line under an open project's title: its customer, category and period.",
@@ -42058,6 +42062,10 @@
         "type": "String"
       }
     }
+  },
+  "projectsInvoice": "Invoice time and sales",
+  "@projectsInvoice": {
+    "description": "Button of a project that puts its open recorded time and sales into one invoice draft and opens it."
   },
   "projectsKindEvent": "Event",
   "@projectsKindEvent": {
@@ -42104,6 +42112,10 @@
   "projectsLogTime": "Log as billable time",
   "@projectsLogTime": {
     "description": "Button that turns a scheduled event into billable time."
+  },
+  "projectsMenu": "Projects",
+  "@projectsMenu": {
+    "description": "Entry of the Sales menu that opens the freelance projects."
   },
   "projectsNew": "New project",
   "@projectsNew": {

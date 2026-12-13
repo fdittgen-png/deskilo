@@ -50659,23 +50659,11 @@ abstract class AppLocalizations {
   /// **'+ {kind}'**
   String projectsAddKind(String kind);
 
-  /// Button that leaves the open project and shows the list of all projects.
-  ///
-  /// In en, this message translates to:
-  /// **'All projects'**
-  String get projectsAll;
-
   /// Shown under a project amount field whose value is not a positive amount with up to two decimals.
   ///
   /// In en, this message translates to:
   /// **'Use a positive amount with up to two decimals'**
   String get projectsAmount;
-
-  /// Projects button on the calendar and the quotes list; opens the freelance projects.
-  ///
-  /// In en, this message translates to:
-  /// **'Projects'**
-  String get projectsButton;
 
   /// A project whose category text, kept from before, names none of the service categories.
   ///
@@ -50719,6 +50707,12 @@ abstract class AppLocalizations {
   /// **'Select a supplier'**
   String get projectsChooseSupplier;
 
+  /// Column of the projects table: the project's start and end.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get projectsColPeriod;
+
   /// Shown above the projects when the customers or suppliers could not be read.
   ///
   /// In en, this message translates to:
@@ -50748,6 +50742,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit project'**
   String get projectsEditProject;
+
+  /// Shown in the projects table when the business has no project.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects yet.'**
+  String get projectsEmpty;
 
   /// Line under a project's last-day field: the field is optional and a duration wins over it.
   ///
@@ -50858,6 +50858,12 @@ abstract class AppLocalizations {
   /// **'Work type'**
   String get projectsFieldWorkType;
 
+  /// Shown on a project's page when the project it names is not among the business's projects.
+  ///
+  /// In en, this message translates to:
+  /// **'This project no longer exists.'**
+  String get projectsGone;
+
   /// Line under an open project's title: its customer, category and period.
   ///
   /// In en, this message translates to:
@@ -50868,6 +50874,12 @@ abstract class AppLocalizations {
     String starts,
     String ends,
   );
+
+  /// Button of a project that puts its open recorded time and sales into one invoice draft and opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice time and sales'**
+  String get projectsInvoice;
 
   /// Kind of project entry: a scheduled event.
   ///
@@ -50921,6 +50933,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log as billable time'**
   String get projectsLogTime;
+
+  /// Entry of the Sales menu that opens the freelance projects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get projectsMenu;
 
   /// Button that opens the editor of a new project.
   ///

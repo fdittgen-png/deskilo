@@ -161,6 +161,11 @@ const List<DeskWalkPage> deskWalkPages = [
   ('/money/orders', PageKind.document, 'money', 'orders'),
   ('/money/orders/order-1', PageKind.recordBesideTable, 'money', 'order-open'),
   ('/money/orders/order-2/edit', PageKind.task, 'money', 'order-edit'),
+  // #5012 — the projects in Sales: the table and a project beside it.
+  ('/money/projects', PageKind.records, 'money', 'projects'),
+  ('/money/projects/demo-project-1', PageKind.recordBesideTable, 'money', 'project-open'),
+  // the address the guide named before forwards to the table
+  ('/projects', PageKind.records, 'money', 'projects-forward'),
   // #3842 — the purchase orders as records, and an order beside the table.
   ('/money/purchase-orders', PageKind.records, 'money', 'purchase-orders'),
   (

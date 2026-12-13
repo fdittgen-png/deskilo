@@ -1034,7 +1034,7 @@ Clasifica un proyecto de cliente en una de sus categorías de servicios, para qu
 
 **Pasos**
 
-1. Abra [Proyectos](app:/projects) y toque **Nuevo proyecto**.
+1. En **Ventas y cobros**, abra [Proyectos](app:/money/projects) y toque **Nuevo proyecto**.
 2. Elija la **Categoría** entre sus categorías de servicios, luego el cliente y las fechas.
 3. Toque **Guardar**.
 
@@ -1046,6 +1046,8 @@ Clasifica un proyecto de cliente en una de sus categorías de servicios, para qu
 - Para cambiar un proyecto, ábralo y toque **Editar proyecto**: se abre el formulario con el que se creó, con su nombre, cliente, categoría, fechas y límites. Unas palabras que no son una categoría se muestran bajo el selector seguidas de «no es una categoría» hasta que elija una; guardado sin elegir, el proyecto conserva sus palabras.
 - Si el cambio se rechaza, por ejemplo porque un nuevo periodo dejaría trabajo registrado fuera, el formulario sigue abierto con lo que escribió y lo indica.
 - Si las categorías no se pueden leer, el selector lo indica y el proyecto no se puede guardar hasta que se lean.
+- Los proyectos están en **Ventas y cobros**, junto a los presupuestos y los pedidos. En una pantalla ancha, un proyecto se abre junto a la lista.
+- Para facturar un proyecto, ábralo y toque **Facturar tiempo y ventas**. Su tiempo registrado (las horas a la tarifa por hora) y sus ventas (una unidad cada una a su precio) van a un borrador de factura, cada línea con el nombre del proyecto, el tiempo primero. El borrador se abre para revisarlo y emitirlo como cualquier factura. Cada entrada nombra después ese borrador, así que nada se factura dos veces; un evento programado no se factura. El botón aparece mientras el proyecto tenga tiempo o ventas sin facturar.
 
 **Véase también:** [Emitir una factura](help:user.invoicing.new-invoice)
 

@@ -1,7 +1,7 @@
 {
-  "projectsButton": "Projects",
-  "@projectsButton": {
-    "description": "Projects button on the calendar and the quotes list; opens the freelance projects."
+  "projectsMenu": "Projects",
+  "@projectsMenu": {
+    "description": "Entry of the Sales menu that opens the freelance projects."
   },
   "projectsTitle": "Projects · {currency}",
   "@projectsTitle": {
@@ -32,9 +32,17 @@
   "@projectsScheduleEvent": {
     "description": "Button that opens the editor of a scheduled event on a project."
   },
-  "projectsAll": "All projects",
-  "@projectsAll": {
-    "description": "Button that leaves the open project and shows the list of all projects."
+  "projectsEmpty": "No projects yet.",
+  "@projectsEmpty": {
+    "description": "Shown in the projects table when the business has no project."
+  },
+  "projectsGone": "This project no longer exists.",
+  "@projectsGone": {
+    "description": "Shown on a project's page when the project it names is not among the business's projects."
+  },
+  "projectsColPeriod": "Period",
+  "@projectsColPeriod": {
+    "description": "Column of the projects table: the project's start and end."
   },
   "projectsListLine": "{category} · {customer} · {starts} → {ends}",
   "@projectsListLine": {
@@ -190,6 +198,10 @@
   "projectsCreateDraft": "Create draft",
   "@projectsCreateDraft": {
     "description": "Button that makes the draft document of a project entry."
+  },
+  "projectsInvoice": "Invoice time and sales",
+  "@projectsInvoice": {
+    "description": "Button of a project that puts its open recorded time and sales into one invoice draft and opens it."
   },
   "projectsRemoveEntry": "Remove entry",
   "@projectsRemoveEntry": {

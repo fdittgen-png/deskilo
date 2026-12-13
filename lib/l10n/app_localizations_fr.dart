@@ -32290,14 +32290,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get projectsAll => 'Tous les projets';
-
-  @override
   String get projectsAmount =>
       'Utilisez un montant positif avec au plus deux décimales';
-
-  @override
-  String get projectsButton => 'Projets';
 
   @override
   String projectsCategoryNotListed(String category) {
@@ -32324,6 +32318,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsChooseSupplier => 'Sélectionnez un fournisseur';
 
   @override
+  String get projectsColPeriod => 'Période';
+
+  @override
   String get projectsContactsPartial =>
       'Certains contacts n’ont pas pu être chargés.';
 
@@ -32339,6 +32336,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsEditProject => 'Modifier le projet';
+
+  @override
+  String get projectsEmpty => 'Aucun projet pour l’instant.';
 
   @override
   String get projectsEndHelper =>
@@ -32412,6 +32412,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsFieldWorkType => 'Type de travail';
 
   @override
+  String get projectsGone => 'Ce projet n’existe plus.';
+
+  @override
   String projectsHeaderLine(
     String customer,
     String category,
@@ -32420,6 +32423,9 @@ class AppLocalizationsFr extends AppLocalizations {
   ) {
     return '$customer · $category · $starts → $ends';
   }
+
+  @override
+  String get projectsInvoice => 'Facturer le temps et les ventes';
 
   @override
   String get projectsKindEvent => 'Événement';
@@ -32451,6 +32457,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsLogTime => 'Saisir comme temps facturable';
+
+  @override
+  String get projectsMenu => 'Projets';
 
   @override
   String get projectsNew => 'Nouveau projet';

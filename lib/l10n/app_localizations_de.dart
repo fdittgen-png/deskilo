@@ -32242,14 +32242,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get projectsAll => 'Alle Projekte';
-
-  @override
   String get projectsAmount =>
       'Verwenden Sie einen positiven Betrag mit höchstens zwei Nachkommastellen';
-
-  @override
-  String get projectsButton => 'Projekte';
 
   @override
   String projectsCategoryNotListed(String category) {
@@ -32276,6 +32270,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsChooseSupplier => 'Wählen Sie einen Lieferanten';
 
   @override
+  String get projectsColPeriod => 'Zeitraum';
+
+  @override
   String get projectsContactsPartial =>
       'Einige Kontakte konnten nicht geladen werden.';
 
@@ -32291,6 +32288,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsEditProject => 'Projekt bearbeiten';
+
+  @override
+  String get projectsEmpty => 'Noch keine Projekte.';
 
   @override
   String get projectsEndHelper =>
@@ -32364,6 +32364,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsFieldWorkType => 'Tätigkeit';
 
   @override
+  String get projectsGone => 'Dieses Projekt existiert nicht mehr.';
+
+  @override
   String projectsHeaderLine(
     String customer,
     String category,
@@ -32372,6 +32375,9 @@ class AppLocalizationsDe extends AppLocalizations {
   ) {
     return '$customer · $category · $starts → $ends';
   }
+
+  @override
+  String get projectsInvoice => 'Zeit und Verkäufe abrechnen';
 
   @override
   String get projectsKindEvent => 'Termin';
@@ -32403,6 +32409,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsLogTime => 'Als abrechenbare Zeit erfassen';
+
+  @override
+  String get projectsMenu => 'Projekte';
 
   @override
   String get projectsNew => 'Neues Projekt';

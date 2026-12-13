@@ -33,7 +33,11 @@ enum CalendarKind {
   /// sits at the moment of the DECISION, not of the event, because the
   /// two are often days apart and "when was this released" is the
   /// question the timeline is being asked.
-  validation('validation');
+  validation('validation'),
+
+  /// #5012 -- a project's dated work: a recorded time or a task that carries its date and hour. The server's
+  /// calendar never sends it: the app reads it from the projects and the hub shows it in its own section.
+  project('project');
 
   const CalendarKind(this.wire);
   final String wire;
@@ -52,7 +56,7 @@ enum CalendarKind {
 
   /// #818 — the three families the views colour and the legend names.
   CalendarGroup get group => switch (this) {
-        reservation || checkIn || checkOut || reminder || session =>
+        reservation || checkIn || checkOut || reminder || session || project =>
           CalendarGroup.bookings,
         event || message || validation => CalendarGroup.activity,
         invoice || payment || consumption || due || scheduled || lease =>
@@ -61,10 +65,16 @@ enum CalendarKind {
 }
 
 /// Whether the calendar offers [kind]'s chip: the decisions while they are on the timeline (#843), the classes while
-/// the sessions are on (#3636), every other kind always.
-bool calendarKindOffered(CalendarKind kind, {required bool validations, required bool sessions}) => switch (kind) {
+/// the sessions are on (#3636), the projects' work to who may see the projects (#5012), every other kind always.
+bool calendarKindOffered(
+  CalendarKind kind, {
+  required bool validations,
+  required bool sessions,
+  required bool projects,
+}) => switch (kind) {
   CalendarKind.validation => validations,
   CalendarKind.session => sessions,
+  CalendarKind.project => projects,
   _ => true,
 };
 
@@ -127,6 +137,14 @@ class SessionLink extends CalendarLink {
   const SessionLink(this.id, {this.staff = false});
   final String id;
   final bool staff;
+}
+
+/// #5012 -- a project's dated work: the project's record.
+class ProjectLink extends CalendarLink {
+  const ProjectLink(this.id);
+
+  /// The project's id.
+  final String id;
 }
 
 /// #4418 -- the verb of an event or a decision row's `type.action` title:

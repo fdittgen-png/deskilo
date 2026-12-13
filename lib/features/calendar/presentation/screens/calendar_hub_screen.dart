@@ -3,15 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/calendar/calendar_item.dart';
+import '../../../../core/calendar/calendar_projects.dart';
 import '../../../../core/help/help_hint.dart';
-import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/week_start.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/workspace_time.dart';
 import '../../../../core/ui/app_date_picker.dart';
-import '../../../../core/ui/app_frame.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/calendar/calendar_kind_chips.dart';
 import '../../../../core/ui/calendar/calendar_month_grid.dart' show CalendarLegend;
@@ -34,11 +33,14 @@ import '../../providers/calendar_providers.dart';
 import '../../providers/calendar_view_request.dart';
 import '../widgets/calendar_feed.dart';
 import 'calendar_hub/calendar_day_picker.dart';
+import 'calendar_hub/calendar_hub_body.dart';
+import 'calendar_hub/calendar_hub_projects.dart';
 import 'calendar_hub/calendar_hub_rules.dart';
 import 'calendar_hub/calendar_item_open.dart';
 import 'calendar_hub/calendar_member_picker.dart';
 import 'calendar_hub/calendar_plain_selector.dart';
 import 'calendar_hub/calendar_step_bar.dart';
+import 'calendar_hub/calendar_step_label.dart';
 
 /// THE CALENDAR HUB (#718): the dated view of everything.
 ///
@@ -54,13 +56,13 @@ import 'calendar_hub/calendar_step_bar.dart';
 /// exactly what the server allows for THAT member; a kind the server declines comes back LOCKED and is shown as
 /// such (#719).
 class CalendarHubScreen extends ConsumerStatefulWidget {
-  const CalendarHubScreen({super.key, this.deskAlerts, this.deskDay, this.onDeskDay, this.projectsFor, this.agendaFor});
+  const CalendarHubScreen({super.key, this.deskAlerts, this.deskDay, this.onDeskDay, this.agendaFor, this.projects});
 
   /// The day's resource agenda, given by the app: the calendar does not import it.
   final Widget Function(DateTime day)? agendaFor;
 
-  /// The way to the projects under a day, given by the app: the calendar does not import them.
-  final Widget Function(DateTime day)? projectsFor;
+  /// #5012 — the projects' dated work, given by the app: shown in its own section of each day.
+  final CalendarProjects? projects;
 
   final DateTime? deskDay;
   final ValueChanged<DateTime>? onDeskDay;
@@ -280,7 +282,11 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
     final alertsOffered = ref
         .watch(enabledFeaturesSyncProvider)
         .contains(WorkspaceFeature.eventsTab);
-    final page = ref.watch(calendarItemsProvider(viewsOn ? _viewQuery : _plainQuery));
+    final query = viewsOn ? _viewQuery : _plainQuery;
+    final page = ref.watch(calendarItemsProvider(query));
+    final projects = hubProjects(ref, widget.projects, query, kinds: _kinds, memberId: _memberId);
+    final projectsFailed = projects.error == null ? null
+        : ReadFailureBanner(error: projects.error!, onRetry: () => widget.projects?.retry(ref));
 
     final mine = onlyMyBookings(_memberId, _kinds);
     final chips = CalendarKindChips(
@@ -291,8 +297,9 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
       // #843 — a workspace that does not want decisions on its timeline is not offered the chip
       // either.
       offered: [
-        for (final kind in CalendarKind.values)
-          if (calendarKindOffered(kind, validations: _validationsOn, sessions: _on(WorkspaceFeature.sessions))) kind,
+        for (final kind in calendarChipOrder)
+          if (calendarKindOffered(kind, validations: _validationsOn, sessions: _on(WorkspaceFeature.sessions),
+              projects: widget.projects?.offered(ref) ?? false)) kind,
       ],
       onKinds: (next) {
         final change = calendarKindChange(_kinds, next); // #1881 B
@@ -311,9 +318,10 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
     );
     final feed = switch (page) {
       AsyncData(:final value) => viewsOn
-          ? _viewFeed(context, value, names)
+          ? _viewFeed(context, value, names, projects.items)
           : CalendarFeed(
               page: value,
+              projects: projects.items,
               names: names,
               onOpen: _open,
               onRefresh: () async => ref.invalidate(calendarItemsProvider),
@@ -329,7 +337,8 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
         body: ControlsFeedBody(feed: feed, controls: [
           const HelpHint(HelpHintId.calendar),
           _decisions(alertsOffered), // #1306, #4055
-          Wrap(children: [?widget.agendaFor?.call(_from), ?widget.projectsFor?.call(_from)]),
+          ?projectsFailed,
+          Wrap(children: [?widget.agendaFor?.call(_from)]),
           _plainSelector(),
           chips,
         ]),
@@ -339,14 +348,10 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
     final alerts = widget.deskAlerts ?? _alerts;
     final selector = Column(mainAxisSize: MainAxisSize.min, children: [
       ?viewBar,
-      Wrap(children: [
-        ?widget.agendaFor?.call(_selection.anchor),
-        // the button gates itself: the right to issue invoices where standalone invoicing is on
-        ?widget.projectsFor?.call(_selection.anchor),
-      ]),
+      Wrap(children: [?widget.agendaFor?.call(_selection.anchor)]),
       CalendarStepBar(label: _stepLabel(l10n), onStep: _step, onJump: _jump),
       if (_selection.view != CalendarView.agenda) ...[
-        CalendarDayPicker(selection: _selection, page: page.value, today: _today, isDayOpen: _isDayOpen, onSelect: _selectDay, dayOf: WorkspaceTime.dateOf),
+        CalendarDayPicker(selection: _selection, page: page.value == null ? null : withCalendarProjects(page.value!, projects.items), today: _today, isDayOpen: _isDayOpen, onSelect: _selectDay, dayOf: WorkspaceTime.dateOf),
         const CalendarLegend(),
       ],
     ]);
@@ -360,37 +365,13 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
       );
     }
     return Scaffold(
-      body: LayoutBuilder(builder: (context, constraints) {
-        // #1183 — the split used to be for the views that carry a picker. Sideways, the AGENDA
-        // needed it most: the view bar, the step bar and the filter chips are fixed rows, and on a
-        // 360 dp-tall screen they left the feed four pixels less than it needed — a `RenderFlex
-        // overflowed by 4.0 pixels` that nothing on screen explained. In the side panel those rows
-        // scroll on their own and the feed gets the whole height.
-        final landscape = phoneLandscape(constraints);
-        if (landscape) {
-          return Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            SizedBox(
-              width: (constraints.maxWidth * 0.42).clamp(300.0, 460.0),
-              child: SingleChildScrollView(
-                child: Column(children: [
-                  const HelpHint(HelpHintId.calendar),
-          _decisions(alertsOffered), // #1306, #4055
-                  selector,
-                  chips,
-                ]),
-              ),
-            ),
-            const VerticalDivider(key: ValueKey('split-divider'), width: 1),
-            Expanded(child: feed),
-          ]);
-        }
-        return ControlsFeedBody(feed: feed, controls: [
-          const HelpHint(HelpHintId.calendar),
-          _decisions(alertsOffered), // #1306, #4055
-          selector,
-          chips,
-        ]);
-      }),
+      body: CalendarHubBody(feed: feed, controls: [
+        const HelpHint(HelpHintId.calendar),
+        _decisions(alertsOffered), // #1306, #4055
+        ?projectsFailed,
+        selector,
+        chips,
+      ]),
     );
   }
 
@@ -410,22 +391,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
         },
       );
 
-  /// The step bar's label of what is on screen: "Next 30 days · 2 Sep", "1 – 7 Sep", "September 2026".
-  String _stepLabel(AppLocalizations l10n) {
-    final format = ref.watch(appFormatProvider);
-    final s = _selection;
-    return switch (s.view) {
-      CalendarView.agenda =>
-        '${l10n.calendarAgendaRange(calendarAgendaDays)}'
-            ' · ${format.shortDate(WorkspaceTime.at(s.anchor.year, s.anchor.month, s.anchor.day, 12))}',
-      CalendarView.week => () {
-          final end = DateTime(s.weekStart.year, s.weekStart.month, s.weekStart.day + 6);
-          return '${format.shortDate(WorkspaceTime.at(s.weekStart.year, s.weekStart.month, s.weekStart.day, 12))}'
-              ' – ${format.shortDate(WorkspaceTime.at(end.year, end.month, end.day, 12))}';
-        }(),
-      CalendarView.month => format.dates(DateShape.monthYear).format(s.anchor),
-    };
-  }
+  String _stepLabel(AppLocalizations l10n) => calendarStepLabel(l10n, ref.watch(appFormatProvider), _selection, at: WorkspaceTime.at);
 
   /// The step bar's arrows: one view back or forward.
   void _step(int by) {
@@ -453,11 +419,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
 
   /// The feed the view serves: the whole agenda or week, or the one
   /// selected day of the month (from the month's page).
-  Widget _viewFeed(
-    BuildContext context,
-    CalendarPage page,
-    Map<String, String> names,
-  ) {
+  Widget _viewFeed(BuildContext context, CalendarPage page, Map<String, String> names, List<CalendarItem> projects) {
     final l10n = context.l10n;
     final s = _selection;
     final empty = switch (s.view) {
@@ -469,6 +431,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
     // single day always shows its header.
     return CalendarFeed(
       page: calendarFeedPage(s, page, WorkspaceTime.dateOf),
+      projects: calendarFeedPage(s, withCalendarProjects(CalendarPage.empty, projects), WorkspaceTime.dateOf).items,
       names: names,
       onOpen: _open,
       onRefresh: () async => ref.invalidate(calendarItemsProvider),

@@ -10,7 +10,6 @@ import '../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
 import '../../features/money/presentation/screens/customer_quote_editor_screen.dart';
 import '../../features/money/presentation/screens/customer_quote_screen.dart';
 import '../../features/money/presentation/screens/customer_quotes_screen.dart';
-import '../../features/projects/presentation/project_button.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../route_access.dart';
 import '../route_env.dart';
@@ -24,8 +23,7 @@ List<RouteBase> customerQuoteRoutes(RouteEnv env) {
     GoRoute(
       path: '/money/quotes',
       redirect: guard,
-      builder: (context, state) =>
-          const CustomerQuotesScreen(projects: ProjectButton()),
+      builder: (context, state) => const CustomerQuotesScreen(),
       // #4795 -- a quote is a child of its list: beside it on a large window,
       // a page of its own over it below that
       routes: [

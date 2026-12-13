@@ -32,6 +32,7 @@ const Set<String> calendarKindKeys = {
   'lease',
   'session',
   'validation',
+  'project',
 };
 
 /// The filter's own target for "every kind".
