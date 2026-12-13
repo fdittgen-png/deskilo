@@ -88,7 +88,7 @@ Sie möchten wissen, wofür die App da ist und was Sie darin tun dürfen. DesKil
 
 [Interaktives Beispiel auf Englisch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=de-overview) · Erkunden Sie Willow Yoga. Wählen Sie Sam für den persönlichen Kalender und dann Willow Yoga für die Aufgaben des Studios.
 
-<p><img src="images/user-start-what-is.de.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-roles-matrix.de.b8fa17aa9.jpg" width="280"></p>
 
 Innerhalb eines Spaces hängt es von Ihrer Rolle ab, was Sie tun dürfen. Rollen addieren sich: Alle sind Mitglied, die anderen Rollen kommen obendrauf.
 
