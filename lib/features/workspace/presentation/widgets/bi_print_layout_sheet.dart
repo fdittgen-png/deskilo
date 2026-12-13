@@ -9,6 +9,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/bi_report_definition.dart';
 import 'bi_print_preview.dart' show BiPrintSheet;
@@ -106,17 +107,15 @@ Future<BiPrintStyle?> showBiPrintLayoutSheet(
             maxLength: BiPrintStyle.maxLine,
             onChanged: (_) => refresh(),
           ),
-          SwitchListTile(
+          AppSwitchRow(
             key: const ValueKey('bi-print-page-breaks'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.biPrintPageBreaks),
+            title: l10n.biPrintPageBreaks,
             value: style.pageBreaks,
             onChanged: (v) => set(style.withValue('pageBreaks', v)),
           ),
-          SwitchListTile(
+          AppSwitchRow(
             key: const ValueKey('bi-print-sources'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.biPrintShowSources),
+            title: l10n.biPrintShowSources,
             value: style.showSources,
             onChanged: (v) => set(style.withValue('showSources', v)),
           ),
@@ -160,16 +159,17 @@ class _Choice extends StatelessWidget {
     children: [
       Text(label, style: Theme.of(context).textTheme.labelLarge),
       const FormGap.small(),
-      SegmentedButton<String>(
-        segments: [
+      AppChoiceChips<String>(
+        choices: [
           for (final o in options.entries)
-            ButtonSegment(
+            AppChoice(
               value: o.key,
-              label: Text(o.value, key: ValueKey('$keyPrefix-${o.key}')),
+              label: o.value,
+              key: ValueKey('$keyPrefix-${o.key}'),
             ),
         ],
-        selected: {value},
-        onSelectionChanged: (s) => onChanged(s.single),
+        selected: value,
+        onSelected: onChanged,
       ),
     ],
   );

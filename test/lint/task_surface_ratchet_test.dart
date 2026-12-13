@@ -105,8 +105,10 @@ List<String> formSheetCalls() {
 /// the files that declare a widget such a call builds; each region once.
 /// #5000 -- 14 while only public classes were followed; re-measured once private widgets and widget functions are
 /// followed too (39, less the class directory's three moved to the kit's committing controls); 16 once the money
-/// feature's twenty are the kit's (#4795 slice 5).
-const int _rawChoiceCeiling = 16;
+/// feature's twenty are the kit's (#4795 slice 5); 0 once the members' tasks, the desk's booking and filters, the print
+/// layout, the invitation, a setting's value and the privacy records take the kit's chips, switch rows and dropdowns
+/// (#4795 slice 10).
+const int _rawChoiceCeiling = 0;
 
 final _taskCall = RegExp(
   r'\b(showTask|showTaskSurface|showAppFormSheet|showScopedFormSheet)\s*(<[^(]*>)?\s*\(',

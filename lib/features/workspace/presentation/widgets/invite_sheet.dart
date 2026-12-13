@@ -13,6 +13,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/phone_field.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -367,16 +368,12 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
         ),
         if (canChooseEnvironments) ...[
           const SizedBox(height: AppSpacing.md),
-          SwitchListTile(
+          AppSwitchRow(
             key: const ValueKey('invite-also-prod'),
-            contentPadding: EdgeInsets.zero,
             value: _alsoProd,
             onChanged: (value) => setState(() => _alsoProd = value),
-            title: Text(l10n.inviteAlsoProdTitle),
-            subtitle: Text(
-              l10n.inviteAlsoProdSubtitle,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            title: l10n.inviteAlsoProdTitle,
+            subtitle: l10n.inviteAlsoProdSubtitle,
           ),
         ],
         if (_offersRoles)
@@ -391,17 +388,17 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: AppSpacing.xs),
-        Wrap(
-          spacing: AppSpacing.xs,
-          children: [
+        AppChoiceChips<String>(
+          choices: [
             for (final entry in inviteLanguages.entries)
-              ChoiceChip(
+              AppChoice(
+                value: entry.key,
                 key: ValueKey('invite-lang-${entry.key}'),
-                label: Text(entry.value),
-                selected: selected == entry.key,
-                onSelected: (_) => setState(() => _language = entry.key),
+                label: entry.value,
               ),
           ],
+          selected: selected,
+          onSelected: (language) => setState(() => _language = language),
         ),
         const SizedBox(height: AppSpacing.md),
         Row(children: [
