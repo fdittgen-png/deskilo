@@ -22170,7 +22170,6 @@
   "sessionEngagementNotStated": "Non indicato",
   "sessionEngagementOverlap": "Si sovrappone a un altro rapporto dello stesso tipo",
   "sessionEngagementSince": "dal {from}",
-  "sessionEngagementSupplier": "Fornitore",
   "sessionEngagementsHint": "Come questa persona lavora per l’attività. Possono valerne diversi insieme, ciascuno con le sue date.",
   "sessionEngagementsTitle": "Rapporti di lavoro",
   "sessionHeldEnded": "Terminato il {date}",

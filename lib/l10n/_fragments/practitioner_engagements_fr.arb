@@ -1,5 +1,5 @@
 {
-  "sessionEngagementsTitle": "Engagements",
+  "sessionEngagementsTitle": "Formes d’engagement",
   "sessionEngagementsHint": "Comment cette personne travaille pour l’entreprise. Plusieurs peuvent courir en même temps, chacun avec ses dates.",
   "sessionEngagementNotStated": "Non indiqué",
   "sessionEngagementKindOwner": "Propriétaire",
@@ -15,7 +15,6 @@
   "sessionEngagementKind": "Comment la personne travaille ici",
   "sessionEngagementFrom": "À partir du",
   "sessionEngagementMember": "Membre",
-  "sessionEngagementSupplier": "Fournisseur",
   "sessionEngagementNeedsPurchases": "Nécessite les Achats, désactivés dans cette entreprise",
   "sessionEngagementAlsoEmployee": "Aussi salarié",
   "sessionEngagementAlsoSupplier": "Aussi fournisseur",

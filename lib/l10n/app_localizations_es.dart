@@ -38415,9 +38415,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get sessionEngagementSupplier => 'Proveedor';
-
-  @override
   String get sessionEngagementsHint =>
       'Cómo trabaja esta persona para el negocio. Pueden correr varios a la vez, cada uno con sus fechas.';
 

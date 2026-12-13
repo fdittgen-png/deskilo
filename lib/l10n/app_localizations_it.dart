@@ -38464,9 +38464,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get sessionEngagementSupplier => 'Fornitore';
-
-  @override
   String get sessionEngagementsHint =>
       'Come questa persona lavora per l’attività. Possono valerne diversi insieme, ciascuno con le sue date.';
 

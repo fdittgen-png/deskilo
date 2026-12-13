@@ -196,7 +196,7 @@ class _EngagementDialogState extends ConsumerState<_EngagementDialog> {
     ]..sort((a, b) => compareNames(a.name, b.name));
     return AppDropdownField<String>(
       key: const ValueKey('practitioner-engagement-supplier'),
-      label: context.l10n.sessionEngagementSupplier,
+      label: context.l10n.purchasesSupplier,
       value: _supplier,
       error: _linkError,
       items: [for (final s in active) (s.id, s.name)],

@@ -22170,7 +22170,6 @@
   "sessionEngagementNotStated": "Sin indicar",
   "sessionEngagementOverlap": "Se solapa con otro vínculo del mismo tipo",
   "sessionEngagementSince": "desde el {from}",
-  "sessionEngagementSupplier": "Proveedor",
   "sessionEngagementsHint": "Cómo trabaja esta persona para el negocio. Pueden correr varios a la vez, cada uno con sus fechas.",
   "sessionEngagementsTitle": "Vínculos",
   "sessionHeldEnded": "Terminó el {date}",

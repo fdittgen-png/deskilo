@@ -17152,7 +17152,6 @@ const Set<String> uiLabelKeys = {
   'sessionEngagementNew',
   'sessionEngagementNotStated',
   'sessionEngagementOverlap',
-  'sessionEngagementSupplier',
   'sessionEngagementsHint',
   'sessionEngagementsTitle',
   'sessionHeldOpenEnd',

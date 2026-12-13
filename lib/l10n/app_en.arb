@@ -49768,10 +49768,6 @@
       }
     }
   },
-  "sessionEngagementSupplier": "Supplier",
-  "@sessionEngagementSupplier": {
-    "description": "#4352 practitioner engagements: the label of the supplier a contractor is"
-  },
   "sessionEngagementsHint": "How this person works for the business. Several can run at once, each with its dates.",
   "@sessionEngagementsHint": {
     "description": "#4352 practitioner engagements: what the engagements say"

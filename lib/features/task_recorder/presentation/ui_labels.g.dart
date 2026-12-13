@@ -4501,7 +4501,6 @@ Map<String, _Getter> _part8() => {
   'serviceOfferTermsSection': (l) => l.serviceOfferTermsSection,
   'servicesSaleUnit': (l) => l.servicesSaleUnit,
   'sessionBookingTitle': (l) => l.sessionBookingTitle,
-  'sessionEngagementSupplier': (l) => l.sessionEngagementSupplier,
   'sessionHoldingsEmpty': (l) => l.sessionHoldingsEmpty,
   'sessionPractitionersSubtitle': (l) => l.sessionPractitionersSubtitle,
   'sessionProductNew': (l) => l.sessionProductNew,

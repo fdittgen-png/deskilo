@@ -38583,14 +38583,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get sessionEngagementSupplier => 'Fournisseur';
-
-  @override
   String get sessionEngagementsHint =>
       'Comment cette personne travaille pour l’entreprise. Plusieurs peuvent courir en même temps, chacun avec ses dates.';
 
   @override
-  String get sessionEngagementsTitle => 'Engagements';
+  String get sessionEngagementsTitle => 'Formes d’engagement';
 
   @override
   String sessionHeldEnded(String date) {

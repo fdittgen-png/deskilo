@@ -561,5 +561,6 @@ begin
   );
 end;
 $fn$;
+revoke execute on function public.export_my_data(uuid) from public, anon;
 
 select public.set_deskilo_schema_version(1172);

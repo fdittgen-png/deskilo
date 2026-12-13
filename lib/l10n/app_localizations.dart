@@ -60684,12 +60684,6 @@ abstract class AppLocalizations {
   /// **'since {from}'**
   String sessionEngagementSince(String from);
 
-  /// #4352 practitioner engagements: the label of the supplier a contractor is
-  ///
-  /// In en, this message translates to:
-  /// **'Supplier'**
-  String get sessionEngagementSupplier;
-
   /// #4352 practitioner engagements: what the engagements say
   ///
   /// In en, this message translates to:

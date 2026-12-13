@@ -81,10 +81,6 @@
   "@sessionEngagementMember": {
     "description": "#4352 practitioner engagements: the label of the member an employee is"
   },
-  "sessionEngagementSupplier": "Supplier",
-  "@sessionEngagementSupplier": {
-    "description": "#4352 practitioner engagements: the label of the supplier a contractor is"
-  },
   "sessionEngagementNeedsPurchases": "Needs Purchases, which is off in this business",
   "@sessionEngagementNeedsPurchases": {
     "description": "#4352 practitioner engagements: why a contractor or a supplied practitioner cannot be chosen"

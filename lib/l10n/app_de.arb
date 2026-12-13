@@ -22170,7 +22170,6 @@
   "sessionEngagementNotStated": "Nicht angegeben",
   "sessionEngagementOverlap": "Es überschneidet sich mit einem anderen derselben Art",
   "sessionEngagementSince": "seit {from}",
-  "sessionEngagementSupplier": "Lieferant",
   "sessionEngagementsHint": "Wie diese Person für den Betrieb arbeitet. Mehrere können gleichzeitig laufen, jedes mit seinen Daten.",
   "sessionEngagementsTitle": "Tätigkeitsverhältnisse",
   "sessionHeldEnded": "Abgelaufen am {date}",
