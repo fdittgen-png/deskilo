@@ -11640,6 +11640,7 @@
   "invoiceMissingVies": "Una verifica VIES valida della partita IVA del cliente (necessaria per l'inversione contabile; se VIES non ha risposto, riprovi più tardi)",
   "invoiceMonthAll": "Tutti",
   "invoiceMonthBusinessFix": "I dati della sua attività sono incompleti: {missing}",
+  "invoiceMonthChangedSinceReview": "Questo mese è cambiato da quando l'ha aperto. Non è stato emesso nulla: lo chiuda e lo riapra per vedere cosa resta da fatturare.",
   "invoiceMonthCheckAgain": "Controlla di nuovo",
   "invoiceMonthChecking": "Verifica in corso…",
   "invoiceMonthDone": "Fatto",

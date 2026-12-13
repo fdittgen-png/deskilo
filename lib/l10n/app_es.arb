@@ -11640,6 +11640,7 @@
   "invoiceMissingVies": "Una comprobación VIES válida del número de IVA del cliente (necesaria para la inversión del sujeto pasivo; si VIES no respondió, inténtelo más tarde)",
   "invoiceMonthAll": "Todos",
   "invoiceMonthBusinessFix": "Los datos de su negocio están incompletos: {missing}",
+  "invoiceMonthChangedSinceReview": "Este mes ha cambiado desde que lo abrió. No se ha emitido nada: ciérrelo y vuelva a abrirlo para ver lo que hay que facturar ahora.",
   "invoiceMonthCheckAgain": "Comprobar de nuevo",
   "invoiceMonthChecking": "Comprobando…",
   "invoiceMonthDone": "Hecho",

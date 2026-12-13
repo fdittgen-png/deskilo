@@ -70,6 +70,9 @@ class _RepoInvoiceQueries extends DemoInvoiceQueries {
 
 void main() {
   late _Repo repo;
+  // #4949 -- the month as the overview reads it at Issue: the month the flow was opened with, unless a test changes it.
+  var nowPeriod = '2026-10';
+  List<ToInvoiceEntry>? nowEntries;
   final fixedCustomers = <String>[];
   var fixedBusiness = 0;
 
@@ -88,6 +91,8 @@ void main() {
 
   setUp(() {
     repo = _Repo();
+    nowPeriod = '2026-10';
+    nowEntries = null;
     fixedCustomers.clear();
     fixedBusiness = 0;
     charge('anna');
@@ -119,11 +124,16 @@ void main() {
         },
       ),
       size: size,
-      overrides: standardTestOverrides(
-        money: repo,
-        auth: FakeAuthRepository.signedIn(),
-        workspace: FakeWorkspaceRepository.withWorkspace(),
-      ),
+      overrides: [
+        ...standardTestOverrides(
+          money: repo,
+          auth: FakeAuthRepository.signedIn(),
+          workspace: FakeWorkspaceRepository.withWorkspace(),
+        ),
+        invoicingOverviewProvider.overrideWith(
+          (ref) async => (period: nowPeriod, toInvoice: nowEntries ?? entries, open: const <OpenInvoiceEntry>[], unchecked: const <String>{}),
+        ),
+      ],
     );
     await _settle(tester);
   }
@@ -175,6 +185,45 @@ void main() {
     expect(find.textContaining('sent'), findsNothing);
     expect(repo.invoices, hasLength(2));
     expect(_key('invoice-month-retry'), findsNothing);
+  });
+
+  group('#4949 -- the month is issued as it was reviewed', () {
+    testWidgets('a ticked customer whose amount changed since the review: nothing is issued, and the person is told', (
+      tester,
+    ) async {
+      await pump(tester);
+      nowEntries = [
+        (memberId: 'anna', name: 'Anna Alder', totalCents: 15000, kind: InvoiceKind.full),
+        _entries.last,
+      ];
+      await tester.tap(_key('invoice-month-issue'));
+      await _settle(tester);
+      expect(repo.invoices, isEmpty, reason: 'not one invoice of a month that moved under the review');
+      expect(find.textContaining('This month changed since you opened it'), findsOneWidget);
+    });
+
+    testWidgets('the month to close moved on (its midnight passed): nothing is issued', (tester) async {
+      await pump(tester);
+      nowPeriod = '2026-11';
+      await tester.tap(_key('invoice-month-issue'));
+      await _settle(tester);
+      expect(repo.invoices, isEmpty);
+      expect(find.textContaining('This month changed since you opened it'), findsOneWidget);
+    });
+
+    testWidgets('a change of a customer who is not ticked does not stop the others', (tester) async {
+      await pump(tester);
+      await tester.tap(_key('invoice-month-select-ben'));
+      await _settle(tester);
+      nowEntries = [
+        _entries.first,
+        (memberId: 'ben', name: 'Ben Birk', totalCents: 9999, kind: InvoiceKind.full),
+      ];
+      await tester.tap(_key('invoice-month-issue'));
+      await _settle(tester);
+      expect(repo.invoices, hasLength(1));
+      expect(find.textContaining('This month changed since you opened it'), findsNothing);
+    });
   });
 
   group('a customer with a gap', () {
