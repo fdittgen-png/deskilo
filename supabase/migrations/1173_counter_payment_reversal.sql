@@ -72,7 +72,7 @@ select public.ensure_table_guards('public.counter_payment_reversals', array['iss
 
 -- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
 insert into public.export_tables (table_name, required_permission) values
-('counter_payment_reversals', null);
+('counter_payment_reversals', 'viewFinances');
 -- END EXPORT TABLE ROWS
 
 -- ── 2. a reversed credit is used whole ──────────────────────────────────
