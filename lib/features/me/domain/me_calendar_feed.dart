@@ -7,7 +7,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:meta/meta.dart';
 
-import '../../reservations/domain/reservation_calendar_file.dart';
+import '../../../core/calendar/calendar_file_format.dart';
 import 'me_calendar.dart';
 
 /// What the address shows: the times the person is taken (the default), or every date with its title and business.
