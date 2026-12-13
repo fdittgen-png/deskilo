@@ -238,7 +238,7 @@ const Map<String, String> _notExported = {
           'are in export_my_personal_data_v1 (workspace_refs: status and '
           'freshness), and no other person\'s fact is exported',
   'counter_payment_reversals':
-      '#5031 (1175) — the record of a payment of an invoice reversed at the '
+      '#5031 (1174) — the record of a payment of an invoice reversed at the '
           'till: the business\'s accounting history, naming the cashier who '
           'reversed it as a reference only. The customer\'s own credit and its '
           'refund are ledger rows, exported with the ledger',

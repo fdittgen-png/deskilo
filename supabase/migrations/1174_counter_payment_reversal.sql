@@ -101,7 +101,7 @@ begin
     E'  end if;\n  return new;',
     E'  end if;\n  if exists (select 1 from public.counter_payment_reversals r\n              where r.payment_ledger_id in (new.payment_ledger_id, new.credit_ledger_id)) then\n    raise exception ''this payment was reversed: it cannot pay an invoice'' using errcode = ''DKL23'', detail = ''reversed'';\n  end if;\n  return new;');
   if v_new is null then
-    raise exception '1175: refuse_match_of_moved_credit anchor not found' using errcode = 'P0001';
+    raise exception '1174: refuse_match_of_moved_credit anchor not found' using errcode = 'P0001';
   end if;
   execute v_new;
 end
@@ -116,7 +116,7 @@ begin
     E'and cm.created_datetime < p_cutoff)',
     E'and cm.created_datetime < p_cutoff)\n         and not exists (select 1 from public.counter_payment_reversals pr\n                          where pr.payment_ledger_id = le.id and pr.reversed_at < p_cutoff)');
   if v_new is null then
-    raise exception '1175: customer_statement_items credits anchor not found' using errcode = 'P0001';
+    raise exception '1174: customer_statement_items credits anchor not found' using errcode = 'P0001';
   end if;
   execute v_new;
 end
@@ -296,4 +296,4 @@ grant execute on function public.counter_invoice_payment_reverse_v1(uuid, uuid, 
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1175);
+select public.set_deskilo_schema_version(1174);

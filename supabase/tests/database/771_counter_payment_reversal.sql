@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #5031 (1175): a payment of an invoice taken at the till is reversed at the till. The reversal is a receipt of kind
+-- #5031 (1174): a payment of an invoice taken at the till is reversed at the till. The reversal is a receipt of kind
 -- payment that corrects the payment, with the same tenders paid back out of the drawer; it posts a refund charge of the
 -- same amount, linked to the payment's credit, records an invoice_payment_reversed event, and the invoice's part paid by
 -- it goes, so what is due reopens. The credit stays (the ledger is append-only) and counts as used whole: it is no
