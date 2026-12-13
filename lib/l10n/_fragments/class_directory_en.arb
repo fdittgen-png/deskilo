@@ -34,5 +34,9 @@
   "classRequiresPass": "Requires a valid pass",
   "@classRequiresPass": {
     "description": "#4993 beside the price of a class: a valid pass is needed to book it."
+  },
+  "classAudienceLabel": "Shown to",
+  "@classAudienceLabel": {
+    "description": "#5000 Label of the row of choices that sets who sees a published class (hidden, members only, all accounts)."
   }
 }
