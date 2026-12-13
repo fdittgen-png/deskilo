@@ -9,8 +9,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/field_pair.dart';
 import '../../domain/invoice_goods.dart';
 import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
@@ -20,6 +22,7 @@ import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
 import 'document_terms_field.dart';
+import 'numbered_lines.dart';
 import 'standalone_line_form.dart';
 
 /// What a commercial document holds while it is composed. The dates are what the person set: null until they do, so a screen
@@ -40,6 +43,12 @@ class CommercialDocumentDraft {
   /// #4712 -- the payment-term profile the document names; null: the customer's.
   String? termsProfileId;
 
+  /// #4996 -- the step of the line numbers of a quotation or an order (`numbered_lines.dart`); null: the lines carry none.
+  int? numberStep;
+
+  /// #4996 -- the lines the last insert or move renumbered to make room: each one's number before and after.
+  List<({String from, String to})> renumbered = const [];
+
   /// The first date as shown: the one set, else [today].
   DateTime startOn(DateTime today) => startDate ?? today;
 
@@ -52,7 +61,11 @@ class CommercialDocumentDraft {
   String get notesText => notes.text.trim();
 
   /// Gives the lines the identities the server kept for them, so the next save keeps them.
-  void takeLineIds(List<StandaloneLine> saved) => attachLineIds(lines, saved);
+  void takeLineIds(List<StandaloneLine> saved) {
+    // #4996 -- numbered lines come back in the order of their numbers: matched by number, not by position
+    if (numberStep != null && takeLineIdsByNumber(lines, saved)) return;
+    attachLineIds(lines, saved);
+  }
 
   /// Replaces the lines with [from] (one empty line when there are none).
   void replaceLines(List<StandaloneLine> from) {
@@ -170,12 +183,9 @@ class DocumentComposer extends ConsumerWidget {
     final typed = onReferenceChanged ?? () {};
     // #4712 -- the payment-term profiles the document may name
     final terms = documentTermsOffer(ref, workspaceId);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (customers.isEmpty && words.noCustomers != null)
+    final customer = customers.isEmpty && words.noCustomers != null ?
           Text(words.noCustomers!, key: ValueKey('$p-no-customers'))
-        else
+        :
           DropdownButtonFormField<String>(
             key: ValueKey('$p-customer'),
             isExpanded: true,
@@ -191,32 +201,8 @@ class DocumentComposer extends ConsumerWidget {
                     draft.subject = v;
                     onChanged();
                   },
-          ),
-        const FormGap(),
-        AppDateField(
-          key: ValueKey(words.startKey),
-          label: words.startLabel,
-          value: startShown,
-          enabled: !locked,
-          onChanged: (d) {
-            draft.startDate = d.date;
-            onChanged();
-          },
-        ),
-        const FormGap(),
-        AppDateField(
-          key: ValueKey(words.endKey),
-          label: words.endLabel,
-          value: endShown,
-          enabled: !locked,
-          onChanged: (d) {
-            draft.endDate = d.date;
-            onChanged();
-          },
-        ),
-        const FormGap(),
-        if (terms.isNotEmpty) ...[
-          DocumentTermsField(
+          );
+    final payment = DocumentTermsField(
             key: ValueKey('$p-terms'),
             offer: terms,
             profileId: draft.termsProfileId,
@@ -225,33 +211,60 @@ class DocumentComposer extends ConsumerWidget {
               draft.termsProfileId = id;
               onChanged();
             },
-          ),
-          const FormGap(),
-        ],
-        AppTextField(
+          );
+    final reference = AppTextField(
           key: ValueKey('$p-reference'),
           controller: draft.reference,
           label: words.referenceLabel,
           enabled: !locked,
           onChanged: (_) => typed(),
-        ),
-        const FormGap(),
-        if (words.orderLabel case final orderLabel?) ...[
-          AppTextField(
-            key: ValueKey('$p-order'),
-            controller: draft.order,
-            label: orderLabel,
-            enabled: !locked,
-            onChanged: (_) => typed(),
+        );
+    final theme = Theme.of(context);
+    Widget section(IconData icon, String title) => Row(children: [
+      Icon(icon, color: theme.colorScheme.primary),
+      const SizedBox(width: AppSpacing.sm),
+      Expanded(child: Text(title, style: theme.textTheme.titleMedium?.strong)),
+    ]);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Card.outlined(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: AppSpacing.mdAll,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              section(Icons.business_outlined, l.invoicingColCustomer),
+              const FormGap(),
+              if (terms.isEmpty) customer else FieldPair(first: customer, second: payment),
+              const FormGap(),
+              _dates(),
+              const FormGap(),
+              if (words.orderLabel case final orderLabel?)
+                FieldPair(
+                  first: reference,
+                  second: AppTextField(
+                    key: ValueKey('$p-order'),
+                    controller: draft.order,
+                    label: orderLabel,
+                    enabled: !locked,
+                    onChanged: (_) => typed(),
+                  ),
+                )
+              else
+                reference,
+              if (words.notesLabel case final notes?) ...[
+                const FormGap(),
+                AppTextField(key: ValueKey('$p-notes'), controller: draft.notes, label: notes, enabled: !locked),
+              ],
+            ]),
           ),
-          const FormGap(),
-        ],
-        if (words.notesLabel != null) ...[
-          AppTextField(key: ValueKey('$p-notes'), controller: draft.notes, label: words.notesLabel!, enabled: !locked),
-          const FormGap(),
-        ],
-        Text(l.standaloneInvoiceLines, style: Theme.of(context).textTheme.titleMedium?.strong),
-        for (final (i, line) in draft.lines.indexed)
+        ),
+        const FormGap.large(),
+        section(Icons.format_list_numbered, l.standaloneInvoiceLines),
+        const FormGap.small(),
+        for (final (i, line) in draft.lines.indexed) ...[
+          // #4996 -- a quotation's or an order's line shows its number and moves up and down
+          if (draft.numberStep != null) LineNumberBar(key: ValueKey('$p-line-number-$i'), keyPrefix: p, draft: draft, index: i, enabled: !locked, onChanged: onChanged),
           StandaloneLineEditor(
             key: ValueKey('$p-line-editor-$i'),
             index: i,
@@ -271,18 +284,45 @@ class DocumentComposer extends ConsumerWidget {
                   }
                 : null,
           ),
-        TextButton.icon(
+        ],
+        const FormGap.small(),
+        OutlinedButton.icon(
           key: ValueKey('$p-add-line'),
           onPressed: locked
               ? null
               : () {
-                  draft.lines.add(StandaloneLineForm());
+                  draft.addLine();
                   onChanged();
                 },
           icon: const Icon(Icons.add),
           label: Text(l.standaloneInvoiceAddLine),
         ),
+        if (draft.numberStep != null) NumberedLinesFooter(key: ValueKey('$p-line-numbers'), keyPrefix: p, draft: draft, enabled: !locked, onChanged: onChanged),
       ],
     );
   }
+
+  /// The document's two dates, side by side.
+  Widget _dates() => FieldPair(
+    first: AppDateField(
+      key: ValueKey(words.startKey),
+      label: words.startLabel,
+      value: startShown,
+      enabled: !locked,
+      onChanged: (d) {
+        draft.startDate = d.date;
+        onChanged();
+      },
+    ),
+    second: AppDateField(
+      key: ValueKey(words.endKey),
+      label: words.endLabel,
+      value: endShown,
+      enabled: !locked,
+      onChanged: (d) {
+        draft.endDate = d.date;
+        onChanged();
+      },
+    ),
+  );
 }

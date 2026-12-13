@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:go_router/go_router.dart';
 
+import 'route_ownership.dart' show currentRouteOf;
+
 /// Builds with [builder], again whenever [router]'s information changes, and
 /// again after the frame in which the router's path stopped being the one
 /// last built.
@@ -30,7 +32,9 @@ class RoutedBuilder extends StatefulWidget {
 class _RoutedBuilderState extends State<RoutedBuilder> {
   String? _built;
 
-  String get _path => widget.router.routeInformationProvider.value.uri.path;
+  // #4821 — the page shown now: a redirect is reported to the information
+  // provider only after the frame, and without a notice.
+  String get _path => currentRouteOf(widget.router).path;
 
   @override
   void initState() {

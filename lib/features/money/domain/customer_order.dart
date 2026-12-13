@@ -3,7 +3,7 @@
 // #4623 (SO1b) -- a sales order as the server answers it (1115): what a billing
 // customer ordered, with its revisions (a confirmed revision is its frozen
 // content, never changed). It reads as the quote reads: a draft has no total
-// and no number, a confirmed revision carries the totals the real issuer froze.
+// (its number it takes when created, #4996), a confirmed revision carries the totals the real issuer froze.
 // Nothing here computes an amount.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -78,7 +78,7 @@ class OrderRevision {
       buyerReference: r.stringOr('buyer_reference'),
       notes: r.stringOr('notes'),
       lines: confirmed
-          ? [for (final l in frozen) frozenQuoteLine(l)]
+          ? [for (final l in frozen) frozenQuoteLine(l, numbers: lineNumbersOf(r))]
           : r.objects('lines', StandaloneLine.fromJson),
       amounts: [for (final l in frozen) QuoteLineAmounts.of(l)],
       totals: r.objectOrNull('totals') == null ? null : QuoteTotals.fromJson(r.objectOrNull('totals')!),
@@ -163,7 +163,7 @@ class CustomerOrder {
   /// The billing customer (the financial subject) who ordered.
   final String subjectId;
 
-  /// Null until the first confirmation: a draft takes no number.
+  /// #4996 — taken when the order is created; null only from a server before 1160.
   final String? reference;
   final OrderStatus status;
   final List<OrderRevision> revisions;

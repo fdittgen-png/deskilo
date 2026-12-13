@@ -31,8 +31,13 @@ String tillProblemText(AppLocalizations l10n, Object problem) {
   if (problem is TillCashShort) return l10n.tillCashShort;
   if (problem is TillQuantityMissing) return l10n.tillWeighFirst;
   if (problem is TillReturnOffline) return l10n.tillReturnOffline;
+  if (problem is TillNeedsConnection) {
+    final line = problem.line;
+    return line == null ? l10n.tillNeedsConnectionSale : l10n.tillNeedsConnectionLine(line);
+  }
   if (problem is TillCardDeclined) return l10n.counterSaleCardDeclined;
   if (problem is TillOfflineNoPrice) return l10n.tillOfflineNoPrice;
+  if (problem is OfflineStoreWriteFailed) return l10n.tillOfflineWriteFailed;
   if (problem is OfflineRecordRefused) {
     return switch (problem.refusal) {
       OfflineRefusal.cashShort => l10n.tillCashShort,

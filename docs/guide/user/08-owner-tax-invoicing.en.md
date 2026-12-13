@@ -1329,7 +1329,7 @@ All invoices in one sortable list.
 
 1. Open [Invoice register](app:/invoice-register).
 2. Pick the **Year** or **All years**.
-3. Sort by **Date**, **Name** or **Amount**; the total is at the bottom.
+3. Sort by **Number**, **Date**, **Name** or **Amount**; the total is at the bottom.
 
 **Good to know**
 

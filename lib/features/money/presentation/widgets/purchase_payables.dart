@@ -26,6 +26,12 @@ String claimStatusLabel(
   AppFormat format,
 ) {
   if (o.state == ObligationState.cancelled) return l10n.purchasesClaimCancelled;
+  if (o.releasable) {
+    // #4968 -- held for a variance: what the accepted goods came to, against the bill
+    return l10n.purchasesClaimHeldVariance(
+      format.moneyIn(o.currency).formatMinor(o.hold.expectedCents ?? 0),
+    );
+  }
   if (o.state == ObligationState.held) return l10n.purchasesClaimHeld;
   final invoice = o.appliedInvoice;
   if (invoice != null && o.remainingCents == 0) {

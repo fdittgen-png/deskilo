@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.svg">
-  <img src="docs/readme/hero-light.svg" alt="DesKilo — your space, working together. Configurable ERP, commerce, bookings and finances for independent businesses." width="100%">
+  <img src="docs/readme/hero-light.svg" alt="DesKilo — independent businesses, connected people. One app for coworking, studios, practices, shops and associations, organisations with houses abroad in their own currencies, and Me: a person's place across all of them. Free software under AGPL-3.0, self-hostable, in five languages." width="100%">
 </picture>
 
 <br>

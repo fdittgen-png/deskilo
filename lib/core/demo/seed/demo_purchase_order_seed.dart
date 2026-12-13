@@ -4,11 +4,16 @@
 // last month in two deliveries, one partly received, one sent and awaited,
 // one draft being prepared, and one cancelled, so the list, the print, the
 // edit, a delivery and the cancellation can all be tried. Sending stays in
-// the Demo: nothing is e-mailed.
+// the Demo: nothing is e-mailed. #4968: the partly received order's delivery
+// rejected four bags of beans, torn, which are not received nor charged.
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
+
 import '../../../features/money/domain/purchase_order.dart';
 import '../../../features/money/domain/purchase_order_receipt.dart';
 import '../../time/calendar_days.dart';
 import '../data/purchase_order_repository.dart';
+import '../data/supplier_repository.dart';
 
 /// The Demo shop's own items, by order number (the shop keeps them in stock).
 const _shopItem = {3: 'demo-item-mugs', 5: 'demo-item-beans'};
@@ -39,7 +44,8 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
     required int supplier,
     DateTime? expected,
     DateTime? sent,
-    Map<int, double> received = const {},
+    Map<int, int> received = const {},
+    int rejected = 0,
   }) {
     final s = suppliers[supplier % suppliers.length];
     return PurchaseOrder(
@@ -70,7 +76,8 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
           unit: _shopUnit[n] ?? 'unit',
           unitPriceCents: 90,
           vatRatePercent: 20,
-          receivedQuantity: received[1] ?? 0,
+          receivedQuantity: _exact(received[1] ?? 0),
+          rejectedQuantity: _exact(rejected),
         ),
         PurchaseOrderLine(
           lineNo: 2,
@@ -79,7 +86,7 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
           unit: 'roll',
           unitPriceCents: 150,
           vatRatePercent: 20,
-          receivedQuantity: received[2] ?? 0,
+          receivedQuantity: _exact(received[2] ?? 0),
         ),
       ],
     );
@@ -126,6 +133,7 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
       expected: addCalendarDays(lastMonth, 20),
       sent: addCalendarDays(lastMonth, 15),
       received: {1: 20},
+      rejected: 4,
     ),
   ]);
   // What arrived: the first order in two deliveries, the fifth in one.
@@ -133,18 +141,74 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
     int n,
     int order,
     int days,
-    Map<int, double> lines,
-  ) => PurchaseOrderReceipt(
+    Map<int, int> lines, {
+    Map<int, ReceiptRejection> rejected = const {},
+  }) => PurchaseOrderReceipt(
     id: 'demo-receipt-$n',
     orderId: 'demo-order-${lastMonth.year}-$order',
     receivedOn: lastMonth.add(Duration(days: days)),
-    lines: lines,
+    lines: {for (final e in lines.entries) e.key: _exact(e.value)},
     lineIds: {for (final no in lines.keys) no: 'demo-receipt-$n:$no'},
+    rejected: rejected,
     note: n == 1 ? 'Towels short by six' : '',
   );
   orders.receipts.addAll([
     receipt(1, 1, 6, {1: 40, 2: 6}),
     receipt(2, 1, 9, {2: 6}),
-    receipt(3, 5, 22, {1: 20}),
+    receipt(3, 5, 22, {1: 20}, rejected: {1: ReceiptRejection(quantity: _exact(4), reason: 'Bags torn in transit')}),
   ]);
+}
+
+/// A whole number of the Demo's goods, exactly (#4963).
+ExactQuantity _exact(int n) => ExactQuantity.parse('$n');
+
+// #4954 -- the shop's one purchase-to-sale cycle: its coffee roaster, and one order of beans sent and awaited, so the
+// shop's member receives it, puts it on the shelf and sells it at the till, from the same product. No supplier is
+// contacted.
+/// The shop's coffee roaster.
+const _shopRoaster = Supplier(
+  id: 'shop-roaster',
+  number: '1',
+  name: 'Torréfaction du Port (Demo)',
+  countryCode: 'FR',
+);
+
+/// The order of beans the shop awaits.
+const _shopBeansOrderId = 'demo-shop-order-beans';
+
+/// Seeds the roaster and one sent order of 6 kg of beans, awaited the day after [now].
+void seedDemoShopOrder(
+  FakeSupplierRepository suppliers,
+  FakePurchaseOrderRepository orders,
+  DateTime now,
+) {
+  suppliers.suppliers.add(_shopRoaster);
+  final sent = addCalendarDays(now, -2);
+  orders.orders.add(
+    PurchaseOrder(
+      id: _shopBeansOrderId,
+      reference: '${now.year}-0001',
+      supplierId: _shopRoaster.id,
+      supplierName: _shopRoaster.name,
+      state: PurchaseOrderState.sent,
+      currency: orders.currency,
+      revision: 1,
+      createdAt: sent,
+      expectedOn: addCalendarDays(now, 1),
+      sentAt: sent,
+      sentVia: 'print',
+      recipientEmail: 'orders@roaster.example',
+      lines: [
+        PurchaseOrderLine(
+          lineNo: 1,
+          serviceId: 'demo-item-beans',
+          description: 'Coffee beans',
+          quantity: 6,
+          unit: 'kg',
+          unitPriceCents: 1650,
+          vatRatePercent: 5.5,
+        ),
+      ],
+    ),
+  );
 }

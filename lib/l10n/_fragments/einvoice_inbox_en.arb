@@ -84,5 +84,14 @@
   "eInvoiceInboxRejected": "Rejected.",
   "@eInvoiceInboxRejected": {
     "description": "#2358 supplier e-invoice inbox"
+  },
+  "eInvoiceInboxUnknownCurrency": "The invoice's currency is not one DesKilo knows, so its amounts cannot be read.",
+  "@eInvoiceInboxUnknownCurrency": {
+    "description": "#4938 supplier e-invoice inbox: the document currency (BT-5) is unknown"
+  },
+  "eInvoiceInboxTooManyDecimals": "An amount ({field}) has more decimals than its currency allows; it was not rounded.",
+  "@eInvoiceInboxTooManyDecimals": {
+    "description": "#4938 supplier e-invoice inbox: an amount finer than its currency's grain, refused",
+    "placeholders": {"field": {"type": "String"}}
   }
 }

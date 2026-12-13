@@ -56,7 +56,9 @@ class TillSession {
   Future<void> cacheOfflinePrices(List<TillKey> keys) => _offlineMode.cachePrices(keys);
   Future<void> reconnect({bool force = false}) => _offlineMode.reconnect(force: force);
   void dismissOfflineReport() => _offlineMode.dismissReport();
-  Future<void> discardOfflineStore() => _offlineMode.discardStore();
+  Future<void> discardOfflineStore({String? decidedBy}) => _offlineMode.discardStore(decidedBy: decidedBy);
+  Future<void> repairOfflineStore({String? decidedBy}) => _offlineMode.repairStore(decidedBy: decidedBy);
+  Future<void> readOfflineStoreAgain() => _offlineMode.readAgain();
 
   /// Every act runs after the one before it: two taps never send the same receipt and revision, and the answer of a sale
   /// is never dropped for a tap that came after it.
@@ -225,8 +227,14 @@ class TillSession {
       _last = null;
       return;
     }
-    // selling offline: the device prices the basket from what it holds, until the connection is back
+    // selling offline: the device prices the basket from what it holds, until the connection is back -- #4939 only a basket it
+    // can carry as it is
     if (_offlineMode.status.value.active) {
+      final blocked = _offlineBlock(lines);
+      if (blocked != null) {
+        _set(_now.copyWith(draft: () => null, problem: () => blocked));
+        return;
+      }
       _offlineMode.priceLocally(lines);
       return;
     }
@@ -237,12 +245,27 @@ class TillSession {
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'till pricing refused', error: e, stackTrace: st);
       // no answer at all: the till goes on selling for cash, when the business has that on and the till has its session
-      if (_offlineMode.connectionLost(e) && await _offlineMode.enter()) {
-        _offlineMode.priceLocally(lines);
-        return;
+      if (_offlineMode.connectionLost(e)) {
+        final blocked = _offlineBlock(lines);
+        if (blocked != null) {
+          _set(_now.copyWith(draft: () => null, problem: () => blocked));
+          return;
+        }
+        if (await _offlineMode.enter()) {
+          _offlineMode.priceLocally(lines);
+          return;
+        }
       }
       _set(_now.copyWith(draft: () => null, problem: () => e));
     }
+  }
+
+  /// #4939 -- why [lines] cannot be sold offline as they are, or null: one check for going offline, pricing and paying.
+  TillNeedsConnection? _offlineBlock(List<TillLine> lines) {
+    final at = tillOfflineBlockedLine(lines);
+    if (at != null) return TillNeedsConnection(lines[at].name);
+    if (note.value.isNotEmpty || customer.value != null) return const TillNeedsConnection();
+    return null;
   }
 
   Future<TillDraft> _draft(List<TillLine> lines, {String? receiptId, int? revision, TillAttempt? reuse}) async {
@@ -278,7 +301,11 @@ class TillSession {
   Future<void> payCash(int givenMinor) => _serial(() async {
     final draft = _now.draft;
     if (draft == null || _now.sold != null) return;
-    if (_offlineMode.status.value.active) return _offlineMode.payLocally(givenMinor);
+    if (_offlineMode.status.value.active) {
+      final blocked = _offlineBlock(_now.lines);
+      if (blocked != null) return _set(_now.copyWith(problem: () => blocked));
+      return _offlineMode.payLocally(givenMinor);
+    }
     // A sale that may have been made is confirmed as it was sent, whatever the cash typed now.
     if (_now.unconfirmed) return _finalize(draft);
     final total = draft.totals.grossMinor;

@@ -28,7 +28,13 @@ class AppFormat {
     this.clock = ClockPref.auto,
     this.timeZoneMode = TimeZoneMode.workspace,
     this.weekStart = WeekStartPref.locale,
+    this.clockRegion,
   });
+
+  /// #4818 -- on a business surface, the business's country (ISO 3166-1 alpha-2): an `auto` clock follows that
+  /// country's convention, whatever the reading language (a Paris business reads 24-hour times in English). Null on a
+  /// personal surface, where the person's own format locale decides.
+  final String? clockRegion;
 
   /// The resolved format locale, e.g. `fr_CH`.
   final String locale;
@@ -140,6 +146,14 @@ class AppFormat {
   String quantity(ExactQuantity value, {String? unit, bool grouped = true}) {
     final signed = _exactText(value.text, grouped: grouped);
     return unit == null || unit.isEmpty ? signed : '$signed $unit';
+  }
+
+  /// #4818 -- a quantity stored as canonical text (`0.35`) in the member's format (`0,35` in de_DE), with [unit] after
+  /// it; a text that is not a quantity is shown as it is, never dropped.
+  String quantityText(String text, {String? unit}) {
+    final parsed = ExactQuantity.tryParse(text).value;
+    if (parsed == null) return [text, ?unit].join(' ').trim();
+    return quantity(parsed, unit: unit);
   }
 
   /// #4424 -- an amount held in minor units with a fraction of its own
@@ -281,15 +295,26 @@ class AppFormat {
   String wallTime(DateTime wall) => switch (clock) {
         ClockPref.h24 => DateFormat.Hm(locale).format(wall),
         ClockPref.h12 => DateFormat('h:mm a', locale).format(wall),
-        ClockPref.auto => DateFormat.jm(locale).format(wall),
+        ClockPref.auto => _autoTime(wall),
       };
+
+  /// #4818 -- the `auto` clock: 12- or 24-hour by the convention of [clockRegion]'s own format locale when one is
+  /// set (a business's country), else of [locale]; written in [locale] either way. An explicit choice never comes here.
+  String _autoTime(DateTime wall) {
+    final region = clockRegion?.toUpperCase();
+    final convention = region == null || region.isEmpty
+        ? locale
+        : kFormatLocales.firstWhere((l) => l.endsWith('_$region'), orElse: () => locale);
+    final twelveHour = (DateFormat.jm(convention).pattern ?? '').contains('a');
+    return twelveHour ? DateFormat('h:mm a', locale).format(wall) : DateFormat.Hm(locale).format(wall);
+  }
 
   String time(DateTime instant) {
     final wall = _wall(instant);
     return switch (clock) {
       ClockPref.h24 => DateFormat.Hm(locale).format(wall),
       ClockPref.h12 => DateFormat('h:mm a', locale).format(wall),
-      ClockPref.auto => DateFormat.jm(locale).format(wall),
+      ClockPref.auto => _autoTime(wall),
     };
   }
 
@@ -321,6 +346,7 @@ class AppFormat {
         clock: clock ?? this.clock,
         timeZoneMode: timeZoneMode ?? this.timeZoneMode,
         weekStart: weekStart ?? this.weekStart,
+        clockRegion: clockRegion,
       );
 }
 

@@ -34,6 +34,7 @@ import '../../domain/invoice_report.dart';
 import '../../domain/report_facts.dart';
 import '../../providers/money_providers.dart';
 import 'legal_form_field.dart';
+import 'legal_identity_hints.dart';
 import 'legal_identity_sections.dart';
 import 'setup_sample_invoice.dart';
 
@@ -70,7 +71,7 @@ class _SetupLegalIdentityStepState
     'legalId': _stored?.legalId ?? '',
     'legalFormOwn': _legal.legalForm,
     'legalFormCode': _legal.legalFormCode,
-    'shareCapital': _legal.shareCapitalCents == null ? '' : '${_legal.shareCapitalCents! ~/ 100}',
+    'shareCapital': _legal.shareCapitalCents == null ? '' : '${_legal.shareCapitalCents! ~/ capitalGrainOf(_legal.shareCapitalCurrency)}',
     'registration': _legal.registration,
     // The structured street starts from the free-text address, as on the
     // legal identity screen, so the owner completes rather than retypes.
@@ -169,7 +170,7 @@ class _SetupLegalIdentityStepState
           legalForm: _draft.legalForm,
           registration: _draft.registration,
           legalFormCode: _form.code,
-          shareCapitalCents: _form.capitalCents,
+          shareCapitalCents: _form.capitalCentsIn(stored.currencyCode), // #4938 the currency's grain
           shareCapitalCurrency: stored.currencyCode,
         ),
         addressWindow: template.addressWindow,
@@ -261,7 +262,7 @@ class _SetupLegalIdentityStepState
               key: const ValueKey('setup-legal-registration'),
               controller: _fields['registration'],
               label: l10n.invoiceLegalRegistrationField,
-              helper: l10n.invoiceLegalRegistrationHint,
+              helper: registrationHintOf(l10n, _stored?.countryCode ?? ''),
             ),
             const FormGap(),
             LegalAddressFields(

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4166 (cut 2) -- the in-memory customer quotes the Demo and the widget tests
-// read, with the server's own rules: a draft has no amounts and no number, a
-// send freezes the revision (its amounts worked out at the Demo seller's tax
-// rate) and takes the next reference, an amendment is another revision, a stale
+// read, with the server's own rules: a draft has no amounts but its number
+// (#4996), a send freezes the revision (its amounts worked out at the Demo
+// seller's tax rate), an amendment is another revision, a stale
 // version is refused. Nothing here is a second tax engine: the Demo seller has
 // one rate, and the real issuer computes every real amount.
 //
@@ -71,6 +71,17 @@ class FakeCustomerQuoteRepository extends DemoQuoteBook
     String source = 'email',
   }) =>
       _seeds.accepted(workspaceId, index, decidedOn: decidedOn, source: source);
+
+  void seedDeclined(String workspaceId, {required DateTime decidedOn}) {
+    final quote = of(workspaceId).last;
+    _decisions.record(workspaceId, quote.id, QuoteDecisionInput(
+      accepted: false,
+      revision: quote.revisions.last.revision,
+      decidedOn: decidedOn,
+      source: 'email',
+      evidence: 'Project postponed by customer',
+    ));
+  }
 
   /// The id of the seeded quote [index] (0-based, in seed order).
   String seededId(String workspaceId, int index) => of(workspaceId)[index].id;

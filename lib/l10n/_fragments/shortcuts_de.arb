@@ -17,5 +17,15 @@
   "shortcutViewDay": "Einen Tag zeigen",
   "shortcutViewWeek": "Eine Woche zeigen",
   "shortcutViewMonth": "Einen Monat zeigen",
-  "shortcutPreviousStep": "Zum vorherigen Schritt zurück"
+  "shortcutPreviousStep": "Zum vorherigen Schritt zurück",
+  "shortcutGoToday": "Zu Heute wechseln",
+  "shortcutGoCalendar": "Zum Kalender wechseln",
+  "shortcutGoPlaces": "Zu meinen Orten wechseln",
+  "shortcutGoMessages": "Zu den Nachrichten wechseln",
+  "shortcutGoDiscover": "Zu Entdecken wechseln",
+  "shortcutNextItem": "Nächster Eintrag",
+  "shortcutPreviousItem": "Vorheriger Eintrag",
+  "shortcutDoItem": "Tun, worum der Eintrag bittet",
+  "shortcutSnoozeItem": "Morgen erinnern",
+  "shortcutDeclineItem": "Einladung ablehnen"
 }

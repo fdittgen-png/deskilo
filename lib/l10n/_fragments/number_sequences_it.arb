@@ -16,13 +16,21 @@
   "@numberSequencesSubtitle": {
     "description": "#925 number sequences: numberSequencesSubtitle"
   },
-  "numberSequencesIntro": "Una serie per registro, senza buchi: il numero è preso nel database al momento dell’emissione, e un documento che fallisce non consuma nulla. Cambiare il formato non tocca mai un documento già emesso.",
+  "numberSequencesIntro": "Una serie per registro, senza buchi: il numero è preso nel database al momento dell’emissione, e un documento che fallisce non consuma nulla. Cambiare il formato non tocca mai un documento già emesso. I preventivi e gli ordini clienti prendono il loro alla creazione.",
   "@numberSequencesIntro": {
     "description": "#925 number sequences: numberSequencesIntro"
   },
   "numberSequenceJournalCreditNote": "Note di credito",
   "@numberSequenceJournalCreditNote": {
     "description": "#925 number sequences: numberSequenceJournalCreditNote"
+  },
+  "numberSequenceJournalQuote": "Preventivi",
+  "@numberSequenceJournalQuote": {
+    "description": "#4996 number sequences: the series of quotations"
+  },
+  "numberSequenceJournalOrder": "Ordini clienti",
+  "@numberSequenceJournalOrder": {
+    "description": "#4996 number sequences: the series of sales orders"
   },
   "numberSequencePrefix": "Prefisso",
   "@numberSequencePrefix": {
@@ -72,6 +80,10 @@
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
   },
+  "numberSequenceNextOnceSaved": "Prossimo numero una volta salvata",
+  "@numberSequenceNextOnceSaved": {
+    "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
+  },
   "numberSequenceGapless": "Senza buchi — garantito",
   "@numberSequenceGapless": {
     "description": "#925 number sequences: numberSequenceGapless"
@@ -96,5 +108,6 @@
   "numberSequenceResetLimited": "Un numero ricomincia al massimo tanto spesso quanto mostra la sua data, altrimenti ristamperebbe un numero già emesso.",
   "numberSequenceResetWasInvalid": "Questa serie ricominciava più spesso di quanto mostri la data. Salvi per mantenere un azzeramento che non ripete alcun numero.",
   "numberSequenceDateRemovalBlocked": "Sono già stati emessi numeri con la data. Toglierla potrebbe ripeterne uno: cambi anche il prefisso o il suffisso.",
-  "numberSequenceCreditNoteUnsaved": "Non ancora salvata: finché questa serie non viene salvata, le note di credito prendono numeri di fattura."
+  "numberSequenceCreditNoteUnsaved": "Non ancora salvata: finché questa serie non viene salvata, le note di credito prendono numeri di fattura.",
+  "masterDataNumberSequencesDesc": "Come ogni registro numera i suoi documenti: prefisso, data, cifre e azzeramento"
 }

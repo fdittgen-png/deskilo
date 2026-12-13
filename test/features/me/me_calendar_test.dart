@@ -10,6 +10,8 @@ import 'package:deskilo/core/shortcuts/app_shortcuts.dart';
 import 'package:deskilo/core/shortcuts/shortcut_scope.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
+import 'package:deskilo/features/me/presentation/desk/me_calendar_desk_grid.dart';
+import 'package:deskilo/features/me/presentation/kit/me_tokens.dart';
 import 'package:deskilo/features/me/presentation/me_calendar_entry.dart';
 import 'package:deskilo/features/me/presentation/me_calendar_screen.dart';
 import 'package:deskilo/features/me/providers/me_calendar_providers.dart';
@@ -71,7 +73,7 @@ class _Calendar implements MeCalendarRepository {
 }
 
 Future<({_Calendar calendar, List<String> opened, GoRouter router})> _pump(WidgetTester tester,
-    {List<MeCalendarItem>? items, Object? fail, Size size = _phone}) async {
+    {List<MeCalendarItem>? items, Object? fail, Size size = _phone, List<String>? records}) async {
   final calendar = _Calendar(items ?? _items)..failNext = fail;
   final opened = <String>[];
   final router = GoRouter(
@@ -79,7 +81,11 @@ Future<({_Calendar calendar, List<String> opened, GoRouter router})> _pump(Widge
     routes: [
       GoRoute(
         path: '/me/calendar',
-        builder: (_, _) => MeCalendarScreen(openBusiness: (_, _, id) async => opened.add(id)),
+        builder: (_, _) => MeCalendarScreen(
+          openBusiness: (_, _, id) async => opened.add(id),
+          // #4921 S9 -- a record opened by its kind and id, only where a test asks for it
+          openRecord: records == null ? null : (_, _, item) async => records.add(item.id),
+        ),
       ),
       GoRoute(path: '/account-activity', builder: (_, state) => Text('received ${state.uri.queryParameters['workspace']}')),
     ],
@@ -102,6 +108,42 @@ Finder _row(MeCalendarItem i) => find.byKey(ValueKey('me-calendar-item-${i.key}'
 Finder _chip(MeCalendarItem i) => find.byKey(ValueKey('me-calendar-desk-item-${i.key}'));
 
 void main() {
+  for (final size in [_phone, _desk]) {
+    testWidgets('a past Yoga class opens its own details at $size', (tester) async {
+      final yoga = _item('yoga-1', MeCalendarKind.attendedClass, 'ws-1', 'Studio',
+          _now.subtract(const Duration(hours: 1)), title: 'Yoga');
+      final result = await _pump(tester, items: [yoga], size: size);
+      await tester.tap(size == _desk ? _chip(yoga).first : _row(yoga));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      // #4921 S9 -- in Me's peek, with its place; a class taken has no roster to open
+      final peek = find.byKey(const ValueKey('me-calendar-peek'));
+      expect(find.descendant(of: peek, matching: find.text('Yoga')), findsOneWidget);
+      expect(find.descendant(of: peek, matching: find.text('Studio')), findsOneWidget);
+      expect(find.byKey(const ValueKey('me-calendar-peek-roster')), findsNothing);
+      expect(result.opened, isEmpty);
+      await tester.tap(find.byKey(const ValueKey('me-calendar-peek-close')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(peek, findsNothing);
+    });
+
+    testWidgets('a session taught opens in the peek, and its one action is the roster, at $size', (tester) async {
+      final taught = _item('session-7', MeCalendarKind.teaching, 'ws-1', 'Studio',
+          _now.subtract(const Duration(hours: 2)), title: 'Pilates');
+      final records = <String>[];
+      await _pump(tester, items: [taught], size: size, records: records);
+      await tester.tap(size == _desk ? _chip(taught).first : _row(taught));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.tap(find.byKey(const ValueKey('me-calendar-peek-roster')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(records, ['session-7']);
+      expect(find.byKey(const ValueKey('me-calendar-peek')), findsNothing);
+    });
+  }
+
   testWidgets('the day shows its dates from each business, an invoice received with its number and amount', (tester) async {
     await _pump(tester);
     for (final i in _items) {
@@ -114,9 +156,9 @@ void main() {
 
   testWidgets('narrowed by business, then by group', (tester) async {
     await _pump(tester);
-    await tester.tap(find.byKey(const ValueKey('me-calendar-business')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Kessler Conseil').last);
+    // #4921 -- each business is a chip in its own hue.
+    await tester.ensureVisible(find.byKey(const ValueKey('me-calendar-business-ws-10')));
+    await tester.tap(find.byKey(const ValueKey('me-calendar-business-ws-10')));
     await tester.pumpAndSettle();
     expect(_row(_items[2]), findsOneWidget);
     expect(_row(_items[0]), findsNothing);
@@ -210,6 +252,14 @@ void main() {
       tester.widget<ShortcutScope>(find.byType(ShortcutScope)).handlers.keys,
       containsAll([AppShortcutId.today, AppShortcutId.previousPeriod, AppShortcutId.nextPeriod]),
     );
+    // #4921 -- a business keeps one hue wherever it is drawn, whatever order its dates come in.
+    final t = MeTokens.of(tester.element(find.byKey(const ValueKey('me-calendar-desk'))));
+    await tester.tap(find.byKey(const ValueKey('me-calendar-business-all')));
+    await tester.pump();
+    final chip = tester.widget<MeCalendarChip>(find.ancestor(of: _chip(_items[0]).first, matching: find.byType(MeCalendarChip)));
+    expect(chip.color, t.sourceHueOf(_items[0].businessId));
+    // the month picker moves the calendar to the day picked in it
+    expect(find.byKey(const ValueKey('me-calendar-go-to-date')), findsOneWidget);
     final week = pumped.calendar.asked.last.from;
     await tester.tap(find.byKey(const ValueKey('me-calendar-next')));
     await tester.pumpAndSettle();
@@ -217,5 +267,20 @@ void main() {
     await tester.tap(find.text('Month'));
     await tester.pumpAndSettle();
     expect(pumped.calendar.asked.last.from, DateTime(2026, 5));
+  });
+
+  // #4921 -- at the desk, a day picked on the month moves the calendar to its week.
+  testWidgets('at the desk: Go to date moves the calendar to the day picked', (tester) async {
+    final pumped = await _pump(tester, size: _desk);
+    final before = pumped.calendar.asked.last.from;
+    // typed, as a person at a keyboard goes to a day
+    await tester.enterText(
+      find.descendant(of: find.byKey(const ValueKey('me-calendar-go-to-date')), matching: find.byType(TextField)),
+      '6/15/2026',
+    );
+    await tester.pump();
+    final after = pumped.calendar.asked.last.from;
+    expect(after.isAfter(before), isTrue);
+    expect(after.month, 6, reason: 'the week of June 15');
   });
 }

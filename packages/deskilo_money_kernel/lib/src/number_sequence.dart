@@ -99,6 +99,8 @@ class NumberSequence {
       'vat_declaration' => 'DECL-',
       'member' => 'M-',
       'payment' => 'PAY-',
+      'quote' => 'QUO-',
+      'order' => 'ORD-',
       _ => '',
     },
     datePart: journal == 'member' ? NumberDatePart.none : NumberDatePart.year,

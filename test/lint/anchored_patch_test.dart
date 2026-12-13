@@ -83,6 +83,13 @@ const _reviewed = {
   // is carried verbatim with every earlier patch (the DKK, DKI/DKD and DKN lists); it adds the six DKP codes to the caught
   // list and gives 'not authenticated' its DKN01; probed on dev with pgTAP 328, 327, 59, 61, 406 and 409, rolled back.
   'mcp_execute_v1@1104',
+  // #4996/1161 restates customer_quote_json and customer_quote_line_clean from the LIVE dev bodies (pg_get_functiondef at
+  // schema 1154, the function snapshots of supabase/schema/functions): each body is carried verbatim, every earlier patch
+  // with it (1114's payment terms and 1120's order on the quote, 0996's service on the line); they add only the line
+  // numbers (`line_numbers`, `line_no`), and the predicted snapshots differ from the old ones by those lines alone;
+  // probed on dev with pgTAP 755, rolled back.
+  'customer_quote_json@1161',
+  'customer_quote_line_clean@1161',
   // #3635/1097 restates has_permission_raw (and member_permission_raw) from the LIVE dev body (pg_get_functiondef at
   // schema 1092, the snapshot of 1055's text): the body is carried verbatim, every earlier patch with it; it only adds
   // viewRoster and checkInSessions to the admin defaults; probed on dev with pgTAP 474, 51 and 697, rolled back.

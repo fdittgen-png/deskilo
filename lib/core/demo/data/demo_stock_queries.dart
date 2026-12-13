@@ -69,7 +69,9 @@ class DemoStockQueries implements StockQueries {
                   m.fromLocationId == locationId ||
                   m.toLocationId == locationId))
             m,
-    ];
+    ]
+      // #4812 -- newest first, as the server reads them (occurred_at, id descending)
+      ..sort((a, b) => b.occurredAt != a.occurredAt ? b.occurredAt.compareTo(a.occurredAt) : b.id.compareTo(a.id));
     return _page(rows, limit, after);
   }
 

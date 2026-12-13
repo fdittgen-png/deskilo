@@ -59,5 +59,6 @@
   "vatDeclFilingAnnualVolume": "Un espace soumis au SII indique le volume annuel d’opérations dans sa dernière déclaration, une page que ce fichier n’écrit pas ; déclarez la dernière période dans le formulaire.",
   "@vatDeclFilingAnnualVolume": {
     "description": "#2363 VAT filing files (ES, IT): vatDeclFilingAnnualVolume"
-  }
+  },
+  "vatDeclFilingCurrency": "La déclaration se dépose dans la monnaie du pays, et ces montants sont dans une autre ; DesKilo ne les convertit pas."
 }

@@ -10,7 +10,10 @@ import '../../features/sessions/domain/session_plan.dart';
 /// The address' parameters: the board, the week's day and the columns -- apart from a booking's (`res`, `member`).
 const _board = 'board';
 const _day = 'day';
+const _view = 'view';
+const _mode = 'mode';
 const _cols = 'cols';
+const _col = 'col';
 
 /// What `/calendar` shows at the desk: the places booked, or the sessions planned.
 enum CalendarBoard {
@@ -37,9 +40,25 @@ List<CalendarBoard> calendarBoardsOf({required bool places, required bool sessio
   if (sessions) CalendarBoard.sessions,
 ];
 
+enum PlannerView { day, week, month, agenda }
+
 /// The planner's address: `/calendar?board=sessions&day=2026-12-07&cols=rooms`.
 class DeskPlannerAddress {
-  const DeskPlannerAddress({required this.day, this.columns = PlanColumnSource.rooms});
+  const DeskPlannerAddress({
+    required this.day,
+    this.view = PlannerView.week,
+    this.explicitWeek = false,
+    this.columns = PlanColumnSource.rooms,
+    this.focus,
+  });
+
+  /// #4837 -- the column the week shows (`all`, or one column's word); null: all of them when they fit, else the first.
+  final String? focus;
+
+  final PlannerView view;
+
+  /// Old unqualified links open a day on phones and a week at the desk.
+  final bool explicitWeek;
 
   static const String path = '/calendar';
 
@@ -49,8 +68,11 @@ class DeskPlannerAddress {
 
   /// The address [query] names; anything missing or malformed reads as the default (the week of [today], by room).
   factory DeskPlannerAddress.parse(Map<String, String> query, {required DateTime today}) => DeskPlannerAddress(
+    explicitWeek: query[_view] == 'week',
+    view: PlannerView.values.where((v) => v.name == query[_view]).firstOrNull ?? PlannerView.week,
     day: _dayOf(query[_day]) ?? today,
     columns: PlanColumnSource.of(query[_cols]),
+    focus: query[_col],
   );
 
   static DateTime? _dayOf(String? text) {
@@ -61,8 +83,15 @@ class DeskPlannerAddress {
     return day.year == y && day.month == mo && day.day == d ? day : null;
   }
 
-  DeskPlannerAddress copyWith({DateTime? day, PlanColumnSource? columns}) =>
-      DeskPlannerAddress(day: day ?? this.day, columns: columns ?? this.columns);
+  /// A change of [columns] (rooms or practitioners) lets go of the column kept.
+  DeskPlannerAddress copyWith({PlannerView? view, DateTime? day, PlanColumnSource? columns, String? Function()? focus}) =>
+      DeskPlannerAddress(
+        view: view ?? this.view,
+        explicitWeek: view == PlannerView.week || (view == null && explicitWeek),
+        day: day ?? this.day,
+        columns: columns ?? this.columns,
+        focus: focus != null ? focus() : (columns == null || columns == this.columns ? this.focus : null),
+      );
 
   /// The address as a location of the app.
   String get location => Uri(
@@ -70,11 +99,25 @@ class DeskPlannerAddress {
     queryParameters: {
       _board: CalendarBoard.sessions.wire,
       _day: isoDay(day),
+      if (view != PlannerView.week || explicitWeek) 'view': view.name,
       if (columns != PlanColumnSource.rooms) _cols: columns.wire,
+      _col: ?focus,
     },
   ).toString();
 }
 
+/// Validates the shared calendar day before handing it to the attendance page.
+DateTime? plannerDayOf(String? text) => DeskPlannerAddress._dayOf(text);
+
 /// The location of [board] at the desk.
-String calendarBoardLocation(CalendarBoard board) =>
-    Uri(path: DeskPlannerAddress.path, queryParameters: {_board: board.wire}).toString();
+String calendarBoardLocation(CalendarBoard board, {Map<String, String> query = const {}}) =>
+    Uri(path: DeskPlannerAddress.path, queryParameters: {
+      _board: board.wire,
+      if (DeskPlannerAddress._dayOf(query[_day]) case final day?) _day: isoDay(day),
+      if (board == CalendarBoard.sessions && query[_mode] == 'agenda')
+        'view': 'agenda'
+      else if (board == CalendarBoard.places && query[_view] == 'agenda')
+        'mode': 'agenda'
+      else if (query[_view] == 'day' || query[_view] == 'month')
+        'view': query[_view],
+    }).toString();

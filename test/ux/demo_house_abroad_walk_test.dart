@@ -80,6 +80,8 @@ void main() {
     // A reset of the Demo puts the house back to dormant.
     await tester.tap(find.byKey(DemoControls.resetKey));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(DemoControls.resetConfirmKey)); // #4832 reset asks once
+    await tester.pumpAndSettle();
     expect(journey.fixture.houseRevealed, isFalse);
     expect(
       journey.fixture.workspaces.workspaces.any(

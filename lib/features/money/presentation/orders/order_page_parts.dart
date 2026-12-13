@@ -113,7 +113,7 @@ class OrderLinesCard extends StatelessWidget {
               key: ValueKey('order-line-$i'),
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(line.description),
+                Text(numberedLineText(line)),
                 Text('${line.quantity} ${line.unitLabel} × ${line.unitPrice}', style: quiet),
               ],
             ),

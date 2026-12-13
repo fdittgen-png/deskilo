@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1960" height="960" viewBox="0 0 1960 960" role="img" aria-label="Me, Messages, desktop and phone. Conversations on the left, the thread with Bruno Kessler in the middle: its header shows the businesses they share as source chips. Ada writes about the mats order. The peek shows Bruno as Ada may see him: his businesses, and what he chose to share. The phone shows the conversation list." font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<defs>
+<linearGradient id="grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D3FE0"/><stop offset="1" stop-color="#3454D1"/></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#6D3FE0"/><stop offset="1" stop-color="#3454D1"/></linearGradient>
+<filter id="e1" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#191A2E" flood-opacity="0.08"/></filter>
+<filter id="e2" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#191A2E" flood-opacity="0.12"/></filter>
+<filter id="e3" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#191A2E" flood-opacity="0.18"/></filter>
+<clipPath id="desk"><rect x="0" y="0" width="1440" height="900" rx="18"/></clipPath>
+<clipPath id="phone"><rect x="0" y="0" width="390" height="844" rx="44"/></clipPath>
+</defs>
+<rect x="0.0" y="0.0" width="1960.0" height="960.0" rx="0" fill="#E9E7F2"/>
+<text x="20.0" y="34.0" font-size="15" font-weight="700" fill="#5B5E78" text-anchor="start" letter-spacing="0.2">MESSAGES · desktop 1440 · two panes and the peek</text>
+<g transform="translate(20,52)">
+<rect x="0.0" y="0.0" width="1440.0" height="900.0" rx="18" fill="#F6F5FB" stroke="#E4E2F0" stroke-width="1" filter="url(#e2)"/>
+<g clip-path="url(#desk)">
+<rect x="0.0" y="0.0" width="1440.0" height="900.0" rx="0" fill="#F6F5FB"/>
+<rect x="12.0" y="12.0" width="220.0" height="876.0" rx="28" fill="#FFFFFF" filter="url(#e1)"/>
+<rect x="32.0" y="36.0" width="36.0" height="36.0" rx="12" fill="url(#grad)"/>
+<text x="50.0" y="60.0" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">Me</text>
+<text x="80.0" y="52.0" font-size="15" font-weight="800" fill="#191A2E" text-anchor="start">DesKilo</text>
+<text x="80.0" y="69.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">your own space</text>
+<rect x="28.0" y="92.0" width="188.0" height="38.0" rx="12" fill="#EFEDF8"/>
+<circle cx="47.6" cy="108.7" r="5.0" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(40.0,101.0) scale(0.900)" d="M13 13l4 4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64.0" y="116.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Search, go to…</text>
+<rect x="170.0" y="99.0" width="28.3" height="24.0" rx="12.0" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1"/>
+<text x="184.2" y="115.0" font-size="11" font-weight="700" fill="#5B5E78" text-anchor="middle">⌘K</text>
+<path transform="translate(40.0,161.0) scale(1.000)" d="M10 4v-2M10 18v-2M4 10h-2M18 10h-2M5.6 5.6l-1.4-1.4M15.8 15.8l-1.4-1.4M5.6 14.4l-1.4 1.4M15.8 4.2l-1.4 1.4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="50.0" cy="171.0" r="3.6" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72.0" y="176.0" font-size="15" font-weight="500" fill="#191A2E" text-anchor="start">Today</text>
+<path transform="translate(40.0,211.0) scale(1.000)" d="M3 5h14v12h-14zM3 9h14M7 3v4M13 3v4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72.0" y="226.0" font-size="15" font-weight="500" fill="#191A2E" text-anchor="start">Calendar</text>
+<path transform="translate(40.0,261.0) scale(1.000)" d="M3 3h6v6h-6zM11 3h6v6h-6zM3 11h6v6h-6zM11 11h6v6h-6z" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72.0" y="276.0" font-size="15" font-weight="500" fill="#191A2E" text-anchor="start">Places</text>
+<rect x="24.0" y="300.0" width="196.0" height="42.0" rx="14" fill="#EFE9FF"/>
+<path transform="translate(40.0,311.0) scale(1.000)" d="M3 4h14v10h-8l-4 3v-3h-2z" fill="none" stroke="#6D3FE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72.0" y="326.0" font-size="15" font-weight="700" fill="#6D3FE0" text-anchor="start">Messages</text>
+<rect x="186.0" y="311.0" width="18.2" height="20.0" rx="10.0" fill="#6D3FE0"/>
+<text x="195.1" y="325.0" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<circle cx="50.0" cy="371.0" r="8.0" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(40.0,361.0) scale(1.000)" d="M13 7l-2 4-4 2 2-4z" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72.0" y="376.0" font-size="15" font-weight="500" fill="#191A2E" text-anchor="start">Discover</text>
+<line x1="28.0" y1="790.0" x2="216.0" y2="790.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<circle cx="52.0" cy="836.0" r="23" fill="url(#grad)"/>
+<circle cx="52.0" cy="836.0" r="21" fill="#FFFFFF"/>
+<circle cx="52.0" cy="836.0" r="20" fill="#6D3FE0"/>
+<text x="52.0" y="843.2" font-size="18.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">AL</text>
+<text x="82.0" y="832.0" font-size="14" font-weight="700" fill="#191A2E" text-anchor="start">Ada Lindqvist</text>
+<text x="82.0" y="850.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">Profile · Who sees me</text>
+<rect x="256.0" y="12.0" width="300.0" height="876.0" rx="0" fill="#F6F5FB"/>
+<text x="272.0" y="64.0" font-size="28" font-weight="700" fill="#191A2E" text-anchor="start" letter-spacing="-0.5">Messages</text>
+<rect x="272.0" y="86.0" width="44.2" height="28.0" rx="14.0" fill="#191A2E"/>
+<text x="294.1" y="104.3" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">All</text>
+<rect x="322.2" y="86.0" width="77.8" height="28.0" rx="14.0" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<text x="361.0" y="104.3" font-size="12" font-weight="600" fill="#191A2E" text-anchor="middle">Requests</text>
+<rect x="405.9" y="86.0" width="71.0" height="28.0" rx="14.0" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<text x="441.4" y="104.3" font-size="12" font-weight="600" fill="#191A2E" text-anchor="middle">Starred</text>
+<rect x="264.0" y="130.0" width="284.0" height="76.0" rx="16" fill="#FFFFFF" filter="url(#e1)"/>
+<rect x="264.0" y="148.0" width="4.0" height="40.0" rx="2" fill="#6D3FE0"/>
+<circle cx="298.0" cy="168.0" r="20" fill="#0F7B6C"/>
+<text x="298.0" y="175.2" font-size="18.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">BK</text>
+<text x="328.0" y="162.0" font-size="14" font-weight="700" fill="#191A2E" text-anchor="start">Bruno Kessler</text>
+<text x="534.0" y="162.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="end">10:04</text>
+<text x="328.0" y="184.0" font-size="12" font-weight="600" fill="#191A2E" text-anchor="start">Thursday works for me — 15:…</text>
+<rect x="512.0" y="172.0" width="17.6" height="18.0" rx="9.0" fill="#6D3FE0"/>
+<text x="520.8" y="184.6" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<circle cx="298.0" cy="252.0" r="20" fill="#B4540A"/>
+<text x="298.0" y="259.2" font-size="18.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">C</text>
+<text x="328.0" y="246.0" font-size="14" font-weight="700" fill="#191A2E" text-anchor="start">Chiara</text>
+<text x="534.0" y="246.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="end">09:41</text>
+<text x="328.0" y="268.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">The meeting room is booked.</text>
+<circle cx="298.0" cy="336.0" r="20" fill="#00737D"/>
+<text x="298.0" y="343.2" font-size="18.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">SB</text>
+<text x="328.0" y="330.0" font-size="14" font-weight="700" fill="#191A2E" text-anchor="start">Studio Brighton</text>
+<text x="534.0" y="330.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="end">Wed</text>
+<text x="328.0" y="352.0" font-size="12" font-weight="600" fill="#191A2E" text-anchor="start">Two new sign-ups for Pilate…</text>
+<rect x="512.0" y="340.0" width="17.6" height="18.0" rx="9.0" fill="#6D3FE0"/>
+<text x="520.8" y="352.6" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<circle cx="298.0" cy="420.0" r="20" fill="#C2185B"/>
+<text x="298.0" y="427.2" font-size="18.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">IC</text>
+<text x="328.0" y="414.0" font-size="14" font-weight="700" fill="#191A2E" text-anchor="start">Inès Caradec</text>
+<text x="534.0" y="414.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="end">Tue</text>
+<text x="328.0" y="436.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">Welcome! Your day pass is r…</text>
+<circle cx="298.0" cy="504.0" r="20" fill="#8D5A00"/>
+<text x="298.0" y="511.2" font-size="18.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">BP</text>
+<text x="328.0" y="498.0" font-size="14" font-weight="700" fill="#191A2E" text-anchor="start">Berlin practice</text>
+<text x="534.0" y="498.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="end">Mon</text>
+<text x="328.0" y="520.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="start">Workshop moved to 14:00</text>
+<rect x="568.0" y="12.0" width="472.0" height="876.0" rx="24" fill="#FFFFFF" stroke="#E4E2F0" stroke-width="1"/>
+<circle cx="608.0" cy="56.0" r="20" fill="#0F7B6C"/>
+<text x="608.0" y="63.2" font-size="18.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">BK</text>
+<text x="640.0" y="52.0" font-size="17" font-weight="700" fill="#191A2E" text-anchor="start">Bruno Kessler</text>
+<circle cx="652.0" cy="74.0" r="8" fill="#3454D1"/>
+<text x="652.0" y="78.0" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">P</text>
+<text x="665.0" y="78.5" font-size="11" font-weight="600" fill="#191A2E" text-anchor="start">Pézenas</text>
+<circle cx="735.1" cy="74.0" r="8" fill="#0F7B6C"/>
+<text x="735.1" y="78.0" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">L</text>
+<text x="748.1" y="78.5" font-size="11" font-weight="600" fill="#191A2E" text-anchor="start">Leipzig</text>
+<circle cx="818.2" cy="74.0" r="8" fill="#8D5A00"/>
+<text x="818.2" y="78.0" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">B</text>
+<text x="831.2" y="78.5" font-size="11" font-weight="600" fill="#191A2E" text-anchor="start">Berlin practice</text>
+<line x1="568.0" y1="100.0" x2="1040.0" y2="100.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<rect x="588.0" y="140.0" width="380.0" height="66.0" rx="18" fill="#EFEDF8"/>
+<text x="606.0" y="168.0" font-size="14" font-weight="500" fill="#191A2E" text-anchor="start">Hi Ada — the mats for next quarter: same</text>
+<text x="606.0" y="188.0" font-size="14" font-weight="500" fill="#191A2E" text-anchor="start">model, 12 pieces?</text>
+<text x="592.0" y="222.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="start">09:58</text>
+<rect x="644.0" y="242.0" width="380.0" height="66.0" rx="18" fill="url(#grad)"/>
+<text x="662.0" y="270.0" font-size="14" font-weight="500" fill="#FFFFFF" text-anchor="start">Yes, and two thicker ones for the Pilates</text>
+<text x="662.0" y="290.0" font-size="14" font-weight="500" fill="#FFFFFF" text-anchor="start">room in Brighton.</text>
+<text x="1020.0" y="324.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="end">10:01 · read</text>
+<rect x="588.0" y="344.0" width="380.0" height="66.0" rx="18" fill="#EFEDF8"/>
+<text x="606.0" y="372.0" font-size="14" font-weight="500" fill="#191A2E" text-anchor="start">Thursday works for me — 15:00? I can come</text>
+<text x="606.0" y="392.0" font-size="14" font-weight="500" fill="#191A2E" text-anchor="start">to Pézenas.</text>
+<text x="592.0" y="426.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="start">10:04</text>
+<rect x="588.0" y="450.0" width="330.0" height="54.0" rx="16" fill="#EFE9FF"/>
+<path transform="translate(602.0,467.0) scale(1.000)" d="M3 5h14v12h-14zM3 9h14M7 3v4M13 3v4" fill="none" stroke="#6D3FE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="632.0" y="474.0" font-size="13" font-weight="600" fill="#191A2E" text-anchor="start">Thu 11 Dec, 15:00 — make it a meeting?</text>
+<text x="632.0" y="492.0" font-size="12" font-weight="700" fill="#6D3FE0" text-anchor="start">New meeting with Bruno</text>
+<rect x="588.0" y="816.0" width="432.0" height="52.0" rx="26" fill="#F6F5FB" stroke="#7D7F98" stroke-width="1"/>
+<text x="612.0" y="848.0" font-size="14" font-weight="500" fill="#5B5E78" text-anchor="start">Write to Bruno…</text>
+<rect x="970.0" y="822.0" width="40.0" height="40.0" rx="20" fill="url(#grad)"/>
+<path transform="translate(980.0,832.0) scale(1.000)" d="M3 10l14-6-5 14-2-6z" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1048.0" y="12.0" width="380.0" height="876.0" rx="28" fill="#FFFFFF" filter="url(#e2)"/>
+<text x="1076.0" y="52.0" font-size="12" font-weight="700" fill="#5B5E78" text-anchor="start" letter-spacing="0.6">PERSON</text>
+<text x="1076.0" y="80.0" font-size="20" font-weight="700" fill="#191A2E" text-anchor="start" letter-spacing="-0.2">Bruno Kessler</text>
+<rect x="1384.0" y="32.0" width="28.0" height="28.0" rx="14" fill="#EFEDF8"/>
+<path transform="translate(1389.0,37.0) scale(0.900)" d="M5 5l10 10M15 5l-10 10" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1238.0" cy="160.0" r="44" fill="#0F7B6C"/>
+<text x="1238.0" y="175.8" font-size="39.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">BK</text>
+<text x="1238.0" y="236.0" font-size="14" font-weight="500" fill="#5B5E78" text-anchor="middle">Consultant · Kessler Conseil</text>
+<text x="1076.0" y="290.0" font-size="13" font-weight="700" fill="#5B5E78" text-anchor="start" letter-spacing="0.4">Businesses you share</text>
+<rect x="1076.0" y="304.0" width="83.0" height="24.0" rx="12" fill="#EFEDF8"/>
+<circle cx="1088.0" cy="316.0" r="8" fill="#3454D1"/>
+<text x="1088.0" y="320.0" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">P</text>
+<text x="1101.0" y="320.5" font-size="12" font-weight="600" fill="#191A2E" text-anchor="start">Pézenas</text>
+<text x="1400.0" y="321.0" font-size="12" font-weight="600" fill="#5B5E78" text-anchor="end">member</text>
+<rect x="1076.0" y="338.0" width="83.0" height="24.0" rx="12" fill="#EFEDF8"/>
+<circle cx="1088.0" cy="350.0" r="8" fill="#0F7B6C"/>
+<text x="1088.0" y="354.0" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">L</text>
+<text x="1101.0" y="354.5" font-size="12" font-weight="600" fill="#191A2E" text-anchor="start">Leipzig</text>
+<text x="1400.0" y="355.0" font-size="12" font-weight="600" fill="#5B5E78" text-anchor="end">member</text>
+<rect x="1076.0" y="372.0" width="136.8" height="24.0" rx="12" fill="#EFEDF8"/>
+<circle cx="1088.0" cy="384.0" r="8" fill="#8D5A00"/>
+<text x="1088.0" y="388.0" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">B</text>
+<text x="1101.0" y="388.5" font-size="12" font-weight="600" fill="#191A2E" text-anchor="start">Berlin practice</text>
+<text x="1400.0" y="389.0" font-size="12" font-weight="600" fill="#5B5E78" text-anchor="end">teacher</text>
+<text x="1076.0" y="432.0" font-size="13" font-weight="700" fill="#5B5E78" text-anchor="start" letter-spacing="0.4">What Bruno shares with you</text>
+<text x="1076.0" y="466.0" font-size="13" font-weight="600" fill="#191A2E" text-anchor="start">Name and photo</text>
+<rect x="1347.0" y="450.0" width="53.0" height="22.0" rx="11.0" fill="#E6F4EE"/>
+<text x="1373.5" y="465.0" font-size="11" font-weight="700" fill="#15715C" text-anchor="middle">shared</text>
+<text x="1076.0" y="506.0" font-size="13" font-weight="600" fill="#191A2E" text-anchor="start">WhatsApp and e-mail</text>
+<rect x="1347.0" y="490.0" width="53.0" height="22.0" rx="11.0" fill="#E6F4EE"/>
+<text x="1373.5" y="505.0" font-size="11" font-weight="700" fill="#15715C" text-anchor="middle">shared</text>
+<text x="1076.0" y="546.0" font-size="13" font-weight="600" fill="#191A2E" text-anchor="start">At the place today</text>
+<rect x="1322.4" y="530.0" width="77.6" height="22.0" rx="11.0" fill="#EFEDF8"/>
+<text x="1361.2" y="545.0" font-size="11" font-weight="700" fill="#5B5E78" text-anchor="middle">not shared</text>
+<rect x="1076.0" y="610.0" width="324.0" height="42.0" rx="21.0" fill="url(#grad)"/>
+<text x="1238.0" y="636.0" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">New meeting</text>
+<rect x="1076.0" y="664.0" width="324.0" height="40.0" rx="20.0" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<text x="1238.0" y="689.0" font-size="14" font-weight="600" fill="#191A2E" text-anchor="middle">Star the conversation</text>
+</g></g>
+<text x="1530.0" y="34.0" font-size="15" font-weight="700" fill="#5B5E78" text-anchor="start" letter-spacing="0.2">MESSAGES · phone 390</text>
+<g transform="translate(1530,52)">
+<rect x="-6.0" y="-6.0" width="402.0" height="856.0" rx="50" fill="#E9E7F2" stroke="#E4E2F0" stroke-width="1"/>
+<rect x="0.0" y="0.0" width="390.0" height="844.0" rx="44" fill="#F6F5FB" filter="url(#e2)"/>
+<g clip-path="url(#phone)">
+<rect x="0.0" y="0.0" width="390.0" height="844.0" rx="0" fill="#F6F5FB"/>
+<text x="32.0" y="30.0" font-size="14" font-weight="700" fill="#191A2E" text-anchor="start">9:41</text>
+<rect x="150.0" y="12.0" width="90.0" height="26.0" rx="13" fill="#000000"/>
+<rect x="330.0" y="20.0" width="24.0" height="11.0" rx="3" fill="none" stroke="#191A2E" stroke-width="1.4"/>
+<rect x="332.0" y="22.0" width="16.0" height="7.0" rx="1.5" fill="#191A2E"/>
+<text x="20.0" y="92.0" font-size="24" font-weight="800" fill="#191A2E" text-anchor="start" letter-spacing="-0.5">Messages</text>
+<rect x="266.0" y="69.0" width="66.0" height="32.0" rx="16" fill="url(#grad)"/>
+<path transform="translate(276.0,77.0) scale(0.800)" d="M10 4v12M4 10h12" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="296.0" y="90.0" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">New</text>
+<circle cx="358.0" cy="85.0" r="19" fill="url(#grad)"/>
+<circle cx="358.0" cy="85.0" r="17" fill="#FFFFFF"/>
+<circle cx="358.0" cy="85.0" r="16" fill="#6D3FE0"/>
+<text x="358.0" y="90.8" font-size="14.4" font-weight="700" fill="#FFFFFF" text-anchor="middle">AL</text>
+<rect x="0.0" y="758.0" width="390.0" height="86.0" rx="0" fill="#FFFFFF"/>
+<line x1="0.0" y1="758.0" x2="390.0" y2="758.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<path transform="translate(28.0,773.0) scale(1.100)" d="M10 4v-2M10 18v-2M4 10h-2M18 10h-2M5.6 5.6l-1.4-1.4M15.8 15.8l-1.4-1.4M5.6 14.4l-1.4 1.4M15.8 4.2l-1.4 1.4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="39.0" cy="784.0" r="4.0" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="39.0" y="818.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="middle">Today</text>
+<path transform="translate(106.0,773.0) scale(1.100)" d="M3 5h14v12h-14zM3 9h14M7 3v4M13 3v4" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="117.0" y="818.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="middle">Calendar</text>
+<path transform="translate(184.0,773.0) scale(1.100)" d="M3 3h6v6h-6zM11 3h6v6h-6zM3 11h6v6h-6zM11 11h6v6h-6z" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="195.0" y="818.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="middle">Places</text>
+<rect x="245.0" y="768.0" width="56.0" height="32.0" rx="16" fill="#EFE9FF"/>
+<path transform="translate(262.0,773.0) scale(1.100)" d="M3 4h14v10h-8l-4 3v-3h-2z" fill="none" stroke="#6D3FE0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="273.0" y="818.0" font-size="11" font-weight="700" fill="#6D3FE0" text-anchor="middle">Messages</text>
+<circle cx="351.0" cy="784.0" r="8.8" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(340.0,773.0) scale(1.100)" d="M13 7l-2 4-4 2 2-4z" fill="none" stroke="#5B5E78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="351.0" y="818.0" font-size="11" font-weight="500" fill="#5B5E78" text-anchor="middle">Discover</text>
+<rect x="130.0" y="830.0" width="130.0" height="5.0" rx="2.5" fill="#191A2E" fill-opacity="0.8"/>
+<rect x="16.0" y="116.0" width="47.8" height="32.0" rx="16.0" fill="#191A2E"/>
+<text x="39.9" y="136.7" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">All</text>
+<rect x="71.8" y="116.0" width="84.2" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<text x="114.0" y="136.7" font-size="13" font-weight="600" fill="#191A2E" text-anchor="middle">Requests</text>
+<rect x="164.1" y="116.0" width="77.0" height="32.0" rx="16.0" fill="#FFFFFF" stroke="#7D7F98" stroke-width="1"/>
+<text x="202.6" y="136.7" font-size="13" font-weight="600" fill="#191A2E" text-anchor="middle">Starred</text>
+<circle cx="44.0" cy="200.0" r="22" fill="#0F7B6C"/>
+<text x="44.0" y="207.9" font-size="19.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">BK</text>
+<text x="78.0" y="194.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">Bruno Kessler</text>
+<text x="372.0" y="194.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="end">10:04</text>
+<text x="78.0" y="216.0" font-size="13" font-weight="600" fill="#191A2E" text-anchor="start">Thursday works for me — 15:00?</text>
+<rect x="348.0" y="204.0" width="20.2" height="20.0" rx="10.0" fill="#6D3FE0"/>
+<text x="358.1" y="218.0" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<line x1="78.0" y1="238.0" x2="374.0" y2="238.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<circle cx="44.0" cy="280.0" r="22" fill="#B4540A"/>
+<text x="44.0" y="287.9" font-size="19.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">C</text>
+<text x="78.0" y="274.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">Chiara</text>
+<text x="372.0" y="274.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="end">09:41</text>
+<text x="78.0" y="296.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">The meeting room is booked.</text>
+<line x1="78.0" y1="318.0" x2="374.0" y2="318.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<circle cx="44.0" cy="360.0" r="22" fill="#00737D"/>
+<text x="44.0" y="367.9" font-size="19.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">SB</text>
+<text x="78.0" y="354.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">Studio Brighton</text>
+<text x="372.0" y="354.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="end">Wed</text>
+<text x="78.0" y="376.0" font-size="13" font-weight="600" fill="#191A2E" text-anchor="start">Two new sign-ups for Pilates</text>
+<rect x="348.0" y="364.0" width="20.2" height="20.0" rx="10.0" fill="#6D3FE0"/>
+<text x="358.1" y="378.0" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<line x1="78.0" y1="398.0" x2="374.0" y2="398.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<circle cx="44.0" cy="440.0" r="22" fill="#C2185B"/>
+<text x="44.0" y="447.9" font-size="19.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">IC</text>
+<text x="78.0" y="434.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">Inès Caradec</text>
+<text x="372.0" y="434.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="end">Tue</text>
+<text x="78.0" y="456.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Welcome! Your day pass is ready.</text>
+<line x1="78.0" y1="478.0" x2="374.0" y2="478.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+<circle cx="44.0" cy="520.0" r="22" fill="#8D5A00"/>
+<text x="44.0" y="527.9" font-size="19.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">BP</text>
+<text x="78.0" y="514.0" font-size="15" font-weight="700" fill="#191A2E" text-anchor="start">Berlin practice</text>
+<text x="372.0" y="514.0" font-size="12" font-weight="500" fill="#5B5E78" text-anchor="end">Mon</text>
+<text x="78.0" y="536.0" font-size="13" font-weight="500" fill="#5B5E78" text-anchor="start">Workshop moved to 14:00</text>
+<line x1="78.0" y1="558.0" x2="374.0" y2="558.0" stroke="#E4E2F0" stroke-width="1" stroke-linecap="round"/>
+</g></g>
+</svg>

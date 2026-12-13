@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
+import '../../helpers/record_row_action.dart';
 
 const _workspace = Workspace(
   id: 'ws-1',
@@ -45,6 +46,16 @@ Future<void> _type(WidgetTester tester, String key, String text) async {
   await tester.pump();
 }
 
+/// #4795 -- a profile's numbers: in its card's line on a phone, in their own columns at the desk.
+void _saysNumbers(Size size, String consultant, String client) {
+  if (size.width < 600) {
+    expect(find.text('Consultant $consultant, client $client'), findsOneWidget);
+  } else {
+    expect(find.text(consultant), findsOneWidget);
+    expect(find.text(client), findsOneWidget);
+  }
+}
+
 void main() {
   for (final (name, size) in [('phone', const Size(390, 844)), ('desk', const Size(1440, 900))]) {
     group('on a $name', () {
@@ -60,7 +71,7 @@ void main() {
         await _type(tester, 'export-profile-consultant', '1234567');
         await _type(tester, 'export-profile-client', '12345');
         await _tap(tester, const ValueKey('export-profile-save'));
-        expect(find.text('Consultant 1234567, client 12345'), findsOneWidget);
+        _saysNumbers(size, '1234567', '12345');
         expect((await repo.profiles('ws-1')).single.settings.clientNumber, '12345');
       });
 
@@ -85,11 +96,11 @@ void main() {
         await _tap(tester, ValueKey('export-profile-open-$id'));
         await _type(tester, 'export-profile-client', '99999');
         await _tap(tester, const ValueKey('export-profile-save'));
-        expect(find.text('Consultant 1234567, client 99999'), findsOneWidget);
+        _saysNumbers(size, '1234567', '99999');
 
-        await _tap(tester, ValueKey('export-profile-retire-$id'));
+        await tapRowAction(tester, 'export-profile', 'retire', id);
         expect((await repo.profiles('ws-1')).single.retired, isTrue);
-        await _tap(tester, ValueKey('export-profile-restore-$id'));
+        await tapRowAction(tester, 'export-profile', 'restore', id);
         expect((await repo.profiles('ws-1')).single.retired, isFalse);
       });
     });

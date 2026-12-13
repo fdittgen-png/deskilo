@@ -502,6 +502,15 @@
         "role_capabilities": {
           "type": "string_list"
         },
+        "caller_address_header": {
+          "type": "enum",
+          "description": "#4788: the one request header the installation reads a caller's address from, for the per-caller limit of directory.availability.read: cf-connecting-ip, x-forwarded-for (its last hop) or none (only the per-business ceiling applies). A server from before #4788 omits it.",
+          "values": [
+            "cf-connecting-ip",
+            "x-forwarded-for",
+            "none"
+          ]
+        },
         "operations": {
           "type": "array",
           "items": "DescriptorOperation",

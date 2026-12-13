@@ -20,7 +20,7 @@ const double kReadingColumnMaxWidth = 960;
 @visibleForTesting
 /// #3619 — every workspace route has its own measure: only the account's
 /// and the public canvases are left here.
-const List<String> kWideRoutePrefixes = ['/discover', '/me'];
+const List<String> kWideRoutePrefixes = ['/discover'];
 
 /// A prefix names a path or its children — never a longer word that merely
 /// starts with it (`/me` is Me, not `/messages` or `/members`).

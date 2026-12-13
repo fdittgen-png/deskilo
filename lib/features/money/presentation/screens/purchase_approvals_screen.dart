@@ -110,19 +110,40 @@ class _PurchaseApprovalsViewState extends ConsumerState<PurchaseApprovalsView> {
           ],
         );
 
+  /// #4866 — the pending bills this person submitted: the server leaves
+  /// them out of their queue above the single-approval amount
+  /// (decide_purchase_v1's maker/checker rule), so the page says another
+  /// approver decides them instead of that none wait. Counted only once the
+  /// whole queue is read, from the purchases the person sees.
+  String? _ownWaiting(List<PurchaseSummary> docs, PurchaseApprovalCursor? next) {
+    if (next != null) return null;
+    final queued = {for (final d in docs) d.id};
+    final seen = ref.watch(purchasesProvider(widget.workspaceId)).value ?? []; // empty-ok: unread, the sentence is left out
+    final own = seen.where(
+      (p) =>
+          p.kind == PurchaseKind.bill &&
+          p.state == PurchaseState.pending &&
+          !queued.contains(p.id),
+    );
+    return own.isEmpty ? null : context.l10n.purchaseApprovalsOwnWaiting(own.length);
+  }
+
   /// #3615 — the waiting documents as the desk's records table.
   Widget _deskBills(
     List<PurchaseSummary> docs,
     PurchaseApprovalCursor? next,
   ) {
     final l10n = context.l10n;
+    final own = _ownWaiting(docs, next);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (own != null && docs.isNotEmpty) _OwnWaiting(own),
           Expanded(
             child: PurchaseApprovalsTable(
               workspaceId: widget.workspaceId,
               docs: docs,
+              emptyText: own,
               onOpen: (id) async {
                 await showPurchaseForDecision(context, widget.workspaceId, id);
                 if (mounted) _restart();
@@ -193,14 +214,23 @@ class _PurchaseApprovalsViewState extends ConsumerState<PurchaseApprovalsView> {
     }
     final docs = [for (final page in resolved) ...page.rows];
     final next = resolved.last.next;
-    if (_desk) return _deskBills(docs, next);
+    return _desk ? _deskBills(docs, next) : _phoneBills(docs, next);
+  }
+
+  /// The waiting documents as a list, on a phone.
+  Widget _phoneBills(List<PurchaseSummary> docs, PurchaseApprovalCursor? next) {
+    final l10n = context.l10n;
+    final own = _ownWaiting(docs, next);
     return Column(
       children: [
         if (docs.isEmpty)
           EmptyState(
+            key: own == null ? null : const ValueKey('approvals-own-waiting'),
             icon: Icons.task_alt_outlined,
-            title: l10n.purchaseApprovalsEmpty,
-          ),
+            title: own ?? l10n.purchaseApprovalsEmpty,
+          )
+        else if (own != null)
+          _OwnWaiting(own),
         for (final p in docs)
           ListTile(
             key: ValueKey('approval-${p.id}'),
@@ -225,6 +255,20 @@ class _PurchaseApprovalsViewState extends ConsumerState<PurchaseApprovalsView> {
       ],
     );
   }
+}
+
+/// #4866 — the line naming the person's own bills that wait for another
+/// approver.
+class _OwnWaiting extends StatelessWidget {
+  const _OwnWaiting(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    key: const ValueKey('approvals-own-waiting'),
+    padding: AppSpacing.mdAll,
+    child: Text(text),
+  );
 }
 
 /// The former queue also exposed RLS-visible pending receipts. This separate

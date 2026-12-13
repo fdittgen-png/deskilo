@@ -84,5 +84,7 @@
   "eInvoiceInboxRejected": "Rechazada.",
   "@eInvoiceInboxRejected": {
     "description": "#2358 supplier e-invoice inbox"
-  }
+  },
+  "eInvoiceInboxUnknownCurrency": "DesKilo no conoce la moneda de la factura, por lo que no puede leer sus importes.",
+  "eInvoiceInboxTooManyDecimals": "Un importe ({field}) tiene más decimales de los que permite su moneda; no se ha redondeado."
 }

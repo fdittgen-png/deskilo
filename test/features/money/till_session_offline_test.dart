@@ -14,20 +14,12 @@ import 'package:deskilo/features/money/presentation/till_offline_mode.dart';
 import 'package:deskilo/features/money/presentation/till_session.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
-
-class _Mem implements OfflineStore {
-  String? text;
-  @override
-  Future<String?> read() async => text;
-  @override
-  Future<void> write(String json) async => text = json;
-  @override
-  Future<void> wipe() async => text = null;
-}
+import '../../helpers/offline_store_faults.dart';
 
 class _Server implements TillPort, TillOfflinePort {
   bool down = false;
   Exception? refuseSync;
+  String? lostSession;
   final Set<int> refuseSeq = {};
   final List<OfflineSale> received = [];
 
@@ -67,7 +59,7 @@ class _Server implements TillPort, TillOfflinePort {
 
   @override
   Future<OfflineSyncAnswer> sync(String workspaceId, {required String sessionId, required DateTime offlineSince, required List<OfflineSale> sales, required int minorDigits}) async {
-    if (down) throw StateError('no connection');
+    if (down || sessionId == lostSession) throw StateError('no connection');
     if (refuseSync case final e?) throw e;
     received.addAll(sales);
     return OfflineSyncAnswer(
@@ -89,9 +81,9 @@ void main() {
   final t0 = DateTime.utc(2026, 11, 24, 7);
   var n = 0;
 
-  Future<({TillSession session, _Server server, _Mem store, TillOfflineQueue queue})> make({bool offline = true}) async {
+  Future<({TillSession session, _Server server, FaultyOfflineStore store, TillOfflineQueue queue})> make({bool offline = true}) async {
     final server = _Server();
-    final store = _Mem();
+    final store = FaultyOfflineStore();
     final queue = TillOfflineQueue(store: store, newRequestId: () => 'id-${++n}');
     final session = TillSession(port: server, workspaceId: 'w', requestIds: () => 'req-${++n}', callTimeout: const Duration(seconds: 1))..tillId = 'till-1';
     if (offline) {
@@ -196,7 +188,7 @@ void main() {
     expect(status.waiting, 0);
     expect(x.server.received.map((s) => s.seq), [1, 2]);
     expect(status.report!.accepted, 1);
-    expect(status.report!.refused.single.reason, 'price');
+    expect(status.report!.sessions.single.refused.single.reason, 'price');
     x.session.dismissOfflineReport();
     expect(x.session.offline.value.report, isNull);
   });
@@ -214,8 +206,35 @@ void main() {
     final status = x.session.offline.value;
     expect(status.active, false);
     expect(status.waiting, 1);
-    expect(status.report!.failure, isA<PostgrestException>());
+    expect(status.report!.sessions.single.failure, isA<PostgrestException>());
     expect(status.report!.kept, 1);
+  });
+
+  test('#4941 a session whose send gets no answer keeps the till offline, and the other session\'s answer is shown and kept until read', () async {
+    final x = await make();
+    // a sale of an earlier session of this device waits beside the current one
+    await x.queue.goOffline(sessionId: 'sess-0', now: t0);
+    await x.queue.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '1')], cashGivenMinor: 120, now: t0);
+    x.server.down = true;
+    await ring(x.session, bread);
+    await x.session.payCash(120);
+    x.session.next();
+    x.server
+      ..down = false
+      ..lostSession = 'sess-0';
+    await x.session.reconnect();
+    final status = x.session.offline.value;
+    expect(status.active, true, reason: 'a session still without an answer keeps the till offline');
+    expect(status.waiting, 1);
+    final sessions = status.report!.sessions;
+    expect(sessions.map((s) => s.sessionId), ['sess-0', 'sess-1']);
+    expect(sessions.first.failure, isA<StateError>());
+    expect(sessions.first.kept, 1);
+    expect(sessions.last.acceptedCount, 1);
+    expect(x.queue.unread.single.sessionId, 'sess-1');
+    x.session.dismissOfflineReport();
+    await pumpEventQueue();
+    expect(x.queue.unread, isEmpty);
   });
 
   test('a basket in progress when the connection returns is priced again by the server', () async {
@@ -230,7 +249,7 @@ void main() {
 
   test('a store that cannot be read stops offline selling: the pricing fails as it did, and recovery drops the store', () async {
     final x = await make();
-    x.store.text = '{"v": 9}';
+    x.store.text = 'not the offline state'; // #4962: a newer app's state is never discarded; text that is not ours is
     final fresh = TillOfflineQueue(store: x.store, newRequestId: () => 'id-${++n}');
     final session = TillSession(port: x.server, workspaceId: 'w', requestIds: () => 'req-${++n}')..tillId = 'till-1';
     addTearDown(session.dispose);
@@ -252,5 +271,62 @@ void main() {
     await ring(x.session, bread);
     expect(x.session.offline.value.active, false);
     expect(x.session.state.value.problem, isNotNull);
+  });
+
+  // #4939 -- a basket the offline sale cannot carry as it is never goes offline as something else: it waits for the connection
+  group('a basket that needs the connection (#4939)', () {
+    const lot = TillLot(id: 'lot-1', code: 'L1', quantity: '10');
+    final cases = <String, Future<void> Function(TillSession s)>{
+      'a deposit brought back': (s) => s.addReturn(itemId: 'bread', name: 'Baguette', unit: 'piece'),
+      'a discount': (s) => s.setPricing(0, discount: '10'),
+      'a price of its own': (s) => s.setPricing(0, price: '0.80', reason: 'stale'),
+      'a lot': (s) => s.setLot(0, lot),
+      'a named piece': (s) => s.addPiece(itemId: 'bread', name: 'Baguette', unit: 'piece', tag: 'P-1', twice: 'twice'),
+      'a customer': (s) => s.setCustomer(const TillCustomer(id: 'm-1', name: 'Ada')),
+      'a note': (s) => s.setNote('for the party'),
+    };
+    for (final MapEntry(key: what, value: change) in cases.entries) {
+      test('$what, when the pricing gets no answer: no charge, no sale, nothing kept; back online it is priced as it was', () async {
+        final x = await make();
+        await ring(x.session, bread);
+        expect(x.session.state.value.draft, isNotNull);
+        x.server.down = true;
+        await change(x.session);
+        final state = x.session.state.value;
+        expect(state.problem, isA<TillNeedsConnection>(), reason: what);
+        expect(state.draft, isNull, reason: 'nothing to pay');
+        expect(state.sold, isNull);
+        expect(x.session.offline.value.active, false, reason: 'the till does not sell this offline');
+        await x.session.payCash(1000);
+        expect(x.session.state.value.sold, isNull);
+        expect(x.queue.pendingCount, 0, reason: 'no sale is kept on the device');
+        final kept = x.session.state.value.lines;
+
+        x.server.down = false;
+        await x.session.retry();
+        expect(x.session.state.value.draft, isNotNull, reason: 'priced online, as it was');
+        expect(x.session.state.value.lines, kept);
+        expect(x.session.state.value.lines.any((l) => l.returned), what == 'a deposit brought back');
+      });
+    }
+
+    test('offline already, a line it cannot carry is refused by name and the basket stays; a plain sale still goes', () async {
+      final x = await make();
+      x.server.down = true;
+      await ring(x.session, bread);
+      expect(x.session.offline.value.active, true);
+      await x.session.setPricing(0, discount: '10');
+      expect(x.session.state.value.problem, isA<TillNeedsConnection>().having((p) => p.line, 'line', 'Baguette'));
+      expect(x.session.state.value.draft, isNull);
+      await x.session.payCash(500);
+      expect(x.queue.pendingCount, 0);
+      await x.session.setPricing(0);
+      expect(x.session.state.value.draft, isNotNull, reason: 'the plain line sells offline again');
+      await x.session.payCash(120);
+      expect(x.queue.pendingCount, 1);
+      x.server.down = false;
+      await x.session.reconnect();
+      expect(x.server.received, hasLength(1), reason: 'an ordinary cash sale is sent exactly once');
+    });
   });
 }

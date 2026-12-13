@@ -35,7 +35,17 @@ InvoiceLine requireFrozenLine(InvoiceLine line, int index) {
 /// A line of a sent revision as the server froze it: its words are `label`,
 /// and its quantity, unit and price are the exact facts of its `commercial`
 /// member (see [requireFrozenLine]); a text line reads as its label alone.
-StandaloneLine frozenQuoteLine(InvoiceLine line) {
+/// #4996 -- each line's number by its identity, as the reader answers it beside the frozen lines (`line_numbers`).
+Map<String, String> lineNumbersOf(JsonReader r) => switch (r.raw('line_numbers')) {
+  final Map<String, Object?> m => {
+    for (final e in m.entries)
+      if (e.value is String) e.key: e.value! as String,
+  },
+  _ => const {},
+};
+
+/// [numbers] gives the line its number by its identity (#4996); a line not named there carries none.
+StandaloneLine frozenQuoteLine(InvoiceLine line, {Map<String, String> numbers = const {}}) {
   final facts = line.commercial;
   if (facts is! CommercialLineV1) {
     return StandaloneLine(
@@ -61,6 +71,7 @@ StandaloneLine frozenQuoteLine(InvoiceLine line) {
     itemId: facts.itemId.isEmpty ? null : facts.itemId,
     // #4544 -- and the variant it sells
     variantId: facts.variantId.isEmpty ? null : facts.variantId,
+    lineNo: numbers[facts.lineId],
   );
 }
 

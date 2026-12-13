@@ -20,6 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:markdown_widget/markdown_widget.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import '../../helpers/mock_providers.dart';
@@ -120,7 +121,7 @@ void main() {
         .state<ScrollableState>(
           find
               .descendant(
-                of: find.byType(HelpScreen),
+                of: find.byType(MarkdownWidget),
                 matching: find.byType(Scrollable),
               )
               .first,
@@ -149,7 +150,7 @@ void main() {
         .state<ScrollableState>(
           find
               .descendant(
-                of: find.byType(HelpScreen),
+                of: find.byType(MarkdownWidget),
                 matching: find.byType(Scrollable),
               )
               .first,

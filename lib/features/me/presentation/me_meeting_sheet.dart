@@ -3,11 +3,15 @@
 // #4735 M3 -- a meeting from the person's calendar, as they may see it (me_meeting_v1): when and where, who organises
 // it, and its guests (the organiser sees every guest's answer; a guest sees the others whose name they may see, the
 // rest as a number). A guest accepts or declines it; its organiser changes it or calls it off.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/shortcuts/app_shortcuts.dart';
+import '../../../core/shortcuts/shortcut_scope.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/guarded.dart';
@@ -70,7 +74,7 @@ class _MeetingBody extends ConsumerWidget {
     final format = personalFormatOf(context);
     final m = meeting;
     final text = Theme.of(context).textTheme;
-    return ListView(
+    final list = ListView(
       key: const ValueKey('me-meeting'),
       shrinkWrap: true,
       padding: AppSpacing.mdAll,
@@ -110,6 +114,27 @@ class _MeetingBody extends ConsumerWidget {
           Padding(padding: const EdgeInsets.only(top: AppSpacing.md), child: _actions(context, ref, l10n)),
       ],
     );
+    if (m.mine) return list;
+    // #4921 S8 -- an invitation's keys: E accepts it, X declines it
+    return ShortcutScope(
+      handlers: {
+        if (_acceptable) AppShortcutId.doItem: () => _accept(context, ref),
+        AppShortcutId.declineItem: () => _decline(context, ref),
+      },
+      child: Focus(autofocus: true, skipTraversal: true, child: list),
+    );
+  }
+
+  /// Whether the guest may accept it now: not called off, not accepted yet.
+  bool get _acceptable => !m.cancelled && m.answer != MeMeetingAnswer.accepted;
+
+  void _accept(BuildContext context, WidgetRef ref) =>
+      unawaited(_do(context, ref, 'meeting accept failed', (c) => c.accept(meeting.id)));
+
+  Future<void> _decline(BuildContext context, WidgetRef ref) async {
+    final done = await _do(context, ref, 'meeting decline failed', (c) => c.decline(meeting.id));
+    // a meeting declined leaves the person's calendar
+    if (done && context.mounted) Navigator.of(context).pop();
   }
 
   Widget _actions(BuildContext context, WidgetRef ref, AppLocalizations l10n) => Wrap(
@@ -166,18 +191,12 @@ class _MeetingBody extends ConsumerWidget {
             if (!m.cancelled)
               FilledButton(
               key: const ValueKey('me-meeting-accept'),
-              onPressed: m.answer == MeMeetingAnswer.accepted
-                  ? null
-                  : () => _do(context, ref, 'meeting accept failed', (c) => c.accept(meeting.id)),
+              onPressed: _acceptable ? () => _accept(context, ref) : null,
               child: Text(l10n.meMeetingAccept),
             ),
             OutlinedButton(
               key: const ValueKey('me-meeting-decline'),
-              onPressed: () async {
-                final done = await _do(context, ref, 'meeting decline failed', (c) => c.decline(meeting.id));
-                // a meeting declined leaves the person's calendar
-                if (done && context.mounted) Navigator.of(context).pop();
-              },
+              onPressed: () => unawaited(_decline(context, ref)),
               child: Text(l10n.meMeetingDecline),
             ),
           ],

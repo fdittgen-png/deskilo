@@ -36,4 +36,5 @@ final heldUsesProvider = FutureProvider.autoDispose
           .watch(useCatalogueRepositoryProvider)
           .held(key.workspaceId, key.memberId),
       retry: (_, _) => null,
+      name: 'heldUsesProvider',
     );
