@@ -7369,6 +7369,28 @@ Sie stellen einem Mitglied einen Monat in Rechnung.
 
 **Siehe auch:** [Monatsabschluss-Assistent](#der-monatsabschluss-assistent)
 
+<!-- anchor: user.invoicing.projects -->
+### Ein Projekt einer Leistungskategorie zuordnen
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie ordnen ein Kundenprojekt einer Ihrer Leistungskategorien zu, damit Projekte und Leistungen gleich gruppiert werden.
+
+**Schritte**
+
+1. Öffnen Sie [Projekte](https://fdittgen-png.github.io/deskilo/#/projects) und tippen Sie auf **Neues Projekt**.
+2. Wählen Sie die **Kategorie** unter Ihren Leistungskategorien, dann den Kunden und die Daten.
+3. Tippen Sie auf **Speichern**.
+
+**Gut zu wissen**
+
+- Die Liste ist Ihre eigene: Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Leistungskategorien**, um eine hinzuzufügen oder umzubenennen. Ein neuer Name erscheint bei jedem Projekt, das ihr zugeordnet ist.
+- Eine stillgelegte Kategorie wird für ein neues Projekt nicht angeboten.
+- Ein Projekt, das angelegt wurde, bevor Kategorien gewählt wurden, behält die Worte, die es erhalten hat. Sind diese Worte der Name einer Ihrer Kategorien, wird das Projekt ihr zugeordnet; sonst zeigt es seine Worte, gefolgt von „keine Kategorie“.
+- Können die Kategorien nicht gelesen werden, sagt die Auswahl es, und das Projekt kann erst gespeichert werden, wenn sie gelesen sind.
+
+**Siehe auch:** [Eine Rechnung ausstellen](#eine-rechnung-ausstellen)
+
 <!-- anchor: user.invoicing.open -->
 ### Eine Rechnung verfolgen
 

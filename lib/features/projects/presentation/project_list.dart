@@ -60,7 +60,7 @@ class ProjectList extends ConsumerWidget {
   String _line(AppLocalizations l10n, Project p) {
     final parts = projectLineParts(l10n, p, customers);
     return l10n.projectsListLine(
-      p.category,
+      projectCategoryText(l10n, p),
       parts.customer,
       p.starts,
       parts.ends,

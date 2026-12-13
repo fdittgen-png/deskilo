@@ -50293,11 +50293,23 @@ abstract class AppLocalizations {
   /// **'Projects'**
   String get projectsButton;
 
+  /// A project whose category text, kept from before, names none of the service categories.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} · not a category'**
+  String projectsCategoryNotListed(String category);
+
   /// Shown when a project change was not confirmed by the server.
   ///
   /// In en, this message translates to:
   /// **'Could not confirm changes. Check dates, permissions and rates, then refresh.'**
   String get projectsChangeRefused;
+
+  /// Shown under the category picker of a project when none is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a category'**
+  String get projectsChooseCategory;
 
   /// Shown under the customer picker of a project when none is chosen.
   ///
@@ -59465,6 +59477,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No category yet.'**
   String get serviceCategoriesEmpty;
+
+  /// service categories: shown under a category picker when the categories could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The service categories could not be read.'**
+  String get serviceCategoriesReadFailed;
 
   /// #4529 service categories: serviceCategoriesSubtitle
   ///

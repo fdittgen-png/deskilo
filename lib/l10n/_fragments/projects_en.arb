@@ -344,5 +344,18 @@
   "projectsChooseSupplier": "Select a supplier",
   "@projectsChooseSupplier": {
     "description": "Shown under the supplier picker of a purchase or partner when none is chosen."
+  },
+  "projectsChooseCategory": "Select a category",
+  "@projectsChooseCategory": {
+    "description": "Shown under the category picker of a project when none is chosen."
+  },
+  "projectsCategoryNotListed": "{category} · not a category",
+  "@projectsCategoryNotListed": {
+    "description": "A project whose category text, kept from before, names none of the service categories.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
   }
 }

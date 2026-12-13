@@ -41583,9 +41583,22 @@
   "@projectsButton": {
     "description": "Projects button on the calendar and the quotes list; opens the freelance projects."
   },
+  "projectsCategoryNotListed": "{category} · not a category",
+  "@projectsCategoryNotListed": {
+    "description": "A project whose category text, kept from before, names none of the service categories.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "projectsChangeRefused": "Could not confirm changes. Check dates, permissions and rates, then refresh.",
   "@projectsChangeRefused": {
     "description": "Shown when a project change was not confirmed by the server."
+  },
+  "projectsChooseCategory": "Select a category",
+  "@projectsChooseCategory": {
+    "description": "Shown under the category picker of a project when none is chosen."
   },
   "projectsChooseCustomer": "Select a customer",
   "@projectsChooseCustomer": {
@@ -48802,6 +48815,10 @@
   "serviceCategoriesEmpty": "No category yet.",
   "@serviceCategoriesEmpty": {
     "description": "#4529 service categories: serviceCategoriesEmpty"
+  },
+  "serviceCategoriesReadFailed": "The service categories could not be read.",
+  "@serviceCategoriesReadFailed": {
+    "description": "service categories: shown under a category picker when the categories could not be read"
   },
   "serviceCategoriesSubtitle": "The categories the services are listed under",
   "@serviceCategoriesSubtitle": {

@@ -32046,8 +32046,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsButton => 'Projets';
 
   @override
+  String projectsCategoryNotListed(String category) {
+    return '$category · pas une catégorie';
+  }
+
+  @override
   String get projectsChangeRefused =>
       'Impossible de confirmer les modifications. Vérifiez les dates, les droits et les tarifs, puis actualisez.';
+
+  @override
+  String get projectsChooseCategory => 'Sélectionnez une catégorie';
 
   @override
   String get projectsChooseCustomer => 'Sélectionnez un client';
@@ -37789,6 +37797,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get serviceCategoriesEmpty => 'Aucune catégorie pour l’instant.';
+
+  @override
+  String get serviceCategoriesReadFailed =>
+      'Les catégories de services n’ont pas pu être lues.';
 
   @override
   String get serviceCategoriesSubtitle =>
