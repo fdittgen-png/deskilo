@@ -3771,6 +3771,7 @@ const Set<String> uiKeys = {
   'project-remove-confirm',
   'project-time-problem',
   'projects-all',
+  'projects-back',
   'projects-button',
   'projects-new',
   'projects-refresh',
