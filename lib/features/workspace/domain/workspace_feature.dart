@@ -105,8 +105,8 @@ enum WorkspaceFeature {
   /// #802 — the subscription invoice, raised BEFORE the month it pays for. Off, the fee stays on the whole-month invoice as it always was.
   subscriptionInvoices,
 
-  /// #802 — the end-of-month invoice for what the month actually cost
-  /// beyond the subscription. Off, the extras stay on the whole-month invoice.
+  /// #802 — the end-of-month invoice for what the month actually cost beyond the subscription. Off, the extras stay on the
+  /// whole-month invoice.
   usageInvoices,
 
   /// #804 — several open invoices regrouped into one the member pays, the originals kept and traceable.
@@ -124,9 +124,8 @@ enum WorkspaceFeature {
   /// OFF keeps the server's after-the-fact refusals.
   bookingGate,
 
-  /// #818 — the Calendar tab as three views (agenda, week, month) with
-  /// per-day markers, closed days, relative day headers and the due
-  /// dates. OFF keeps the plain day/range selector over the feed.
+  /// #818 — the Calendar tab as three views (agenda, week, month) with per-day markers, closed days, relative day
+  /// headers and the due dates. OFF keeps the plain day/range selector over the feed.
   calendarViews,
 
   /// #821 — the Messages tab reworked: one inbox bar with All / Unread /
@@ -465,7 +464,8 @@ enum WorkspaceFeature {
   salesOrders,
   useCatalogue,
   performanceTraces,
-  availabilitySearch, sessionNotices;
+  availabilitySearch,
+  sessionNotices;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

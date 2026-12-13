@@ -405,12 +405,16 @@ void main() {
     // A type only the two finance rights read (a payment, a service
     // charge): a quota is also manageReservations', an expense
     // approveExpenses'.
-    bool finance(WorkspaceEvent e) => eventTypeViewPermissions(e.type.dbName)
-        .difference({
-          WorkspacePermission.viewFinances,
-          WorkspacePermission.issueInvoices,
-        })
-        .isEmpty;
+    // A type nobody but its own person reads (#3639's session notices) is
+    // no finance type: its reader set is empty, not the finance rights.
+    bool finance(WorkspaceEvent e) {
+      final readers = eventTypeViewPermissions(e.type.dbName);
+      return readers.isNotEmpty &&
+          readers.difference({
+            WorkspacePermission.viewFinances,
+            WorkspacePermission.issueInvoices,
+          }).isEmpty;
+    }
 
     test('an administrator explicitly without viewFinances and '
         'issueInvoices reads nobody else\'s payment events nor their '
