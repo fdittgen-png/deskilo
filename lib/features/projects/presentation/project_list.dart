@@ -34,8 +34,8 @@ class ProjectList extends StatelessWidget {
       children: [
         for (final p in book.projects)
           Card(
-            key: ValueKey('project-${p.id}'),
             child: ListTile(
+              key: ValueKey('project-${p.id}'),
               leading: const Icon(Icons.folder_outlined),
               title: Text(p.title),
               subtitle: Text(_line(l10n, p)),

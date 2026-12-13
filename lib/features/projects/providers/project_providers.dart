@@ -19,17 +19,17 @@ final projectCommandProvider = Provider<ProjectCommand>((ref) {
   );
 });
 
-final projectRepositoryProvider = Provider<ProjectRepository>(
+final _projectRepositoryProvider = Provider<ProjectRepository>(
   (ref) => ProjectRepository(ref.watch(projectCommandProvider)),
 );
 
 /// The projects and entries of one workspace.
 final projectBookProvider = FutureProvider.autoDispose
     .family<ProjectBook, String>(
-      (ref, workspace) => ref.watch(projectRepositoryProvider).book(workspace),
+      (ref, workspace) => ref.watch(_projectRepositoryProvider).book(workspace),
     );
 
 /// What a person does with the projects.
 final projectActionsProvider = Provider<ProjectActions>(
-  (ref) => ProjectActions(ref.watch(projectRepositoryProvider)),
+  (ref) => ProjectActions(ref.watch(_projectRepositoryProvider)),
 );
