@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../money/providers/billing_customer_providers.dart';
+import '../../money/providers/supplier_providers.dart';
 import '../domain/project.dart';
 
 /// The names the projects show for the ids they hold: the active billing
@@ -19,6 +22,25 @@ class ProjectContacts {
   /// Supplier name by supplier id.
   final Map<String, String> suppliers;
   final bool partial;
+}
+
+/// The names the projects of [workspaceId] show, watched by [ref]: the list
+/// and an open project read them the same way.
+ProjectContacts watchProjectContacts(WidgetRef ref, String workspaceId) {
+  final customers = ref.watch(billingCustomersProvider(workspaceId));
+  final vendors = ref.watch(suppliersProvider(workspaceId));
+  return ProjectContacts(
+    customers: {
+      for (final c in [...?customers.value])
+        if (!c.archived) c.subjectId: c.displayName,
+    },
+    suppliers: {
+      for (final s in [...?vendors.value])
+        if (s.isActive) s.id: s.name,
+    },
+    // #4414 kept: names are optional on these pages; they say some are missing
+    partial: customers.hasError || vendors.hasError,
+  );
 }
 
 /// What a person can do with an entry of the open project.

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // What a person does with the projects of a workspace: file or change a
-// project, file an entry, turn an event into time, bill an entry, remove it, open its draft.
+// project, file an entry, turn an event into time, bill an entry, remove it, open its draft, invoice the project.
 // Each is the server's decision; a refusal is thrown to the caller.
 import '../data/project_repository.dart';
 import '../domain/project.dart';
@@ -36,6 +36,10 @@ class ProjectActions {
   /// Removes [entry], which no document was made from yet.
   Future<void> remove(String workspace, ProjectEntry entry) =>
       _repository.remove(workspace, entry);
+
+  /// One sales draft of the open time and sales of [project], to review in the invoice editor.
+  Future<ProjectDraftOpening> invoice(String workspace, String project) =>
+      _repository.invoice(workspace, project);
 
   /// The sales draft of [entry], or the invoice it was issued as.
   Future<ProjectDraftOpening> draft(String workspace, ProjectEntry entry) =>

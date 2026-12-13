@@ -21,6 +21,7 @@ import '../domain/counter_till.dart';
 import 'counter_readiness_panel.dart';
 import 'till_counter.dart' show TillScanReader;
 import 'till_gates.dart';
+import 'till_invoice_payment_task.dart';
 
 export 'till_counter.dart' show TillScanReader;
 
@@ -52,6 +53,8 @@ class TillScreen extends ConsumerWidget {
             icon: const Icon(Icons.receipt_long_outlined),
             onPressed: () => context.push(Routes.tillReceipts),
           ),
+          // #4970 -- a customer pays an invoice already issued
+          if (workspaceId != null) TillPayInvoiceAction(workspaceId: workspaceId, currency: currency),
           if (workspaceId != null)
             IconButton(
               key: const ValueKey('till-readiness'),

@@ -52,6 +52,7 @@ int run(List<String> args) {
   final manifest = parseManifest(File(manifestPath).readAsStringSync());
   final RunResult run;
   final Row suite;
+  var notInScope = const <String>{};
   if (sharded) {
     final ShardPlan plan;
     try {
@@ -64,6 +65,10 @@ int run(List<String> args) {
       return 1;
     }
     final merged = readMerged(plan, shardsDir);
+    notInScope = {
+      for (final s in plan.shards)
+        if (s.skippedByScope) ...s.files,
+    };
     run = merged.run;
     final single = suiteRow(run, exitCode: merged.exitCode);
     suite = Row(single.name, single.outcome, '${single.evidence} [${merged.summary}]');
@@ -72,7 +77,7 @@ int run(List<String> args) {
     run = readRun(stream);
     suite = suiteRow(run, exitCode: exitCode!);
   }
-  final rows = [suite, ...deriveRows(manifest, run, job: 'code')];
+  final rows = [suite, ...deriveRows(manifest, run, job: 'code', notInScope: notInScope)];
   File(out)
     ..parent.createSync(recursive: true)
     ..writeAsStringSync('${rows.map((r) => r.psv).join('\n')}\n');

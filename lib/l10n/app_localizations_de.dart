@@ -3745,9 +3745,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get biEditorChangeFigure => 'Ändern';
 
   @override
-  String get biEditorChooseFigure => 'Kennzahl wählen';
-
-  @override
   String get biEditorClose => 'Editor schließen';
 
   @override
@@ -7106,6 +7103,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kurse und Unterricht: Yoga, Tanz, Musik, Kunst.';
 
   @override
+  String get businessKindFlagsMoved =>
+      'Nichts wurde gespeichert: Die Funktionen haben sich geändert, seit Sie dies geöffnet haben. Sehen Sie sich die Auswahl erneut an und bestätigen Sie sie.';
+
+  @override
   String get businessKindHidesNeverDeletes =>
       'Eine Funktion auszuschalten blendet sie aus; nichts wird gelöscht, und wieder eingeschaltet zeigt sie alles wie zuvor.';
 
@@ -8251,6 +8252,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie haben diese Zahlung zurückgezogen. Wählen Sie die Rechnungen erneut aus, um sie zu bezahlen.';
 
   @override
+  String get classAddToCalendar => 'Zu meinem Kalender hinzufügen';
+
+  @override
   String get classAudienceLabel => 'Sichtbar für';
 
   @override
@@ -8263,7 +8267,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get classAudienceRegistered => 'Alle Deskilo-Konten';
 
   @override
+  String get classBookedTitle => 'Ihr Platz ist gebucht';
+
+  @override
+  String classBookedZone(String zone) {
+    return 'Zeiten in der Zeitzone des Betriebs ($zone)';
+  }
+
+  @override
   String get classDirectoryEmpty => 'Keine bevorstehenden Kurse.';
+
+  @override
+  String classFilterChosen(String filter, String value) {
+    return '$filter: $value';
+  }
+
+  @override
+  String get classFilterNone => 'Kein Kurs passt zu diesen Filtern.';
 
   @override
   String get classNeedsConsent =>
@@ -9959,6 +9979,33 @@ class AppLocalizationsDe extends AppLocalizations {
   String get demoExamplesTitle => 'Oder mit einem Beispiel beginnen';
 
   @override
+  String get demoNameBakeryCounter => 'Bäckertheke';
+
+  @override
+  String get demoNameBoardroom => 'Konferenzraum';
+
+  @override
+  String get demoNameFirstFloor => 'Erster Stock';
+
+  @override
+  String get demoNameFrontCounter => 'Ladentheke';
+
+  @override
+  String get demoNameGroundFloor => 'Erdgeschoss';
+
+  @override
+  String get demoNameMainRoom => 'Hauptraum';
+
+  @override
+  String get demoNameMarketStall => 'Marktstand';
+
+  @override
+  String get demoNameParking => 'Parkplätze';
+
+  @override
+  String get demoNameWindowDesk => 'Fensterplatz';
+
+  @override
   String get demoNewVersion =>
       'Seit dem Öffnen dieser Seite wurde eine neue Version von DesKilo veröffentlicht. Laden Sie die Seite neu, um die Demo zu öffnen.';
 
@@ -10574,7 +10621,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get devicePairingScanToConnect =>
-      'Um dieses Gerät zu verbinden, scannen Sie seinen QR-Code.';
+      'Der eingegebene Code zeigt nur, um welches Terminal es sich handelt. Um es zu verbinden, scannen Sie den QR-Code auf dem Bildschirm des Terminals mit der Kamera oben: Halten Sie dazu die BOOT-Taste des Terminals 3 Sekunden gedrückt.';
 
   @override
   String get devicePairingSeatNoPlace => 'Platzanzeige: kein Platz gewählt';
@@ -10618,7 +10665,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'Dieses Terminal verbindet sich per USB, über die App auf dem Computer, an den es angeschlossen ist. Diese Verbindung wird gerade gebaut: Bis dahin wird kein Verbindungscode vergeben, da das Terminal ihn nicht verwenden könnte.';
+      'Dieses Terminal hat kein WLAN: Es erreicht Ihr Unternehmen über einen Computer. Stecken Sie es an einen Computer, auf dem DesKilo geöffnet ist, und tippen Sie dort unter Geräte bei Terminals an diesem Computer auf Über diesen Computer verbinden. Verbinden Sie es dann hier wie jedes Terminal.';
 
   @override
   String get devicePairingWithdraw => 'Code zurückziehen';
@@ -13008,6 +13055,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine von Ihnen gebuchte Einheit wurde abgesagt';
 
   @override
+  String get eventSessionMoved =>
+      'Eine von Ihnen gebuchte Einheit wurde verlegt: Ihr Platz bleibt Ihnen';
+
+  @override
   String get eventSessionPaidBack =>
       'was dafür bezahlt wurde, erhalten Sie zurück';
 
@@ -13188,6 +13239,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Einheit abgesagt';
+
+  @override
+  String get eventTypeSessionMoved => 'Einheit verlegt';
 
   @override
   String get eventTypeSessionPlaceOffered => 'Platz von der Warteliste';
@@ -21576,6 +21630,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoicingActionRemind => 'Mahnen';
 
   @override
+  String invoicingAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Rechnungen warten auf Prüfung: Was darauf noch offen ist, ist in diesen Beträgen nicht enthalten.',
+      one:
+          '$count Rechnung wartet auf Prüfung: Was darauf noch offen ist, ist in diesen Beträgen nicht enthalten.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingCaughtUp => 'Alles ist erledigt.';
 
   @override
@@ -29230,6 +29297,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get overviewTitle => 'Überblick';
 
   @override
+  String get overviewToday => 'Heute';
+
+  @override
+  String get overviewTodayAll => 'Alle';
+
+  @override
+  String get overviewTodayBookings => 'Buchungen heute';
+
+  @override
+  String get overviewTodayNoBookings => 'Heute keine weiteren Buchungen.';
+
+  @override
+  String get overviewTodaySomeone => 'Ein Mitglied';
+
+  @override
   String get overviewUnavailable => 'Nicht verfügbar';
 
   @override
@@ -32210,14 +32292,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get projectsAll => 'Alle Projekte';
-
-  @override
   String get projectsAmount =>
       'Verwenden Sie einen positiven Betrag mit höchstens zwei Nachkommastellen';
-
-  @override
-  String get projectsButton => 'Projekte';
 
   @override
   String projectsCategoryNotListed(String category) {
@@ -32244,6 +32320,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsChooseSupplier => 'Wählen Sie einen Lieferanten';
 
   @override
+  String get projectsColPeriod => 'Zeitraum';
+
+  @override
   String get projectsContactsPartial =>
       'Einige Kontakte konnten nicht geladen werden.';
 
@@ -32259,6 +32338,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsEditProject => 'Projekt bearbeiten';
+
+  @override
+  String get projectsEmpty => 'Noch keine Projekte.';
 
   @override
   String get projectsEndHelper =>
@@ -32332,6 +32414,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsFieldWorkType => 'Tätigkeit';
 
   @override
+  String get projectsGone => 'Dieses Projekt existiert nicht mehr.';
+
+  @override
   String projectsHeaderLine(
     String customer,
     String category,
@@ -32340,6 +32425,9 @@ class AppLocalizationsDe extends AppLocalizations {
   ) {
     return '$customer · $category · $starts → $ends';
   }
+
+  @override
+  String get projectsInvoice => 'Zeit und Verkäufe abrechnen';
 
   @override
   String get projectsKindEvent => 'Termin';
@@ -32371,6 +32459,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsLogTime => 'Als abrechenbare Zeit erfassen';
+
+  @override
+  String get projectsMenu => 'Projekte';
 
   @override
   String get projectsNew => 'Neues Projekt';
@@ -34673,6 +34764,26 @@ class AppLocalizationsDe extends AppLocalizations {
       'Waren können hier nicht verkauft oder zurückgenommen werden: Das Warenbuch ist aus, oder es gibt keinen Ort, von dem sie genommen oder an den sie zurückgelegt werden.';
 
   @override
+  String get refusalCounterInvoiceAboveDue =>
+      'Der Betrag ist höher als der offene Betrag dieser Rechnung. Nichts wurde angenommen.';
+
+  @override
+  String get refusalCounterInvoiceClosed =>
+      'Diese Rechnung ist storniert oder durch eine andere beglichen. Nichts wurde angenommen.';
+
+  @override
+  String get refusalCounterInvoiceCurrency =>
+      'Diese Rechnung ist in einer anderen Währung als die Kasse. Nichts wurde angenommen.';
+
+  @override
+  String get refusalCounterInvoiceNothingDue =>
+      'Auf dieser Rechnung ist nichts mehr offen. Nichts wurde angenommen.';
+
+  @override
+  String get refusalCounterInvoiceOther =>
+      'Diese Rechnung gehört nicht zu diesem Unternehmen. Nichts wurde angenommen.';
+
+  @override
   String get refusalCounterNotOpen =>
       'Dieser Beleg ist kein offener Entwurf mehr, oder für denselben Verkauf wurde schon ein Beleg ausgestellt.';
 
@@ -34796,6 +34907,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Gebuchte Sitzungen bleiben vorerst, wie sie sind: Verschieben oder Absagen kommt mit den Nachrichten an die Gebuchten.';
 
   @override
+  String get refusalSessionBookedMoveRemoved =>
+      'Ein aus dem Stundenplan genommener Kurs kann nicht mit den Gebuchten verlegt werden: Lassen Sie ihn bestehen oder sagen Sie ihn für sie ab.';
+
+  @override
+  String get refusalSessionBookedUnknown =>
+      'Ein gebuchter Kurs wird beibehalten, verlegt oder abgesagt: Wählen Sie eine der drei Antworten.';
+
+  @override
   String get refusalSessionBookingClash =>
       'Diese Person ist zu dieser Zeit in einer anderen Sitzung gebucht.';
 
@@ -34906,6 +35025,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionRosterClosed =>
       'Die Anwesenheit dieser Sitzung ist abgeschlossen.';
+
+  @override
+  String get refusalSessionRosterMarkedAbsent =>
+      'Das Team hat Sie für diese Sitzung als nicht erschienen vermerkt: Bitten Sie es, Sie einzuchecken.';
 
   @override
   String get refusalSessionRosterNoBooking =>
@@ -38578,6 +38701,34 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionPlannerBackToDraft => 'Zurück zum Entwurf';
 
   @override
+  String get sessionPlannerBookedCalledOffBody =>
+      'Für die Gebuchten abgesagt, jede Person mit dem erstattet, was ihr Platz gekostet hat:';
+
+  @override
+  String get sessionPlannerBookedCancel => 'Für die Gebuchten absagen';
+
+  @override
+  String get sessionPlannerBookedKeep => 'Kurs unverändert lassen';
+
+  @override
+  String get sessionPlannerBookedMove => 'Mit den Gebuchten verlegen';
+
+  @override
+  String get sessionPlannerBookedMovedBody =>
+      'Mit den Gebuchten verlegt, die ihren Platz behalten:';
+
+  @override
+  String get sessionPlannerBookedNotNotified =>
+      'Die Mitglieder werden nicht benachrichtigt: Die Hinweise sind ausgeschaltet.';
+
+  @override
+  String get sessionPlannerBookedQuestion =>
+      'Jemand hat diesen Kurs gebucht. Was wird aus der Buchung?';
+
+  @override
+  String get sessionPlannerBookedTitle => 'Die gebuchten Kurse';
+
+  @override
   String get sessionPlannerCancelDate => 'Diesen Termin absagen';
 
   @override
@@ -39126,6 +39277,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionRosterUndo => 'Rückgängig';
+
+  @override
+  String get sessionRosterViaDoor => 'Am Eingang eingecheckt';
+
+  @override
+  String get sessionRosterViaMe => 'Über die App eingecheckt';
 
   @override
   String get sessionSaveFailed => 'Es konnte nicht gespeichert werden.';
@@ -49547,6 +49704,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get tillDayLastClose => 'Zuletzt abgeschlossener Tag';
+
+  @override
   String get tillDayNone => 'Es wurde noch kein Tag abgeschlossen.';
 
   @override
@@ -50792,10 +50952,64 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillOpReconcileTender => 'Kartenzahlung abgleichen';
 
   @override
+  String get tillOpSettleInvoice => 'Zahlung einer Rechnung annehmen';
+
+  @override
   String get tillOpSignFiscal => 'fiskalischen Beleg signieren';
 
   @override
   String get tillPayCash => 'Bar kassieren';
+
+  @override
+  String tillPayInvoiceAboveDue(String due) {
+    return 'Das ist mehr als der offene Betrag ($due).';
+  }
+
+  @override
+  String get tillPayInvoiceAmountBad => 'Geben Sie den gezahlten Betrag ein.';
+
+  @override
+  String get tillPayInvoiceAmountHelper =>
+      'Höchstens der offene Betrag; der Rest bleibt offen.';
+
+  @override
+  String get tillPayInvoiceChoose => 'Wählen Sie die Rechnung.';
+
+  @override
+  String tillPayInvoiceDone(String number, String due) {
+    return 'Beleg $number. Noch offen: $due.';
+  }
+
+  @override
+  String get tillPayInvoiceIntro =>
+      'Der Kunde bezahlt eine bereits ausgestellte Rechnung. Das ist kein neuer Verkauf: Die Rechnung wird um den gezahlten Betrag beglichen, der Rest bleibt offen.';
+
+  @override
+  String get tillPayInvoiceNone => 'Keine Rechnung ist mehr offen.';
+
+  @override
+  String get tillPayInvoiceOpen => 'Rechnung bezahlen';
+
+  @override
+  String tillPayInvoicePaid(String number) {
+    return 'Beleg $number. Die Rechnung ist bezahlt.';
+  }
+
+  @override
+  String tillPayInvoiceRow(String number, String customer, String due) {
+    return '$number · $customer · $due offen';
+  }
+
+  @override
+  String get tillPayInvoiceStart => 'Zahlung annehmen';
+
+  @override
+  String get tillPayInvoiceTender => 'Bezahlt mit';
+
+  @override
+  String tillPayInvoiceWaits(String number) {
+    return 'Beleg $number. Die Zahlung wartet auf ihre Freigabe.';
+  }
 
   @override
   String tillPieceTwice(String code) {

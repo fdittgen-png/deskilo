@@ -38,6 +38,7 @@ const _keysBefore = <String>{
   'drawer-till-drawer',
   'drawer-quotes',
   'drawer-orders', // #4623
+  'drawer-projects', // #5012
   'drawer-engagements',
   'drawer-billing-customers',
   'drawer-services',

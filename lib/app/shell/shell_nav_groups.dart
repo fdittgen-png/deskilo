@@ -127,6 +127,7 @@ List<_GroupSpec> _groupSpecs(AppLocalizations labels) {
       operations: [
         'drawer-quotes',
         'drawer-orders',
+        'drawer-projects',
         'drawer-invoices',
         'drawer-till',
         'drawer-till-drawer',

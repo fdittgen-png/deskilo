@@ -78,6 +78,11 @@ List<Override> demoSessionOverrides(
         final InMemorySessionTimetable t => t.dateChangesOf,
         _ => null,
       },
+      // #3636 -- the dates somebody booked: the planner asks what becomes of them
+      bookedDates: switch (ref.watch(sessionTimetableRepositoryProvider)) {
+        final InMemorySessionTimetable t => (id) => {...?t.booked[id]},
+        _ => null,
+      },
       serviceName: (ws, id) async =>
           (await money(ref).commercialTerms.fetchServices(ws, includeInactive: true))
               .where((s) => s.id == id)
@@ -135,6 +140,7 @@ class DemoSessionBooking implements SessionBookingPort {
         at(d, 9),
         (capacity: 12, taken: 4 + d % 5, waiting: 0),
         at: _lumiere,
+        level: 'All levels',
       );
       _session(
         'pilates-$d',
@@ -142,6 +148,7 @@ class DemoSessionBooking implements SessionBookingPort {
         at(d, 18),
         (capacity: 6, taken: 6, waiting: d % 3),
         at: _cabine,
+        level: 'Intermediate',
       );
       if (d.isEven) {
         _session(
@@ -150,6 +157,7 @@ class DemoSessionBooking implements SessionBookingPort {
           at(d, 12, 30),
           (capacity: 8, taken: 2, waiting: 0),
           at: _lumiere,
+          level: 'Beginner',
         );
       }
     }
@@ -168,6 +176,7 @@ class DemoSessionBooking implements SessionBookingPort {
     DateTime start,
     ({int capacity, int taken, int waiting}) seats, {
     _Where at = (room: '', practitionerId: ''),
+    String level = '',
   }) {
     _put(
       BookableSession(
@@ -180,6 +189,8 @@ class DemoSessionBooking implements SessionBookingPort {
         waiting: seats.waiting,
         roomName: at.room,
         practitionerId: at.practitionerId,
+        serviceId: 'demo-service-${name.toLowerCase().replaceAll(' ', '-')}',
+        level: level,
       ),
     );
   }
@@ -391,6 +402,41 @@ class DemoSessionBooking implements SessionBookingPort {
     );
   }
 
+  /// #3635 -- as `session_check_in_me_v1`: a booked or held place becomes attended from the self check-in window before
+  /// the start until the end; an attended one answers the same; anything else is refused with its reason.
+  @override
+  Future<SessionBookingAnswer> checkIn(
+    String workspaceId, {
+    required String requestId,
+    required String bookingId,
+  }) async {
+    if (_answers[requestId] case final a?) return _replay(a);
+    final i = _bookings.indexOfId(bookingId);
+    if (i < 0) throw _refused(DkCode.dko14, SessionRosterRefusal.unknown.wire);
+    final (:booking, :memberId) = _bookings[i];
+    final s = _of(booking.sessionId);
+    final now = _now();
+    if (now.isBefore(s.startsAt.subtract(const Duration(minutes: _selfCheckInMinutes)))) {
+      throw _refused(DkCode.dko14, SessionRosterRefusal.tooEarly.wire);
+    }
+    if (!now.isBefore(s.endsAt)) throw _refused(DkCode.dko14, SessionRosterRefusal.closed.wire);
+    if (booking.state != SessionBookingState.attended) {
+      if (booking.state != SessionBookingState.booked && booking.state != SessionBookingState.held) {
+        throw _refused(DkCode.dko14, SessionRosterRefusal.notBooked.wire);
+      }
+      _bookings[i] = (
+        memberId: memberId,
+        booking: MySessionBooking(
+          id: booking.id,
+          sessionId: booking.sessionId,
+          state: SessionBookingState.attended,
+          cancelDeadline: booking.cancelDeadline,
+        ),
+      );
+    }
+    return _answers[requestId] = SessionBookingAnswer(bookingId: bookingId, state: SessionBookingState.attended);
+  }
+
   static SessionBookingAnswer _replay(SessionBookingAnswer a) =>
       SessionBookingAnswer(
         bookingId: a.bookingId,
@@ -423,6 +469,9 @@ List<Override> demoMySessionsOverride(DemoMoney money, String Function() memberI
   classDirectoryProvider.overrideWith((ref, selected) => InMemoryClassDirectory(
     _demoSessionBookingOf(money, money.clock), money.clock, selected ?? workspaceId, nameOf, memberId,
     manager: selected != null,
+    zoneOf: zoneOf,
+    // the reference studio shows its classes to its members until its manager chooses otherwise
+    audience: ClassAudience.members,
   )),
   mySessionsRepositoryProvider.overrideWithValue(InMemoryMySessions(
     items: () => _demoMySessions(money, memberId(), workspaceId: workspaceId, workspaceName: nameOf(workspaceId)),

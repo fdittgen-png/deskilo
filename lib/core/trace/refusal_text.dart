@@ -81,6 +81,14 @@ enum KnownRefusal {
   /// #4373 (0937) -- DKL16: a request id or a sequence number of an offline sale already holds another sale.
   counterOfflineConflict,
 
+  /// #4970 (1169) -- DKL18..DKL22: an invoice paid at the till has nothing due, less due than the amount, is of another
+  /// business, is cancelled or settled by another, or is in another currency.
+  counterInvoiceNothingDue,
+  counterInvoiceAboveDue,
+  counterInvoiceOther,
+  counterInvoiceClosed,
+  counterInvoiceCurrency,
+
   /// #4008 (0782) — DKM01: a member who left comes back as a new member,
   /// never by changing their old row (for instance to paused).
   memberReturnsAsNew,
@@ -148,6 +156,11 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dkl14: KnownRefusal.counterDayClose,
   DkCode.dkl15: KnownRefusal.counterDayOpen,
   DkCode.dkl16: KnownRefusal.counterOfflineConflict,
+  DkCode.dkl18: KnownRefusal.counterInvoiceNothingDue,
+  DkCode.dkl19: KnownRefusal.counterInvoiceAboveDue,
+  DkCode.dkl20: KnownRefusal.counterInvoiceOther,
+  DkCode.dkl21: KnownRefusal.counterInvoiceClosed,
+  DkCode.dkl22: KnownRefusal.counterInvoiceCurrency,
   // #4008 — a member who left (0782).
   DkCode.dkm01: KnownRefusal.memberReturnsAsNew,
   // #4498 — a choice that has been made (0986).
@@ -229,6 +242,11 @@ String? _counterRefusalText(AppLocalizations l10n, KnownRefusal refusal) => swit
       KnownRefusal.counterDayClose => l10n.refusalCounterDayClose,
       KnownRefusal.counterDayOpen => l10n.refusalCounterDayOpen,
       KnownRefusal.counterOfflineConflict => l10n.refusalCounterOfflineConflict,
+      KnownRefusal.counterInvoiceNothingDue => l10n.refusalCounterInvoiceNothingDue,
+      KnownRefusal.counterInvoiceAboveDue => l10n.refusalCounterInvoiceAboveDue,
+      KnownRefusal.counterInvoiceOther => l10n.refusalCounterInvoiceOther,
+      KnownRefusal.counterInvoiceClosed => l10n.refusalCounterInvoiceClosed,
+      KnownRefusal.counterInvoiceCurrency => l10n.refusalCounterInvoiceCurrency,
       KnownRefusal.memberReturnsAsNew => l10n.refusalMemberReturnsAsNew,
       KnownRefusal.choiceInUse => l10n.refusalChoiceInUse,
       KnownRefusal.calendarRange => l10n.refusalCalendarRange,

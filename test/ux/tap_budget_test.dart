@@ -19,14 +19,19 @@
 // cost TODAY, so the redesign has a number to beat instead of an
 // impression to argue with.
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/money/domain/money_face.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';
+import 'package:deskilo/features/sessions/providers/class_directory_provider.dart';
 import 'package:deskilo/features/workspace/presentation/screens/setup_guide_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../features/me/me_app.dart' show goTo, pumpMeApp;
 import '../helpers/demo_money.dart';
 import '../helpers/fake_event_repository.dart';
 import '../helpers/mock_providers.dart';
@@ -34,6 +39,7 @@ import '../helpers/screens/events.dart' show event, pumpEvents;
 import '../helpers/screens/money_faces.dart' show openInvoice, pumpFaces;
 import '../helpers/screens/onboarding_flow.dart' show pumpWithoutWorkspace;
 import '../helpers/screens/reserve_hub.dart' show pumpHub, seatCenter;
+import '../helpers/screens/studio_in_me.dart' show pumpStudioInMe, showInClasses;
 
 /// Counts the taps a path costs.
 ///
@@ -44,6 +50,12 @@ import '../helpers/screens/reserve_hub.dart' show pumpHub, seatCenter;
 /// scroll.
 class Taps {
   int count = 0;
+
+  /// #3634 -- a tap on a row of a long list: brought into view first (a scroll, not a tap), then counted.
+  Future<void> inList(WidgetTester tester, Finder finder) async {
+    await showInClasses(tester, finder);
+    await on(tester, finder);
+  }
 
   Future<void> at(WidgetTester tester, Offset point) async {
     count++;
@@ -260,6 +272,70 @@ void main() {
             '$onboardingBudget (#1247).');
   });
 
+  // #3634 (studio S5) -- a place in a class, from Me. Each counts from Me's Discover (the destination, opened by the pump
+  // as the other budgets' destinations are) over the Demo's reference studio, at a phone's two widths and at the desk.
+  // With what the person already holds, booking is two taps: Classes, then Book; the confirmation that follows says what
+  // was booked and is not a step of the booking. Cancelling is three: Classes, Cancel, and the confirmation that names the
+  // business and the class before anything changes. A first purchase is not counted: nothing in Me sells a pass yet (the
+  // payment is #3556/#4167's); the class that needs one is refused in words after the same two taps, and nothing is booked.
+  const classBookingBudget = 2;
+  const classCancelBudget = 3;
+  for (final size in const [Size(320, 640), Size(390, 844), Size(1440, 900)]) {
+    testWidgets('at ${size.width.toInt()}: a class booked from Me with what the person holds, in two taps', (tester) async {
+      await pumpStudioInMe(tester, size: size);
+      final taps = Taps();
+
+      await taps.on(tester, find.byKey(const ValueKey('me-discover-classes')));
+      await taps.inList(tester, find.byKey(const ValueKey('class-book-demo-session-barre-2')));
+
+      expect(find.byKey(const ValueKey('class-booked')), findsOneWidget, reason: 'the booking was made and said');
+      expect(taps.count, lessThanOrEqualTo(classBookingBudget),
+          reason: 'booking a class from Me took ${taps.count} taps at ${size.width.toInt()}, budget $classBookingBudget '
+              '(#3634): Classes, Book.');
+    });
+
+    testWidgets('at ${size.width.toInt()}: a class cancelled from Me in three taps, told what is cancelled', (tester) async {
+      await pumpStudioInMe(tester, size: size);
+      final taps = Taps();
+
+      await taps.on(tester, find.byKey(const ValueKey('me-discover-classes')));
+      // Bruno holds a place in the Demo's second yoga class
+      await taps.inList(tester, find.byKey(const ValueKey('class-cancel-demo-session-yoga-2')));
+      expect(find.byKey(const ValueKey('class-cancel-what')), findsOneWidget, reason: 'what is cancelled is said first');
+      await taps.on(tester, find.byKey(const ValueKey('class-cancel-confirm')));
+
+      await showInClasses(tester, find.byKey(const ValueKey('class-book-demo-session-yoga-2')), up: true);
+      expect(find.byKey(const ValueKey('class-book-demo-session-yoga-2')), findsOneWidget, reason: 'the place was given back');
+      expect(taps.count, lessThanOrEqualTo(classCancelBudget),
+          reason: 'cancelling a class from Me took ${taps.count} taps at ${size.width.toInt()}, budget $classCancelBudget '
+              '(#3634): Classes, Cancel, confirm.');
+    });
+  }
+
+  testWidgets('a class that needs a pass the person does not hold is refused in words after the same two taps, booking '
+      'nothing', (tester) async {
+    final directory = _PaidClass();
+    final router = await pumpMeApp(
+      tester,
+      workspace: FakeWorkspaceRepository(workspaces: []),
+      size: const Size(390, 844),
+      extraOverrides: [
+        personalShellEnabledProvider.overrideWithValue(true),
+        classDirectoryProvider.overrideWith((ref, _) => directory),
+      ],
+    );
+    await goTo(tester, router, '/me/discover');
+    final taps = Taps();
+
+    await taps.on(tester, find.byKey(const ValueKey('me-discover-classes')));
+    await taps.on(tester, find.byKey(const ValueKey('class-book-paid')));
+
+    expect(directory.booked, isFalse);
+    expect(find.byKey(const ValueKey('class-booked')), findsNothing);
+    expect(find.textContaining('This session is paid for'), findsOneWidget, reason: 'the refusal says what is missing');
+    expect(taps.count, classBookingBudget);
+  });
+
   // #1339 — a test asserting `bookingBudget > 0` against a constant
   // declared eleven lines above it used to close this file. It could
   // not fail for any change to the product, and it could not fail for a
@@ -268,4 +344,32 @@ void main() {
   // that each asserts the journey ARRIVED — a reservation in the
   // repository, an event that changed status — and they are the
   // assertions that would go red if the path stopped completing.
+}
+
+/// #3634 -- one paid class whose booking the business refuses: nothing pays for it.
+class _PaidClass implements ClassDirectory {
+  bool booked = false;
+
+  @override
+  Future<ClassFeed> read(int offset, {String? booking}) async => ClassFeed(items: [
+    ClassListing(
+      id: 'paid',
+      workspace: 'ws-1',
+      service: 'Reformer',
+      name: 'Studio Lumière',
+      start: DateTime.utc(2026, 12, 14, 9),
+      end: DateTime.utc(2026, 12, 14, 10),
+      capacity: 6,
+      left: 2,
+      price: 2500,
+      currency: 'EUR',
+    ),
+  ]);
+
+  @override
+  Future<void> publish(String workspace, String kind, String? id, String value) async {}
+
+  @override
+  Future<void> reserve(String workspace, String id, String? cancel) async =>
+      throw const PostgrestException(message: 'refused', code: DkCode.dko08, details: '{"reason": "payment_needed"}');
 }

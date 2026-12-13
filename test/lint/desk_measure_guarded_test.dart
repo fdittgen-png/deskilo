@@ -20,7 +20,6 @@ import 'lint_sources.dart';
 const _notGuardedYet = <String, String>{
   '/money/catalogue': '#4718 a read-only list by kind: use_catalogue_test renders it at phone and desk widths; joins the guards with P2b',
   '/businesses': '#4621 a card per business: businesses_summary_page_test renders it at phone and desk widths',
-  '/till/layout/:tillId': '#4448 the layout editor: its widget tests measure it at phone, tablet and desk widths; joins the guards with the till guard',
   '/app-update': '#3726 a notice with one way out, shown only when the installation refuses this app: test/app/app_floor_gate_test.dart draws it; it needs an installation floor above the app to open in a desk guard',
   '/sessions/rooms': '#3630 a list and a sheet: its widget tests render it at desk width, the practitioners at phone width; joins the guards with the sessions guard (S2)',
   '/sessions/products': '#3633 a list and a sheet: session_products_screen_test renders it at desk width and on a phone; joins the guards with the sessions guard (S2)',
@@ -32,12 +31,6 @@ const _notGuardedYet = <String, String>{
   '/sessions/roster/:sessionId': '#3635 a list of people with their actions: session_roster_screen_test renders it at phone and tablet widths',
   '/sessions/held': '#3633 a list: session_holdings_screen_test renders it at desk width and on a phone; joins the guards with the sessions guard (S2)',
   '/settings/devices': '#4466 a form: its widget tests measure it at phone and desk widths; joins the guards with the till guard',
-  '/till': '#4366 a basket beside its keys and two dialogs: its widget tests measure it at phone, tablet and desk widths; joins the guards when the till has a Demo business to walk',
-  '/till/reasons': '#4514 a list of reasons and its sheet: its widget tests render it at phone and desk widths; joins the guards with the till',
-  '/till/categories': '#4530 a list of till categories and its sheet: its widget tests render it at phone and desk widths',
-  '/till/journal': '#4371 the closes of the French till journal and their archives: its widget tests render it at phone and desk widths',
-  '/till/day': '#4367 a list of closed days and a full-screen report: its widget tests measure it at phone and desk widths; joins the guards with the till',
-  '/till/receipts': '#4185 a list of receipts with its sheets: its widget tests measure it at phone and desk widths; joins the guards with the till',
   // A record at its address under a guarded list.
   // The purchase orders: guarded by their own leaf.
   // Each had two causes, fixed on two branches (#3946 its Tab order, #3947

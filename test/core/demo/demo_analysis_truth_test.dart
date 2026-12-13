@@ -244,6 +244,28 @@ void main() {
     );
   });
 
+  // #4819 -- the month's supplier figures read from the Demo's own data: its bills carry the date their supplier put
+  // on them, and an order sent this month was delivered.
+  test('the billing lag and the deliveries of the month have a figure', () async {
+    final (container, _) = await _open(fixture, 'ws-1');
+    for (final id in ['vendors.billing_lag', 'vendors.delivery']) {
+      final r = await container.read(biModuleResultProvider('ws-1', id, const BiQueryContext()).future);
+      expect(r.total.current.quality, isNot(contains(KpiQuality.unavailable)), reason: id);
+      expect(r.total.current.denominator, greaterThan(0), reason: id);
+    }
+  });
+
+  // #4819 -- the head is single-currency (its foreign-bill example is Zurich's): no analysis of its month is left
+  // unknown for a mix of currencies.
+  test('no analysis of the head\'s month is unknown for a mix of currencies', () async {
+    final (container, _) = await _open(fixture, 'ws-1');
+    for (final module in biModules) {
+      if (demoServerOnlyAnalyses.contains(module.id)) continue;
+      final r = await container.read(biModuleResultProvider('ws-1', module.id, const BiQueryContext()).future);
+      expect(r.total.current.reasons, isNot(contains('currency_mix')), reason: module.id);
+    }
+  });
+
   group('every analysis of the catalogue has a Demo answer', () {
     for (final (name, id) in _spaces) {
       test('in $name', () async {

@@ -344,6 +344,7 @@ Sie möchten einen Ort, der zeigt, wer Sie sind und welchen Spaces Sie angehöre
 - Das Muster am linken Rand der Karte ist die Identität des Spaces. Sind Animationen ausgeschaltet, öffnet sich der Space einfach.
 - Ein Space, der noch **Wartet auf Freigabe**, zeigt das statt Ihrer Rolle.
 - Ein Space auf einem anderen Server zeigt *Auf … öffnen* mit dem Namen dieses Servers; beim Öffnen wechselt die App den Server und bittet Sie, sich dort anzumelden.
+- **Als Nächstes** zeigt auch einen gebuchten Kurs, nicht nur einen Platz. Solange der Betrieb die Erfassung öffnet, erfasst **Einchecken** Sie dort für den Kurs; lehnt er ab (zu früh, oder das Team hat Sie als nicht erschienen vermerkt), nennt die Meldung den Grund.
 
 **Siehe auch:** [Ihre Spaces ordnen](#ihre-spaces-ordnen) · [Profile: ein Konto, mehrere Spaces](#profile-ein-konto-mehrere-spaces)
 
@@ -397,6 +398,8 @@ Auf einem großen Bildschirm (ein Tablet quer oder ein Computer) stehen die Unte
 **Ihr Kalender anderswo.** Die Download-Schaltfläche oben speichert die angezeigten Termine als Kalenderdatei (.ics), die Outlook, Apple Kalender oder Google Kalender importieren, jeden Termin vollständig. Um stattdessen einen anderen Kalender aktuell zu halten, tippen Sie auf **Aus einem anderen Kalender abonnieren** und **Meine Adresse erstellen**: Sie zeigt **Nur belegte Zeiten** (wann Sie belegt sind, als „Belegt“, und sonst nichts), außer Sie wählen **Jeder Termin vollständig**. Die Adresse wird nur einmal gezeigt: **Adresse kopieren** und als Abonnement in Ihrem anderen Kalender hinzufügen. Sie folgt dem, was sich hier ändert. **Neue Adresse** ersetzt sie (die aktuelle funktioniert nicht mehr), und **Adresse entfernen** beendet sie. Eine Adresse im Gebrauch auf alle Details umzustellen, eine neue Adresse zu erstellen oder sie zu entfernen, fragt jeweils zuerst nach und sagt, was sich ändert.
 
 **Besprechungen.** Um Personen außerhalb eines Unternehmens zu treffen, tippen Sie auf **Neue Besprechung** (das Personensymbol oben): Geben Sie **Was**, den **Tag**, **Beginn** und **Ende**, **Wo** oder einen **Link zum Teilnehmen** (eine Adresse, die mit https:// beginnt), eine **Notiz** an und **Personen einladen**. Sie können die Personen einladen, mit denen Sie ein Unternehmen teilen und die es erlauben. Die Besprechung erscheint im Kalender jedes Gastes, der sie öffnet, um **Zusagen** oder **Ablehnen** zu wählen; eine abgelehnte Besprechung verlässt seinen Kalender. Öffnen Sie eine Besprechung, die Sie organisieren, um die Antwort jedes Gastes zu sehen, um die **Besprechung ändern** (eine neue Zeit fragt jeden Gast erneut) oder um **Absagen**: Sie bleibt im Kalender jedes Gastes, als **Abgesagt** markiert, bis der Gast sie ablehnt. Ein Gast sieht die anderen Gäste, deren Namen er sehen darf, und von den übrigen nur die Anzahl. Ihre Abonnement-Adresse enthält die Besprechungen, die Sie organisieren oder zugesagt haben. Eine Besprechung über Mitternacht oder mehrere Tage endet an dem Tag, den Sie unter **Endet am** wählen, höchstens eine Woche später.
+
+**Kurse.** In Ich › **Entdecken** listet **Kurse** die Kurse, die Sie buchen können. Grenzen Sie sie mit **Kurs**, **Fachkraft** und **Stufe** ein (ein Filter erscheint, wenn es eine Auswahl gibt). **Buchen** bucht Ihren Platz sofort; die Bestätigung nennt den Betrieb, die Uhrzeit in der Zeitzone dieses Betriebs und bis wann die Stornierung kostenlos ist, und **Zu meinem Kalender hinzufügen** speichert den Kurs als Kalenderdatei. Ein gebuchter Kurs behält **Zu meinem Kalender hinzufügen** in der Liste; ein Platz auf der Warteliste hat keinen. **Buchung stornieren** sagt zuerst, welcher Kurs, in welchem Betrieb und wann.
 
 **Gut zu wissen**
 
@@ -1068,6 +1071,7 @@ Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Check-ins, Hinweise
 
 - Buchungen erscheinen für alle im Space, weil der Plan allen die Belegung zeigt. Nachrichten und Geld bleiben privat für Sie und für die Personen, die die Regeln des Spaces zulassen.
 - Ein Mitglied mit der Finanz- oder Mitgliederberechtigung kann die Liste mit dem Chip **Ich** auf ein anderes Mitglied umstellen. Was der Server nicht erlaubt, erscheint als gesperrt, nicht als leerer Tag.
+- Stellen Sie Rechnungen im Verkauf aus, endet jeder Tag mit einem Abschnitt **Projekte**: die Projektarbeit mit Datum und Uhrzeit, etwa erfasste Zeit. Sie sieht aus wie eine Kurszeile und öffnet ihr Projekt. Arbeit ohne Uhrzeit und das Projekt selbst stehen nicht im Kalender, Im Kalender eines anderen Mitglieds zeigt der Abschnitt die Arbeit, die dieses Mitglied erfasst hat, geplant oder geleistet. Wählen Sie **Projekte** in den Filtern, neben **Kurse**, um ihn ein- oder auszublenden.
 - Behält Ihr Space den einfacheren Kalender, wählen Sie statt der drei Ansichten einen Tag oder einen Tagesbereich.
 
 **Siehe auch:** [Agenda, Woche und Monat im Kalender](#agenda-woche-und-monat-im-kalender) · [Eine Buchung im eigenen Kalender speichern](#eine-buchung-im-eigenen-kalender-speichern)
@@ -1744,7 +1748,7 @@ Sie möchten wissen, wo eine Einstellung liegt, bevor Sie danach suchen.
 
 1. Öffnen Sie [Einstellungen](https://fdittgen-png.github.io/deskilo/#/settings). Nennt Ihr Workspace sie **Mein Konto**, ist es derselbe Bildschirm.
 2. Bleiben Sie auf **Meine Einstellungen** für alles, was Sie betrifft. Inhaber und Administratoren sehen zusätzlich **Workspace verwalten**, das die Konfiguration des Workspace enthält; Mitglieder, die nichts verwalten, sehen keinen zweiten Tab.
-3. Springen Sie mit den drei Abkürzungen unter den Tabs: **Mein Konto**, **Meine Mitgliedschaft**, **Erweitert**.
+3. Am Telefon springen Sie mit den drei Abkürzungen unter den Tabs: **Mein Konto**, **Meine Mitgliedschaft**, **Erweitert**. Am Computer ist jeder Bereich eine Karte der Seite, nebeneinander: sein Name, eine Zeile zu Ihrem Stand (Ihr Name, Ihre Rolle) und seine Einträge.
 4. Öffnen Sie **Zurück zu Ich**, um zu Ihrer Seite Ich zurückzukehren.
 
 **Gut zu wissen**
@@ -3664,6 +3668,27 @@ Um ihn **Nach Preis** zu verkaufen, wählen Sie diese Auswahl und geben im Feld 
 
 **Bar kassieren** fragt nach dem gegebenen Betrag (**Gegeben**); die angebotenen Scheine ergeben sich aus der Währung, und **Passend** nimmt den Gesamtbetrag. Weniger als der Gesamtbetrag wird abgelehnt, bevor etwas gesendet wird. Die Kasse nennt dann das Rückgeld, und **Nächster Kunde** beginnt einen leeren Warenkorb. Ist die Kartenzahlung eingerichtet, bezahlt **Mit Karte kassieren** denselben Warenkorb mit Karte.
 
+<!-- anchor: user.money.till.invoice -->
+### Rechnung bezahlen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein Kunde bezahlt an der Kasse eine bereits ausgestellte Rechnung. Das ist kein neuer Verkauf: Die Rechnung wird um den gezahlten Betrag beglichen.
+
+**Schritte**
+
+1. Tippen Sie in **Kasse** auf **Rechnung bezahlen**.
+2. Wählen Sie die **Rechnung**: Die Kasse listet die offenen, vom Kunden des Verkaufs, wenn einer genannt ist.
+3. Geben Sie den gezahlten **Betrag** ein, höchstens den offenen Betrag, und wählen Sie **Bezahlt mit**.
+4. Tippen Sie auf **Zahlung annehmen**: Die Kasse nennt den Beleg und was noch offen ist.
+
+**Gut zu wissen**
+
+- Eine Zahlung ist ein eigener Beleg und erhöht den Umsatz nicht: Der Tagesabschluss zählt sie in der Kasse, nicht bei den Verkäufen.
+- Jede Teilzahlung hat ihren eigenen Beleg; die Rechnung ist bezahlt, sobald sie den offenen Betrag erreichen.
+- Eine Barzahlung ist sofort bestätigt; eine andere Zahlung wartet wie jede Zahlung auf ihre Freigabe.
+- Noch nicht in Frankreich und Deutschland: Die Kasse sagt es, und nichts wird angenommen.
+
 <!-- anchor: user.money.till-printer -->
 ### Den Beleg drucken und die Kassenlade öffnen
 
@@ -4844,8 +4869,10 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 - **Wenn an dem Tag die Uhr umgestellt wird** entscheidet über eine Uhrzeit, die die Umstellung überspringt oder wiederholt: **Zeit vor der Umstellung** oder **Zeit nach der Umstellung**.
 - Wird ein Eintrag außer Betrieb genommen, entfallen seine Sitzungen ohne Buchung; eine gebuchte Sitzung bleibt, wie sie ist.
 - Auf einem breiten Bildschirm zeigt **Wochenplanung** unter **Kurse und Termine** die Kurse der Woche mit den **Kursräumen** oder den **Fachkräften** als Spalten und den Stunden nach unten; die Pfeile und **Heute** wechseln die Woche. Ein Betrieb, der auch Plätze bucht, wechselt oben im **Kalender** mit **Plätze** und **Kurse** zwischen beiden.
+- In der **Wochenplanung** zeigt **Projekte** neben **Fachkräfte** statt der Kurse die datierte Projektarbeit, eine Spalte pro Tag, jede Arbeit als Kurszeile; ein Tippen öffnet ihr Projekt. Angeboten wird es allen, die im Verkauf Rechnungen ausstellt.
 - In der **Wochenplanung** fügt ein Klick auf eine freie Zeit (oder N) einen neuen Kurs hinzu, ein auf einen anderen Tag, eine andere Stunde oder Spalte gezogener Kurs verschiebt diesen Termin, und ein Tippen auf einen Kurs verschiebt ihn, gibt ihm einen anderen Raum oder eine andere Fachkraft oder sagt diesen Termin ab. Jede Änderung kommt in den **Entwurf** neben der Woche, wo Sie sie wieder entfernen können; nichts erreicht den Stundenplan oder die Buchenden vor **Veröffentlichen**, das alle Änderungen anwendet oder keine. Lässt sich eine Änderung nicht mehr anwenden (der Kurs wurde inzwischen geändert, ein Raum oder eine Fachkraft ist belegt), bleibt der Entwurf, wie er war, und die Planung nennt diese Änderung, damit Sie sie entfernen oder zum Entwurf zurückkehren können.
 - Nach **Veröffentlichen** behält ein Termin, den jemand gebucht hatte, seine alte Uhrzeit, seinen Raum und seine Fachkraft, damit sich keine Buchung unbemerkt verschiebt. Die Planung listet diese Termine dann unter **Gebuchte Termine unverändert**, jeweils mit Kurs, Tag und Uhrzeit; ändern Sie sie einzeln, wenn sie sich auch ändern sollen.
+- Berührt eine Änderung im Entwurf einen Kurs, den jemand gebucht hat, fragt sie unter ihrer Zeile im **Entwurf** (und im Formular dieses Termins): **Kurs unverändert lassen**, **Mit den Gebuchten verlegen** oder **Für die Gebuchten absagen**. Die Antwort bleibt bei der Änderung und wird beim **Veröffentlichen** angewandt, mit allem anderen oder gar nicht. Verlegen behält jedem seinen Platz und benachrichtigt ihn einmal, im Konto und per Push; Absagen gibt die Gebuchten frei, erstattet, was ihren Platz bezahlt hat (der Kurs kommt auf ihre Karte zurück), und benachrichtigt jede Person einmal. Ein wiederholtes **Veröffentlichen** benachrichtigt niemanden zweimal und erstattet niemandem zweimal. Ein aus dem Stundenplan genommener Termin wird beibehalten oder abgesagt, nie verlegt. Beide Antworten funktionieren immer. Sind die **Hinweise zu Einheiten** ausgeschaltet, wird das Verlegen oder Absagen trotzdem angewandt und niemand benachrichtigt: Die Liste nach dem **Veröffentlichen**, die die unveränderten, verlegten und abgesagten Kurse nennt, sagt dann **Die Mitglieder werden nicht benachrichtigt: Die Hinweise sind ausgeschaltet.**
 - Auf einem Telefon zeigt die **Wochenplanung** einen Tag als Liste; die Pfeile führen zum Tag davor oder danach. Ein Tippen auf einen Kurs öffnet dieselben Möglichkeiten (eine andere Stunde, ein anderer Raum oder eine andere Fachkraft, ein anderer Tag seiner Woche oder dieser Termin abgesagt), die in den Entwurf kommen; **Veröffentlichen** steht unter der Liste. Neue Kurse und das Kopieren einer Woche erledigen Sie am Schreibtisch.
 - **Letzte Woche kopieren** fügt dem Entwurf jeden Kurs der Vorwoche hinzu, den der Stundenplan nicht von selbst wiederbringt (einen Kurs nur an einem Datum), zur Stunde und im Raum, in dem er stattfand; jede Kopie nennt den Kurs, von dem sie stammt, und ein bereits auf diesen Tag kopierter Kurs wird nicht noch einmal kopiert. Die wöchentlichen Kurse bleiben außen vor: sie kommen von selbst wieder.
 
@@ -4956,6 +4983,7 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 
 - Sie brauchen die Rechte **Teilnehmerlisten der Kurse sehen**, um eine Liste zu lesen, und **Anwesenheit in Kursen erfassen**, um einzuchecken. Administratoren haben sie standardmäßig; andere erhalten sie über die Rollenverwaltung.
 - Das Team erfasst standardmäßig ab 30 Minuten vor dem Beginn (Einstellung **Kurse: Erfassung öffnet (Minuten vorher)**); eine Person erfasst sich in der App ab 15 Minuten vorher bis zum Ende selbst (**Kurse: Selbsterfassung (Minuten vorher)**, 0 schaltet es aus), nie über einen Platz, den das Team als nicht erschienen markiert hat.
+- Neben der Ankunftszeit nennt die Teilnehmerliste, wie erfasst wurde, wenn es nicht das Team war: **Über die App eingecheckt** für eine Person, die sich selbst erfasst hat, **Am Eingang eingecheckt** für einen Badge am Tablet am Eingang.
 - Die Anwesenheit schließt standardmäßig 30 Minuten nach dem Ende (Einstellung **Kurse: Anwesenheit schließt (Minuten danach)**): danach wird niemand mehr erfasst oder markiert, und wer nicht gekommen ist, gilt dann nach der No-Show-Regel des Betriebs als nicht erschienen.
 - Das Wort für die Personen folgt der Art des Betriebs (Teilnehmer, oder Kunden für eine Praxis oder einen Salon) und kann unter **Wortwahl** umbenannt werden.
 
@@ -5025,7 +5053,7 @@ Ein Kassenterminal ist der kleine Bildschirm an der Theke, der Zahlungen annimmt
 - Nur der Inhaber des Unternehmens erhält einen Code, gibt ein Terminal frei oder entfernt es. Wer die Einstellungen öffnen darf, sieht die Liste.
 - **Entfernen** beendet die Verbindung eines Terminals mit dem Unternehmen. Um es wieder zu nutzen, verbinden Sie es mit einem neuen Code.
 - Den Code neben dem QR-Code einzutippen (wo es keine Kamera gibt) zeigt, welches Terminal es ist; zum Verbinden scannen Sie seinen QR-Code. Ein Terminal, dessen QR-Code zum Verbinden nicht angenommen wird, braucht zuerst die neue Firmware.
-- Ein Terminal, das sich per USB über die App auf dem Computer verbindet, an den es angeschlossen ist (vorerst das Elecrow CrowPanel Advance 10.1), wird beim Scannen genannt und erhält keinen Verbindungscode: Diese Verbindung wird gerade gebaut, und bis dahin könnte das Terminal keinen Code verwenden.
+- Ein Terminal ohne WLAN (vorerst das Elecrow CrowPanel Advance 10.1) erreicht das Unternehmen über einen Computer. Stecken Sie es an einen Computer, auf dem DesKilo geöffnet ist, und tippen Sie dort unter **Terminals an diesem Computer** auf **Über diesen Computer verbinden**; verbinden Sie es dann wie jedes Terminal mit seinem QR-Code, solange dieser Computer läuft.
 - Ein Code, den ein falsches Terminal zu oft vorlegt, ist verbraucht (standardmäßig 5-mal). Beide Zahlen stehen in den Einstellungen des Unternehmens: **Verbindungscode eines Geräts: Minuten** und **Verbindungscode eines Geräts: Versuche**.
 - Ein Terminal verkauft nur für einen Kassierer, der es in seiner eigenen Anmeldung freigegeben hat. **Kassierer eines Geräts: Minuten** (standardmäßig 30) legt fest, wie lange eine Freigabe gilt, nie länger als die Anmeldung des Kassierers; Abmelden beendet sie.
 - **Auf einem Kassenterminal verkaufen.** In **Kassen und Schubladen** listet **Kassenterminals** die verbundenen Terminals für alle, die verkaufen dürfen. Ein Terminal, das **Bittet um einen Kassierer**, bietet **Auf diesem Terminal in meinem Namen verkaufen** an: Von da an verkauft es in Ihrem Namen bis zur angezeigten Zeit (**Sie verkaufen darauf bis** …). **Beenden** hält es an; das Terminal behält seinen Warenkorb und bittet erneut um einen Kassierer. Unter **Geräte** sagt jedes Terminal, wer darauf verkauft und bis wann, und der Inhaber kann es **Beenden**.
@@ -7436,7 +7464,7 @@ Sie ordnen ein Kundenprojekt einer Ihrer Leistungskategorien zu, damit Projekte 
 
 **Schritte**
 
-1. Öffnen Sie [Projekte](https://fdittgen-png.github.io/deskilo/#/projects) und tippen Sie auf **Neues Projekt**.
+1. Öffnen Sie unter **Verkauf & Zahlungseingang** die [Projekte](https://fdittgen-png.github.io/deskilo/#/money/projects) und tippen Sie auf **Neues Projekt**.
 2. Wählen Sie die **Kategorie** unter Ihren Leistungskategorien, dann den Kunden und die Daten.
 3. Tippen Sie auf **Speichern**.
 
@@ -7448,6 +7476,8 @@ Sie ordnen ein Kundenprojekt einer Ihrer Leistungskategorien zu, damit Projekte 
 - Um ein Projekt zu ändern, öffnen Sie es und tippen Sie auf **Projekt bearbeiten**: Das Formular, mit dem es angelegt wurde, öffnet sich mit Name, Kunde, Kategorie, Daten und Grenzen. Worte, die keine Kategorie sind, stehen unter der Auswahl, gefolgt von „keine Kategorie“, bis Sie eine wählen; ohne Auswahl gespeichert, behält das Projekt seine Worte.
 - Wird die Änderung abgelehnt, etwa weil ein neuer Zeitraum erfasste Arbeit außerhalb ließe, bleibt das Formular mit Ihren Eingaben offen und sagt es.
 - Können die Kategorien nicht gelesen werden, sagt die Auswahl es, und das Projekt kann erst gespeichert werden, wenn sie gelesen sind.
+- Projekte stehen unter **Verkauf & Zahlungseingang**, neben den Angeboten und den Aufträgen. Auf einem breiten Bildschirm öffnet sich ein Projekt neben der Liste.
+- Um ein Projekt abzurechnen, öffnen Sie es und tippen Sie auf **Zeit und Verkäufe abrechnen**. Seine erfasste Zeit (die Stunden zum Stundensatz) und seine Verkäufe (je eines zu seinem Preis) kommen in einen Rechnungsentwurf, jede Zeile nach dem Projekt benannt, die Zeit zuerst. Der Entwurf öffnet sich, um wie jede Rechnung geprüft und ausgestellt zu werden. Jeder Eintrag nennt danach diesen Entwurf, sodass nichts zweimal abgerechnet wird; ein geplanter Termin wird nicht abgerechnet. Die Schaltfläche erscheint, solange das Projekt noch nicht abgerechnete Zeit oder Verkäufe hat.
 
 **Siehe auch:** [Eine Rechnung ausstellen](#eine-rechnung-ausstellen)
 

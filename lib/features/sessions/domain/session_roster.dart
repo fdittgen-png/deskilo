@@ -32,6 +32,22 @@ enum RosterPlaceState {
   bool get canMarkAbsent => this == booked || this == attended;
 }
 
+/// How a person was checked in (1097's `checked_in_via`); [unknown] answers a path this app does not know, or none.
+enum RosterCheckInPath {
+  roster('roster'),
+  me('me'),
+  door('door'),
+  unknown('');
+
+  const RosterCheckInPath(this.wire);
+
+  final String wire;
+
+  static RosterCheckInPath of(String? wire) =>
+      values.where((p) => p != unknown && p.wire == wire).firstOrNull ??
+      unknown;
+}
+
 /// Whether the session's attendance is still open ('scheduled') or closed ('completed').
 enum RosterSessionState {
   scheduled('scheduled'),
@@ -123,6 +139,9 @@ class RosterPlace {
 
   /// 'roster', 'me' or 'door'; null when not checked in.
   final String? checkedInVia;
+
+  /// [checkedInVia], decoded.
+  RosterCheckInPath get path => RosterCheckInPath.of(checkedInVia);
 
   RosterPlace withState(
     RosterPlaceState next, {

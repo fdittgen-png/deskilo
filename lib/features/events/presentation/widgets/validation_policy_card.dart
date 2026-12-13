@@ -115,7 +115,7 @@ class _ProcessStrip extends StatelessWidget {
                     ? theme.colorScheme.primary
                     : theme.colorScheme.onSurfaceVariant,
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: AppSpacing.xs),
               Text(
                 text,
                 textAlign: TextAlign.center,

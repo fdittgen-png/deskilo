@@ -163,6 +163,7 @@
   "user.money.till.keys": "Tasti rapidi",
   "user.money.till.weighed": "Articoli pesati",
   "user.money.till.pay": "Incassare in contanti",
+  "user.money.till.invoice": "Pagare una fattura",
   "user.money.till-printer": "Stampare lo scontrino e aprire il cassetto",
   "user.money.till-drawer": "Aprire la cassa, contare e chiudere",
   "user.money.till-drawer.open": "Aprire la cassa",

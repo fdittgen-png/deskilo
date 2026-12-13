@@ -1034,7 +1034,7 @@ Vous classez un projet client dans l'une de vos catégories de services, pour qu
 
 **Étapes**
 
-1. Ouvrez [Projets](app:/projects) et touchez **Nouveau projet**.
+1. Dans **Ventes et encaissements**, ouvrez [Projets](app:/money/projects) et touchez **Nouveau projet**.
 2. Choisissez la **Catégorie** parmi vos catégories de services, puis le client et les dates.
 3. Touchez **Enregistrer**.
 
@@ -1046,6 +1046,8 @@ Vous classez un projet client dans l'une de vos catégories de services, pour qu
 - Pour modifier un projet, ouvrez-le et touchez **Modifier le projet** : le formulaire de sa création s'ouvre, rempli avec son nom, son client, sa catégorie, ses dates et ses limites. Des mots qui ne sont pas une catégorie s'affichent sous le sélecteur suivis de « pas une catégorie » jusqu'à ce que vous en choisissiez une ; enregistré sans choix, le projet garde ses mots.
 - Si la modification est refusée, par exemple parce qu'une nouvelle période laisserait du travail enregistré en dehors, le formulaire reste ouvert avec ce que vous avez saisi et le dit.
 - Si les catégories ne peuvent pas être lues, le sélecteur le dit et le projet ne peut pas être enregistré tant qu'elles ne sont pas lues.
+- Les projets se trouvent dans **Ventes et encaissements**, à côté des devis et des commandes. Sur un grand écran, un projet s'ouvre à côté de la liste.
+- Pour facturer un projet, ouvrez-le et touchez **Facturer le temps et les ventes**. Son temps saisi (les heures au taux horaire) et ses ventes (une unité chacune à son prix) vont dans un brouillon de facture, chaque ligne nommée d'après le projet, le temps d'abord. Le brouillon s'ouvre pour être vérifié et émis comme toute facture. Chaque entrée nomme ensuite ce brouillon, si bien que rien n'est facturé deux fois ; un événement planifié n'est pas facturé. Le bouton s'affiche tant que le projet a du temps ou des ventes non encore facturés.
 
 **Voir aussi:** [Émettre une facture](help:user.invoicing.new-invoice)
 

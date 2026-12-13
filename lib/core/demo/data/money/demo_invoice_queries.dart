@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo/features/money/domain/invoice_queries.dart';
@@ -24,11 +26,12 @@ class DemoInvoiceQueries implements InvoiceQueries {
   /// The member whose OWN invoices are all the reader may see, or null when
   /// the reader sees the whole register (the server's `invoices_select`,
   /// 0131: a member without viewFinances or issueInvoices reads only theirs).
-  String? Function()? ownOnlyFor;
+  /// #4956 -- it may wait for the reader to be known, so a read asked early waits instead of answering empty.
+  FutureOr<String?> Function()? ownOnlyFor;
 
   @override
   Future<List<Invoice>> fetchInvoices(String workspaceId) async {
-    final own = ownOnlyFor?.call();
+    final own = await ownOnlyFor?.call();
     return List.unmodifiable(
       (own == null ? _m.invoices : _m.invoices.where((i) => i.memberId == own))
           .map(withDemoCapacity),

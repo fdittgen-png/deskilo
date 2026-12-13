@@ -14,6 +14,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'lint_sources.dart';
 
 const _kit = 'lib/core/ui/kit';
+
+/// #4795 slice 10 -- a raw Material `Card(` (not `KitCard(`, not `.Card(`).
+final _rawCard = RegExp(r'(?<![\w.$])Card\s*\(');
+
+/// The files of [sources] (path -> code) that draw a raw Material card.
+List<String> rawCards(Map<String, String> sources) => [
+  for (final e in sources.entries)
+    if (e.value
+        .split('\n')
+        .where((l) => !l.trimLeft().startsWith('//'))
+        .any(_rawCard.hasMatch))
+      e.key,
+];
+
 const _meKit = 'lib/features/me/presentation/kit';
 
 final _widget = RegExp(
@@ -86,6 +100,28 @@ void main() {
         },
       ),
       ['lib/a.dart: MeStatusChip is a twin of the kit\'s StatusChip'],
+    );
+  });
+
+  // #4795 slice 10 (row 12) -- the kit has one card look: its parts draw on KitCard, never on a raw Material Card.
+  test('no part of the kit draws a raw Card', () {
+    expect(
+      rawCards({
+        for (final f in handWrittenDartFiles(_kit))
+          f.path.replaceAll(Platform.pathSeparator, '/'): f.readAsStringSync(),
+      }),
+      isEmpty,
+      reason: 'draw it on KitCard',
+    );
+  });
+
+  test('the raw card rule bites', () {
+    expect(
+      rawCards({
+        'lib/core/ui/kit/a.dart': 'return Card(child: x);',
+        'lib/core/ui/kit/b.dart': 'return KitCard(child: x);\n// a Card( in a comment',
+      }),
+      ['lib/core/ui/kit/a.dart'],
     );
   });
 }

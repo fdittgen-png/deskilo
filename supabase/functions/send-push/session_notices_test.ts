@@ -8,6 +8,7 @@
 // was tried answers 503, worth another attempt. The events path keeps its
 // one opaque accepted answer.
 import { assert, assertEquals, assertNotEquals } from "jsr:@std/assert@1";
+import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import {
   deliveryCounts,
   GENERIC_KIND,
@@ -25,6 +26,11 @@ function request(body: Record<string, unknown>) {
     headers: { "x-deskilo-push-secret": secret },
     body: JSON.stringify(body),
   });
+}
+
+/// The handler reads only `from(table)`: a fake that answers it, typed as the client the handler takes.
+function fakeClient(from: (table: string) => unknown): SupabaseClient {
+  return { from } as unknown as SupabaseClient;
 }
 
 Deno.test("every session kind has its own line in every language", () => {
@@ -78,8 +84,7 @@ Deno.test("a session delivery is answered with its counts, an unknown one like n
       eq: () => chain,
       maybeSingle: () => Promise.resolve({ data: null }),
     };
-    // deno-lint-ignore no-explicit-any
-    const client = { from: () => chain } as any;
+    const client = fakeClient(() => chain);
     const response = await handle(
       request({ session_delivery_id: "unknown-delivery" }),
       client,
@@ -129,13 +134,10 @@ Deno.test("a session delivery of a person with no device reaches none", async ()
       };
       return c;
     };
-    const client = {
-      from: (t: string) => {
-        tables.push(t);
-        return chain(t);
-      },
-    // deno-lint-ignore no-explicit-any
-    } as any;
+    const client = fakeClient((t: string) => {
+      tables.push(t);
+      return chain(t);
+    });
     const response = await handle(
       request({ session_delivery_id: "d1" }),
       client,
@@ -163,8 +165,7 @@ Deno.test("a session delivery whose read fails is worth another attempt; an even
         throw new Error("fixture read refused");
       },
     };
-    // deno-lint-ignore no-explicit-any
-    const client = { from: () => chain } as any;
+    const client = fakeClient(() => chain);
     const session = await handle(
       request({ session_delivery_id: "d1" }),
       client,

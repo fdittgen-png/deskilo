@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
+import '../../../../core/ui/form_kit.dart';
 
 class ApplicationCommentDialog extends StatefulWidget {
   const ApplicationCommentDialog({super.key});
@@ -24,16 +25,13 @@ class _CommentState extends State<ApplicationCommentDialog> {
     return AlertDialog(
       scrollable: true,
       title: Text(l10n.memberRejectJoin),
-      content: TextField(
+      content: AppTextField(
+        key: const ValueKey('application-decision-comment'),
         controller: _comment,
+        label: l10n.applicationDecisionComment,
         maxLength: TextLimits.applicationComment,
         minLines: 2,
         maxLines: 5,
-        key: const ValueKey('application-decision-comment'),
-        decoration: InputDecoration(
-          labelText:
-              l10n.applicationDecisionComment,
-        ),
       ),
       actions: [
         TextButton(

@@ -16,6 +16,7 @@ import '../../time/calendar_days.dart';
 import '../data/accessory_repository.dart';
 import '../data/floor_plan_repository.dart';
 import '../data/workspace_repository.dart';
+import '../demo_names.dart';
 import '../demo_space_ids.dart';
 
 /// Ids the bookings and the guides tell stories about.
@@ -37,10 +38,10 @@ const demoMeetingRoomHalfDayCents = 4000;
 void seedDemoSpace(FakeFloorPlanRepository plan) {
   const ws = 'ws-1';
   plan.levels.add(
-    const Level(
+    Level(
       id: DemoSpace.firstFloor,
       workspaceId: ws,
-      name: 'First floor',
+      name: DemoNames.of(DemoName.firstFloor), // #4819
       sortOrder: 1,
       bookableAsWhole: true,
       priceCents: 24000,

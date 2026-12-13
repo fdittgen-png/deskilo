@@ -216,9 +216,15 @@ void main() {
       for (final w in [_head, _zurich, _milan]) {
         expect(find.byKey(ValueKey('house-${w.id}')), findsOneWidget);
       }
-      expect(find.byKey(const ValueKey('house-ldn')), findsNothing);
+      // #4795 slice 7 -- the house one is in comes first, checked.
+      final current = find.byKey(const ValueKey('house-ldn'));
+      expect(current, findsOneWidget);
+      expect(
+        find.descendant(of: current, matching: find.byIcon(Icons.check)),
+        findsOneWidget,
+      );
       expect(find.byKey(const ValueKey('house-ber')), findsNothing);
-      expect(find.text('Switzerland · CHF'), findsOneWidget);
+      expect(find.textContaining('Switzerland · CHF'), findsOneWidget);
       expect(
         find.byKey(const ValueKey('house-sheet-back-to-me')),
         findsOneWidget,
@@ -344,7 +350,7 @@ void main() {
       expect(find.byKey(const ValueKey('space-chip-mark')), findsNothing);
     });
 
-    testWidgets('the sheet answers the house picked', (tester) async {
+    testWidgets('the houses answer the house picked', (tester) async {
       Workspace? picked;
       await pumpApp(
         tester,
@@ -352,7 +358,11 @@ void main() {
           builder: (context) => FilledButton(
             key: const ValueKey('open'),
             onPressed: () async =>
-                picked = await HouseSheet.open(context, [_head, _zurich]),
+                picked = await openHouses(
+                  context,
+                  current: null,
+                  houses: [_head, _zurich],
+                ),
             child: const Text('open'),
           ),
         ),

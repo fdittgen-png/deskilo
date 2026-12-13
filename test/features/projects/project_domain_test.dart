@@ -92,7 +92,8 @@ void main() {
       final time = book.entries.single;
       expect(time.kind, ProjectKind.time);
       expect(time.billable, isTrue);
-      expect(book.timedOn('2026-12-12'), [time]);
+      expect(book.timedBetween(DateTime.utc(2026, 12, 12), DateTime.utc(2026, 12, 13)), [time]);
+      expect(book.timedBetween(DateTime.utc(2026, 12, 12, 10), DateTime.utc(2026, 12, 13)), isEmpty, reason: 'half-open range');
 
       door.entries.add(entry('x', 'Mystery'));
       await expectLater(

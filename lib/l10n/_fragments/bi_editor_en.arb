@@ -162,10 +162,6 @@
   "@biEditorChangeFigure": {
     "description": "#2580 BI report editor"
   },
-  "biEditorChooseFigure": "Choose a figure",
-  "@biEditorChooseFigure": {
-    "description": "#2580 BI report editor"
-  },
   "biEditorKind": "Shown as",
   "@biEditorKind": {
     "description": "#2580 BI report editor"

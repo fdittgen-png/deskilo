@@ -17,6 +17,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../../app/business_day_wiring.dart';
 import '../../app/finance_hosts_wiring.dart';
 import '../../app/member_roles_wiring.dart';
+import '../../app/overview_today_wiring.dart';
 import '../../app/private_values_wiring.dart';
 import '../storage/resume_place_store.dart';
 import 'data/bank_statement_repository.dart';
@@ -148,7 +149,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     // #2557 C5 — Me › Finances reads the same hosts; the fixture's spaces
     // are the personal home's own, answered by its own read.
     financeHostsFromMe, financeHomeFromMe, demoFinanceCommands(fixture), demoBilledFinanceCommands(fixture),
-    ...memberRolesFromFeatures, // #4690
+    ...memberRolesFromFeatures, ...overviewTodayFromFeatures, // #4690 #4935
     // #4167 — My businesses names the person's production spaces.
     businessWorkspacesFromApp,
     // #4426 — the money screens offer the business's day.
@@ -174,17 +175,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
             .contains(WorkspacePermission.issueInvoices));
     }), bankAccountRepositoryProvider.overrideWith((ref) => demoBankAccountsOf(demoPickSpace<FakeBankStatementRepository>(ref, banks))), // #4496
     // #3060 F5 — the register a plain member reads is their own invoices, as on the server.
-    invoiceQueriesProvider.overrideWith((ref) {
-      return money(ref).invoiceQueries..ownOnlyFor = () {
-        final rights = ref.read(myPermissionsProvider);
-        if (rights.contains(WorkspacePermission.viewFinances) ||
-            rights.contains(WorkspacePermission.issueInvoices)) {
-          return null;
-        }
-        // Unknown yet reads nothing rather than everything.
-        return ref.read(myMemberProvider).value?.id ?? '';
-      };
-    }),
+    invoiceQueriesProvider.overrideWith((ref) => money(ref).invoiceQueries..ownOnlyFor = () => _ownInvoicesOf(ref)),
     // #4105 — the Demo's dry run: the essentials, and the parties an issue
     // would store where the space knows them (Milan).
     invoiceIssueDraftsProvider.overrideWith(
@@ -228,4 +219,17 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     ...demoTillOverrides(tills, stocks),
     ...demoStockTraceOverrides(stocks, tills),
   ];
+}
+
+/// #3060 F5 -- whose invoices alone the reader sees: nobody's limit (null) with finances or invoicing rights, else
+/// their own. #4956 -- the reader is known first: a read asked before the member and the space answered waits for them
+/// instead of reading nothing; still unknown, it reads nothing rather than everything.
+Future<String?> _ownInvoicesOf(Ref ref) async {
+  await ref.read(myMemberProvider.future);
+  await ref.read(currentWorkspaceProvider.future);
+  final rights = ref.read(myPermissionsProvider);
+  if (rights.contains(WorkspacePermission.viewFinances) || rights.contains(WorkspacePermission.issueInvoices)) {
+    return null;
+  }
+  return ref.read(myMemberProvider).value?.id ?? '';
 }

@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3632 (studio S3) -- bookings on the server: the sessions to come (`sessions` with their service's name) and their
-// places (`session_places_v1`, 1080), the person's own bookings, and the two commands of 1078. #3636 (studio S7) -- the
+// places (`session_places_v1`, 1080), the person's own bookings, the two commands of 1078 and the person's own check-in
+// (1097). #3636 (studio S7) -- the
 // planner's week read from the same table: the one file that reads `sessions`. A read is retried on a
 // dropped connection; a command never is here -- the commands resend it with the same request id (recovery).
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
@@ -27,12 +28,13 @@ class SupabaseSessionBooking implements SessionBookingPort {
 
   @override
   Future<List<BookableSession>> upcoming(String workspaceId, {required DateTime from, required DateTime to}) async {
-    // #4689 -- the room's name and the practitioner's id (1065); the practitioner's name is read through 1103
+    // #4689 -- the room's name and the practitioner's id (1065); the practitioner's name is read through 1103. #3634 -- the
+    // service and its level, which Classes filters by
     final rows = await retryTransient(
       'sessions_upcoming',
       () => _client
           .from(sessionsTable)
-          .select('id, starts_at, ends_at, capacity, offered_price_minor, course_series_id, practitioner_id, services(name), session_rooms(name)')
+          .select('id, starts_at, ends_at, capacity, offered_price_minor, course_series_id, practitioner_id, service_id, services(name, level), session_rooms(name)')
           .eq('workspace_id', workspaceId)
           .eq('state', 'scheduled')
           .gte('starts_at', from.toUtc().toIso8601String())
@@ -68,6 +70,8 @@ class SupabaseSessionBooking implements SessionBookingPort {
             courseSeriesId: r.stringOrNull('course_series_id'),
             roomName: JsonReader.of(row['session_rooms'] ?? const {}, context: 'session_rooms').stringOr('name'),
             practitionerId: r.stringOr('practitioner_id'),
+            serviceId: r.stringOr('service_id'),
+            level: JsonReader.of(row['services'] ?? const {}, context: 'services').stringOr('level'),
           ),
     ];
   }
@@ -123,6 +127,16 @@ class SupabaseSessionBooking implements SessionBookingPort {
           'p_booking_id': bookingId,
         }),
       );
+
+  @override
+  Future<SessionBookingAnswer> checkIn(String workspaceId, {required String requestId, required String bookingId}) async =>
+      SessionBookingAnswer.fromJson(
+        await _client.rpc<Object?>('session_check_in_me_v1', params: {
+          'p_workspace_id': workspaceId,
+          'p_request_id': requestId,
+          'p_booking_id': bookingId,
+        }),
+      );
 }
 
 /// #4837 -- the most sessions one read of the planner takes: far above a busy month; past it the read fails, never cut short.
@@ -145,7 +159,7 @@ class SupabaseSessionPlan implements SessionPlanReader {
           .from(sessionsTable)
           .select(
             'id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, state, revision, entry_id, '
-            'recurrence_date, services(name)',
+            'recurrence_date, services(name), session_bookings(state)',
           )
           .eq('workspace_id', workspaceId)
           .neq('state', PlannedSessionState.draft.wire)
@@ -175,6 +189,11 @@ PlannedSession plannedSessionOf(Map<String, Object?> row) {
     state: PlannedSessionState.of(r.stringOrNull('state')),
     revision: r.intOrNull('revision') ?? 1,
     entryId: r.stringOrNull('entry_id'),
+    // #3636 the people holding a place: every booking not cancelled
+    booked: [
+      for (final b in r.list('session_bookings'))
+        if (JsonReader.of(b, context: 'session_bookings').stringOrNull('state') != 'cancelled') b,
+    ].length,
     recurrenceDate: switch (r.stringOrNull('recurrence_date')) {
       final d? => DateTime.parse(d),
       null => null,

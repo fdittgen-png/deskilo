@@ -8,6 +8,7 @@
 // previews it; the VAT tile is the oldest return not filed. A read that
 // fails is said on its tile, never shown as nothing to do.
 import 'package:deskilo/core/ui/kit/dashboard_grid.dart';
+import 'package:deskilo/core/ui/kit/kit_card.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
 import 'package:deskilo/features/money/presentation/screens/accounting_status.dart';
@@ -272,14 +273,14 @@ void main() {
     }
     expect(find.text('To file'), findsOneWidget);
     expect(find.text('To match'), findsOneWidget);
-    Card card(String name) => tester.widget<Card>(
+    KitCard card(String name) => tester.widget<KitCard>(
       find.ancestor(
         of: find.byKey(ValueKey('accounting-status-$name')),
-        matching: find.byType(Card),
+        matching: find.byType(KitCard),
       ),
     );
-    expect((card('vat').shape! as OutlinedBorder).side.width, 2);
-    expect(card('periods').shape, isNull, reason: 'the theme\'s card');
+    expect(card('vat').tone, KitCardTone.asking);
+    expect(card('periods').tone, KitCardTone.normal, reason: 'the kit\'s card');
   });
 
   testWidgets('with nothing to file or match, every tile stays and none asks', (

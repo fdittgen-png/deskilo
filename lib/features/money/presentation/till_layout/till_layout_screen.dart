@@ -245,7 +245,8 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
                     ),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
-                      child: FilledButton(
+                      // #4795 slice 8 -- tonal: the page's one filled action is "Add a widget" in its bar
+                      child: FilledButton.tonal(
                         key: const ValueKey('till-layout-publish'),
                         onPressed: busy || dirty || _edit.version == 0 ? null : _publish,
                         child: Text(l10n.tillLayoutPublish),

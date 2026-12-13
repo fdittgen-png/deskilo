@@ -15,6 +15,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_error_summary.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -271,26 +272,14 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
   Widget _supplierField(AppLocalizations l10n, List<Supplier> suppliers) =>
     KeyedSubtree(
       key: ValueKey('purchase-supplier-of-${_supplierId ?? ''}'),
-      child: DropdownButtonFormField<String?>(
+      // #4065 — as wide as its section; a long name is cut, not the field.
+      child: AppDropdownField<String?>(
         key: const ValueKey('purchase-supplier'),
-        initialValue: _supplierId,
-        // #4065 — as wide as its section; a long name is cut, not the field.
-        isExpanded: true,
-        decoration: InputDecoration(
-          labelText: l10n.purchaseBillOptional(l10n.purchasesSupplier),
-        ),
+        value: _supplierId,
+        label: l10n.purchaseBillOptional(l10n.purchasesSupplier),
         items: [
-          DropdownMenuItem<String?>(
-            child: Text(l10n.purchasesNoSupplier),
-          ),
-          for (final s in suppliers)
-            DropdownMenuItem<String?>(
-              value: s.id,
-              child: Text(
-                '${s.number} · ${s.name}',
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
+          (null, l10n.purchasesNoSupplier),
+          for (final s in suppliers) (s.id, '${s.number} · ${s.name}'),
         ],
         onChanged: _pickSupplier,
       ),
@@ -325,15 +314,11 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
   Widget _accounting(AppLocalizations l10n) => _section(l10n.purchaseBillSectionAccounting, [
     // #2576 — what it is for, in plain words; no tax class or
     // useful life is asked of whoever submits.
-    DropdownButtonFormField<String>(
+    AppDropdownField<String>(
       key: const ValueKey('purchase-purpose'),
-      initialValue: _purpose,
-      isExpanded: true,
-      decoration: InputDecoration(labelText: l10n.purchasesPurpose),
-      items: [
-        for (final p in PurchasePurpose.values)
-          DropdownMenuItem(value: p.wire, child: Text(purchasePurposeLabel(l10n, p))),
-      ],
+      value: _purpose,
+      label: l10n.purchasesPurpose,
+      items: [for (final p in PurchasePurpose.values) (p.wire, purchasePurposeLabel(l10n, p))],
       onChanged: (v) => _purpose = v ?? _purpose,
     ),
     // #2573 — where its cost belongs.

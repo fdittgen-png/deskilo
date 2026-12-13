@@ -344,6 +344,7 @@ You want one place that shows who you are and every space you belong to. **Me** 
 - The pattern on the card's left edge is the space's own identity. If animations are switched off, the space simply opens.
 - A space that is still **Waiting for approval** shows that instead of your role.
 - A space that lives on another server shows **Open on** that server; opening it switches server and asks you to sign in there.
+- **Next up** shows a class you booked as well as a place. While the business opens its check-in, **Check in** checks you in to the class there; if the business refuses (too early, or staff marked you as not come), the message says why.
 
 **See also:** [Keep your spaces in order](#keep-your-spaces-in-order) · [Profiles: one account, several spaces](#profiles-one-account-several-spaces)
 
@@ -397,6 +398,8 @@ On a wide screen (a tablet on its side or a computer), the businesses and the gr
 **Your calendar elsewhere.** The download button at the top saves the dates on screen as a calendar file (.ics) that Outlook, Apple Calendar or Google Calendar imports, every date in full. To keep another calendar up to date instead, tap **Subscribe from another calendar** and **Make my address**: it shows **Busy times only** (when you are taken, called "Busy", and nothing else) unless you choose **Every date in full**. The address is shown once: **Copy the address** and add it to your other calendar as a subscription. It follows what changes here. **New address** replaces it (the current one stops working), and **Remove the address** ends it. Switching an address in use to **Every date in full**, **New address** and **Remove the address** each ask first, saying what changes.
 
 **Meetings.** To meet people outside any business, tap **New meeting** (the people icon at the top): say **What**, the **Day**, when it **Starts** and **Ends**, **Where** or a **Link to join** (an address starting with https://), a **Note**, and **Invite people**. You can invite the people you share a business with who allow it. The meeting enters each guest's calendar, who opens it to **Accept** or **Decline** it; a declined meeting leaves their calendar. Open a meeting you organise to see each guest's answer, to **Change the meeting** (a new time asks every guest again) or to **Call it off**: it stays in every guest's calendar, marked **Called off**, until the guest declines it. A guest sees the other guests whose name they may see, and only the number of the others. Your subscription address carries the meetings you organise or accepted. A meeting past midnight or over several days ends on the day you choose in **Ends on**, a week at most.
+
+**Classes.** In Me › **Discover**, **Classes** lists the classes you may book. Narrow them with **Class**, **Practitioner** and **Level** (a filter appears when there is a choice). **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. A booked class keeps **Add to my calendar** in the list; a place on a waiting list has none. **Cancel booking** first says which class, in which business and when.
 
 **Good to know**
 
@@ -1068,6 +1071,7 @@ You want everything dated in one place: your bookings, check-ins, alerts, messag
 
 - Bookings appear for everyone in the space, because the plan shows occupancy to everyone. Messages and money stay private to you and to the people the space's rules allow.
 - A member with the finance or member permission can switch the list to another member with the **Me** chip. What the server does not allow shows as locked, not as an empty day.
+- If you issue invoices from Sales, each day ends with a **Projects** section: the project work that carries a date and an hour, such as recorded time. It looks like a class row and opens its project. Work without an hour, and the project itself, stay off the Calendar, On another member's Calendar the section shows the work that member recorded, planned or spent. Choose **Projects** in the filters, next to **Classes**, to show or hide it.
 - If your space keeps the simpler calendar, you pick one day or a range of days instead of the three views.
 
 **See also:** [Agenda, Week and Month in the Calendar](#agenda-week-and-month-in-the-calendar) · [Save a booking to your own calendar](#save-a-booking-to-your-own-calendar)
@@ -1744,7 +1748,7 @@ You want to know where a setting lives before you hunt for it.
 
 1. Open [Settings](https://fdittgen-png.github.io/deskilo/#/settings). If your workspace calls it **My account**, it is the same screen.
 2. Stay on **My settings** for everything about you. Owners and administrators also see **Manage workspace**, which holds the workspace configuration; members who administer nothing see no second tab.
-3. Use the three shortcuts under the tabs to jump: **My account**, **My membership**, **Advanced**.
+3. On a phone, use the three shortcuts under the tabs to jump: **My account**, **My membership**, **Advanced**. On a computer every section is a card of the page, side by side: its name, a line on where you stand (your name, your role), and its entries.
 4. Open **Back to Me** to return to your Me page.
 
 **Good to know**
@@ -3664,6 +3668,27 @@ To sell it **By price**, tap that choice and type the **Amount asked**, for exam
 
 **Take cash** asks the **Cash given**; the notes offered are worked out from the currency, and **Exact amount** takes the total. Less than the total is refused before anything is sent. The till then says the change due, and **Next customer** starts a clean basket. Where card payments are set up, **Take card** pays the same basket by card.
 
+<!-- anchor: user.money.till.invoice -->
+### Pay an invoice
+
+**Audience:** Administrator · Owner
+
+A customer pays an invoice you already issued, at the till. It is no new sale: the invoice is settled by what is paid.
+
+**Steps**
+
+1. In **Till**, press **Pay an invoice**.
+2. Choose the **Invoice**: the till lists those still due, of the sale's customer when one is named.
+3. Type the **Amount** paid, at most what is still due, and choose how it is **Paid by**.
+4. Press **Take the payment**: the till says the receipt and what is still due.
+
+**Good to know**
+
+- A payment is a receipt of its own and adds no revenue: the day close counts it in the drawer, not in the sales.
+- Each partial payment has its own receipt; the invoice is paid once they reach what was due.
+- A payment in cash is confirmed at once; one paid otherwise waits for its validation, like any payment.
+- Not yet in France or Germany: the till says so and nothing is taken.
+
 <!-- anchor: user.money.till-printer -->
 ### Print the receipt and open the drawer
 
@@ -4844,8 +4869,10 @@ You put your classes on the week once; their sessions are made for the coming we
 - **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
 - On a wide screen, **Week planner** in **Classes and appointments** shows the week's sessions with the **Session rooms** or the **Practitioners** as columns and the hours down; the arrows and **Today** move the week. A business that also books places switches between the two with **Places** and **Classes** at the top of the **Calendar**.
+- In the **Week planner**, **Projects** beside **Practitioners** shows the projects' dated work instead of the classes, one column a day, each piece of work as a class row; a tap opens its project. It is offered to who issues invoices from Sales.
 - In the **Week planner**, a click on a free time (or N) adds a new class, a class dragged to another day, hour or column moves that date, and a tap on a class moves it, gives it another room or practitioner, or cancels that date. Each change goes into the **Draft** beside the week, where it can be taken out; nothing reaches the timetable or the people who book until **Publish**, which applies every change or none. When one change can no longer be applied (the class changed meanwhile, a room or a practitioner is taken), the draft stays as it was and the planner names that change, so you can take it out or go back to the draft.
 - After **Publish**, a date somebody had booked keeps its old time, room and practitioner, so nobody's booking moves under them. The planner then lists those dates under **Booked dates kept as they were**, each with its class, its day and its time; change them one by one if they should move too.
+- When a change in the draft touches a class somebody booked, it asks under its line in the **Draft** (and in the form of that date): **Keep the class as it was**, **Move it with the people booked** or **Cancel it for the people booked**. The answer is kept with the change and applied at **Publish**, with the rest or not at all. Moving keeps each person's place and tells them once, in their account and by push; cancelling lets them go, gives back what paid for their place (the class comes back to their pass) and tells each of them once. A retried **Publish** tells nobody twice and pays nobody back twice. A date taken off the timetable is kept or cancelled, never moved. Both answers always work. With **Session notices** off, the move or the cancel is applied all the same and nobody is told: the list after **Publish**, which names the classes kept, moved and cancelled, then says **Members are not notified: notices are off.**
 - On a phone, the **Week planner** shows one day as a list; the arrows go to the day before or after. A tap on a class opens the same choices (another hour, room or practitioner, another day of its week, or that date cancelled), which go into the draft; **Publish** stands below the list. New classes and copying a week are done at the desk.
 - **Copy last week** adds to the draft each class of the week before that the timetable does not bring back by itself (a class given on one date only), at the hour and in the room it ran; each copy names the class it was copied from, and a class already copied into that day is not copied again. The weekly classes are left out: they come back on their own.
 
@@ -4956,6 +4983,7 @@ The people booked into a class, who came and who did not: check them in as they 
 
 - You need the rights **See the rosters of classes** to read a roster and **Check people in to classes** to check people in. Administrators have them by default; others receive them through Role management.
 - Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens (minutes before)**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in (minutes before)**, 0 turns it off), never over a place staff marked as not come.
+- Beside the time a person came, the roster says how when it was not staff: **Checked in from the app** for a person who checked themselves in, **Checked in at the door** for a badge at the door tablet.
 - The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
 - The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
 
@@ -5025,7 +5053,7 @@ A till board is the small screen at the counter that takes payments. You connect
 - Only the business's owner gets a code, approves a board or removes one. Whoever may open the settings sees the list.
 - **Remove** ends a board's connection to the business. To use it again, connect it with a new code.
 - Typing the code beside the QR (where there is no camera) shows which board it is; to connect it, scan its QR code. A board whose QR code is not accepted for connecting needs the new firmware first.
-- A board that connects over USB, through the app on the computer it is plugged into (the Elecrow CrowPanel Advance 10.1 for now), is named when it is scanned and gets no connection code: that connection is being built, and the board could not use a code until then.
+- A board without Wi-Fi (the Elecrow CrowPanel Advance 10.1 for now) reaches the business through a computer. Plug it into a computer where DesKilo is open and, there, press **Connect through this computer** under **Boards on this computer**; then connect it with its QR code as any board, while that computer stays on.
 - A code a wrong board presents too often is used up (5 times by default). Both numbers are in the business settings: **Board connection code: minutes** and **Board connection code: attempts**.
 - A board sells only for a cashier who authorized it, in their own sign-in. **Board cashier: minutes** (30 by default) is how long one authorization lasts, never longer than the cashier's sign-in; signing out ends it.
 - **Sell on a till board.** In **Tills and drawers**, **Till boards** lists the connected boards for whoever may sell. A board that **Asks for a cashier** offers **Sell on this board as me**: from then on it sells in your name, until the time shown (**You sell on it until** …). **End** stops it; the board keeps its basket and asks for a cashier again. In **Devices**, each board says who sells on it and until when, and the owner can **End** it.
@@ -7436,7 +7464,7 @@ You file a customer project under one of your service categories, so projects an
 
 **Steps**
 
-1. Open [Projects](https://fdittgen-png.github.io/deskilo/#/projects) and tap **New project**.
+1. In **Sales & collections**, open [Projects](https://fdittgen-png.github.io/deskilo/#/money/projects) and tap **New project**.
 2. Pick the **Category** among your service categories, then the customer and the dates.
 3. Tap **Save**.
 
@@ -7448,6 +7476,8 @@ You file a customer project under one of your service categories, so projects an
 - To change a project, open it and tap **Edit project**: the form it was created with opens, filled with its name, customer, category, dates and limits. Words that are not a category show under the picker followed by "not a category" until you pick one; saved without a pick, the project keeps its words.
 - If the change is refused, for example because a new period would leave recorded work outside it, the form stays open with what you typed and says so.
 - If the categories cannot be read, the picker says so and the project cannot be saved until they are read.
+- Projects stand in **Sales & collections**, beside the quotes and the orders. On a wide screen a project opens beside the list.
+- To invoice a project, open it and tap **Invoice time and sales**. Its recorded time (the hours at the hourly rate) and its sales (one each at their price) go into one invoice draft, each line named after the project, the time first. The draft opens to be checked and issued like any invoice. Each entry then names that draft, so nothing is invoiced twice; a scheduled event is not invoiced. The button shows while the project has time or sales not yet invoiced.
 
 **See also:** [Issue an invoice](#issue-an-invoice)
 

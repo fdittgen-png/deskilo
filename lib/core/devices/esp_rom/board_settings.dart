@@ -33,6 +33,7 @@ class BoardSettings {
     required this.networks,
     required this.server,
     required this.publicKey,
+    this.needsNetwork = true,
   });
 
   final BoardRole role;
@@ -41,11 +42,14 @@ class BoardSettings {
   final String server;
   final String publicKey;
 
+  /// #4906 -- false for a board without Wi-Fi (it reaches its installation over its USB cable): no network is asked for.
+  final bool needsNetwork;
+
   static const _netKeys = [('ssid', 'wifi_pass'), ('ssid2', 'wifi_pass2'), ('ssid3', 'wifi_pass3')];
 
   /// The first thing that keeps these settings from the board, or null when it holds them exactly.
   BoardSettingsProblem? get problem {
-    if (networks.isEmpty) return BoardSettingsProblem.noNetwork;
+    if (networks.isEmpty && needsNetwork) return BoardSettingsProblem.noNetwork;
     if (networks.length > _netKeys.length) return BoardSettingsProblem.tooManyNetworks;
     for (final n in networks) {
       if (n.name.trim().isEmpty || !_fits(n.name, 32)) return BoardSettingsProblem.networkName;

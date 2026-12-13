@@ -5,6 +5,10 @@
 // cancellation; a manager publishes a class to its members, while "all accounts" stays closed until the business and
 // its teacher allow public classes. #5000 -- the three publication choices are the kit's committing controls: a refused
 // publication shows its refusal under the switch, which shows the saved value again.
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/ui/form_commit_controls.dart';
 import 'package:deskilo/features/sessions/presentation/class_directory_panel.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
@@ -48,10 +52,13 @@ ClassListing _yoga({
   SessionBookingState state = SessionBookingState.unknown,
   bool public = false,
   ClassAudience audience = ClassAudience.off,
+  DateTime? deadline,
 }) => ClassListing(
   id: 'c1',
   workspace: 'ws-1',
   service: 'Yoga',
+  name: 'Studio Lumière',
+  teacher: 'Ana',
   start: DateTime.utc(2026, 12, 14, 9),
   end: DateTime.utc(2026, 12, 14, 10),
   capacity: 12,
@@ -60,14 +67,48 @@ ClassListing _yoga({
   public: public,
   audience: audience,
   booking: state == SessionBookingState.booked ? 'b1' : null,
+  deadline: deadline,
+  serviceId: 's-yoga',
+  level: 'Beginner',
+  practitioner: 'p-ana',
+  timeZone: 'America/New_York',
 );
 
-Future<void> _open(WidgetTester tester, _Directory directory, {String? workspace}) async {
+ClassListing _pilates() => ClassListing(
+  id: 'c2',
+  workspace: 'ws-1',
+  service: 'Pilates',
+  name: 'Studio Lumière',
+  teacher: 'Tom',
+  start: DateTime.utc(2026, 12, 14, 18),
+  end: DateTime.utc(2026, 12, 14, 19),
+  capacity: 6,
+  left: 1,
+  serviceId: 's-pilates',
+  level: 'Intermediate',
+  practitioner: 'p-tom',
+);
+
+/// The files handed out, by name.
+final _saved = <String, String>{};
+
+Future<SaveOutcome> _save({required Uint8List bytes, required String fileName}) async {
+  _saved[fileName] = utf8.decode(bytes);
+  return SavedFile('/downloads/$fileName');
+}
+
+Future<void> _open(WidgetTester tester, _Directory directory, {String? workspace, Size size = const Size(1200, 900)}) async {
+  _saved.clear();
   await pumpApp(
     tester,
     Scaffold(body: ClassDirectoryButton(workspace: workspace)),
-    overrides: [...formatPinOverrides(), classDirectoryProvider.overrideWith((ref, _) => directory)],
-    size: const Size(1200, 900),
+    overrides: [
+      ...formatPinOverrides(),
+      classDirectoryProvider.overrideWith((ref, _) => directory),
+      typedFileSaverProvider.overrideWithValue(_save),
+      fileDeliveryModeProvider.overrideWithValue(FileDeliveryMode.direct),
+    ],
+    size: size,
   );
   await tester.tap(_key(workspace == null ? 'discover-classes' : 'publish-classes'));
   await _frames(tester);
@@ -104,10 +145,81 @@ void main() {
 
     await tester.tap(_key('class-book-c1'));
     await _frames(tester);
+    await tester.tap(_key('class-booked-done'));
+    await _frames(tester);
 
     expect(directory.calls, ['reserve ws-1 c1 null']);
     expect(_key('class-cancel-c1'), findsOneWidget);
     expect(_key('class-book-c1'), findsNothing);
+  });
+
+  // #3634 -- the confirmation is the server's answer read back: the business, the time in its zone (named) and the free
+  // cancellation; "Add to my calendar" hands out the booked class's file
+  for (final size in const [Size(320, 640), Size(390, 844), Size(1200, 900)]) {
+    testWidgets('at ${size.width.toInt()}: the booking confirmation names the business, its time zone and the free '
+        'cancellation, and adds the class to the calendar', (tester) async {
+      final directory = _Directory([
+        ClassFeed(items: [_yoga()]),
+        ClassFeed(items: [_yoga(state: SessionBookingState.booked, deadline: DateTime.utc(2026, 12, 13, 9))]),
+      ]);
+      await _open(tester, directory, size: size);
+
+      await tester.tap(_key('class-book-c1'));
+      await _frames(tester);
+
+      expect(_key('class-booked'), findsOneWidget);
+      expect(find.descendant(of: _key('class-booked'), matching: find.text('Studio Lumière')), findsOneWidget);
+      // 09:00 UTC is 04:00 in New York, said in the business's clock and zone
+      expect(tester.widget<Text>(_key('class-booked-when')).data, contains('04:00 – 05:00'));
+      expect(tester.widget<Text>(_key('class-booked-zone')).data, contains('America/New_York'));
+      expect(tester.widget<Text>(_key('class-booked-cancel-by')).data, 'Free cancellation until Sun 13 Dec 04:00');
+
+      await tester.tap(_key('class-booked-calendar'));
+      await _frames(tester);
+      expect(_saved.keys.single, matches(RegExp(r'^deskilo-20261214-[0-9a-f]{8}\.ics$')));
+      expect(_saved.values.single, contains('DTSTART:20261214T090000Z'));
+      expect(_saved.values.single, contains('LOCATION:Studio Lumière'));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('a booked class offers its calendar file in the list; a waiting place offers none', (tester) async {
+    final waiting = ClassListing(id: 'c3', workspace: 'ws-1', service: 'Barre', start: DateTime.utc(2026, 12, 15, 9),
+        end: DateTime.utc(2026, 12, 15, 10), capacity: 4, left: 0, state: SessionBookingState.waiting, booking: 'b3');
+    final directory = _Directory([ClassFeed(items: [_yoga(state: SessionBookingState.booked), waiting])]);
+    await _open(tester, directory);
+
+    expect(_key('class-calendar-c1'), findsOneWidget);
+    expect(_key('class-calendar-c3'), findsNothing);
+    await tester.tap(_key('class-calendar-c1'));
+    await _frames(tester);
+    expect(_saved, hasLength(1));
+  });
+
+  testWidgets('the service, the teacher and the level narrow the classes; nothing matching says so', (tester) async {
+    final directory = _Directory([ClassFeed(items: [_yoga(), _pilates()])]);
+    await _open(tester, directory, size: const Size(390, 844));
+    expect(_key('published-class-c1'), findsOneWidget);
+    expect(_key('published-class-c2'), findsOneWidget);
+
+    await tester.tap(_key('class-filter-service-s-pilates'));
+    await _frames(tester);
+    expect(_key('published-class-c1'), findsNothing);
+    expect(_key('published-class-c2'), findsOneWidget);
+    
+    await tester.tap(_key('class-filter-level-Beginner'));
+    await _frames(tester);
+    expect(_key('class-filter-none'), findsOneWidget);
+
+    await tester.tap(_key('class-filter-service-all'));
+    await _frames(tester);
+    expect(_key('published-class-c1'), findsOneWidget, reason: 'the beginner yoga class again');
+    expect(_key('published-class-c2'), findsNothing);
+
+    await tester.tap(_key('class-filter-practitioner-p-tom'));
+    await _frames(tester);
+    expect(_key('class-filter-none'), findsOneWidget, reason: 'Tom gives no beginner class');
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('a manager publishes a class to members; all accounts waits for the public switch', (tester) async {

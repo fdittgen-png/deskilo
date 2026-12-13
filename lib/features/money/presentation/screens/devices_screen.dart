@@ -26,6 +26,7 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
@@ -330,10 +331,6 @@ class _FoundState extends ConsumerState<_Found> {
     final l10n = context.l10n;
     if (code.id == null) return Text(l10n.devicePairingScanToConnect, key: const ValueKey('device-pairing-scan-to-connect'));
     if (!code.connectable) return Text(l10n.devicePairingNeedsFirmware, key: const ValueKey('device-pairing-needs-firmware'));
-    // #4906 -- a board connected over USB through the app (being built): nothing on it could claim a code yet
-    if (code.profile.networkSetup == BoardNetworkSetup.usbHost) {
-      return Text(l10n.devicePairingUsbHost, key: const ValueKey('device-pairing-usb-host'));
-    }
     if (workspaceId == null) return const SizedBox.shrink();
     if (_given case final given?) {
       return _GivenCode(
@@ -378,9 +375,13 @@ class _FoundState extends ConsumerState<_Found> {
             Text(l10n.devicePairingBoard(code.shortId, code.profile.model)),
             Text(l10n.devicePairingFingerprint(code.fingerprintShown)),
             // #4906 -- a board put on its network only over USB claims a code once it is on it: said before the code
-            if (code.profile.networkSetup == BoardNetworkSetup.usbTool) ...[
+            // #4906 -- a board without Wi-Fi reaches the business through a computer: how, before its code
+            if (code.profile.networkSetup case BoardNetworkSetup.usbTool || BoardNetworkSetup.usbHost) ...[
               const FormGap.small(),
-              Text(l10n.devicePairingNetworkByUsb, key: const ValueKey('device-pairing-network-by-usb')),
+              if (code.profile.networkSetup == BoardNetworkSetup.usbHost)
+                Text(l10n.devicePairingUsbHost, key: const ValueKey('device-pairing-usb-host'))
+              else
+                Text(l10n.devicePairingNetworkByUsb, key: const ValueKey('device-pairing-network-by-usb')),
             ],
             const FormGap(),
             _connect(context, code, workspaceId),
@@ -420,11 +421,11 @@ class _TillChoice extends ConsumerWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            DropdownButtonFormField<String>(
+            AppDropdownField<String>(
               key: const ValueKey('device-pairing-till'),
-              initialValue: tillId,
-              decoration: InputDecoration(labelText: l10n.devicePairingTillPick),
-              items: [for (final t in active) DropdownMenuItem(value: t.id, child: Text(t.name))],
+              value: tillId,
+              label: l10n.devicePairingTillPick,
+              items: [for (final t in active) (t.id, t.name)],
               onChanged: onTill,
             ),
             const FormGap.small(),

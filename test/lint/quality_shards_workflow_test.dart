@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaml/yaml.dart';
 
+import '../../tool/quality_rows/scope_map.dart' show ciMachinery;
 import '../../tool/quality_rows/selection.dart';
 
 const _required = 'analyze · l10n gate · test · coverage';
@@ -190,6 +191,7 @@ void main() {
     for (final id in [
       ..._shardJobs.values,
       'static',
+      'scope',
       'classify',
       'database',
       'database_lifecycle',
@@ -220,7 +222,7 @@ void main() {
     // #3475 -- the static gates job is a job of the run, not a test shard
     expect(
       (code['needs'] as YamlList).toSet(),
-      {..._shardJobs.values, 'static', 'tested'},
+      {..._shardJobs.values, 'static', 'tested', 'scope'},
     );
     final gate = _run(code).split('scripts/job_gate.sh').last;
     for (final id in [..._shardJobs.values, 'static']) {
@@ -375,6 +377,100 @@ void main() {
           reason: id,
         );
       }
+    });
+  });
+
+  // A dispatcher must never be able to narrow a queue run: the scope is
+  // computed inside the workflow, by the calculator of the base, and every
+  // job reads that computed value.
+  group('the run scope is computed in the workflow, never dispatched', () {
+    final source = File('.github/workflows/quality.yml').readAsStringSync();
+    final workflow = loadYaml(source) as YamlMap;
+    final jobs = workflow['jobs'] as YamlMap;
+    final scopeRun = _run(jobs['scope'] as YamlMap);
+
+    test('no dispatch input can name a scope', () {
+      final dispatch = (workflow['on'] as YamlMap)['workflow_dispatch'];
+      final inputs = dispatch is YamlMap
+          ? dispatch['inputs'] as YamlMap?
+          : null;
+      expect(inputs?.keys ?? const [], isNot(contains('scope')));
+      expect(source, isNot(contains('inputs.scope')));
+      expect(source, isNot(contains('github.event.inputs')));
+    });
+
+    test('QUALITY_SCOPE comes from the scope job only, on every job that '
+        'reads it', () {
+      final top = workflow['env'] as YamlMap;
+      expect(top.keys, isNot(contains('QUALITY_SCOPE')));
+      const computed = "\${{ needs.scope.outputs.scope || 'full' }}";
+      var readers = 0;
+      for (final MapEntry(key: id, value: job) in jobs.entries) {
+        final env = (job as YamlMap)['env'] as YamlMap?;
+        final reads =
+            _run(job).contains('QUALITY_SCOPE') ||
+            id == 'classify' ||
+            id == 'report';
+        if (!reads) continue;
+        readers++;
+        expect(env?['QUALITY_SCOPE'], computed, reason: '$id');
+        expect(job['needs'] as YamlList, contains('scope'), reason: '$id');
+      }
+      // the seven scoped shards, classify, code and report
+      expect(readers, 10);
+      expect(
+        RegExp('QUALITY_SCOPE:').allMatches(source).length,
+        readers,
+        reason: 'no other definition of QUALITY_SCOPE',
+      );
+    });
+
+    test('only a dispatch on train/* or check/* is scoped; anything else is '
+        'full', () {
+      final job = jobs['scope'] as YamlMap;
+      expect(
+        (job['env'] as YamlMap)['QUEUE_RUN'],
+        "\${{ github.event_name == 'workflow_dispatch' && "
+        "(startsWith(github.ref, 'refs/heads/train/') || "
+        "startsWith(github.ref, 'refs/heads/check/')) }}",
+      );
+      expect(scopeRun, contains(r'[ "$QUEUE_RUN" = "true" ] || emit full'));
+      expect(
+        (job['outputs'] as YamlMap)['scope'],
+        r'${{ steps.compute.outputs.scope }}',
+      );
+    });
+
+    test('the base is the merge base with the newest int, and its own '
+        'calculator judges the head', () {
+      expect(
+        scopeRun,
+        contains('refs/heads/int/v3-r*:refs/remotes/origin/int/v3-r*'),
+      );
+      expect(scopeRun, contains('sort -n | tail -n 1'));
+      expect(
+        scopeRun,
+        contains(r'git merge-base HEAD "refs/remotes/origin/int/$int"'),
+      );
+      expect(scopeRun, contains(r'git worktree add --detach "$base" "$mb"'));
+      expect(scopeRun, contains(r'cd "$base" && dart tool/quality_scope.dart'));
+      expect(scopeRun, contains(r'--root "$GITHUB_WORKSPACE"'));
+    });
+
+    test('a change to the CI machinery is full in the workflow itself, for '
+        'every path the map refuses', () {
+      final line = RegExp(
+        r"grep -qE '([^']+)' <<<"
+        r'"\$changed"',
+      ).firstMatch(scopeRun);
+      expect(line, isNotNull);
+      final refused = RegExp(line!.group(1)!);
+      for (final m in ciMachinery) {
+        final sample = m.endsWith('/') || m.endsWith('_') ? '${m}x.dart' : m;
+        expect(refused.hasMatch(sample), isTrue, reason: m);
+      }
+      expect(refused.hasMatch('lib/features/money/a.dart'), isFalse);
+      expect(refused.hasMatch('scripts/other.sh'), isFalse);
     });
   });
 }

@@ -7,6 +7,7 @@ typedef enum {
     S_TITLE_ROLL,
     S_ST_WIFI,
     S_ST_WIFI_FAILED,
+    S_ST_USB,
     S_ST_CHOOSE,
     S_ST_NO_PRODUCTS,
     S_ST_WAITING,

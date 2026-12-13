@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Future<void> openSettingsSection(WidgetTester tester, String id, {String pane = 'personal'}) async {
-  // #3619 — at the desk the pane lists its sections beside the one shown:
-  // opening one is choosing it in the list.
-  final listed = find.byKey(ValueKey('settings-$pane-section-$id'));
-  if (listed.evaluate().isNotEmpty) {
-    await tester.tap(listed);
+  // #4795 — at the desk every section is an open card of the page: opening
+  // one is bringing it into view.
+  final card = find.byKey(ValueKey('settings-$pane-section-$id'));
+  if (card.evaluate().isNotEmpty) {
+    await tester.ensureVisible(card);
     await tester.pumpAndSettle();
     return;
   }
@@ -35,29 +35,25 @@ Future<void> showWorkspaceSettings(WidgetTester tester) async {
     if (section.evaluate().isEmpty) continue;
     await openSettingsSection(tester, id, pane: 'workspace');
   }
-  // #3619 — at the desk the pane lists its sections beside the one shown:
-  // there is no one scroll to rewind.
+  // #4795 — at the desk the pane is a page of cards, not the phone's list.
   final scrolls = find.descendant(of: find.byKey(const PageStorageKey('settings-workspace')), matching: find.byType(Scrollable));
   if (scrolls.evaluate().isEmpty) return;
   tester.state<ScrollableState>(scrolls.first).position.jumpTo(0);
   await tester.pumpAndSettle();
 }
 
-/// #3619 — at the desk a settings page lists its sections beside the one
-/// shown (hidden ones are offstage, so a finder skips them): [target] is
-/// brought into view by choosing each listed section in turn. On a phone
-/// (no list) it does nothing. True when [target] is shown.
+/// #4795 — at the desk a settings page shows every section as a card:
+/// [target] is brought into view. On a phone it does nothing. True when
+/// [target] is shown.
 Future<bool> revealInSettings(WidgetTester tester, Finder target) async {
-  if (target.evaluate().isNotEmpty) return true;
+  if (target.evaluate().isEmpty) return false;
   for (final pane in ['workspace', 'personal']) {
-    final list = find.byKey(ValueKey('settings-$pane-sections'));
-    if (list.evaluate().isEmpty) continue;
-    final entries = find.descendant(of: list, matching: find.byType(ListTile));
-    for (var i = 0; i < entries.evaluate().length; i++) {
-      await tester.tap(entries.at(i));
-      await tester.pumpAndSettle();
-      if (target.evaluate().isNotEmpty) return true;
-    }
+    final page = find.byKey(ValueKey('settings-$pane-sections'));
+    if (page.evaluate().isEmpty) continue;
+    final inPage = find.descendant(of: page, matching: target);
+    if (inPage.evaluate().isEmpty) continue;
+    await tester.ensureVisible(inPage.first);
+    await tester.pumpAndSettle();
   }
-  return false;
+  return true;
 }

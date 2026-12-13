@@ -440,5 +440,14 @@
   "invoicingCreditAmount": "saldo a favor {amount}",
   "invoicingSummaryToReview": "{count, plural, =0{nada que revisar} one{1 por revisar} other{{count} por revisar}}",
   "invoicingMonthInvoices": "{count, plural, one{1 factura {amount}} other{{count} facturas {amount}}}",
-  "invoicingMonthCreditNotes": "{count, plural, one{1 nota de crédito {amount}} other{{count} notas de crédito {amount}}}"
+  "invoicingMonthCreditNotes": "{count, plural, one{1 nota de crédito {amount}} other{{count} notas de crédito {amount}}}",
+  "invoicingAwaitingVerification": "{count, plural, one{{count} factura pendiente de verificación: lo que queda por pagar no está incluido en estos importes.} other{{count} facturas pendientes de verificación: lo que queda por pagar no está incluido en estos importes.}}",
+  "@invoicingAwaitingVerification": {
+    "description": "Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -562,7 +562,7 @@
       "lib/features/workspace/presentation/widgets/public_holidays_sheet.dart": 1
     },
     "helpCards": {
-      "lib/features/calendar/presentation/screens/calendar_hub_screen.dart": 3,
+      "lib/features/calendar/presentation/screens/calendar_hub_screen.dart": 2,
 
       "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
 
@@ -721,10 +721,6 @@
 
       "lib/app/shell/shell_swipe_coach_mark.dart": 2,
 
-      "lib/features/auth/presentation/widgets/badge_pin_tile.dart": 2,
-
-      "lib/features/auth/presentation/widgets/badge_sign_in_sheet.dart": 1,
-
       "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
 
       "lib/features/calendar/presentation/widgets/day_timeline_cells.dart": 1,
@@ -732,8 +728,6 @@
       "lib/features/directory/presentation/directory_carousel.dart": 1,
 
       "lib/features/editor/presentation/widgets/editor_toolbar.dart": 1,
-
-      "lib/features/events/presentation/widgets/validation_policy_card.dart": 1,
 
       "lib/features/me/presentation/me_home_tab.dart": 1,
 
@@ -743,19 +737,13 @@
 
       "lib/features/money/presentation/standalone/standalone_invoice_screen.dart": 1,
 
-      "lib/features/money/presentation/widgets/bill_view_cards.dart": 2,
-
       "lib/features/money/presentation/widgets/dev_label.dart": 1,
 
       "lib/features/money/presentation/widgets/expense_schedule_create_sheet.dart": 1,
 
       "lib/features/money/presentation/widgets/invoice_detail_sections.dart": 1,
 
-      "lib/features/money/presentation/widgets/invoice_journey_view.dart": 1,
-
       "lib/features/money/presentation/widgets/statement_desk.dart": 1,
-
-      "lib/features/money/presentation/widgets/usage_face.dart": 1,
 
       "lib/features/profile/presentation/widgets/backend_how_to.dart": 1,
 
@@ -763,16 +751,9 @@
 
       "lib/features/reservations/presentation/widgets/seat_legend.dart": 1,
 
-      "lib/features/reservations/presentation/widgets/space_act_form.dart": 2,
-
       "lib/features/reservations/presentation/widgets/space_scan_sheet.dart": 1,
 
-
-      "lib/features/workspace/presentation/widgets/bi_share_chart.dart": 1,
-
-      "lib/features/workspace/presentation/widgets/conversation_bubble.dart": 1,
-
-      "lib/features/workspace/presentation/widgets/ref_picker_filters_panel.dart": 1
+      "lib/features/workspace/presentation/widgets/bi_share_chart.dart": 1
     },
     "rawDurationMs": {
       "lib/features/me/presentation/kit/me_tokens.dart": 6,
@@ -897,8 +878,6 @@
 
       "lib/features/money/presentation/till_drawer/day_report_view.dart": 1,
 
-      "lib/features/money/presentation/till_drawer/till_day_screen.dart": 1,
-
       "lib/features/money/presentation/till_gates.dart": 1,
 
       "lib/features/money/presentation/widgets/report_layout_preview_dialog.dart": 1,
@@ -997,7 +976,6 @@
     {"id":"lib/core/ui/app_sheet.dart#showAppSheet({required BuildContext context,required WidgetBuilder builder,bool isScrollControlled,bool? showDragHandle,bool useSafeArea,BoxConstraints? constraints,AnimationStyle? sheetAnimationStyle})","cog":0,"cyc":1,"len":26,"params":7},
     {"id":"lib/core/ui/wizard_scaffold.dart#WizardScaffold.build(BuildContext context)","cog":43,"cyc":21,"len":118,"params":1},
     {"id":"lib/features/auth/presentation/oauth_consent_screen.dart#_OAuthConsentScreenState.build(BuildContext context)","cog":31,"cyc":14,"len":77,"params":1},
-    {"id":"lib/features/calendar/presentation/widgets/calendar_feed.dart#CalendarFeed.build(BuildContext context,WidgetRef ref)","cog":25,"cyc":25,"len":130,"params":2},
     {"id":"lib/features/directory/presentation/messenger/account_group_sheet.dart#_GroupSheet.build(BuildContext context,WidgetRef ref)","cog":37,"cyc":31,"len":164,"params":2},
     {"id":"lib/features/directory/presentation/messenger/context_bubble.dart#ContextBubble.build(BuildContext context,WidgetRef ref)","cog":26,"cyc":22,"len":151,"params":2},
     {"id":"lib/features/directory/presentation/messenger/message_actions_sheet.dart#showMessageActions(BuildContext context,WidgetRef ref,MessageRef message,{bool forwarding,Future<void> Function()? onDelete,VoidCallback? onChanged,VoidCallback? onInfo})","cog":2,"cyc":3,"len":39,"params":7},
@@ -1050,19 +1028,19 @@
     {"id":"lib/features/money/presentation/screens/account_activity_screen.dart#_ActivityState.build(BuildContext context)","cog":35,"cyc":18,"len":157,"params":1},
     {"id":"lib/features/money/presentation/screens/money_member_documents.dart#MoneyMemberDocuments._letterData(String docId,String period,AppLocalizations docL10n,String language,({String id, String name, int pct}) who,{AgreementFacts? agreement,PaymentsFacts? payments})","cog":1,"cyc":4,"len":27,"params":7},
     {"id":"lib/features/money/presentation/usage_report_data.dart#usageReportData(BuildContext context,WidgetRef ref,{required String period,required String memberId,required String memberName,AppLocalizations? l10nOverride,String? localeName})","cog":6,"cyc":25,"len":97,"params":7},
-    {"id":"lib/features/money/presentation/widgets/book_profile_sheet.dart#_BookProfileSheetState.build(BuildContext context)","cog":23,"cyc":25,"len":169,"params":1},
-    {"id":"lib/features/money/presentation/widgets/consumption_sheet.dart#showConsumptionSheet(BuildContext context,WidgetRef ref,{required String subjectMemberId,String? subjectName})","cog":25,"cyc":22,"len":193,"params":4},
+    {"id":"lib/features/money/presentation/widgets/book_profile_sheet.dart#_BookProfileSheetState.build(BuildContext context)","cog":23,"cyc":25,"len":160,"params":1},
+    {"id":"lib/features/money/presentation/widgets/consumption_sheet.dart#showConsumptionSheet(BuildContext context,WidgetRef ref,{required String subjectMemberId,String? subjectName})","cog":25,"cyc":22,"len":184,"params":4},
     {"id":"lib/features/money/presentation/widgets/e_invoice_sheet.dart#showEInvoiceSheet(BuildContext context,{required EInvoiceRoute route,required EInvoiceReadiness readiness,required bool canFixIdentity,bool canSend,bool canSendCustomer,bool identityFixedSince,String validator,String sendChannel,List<ChannelGap> sendGaps,List<EInvoiceMandate> mandates,required DateTime today})","cog":0,"cyc":1,"len":37,"params":12},
     {"id":"lib/features/money/presentation/widgets/e_invoice_sheet.dart#_EInvoiceBody.build(BuildContext context)","cog":35,"cyc":29,"len":257,"params":1},
     {"id":"lib/features/money/presentation/widgets/expense_repartition_sheet.dart#_RepartitionWizardState.build(BuildContext context)","cog":26,"cyc":20,"len":211,"params":1},
-    {"id":"lib/features/money/presentation/widgets/expense_sheet.dart#showExpenseSheet(BuildContext context,WidgetRef ref,MoneyFormat currency)","cog":29,"cyc":18,"len":221,"params":3},
+    {"id":"lib/features/money/presentation/widgets/expense_sheet.dart#showExpenseSheet(BuildContext context,WidgetRef ref,MoneyFormat currency)","cog":29,"cyc":18,"len":203,"params":3},
     {"id":"lib/features/money/presentation/widgets/guest_pass_sale_section.dart#GuestPassSaleSection._with({GuestPassOffer? offer,String? seatId,DateTime? day,int? startMinutes,int? endMinutes,int? days,bool? paid,String? method})","cog":1,"cyc":10,"len":22,"params":8},
     {"id":"lib/features/money/presentation/widgets/invoice_archive_tab.dart#_InvoiceArchiveTabState._body(BuildContext context,AppLocalizations l10n,List<Invoice> invoices)","cog":40,"cyc":35,"len":134,"params":3},
     {"id":"lib/features/money/presentation/widgets/invoice_archive_tab.dart#_InvoiceArchiveTabState._row(BuildContext context,AppLocalizations l10n,Invoice invoice,{required InvoiceMatch? match,required ({int count, DateTime last})? reminder,required String replacedByNumber,required DateFormat dateFormat})","cog":5,"cyc":6,"len":62,"params":7},
     {"id":"lib/features/money/presentation/widgets/invoice_sheet_actions.dart#InvoiceSheetActions._button(BuildContext context,{required String key,required IconData icon,required String label,required InvoiceAction action,bool primary,bool danger})","cog":5,"cyc":6,"len":46,"params":7},
     {"id":"lib/features/money/presentation/widgets/my_invoices_list.dart#MyInvoicesList._row(BuildContext context,WidgetRef ref,AppLocalizations l10n,ThemeData theme,Invoice invoice,InvoiceMatch? match,({int count, DateTime last})? reminder,DateFormat dateFormat,DateTime now)","cog":14,"cyc":13,"len":111,"params":9},
     {"id":"lib/features/money/presentation/widgets/negotiation_card.dart#NegotiationCard.build(BuildContext context,WidgetRef ref)","cog":30,"cyc":22,"len":169,"params":2},
-    {"id":"lib/features/money/presentation/widgets/negotiation_card.dart#showPriceNegotiationSheet(BuildContext context,WidgetRef ref,{required String memberId,required String memberName,required MoneyFormat currency,bool readOnly})","cog":47,"cyc":33,"len":238,"params":6},
+    {"id":"lib/features/money/presentation/widgets/negotiation_card.dart#showPriceNegotiationSheet(BuildContext context,WidgetRef ref,{required String memberId,required String memberName,required MoneyFormat currency,bool readOnly})","cog":47,"cyc":33,"len":229,"params":6},
     {"id":"lib/features/money/presentation/widgets/purchases_sheet.dart#showPurchasesSheet(BuildContext context,String workspaceId,{required bool canCapture,bool canPay,bool canDecide,bool canOffset,bool toPay})","cog":0,"cyc":1,"len":22,"params":7},
     {"id":"lib/features/money/presentation/widgets/settlement_sheet.dart#_SettlementWizardState.build(BuildContext context)","cog":32,"cyc":19,"len":113,"params":1},
     {"id":"lib/features/plan/presentation/widgets/admin_seat_actions.dart#runAdminSeatActions(BuildContext context,WidgetRef ref,{required Seat seat,required Reservation other,required String name,required bool offerCheckIn,required int? stepMinutes,bool offerMessage,bool offerCheckOut,required void Function() afterWrite})","cog":8,"cyc":8,"len":71,"params":10},

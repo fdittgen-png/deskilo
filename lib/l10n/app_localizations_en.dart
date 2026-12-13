@@ -3709,9 +3709,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biEditorChangeFigure => 'Change';
 
   @override
-  String get biEditorChooseFigure => 'Choose a figure';
-
-  @override
   String get biEditorClose => 'Close the editor';
 
   @override
@@ -7037,6 +7034,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Classes and courses: yoga, dance, music, art.';
 
   @override
+  String get businessKindFlagsMoved =>
+      'Nothing was saved: the features changed since you opened this. Look at the choice again and confirm it.';
+
+  @override
   String get businessKindHidesNeverDeletes =>
       'Switching a feature off hides it; nothing is deleted, and switching it back on shows it as it was.';
 
@@ -8169,6 +8170,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'You withdrew this payment. Select the invoices again to pay them.';
 
   @override
+  String get classAddToCalendar => 'Add to my calendar';
+
+  @override
   String get classAudienceLabel => 'Shown to';
 
   @override
@@ -8181,7 +8185,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classAudienceRegistered => 'All Deskilo accounts';
 
   @override
+  String get classBookedTitle => 'You are booked';
+
+  @override
+  String classBookedZone(String zone) {
+    return 'Times in the business\'s time zone ($zone)';
+  }
+
+  @override
   String get classDirectoryEmpty => 'No upcoming classes here.';
+
+  @override
+  String classFilterChosen(String filter, String value) {
+    return '$filter: $value';
+  }
+
+  @override
+  String get classFilterNone => 'No class matches these filters.';
 
   @override
   String get classNeedsConsent =>
@@ -9867,6 +9887,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoExamplesTitle => 'Or start with an example';
 
   @override
+  String get demoNameBakeryCounter => 'Bakery counter';
+
+  @override
+  String get demoNameBoardroom => 'Boardroom';
+
+  @override
+  String get demoNameFirstFloor => 'First floor';
+
+  @override
+  String get demoNameFrontCounter => 'Front counter';
+
+  @override
+  String get demoNameGroundFloor => 'Ground floor';
+
+  @override
+  String get demoNameMainRoom => 'Main room';
+
+  @override
+  String get demoNameMarketStall => 'Market stall';
+
+  @override
+  String get demoNameParking => 'Parking';
+
+  @override
+  String get demoNameWindowDesk => 'Window desk';
+
+  @override
   String get demoNewVersion =>
       'A new version of DesKilo was published since this page opened. Reload the page to open the demo.';
 
@@ -10478,7 +10525,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicePairingScanToConnect =>
-      'To connect this board, scan its QR code.';
+      'The typed code only tells which board this is. To connect it, scan the QR code on the board\'s screen with the camera above: hold the board\'s BOOT button for 3 seconds to show it.';
 
   @override
   String get devicePairingSeatNoPlace => 'Seat display: no place chosen';
@@ -10522,7 +10569,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'This board connects over USB, through the app on the computer it is plugged into. That connection is being built: no connection code is given until then, since the board could not use one.';
+      'This board has no Wi-Fi: it reaches your business through a computer. Plug it into a computer where DesKilo is open and, on that computer, press Connect through this computer under Boards on this computer in Devices. Then connect it here as any board.';
 
   @override
   String get devicePairingWithdraw => 'Withdraw the code';
@@ -12877,6 +12924,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventSessionCalledOff => 'A session you booked was called off';
 
   @override
+  String get eventSessionMoved =>
+      'A session you booked has moved: your place stays yours';
+
+  @override
   String get eventSessionPaidBack => 'what paid for it comes back to you';
 
   @override
@@ -13048,6 +13099,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Session called off';
+
+  @override
+  String get eventTypeSessionMoved => 'Session moved';
 
   @override
   String get eventTypeSessionPlaceOffered => 'Place from the waiting list';
@@ -21349,6 +21403,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicingActionRemind => 'Remind';
 
   @override
+  String invoicingAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count invoices await verification: what they still owe is not in these amounts.',
+      one:
+          '$count invoice awaits verification: what it still owes is not in these amounts.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingCaughtUp => 'You are all caught up.';
 
   @override
@@ -28939,6 +29006,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overviewTitle => 'Overview';
 
   @override
+  String get overviewToday => 'Today';
+
+  @override
+  String get overviewTodayAll => 'All';
+
+  @override
+  String get overviewTodayBookings => 'Today\'s bookings';
+
+  @override
+  String get overviewTodayNoBookings => 'No more bookings today.';
+
+  @override
+  String get overviewTodaySomeone => 'A member';
+
+  @override
   String get overviewUnavailable => 'Not available';
 
   @override
@@ -31881,13 +31963,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get projectsAll => 'All projects';
-
-  @override
   String get projectsAmount => 'Use a positive amount with up to two decimals';
-
-  @override
-  String get projectsButton => 'Projects';
 
   @override
   String projectsCategoryNotListed(String category) {
@@ -31914,6 +31990,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsChooseSupplier => 'Select a supplier';
 
   @override
+  String get projectsColPeriod => 'Period';
+
+  @override
   String get projectsContactsPartial => 'Some contacts could not be loaded.';
 
   @override
@@ -31928,6 +32007,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsEditProject => 'Edit project';
+
+  @override
+  String get projectsEmpty => 'No projects yet.';
 
   @override
   String get projectsEndHelper =>
@@ -32001,6 +32083,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsFieldWorkType => 'Work type';
 
   @override
+  String get projectsGone => 'This project no longer exists.';
+
+  @override
   String projectsHeaderLine(
     String customer,
     String category,
@@ -32009,6 +32094,9 @@ class AppLocalizationsEn extends AppLocalizations {
   ) {
     return '$customer · $category · $starts → $ends';
   }
+
+  @override
+  String get projectsInvoice => 'Invoice time and sales';
 
   @override
   String get projectsKindEvent => 'Event';
@@ -32040,6 +32128,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsLogTime => 'Log as billable time';
+
+  @override
+  String get projectsMenu => 'Projects';
 
   @override
   String get projectsNew => 'New project';
@@ -34316,6 +34407,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Goods cannot be sold or taken back here: the goods ledger is off, or there is no place to take them from or put them back.';
 
   @override
+  String get refusalCounterInvoiceAboveDue =>
+      'The amount is more than what is still due on this invoice. Nothing was taken.';
+
+  @override
+  String get refusalCounterInvoiceClosed =>
+      'This invoice is cancelled, or settled by another invoice. Nothing was taken.';
+
+  @override
+  String get refusalCounterInvoiceCurrency =>
+      'This invoice is in another currency than the till\'s. Nothing was taken.';
+
+  @override
+  String get refusalCounterInvoiceNothingDue =>
+      'Nothing is due on this invoice any more. Nothing was taken.';
+
+  @override
+  String get refusalCounterInvoiceOther =>
+      'This invoice is not one of this business. Nothing was taken.';
+
+  @override
   String get refusalCounterNotOpen =>
       'This receipt is no longer an open draft, or a receipt was already issued for the same sale.';
 
@@ -34439,6 +34550,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.';
 
   @override
+  String get refusalSessionBookedMoveRemoved =>
+      'A class taken off the timetable cannot move with the people booked: keep it or cancel it for them.';
+
+  @override
+  String get refusalSessionBookedUnknown =>
+      'A booked class is kept, moved or cancelled: choose one of the three.';
+
+  @override
   String get refusalSessionBookingClash =>
       'This person is booked in another session at that time.';
 
@@ -34545,6 +34664,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionRosterClosed =>
       'The attendance of this session is closed.';
+
+  @override
+  String get refusalSessionRosterMarkedAbsent =>
+      'Staff marked you as not come to this session: ask them to check you in.';
 
   @override
   String get refusalSessionRosterNoBooking =>
@@ -38175,6 +38298,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionPlannerBackToDraft => 'Back to the draft';
 
   @override
+  String get sessionPlannerBookedCalledOffBody =>
+      'Cancelled for the people booked, each paid back what their place cost:';
+
+  @override
+  String get sessionPlannerBookedCancel => 'Cancel it for the people booked';
+
+  @override
+  String get sessionPlannerBookedKeep => 'Keep the class as it was';
+
+  @override
+  String get sessionPlannerBookedMove => 'Move it with the people booked';
+
+  @override
+  String get sessionPlannerBookedMovedBody =>
+      'Moved with the people booked, who keep their place:';
+
+  @override
+  String get sessionPlannerBookedNotNotified =>
+      'Members are not notified: notices are off.';
+
+  @override
+  String get sessionPlannerBookedQuestion =>
+      'Somebody booked this class. What becomes of them?';
+
+  @override
+  String get sessionPlannerBookedTitle => 'The booked classes';
+
+  @override
   String get sessionPlannerCancelDate => 'Cancel this date';
 
   @override
@@ -38720,6 +38871,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRosterUndo => 'Undo';
+
+  @override
+  String get sessionRosterViaDoor => 'Checked in at the door';
+
+  @override
+  String get sessionRosterViaMe => 'Checked in from the app';
 
   @override
   String get sessionSaveFailed => 'It could not be saved.';
@@ -48981,6 +49138,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tillDayLastClose => 'Last closed day';
+
+  @override
   String get tillDayNone => 'No day has been closed yet.';
 
   @override
@@ -50215,10 +50375,64 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillOpReconcileTender => 'reconciling a card payment';
 
   @override
+  String get tillOpSettleInvoice => 'taking the payment of an invoice';
+
+  @override
   String get tillOpSignFiscal => 'signing a fiscal receipt';
 
   @override
   String get tillPayCash => 'Take cash';
+
+  @override
+  String tillPayInvoiceAboveDue(String due) {
+    return 'That is more than what is still due ($due).';
+  }
+
+  @override
+  String get tillPayInvoiceAmountBad => 'Type the amount paid.';
+
+  @override
+  String get tillPayInvoiceAmountHelper =>
+      'At most what is still due; the rest stays due.';
+
+  @override
+  String get tillPayInvoiceChoose => 'Choose the invoice.';
+
+  @override
+  String tillPayInvoiceDone(String number, String due) {
+    return 'Receipt $number. Still due: $due.';
+  }
+
+  @override
+  String get tillPayInvoiceIntro =>
+      'The customer pays an invoice already issued. It is no new sale: the invoice is settled by what is paid, the rest stays due.';
+
+  @override
+  String get tillPayInvoiceNone => 'No invoice is still due.';
+
+  @override
+  String get tillPayInvoiceOpen => 'Pay an invoice';
+
+  @override
+  String tillPayInvoicePaid(String number) {
+    return 'Receipt $number. The invoice is paid.';
+  }
+
+  @override
+  String tillPayInvoiceRow(String number, String customer, String due) {
+    return '$number · $customer · $due due';
+  }
+
+  @override
+  String get tillPayInvoiceStart => 'Take the payment';
+
+  @override
+  String get tillPayInvoiceTender => 'Paid by';
+
+  @override
+  String tillPayInvoiceWaits(String number) {
+    return 'Receipt $number. The payment waits for its validation.';
+  }
 
   @override
   String tillPieceTwice(String code) {

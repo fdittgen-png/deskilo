@@ -45,6 +45,7 @@ class PlannedSession {
     this.revision = 1,
     this.entryId,
     this.recurrenceDate,
+    this.booked = 0,
   });
 
   final String id;
@@ -66,6 +67,10 @@ class PlannedSession {
 
   /// The revision the server holds; a change will be sent with the one read.
   final int revision;
+
+  /// #3636 -- how many people hold a place in it (a booking not cancelled, as session_generate counts them): a change to
+  /// a booked session asks what becomes of them.
+  final int booked;
 }
 
 /// What the planner's columns are.

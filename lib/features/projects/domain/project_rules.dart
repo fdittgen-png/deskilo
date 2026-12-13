@@ -48,6 +48,12 @@ DateTime projectEditorDay(ProjectKind kind, DateTime day, Project? project) {
       : day;
 }
 
+/// The entries of a project its invoice holds: the open time and sales, no document made from them yet.
+List<ProjectEntry> projectInvoiceable(List<ProjectEntry> entries) => [
+  for (final e in entries)
+    if (e.open && (e.kind == ProjectKind.time || e.kind == ProjectKind.sale)) e,
+];
+
 /// The minutes of billable time on [entries].
 int projectMinutes(List<ProjectEntry> entries) => entries
     .where((e) => e.kind == ProjectKind.time)

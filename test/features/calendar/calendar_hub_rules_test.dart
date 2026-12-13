@@ -23,8 +23,19 @@ void main() {
     test('with decisions off, the query never asks for them (#843)', () {
       final asked = askedCalendarKinds(null, validations: false)!;
       expect(asked, isNot(contains(CalendarKind.validation)));
-      expect(asked.length, CalendarKind.values.length - 1);
+      expect(asked, isNot(contains(CalendarKind.project)));
+      expect(asked.length, CalendarKind.values.length - 2);
     });
+    test('the projects\' work is the app\'s to read: never asked of the server (#5012)', () {
+      expect(askedCalendarKinds({CalendarKind.session, CalendarKind.project}, validations: true), {CalendarKind.session});
+      expect(askedCalendarKinds({CalendarKind.project}, validations: true), isEmpty);
+    });
+  });
+
+  test('the projects\' chip stands directly beside the classes\' chip; every kind has its one chip (#5012)', () {
+    expect(calendarChipOrder.toSet(), CalendarKind.values.toSet());
+    expect(calendarChipOrder, hasLength(CalendarKind.values.length));
+    expect(calendarChipOrder[calendarChipOrder.indexOf(CalendarKind.session) + 1], CalendarKind.project);
   });
 
   test('my bookings: nobody else, and the reservation as the one kind', () {

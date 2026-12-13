@@ -56,6 +56,10 @@ class SessionBookingCommands {
   Future<SessionCommandOutcome> cancel(String workspaceId, {required String bookingId}) =>
       _run('cancel:$bookingId', (id) => _port.cancel(workspaceId, requestId: id, bookingId: bookingId));
 
+  /// #3635 -- the person checks themselves in to their own [bookingId].
+  Future<SessionCommandOutcome> checkIn(String workspaceId, {required String bookingId}) =>
+      _run('in:$bookingId', (id) => _port.checkIn(workspaceId, requestId: id, bookingId: bookingId));
+
   Future<SessionCommandOutcome> _run(String intent, Future<SessionBookingAnswer> Function(String id) send) async {
     final id = _pending[intent] ??= _newId();
     try {

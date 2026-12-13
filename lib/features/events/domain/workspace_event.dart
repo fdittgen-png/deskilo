@@ -168,6 +168,10 @@ enum EventType {
   sessionPlaceOffered('session_place_offered'),
   sessionCalledOff('session_called_off'),
 
+  /// #3636 -- a session the person booked moved with its people (the planner's move): the payload names it as it now
+  /// stands. Nobody decides it.
+  sessionMoved('session_moved'),
+
   /// #1088 — a wire word THIS build does not know. The `events.type`
   /// constraint has been widened six times; a client that has not been
   /// updated yet must still show the rest of the feed, and must still

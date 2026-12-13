@@ -168,7 +168,7 @@ class _PanelState<T extends RefFilterable> extends State<_Panel<T>> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(facet.label, style: theme.textTheme.titleSmall),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppSpacing.sm),
           if (refFacetOptions(widget.all, _filter, facet.key).length >=
               _searchableFrom)
             Padding(

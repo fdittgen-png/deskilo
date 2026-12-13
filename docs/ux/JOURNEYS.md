@@ -20,6 +20,9 @@ three taps with one long scroll.
 | app open → invoice explained | launch | which invoice | the invoice row | pay, download, share | lines and total on screen | **3** |
 | app open → a workspace setting changed | launch | which setting | Settings → Availability → the day | hours, granularity, closures | opening days saved | **3** |
 | onboarding → usable workspace | onboarding | the space's name | **Use the suggested settings** → confirm → **Create workspace** | where (country, currency, pair), start from (template) | shell with a bookable room | **2** (+ the name) |
+| Me → a class booked with what I hold (#3634) | Me › Discover | which class (filters: class, practitioner, level) | **Classes** → **Book** | add to my calendar | booked; the business, its time zone and the free cancellation said | **2** |
+| Me → a class cancelled (#3634) | Me › Discover | which booking | **Classes** → **Cancel booking** → confirm | keep the place | place given back | **3** |
+| Me → a class needing a pass not held (#3634) | Me › Discover | — | **Classes** → **Book** | — | refused in words; nothing booked (a first purchase is not offered in Me yet) | **2** |
 
 ## What the numbers do not show yet
 
