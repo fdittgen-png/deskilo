@@ -3739,9 +3739,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biEditorChangeFigure => 'Cambi';
 
   @override
-  String get biEditorChooseFigure => 'Scelga un indicatore';
-
-  @override
   String get biEditorClose => 'Chiuda l’editor';
 
   @override

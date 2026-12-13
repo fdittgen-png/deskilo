@@ -9448,7 +9448,6 @@ const Set<String> uiLabelKeys = {
   'biEditorBasisReportedPaid',
   'biEditorBasisReservationTime',
   'biEditorChangeFigure',
-  'biEditorChooseFigure',
   'biEditorClose',
   'biEditorConflict',
   'biEditorCoverageConfirmed',

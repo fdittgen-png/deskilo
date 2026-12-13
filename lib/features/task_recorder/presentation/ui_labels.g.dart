@@ -4138,7 +4138,6 @@ Map<String, _Getter> _part8() => {
   'biComparisonUnqualified': (l) => l.biComparisonUnqualified,
   'biDataNotApplicable': (l) => l.biDataNotApplicable,
   'biEditorBasisDocumentDate': (l) => l.biEditorBasisDocumentDate,
-  'biEditorChooseFigure': (l) => l.biEditorChooseFigure,
   'biEditorPageTitle': (l) => l.biEditorPageTitle,
   'biEditorWider': (l) => l.biEditorWider,
   'biExportAction': (l) => l.biExportAction,

@@ -3709,9 +3709,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biEditorChangeFigure => 'Change';
 
   @override
-  String get biEditorChooseFigure => 'Choose a figure';
-
-  @override
   String get biEditorClose => 'Close the editor';
 
   @override
