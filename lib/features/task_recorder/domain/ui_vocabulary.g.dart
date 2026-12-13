@@ -3374,6 +3374,7 @@ const Set<String> uiKeys = {
   'not-pieces',
   'note-delete-confirm',
   'note-ref-level',
+  'note-ref-read-retry',
   'note-ref-res',
   'note-ref-space',
   'note-row-campaign',
