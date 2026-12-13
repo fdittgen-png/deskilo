@@ -129,12 +129,12 @@ Deno.test("a session delivery of a person with no device reaches none", async ()
       };
       return c;
     };
-    // deno-lint-ignore no-explicit-any
     const client = {
       from: (t: string) => {
         tables.push(t);
         return chain(t);
       },
+    // deno-lint-ignore no-explicit-any
     } as any;
     const response = await handle(
       request({ session_delivery_id: "d1" }),
