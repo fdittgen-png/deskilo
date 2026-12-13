@@ -48,9 +48,12 @@ begin
              s.service_id, coalesce(v.name, '') as service_name,
              coalesce(pr.display_name, '') as practitioner_name, coalesce(r.name, '') as room_name,
              s.starts_at, s.ends_at, b.state, b.waiting_position, b.offered_until, b.cancel_deadline,
+             -- the window of session_check_in_me_v1: none while the business checks people in at the door only, from
+             -- the self check-in minutes before the start until the end
              (s.state = 'scheduled' and b.state in ('booked', 'held')
+               and public.session_setting_minutes(b.workspace_id, 'sessions.self_check_in_minutes') <> make_interval()
                and now() >= s.starts_at - public.session_setting_minutes(b.workspace_id, 'sessions.self_check_in_minutes')
-               and now() <= s.ends_at + public.session_setting_minutes(b.workspace_id, 'sessions.attendance_close_minutes'))
+               and now() <= s.ends_at)
                as can_check_in
         from public.session_bookings b
         join public.members m on m.id = b.member_id and m.workspace_id = b.workspace_id
