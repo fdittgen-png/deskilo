@@ -19,7 +19,7 @@
 
 </div>
 
-## The studio network
+## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> The studio network
 
 **Willow Yoga is a fictional business that runs yoga classes.** Its team uses a DesKilo **workspace** to schedule teachers, manage rooms, track bookings and order equipment. A shop, a supplier or a freelancer can run their own workspace too.
 
@@ -40,7 +40,7 @@ After class, Sam switches to the Sam Yoga freelance workspace to invoice Willow.
 
 [Meet the demo businesses →](docs/wiki/Me-Space-and-Organisations.md)
 
-## DesKilo by industry
+## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> DesKilo by industry
 
 | Business | Everyday work |
 | --- | --- |
@@ -69,7 +69,7 @@ Availability depends on workspace settings, hardware and connected services. See
 
 </details>
 
-## Configure your ERP in the app
+## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> Configure your ERP in the app
 
 <img src="docs/readme/icon-documents.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Start with a template**
 
@@ -85,7 +85,7 @@ Use short explanations to decide which features fit your business. Open the rele
 
 New optional features arrive unchecked. Review their maturity (**Unreviewed**, **Alpha**, **Beta** or **Stable**) before enabling them. Where available, the number of active production workspaces using a feature gives you a separate measure of adoption.
 
-## Test changes before going live
+## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> Test changes before going live
 
 Test a change against your production settings and master data in a paired development workspace. The entire process runs in DesKilo, with no separate development tools to install.
 
@@ -102,7 +102,7 @@ Deployment requires paired workspaces, the Deployments feature and the appropria
 
 </details>
 
-## Privacy and ownership
+## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> Privacy and ownership
 
 <img src="docs/readme/icon-server.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Businesses choose where their data lives.** Use the shared server operated by Florian DITTGEN or connect your own Supabase instance under **Settings → Advanced → Server**. Owners decide whether to list their business in the shared directory and can withdraw it at any time.
 
@@ -123,7 +123,7 @@ The software is free and stays free: there is no software license fee. Hosting b
 
 </details>
 
-## Get started
+## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> Get started
 
 1. **[Open the web app](https://fdittgen-png.github.io/deskilo/)** and choose **Explore the demo workspace**. Try a booking with fictional data before signing in.
 2. **[Set up your business](https://fdittgen-png.github.io/deskilo/guide/setup-en.html)** in the live app. Use the [configurator](#configure-your-erp-in-the-app) to choose a template or set up your sites, resources and roles manually.
@@ -150,7 +150,7 @@ The software is free and stays free: there is no software license fee. Hosting b
 
 </details>
 
-## Documentation
+## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> Documentation
 
 <img src="docs/readme/icon-plan.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**User guide** · [English](https://fdittgen-png.github.io/deskilo/guide/en.html) · [Français](https://fdittgen-png.github.io/deskilo/guide/fr.html) · [Deutsch](https://fdittgen-png.github.io/deskilo/guide/de.html) · [Español](https://fdittgen-png.github.io/deskilo/guide/es.html) · [Italiano](https://fdittgen-png.github.io/deskilo/guide/it.html)
 
@@ -165,7 +165,7 @@ The software is free and stays free: there is no software license fee. Hosting b
 
 [Browse the project wiki](https://github.com/fdittgen-png/deskilo/wiki)
 
-## Development
+## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> Development
 
 A working deployment needs the **full Supabase backend**: PostgreSQL and migrations, Auth, Storage, Realtime and the required Edge Functions. Authentication redirects, service credentials and backups also need configuration.
 
@@ -196,7 +196,7 @@ The test inventory (`dart run tool/test_inventory.dart`, published with every CI
 
 </details>
 
-## Contribute
+## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> Contribute
 
 <img src="docs/readme/icon-heart.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Share a workspace template.** Help others find the right setup by describing who your template is for and which workflows it supports.
 
@@ -206,7 +206,7 @@ Before opening a pull request, read the [contribution guide](CONTRIBUTING.md) an
 
 [Roadmap](https://github.com/fdittgen-png/deskilo/issues?q=is%3Aissue+is%3Aopen+label%3Aepic) · [Quality checks](https://github.com/fdittgen-png/deskilo/actions/workflows/quality.yml) · [Release history](https://github.com/fdittgen-png/deskilo/releases) · [Sibling project · Sparkilo](https://github.com/fdittgen-png/tankstellen)
 
-## License
+## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> License
 
 Project-owned documentation is licensed under the same terms as the app; see [Documentation license](DOCUMENTATION-LICENSE.md) for scope and third-party notices.
 
