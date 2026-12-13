@@ -11,7 +11,7 @@ import '../../core/l10n/context_l10n.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/places/place_class_span.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/time/workspace_time.dart';
+import '../../core/time/workspace_calendar.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/dropdown_field.dart';
 import '../../core/ui/loading_view.dart';
@@ -38,7 +38,11 @@ class ResourceAgendaPanel extends ConsumerStatefulWidget {
 
 class _PanelState extends ConsumerState<ResourceAgendaPanel> {
   late String? id = widget.resource;
-  String time(DateTime t) => WorkspaceTime.wall(t).toString().substring(11, 16);
+  /// The business's calendar, from its context (#4795: not the process-wide static); the device's until it is read.
+  WorkspaceCalendar? get _calendar => ref.read(readyWorkspaceContextProvider)?.calendar;
+  String time(DateTime t) => (_calendar?.wall(t) ?? t.toLocal()).toString().substring(11, 16);
+  DateTime _at(DateTime day, [int hour = 0]) =>
+      _calendar?.at(day.year, day.month, day.day, hour) ?? DateTime(day.year, day.month, day.day, hour);
 
   void _jump(String path) {
     final router = GoRouter.of(context);
@@ -64,8 +68,8 @@ class _PanelState extends ConsumerState<ResourceAgendaPanel> {
     final day = widget.day;
     final key = (
       workspaceId: w.id,
-      from: WorkspaceTime.at(day.year, day.month, day.day).toUtc(),
-      to: WorkspaceTime.at(day.year, day.month, day.day + 1).toUtc(),
+      from: _at(day).toUtc(),
+      to: _at(DateTime(day.year, day.month, day.day + 1)).toUtc(),
     );
     final sessions = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessions);
     final perms = ref.watch(myPermissionsProvider);
@@ -84,7 +88,7 @@ class _PanelState extends ConsumerState<ResourceAgendaPanel> {
       if (spans != null) placeClassSpansProvider(key),
     ];
     final places = ResourceAgendaPlaces();
-    final at = WorkspaceTime.at(day.year, day.month, day.day, 9);
+    final at = _at(day, 9);
     for (final level in levels.value ?? const <Level>[]) { // empty-ok: a failed read shows the "could not be loaded" line
       final read = ref.watch(floorPlanProvider(level.id));
       reads.add(read);

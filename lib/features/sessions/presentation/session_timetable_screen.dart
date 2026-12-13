@@ -15,7 +15,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
-import '../../../core/time/workspace_time.dart';
+
 import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
@@ -23,7 +23,7 @@ import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
-import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
+import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, readyWorkspaceContextProvider;
 import '../providers/session_providers.dart';
 import 'class_directory_panel.dart';
 import 'session_timetable_board.dart';
@@ -59,7 +59,7 @@ class SessionTimetableScreen extends ConsumerWidget {
                 tooltip: l10n.sessionTimetableTitle,
                 onPressed: () => context.go(Routes.calendarSessions),
               ),
-              if (agenda case final agenda?) agenda(WorkspaceTime.dateOf(ref.watch(clockProvider).now())),
+              if (agenda case final agenda?) agenda(_today(ref)),
               if (workspace != null) ClassDirectoryButton(workspace: workspace.id),
               HelpDot(l10n.sessionTimetableTitle, anchor: HelpAnchor.sessionTimetable),
             ],
@@ -286,4 +286,13 @@ class _Entries extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Today on the business's calendar, from its context; the device's until it is read.
+DateTime _today(WidgetRef ref) {
+  final now = ref.watch(clockProvider).now();
+  final calendar = ref.watch(readyWorkspaceContextProvider)?.calendar;
+  if (calendar != null) return calendar.dateOf(now);
+  final local = now.toLocal();
+  return DateTime(local.year, local.month, local.day);
 }

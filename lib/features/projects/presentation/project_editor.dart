@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/time/workspace_calendar.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
@@ -71,7 +72,7 @@ Future<bool> openProjectEditor(
   final title = projectKindName(context.l10n, request.kind);
   final save = context.l10n.commonSave;
   return showScopedFormSheet(context, (ref) {
-    final editor = ProjectEditorState(request);
+    final editor = ProjectEditorState(request, ref.read(readyWorkspaceContextProvider)?.calendar);
     return AppFormSheet(
       title: title,
       submitLabel: save,
@@ -110,19 +111,22 @@ Future<String?> _file(WidgetRef ref, ProjectEditorState editor) async {
 
 /// What the editor holds while it is open: the typed fields and the choices.
 class ProjectEditorState {
-  ProjectEditorState(this.request)
+  ProjectEditorState(this.request, this.calendar)
     : day = request.day,
       project = request.scope.active {
     final event = request.event;
     if (event == null) return;
     day = DateTime.parse(event.day);
     final at = event.atTime;
-    if (at != null) this.at = TimeOfDay.fromDateTime(projectWall(at));
+    if (at != null) this.at = TimeOfDay.fromDateTime(projectWall(calendar, at));
     fields[ProjectField.minutes].text = '${event.minutes}';
     fields[ProjectField.label].text = event.label;
   }
 
   final ProjectEditorRequest request;
+
+  /// The business's calendar, from its context: a start and its wall time are on its clock.
+  final WorkspaceCalendar? calendar;
   final fields = FormControllers();
   DateTime day;
   DateTime? end;
@@ -146,7 +150,7 @@ class ProjectEditorState {
 
   /// The start the chosen day and time make in the workspace's zone.
   DateTime? get start => switch (at) {
-    final t? => projectAt(day, t.hour, t.minute),
+    final t? => projectAt(calendar, day, t.hour, t.minute),
     null => null,
   };
 
@@ -155,7 +159,7 @@ class ProjectEditorState {
     final s = start;
     if (s == null) return kind != ProjectKind.event;
     final t = at!;
-    return projectWall(s) ==
+    return projectWall(calendar, s) ==
         DateTime(day.year, day.month, day.day, t.hour, t.minute);
   }
 

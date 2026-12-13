@@ -9,11 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/share/file_sharer.dart';
-import '../../../money/domain/report_data_letters.dart';
-import '../../../money/presentation/invoice_documents.dart';
-import '../../../money/presentation/report_facts_of.dart';
-import '../../../money/presentation/report_layout_actions.dart';
-import '../../../money/presentation/report_strings_l10n.dart';
+import '../../../money/presentation/money_letters.dart'; // #4766 money's printing door
 import '../../application/set_member_subscription.dart';
 import '../../domain/member.dart';
 import '../../domain/overage_policy.dart';
