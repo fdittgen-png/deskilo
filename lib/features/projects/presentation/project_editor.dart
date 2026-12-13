@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The editor of a new project, a new entry on one, or the time a scheduled
+// The editor of a project (a new one, or the change of one on the same
+// form, filled with its values), a new entry on one, or the time a scheduled
 // event becomes. Its checks are the domain's (project_rules.dart); the
 // server files it, and a refusal keeps the sheet open with what was typed.
 import 'package:flutter/material.dart';
@@ -14,6 +15,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../application/project_period_refusal.dart';
 import '../domain/project.dart';
 import '../domain/project_draft.dart';
 import '../domain/project_rules.dart';
@@ -45,7 +47,8 @@ class ProjectEditorScope {
 }
 
 /// One editor of [kind] in [workspaceId] opening on [day]; with [event], the
-/// time that scheduled event becomes.
+/// time that scheduled event becomes; with [project], the change of that
+/// project.
 class ProjectEditorRequest {
   ProjectEditorRequest({
     required this.workspaceId,
@@ -53,7 +56,8 @@ class ProjectEditorRequest {
     required this.day,
     required this.scope,
     this.event,
-  }) : id = event?.id ?? newRequestId();
+    this.project,
+  }) : id = project?.id ?? event?.id ?? newRequestId();
 
   final String workspaceId;
   final ProjectKind kind;
@@ -61,7 +65,11 @@ class ProjectEditorRequest {
   final ProjectEditorScope scope;
   final ProjectEntry? event;
 
-  /// The id the record is filed under: the event's when converting it.
+  /// The project changed; null for a new record.
+  final Project? project;
+
+  /// The id the record is filed under: the event's when converting it, the
+  /// project's when changing it.
   final String id;
 }
 
@@ -70,7 +78,9 @@ Future<bool> openProjectEditor(
   BuildContext context,
   ProjectEditorRequest request,
 ) {
-  final title = projectKindName(context.l10n, request.kind);
+  final title = request.project == null
+      ? projectKindName(context.l10n, request.kind)
+      : context.l10n.projectsEditProject;
   final save = context.l10n.commonSave;
   return showScopedFormSheet(context, (ref) {
     final editor = ProjectEditorState(request, ref.read(businessCalendarProvider));
@@ -97,14 +107,19 @@ Future<String?> _file(WidgetRef ref, ProjectEditorState editor) async {
   final problem = await guardSave(
     domain: 'projects',
     message: 'project ${r.kind.wire} save failed',
-    problem: (_) => l10n.projectsChangeRefused,
-    action: () => r.kind == ProjectKind.project
-        ? repo.create(r.workspaceId, editor.projectDraft())
-        : repo.add(
+    problem: (e) => switch (entriesOutsideProject(e)) {
+      final n? => l10n.projectsEntriesOutside(n),
+      null => l10n.projectsChangeRefused,
+    },
+    action: () => r.kind != ProjectKind.project
+        ? repo.add(
             r.workspaceId,
             editor.entryDraft(),
             converting: r.event != null,
-          ),
+          )
+        : r.project == null
+        ? repo.create(r.workspaceId, editor.projectDraft())
+        : repo.update(r.workspaceId, editor.projectDraft()),
   );
   if (problem == null) ref.invalidate(projectBookProvider(r.workspaceId));
   return problem;
@@ -115,6 +130,8 @@ class ProjectEditorState {
   ProjectEditorState(this.request, this.calendar)
     : day = request.day,
       project = request.scope.active {
+    final changed = request.project;
+    if (changed != null) _fill(changed);
     final event = request.event;
     if (event == null) return;
     day = DateTime.parse(event.day);
@@ -136,9 +153,38 @@ class ProjectEditorState {
 
   /// A project's service category, picked: its id and its label.
   ({String id, String label})? category;
+
+  /// The text a changed project kept from before that names no category:
+  /// said as not a category, and filed again until a category is picked.
+  String? unlinked;
   ProjectDurationUnit unit = ProjectDurationUnit.hours;
 
   ProjectKind get kind => request.kind;
+
+  /// The form filled with the values of [p], the project changed.
+  void _fill(Project p) {
+    fields[ProjectField.label].text = p.title;
+    final id = p.categoryId;
+    if (id != null) {
+      category = (id: id, label: p.category);
+    } else if (p.category.isNotEmpty) {
+      unlinked = p.category;
+    }
+    // a customer no longer offered (archived) is chosen again
+    final known = request.scope.contacts.customers.containsKey(p.customer);
+    customer = known ? p.customer : null;
+    day = DateTime.parse(p.starts);
+    end = switch (p.ends) {
+      final e? => DateTime.parse(e),
+      null => null,
+    };
+    if (p.hours case final h?) {
+      fields[ProjectField.duration].text = '${h.round()}';
+    }
+    if (p.budget case final b?) {
+      fields[ProjectField.budget].text = '$b';
+    }
+  }
 
   /// Time and events take minutes and a start time.
   bool get timed => kind == ProjectKind.time || kind == ProjectKind.event;
@@ -187,7 +233,7 @@ class ProjectEditorState {
 
     check(ProjectField.label);
     if (kind == ProjectKind.project) {
-      if (category == null) {
+      if (category == null && unlinked == null) {
         errors[ProjectField.category] = l10n.projectsChooseCategory;
       }
       if (customer == null) {
@@ -220,8 +266,8 @@ class ProjectEditorState {
     return ProjectDraft(
       id: request.id,
       title: fields.text(ProjectField.label),
-      category: category!.label,
-      categoryId: category!.id,
+      category: category?.label ?? unlinked!,
+      categoryId: category?.id,
       customer: customer,
       starts: day,
       ends: projectUntil(day, n, unit, end),

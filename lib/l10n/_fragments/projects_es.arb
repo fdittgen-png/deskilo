@@ -61,5 +61,7 @@
   "projectsChooseProject": "Seleccione un proyecto",
   "projectsChooseSupplier": "Seleccione un proveedor",
   "projectsChooseCategory": "Seleccione una categoría",
-  "projectsCategoryNotListed": "{category} · no es una categoría"
+  "projectsCategoryNotListed": "{category} · no es una categoría",
+  "projectsEditProject": "Editar proyecto",
+  "projectsEntriesOutside": "{count, plural, one{1 entrada queda fuera de las nuevas fechas} other{{count} entradas quedan fuera de las nuevas fechas}}: muévalas primero."
 }

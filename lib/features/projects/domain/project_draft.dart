@@ -4,7 +4,7 @@
 // typed (point-separated); the server reads them as numbers.
 import 'project.dart';
 
-/// A new project.
+/// A project as the editor files it: a new one, or the change of one.
 class ProjectDraft {
   const ProjectDraft({
     required this.id,
@@ -20,8 +20,9 @@ class ProjectDraft {
 
   final String id, title, category;
 
-  /// The chosen service category; [category] is its label.
-  final String categoryId;
+  /// The chosen service category, and [category] its label; null when a
+  /// project's kept text that names no category is saved without a pick.
+  final String? categoryId;
   final String? customer;
   final DateTime starts;
   final DateTime? ends;

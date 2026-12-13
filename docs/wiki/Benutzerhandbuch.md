@@ -7410,6 +7410,8 @@ Sie ordnen ein Kundenprojekt einer Ihrer Leistungskategorien zu, damit Projekte 
 - Die Liste ist Ihre eigene: Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Leistungskategorien**, um eine hinzuzufügen oder umzubenennen. Ein neuer Name erscheint bei jedem Projekt, das ihr zugeordnet ist.
 - Eine stillgelegte Kategorie wird für ein neues Projekt nicht angeboten.
 - Ein Projekt, das angelegt wurde, bevor Kategorien gewählt wurden, behält die Worte, die es erhalten hat. Sind diese Worte der Name einer Ihrer Kategorien, wird das Projekt ihr zugeordnet; sonst zeigt es seine Worte, gefolgt von „keine Kategorie“.
+- Um ein Projekt zu ändern, öffnen Sie es und tippen Sie auf **Projekt bearbeiten**: Das Formular, mit dem es angelegt wurde, öffnet sich mit Name, Kunde, Kategorie, Daten und Grenzen. Worte, die keine Kategorie sind, stehen unter der Auswahl, gefolgt von „keine Kategorie“, bis Sie eine wählen; ohne Auswahl gespeichert, behält das Projekt seine Worte.
+- Wird die Änderung abgelehnt, etwa weil ein neuer Zeitraum erfasste Arbeit außerhalb ließe, bleibt das Formular mit Ihren Eingaben offen und sagt es.
 - Können die Kategorien nicht gelesen werden, sagt die Auswahl es, und das Projekt kann erst gespeichert werden, wenn sie gelesen sind.
 
 **Siehe auch:** [Eine Rechnung ausstellen](#eine-rechnung-ausstellen)
