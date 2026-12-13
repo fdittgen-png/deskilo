@@ -73,6 +73,33 @@ void main() {
     });
   }
 
+  // #3634 -- the service and the level narrow the classes; a teacher filter is offered only with two named teachers
+  testWidgets('at 390: the classes narrow by service and by level', (tester) async {
+    await _pump(tester, size: const Size(390, 844));
+    expect(_key('class-filter-practitioner'), findsNothing, reason: 'only one teacher of the studio is named');
+    expect(_key('session-demo-session-yoga-1'), findsOneWidget);
+
+    await tester.tap(_key('class-filter-service'));
+    await tester.pumpAndSettle();
+    await tester.tap(_key('class-filter-service-demo-service-pilates').last);
+    await tester.pumpAndSettle();
+    expect(_key('session-demo-session-yoga-1'), findsNothing);
+    expect(_key('session-demo-session-pilates-1'), findsOneWidget);
+
+    await tester.tap(_key('class-filter-service'));
+    await tester.pumpAndSettle();
+    await tester.tap(_key('class-filter-service-all').last);
+    await tester.pumpAndSettle();
+    await tester.tap(_key('class-filter-level'));
+    await tester.pumpAndSettle();
+    await tester.tap(_key('class-filter-level-Beginner').last);
+    await tester.pumpAndSettle();
+    expect(_key('session-demo-session-yoga-1'), findsNothing);
+    expect(_key('session-demo-session-pilates-1'), findsNothing);
+    expect(_key('session-demo-session-barre-2'), findsOneWidget, reason: 'Barre is the beginner class');
+    expect(tester.takeException(), isNull);
+  });
+
   // #4689 -- at the desk a table, not a phone column: the day, the time, the class, the room and the teacher who agreed
   // to be shown; a teacher who did not is not named
   testWidgets('at the desk the classes are a table with their room and their teacher', (tester) async {
