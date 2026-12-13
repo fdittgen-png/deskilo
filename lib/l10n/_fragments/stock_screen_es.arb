@@ -18,8 +18,6 @@
   "stockMovementNotFound": "Este movimiento no existe, o no tiene permiso para verlo.",
   "stockQuantityWithUnit": "{quantity} {unit}",
   "stockLotTitle": "Lote",
-  "stockPlaceSupplier": "Proveedor",
-  "stockPlaceCustomer": "Cliente",
   "stockPlaceLoss": "Pérdida",
   "stockPlaceInTransit": "En tránsito"
 }

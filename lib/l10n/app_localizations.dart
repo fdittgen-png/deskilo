@@ -37431,13 +37431,13 @@ abstract class AppLocalizations {
   /// **'Line no.'**
   String get lineNumberLabel;
 
-  /// #4996 tooltip of the move-down control of a line
+  /// #4996 tooltip of the move-down control of a line; number arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Move line {number} down'**
   String lineNumberMoveDown(String number);
 
-  /// #4996 tooltip of the move-up control of a line
+  /// #4996 tooltip of the move-up control of a line; number arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Move line {number} up'**
@@ -44594,12 +44594,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Members'**
   String get numberSequenceJournalMember;
-
-  /// #4996 number sequences: the series of sales orders
-  ///
-  /// In en, this message translates to:
-  /// **'Sales orders'**
-  String get numberSequenceJournalOrder;
 
   /// #4996 number sequences: the series of quotations
   ///
@@ -70270,12 +70264,6 @@ abstract class AppLocalizations {
   /// **'Place code'**
   String get stockPlaceCode;
 
-  /// #4812 a place of the server or the road, as the stock lists name it
-  ///
-  /// In en, this message translates to:
-  /// **'Customer'**
-  String get stockPlaceCustomer;
-
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
@@ -70407,12 +70395,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reserve (overstock)'**
   String get stockPlaceRoleReserve;
-
-  /// #4812 a place of the server or the road, as the stock lists name it
-  ///
-  /// In en, this message translates to:
-  /// **'Supplier'**
-  String get stockPlaceSupplier;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -76539,12 +76521,6 @@ abstract class AppLocalizations {
   /// **'Key'**
   String get taxRefColumnKey;
 
-  /// #4795 the tax reference table: the value in force
-  ///
-  /// In en, this message translates to:
-  /// **'Value'**
-  String get taxRefColumnValue;
-
   /// #2362 sales tax: taxRefComponents
   ///
   /// In en, this message translates to:
@@ -78583,13 +78559,13 @@ abstract class AppLocalizations {
   /// **'Signature unit'**
   String get tillDrawerTse;
 
-  /// #4961 the close sheet: sales of the session this device sold offline and has not sent
+  /// #4961 the close sheet: sales of the session this device sold offline and has not sent; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{1 sale} other{{count} sales}} of this session, {amount} in cash, sold offline on this device and not sent yet: the expected cash does not count them.'**
   String tillDrawerUnsent(int count, String amount);
 
-  /// #4961 the close sheet: the part of the difference that is unsent offline cash
+  /// #4961 the close sheet: the part of the difference that is unsent offline cash; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Of the difference, {amount} is cash sold on this device and not sent yet.'**

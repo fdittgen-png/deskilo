@@ -24,8 +24,8 @@ String stockPlaceTitle(StockPlaceConfig p, String separator) {
 /// and the road by the app's word in the reader's language, never their code; a place of the business by its title.
 @visibleForTesting
 String stockPlaceShown(AppLocalizations l10n, StockPlaceConfig p, String separator) => switch (p.kind) {
-  'supplier' => l10n.stockPlaceSupplier,
-  'customer' => l10n.stockPlaceCustomer,
+  'supplier' => l10n.purchasesSupplier,
+  'customer' => l10n.invoicingColCustomer,
   'loss' => l10n.stockPlaceLoss,
   'opening' => l10n.stockMoveReasonOpening,
   _ when p.inTransit => l10n.stockPlaceInTransit,

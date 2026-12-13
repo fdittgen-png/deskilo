@@ -132,7 +132,7 @@ class _TaxReferenceScreenState extends ConsumerState<TaxReferenceScreen> {
                 columns: [
                   RecordColumn(
                     id: 'value',
-                    label: l10n.taxRefColumnValue,
+                    label: l10n.biPrintColValue,
                     flex: 3,
                     hideable: false,
                     cell: (_, r) => Text(value(r), key: ValueKey('tax-reference-${id(r)}')),
