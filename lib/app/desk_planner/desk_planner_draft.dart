@@ -7,6 +7,8 @@
 //
 // #4837 -- with no change in the draft, the panel says how many classes are published on the days shown, and apart from it
 // that the draft holds no change: a published week never reads as an empty one, and an empty draft never as a published one.
+//
+// #3636 (1167) -- a change that touches a class somebody booked asks, under its words, what becomes of the people booked.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -20,6 +22,7 @@ import '../../features/sessions/domain/session_timetable.dart';
 import '../../features/sessions/domain/session_week_copy.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart' show sessionPlanReaderProvider;
+import 'desk_planner_booked.dart';
 import 'desk_planner_edits.dart';
 
 /// The key of the Publish button (the desk's panel and the phone's day).
@@ -50,6 +53,7 @@ class PlannerDraftPanel extends ConsumerWidget {
     required this.words,
     required this.copy,
     required this.published,
+    this.sessions = const [],
     super.key,
   });
 
@@ -60,6 +64,9 @@ class PlannerDraftPanel extends ConsumerWidget {
 
   /// #4837 -- the classes published on the days shown ([plannerPublishedOn]).
   final int published;
+
+  /// #3636 -- the sessions read around the week: which changes touch a class somebody booked.
+  final List<PlannedSession> sessions;
 
   /// The classes of the week before that its timetable does not bring back, added to the draft in one save.
   Future<void> _copyLastWeek(BuildContext context, WidgetRef ref) async {
@@ -148,7 +155,7 @@ class PlannerDraftPanel extends ConsumerWidget {
           Expanded(
             child: ListView(
               children: [
-                for (final (i, change) in changes.indexed)
+                for (final (i, change) in changes.indexed) ...[
                   ListTile(
                     key: ValueKey('planner-change-$i'),
                     dense: true,
@@ -165,6 +172,9 @@ class PlannerDraftPanel extends ConsumerWidget {
                       },
                     ),
                   ),
+                  if (plannerTouchesBooked(change, sessions))
+                    PlannerBookedQuestion(workspaceId: workspaceId, position: i, change: change),
+                ],
               ],
             ),
           ),

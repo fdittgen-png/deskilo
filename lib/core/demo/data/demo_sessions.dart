@@ -78,6 +78,11 @@ List<Override> demoSessionOverrides(
         final InMemorySessionTimetable t => t.dateChangesOf,
         _ => null,
       },
+      // #3636 -- the dates somebody booked: the planner asks what becomes of them
+      bookedDates: switch (ref.watch(sessionTimetableRepositoryProvider)) {
+        final InMemorySessionTimetable t => (id) => {...?t.booked[id]},
+        _ => null,
+      },
       serviceName: (ws, id) async =>
           (await money(ref).commercialTerms.fetchServices(ws, includeInactive: true))
               .where((s) => s.id == id)

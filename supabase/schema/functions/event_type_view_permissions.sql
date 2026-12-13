@@ -42,6 +42,6 @@ AS $function$
       then array['viewFinances']
     when p_type = 'kiosk_device'
       then array['workspaceSettings']
-    when p_type = 'stock_low' then array['manageStock', 'managePurchases'] when p_type = 'einvoice_outcome_unknown' then array['issueInvoices'] when p_type = 'stock_count_overdue' then array['manageStock'] when p_type = 'billing_party_link_requested' then array['manageMembers'] when p_type = 'supplier_party_link' then array['managePurchases'] when p_type = 'member_roles_left' then array['manageMembers'] when p_type = 'party_link_requested' then array['manageMembers'] when p_type in ('session_booked', 'session_reminder', 'session_place_offered', 'session_called_off') then array[]::text[] else array['manageConfiguration']
+    when p_type = 'stock_low' then array['manageStock', 'managePurchases'] when p_type = 'einvoice_outcome_unknown' then array['issueInvoices'] when p_type = 'stock_count_overdue' then array['manageStock'] when p_type = 'billing_party_link_requested' then array['manageMembers'] when p_type = 'supplier_party_link' then array['managePurchases'] when p_type = 'member_roles_left' then array['manageMembers'] when p_type = 'party_link_requested' then array['manageMembers'] when p_type in ('session_booked', 'session_reminder', 'session_place_offered', 'session_called_off', 'session_moved') then array[]::text[] else array['manageConfiguration']
   end;
 $function$

@@ -12966,6 +12966,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventSessionCalledOff => 'Una sesión que reservó se ha cancelado';
 
   @override
+  String get eventSessionMoved =>
+      'Una sesión que reservó ha cambiado: conserva su plaza';
+
+  @override
   String get eventSessionPaidBack => 'lo que la pagó se le devuelve';
 
   @override
@@ -13141,6 +13145,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Sesión cancelada';
+
+  @override
+  String get eventTypeSessionMoved => 'Sesión cambiada';
 
   @override
   String get eventTypeSessionPlaceOffered => 'Plaza desde la lista de espera';
@@ -34719,6 +34726,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las sesiones reservadas se mantienen por ahora: moverlas o cancelarlas llegará con los mensajes a quienes reservaron.';
 
   @override
+  String get refusalSessionBookedMoveRemoved =>
+      'Una clase retirada del horario no puede moverse con las personas inscritas: manténgala o cancélela para ellas.';
+
+  @override
+  String get refusalSessionBookedUnknown =>
+      'Una clase reservada se mantiene, se mueve o se cancela: elija una de las tres respuestas.';
+
+  @override
   String get refusalSessionBookingClash =>
       'Esta persona tiene reservada otra sesión a esa hora.';
 
@@ -38491,6 +38506,35 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionPlannerBackToDraft => 'Volver al borrador';
+
+  @override
+  String get sessionPlannerBookedCalledOffBody =>
+      'Canceladas para las personas inscritas, reembolsadas de lo que costó su plaza:';
+
+  @override
+  String get sessionPlannerBookedCancel =>
+      'Cancelarla para las personas inscritas';
+
+  @override
+  String get sessionPlannerBookedKeep => 'Mantener la clase como estaba';
+
+  @override
+  String get sessionPlannerBookedMove => 'Moverla con las personas inscritas';
+
+  @override
+  String get sessionPlannerBookedMovedBody =>
+      'Movidas con las personas inscritas, que conservan su plaza:';
+
+  @override
+  String get sessionPlannerBookedNotNotified =>
+      'Los miembros no reciben aviso: los avisos están desactivados.';
+
+  @override
+  String get sessionPlannerBookedQuestion =>
+      'Alguien reservó esta clase. ¿Qué pasa con su reserva?';
+
+  @override
+  String get sessionPlannerBookedTitle => 'Las clases reservadas';
 
   @override
   String get sessionPlannerCancelDate => 'Cancelar esta fecha';
