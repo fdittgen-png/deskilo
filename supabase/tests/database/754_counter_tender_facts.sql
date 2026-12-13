@@ -123,7 +123,7 @@ select set_config('t.t2', pg_temp.treq(1, 1132, current_setting('t.d')::uuid, 12
 select is(pg_temp.tauth(1133, pg_temp.f(current_setting('t.t2'), 'tender_id')::uuid, 'refused', 1200), 'ERR DKL06 authorized', 'a refused answer authorises nothing');
 
 -- the table holds the rules on a direct write; the offline sale's tender carries its cash given
-select throws_ok(format($q$update public.counter_tenders set cash_given_minor = 1200, change_minor = 0 where id = %L$q$, pg_temp.f(current_setting('t.t2'), 'tender_id')), '23514', null, 'a card tender takes no cash facts');
+select throws_ok(format($q$update public.counter_tenders set cash_given_minor = 1200, change_minor = 0 where id = %L$q$, pg_temp.f(current_setting('t.t2'), 'tender_id')), 'DKL03', null, 'a tender is never given cash facts afterwards: what it was is kept');
 select ok(position('''cash_given_minor'', v_given' in pg_get_functiondef('public.counter_offline_sync_v1(uuid, uuid, timestamptz, jsonb)'::regprocedure)) > 0, 'an offline sale''s cash tender carries the cash given it was made with');
 
 select * from finish();

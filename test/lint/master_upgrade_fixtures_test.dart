@@ -192,6 +192,9 @@ const Map<String, _Proof> _shapeChanges = {
   '1105_session_room_is_a_place.sql': _Fixture(
     'supabase/tests/database/707_shared_room_guard.sql',
   ),
+  '1157_session_resource_revisions.sql': _NoOwnerRows(
+    '#4801 a revision on the rooms and practitioners, 1 on every row; it moves by its trigger, never from an owner value',
+  ),
   '1095_session_copy_provenance.sql': _NoOwnerRows(
     '#3636 new columns on the timetable entries, empty; their write is session_entry_save when a week is copied',
   ),

@@ -10,6 +10,7 @@
 
 alter table public.session_rooms add column revision int not null default 1;
 alter table public.session_practitioners add column revision int not null default 1;
+-- audience: all row readers (a row's revision is read with the row, to save over it)
 
 -- every change of a row moves its revision on, so a change made from an older read never matches it
 create or replace function public.session_resource_next_revision()

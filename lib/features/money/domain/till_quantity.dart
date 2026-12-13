@@ -9,6 +9,8 @@
 
 import 'dart:math' as math;
 
+import 'package:meta/meta.dart' show visibleForTesting;
+
 import '../../../core/format/decimal_input.dart';
 
 final RegExp _quantityShape = RegExp(r'^[0-9]{1,12}(\.[0-9]{1,6})?$');
@@ -26,6 +28,7 @@ String? tillQuantityOf(String typed) {
 }
 
 /// #4942 -- the largest amount (in minor units) a line or a total holds: 2^53 - 1, exact on the VM and on the web alike.
+@visibleForTesting
 const int tillAmountMax = 9007199254740991;
 final BigInt _amountMax = BigInt.from(tillAmountMax);
 
