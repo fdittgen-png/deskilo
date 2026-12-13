@@ -175,7 +175,7 @@ select is((select status from public.events where id = pg_temp.got('b', 'event_i
 select is(pg_temp.left_of(953), 9, 'and its use stays spent');
 do $$ begin perform pg_temp.ask('b2', 6, 1108, 812); end $$;
 select is(pg_temp.got('b2', 'x'), 'ERR DKO14 reviewed', 'a refused place is not asked about again');
-select ok(not has_function_privilege('anon', 'public.session_late_check_in_v1(uuid, uuid, uuid, text)', 'execute'),
+select ok(not has_function_privilege('anon', 'public.session_late_check_in_v1(uuid, uuid, uuid)', 'execute'),
           'an anonymous caller may not ask');
 
 select * from finish();

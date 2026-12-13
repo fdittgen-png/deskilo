@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.session_late_check_in_v1(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid, p_reason text DEFAULT ''::text)
+CREATE OR REPLACE FUNCTION public.session_late_check_in_v1(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -30,7 +30,7 @@ begin
     perform public.refuse('DKO14', '{"reason": "unknown"}'::jsonb, 'no such booking');
   end if;
   v_done := public.session_request_begin(p_workspace_id, p_request_id, 'late_check_in',
-    md5(concat_ws('|', auth.uid(), p_booking_id, btrim(coalesce(p_reason, '')))));
+    md5(concat_ws('|', auth.uid(), p_booking_id)));
   if v_done is not null then
     return v_done;
   end if;
@@ -63,7 +63,7 @@ begin
                                'service', coalesce((select v.name from public.services v
                                                      where v.workspace_id = p_workspace_id and v.id = v_s.service_id), ''),
                                'starts_at', v_s.starts_at, 'ends_at', v_s.ends_at, 'via', v_via,
-                               'reason', left(btrim(coalesce(p_reason, '')), 300), 'request_id', p_request_id),
+                               'request_id', p_request_id),
             'pending')
     returning id into v_event;
   end if;

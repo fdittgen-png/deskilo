@@ -11,8 +11,9 @@
 --     exactly what event_type_waits_for_decision and event_type_view_permissions answered (1108 with 1166's and 1167's
 --     patches), and the two functions now read it: a type with no row waits for nothing (null) and is read by whoever
 --     manages the configuration, as before. A new event type is one row between the markers below, never a
---     restatement of the two functions (event_type_registry_test). Global configuration, read only through the two
---     functions (definers); no client reads or writes it.
+--     restatement of the two functions (event_type_registry_test). Global configuration: the two functions read it with
+--     their owner's rights and are asked only by the definers that judge events (event_readable_by,
+--     event_types_in_view, member_validator_types); no client reads or writes it.
 --   * A late check-in is a correction to review: session_late_check_in_v1 asks, for a place the closed attendance left
 --     as no_show, that it counts as attended. The person asks for their own place, staff who check people in
 --     (checkInSessions) for anyone's. The request is a pending `session_late_check_in` event of its own validation
@@ -123,8 +124,8 @@ create or replace function public.event_type_waits_for_decision(p_type text)
 returns boolean language sql stable security definer set search_path = public as $fn$
   select e.waits_for_decision from public.event_type_entries e where e.event_type = p_type
 $fn$;
-revoke execute on function public.event_type_waits_for_decision(text) from public, anon;
-grant execute on function public.event_type_waits_for_decision(text) to authenticated;
+-- read only through the definers that ask it (event_readable_by, event_types_in_view, member_validator_types)
+revoke execute on function public.event_type_waits_for_decision(text) from public, anon, authenticated;
 
 -- restates 1108
 create or replace function public.event_type_view_permissions(p_type text)
@@ -132,8 +133,7 @@ returns text[] language sql stable security definer set search_path = public as 
   select coalesce((select e.view_permissions from public.event_type_entries e where e.event_type = p_type),
                   array['manageConfiguration'])
 $fn$;
-revoke execute on function public.event_type_view_permissions(text) from public, anon;
-grant execute on function public.event_type_view_permissions(text) to authenticated;
+revoke execute on function public.event_type_view_permissions(text) from public, anon, authenticated;
 
 -- ── 3. the late check-in's rule ─────────────────────────────────────────────────────────────────────────────────────
 -- the domain is never ungoverned: one validation by an owner or an administrator, seeded where a business has no rule
@@ -159,8 +159,7 @@ alter table public.session_requests
 create or replace function public.session_late_check_in_v1(
   p_workspace_id uuid,
   p_request_id uuid,
-  p_booking_id uuid,
-  p_reason text default ''
+  p_booking_id uuid
 )
 returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
 declare
@@ -187,7 +186,7 @@ begin
     perform public.refuse('DKO14', '{"reason": "unknown"}'::jsonb, 'no such booking');
   end if;
   v_done := public.session_request_begin(p_workspace_id, p_request_id, 'late_check_in',
-    md5(concat_ws('|', auth.uid(), p_booking_id, btrim(coalesce(p_reason, '')))));
+    md5(concat_ws('|', auth.uid(), p_booking_id)));
   if v_done is not null then
     return v_done;
   end if;
@@ -220,7 +219,7 @@ begin
                                'service', coalesce((select v.name from public.services v
                                                      where v.workspace_id = p_workspace_id and v.id = v_s.service_id), ''),
                                'starts_at', v_s.starts_at, 'ends_at', v_s.ends_at, 'via', v_via,
-                               'reason', left(btrim(coalesce(p_reason, '')), 300), 'request_id', p_request_id),
+                               'request_id', p_request_id),
             'pending')
     returning id into v_event;
   end if;
@@ -228,8 +227,8 @@ begin
     'state', v_b.state, 'pending', true, 'event_id', v_event, 'replayed', false));
 end;
 $fn$;
-revoke execute on function public.session_late_check_in_v1(uuid, uuid, uuid, text) from public, anon;
-grant execute on function public.session_late_check_in_v1(uuid, uuid, uuid, text) to authenticated;
+revoke execute on function public.session_late_check_in_v1(uuid, uuid, uuid) from public, anon;
+grant execute on function public.session_late_check_in_v1(uuid, uuid, uuid) to authenticated;
 
 -- ── 5. the decision ─────────────────────────────────────────────────────────────────────────────────────────────────
 -- Accepted: a place still marked no_show becomes attended and the use it spent comes back once; anything else (a place
