@@ -76,12 +76,14 @@ void main() {
     await tester.pumpAndSettle();
     final items = find.byWidgetPredicate(
       (w) =>
-          w is MenuItemButton &&
+          w is PopupMenuItem &&
           (w.key as ValueKey?)?.value.toString().startsWith('drawer-house-') ==
               true,
     );
-    // Every other house, then the way back to Me.
-    expect(items, findsNWidgets(others.length + 1));
+    // #4795 slice 7 -- the house one is in, checked, every other house,
+    // then the way back to Me, as a menu under the head: no sheet.
+    expect(items, findsNWidgets(others.length + 2));
+    expect(find.byType(BottomSheet), findsNothing);
     expect(
       find.byKey(const ValueKey('drawer-house-back-to-me')),
       findsOneWidget,
