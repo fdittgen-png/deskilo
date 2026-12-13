@@ -440,5 +440,14 @@
   "invoicingCreditAmount": "Guthaben {amount}",
   "invoicingSummaryToReview": "{count, plural, =0{nichts zu prüfen} one{1 zu prüfen} other{{count} zu prüfen}}",
   "invoicingMonthInvoices": "{count, plural, one{1 Rechnung {amount}} other{{count} Rechnungen {amount}}}",
-  "invoicingMonthCreditNotes": "{count, plural, one{1 Gutschrift {amount}} other{{count} Gutschriften {amount}}}"
+  "invoicingMonthCreditNotes": "{count, plural, one{1 Gutschrift {amount}} other{{count} Gutschriften {amount}}}",
+  "invoicingAwaitingVerification": "{count, plural, one{{count} Rechnung wartet auf Prüfung: Was darauf noch offen ist, ist in diesen Beträgen nicht enthalten.} other{{count} Rechnungen warten auf Prüfung: Was darauf noch offen ist, ist in diesen Beträgen nicht enthalten.}}",
+  "@invoicingAwaitingVerification": {
+    "description": "Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -27,7 +27,7 @@ Vous voulez savoir à quoi sert l'application et ce que vous pouvez y faire. Des
 
 [Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-overview) · Explorez le studio Willow Yoga. Sélectionnez Sam pour voir son agenda personnel, puis Willow Yoga pour découvrir ce que gère le studio.
 
-<p><img src="images/user-start-what-is.fr.jpg" width="280"></p>
+<p><img src="images/user-roles-matrix.fr.jpg" width="280"></p>
 
 Dans un espace, ce que vous pouvez faire dépend de votre rôle. Les rôles s'additionnent : tout le monde est membre, et les autres viennent en plus.
 
@@ -283,6 +283,7 @@ Vous voulez un endroit unique qui montre qui vous êtes et tous les espaces dont
 - Le motif sur le bord gauche de la carte est l'identité propre de l'espace. Si les animations sont désactivées, l'espace s'ouvre simplement.
 - Un espace encore **En attente d'approbation** affiche cette mention à la place de votre rôle.
 - Un espace hébergé sur un autre serveur affiche **Ouvrir sur** ce serveur ; l'ouvrir change de serveur et vous demande de vous y connecter.
+- **À venir** montre aussi un cours réservé, pas seulement une place. Tant que l'établissement ouvre le pointage, **S'installer** vous pointe à ce cours ; s'il le refuse (trop tôt, ou l'équipe vous a noté absent), le message dit pourquoi.
 
 **Voir aussi:** [Mettre de l'ordre dans vos espaces](help:user.me.organise) · [Profils : un compte, plusieurs espaces](help:user.profile.profiles)
 

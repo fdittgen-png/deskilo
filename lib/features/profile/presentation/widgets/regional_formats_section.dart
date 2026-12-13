@@ -12,8 +12,8 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/help_row.dart';
+import '../../../../core/ui/kit/choice_menu.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/personal_preferences.dart';
@@ -111,15 +111,18 @@ class RegionalFormatsScreen extends ConsumerWidget {
               ),
             ),
           ),
-          HelpRow(
-            key: const ValueKey('regional-locale'),
-            leading: const Icon(Icons.language_outlined),
-            title: l10n.regionalFormatLocale,
- topic: l10n.helpTopicSettings,
- anchor: HelpAnchor.profileRegionalFormats,
-            subtitle: Text(localeLabel),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => _pickLocale(context, l10n, prefs, save),
+          // #4795 slice 7 — the row is the menu's anchor at the desk.
+          Builder(
+            builder: (row) => HelpRow(
+              key: const ValueKey('regional-locale'),
+              leading: const Icon(Icons.language_outlined),
+              title: l10n.regionalFormatLocale,
+              topic: l10n.helpTopicSettings,
+              anchor: HelpAnchor.profileRegionalFormats,
+              subtitle: Text(localeLabel),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _pickLocale(row, l10n, prefs, save),
+            ),
           ),
           HelpRow(
             key: const ValueKey('regional-clock'),
@@ -172,13 +175,15 @@ class RegionalFormatsScreen extends ConsumerWidget {
             )),
           ),
           // #3648 — the first day of the week, in every grid, strip and picker.
-          HelpRow(
-            key: const ValueKey('regional-week-start'),
-            leading: const Icon(Icons.calendar_view_week_outlined),
-            title: l10n.regionalWeekStart,
-            subtitle: Text(_weekStartLabel(l10n, format, prefs.weekStart)),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => _pickWeekStart(context, l10n, format, prefs, save),
+          Builder(
+            builder: (row) => HelpRow(
+              key: const ValueKey('regional-week-start'),
+              leading: const Icon(Icons.calendar_view_week_outlined),
+              title: l10n.regionalWeekStart,
+              subtitle: Text(_weekStartLabel(l10n, format, prefs.weekStart)),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _pickWeekStart(row, l10n, format, prefs, save),
+            ),
           ),
           // #3647 — its own preference, on the account: the interface
           // language no longer decides it once the person chose one.
@@ -207,34 +212,17 @@ class RegionalFormatsScreen extends ConsumerWidget {
     FormatPrefs prefs,
     Future<void> Function(FormatPrefs) save,
   ) async {
-    final picked = await showAppSheet<WeekStartPref>(
-      context: context,
-      builder: (sheetContext) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: AppSpacing.lgAll,
-              child: Text(
-                l10n.regionalWeekStart,
-                style: Theme.of(sheetContext).textTheme.titleMedium,
-              ),
-            ),
-            for (final pref in WeekStartPref.values)
-              ListTile(
-                key: ValueKey('regional-week-start-option-${pref.wire}'),
-                title: Text(_weekStartLabel(l10n, format, pref)),
-                trailing: prefs.weekStart == pref
-                    ? Icon(Icons.check,
-                        color: Theme.of(sheetContext).colorScheme.primary)
-                    : null,
-                selected: prefs.weekStart == pref,
-                onTap: () => Navigator.of(sheetContext).pop(pref),
-              ),
-          ],
+    // #4795 slice 7 — a menu under the row at the desk, a sheet on a phone;
+    // the row already names the choice.
+    final picked = await showChoiceMenu<WeekStartPref>(context, [
+      for (final pref in WeekStartPref.values)
+        MenuChoice<WeekStartPref>(
+          key: ValueKey('regional-week-start-option-${pref.wire}'),
+          label: _weekStartLabel(l10n, format, pref),
+          value: pref,
+          checked: prefs.weekStart == pref,
         ),
-      ),
-    );
+    ]);
     if (picked == null) return;
     await save(prefs.copyWith(weekStart: picked));
   }
@@ -247,59 +235,33 @@ class RegionalFormatsScreen extends ConsumerWidget {
     FormatPrefs prefs,
     Future<void> Function(FormatPrefs) save,
   ) async {
-    final picked = await showAppSheet<String>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (sheetContext) => DraggableScrollableSheet(
-        expand: false,
-        initialChildSize: 0.7,
-        builder: (_, controller) => ListView(
-          controller: controller,
-          children: [
-            Padding(
-              padding: AppSpacing.lgAll,
-              child: Text(
-                l10n.regionalFormatLocale,
-                style: Theme.of(sheetContext).textTheme.titleMedium,
-              ),
-            ),
-            _option(
-              sheetContext,
-              key: _autoLocale,
-              label: l10n.vatTreatmentAuto,
-              selected: prefs.formatLocale.isEmpty,
-            ),
-            for (final tag in kFormatLocales)
-              _option(
-                sheetContext,
-                key: tag,
-                label: formatLocaleLabel(l10n, tag),
-                selected: prefs.formatLocale == tag,
-              ),
-          ],
-        ),
+    final picked = await showChoiceMenu<String>(context, [
+      _option(
+        key: _autoLocale,
+        label: l10n.vatTreatmentAuto,
+        selected: prefs.formatLocale.isEmpty,
       ),
-    );
+      for (final tag in kFormatLocales)
+        _option(
+          key: tag,
+          label: formatLocaleLabel(l10n, tag),
+          selected: prefs.formatLocale == tag,
+        ),
+    ]);
     if (picked == null) return;
     await save(prefs.copyWith(formatLocale: picked == _autoLocale ? '' : picked));
   }
 
-  Widget _option(
-    BuildContext sheetContext, {
+  MenuChoice<String> _option({
     required String key,
     required String label,
     required bool selected,
-  }) =>
-      ListTile(
-        key: ValueKey('regional-locale-option-$key'),
-        title: Text(label),
-        trailing: selected
-            ? Icon(Icons.check, color: Theme.of(sheetContext).colorScheme.primary)
-            : null,
-        selected: selected,
-        onTap: () => Navigator.of(sheetContext).pop(key),
-      );
+  }) => MenuChoice<String>(
+    key: ValueKey('regional-locale-option-$key'),
+    label: label,
+    value: key,
+    checked: selected,
+  );
 }
 
 /// The sheet's choice of no format locale of one's own: the device's.

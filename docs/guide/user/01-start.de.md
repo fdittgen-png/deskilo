@@ -27,7 +27,7 @@ Sie möchten wissen, wofür die App da ist und was Sie darin tun dürfen. DesKil
 
 [Interaktives Beispiel auf Englisch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=de-overview) · Erkunden Sie Willow Yoga. Wählen Sie Sam für den persönlichen Kalender und dann Willow Yoga für die Aufgaben des Studios.
 
-<p><img src="images/user-start-what-is.de.jpg" width="280"></p>
+<p><img src="images/user-roles-matrix.de.jpg" width="280"></p>
 
 Innerhalb eines Spaces hängt es von Ihrer Rolle ab, was Sie tun dürfen. Rollen addieren sich: Alle sind Mitglied, die anderen Rollen kommen obendrauf.
 
@@ -283,6 +283,7 @@ Sie möchten einen Ort, der zeigt, wer Sie sind und welchen Spaces Sie angehöre
 - Das Muster am linken Rand der Karte ist die Identität des Spaces. Sind Animationen ausgeschaltet, öffnet sich der Space einfach.
 - Ein Space, der noch **Wartet auf Freigabe**, zeigt das statt Ihrer Rolle.
 - Ein Space auf einem anderen Server zeigt *Auf … öffnen* mit dem Namen dieses Servers; beim Öffnen wechselt die App den Server und bittet Sie, sich dort anzumelden.
+- **Als Nächstes** zeigt auch einen gebuchten Kurs, nicht nur einen Platz. Solange der Betrieb die Erfassung öffnet, erfasst **Einchecken** Sie dort für den Kurs; lehnt er ab (zu früh, oder das Team hat Sie als nicht erschienen vermerkt), nennt die Meldung den Grund.
 
 **Siehe auch:** [Ihre Spaces ordnen](help:user.me.organise) · [Profile: ein Konto, mehrere Spaces](help:user.profile.profiles)
 

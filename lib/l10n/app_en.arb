@@ -4806,10 +4806,6 @@
   "@biEditorChangeFigure": {
     "description": "#2580 BI report editor"
   },
-  "biEditorChooseFigure": "Choose a figure",
-  "@biEditorChooseFigure": {
-    "description": "#2580 BI report editor"
-  },
   "biEditorClose": "Close the editor",
   "@biEditorClose": {
     "description": "#2580 BI report editor"
@@ -6882,6 +6878,10 @@
   "billAccessorySupplements": "Accessory supplements",
   "@billAccessorySupplements": {
     "description": "Bill line for priced seat accessories charged per booked half-day (#170), shown only when the amount is non-zero; the amount renders trailing"
+  },
+  "billBalanceIncomplete": "One document of this month awaits verification: what it still owes is not in this balance.",
+  "@billBalanceIncomplete": {
+    "description": "Bill balance: a document of the month was matched under a resolution the app does not know, so the balance leaves out what it owes (#4959)"
   },
   "billCreditNoteCard": "Credit note {number}",
   "@billCreditNoteCard": {
@@ -13840,7 +13840,7 @@
   "@devicePairingScanHint": {
     "description": "#4466 Settings › Devices: connecting a till board by its QR code or its typed code"
   },
-  "devicePairingScanToConnect": "To connect this board, scan its QR code.",
+  "devicePairingScanToConnect": "The typed code only tells which board this is. To connect it, scan the QR code on the board's screen with the camera above: hold the board's BOOT button for 3 seconds to show it.",
   "@devicePairingScanToConnect": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
   },
@@ -13898,7 +13898,7 @@
   "@devicePairingTypeHelper": {
     "description": "#4466 Settings › Devices: connecting a till board by its QR code or its typed code"
   },
-  "devicePairingUsbHost": "This board connects over USB, through the app on the computer it is plugged into. That connection is being built: no connection code is given until then, since the board could not use one.",
+  "devicePairingUsbHost": "This board has no Wi-Fi: it can only reach your business through a computer, over its USB cable. Connecting a board that way is not available yet, so this board cannot be added for now.",
   "@devicePairingUsbHost": {
     "description": "#4906 Settings › Devices: a scanned board that connects over USB through the app on its computer (being built); no code is given"
   },
@@ -27982,6 +27982,15 @@
   "@invoicingActionRemind": {
     "description": "#3587 a customer line's action: share a reminder"
   },
+  "invoicingAwaitingVerification": "{count, plural, one{{count} invoice awaits verification: what it still owes is not in these amounts.} other{{count} invoices await verification: what they still owe is not in these amounts.}}",
+  "@invoicingAwaitingVerification": {
+    "description": "Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invoicingCaughtUp": "You are all caught up.",
   "@invoicingCaughtUp": {
     "description": "#3587 To do without entries"
@@ -36117,6 +36126,15 @@
   "@moneyAmountLabel": {
     "description": "Label of the payment amount input"
   },
+  "moneyAwaitingVerification": "{count, plural, one{{count} invoice awaits verification: what it still owes is not in the amount due.} other{{count} invoices await verification: what they still owe is not in the amount due.}}",
+  "@moneyAwaitingVerification": {
+    "description": "Member's open-invoices summary: invoices whose payment was matched under a resolution the app does not know (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "moneyBaseFee": "Base subscription",
   "@moneyBaseFee": {
     "description": "Statement line for the plan's monthly fee"
@@ -38113,6 +38131,26 @@
   "overviewTitle": "Overview",
   "@overviewTitle": {
     "description": "#2583 the workspace overview"
+  },
+  "overviewToday": "Today",
+  "@overviewToday": {
+    "description": "#4935 the Overview's heading over what is happening in the house today"
+  },
+  "overviewTodayAll": "All",
+  "@overviewTodayAll": {
+    "description": "#4935 the link in the Today's bookings card that opens the calendar on today"
+  },
+  "overviewTodayBookings": "Today's bookings",
+  "@overviewTodayBookings": {
+    "description": "#4935 the Overview card listing the rest of today's reservations"
+  },
+  "overviewTodayNoBookings": "No more bookings today.",
+  "@overviewTodayNoBookings": {
+    "description": "#4935 the Today's bookings card when no booking is left today"
+  },
+  "overviewTodaySomeone": "A member",
+  "@overviewTodaySomeone": {
+    "description": "#4935 a booking whose member's name is not known to the reader"
   },
   "overviewUnavailable": "Not available",
   "@overviewUnavailable": {
@@ -45362,6 +45400,10 @@
   "@refusalSessionRosterClosed": {
     "description": "#3635 refusal DKO14 closed"
   },
+  "refusalSessionRosterMarkedAbsent": "Staff marked you as not come to this session: ask them to check you in.",
+  "@refusalSessionRosterMarkedAbsent": {
+    "description": "#3635 refusal DKO14 marked_absent: the person checks in from the app over a place staff marked as not come"
+  },
   "refusalSessionRosterNoBooking": "No place is booked in a session that is open now.",
   "@refusalSessionRosterNoBooking": {
     "description": "#3635 refusal DKO14 no_booking"
@@ -50550,6 +50592,14 @@
   "sessionRosterUndo": "Undo",
   "@sessionRosterUndo": {
     "description": "#3635 the roster: bring a no-show back to booked"
+  },
+  "sessionRosterViaDoor": "Checked in at the door",
+  "@sessionRosterViaDoor": {
+    "description": "#3635 the roster: the person was checked in at the door with their badge"
+  },
+  "sessionRosterViaMe": "Checked in from the app",
+  "@sessionRosterViaMe": {
+    "description": "#3635 the roster: the person checked themselves in from the app"
   },
   "sessionSaveFailed": "It could not be saved.",
   "@sessionSaveFailed": {
@@ -56645,6 +56695,62 @@
   "stockChainUnavailable": "A document you may not see",
   "@stockChainUnavailable": {
     "description": "#4432 G18 trace chain"
+  },
+  "stockColAccuracy": "Accuracy",
+  "@stockColAccuracy": {
+    "description": "#4795 slice 4: a column of the cycle count history: how exact the counts were"
+  },
+  "stockColCause": "Loss",
+  "@stockColCause": {
+    "description": "#4795 slice 4: a column of the movements table: why a movement was a loss, empty for other movements"
+  },
+  "stockColCount": "Count",
+  "@stockColCount": {
+    "description": "#4795 slice 4: a column of the counts table: what was counted against what the ledger held (a noun)"
+  },
+  "stockColExpires": "Expiry",
+  "@stockColExpires": {
+    "description": "#4795 slice 4: a column of the expiry table: how many days until or since the goods expire"
+  },
+  "stockColGoods": "Goods",
+  "@stockColGoods": {
+    "description": "#4795 slice 4: a column of a stock table: the goods a load or a line holds"
+  },
+  "stockColLabel": "Label",
+  "@stockColLabel": {
+    "description": "#4795 slice 4: a column of the handling units table: the code of the label on the unit"
+  },
+  "stockColLastCounted": "Last counted",
+  "@stockColLastCounted": {
+    "description": "#4795 slice 4: a column of the cycle count history: when an item at a place was last counted"
+  },
+  "stockColLoaded": "Loaded",
+  "@stockColLoaded": {
+    "description": "#4795 slice 4: a column of the transfers table: the day the goods were loaded"
+  },
+  "stockColLot": "Lot or piece",
+  "@stockColLot": {
+    "description": "#4795 slice 4: a column of the expiry table: the lot code or the tag of a piece"
+  },
+  "stockColPlan": "What and when",
+  "@stockColPlan": {
+    "description": "#4795 slice 4: a column of the cycle count plans table: what a plan counts, how often and when next"
+  },
+  "stockColRoute": "Route",
+  "@stockColRoute": {
+    "description": "#4795 slice 4: a column of the transfers table: from which place to which place the goods go"
+  },
+  "stockColSettings": "Settings",
+  "@stockColSettings": {
+    "description": "#4795 slice 4: a column of the item groups table: the settings a group carries"
+  },
+  "stockColState": "State",
+  "@stockColState": {
+    "description": "#4795 slice 4: a column of a stock table: the state of a load, a count or a task"
+  },
+  "stockColWhere": "Place and lot",
+  "@stockColWhere": {
+    "description": "#4795 slice 4: a column of the stock on hand table: the place that holds the goods and their lot"
   },
   "stockCostLabel": "Cost per unit",
   "@stockCostLabel": {
@@ -63611,6 +63717,10 @@
         "type": "String"
       }
     }
+  },
+  "tillDayLastClose": "Last closed day",
+  "@tillDayLastClose": {
+    "description": "#4795 slice 8: a figure tile of the day close page: the business day closed most recently, its report number below it"
   },
   "tillDayNone": "No day has been closed yet.",
   "@tillDayNone": {

@@ -11,6 +11,7 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/seed/demo_second_space_money_seed.dart';
+import 'package:deskilo/core/ui/form_choice_controls.dart';
 import 'package:deskilo/features/money/application/save_service.dart';
 import 'package:deskilo/features/money/domain/service_category.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
@@ -95,7 +96,7 @@ void main() {
     await _tap(tester, _key('services-category'));
     await _tap(tester, find.text('Sessions').last);
     expect(
-      tester.widget<SwitchListTile>(_key('services-public')).value,
+      tester.widget<AppSwitchRow>(_key('services-public')).value,
       isFalse,
       reason: 'nothing is public until the business says so',
     );

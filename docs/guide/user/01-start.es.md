@@ -27,7 +27,7 @@ Usted quiere saber para qué sirve la app y qué puede hacer en ella. DesKilo re
 
 [Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-overview) · Explora Willow Yoga. Selecciona a Sam para ver su calendario personal y después Willow Yoga para ver qué gestiona el estudio.
 
-<p><img src="images/user-start-what-is.es.jpg" width="280"></p>
+<p><img src="images/user-roles-matrix.es.jpg" width="280"></p>
 
 Dentro de un espacio, lo que puede hacer depende de su rol. Los roles se suman: todos son miembros y los demás roles se añaden encima.
 
@@ -283,6 +283,7 @@ Usted quiere un único lugar que muestre quién es y todos los espacios a los qu
 - El motivo del borde izquierdo de la tarjeta es la identidad propia del espacio. Si las animaciones están desactivadas, el espacio simplemente se abre.
 - Un espacio que sigue **Pendiente de aprobación** muestra eso en lugar de su rol.
 - Un espacio que vive en otro servidor muestra **Abrir en** ese servidor; al abrirlo se cambia de servidor y se le pide iniciar sesión allí.
+- **A continuación** muestra también una clase reservada, no solo una plaza. Mientras el negocio abre el registro, **Registrarse** registra su llegada a la clase; si lo rechaza (demasiado pronto, o el equipo le marcó como no presentado), el mensaje dice por qué.
 
 **Véase también:** [Mantener sus espacios en orden](help:user.me.organise) · [Perfiles: una cuenta, varios espacios](help:user.profile.profiles)
 

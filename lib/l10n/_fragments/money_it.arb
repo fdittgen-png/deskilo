@@ -379,5 +379,14 @@
   "paymentBankCodeShape": "Questo non è un codice bancario del paese: un sort code ha 6 cifre, un routing number 9 con la cifra di controllo, un numero di transito e istituto 8.",
   "paymentPaypalSpace": "Un nome PayPal non contiene spazi.",
   "vatDeclOwnerFiles": "Le dichiarazioni le prepara e le presenta il proprietario; può leggerle ed esportarne i file.",
-  "vatDeclOpenVatSettings": "Apri le impostazioni IVA"
+  "vatDeclOpenVatSettings": "Apri le impostazioni IVA",
+  "moneyAwaitingVerification": "{count, plural, one{{count} fattura in attesa di verifica: quanto resta da pagare non è compreso nell’importo dovuto.} other{{count} fatture in attesa di verifica: quanto resta da pagare non è compreso nell’importo dovuto.}}",
+  "@moneyAwaitingVerification": {
+    "description": "Member's open-invoices summary: invoices whose payment was matched under a resolution the app does not know (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

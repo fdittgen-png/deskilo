@@ -1689,10 +1689,6 @@
   "@biEditorChangeFigure": {
     "description": "#2580 BI report editor"
   },
-  "biEditorChooseFigure": "Scelga un indicatore",
-  "@biEditorChooseFigure": {
-    "description": "#2580 BI report editor"
-  },
   "biEditorClose": "Chiuda l’editor",
   "@biEditorClose": {
     "description": "#2580 BI report editor"
@@ -3008,6 +3004,10 @@
   "biViewsMine": "Le mie viste",
   "biViewsTeam": "Viste del team",
   "billAccessorySupplements": "Supplementi accessori",
+  "billBalanceIncomplete": "Un documento di questo mese è in attesa di verifica: quanto resta da pagare non è compreso in questo saldo.",
+  "@billBalanceIncomplete": {
+    "description": "Bill balance: a document of the month was matched under a resolution the app does not know, so the balance leaves out what it owes (#4959)"
+  },
   "billCreditNoteCard": "Nota di credito {number}",
   "@billCreditNoteCard": {
     "description": "Bill card title when the covering document is a credit note (#508)",
@@ -5970,7 +5970,7 @@
   "devicePairingRevokeBody": "Questo dispositivo non sarà più collegato all'attività. Per usarlo di nuovo, lo colleghi con un nuovo codice.",
   "devicePairingRevokePendingBody": "Questo terminale tiene un pagamento non risolto: {amount}, scontrino {receipt}, dal {since}. Una volta rimosso, non chiede più a Deskilo: controlli quello scontrino alla cassa. Rimuoverlo comunque?",
   "devicePairingScanHint": "Avvicini il codice QR del terminale alla fotocamera. Per mostrarlo, tenga premuto il pulsante BOOT del terminale per 3 secondi.",
-  "devicePairingScanToConnect": "Per collegare questo dispositivo, scansioni il suo codice QR.",
+  "devicePairingScanToConnect": "Il codice inserito indica solo di quale terminale si tratta. Per collegarlo, scansioni il codice QR sullo schermo del terminale con la fotocamera qui sopra: tenga premuto il tasto BOOT del terminale per 3 secondi per mostrarlo.",
   "devicePairingSeatNoPlace": "Display del posto: nessun posto scelto",
   "devicePairingSeatOf": "Display del posto: {place}",
   "devicePairingStatusPaired": "Collegato",
@@ -5982,7 +5982,7 @@
   "devicePairingTitle": "Dispositivi",
   "devicePairingType": "Digitare il codice",
   "devicePairingTypeHelper": "I 10 caratteri accanto al codice QR del terminale, per esempio 3DNGP-UN9CG.",
-  "devicePairingUsbHost": "Questo terminale si collega via USB, tramite l'app del computer a cui è collegato. Questa connessione è in preparazione: fino ad allora non viene dato alcun codice di connessione, perché il terminale non potrebbe usarlo.",
+  "devicePairingUsbHost": "Questo terminale non ha Wi-Fi: può raggiungere la sua attività solo tramite un computer, con il cavo USB. Collegare un terminale in questo modo non è ancora possibile, quindi per ora questo terminale non può essere aggiunto.",
   "devicePairingWithdraw": "Ritirare il codice",
   "devicePairingWrongFingerprint": "L'impronta non corrisponde a questo dispositivo.",
   "devicesColBoard": "Scheda",
@@ -12312,6 +12312,15 @@
   "@invoicingActionRemind": {
     "description": "#3587 a customer line's action: share a reminder"
   },
+  "invoicingAwaitingVerification": "{count, plural, one{{count} fattura in attesa di verifica: quanto resta da pagare non è compreso in questi importi.} other{{count} fatture in attesa di verifica: quanto resta da pagare non è compreso in questi importi.}}",
+  "@invoicingAwaitingVerification": {
+    "description": "Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invoicingCaughtUp": "È tutto in ordine.",
   "@invoicingCaughtUp": {
     "description": "#3587 To do without entries"
@@ -15664,6 +15673,15 @@
   "mfaVerify": "Verifica",
   "mfaWrong": "Quel codice non è stato accettato. Provi quello attuale.",
   "moneyAmountLabel": "Importo",
+  "moneyAwaitingVerification": "{count, plural, one{{count} fattura in attesa di verifica: quanto resta da pagare non è compreso nell’importo dovuto.} other{{count} fatture in attesa di verifica: quanto resta da pagare non è compreso nell’importo dovuto.}}",
+  "@moneyAwaitingVerification": {
+    "description": "Member's open-invoices summary: invoices whose payment was matched under a resolution the app does not know (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "moneyBaseFee": "Abbonamento base",
   "moneyCredits": "Pagamenti e crediti",
   "moneyCurrencyUnavailable": "Valuta non disponibile",
@@ -16384,6 +16402,11 @@
     }
   },
   "overviewTitle": "Panoramica",
+  "overviewToday": "Oggi",
+  "overviewTodayAll": "Tutte",
+  "overviewTodayBookings": "Prenotazioni di oggi",
+  "overviewTodayNoBookings": "Nessun'altra prenotazione oggi.",
+  "overviewTodaySomeone": "Un membro",
   "overviewUnavailable": "Non disponibile",
   "overviewUnpinTile": "Sblocchi {title}",
   "@overviewUnpinTile": {
@@ -19371,6 +19394,7 @@
   "refusalSessionRoomTaken": "La sala è già occupata a quell'ora.",
   "refusalSessionRosterBadgeUnknown": "Questo badge non è riconosciuto.",
   "refusalSessionRosterClosed": "La presenza di questa sessione è chiusa.",
+  "refusalSessionRosterMarkedAbsent": "Lo staff L'ha segnata come assente a questa sessione: chieda di registrarLa.",
   "refusalSessionRosterNoBooking": "Nessun posto è prenotato in una sessione aperta adesso.",
   "refusalSessionRosterNotBooked": "Questa persona non ha un posto prenotato in questa sessione.",
   "refusalSessionRosterNotFromMe": "La registrazione dall'app non è aperta per questa sessione.",
@@ -22377,6 +22401,8 @@
   "sessionRosterStateNoShow": "Non è venuto",
   "sessionRosterTitle": "Elenco presenze",
   "sessionRosterUndo": "Annulla",
+  "sessionRosterViaDoor": "Registrato all'ingresso",
+  "sessionRosterViaMe": "Registrato dall'app",
   "sessionSaveFailed": "Non è stato possibile salvare.",
   "sessionSubscriptionCancelledFrom": "Disdetto dal {date}",
   "@sessionSubscriptionCancelledFrom": {
@@ -24930,6 +24956,20 @@
   "stockChainTookPiece": "Pezzo {tag}",
   "stockChainTruncated": "Sono mostrati solo i primi movimenti.",
   "stockChainUnavailable": "Un documento che non è consultabile",
+  "stockColAccuracy": "Accuratezza",
+  "stockColCause": "Perdita",
+  "stockColCount": "Conteggio",
+  "stockColExpires": "Scadenza",
+  "stockColGoods": "Merci",
+  "stockColLabel": "Etichetta",
+  "stockColLastCounted": "Ultimo conteggio",
+  "stockColLoaded": "Caricato",
+  "stockColLot": "Lotto o pezzo",
+  "stockColPlan": "Cosa e quando",
+  "stockColRoute": "Tragitto",
+  "stockColSettings": "Impostazioni",
+  "stockColState": "Stato",
+  "stockColWhere": "Posto e lotto",
   "stockCostLabel": "Costo per unità",
   "stockCostNotShown": "Costo non mostrato",
   "stockCostUnknown": "Costo non registrato",
@@ -28141,6 +28181,7 @@
   "tillDayDifferences": "Differenza totale dei cassetti: {amount}",
   "tillDayHelp": "Riunisce le sessioni chiuse delle casse in un rapporto numerato. Prima ogni cassa deve essere chiusa.",
   "tillDayItem": "{number} · {date}",
+  "tillDayLastClose": "Ultima giornata chiusa",
   "tillDayNone": "Nessuna giornata è ancora stata chiusa.",
   "tillDayOpen": "Chiudere la giornata",
   "tillDayPaidIn": "Contanti versati: {amount}",

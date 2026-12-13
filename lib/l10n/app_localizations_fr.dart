@@ -3754,9 +3754,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get biEditorChangeFigure => 'Changer';
 
   @override
-  String get biEditorChooseFigure => 'Choisir un indicateur';
-
-  @override
   String get biEditorClose => 'Fermer l’éditeur';
 
   @override
@@ -5320,6 +5317,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get billAccessorySupplements => 'Suppléments d\'accessoires';
+
+  @override
+  String get billBalanceIncomplete =>
+      'Un document du mois est en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ce solde.';
 
   @override
   String billCreditNoteCard(String number) {
@@ -10590,7 +10591,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get devicePairingScanToConnect =>
-      'Pour relier cet appareil, scannez son code QR.';
+      'Le code saisi indique seulement de quel terminal il s\'agit. Pour le relier, scannez le code QR affiché sur l\'écran du terminal avec la caméra ci-dessus : maintenez le bouton BOOT du terminal 3 secondes pour l\'afficher.';
 
   @override
   String get devicePairingSeatNoPlace =>
@@ -10635,7 +10636,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'Ce terminal se connecte en USB, par l\'application de l\'ordinateur auquel il est branché. Cette connexion est en préparation : aucun code de connexion n\'est donné d\'ici là, puisque le terminal ne pourrait pas l\'utiliser.';
+      'Ce terminal n\'a pas de Wi-Fi : il ne peut joindre votre entreprise que par un ordinateur, via son câble USB. Relier un terminal de cette façon n\'est pas encore possible : ce terminal ne peut donc pas être ajouté pour l\'instant.';
 
   @override
   String get devicePairingWithdraw => 'Retirer le code';
@@ -21607,6 +21608,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get invoicingActionRemind => 'Relancer';
 
   @override
+  String invoicingAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count factures en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ces montants.',
+      one:
+          '$count facture en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ces montants.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingCaughtUp => 'Tout est à jour.';
 
   @override
@@ -27698,6 +27712,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get moneyAmountLabel => 'Montant';
 
   @override
+  String moneyAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count factures en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans le montant dû.',
+      one:
+          '$count facture en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans le montant dû.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get moneyBaseFee => 'Abonnement de base';
 
   @override
@@ -29257,6 +29284,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get overviewTitle => 'Vue d\'ensemble';
+
+  @override
+  String get overviewToday => 'Aujourd\'hui';
+
+  @override
+  String get overviewTodayAll => 'Toutes';
+
+  @override
+  String get overviewTodayBookings => 'Réservations du jour';
+
+  @override
+  String get overviewTodayNoBookings => 'Plus de réservations aujourd\'hui.';
+
+  @override
+  String get overviewTodaySomeone => 'Un membre';
 
   @override
   String get overviewUnavailable => 'Non disponible';
@@ -34944,6 +34986,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les présences de cette séance sont closes.';
 
   @override
+  String get refusalSessionRosterMarkedAbsent =>
+      'L\'équipe vous a noté absent à cette séance : demandez-lui de vous pointer.';
+
+  @override
   String get refusalSessionRosterNoBooking =>
       'Aucune place n\'est réservée dans une séance ouverte en ce moment.';
 
@@ -39172,6 +39218,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionRosterUndo => 'Annuler';
+
+  @override
+  String get sessionRosterViaDoor => 'Pointé à l\'accueil';
+
+  @override
+  String get sessionRosterViaMe => 'Pointé depuis l\'app';
 
   @override
   String get sessionSaveFailed => 'L\'enregistrement a échoué.';
@@ -44203,6 +44255,48 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stockChainUnavailable =>
       'Un document que vous ne pouvez pas consulter';
+
+  @override
+  String get stockColAccuracy => 'Exactitude';
+
+  @override
+  String get stockColCause => 'Perte';
+
+  @override
+  String get stockColCount => 'Comptage';
+
+  @override
+  String get stockColExpires => 'Péremption';
+
+  @override
+  String get stockColGoods => 'Marchandises';
+
+  @override
+  String get stockColLabel => 'Étiquette';
+
+  @override
+  String get stockColLastCounted => 'Dernier comptage';
+
+  @override
+  String get stockColLoaded => 'Chargé le';
+
+  @override
+  String get stockColLot => 'Lot ou pièce';
+
+  @override
+  String get stockColPlan => 'Quoi et quand';
+
+  @override
+  String get stockColRoute => 'Trajet';
+
+  @override
+  String get stockColSettings => 'Réglages';
+
+  @override
+  String get stockColState => 'État';
+
+  @override
+  String get stockColWhere => 'Emplacement et lot';
 
   @override
   String get stockCostLabel => 'Coût par unité';
@@ -49544,6 +49638,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String tillDayItem(String number, String date) {
     return '$number · $date';
   }
+
+  @override
+  String get tillDayLastClose => 'Dernière journée clôturée';
 
   @override
   String get tillDayNone => 'Aucune journée n\'est encore clôturée.';

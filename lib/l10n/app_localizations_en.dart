@@ -3709,9 +3709,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biEditorChangeFigure => 'Change';
 
   @override
-  String get biEditorChooseFigure => 'Choose a figure';
-
-  @override
   String get biEditorClose => 'Close the editor';
 
   @override
@@ -5257,6 +5254,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billAccessorySupplements => 'Accessory supplements';
+
+  @override
+  String get billBalanceIncomplete =>
+      'One document of this month awaits verification: what it still owes is not in this balance.';
 
   @override
   String billCreditNoteCard(String number) {
@@ -10474,7 +10475,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicePairingScanToConnect =>
-      'To connect this board, scan its QR code.';
+      'The typed code only tells which board this is. To connect it, scan the QR code on the board\'s screen with the camera above: hold the board\'s BOOT button for 3 seconds to show it.';
 
   @override
   String get devicePairingSeatNoPlace => 'Seat display: no place chosen';
@@ -10518,7 +10519,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'This board connects over USB, through the app on the computer it is plugged into. That connection is being built: no connection code is given until then, since the board could not use one.';
+      'This board has no Wi-Fi: it can only reach your business through a computer, over its USB cable. Connecting a board that way is not available yet, so this board cannot be added for now.';
 
   @override
   String get devicePairingWithdraw => 'Withdraw the code';
@@ -21345,6 +21346,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicingActionRemind => 'Remind';
 
   @override
+  String invoicingAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count invoices await verification: what they still owe is not in these amounts.',
+      one:
+          '$count invoice awaits verification: what it still owes is not in these amounts.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingCaughtUp => 'You are all caught up.';
 
   @override
@@ -27366,6 +27380,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moneyAmountLabel => 'Amount';
 
   @override
+  String moneyAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count invoices await verification: what they still owe is not in the amount due.',
+      one:
+          '$count invoice awaits verification: what it still owes is not in the amount due.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get moneyBaseFee => 'Base subscription';
 
   @override
@@ -28920,6 +28947,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get overviewTitle => 'Overview';
+
+  @override
+  String get overviewToday => 'Today';
+
+  @override
+  String get overviewTodayAll => 'All';
+
+  @override
+  String get overviewTodayBookings => 'Today\'s bookings';
+
+  @override
+  String get overviewTodayNoBookings => 'No more bookings today.';
+
+  @override
+  String get overviewTodaySomeone => 'A member';
 
   @override
   String get overviewUnavailable => 'Not available';
@@ -34539,6 +34581,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The attendance of this session is closed.';
 
   @override
+  String get refusalSessionRosterMarkedAbsent =>
+      'Staff marked you as not come to this session: ask them to check you in.';
+
+  @override
   String get refusalSessionRosterNoBooking =>
       'No place is booked in a session that is open now.';
 
@@ -38712,6 +38758,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRosterUndo => 'Undo';
+
+  @override
+  String get sessionRosterViaDoor => 'Checked in at the door';
+
+  @override
+  String get sessionRosterViaMe => 'Checked in from the app';
 
   @override
   String get sessionSaveFailed => 'It could not be saved.';
@@ -43652,6 +43704,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockChainUnavailable => 'A document you may not see';
+
+  @override
+  String get stockColAccuracy => 'Accuracy';
+
+  @override
+  String get stockColCause => 'Loss';
+
+  @override
+  String get stockColCount => 'Count';
+
+  @override
+  String get stockColExpires => 'Expiry';
+
+  @override
+  String get stockColGoods => 'Goods';
+
+  @override
+  String get stockColLabel => 'Label';
+
+  @override
+  String get stockColLastCounted => 'Last counted';
+
+  @override
+  String get stockColLoaded => 'Loaded';
+
+  @override
+  String get stockColLot => 'Lot or piece';
+
+  @override
+  String get stockColPlan => 'What and when';
+
+  @override
+  String get stockColRoute => 'Route';
+
+  @override
+  String get stockColSettings => 'Settings';
+
+  @override
+  String get stockColState => 'State';
+
+  @override
+  String get stockColWhere => 'Place and lot';
 
   @override
   String get stockCostLabel => 'Cost per unit';
@@ -48929,6 +49023,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String tillDayItem(String number, String date) {
     return '$number · $date';
   }
+
+  @override
+  String get tillDayLastClose => 'Last closed day';
 
   @override
   String get tillDayNone => 'No day has been closed yet.';

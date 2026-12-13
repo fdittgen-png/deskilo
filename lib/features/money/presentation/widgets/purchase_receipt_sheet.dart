@@ -18,8 +18,9 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -37,10 +38,9 @@ Future<bool> showPurchaseReceiptSheet(
   BuildContext context,
   String workspaceId,
 ) async =>
-    await showAppSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
+    await showTask<bool>(
+      context,
+      size: TaskSize.standard,
       builder: (_) => _PurchaseReceiptSheet(workspaceId: workspaceId),
     ) ??
     false;
@@ -215,13 +215,11 @@ class _PurchaseReceiptSheetState extends ConsumerState<_PurchaseReceiptSheet> {
             data: (all) {
               final active = activeExpenseCategories(all);
               _category ??= active.firstOrNull?.code;
-              return DropdownButtonFormField<String>(
+              return AppDropdownField<String>(
                 key: const ValueKey('receipt-category'),
-                initialValue: _category,
-                decoration: InputDecoration(labelText: l10n.moneyExpenseCategoryLabel),
-                items: [
-                  for (final c in active) DropdownMenuItem(value: c.code, child: Text(expenseCategoryName(l10n, c))),
-                ],
+                value: _category,
+                label: l10n.moneyExpenseCategoryLabel,
+                items: [for (final c in active) (c.code, expenseCategoryName(l10n, c))],
                 onChanged: (v) => _category = v ?? _category,
               );
             },
@@ -295,18 +293,11 @@ class _PurchaseReceiptSheetState extends ConsumerState<_PurchaseReceiptSheet> {
       if (vat.percents.isNotEmpty)
         ..._rateFields(l10n, l, vat.percents, refresh),
       const FormGap.small(),
-      DropdownButtonFormField<String>(
+      AppDropdownField<String>(
         key: ValueKey('receipt-purpose-${l.id}'),
-        initialValue: l.purpose,
-        isExpanded: true,
-        decoration: InputDecoration(labelText: l10n.purchasesPurpose),
-        items: [
-          for (final p in PurchasePurpose.values)
-            DropdownMenuItem(
-              value: p.wire,
-              child: Text(purchasePurposeLabel(l10n, p)),
-            ),
-        ],
+        value: l.purpose,
+        label: l10n.purchasesPurpose,
+        items: [for (final p in PurchasePurpose.values) (p.wire, purchasePurposeLabel(l10n, p))],
         onChanged: (v) => l.purpose = v ?? l.purpose,
       ),
       const FormGap.small(),
@@ -326,17 +317,13 @@ class _PurchaseReceiptSheetState extends ConsumerState<_PurchaseReceiptSheet> {
     VoidCallback refresh,
   ) => [
     const FormGap.small(),
-    DropdownButtonFormField<double>(
+    AppDropdownField<double>(
       key: ValueKey('receipt-rate-${l.id}'),
-      initialValue: l.rate,
-      decoration: InputDecoration(labelText: l10n.expenseVatRate),
+      value: l.rate,
+      label: l10n.expenseVatRate,
       items: [
-        DropdownMenuItem(value: 0, child: Text(l10n.expenseVatNone)),
-        for (final p in percents)
-          DropdownMenuItem(
-            value: p,
-            child: Text(expenseVatPercentLabel(appFormatOf(context), p)),
-          ),
+        (0, l10n.expenseVatNone),
+        for (final p in percents) (p, expenseVatPercentLabel(appFormatOf(context), p)),
       ],
       onChanged: (v) {
         l.rate = v ?? 0;

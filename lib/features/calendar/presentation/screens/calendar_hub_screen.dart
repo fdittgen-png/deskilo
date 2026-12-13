@@ -314,7 +314,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
           : _memberId == null
               ? (l10n.calendarMemberMe)
               : (names[_memberId] ?? ''),
-      onPickMember: () => _pickMember(names, me?.id),
+      onPickMember: (chip) => _pickMember(chip, names, me?.id),
     );
     final feed = switch (page) {
       AsyncData(:final value) => viewsOn
@@ -447,8 +447,8 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
   }
 
   // ── the filters ────────────────────────────────────────────────────
-  Future<void> _pickMember(Map<String, String> names, String? myId) async {
-    final picked = await pickCalendarMember(context, names, myId);
+  Future<void> _pickMember(BuildContext chip, Map<String, String> names, String? myId) async {
+    final picked = await pickCalendarMember(chip, names, myId);
     if (picked == null) return;
     recordTaskStep(ref, RecorderActions.calendarChooseWhose, payload: {
       'calendar_of': picked == myId ? 'mine' : 'someone_else',

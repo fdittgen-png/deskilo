@@ -67,6 +67,7 @@ String _rosterWords(AppLocalizations l10n, String? details) => switch (SessionRo
   SessionRosterRefusal.tooEarly => l10n.refusalSessionRosterTooEarly,
   SessionRosterRefusal.notBooked => l10n.refusalSessionRosterNotBooked,
   SessionRosterRefusal.notFromMe => l10n.refusalSessionRosterNotFromMe,
+  SessionRosterRefusal.markedAbsent => l10n.refusalSessionRosterMarkedAbsent,
   SessionRosterRefusal.badgeUnknown => l10n.refusalSessionRosterBadgeUnknown,
   SessionRosterRefusal.noBooking => l10n.refusalSessionRosterNoBooking,
   SessionRosterRefusal.span => l10n.refusalSessionRosterSpan,

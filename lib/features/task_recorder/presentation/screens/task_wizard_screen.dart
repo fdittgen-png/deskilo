@@ -99,11 +99,13 @@ class TaskWizardScreen extends ConsumerWidget {
           TaskWizardSectionHeader(
             key: const ValueKey('task-wizard-guides'),
             title: l10n.taskWizardGuides,
-            action: FilledButton.tonalIcon(
-              key: const ValueKey('task-wizard-add-guide'),
-              onPressed: () => addGuide(context, ref, fromFile: () => _addFromFile(context, ref)),
-              icon: const Icon(Icons.library_add_outlined),
-              label: Text(l10n.taskWizardAddGuide),
+            action: Builder(
+              builder: (button) => FilledButton.tonalIcon(
+                key: const ValueKey('task-wizard-add-guide'),
+                onPressed: () => addGuide(context, ref, fromFile: () => _addFromFile(context, ref), anchor: button),
+                icon: const Icon(Icons.library_add_outlined),
+                label: Text(l10n.taskWizardAddGuide),
+              ),
             ),
           ),
           const _MyGuides(),
@@ -176,12 +178,14 @@ class _MyGuides extends ConsumerWidget {
     final l10n = context.l10n;
     final guides = ref.watch(myGuidesProvider).value ?? const <StoredGuide>[];
     if (guides.isEmpty) {
-      return TaskWizardEmptyLine(
-        key: const ValueKey('task-wizard-no-guides'),
-        text: l10n.taskWizardNoGuides,
-        actionKey: const ValueKey('task-wizard-no-guides-add'),
-        actionLabel: l10n.taskWizardAddGuide,
-        onAction: () => unawaited(addGuide(context, ref, fromFile: () => _addFromFile(context, ref))),
+      return Builder(
+        builder: (line) => TaskWizardEmptyLine(
+          key: const ValueKey('task-wizard-no-guides'),
+          text: l10n.taskWizardNoGuides,
+          actionKey: const ValueKey('task-wizard-no-guides-add'),
+          actionLabel: l10n.taskWizardAddGuide,
+          onAction: () => unawaited(addGuide(context, ref, fromFile: () => _addFromFile(context, ref), anchor: line)),
+        ),
       );
     }
     return Column(

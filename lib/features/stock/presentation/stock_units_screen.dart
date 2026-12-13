@@ -8,22 +8,28 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/dropdown_field.dart';
+import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/kit/master_list_page.dart';
+import '../../../core/ui/kit/records_table.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../workspace/providers/workspace_providers.dart';
 import '../domain/handling_units.dart';
 import '../domain/stock_config.dart';
 import '../providers/stock_providers.dart';
 import 'handling_unit_sheets.dart';
 import 'stock_config_text.dart';
-import 'stock_page_shell.dart';
+import 'stock_read_failed.dart';
 import 'stock_sheet_opener.dart';
 
 class StockUnitsScreen extends ConsumerStatefulWidget {
@@ -72,25 +78,39 @@ class _StockUnitsState extends ConsumerState<StockUnitsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return StockPageShell(
+    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+    // #4795 slice 4 -- a Records page: the units in a table at the desk, cards on a phone, "Make a unit" worded in
+    // the bar (no floating button)
+    return MasterListPage(
       title: l10n.stockUnitsTitle,
-      anchor: MoneyHelpAnchor.moneyStockUnits,
-      floatingActionButton: (ref, workspaceId) => FloatingActionButton.extended(
+      intro: l10n.stockUnitsIntro,
+      create: ListNew(
         key: const ValueKey('stock-units-make'),
-        onPressed: () => _make(workspaceId),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.stockUnitMake),
+        label: l10n.stockUnitMake,
+        onPressed: workspaceId == null ? null : () => _make(workspaceId),
       ),
-      body: (context, ref, workspaceId) => ListView(
-        padding: const EdgeInsets.all(AppSpacing.md).add(const EdgeInsets.only(bottom: kFabSafeBottom)),
-        children: [
-          Text(l10n.stockUnitsIntro),
-          const SizedBox(height: AppSpacing.md),
-          _PlaceFilter(key: const ValueKey('stock-units-place-filter'), workspaceId: workspaceId, place: _place, onChanged: (v) => setState(() => _place = v)),
-          const SizedBox(height: AppSpacing.md),
-          _Units(workspaceId: workspaceId, place: _place, onOpen: (u) => _open(workspaceId, u)),
-        ],
-      ),
+      actions: [HelpDot(l10n.stockUnitsTitle, anchor: MoneyHelpAnchor.moneyStockUnits)],
+      table: workspaceId == null
+          ? const LoadingView()
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: kFilterFieldMaxWidth),
+                    child: _PlaceFilter(
+                      key: const ValueKey('stock-units-place-filter'),
+                      workspaceId: workspaceId,
+                      place: _place,
+                      onChanged: (v) => setState(() => _place = v),
+                    ),
+                  ),
+                ),
+                const FormGap(),
+                Expanded(child: _Units(workspaceId: workspaceId, place: _place, onOpen: (u) => _open(workspaceId, u))),
+              ],
+            ),
     );
   }
 
@@ -142,22 +162,30 @@ class _Units extends ConsumerWidget {
     final key = (workspaceId: workspaceId, locationId: place);
     return StockRead(
       keyName: 'stock-units',
+      fills: true,
       value: ref.watch(handlingUnitListProvider(key)),
       onRetry: () => ref.invalidate(handlingUnitListProvider(key)),
       isEmpty: (page) => page.rows.isEmpty,
       empty: l10n.stockUnitsEmpty,
-      data: (page) => Column(
-        children: [
-          for (final u in page.rows)
-            ListTile(
-              key: ValueKey('stock-unit-${u.code}'),
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.inventory_2_outlined),
-              title: Text(u.code),
-              subtitle: Text([unitKindText(l10n, u.kind), u.locationCode, if (u.labelCode != null) u.labelCode!].join(' · ')),
-              onTap: () => onOpen(u),
-            ),
+      data: (page) => RecordsTable<HandlingUnit>(
+        tableId: 'stock-handling-units',
+        rows: page.rows,
+        keyOf: (u) => u.id,
+        searchText: (u) => [u.code, unitKindText(l10n, u.kind), u.locationCode, ?u.labelCode].join(' '),
+        onOpen: onOpen,
+        empty: const SizedBox.shrink(),
+        columns: [
+          RecordColumn(id: 'code', label: l10n.accountingJournalCode, cell: (context, u) => Text(u.code, key: ValueKey('stock-unit-${u.code}')), sortKey: (u) => u.code),
+          RecordColumn(id: 'kind', label: l10n.stockUnitKind, cell: (context, u) => Text(unitKindText(l10n, u.kind)), sortKey: (u) => unitKindText(l10n, u.kind)),
+          RecordColumn(id: 'place', label: l10n.stockUnitPlace, cell: (context, u) => Text(u.locationCode), sortKey: (u) => u.locationCode),
+          RecordColumn(id: 'label', label: l10n.stockColLabel, cell: (context, u) => Text(u.labelCode ?? '')),
         ],
+        cardBuilder: (context, u) => ListTile(
+          key: ValueKey('stock-unit-${u.code}'),
+          leading: const Icon(Icons.inventory_2_outlined),
+          title: Text(u.code),
+          subtitle: Text([unitKindText(l10n, u.kind), u.locationCode, ?u.labelCode].join(' · ')),
+        ),
       ),
     );
   }
@@ -174,13 +202,14 @@ class _UnitSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final detail = ref.watch(handlingUnitProvider((workspaceId: workspaceId, unitId: unitId)));
+    final read = handlingUnitProvider((workspaceId: workspaceId, unitId: unitId));
+    final detail = ref.watch(read);
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
         child: detail.when(
           loading: () => const LoadingView(),
-          error: (e, _) => Text(l10n.stockUnitsReadFailed),
+          error: (e, _) => StockReadFailed(keyName: 'stock-unit-detail', error: e, onRetry: () => ref.invalidate(read)),
           data: (d) => d == null
               ? Text(l10n.stockUnitsReadFailed)
               : SingleChildScrollView(

@@ -379,5 +379,14 @@
   "paymentBankCodeShape": "Das ist keine Bankleitzahl des Landes: ein Sort Code hat 6 Ziffern, eine Routing Number 9 mit ihrer Prüfziffer, eine Transit- und Institutsnummer 8.",
   "paymentPaypalSpace": "Ein PayPal-Name enthält keine Leerzeichen.",
   "vatDeclOwnerFiles": "Erklärungen erstellt und reicht der Eigentümer ein; Sie können sie lesen und ihre Dateien exportieren.",
-  "vatDeclOpenVatSettings": "Umsatzsteuer-Einstellungen öffnen"
+  "vatDeclOpenVatSettings": "Umsatzsteuer-Einstellungen öffnen",
+  "moneyAwaitingVerification": "{count, plural, one{{count} Rechnung wartet auf Prüfung: Was darauf noch offen ist, ist im fälligen Betrag nicht enthalten.} other{{count} Rechnungen warten auf Prüfung: Was darauf noch offen ist, ist im fälligen Betrag nicht enthalten.}}",
+  "@moneyAwaitingVerification": {
+    "description": "Member's open-invoices summary: invoices whose payment was matched under a resolution the app does not know (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
