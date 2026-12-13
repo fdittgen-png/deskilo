@@ -283,6 +283,7 @@ You want one place that shows who you are and every space you belong to. **Me** 
 - The pattern on the card's left edge is the space's own identity. If animations are switched off, the space simply opens.
 - A space that is still **Waiting for approval** shows that instead of your role.
 - A space that lives on another server shows **Open on** that server; opening it switches server and asks you to sign in there.
+- **Next up** shows a class you booked as well as a place. While the business opens its check-in, **Check in** checks you in to the class there; if the business refuses (too early, or staff marked you as not come), the message says why (#3635).
 
 **See also:** [Keep your spaces in order](help:user.me.organise) · [Profiles: one account, several spaces](help:user.profile.profiles)
 
