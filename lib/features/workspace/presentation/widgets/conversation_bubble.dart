@@ -307,7 +307,7 @@ class ConversationBubble extends ConsumerWidget {
                     reactions: marks.reactions[note.id] ?? const [],
                     onReact: onReact,
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AppSpacing.xs),
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [

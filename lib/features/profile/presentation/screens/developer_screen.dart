@@ -16,6 +16,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../reservations/domain/reservation_export.dart';
 import '../../../reservations/providers/reservation_providers.dart';
 import '../../../workspace/domain/workspace_permission.dart';
@@ -190,11 +191,7 @@ class _DeveloperScreenState extends ConsumerState<DeveloperScreen> {
           ListTile(
             key: const ValueKey('developer-export-reservations'),
             leading: _exporting
-                ? const SizedBox(
-                    height: 24,
-                    width: 24,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
+                ? const ProgressMark()
                 : const Icon(Icons.table_view_outlined),
             title: Text(
               l10n.developerExportReservations,

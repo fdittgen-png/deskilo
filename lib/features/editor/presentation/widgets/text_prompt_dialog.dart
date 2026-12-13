@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 
 /// Ask for one line of text — the editor's "name this room" dialog.
@@ -24,10 +25,10 @@ Future<String?> showTextPrompt(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(title),
-      content: TextField(
+      content: AppTextField(
         controller: controller,
+        label: label,
         autofocus: true,
-        decoration: InputDecoration(labelText: label),
       ),
       actions: [
         TextButton(

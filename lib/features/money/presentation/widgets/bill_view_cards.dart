@@ -253,7 +253,7 @@ class BillEntitlementCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.sm),
             ClipRRect(
               borderRadius: AppRadius.smAll,
               child: LinearProgressIndicator(
@@ -264,7 +264,7 @@ class BillEntitlementCard extends StatelessWidget {
               ),
             ),
             if (footer != null) ...[
-              const SizedBox(height: 10),
+              const SizedBox(height: AppSpacing.sm),
               Text(
                 footer,
                 style: theme.bodySmall?.copyWith(

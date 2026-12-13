@@ -16,6 +16,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/trace/trace_logger.dart';
 import '../../core/ui/adaptive/task_choice.dart';
 import '../../core/ui/adaptive/task_surface.dart';
+import '../../core/ui/form_choice_controls.dart';
 import '../../features/workspace/domain/member.dart';
 import '../../features/workspace/domain/role_assignment.dart';
 import '../../features/workspace/domain/workspace_role.dart';
@@ -181,18 +182,18 @@ class _GiveRoleState extends ConsumerState<_GiveRole> {
           if (outcomes == null) ...[
             Text(l.membersGiveRoleChoose),
             const SizedBox(height: AppSpacing.md),
-            Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.xs,
-              children: [
+            AppChoiceChips<String>(
+              choices: [
                 for (final r in roles)
-                  ChoiceChip(
+                  AppChoice(
+                    value: r.id,
                     key: ValueKey('give-role-${r.key}'),
-                    label: Text(r.nameIn(locale)),
-                    selected: role?.id == r.id,
-                    onSelected: (_) => setState(() => _role = r),
+                    label: r.nameIn(locale),
                   ),
               ],
+              selected: role?.id,
+              onSelected: (id) =>
+                  setState(() => _role = roles.firstWhere((r) => r.id == id)),
             ),
           ] else
             for (final m in widget.members)

@@ -10,6 +10,7 @@ import 'dart:io';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/links/link_launcher.dart';
 import 'package:deskilo/core/share/text_sharer.dart';
+import 'package:deskilo/core/ui/form_choice_controls.dart';
 import 'package:deskilo/features/workspace/domain/invitation_message.dart';
 import 'package:deskilo/features/workspace/domain/invite_uri.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
@@ -218,7 +219,7 @@ void main() {
       );
       final toggle = find.byKey(const ValueKey('invite-also-prod'));
       expect(toggle, findsOneWidget);
-      expect(tester.widget<SwitchListTile>(toggle).value, isFalse,
+      expect(tester.widget<AppSwitchRow>(toggle).value, isFalse,
           reason: 'production is opted INTO, never the default');
 
       await tester.tap(toggle);

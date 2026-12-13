@@ -93,7 +93,8 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
 -- ── a card tender, step by step ──
 select set_config('t.a', pg_temp.newdraft(971, 'c-1'), false);
 select set_config('t.t1', pg_temp.treq(1, 972, current_setting('t.a')::uuid, 1200), false);
-select is(pg_temp.f(current_setting('t.t1'), 'state') || ' ' || pg_temp.f(current_setting('t.t1'), 'provider_key'), 'requested dk-' || pg_temp.u(972)::text, 'an authorization asked is recorded, with a provider key that is the request id');
+-- #4896 (1172): the provider key is a short reference keyed in on the terminal, no longer the request id
+select is(pg_temp.f(current_setting('t.t1'), 'state') || ' ' || (pg_temp.f(current_setting('t.t1'), 'provider_key') ~ '^[A-HJKMNP-Z2-9]{6}$')::text, 'requested true', 'an authorization asked is recorded, with a short provider key to key in on the terminal');
 select is(pg_temp.f(pg_temp.treq(1, 972, current_setting('t.a')::uuid, 1200), 'tender_id'), pg_temp.f(current_setting('t.t1'), 'tender_id'), 'a lost answer retried under the same id answers the same tender');
 select is(left(pg_temp.treq(1, 973, current_setting('t.a')::uuid, 1), 15), 'ERR DKL06 tende', 'a second tender beyond the total is refused');
 select is(left(pg_temp.fin(1, 101, 974, current_setting('t.a')::uuid, 1, '[]'), 15), 'ERR DKL06 tende', 'an authorization still open blocks the finalize');

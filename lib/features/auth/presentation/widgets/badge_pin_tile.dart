@@ -207,7 +207,7 @@ class _BadgePinSheetState extends ConsumerState<_BadgePinSheet> {
             l10n.badgePinExplain,
             style: Theme.of(context).textTheme.bodySmall,
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.lg),
           _field(
             key: const ValueKey('badge-pin-new'),
             controller: _pin,
@@ -227,7 +227,7 @@ class _BadgePinSheetState extends ConsumerState<_BadgePinSheet> {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ],
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.lg),
           FilledButton(
             key: const ValueKey('badge-pin-save'),
             onPressed: _busy ? null : () => _save(l10n),

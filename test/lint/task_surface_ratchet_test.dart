@@ -105,8 +105,10 @@ List<String> formSheetCalls() {
 /// the files that declare a widget such a call builds; each region once.
 /// #5000 -- 14 while only public classes were followed; re-measured once private widgets and widget functions are
 /// followed too (39, less the class directory's three moved to the kit's committing controls); 16 once the money
-/// feature's twenty are the kit's (#4795 slice 5).
-const int _rawChoiceCeiling = 16;
+/// feature's twenty are the kit's (#4795 slice 5); 0 once the members' tasks, the desk's booking and filters, the print
+/// layout, the invitation, a setting's value and the privacy records take the kit's chips, switch rows and dropdowns
+/// (#4795 slice 10).
+const int _rawChoiceCeiling = 0;
 
 final _taskCall = RegExp(
   r'\b(showTask|showTaskSurface|showAppFormSheet|showScopedFormSheet)\s*(<[^(]*>)?\s*\(',
@@ -145,6 +147,52 @@ Map<String, int> rawChoicesInTasks() {
   };
 }
 
+/// #4795 slice 10 -- every direct `showAppSheet` call outside lib/core/ui, with or without a field: at the desk a
+/// detail or a confirmation is a task (`showTask`), a short choice a menu at its control. Measured on 13 Dec 2026;
+/// only falls (the phone-first flows that keep their sheet on a phone open it through `showTask` too).
+const int _sheetCallCeiling = 126;
+
+/// #4795 slice 10 -- a `showAppDialog` whose body holds two fields or more is a form: it opens as a task
+/// (`showTask`), which is a dialog at the desk and a sheet on a phone, with the form kit's change tracking. Measured
+/// on 13 Dec 2026; only falls.
+const int _formDialogCeiling = 40;
+
+final _dialogCall = RegExp(r'\bshowAppDialog\s*(<[^(]*>)?\s*\(');
+
+/// The direct `showAppSheet` calls outside lib/core/ui, as `path:offset`.
+List<String> sheetCalls() => [
+  for (final f in handWrittenDartFiles('lib'))
+    if (!f.path.replaceAll(r'\', '/').startsWith('lib/core/ui/'))
+      for (final m in _call.allMatches(_code(f))) '${f.path}:${m.start}',
+];
+
+/// The `showAppDialog` calls outside lib/core/ui whose body holds two text fields or more: in the call itself, or in
+/// the files outside the kit that declare a widget the call builds (each file once; a kit part's own insides are not
+/// the body), as `path:offset`.
+List<String> formDialogCalls() {
+  final files = handWrittenDartFiles('lib').toList();
+  final code = {for (final f in files) f.path: _code(f)};
+  final declaredIn = _declarations(code);
+  final found = <String>[];
+  for (final e in code.entries) {
+    if (e.key.startsWith('lib/core/ui/')) continue;
+    for (final m in _dialogCall.allMatches(e.value)) {
+      final args = _arguments(e.value, m.end - 1);
+      final from = {
+        for (final b in _built.allMatches(args))
+          if (declaredIn(b.group(1)!, e.key) case final path?
+              when !path.startsWith('lib/core/ui/'))
+            path,
+      };
+      final fields =
+          _field.allMatches(args).length +
+          from.fold(0, (n, path) => n + _field.allMatches(code[path]!).length);
+      if (fields >= 2) found.add('${e.key}:${m.start}');
+    }
+  }
+  return found;
+}
+
 void main() {
   test('raw choice controls in task bodies only ever fall', () {
     final found = rawChoicesInTasks();
@@ -181,5 +229,41 @@ void main() {
           'The count fell to ${calls.length} — lower the ceiling to '
           '${calls.length} in this commit.',
     );
+  });
+
+  test('direct showAppSheet calls only ever fall', () {
+    final calls = sheetCalls();
+    expect(
+      calls.length,
+      lessThanOrEqualTo(_sheetCallCeiling),
+      reason:
+          'A direct showAppSheet call grew the count to ${calls.length} '
+          '(ceiling $_sheetCallCeiling): open it with showTask, or a menu '
+          'anchored to its control for a short choice.\n${calls.join('\n')}',
+    );
+    if (calls.length < _sheetCallCeiling) {
+      stdout.writeln(
+        'Direct showAppSheet calls fell to ${calls.length} -- lower the '
+        'ceiling to ${calls.length}.',
+      );
+    }
+  });
+
+  test('showAppDialog bodies with two fields or more only ever fall', () {
+    final calls = formDialogCalls();
+    expect(
+      calls.length,
+      lessThanOrEqualTo(_formDialogCeiling),
+      reason:
+          'A dialog with a form grew the count to ${calls.length} (ceiling '
+          '$_formDialogCeiling): open the form with showTask.\n'
+          '${calls.join('\n')}',
+    );
+    if (calls.length < _formDialogCeiling) {
+      stdout.writeln(
+        'showAppDialog forms fell to ${calls.length} -- lower the ceiling '
+        'to ${calls.length}.',
+      );
+    }
   });
 }

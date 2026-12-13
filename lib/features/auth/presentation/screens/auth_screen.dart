@@ -14,6 +14,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/auth_outcome.dart';
 import '../../domain/social_provider.dart';
@@ -362,11 +363,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               key: const ValueKey('auth-sign-up-button'),
               onPressed: _busy ? null : _submit,
               child: _busy
-                  ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
+                  ? const ProgressMark()
                   : Text(
                       _isSignUp
                           ? (l10n.authSignUpButton)

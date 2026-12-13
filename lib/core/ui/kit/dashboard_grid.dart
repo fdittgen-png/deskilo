@@ -8,8 +8,8 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/context_l10n.dart';
-import '../../theme/app_radius.dart';
 import '../../theme/app_spacing.dart';
+import 'kit_card.dart';
 
 /// The most columns a dashboard lays out, however wide it is.
 const int _maxColumns = 4;
@@ -175,72 +175,58 @@ class KpiTile extends StatelessWidget {
     final text = theme.textTheme;
     final direction = trend;
     final asking = asks;
-    final outline = BorderSide(color: theme.colorScheme.primary, width: 2);
-    final shape = theme.cardTheme.shape;
-    return Card(
-      margin: EdgeInsets.zero,
-      shape: asking == null
-          ? null
-          : shape is OutlinedBorder
-          ? shape.copyWith(side: outline)
-          : RoundedRectangleBorder(
-              borderRadius: AppRadius.mdAll,
-              side: outline,
+    return KitCard(
+      tone: asking == null ? KitCardTone.normal : KitCardTone.asking,
+      padding: AppSpacing.smAll,
+      onTap: onTap,
+      tapKey: tapKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (asking != null)
+            Row(
+              children: [
+                Icon(
+                  Icons.flag_outlined,
+                  size: text.labelSmall?.fontSize,
+                  color: theme.colorScheme.primary,
+                ),
+                const SizedBox(width: AppSpacing.xs),
+                Flexible(
+                  child: Text(
+                    asking,
+                    style: text.labelSmall?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
             ),
-      child: InkWell(
-        key: tapKey,
-        onTap: onTap,
-        child: Padding(
-          padding: AppSpacing.smAll,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (asking != null)
-                Row(
-                  children: [
-                    Icon(
-                      Icons.flag_outlined,
-                      size: text.labelSmall?.fontSize,
-                      color: theme.colorScheme.primary,
-                    ),
-                    const SizedBox(width: AppSpacing.xs),
-                    Flexible(
-                      child: Text(
-                        asking,
-                        style: text.labelSmall?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              Text(
-                label,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: text.bodySmall,
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(figure, key: figureKey, style: text.titleLarge),
-              if (note case final note?)
-                Text(
-                  note,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: text.labelSmall,
-                ),
-              if (direction != null)
-                Row(
-                  children: [
-                    KpiTrendMark(direction),
-                    const SizedBox(width: AppSpacing.xs),
-                    if (trendChange case final change?)
-                      Flexible(child: Text(change, style: text.labelSmall)),
-                  ],
-                ),
-            ],
+          Text(
+            label,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: text.bodySmall,
           ),
-        ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(figure, key: figureKey, style: text.titleLarge),
+          if (note case final note?)
+            Text(
+              note,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: text.labelSmall,
+            ),
+          if (direction != null)
+            Row(
+              children: [
+                KpiTrendMark(direction),
+                const SizedBox(width: AppSpacing.xs),
+                if (trendChange case final change?)
+                  Flexible(child: Text(change, style: text.labelSmall)),
+              ],
+            ),
+        ],
       ),
     );
   }

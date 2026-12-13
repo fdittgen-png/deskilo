@@ -245,7 +245,7 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
                   height: 240,
                   child: Center(
                     child: _minting
-                        ? const CircularProgressIndicator()
+                        ? const LoadingView()
                         : OutlinedButton.icon(
                             key: const ValueKey('admin-invite-retry'),
                             onPressed: _mintAdminCode,
