@@ -20,6 +20,18 @@ enum FeatureSheet {
 
   /// The installation's own features, switched by the platform owner (#4735), owned by the workspace.
   installationFeatures,
+
+  /// #4766 -- the business's invoice layout, owned by money, opened from the workspace's reports settings.
+  invoiceTemplate,
+
+  /// #4766 -- the payment reminder rules, owned by money, opened from the workspace's parameters.
+  reminderRules,
+
+  /// #4766 -- the billing rules, owned by money, opened from the workspace's parameters.
+  billingRules,
+
+  /// #4766 -- the business's e-mail sender, owned by money, opened from the workspace's parameters.
+  mailSender,
 }
 
 /// The openers by sheet, each completing when its sheet is closed; empty
