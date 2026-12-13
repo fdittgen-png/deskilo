@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The stock screens are drawn with the kit's page (`pageBar`, `MasterListPage`), one read answer and one refusal
+// The stock screens share one page shell, one read answer and one refusal
 // path. Each count below only falls, and a count that fell lowers its line in
 // the same change (a ceiling above the count fails too):
-//  - a page built by hand (`Scaffold(` in a file that never calls the kit's `pageBar(`; #4795 slice 4 folded the
-//    stock's own page shell into the kit);
+//  - a page built by hand (`Scaffold(` outside the shell);
 //  - the connect wording reused as a retry label (`identityConnectRetry`);
 //  - a plain Material `Chip(` drawn as a status (`StatusChip` says it in words
 //    and in a tone);
@@ -25,6 +24,7 @@ import 'lint_sources.dart';
 
 const _presentation = 'lib/features/stock/presentation';
 const _feature = 'lib/features/stock';
+const _shell = 'stock_page_shell.dart';
 const _quantityField = 'stock_quantity_field.dart';
 
 /// Code lines of [source]: line comments dropped.
@@ -57,11 +57,11 @@ const _ceilings = <String, int>{
 };
 
 Map<String, int> _measure() => {
-  'hand-built pages': [
-    for (final f in handWrittenDartFiles(_presentation))
-      if (_code(f.readAsStringSync()) case final text when !text.contains('pageBar('))
-        RegExp(r'\bScaffold\(').allMatches(text).length,
-  ].fold(0, (a, b) => a + b),
+  'hand-built pages': _count(
+    _presentation,
+    RegExp(r'\bScaffold\('),
+    skipFile: _shell,
+  ),
   'connect wording as retry': _count(
     _presentation,
     RegExp(r'\bidentityConnectRetry\b'),
@@ -104,7 +104,7 @@ void main() {
     );
   });
 
-  test('the stock screens only move onto the kit\'s page, the shared read and refusal', () {
+  test('the stock screens only move onto the shared shell, read and refusal', () {
     final actual = _measure();
     expect(
       [
@@ -114,7 +114,7 @@ void main() {
       ],
       isEmpty,
       reason:
-          'build a stock page with pageBar or MasterListPage, a read with StockRead, a '
+          'build a stock page with StockPageShell, a read with StockRead, a '
           'status with StatusChip; when a count fell, lower its line.\n$actual',
     );
   });

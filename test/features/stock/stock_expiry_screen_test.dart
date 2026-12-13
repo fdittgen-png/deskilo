@@ -76,12 +76,7 @@ void main() {
         expect(find.byKey(const ValueKey('stock-expiry-row-0')), findsOneWidget);
         expect(find.byKey(const ValueKey('stock-expiry-empty')), findsNothing);
         expect(find.textContaining('MILK-09'), findsOneWidget, reason: 'the milk that expired');
-        // the desk's table holds every row; a phone draws its cards as they scroll in
-        expect(
-          find.textContaining('BASKET-1'),
-          size.width < 600 ? findsWidgets : findsNWidgets(5),
-          reason: 'the basket is listed piece by piece',
-        );
+        expect(find.textContaining('BASKET-1'), findsNWidgets(5), reason: 'the basket is listed piece by piece');
         expect(find.text(_en.stockExpiryDaysPast('6')), findsOneWidget);
       });
 

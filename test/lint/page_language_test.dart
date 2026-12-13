@@ -25,12 +25,12 @@ import 'lint_sources.dart';
 /// estimates in #4795's plan where a rule counts more than the page files the plan listed: the raw bar counts every
 /// Scaffold of a full-screen dialog too, the insets every presentation file.)
 const _ceilings = <String, int>{
-  'floatingActionButton': 2, // slice 4: the handling units; slice 6: the library, the levels, the app availability and the accessories; slice 8: the till's reasons, categories and layout; slice 3: the money master lists, the questions and the roles of the space; part 2: the privacy records, the sites, the units and the tax references
+  'floatingActionButton': 3, // slice 6: the library, the levels, the app availability and the accessories; slice 8: the till's reasons, categories and layout; slice 3: the money master lists, the questions and the roles of the space; part 2: the privacy records, the sites, the units and the tax references
   'rawAppBar': 59, // slice 6: the settings and the wording; slice 1: the stock shell and the desk booking pane; slice 8: the till's back office; slice 2: the quotes, orders, their editors and the members; slice 3: the money master lists; part 2: the privacy records, the kiosks and the customer links
   'popupMenuButton': 25, // slice 2: the invoices' page menus (PageMoreMenu), their row and selection menus (RowMenu), the sort (a menu at its control)
   'rawProgress': 14, // the resource agenda waits with the kit's LoadingView
   'rawTabBar': 0, // slice 6: the diagnostics, the chart of accounts, the cycle counts and the member record
-  'numericEdgeInsets': 154, // slice 4: the item groups; slice 2: the quote editor; #4994's line form and the resource agenda took AppSpacing
+  'numericEdgeInsets': 155, // slice 2: the quote editor; #4994's line form and the resource agenda took AppSpacing
   'tileListScreen': 28, // slice 6: the validation rules, the accessories, the setup launch and the wording; slice 3: the questions and the roles of the space; part 2: the kiosks, the customer links, the sites and the tax references
 };
 

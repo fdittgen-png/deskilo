@@ -21,7 +21,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
-import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/list_detail_route.dart';
 import '../../../core/navigation/routes.dart';
@@ -33,7 +32,6 @@ import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/list_detail_scaffold.dart';
-import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/kit/records_table_model.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../money/domain/service_item.dart';
@@ -55,6 +53,7 @@ import 'stock_item_card.dart';
 import 'stock_item_page.dart';
 import 'stock_items_grid.dart';
 import 'stock_items_toolbar.dart';
+import 'stock_page_shell.dart';
 import 'stock_read_failed.dart';
 import 'stock_screen_scan.dart';
 
@@ -67,10 +66,11 @@ class StockItemsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
-    return Scaffold(
-      appBar: pageBar(context, title: l10n.stockItemsTitle, actions: [HelpDot(l10n.permModuleStock, anchor: MoneyHelpAnchor.moneyStockRegistry)]),
-      body: workspaceId == null ? const LoadingView() : OpenRecord(
+    return StockPageShell(
+      title: l10n.stockItemsTitle,
+      anchor: MoneyHelpAnchor.moneyStockRegistry,
+      helpTopic: l10n.permModuleStock,
+      body: (context, ref, workspaceId) => OpenRecord(
         listPath: Routes.stockItems,
         builder: (context, id) {
           final desk = stockItemBesideList(context);

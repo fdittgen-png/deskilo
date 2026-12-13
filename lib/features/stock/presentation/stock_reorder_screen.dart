@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
-import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -19,8 +18,6 @@ import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/kit_card.dart';
-import '../../../core/ui/kit/page_bar.dart';
-import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -28,7 +25,7 @@ import '../domain/stock_config.dart' show StockPlaceConfig, stockAddress;
 import '../domain/stock_reorder.dart';
 import '../providers/stock_providers.dart';
 import 'stock_config_text.dart';
-import 'stock_read_failed.dart';
+import 'stock_page_shell.dart';
 import 'stock_reorder_point_sheet.dart';
 import 'stock_sheet_opener.dart';
 
@@ -48,21 +45,13 @@ class StockReorderScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
-    return Scaffold(
-      appBar: pageBar(
-        context,
-        title: l10n.stockReorderTitle,
-        actions: [
-          HelpDot(l10n.permModuleStock, anchor: MoneyHelpAnchor.moneyStockReorder),
-          if (workspaceId != null)
-            StockReload(
-              key: const ValueKey('stock-reorder-reload'),
-              reads: [stockLowProvider(workspaceId), stockReplenishmentProvider(workspaceId)],
-            ),
-        ],
-      ),
-      body: workspaceId == null ? const LoadingView() : LayoutBuilder(
+    return StockPageShell(
+      title: l10n.stockReorderTitle,
+      anchor: MoneyHelpAnchor.moneyStockReorder,
+      helpTopic: l10n.permModuleStock,
+      reloadKey: const ValueKey('stock-reorder-reload'),
+      reloads: (workspaceId) => [stockLowProvider(workspaceId), stockReplenishmentProvider(workspaceId)],
+      body: (context, ref, workspaceId) => LayoutBuilder(
         builder: (context, box) {
           // At the desk, what asks for something (low now, what to order) stands on the left and the
           // reorder points that decide it on the right; on a phone and a narrow window they follow each
