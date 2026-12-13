@@ -742,7 +742,7 @@
   },
   "tillDrawerUnsent": "{count, plural, one{1 sale} other{{count} sales}} of this session, {amount} in cash, sold offline on this device and not sent yet: the expected cash does not count them.",
   "@tillDrawerUnsent": {
-    "description": "#4961 the close sheet: sales of the session this device sold offline and has not sent",
+    "description": "#4961 the close sheet: sales of the session this device sold offline and has not sent; amount arrives formatted",
     "placeholders": {
       "count": {
         "type": "int"
@@ -774,7 +774,7 @@
   },
   "tillDrawerUnsentExplains": "Of the difference, {amount} is cash sold on this device and not sent yet.",
   "@tillDrawerUnsentExplains": {
-    "description": "#4961 the close sheet: the part of the difference that is unsent offline cash",
+    "description": "#4961 the close sheet: the part of the difference that is unsent offline cash; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"

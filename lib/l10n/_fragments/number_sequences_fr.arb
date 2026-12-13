@@ -28,10 +28,6 @@
   "@numberSequenceJournalQuote": {
     "description": "#4996 number sequences: the series of quotations"
   },
-  "numberSequenceJournalOrder": "Commandes clients",
-  "@numberSequenceJournalOrder": {
-    "description": "#4996 number sequences: the series of sales orders"
-  },
   "numberSequencePrefix": "Préfixe",
   "@numberSequencePrefix": {
     "description": "#925 number sequences: numberSequencePrefix"

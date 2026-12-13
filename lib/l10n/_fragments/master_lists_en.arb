@@ -44,10 +44,6 @@
   "@customerLinksColumnCode": {
     "description": "#4795 the link codes table: the code, named by the day it was made"
   },
-  "taxRefColumnValue": "Value",
-  "@taxRefColumnValue": {
-    "description": "#4795 the tax reference table: the value in force"
-  },
   "taxRefColumnKey": "Key",
   "@taxRefColumnKey": {
     "description": "#4795 the tax reference table: the value's key"
