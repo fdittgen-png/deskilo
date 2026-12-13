@@ -25,11 +25,11 @@ void main() {
   final en = AppLocalizationsEn();
 
   test('the server\'s places and the road are named in the reader\'s language, never by their code', () {
-    expect(stockPlaceShown(de, _place('customer', 'CUSTOMER', virtual: true), '-'), de.stockPlaceCustomer);
-    expect(stockPlaceShown(de, _place('supplier', 'SUPPLIER', virtual: true), '-'), de.stockPlaceSupplier);
+    expect(stockPlaceShown(de, _place('customer', 'CUSTOMER', virtual: true), '-'), de.invoicingColCustomer);
+    expect(stockPlaceShown(de, _place('supplier', 'SUPPLIER', virtual: true), '-'), de.purchasesSupplier);
     expect(stockPlaceShown(de, _place('loss', 'LOSS', virtual: true), '-'), de.stockPlaceLoss);
     expect(stockPlaceShown(en, _place('in_transit', 'TRANSIT', name: 'In transit'), '-'), en.stockPlaceInTransit);
-    expect(de.stockPlaceCustomer, isNot('CUSTOMER'));
+    expect(de.invoicingColCustomer, isNot('CUSTOMER'));
   });
 
   test('a place of the business keeps its address, with its name beside it', () {

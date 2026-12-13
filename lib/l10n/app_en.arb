@@ -31194,7 +31194,7 @@
   },
   "lineNumberMoveDown": "Move line {number} down",
   "@lineNumberMoveDown": {
-    "description": "#4996 tooltip of the move-down control of a line",
+    "description": "#4996 tooltip of the move-down control of a line; number arrives formatted",
     "placeholders": {
       "number": {
         "type": "String"
@@ -31203,7 +31203,7 @@
   },
   "lineNumberMoveUp": "Move line {number} up",
   "@lineNumberMoveUp": {
-    "description": "#4996 tooltip of the move-up control of a line",
+    "description": "#4996 tooltip of the move-up control of a line; number arrives formatted",
     "placeholders": {
       "number": {
         "type": "String"
@@ -36969,10 +36969,6 @@
   "numberSequenceJournalMember": "Members",
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
-  },
-  "numberSequenceJournalOrder": "Sales orders",
-  "@numberSequenceJournalOrder": {
-    "description": "#4996 number sequences: the series of sales orders"
   },
   "numberSequenceJournalQuote": "Quotations",
   "@numberSequenceJournalQuote": {
@@ -57126,10 +57122,6 @@
   "@stockPlaceCode": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockPlaceCustomer": "Customer",
-  "@stockPlaceCustomer": {
-    "description": "#4812 a place of the server or the road, as the stock lists name it"
-  },
   "stockPlaceEditTitle": "Place",
   "@stockPlaceEditTitle": {
     "description": "#4169 the stock editors: a label or message"
@@ -57217,10 +57209,6 @@
   "stockPlaceRoleReserve": "Reserve (overstock)",
   "@stockPlaceRoleReserve": {
     "description": "#4293 the places of the stock: a label, a message or a setting"
-  },
-  "stockPlaceSupplier": "Supplier",
-  "@stockPlaceSupplier": {
-    "description": "#4812 a place of the server or the road, as the stock lists name it"
   },
   "stockPlaceVirtual": "Kept by the system",
   "@stockPlaceVirtual": {
@@ -62025,10 +62013,6 @@
   "@taxRefColumnKey": {
     "description": "#4795 the tax reference table: the value's key"
   },
-  "taxRefColumnValue": "Value",
-  "@taxRefColumnValue": {
-    "description": "#4795 the tax reference table: the value in force"
-  },
   "taxRefComponents": "Jurisdictions, one per line: level, name, percent (level: state, county, city or district)",
   "@taxRefComponents": {
     "description": "#2362 sales tax: taxRefComponents"
@@ -63731,7 +63715,7 @@
   },
   "tillDrawerUnsent": "{count, plural, one{1 sale} other{{count} sales}} of this session, {amount} in cash, sold offline on this device and not sent yet: the expected cash does not count them.",
   "@tillDrawerUnsent": {
-    "description": "#4961 the close sheet: sales of the session this device sold offline and has not sent",
+    "description": "#4961 the close sheet: sales of the session this device sold offline and has not sent; amount arrives formatted",
     "placeholders": {
       "count": {
         "type": "int"
@@ -63743,7 +63727,7 @@
   },
   "tillDrawerUnsentExplains": "Of the difference, {amount} is cash sold on this device and not sent yet.",
   "@tillDrawerUnsentExplains": {
-    "description": "#4961 the close sheet: the part of the difference that is unsent offline cash",
+    "description": "#4961 the close sheet: the part of the difference that is unsent offline cash; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"

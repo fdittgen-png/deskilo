@@ -48,6 +48,7 @@ class SessionBookingScreen extends ConsumerWidget {
         title: PageTitle(l10n.sessionBookingTitle),
         actions: [
           IconButton(
+            key: const ValueKey('session-booking-calendar'),
             icon: const Icon(Icons.calendar_today_outlined),
             tooltip: l10n.sessionBookingTitle,
             onPressed: () => context.go('/calendar'),
@@ -138,7 +139,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (exact.isNotEmpty)
-          ActionChip(label: Text(l10n.calendarDeskAll), onPressed: () => setState(() => _focused = false))
+          ActionChip(key: const ValueKey('session-booking-all'), label: Text(l10n.calendarDeskAll), onPressed: () => setState(() => _focused = false))
         else
           Text(l10n.sessionBookingSubtitle),
         if (days.length > 1 && exact.isEmpty)

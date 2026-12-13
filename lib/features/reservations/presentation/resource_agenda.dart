@@ -32,11 +32,13 @@ class ResourceAgenda extends ConsumerWidget {
     );
     if (compact)
       return IconButton(
+        key: const ValueKey('resource-agenda-open'),
         tooltip: 'Resource reservations',
         onPressed: open,
         icon: const Icon(Icons.meeting_room_outlined),
       );
     return TextButton.icon(
+      key: const ValueKey('resource-agenda-open-wide'),
       onPressed: open,
       icon: const Icon(Icons.meeting_room_outlined),
       label: const Text('Reservations & classes'),
@@ -152,6 +154,7 @@ class _PanelState extends ConsumerState<_Panel> {
           trailing: const CloseButton(),
         ),
         DropdownButtonFormField<String>(
+          key: const ValueKey('resource-agenda-resource'),
           isExpanded: true,
           initialValue: names.containsKey(id) ? id : '',
           decoration: const InputDecoration(labelText: 'Place or class room'),
@@ -174,6 +177,7 @@ class _PanelState extends ConsumerState<_Panel> {
           spacing: 8,
           children: [
             FilledButton(
+              key: const ValueKey('resource-agenda-go'),
               onPressed: id != null && target == null
                   ? null
                   : () {
@@ -189,11 +193,13 @@ class _PanelState extends ConsumerState<_Panel> {
             ),
             if (sessions)
               TextButton(
+                key: const ValueKey('resource-agenda-classes'),
                 onPressed: () => jump(classes),
                 child: const Text('Classes'),
               ),
             if (sessions && perms.contains(WorkspacePermission.manageServices))
               TextButton(
+                key: const ValueKey('resource-agenda-timetable'),
                 onPressed: () => jump(Routes.sessionTimetable),
                 child: const Text('Timetable'),
               ),
@@ -208,6 +214,7 @@ class _PanelState extends ConsumerState<_Panel> {
           if (b.held &&
               matches(b.seatId ?? b.deskId ?? b.officeId ?? b.levelId))
             ListTile(
+              key: ValueKey('resource-agenda-booking-${b.id}'),
               leading: const Icon(Icons.event_seat_outlined),
               title: Text(
                 names[b.seatId ?? b.deskId ?? b.officeId ?? b.levelId] ??
@@ -220,6 +227,7 @@ class _PanelState extends ConsumerState<_Panel> {
           if (!s.state.isOff &&
               matches(s.roomId == null ? null : parent[s.roomId] ?? s.roomId))
             ListTile(
+              key: ValueKey('resource-agenda-session-${s.id}'),
               leading: const Icon(Icons.groups_outlined),
               title: Text(s.serviceName),
               subtitle: Text(
@@ -241,6 +249,7 @@ class _PanelState extends ConsumerState<_Panel> {
                   ) ??
                   false))
             ListTile(
+              key: ValueKey('resource-agenda-span-${span.placeId}-${span.startsAt.toIso8601String()}'),
               leading: const Icon(Icons.groups_outlined),
               title: Text(span.title),
               subtitle: Text(

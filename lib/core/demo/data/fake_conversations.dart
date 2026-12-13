@@ -315,9 +315,10 @@ mixin FakeConversations implements ConversationRepository {
     // stamp that already exists, or the sender watches the read time
     // drift every time the reader glances at the thread.
     // #4839 -- only this conversation's messages, stamped in its thread too:
-    // the thread is what the sender's ticks are read from.
+    // the thread is what the sender's ticks are read from; a note kept before
+    // conversations had ids belongs to the one being read.
     MemberNote read(MemberNote n) =>
-        n.conversationId == conversationId && n.toMemberId == myMember.id && n.readAt == null
+        (n.conversationId ?? conversationId) == conversationId && n.toMemberId == myMember.id && n.readAt == null
             ? MemberNote(
                 id: n.id,
                 workspaceId: n.workspaceId,
