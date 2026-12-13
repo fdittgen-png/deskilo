@@ -8165,6 +8165,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'You withdrew this payment. Select the invoices again to pay them.';
 
   @override
+  String get classAddToCalendar => 'Add to my calendar';
+
+  @override
   String get classAudienceLabel => 'Shown to';
 
   @override
@@ -8177,7 +8180,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classAudienceRegistered => 'All Deskilo accounts';
 
   @override
+  String get classBookedTitle => 'You are booked';
+
+  @override
+  String classBookedZone(String zone) {
+    return 'Times in the business\'s time zone ($zone)';
+  }
+
+  @override
   String get classDirectoryEmpty => 'No upcoming classes here.';
+
+  @override
+  String classFilterChosen(String filter, String value) {
+    return '$filter: $value';
+  }
+
+  @override
+  String get classFilterNone => 'No class matches these filters.';
 
   @override
   String get classNeedsConsent =>

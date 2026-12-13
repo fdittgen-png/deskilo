@@ -34,6 +34,7 @@ import '../../workspace/providers/workspace_providers.dart' show currentWorkspac
 import '../application/session_booking_commands.dart';
 import '../domain/session_booking.dart';
 import '../providers/session_booking_providers.dart';
+import 'class_filter_bar.dart';
 import 'session_notices_dialog.dart';
 
 /// The booking page's address: the day to show and the session to bring forward.
@@ -88,13 +89,17 @@ class _Sessions extends ConsumerStatefulWidget {
 class _SessionsState extends ConsumerState<_Sessions> {
   late DateTime? _day = DateTime.tryParse(widget.query[_dayParam] ?? '');
   bool _focused = true;
+  ClassFilter _filter = ClassFilter.none;
   String get workspaceId => widget.workspaceId;
   String get memberId => widget.memberId;
 
   @override
   void didUpdateWidget(_Sessions oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.workspaceId != workspaceId || oldWidget.memberId != memberId) _day = null;
+    if (oldWidget.workspaceId != workspaceId || oldWidget.memberId != memberId) {
+      _day = null;
+      _filter = ClassFilter.none;
+    }
   }
 
   @override
@@ -140,6 +145,15 @@ class _SessionsState extends ConsumerState<_Sessions> {
     }
     final days = counts.keys.toList()..sort();
     final selected = counts.containsKey(_day) ? _day : null;
+    // #3634 -- the service, the teacher (only one named) and the level narrow the classes; the choices are theirs
+    String serviceKey(BookableSession s) => s.serviceId.isEmpty ? s.serviceName : s.serviceId;
+    final choices = (
+      services: classFilterChoices(sessions, (s) => (key: serviceKey(s), label: s.serviceName)),
+      practitioners: classFilterChoices(sessions, (s) => (key: s.practitionerId, label: teachers[s.practitionerId] ?? '')),
+      levels: classFilterChoices(sessions, (s) => (key: s.level, label: s.level)),
+    );
+    bool kept(BookableSession s) =>
+        _filter.keeps(service: serviceKey(s), practitioner: s.practitionerId, level: s.level);
     _SessionAct act(BookableSession s) =>
         _SessionAct(session: s, mine: mine[s.id], workspaceId: workspaceId, memberId: memberId);
     return Column(
@@ -171,15 +185,15 @@ class _SessionsState extends ConsumerState<_Sessions> {
               ],
             ),
           ),
+        if (exact.isEmpty && ClassFilterBar.offers(choices, _filter))
+          ClassFilterBar(choices: choices, filter: _filter, onChanged: (f) => setState(() => _filter = f)),
         const FormGap(),
         Expanded(
           child: RecordsTable<BookableSession>(
             tableId: 'session-booking',
             rows: exact.isNotEmpty
                 ? exact
-                : selected == null
-                ? sessions
-                : sessions.where((s) => dateOf(s) == selected).toList(),
+                : sessions.where((s) => (selected == null || dateOf(s) == selected) && kept(s)).toList(),
             keyOf: (s) => s.id,
             searchText: (s) => [
               format.shortDate(s.startsAt),

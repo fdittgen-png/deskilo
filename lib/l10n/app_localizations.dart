@@ -12765,6 +12765,12 @@ abstract class AppLocalizations {
   /// **'You withdrew this payment. Select the invoices again to pay them.'**
   String get claimRefusedWithdrawn;
 
+  /// #3634 the action saving a booked class as a calendar file for the person's own calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my calendar'**
+  String get classAddToCalendar;
+
   /// #5000 Label of the row of choices that sets who sees a published class (hidden, members only, all accounts).
   ///
   /// In en, this message translates to:
@@ -12789,11 +12795,35 @@ abstract class AppLocalizations {
   /// **'All Deskilo accounts'**
   String get classAudienceRegistered;
 
+  /// #3634 the title of the confirmation once a class is booked.
+  ///
+  /// In en, this message translates to:
+  /// **'You are booked'**
+  String get classBookedTitle;
+
+  /// #3634 under a booked class's time: the times are in the business's time zone, named (an IANA name such as Europe/Paris).
+  ///
+  /// In en, this message translates to:
+  /// **'Times in the business\'s time zone ({zone})'**
+  String classBookedZone(String zone);
+
   /// #4993 the class directory when no class is coming.
   ///
   /// In en, this message translates to:
   /// **'No upcoming classes here.'**
   String get classDirectoryEmpty;
+
+  /// #3634 a class filter chip once a value is chosen: the filter's name and the chosen value.
+  ///
+  /// In en, this message translates to:
+  /// **'{filter}: {value}'**
+  String classFilterChosen(String filter, String value);
+
+  /// #3634 the class list when no class matches the chosen filters.
+  ///
+  /// In en, this message translates to:
+  /// **'No class matches these filters.'**
+  String get classFilterNone;
 
   /// #4993 the hint under the business switch: public access needs both consents, and where the teacher gives theirs.
   ///

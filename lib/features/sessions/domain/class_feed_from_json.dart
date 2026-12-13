@@ -43,4 +43,8 @@ ClassListing _listing(JsonReader c) => ClassListing(
   state: SessionBookingState.of(c.stringOrNull('state')),
   booking: c.stringOrNull('booking'),
   deadline: c.dateTimeOrNull('deadline'),
+  serviceId: c.stringOrNull('service_id'),
+  level: c.stringOrNull('level'),
+  practitioner: c.stringOrNull('practitioner'),
+  timeZone: c.stringOrNull('time_zone'),
 );

@@ -16,13 +16,28 @@ const _pageAndOne = 51;
 
 /// The directory over [book], as the business [ws] (a manager) or as the member [member] sees it.
 class InMemoryClassDirectory implements ClassDirectory {
-  InMemoryClassDirectory(this.book, this.now, this.ws, this.name, this.member, {required this.manager});
+  InMemoryClassDirectory(
+    this.book,
+    this.now,
+    this.ws,
+    this.name,
+    this.member, {
+    required this.manager,
+    this.zoneOf,
+    this.audience = ClassAudience.off,
+  });
   final SessionBookingPort book;
   final DateTime Function() now;
   final String ws;
   final String Function(String) name;
   final String Function() member;
   final bool manager;
+
+  /// #3634 -- the business's time zone, said in the booking confirmation; null names none.
+  final String? Function(String)? zoneOf;
+
+  /// #3634 -- the audience of a class no manager chose one for (the Demo's studio shows its classes to its members).
+  final ClassAudience audience;
 
   Map<String, String> get choices => _audiences[book] ??= {};
   bool get enabled => choices['$ws/workspace'] == 'on';
@@ -33,16 +48,20 @@ class InMemoryClassDirectory implements ClassDirectory {
     final bookings = await book.bookingsOf(ws, member());
     final from = now();
     final classes = await book.upcoming(ws, from: from, to: from.add(_classHorizon));
+    final teachers = await book.teachers(ws);
     final rows = <ClassListing>[];
     for (final s in classes) {
       final mine = bookings.where((b) => b.sessionId == s.id && b.state != SessionBookingState.cancelled).firstOrNull;
       if (booking != null && mine?.id != booking) continue;
-      final audience = ClassAudience.of(choices['$ws/${s.id}'] ?? ClassAudience.off.wire);
+      final audience = ClassAudience.of(choices['$ws/${s.id}'] ?? this.audience.wire);
+      final named = teachers[s.practitionerId];
       if (!manager && audience == ClassAudience.off && mine == null) continue;
       rows.add(ClassListing(
         id: s.id, workspace: ws, name: name(ws), service: s.serviceName, start: s.startsAt, end: s.endsAt,
         capacity: s.capacity, left: s.capacity - s.taken, public: enabled && teacher, audience: audience,
         booking: mine?.id, state: mine?.state ?? SessionBookingState.unknown, deadline: mine?.cancelDeadline,
+        serviceId: s.serviceId.isEmpty ? null : s.serviceId, level: s.level.isEmpty ? null : s.level,
+        teacher: named, practitioner: named == null ? null : s.practitionerId, timeZone: zoneOf?.call(ws),
       ));
     }
     return ClassFeed(

@@ -8247,6 +8247,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie haben diese Zahlung zurückgezogen. Wählen Sie die Rechnungen erneut aus, um sie zu bezahlen.';
 
   @override
+  String get classAddToCalendar => 'Zu meinem Kalender hinzufügen';
+
+  @override
   String get classAudienceLabel => 'Sichtbar für';
 
   @override
@@ -8259,7 +8262,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get classAudienceRegistered => 'Alle Deskilo-Konten';
 
   @override
+  String get classBookedTitle => 'Ihr Platz ist gebucht';
+
+  @override
+  String classBookedZone(String zone) {
+    return 'Zeiten in der Zeitzone des Betriebs ($zone)';
+  }
+
+  @override
   String get classDirectoryEmpty => 'Keine bevorstehenden Kurse.';
+
+  @override
+  String classFilterChosen(String filter, String value) {
+    return '$filter: $value';
+  }
+
+  @override
+  String get classFilterNone => 'Kein Kurs passt zu diesen Filtern.';
 
   @override
   String get classNeedsConsent =>

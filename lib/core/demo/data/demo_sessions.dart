@@ -135,6 +135,7 @@ class DemoSessionBooking implements SessionBookingPort {
         at(d, 9),
         (capacity: 12, taken: 4 + d % 5, waiting: 0),
         at: _lumiere,
+        level: 'All levels',
       );
       _session(
         'pilates-$d',
@@ -142,6 +143,7 @@ class DemoSessionBooking implements SessionBookingPort {
         at(d, 18),
         (capacity: 6, taken: 6, waiting: d % 3),
         at: _cabine,
+        level: 'Intermediate',
       );
       if (d.isEven) {
         _session(
@@ -150,6 +152,7 @@ class DemoSessionBooking implements SessionBookingPort {
           at(d, 12, 30),
           (capacity: 8, taken: 2, waiting: 0),
           at: _lumiere,
+          level: 'Beginner',
         );
       }
     }
@@ -168,6 +171,7 @@ class DemoSessionBooking implements SessionBookingPort {
     DateTime start,
     ({int capacity, int taken, int waiting}) seats, {
     _Where at = (room: '', practitionerId: ''),
+    String level = '',
   }) {
     _put(
       BookableSession(
@@ -180,6 +184,8 @@ class DemoSessionBooking implements SessionBookingPort {
         waiting: seats.waiting,
         roomName: at.room,
         practitionerId: at.practitionerId,
+        serviceId: 'demo-service-${name.toLowerCase().replaceAll(' ', '-')}',
+        level: level,
       ),
     );
   }
@@ -423,6 +429,9 @@ List<Override> demoMySessionsOverride(DemoMoney money, String Function() memberI
   classDirectoryProvider.overrideWith((ref, selected) => InMemoryClassDirectory(
     _demoSessionBookingOf(money, money.clock), money.clock, selected ?? workspaceId, nameOf, memberId,
     manager: selected != null,
+    zoneOf: zoneOf,
+    // the reference studio shows its classes to its members until its manager chooses otherwise
+    audience: ClassAudience.members,
   )),
   mySessionsRepositoryProvider.overrideWithValue(InMemoryMySessions(
     items: () => _demoMySessions(money, memberId(), workspaceId: workspaceId, workspaceName: nameOf(workspaceId)),

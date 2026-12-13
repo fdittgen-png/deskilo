@@ -27,12 +27,13 @@ class SupabaseSessionBooking implements SessionBookingPort {
 
   @override
   Future<List<BookableSession>> upcoming(String workspaceId, {required DateTime from, required DateTime to}) async {
-    // #4689 -- the room's name and the practitioner's id (1065); the practitioner's name is read through 1103
+    // #4689 -- the room's name and the practitioner's id (1065); the practitioner's name is read through 1103. #3634 -- the
+    // service and its level, which Classes filters by
     final rows = await retryTransient(
       'sessions_upcoming',
       () => _client
           .from(sessionsTable)
-          .select('id, starts_at, ends_at, capacity, offered_price_minor, course_series_id, practitioner_id, services(name), session_rooms(name)')
+          .select('id, starts_at, ends_at, capacity, offered_price_minor, course_series_id, practitioner_id, service_id, services(name, level), session_rooms(name)')
           .eq('workspace_id', workspaceId)
           .eq('state', 'scheduled')
           .gte('starts_at', from.toUtc().toIso8601String())
@@ -68,6 +69,8 @@ class SupabaseSessionBooking implements SessionBookingPort {
             courseSeriesId: r.stringOrNull('course_series_id'),
             roomName: JsonReader.of(row['session_rooms'] ?? const {}, context: 'session_rooms').stringOr('name'),
             practitionerId: r.stringOr('practitioner_id'),
+            serviceId: r.stringOr('service_id'),
+            level: JsonReader.of(row['services'] ?? const {}, context: 'services').stringOr('level'),
           ),
     ];
   }
