@@ -207,6 +207,8 @@ public.enrolled_installations.mcp_delegated_deny
 public.enrolled_installations.personal_native_session
 public.event_decisions.event_decisions_select
 public.event_decisions.mcp_delegated_deny
+public.event_type_entries.mcp_delegated_deny
+public.event_type_entries.personal_native_session
 public.events.event_type_reading_rule
 public.events.events_booking_visibility
 public.events.events_select
