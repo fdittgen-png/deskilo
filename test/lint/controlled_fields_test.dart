@@ -101,6 +101,14 @@ Set<String> textFieldHelpers(String text) {
   return out;
 }
 
+/// The text-field helpers a call in [text] can reach: the PUBLIC helpers of the whole tree ([publicHelpers]), and the
+/// private ones (`_name`) of [text] itself only. A private helper is callable in its own file alone, so another file's
+/// `_text` that builds a text field says nothing about this file's `_text`.
+Set<String> helpersFor(String text, Set<String> publicHelpers) => {
+  ...publicHelpers,
+  ...textFieldHelpers(text).where((name) => name.startsWith('_')),
+};
+
 /// The free-text controlled fields of the Dart file [path] holding [text]; [helpers] are the text-field helpers of
 /// the whole tree.
 List<String> scanDart(String path, String text, Set<String> helpers) {
@@ -194,19 +202,50 @@ Widget _text(String id, TextEditingController c) => AppTextField(key: ValueKey('
       expect(scanDart('a.dart', "_text('category', c)", helpers), hasLength(1));
       expect(scanDart('a.dart', "_text('name', c)", helpers), isEmpty);
     });
+
+    test('a private helper counts in its own file only: a picker _text here and a text _text elsewhere give nothing', () {
+      const picker = '''
+Widget _text(String k, TextEditingController c) => CurrencyField(key: ValueKey('tax-\$k'), controller: c);
+Widget build() => _text('currency', c);
+''';
+      const elsewhere = '''
+Widget _text(String id, TextEditingController c) => AppTextField(key: ValueKey('form-\$id'), controller: c);
+''';
+      final public = {
+        for (final source in [picker, elsewhere])
+          ...textFieldHelpers(source).where((name) => !name.startsWith('_')),
+      };
+      expect(scanDart('a.dart', picker, helpersFor(picker, public)), isEmpty);
+      // reverted: the text helper's own file still finds its controlled call
+      const own = '''
+$elsewhere
+Widget build() => _text('currency', c);
+''';
+      expect(scanDart('b.dart', own, helpersFor(own, public)), hasLength(1));
+    });
+
+    test('a public helper reaches every file', () {
+      const helper = '''
+Widget codeText(String id, TextEditingController c) => AppTextField(key: ValueKey('form-\$id'), controller: c);
+''';
+      final public = textFieldHelpers(helper);
+      expect(public, {'codeText'});
+      expect(scanDart('c.dart', "codeText('country', c)", helpersFor('', public)), hasLength(1));
+    });
   });
 
   test('no controlled field is free text in lib; the counted ones only fall', () {
     final dart = handWrittenDartFiles('lib').toList();
-    final helpers = {
-      for (final f in dart) ...textFieldHelpers(f.readAsStringSync()),
+    final public = {
+      for (final f in dart)
+        ...textFieldHelpers(f.readAsStringSync()).where((name) => !name.startsWith('_')),
     };
     final found = [
       for (final f in dart)
         ...scanDart(
           f.path.replaceAll('\\', '/'),
           f.readAsStringSync(),
-          helpers,
+          helpersFor(f.readAsStringSync(), public),
         ),
     ];
     final counts = <String, int>{};

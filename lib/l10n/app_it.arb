@@ -17832,7 +17832,9 @@
   "projectsCreateBothDrafts": "Crea entrambe le bozze",
   "projectsCreateDraft": "Crea bozza",
   "projectsDraftUnavailable": "Bozza non disponibile. Controlla le fatture emesse.",
+  "projectsEditProject": "Modifica progetto",
   "projectsEndHelper": "Facoltativa: una durata indicata ha la precedenza.",
+  "projectsEntriesOutside": "{count, plural, one{1 voce cade fuori dalle nuove date} other{{count} voci cadono fuori dalle nuove date}}: spostale prima.",
   "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nVendita netta {sale} · Costo lordo {cost}",
   "projectsEntryTitle": "{kind} · {label}",
   "projectsFieldBudget": "Budget vendite nette (facoltativo)",
@@ -21757,10 +21759,6 @@
   "serviceCategoriesEmpty": "Ancora nessuna categoria.",
   "@serviceCategoriesEmpty": {
     "description": "#4529 service categories: serviceCategoriesEmpty"
-  },
-  "serviceCategoriesReadFailed": "Non è stato possibile leggere le categorie di servizi.",
-  "@serviceCategoriesReadFailed": {
-    "description": "service categories: shown under a category picker when the categories could not be read"
   },
   "serviceCategoriesSubtitle": "Le categorie sotto cui sono presentati i servizi",
   "@serviceCategoriesSubtitle": {

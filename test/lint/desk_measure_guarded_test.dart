@@ -45,12 +45,6 @@ const _notGuardedYet = <String, String>{
   // An address that only redirects: it draws no page.
   '/money/sales': '#3874 redirects to /invoices, draws nothing',
   '/invoicing/standalone/new': '#4165 a composer behind its feature: joins the guards with the payment part',
-  '/me/spaces/manage': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
-  '/me/account/connections': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
-  '/me/messages/thread': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
-  '/me/messages/inquiries': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
-  '/me/messages/new': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
-  '/me/messages/:ref': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
   '/auth': "#4795 an entry page shown before a session or at the server's change: the walk runs signed in to the Demo, which is sent past it; slice 9b gives it a guard of its own",
   '/server-update': "#4795 an entry page shown before a session or at the server's change: the walk runs signed in to the Demo, which is sent past it; slice 9b gives it a guard of its own",
   '/consent': "#4795 an entry page shown before a session or at the server's change: the walk runs signed in to the Demo, which is sent past it; slice 9b gives it a guard of its own",

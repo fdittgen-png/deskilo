@@ -17832,7 +17832,9 @@
   "projectsCreateBothDrafts": "Créer les deux brouillons",
   "projectsCreateDraft": "Créer le brouillon",
   "projectsDraftUnavailable": "Brouillon indisponible. Vérifiez les factures émises.",
+  "projectsEditProject": "Modifier le projet",
   "projectsEndHelper": "Facultatif : une durée indiquée est prioritaire.",
+  "projectsEntriesOutside": "{count, plural, one{{count} entrée tombe en dehors des nouvelles dates} other{{count} entrées tombent en dehors des nouvelles dates}} : déplacez-les d’abord.",
   "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nVente nette {sale} · Coût brut {cost}",
   "projectsEntryTitle": "{kind} · {label}",
   "projectsFieldBudget": "Budget de ventes nettes (facultatif)",
@@ -21757,10 +21759,6 @@
   "serviceCategoriesEmpty": "Aucune catégorie pour l’instant.",
   "@serviceCategoriesEmpty": {
     "description": "#4529 service categories: serviceCategoriesEmpty"
-  },
-  "serviceCategoriesReadFailed": "Les catégories de services n’ont pas pu être lues.",
-  "@serviceCategoriesReadFailed": {
-    "description": "service categories: shown under a category picker when the categories could not be read"
   },
   "serviceCategoriesSubtitle": "Les catégories sous lesquelles les services sont présentés",
   "@serviceCategoriesSubtitle": {

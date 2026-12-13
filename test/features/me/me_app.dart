@@ -115,8 +115,13 @@ Future<GoRouter> pumpMeApp(
   return GoRouter.of(tester.element(find.byType(Scaffold).first));
 }
 
-Future<String> goTo(WidgetTester tester, GoRouter router, String to) async {
-  router.go(to);
+Future<String> goTo(
+  WidgetTester tester,
+  GoRouter router,
+  String to, {
+  Object? extra,
+}) async {
+  router.go(to, extra: extra);
   await tester.pumpAndSettle();
   return router.state.uri.toString();
 }

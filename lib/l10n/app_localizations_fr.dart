@@ -32084,8 +32084,22 @@ class AppLocalizationsFr extends AppLocalizations {
       'Brouillon indisponible. Vérifiez les factures émises.';
 
   @override
+  String get projectsEditProject => 'Modifier le projet';
+
+  @override
   String get projectsEndHelper =>
       'Facultatif : une durée indiquée est prioritaire.';
+
+  @override
+  String projectsEntriesOutside(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entrées tombent en dehors des nouvelles dates',
+      one: '$count entrée tombe en dehors des nouvelles dates',
+    );
+    return '$_temp0 : déplacez-les d’abord.';
+  }
 
   @override
   String projectsEntryLine(
@@ -37819,10 +37833,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get serviceCategoriesEmpty => 'Aucune catégorie pour l’instant.';
-
-  @override
-  String get serviceCategoriesReadFailed =>
-      'Les catégories de services n’ont pas pu être lues.';
 
   @override
   String get serviceCategoriesSubtitle =>

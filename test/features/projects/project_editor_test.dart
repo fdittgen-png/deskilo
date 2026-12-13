@@ -5,7 +5,8 @@
 // project, and a scheduled event turned into time under the event's id. A
 // field that breaks a rule says so under itself and nothing is sent; a
 // refusal of the server keeps the sheet open with what was typed. The category
-// is picked from the business's service categories; a failed read says so.
+// is picked from the business's service categories; a failed read says so
+// through the shared failure view, and Try again reads them again.
 import 'package:deskilo/features/money/domain/service_category.dart';
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
 import 'package:deskilo/features/projects/presentation/projects_screen.dart';
@@ -78,25 +79,35 @@ void main() {
   ) async {
     await pumpProjects(tester, _screen, FakeProjectDoor(projects: []));
     await _tap(tester, 'projects-new');
+    expect(find.byKey(const ValueKey('read-failure')), findsNothing);
     await _tap(tester, 'project-field-category');
     expect(find.text('Design'), findsWidgets);
     expect(find.text('Review'), findsWidgets);
     await tester.tap(find.text('Review').last);
     await settle(tester);
-    expect(find.text(en.serviceCategoriesReadFailed), findsNothing);
   });
 
-  testWidgets('a failed read of the service categories shows its failure', (
-    tester,
-  ) async {
+  testWidgets('a failed read of the service categories shows its failure, '
+      'and Try again reads them again', (tester) async {
+    final categories = _FailingCategories();
     await pumpProjects(
       tester,
       _screen,
       FakeProjectDoor(projects: []),
-      serviceCategories: _FailingCategories(),
+      serviceCategories: categories,
     );
     await _tap(tester, 'projects-new');
-    expect(find.text(en.serviceCategoriesReadFailed), findsOneWidget);
+    expect(find.byKey(const ValueKey('read-failure')), findsOneWidget);
+    expect(find.text(en.readStateFailed), findsOneWidget);
+
+    categories.failing = false;
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('service-categories-retry')),
+    );
+    await _tap(tester, 'service-categories-retry');
+    expect(find.byKey(const ValueKey('read-failure')), findsNothing);
+    await _tap(tester, 'project-field-category');
+    expect(find.text('Review'), findsWidgets);
   });
 
   testWidgets('a length in weeks gives the project its last day', (
@@ -230,9 +241,13 @@ void main() {
   });
 }
 
-/// Service categories whose read fails.
+/// Service categories whose read fails until [failing] is cleared.
 class _FailingCategories extends InMemoryServiceCategories {
+  _FailingCategories() : super.starter(ws, const ['Design', 'Review']);
+
+  bool failing = true;
+
   @override
   Future<List<ServiceCategory>> categories(String workspaceId) async =>
-      throw StateError('categories unread');
+      failing ? throw StateError('categories unread') : super.categories(workspaceId);
 }

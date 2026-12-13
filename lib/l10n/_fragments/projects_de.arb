@@ -61,5 +61,7 @@
   "projectsChooseProject": "Wählen Sie ein Projekt",
   "projectsChooseSupplier": "Wählen Sie einen Lieferanten",
   "projectsChooseCategory": "Wählen Sie eine Kategorie",
-  "projectsCategoryNotListed": "{category} · keine Kategorie"
+  "projectsCategoryNotListed": "{category} · keine Kategorie",
+  "projectsEditProject": "Projekt bearbeiten",
+  "projectsEntriesOutside": "{count, plural, one{1 Eintrag liegt außerhalb der neuen Daten} other{{count} Einträge liegen außerhalb der neuen Daten}}: Verschieben Sie sie zuerst."
 }

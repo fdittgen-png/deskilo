@@ -7387,6 +7387,8 @@ Classificate un progetto cliente in una delle vostre categorie di servizi, così
 - L'elenco è il vostro: aprire **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di servizi** per aggiungerne o rinominarne una. Un nuovo nome compare su ogni progetto raggruppato in essa.
 - Una categoria ritirata non è proposta per un nuovo progetto.
 - Un progetto creato prima della scelta delle categorie conserva le parole che gli sono state date. Quando quelle parole sono il nome di una delle vostre categorie, il progetto vi è raggruppato; altrimenti mostra le sue parole seguite da «non è una categoria».
+- Per modificare un progetto, aprirlo e toccare **Modifica progetto**: si apre il modulo con cui è stato creato, compilato con nome, cliente, categoria, date e limiti. Parole che non sono una categoria compaiono sotto il selettore seguite da «non è una categoria» finché non se ne sceglie una; salvato senza scelta, il progetto conserva le sue parole.
+- Se la modifica viene rifiutata, per esempio perché un nuovo periodo lascerebbe fuori lavoro registrato, il modulo resta aperto con quanto inserito e lo dice.
 - Se le categorie non possono essere lette, il selettore lo dice e il progetto non può essere salvato finché non sono lette.
 
 **Vedi anche:** [Emettere una fattura](#emettere-una-fattura)

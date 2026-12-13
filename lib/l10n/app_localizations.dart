@@ -50359,11 +50359,23 @@ abstract class AppLocalizations {
   /// **'Draft unavailable. Check issued invoices.'**
   String get projectsDraftUnavailable;
 
+  /// The action on an open project, and the title of its form, that changes the project on the form it was created with.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit project'**
+  String get projectsEditProject;
+
   /// Line under a project's last-day field: the field is optional and a duration wins over it.
   ///
   /// In en, this message translates to:
   /// **'Optional: a duration, when given, takes priority.'**
   String get projectsEndHelper;
+
+  /// A project's change of dates refused because entries of it would fall outside the new dates; count is how many. Shown above the form's buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 entry falls outside the new dates} other{{count} entries fall outside the new dates}}: move them first.'**
+  String projectsEntriesOutside(int count);
 
   /// Details of a project entry: day, time, minutes and supplier, then its net sale and gross cost on a second line.
   ///
@@ -59519,12 +59531,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No category yet.'**
   String get serviceCategoriesEmpty;
-
-  /// service categories: shown under a category picker when the categories could not be read
-  ///
-  /// In en, this message translates to:
-  /// **'The service categories could not be read.'**
-  String get serviceCategoriesReadFailed;
 
   /// #4529 service categories: serviceCategoriesSubtitle
   ///

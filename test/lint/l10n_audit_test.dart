@@ -192,4 +192,17 @@ final doc = Archive(
     final found = auditSource('lib/z.dart', planted);
     expect(found.map((f) => f.line), [3, 4]);
   });
+
+  test('a helper whose name ends in Text is not the Text widget', () {
+    // A field helper takes the field's key first; its label comes from l10n.
+    expect(
+      auditSource('lib/z.dart', "_codeOrText('currency', l10n.taxRefCurrency);"),
+      isEmpty,
+    );
+    // reverted: the widget itself, with a literal, is still caught
+    expect(
+      auditSource('lib/z.dart', "const Text('A sentence planted for this test');"),
+      hasLength(1),
+    );
+  });
 }

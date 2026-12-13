@@ -3,6 +3,10 @@
 // The Demo answers the projects door (`project_work_v1`) from memory. The
 // app layer installs it (lib/app/projects_door_wiring.dart), so this file
 // names no projects type.
+import 'dart:convert';
+
+import '../../codes/dk_code.dart';
+import '../../failure/app_failure.dart';
 import 'money/demo_standalone_invoice_commands.dart';
 import 'money/standalone/demo_standalone_domain.dart';
 import 'purchases/demo_purchases_domain.dart';
@@ -37,6 +41,10 @@ demoProjects(
       });
       return {};
     }
+    if (op == 'update') {
+      _change(book, data);
+      return {};
+    }
     final project = book.projects.singleWhere(
       (p) => p['id'] == data['project'],
     );
@@ -56,6 +64,39 @@ demoProjects(
     if (op != 'bill') throw StateError('Unknown action');
     await _bill(commands, purchases(), w, project, e);
     return {};
+  };
+}
+
+/// Changes the project with the id of [data] to its values, as the server
+/// does: refused when it is unknown or entries would lie outside its period,
+/// with the server's detail naming how many.
+void _change(_Book book, _Row data) {
+  final current = book.projects.where((p) => p['id'] == data['id']).firstOrNull;
+  if (current == null) throw StateError('Unknown project');
+  final at = book.projects.indexOf(current);
+  final starts = data['starts'] as String;
+  final ends = data['ends'] as String?;
+  final outside = book.entries.where((e) {
+    if (e['project'] != data['id']) return false;
+    final day = e['day'] as String;
+    return day.compareTo(starts) < 0 || ends != null && day.compareTo(ends) > 0;
+  }).length;
+  if (outside > 0) {
+    throw Refusal(
+      code: DkCode.dkg11,
+      message: 'entries lie outside the project dates',
+      details: jsonEncode({
+        'field': 'day',
+        'reason': 'outside_project',
+        'entries': outside,
+      }),
+    );
+  }
+  final budget = data['budget'] as String?;
+  book.projects[at] = {
+    ...book.projects[at],
+    ...data,
+    'budget': budget == null ? null : num.parse(budget),
   };
 }
 

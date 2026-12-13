@@ -12,6 +12,7 @@ none: it is read as reassurance.
 
 | what it protects | file |
 |---|---|
+| The Demo's projects door changes a project as the server does: the values filed under its id, an unknown project refused, and dates that leave entries outside refused with the server's detail naming how many, the project left as it was (#5011). Simulated Demo behaviour; the server's rule is pgTAP 758. | `test/core/demo/demo_projects_edit_test.dart` |
 | The Activity analysis invoiced and collected figures come from the demo's own invoices and matches, with the server's predicates: void and settlement invoices left out, credit notes apart, collected by the month of the match (#2339) | `test/core/demo/demo_finance_kpi_test.dart` |
 | The personal data admin's screen in the Demo: a request recorded, extended, completed or refused, a refusal by the server shown in its own words with the sheet left open and then accepted (recovery), a privacy incident that says how many were told, and the screen offered only to someone who may decide requests (#3278). Simulated Demo behaviour; the server's rules are pgTAP 349, 350 and 351. | `test/features/profile/privacy_admin_screen_test.dart` |
 | The birthday on the personal information form: who can read it, a day chosen on the bounded calendar, saved with the rest, removed, and the rest saved when only the birthday fails (#3278) | `test/features/profile/birthday_form_test.dart` |

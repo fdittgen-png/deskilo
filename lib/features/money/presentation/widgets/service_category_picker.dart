@@ -2,11 +2,13 @@
 //
 // The one picker of a service category: the business's active categories, the one already held when it has been retired since
 // (it stays, marked, and is not offered to another record), and, when asked, a choice of none. A failed read of the categories
-// says so under the picker; a business with no category yet is told where they are made.
+// is shown under the picker by the shared failure view, with Try again; a business with no category yet is told where they
+// are made.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/service_category.dart';
 import '../../providers/service_category_providers.dart';
@@ -19,6 +21,7 @@ class ServiceCategoryPicker extends ConsumerWidget {
     required this.value,
     required this.onChanged,
     this.held,
+    this.helper,
     this.noneLabel,
     this.fieldKey,
     this.dropdownKey,
@@ -31,6 +34,9 @@ class ServiceCategoryPicker extends ConsumerWidget {
 
   /// The category the record already holds: offered even when it has been retired.
   final String? held;
+
+  /// The words under the picker, unless the categories say something there.
+  final String? helper;
 
   /// The words of the "no category" choice, offered (as the empty id) only when given.
   final String? noneLabel;
@@ -46,7 +52,8 @@ class ServiceCategoryPicker extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final read = ref.watch(serviceCategoriesProvider(workspaceId));
-    final failed = read.hasError && !read.hasValue;
+    final error = read.hasValue ? null : read.error;
+    final failed = error != null;
     final all = read.value ?? const <ServiceCategory>[]; // empty-ok: only options; a failed read says so below
     final options = [
       for (final c in all)
@@ -54,18 +61,30 @@ class ServiceCategoryPicker extends ConsumerWidget {
     ];
     final none = noneLabel;
     final chosen = options.any((c) => c.id == value) ? value : (none == null ? null : '');
-    return AppDropdownField<String>(
+    final field = AppDropdownField<String>(
       key: dropdownKey,
       fieldKey: fieldKey,
       label: l10n.servicesCategory,
       value: chosen,
-      error: failed ? l10n.serviceCategoriesReadFailed : null,
-      helper: !failed && read.hasValue && options.isEmpty ? l10n.serviceCategoriesEmpty : null,
+      helper: !failed && read.hasValue && options.isEmpty ? l10n.serviceCategoriesEmpty : helper,
       items: [
         if (none != null) ('', none),
         for (final c in options) (c.id, c.retired ? l10n.servicesCategoryRetired(c.label) : c.label),
       ],
       onChanged: failed ? null : (v) => onChanged(options.where((c) => c.id == v).firstOrNull),
+    );
+    if (error == null) return field;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        field,
+        ReadFailureBanner(
+          error: error,
+          retryKey: const ValueKey('service-categories-retry'),
+          onRetry: () => ref.invalidate(serviceCategoriesProvider(workspaceId)),
+        ),
+      ],
     );
   }
 }

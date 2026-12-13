@@ -59,12 +59,15 @@ class PlanFocusController extends _$PlanFocusController {
 
   /// Where the plan opens on [id]: the whole level it names, or the office,
   /// desk or seat of the level that holds it; null when no level holds it.
-  /// A failed read of the levels or a floor throws.
+  /// A failed read of the levels or a floor throws. The floors come from
+  /// the repository: this controller is kept alive, so it never holds the
+  /// auto-disposed per-level plan provider.
   Future<PlanFocus?> focusOn(String id) async {
     final levels = await ref.read(levelsProvider.future);
+    final repository = ref.read(floorPlanRepositoryProvider);
     for (final l in levels) {
       if (l.id == id) return PlanFocus(levelId: id, wholeLevel: true);
-      final p = await ref.read(floorPlanProvider(l.id).future);
+      final p = await repository.fetchPlan(l.id);
       final target = PlanFocus(
         levelId: l.id,
         seatId: p.seats.any((s) => s.id == id) ? id : null,

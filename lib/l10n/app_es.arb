@@ -17832,7 +17832,9 @@
   "projectsCreateBothDrafts": "Crear ambos borradores",
   "projectsCreateDraft": "Crear borrador",
   "projectsDraftUnavailable": "Borrador no disponible. Compruebe las facturas emitidas.",
+  "projectsEditProject": "Editar proyecto",
   "projectsEndHelper": "Opcional: una duración indicada tiene prioridad.",
+  "projectsEntriesOutside": "{count, plural, one{1 entrada queda fuera de las nuevas fechas} other{{count} entradas quedan fuera de las nuevas fechas}}: muévalas primero.",
   "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nVenta neta {sale} · Coste bruto {cost}",
   "projectsEntryTitle": "{kind} · {label}",
   "projectsFieldBudget": "Presupuesto de ventas netas (opcional)",
@@ -21757,10 +21759,6 @@
   "serviceCategoriesEmpty": "Aún no hay categorías.",
   "@serviceCategoriesEmpty": {
     "description": "#4529 service categories: serviceCategoriesEmpty"
-  },
-  "serviceCategoriesReadFailed": "No se pudieron leer las categorías de servicios.",
-  "@serviceCategoriesReadFailed": {
-    "description": "service categories: shown under a category picker when the categories could not be read"
   },
   "serviceCategoriesSubtitle": "Las categorías bajo las que se presentan los servicios",
   "@serviceCategoriesSubtitle": {
