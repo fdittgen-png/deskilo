@@ -21760,10 +21760,6 @@
   "@serviceCategoriesEmpty": {
     "description": "#4529 service categories: serviceCategoriesEmpty"
   },
-  "serviceCategoriesReadFailed": "Les catégories de services n’ont pas pu être lues.",
-  "@serviceCategoriesReadFailed": {
-    "description": "service categories: shown under a category picker when the categories could not be read"
-  },
   "serviceCategoriesSubtitle": "Les catégories sous lesquelles les services sont présentés",
   "@serviceCategoriesSubtitle": {
     "description": "#4529 service categories: serviceCategoriesSubtitle"
