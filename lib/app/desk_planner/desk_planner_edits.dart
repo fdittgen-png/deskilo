@@ -120,7 +120,7 @@ abstract final class PlannerEdits {
   /// A new weekly class (N, or a click on a free time: its day, its hour and its column taken as given in [at]).
   static Future<void> newEntry(BuildContext context, WidgetRef ref, String workspaceId, [NewClassAt? at]) async {
     final l10n = context.l10n;
-    final draft = TimetableSheetDraft.of(null, at?.day ?? ref.read(businessDayProvider));
+    final draft = TimetableSheetDraft.of(null, at?.day ?? ref.read(businessDayProvider), dayStartMinute: timetableDayStart(ref));
     if (at?.minute case final minute?) draft.startMinute = minute;
     if (at?.roomId case final roomId?) draft.roomId = roomId;
     if (at?.practitionerId case final practitionerId?) draft.practitionerId = practitionerId;

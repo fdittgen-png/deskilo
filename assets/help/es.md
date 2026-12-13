@@ -208,8 +208,8 @@ Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espac
 
 1. En la pantalla de inicio de sesión, toque **Explorar el espacio de demostración**.
 2. Lea la nota y toque **Empezar**.
-3. Use la franja superior para elegir desde qué papel mira: **Propietario**, **Miembro** o **Administrador/a**. Cada toque sobre el nombre pasa al siguiente.
-4. Toque **Reiniciar la demo** para dejarlo todo como estaba al principio.
+3. Toque **Ver como** en la franja superior para elegir desde qué papel mira: **Propietario**, **Administrador/a**, **Miembro** o **La tableta del quiosco**, la tableta de pared donde los miembros registran su llegada. Los cuatro se despliegan en la franja, con el actual marcado.
+4. Toque **Reiniciar la demo** y confirme para dejarlo todo como estaba al principio: lo que hizo allí se pierde.
 5. Toque **Salir de la demo** cuando termine.
 
 ![](assets/help/images/user-start-demo--bar.es.b8fa17aa9.jpg)
@@ -3215,6 +3215,8 @@ Cuando el cliente haya respondido, elija **Registrar la respuesta** en un presup
 
 El tiempo que un presupuesto nuevo permanece válido cuando no indica fecha de fin, y la validez máxima que acepta, son sus propios ajustes: **Validez predeterminada de un presupuesto** (30 días al principio) y **Validez máxima de un presupuesto** (365 días al principio), en los ajustes del espacio. Una validez mayor se rechaza al guardar el presupuesto.
 
+**Números de línea.** Cada línea de un presupuesto o de un pedido de cliente tiene un número de cuatro cifras como máximo, y las líneas van en el orden de sus números. Un documento nuevo numera sus líneas 0010, 0020, 0030; una línea añadida al final toma el último número más 10. Las flechas junto al número de una línea la suben o la bajan: toma un número entre sus nuevas vecinas (la mitad del primero arriba del todo) y las demás líneas conservan el suyo. Solo cuando no queda ningún número libre ahí, las líneas siguientes avanzan uno, hasta el siguiente hueco, y una nota nombra las líneas cambiadas. Puede escribir un número usted mismo, tal como lo quiera (007 sigue siendo 007): solo cifras, de 1 a 9999, y ninguno que ya tenga otra línea (007 y 0007 son el mismo número). **Renumerar las líneas** devuelve cada línea a 0010, 0020, …. Un pedido hecho a partir de un presupuesto conserva sus números, y el presupuesto y la confirmación del pedido impresos los muestran. El hueco de 10 es su ajuste **Paso de los números de línea de presupuestos y pedidos**, en los ajustes del espacio.
+
 En un presupuesto enviado, **Compartir el PDF** abre la oferta como documento: un presupuesto, con su propia referencia y su plazo de validez, el cliente, las líneas y lo que suman tal como se fijaron al enviarlo (el neto, el IVA por tipo y el total). Nunca es una factura y no lleva número de factura. Puede verlo, guardarlo o compartirlo.
 
 ### Pedidos de clientes
@@ -3530,6 +3532,8 @@ Pulse **Abrir la caja**, escriba el **Fondo del cajón** (o, si su negocio cuent
 #### Diferencia de recuento
 
 Un recuento que difiere del efectivo esperado solo se cierra con su motivo, que la caja pide: uno de los motivos del negocio para una **Diferencia de recuento**. Tras el cierre, la caja dice lo esperado, lo contado y la diferencia. Los pagos con tarjeta sin respuesta se listan aparte y nunca cuentan como efectivo. Un recuento cerrado nunca cambia: el dinero encontrado después se registra con **Entrada o salida de efectivo** en la siguiente sesión de la caja.
+
+**Ventas aún no enviadas**. El efectivo que este dispositivo vendió sin conexión en la sesión y aún no envió no está en el efectivo esperado. El cierre dice cuántas ventas y cuánto efectivo esperan en este dispositivo, y que una diferencia que explican es ese dinero; **Enviarlas ahora** las envía y vuelve a leer el efectivo esperado. Mientras esperan, solo un responsable cierra, con **Cerrar de todos modos: las ventas quedan en este dispositivo para un responsable**. El cierre habla solo de este dispositivo: otro dispositivo de la sesión guarda sus propias ventas y las envía él mismo.
 
 **Motivos de efectivo**. Los motivos se gestionan en **Datos maestros** › **Motivos de efectivo**, donde los edita quien puede configurar las cajas. Cada negocio tiene **Cambio**, **Gasto**, **Error de recuento** y **Otro**, nombrados por la aplicación en cada idioma. **Añadir un motivo** crea uno propio con su **Nombre** (tal como lo escribe) y para qué **Se usa para**: **Entrada**, **Salida** o una **Diferencia de recuento**. Un motivo **Archivado** ya no se ofrece; los movimientos registrados con él lo conservan. Los motivos que un negocio escribía como una lista pasaron a ser sus motivos una vez, sus propias palabras tal como las escribió. Con la función **Motivos de efectivo** desactivada, la caja sigue ofreciendo los motivos tal como están, y ninguno se edita. Un motivo también puede servir para un **Precio cambiado** o una **Diferencia de recuento de stock**: **Gesto comercial** y **Dañado** vienen para un precio cambiado, y **Error de recuento** y **Otro** sirven también al recuento de stock. Con **Motivos de recuento de stock** activado, un recuento que difiere nombra uno en **Motivo** junto a sus palabras.
 
@@ -7242,7 +7246,7 @@ Todas las facturas en una sola lista ordenable.
 
 1. Abra [Registro de facturas](app:/invoice-register).
 2. Elija el **Año** o **Todos los años**.
-3. Ordene por **Fecha**, **Nombre** o **Importe**; el total está al final.
+3. Ordene por **Número**, **Fecha**, **Nombre** o **Importe**; el total está al final.
 
 **Conviene saber**
 
@@ -7998,8 +8002,8 @@ Quiere echar un vistazo antes de comprometerse. La demo es un espacio inventado,
 
 1. En la pantalla de inicio de sesión, pulse **Explorar el espacio de demostración**.
 2. Lea la breve nota y pulse **Empezar**.
-3. Use **Ver como** para ver el mismo espacio como **Propietario**, **Administrador/a** o **Miembro**.
-4. Pulse **Reiniciar la demo** para devolverla a como empezó, o **Salir de la demo**.
+3. Pulse **Ver como** en la franja superior: se despliegan los cuatro puntos de vista, **Propietario**, **Administrador/a**, **Miembro** y **La tableta del quiosco**, con el actual marcado. Elija uno para ver el mismo espacio a través de él.
+4. Pulse **Reiniciar la demo** y confirme para devolverla a como empezó (lo que hizo allí se pierde), o pulse **Salir de la demo**.
 
 **Conviene saber**
 
@@ -9848,12 +9852,13 @@ Quiere saber, antes de la primera factura, qué no podrá cambiar después.
 
 **Pasos**
 
-1. Abra [Series de numeración](app:/settings/number-sequences) y fije el prefijo, el sufijo, la parte de fecha, los dígitos y el reinicio de cada diario (facturas, facturas rectificativas, declaraciones de IVA, miembros, pagos). La pantalla necesita la función **Series de numeración**.
+1. Abra [Series de numeración](app:/settings/number-sequences) y fije el prefijo, el sufijo, la parte de fecha, los dígitos y el reinicio de cada diario (facturas, facturas rectificativas, declaraciones de IVA, miembros, pagos y, cuando la empresa los emite, presupuestos y pedidos de clientes). La pantalla necesita la función **Series de numeración**.
 2. Enseñe el resultado a su gestor antes de la primera factura.
 3. Elija el país, la moneda y la zona horaria en los [Ajustes del espacio](help:user.workspace.settings.country) antes de que nadie reserve.
 
 **Conviene saber**
 
+- Un presupuesto y un pedido de cliente toman su número de su propia serie (QUO-, ORD- por defecto) en el momento en que se crean: un borrador ya lo muestra, y enviarlo o confirmarlo lo conserva. Las dos series aparecen mientras **Presupuestos de clientes** y **Pedidos de clientes** están activados.
 - Los números no se desperdician: un documento que no llega a emitirse no consume ninguno.
 - Los dos estados de un espacio, prueba y producción, existen para que nada de esto se ensaye de verdad; véase [un ensayo seguro](help:setup.money.dry-run).
 
@@ -10551,8 +10556,8 @@ Quiere ver el producto terminado antes de tomar decisiones. El espacio de demost
 **Pasos**
 
 1. En la pantalla de inicio de sesión, pulse **Explorar el espacio de demostración** y después **Empezar**. Si ya ha iniciado sesión, pulse en cambio **Probarlo en la demo** en un paso de configuración: su sesión sigue abierta y la demo se abre en ese paso. Véase [El espacio de demostración](help:user.advanced.demo).
-2. Use **Ver como** para pasar entre **Propietario**, **Administrador/a** y **Miembro**. Haga los tres ejercicios de cada persona que figuran a continuación.
-3. Pulse **Reiniciar la demo** cuando quiera dejarla como al principio.
+2. Use **Ver como** para pasar entre **Propietario**, **Administrador/a** y **Miembro**, y mire una vez a través de **La tableta del quiosco**, la tableta de pared donde los miembros registran su llegada. Haga los tres ejercicios de cada persona que figuran a continuación.
+3. Pulse **Reiniciar la demo** y confirme cuando quiera dejarla como al principio: lo que hizo allí se pierde.
 4. Si abrió la demo desde su espacio, pulse **Volver a mi espacio** al terminar: vuelve a la misma pantalla de configuración, con las elecciones que aún no había aplicado. Los cambios hechos en la demo nunca llegan a su espacio.
 
 *Como miembro*
@@ -10568,7 +10573,7 @@ Quiere ver el producto terminado antes de tomar decisiones. El espacio de demost
 | Ejercicio | Resultado esperado |
 |---|---|
 | Abra la lista de miembros y lea la ficha de uno. | Ve su plan, su estado y su cuenta. |
-| Responda a una solicitud de gasto pendiente (por ejemplo, el papel de la impresora). Véase [Reglas de validación](help:user.validation.overview). | La solicitud sale de su lista y su estado cambia para quien la hizo. Otras solicitudes pueden necesitar también al propietario y siguen abiertas. |
+| Responda a la solicitud pendiente de otro miembro (por ejemplo, las medias jornadas adicionales de Bruno). Véase [Reglas de validación](help:user.validation.overview). | La solicitud sale de su lista y su estado cambia para quien la hizo. Una solicitud que usted mismo hizo, como el papel de la impresora, espera al propietario; otras pueden necesitar también al propietario y siguen abiertas. |
 | Abra el [Registro de facturas](app:/invoice-register) y lea una factura. | Ve las líneas, el estado y una marca de integridad. |
 
 *Como propietario*
@@ -10577,7 +10582,8 @@ Quiere ver el producto terminado antes de tomar decisiones. El espacio de demost
 |---|---|
 | Abra [Funciones](app:/features) y lea las tarjetas de dos procesos. Véase [Funciones y procesos](help:user.features.processes). | Ve qué capacidades están activadas, cuáles esperan un requisito previo y por qué. |
 | Abra [Roles](app:/roles) y compare **Administrador** con **Propietario**. | El propietario tiene todos los permisos; el administrador, una parte. |
-| Abra el editor de informes y mire la **Vista previa** de una factura. Véase [El editor de informes](help:user.money.reports.editor). | Ve una factura tal como la recibiría un miembro. |
+| Responda a la solicitud de gasto de la administradora por el papel de la impresora. Véase [Reglas de validación](help:user.validation.overview). | La solicitud sale de su lista y la administradora la ve validada por usted. |
+| Abra el editor de informes y abra la **Vista rápida** de una factura. Véase [El editor de informes](help:user.money.reports.editor). | Ve una factura compuesta con la plantilla que está editando. |
 
 *Ha terminado cuando*
 
@@ -10746,7 +10752,7 @@ Se ha atascado en un campo o en una decisión.
 **Pasos**
 
 1. Pulse el **?** junto a un campo. La guía se abre en ese campo.
-2. Abra la [Ayuda](app:/help) y use el **Índice** para saltar. Los consejos de las pantallas se pueden pasar con **Consejo siguiente**.
+2. Abra la [Ayuda](app:/help) y busque en ella, o use el **Índice** para saltar. Los consejos de las pantallas se pueden pasar con **Consejo siguiente**.
 3. Cuando falla la aplicación, abra **Detalles de soporte** y envíe la vista previa. Véase [Detalles de soporte](help:user.advanced.support).
 4. Para una decisión legal o fiscal, pregunte a su gestor. Para su instalación, pregunte a su operador. Para saber cómo lo hicieron otros propietarios, pregunte a su comunidad.
 

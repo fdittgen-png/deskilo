@@ -261,7 +261,7 @@ The mockups in [`docs/design/me/`](me/) show each surface on the desktop (1440) 
 
 | #4795 (workspaces) | Me | Why |
 |---|---|---|
-| Page measures `reading` / `form` / `work` / `framed` declared by the route | Its own canvas (max 1120) plus the peek | Me pages are streams and boards about one person. A records measure would leave the desk half empty or stretch a card across 1760 px. |
+| Page measures `reading` / `form` / `work` / `framed` declared by the route | The `shell` measure (#4795 slice 9): its routes declare it, the frame adds nothing, and Me composes its own canvas (max 1120) plus the peek | Me pages are streams and boards about one person. A records measure would leave the desk half empty or stretch a card across 1760 px. |
 | Records pages use `RecordsTable` | No tables. Streams, tiles, a calendar, threads | A person has dozens of items, not thousands, and what matters is when and what next, not columns. |
 | `KitCard`: hairline, no shadow | Soft elevation `e0`–`e3` in the light theme, tonal depth in the dark | Depth marks focus (P6). Me has fewer objects on screen, so depth stays legible. |
 | `ColorScheme` with status and seat palettes | `MeTokens`: an accent violet, a gradient for three uses, eight source hues | Me's subject is the person, and businesses are sources told apart by hue (P1). |

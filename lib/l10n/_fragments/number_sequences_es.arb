@@ -16,13 +16,21 @@
   "@numberSequencesSubtitle": {
     "description": "#925 number sequences: numberSequencesSubtitle"
   },
-  "numberSequencesIntro": "Una serie por diario, sin huecos: el número se toma en la base de datos al emitir el documento, y un documento que falla no consume nada. Cambiar el formato nunca toca un documento ya emitido.",
+  "numberSequencesIntro": "Una serie por diario, sin huecos: el número se toma en la base de datos al emitir el documento, y un documento que falla no consume nada. Cambiar el formato nunca toca un documento ya emitido. Los presupuestos y los pedidos de clientes toman el suyo al crearse.",
   "@numberSequencesIntro": {
     "description": "#925 number sequences: numberSequencesIntro"
   },
   "numberSequenceJournalCreditNote": "Abonos",
   "@numberSequenceJournalCreditNote": {
     "description": "#925 number sequences: numberSequenceJournalCreditNote"
+  },
+  "numberSequenceJournalQuote": "Presupuestos",
+  "@numberSequenceJournalQuote": {
+    "description": "#4996 number sequences: the series of quotations"
+  },
+  "numberSequenceJournalOrder": "Pedidos de clientes",
+  "@numberSequenceJournalOrder": {
+    "description": "#4996 number sequences: the series of sales orders"
   },
   "numberSequencePrefix": "Prefijo",
   "@numberSequencePrefix": {
@@ -71,6 +79,10 @@
   "numberSequenceNext": "Próximo número",
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
+  },
+  "numberSequenceNextOnceSaved": "Próximo número una vez guardada",
+  "@numberSequenceNextOnceSaved": {
+    "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
   },
   "numberSequenceGapless": "Sin huecos — garantizado",
   "@numberSequenceGapless": {

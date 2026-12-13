@@ -59,5 +59,6 @@
   "vatDeclFilingAnnualVolume": "Uno spazio nel SII dichiara il volume annuo delle operazioni nell’ultima liquidazione, una pagina che questo file non scrive; presenti l’ultimo periodo direttamente nel modulo.",
   "@vatDeclFilingAnnualVolume": {
     "description": "#2363 VAT filing files (ES, IT): vatDeclFilingAnnualVolume"
-  }
+  },
+  "vatDeclFilingCurrency": "La dichiarazione si presenta nella valuta del paese e questi importi sono in un'altra; DesKilo non li converte."
 }

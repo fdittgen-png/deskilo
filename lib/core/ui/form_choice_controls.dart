@@ -7,13 +7,15 @@ import 'package:flutter/material.dart';
 
 import 'adaptive/task_surface.dart';
 
-/// One choice of [AppChoiceChips]: the value it stands for, its words and the key a test finds it by.
+/// One choice of [AppChoiceChips]: the value it stands for, its words, the key a test finds it by and whether it can be
+/// chosen now.
 class AppChoice<T> {
-  const AppChoice({required this.value, required this.label, required this.key});
+  const AppChoice({required this.value, required this.label, required this.key, this.enabled = true});
 
   final T value;
   final String label;
   final Key key;
+  final bool enabled;
 }
 
 /// A row of single-choice chips: the chosen one is selected; a tap names the choice and tells the task it changed.
@@ -33,7 +35,7 @@ class AppChoiceChips<T> extends StatelessWidget {
           key: c.key,
           label: Text(c.label),
           selected: selected == c.value,
-          onSelected: (_) {
+          onSelected: !c.enabled ? null : (_) {
             TaskSession.maybeOf(context)?.markChanged();
             onSelected(c.value);
           },
@@ -60,7 +62,7 @@ class AppFilterChips<T> extends StatelessWidget {
           key: c.key,
           label: Text(c.label),
           selected: selected.contains(c.value),
-          onSelected: (_) {
+          onSelected: !c.enabled ? null : (_) {
             TaskSession.maybeOf(context)?.markChanged();
             onToggled(c.value);
           },

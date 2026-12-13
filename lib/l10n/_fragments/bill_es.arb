@@ -72,6 +72,9 @@
   "@billCreditNoteRefunded": {
     "description": "Bill credit-note card: the refund was validated and paid out"
   },
+  "memberFinancesHeading": "Finanzas",
+  "accountCardTitleTheirs": "Cuenta del miembro",
+  "accountImputationHintTheirs": "El crédito del miembro puede saldar facturas abiertas: el espacio lo imputa al conciliar los pagos.",
   "accountCardTitle": "Su cuenta",
   "@accountCardTitle": {
     "description": "Money tab: title of the cross-month account position card (#512)"

@@ -66,7 +66,7 @@ begin
   if (d.submitter_member_id = v_me or d.submitted_by_member_id = v_me)
      and not (coalesce(p_approve, false)
               and (select coalesce(sum(l.gross_cents), 0) from public.purchase_lines l where l.purchase_id = d.id)
-                  < coalesce((public.setting_value(p_workspace_id, 'purchase.single_approval_below_units') #>> '{}')::bigint, 0) * 100) then
+                  < coalesce((public.setting_value(p_workspace_id, 'purchase.single_approval_below_units') #>> '{}')::bigint, 0) * power(10, public.currency_minor_digits((select w.currency_code from public.workspaces w where w.id = p_workspace_id)))::bigint) then
     raise exception 'another person must decide a purchase you submitted';
   end if;
   if p_approve is null then raise exception 'approve or reject'; end if;

@@ -52,5 +52,9 @@
   "searchKindBookingToday": "Booking today",
   "@searchKindBookingToday": {
     "description": "#4936 search (Ctrl/Cmd+K): a booking of today found by the person's name"
+  },
+  "searchKindGuide": "Guide",
+  "@searchKindGuide": {
+    "description": "#4834 search (Ctrl/Cmd+K): a section of the guide"
   }
 }

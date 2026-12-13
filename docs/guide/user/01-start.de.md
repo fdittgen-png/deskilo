@@ -158,8 +158,8 @@ Sie möchten sich umsehen, bevor Sie sich festlegen. Die Demo ist ein erfundener
 
 1. Tippen Sie auf dem Anmeldebildschirm auf **Den Demobereich erkunden**.
 2. Lesen Sie den Hinweis und tippen Sie dann auf **Loslegen**.
-3. Wählen Sie mit der Leiste oben, durch wessen Augen Sie schauen: **Inhaber**, **Mitglied** oder **Administrator:in**. Jedes Antippen des Namens springt zum nächsten.
-4. Tippen Sie auf **Demo zurücksetzen**, um alles wieder auf den Anfang zu stellen.
+3. Tippen Sie oben in der Leiste auf **Ansicht als**, um zu wählen, durch wessen Augen Sie schauen: **Inhaber**, **Administrator:in**, **Mitglied** oder **Das Kiosk-Tablet**, das Wandtablet, an dem Mitglieder einchecken. Die vier klappen in der Leiste auf, der aktuelle markiert.
+4. Tippen Sie auf **Demo zurücksetzen** und bestätigen Sie, um alles wieder auf den Anfang zu stellen: Was Sie dort getan haben, geht verloren.
 5. Tippen Sie auf **Demo verlassen**, wenn Sie fertig sind.
 
 <p><img src="images/user-start-demo--bar.de.jpg" width="280"></p>

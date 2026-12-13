@@ -116,6 +116,11 @@ class PageTitle extends StatelessWidget {
   /// reader gets and the name the crumbs hold.
   final String? whenCut;
 
+  /// Whether this title names the page the app shows: its page is on top
+  /// ([_pageOnTop]), or drawn beside the page under it for the address shown.
+  static bool _namesThePage(BuildContext context) =>
+      _pageOnTop(context) || BesidePageTitle.shownFor(context);
+
   /// Whether [text] is the name the desk already shows for the place.
   static bool repeatsPlace(BuildContext context, String text) {
     final place = DeskPlaceLabel.of(context);
@@ -127,11 +132,14 @@ class PageTitle extends StatelessWidget {
     // The top route's title names the page; the route below takes over
     // when this one is popped (its isCurrent changes, this builds again).
     context.dependOnInheritedWidgetOfExactType<_ScopePath>();
-    if ((ModalRoute.of(context)?.isCurrent ?? false) ||
-        BesidePageTitle.shownFor(context)) {
+    if (_namesThePage(context)) {
       final scope = PageNameScope._of(context);
       if (scope != null) {
-        WidgetsBinding.instance.addPostFrameCallback((_) => scope.tell(text));
+        // #4821 — asked again after the frame: a page pushed in this frame
+        // is on top by then, and the page under it no longer names the app.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (context.mounted && _namesThePage(context)) scope.tell(text);
+        });
       }
     }
     if (repeatsPlace(context, text)) return const SizedBox.shrink();
@@ -188,6 +196,24 @@ class BesidePageTitle extends InheritedWidget {
 
   @override
   bool updateShouldNotify(BesidePageTitle old) => old.shown != shown;
+}
+
+/// #4821 — whether the page of [context] is the one on top of the whole app:
+/// its route is current in its own navigator and in every navigator around it,
+/// and its tab is the one shown. A tab's page stays current in the tab's own
+/// navigator under a page pushed over the tabs, and in a tab not shown: it
+/// names nothing there, so the crumbs never keep the page before.
+bool _pageOnTop(BuildContext context) {
+  if (!TickerMode.valuesOf(context).enabled) return false;
+  var at = context;
+  while (true) {
+    final route = ModalRoute.of(at);
+    if (route == null) return true;
+    if (!route.isCurrent) return false;
+    final navigator = route.navigator;
+    if (navigator == null || !navigator.mounted) return true;
+    at = navigator.context;
+  }
 }
 
 /// The page name a bar's [title] holds: PageTitle's text, drawn or silent,

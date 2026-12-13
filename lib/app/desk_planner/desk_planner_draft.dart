@@ -4,6 +4,9 @@
 // words and a way to take it out; Publish applies them all or none, Discard takes them all out. Nothing here reaches
 // the timetable, the sessions or anyone who books until Publish. Copy last week adds to it, in one save, each class of the
 // week before that the timetable does not bring back by itself.
+//
+// #4837 -- with no change in the draft, the panel says how many classes are published on the days shown, and apart from it
+// that the draft holds no change: a published week never reads as an empty one, and an empty draft never as a published one.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,6 +15,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/trace/trace_logger.dart';
 import '../../core/ui/app_snack.dart';
 import '../../features/sessions/domain/session_change_set.dart';
+import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/domain/session_timetable.dart';
 import '../../features/sessions/domain/session_week_copy.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
@@ -30,12 +34,22 @@ abstract final class _Metrics {
 /// What copying the week before reads: its instants ([from] to [to]), the timetable as read, the business's clock.
 typedef PlannerCopy = ({DateTime from, DateTime to, List<TimetableEntry> entries, WallOf wall});
 
+/// #4837 -- the classes published on [days] (business dates, by [dayOf]): every session that stands, neither a draft nor
+/// cancelled nor expired.
+int plannerPublishedOn(List<PlannedSession> sessions, List<DateTime> days, DateTime Function(DateTime instant) dayOf) {
+  final shown = days.toSet();
+  return sessions.where((s) => _stands.contains(s.state) && shown.contains(dayOf(s.startsAt))).length;
+}
+
+const Set<PlannedSessionState> _stands = {PlannedSessionState.scheduled, PlannedSessionState.heldForPayment, PlannedSessionState.completed};
+
 class PlannerDraftPanel extends ConsumerWidget {
   const PlannerDraftPanel({
     required this.workspaceId,
     required this.draft,
     required this.words,
     required this.copy,
+    required this.published,
     super.key,
   });
 
@@ -43,6 +57,9 @@ class PlannerDraftPanel extends ConsumerWidget {
   final SessionChangeSet? draft;
   final PlanChangeWords words;
   final PlannerCopy copy;
+
+  /// #4837 -- the classes published on the days shown ([plannerPublishedOn]).
+  final int published;
 
   /// The classes of the week before that its timetable does not bring back, added to the draft in one save.
   Future<void> _copyLastWeek(BuildContext context, WidgetRef ref) async {
@@ -91,7 +108,20 @@ class PlannerDraftPanel extends ConsumerWidget {
           child: Row(children: [
             Icon(Icons.edit_calendar_outlined, color: theme.colorScheme.primary),
             const SizedBox(width: AppSpacing.sm),
-            Expanded(child: Text(l10n.sessionPlannerDraftEmpty, key: const ValueKey('planner-draft-count'))),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(l10n.sessionPlannerPublishedCount(published), key: const ValueKey('planner-published-count')),
+                  Text(
+                    l10n.sessionPlannerDraftEmpty,
+                    key: const ValueKey('planner-draft-count'),
+                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
+            ),
             copyButton,
           ]),
         ),

@@ -22,6 +22,14 @@ abstract interface class UsbSerialPort {
   Future<void> close();
 }
 
+/// #4466 -- a port whose control lines and speed the app sets: what flashes a board.
+abstract interface class UsbSerialLines {
+  /// Sets DTR and RTS: on the usual boards RTS holds the chip in reset and DTR its download pin.
+  void setSignals({required bool dtr, required bool rts});
+
+  void setBaudRate(int baud);
+}
+
 /// The serial ports of this computer.
 abstract interface class UsbSerialPorts {
   /// The paths of the ports a board may be on now.

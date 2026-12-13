@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.session_practitioner_save_v1(p_workspace_id uuid, p_id uuid, p_display_name text, p_public_lines text, p_service_ids uuid[], p_hours jsonb)
+CREATE OR REPLACE FUNCTION public.session_practitioner_save_v1(p_workspace_id uuid, p_id uuid, p_display_name text, p_public_lines text, p_service_ids uuid[], p_hours jsonb, p_expected_revision integer DEFAULT NULL::integer)
  RETURNS uuid
  LANGUAGE plpgsql
  SET search_path TO 'public'
@@ -22,7 +22,13 @@ begin
     update public.session_practitioners
        set display_name = btrim(p_display_name), public_lines = btrim(coalesce(p_public_lines, ''))
      where id = p_id and workspace_id = p_workspace_id
+       and (p_expected_revision is null or revision = p_expected_revision)
     returning id into v_id;
+    -- #4801: written over the revision read only; another manager's change since is never overwritten
+    if v_id is null and p_expected_revision is not null
+       and exists (select 1 from public.session_practitioners where id = p_id and workspace_id = p_workspace_id) then
+      raise exception 'the practitioner changed since it was read' using errcode = 'DKO05', detail = 'practitioner_changed';
+    end if;
     if v_id is null then
       raise exception 'not a practitioner of this business' using errcode = 'DKO01', detail = 'practitioner_unknown';
     end if;

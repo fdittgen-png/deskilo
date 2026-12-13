@@ -4,8 +4,9 @@
 // peek rather than on a page of its own. The place's page is the directory's (PublicWorkspaceView, in the personal
 // theme), so Ask to join and Write to the hosts are the same actions wherever a place is opened.
 // #4921 S8 -- the peek has an address, `?peek=place:<id>`: opening a place writes it, Esc or a tap beside the peek
-// takes it away again, and Back (the address without it) closes the peek. An address names a place this session has
-// shown; a place it has not shown leaves Discover as it is (a place is read by its card, which the list holds).
+// takes it away again, and Back (the address without it) closes the peek.
+// #4992 -- the address names the place by its source and id, `?peek=place:<source>/<id>`, so a link opened in a fresh
+// app opens it too: the place is read from its address, and one its source no longer lists says so in the peek.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -13,15 +14,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/empty_state.dart';
+import '../../../core/ui/loading_view.dart';
+import '../../directory/application/place_at_address.dart';
 import '../../directory/domain/public_workspace.dart';
 import '../../directory/presentation/directory_screen.dart';
 import '../../directory/presentation/public_workspace_view.dart';
+import '../../directory/providers/directory_providers.dart';
 import '../../sessions/presentation/class_directory_panel.dart';
 import '../providers/me_calendar_providers.dart';
 import 'kit/me_peek.dart';
 import 'kit/me_tokens.dart';
 
-/// The places this session opened in the peek, by id: what a `?peek=place:` address is read from.
+/// The places this session opened in the peek, by `<source>/<id>`: shown at once when the address names one again.
 final _peekedPlacesProvider = Provider<Map<String, PublicWorkspace>>(
   (ref) => {},
 );
@@ -40,7 +46,7 @@ class MeDiscover extends ConsumerStatefulWidget {
   /// DirectoryScreen.initialKind.
   final String? initialKind;
 
-  /// The address's peek (`place:<id>`); null or empty: none.
+  /// The address's peek (`place:<source>/<id>`); null or empty: none.
   final String? peek;
 
   /// The address's word for a place in the peek.
@@ -83,19 +89,40 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
     }
     final peek = widget.peek;
     if (peek == null || !peek.startsWith(MeDiscover.placePeek)) return;
-    final place = ref.read(
-      _peekedPlacesProvider,
-    )[peek.substring(MeDiscover.placePeek.length)];
-    if (place != null) unawaited(_show(peek, place));
+    final address = peek.substring(MeDiscover.placePeek.length);
+    final place = ref.read(_peekedPlacesProvider)[address];
+    if (place != null) {
+      unawaited(
+        _show(
+          peek,
+          PublicWorkspaceView(workspace: place, personal: true),
+          place,
+        ),
+      );
+      return;
+    }
+    // a source is an origin and has slashes of its own: the id is after the last one
+    final at = address.lastIndexOf('/');
+    if (at <= 0 || at == address.length - 1) return;
+    unawaited(
+      _show(
+        peek,
+        _PlaceAtAddress(
+          source: address.substring(0, at),
+          id: address.substring(at + 1),
+        ),
+        null,
+      ),
+    );
   }
 
-  Future<void> _show(String peek, PublicWorkspace place) async {
+  Future<void> _show(String peek, Widget body, PublicWorkspace? place) async {
     _shown = peek;
     await MePeek.show<void>(
       context,
       builder: (peekContext) {
         _peekContext = peekContext;
-        return PublicWorkspaceView(workspace: place, personal: true);
+        return body;
       },
     );
     // closed here (Esc, beside it): the address lets go of it; closed by the address, it has already
@@ -104,7 +131,7 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
       _peekContext = null;
       _address(null);
     }
-    if (mounted) {
+    if (mounted && place != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _refocus(place));
     }
   }
@@ -155,8 +182,9 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
   }
 
   void _open(PublicWorkspace place) {
-    ref.read(_peekedPlacesProvider)[place.id] = place;
-    _address('${MeDiscover.placePeek}${place.id}');
+    final address = '${place.source}/${place.id}';
+    ref.read(_peekedPlacesProvider)[address] = place;
+    _address('${MeDiscover.placePeek}$address');
   }
 
   /// The classes the person may book, in the peek; what they booked shows in their calendar after.
@@ -210,4 +238,33 @@ class _MeDiscoverState extends ConsumerState<MeDiscover> {
       ),
     ],
   );
+}
+
+/// #4992 -- the place an address names, read from its source: the place's page; a notice when its source no longer
+/// lists it (or the directory no longer names the source), never an empty card; a failed read with Try again.
+class _PlaceAtAddress extends ConsumerWidget {
+  const _PlaceAtAddress({required this.source, required this.id});
+
+  final String source;
+  final String id;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final read = placeAtAddressProvider(source, id);
+    return switch (ref.watch(read)) {
+      AsyncValue(value: PlaceAtAddress(place: final place?)) =>
+        PublicWorkspaceView(workspace: place, personal: true),
+      AsyncValue(hasValue: true) => EmptyState(
+        key: const ValueKey('me-peek-place-gone'),
+        icon: Icons.location_off_outlined,
+        title: context.l10n.portalNoLongerPublished,
+      ),
+      AsyncValue(:final error?) => ReadFailureBanner(
+        error: error,
+        onRetry: () => ref.invalidate(read),
+        retryKey: const ValueKey('me-peek-place-retry'),
+      ),
+      _ => const LoadingView(),
+    };
+  }
 }

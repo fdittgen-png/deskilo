@@ -7,5 +7,6 @@
   "classTeacherConsent": "Ofrecer mis clases a todas las cuentas de Deskilo",
   "classNeedsConsent": "Se requiere permiso del espacio y del docente en Mi espacio → Descubrir → Clases.",
   "classDirectoryEmpty": "No hay próximas clases.",
-  "classRequiresPass": "Se necesita un pase válido"
+  "classRequiresPass": "Se necesita un pase válido",
+  "classAudienceLabel": "Visible para"
 }

@@ -20,12 +20,14 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/settings/active_settings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/long_task_page.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_order.dart';
+import '../../domain/line_numbering.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/customer_order_providers.dart';
@@ -33,6 +35,7 @@ import '../../providers/payment_term_profile_providers.dart' show paymentTermPro
 import '../orders/order_text.dart';
 import '../quotes/draft_lines_summary.dart';
 import '../standalone/document_composer.dart';
+import '../standalone/numbered_lines.dart';
 import 'money_view_data.dart';
 
 class CustomerOrderEditorScreen extends ConsumerStatefulWidget {
@@ -76,6 +79,8 @@ class _OrderForm extends ChangeNotifier {
     version = draft.draftVersion;
     revision = draft.revision;
     doc.replaceLines(draft.lines);
+    // #4996 -- the lines read in the order of their numbers; a line without one is numbered
+    if (doc.numberStep case final step?) doc.startNumbering(step);
   }
 
   /// The draft as the server takes it, or null before a customer is chosen; [namesTerms] while the business keeps
@@ -119,6 +124,12 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
 
   /// Saves the draft; true when the server kept it. Its line identities are read back so the next save keeps them.
   Future<bool> _save(String workspaceId) async {
+    // #4996 -- a refused line number is said under its field; nothing is sent while one stands
+    if (_form.doc.hasNumberProblem) {
+      _form.said = context.l10n.lineNumberFix;
+      return false;
+    }
+    _form.doc.sortByNumber();
     final input = _form.input(context, namesTerms: ref.read(paymentTermProfilesOnProvider));
     if (input == null) return false;
     final commands = ref.read(customerOrderCommandProvider);
@@ -187,6 +198,8 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // #4996 -- the lines are numbered by the business's step from the first frame
+    if (_form.doc.numberStep == null) _form.doc.startNumbering(lineNumberStep(ref.read(activeSettingsProvider)));
     final l10n = context.l10n;
     final id = MoneyViewData.gates(ref).workspace?.id;
     final read = id == null || _isNew || _form.loaded

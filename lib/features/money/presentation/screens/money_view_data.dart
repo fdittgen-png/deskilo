@@ -151,6 +151,9 @@ class MoneyViewData {
   /// #4623 SO2 — sales orders: an accepted quote becomes an order.
   bool get salesOrdersOn => features.contains(WorkspaceFeature.salesOrders);
 
+  /// #4996 — customer quotes: their number series is listed beside the others.
+  bool get customerQuotesOn => features.contains(WorkspaceFeature.customerQuotes);
+
   /// #4561 — goods leave on a delivery of their own: an invoice or a quote offers its goods to deliver.
   bool get goodsDeliveryOn => features.contains(WorkspaceFeature.goodsDelivery);
 

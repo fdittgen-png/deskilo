@@ -16,6 +16,7 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/route_classes.dart';
+import 'package:deskilo/app/route_ownership.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/data/device_prefs.dart';
 import 'package:deskilo/core/demo/data/fake_billing_party_links.dart';
@@ -170,6 +171,9 @@ void main() {
         final empty = <String>[];
         for (final path in _deskRoutes) {
           await _visit(tester, router, path);
+          // #4821 — an address the router sends on (`/events` → the
+          // calendar) names the page it lands on, counted there.
+          if (currentRouteOf(router).path != path) continue;
           final crumbs = _crumbs(tester);
           if (crumbs.isEmpty) continue;
           final titles = _pageTitles(tester, within: _k('desk-page'));

@@ -16,3 +16,7 @@ String monthLabel(BuildContext context, String period) =>
 String invoicePeriodLabel(BuildContext context, Invoice invoice) =>
     invoicePeriodLabelOf(
         Localizations.maybeLocaleOf(context)?.toString(), invoice);
+
+/// The month an invoice covers, or null — see [invoiceMonthOf].
+String? invoiceMonth(BuildContext context, Invoice invoice) =>
+    invoiceMonthOf(Localizations.maybeLocaleOf(context)?.toString(), invoice);

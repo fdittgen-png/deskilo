@@ -70,6 +70,10 @@ class SaveVatFilingFile {
       throw UnsupportedError('no filing file for ${party.countryCode}');
     }
     final contribution = resolution.contribution;
+    // #4938 -- a return is filed in its own currency: a declaration in another is refused, never converted.
+    if (declaration.currency.trim().toUpperCase() != contribution.returnCurrency) {
+      throw const VatFilingFileException(VatFilingFileProblem.currency);
+    }
     final checked = contribution.validate(
       filingContextOf(
         declaration: declaration,

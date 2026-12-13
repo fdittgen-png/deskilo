@@ -37,6 +37,12 @@ List<Widget> _memberMoneyTiles(
       memberId: m.id,
       canSell: p.contains(WorkspacePermission.issueInvoices),
     ), // #1279
+  // #4843 -- the month's allowance left, the booking sheet's figure
+  // (a member's statement: for who reads the finances, as the server's member_statement asks)
+  if (f.contains(WorkspaceFeature.placeBooking) &&
+      !m.isKiosk &&
+      (p.contains(WorkspacePermission.viewFinances) || p.contains(WorkspacePermission.issueInvoices)))
+    MemberAllowanceTile(memberId: m.id),
   // #4718 -- what the member holds of the business's catalogue
   if (f.contains(WorkspaceFeature.useCatalogue) && !m.isKiosk)
     HeldUsesTile(workspaceId: m.workspaceId, memberId: m.id),
