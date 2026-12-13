@@ -1,32 +1,29 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The Demo answers the projects door from memory, with Money's own Demo
-// repositories for the drafts it makes. It is composed where the app is
-// assembled, so the Demo's own files name no projects type.
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart' show Override;
+// The Demo answers the projects door (`project_work_v1`) from memory. The
+// app layer installs it (lib/app/projects_door_wiring.dart), so this file
+// names no projects type.
+import 'money/demo_standalone_invoice_commands.dart';
+import 'money/standalone/demo_standalone_domain.dart';
+import 'purchases/demo_purchases_domain.dart';
 
-import '../core/demo/data/money/demo_standalone_invoice_commands.dart';
-import '../features/money/domain/purchase.dart';
-import '../features/money/domain/standalone_invoice.dart';
-import '../features/money/providers/purchase_providers.dart';
-import '../features/money/providers/standalone_invoice_providers.dart';
-import '../features/projects/providers/project_providers.dart';
+/// One JSON object of the projects door.
+typedef _Row = Map<String, dynamic>;
 
-typedef _Book = ({List<ProjectRow> projects, List<ProjectRow> entries});
+typedef _Book = ({List<_Row> projects, List<_Row> entries});
 
-/// The Demo's projects door, for the Demo scope's overrides.
-final List<Override> demoProjectsFromApp = [
-  projectCommandProvider.overrideWith(_demoProjects),
-];
-
-/// Lives only for this demo scope. Both documents use the same repositories as Money.
-ProjectCommand _demoProjects(Ref ref) {
+/// The Demo's projects door, in memory for this demo scope; its drafts go
+/// through Money's own [sales] and [purchases], as the server's do.
+Future<Map<String, dynamic>> Function(String, String, Map<String, dynamic>)
+demoProjects(
+  StandaloneInvoiceCommands Function() sales,
+  PurchaseRepository Function() purchases,
+) {
   final books = <String, _Book>{};
   return (w, op, data) async {
     final book = books.putIfAbsent(
       w,
-      () => (projects: <ProjectRow>[], entries: <ProjectRow>[]),
+      () => (projects: <_Row>[], entries: <_Row>[]),
     );
     if (op == 'list') {
       return {'projects': book.projects, 'entries': book.entries};
@@ -52,24 +49,19 @@ ProjectCommand _demoProjects(Ref ref) {
       book.entries.remove(e);
       return {};
     }
-    final commands = ref.read(standaloneInvoiceCommandsProvider);
+    final commands = sales();
     if (op == 'draft' && commands is DemoStandaloneInvoiceCommands) {
       return _draft(commands, e);
     }
     if (op != 'bill') throw StateError('Unknown action');
-    await _bill(ref, w, project, e);
+    await _bill(commands, purchases(), w, project, e);
     return {};
   };
 }
 
 /// Adds the entry [data] inside the project's period; [converting] replaces
 /// the scheduled event it was made from.
-void _file(
-  _Book book,
-  ProjectRow project,
-  ProjectRow data, {
-  required bool converting,
-}) {
+void _file(_Book book, _Row project, _Row data, {required bool converting}) {
   final day = data['day'] as String;
   if (day.compareTo(project['starts'] as String) < 0 ||
       project['ends'] != null && day.compareTo(project['ends'] as String) > 0) {
@@ -88,7 +80,7 @@ void _file(
   });
 }
 
-ProjectRow _draft(DemoStandaloneInvoiceCommands commands, ProjectRow e) {
+_Row _draft(DemoStandaloneInvoiceCommands commands, _Row e) {
   final d = commands.drafts[e['invoice']]!;
   return {
     'issued': d.invoiceId,
@@ -104,7 +96,13 @@ ProjectRow _draft(DemoStandaloneInvoiceCommands commands, ProjectRow e) {
 }
 
 /// Makes the sales draft and, with a supplier, the supplier bill of [e].
-Future<void> _bill(Ref ref, String w, ProjectRow project, ProjectRow e) async {
+Future<void> _bill(
+  StandaloneInvoiceCommands sales,
+  PurchaseRepository purchases,
+  String w,
+  _Row project,
+  _Row e,
+) async {
   final entryId = e['id'] as String;
   final timed = e['kind'] == 'Time';
   final minutes = timed ? e['minutes'] as int : 60;
@@ -112,40 +110,36 @@ Future<void> _bill(Ref ref, String w, ProjectRow project, ProjectRow e) async {
   final description = '${project["title"]} · ${e["label"]}';
   final day = DateTime.parse(e['day'] as String);
   if (e['invoice'] == null && e['kind'] != 'Purchase') {
-    final saved = await ref
-        .read(standaloneInvoiceCommandsProvider)
-        .saveDraft(
-          workspaceId: w,
-          draft: StandaloneDraft(
-            subjectMemberId: project['customer'] as String,
-            serviceDate: day,
-            dueOn: day,
-            lines: [
-              StandaloneLine(
-                description: description,
-                quantity: _hours(minutes),
-                unitCode: timed ? 'hour' : 'piece',
-                unitLabel: timed ? 'h' : 'pc',
-                unEceCode: timed ? 'HUR' : 'C62',
-                unitPrice: '${e['sell']}',
-              ),
-            ],
+    final saved = await sales.saveDraft(
+      workspaceId: w,
+      draft: StandaloneDraft(
+        subjectMemberId: project['customer'] as String,
+        serviceDate: day,
+        dueOn: day,
+        lines: [
+          StandaloneLine(
+            description: description,
+            quantity: _hours(minutes),
+            unitCode: timed ? 'hour' : 'piece',
+            unitLabel: timed ? 'h' : 'pc',
+            unEceCode: timed ? 'HUR' : 'C62',
+            unitPrice: '${e['sell']}',
           ),
-        );
+        ],
+      ),
+    );
     e['invoice'] = saved.draftId;
   }
   if (e['supplier'] != null && e['bill'] == null) {
-    e['bill'] = await ref
-        .read(purchaseRepositoryProvider)
-        .saveDraft(
-          w,
-          entryId,
-          PurchaseBillDraft(
-            grossCents: ((e['cost'] as num) * quantity * 100).round(),
-            supplierId: e['supplier'] as String,
-            description: description,
-          ),
-        );
+    e['bill'] = await purchases.saveDraft(
+      w,
+      entryId,
+      PurchaseBillDraft(
+        grossCents: ((e['cost'] as num) * quantity * 100).round(),
+        supplierId: e['supplier'] as String,
+        description: description,
+      ),
+    );
   }
 }
 

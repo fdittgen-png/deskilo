@@ -79,8 +79,8 @@ import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_application_providers.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
-import '../../app/demo_projects_wiring.dart';
 import '../../app/feature_sheets_wiring.dart';
+import '../../app/projects_door_wiring.dart';
 import '../../app/realtime_invalidations.dart';
 import '../../app/recorder_target_wiring.dart';
 import '../../app/shell/desk_navigation.dart';
@@ -144,6 +144,7 @@ import 'data/demo_me_calendar_feed.dart';
 import 'data/demo_me_functions.dart';
 import 'data/demo_me_meetings.dart';
 import 'data/demo_no_backend.dart';
+import 'data/demo_projects.dart';
 import 'data/demo_setup_repository.dart';
 import 'data/demo_till_journal.dart' show demoTillJournalOverrides;
 import 'data/device_prefs.dart' show DemoDevicePrefs;
@@ -265,7 +266,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
       // The repositories. Each of these would otherwise be constructed
       // from `Supabase.instance.client`; inside this scope none of them
       // is, so an external effect is impossible rather than refused.
-      authRepositoryProvider.overrideWithValue(fixture.auth), sessionSourceFromAuth, taskContextFromWorkspace, captureReaderNameFromProfile, enabledFeatureKeysFromWorkspace, ...realtimeWiringFromApp, ...recorderTargetsFromApp, ...featureSheetsFromApp, ...demoProjectsFromApp, // #2495 #4158
+      authRepositoryProvider.overrideWithValue(fixture.auth), sessionSourceFromAuth, taskContextFromWorkspace, captureReaderNameFromProfile, enabledFeatureKeysFromWorkspace, ...realtimeWiringFromApp, ...recorderTargetsFromApp, ...featureSheetsFromApp, ...projectsDoorFromApp(demoProjects), // #2495 #4158
       workbookOriginRepositoryProvider.overrideWithValue(FakeWorkbookOriginRepository()),
       oauthConsentRepositoryProvider.overrideWithValue(FakeOAuthConsentRepository()),
       ...demoAssistantOverrides(fixture), // #3962 — identity, assistants, their requests
