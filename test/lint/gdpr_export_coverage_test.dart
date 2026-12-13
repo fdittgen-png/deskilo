@@ -300,6 +300,7 @@ const Set<String> _exported = {
   'session_bookings', 'session_enrolments', 'session_notices', // #3632 (1080): their sessions and what they were told.
   'session_entitlements', 'session_subscriptions', // #3633 (1081): what they hold.
   'session_notice_choices', 'session_notice_deliveries', // #3639 (1166): which notices they chose, how each reached them.
+  'session_practitioner_engagement_members', // #4352 (1172): the engagements they are linked to as an employee.
 };
 
 Set<String> _tablesWithAMemberColumn() {

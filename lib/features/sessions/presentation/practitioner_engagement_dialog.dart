@@ -100,6 +100,7 @@ class _EngagementDialogState extends ConsumerState<_EngagementDialog> {
             ),
             const FormGap.small(),
             AppChoiceChips<EngagementKind>(
+              key: const ValueKey('practitioner-engagement-kind'),
               choices: [
                 for (final k in EngagementKind.choices)
                   AppChoice(
@@ -150,6 +151,7 @@ class _EngagementDialogState extends ConsumerState<_EngagementDialog> {
       ),
       actions: [
         TextButton(
+          key: const ValueKey('practitioner-engagement-cancel'),
           onPressed: () => Navigator.of(context).pop(),
           child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
         ),
