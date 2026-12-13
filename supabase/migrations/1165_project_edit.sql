@@ -17,7 +17,7 @@
 --     link it when the text is a category's label).
 --   * The other actions keep their meaning: an app that never sends 'update' sees no change.
 
--- restates 1155: 24 of 89 lines change
+-- restates 1155: 13 of 89 lines change
 create or replace function public.project_work_v1(w uuid, op text, data jsonb)
 returns jsonb
 language plpgsql
