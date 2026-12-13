@@ -53,8 +53,8 @@ Future<void> switchWorkspaceFeature(
     value: value,
     needsOptIn: (f) => featureNeedsOptIn(f, assessments: assessments),
   );
-  final alsoOn = plan.alsoOn;
-  if (!await _asked(context, ref, plan, (feature: feature, value: value, enabled: enabled, assessments: assessments))) {
+  final the = (feature: feature, value: value, enabled: enabled, assessments: assessments);
+  if (!await _asked(context, plan, the, onDeclined: () => recordTaskStep(ref, RecorderActions.declineOptIn))) {
     return;
   }
   if (!context.mounted) return;
@@ -130,11 +130,11 @@ Future<void> switchWorkspaceFeature(
   recorded?.resolve(RecorderOutcomes.settingSaved);
   // Naming what else came on: a cascade nobody sees is a surprise the
   // next time they read the list.
-  if (value && alsoOn.isNotEmpty && context.mounted) {
+  if (value && plan.alsoOn.isNotEmpty && context.mounted) {
     AppSnack.info(
       context,
       l10n.featureAlsoEnabled(
-            alsoOn.map((f) => featureName(l10n, f)).join(', '),
+            plan.alsoOn.map((f) => featureName(l10n, f)).join(', '),
           ),
       replace: true,
     );
@@ -179,18 +179,19 @@ Future<bool> _confirmWaiting(
 }
 
 /// The questions a switch asks before it writes: #4876 the switched-on features that wait when it goes off, and
-/// #1851 B the experimental features that need a yes when it goes on. True when the person said yes to each.
+/// #1851 B the experimental features that need a yes when it goes on. True when the person said yes to each;
+/// [onDeclined] runs when the experimental opt-in is refused.
 Future<bool> _asked(
   BuildContext context,
-  WidgetRef ref,
   FeatureSwitchPlan plan,
   ({
     WorkspaceFeature feature,
     bool value,
     Set<WorkspaceFeature> enabled,
     Map<WorkspaceFeature, FeatureAssessment> assessments,
-  }) the,
-) async {
+  }) the, {
+  required VoidCallback onDeclined,
+}) async {
   final (:feature, :value, :enabled, :assessments) = the;
   final l10n = context.l10n;
   if (!value && !await _confirmWaiting(context, feature, enabled)) return false;
@@ -208,6 +209,6 @@ Future<bool> _asked(
         if (f != feature) featureName(l10n, f),
     ],
   );
-  if (!yes && context.mounted) recordTaskStep(ref, RecorderActions.declineOptIn); // #1884
+  if (!yes && context.mounted) onDeclined();
   return yes;
 }
