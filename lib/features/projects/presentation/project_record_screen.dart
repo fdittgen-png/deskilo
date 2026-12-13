@@ -133,9 +133,8 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
   Future<void> _edit(
     String w,
     ProjectKind kind,
-    ProjectBook book,
-    Project project,
-    ProjectContacts contacts, {
+    ProjectEditorScope scope,
+    Project project, {
     ProjectEntry? event,
     bool change = false,
   }) async {
@@ -145,7 +144,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
       workspaceId: w,
       kind: kind,
       day: change ? DateTime.parse(project.starts) : projectEditorDay(kind, today, project),
-      scope: ProjectEditorScope(book: book, contacts: contacts, active: project.id),
+      scope: scope,
       event: event,
       project: change ? project : null,
     );
@@ -194,7 +193,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
       );
     }
     final contacts = watchProjectContacts(ref, w);
-    void edit(ProjectKind kind, {ProjectEntry? event}) => _edit(w, kind, book, project, contacts, event: event);
+    void edit(ProjectKind kind, {ProjectEntry? event}) => _edit(w, kind, ProjectEditorScope(book: book, contacts: contacts, active: project.id), project, event: event);
     return AbsorbPointer(
       absorbing: _busy,
       child: ListView(
@@ -207,7 +206,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
             entries: book.entriesOf(project.id),
             contacts: contacts,
             onAdd: edit,
-            onEdit: () => _edit(w, ProjectKind.project, book, project, contacts, change: true),
+            onEdit: () => _edit(w, ProjectKind.project, ProjectEditorScope(book: book, contacts: contacts, active: project.id), project, change: true),
             actions: ProjectEntryActions(
               logTime: (e) => edit(ProjectKind.time, event: e),
               bill: (e) => _bill(w, e),

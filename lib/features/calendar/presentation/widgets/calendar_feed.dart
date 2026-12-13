@@ -70,14 +70,16 @@ class CalendarFeed extends ConsumerWidget {
     final format = ref.watch(appFormatProvider);
     final byDay = _byDay(page.items);
     final projectsByDay = _byDay(projects);
+    // The days that carry a row or a project's work.
+    final dated = {...byDay.keys, ...projectsByDay.keys};
     // Every covered day when asked; otherwise the days that have items.
     final shown = days == null
-        ? ({...byDay.keys, ...projectsByDay.keys}.toList()..sort())
+        ? (dated.toList()..sort())
         : [
             for (final d in days!)
-              if (byDay.containsKey(d) || projectsByDay.containsKey(d) || !_open(d)) d,
+              if (dated.contains(d) || !_open(d)) d,
           ];
-    if (page.items.isEmpty && projects.isEmpty && page.locked.isEmpty && shown.isEmpty) {
+    if (dated.isEmpty && page.locked.isEmpty && shown.isEmpty) {
       return EmptyState(
         icon: Icons.event_available_outlined,
         title: emptyTitle ??
@@ -115,10 +117,7 @@ class CalendarFeed extends ConsumerWidget {
           // this day." here, orphaned above the "Today" heading, and
           // then again under it: the same sentence twice, the first
           // time attached to nothing.
-          if (!relative &&
-              page.items.isEmpty &&
-              projects.isEmpty &&
-              shown.every((d) => !byDay.containsKey(d)))
+          if (!relative && dated.isEmpty)
             Padding(
               padding: AppSpacing.lgAll,
               child: Text(
@@ -169,7 +168,7 @@ class CalendarFeed extends ConsumerWidget {
                 ],
               ]),
             ),
-            if (relative && !byDay.containsKey(day) && !projectsByDay.containsKey(day))
+            if (relative && !dated.contains(day))
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                 child: Text(
@@ -186,29 +185,34 @@ class CalendarFeed extends ConsumerWidget {
                 coloured: coloured,
                 onTap: () => onOpen(item),
               ),
-            if (projectsByDay[day] case final work?) ...[
-              Padding(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, 0),
-                child: Text(
-                  calendarKindLabel(l10n, CalendarKind.project),
-                  key: ValueKey('calendar-projects-${day.year}-${day.month}-${day.day}'),
-                  style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                ),
-              ),
-              for (final item in work)
-                CalendarItemRow(
-                  key: ValueKey('calendar-feed-calendar-item-row-${item.id}'),
-                  item: item,
-                  memberName: '',
-                  coloured: coloured,
-                  onTap: () => onOpen(item),
-                ),
-            ],
+            ..._projectsSection(l10n, theme, day, projectsByDay[day]),
           ],
         ],
       ),
     );
   }
+
+  /// #5012 — [day]'s Projects section: its heading, then each work as the row a class is; nothing without [work].
+  List<Widget> _projectsSection(AppLocalizations l10n, ThemeData theme, DateTime day, List<CalendarItem>? work) => [
+    if (work != null) ...[
+      Padding(
+        padding: const EdgeInsets.only(left: AppSpacing.lg, top: AppSpacing.sm, right: AppSpacing.lg),
+        child: Text(
+          calendarKindLabel(l10n, CalendarKind.project),
+          key: ValueKey('calendar-projects-${day.year}-${day.month}-${day.day}'),
+          style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+        ),
+      ),
+      for (final item in work)
+        CalendarItemRow(
+          key: ValueKey('calendar-feed-calendar-item-row-${item.id}'),
+          item: item,
+          memberName: '',
+          coloured: coloured,
+          onTap: () => onOpen(item),
+        ),
+    ],
+  ];
 
   /// [items] by the workspace day they fall on, in their order.
   static Map<DateTime, List<CalendarItem>> _byDay(List<CalendarItem> items) {
