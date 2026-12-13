@@ -105,8 +105,10 @@ ProjectRow _draft(DemoStandaloneInvoiceCommands commands, ProjectRow e) {
 
 /// Makes the sales draft and, with a supplier, the supplier bill of [e].
 Future<void> _bill(Ref ref, String w, ProjectRow project, ProjectRow e) async {
+  final entryId = e['id'] as String;
   final timed = e['kind'] == 'Time';
-  final quantity = timed ? (e['minutes'] as int) / 60 : 1;
+  final minutes = timed ? e['minutes'] as int : 60;
+  final quantity = minutes / 60;
   final description = '${project["title"]} · ${e["label"]}';
   final day = DateTime.parse(e['day'] as String);
   if (e['invoice'] == null && e['kind'] != 'Purchase') {
@@ -121,11 +123,11 @@ Future<void> _bill(Ref ref, String w, ProjectRow project, ProjectRow e) async {
             lines: [
               StandaloneLine(
                 description: description,
-                quantity: quantity.toStringAsFixed(6),
+                quantity: _hours(minutes),
                 unitCode: timed ? 'hour' : 'piece',
                 unitLabel: timed ? 'h' : 'pc',
                 unEceCode: timed ? 'HUR' : 'C62',
-                unitPrice: (e['sell'] as num).toStringAsFixed(2),
+                unitPrice: '${e['sell']}',
               ),
             ],
           ),
@@ -137,7 +139,7 @@ Future<void> _bill(Ref ref, String w, ProjectRow project, ProjectRow e) async {
         .read(purchaseRepositoryProvider)
         .saveDraft(
           w,
-          e['id'] as String,
+          entryId,
           PurchaseBillDraft(
             grossCents: ((e['cost'] as num) * quantity * 100).round(),
             supplierId: e['supplier'] as String,
@@ -145,4 +147,12 @@ Future<void> _bill(Ref ref, String w, ProjectRow project, ProjectRow e) async {
           ),
         );
   }
+}
+
+/// [minutes] as hours in decimal text with six places, as the server's
+/// `round(minutes / 60.0, 6)`.
+String _hours(int minutes) {
+  final micro = (minutes * 1000000 / 60).round();
+  final fraction = (micro % 1000000).toString().padLeft(6, '0');
+  return '${micro ~/ 1000000}.$fraction';
 }
