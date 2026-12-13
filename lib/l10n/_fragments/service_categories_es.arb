@@ -87,9 +87,5 @@
         "type": "String"
       }
     }
-  },
-  "serviceCategoriesReadFailed": "No se pudieron leer las categorías de servicios.",
-  "@serviceCategoriesReadFailed": {
-    "description": "service categories: shown under a category picker when the categories could not be read"
   }
 }
