@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.document_lines_numbered(p_workspace_id uuid, p
  SET search_path TO 'public'
 AS $function$
 declare
-  v_step integer := coalesce((public.setting_value(p_workspace_id, 'quotes.line_number_step') #>> '{}')::integer, 10);
+  v_step integer;
   v_seen integer[] := '{}';
   v_max integer := 0;
   v_out jsonb := '[]'::jsonb;
@@ -36,6 +36,9 @@ begin
     if jsonb_typeof(v_one) = 'object' then
       v_no := btrim(coalesce(v_one ->> 'line_no', ''));
       if v_no = '' then
+        -- the step is read only for a line that brings no number: a revision whose lines all carry one, or that has
+        -- none, reads no setting (setting_value refuses a signed-in caller of another business)
+        v_step := coalesce(v_step, (public.setting_value(p_workspace_id, 'quotes.line_number_step') #>> '{}')::integer, 10);
         v_max := v_max + v_step;
         if v_max > 9999 then
           raise exception 'no line number is left' using errcode = 'DKQ06', detail = 'line_' || v_idx || '_line_no_range';
