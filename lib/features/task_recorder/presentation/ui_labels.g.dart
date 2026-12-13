@@ -4787,6 +4787,7 @@ Map<String, _Getter> _part9() => {
   'invoiceMonthResultNone': (l) => l.invoiceMonthResultNone,
   'invoicePageNowCustomer': (l) => l.invoicePageNowCustomer,
   'invoiceRegisterTotal': (l) => l.invoiceRegisterTotal,
+  'invoiceStatusUnverified': (l) => l.invoiceStatusUnverified,
   'invoiceTemplateSaved': (l) => l.invoiceTemplateSaved,
   'invoicingSourceReminders': (l) => l.invoicingSourceReminders,
   'itemGroupParent': (l) => l.itemGroupParent,

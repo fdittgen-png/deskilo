@@ -21145,6 +21145,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Parcialmente pagada · saldo anulado';
 
   @override
+  String get invoiceStatusUnverified => 'Pendiente de verificación';
+
+  @override
   String invoiceSummaryOpen(int count, String amount) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
