@@ -72,6 +72,10 @@
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
   },
+  "numberSequenceNextOnceSaved": "Prochain numéro une fois enregistrée",
+  "@numberSequenceNextOnceSaved": {
+    "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
+  },
   "numberSequenceGapless": "Sans trou — garanti",
   "@numberSequenceGapless": {
     "description": "#925 number sequences: numberSequenceGapless"

@@ -28252,6 +28252,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get numberSequenceNext => 'Nächste Nummer';
 
   @override
+  String get numberSequenceNextOnceSaved => 'Nächste Nummer nach dem Speichern';
+
+  @override
   String get numberSequencePrefix => 'Präfix';
 
   @override

@@ -28298,6 +28298,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get numberSequenceNext => 'Prochain numéro';
 
   @override
+  String get numberSequenceNextOnceSaved =>
+      'Prochain numéro une fois enregistrée';
+
+  @override
   String get numberSequencePrefix => 'Préfixe';
 
   @override
