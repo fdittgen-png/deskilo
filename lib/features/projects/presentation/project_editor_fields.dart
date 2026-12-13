@@ -90,11 +90,11 @@ List<Widget> _projectFields(
   ProjectEditorState editor,
   VoidCallback refresh,
 ) => [
-  _text(editor, ProjectField.category, l10n.projectsFieldCategory),
+  _text(editor, ProjectField.category, l10n.servicesCategory),
   AppDropdownField<String>(
     key: const ValueKey('project-field-customer'),
     fieldKey: ProjectField.customer,
-    label: l10n.projectsFieldCustomer,
+    label: l10n.invoicingColCustomer,
     value: editor.customer,
     items: [
       for (final c in editor.request.scope.contacts.customers.entries)
@@ -138,7 +138,7 @@ Widget _projectPicker(
 ) => AppDropdownField<String>(
   key: const ValueKey('project-field-project'),
   fieldKey: ProjectField.project,
-  label: l10n.projectsFieldProject,
+  label: l10n.projectsKindProject,
   value: editor.project,
   items: [for (final p in editor.request.scope.book.projects) (p.id, p.title)],
   onChanged: (v) {

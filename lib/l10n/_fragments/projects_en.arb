@@ -223,14 +223,6 @@
   "@projectsFieldName": {
     "description": "Label of the field naming a project or a project entry."
   },
-  "projectsFieldCategory": "Category",
-  "@projectsFieldCategory": {
-    "description": "Label of a project's category field."
-  },
-  "projectsFieldCustomer": "Customer",
-  "@projectsFieldCustomer": {
-    "description": "Label of the customer picker of a project."
-  },
   "projectsFieldBudget": "Net sales budget (optional)",
   "@projectsFieldBudget": {
     "description": "Label of a project's optional net sales budget field."
@@ -243,10 +235,6 @@
   "@projectsUnitHours": {
     "description": "Unit of a project's length: hours."
   },
-  "projectsUnitDays": "Days",
-  "@projectsUnitDays": {
-    "description": "Unit of a project's length: days."
-  },
   "projectsUnitWeeks": "Weeks",
   "@projectsUnitWeeks": {
     "description": "Unit of a project's length: weeks."
@@ -258,10 +246,6 @@
   "projectsFieldDuration": "Duration (optional)",
   "@projectsFieldDuration": {
     "description": "Label of a project's optional length field, in the chosen unit."
-  },
-  "projectsFieldProject": "Project",
-  "@projectsFieldProject": {
-    "description": "Label of the project picker of a scheduled event."
   },
   "projectsDate": "Date · {date}",
   "@projectsDate": {

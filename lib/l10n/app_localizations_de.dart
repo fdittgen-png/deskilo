@@ -32051,16 +32051,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsFieldBudget => 'Nettoumsatzbudget (optional)';
 
   @override
-  String get projectsFieldCategory => 'Kategorie';
-
-  @override
   String get projectsFieldCost => 'Lieferant brutto';
 
   @override
   String get projectsFieldCostHourly => 'Lieferant brutto / h';
-
-  @override
-  String get projectsFieldCustomer => 'Kunde';
 
   @override
   String get projectsFieldDuration => 'Dauer (optional)';
@@ -32072,10 +32066,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsFieldMinutes => 'Minuten';
 
   @override
-  String get projectsFieldName => 'Name';
-
-  @override
-  String get projectsFieldProject => 'Projekt';
+  String get projectsFieldName => 'Bezeichnung';
 
   @override
   String get projectsFieldRole => 'Rolle';
@@ -32106,7 +32097,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsKindEvent => 'Termin';
 
   @override
-  String get projectsKindPartner => 'Partner';
+  String get projectsKindPartner => 'Partnerbetrieb';
 
   @override
   String get projectsKindProject => 'Projekt';
@@ -32198,9 +32189,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get projectsUnavailable =>
       'Projekte nicht verfügbar. Prüfen Sie die Aktualisierung des Bereichs und den Zugriff auf Rechnungen.';
-
-  @override
-  String get projectsUnitDays => 'Tage';
 
   @override
   String get projectsUnitHours => 'Stunden';

@@ -31723,16 +31723,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsFieldBudget => 'Net sales budget (optional)';
 
   @override
-  String get projectsFieldCategory => 'Category';
-
-  @override
   String get projectsFieldCost => 'Supplier gross';
 
   @override
   String get projectsFieldCostHourly => 'Supplier gross / h';
-
-  @override
-  String get projectsFieldCustomer => 'Customer';
 
   @override
   String get projectsFieldDuration => 'Duration (optional)';
@@ -31745,9 +31739,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsFieldName => 'Name';
-
-  @override
-  String get projectsFieldProject => 'Project';
 
   @override
   String get projectsFieldRole => 'Role';
@@ -31870,9 +31861,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get projectsUnavailable =>
       'Projects unavailable. Check the workspace update and invoice access.';
-
-  @override
-  String get projectsUnitDays => 'Days';
 
   @override
   String get projectsUnitHours => 'Hours';

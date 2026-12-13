@@ -41663,10 +41663,6 @@
   "@projectsFieldBudget": {
     "description": "Label of a project's optional net sales budget field."
   },
-  "projectsFieldCategory": "Category",
-  "@projectsFieldCategory": {
-    "description": "Label of a project's category field."
-  },
   "projectsFieldCost": "Supplier gross",
   "@projectsFieldCost": {
     "description": "Label of the supplier's gross price of a sale or purchase."
@@ -41674,10 +41670,6 @@
   "projectsFieldCostHourly": "Supplier gross / h",
   "@projectsFieldCostHourly": {
     "description": "Label of the supplier's gross hourly price of billable time."
-  },
-  "projectsFieldCustomer": "Customer",
-  "@projectsFieldCustomer": {
-    "description": "Label of the customer picker of a project."
   },
   "projectsFieldDuration": "Duration (optional)",
   "@projectsFieldDuration": {
@@ -41694,10 +41686,6 @@
   "projectsFieldName": "Name",
   "@projectsFieldName": {
     "description": "Label of the field naming a project or a project entry."
-  },
-  "projectsFieldProject": "Project",
-  "@projectsFieldProject": {
-    "description": "Label of the project picker of a scheduled event."
   },
   "projectsFieldRole": "Role",
   "@projectsFieldRole": {
@@ -41881,10 +41869,6 @@
   "projectsUnavailable": "Projects unavailable. Check the workspace update and invoice access.",
   "@projectsUnavailable": {
     "description": "Shown when the projects could not be read for a reason other than the connection."
-  },
-  "projectsUnitDays": "Days",
-  "@projectsUnitDays": {
-    "description": "Unit of a project's length: days."
   },
   "projectsUnitHours": "Hours",
   "@projectsUnitHours": {

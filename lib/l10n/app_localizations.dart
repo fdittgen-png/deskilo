@@ -50378,12 +50378,6 @@ abstract class AppLocalizations {
   /// **'Net sales budget (optional)'**
   String get projectsFieldBudget;
 
-  /// Label of a project's category field.
-  ///
-  /// In en, this message translates to:
-  /// **'Category'**
-  String get projectsFieldCategory;
-
   /// Label of the supplier's gross price of a sale or purchase.
   ///
   /// In en, this message translates to:
@@ -50395,12 +50389,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Supplier gross / h'**
   String get projectsFieldCostHourly;
-
-  /// Label of the customer picker of a project.
-  ///
-  /// In en, this message translates to:
-  /// **'Customer'**
-  String get projectsFieldCustomer;
 
   /// Label of a project's optional length field, in the chosen unit.
   ///
@@ -50425,12 +50413,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name'**
   String get projectsFieldName;
-
-  /// Label of the project picker of a scheduled event.
-  ///
-  /// In en, this message translates to:
-  /// **'Project'**
-  String get projectsFieldProject;
 
   /// Label of the field naming a partner's role on a project.
   ///
@@ -50638,12 +50620,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Projects unavailable. Check the workspace update and invoice access.'**
   String get projectsUnavailable;
-
-  /// Unit of a project's length: days.
-  ///
-  /// In en, this message translates to:
-  /// **'Days'**
-  String get projectsUnitDays;
 
   /// Unit of a project's length: hours.
   ///

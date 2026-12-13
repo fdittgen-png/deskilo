@@ -31955,16 +31955,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsFieldBudget => 'Presupuesto de ventas netas (opcional)';
 
   @override
-  String get projectsFieldCategory => 'Categoría';
-
-  @override
   String get projectsFieldCost => 'Bruto proveedor';
 
   @override
   String get projectsFieldCostHourly => 'Bruto proveedor / h';
-
-  @override
-  String get projectsFieldCustomer => 'Cliente';
 
   @override
   String get projectsFieldDuration => 'Duración (opcional)';
@@ -31977,9 +31971,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectsFieldName => 'Nombre';
-
-  @override
-  String get projectsFieldProject => 'Proyecto';
 
   @override
   String get projectsFieldRole => 'Función';
@@ -32102,9 +32093,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get projectsUnavailable =>
       'Proyectos no disponibles. Compruebe la actualización del espacio y el acceso a las facturas.';
-
-  @override
-  String get projectsUnitDays => 'Días';
 
   @override
   String get projectsUnitHours => 'Horas';

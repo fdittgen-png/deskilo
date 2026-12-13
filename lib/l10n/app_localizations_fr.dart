@@ -32063,7 +32063,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String projectsDate(String date) {
-    return 'Date · $date';
+    return 'Jour · $date';
   }
 
   @override
@@ -32100,16 +32100,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsFieldBudget => 'Budget de ventes nettes (facultatif)';
 
   @override
-  String get projectsFieldCategory => 'Catégorie';
-
-  @override
   String get projectsFieldCost => 'Brut fournisseur';
 
   @override
   String get projectsFieldCostHourly => 'Brut fournisseur / h';
-
-  @override
-  String get projectsFieldCustomer => 'Client';
 
   @override
   String get projectsFieldDuration => 'Durée (facultatif)';
@@ -32118,13 +32112,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsFieldDurationUnit => 'Unité de durée';
 
   @override
-  String get projectsFieldMinutes => 'Minutes';
+  String get projectsFieldMinutes => 'Nombre de minutes';
 
   @override
   String get projectsFieldName => 'Nom';
-
-  @override
-  String get projectsFieldProject => 'Projet';
 
   @override
   String get projectsFieldRole => 'Rôle';
@@ -32248,9 +32239,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get projectsUnavailable =>
       'Projets indisponibles. Vérifiez la mise à jour de l’espace et l’accès aux factures.';
-
-  @override
-  String get projectsUnitDays => 'Jours';
 
   @override
   String get projectsUnitHours => 'Heures';
