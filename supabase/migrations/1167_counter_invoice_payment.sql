@@ -159,7 +159,6 @@ begin
   if v_done is not null then
     return v_done || jsonb_build_object('replayed', true);
   end if;
-  v_sess := public.counter_payment_session(p_workspace_id, p_till_session_id);
   -- the country first: nothing is numbered and nothing is taken where it is not supported
   v_op := public.counter_require_operation(p_workspace_id, 'settle_invoice');
   perform public.counter_require_operation(p_workspace_id, 'reconcile_tender');
@@ -168,6 +167,7 @@ begin
     perform public.refuse('DKL01', jsonb_build_object('reason', 'journal', 'operation', 'settle_invoice'),
       'a journalled till takes no payment of an invoice yet');
   end if;
+  v_sess := public.counter_payment_session(p_workspace_id, p_till_session_id);
   select * into v_inv from public.invoices i where i.id = p_invoice_id for update;
   if v_inv.id is null or v_inv.workspace_id <> p_workspace_id then
     raise exception 'this invoice is not one of this business' using errcode = 'DKL20';
