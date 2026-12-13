@@ -38,7 +38,7 @@ void main() {
               chosen.add(next);
             }),
             memberLabel: null,
-            onPickMember: () {},
+            onPickMember: (_) {},
             myBookings: false,
             onMyBookings: () {},
             onReset: () {},

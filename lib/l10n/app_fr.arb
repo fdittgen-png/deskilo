@@ -1689,10 +1689,6 @@
   "@biEditorChangeFigure": {
     "description": "#2580 BI report editor"
   },
-  "biEditorChooseFigure": "Choisir un indicateur",
-  "@biEditorChooseFigure": {
-    "description": "#2580 BI report editor"
-  },
   "biEditorClose": "Fermer l’éditeur",
   "@biEditorClose": {
     "description": "#2580 BI report editor"
@@ -5979,7 +5975,7 @@
   "devicePairingRevokeBody": "Cet appareil ne sera plus relié à l'entreprise. Pour l'utiliser à nouveau, reliez-le avec un nouveau code.",
   "devicePairingRevokePendingBody": "Ce terminal garde un paiement non réglé : {amount}, ticket {receipt}, depuis {since}. Une fois retiré, il n'interroge plus Deskilo à ce sujet : vérifiez ce ticket à la caisse. Le retirer quand même ?",
   "devicePairingScanHint": "Présentez le code QR du terminal à la caméra. Pour l'afficher, maintenez le bouton BOOT du terminal 3 secondes.",
-  "devicePairingScanToConnect": "Pour relier cet appareil, scannez son code QR.",
+  "devicePairingScanToConnect": "Le code saisi indique seulement de quel terminal il s'agit. Pour le relier, scannez le code QR affiché sur l'écran du terminal avec la caméra ci-dessus : maintenez le bouton BOOT du terminal 3 secondes pour l'afficher.",
   "devicePairingSeatNoPlace": "Afficheur de place : aucune place choisie",
   "devicePairingSeatOf": "Afficheur de place : {place}",
   "devicePairingStatusPaired": "Connecté",
@@ -5991,7 +5987,7 @@
   "devicePairingTitle": "Appareils",
   "devicePairingType": "Saisir le code",
   "devicePairingTypeHelper": "Les 10 caractères à côté du code QR du terminal, par exemple 3DNGP-UN9CG.",
-  "devicePairingUsbHost": "Ce terminal se connecte en USB, par l'application de l'ordinateur auquel il est branché. Cette connexion est en préparation : aucun code de connexion n'est donné d'ici là, puisque le terminal ne pourrait pas l'utiliser.",
+  "devicePairingUsbHost": "Ce terminal n'a pas de Wi-Fi : il ne peut joindre votre entreprise que par un ordinateur, via son câble USB. Relier un terminal de cette façon n'est pas encore possible : ce terminal ne peut donc pas être ajouté pour l'instant.",
   "devicePairingWithdraw": "Retirer le code",
   "devicePairingWrongFingerprint": "L'empreinte ne correspond pas à cet appareil.",
   "devicesColBoard": "Carte",
@@ -12321,6 +12317,15 @@
   "@invoicingActionRemind": {
     "description": "#3587 a customer line's action: share a reminder"
   },
+  "invoicingAwaitingVerification": "{count, plural, one{{count} facture en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ces montants.} other{{count} factures en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ces montants.}}",
+  "@invoicingAwaitingVerification": {
+    "description": "Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invoicingCaughtUp": "Tout est à jour.",
   "@invoicingCaughtUp": {
     "description": "#3587 To do without entries"
@@ -16402,6 +16407,11 @@
     }
   },
   "overviewTitle": "Vue d'ensemble",
+  "overviewToday": "Aujourd'hui",
+  "overviewTodayAll": "Toutes",
+  "overviewTodayBookings": "Réservations du jour",
+  "overviewTodayNoBookings": "Plus de réservations aujourd'hui.",
+  "overviewTodaySomeone": "Un membre",
   "overviewUnavailable": "Non disponible",
   "overviewUnpinTile": "Désépingler {title}",
   "@overviewUnpinTile": {
@@ -19386,6 +19396,7 @@
   "refusalSessionRoomTaken": "La salle est déjà prise à ce moment-là.",
   "refusalSessionRosterBadgeUnknown": "Ce badge n'est pas reconnu.",
   "refusalSessionRosterClosed": "Les présences de cette séance sont closes.",
+  "refusalSessionRosterMarkedAbsent": "L'équipe vous a noté absent à cette séance : demandez-lui de vous pointer.",
   "refusalSessionRosterNoBooking": "Aucune place n'est réservée dans une séance ouverte en ce moment.",
   "refusalSessionRosterNotBooked": "Cette personne n'a pas de place réservée dans cette séance.",
   "refusalSessionRosterNotFromMe": "Le pointage depuis l'app n'est pas ouvert pour cette séance.",
@@ -22392,6 +22403,8 @@
   "sessionRosterStateNoShow": "N'est pas venu",
   "sessionRosterTitle": "Liste d'appel",
   "sessionRosterUndo": "Annuler",
+  "sessionRosterViaDoor": "Pointé à l'accueil",
+  "sessionRosterViaMe": "Pointé depuis l'app",
   "sessionSaveFailed": "L'enregistrement a échoué.",
   "sessionSubscriptionCancelledFrom": "Résilié à partir du {date}",
   "@sessionSubscriptionCancelledFrom": {
@@ -28170,6 +28183,7 @@
   "tillDayDifferences": "Écart total des tiroirs : {amount}",
   "tillDayHelp": "Réunit les sessions fermées des caisses en un rapport numéroté. Chaque caisse doit d'abord être fermée.",
   "tillDayItem": "{number} · {date}",
+  "tillDayLastClose": "Dernière journée clôturée",
   "tillDayNone": "Aucune journée n'est encore clôturée.",
   "tillDayOpen": "Clôturer la journée",
   "tillDayPaidIn": "Espèces entrées : {amount}",

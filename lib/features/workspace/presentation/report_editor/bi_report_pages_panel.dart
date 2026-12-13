@@ -130,7 +130,7 @@ class BiPagesPanel extends ConsumerWidget {
         Text(l10n.biEditorAddVisual, style: heading),
         _Catalogue(
           enabled: limits.canAddVisual(s.report),
-          onAdd: (type) async {
+          onAdd: (type, button) async {
             if (type == BiVisualType.text) {
               run(
                 (r, p) => biAddVisual(
@@ -143,7 +143,7 @@ class BiPagesPanel extends ConsumerWidget {
               );
               return;
             }
-            final metric = await pickBiMetric(context, biBindableModules(ref));
+            final metric = await pickBiMetric(button, biBindableModules(ref));
             if (metric == null) return;
             run(
               (r, p) =>
@@ -216,7 +216,8 @@ class _Catalogue extends StatelessWidget {
   const _Catalogue({required this.enabled, required this.onAdd});
 
   final bool enabled;
-  final ValueChanged<BiVisualType> onAdd;
+  /// Adds a visual of a type; the button pressed anchors the figure menu.
+  final void Function(BiVisualType type, BuildContext button) onAdd;
 
   static const _icons = {
     BiVisualType.kpi: Icons.pin_outlined,
@@ -235,11 +236,13 @@ class _Catalogue extends StatelessWidget {
       runSpacing: AppSpacing.sm,
       children: [
         for (final MapEntry(key: type, value: icon) in _icons.entries)
-          OutlinedButton.icon(
-            key: ValueKey('bi-add-${type.name}'),
-            icon: Icon(icon),
-            label: Text(biVisualKindLabel(l10n, type)),
-            onPressed: enabled ? () => onAdd(type) : null,
+          Builder(
+            builder: (button) => OutlinedButton.icon(
+              key: ValueKey('bi-add-${type.name}'),
+              icon: Icon(icon),
+              label: Text(biVisualKindLabel(l10n, type)),
+              onPressed: enabled ? () => onAdd(type, button) : null,
+            ),
           ),
       ],
     );

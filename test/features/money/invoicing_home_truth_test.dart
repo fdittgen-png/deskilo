@@ -64,8 +64,12 @@ final _sample = [
 InvoicingHomeData _data({
   Set<InvoicingSource> failed = const {},
   bool creditsKnown = true,
+  List<ToInvoice> toInvoice = const [],
+  bool toInvoicePartial = false,
 }) => InvoicingHomeData(
   receivables: _sample,
+  toInvoice: toInvoice,
+  toInvoicePartial: toInvoicePartial,
   today: _today,
   month: 'November',
   currency: 'CHF',
@@ -106,6 +110,26 @@ Future<void> _pump(
 }
 
 void main() {
+  // #4946 -- some customers of the month could not be read: those read stay usable beside the named gap; a failed read
+  // of the whole list offers none.
+  for (final partial in [true, false]) {
+    testWidgets(partial
+        ? 'an incomplete month keeps the customers it read, beside its Try again'
+        : 'a failed month offers no customer to invoice', (tester) async {
+      await _pump(
+        tester,
+        _data(
+          failed: {InvoicingSource.toInvoice},
+          toInvoice: const [(customerId: 'c9', currency: 'CHF', amountMinor: 5000)],
+          toInvoicePartial: partial,
+        ),
+      );
+      await openInvoicingTodo(tester);
+      expect(find.byKey(const ValueKey('invoicing-failed-toInvoice')), findsOne);
+      expect(find.byKey(const ValueKey('invoicing-todo-invoiceTheMonth')), partial ? findsOne : findsNothing);
+    });
+  }
+
   testWidgets('a failed read of the matches shows no figure, list or action, '
       'and Try again reads it again', (tester) async {
     final retried = <InvoicingSource>[];

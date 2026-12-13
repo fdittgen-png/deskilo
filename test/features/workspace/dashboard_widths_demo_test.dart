@@ -177,7 +177,7 @@ double _gridWidth(double window, double padding) {
 /// Demo's month (said "Not available", never 0), each with that rule's
 /// reason: no confirmed book values tile the month (`kpi_costs_summary`,
 /// 0532), or a share of nothing (no invoice of the month to share among
-/// customers, no bill dated by its supplier, no order delivered yet), or
+/// customers; #4819: the month's bills carry their supplier's date and an order of the month was delivered), or
 /// payables in more than one currency, which the rule never sums (0527,
 /// `currency_mix`: the space holds a licence bill in Swiss francs, #3832).
 /// They are answers, not failures: the analysis page shows each as a figure.
@@ -188,8 +188,6 @@ const _overviewUnknown = {
   'assets.book_depreciation': 'book_coverage_incomplete',
   'finance.contribution_after_depreciation': 'book_coverage_incomplete',
   'customers.concentration': 'nothing_to_share',
-  'vendors.billing_lag': 'nothing_to_share',
-  'vendors.delivery': 'nothing_to_share',
 };
 
 final _overviewFigures = <double, Map<String, String>>{};

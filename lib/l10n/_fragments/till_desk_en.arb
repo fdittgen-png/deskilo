@@ -1,0 +1,6 @@
+{
+  "tillDayLastClose": "Last closed day",
+  "@tillDayLastClose": {
+    "description": "#4795 slice 8: a figure tile of the day close page: the business day closed most recently, its report number below it"
+  }
+}

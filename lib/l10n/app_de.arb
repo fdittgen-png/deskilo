@@ -1689,10 +1689,6 @@
   "@biEditorChangeFigure": {
     "description": "#2580 BI report editor"
   },
-  "biEditorChooseFigure": "Kennzahl wählen",
-  "@biEditorChooseFigure": {
-    "description": "#2580 BI report editor"
-  },
   "biEditorClose": "Editor schließen",
   "@biEditorClose": {
     "description": "#2580 BI report editor"
@@ -5979,7 +5975,7 @@
   "devicePairingRevokeBody": "Dieses Gerät ist dann nicht mehr mit dem Unternehmen verbunden. Um es wieder zu nutzen, verbinden Sie es mit einem neuen Code.",
   "devicePairingRevokePendingBody": "Dieses Terminal hält eine nicht geklärte Zahlung: {amount}, Beleg {receipt}, seit {since}. Entfernt, fragt es Deskilo nicht mehr danach: prüfen Sie diesen Beleg an der Kasse. Trotzdem entfernen?",
   "devicePairingScanHint": "Halten Sie den QR-Code des Terminals vor die Kamera. Um ihn anzuzeigen, halten Sie die BOOT-Taste des Terminals 3 Sekunden gedrückt.",
-  "devicePairingScanToConnect": "Um dieses Gerät zu verbinden, scannen Sie seinen QR-Code.",
+  "devicePairingScanToConnect": "Der eingegebene Code zeigt nur, um welches Terminal es sich handelt. Um es zu verbinden, scannen Sie den QR-Code auf dem Bildschirm des Terminals mit der Kamera oben: Halten Sie dazu die BOOT-Taste des Terminals 3 Sekunden gedrückt.",
   "devicePairingSeatNoPlace": "Platzanzeige: kein Platz gewählt",
   "devicePairingSeatOf": "Platzanzeige: {place}",
   "devicePairingStatusPaired": "Verbunden",
@@ -5991,7 +5987,7 @@
   "devicePairingTitle": "Geräte",
   "devicePairingType": "Code eintippen",
   "devicePairingTypeHelper": "Die 10 Zeichen neben dem QR-Code des Terminals, zum Beispiel 3DNGP-UN9CG.",
-  "devicePairingUsbHost": "Dieses Terminal verbindet sich per USB, über die App auf dem Computer, an den es angeschlossen ist. Diese Verbindung wird gerade gebaut: Bis dahin wird kein Verbindungscode vergeben, da das Terminal ihn nicht verwenden könnte.",
+  "devicePairingUsbHost": "Dieses Terminal hat kein WLAN: Es erreicht Ihr Unternehmen nur über einen Computer, per USB-Kabel. Ein Terminal so zu verbinden ist noch nicht möglich, daher kann dieses Terminal vorerst nicht hinzugefügt werden.",
   "devicePairingWithdraw": "Code zurückziehen",
   "devicePairingWrongFingerprint": "Der Fingerabdruck passt nicht zu diesem Gerät.",
   "devicesColBoard": "Platine",
@@ -12321,6 +12317,15 @@
   "@invoicingActionRemind": {
     "description": "#3587 a customer line's action: share a reminder"
   },
+  "invoicingAwaitingVerification": "{count, plural, one{{count} Rechnung wartet auf Prüfung: Was darauf noch offen ist, ist in diesen Beträgen nicht enthalten.} other{{count} Rechnungen warten auf Prüfung: Was darauf noch offen ist, ist in diesen Beträgen nicht enthalten.}}",
+  "@invoicingAwaitingVerification": {
+    "description": "Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invoicingCaughtUp": "Alles ist erledigt.",
   "@invoicingCaughtUp": {
     "description": "#3587 To do without entries"
@@ -16402,6 +16407,11 @@
     }
   },
   "overviewTitle": "Überblick",
+  "overviewToday": "Heute",
+  "overviewTodayAll": "Alle",
+  "overviewTodayBookings": "Buchungen heute",
+  "overviewTodayNoBookings": "Heute keine weiteren Buchungen.",
+  "overviewTodaySomeone": "Ein Mitglied",
   "overviewUnavailable": "Nicht verfügbar",
   "overviewUnpinTile": "{title} lösen",
   "@overviewUnpinTile": {
@@ -19386,6 +19396,7 @@
   "refusalSessionRoomTaken": "Der Raum ist zu dieser Zeit schon belegt.",
   "refusalSessionRosterBadgeUnknown": "Dieser Ausweis ist nicht bekannt.",
   "refusalSessionRosterClosed": "Die Anwesenheit dieser Sitzung ist abgeschlossen.",
+  "refusalSessionRosterMarkedAbsent": "Das Team hat Sie für diese Sitzung als nicht erschienen vermerkt: Bitten Sie es, Sie einzuchecken.",
   "refusalSessionRosterNoBooking": "Für eine jetzt geöffnete Sitzung ist kein Platz gebucht.",
   "refusalSessionRosterNotBooked": "Diese Person hat in dieser Sitzung keinen gebuchten Platz.",
   "refusalSessionRosterNotFromMe": "Das Einchecken über die App ist für diese Sitzung nicht geöffnet.",
@@ -22392,6 +22403,8 @@
   "sessionRosterStateNoShow": "Nicht erschienen",
   "sessionRosterTitle": "Teilnehmerliste",
   "sessionRosterUndo": "Rückgängig",
+  "sessionRosterViaDoor": "Am Eingang eingecheckt",
+  "sessionRosterViaMe": "Über die App eingecheckt",
   "sessionSaveFailed": "Es konnte nicht gespeichert werden.",
   "sessionSubscriptionCancelledFrom": "Gekündigt ab {date}",
   "@sessionSubscriptionCancelledFrom": {
@@ -28170,6 +28183,7 @@
   "tillDayDifferences": "Gesamtdifferenz der Schubladen: {amount}",
   "tillDayHelp": "Fasst die geschlossenen Sitzungen der Kassen in einem nummerierten Bericht zusammen. Zuerst muss jede Kasse geschlossen sein.",
   "tillDayItem": "{number} · {date}",
+  "tillDayLastClose": "Zuletzt abgeschlossener Tag",
   "tillDayNone": "Es wurde noch kein Tag abgeschlossen.",
   "tillDayOpen": "Tag abschließen",
   "tillDayPaidIn": "Bargeld eingelegt: {amount}",

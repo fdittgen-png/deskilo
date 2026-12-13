@@ -18,9 +18,11 @@ import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/personal_theme.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/kit/retry_notice.dart';
 import '../../../core/ui/kit/status_chip.dart';
+import '../../../l10n/app_localizations.dart';
 import '../application/personal_commitments.dart';
 import '../application/personal_overview.dart';
 import '../domain/personal_commitment.dart';
@@ -182,6 +184,25 @@ class _NextBody extends ConsumerWidget {
     final format = ref.watch(personalFormatProvider);
     final composer = ref.read(myReservationsComposerProvider(query).notifier);
     final commitment = next.commitment;
+    // A place booking is checked in through its composer; #3635 -- a class on the host it was read from, as the
+    // person's own check-in. Null when checked in, else the sentence that says why not.
+    Future<String?> checkIn(PersonalCommitment c) async {
+      if (c.kind != CommitmentKind.session) {
+        try {
+          await composer.checkIn(c.source, c.id);
+          return null;
+        } on Object catch (e, st) {
+          // The host's refusal is said in words; My reservations says why.
+          TraceLogger.instance.log(TraceLevel.info, 'me', 'a place check-in was refused', error: e, stackTrace: st);
+          return l10n.myReservationsActionFailed;
+        }
+      }
+      final host = sessions?.slotOf(c.source)?.source;
+      if (host == null) return l10n.myReservationsActionFailed;
+      final outcome = await ref.read(mySessionCommandsProvider(host)).checkIn(c.businessId, bookingId: c.id);
+      if (outcome is! SessionCommandLost && context.mounted) ref.invalidate(mySessionsComposerProvider(query));
+      return _sessionCheckInWords(l10n, outcome);
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -204,7 +225,7 @@ class _NextBody extends ConsumerWidget {
           _Commitment(
             commitment: commitment,
             format: format,
-            checkIn: composer.checkIn,
+            checkIn: checkIn,
             now: ref.watch(clockProvider).now(),
           )
         else if (next.complete)
@@ -238,7 +259,7 @@ class _Commitment extends StatelessWidget {
   final PersonalCommitment commitment;
   final AppFormat format;
   final DateTime now;
-  final Future<void> Function(String source, String id) checkIn;
+  final Future<String?> Function(PersonalCommitment c) checkIn;
 
   @override
   Widget build(BuildContext context) {
@@ -324,11 +345,11 @@ class _Commitment extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             _NextAction(commitment: c, checkIn: checkIn),
-            if (c.canCheckIn && c.kind != CommitmentKind.session)
+            if (c.canCheckIn)
               TextButton(
                 key: const ValueKey('me-overview-next-details'),
                 style: TextButton.styleFrom(minimumSize: const Size(0, PersonalShellMetrics.minTarget)),
-                onPressed: () => context.go(meDataRoute(view: MeDataView.reservations)),
+                onPressed: () => context.go(_detailsOf(c)),
                 child: Text(l10n.bookingOpenDetails),
               ),
           ],
@@ -344,7 +365,7 @@ class _NextAction extends StatefulWidget {
   const _NextAction({required this.commitment, required this.checkIn});
 
   final PersonalCommitment commitment;
-  final Future<void> Function(String source, String id) checkIn;
+  final Future<String?> Function(PersonalCommitment c) checkIn;
 
   @override
   State<_NextAction> createState() => _NextActionState();
@@ -356,30 +377,17 @@ class _NextActionState extends State<_NextAction> {
   Future<void> _checkIn() async {
     final messenger = ScaffoldMessenger.maybeOf(context);
     final l10n = context.l10n;
-    final c = widget.commitment;
     setState(() => _busy = true);
-    var done = false;
-    try {
-      await widget.checkIn(c.source, c.id);
-      done = true;
-    } on Object catch (e, st) {
-      TraceLogger.instance.log(TraceLevel.info, 'me', 'personal_overview_sections: Object handled', error: e, stackTrace: st);
-      // The host's refusal is said in words; My reservations says why.
-    }
-    messenger?.showSnackBar(SnackBar(
-      content: Text(done
-          ? l10n.myReservationsCheckInDone
-          : l10n.myReservationsActionFailed),
-    ));
+    final refused = await widget.checkIn(widget.commitment);
+    messenger?.showSnackBar(SnackBar(content: Text(refused ?? l10n.myReservationsCheckInDone)));
     if (mounted) setState(() => _busy = false);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    // #3634 -- a class is checked in from its own place (S6); its details are in the person's calendar.
-    final session = widget.commitment.kind == CommitmentKind.session;
-    final open = widget.commitment.canCheckIn && !session;
+    // #3635 -- a class is checked in from here too, while its host opens the check-in.
+    final open = widget.commitment.canCheckIn;
     final me = MeTokens.of(context);
     return FilledButton(
       key: const ValueKey('me-overview-next-action'),
@@ -394,11 +402,23 @@ class _NextActionState extends State<_NextAction> {
           ? null
           : open
               ? _checkIn
-              : () => context.go(session ? MeCalendarEntry.path : meDataRoute(view: MeDataView.reservations)),
+              : () => context.go(_detailsOf(widget.commitment)),
       child: Text(open ? l10n.myReservationsCheckIn : l10n.bookingOpenDetails),
     );
   }
 }
+
+/// Where a commitment's details are: a class's in the person's calendar, a place booking's in My reservations.
+String _detailsOf(PersonalCommitment c) =>
+    c.kind == CommitmentKind.session ? MeCalendarEntry.path : meDataRoute(view: MeDataView.reservations);
+
+/// #3635 -- the sentence a person's check-in to their own class ends with: null when checked in; a refusal in the
+/// sessions' words; an answer that never came said as safe to send again (the same request is resent).
+String? _sessionCheckInWords(AppLocalizations l10n, SessionCommandOutcome outcome) => switch (outcome) {
+  SessionCommandDone() => null,
+  SessionCommandRefused(:final error) => knownRefusalText(l10n, error) ?? l10n.myReservationsActionFailed,
+  SessionCommandLost() => l10n.sessionRosterLost,
+};
 
 /// Nothing booked in the window: one quiet sentence and the one filled
 /// action, which opens the places to book in (the Places tab; its rows

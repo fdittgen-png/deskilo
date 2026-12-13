@@ -8,8 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/kit/choice_menu.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_modules.dart';
 import '../../providers/workspace_providers.dart';
@@ -34,36 +33,18 @@ String biFigureFacts(AppLocalizations l10n, BiModule module) =>
     );
 
 /// Asks which of [modules] to bind; null when the person closes the list.
+/// [context] is the control that asked: at the desk the figures open as a
+/// menu under it, on a phone as a sheet (#4795 slice 7); the control names
+/// the choice, each line says what its figure is.
 Future<String?> pickBiMetric(BuildContext context, List<BiModule> modules) {
-  return showAppSheet<String>(
-    context: context,
-    isScrollControlled: true,
-    showDragHandle: true,
-    builder: (context) {
-      final l10n = context.l10n;
-      return SafeArea(
-        child: ListView(
-          key: const ValueKey('bi-metric-picker'),
-          shrinkWrap: true,
-          padding: const EdgeInsets.only(bottom: AppSpacing.lg),
-          children: [
-            Padding(
-              padding: AppSpacing.gutterH,
-              child: Text(
-                l10n.biEditorChooseFigure,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-            ),
-            for (final m in modules)
-              ListTile(
-                key: ValueKey('bi-metric-${m.id}'),
-                title: Text(biModuleViews[m.id]!.title(l10n)),
-                subtitle: Text(biFigureFacts(l10n, m)),
-                onTap: () => Navigator.of(context).pop(m.id),
-              ),
-          ],
-        ),
-      );
-    },
-  );
+  final l10n = context.l10n;
+  return showChoiceMenu<String>(context, sheetKey: const ValueKey('bi-metric-picker'), [
+    for (final m in modules)
+      MenuChoice<String>(
+        key: ValueKey('bi-metric-${m.id}'),
+        label: biModuleViews[m.id]!.title(l10n),
+        subtitle: biFigureFacts(l10n, m),
+        value: m.id,
+      ),
+  ]);
 }

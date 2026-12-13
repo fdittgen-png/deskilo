@@ -190,4 +190,8 @@ abstract interface class SessionBookingPort {
 
   /// Cancels [bookingId]; a place it frees goes to the first person waiting.
   Future<SessionBookingAnswer> cancel(String workspaceId, {required String requestId, required String bookingId});
+
+  /// #3635 -- the person checks themselves in to their own [bookingId], inside the window the business opens for it
+  /// (`session_check_in_me_v1`, 1097); the answer's state is attended.
+  Future<SessionBookingAnswer> checkIn(String workspaceId, {required String requestId, required String bookingId});
 }

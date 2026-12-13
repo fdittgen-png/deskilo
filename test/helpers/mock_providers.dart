@@ -4,6 +4,7 @@ import 'dart:ui' show Locale;
 
 import 'package:deskilo/app/feature_sheets_wiring.dart';
 import 'package:deskilo/app/member_roles_wiring.dart';
+import 'package:deskilo/app/overview_today_wiring.dart';
 import 'package:deskilo/app/realtime_invalidations.dart';
 import 'package:deskilo/app/recorder_target_wiring.dart';
 import 'package:deskilo/app/shell/desk_navigation.dart';
@@ -771,6 +772,7 @@ List<Override> standardTestOverrides({
               FileShareOutcome.sent,
     ),
     ...memberRolesFromFeatures, // #4690
+    ...overviewTodayFromFeatures, // #4935
     // #4690 step 3 -- the teachers' and suppliers' business links, none asked
     partyLinkRepositoryProvider.overrideWithValue(FakePartyLinkRepository(businesses: const {}, useCode: (_, _) => null)),
   ];
