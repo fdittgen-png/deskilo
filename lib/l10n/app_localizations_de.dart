@@ -31983,6 +31983,239 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profilesTitle => 'Profile';
 
   @override
+  String projectsAddKind(String kind) {
+    return '+ $kind';
+  }
+
+  @override
+  String get projectsAll => 'Alle Projekte';
+
+  @override
+  String get projectsAmount =>
+      'Verwenden Sie einen positiven Betrag mit höchstens zwei Nachkommastellen';
+
+  @override
+  String get projectsButton => 'Projekte';
+
+  @override
+  String get projectsChangeRefused =>
+      'Änderungen konnten nicht bestätigt werden. Prüfen Sie Daten, Berechtigungen und Sätze und aktualisieren Sie dann.';
+
+  @override
+  String get projectsChooseCustomer => 'Wählen Sie einen Kunden';
+
+  @override
+  String get projectsChooseProject => 'Wählen Sie ein Projekt';
+
+  @override
+  String get projectsChooseStart => 'Startzeit wählen';
+
+  @override
+  String get projectsChooseSupplier => 'Wählen Sie einen Lieferanten';
+
+  @override
+  String get projectsContactsPartial =>
+      'Einige Kontakte konnten nicht geladen werden.';
+
+  @override
+  String get projectsCreateBothDrafts => 'Beide Entwürfe erstellen';
+
+  @override
+  String get projectsCreateDraft => 'Entwurf erstellen';
+
+  @override
+  String projectsDate(String date) {
+    return 'Datum · $date';
+  }
+
+  @override
+  String get projectsDraftUnavailable =>
+      'Entwurf nicht verfügbar. Prüfen Sie die ausgestellten Rechnungen.';
+
+  @override
+  String projectsEnd(String date) {
+    return 'Ende · $date';
+  }
+
+  @override
+  String get projectsEndOptional => 'Ende · optional (die Dauer hat Vorrang)';
+
+  @override
+  String projectsEntryLine(
+    String day,
+    String clock,
+    String minutes,
+    String supplier,
+    String sale,
+    String cost,
+  ) {
+    return '$day $clock · $minutes Min.  $supplier\nNettoverkauf $sale · Bruttokosten $cost';
+  }
+
+  @override
+  String projectsEntryTitle(String kind, String label) {
+    return '$kind · $label';
+  }
+
+  @override
+  String get projectsFieldBudget => 'Nettoumsatzbudget (optional)';
+
+  @override
+  String get projectsFieldCost => 'Lieferant brutto';
+
+  @override
+  String get projectsFieldCostHourly => 'Lieferant brutto / h';
+
+  @override
+  String get projectsFieldDuration => 'Dauer (optional)';
+
+  @override
+  String get projectsFieldDurationUnit => 'Einheit der Dauer';
+
+  @override
+  String get projectsFieldMinutes => 'Minuten';
+
+  @override
+  String get projectsFieldName => 'Bezeichnung';
+
+  @override
+  String get projectsFieldRole => 'Rolle';
+
+  @override
+  String get projectsFieldSell => 'Kunde netto';
+
+  @override
+  String get projectsFieldSellHourly => 'Kunde netto / h';
+
+  @override
+  String get projectsFieldSupplier => 'Lieferant · Deskilo oder extern';
+
+  @override
+  String get projectsFieldWorkType => 'Tätigkeit';
+
+  @override
+  String projectsHeaderLine(
+    String customer,
+    String category,
+    String starts,
+    String ends,
+  ) {
+    return '$customer · $category · $starts → $ends';
+  }
+
+  @override
+  String get projectsKindEvent => 'Termin';
+
+  @override
+  String get projectsKindPartner => 'Partnerbetrieb';
+
+  @override
+  String get projectsKindProject => 'Projekt';
+
+  @override
+  String get projectsKindPurchase => 'Einkauf';
+
+  @override
+  String get projectsKindSale => 'Verkauf';
+
+  @override
+  String get projectsKindTime => 'Zeit';
+
+  @override
+  String projectsListLine(
+    String category,
+    String customer,
+    String starts,
+    String ends,
+  ) {
+    return '$category · $customer · $starts → $ends';
+  }
+
+  @override
+  String get projectsLogTime => 'Als abrechenbare Zeit erfassen';
+
+  @override
+  String get projectsNew => 'Neues Projekt';
+
+  @override
+  String get projectsNoValue => '—';
+
+  @override
+  String get projectsOpenEnd => '…';
+
+  @override
+  String get projectsOwnWork => 'Eigene Arbeit';
+
+  @override
+  String projectsProgress(
+    String hours,
+    String plannedHours,
+    String sales,
+    String budget,
+  ) {
+    return 'Zeit $hours / $plannedHours h     Nettoumsatz $sales / $budget';
+  }
+
+  @override
+  String projectsRate(String label, String rate) {
+    return '$label · $rate/h';
+  }
+
+  @override
+  String get projectsRefresh => 'Projekte aktualisieren';
+
+  @override
+  String get projectsRemove => 'Entfernen';
+
+  @override
+  String get projectsRemoveEntry => 'Eintrag entfernen';
+
+  @override
+  String get projectsRemoveEntryTitle => 'Diesen Eintrag entfernen?';
+
+  @override
+  String get projectsRequired => 'Erforderlich';
+
+  @override
+  String get projectsReviewBill => 'Lieferantenrechnung prüfen';
+
+  @override
+  String get projectsReviewInvoice => 'Rechnung prüfen';
+
+  @override
+  String get projectsScheduleEvent => 'Termin planen';
+
+  @override
+  String get projectsShowOnCalendar => 'Im Kalender zeigen (optional)';
+
+  @override
+  String get projectsTimeInvalid => 'Wählen Sie eine gültige Ortszeit';
+
+  @override
+  String projectsTitle(String currency) {
+    return 'Projekte · $currency';
+  }
+
+  @override
+  String get projectsUnavailable =>
+      'Projekte nicht verfügbar. Prüfen Sie die Aktualisierung des Bereichs und den Zugriff auf Rechnungen.';
+
+  @override
+  String get projectsUnitHours => 'Stunden';
+
+  @override
+  String get projectsUnitMonths => 'Monate';
+
+  @override
+  String get projectsUnitWeeks => 'Wochen';
+
+  @override
+  String get projectsUnlimited => '∞';
+
+  @override
+  String get projectsWholeNumber => 'Geben Sie eine positive ganze Zahl ein';
+
+  @override
   String provenanceFromTemplate(String name) {
     return 'Aus Vorlage „$name“';
   }

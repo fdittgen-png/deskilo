@@ -29,6 +29,7 @@ const _ceilings = <String, int>{
   'lib/features/members': 0,
   'lib/features/money': 0,
   'lib/features/plan': 0,
+  'lib/features/projects': 0,
   'lib/features/profile': 0,
   'lib/features/reservations': 2,
   'lib/features/search': 0,

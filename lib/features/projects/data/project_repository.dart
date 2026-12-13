@@ -1,0 +1,118 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The projects of a workspace through `project_work_v1`: the book read, the
+// editor's records filed, an entry billed, removed or its sales draft opened.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+
+import '../domain/project.dart';
+import '../domain/project_dates.dart';
+import '../domain/project_draft.dart';
+import 'project_command.dart';
+
+const _context = 'project_work_v1';
+
+/// Reads and changes the projects of one workspace through [_run].
+class ProjectRepository {
+  const ProjectRepository(this._run);
+
+  final ProjectCommand _run;
+
+  /// Every project and every entry the person may see.
+  Future<ProjectBook> book(String workspace) async {
+    final r = JsonReader.of(
+      await _run(workspace, 'list', {}),
+      context: _context,
+    );
+    return ProjectBook(
+      projects: r.objects('projects', _project),
+      entries: r.objects('entries', _entry),
+    );
+  }
+
+  /// Files a new project.
+  Future<void> create(String workspace, ProjectDraft d) =>
+      _run(workspace, 'create', {
+        'id': d.id,
+        'title': d.title,
+        'category': d.category,
+        'customer': d.customer,
+        'starts': projectDay(d.starts),
+        'ends': d.ends == null ? null : projectDay(d.ends!),
+        'hours': d.hours,
+        'budget': d.budget,
+      });
+
+  /// Files a new entry, or ([converting]) turns the scheduled event with the
+  /// draft's id into the draft's time.
+  Future<void> add(
+    String workspace,
+    ProjectEntryDraft d, {
+    required bool converting,
+  }) => _run(workspace, converting ? 'convert' : 'add', {
+    'id': d.id,
+    'kind': d.kind.wire,
+    'project': d.project,
+    'label': d.label,
+    'day': projectDay(d.day),
+    'at_time': d.atTime?.toUtc().toIso8601String(),
+    'minutes': d.minutes,
+    'supplier': d.supplier,
+    'sell': d.sell,
+    'cost': d.cost,
+  });
+
+  /// Makes the sales draft (and the supplier bill) of [entry].
+  Future<void> bill(String workspace, ProjectEntry entry) =>
+      _run(workspace, 'bill', _key(entry));
+
+  /// Removes [entry], which no document was made from yet.
+  Future<void> remove(String workspace, ProjectEntry entry) =>
+      _run(workspace, 'remove', _key(entry));
+
+  /// The sales draft made from [entry]: the invoice it was issued as, or
+  /// the draft itself for the invoice editor.
+  Future<ProjectDraftOpening> draft(
+    String workspace,
+    ProjectEntry entry,
+  ) async {
+    final row = await _run(workspace, 'draft', _key(entry));
+    return (
+      issued: JsonReader.of(row, context: _context).stringOrNull('issued'),
+      draft: row,
+    );
+  }
+
+  static ProjectRow _key(ProjectEntry e) => {'id': e.id, 'project': e.project};
+
+  static Project _project(JsonReader r) => Project(
+    id: r.string('id'),
+    title: r.string('title'),
+    category: r.stringOr('category'),
+    customer: r.stringOrNull('customer'),
+    starts: r.string('starts'),
+    ends: r.stringOrNull('ends'),
+    hours: r.numOrNull('hours'),
+    budget: r.numOrNull('budget'),
+  );
+
+  static ProjectEntry _entry(JsonReader r) {
+    final wire = r.string('kind');
+    final kind =
+        ProjectKind.fromWire(wire) ??
+        (throw FormatException('$_context: unknown entry kind', wire));
+    return ProjectEntry(
+      id: r.string('id'),
+      project: r.string('project'),
+      kind: kind,
+      label: r.stringOr('label'),
+      day: r.string('day'),
+      minutes: r.intOrNull('minutes') ?? 0,
+      atTime: r.dateTimeOrNull('at_time'),
+      supplier: r.stringOrNull('supplier'),
+      sell: r.numOrNull('sell'),
+      cost: r.numOrNull('cost'),
+      invoice: r.stringOrNull('invoice'),
+      bill: r.stringOrNull('bill'),
+    );
+  }
+}

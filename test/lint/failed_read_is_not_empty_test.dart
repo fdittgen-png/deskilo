@@ -71,6 +71,7 @@ const _ceilings = <String, int>{
   'lib/features/members': 19,
   'lib/features/plan': 0,
   'lib/features/profile': 6,
+  'lib/features/projects': 0,
   'lib/features/reservations': 26,
   'lib/features/search': 0,
   // #4489: the places and items of the groups screen, an item's tags, the

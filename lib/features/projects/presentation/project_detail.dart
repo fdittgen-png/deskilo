@@ -1,0 +1,87 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:flutter/material.dart';
+
+import '../../../core/i18n/format_controller.dart';
+import '../../../core/l10n/context_l10n.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../domain/project.dart';
+import '../domain/project_rules.dart';
+import 'project_contacts.dart';
+import 'project_entry_card.dart';
+import 'project_words.dart';
+
+export 'project_contacts.dart';
+
+/// One open [project]: its customer and period, its figures against its
+/// limits, the kinds of entry [onAdd] adds, and its [entries].
+class ProjectDetail extends StatelessWidget {
+  const ProjectDetail({
+    super.key,
+    required this.project,
+    required this.entries,
+    required this.contacts,
+    required this.onAdd,
+    required this.actions,
+  });
+
+  final Project project;
+  final List<ProjectEntry> entries;
+  final ProjectContacts contacts;
+  final ValueChanged<ProjectKind> onAdd;
+  final ProjectEntryActions actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final parts = projectLineParts(l10n, project, contacts.customers);
+    final minutes = projectMinutes(entries);
+    final format = appFormatOf(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(project.title, style: Theme.of(context).textTheme.headlineSmall),
+        Text(
+          l10n.projectsHeaderLine(
+            parts.customer,
+            project.category,
+            project.starts,
+            parts.ends,
+          ),
+        ),
+        SizedBox(
+          width: double.infinity,
+          child: Card(
+            child: Padding(
+              padding: AppSpacing.mdAll,
+              child: Text(
+                l10n.projectsProgress(
+                  format.number(minutes / 60, decimals: 2),
+                  project.hours?.toString() ?? l10n.projectsUnlimited,
+                  format.number(projectNetSales(entries), decimals: 2),
+                  project.budget?.toString() ?? l10n.projectsUnlimited,
+                ),
+              ),
+            ),
+          ),
+        ),
+        Wrap(
+          spacing: AppSpacing.xs,
+          children: [
+            for (final kind in ProjectKind.added)
+              ActionChip(
+                key: ValueKey('project-add-${kind.name}'),
+                label: Text(l10n.projectsAddKind(projectKindName(l10n, kind))),
+                onPressed: () => onAdd(kind),
+              ),
+          ],
+        ),
+        for (final e in entries)
+          ProjectEntryCard(
+            entry: e,
+            supplier: contacts.suppliers[e.supplier],
+            actions: actions,
+          ),
+      ],
+    );
+  }
+}

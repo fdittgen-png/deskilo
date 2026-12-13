@@ -50269,6 +50269,400 @@ abstract class AppLocalizations {
   /// **'Profiles'**
   String get profilesTitle;
 
+  /// Chip that adds an entry of a kind (time, sale, purchase, partner) to the open project.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {kind}'**
+  String projectsAddKind(String kind);
+
+  /// Button that leaves the open project and shows the list of all projects.
+  ///
+  /// In en, this message translates to:
+  /// **'All projects'**
+  String get projectsAll;
+
+  /// Shown under a project amount field whose value is not a positive amount with up to two decimals.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a positive amount with up to two decimals'**
+  String get projectsAmount;
+
+  /// Projects button on the calendar and the quotes list; opens the freelance projects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get projectsButton;
+
+  /// Shown when a project change was not confirmed by the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not confirm changes. Check dates, permissions and rates, then refresh.'**
+  String get projectsChangeRefused;
+
+  /// Shown under the customer picker of a project when none is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a customer'**
+  String get projectsChooseCustomer;
+
+  /// Shown under the project picker of an event when none is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a project'**
+  String get projectsChooseProject;
+
+  /// Button choosing the start time of a scheduled event.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose start time'**
+  String get projectsChooseStart;
+
+  /// Shown under the supplier picker of a purchase or partner when none is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a supplier'**
+  String get projectsChooseSupplier;
+
+  /// Shown above the projects when the customers or suppliers could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Some contacts could not be loaded.'**
+  String get projectsContactsPartial;
+
+  /// Button that makes the sales draft and the supplier bill draft of a project entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Create both drafts'**
+  String get projectsCreateBothDrafts;
+
+  /// Button that makes the draft document of a project entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Create draft'**
+  String get projectsCreateDraft;
+
+  /// Button showing and changing the day of a project or an entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Date · {date}'**
+  String projectsDate(String date);
+
+  /// Shown when the draft of a project entry could not be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft unavailable. Check issued invoices.'**
+  String get projectsDraftUnavailable;
+
+  /// Button showing and changing the last day of a project.
+  ///
+  /// In en, this message translates to:
+  /// **'End · {date}'**
+  String projectsEnd(String date);
+
+  /// Button choosing a project's last day while none is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'End · optional (duration takes priority)'**
+  String get projectsEndOptional;
+
+  /// Details of a project entry: day, time, minutes and supplier, then its net sale and gross cost on a second line.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} {clock} · {minutes} min  {supplier}\nNet sale {sale} · Gross cost {cost}'**
+  String projectsEntryLine(
+    String day,
+    String clock,
+    String minutes,
+    String supplier,
+    String sale,
+    String cost,
+  );
+
+  /// Title of a project entry: its kind and its name.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} · {label}'**
+  String projectsEntryTitle(String kind, String label);
+
+  /// Label of a project's optional net sales budget field.
+  ///
+  /// In en, this message translates to:
+  /// **'Net sales budget (optional)'**
+  String get projectsFieldBudget;
+
+  /// Label of the supplier's gross price of a sale or purchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier gross'**
+  String get projectsFieldCost;
+
+  /// Label of the supplier's gross hourly price of billable time.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier gross / h'**
+  String get projectsFieldCostHourly;
+
+  /// Label of a project's optional length field, in the chosen unit.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration (optional)'**
+  String get projectsFieldDuration;
+
+  /// Label of the picker of the unit a project's length is given in.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration unit'**
+  String get projectsFieldDurationUnit;
+
+  /// Label of the minutes field of time or an event.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get projectsFieldMinutes;
+
+  /// Label of the field naming a project or a project entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get projectsFieldName;
+
+  /// Label of the field naming a partner's role on a project.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get projectsFieldRole;
+
+  /// Label of the customer's net price of a sale.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer net'**
+  String get projectsFieldSell;
+
+  /// Label of the customer's net hourly price of billable time.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer net / h'**
+  String get projectsFieldSellHourly;
+
+  /// Label of the supplier picker of a project entry; the supplier is a Deskilo member or an external one.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier · Deskilo or external'**
+  String get projectsFieldSupplier;
+
+  /// Label of the field naming the kind of work of billable time.
+  ///
+  /// In en, this message translates to:
+  /// **'Work type'**
+  String get projectsFieldWorkType;
+
+  /// Line under an open project's title: its customer, category and period.
+  ///
+  /// In en, this message translates to:
+  /// **'{customer} · {category} · {starts} → {ends}'**
+  String projectsHeaderLine(
+    String customer,
+    String category,
+    String starts,
+    String ends,
+  );
+
+  /// Kind of project entry: a scheduled event.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get projectsKindEvent;
+
+  /// Kind of project entry: a partner (supplier) working on the project.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get projectsKindPartner;
+
+  /// Kind of record: a project (editor title).
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get projectsKindProject;
+
+  /// Kind of project entry: a purchase from a supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase'**
+  String get projectsKindPurchase;
+
+  /// Kind of project entry: a sale to the customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale'**
+  String get projectsKindSale;
+
+  /// Kind of project entry: billable working time.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get projectsKindTime;
+
+  /// A project's line in the list: its category, customer and period.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} · {customer} · {starts} → {ends}'**
+  String projectsListLine(
+    String category,
+    String customer,
+    String starts,
+    String ends,
+  );
+
+  /// Button that turns a scheduled event into billable time.
+  ///
+  /// In en, this message translates to:
+  /// **'Log as billable time'**
+  String get projectsLogTime;
+
+  /// Button that opens the editor of a new project.
+  ///
+  /// In en, this message translates to:
+  /// **'New project'**
+  String get projectsNew;
+
+  /// Stands for a value a project or entry does not have (no customer, no price).
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get projectsNoValue;
+
+  /// Stands for the end of a project that has no end date.
+  ///
+  /// In en, this message translates to:
+  /// **'…'**
+  String get projectsOpenEnd;
+
+  /// Choice of the supplier picker meaning no supplier: the person's own work.
+  ///
+  /// In en, this message translates to:
+  /// **'Own work'**
+  String get projectsOwnWork;
+
+  /// An open project's figures: logged hours against planned hours, net sales against the budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Time {hours} / {plannedHours} h     Net sales {sales} / {budget}'**
+  String projectsProgress(
+    String hours,
+    String plannedHours,
+    String sales,
+    String budget,
+  );
+
+  /// Chip offering a rate already used on the project: the kind of work and its hourly price.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} · {rate}/h'**
+  String projectsRate(String label, String rate);
+
+  /// Tooltip of the button that reads the projects again.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh projects'**
+  String get projectsRefresh;
+
+  /// Button that confirms removing a project entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get projectsRemove;
+
+  /// Tooltip of the button that removes a project entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove entry'**
+  String get projectsRemoveEntry;
+
+  /// Question before a project entry is removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this entry?'**
+  String get projectsRemoveEntryTitle;
+
+  /// Shown under a project field that must be filled.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get projectsRequired;
+
+  /// Button that opens the supplier bill made from a project entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Review supplier bill'**
+  String get projectsReviewBill;
+
+  /// Button that opens the sales invoice made from a project entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Review invoice'**
+  String get projectsReviewInvoice;
+
+  /// Button that opens the editor of a scheduled event on a project.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule event'**
+  String get projectsScheduleEvent;
+
+  /// Button choosing the optional start time that shows billable time on the calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on calendar (optional)'**
+  String get projectsShowOnCalendar;
+
+  /// Shown when the chosen start time is missing or does not exist on that day in the workspace's time zone.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a valid local time'**
+  String get projectsTimeInvalid;
+
+  /// Title of the projects page; currency is the workspace's currency code.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects · {currency}'**
+  String projectsTitle(String currency);
+
+  /// Shown when the projects could not be read for a reason other than the connection.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects unavailable. Check the workspace update and invoice access.'**
+  String get projectsUnavailable;
+
+  /// Unit of a project's length: hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get projectsUnitHours;
+
+  /// Unit of a project's length: months.
+  ///
+  /// In en, this message translates to:
+  /// **'Months'**
+  String get projectsUnitMonths;
+
+  /// Unit of a project's length: weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks'**
+  String get projectsUnitWeeks;
+
+  /// Stands for a project limit (hours, budget) that was not set.
+  ///
+  /// In en, this message translates to:
+  /// **'∞'**
+  String get projectsUnlimited;
+
+  /// Shown under a project field that needs a positive whole number.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a positive whole number'**
+  String get projectsWholeNumber;
+
   /// #1307 S4 provenance chip
   ///
   /// In en, this message translates to:

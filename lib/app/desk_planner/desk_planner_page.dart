@@ -4,7 +4,6 @@
 // columns and the hours down, read from the sessions the timetable made. The week and the columns are the address
 // (`/calendar?board=sessions&day=…&cols=…`); the keys T and ← → come from the registry the place calendar uses, N plans a
 // new class. The week is edited into the business's draft (desk_planner_edits.dart) and published from the panel beside it.
-import '../../features/projects/projects.dart' show ProjectButton;
 import 'package:deskilo/features/reservations/presentation/resource_agenda.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter/material.dart';
@@ -28,6 +27,7 @@ import '../../core/ui/calendar/period_button.dart';
 import '../../core/ui/loading_view.dart';
 import '../../features/money/domain/service_item.dart';
 import '../../features/money/providers/money_providers.dart' show allServicesProvider;
+import '../../features/projects/presentation/project_button.dart';
 import '../../features/sessions/domain/room_booked_span.dart';
 import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_plan.dart';

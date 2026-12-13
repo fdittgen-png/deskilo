@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// What the projects editor files. Amounts stay the decimal text the person
+// typed (point-separated); the server reads them as numbers.
+import 'project.dart';
+
+/// A new project.
+class ProjectDraft {
+  const ProjectDraft({
+    required this.id,
+    required this.title,
+    required this.category,
+    required this.customer,
+    required this.starts,
+    this.ends,
+    this.hours,
+    this.budget,
+  });
+
+  final String id, title, category;
+  final String? customer;
+  final DateTime starts;
+  final DateTime? ends;
+  final int? hours;
+  final String? budget;
+}
+
+/// A new entry on a project, or the time a scheduled event becomes (its
+/// [id] then is the event's).
+class ProjectEntryDraft {
+  const ProjectEntryDraft({
+    required this.id,
+    required this.kind,
+    required this.project,
+    required this.label,
+    required this.day,
+    required this.minutes,
+    this.atTime,
+    this.supplier,
+    this.sell,
+    this.cost,
+  });
+
+  final String id, label;
+  final ProjectKind kind;
+  final String? project;
+  final DateTime day;
+  final int minutes;
+  final DateTime? atTime;
+  final String? supplier, sell, cost;
+}
+
+/// The sales draft of an entry: [issued] is its invoice once it was issued;
+/// [draft] is the draft as the invoice editor opens it otherwise.
+typedef ProjectDraftOpening = ({String? issued, Map<String, dynamic> draft});
