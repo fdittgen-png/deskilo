@@ -38,7 +38,7 @@ alter table public.counter_country_operations add constraint counter_country_ope
 insert into public.counter_country_operations
   (country_code, operation, regime, specification, specification_version, effective_from, adapter, evidence, outcome, reason, confirmed)
 select o.country_code, 'settle_invoice', o.regime, o.specification, o.specification_version, o.effective_from, o.adapter,
-       case when o.outcome = 'supported' then 'pgTAP 759 (a payment at the till settles an invoice and adds no revenue)' else o.evidence end,
+       case when o.outcome = 'supported' then 'pgTAP 761 (a payment at the till settles an invoice and adds no revenue)' else o.evidence end,
        o.outcome, o.reason, false
   from public.counter_country_operations o
  where o.operation = 'issue_receipt' and o.country_code not in ('DE', 'FR');

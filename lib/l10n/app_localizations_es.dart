@@ -34509,6 +34509,26 @@ class AppLocalizationsEs extends AppLocalizations {
       'Aquí no se pueden vender ni recuperar mercancías: el libro de mercancías está desactivado, o no hay un lugar de donde tomarlas o donde devolverlas.';
 
   @override
+  String get refusalCounterInvoiceAboveDue =>
+      'El importe supera lo pendiente de esta factura. No se ha cobrado nada.';
+
+  @override
+  String get refusalCounterInvoiceClosed =>
+      'Esta factura está anulada o saldada por otra factura. No se ha cobrado nada.';
+
+  @override
+  String get refusalCounterInvoiceCurrency =>
+      'Esta factura está en otra moneda que la de la caja. No se ha cobrado nada.';
+
+  @override
+  String get refusalCounterInvoiceNothingDue =>
+      'Ya no hay nada pendiente en esta factura. No se ha cobrado nada.';
+
+  @override
+  String get refusalCounterInvoiceOther =>
+      'Esta factura no es de esta empresa. No se ha cobrado nada.';
+
+  @override
   String get refusalCounterNotOpen =>
       'Este ticket ya no es un borrador abierto, o ya se emitió un ticket para la misma venta.';
 
@@ -50540,6 +50560,57 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillPayCash => 'Cobrar en efectivo';
+
+  @override
+  String tillPayInvoiceAboveDue(String due) {
+    return 'Es más de lo pendiente ($due).';
+  }
+
+  @override
+  String get tillPayInvoiceAmountBad => 'Escriba el importe pagado.';
+
+  @override
+  String get tillPayInvoiceAmountHelper =>
+      'Como máximo lo pendiente; el resto sigue pendiente.';
+
+  @override
+  String get tillPayInvoiceChoose => 'Elija la factura.';
+
+  @override
+  String tillPayInvoiceDone(String number, String due) {
+    return 'Recibo $number. Pendiente: $due.';
+  }
+
+  @override
+  String get tillPayInvoiceIntro =>
+      'El cliente paga una factura ya emitida. No es una venta nueva: la factura se salda por lo pagado y el resto sigue pendiente.';
+
+  @override
+  String get tillPayInvoiceNone => 'Ninguna factura está pendiente.';
+
+  @override
+  String get tillPayInvoiceOpen => 'Pagar una factura';
+
+  @override
+  String tillPayInvoicePaid(String number) {
+    return 'Recibo $number. La factura está pagada.';
+  }
+
+  @override
+  String tillPayInvoiceRow(String number, String customer, String due) {
+    return '$number · $customer · $due pendiente';
+  }
+
+  @override
+  String get tillPayInvoiceStart => 'Cobrar';
+
+  @override
+  String get tillPayInvoiceTender => 'Pagado con';
+
+  @override
+  String tillPayInvoiceWaits(String number) {
+    return 'Recibo $number. El pago espera su validación.';
+  }
 
   @override
   String tillPieceTwice(String code) {

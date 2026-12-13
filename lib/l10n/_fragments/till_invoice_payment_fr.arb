@@ -1,0 +1,21 @@
+{
+  "@@locale": "fr",
+  "tillPayInvoiceOpen": "Payer une facture",
+  "tillPayInvoiceIntro": "Le client paie une facture déjà émise. Ce n'est pas une nouvelle vente : la facture est réglée de ce qui est payé, le reste reste dû.",
+  "tillPayInvoiceNone": "Aucune facture n'est encore due.",
+  "tillPayInvoiceRow": "{number} · {customer} · {due} dû",
+  "tillPayInvoiceAmountHelper": "Au plus ce qui reste dû ; le reste reste dû.",
+  "tillPayInvoiceTender": "Payé par",
+  "tillPayInvoiceStart": "Encaisser",
+  "tillPayInvoiceDone": "Ticket {number}. Reste dû : {due}.",
+  "tillPayInvoicePaid": "Ticket {number}. La facture est payée.",
+  "tillPayInvoiceWaits": "Ticket {number}. Le paiement attend sa validation.",
+  "tillPayInvoiceAmountBad": "Saisissez le montant payé.",
+  "tillPayInvoiceAboveDue": "C'est plus que ce qui reste dû ({due}).",
+  "tillPayInvoiceChoose": "Choisissez la facture.",
+  "refusalCounterInvoiceNothingDue": "Plus rien n'est dû sur cette facture. Rien n'a été encaissé.",
+  "refusalCounterInvoiceAboveDue": "Le montant dépasse ce qui reste dû sur cette facture. Rien n'a été encaissé.",
+  "refusalCounterInvoiceOther": "Cette facture n'est pas de cette entreprise. Rien n'a été encaissé.",
+  "refusalCounterInvoiceClosed": "Cette facture est annulée ou réglée par une autre facture. Rien n'a été encaissé.",
+  "refusalCounterInvoiceCurrency": "Cette facture est dans une autre devise que celle de la caisse. Rien n'a été encaissé."
+}

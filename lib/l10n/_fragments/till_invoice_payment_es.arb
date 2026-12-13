@@ -1,0 +1,21 @@
+{
+  "@@locale": "es",
+  "tillPayInvoiceOpen": "Pagar una factura",
+  "tillPayInvoiceIntro": "El cliente paga una factura ya emitida. No es una venta nueva: la factura se salda por lo pagado y el resto sigue pendiente.",
+  "tillPayInvoiceNone": "Ninguna factura está pendiente.",
+  "tillPayInvoiceRow": "{number} · {customer} · {due} pendiente",
+  "tillPayInvoiceAmountHelper": "Como máximo lo pendiente; el resto sigue pendiente.",
+  "tillPayInvoiceTender": "Pagado con",
+  "tillPayInvoiceStart": "Cobrar",
+  "tillPayInvoiceDone": "Recibo {number}. Pendiente: {due}.",
+  "tillPayInvoicePaid": "Recibo {number}. La factura está pagada.",
+  "tillPayInvoiceWaits": "Recibo {number}. El pago espera su validación.",
+  "tillPayInvoiceAmountBad": "Escriba el importe pagado.",
+  "tillPayInvoiceAboveDue": "Es más de lo pendiente ({due}).",
+  "tillPayInvoiceChoose": "Elija la factura.",
+  "refusalCounterInvoiceNothingDue": "Ya no hay nada pendiente en esta factura. No se ha cobrado nada.",
+  "refusalCounterInvoiceAboveDue": "El importe supera lo pendiente de esta factura. No se ha cobrado nada.",
+  "refusalCounterInvoiceOther": "Esta factura no es de esta empresa. No se ha cobrado nada.",
+  "refusalCounterInvoiceClosed": "Esta factura está anulada o saldada por otra factura. No se ha cobrado nada.",
+  "refusalCounterInvoiceCurrency": "Esta factura está en otra moneda que la de la caja. No se ha cobrado nada."
+}

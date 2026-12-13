@@ -66,6 +66,11 @@ Corrections and money back, each its own command: `counter_receipt_correct_v1(ws
 | DKL09 | the versioned reader met a version it does not know | none |
 | DKL10 | the draft's revision moved | none |
 | DKL11 | a card authorization is unknown, already settled, or does not wait for a reconciliation | none |
+| DKL18 | a payment of an invoice: nothing is due on it (#4970) | none |
+| DKL19 | a payment of an invoice: the amount is more than what is due | JSON `{due_minor}` |
+| DKL20 | a payment of an invoice: the invoice is not one of this business | none |
+| DKL21 | a payment of an invoice: it is cancelled, or settled by another | plain text: `voided`, `settled` |
+| DKL22 | a payment of an invoice: it is in another currency than the business | none |
 | DKN01 | not allowed | none |
 | DKG01 | counter receipts are off in this business | none |
 
@@ -135,3 +140,31 @@ A sale already received (same `request_id`, same content) answers its first resu
 ### 7.5 Refusal
 
 DKL16: a request id, or a sequence number of the same device, already holds another sale. DKL12: the session is closed (the whole call). DKL02: a sale's cash is out of its bounds. DKG01 when `counterOfflineCash` is off.
+
+## 8. A payment of an invoice at the till (#4970, 1169)
+
+`counter_invoice_payment_v1(p_workspace_id, p_request_id, p_till_session_id, p_invoice_id, p_amount_minor, p_tenders)` makes a
+finalized receipt of kind `payment`: `source_kind = 'invoice'`, `source_ref` = the invoice, no lines, no stock, `total_minor`
+the amount and `tax_minor` 0. It credits the invoice's customer (a ledger credit, allocation `explicit`) and settles the invoice
+by that much through `match_invoice_part` (`exact` when the amount is what is due, else `under_accepted`). A payment whose
+tenders are all cash is confirmed at once; any other tender waits for the business's `invoice_payment` validation.
+
+- **No revenue.** Every revenue reader counts `kind = 'sale'` only: the day close, the period close, the French journal's
+  sales totals and the German TSE amounts leave a payment out. The drawer (`counter_session_cash`) counts its cash as
+  `cash_invoice_payments_minor` and in `expected_minor`.
+- **One receipt per payment.** Each partial payment is its own receipt with its own number; the same request id is a replay
+  (`replayed: true`) that credits nothing twice.
+- **Country.** The operation `settle_invoice` follows `issue_receipt` where no fiscal chain applies. Germany and France refuse
+  it (DKL01) until the payment is signed (#5016) or journalled (#5017); a business with `counterIscaFr` refuses it too.
+- **Refusals**, before a number is drawn: DKL02 (shape), DKL12 (no open session), DKL01, DKL18–DKL22, DKL06 (tenders: cash or
+  other, adding up to the amount exactly).
+- **Answer**: `{receipt_id, number, currency, invoice_id, paid_minor, due_after_minor, replayed}` (amounts as text).
+- **Frozen document**: `kind: "payment"`, `settles: {invoice_id, invoice_number, due_before_minor, paid_minor, due_after_minor,
+  ledger_id, event_id}`, `totals: {total_minor, tax_minor}`.
+
+`counter_invoice_payment_reverse_v1(p_workspace_id, p_request_id, p_till_session_id, p_receipt_id, p_reason)` reverses one
+payment, once: it needs `recordOutgoingPayments` and an open session (the current one: a closed day is never changed), removes
+the invoice's part (what is due reopens), drops the credit, and writes a receipt of kind `payment` that corrects it, with the
+same tenders paid back out of the drawer. It adds no revenue. Refusals: DKN01, DKL02, DKL04 (not a payment, or reversed
+already), DKL12, DKL01.
+

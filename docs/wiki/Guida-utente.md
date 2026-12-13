@@ -3654,6 +3654,27 @@ Per venderlo **A prezzo**, tocchi questa scelta e digiti l'**Importo richiesto**
 
 **Incassare in contanti** chiede i **Contanti dati**; le banconote proposte sono calcolate dalla valuta, e **Importo esatto** prende il totale. Un importo inferiore al totale è rifiutato prima di inviare qualsiasi cosa. La cassa indica poi il resto da dare, e **Cliente successivo** apre un carrello vuoto. Quando il pagamento con carta è configurato, **Incassare con carta** paga lo stesso carrello con carta.
 
+<!-- anchor: user.money.till.invoice -->
+### Pagare una fattura
+
+**Destinatari:** Amministratore · Proprietario
+
+Un cliente paga alla cassa una fattura già emessa. Non è una nuova vendita: la fattura viene saldata per quanto pagato.
+
+**Passaggi**
+
+1. In **Cassa**, tocchi **Pagare una fattura**.
+2. Scelga la **Fattura**: la cassa elenca quelle ancora dovute, del cliente della vendita se indicato.
+3. Inserisca l'**Importo** pagato, al massimo quanto ancora dovuto, e scelga **Pagato con**.
+4. Tocchi **Incassare**: la cassa indica lo scontrino e quanto resta dovuto.
+
+**Da sapere**
+
+- Un pagamento è uno scontrino a sé e non aggiunge incassi di vendita: la chiusura del giorno lo conta nel cassetto, non nelle vendite.
+- Ogni pagamento parziale ha il proprio scontrino; la fattura è pagata quando raggiungono il dovuto.
+- Un pagamento in contanti è confermato subito; uno pagato diversamente attende la convalida, come ogni pagamento.
+- Non ancora in Francia né in Germania: la cassa lo dice e non viene incassato nulla.
+
 <!-- anchor: user.money.till-printer -->
 ### Stampare lo scontrino e aprire il cassetto
 

@@ -163,6 +163,7 @@
   "user.money.till.keys": "Teclas rápidas",
   "user.money.till.weighed": "Artículos pesados",
   "user.money.till.pay": "Cobrar en efectivo",
+  "user.money.till.invoice": "Pagar una factura",
   "user.money.till-printer": "Imprimir el tique y abrir el cajón",
   "user.money.till-drawer": "Abrir la caja, contar y cerrar",
   "user.money.till-drawer.open": "Abrir la caja",
