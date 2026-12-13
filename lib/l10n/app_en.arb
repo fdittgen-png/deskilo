@@ -48883,10 +48883,6 @@
   "@serviceCategoriesEmpty": {
     "description": "#4529 service categories: serviceCategoriesEmpty"
   },
-  "serviceCategoriesReadFailed": "The service categories could not be read.",
-  "@serviceCategoriesReadFailed": {
-    "description": "service categories: shown under a category picker when the categories could not be read"
-  },
   "serviceCategoriesSubtitle": "The categories the services are listed under",
   "@serviceCategoriesSubtitle": {
     "description": "#4529 service categories: serviceCategoriesSubtitle"

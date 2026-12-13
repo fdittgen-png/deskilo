@@ -37858,10 +37858,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get serviceCategoriesEmpty => 'Aucune catégorie pour l’instant.';
 
   @override
-  String get serviceCategoriesReadFailed =>
-      'Les catégories de services n’ont pas pu être lues.';
-
-  @override
   String get serviceCategoriesSubtitle =>
       'Les catégories sous lesquelles les services sont présentés';
 

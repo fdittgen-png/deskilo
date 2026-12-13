@@ -16931,7 +16931,6 @@ const Set<String> uiLabelKeys = {
   'serverConnectReference',
   'serverConnectUseHere',
   'serviceCategoriesEmpty',
-  'serviceCategoriesReadFailed',
   'serviceCategoriesSubtitle',
   'serviceCategoriesTitle',
   'serviceCategoryAdd',
