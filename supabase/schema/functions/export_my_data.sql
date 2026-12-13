@@ -60,6 +60,7 @@ begin
     'account_contact_settings',(select to_jsonb(s) from public.account_contact_settings s where user_id=auth.uid()),
     'member_public_contact',(select coalesce(jsonb_agg(to_jsonb(s)),'[]'::jsonb) from public.member_public_contact s join public.members m on m.id=s.member_id where m.user_id=auth.uid()),
     'member_employment',(select coalesce(jsonb_agg(to_jsonb(s)),'[]'::jsonb) from public.member_employment s join public.members m on m.id=s.member_id where m.user_id=auth.uid()),
+    'session_practitioner_engagement_members',(select coalesce(jsonb_agg(to_jsonb(l) || jsonb_build_object('kind',e.kind,'valid_from',e.valid_from,'valid_until',e.valid_until)),'[]'::jsonb) from public.session_practitioner_engagement_members l join public.session_practitioner_engagements e on e.id=l.engagement_id join public.members m on m.id=l.member_id where m.user_id=auth.uid()),
     'account_conversations',(select coalesce(jsonb_agg(to_jsonb(c)),'[]'::jsonb) from public.account_conversations c where auth.uid() in(user_a,user_b)),
     'account_messages',(select coalesce(jsonb_agg(to_jsonb(m)),'[]'::jsonb) from public.account_messages m join public.account_conversations c on c.id=m.conversation_id where auth.uid() in(c.user_a,c.user_b)),
     'application_messages', (select coalesce(jsonb_agg(to_jsonb(message)),'[]'::jsonb)

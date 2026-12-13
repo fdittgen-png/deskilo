@@ -197,7 +197,7 @@ select public.ensure_table_guards('public.session_practitioner_engagement_suppli
                                   array['managePurchases']);
 
 -- ── the practitioner's save carries its engagements ─────────────────────
--- restates 1157 with p_engagements
+-- restates 1157: 37 of 92 lines change
 drop function if exists public.session_practitioner_save_v1(uuid, uuid, text, text, uuid[], jsonb, int);
 create or replace function public.session_practitioner_save_v1(
   p_workspace_id uuid,
