@@ -308,6 +308,12 @@ String _otherLine(
       : l10n.eventSupplierPartyUnlinked(actor),
   EventType.memberRolesLeft => _memberRolesLeftLine(l10n, event, actor),
   EventType.partyLinkRequested => _untilEnded(event, l10n.eventPartyLinkRequested, l10n.eventBillingPartyLinkEnded),
+  EventType.sessionBooked => l10n.eventSessionBooked,
+  EventType.sessionReminder => l10n.eventSessionReminder,
+  EventType.sessionPlaceOffered => l10n.eventSessionPlaceOffered,
+  EventType.sessionCalledOff => event.payload['paid_back'] == true
+      ? '${l10n.eventSessionCalledOff} · ${l10n.eventSessionPaidBack}'
+      : l10n.eventSessionCalledOff,
   _ => _noticeOrFallbackLine(l10n, event, actor),
 };
 

@@ -12834,6 +12834,25 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get eventSessionBooked => 'Ihr Platz in dieser Einheit ist gebucht';
+
+  @override
+  String get eventSessionCalledOff =>
+      'Eine von Ihnen gebuchte Einheit wurde abgesagt';
+
+  @override
+  String get eventSessionPaidBack =>
+      'was dafür bezahlt wurde, erhalten Sie zurück';
+
+  @override
+  String get eventSessionPlaceOffered =>
+      'Ein Platz von der Warteliste wird für Sie freigehalten: buchen Sie ihn, um ihn zu behalten';
+
+  @override
+  String get eventSessionReminder =>
+      'Eine von Ihnen gebuchte Einheit beginnt bald';
+
+  @override
   String eventSettlementReview(String settlement, String reason) {
     String _temp0 = intl.Intl.selectLogic(reason, {
       'costs_changed':
@@ -12996,6 +13015,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeServiceCharge => 'Leistung';
+
+  @override
+  String get eventTypeSessionBooked => 'Einheit gebucht';
+
+  @override
+  String get eventTypeSessionCalledOff => 'Einheit abgesagt';
+
+  @override
+  String get eventTypeSessionPlaceOffered => 'Platz von der Warteliste';
+
+  @override
+  String get eventTypeSessionReminder => 'Erinnerung an eine Einheit';
 
   @override
   String get eventTypeSettlementReview => 'Zu prüfende Abrechnung';
@@ -15218,6 +15249,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureServicesDesc => 'Leistungskatalog und Verbrauchserfassung.';
+
+  @override
+  String get featureSessionNoticesDesc =>
+      'Wer eine Einheit gebucht hat, wird im eigenen Konto und per Push informiert: gebucht, eine Erinnerung vor dem Beginn, ein von der Warteliste freigehaltener Platz, eine abgesagte Einheit. Jede Person wählt, ob sie die Buchungsbestätigung und die Erinnerung erhält.';
+
+  @override
+  String get featureSessionNoticesTitle => 'Hinweise zu Einheiten';
 
   @override
   String get featureSessionPassesDesc =>
@@ -38320,6 +38358,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionNameRequired => 'Geben Sie einen Namen ein.';
 
   @override
+  String get sessionNoticeBooked => 'Wenn eine Buchung bestätigt ist';
+
+  @override
+  String get sessionNoticeReminder => 'Eine Erinnerung vor Beginn der Einheit';
+
+  @override
+  String get sessionNoticesIntro =>
+      'Im Konto und per Push. Ein für Sie freigehaltener Platz und eine abgesagte Einheit werden immer mitgeteilt.';
+
+  @override
+  String get sessionNoticesSaveFailed =>
+      'Ihre Wahl konnte nicht gespeichert werden. Versuchen Sie es erneut.';
+
+  @override
+  String get sessionNoticesTitle => 'Meine Hinweise';
+
+  @override
   String get sessionPlannerAddToDraft => 'Zum Entwurf hinzufügen';
 
   @override
@@ -39643,6 +39698,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie lange ein Platz für eine wartende Person gehalten wird, die zuerst bezahlen muss.';
 
   @override
+  String get settingHintSessionsReminderLeadMinutes =>
+      'Wie viele Minuten vor einer Einheit die Person, die sie gebucht hat, erinnert wird, im Konto und per Push. 0 sendet keine Erinnerung.';
+
+  @override
   String get settingHintSessionsSelfCheckInMinutes =>
       'Wie viele Minuten vor einer Sitzung sich eine Person in der App selbst erfassen kann. 0: nur das Team und der Eingang erfassen.';
 
@@ -40198,6 +40257,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelSessionsOfferHoldMinutes =>
       'Kurse: ein angebotener Platz wird gehalten für';
+
+  @override
+  String get settingLabelSessionsReminderLeadMinutes =>
+      'Kurse: wer gebucht hat, erinnern';
 
   @override
   String get settingLabelSessionsSelfCheckInMinutes =>

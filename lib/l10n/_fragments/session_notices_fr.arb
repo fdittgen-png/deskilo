@@ -1,0 +1,20 @@
+{
+  "featureSessionNoticesTitle": "Avis de séance",
+  "featureSessionNoticesDesc": "Une personne qui a réservé une séance est avertie dans son compte et par notification : réservation confirmée, rappel avant le début, place gardée pour elle depuis la liste d’attente, séance annulée. Chacun choisit s’il reçoit la confirmation et le rappel.",
+  "settingLabelSessionsReminderLeadMinutes": "Cours : rappeler à qui a réservé",
+  "settingHintSessionsReminderLeadMinutes": "Combien de minutes avant une séance la personne qui l’a réservée reçoit un rappel, dans son compte et par notification. 0 n’envoie aucun rappel.",
+  "eventTypeSessionBooked": "Séance réservée",
+  "eventTypeSessionReminder": "Rappel de séance",
+  "eventTypeSessionPlaceOffered": "Place depuis la liste d’attente",
+  "eventTypeSessionCalledOff": "Séance annulée",
+  "eventSessionBooked": "Votre place à cette séance est réservée",
+  "eventSessionReminder": "Une séance que vous avez réservée commence bientôt",
+  "eventSessionPlaceOffered": "Une place de la liste d’attente vous est gardée : réservez-la pour la garder",
+  "eventSessionCalledOff": "Une séance que vous avez réservée est annulée",
+  "eventSessionPaidBack": "ce qui l’a payée vous est rendu",
+  "sessionNoticesTitle": "Avis que je reçois",
+  "sessionNoticesIntro": "Dans votre compte et par notification. Une place gardée pour vous et une séance annulée sont toujours signalées.",
+  "sessionNoticeBooked": "Quand une réservation est confirmée",
+  "sessionNoticeReminder": "Un rappel avant le début de la séance",
+  "sessionNoticesSaveFailed": "Votre choix n’a pas pu être enregistré. Réessayez."
+}

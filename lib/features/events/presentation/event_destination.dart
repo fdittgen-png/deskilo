@@ -26,6 +26,10 @@ String? eventDestination(WorkspaceEvent event) =>
       (EventType.memberRolesLeft, _) when RolesLeft.fromJson(event.payload).teachers.isNotEmpty =>
         '/sessions/practitioners',
       (EventType.memberRolesLeft, _) => '/money/suppliers',
+      // #3639 -- a session notice opens Classes on the session it speaks about.
+      (EventType.sessionBooked || EventType.sessionReminder || EventType.sessionPlaceOffered || EventType.sessionCalledOff,
+          _) when event.payload['session_id'] is String =>
+        '/sessions/book?session=${Uri.encodeQueryComponent(event.payload['session_id'] as String)}',
       _ => null,
     };
 

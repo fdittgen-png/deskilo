@@ -431,6 +431,9 @@ const List<ExportSource> workspaceExportSources = [
   // #3632 — the rules a booking was made under, its requests and what each person was told.
   ExportSource.everyColumn('session_rule_versions'), ExportSource.everyColumn('session_requests'),
   ExportSource.everyColumn('session_notices'),
+  // #3639 — what each person chose to be told, and how each notice reached them.
+  ExportSource.everyColumn('session_notice_choices'), ExportSource.everyColumn('session_notice_deliveries'),
+  ExportSource.everyColumn('session_notice_attempts'),
   // #3633 — what pays for a session: the products, what each person holds, its uses and its freezes.
   ExportSource.everyColumn('session_entitlement_products'), ExportSource.everyColumn('session_entitlements'),
   ExportSource.everyColumn('session_entitlement_uses'), ExportSource.everyColumn('session_entitlement_freezes'),

@@ -12796,6 +12796,22 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get eventSessionBooked => 'Su plaza en esta sesión está reservada';
+
+  @override
+  String get eventSessionCalledOff => 'Una sesión que reservó se ha cancelado';
+
+  @override
+  String get eventSessionPaidBack => 'lo que la pagó se le devuelve';
+
+  @override
+  String get eventSessionPlaceOffered =>
+      'Le guardamos una plaza de la lista de espera: resérvela para conservarla';
+
+  @override
+  String get eventSessionReminder => 'Una sesión que reservó empieza pronto';
+
+  @override
   String eventSettlementReview(String settlement, String reason) {
     String _temp0 = intl.Intl.selectLogic(reason, {
       'costs_changed': 'el proveedor cambió sus costes después de registrarse',
@@ -12955,6 +12971,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventTypeServiceCharge => 'Servicio';
+
+  @override
+  String get eventTypeSessionBooked => 'Sesión reservada';
+
+  @override
+  String get eventTypeSessionCalledOff => 'Sesión cancelada';
+
+  @override
+  String get eventTypeSessionPlaceOffered => 'Plaza desde la lista de espera';
+
+  @override
+  String get eventTypeSessionReminder => 'Recordatorio de sesión';
 
   @override
   String get eventTypeSettlementReview => 'Liquidación por revisar';
@@ -15182,6 +15210,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get featureServicesDesc =>
       'Catálogo de servicios y registro de consumos.';
+
+  @override
+  String get featureSessionNoticesDesc =>
+      'Quien reservó una sesión recibe un aviso en su cuenta y por notificación: reserva confirmada, un recordatorio antes del inicio, una plaza guardada para él desde la lista de espera, una sesión cancelada. Cada persona elige si recibe la confirmación y el recordatorio.';
+
+  @override
+  String get featureSessionNoticesTitle => 'Avisos de sesión';
 
   @override
   String get featureSessionPassesDesc =>
@@ -38208,6 +38243,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionNameRequired => 'Dale un nombre.';
 
   @override
+  String get sessionNoticeBooked => 'Cuando se confirma una reserva';
+
+  @override
+  String get sessionNoticeReminder =>
+      'Un recordatorio antes de que empiece la sesión';
+
+  @override
+  String get sessionNoticesIntro =>
+      'En su cuenta y por notificación. Una plaza guardada para usted y una sesión cancelada siempre se avisan.';
+
+  @override
+  String get sessionNoticesSaveFailed =>
+      'No se pudo guardar su elección. Inténtelo de nuevo.';
+
+  @override
+  String get sessionNoticesTitle => 'Avisos que recibo';
+
+  @override
   String get sessionPlannerAddToDraft => 'Añadir al borrador';
 
   @override
@@ -39524,6 +39577,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuánto tiempo se reserva una plaza a una persona en espera que debe pagar antes.';
 
   @override
+  String get settingHintSessionsReminderLeadMinutes =>
+      'Cuántos minutos antes de una sesión se recuerda a quien la reservó, en su cuenta y por notificación. 0 no envía ningún recordatorio.';
+
+  @override
   String get settingHintSessionsSelfCheckInMinutes =>
       'Cuántos minutos antes de una sesión una persona puede registrarse desde la app. 0: solo el equipo y la entrada registran.';
 
@@ -40095,6 +40152,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSessionsOfferHoldMinutes =>
       'Clases: una plaza ofrecida se reserva durante';
+
+  @override
+  String get settingLabelSessionsReminderLeadMinutes =>
+      'Clases: recordar a quien reservó';
 
   @override
   String get settingLabelSessionsSelfCheckInMinutes =>

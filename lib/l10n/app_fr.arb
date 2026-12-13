@@ -7566,6 +7566,11 @@
   },
   "eventRoleTeacher": "enseignant {name}, {count, plural, =0{aucun cours à venir} one{{count} cours à venir} other{{count} cours à venir}}",
   "eventServiceChargeTitle": "{name} ×{quantity} — {amount}",
+  "eventSessionBooked": "Votre place à cette séance est réservée",
+  "eventSessionCalledOff": "Une séance que vous avez réservée est annulée",
+  "eventSessionPaidBack": "ce qui l’a payée vous est rendu",
+  "eventSessionPlaceOffered": "Une place de la liste d’attente vous est gardée : réservez-la pour la garder",
+  "eventSessionReminder": "Une séance que vous avez réservée commence bientôt",
   "eventSettlementReview": "{settlement} : {reason, select, costs_changed{le prestataire a modifié ses frais après son enregistrement} amount_changed{le prestataire a modifié son montant après son enregistrement} currency_mismatch{un frais est dans une autre devise que le versement} other{le relevé diffère de ce qui a été enregistré}}. Rien n'en a été comptabilisé ; il attend une vérification.",
   "eventSourceNotFound": "Aucun document d'achat n'a été classé pour cette demande, ou vous ne pouvez pas le voir.",
   "eventSpaceReservationRequested": "{actor} demande à réserver tout l'espace {place}",
@@ -7642,6 +7647,10 @@
   },
   "eventTypeRoleChange": "Changement de rôle",
   "eventTypeServiceCharge": "Service",
+  "eventTypeSessionBooked": "Séance réservée",
+  "eventTypeSessionCalledOff": "Séance annulée",
+  "eventTypeSessionPlaceOffered": "Place depuis la liste d’attente",
+  "eventTypeSessionReminder": "Rappel de séance",
   "eventTypeSettlementReview": "Versement à vérifier",
   "eventTypeSpaceReservation": "Réservations d'espaces entiers",
   "eventTypeStockCountOverdue": "Inventaire tournant en retard",
@@ -8887,6 +8896,8 @@
   },
   "featureServices": "Services",
   "featureServicesDesc": "Catalogue de services et suivi des consommations.",
+  "featureSessionNoticesDesc": "Une personne qui a réservé une séance est avertie dans son compte et par notification : réservation confirmée, rappel avant le début, place gardée pour elle depuis la liste d’attente, séance annulée. Chacun choisit s’il reçoit la confirmation et le rappel.",
+  "featureSessionNoticesTitle": "Avis de séance",
   "featureSessionPassesDesc": "Ce qui paie une séance : cartes, essais, séances à l'unité et abonnements qu'une personne détient, consommés par la réservation dans l'ordre que l'entreprise fixe ; une carte peut être gelée pour des dates.",
   "featureSessionPassesTitle": "Cartes de séances",
   "featureSessionsDesc": "Une prestation se propose en cours collectif, en rendez-vous ou en cycle, donnée par les intervenants de l'entreprise dans ses salles.",
@@ -22174,6 +22185,11 @@
   "sessionHoursWeekday": "Jour",
   "sessionHoursWeekly": "Horaires de la semaine",
   "sessionNameRequired": "Donnez-lui un nom.",
+  "sessionNoticeBooked": "Quand une réservation est confirmée",
+  "sessionNoticeReminder": "Un rappel avant le début de la séance",
+  "sessionNoticesIntro": "Dans votre compte et par notification. Une place gardée pour vous et une séance annulée sont toujours signalées.",
+  "sessionNoticesSaveFailed": "Votre choix n’a pas pu être enregistré. Réessayez.",
+  "sessionNoticesTitle": "Avis que je reçois",
   "sessionPlannerAddToDraft": "Ajouter au brouillon",
   "sessionPlannerAllColumns": "Tous",
   "sessionPlannerBackToDraft": "Retour au brouillon",
@@ -22795,6 +22811,7 @@
   "@settingHintSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsReminderLeadMinutes": "Combien de minutes avant une séance la personne qui l’a réservée reçoit un rappel, dans son compte et par notification. 0 n’envoie aucun rappel.",
   "settingHintSessionsSelfCheckInMinutes": "Combien de minutes avant une séance une personne peut se pointer depuis l'app. 0 : seuls l'équipe et l'entrée pointent.",
   "settingHintSessionsWaitingList": "Une place libérée va à la première personne en attente.",
   "@settingHintSessionsWaitingList": {
@@ -23125,6 +23142,7 @@
   "@settingLabelSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsReminderLeadMinutes": "Cours : rappeler à qui a réservé",
   "settingLabelSessionsSelfCheckInMinutes": "Cours : pointage par la personne (minutes avant)",
   "settingLabelSessionsWaitingList": "Cours : liste d'attente pour un cours complet",
   "@settingLabelSessionsWaitingList": {

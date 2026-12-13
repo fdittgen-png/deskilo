@@ -210,6 +210,11 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
       EventType.stockLow: Icons.inventory_2_outlined,
       EventType.einvoiceOutcomeUnknown: Icons.mark_email_unread_outlined,
       EventType.billingPartyLinkRequested: Icons.link_outlined, EventType.supplierPartyLink: Icons.link_outlined,
+      // #3639 -- a person's session notices
+      EventType.sessionBooked: Icons.event_available_outlined,
+      EventType.sessionReminder: Icons.alarm_outlined,
+      EventType.sessionPlaceOffered: Icons.event_seat_outlined,
+      EventType.sessionCalledOff: Icons.event_busy_outlined,
     };
     return icons[event.type] ?? Icons.info_outline;
   }
