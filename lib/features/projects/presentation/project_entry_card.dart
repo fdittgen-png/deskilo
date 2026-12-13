@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../workspace/providers/workspace_providers.dart';
 import '../domain/project.dart';
 import 'project_contacts.dart';
 import 'project_words.dart';
@@ -9,7 +11,7 @@ import 'project_words.dart';
 /// One entry of the open project: what it is, when, its prices, and what
 /// can be done with it — review the documents made from it, or, while none
 /// was made, log it as time, make its drafts or remove it.
-class ProjectEntryCard extends StatelessWidget {
+class ProjectEntryCard extends ConsumerWidget {
   const ProjectEntryCard({
     super.key,
     required this.entry,
@@ -24,7 +26,7 @@ class ProjectEntryCard extends StatelessWidget {
   final String? supplier;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final e = entry;
     return Card(
@@ -38,7 +40,7 @@ class ProjectEntryCard extends StatelessWidget {
             subtitle: Text(
               l10n.projectsEntryLine(
                 e.day,
-                projectEntryClock(e),
+                projectEntryClock(ref.watch(readyWorkspaceContextProvider)?.calendar, e),
                 '${e.minutes}',
                 supplier ?? '',
                 e.sell?.toString() ?? l10n.projectsNoValue,

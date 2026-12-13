@@ -141,7 +141,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
     ProjectEntry? event,
   }) async {
     if (_busy || !_current) return;
-    final today = projectToday(ref.read(clockProvider).now());
+    final today = projectToday(ref.read(readyWorkspaceContextProvider)?.calendar, ref.read(clockProvider).now());
     final request = ProjectEditorRequest(
       workspaceId: _w,
       kind: kind,

@@ -177,7 +177,10 @@ class _DemoControlsState extends State<DemoControls> {
             excludeSemantics: true,
             child: TextButton(
               key: key,
-              style: TextButton.styleFrom(minimumSize: const Size.square(kMinInteractiveDimension), padding: EdgeInsets.zero),
+              style: TextButton.styleFrom(
+                minimumSize: const Size.square(kMinInteractiveDimension),
+                padding: EdgeInsets.zero,
+              ),
               onPressed: onPressed,
               child: Icon(icon),
             ),
@@ -209,7 +212,11 @@ class _DemoControlsState extends State<DemoControls> {
       child: TextButton.icon(
         key: DemoControls.viewAsKey,
         icon: Icon(_unfolded == _Unfolded.viewpoints ? Icons.expand_less : Icons.expand_more, size: 18),
-        label: Text(narrow ? who : l10n.labelWithValue(l10n.demoSessionViewAs, who), maxLines: 1, overflow: TextOverflow.ellipsis),
+        label: Text(
+          narrow ? who : l10n.labelWithValue(l10n.demoSessionViewAs, who),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         onPressed: () => _toggle(_Unfolded.viewpoints),
       ),
     );

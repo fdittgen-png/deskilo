@@ -1,15 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../workspace/providers/workspace_providers.dart';
 import '../domain/project.dart';
 import '../domain/project_dates.dart';
 import 'project_words.dart';
 
 /// Every project of [book], and under a calendar [day] that day's scheduled
 /// entries; [onOpen] opens a project by its id.
-class ProjectList extends StatelessWidget {
+class ProjectList extends ConsumerWidget {
   const ProjectList({
     super.key,
     required this.book,
@@ -26,7 +28,7 @@ class ProjectList extends StatelessWidget {
   final DateTime? day;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final on = day;
     return Column(
@@ -47,7 +49,7 @@ class ProjectList extends StatelessWidget {
           for (final e in book.timedOn(projectDay(on)))
             ListTile(
               key: ValueKey('project-event-${e.id}'),
-              leading: Text(projectEntryClock(e)),
+              leading: Text(projectEntryClock(ref.watch(readyWorkspaceContextProvider)?.calendar, e)),
               title: Text(e.label),
               onTap: () => onOpen(e.project),
             ),

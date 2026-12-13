@@ -44,7 +44,7 @@ class ProjectButton extends ConsumerWidget {
         events.isEmpty
             ? context.l10n.projectsButton
             : events
-                  .map((e) => '${projectEntryClock(e)} ${e.label}')
+                  .map((e) => '${projectEntryClock(ref.watch(readyWorkspaceContextProvider)?.calendar, e)} ${e.label}')
                   .join(' · '),
         overflow: TextOverflow.ellipsis,
       ),

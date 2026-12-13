@@ -2,7 +2,7 @@
 //
 // The words the projects screens say for the domain's values, and the one
 // place they read the workspace's clock.
-import '../../../core/time/workspace_time.dart';
+import '../../../core/time/workspace_calendar.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/project.dart';
 import '../domain/project_rules.dart';
@@ -37,8 +37,8 @@ String projectProblemText(AppLocalizations l10n, ProjectFieldProblem problem) =>
 
 /// The workspace's wall-clock time (`HH:mm`) an entry shows on the calendar
 /// at; empty for an entry with no time.
-String projectEntryClock(ProjectEntry entry) => switch (entry.atTime) {
-  final at? => projectWall(at).toString().substring(11, 16),
+String projectEntryClock(WorkspaceCalendar? calendar, ProjectEntry entry) => switch (entry.atTime) {
+  final at? => projectWall(calendar, at).toString().substring(11, 16),
   null => '',
 };
 
@@ -52,12 +52,16 @@ String projectEntryClock(ProjectEntry entry) => switch (entry.atTime) {
   ends: project.ends ?? l10n.projectsOpenEnd,
 );
 
-/// [instant] on the workspace's wall clock.
-DateTime projectWall(DateTime instant) => WorkspaceTime.wall(instant);
+/// [instant] on the business's wall clock ([calendar], from its context; the device's until it is read).
+DateTime projectWall(WorkspaceCalendar? calendar, DateTime instant) => calendar?.wall(instant) ?? instant.toLocal();
 
-/// The workspace's calendar day at [now].
-DateTime projectToday(DateTime now) => WorkspaceTime.dateOf(now);
+/// The business's calendar day at [now].
+DateTime projectToday(WorkspaceCalendar? calendar, DateTime now) {
+  if (calendar != null) return calendar.dateOf(now);
+  final local = now.toLocal();
+  return DateTime(local.year, local.month, local.day);
+}
 
-/// [hour]:[minute] on [day] on the workspace's clock.
-DateTime projectAt(DateTime day, int hour, int minute) =>
-    WorkspaceTime.at(day.year, day.month, day.day, hour, minute);
+/// [hour]:[minute] on [day] on the business's clock.
+DateTime projectAt(WorkspaceCalendar? calendar, DateTime day, int hour, int minute) =>
+    calendar?.at(day.year, day.month, day.day, hour, minute) ?? DateTime(day.year, day.month, day.day, hour, minute);
