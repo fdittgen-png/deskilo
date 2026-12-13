@@ -42,7 +42,7 @@ import '../../application/issue_month.dart';
 import '../../application/issue_month_readiness.dart';
 import '../../domain/invoicing_wizard.dart';
 import '../../providers/money_providers.dart';
-import '../../providers/money_workspace_seam.dart' show memberNamesProvider;
+import '../../providers/money_workspace_seam.dart' show memberEmailsProvider, memberNamesProvider;
 import '../invoice_original_document.dart';
 import '../invoice_proforma.dart';
 import '../issue_judgement.dart';
@@ -101,6 +101,14 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
   Map<String, String> _names = const {};
 
   String _nameOf(ToInvoiceEntry e) => (_names[e.memberId] ?? e.name).trim();
+
+  /// #4945 -- each row's name, identifiable when two customers share one: by their e-mail (an administrator reads
+  /// them; until they are read, or without them, by their place among those sharing the name). Watched in build.
+  Map<String, String> get _shown => identifiableNames(
+    [for (final e in widget.entries) e.memberId],
+    (id) => _nameOf(widget.entries.firstWhere((e) => e.memberId == id)),
+    ref.watch(memberEmailsProvider).value ?? const {}, // empty-ok: the place tells them apart until read
+  );
 
   @override
   void initState() {
@@ -426,7 +434,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
             onChanged: _state.busy || !_state.isEligible(e.memberId)
                 ? (_) {}
                 : (on) => _state.toggle(e.memberId, on: on),
-            title: _nameOf(e).isEmpty ? l10n.invoiceMissingBuyerName : _nameOf(e), // #4945 never a blank row
+            title: _nameOf(e).isEmpty ? l10n.invoiceMissingBuyerName : _shown[e.memberId]!, // #4945 never blank, never twice
             caption: fix
                 ? Text(
                     l10n.invoiceMonthNeedsFixLine(

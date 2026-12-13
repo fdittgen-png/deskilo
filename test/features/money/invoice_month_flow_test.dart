@@ -105,6 +105,7 @@ void main() {
     Future<void> Function(String memberId)? onFixCustomer,
     Future<void> Function()? onFixBusiness,
     List<ToInvoiceEntry> entries = _entries,
+    FakeWorkspaceRepository? workspace,
   }) async {
     await pumpApp(
       tester,
@@ -128,7 +129,7 @@ void main() {
         ...standardTestOverrides(
           money: repo,
           auth: FakeAuthRepository.signedIn(),
-          workspace: FakeWorkspaceRepository.withWorkspace(),
+          workspace: workspace ?? FakeWorkspaceRepository.withWorkspace(),
         ),
         invoicingOverviewProvider.overrideWith(
           (ref) async => (period: nowPeriod, toInvoice: nowEntries ?? entries, open: const <OpenInvoiceEntry>[], unchecked: const <String>{}),
@@ -534,5 +535,47 @@ void main() {
     await tester.tap(_key('invoice-month-issue'));
     await _settle(tester);
     expect([for (final i in repo.invoices) i.memberId], ['anna'], reason: 'no unnamed customer reaches the command');
+  });
+
+  testWidgets('#4945 -- two customers of one name, and the owner of it, read apart on screen and to a screen reader',
+      (tester) async {
+    final semantics = tester.ensureSemantics();
+    charge('cara');
+    final spaces = FakeWorkspaceRepository.withWorkspace();
+    spaces.memberEmails.addAll({'anna': 'sam@studio.example', 'ben': 'lee@work.example', 'cara': 'owner@space.example'});
+    await pump(tester, workspace: spaces, entries: const [
+      (memberId: 'anna', name: 'Sam Lee', totalCents: 12000, kind: InvoiceKind.full),
+      (memberId: 'ben', name: 'Sam Lee', totalCents: 4550, kind: InvoiceKind.full),
+      (memberId: 'cara', name: 'Sam Lee', totalCents: 450, kind: InvoiceKind.full),
+    ]);
+    expect(find.text('Sam Lee'), findsNothing, reason: 'never three identical rows');
+    for (final email in ['sam@studio.example', 'lee@work.example', 'owner@space.example']) {
+      expect(find.text('Sam Lee · $email'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp(RegExp.escape(email))), findsWidgets, reason: 'said to a screen reader');
+    }
+    semantics.dispose();
+  });
+
+  testWidgets('#4945 -- a name repaired is read again: that customer is ticked, the person\'s other choices are kept',
+      (tester) async {
+    charge('cara');
+    final spaces = FakeWorkspaceRepository.withWorkspace();
+    await pump(
+      tester,
+      workspace: spaces,
+      entries: const [
+        (memberId: 'anna', name: 'Anna Alder', totalCents: 12000, kind: InvoiceKind.full),
+        (memberId: 'ben', name: 'Ben Birk', totalCents: 4550, kind: InvoiceKind.full),
+        (memberId: 'cara', name: '', totalCents: 450, kind: InvoiceKind.full),
+      ],
+      onFixCustomer: (id) async => spaces.memberNames[id] = 'Cara Cole',
+    );
+    await tester.tap(_key('invoice-month-select-ben'));
+    await _settle(tester);
+    expect(find.text('Issue 1 invoice · €120.00'), findsOneWidget);
+    await tester.tap(_key('invoice-month-fix-cara'));
+    await _settle(tester);
+    expect(find.text('Cara Cole'), findsOneWidget, reason: 'the name is read again');
+    expect(find.text('Issue 2 invoices · €124.50'), findsOneWidget, reason: 'Cara ticked, Ben left as the person chose');
   });
 }
