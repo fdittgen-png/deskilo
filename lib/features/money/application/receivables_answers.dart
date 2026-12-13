@@ -33,12 +33,15 @@ OwedBucket? owedBucketOf(Receivable r, DateTime today) {
 /// What is owed in one currency: the total and each bucket's share.
 @immutable
 class OwedInCurrency {
-  const OwedInCurrency(this.currency, this.buckets);
+  const OwedInCurrency(this.currency, this.buckets, {this.unknown = 0});
 
   final String currency;
 
   /// Each bucket with what it holds; a bucket with nothing is absent.
   final Map<OwedBucket, ({int count, int minor})> buckets;
+
+  /// #4959 -- how many of its invoices owe an amount not known: counted in [buckets], not in their amounts.
+  final int unknown;
 
   int get totalMinor => buckets.values.fold(0, (sum, b) => sum + b.minor);
 }
@@ -47,15 +50,17 @@ class OwedInCurrency {
 /// code), never summed across currencies.
 List<OwedInCurrency> owedOf(Iterable<Receivable> invoices, DateTime today) {
   final byCurrency = <String, Map<OwedBucket, ({int count, int minor})>>{};
+  final unknown = <String, int>{};
   for (final r in invoices) {
     final bucket = owedBucketOf(r, today);
     if (bucket == null) continue;
+    if (r.amountUnknown) unknown[r.currency] = (unknown[r.currency] ?? 0) + 1;
     final buckets = byCurrency[r.currency] ??= {};
     final b = buckets[bucket] ?? (count: 0, minor: 0);
     buckets[bucket] = (count: b.count + 1, minor: b.minor + r.openMinor);
   }
   final codes = byCurrency.keys.toList()..sort();
-  return [for (final c in codes) OwedInCurrency(c, byCurrency[c]!)];
+  return [for (final c in codes) OwedInCurrency(c, byCurrency[c]!, unknown: unknown[c] ?? 0)];
 }
 
 /// The month's two figures: what was invoiced and what was received.

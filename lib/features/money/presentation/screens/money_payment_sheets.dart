@@ -11,7 +11,7 @@ import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/workspace_feature.dart';
@@ -40,9 +40,9 @@ class MoneySheets {
     if (workspace == null || member == null) return;
 
     final draft = MoneyPaymentDraft(_ref.read(clockProvider).now());
-    final submitted = await showAppSheet<bool>(
-      context: _context,
-      isScrollControlled: true,
+    final submitted = await showTask<bool>(
+      _context,
+      size: TaskSize.standard,
       builder: (_) => RecordPaymentSheet(draft: draft, currency: currency),
     );
     if (submitted != true || !_context.mounted) return;
@@ -82,9 +82,9 @@ class MoneySheets {
     final workspace = _ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
     final count = TextEditingController();
-    final submitted = await showAppSheet<bool>(
-      context: _context,
-      isScrollControlled: true,
+    final submitted = await showTask<bool>(
+      _context,
+      size: TaskSize.standard,
       builder: (context) => QuotaRequestSheet(count: count, period: period),
     );
     if (submitted != true || !_context.mounted) return;
@@ -135,9 +135,9 @@ class MoneySheets {
       );
       return;
     }
-    final chosen = await showAppSheet<Package>(
-      context: _context,
-      isScrollControlled: true,
+    final chosen = await showTask<Package>(
+      _context,
+      size: TaskSize.standard,
       builder: (context) => BuyPackageSheet(
         packages: packages,
         currency: currency,

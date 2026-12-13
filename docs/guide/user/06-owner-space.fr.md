@@ -782,6 +782,8 @@ Vous tenez ce que votre entreprise vend pour payer ses séances : une carte de p
 
 Vous réservez une place dans les cours des deux prochaines semaines, vous inscrivez sur la liste d'attente d'un cours complet, et annulez.
 
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-class) · Léa réserve une des douze places. Comparez sa confirmation dans son espace personnel avec les onze places encore disponibles pour le studio.
+
 **Étapes**
 
 1. Ouvrez **Cours**. Chaque cours indique son jour et son heure, et le nombre de places restantes ou de personnes en attente. Sur un ordinateur, ils forment un tableau — le jour, l'heure, le cours, la salle, l'intervenant et les places —, et sur un téléphone chaque cours est une carte. Un intervenant n'est nommé que s'il a accepté de l'être.
@@ -853,6 +855,7 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 
 - Il faut les droits **Voir les listes de présence des cours** pour lire une liste et **Pointer les présences aux cours** pour pointer. Les administrateurs les ont par défaut ; les autres les reçoivent par la gestion des rôles.
 - L'équipe pointe à partir de 30 minutes avant le début par défaut (réglage **Cours : ouverture du pointage (minutes avant)**) ; une personne se pointe depuis l'app à partir de 15 minutes avant et jusqu'à la fin (**Cours : pointage par la personne (minutes avant)**, 0 le désactive), jamais sur une place que l'équipe a marquée comme absente.
+- À côté de l'heure d'arrivée, la feuille de présence dit comment la personne a été pointée quand ce n'est pas par l'équipe : **Pointé depuis l'app** pour une personne qui s'est pointée elle-même, **Pointé à l'accueil** pour un badge présenté à la tablette de l'entrée.
 - Les présences closent 30 minutes après la fin par défaut (réglage **Cours : clôture des présences (minutes après)**) : plus personne n'est pointé ni marqué ensuite, et qui n'est pas venu compte alors comme absent selon la règle d'absence de l'entreprise.
 - Le mot pour les personnes suit le type d'entreprise (participants, ou clients pour un cabinet ou un salon) et peut être renommé dans **Vocabulaire**.
 
@@ -1248,6 +1251,8 @@ Choisissez **Équipements** et **Accessibilité** uniquement pour des faits que 
 **Public:** Propriétaire · Copropriétaire
 
 Vous voulez décider des permissions que détient chaque rôle. **Rôles** montre une carte par rôle, avec une coche pour chaque permission détenue.
+
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-access) · Sam peut donner un cours sans accéder aux comptes du studio. Comparez ce rôle avec son espace de travail indépendant.
 
 <p><img src="images/user-roles-matrix.fr.jpg" width="280"></p>
 

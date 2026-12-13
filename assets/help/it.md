@@ -80,7 +80,9 @@ In questo capitolo:
 
 Vuole sapere a cosa serve l'app e che cosa può farci. DesKilo risponde a tre domande di tutti i giorni in uno spazio condiviso: dove posso lavorare, che cosa devo e chi deve approvare. Attorno agli spazi c'è **Io**, il suo account personale, che la segue in ogni spazio a cui appartiene.
 
-![](assets/help/images/user-start-what-is.it.b8fa17aa9.jpg)
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-overview) · Esplora Willow Yoga. Seleziona Sam per vedere il calendario personale e poi Willow Yoga per scoprire cosa gestisce il centro.
+
+![](assets/help/images/user-roles-matrix.it.b8fa17aa9.jpg)
 
 All'interno di uno spazio, ciò che può fare dipende dal suo ruolo. I ruoli si sommano: tutti sono membri, gli altri ruoli si aggiungono a questo.
 
@@ -327,6 +329,7 @@ Vuole un solo posto che mostri chi è e tutti gli spazi a cui appartiene. **Io**
 - Il motivo sul bordo sinistro della scheda è l'identità propria dello spazio. Se le animazioni sono disattivate, lo spazio si apre semplicemente.
 - Uno spazio ancora **In attesa di approvazione** mostra questa indicazione al posto del suo ruolo.
 - Uno spazio che si trova su un altro server mostra **Apri su** e il nome di quel server; aprirlo cambia server e Le chiede di accedere lì.
+- **In arrivo** mostra anche una lezione prenotata, non solo un posto. Finché l'attività apre le presenze, **Check-in** La registra alla lezione; se rifiuta (troppo presto, o il personale L'ha segnata come assente), il messaggio dice perché.
 
 **Vedi anche:** [Tenere in ordine i propri spazi](help:user.me.organise) · [Profili: un account, più spazi](help:user.profile.profiles)
 
@@ -362,6 +365,8 @@ Appartiene a più spazi e vuole un ordine tutto suo. Cuori, gruppi, stelle e ord
 **Destinatari:** Tutti
 
 Un solo calendario riunisce le date di tutte le attività a cui è collegato: le sue prenotazioni e le lezioni che segue o tiene, le richieste in attesa e le decisioni prese, e le fatture e i solleciti che un'attività le ha inviato, anche se non ne è membro. È sempre presente. Se non lo usa, lo nasconda per sé in **Io** → **Preferenze**: nello stesso punto si nascondono **Riunioni condivise**, **Esportazione e abbonamento del calendario**, **Scopri** e **Messaggi**. Una funzione nascosta scompare dal menu e dalle pagine su tutti i Suoi dispositivi e torna com'era quando la mostra di nuovo. La **Home**, i Suoi spazi e **I miei dati**, dove sono le fatture ricevute, restano sempre.
+
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-calendar) · Sam prenota una scrivania alle 9 e tiene una lezione di yoga alle 18. Confronta il calendario di Sam con la prenotazione visibile a North Desk.
 
 **Passi**
 
@@ -714,6 +719,8 @@ Vuole sapere quali giorni hanno ancora posto. La vista **Mese** conta i posti li
 **Destinatari:** Membro · Amministratore · Proprietario
 
 Vuole un posto per un certo giorno e un certo orario. Dalla piantina bastano pochi tocchi: il giorno, l'orario, il posto e una conferma.
+
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-desk) · Guarda la prenotazione della scrivania 14 dal punto di vista di North Desk. I nomi degli allievi di Willow Yoga restano riservati.
 
 **Passaggi**
 
@@ -3068,6 +3075,8 @@ Un profilo di pagamento dice quando scade una fattura o una fattura del fornitor
 
 Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatto di acquisto preferito. Porta anche quanto concordato una volta: la valuta dei suoi ordini, i giorni di scadenza delle sue fatture e i giorni di consegna dei suoi ordini.
 
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-order) · Willow Yoga ordina dodici tappetini. Confronta l’acquisto del centro con la vendita del fornitore, che non ha bisogno dei dati degli allievi.
+
 **Passaggi**
 
 1. Aprire **Acquisti**, poi **Fornitori**, e toccare **Contatti** su un fornitore.
@@ -3147,6 +3156,8 @@ Quando un cliente a cui emette fattura è un'azienda che usa anch'essa l'app, pu
 **Destinatari:** Amministratore · Proprietario
 
 Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un risultato concordato) e vuole fatturarlo subito, senza prenotazione, abbonamento o mese alle spalle. Servono il diritto di emettere fatture e la funzione **Fatture singole**.
+
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-invoice) · Sam fattura una lezione a Willow Yoga. Confronta la fattura di vendita di Sam con la fattura di acquisto registrata dal centro.
 
 **Passaggi**
 
@@ -4634,6 +4645,8 @@ Tiene ciò che l'attività vende per pagare le sue sessioni: un carnet di più s
 
 Prenota un posto nelle lezioni delle prossime due settimane, si iscrive alla lista d'attesa di una lezione al completo e annulla.
 
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-class) · Léa prenota uno dei dodici posti. Confronta la conferma personale con gli undici posti ancora disponibili per il centro.
+
 **Passaggi**
 
 1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, il professionista e i posti — e su un telefono ogni corso è una scheda. Un professionista è indicato solo se ha accettato di essere mostrato.
@@ -4702,6 +4715,7 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 
 - Servono i diritti **Vedere gli elenchi dei partecipanti delle lezioni** per leggere un elenco e **Registrare le presenze alle lezioni** per registrare le presenze. Gli amministratori li hanno per impostazione predefinita; gli altri li ricevono tramite la gestione dei ruoli.
 - Il personale registra da 30 minuti prima dell'inizio per impostazione predefinita (impostazione **Lezioni: apertura delle presenze (minuti prima)**); una persona si registra dall'app da 15 minuti prima fino alla fine (**Lezioni: registrazione autonoma (minuti prima)**, 0 la disattiva), mai su un posto che il personale ha segnato come assente.
+- Accanto all'ora di arrivo, l'elenco dice come è stata registrata la persona quando non è stato il personale: **Registrato dall'app** per chi si è registrato da sé, **Registrato all'ingresso** per un badge al tablet dell'ingresso.
 - Le presenze si chiudono 30 minuti dopo la fine per impostazione predefinita (impostazione **Lezioni: chiusura delle presenze (minuti dopo)**): dopo non si registra né si segna più nessuno, e chi non è venuto conta allora come assente secondo la regola delle assenze dell'attività.
 - La parola per le persone segue il tipo di attività (partecipanti, oppure clienti per uno studio o un salone) e può essere rinominata in **Terminologia**.
 
@@ -5080,6 +5094,8 @@ Seleziona **Dotazioni** e **Accessibilità** solo per informazioni che puoi conf
 **Destinatari:** Proprietario · Comproprietario
 
 Vuole decidere quali permessi ha ciascun ruolo. **Ruoli** mostra una scheda per ruolo con una spunta per ogni permesso che possiede.
+
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-access) · Sam può insegnare senza accedere ai conti del centro. Confronta questo ruolo con lo spazio di lavoro della sua attività autonoma.
 
 ![](assets/help/images/user-roles-matrix.it.b8fa17aa9.jpg)
 

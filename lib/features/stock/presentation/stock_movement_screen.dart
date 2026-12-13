@@ -11,10 +11,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/workspace_feature.dart';
@@ -27,7 +29,6 @@ import '../providers/stock_providers.dart';
 import 'stock_chain_section.dart';
 import 'stock_day.dart';
 import 'stock_loss_text.dart';
-import 'stock_page_shell.dart';
 import 'stock_place_text.dart';
 import 'stock_read_failed.dart';
 import 'stock_reversal_sheet.dart';
@@ -45,26 +46,25 @@ class StockMovementScreen extends ConsumerWidget {
     final held = ref.watch(myPermissionsProvider);
     final seesCost = held.contains(WorkspacePermission.viewFinances) ||
         held.contains(WorkspacePermission.managePurchases);
-    return StockPageShell(
-      title: l10n.stockMovementTitle,
-      anchor: MoneyHelpAnchor.moneyStockReversals,
-      helpTopic: l10n.permModuleStock,
-      body: (context, ref, workspaceId) {
-        final provider = stockMovementProvider((workspaceId: workspaceId, id: movementId));
-        return switch (ref.watch(provider)) {
-          AsyncLoading() => const LoadingView(),
-          AsyncError(:final error) => StockReadFailed(keyName: 'stock-movement', error: error, onRetry: () => ref.invalidate(provider)),
-          AsyncData(value: null) => Center(
-            key: const ValueKey('stock-movement-none'),
-            child: Text(l10n.stockMovementNotFound),
-          ),
-          AsyncData(:final value?) => _Detail(
-            movement: value,
-            seesCost: seesCost,
-            currency: ref.watch(currentWorkspaceProvider).value?.currencyCode ?? '',
-          ),
-        };
-      },
+    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+    final provider = workspaceId == null ? null : stockMovementProvider((workspaceId: workspaceId, id: movementId));
+    return Scaffold(
+      appBar: pageBar(context, title: l10n.stockMovementTitle, actions: [HelpDot(l10n.permModuleStock, anchor: MoneyHelpAnchor.moneyStockReversals)]),
+      body: provider == null
+          ? const LoadingView()
+          : StockRead(
+              keyName: 'stock-movement',
+              fills: true,
+              value: ref.watch(provider),
+              onRetry: () => ref.invalidate(provider),
+              data: (movement) => movement == null
+                  ? Center(key: const ValueKey('stock-movement-none'), child: Text(l10n.stockMovementNotFound))
+                  : _Detail(
+                      movement: movement,
+                      seesCost: seesCost,
+                      currency: ref.watch(currentWorkspaceProvider).value?.currencyCode ?? '',
+                    ),
+            ),
     );
   }
 }

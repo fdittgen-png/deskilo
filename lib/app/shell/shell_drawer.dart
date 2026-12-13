@@ -28,7 +28,6 @@ import '../../features/workspace/domain/member.dart' show CoOwnerStatus;
 import '../../features/workspace/domain/workspace.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
-import '../../features/workspace/presentation/widgets/workspace_avatar.dart';
 import '../../features/workspace/presentation/widgets/workspace_emblem.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_ownership.dart' show RouteOwnership, currentRouteOf;
@@ -270,7 +269,7 @@ class ShellDrawer extends ConsumerWidget {
             _drawerHead(
               context,
               ref,
-              name: workspace?.name ?? 'DesKilo',
+              current: workspace,
               houses: houses,
               onBackToMe: backToMe,
             ),
@@ -320,7 +319,7 @@ class ShellDrawer extends ConsumerWidget {
 Widget _drawerHead(
   BuildContext context,
   WidgetRef ref, {
-  required String name,
+  required Workspace? current,
   required List<Workspace> houses,
   required VoidCallback onBackToMe,
 }) {
@@ -334,8 +333,7 @@ Widget _drawerHead(
         children: [
           _drawerHeading(
             context,
-            name,
-            Theme.of(context),
+            current: current,
             houses: houses,
             onHouse: (house) => unawaited(enterSpace(context, ref, house)),
             onBackToMe: onBackToMe,
@@ -358,16 +356,16 @@ Widget _drawerHead(
 /// houses of its organisation it is a menu button, with a visible mark, that
 /// lists them, each `Name — Country · CUR`, then the way back to Me (#4129).
 Widget _drawerHeading(
-  BuildContext context,
-  String name,
-  ThemeData theme, {
+  BuildContext context, {
+  required Workspace? current,
   required List<Workspace> houses,
   required ValueChanged<Workspace> onHouse,
   required VoidCallback onBackToMe,
 }) {
   final l10n = context.l10n;
+  final theme = Theme.of(context);
   final title = Text(
-    name,
+    current?.name ?? 'DesKilo',
     key: const ValueKey('drawer-workspace-name'),
     style: theme.textTheme.titleLarge,
   );
@@ -380,23 +378,9 @@ Widget _drawerHeading(
         if (houses.isEmpty)
           title
         else
-          MenuAnchor(
-            menuChildren: [
-              for (final house in houses)
-                MenuItemButton(
-                  key: ValueKey('drawer-house-${house.id}'),
-                  leadingIcon: WorkspaceAvatar(workspace: house, radius: 12),
-                  onPressed: () => onHouse(house),
-                  child: Text(houseLabel(l10n, house)),
-                ),
-              MenuItemButton(
-                key: const ValueKey('drawer-house-back-to-me'),
-                leadingIcon: const PersonalAvatar(),
-                onPressed: onBackToMe,
-                child: Text(l10n.spaceBackToMe),
-              ),
-            ],
-            builder: (context, controller, _) => Tooltip(
+          // #4795 slice 7 — the houses' menu under this button at the desk.
+          Builder(
+            builder: (button) => Tooltip(
               message: l10n.spaceOtherHouses,
               child: TextButton.icon(
                 key: const ValueKey('drawer-houses'),
@@ -409,8 +393,16 @@ Widget _drawerHeading(
                 iconAlignment: IconAlignment.end,
                 icon: const Icon(Icons.arrow_drop_down),
                 label: title,
-                onPressed: () =>
-                    controller.isOpen ? controller.close() : controller.open(),
+                onPressed: () async {
+                  final picked = await openHouses(
+                    button,
+                    current: current,
+                    houses: houses,
+                    keys: HouseMenuKeys.sidebar,
+                    onBackToMe: onBackToMe,
+                  );
+                  if (picked != null) onHouse(picked);
+                },
               ),
             ),
           ),

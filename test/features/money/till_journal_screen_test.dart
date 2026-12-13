@@ -21,6 +21,14 @@ import '../../helpers/pump_app.dart';
 final _en = AppLocalizationsEn();
 final _today = DateTime(2026, 12, 3);
 
+/// #4795 slice 8 -- verifying a kept archive is under the bar's More.
+Future<void> _verify(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('journal-more')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const ValueKey('journal-verify')));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   for (final size in const [Size(390, 844), Size(1440, 900)]) {
     group('at ${size.width.toInt()}', () {
@@ -70,16 +78,14 @@ void main() {
 
           final close = (await journal.closes('ws-1')).single;
           picked = (await journal.archive('ws-1', close.entryId)).toBytes();
-          await tester.tap(find.byKey(const ValueKey('journal-verify')));
-          await tester.pumpAndSettle();
+          await _verify(tester);
           expect(
             find.text(_en.tillJournalArchiveHolds('2026-11')),
             findsOneWidget,
           );
 
           picked = Uint8List.fromList('not a zip'.codeUnits);
-          await tester.tap(find.byKey(const ValueKey('journal-verify')));
-          await tester.pumpAndSettle();
+          await _verify(tester);
           expect(find.text(_en.tillJournalArchiveUnreadable), findsOneWidget);
           expect(tester.takeException(), isNull);
         },

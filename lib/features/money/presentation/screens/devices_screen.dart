@@ -26,6 +26,7 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
@@ -420,11 +421,11 @@ class _TillChoice extends ConsumerWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            DropdownButtonFormField<String>(
+            AppDropdownField<String>(
               key: const ValueKey('device-pairing-till'),
-              initialValue: tillId,
-              decoration: InputDecoration(labelText: l10n.devicePairingTillPick),
-              items: [for (final t in active) DropdownMenuItem(value: t.id, child: Text(t.name))],
+              value: tillId,
+              label: l10n.devicePairingTillPick,
+              items: [for (final t in active) (t.id, t.name)],
               onChanged: onTill,
             ),
             const FormGap.small(),

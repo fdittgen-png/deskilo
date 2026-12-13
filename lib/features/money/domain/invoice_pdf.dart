@@ -148,6 +148,7 @@ class InvoicePdfStrings {
     this.paidSoFar = '',
     this.credited = '',
     this.remaining = '',
+    this.awaitingVerification = '',
     this.lineAmount = '',
   });
 
@@ -158,6 +159,10 @@ class InvoicePdfStrings {
   /// #4892 — the captions of a balance a payment or a credit changed: the
   /// invoice's total, what was paid and credited, and what remains to pay.
   final String invoiceTotal, paidSoFar, credited, remaining;
+
+  /// #4959 -- printed in place of the remainder when it is not known (a match under a resolution this app does not
+  /// know); '' prints the remainder held at zero.
+  final String awaitingVerification;
 
   /// The caption of the invoice's total: [total], the balance due, until a
   /// payment or a credit changed what is owed ([balance]); then [invoiceTotal].

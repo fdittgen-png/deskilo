@@ -244,6 +244,17 @@ void main() {
     );
   });
 
+  // #4819 -- the month's supplier figures read from the Demo's own data: its bills carry the date their supplier put
+  // on them, and an order sent this month was delivered.
+  test('the billing lag and the deliveries of the month have a figure', () async {
+    final (container, _) = await _open(fixture, 'ws-1');
+    for (final id in ['vendors.billing_lag', 'vendors.delivery']) {
+      final r = await container.read(biModuleResultProvider('ws-1', id, const BiQueryContext()).future);
+      expect(r.total.current.quality, isNot(contains(KpiQuality.unavailable)), reason: id);
+      expect(r.total.current.denominator, greaterThan(0), reason: id);
+    }
+  });
+
   group('every analysis of the catalogue has a Demo answer', () {
     for (final (name, id) in _spaces) {
       test('in $name', () async {

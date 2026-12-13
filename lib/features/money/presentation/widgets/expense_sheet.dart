@@ -10,6 +10,8 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/providers/event_providers.dart';
@@ -125,16 +127,11 @@ Future<void> showExpenseSheet(
           autofocus: true,
         ),
         const FormGap(),
-        DropdownButtonFormField<String>(
+        AppDropdownField<String>(
           key: const ValueKey('expense-sheet-money-expense-category-label'),
-          initialValue: category,
-          decoration: InputDecoration(
-            labelText: l10n.moneyExpenseCategoryLabel,
-          ),
-          items: [
-            for (final c in categories)
-              DropdownMenuItem(value: c.code, child: Text(expenseCategoryName(l10n, c))),
-          ],
+          value: category,
+          label: l10n.moneyExpenseCategoryLabel,
+          items: [for (final c in categories) (c.code, expenseCategoryName(l10n, c))],
           onChanged: (v) {
             category = v ?? category;
             refresh();
@@ -154,15 +151,10 @@ Future<void> showExpenseSheet(
           refresh: refresh,
         ),
         if (suppliesOn) ...[
-          SwitchListTile(
+          AppSwitchRow(
             key: const ValueKey('expense-supply-toggle'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(
-              l10n.expenseSupplyToggle,
-            ),
-            subtitle: Text(
-              l10n.expenseSupplyHint,
-            ),
+            title: l10n.expenseSupplyToggle,
+            subtitle: l10n.expenseSupplyHint,
             value: isSupply,
             onChanged: (v) {
               isSupply = v;
@@ -171,21 +163,13 @@ Future<void> showExpenseSheet(
             },
           ),
           if (isSupply) ...[
-            DropdownButtonFormField<ServiceItem?>(
+            AppDropdownField<ServiceItem?>(
               key: const ValueKey('expense-supply-item'),
-              initialValue: supplyItem,
-              decoration: InputDecoration(
-                labelText: l10n.expenseSupplyItem,
-              ),
+              value: supplyItem,
+              label: l10n.expenseSupplyItem,
               items: [
-                DropdownMenuItem<ServiceItem?>(
-                  child: Text(l10n.expenseSupplyNewItem),
-                ),
-                for (final item in existing)
-                  DropdownMenuItem<ServiceItem?>(
-                    value: item,
-                    child: Text(item.name),
-                  ),
+                (null, l10n.expenseSupplyNewItem),
+                for (final item in existing) (item, item.name),
               ],
               onChanged: (v) {
                 supplyItem = v;

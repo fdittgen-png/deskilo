@@ -73,9 +73,12 @@ class AppFilterChips<T> extends StatelessWidget {
 
 /// A row with a title and a switch: a change names the new value and tells the task it changed.
 class AppSwitchRow extends StatelessWidget {
-  const AppSwitchRow({super.key, required this.title, required this.value, required this.onChanged});
+  const AppSwitchRow({super.key, required this.title, required this.value, required this.onChanged, this.subtitle});
 
   final String title;
+
+  /// #4795 -- a line under the title saying what the switch decides.
+  final String? subtitle;
   final bool value;
   final ValueChanged<bool> onChanged;
 
@@ -83,10 +86,49 @@ class AppSwitchRow extends StatelessWidget {
   Widget build(BuildContext context) => SwitchListTile(
     contentPadding: EdgeInsets.zero,
     title: Text(title),
+    subtitle: subtitle == null ? null : Text(subtitle!),
     value: value,
     onChanged: (v) {
       TaskSession.maybeOf(context)?.markChanged();
       onChanged(v);
     },
   );
+}
+
+/// #4795 -- a box ticked or not inside a form: a change names the new value and tells the task it changed. With a
+/// [title] it is a row whose whole line toggles, the box first; without one it is the box alone, for a line that says
+/// what it is beside it, and [semanticLabel] names it. [onChanged] null shows it disabled.
+class AppCheckbox extends StatelessWidget {
+  const AppCheckbox({super.key, required this.value, required this.onChanged, this.title, this.semanticLabel});
+
+  /// Ticked or not; null shows the box mixed (some of several hold it), and a change then names false.
+  final bool? value;
+  final ValueChanged<bool>? onChanged;
+  final String? title;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final change = onChanged;
+    final tick = change == null
+        ? null
+        : (bool? v) {
+            TaskSession.maybeOf(context)?.markChanged();
+            change(v ?? false);
+          };
+    if (title case final title?) {
+      return CheckboxListTile(
+        contentPadding: EdgeInsets.zero,
+        controlAffinity: ListTileControlAffinity.leading,
+        tristate: value == null,
+        value: value,
+        title: Text(title),
+        onChanged: tick,
+      );
+    }
+    return Semantics(
+      label: semanticLabel,
+      child: Checkbox(tristate: value == null, value: value, onChanged: tick),
+    );
+  }
 }

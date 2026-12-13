@@ -86,7 +86,9 @@ In this chapter:
 
 You want to know what the app is for and what you may do in it. A workspace represents a business, not necessarily a building. A grocery store, freelancer, yoga studio, language school or coworking operator selects the processes it needs. A small organization may have sites in different countries. **Me** connects your personal activities across businesses: for example, an independent teacher may run a business, teach for a studio and rent a coworking desk. Business records and permissions remain separate.
 
-<p><img src="images/user-start-what-is.en.b8fa17aa9.jpg" width="280"></p>
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-overview) · Explore Willow Yoga. Select Sam to see a personal calendar, then Willow Yoga to see the studio’s responsibilities.
+
+<p><img src="images/user-roles-matrix.en.b8fa17aa9.jpg" width="280"></p>
 
 Inside a space, what you may do depends on your role. Roles add up: everyone is a member, and the others come on top.
 
@@ -342,6 +344,7 @@ You want one place that shows who you are and every space you belong to. **Me** 
 - The pattern on the card's left edge is the space's own identity. If animations are switched off, the space simply opens.
 - A space that is still **Waiting for approval** shows that instead of your role.
 - A space that lives on another server shows **Open on** that server; opening it switches server and asks you to sign in there.
+- **Next up** shows a class you booked as well as a place. While the business opens its check-in, **Check in** checks you in to the class there; if the business refuses (too early, or staff marked you as not come), the message says why.
 
 **See also:** [Keep your spaces in order](#keep-your-spaces-in-order) · [Profiles: one account, several spaces](#profiles-one-account-several-spaces)
 
@@ -379,6 +382,8 @@ You belong to several spaces and want your own order. Hearts, groups, stars and 
 **Audience:** Everyone
 
 One calendar holds the dates of every business you are connected to: your bookings and the classes you attend or teach, the requests you are waiting on and the decisions taken on them, and the invoices and reminders a business sent you even where you are not a member. It is always there. If you do not use it, hide it for yourself in **Me** → **Preferences**: the same place hides **Shared meetings**, **Calendar export and subscription**, **Discover** and **Messages**. A hidden function leaves your menu and pages on every device, and comes back as it was when you show it again. **Home**, your spaces and **My data**, where the invoices you received are, always stay.
+
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-calendar) · Sam books a desk at 09:00 and teaches yoga at 18:00. Compare Sam’s calendar with the reservation North Desk sees.
 
 **Steps**
 
@@ -745,6 +750,8 @@ You want to know which days have room. The **Month** view counts the free places
 **Audience:** Member · Administrator · Owner
 
 You want a place for a given day and time. From the plan it takes a few taps: the day, the time, the place, and a confirmation.
+
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-desk) · Follow the desk booking from the coworking team’s side. North Desk sees Sam’s reservation for desk 14, but cannot see the class list at Willow Yoga.
 
 **Steps**
 
@@ -3209,6 +3216,8 @@ A payment-term profile says when an invoice or a bill falls due: the days after 
 
 A supplier has contacts, each with a role, and one of them is its preferred purchasing contact. It also carries what was agreed once: the currency of its orders, the days its bills are due and the days its orders take.
 
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-order) · Willow Yoga orders twelve mats. Compare the studio’s purchase with the supplier’s sale and see why the supplier needs no student details.
+
 **Steps**
 
 1. Open **Purchases**, then **Suppliers**, and tap **Contacts** on a supplier.
@@ -3293,6 +3302,8 @@ When a customer you invoice is a business that also uses the app, you can ask it
 **Audience:** Administrator · Owner
 
 You have done a job for a named customer today (a consultation, a lesson, an agreed deliverable) and want to invoice it now, without a booking, a subscription or a month behind it. You need the right to issue invoices and the **Standalone invoices** feature.
+
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-invoice) · Sam invoices Willow Yoga for one lesson. Compare the sales invoice in Sam’s freelance workspace with the supplier bill in the studio’s records.
 
 **Steps**
 
@@ -4874,6 +4885,8 @@ You keep what your business sells to pay for its sessions: a pass of a number of
 
 You book a place in the business's classes of the next two weeks, join the waiting list of a full class, and cancel.
 
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-class) · Léa books one of twelve places. Compare her confirmation in Me Space with the eleven places still available to the studio.
+
 **Steps**
 
 1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown.
@@ -4945,6 +4958,7 @@ The people booked into a class, who came and who did not: check them in as they 
 
 - You need the rights **See the rosters of classes** to read a roster and **Check people in to classes** to check people in. Administrators have them by default; others receive them through Role management.
 - Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens (minutes before)**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in (minutes before)**, 0 turns it off), never over a place staff marked as not come.
+- Beside the time a person came, the roster says how when it was not staff: **Checked in from the app** for a person who checked themselves in, **Checked in at the door** for a badge at the door tablet.
 - The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
 - The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
 
@@ -5340,6 +5354,8 @@ Choose **Facilities** and **Accessibility** only for facts you can confirm. Leav
 **Audience:** Owner · Co-owner
 
 You want to decide which permissions each role holds. **Roles** shows one card per role with a tick for every permission it holds.
+
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-access) · Sam can teach a class without seeing the studio’s accounts. Compare the teaching role with Sam’s separate freelance workspace.
 
 <p><img src="images/user-roles-matrix.en.b8fa17aa9.jpg" width="280"></p>
 

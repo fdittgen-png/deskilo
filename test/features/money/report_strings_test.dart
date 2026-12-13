@@ -40,6 +40,7 @@ void main() {
     expect(d.agreementExtraHalfDay, en.agreementExtraHalfDay);
     expect(d.eventTypePayment, en.eventTypePayment);
     expect(d.paymentsPendingTag, en.paymentsPendingTag);
+    expect(d.awaitingVerification, en.awaitingVerification);
     expect(d.overage(3), en.overage(3));
     expect(d.participation('50%'), en.participation('50%'));
     expect(d.subscription('100%'), en.subscription('100%'));
@@ -76,6 +77,7 @@ void main() {
       (fr.paymentsCredits, d.paymentsCredits),
       (fr.agreementExtraHalfDay, d.agreementExtraHalfDay),
       (fr.paymentsPendingTag, d.paymentsPendingTag),
+      (fr.awaitingVerification, d.awaitingVerification),
       (fr.overage(3), d.overage(3)),
       // participation is the same word in both languages — not listed.
       (fr.subscription('100 %'), d.subscription('100 %')),

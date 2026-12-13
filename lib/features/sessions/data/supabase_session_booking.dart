@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3632 (studio S3) -- bookings on the server: the sessions to come (`sessions` with their service's name) and their
-// places (`session_places_v1`, 1080), the person's own bookings, and the two commands of 1078. #3636 (studio S7) -- the
+// places (`session_places_v1`, 1080), the person's own bookings, the two commands of 1078 and the person's own check-in
+// (1097). #3636 (studio S7) -- the
 // planner's week read from the same table: the one file that reads `sessions`. A read is retried on a
 // dropped connection; a command never is here -- the commands resend it with the same request id (recovery).
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
@@ -118,6 +119,16 @@ class SupabaseSessionBooking implements SessionBookingPort {
   Future<SessionBookingAnswer> cancel(String workspaceId, {required String requestId, required String bookingId}) async =>
       SessionBookingAnswer.fromJson(
         await _client.rpc<Object?>('cancel_session_booking', params: {
+          'p_workspace_id': workspaceId,
+          'p_request_id': requestId,
+          'p_booking_id': bookingId,
+        }),
+      );
+
+  @override
+  Future<SessionBookingAnswer> checkIn(String workspaceId, {required String requestId, required String bookingId}) async =>
+      SessionBookingAnswer.fromJson(
+        await _client.rpc<Object?>('session_check_in_me_v1', params: {
           'p_workspace_id': workspaceId,
           'p_request_id': requestId,
           'p_booking_id': bookingId,

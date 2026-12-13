@@ -12,10 +12,13 @@ import 'package:deskilo/features/money/presentation/invoice_status.dart';
 import 'package:deskilo/features/money/presentation/widgets/bill_view.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_detail_sections.dart';
 import 'package:deskilo/features/money/presentation/widgets/statement_desk.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/read_probe.dart';
@@ -234,6 +237,50 @@ void main() {
     }
   });
 
+  group('#4959 -- the month says when a document awaits verification', () {
+    final unverifiedMonth = settlementOfPeriod(kTestPeriod, 'member-1', [_invoice('s', 10000)],
+        {'s': InvoiceMatch(invoiceId: 's', paidCents: 3000, resolution: 'over_split_future', matchedAt: kTestNow)});
+
+    testWidgets('on the phone: never settled, and the gap said', (tester) async {
+      await pumpStateScreen(
+        tester,
+        Scaffold(
+          body: SingleChildScrollView(
+            child: BillView(
+              statement: _statement,
+              ledger: const [],
+              pendingMoneyEvents: const [],
+              currencyCode: 'EUR',
+              memberId: 'member-1',
+              nowPeriod: kTestPeriod,
+              settlement: unverifiedMonth,
+              face: MoneyFace.statement,
+            ),
+          ),
+        ),
+        overrides: standardTestOverrides(),
+        size: const Size(390, 844),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const ValueKey('bill-balance-incomplete')), findsOneWidget);
+      expect(find.text(en.billSettled), findsNothing);
+    });
+
+    testWidgets('at the desk: the balance tile says it', (tester) async {
+      await pumpStateScreen(
+        tester,
+        Scaffold(body: StatementDesk(statement: _statement, currencyCode: 'EUR', settlement: unverifiedMonth)),
+        overrides: standardTestOverrides(),
+        size: const Size(1440, 900),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull);
+      expect(find.text(en.billBalanceIncomplete), findsOneWidget);
+      expect(find.text(en.statementDeskBalanceSettled), findsNothing);
+    });
+  });
+
   group('#4957 -- the month owes what every effective document of it still owes', () {
     final subscription = _invoice('s', 10000).copyWith(kind: InvoiceKind.subscription);
     final usage = _invoice('u', 2000).copyWith(kind: InvoiceKind.usage);
@@ -260,6 +307,82 @@ void main() {
 
     test('a voided document owes nothing of the month', () {
       expect(month([subscription.copyWith(voidedAt: kTestNow), usage], const {}), -2000);
+    });
+
+    test('the breakdown lists each effective document once, oldest first, its linked credit inside it', () {
+      final later = usage.copyWith(issuedAt: kTestNow.add(const Duration(days: 1)));
+      final credit = _invoice('c', -1000, creditOf: 's');
+      final matches = {'s': _match('s', 3000, 'under_accepted'), 'u': _match('u', 2000, 'exact')};
+      final s = settlementOfPeriod(kTestPeriod, 'member-1', [later, credit, subscription], matches)!;
+      expect([for (final d in s.documents) d.invoice.id], ['s', 'u']);
+      expect([for (final d in s.documents) d.balance.remainingCents], [6000, 0]);
+      expect(s.documents.fold<int>(0, (sum, d) => sum + d.balance.remainingCents), s.monthRemainingCents);
+    });
+
+    test('a replaced or voided document is not in the breakdown', () {
+      final replacement = _invoice('r', 10000).copyWith(kind: InvoiceKind.subscription, replacesInvoiceId: 's');
+      final s = settlementOfPeriod(
+          kTestPeriod, 'member-1', [subscription, replacement, usage.copyWith(voidedAt: kTestNow)], const {})!;
+      expect([for (final d in s.documents) d.invoice.id], ['r']);
+    });
+
+    Future<GoRouter> pumpBill(WidgetTester tester, PeriodSettlement settlement) async {
+      final router = GoRouter(routes: [
+        GoRoute(
+          path: '/',
+          builder: (_, _) => Scaffold(
+            body: SingleChildScrollView(
+              child: BillView(
+                statement: _statement,
+                ledger: const [],
+                pendingMoneyEvents: const [],
+                currencyCode: 'EUR',
+                memberId: 'member-1',
+                nowPeriod: kTestPeriod,
+                settlement: settlement,
+                face: MoneyFace.statement,
+              ),
+            ),
+          ),
+        ),
+        GoRoute(path: '/invoices/:id', builder: (_, state) => Text('opened ${state.pathParameters['id']}')),
+      ]);
+      tester.view.physicalSize = const Size(390, 1600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(ProviderScope(
+        overrides: standardTestOverrides(),
+        child: MaterialApp.router(
+          routerConfig: router,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+        ),
+      ));
+      await tester.pump(const Duration(milliseconds: 300));
+      return router;
+    }
+
+    testWidgets('the bill shows each document of the month with what it owes, and a tap opens it', (tester) async {
+      final settlement = settlementOfPeriod(
+          kTestPeriod, 'member-1', [subscription, usage], {'u': _match('u', 2000, 'exact')})!;
+      await pumpBill(tester, settlement);
+      expect(tester.takeException(), isNull);
+      expect(find.text(en.billMonthDocuments), findsOneWidget);
+      expect(find.byKey(const ValueKey('bill-invoice-doc-s')), findsOneWidget);
+      expect(find.byKey(const ValueKey('bill-invoice-doc-u')), findsOneWidget);
+      expect(
+        find.descendant(of: find.byKey(const ValueKey('bill-month-remaining')), matching: find.text('€100.00')),
+        findsOneWidget,
+      );
+      await tester.tap(find.byKey(const ValueKey('bill-invoice-doc-s')));
+      await tester.pumpAndSettle();
+      expect(find.text('opened s'), findsOneWidget);
+    });
+
+    testWidgets('a month of one document keeps its own card', (tester) async {
+      await pumpBill(tester, settlementOfPeriod(kTestPeriod, 'member-1', [subscription], const {})!);
+      expect(find.text(en.billMonthDocuments), findsNothing);
+      expect(find.text(en.billInvoiceCard('U-s')), findsOneWidget);
     });
   });
 }

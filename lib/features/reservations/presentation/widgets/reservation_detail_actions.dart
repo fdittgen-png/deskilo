@@ -210,8 +210,13 @@ class ReservationDetailActions {
   /// Granularity-aware window edit on the booking's own (workspace) day:
   /// half-day offers the three canonical windows, minute grids and
   /// legacy flexible offer snapped from/to pickers, full-day re-books
-  /// the full day (nothing else exists to pick).
-  Future<void> editTimes(BuildContext context, WidgetRef ref) async {
+  /// the full day (nothing else exists to pick). The pickers open under
+  /// [anchor] (the edit button) at the desk (#4795 slice 7).
+  Future<void> editTimes(
+    BuildContext context,
+    WidgetRef ref, {
+    BuildContext? anchor,
+  }) async {
     final l10n = context.l10n;
     final r = reservation;
     final granularity = _granularity;
@@ -225,6 +230,7 @@ class ReservationDetailActions {
         morning: HalfDayWindows.morning(day),
         afternoon: HalfDayWindows.afternoon(day),
         fullDay: HalfDayWindows.fullDay(day),
+        anchor: anchor,
       );
     } else if (granularity == BookingGranularity.fullDay) {
       window = HalfDayWindows.fullDay(day);
@@ -246,7 +252,7 @@ class ReservationDetailActions {
     final canRepeat = r.seriesId == null && seriesAllowed();
     SeriesPattern? pattern;
     if (canRepeat) {
-      pattern = await pickSeriesPattern(context, l10n);
+      pattern = await pickSeriesPattern(context, l10n, anchor: anchor);
       if (!context.mounted) return;
     }
 

@@ -782,6 +782,8 @@ You keep what your business sells to pay for its sessions: a pass of a number of
 
 You book a place in the business's classes of the next two weeks, join the waiting list of a full class, and cancel.
 
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-class) · Léa books one of twelve places. Compare her confirmation in Me Space with the eleven places still available to the studio.
+
 **Steps**
 
 1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown.
@@ -853,6 +855,7 @@ The people booked into a class, who came and who did not: check them in as they 
 
 - You need the rights **See the rosters of classes** to read a roster and **Check people in to classes** to check people in. Administrators have them by default; others receive them through Role management.
 - Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens (minutes before)**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in (minutes before)**, 0 turns it off), never over a place staff marked as not come.
+- Beside the time a person came, the roster says how when it was not staff: **Checked in from the app** for a person who checked themselves in, **Checked in at the door** for a badge at the door tablet.
 - The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
 - The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
 
@@ -1248,6 +1251,8 @@ Choose **Facilities** and **Accessibility** only for facts you can confirm. Leav
 **Audience:** Owner · Co-owner
 
 You want to decide which permissions each role holds. **Roles** shows one card per role with a tick for every permission it holds.
+
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-access) · Sam can teach a class without seeing the studio’s accounts. Compare the teaching role with Sam’s separate freelance workspace.
 
 <p><img src="images/user-roles-matrix.en.jpg" width="280"></p>
 

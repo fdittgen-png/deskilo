@@ -8298,6 +8298,12 @@ abstract class AppLocalizations {
   /// **'Accessory supplements'**
   String get billAccessorySupplements;
 
+  /// Bill balance: a document of the month was matched under a resolution the app does not know, so the balance leaves out what it owes (#4959)
+  ///
+  /// In en, this message translates to:
+  /// **'One document of this month awaits verification: what it still owes is not in this balance.'**
+  String get billBalanceIncomplete;
+
   /// Bill card title when the covering document is a credit note (#508)
   ///
   /// In en, this message translates to:
@@ -8351,6 +8357,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invoice total'**
   String get billInvoiceTotal;
+
+  /// Bill invoice card title when several documents charge the month (#4957)
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'s documents'**
+  String get billMonthDocuments;
+
+  /// Bill invoice card: what every document of the month still owes in all (#4957)
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay for the month'**
+  String get billMonthRemaining;
 
   /// Bill section header for pending money events that are not on the bill yet
   ///
@@ -33846,6 +33864,12 @@ abstract class AppLocalizations {
   /// **'Remind'**
   String get invoicingActionRemind;
 
+  /// Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice awaits verification: what it still owes is not in these amounts.} other{{count} invoices await verification: what they still owe is not in these amounts.}}'**
+  String invoicingAwaitingVerification(int count);
+
   /// #3587 To do without entries
   ///
   /// In en, this message translates to:
@@ -43473,6 +43497,12 @@ abstract class AppLocalizations {
   /// **'Amount'**
   String get moneyAmountLabel;
 
+  /// Member's open-invoices summary: invoices whose payment was matched under a resolution the app does not know (#4959)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice awaits verification: what it still owes is not in the amount due.} other{{count} invoices await verification: what they still owe is not in the amount due.}}'**
+  String moneyAwaitingVerification(int count);
+
   /// Statement line for the plan's monthly fee
   ///
   /// In en, this message translates to:
@@ -46021,6 +46051,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Overview'**
   String get overviewTitle;
+
+  /// #4935 the Overview's heading over what is happening in the house today
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get overviewToday;
+
+  /// #4935 the link in the Today's bookings card that opens the calendar on today
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get overviewTodayAll;
+
+  /// #4935 the Overview card listing the rest of today's reservations
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s bookings'**
+  String get overviewTodayBookings;
+
+  /// #4935 the Today's bookings card when no booking is left today
+  ///
+  /// In en, this message translates to:
+  /// **'No more bookings today.'**
+  String get overviewTodayNoBookings;
+
+  /// #4935 a booking whose member's name is not known to the reader
+  ///
+  /// In en, this message translates to:
+  /// **'A member'**
+  String get overviewTodaySomeone;
 
   /// #2583 the workspace overview
   ///
@@ -54972,6 +55032,12 @@ abstract class AppLocalizations {
   /// **'The attendance of this session is closed.'**
   String get refusalSessionRosterClosed;
 
+  /// #3635 refusal DKO14 marked_absent: the person checks in from the app over a place staff marked as not come
+  ///
+  /// In en, this message translates to:
+  /// **'Staff marked you as not come to this session: ask them to check you in.'**
+  String get refusalSessionRosterMarkedAbsent;
+
   /// #3635 refusal DKO14 no_booking
   ///
   /// In en, this message translates to:
@@ -61546,6 +61612,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo'**
   String get sessionRosterUndo;
+
+  /// #3635 the roster: the person was checked in at the door with their badge
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in at the door'**
+  String get sessionRosterViaDoor;
+
+  /// #3635 the roster: the person checked themselves in from the app
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in from the app'**
+  String get sessionRosterViaMe;
 
   /// #3630 the rooms and practitioners editors: sessionSaveFailed
   ///
@@ -69249,6 +69327,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A document you may not see'**
   String get stockChainUnavailable;
+
+  /// #4795 slice 4: a column of the cycle count history: how exact the counts were
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get stockColAccuracy;
+
+  /// #4795 slice 4: a column of the movements table: why a movement was a loss, empty for other movements
+  ///
+  /// In en, this message translates to:
+  /// **'Loss'**
+  String get stockColCause;
+
+  /// #4795 slice 4: a column of the counts table: what was counted against what the ledger held (a noun)
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get stockColCount;
+
+  /// #4795 slice 4: a column of the expiry table: how many days until or since the goods expire
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry'**
+  String get stockColExpires;
+
+  /// #4795 slice 4: a column of a stock table: the goods a load or a line holds
+  ///
+  /// In en, this message translates to:
+  /// **'Goods'**
+  String get stockColGoods;
+
+  /// #4795 slice 4: a column of the handling units table: the code of the label on the unit
+  ///
+  /// In en, this message translates to:
+  /// **'Label'**
+  String get stockColLabel;
+
+  /// #4795 slice 4: a column of the cycle count history: when an item at a place was last counted
+  ///
+  /// In en, this message translates to:
+  /// **'Last counted'**
+  String get stockColLastCounted;
+
+  /// #4795 slice 4: a column of the transfers table: the day the goods were loaded
+  ///
+  /// In en, this message translates to:
+  /// **'Loaded'**
+  String get stockColLoaded;
+
+  /// #4795 slice 4: a column of the expiry table: the lot code or the tag of a piece
+  ///
+  /// In en, this message translates to:
+  /// **'Lot or piece'**
+  String get stockColLot;
+
+  /// #4795 slice 4: a column of the cycle count plans table: what a plan counts, how often and when next
+  ///
+  /// In en, this message translates to:
+  /// **'What and when'**
+  String get stockColPlan;
+
+  /// #4795 slice 4: a column of the transfers table: from which place to which place the goods go
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get stockColRoute;
+
+  /// #4795 slice 4: a column of the item groups table: the settings a group carries
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get stockColSettings;
+
+  /// #4795 slice 4: a column of a stock table: the state of a load, a count or a task
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get stockColState;
+
+  /// #4795 slice 4: a column of the stock on hand table: the place that holds the goods and their lot
+  ///
+  /// In en, this message translates to:
+  /// **'Place and lot'**
+  String get stockColWhere;
 
   /// #4161 the cost per unit of a movement
   ///
@@ -78134,6 +78296,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{number} · {date}'**
   String tillDayItem(String number, String date);
+
+  /// #4795 slice 8: a figure tile of the day close page: the business day closed most recently, its report number below it
+  ///
+  /// In en, this message translates to:
+  /// **'Last closed day'**
+  String get tillDayLastClose;
 
   /// #4367 till sessions: the cash drawer
   ///

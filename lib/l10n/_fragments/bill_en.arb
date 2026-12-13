@@ -421,5 +421,17 @@
         "type": "String"
       }
     }
+  },
+  "billMonthDocuments": "This month's documents",
+  "@billMonthDocuments": {
+    "description": "Bill invoice card title when several documents charge the month (#4957)"
+  },
+  "billMonthRemaining": "Still to pay for the month",
+  "@billMonthRemaining": {
+    "description": "Bill invoice card: what every document of the month still owes in all (#4957)"
+  },
+  "billBalanceIncomplete": "One document of this month awaits verification: what it still owes is not in this balance.",
+  "@billBalanceIncomplete": {
+    "description": "Bill balance: a document of the month was matched under a resolution the app does not know, so the balance leaves out what it owes (#4959)"
   }
 }

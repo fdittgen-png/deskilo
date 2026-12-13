@@ -135,6 +135,9 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
       received: {1: 20},
       rejected: 4,
     ),
+    // #4819 -- this month's order, delivered in full before its day: the month's delivery figure measures it
+    order(6, PurchaseOrderState.received, _sentThisMonth(now), supplier: 0,
+        expected: addCalendarDays(now, -6), sent: _sentThisMonth(now), received: {1: 40, 2: 12}),
   ]);
   // What arrived: the first order in two deliveries, the fifth in one.
   PurchaseOrderReceipt receipt(
@@ -152,6 +155,7 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
     rejected: rejected,
     note: n == 1 ? 'Towels short by six' : '',
   );
+  orders.receipts.add(_deliveredThisMonth(now));
   orders.receipts.addAll([
     receipt(1, 1, 6, {1: 40, 2: 6}),
     receipt(2, 1, 9, {2: 6}),
@@ -211,3 +215,15 @@ void seedDemoShopOrder(
     ),
   );
 }
+
+/// #4819 -- the day this month's delivered order was sent.
+DateTime _sentThisMonth(DateTime now) => addCalendarDays(now, -11);
+
+/// #4819 -- what arrived of this month's order: all of it, a day before it was expected.
+PurchaseOrderReceipt _deliveredThisMonth(DateTime now) => PurchaseOrderReceipt(
+  id: 'demo-receipt-4',
+  orderId: 'demo-order-${_sentThisMonth(now).year}-6',
+  receivedOn: addCalendarDays(now, -7),
+  lines: {1: _exact(40), 2: _exact(12)},
+  lineIds: const {1: 'demo-receipt-4:1', 2: 'demo-receipt-4:2'},
+);

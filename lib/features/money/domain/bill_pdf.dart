@@ -44,6 +44,8 @@ class BillPdfStrings {
     this.continuationLine = '{workspace} — {title} — {member} — {period}',
     this.paidSoFar = '',
     this.credited = '',
+    this.unverified = '',
+    this.incomplete = '',
   });
 
   /// #3652 -- the strip on pages 2+ as ONE message with `{workspace}`,
@@ -97,6 +99,11 @@ class BillPdfStrings {
   /// changed: what was paid so far and what was credited ('' prints neither).
   final String paidSoFar;
   final String credited;
+
+  /// #4959 -- the balance's state when a document of the month awaits verification, and the sentence that says its
+  /// remainder is not in the balance ('' prints neither).
+  final String unverified;
+  final String incomplete;
 }
 
 
@@ -286,9 +293,10 @@ class _BillRows {
   /// The month's balance by [monthBalanceCents]; once a payment or a credit
   /// moved the invoice that covers it, what was credited and paid above it.
   List<ReportBlock> balance() {
-    final owed = bill.settlement?.balance;
+    final owed = switch (bill.settlement) { final s? => monthBalanceOf(s), null => null }; // #4957 every document
     final cents = monthBalanceCents(statement.balanceCents, bill.settlement);
     final moved = owed != null && owed.moved;
+    final incomplete = monthCoverageIncomplete(bill.settlement);
     return [
       if (moved && owed.creditedCents != 0 && strings.credited.isNotEmpty)
         ReportTableRow([strings.credited, '', currency.formatMinor(-owed.creditedCents)]),
@@ -296,9 +304,11 @@ class _BillRows {
         ReportTableRow([strings.paidSoFar, '', currency.formatMinor(owed.paidCents)]),
       ReportTableRow([
         strings.balance,
-        if (cents >= 0) strings.settled else strings.outstanding,
+        if (incomplete && strings.unverified.isNotEmpty) strings.unverified
+        else if (cents >= 0) strings.settled else strings.outstanding,
         currency.formatMinor(cents),
       ], bold: true),
+      if (incomplete && strings.incomplete.isNotEmpty) ReportTableRow([strings.incomplete, '', '']),
     ];
   }
 }

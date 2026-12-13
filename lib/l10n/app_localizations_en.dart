@@ -5259,6 +5259,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billAccessorySupplements => 'Accessory supplements';
 
   @override
+  String get billBalanceIncomplete =>
+      'One document of this month awaits verification: what it still owes is not in this balance.';
+
+  @override
   String billCreditNoteCard(String number) {
     return 'Credit note $number';
   }
@@ -5304,6 +5308,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billInvoiceTotal => 'Invoice total';
+
+  @override
+  String get billMonthDocuments => 'This month\'s documents';
+
+  @override
+  String get billMonthRemaining => 'Still to pay for the month';
 
   @override
   String get billOpenPositions => 'Open positions';
@@ -21346,6 +21356,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicingActionRemind => 'Remind';
 
   @override
+  String invoicingAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count invoices await verification: what they still owe is not in these amounts.',
+      one:
+          '$count invoice awaits verification: what it still owes is not in these amounts.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingCaughtUp => 'You are all caught up.';
 
   @override
@@ -27367,6 +27390,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moneyAmountLabel => 'Amount';
 
   @override
+  String moneyAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count invoices await verification: what they still owe is not in the amount due.',
+      one:
+          '$count invoice awaits verification: what it still owes is not in the amount due.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get moneyBaseFee => 'Base subscription';
 
   @override
@@ -28921,6 +28957,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get overviewTitle => 'Overview';
+
+  @override
+  String get overviewToday => 'Today';
+
+  @override
+  String get overviewTodayAll => 'All';
+
+  @override
+  String get overviewTodayBookings => 'Today\'s bookings';
+
+  @override
+  String get overviewTodayNoBookings => 'No more bookings today.';
+
+  @override
+  String get overviewTodaySomeone => 'A member';
 
   @override
   String get overviewUnavailable => 'Not available';
@@ -34539,6 +34590,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The attendance of this session is closed.';
 
   @override
+  String get refusalSessionRosterMarkedAbsent =>
+      'Staff marked you as not come to this session: ask them to check you in.';
+
+  @override
   String get refusalSessionRosterNoBooking =>
       'No place is booked in a session that is open now.';
 
@@ -38740,6 +38795,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRosterUndo => 'Undo';
+
+  @override
+  String get sessionRosterViaDoor => 'Checked in at the door';
+
+  @override
+  String get sessionRosterViaMe => 'Checked in from the app';
 
   @override
   String get sessionSaveFailed => 'It could not be saved.';
@@ -43680,6 +43741,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockChainUnavailable => 'A document you may not see';
+
+  @override
+  String get stockColAccuracy => 'Accuracy';
+
+  @override
+  String get stockColCause => 'Loss';
+
+  @override
+  String get stockColCount => 'Count';
+
+  @override
+  String get stockColExpires => 'Expiry';
+
+  @override
+  String get stockColGoods => 'Goods';
+
+  @override
+  String get stockColLabel => 'Label';
+
+  @override
+  String get stockColLastCounted => 'Last counted';
+
+  @override
+  String get stockColLoaded => 'Loaded';
+
+  @override
+  String get stockColLot => 'Lot or piece';
+
+  @override
+  String get stockColPlan => 'What and when';
+
+  @override
+  String get stockColRoute => 'Route';
+
+  @override
+  String get stockColSettings => 'Settings';
+
+  @override
+  String get stockColState => 'State';
+
+  @override
+  String get stockColWhere => 'Place and lot';
 
   @override
   String get stockCostLabel => 'Cost per unit';
@@ -48957,6 +49060,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String tillDayItem(String number, String date) {
     return '$number · $date';
   }
+
+  @override
+  String get tillDayLastClose => 'Last closed day';
 
   @override
   String get tillDayNone => 'No day has been closed yet.';

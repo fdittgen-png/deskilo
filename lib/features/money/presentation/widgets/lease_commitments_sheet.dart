@@ -10,7 +10,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -29,9 +29,9 @@ Future<void> showLeaseCommitmentsSheet(
   String leaseId, {
   required String currencyCode,
   required bool canMatch,
-}) => showAppSheet<void>(
-  context: context,
-  isScrollControlled: true,
+}) => showTask<void>(
+  context,
+  size: TaskSize.standard,
   builder: (_) => LeaseCommitmentsView(
     workspaceId: workspaceId,
     leaseId: leaseId,

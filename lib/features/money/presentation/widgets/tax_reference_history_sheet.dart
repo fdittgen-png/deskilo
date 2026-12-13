@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
@@ -30,9 +30,9 @@ Future<void> showTaxReferenceHistorySheet(
   VoidCallback? onDone,
 }) {
   final versions = set.history(row.domain, row.country, row.key);
-  return showAppSheet<void>(
-    context: context,
-    isScrollControlled: true,
+  return showTask<void>(
+    context,
+    size: TaskSize.standard,
     builder: (context) {
       final l10n = context.l10n;
 

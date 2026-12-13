@@ -209,6 +209,8 @@ You want to know which days have room. The **Month** view counts the free places
 
 You want a place for a given day and time. From the plan it takes a few taps: the day, the time, the place, and a confirmation.
 
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-desk) · Follow the desk booking from the coworking team’s side. North Desk sees Sam’s reservation for desk 14, but cannot see the class list at Willow Yoga.
+
 **Steps**
 
 1. Open [Reserve](app:/reserve) and choose the day and the time, as described in [Choose the day and the time](help:user.reserve.when).

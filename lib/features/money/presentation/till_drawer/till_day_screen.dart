@@ -17,7 +17,10 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/dashboard_grid.dart';
+import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/cash_reason.dart';
 import '../../domain/till_day.dart';
@@ -95,43 +98,49 @@ class _TillDayScreenState extends ConsumerState<TillDayScreen> {
     final format = appFormatOf(context);
     final today = ref.watch(businessDayProvider);
     final day = isoDay(today);
+    // #4795 slice 8 -- a dashboard: the day to close and the figures of the closed days as tiles, the closed days in
+    // a table below (cards on a phone); closing the day worded in the bar
     return Scaffold(
       appBar: pageBar(
         context,
         title: l10n.tillDayTitle,
-        actions: [HelpDot(l10n.tillDayTitle, anchor: MoneyHelpAnchor.moneyTillDrawerDayClose)],
+        actions: [
+          pageBarAction(
+            key: const ValueKey('day-close'),
+            label: l10n.tillDayOpen,
+            onPressed: _closing || workspaceId == null ? null : () => _close(workspaceId, day),
+          ),
+          HelpDot(l10n.tillDayTitle, anchor: MoneyHelpAnchor.moneyTillDrawerDayClose),
+        ],
       ),
       body: workspaceId == null
           ? const LoadingView()
-          : Align(
-              alignment: Alignment.topCenter,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 720),
-                child: ListView(
-                  padding: const EdgeInsets.all(AppSpacing.md),
-                  children: [
-                    Text(l10n.tillDayToday(format.isoDay(day)), style: Theme.of(context).textTheme.titleMedium),
-                    const FormGap.small(),
-                    Text(l10n.tillDayHelp),
-                    const FormGap(),
-                    if (_problem != null) ...[
-                      Text(drawerProblemText(l10n, _problem!), key: const ValueKey('day-problem'), style: TextStyle(color: Theme.of(context).colorScheme.error)),
-                      const FormGap(),
-                    ],
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: FilledButton(
-                        key: const ValueKey('day-close'),
-                        onPressed: _closing ? null : () => _close(workspaceId, day),
-                        child: Text(l10n.tillDayOpen),
+          : Padding(
+              padding: AppSpacing.gutterAll,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: MasterListMetrics.introMaxWidth),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(l10n.tillDayToday(format.isoDay(day)), style: Theme.of(context).textTheme.titleMedium),
+                          const FormGap.small(),
+                          Text(l10n.tillDayHelp),
+                          if (_problem != null) ...[
+                            const FormGap.small(),
+                            Text(drawerProblemText(l10n, _problem!), key: const ValueKey('day-problem'), style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                          ],
+                        ],
                       ),
                     ),
-                    const FormGap.large(),
-                    Text(l10n.tillDayPast, style: Theme.of(context).textTheme.titleSmall),
-                    const FormGap.small(),
-                    _Closes(workspaceId: workspaceId, onRead: (r) => _read(workspaceId, r)),
-                  ],
-                ),
+                  ),
+                  const FormGap(),
+                  Expanded(child: _Closes(workspaceId: workspaceId, onRead: (r) => _read(workspaceId, r))),
+                ],
               ),
             ),
     );
@@ -148,25 +157,65 @@ class _Closes extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    return AsyncReadBody.part(
-          value: ref.watch(dayClosesProvider(workspaceId)),
-          isEmpty: (rows) => rows.isEmpty,
-          refusal: (e) => drawerRefusalWords(l10n, e),
-          retryKey: const ValueKey('day-closes-retry'),
-          onRetry: () => ref.invalidate(dayClosesProvider(workspaceId)),
-          data: (rows) => rows.isEmpty
-              ? Text(l10n.tillDayNone, key: const ValueKey('day-none'))
-              : Column(
-                  children: [
-                    for (final r in rows)
-                      ListTile(
-                        key: ValueKey('day-row-${r.id}'),
-                        title: Text(l10n.tillDayItem(r.number, format.isoDay(r.businessDate))),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => onRead(r),
-                      ),
-                  ],
+    return AsyncReadBody<List<DayCloseRow>>(
+      value: ref.watch(dayClosesProvider(workspaceId)),
+      isEmpty: (rows) => rows.isEmpty,
+      refusal: (e) => drawerRefusalWords(l10n, e),
+      retryKey: const ValueKey('day-closes-retry'),
+      onRetry: () => ref.invalidate(dayClosesProvider(workspaceId)),
+      data: (rows) {
+        // the figures only once the closed days are read: a count of none is an answer, never a failed read
+        final last = rows.isEmpty ? null : rows.reduce((a, b) => a.businessDate.compareTo(b.businessDate) >= 0 ? a : b);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            DashboardGrid(
+              minTileWidth: kpiTileMinWidth,
+              children: [
+                KpiTile(label: l10n.tillDayPast, figure: '${rows.length}', figureKey: const ValueKey('day-count')),
+                if (last != null)
+                  KpiTile(
+                    label: l10n.tillDayLastClose,
+                    figure: format.isoDay(last.businessDate),
+                    note: last.number,
+                    figureKey: const ValueKey('day-last'),
+                  ),
+              ],
+            ),
+            const FormGap(),
+            Expanded(
+              child: RecordsTable<DayCloseRow>(
+                tableId: 'till-day-closes',
+                rows: rows,
+                keyOf: (r) => r.id,
+                searchText: (r) => '${r.number} ${format.isoDay(r.businessDate)}',
+                onOpen: onRead,
+                empty: Text(l10n.tillDayNone, key: const ValueKey('day-none')),
+                columns: [
+                  RecordColumn(
+                    id: 'number',
+                    label: l10n.invoiceRegisterNumber,
+                    cell: (context, r) => Text(r.number, key: ValueKey('day-row-${r.id}')),
+                    sortKey: (r) => r.number,
+                  ),
+                  RecordColumn(
+                    id: 'day',
+                    label: l10n.calendarDay,
+                    flex: 2,
+                    cell: (context, r) => Text(format.isoDay(r.businessDate)),
+                    sortKey: (r) => r.businessDate,
+                  ),
+                ],
+                cardBuilder: (context, r) => ListTile(
+                  key: ValueKey('day-row-${r.id}'),
+                  title: Text(l10n.tillDayItem(r.number, format.isoDay(r.businessDate))),
+                  trailing: const Icon(Icons.chevron_right),
                 ),
+              ),
+            ),
+          ],
         );
+      },
+    );
   }
 }

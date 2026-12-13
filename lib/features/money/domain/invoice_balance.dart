@@ -152,7 +152,14 @@ typedef PeriodSettlement = ({
   /// #4957 -- what EVERY effective document of the month still owes (an April subscription unpaid beside a paid April
   /// usage still owes the subscription): the month's balance, while [invoice] is the latest document shown.
   int monthRemainingCents,
+
+  /// #4957 -- every effective document of the month, oldest first, each with its own state and balance: the bill's
+  /// breakdown. A credit note linked to an invoice is inside that invoice's balance, not a document of its own here.
+  List<PeriodDocument> documents,
 });
+
+/// One effective document of a month as its member reads it (#4957).
+typedef PeriodDocument = ({Invoice invoice, InvoiceLifecycle lifecycle, InvoiceBalance balance});
 
 /// The settlement of [period], or null while no invoice covers it (the
 /// raw ledger balance stays authoritative then). Voided and replaced
@@ -163,15 +170,20 @@ typedef PeriodSettlement = ({
 /// is INVOICED the debt lives on the document — the payment that
 /// settles it is usually recorded in a LATER month, so the month's own
 /// ledger arithmetic can never read settled (#510).
+///
+/// #4957 -- with [currency], a document in another currency is not of this month's bill: amounts in two currencies are
+/// never added.
 PeriodSettlement? settlementOfPeriod(
   String period,
   String memberId,
   List<Invoice> invoices,
-  Map<String, InvoiceMatch> matches,
-) {
+  Map<String, InvoiceMatch> matches, {
+  String? currency,
+}) {
   final replaced = {for (final i in invoices) ?i.replacesInvoiceId};
   Invoice? covering;
   var remaining = 0;
+  final documents = <PeriodDocument>[];
   for (final invoice in invoices) {
     // The member filter matters for ADMINS: their RLS scope holds the
     // whole workspace's archive, but their own bill must only ever
@@ -179,7 +191,8 @@ PeriodSettlement? settlementOfPeriod(
     if (invoice.isVoided ||
         replaced.contains(invoice.id) ||
         invoice.memberId != memberId ||
-        invoice.period != period) {
+        invoice.period != period ||
+        (currency != null && invoice.currency != currency)) {
       continue;
     }
     if (covering == null || invoice.issuedAt.isAfter(covering.issuedAt)) {
@@ -187,7 +200,9 @@ PeriodSettlement? settlementOfPeriod(
     }
     // A credit note linked to an invoice is already subtracted from it (invoiceBalanceOf): counted once.
     if (invoice.creditOfInvoiceId == null) {
-      remaining += invoiceBalanceOf(invoice, matches[invoice.id], all: invoices).remainingCents;
+      final balance = invoiceBalanceOf(invoice, matches[invoice.id], all: invoices);
+      remaining += balance.remainingCents;
+      documents.add((invoice: invoice, lifecycle: invoiceLifecycleOf(invoice, matches[invoice.id]), balance: balance));
     }
   }
   if (covering == null) return null;
@@ -198,5 +213,35 @@ PeriodSettlement? settlementOfPeriod(
     lifecycle: invoiceLifecycleOf(covering, match),
     balance: invoiceBalanceOf(covering, match, all: invoices),
     monthRemainingCents: remaining,
+    documents: documents..sort((a, b) => a.invoice.issuedAt.compareTo(b.invoice.issuedAt)),
+  );
+}
+
+/// #4959 -- a document of the month awaits verification: what it still owes is not in the month's balance, and every
+/// surface that states that balance says so.
+bool monthCoverageIncomplete(PeriodSettlement? settlement) =>
+    settlement != null && monthBalanceOf(settlement).remainingUnknown;
+
+/// #4957 -- the month's balance as one [InvoiceBalance]: every document of [settlement] added up (what they total, what
+/// was paid and credited on them, what they still owe), so a printed statement states paid and credited for the same
+/// documents its balance counts. A settlement without its documents reads its covering invoice's balance.
+InvoiceBalance monthBalanceOf(PeriodSettlement settlement) {
+  final documents = settlement.documents;
+  if (documents.isEmpty) return settlement.balance;
+  var total = 0, paid = 0, credited = 0, remaining = 0;
+  var unknown = false;
+  for (final d in documents) {
+    total += d.balance.totalCents;
+    paid += d.balance.paidCents;
+    credited += d.balance.creditedCents;
+    remaining += d.balance.remainingCents;
+    unknown = unknown || d.balance.remainingUnknown;
+  }
+  return InvoiceBalance(
+    totalCents: total,
+    paidCents: paid,
+    creditedCents: credited,
+    remainingCents: remaining,
+    remainingUnknown: unknown,
   );
 }

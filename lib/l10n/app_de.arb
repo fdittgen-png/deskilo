@@ -3008,6 +3008,10 @@
   "biViewsMine": "Meine Ansichten",
   "biViewsTeam": "Team-Ansichten",
   "billAccessorySupplements": "Zubehör-Aufpreise",
+  "billBalanceIncomplete": "Ein Beleg dieses Monats wartet auf Prüfung: Was darauf noch offen ist, ist in diesem Saldo nicht enthalten.",
+  "@billBalanceIncomplete": {
+    "description": "Bill balance: a document of the month was matched under a resolution the app does not know, so the balance leaves out what it owes (#4959)"
+  },
   "billCreditNoteCard": "Gutschrift {number}",
   "@billCreditNoteCard": {
     "description": "Bill card title when the covering document is a credit note (#508)",
@@ -3050,6 +3054,14 @@
   "billInvoiceTotal": "Rechnungsbetrag",
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
+  },
+  "billMonthDocuments": "Belege dieses Monats",
+  "@billMonthDocuments": {
+    "description": "Bill invoice card title when several documents charge the month (#4957)"
+  },
+  "billMonthRemaining": "Für den Monat noch zu zahlen",
+  "@billMonthRemaining": {
+    "description": "Bill invoice card: what every document of the month still owes in all (#4957)"
   },
   "billOpenPositions": "Offene Posten",
   "billOutstanding": "Offen",
@@ -12306,6 +12318,15 @@
   "@invoicingActionRemind": {
     "description": "#3587 a customer line's action: share a reminder"
   },
+  "invoicingAwaitingVerification": "{count, plural, one{{count} Rechnung wartet auf Prüfung: Was darauf noch offen ist, ist in diesen Beträgen nicht enthalten.} other{{count} Rechnungen warten auf Prüfung: Was darauf noch offen ist, ist in diesen Beträgen nicht enthalten.}}",
+  "@invoicingAwaitingVerification": {
+    "description": "Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invoicingCaughtUp": "Alles ist erledigt.",
   "@invoicingCaughtUp": {
     "description": "#3587 To do without entries"
@@ -15658,6 +15679,15 @@
   "mfaVerify": "Bestätigen",
   "mfaWrong": "Dieser Code wurde nicht akzeptiert. Versuchen Sie den aktuellen.",
   "moneyAmountLabel": "Betrag",
+  "moneyAwaitingVerification": "{count, plural, one{{count} Rechnung wartet auf Prüfung: Was darauf noch offen ist, ist im fälligen Betrag nicht enthalten.} other{{count} Rechnungen warten auf Prüfung: Was darauf noch offen ist, ist im fälligen Betrag nicht enthalten.}}",
+  "@moneyAwaitingVerification": {
+    "description": "Member's open-invoices summary: invoices whose payment was matched under a resolution the app does not know (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "moneyBaseFee": "Basis-Abo",
   "moneyCredits": "Zahlungen & Gutschriften",
   "moneyCurrencyUnavailable": "Währung nicht verfügbar",
@@ -16378,6 +16408,11 @@
     }
   },
   "overviewTitle": "Überblick",
+  "overviewToday": "Heute",
+  "overviewTodayAll": "Alle",
+  "overviewTodayBookings": "Buchungen heute",
+  "overviewTodayNoBookings": "Heute keine weiteren Buchungen.",
+  "overviewTodaySomeone": "Ein Mitglied",
   "overviewUnavailable": "Nicht verfügbar",
   "overviewUnpinTile": "{title} lösen",
   "@overviewUnpinTile": {
@@ -19364,6 +19399,7 @@
   "refusalSessionRoomTaken": "Der Raum ist zu dieser Zeit schon belegt.",
   "refusalSessionRosterBadgeUnknown": "Dieser Ausweis ist nicht bekannt.",
   "refusalSessionRosterClosed": "Die Anwesenheit dieser Sitzung ist abgeschlossen.",
+  "refusalSessionRosterMarkedAbsent": "Das Team hat Sie für diese Sitzung als nicht erschienen vermerkt: Bitten Sie es, Sie einzuchecken.",
   "refusalSessionRosterNoBooking": "Für eine jetzt geöffnete Sitzung ist kein Platz gebucht.",
   "refusalSessionRosterNotBooked": "Diese Person hat in dieser Sitzung keinen gebuchten Platz.",
   "refusalSessionRosterNotFromMe": "Das Einchecken über die App ist für diese Sitzung nicht geöffnet.",
@@ -22378,6 +22414,8 @@
   "sessionRosterStateNoShow": "Nicht erschienen",
   "sessionRosterTitle": "Teilnehmerliste",
   "sessionRosterUndo": "Rückgängig",
+  "sessionRosterViaDoor": "Am Eingang eingecheckt",
+  "sessionRosterViaMe": "Über die App eingecheckt",
   "sessionSaveFailed": "Es konnte nicht gespeichert werden.",
   "sessionSubscriptionCancelledFrom": "Gekündigt ab {date}",
   "@sessionSubscriptionCancelledFrom": {
@@ -24931,6 +24969,20 @@
   "stockChainTookPiece": "Stück {tag}",
   "stockChainTruncated": "Nur die ersten Bewegungen werden angezeigt.",
   "stockChainUnavailable": "Ein Dokument, das Sie nicht sehen dürfen",
+  "stockColAccuracy": "Genauigkeit",
+  "stockColCause": "Verlust",
+  "stockColCount": "Zählung",
+  "stockColExpires": "Ablauf",
+  "stockColGoods": "Waren",
+  "stockColLabel": "Etikett",
+  "stockColLastCounted": "Zuletzt gezählt",
+  "stockColLoaded": "Verladen",
+  "stockColLot": "Charge oder Stück",
+  "stockColPlan": "Was und wann",
+  "stockColRoute": "Weg",
+  "stockColSettings": "Einstellungen",
+  "stockColState": "Status",
+  "stockColWhere": "Ort und Charge",
   "stockCostLabel": "Kosten je Einheit",
   "stockCostNotShown": "Kosten nicht angezeigt",
   "stockCostUnknown": "Kosten nicht erfasst",
@@ -28142,6 +28194,7 @@
   "tillDayDifferences": "Gesamtdifferenz der Schubladen: {amount}",
   "tillDayHelp": "Fasst die geschlossenen Sitzungen der Kassen in einem nummerierten Bericht zusammen. Zuerst muss jede Kasse geschlossen sein.",
   "tillDayItem": "{number} · {date}",
+  "tillDayLastClose": "Zuletzt abgeschlossener Tag",
   "tillDayNone": "Es wurde noch kein Tag abgeschlossen.",
   "tillDayOpen": "Tag abschließen",
   "tillDayPaidIn": "Bargeld eingelegt: {amount}",

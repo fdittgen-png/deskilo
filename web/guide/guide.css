@@ -252,3 +252,25 @@ mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: in
 /* the book switch inside the contents (phones, where the top bar hides it) */
 .books-m { display: none; margin: 0 0 12px 6px; }
 @media (max-width: 760px) { .books-m { display: flex; } }
+
+/* Contextual examples stay readable offline and in print. */
+.body p:has(> a[href^="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/"]) {
+  background: var(--tip-bg);
+  border-inline-start: 3px solid var(--tip-line);
+  border-radius: 0 12px 12px 0;
+  padding: 14px 18px;
+  margin-block: 18px;
+  break-inside: avoid;
+}
+.body a[href^="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/"] {
+  font-weight: 700;
+  color: var(--accent);
+  text-underline-offset: .18em;
+}
+.body a[href^="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/"]::before {
+  content: "";
+  display: inline-block;
+  margin-inline-end: .55em;
+  border-block: .35em solid transparent;
+  border-inline-start: .55em solid currentColor;
+}

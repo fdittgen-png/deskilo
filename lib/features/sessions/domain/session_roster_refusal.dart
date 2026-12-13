@@ -14,6 +14,7 @@ enum SessionRosterRefusal {
   tooEarly('too_early'),
   notBooked('not_booked'),
   notFromMe('not_from_me'),
+  markedAbsent('marked_absent'),
   badgeUnknown('badge_unknown'),
   noBooking('no_booking'),
   span('span'),

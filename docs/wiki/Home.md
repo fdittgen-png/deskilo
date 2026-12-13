@@ -2,7 +2,7 @@
 
 **The DesKilo wiki — use it, understand it, organize its delivery, build it.**
 
-[User guide](https://fdittgen-png.github.io/deskilo/guide/en.html) &nbsp;·&nbsp; [Setup guide](https://fdittgen-png.github.io/deskilo/guide/setup-en.html) &nbsp;·&nbsp; [Me space and organisations](Me-Space-and-Organisations) &nbsp;·&nbsp; [Architecture](Architecture) &nbsp;·&nbsp; [Technical reference](Technical-Reference) &nbsp;·&nbsp; [Implementation](Implementation)
+[Interactive studio tour](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/) &nbsp;·&nbsp; [User guide](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/en.html) &nbsp;·&nbsp; [Setup guide](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-en.html) &nbsp;·&nbsp; [Me space and organisations](Me-Space-and-Organisations) &nbsp;·&nbsp; [Architecture](Architecture) &nbsp;·&nbsp; [Technical reference](Technical-Reference) &nbsp;·&nbsp; [Implementation](Implementation)
 
 </div>
 
@@ -15,24 +15,26 @@
 
 ## Use it
 
-The user guide and the setup guide live on the **guide site**, not in this wiki: five languages each, a section per screen, an audience filter, search, and screenshots from the demo workspace *Atelier du Marché* (every person and figure invented). The same guides open from the **?** buttons inside the app.
+The [interactive studio tour](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/) shows how a customer, a teacher and a studio see the same booking. Open an example in the guide to start at the relevant step, then return to the same section.
+
+The user guide and the setup guide live on the **guide site** with five languages each, a section per screen, an audience filter, search, and screenshots from the demo workspace *Atelier du Marché* (every person and figure invented). The same guides open from the **?** buttons inside the app.
 
 <table>
 <tr>
 <td width="33%" valign="top">
 <img src="images/icon-documents.svg" width="44" alt=""><br>
-<b><a href="https://fdittgen-png.github.io/deskilo/guide/en.html">User guide</a></b><br>
-Business and personal workflows by audience — member, customer, practitioner, administrator, owner, operator. <br><sub><a href="https://fdittgen-png.github.io/deskilo/guide/en.html">English</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/fr.html">Français</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/de.html">Deutsch</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/es.html">Español</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/it.html">Italiano</a></sub>
+<b><a href="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/en.html">User guide</a></b><br>
+Business and personal workflows by audience — member, customer, practitioner, administrator, owner, operator. <br><sub><a href="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/en.html">English</a> · <a href="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/fr.html">Français</a> · <a href="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/de.html">Deutsch</a> · <a href="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/es.html">Español</a> · <a href="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/it.html">Italiano</a></sub>
 </td>
 <td width="33%" valign="top">
 <img src="images/icon-rocket.svg" width="44" alt=""><br>
-<b><a href="https://fdittgen-png.github.io/deskilo/guide/setup-en.html">Setup guide</a></b><br>
-For a future owner: what is possible, what is necessary, in which order. <br><sub><a href="https://fdittgen-png.github.io/deskilo/guide/setup-en.html">English</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/setup-fr.html">Français</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/setup-de.html">Deutsch</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/setup-es.html">Español</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/setup-it.html">Italiano</a></sub>
+<b><a href="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-en.html">Setup guide</a></b><br>
+For a future owner: what is possible, what is necessary, in which order. <br><sub><a href="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-en.html">English</a> · <a href="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-fr.html">Français</a> · <a href="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-de.html">Deutsch</a> · <a href="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-es.html">Español</a> · <a href="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-it.html">Italiano</a></sub>
 </td>
 <td width="33%" valign="top">
 <img src="images/icon-plan.svg" width="44" alt=""><br>
 <b><a href="https://fdittgen-png.github.io/deskilo/">Try it first</a></b><br>
-The demo workspace: a fictional community as owner, administrator or member. Nothing you do there reaches a server. <br><sub><a href="https://fdittgen-png.github.io/deskilo/guide/setup-en.html">In-app setup guidance</a></sub>
+The demo workspace: a fictional community as owner, administrator or member. Nothing you do there reaches a server. <br><sub><a href="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-en.html">In-app setup guidance</a></sub>
 </td>
 </tr>
 </table>
