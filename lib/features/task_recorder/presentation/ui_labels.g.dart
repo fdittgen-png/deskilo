@@ -10499,7 +10499,6 @@ Map<String, _Getter> _part20() => {
   'sessionTimetableChooseRoom': (l) => l.sessionTimetableChooseRoom,
   'sessionTimetableTitle': (l) => l.sessionTimetableTitle,
   'sessionTimetableWeekday': (l) => l.sessionTimetableWeekday,
-  'sessionTimetableWeeksRange': (l) => l.sessionTimetableWeeksRange,
   'settingCouldNotSave': (l) => l.settingCouldNotSave,
   'settingGroupRecords': (l) => l.settingGroupRecords,
   'settingGroupSecurity': (l) => l.settingGroupSecurity,

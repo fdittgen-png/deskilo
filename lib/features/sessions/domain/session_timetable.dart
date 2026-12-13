@@ -237,6 +237,10 @@ enum TimetableProblem {
 
 /// The bounds the server checks (1074).
 abstract final class TimetableLimits {
+  /// #4803 -- how many weeks ahead the sessions are made (session_timetable_settings.generate_weeks_ahead).
+  static const int minWeeksAhead = 1;
+  static const int maxWeeksAhead = 52;
+
   static const int maxCapacity = 1000;
   static const int minDurationMinutes = 5;
   static const int maxDurationMinutes = 1440;

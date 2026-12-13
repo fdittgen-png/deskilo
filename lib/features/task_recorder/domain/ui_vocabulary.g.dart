@@ -17028,7 +17028,6 @@ const Set<String> uiLabelKeys = {
   'sessionTimetableUntilBeforeFrom',
   'sessionTimetableWeekday',
   'sessionTimetableWeeksLabel',
-  'sessionTimetableWeeksRange',
   'settingCouldNotSave',
   'settingEdit',
   'settingGroupBilling',
