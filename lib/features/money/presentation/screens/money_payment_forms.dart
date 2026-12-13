@@ -140,6 +140,7 @@ class _RecordPaymentSheetState extends State<RecordPaymentSheet> {
   /// #154 — payment method chips (spec §7: amount + date + method + note).
   /// Tapping the selected chip deselects it.
   Widget _methodChips(AppLocalizations l10n) => AppChoiceChips<PaymentMethod>(
+        key: const ValueKey('money-payment-method'),
         // displayOrder, not values: the enum is append-only (#192 added
         // methods after `other`), but the catch-all chip must stay last.
         choices: [

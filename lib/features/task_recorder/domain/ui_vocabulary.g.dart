@@ -3294,6 +3294,7 @@ const Set<String> uiKeys = {
   'money-my-finances-open',
   'money-overdue-banner',
   'money-overdue-pay',
+  'money-payment-method',
   'money-record-payment',
   'money-reports-month',
   'money-submit-expense',
