@@ -21,20 +21,22 @@
 
 ## The studio network
 
-A customer books a class. A teacher reserves a room. A vendor supplies the equipment. **Who sees what when all three work with the same studio?**
+**Willow Yoga is a fictional business that runs yoga classes.** Its team uses a DesKilo **workspace** to schedule teachers, manage rooms, track bookings and order equipment. A shop, a supplier or a freelancer can run their own workspace too.
 
-[![An example network showing how a studio connects with teachers, customers, freelancers, vendors, shops and coworking spaces](docs/readme/network.svg)](docs/readme/network.html?raw=true)
+**Me Space is personal.** Léa uses hers to book a class. Sam uses a separate Me Space to see teaching commitments and desk reservations across businesses. Each person has one calendar, and each business controls access to its own records.
 
-<img src="docs/readme/icon-network.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**[Download the interactive 3D network](docs/readme/network.html?raw=true)** · Open the HTML file in a browser, drag to rotate and select a role to trace its connections. The example uses fictional data and works offline.
+[![Willow Yoga runs a class. Léa books it, Sam teaches it and invoices the studio, and a vendor supplies mats.](docs/readme/network.svg)](docs/readme/network.html?raw=true)
 
-<img src="docs/readme/icon-plan.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp; **One calendar for the teacher**<br>
-A freelance teacher books a coworking desk in the morning and teaches a studio class in the afternoon. Both appear in Me Space.
+<img src="docs/readme/icon-network.svg" width="21" alt=""> &nbsp;**[Download the interactive 3D tour](docs/readme/network.html?raw=true)** · Open the file in a browser and select **Play tour**. Tap **Sam · Teacher** to see the network rebuild around Sam’s day. Then tap **Willow Yoga** to see the same class from the studio’s side. Works offline.
 
-<img src="docs/readme/icon-roles.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp; **Separate access for each business**<br>
-The studio manages class bookings and memberships. The teacher can see the assigned session without access to the studio’s finances.
+<img src="docs/readme/icon-plan.svg" width="21" alt=""> &nbsp; **One booking, two views**<br>
+Léa sees **Evening yoga · 18:00 · Confirmed** in Me Space. Willow sees **1 booked · 11 places left** in its workspace.
 
-<img src="docs/readme/icon-wallet.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp; **An invoice between businesses**<br>
-After class, the teacher invoices the studio from their freelance workspace. Each business keeps its own records.
+<img src="docs/readme/icon-roles.svg" width="21" alt=""> &nbsp; **One teacher, two businesses**<br>
+Sam sees a 09:00 desk reservation at North Desk and the 18:00 class at Willow in one calendar. North Desk sees the desk reservation. The class list stays with Willow.
+
+<img src="docs/readme/icon-wallet.svg" width="21" alt=""> &nbsp; **One person, separate responsibilities**<br>
+After class, Sam switches to the Sam Yoga freelance workspace to invoice Willow. The studio records the supplier bill. Sam can teach at Willow without access to its accounts.
 
 [Meet the demo businesses →](docs/wiki/Me-Space-and-Organisations.md)
 
