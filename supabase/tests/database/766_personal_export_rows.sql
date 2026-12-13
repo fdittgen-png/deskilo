@@ -7,7 +7,7 @@
 -- member row here, here only (exemption certificates). A row appended is a key of the export. No client reads or writes
 -- the rows. Rolled back.
 begin;
-select plan(19);
+select plan(20);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select ('00000000-0000-4000-8000-00004352' || lpad(n::text, 4, '0'))::uuid;
@@ -307,6 +307,8 @@ select is((select pg_temp.norm(now_j) from got where n = 2 and w = 101), (select
 select is((select pg_temp.norm(now_j) from got where n = 1 and w = 102), (select pg_temp.norm(then_j) from got where n = 1 and w = 102),
   'A''s export in the second business answers what it answered before');
 
+select is((select cardinality(pg_temp.keys(now_j)) from got where n = 1 and w = 101), 66,
+  'the export answers more than fifty sections (66): no call of it takes one argument per section');
 -- their own rows, never another person's
 select is((select pg_temp.col(now_j, 'message_stars', 'user_id') from got where n = 1 and w = 101), pg_temp.u(1)::text,
   'account: A''s export carries A''s star and not B''s');
