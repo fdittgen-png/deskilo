@@ -6233,6 +6233,7 @@ const List<String> uiKeyPatterns = [
   'calendar-kind-{}',
   'calendar-marker-{}-{}',
   'calendar-member-{}',
+  'calendar-projects-{}-{}-{}',
   'calendar-reservation-card-{}',
   'calendar-week-{}-{}-{}',
   'capability-prefer-{}',

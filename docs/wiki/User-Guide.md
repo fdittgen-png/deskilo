@@ -1062,6 +1062,7 @@ You want everything dated in one place: your bookings, check-ins, alerts, messag
 
 - Bookings appear for everyone in the space, because the plan shows occupancy to everyone. Messages and money stay private to you and to the people the space's rules allow.
 - A member with the finance or member permission can switch the list to another member with the **Me** chip. What the server does not allow shows as locked, not as an empty day.
+- If you issue invoices from Sales, each day ends with a **Projects** section: the project work that carries a date and an hour, such as recorded time. It looks like a class row and opens its project. Work without an hour, and the project itself, stay off the Calendar, and the section is on your own Calendar only. Choose **Projects** in the filters to show or hide it.
 - If your space keeps the simpler calendar, you pick one day or a range of days instead of the three views.
 
 **See also:** [Agenda, Week and Month in the Calendar](#agenda-week-and-month-in-the-calendar) · [Save a booking to your own calendar](#save-a-booking-to-your-own-calendar)

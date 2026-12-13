@@ -1019,6 +1019,7 @@ Sie möchten alles Terminierte an einem Ort: Ihre Buchungen, Check-ins, Hinweise
 
 - Buchungen erscheinen für alle im Space, weil der Plan allen die Belegung zeigt. Nachrichten und Geld bleiben privat für Sie und für die Personen, die die Regeln des Spaces zulassen.
 - Ein Mitglied mit der Finanz- oder Mitgliederberechtigung kann die Liste mit dem Chip **Ich** auf ein anderes Mitglied umstellen. Was der Server nicht erlaubt, erscheint als gesperrt, nicht als leerer Tag.
+- Stellen Sie Rechnungen im Verkauf aus, endet jeder Tag mit einem Abschnitt **Projekte**: die Projektarbeit mit Datum und Uhrzeit, etwa erfasste Zeit. Sie sieht aus wie eine Kurszeile und öffnet ihr Projekt. Arbeit ohne Uhrzeit und das Projekt selbst stehen nicht im Kalender, und der Abschnitt erscheint nur in Ihrem eigenen Kalender. Wählen Sie **Projekte** in den Filtern, um ihn ein- oder auszublenden.
 - Behält Ihr Space den einfacheren Kalender, wählen Sie statt der drei Ansichten einen Tag oder einen Tagesbereich.
 
 **Siehe auch:** [Agenda, Woche und Monat im Kalender](help:user.reserve.calendar-views) · [Eine Buchung im eigenen Kalender speichern](help:user.reserve.calendar-file)
