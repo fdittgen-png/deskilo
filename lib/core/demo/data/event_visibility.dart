@@ -58,7 +58,7 @@ Set<WorkspacePermission> eventTypeViewPermissions(String type) {
     'payment_terms_change' => const ['paymentTermsEdit', 'viewNegotiations'],
     'lease_change' => const ['manageLease', 'viewFinances'],
     'commitment_variance' => const ['managePurchases', 'viewFinances'],
-    'badge_security_alert' => const ['workspaceSettings'],
+    'badge_security_alert' || 'kiosk_device' => const ['workspaceSettings'],
     'payment_instructions_change' || 'credential_change' => const [
       'manageIntegrations',
     ],
@@ -71,7 +71,8 @@ Set<WorkspacePermission> eventTypeViewPermissions(String type) {
     'billing_party_link_requested' || 'member_roles_left' || 'party_link_requested' => const ['manageMembers'],
     // #3855
     'supplier_party_link' => const ['managePurchases'],
-    'kiosk_device' => const ['workspaceSettings'],
+    // #3639 -- a person's session notices: nobody reads them but that person
+    'session_booked' || 'session_reminder' || 'session_place_offered' || 'session_called_off' => const <String>[],
     // #4294 (0856)
     'stock_low' => const ['manageStock', 'managePurchases'],
     _ => const ['manageConfiguration'],

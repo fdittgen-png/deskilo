@@ -123,6 +123,7 @@ import 'package:deskilo/features/profile/data/in_memory_privacy_record_repositor
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/sessions/domain/session_products.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
+import 'package:deskilo/features/sessions/providers/session_notice_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/stock/application/port_stock_labels.dart';
 import 'package:deskilo/features/stock/domain/handling_units.dart';
@@ -1728,6 +1729,23 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       final all = await repo.products(demoFirstSpaceId);
       return tenAtTill.revision == 2 && tenAtTill.priceMinor == 13000 && stale && itemTaken &&
           all.where((p) => !p.active).single.id == 'demo-product-five-old';
+    },
+  ),
+  // #3639 — session notices: Ada finds her bookings told in her account, each leading to its class, and turns her
+  // reminders off while she keeps being told a booking is confirmed.
+  WorkspaceFeature.sessionNotices: _action(
+    _owner,
+    'Ada reads in her account that her places in Yoga flow and in Pilates are booked, each entry naming the class and '
+        'its time; she turns her class reminders off and keeps being told when a booking is confirmed',
+    (w) async {
+      final told = w.f.events.events
+          .where((e) => e.workspaceId == demoFirstSpaceId && e.type == EventType.sessionBooked)
+          .toList();
+      final choices = InMemorySessionNoticeChoices();
+      final after = await choices.choose(demoFirstSpaceId, SessionNoticeKind.reminder, enabled: false);
+      return told.length == 2 &&
+          told.every((e) => e.subjectMemberId == 'member-1' && e.payloadStart != null) &&
+          after.map((c) => '${c.raw}:${c.enabled}').join(',') == 'session_booked:true,session_reminder:false';
     },
   ),
   // #4620 — the main activity first: Ada puts the classes first for the members; the staff keep the calendar first.

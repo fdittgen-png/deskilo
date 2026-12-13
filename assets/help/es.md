@@ -4677,6 +4677,26 @@ Sus bonos, clases de prueba, sesiones sueltas y abonos en el negocio en el que e
 - Las fechas congeladas retrasan el fin de un bono otros tantos días; una sesión en esas fechas no se paga con él.
 - Para pausar o cancelar un abono, diríjase al negocio: hace el cambio, y la facturación lo sigue.
 
+### Avisos que recibo
+
+**Público:** Miembro · Administrador/a · Propietario
+
+Cuando el negocio envía avisos de sesión, recibe un aviso en su cuenta y por notificación sobre las clases que reserva: la reserva confirmada, un recordatorio antes del inicio, una plaza guardada para usted desde la lista de espera, una clase cancelada.
+
+**Pasos**
+
+1. Abra **Clases** y toque **Avisos que recibo**.
+2. Active o desactive **Cuando se confirma una reserva** o **Un recordatorio antes de que empiece la sesión**. Cada interruptor se guarda al momento.
+3. Toque una entrada de su cuenta para abrir la clase de la que habla.
+
+**Conviene saber**
+
+- Una plaza guardada para usted y una clase cancelada siempre se avisan: cambian lo que tiene que hacer o lo que pagó.
+- Una notificación nunca dice qué clase, cuándo ni dónde; la entrada de su cuenta sí.
+- Un recordatorio se comprueba de nuevo justo antes de enviarse: una clase movida, cancelada o que usted canceló no envía ninguno, ni tampoco un recordatorio desactivado después de reservar.
+- El negocio fija cuánto antes de una clase llega el recordatorio, en sus ajustes (Clases: recordar a quien reservó); 0 no envía ninguno.
+- Si una notificación no llega a su teléfono, la entrada de su cuenta se queda y su reserva no cambia.
+
 ### Lista de asistencia
 
 **Público:** Administrador/a · Propietario

@@ -113,6 +113,10 @@ const Set<String> validationRuleKeys = {
   'supplier_party_link',
   'member_roles_left',
   'party_link_requested',
+  'session_booked',
+  'session_reminder',
+  'session_place_offered',
+  'session_called_off',
 };
 
 /// The validation rule that applies when a type has none of its own.

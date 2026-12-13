@@ -222,6 +222,7 @@
         "serviceCategories": false,
         "serviceFulfilment": false,
         "services": true,
+        "sessionNotices": false,
         "sessionPasses": false,
         "sessions": false,
         "settlementFold": false,
