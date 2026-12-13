@@ -11,7 +11,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../../core/calendar/calendar_item.dart';
 import '../../../../../core/navigation/routes.dart';
-import '../../../../../core/time/workspace_time.dart';
 import '../../../../money/domain/money_face.dart';
 import '../../../../money/presentation/invoice_actions.dart' show workspaceIsEu;
 import '../../../../money/presentation/widgets/invoice_detail_sheet.dart';
@@ -20,6 +19,7 @@ import '../../../../money/providers/money_focus_controller.dart';
 import '../../../../money/providers/money_providers.dart';
 import '../../../../workspace/presentation/widgets/conversation_thread.dart';
 import '../../../../workspace/presentation/widgets/note_record_open.dart';
+import '../../../../workspace/providers/workspace_providers.dart' show readyWorkspaceContextProvider;
 
 mixin CalendarItemOpening<T extends ConsumerStatefulWidget> on ConsumerState<T> {
   /// Opens [item]'s source. An alert shows the calendar's Alerts view ([showAlerts]); an invoice asks the
@@ -47,7 +47,7 @@ mixin CalendarItemOpening<T extends ConsumerStatefulWidget> on ConsumerState<T> 
         unawaited(
           context.push(
             staff
-                ? '/calendar?board=sessions&day=${WorkspaceTime.dateOf(item.at).toIso8601String().split('T').first}'
+                ? '/calendar?board=sessions&day=${_dayOf(ref, item.at).toIso8601String().split('T').first}'
                 : '${Routes.sessionBooking}?session=$id',
           ),
         );
@@ -75,4 +75,12 @@ mixin CalendarItemOpening<T extends ConsumerStatefulWidget> on ConsumerState<T> 
         break;
     }
   }
+}
+
+/// [instant]'s day on the business's calendar, from its context; the device's until it is read.
+DateTime _dayOf(WidgetRef ref, DateTime instant) {
+  final calendar = ref.read(readyWorkspaceContextProvider)?.calendar;
+  if (calendar != null) return calendar.dateOf(instant);
+  final local = instant.toLocal();
+  return DateTime(local.year, local.month, local.day);
 }
