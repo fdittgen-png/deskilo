@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/l10n/context_l10n.dart';
 import '../../core/ui/app_sheet.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
@@ -42,7 +43,7 @@ class ResourceAgenda extends ConsumerWidget {
     if (compact) {
       return IconButton(
         key: const ValueKey('resource-agenda-open'),
-        tooltip: 'Resource reservations',
+        tooltip: context.l10n.resourceAgendaOpen,
         onPressed: open,
         icon: const Icon(Icons.meeting_room_outlined),
       );
@@ -51,7 +52,7 @@ class ResourceAgenda extends ConsumerWidget {
       key: const ValueKey('resource-agenda-open-wide'),
       onPressed: open,
       icon: const Icon(Icons.meeting_room_outlined),
-      label: const Text('Reservations & classes'),
+      label: Text(context.l10n.resourceAgendaOpenWide),
     );
   }
 }

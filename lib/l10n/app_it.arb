@@ -20897,6 +20897,12 @@
   "reserveStaleRetry": "Riprova",
   "reserveViewMenu": "Vista",
   "reserveWeekView": "Settimana",
+  "resourceAgendaAll": "Tutte le risorse",
+  "resourceAgendaOpen": "Prenotazioni delle risorse",
+  "resourceAgendaOpenWide": "Prenotazioni e corsi",
+  "resourceAgendaPartial": "Non è stato possibile caricare alcune risorse. La disponibilità è incompleta.",
+  "resourceAgendaResource": "Posto o aula del corso",
+  "resourceAgendaTitle": "Agenda delle risorse · {day}",
   "retentionClassBooks": "Libri contabili",
   "@retentionClassBooks": {
     "description": "#2571 retention clocks"

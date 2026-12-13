@@ -57804,6 +57804,42 @@ abstract class AppLocalizations {
   /// **'Week'**
   String get reserveWeekView;
 
+  /// Dropdown entry of the resource agenda that shows every place and room.
+  ///
+  /// In en, this message translates to:
+  /// **'All resources'**
+  String get resourceAgendaAll;
+
+  /// Tooltip of the icon button that opens the day's resource agenda (reservations and classes of every place and room).
+  ///
+  /// In en, this message translates to:
+  /// **'Resource reservations'**
+  String get resourceAgendaOpen;
+
+  /// Label of the button that opens the day's resource agenda.
+  ///
+  /// In en, this message translates to:
+  /// **'Reservations & classes'**
+  String get resourceAgendaOpenWide;
+
+  /// Shown in the resource agenda when one of its reads failed, so what it lists is incomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Some resources could not be loaded. Availability is incomplete.'**
+  String get resourceAgendaPartial;
+
+  /// Label of the dropdown choosing the place or class room the resource agenda shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Place or class room'**
+  String get resourceAgendaResource;
+
+  /// Heading of the resource agenda sheet; {day} is the day, already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Resource agenda · {day}'**
+  String resourceAgendaTitle(String day);
+
   /// #2571 retention clocks
   ///
   /// In en, this message translates to:

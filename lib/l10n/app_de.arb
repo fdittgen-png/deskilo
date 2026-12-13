@@ -20897,6 +20897,12 @@
   "reserveStaleRetry": "Erneut versuchen",
   "reserveViewMenu": "Ansicht",
   "reserveWeekView": "Woche",
+  "resourceAgendaAll": "Alle Ressourcen",
+  "resourceAgendaOpen": "Ressourcen-Reservierungen",
+  "resourceAgendaOpenWide": "Reservierungen & Kurse",
+  "resourceAgendaPartial": "Einige Ressourcen konnten nicht geladen werden. Die Verfügbarkeit ist unvollständig.",
+  "resourceAgendaResource": "Platz oder Kursraum",
+  "resourceAgendaTitle": "Ressourcen-Agenda · {day}",
   "retentionClassBooks": "Bücher",
   "@retentionClassBooks": {
     "description": "#2571 retention clocks"

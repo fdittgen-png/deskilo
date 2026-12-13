@@ -36502,6 +36502,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reserveWeekView => 'Semana';
 
   @override
+  String get resourceAgendaAll => 'Todos los recursos';
+
+  @override
+  String get resourceAgendaOpen => 'Reservas de recursos';
+
+  @override
+  String get resourceAgendaOpenWide => 'Reservas y clases';
+
+  @override
+  String get resourceAgendaPartial =>
+      'No se pudieron cargar algunos recursos. La disponibilidad está incompleta.';
+
+  @override
+  String get resourceAgendaResource => 'Puesto o sala de clase';
+
+  @override
+  String resourceAgendaTitle(String day) {
+    return 'Agenda de recursos · $day';
+  }
+
+  @override
   String get retentionClassBooks => 'Libros contables';
 
   @override

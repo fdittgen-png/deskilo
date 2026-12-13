@@ -47396,6 +47396,35 @@
   "@reserveWeekView": {
     "description": "Reserve hub view segment paging one day timeline per day, synced with the date strip (#208)"
   },
+  "resourceAgendaAll": "All resources",
+  "@resourceAgendaAll": {
+    "description": "Dropdown entry of the resource agenda that shows every place and room."
+  },
+  "resourceAgendaOpen": "Resource reservations",
+  "@resourceAgendaOpen": {
+    "description": "Tooltip of the icon button that opens the day's resource agenda (reservations and classes of every place and room)."
+  },
+  "resourceAgendaOpenWide": "Reservations & classes",
+  "@resourceAgendaOpenWide": {
+    "description": "Label of the button that opens the day's resource agenda."
+  },
+  "resourceAgendaPartial": "Some resources could not be loaded. Availability is incomplete.",
+  "@resourceAgendaPartial": {
+    "description": "Shown in the resource agenda when one of its reads failed, so what it lists is incomplete."
+  },
+  "resourceAgendaResource": "Place or class room",
+  "@resourceAgendaResource": {
+    "description": "Label of the dropdown choosing the place or class room the resource agenda shows."
+  },
+  "resourceAgendaTitle": "Resource agenda · {day}",
+  "@resourceAgendaTitle": {
+    "description": "Heading of the resource agenda sheet; {day} is the day, already formatted.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "retentionClassBooks": "Books",
   "@retentionClassBooks": {
     "description": "#2571 retention clocks"

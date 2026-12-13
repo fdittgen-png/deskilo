@@ -3,12 +3,17 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 import 'package:go_router/go_router.dart';
 
+import '../../core/i18n/format_controller.dart';
+import '../../core/l10n/context_l10n.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/places/place_class_span.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/workspace_time.dart';
+import '../../core/ui/async_read_body.dart';
+import '../../core/ui/dropdown_field.dart';
 import '../../core/ui/loading_view.dart';
 import '../../features/plan/domain/level.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
@@ -71,11 +76,19 @@ class _PanelState extends ConsumerState<ResourceAgendaPanel> {
     final plan = sessions && staff ? ref.watch(sessionPlanWeekProvider(key)) : null;
     final spans = sessions ? ref.watch(placeClassSpansProvider(key)) : null;
     final reads = <AsyncValue<Object?>?>[levels, bookings, rooms, plan, spans];
+    final sources = <ProviderOrFamily>[
+      levelsProvider,
+      reservationsForDayProvider(dayKeyOf(day)),
+      if (rooms != null) sessionRoomsProvider(w.id),
+      if (plan != null) sessionPlanWeekProvider(key),
+      if (spans != null) placeClassSpansProvider(key),
+    ];
     final places = ResourceAgendaPlaces();
     final at = WorkspaceTime.at(day.year, day.month, day.day, 9);
     for (final level in levels.value ?? const <Level>[]) { // empty-ok: a failed read shows the "could not be loaded" line
       final read = ref.watch(floorPlanProvider(level.id));
       reads.add(read);
+      sources.add(floorPlanProvider(level.id));
       places.addLevel(level, read.value, at);
     }
     for (final room in rooms?.value ?? const <SessionRoom>[]) { // empty-ok: a failed read shows the "could not be loaded" line
@@ -87,8 +100,7 @@ class _PanelState extends ConsumerState<ResourceAgendaPanel> {
       children: [
         ..._choice(places, day, date, sessions: sessions, timetable: perms.contains(WorkspacePermission.manageServices)),
         if (reads.any((r) => r?.isLoading ?? false)) const LinearProgressIndicator(),
-        if (reads.any((r) => r?.hasError ?? false))
-          const Text('Some resources could not be loaded. Availability is incomplete.'),
+        ?_failure(reads, sources),
         ..._bookingTiles(places, bookings.value ?? const []), // empty-ok: a failed read shows the "could not be loaded" line
         ..._sessionTiles(places, plan?.value ?? const [], roster: perms.contains(WorkspacePermission.viewRoster)), // empty-ok: a failed read shows the "could not be loaded" line
         ..._spanTiles(places, spans?.value ?? const [], plan?.value ?? const [], date), // empty-ok: a failed read shows the "could not be loaded" line
@@ -96,17 +108,27 @@ class _PanelState extends ConsumerState<ResourceAgendaPanel> {
     );
   }
 
+  /// The first failed read without a value, said as the agenda being incomplete, with Try again repeating every read.
+  Widget? _failure(List<AsyncValue<Object?>?> reads, List<ProviderOrFamily> sources) {
+    final failed = reads.firstWhere((r) => r != null && r.hasError && !r.hasValue, orElse: () => null);
+    if (failed == null) return null;
+    return ReadFailureBanner(
+      error: failed.error!,
+      refusal: context.l10n.resourceAgendaPartial,
+      onRetry: () => sources.forEach(ref.invalidate),
+    );
+  }
+
   /// The heading, the place chosen and the ways out: reserve it, its classes, the timetable.
   List<Widget> _choice(ResourceAgendaPlaces places, DateTime day, String date, {required bool sessions, required bool timetable}) => [
-    ListTile(title: Text('Resource agenda · ${dayKeyOf(day)}'), trailing: const CloseButton()),
-    DropdownButtonFormField<String>(
+    ListTile(title: Text(context.l10n.resourceAgendaTitle(appFormatOf(context).calendarDay(day))), trailing: const CloseButton()),
+    AppDropdownField<String>(
       key: const ValueKey('resource-agenda-resource'),
-      isExpanded: true,
-      initialValue: places.names.containsKey(id) ? id : '',
-      decoration: const InputDecoration(labelText: 'Place or class room'),
+      label: context.l10n.resourceAgendaResource,
+      value: places.names.containsKey(id) ? id : '',
       items: [
-        const DropdownMenuItem(value: '', child: Text('All resources')),
-        for (final n in places.names.keys) DropdownMenuItem(value: n, child: Text(places.label(n))),
+        ('', context.l10n.resourceAgendaAll),
+        for (final n in places.names.keys) (n, places.label(n)),
       ],
       onChanged: (v) => setState(() => id = v == '' ? null : v),
     ),
@@ -116,19 +138,19 @@ class _PanelState extends ConsumerState<ResourceAgendaPanel> {
         FilledButton(
           key: const ValueKey('resource-agenda-go'),
           onPressed: id != null && places.target(id) == null ? null : () => _reserve(places, date),
-          child: const Text('Reserve'),
+          child: Text(context.l10n.planReserveButton),
         ),
         if (sessions)
           TextButton(
             key: const ValueKey('resource-agenda-classes'),
             onPressed: () => _jump('${Routes.sessionBooking}?day=$date'),
-            child: const Text('Classes'),
+            child: Text(context.l10n.sessionBookingTitle),
           ),
         if (sessions && timetable)
           TextButton(
             key: const ValueKey('resource-agenda-timetable'),
             onPressed: () => _jump(Routes.sessionTimetable),
-            child: const Text('Timetable'),
+            child: Text(context.l10n.sessionTimetableTitle),
           ),
       ],
     ),
