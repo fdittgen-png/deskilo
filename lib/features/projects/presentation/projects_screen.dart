@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/cache/read_failure.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/time/business_calendar.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
@@ -141,7 +142,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
     ProjectEntry? event,
   }) async {
     if (_busy || !_current) return;
-    final today = projectToday(ref.read(readyWorkspaceContextProvider)?.calendar, ref.read(clockProvider).now());
+    final today = projectToday(ref.read(businessCalendarProvider), ref.read(clockProvider).now());
     final request = ProjectEditorRequest(
       workspaceId: _w,
       kind: kind,
