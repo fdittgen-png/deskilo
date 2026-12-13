@@ -10537,7 +10537,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get devicePairingScanToConnect =>
-      'Para conectar este dispositivo, escanee su código QR.';
+      'El código escrito solo indica de qué terminal se trata. Para conectarlo, escanee el código QR de la pantalla del terminal con la cámara de arriba: mantenga pulsado el botón BOOT del terminal 3 segundos para mostrarlo.';
 
   @override
   String get devicePairingSeatNoPlace =>
@@ -10582,7 +10582,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'Este terminal se conecta por USB, a través de la aplicación del ordenador al que está enchufado. Esa conexión se está preparando: hasta entonces no se da ningún código de conexión, ya que el terminal no podría usarlo.';
+      'Este terminal no tiene Wi-Fi: solo puede llegar a su empresa a través de un ordenador, por su cable USB. Conectar un terminal así aún no es posible, por lo que este terminal no se puede añadir por ahora.';
 
   @override
   String get devicePairingWithdraw => 'Retirar el código';

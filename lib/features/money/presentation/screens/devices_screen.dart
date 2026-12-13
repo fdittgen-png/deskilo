@@ -325,16 +325,17 @@ class _FoundState extends ConsumerState<_Found> {
     }
   }
 
-  /// What the card offers for connecting the board: a scan for a typed code, the new firmware for an older QR, the
-  /// till and the code for the owner, nothing for anyone else.
+  /// What the card offers for connecting the board: why a board without Wi-Fi cannot be added here, a scan for a typed
+  /// code, the new firmware for an older QR, the till and the code for the owner, nothing for anyone else.
   Widget _connect(BuildContext context, DeviceCode code, String? workspaceId) {
     final l10n = context.l10n;
-    if (code.id == null) return Text(l10n.devicePairingScanToConnect, key: const ValueKey('device-pairing-scan-to-connect'));
-    if (!code.connectable) return Text(l10n.devicePairingNeedsFirmware, key: const ValueKey('device-pairing-needs-firmware'));
-    // #4906 -- a board connected over USB through the app (being built): nothing on it could claim a code yet
+    // #4906 -- a board without Wi-Fi reaches the business only through a computer, which is not finished: said first,
+    // whether its code was typed or scanned, so no one is sent to scan a QR that cannot connect it
     if (code.profile.networkSetup == BoardNetworkSetup.usbHost) {
       return Text(l10n.devicePairingUsbHost, key: const ValueKey('device-pairing-usb-host'));
     }
+    if (code.id == null) return Text(l10n.devicePairingScanToConnect, key: const ValueKey('device-pairing-scan-to-connect'));
+    if (!code.connectable) return Text(l10n.devicePairingNeedsFirmware, key: const ValueKey('device-pairing-needs-firmware'));
     if (workspaceId == null) return const SizedBox.shrink();
     if (_given case final given?) {
       return _GivenCode(

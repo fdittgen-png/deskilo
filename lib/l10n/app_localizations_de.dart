@@ -10571,7 +10571,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get devicePairingScanToConnect =>
-      'Um dieses Gerät zu verbinden, scannen Sie seinen QR-Code.';
+      'Der eingegebene Code zeigt nur, um welches Terminal es sich handelt. Um es zu verbinden, scannen Sie den QR-Code auf dem Bildschirm des Terminals mit der Kamera oben: Halten Sie dazu die BOOT-Taste des Terminals 3 Sekunden gedrückt.';
 
   @override
   String get devicePairingSeatNoPlace => 'Platzanzeige: kein Platz gewählt';
@@ -10615,7 +10615,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'Dieses Terminal verbindet sich per USB, über die App auf dem Computer, an den es angeschlossen ist. Diese Verbindung wird gerade gebaut: Bis dahin wird kein Verbindungscode vergeben, da das Terminal ihn nicht verwenden könnte.';
+      'Dieses Terminal hat kein WLAN: Es erreicht Ihr Unternehmen nur über einen Computer, per USB-Kabel. Ein Terminal so zu verbinden ist noch nicht möglich, daher kann dieses Terminal vorerst nicht hinzugefügt werden.';
 
   @override
   String get devicePairingWithdraw => 'Code zurückziehen';
