@@ -97,6 +97,7 @@ class DeskCalendarPage extends ConsumerWidget {
                       deskDay: address.day,
                       onDeskDay: (day) => go(address.copyWith(day: day)),
                       deskAlerts: address.mode == DeskMode.alerts,
+                      projectsFor: projectButtonFor,
                     )
                   : DeskCalendarBody(address: address, calendar: calendar),
             ),

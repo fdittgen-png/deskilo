@@ -90,7 +90,7 @@ List<Widget> _projectFields(
   ProjectEditorState editor,
   VoidCallback refresh,
 ) => [
-  _text(editor, ProjectField.category, l10n.servicesCategory),
+  _text(editor, 'category', l10n.servicesCategory),
   AppDropdownField<String>(
     key: const ValueKey('project-field-customer'),
     fieldKey: ProjectField.customer,

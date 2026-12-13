@@ -5,18 +5,20 @@ import '../../../features/money/domain/purchase.dart';
 import '../../../features/money/domain/standalone_invoice.dart';
 import '../../../features/money/providers/purchase_providers.dart';
 import '../../../features/money/providers/standalone_invoice_providers.dart';
-import '../../../features/projects/providers/project_providers.dart';
 import 'money/demo_standalone_invoice_commands.dart';
 
-typedef _Book = ({List<ProjectRow> projects, List<ProjectRow> entries});
+/// One JSON object of the projects door (`project_work_v1`).
+typedef _Row = Map<String, dynamic>;
+
+typedef _Book = ({List<_Row> projects, List<_Row> entries});
 
 /// Lives only for this demo scope. Both documents use the same repositories as Money.
-ProjectCommand demoProjects(Ref ref) {
+Future<Map<String, dynamic>> Function(String, String, Map<String, dynamic>) demoProjects(Ref ref) {
   final books = <String, _Book>{};
   return (w, op, data) async {
     final book = books.putIfAbsent(
       w,
-      () => (projects: <ProjectRow>[], entries: <ProjectRow>[]),
+      () => (projects: <_Row>[], entries: <_Row>[]),
     );
     if (op == 'list') {
       return {'projects': book.projects, 'entries': book.entries};
@@ -56,8 +58,8 @@ ProjectCommand demoProjects(Ref ref) {
 /// the scheduled event it was made from.
 void _file(
   _Book book,
-  ProjectRow project,
-  ProjectRow data, {
+  _Row project,
+  _Row data, {
   required bool converting,
 }) {
   final day = data['day'] as String;
@@ -79,7 +81,7 @@ void _file(
   });
 }
 
-ProjectRow _draft(DemoStandaloneInvoiceCommands commands, ProjectRow e) {
+_Row _draft(DemoStandaloneInvoiceCommands commands, _Row e) {
   final d = commands.drafts[e['invoice']]!;
   return {
     'issued': d.invoiceId,
@@ -95,7 +97,7 @@ ProjectRow _draft(DemoStandaloneInvoiceCommands commands, ProjectRow e) {
 }
 
 /// Makes the sales draft and, with a supplier, the supplier bill of [e].
-Future<void> _bill(Ref ref, String w, ProjectRow project, ProjectRow e) async {
+Future<void> _bill(Ref ref, String w, _Row project, _Row e) async {
   final timed = e['kind'] == 'Time';
   final quantity = timed ? (e['minutes'] as int) / 60 : 1;
   final description = '${project["title"]} · ${e["label"]}';

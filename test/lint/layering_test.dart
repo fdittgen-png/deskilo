@@ -116,9 +116,7 @@ const Set<String> _knownPairs = {
   'calendar -> plan',
   'calendar -> reservations',
   'calendar -> workspace',
-  // #5004 -- the calendar carries the projects button; a project bills
-  // through money's invoices, suppliers and purchases.
-  'calendar -> projects',
+  // #5004 -- a project bills through money's invoices, suppliers and purchases.
   'projects -> money',
   'projects -> workspace',
   'editor -> plan',

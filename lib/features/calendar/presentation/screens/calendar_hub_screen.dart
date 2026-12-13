@@ -22,7 +22,6 @@ import '../../../../core/ui/controls_feed_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/presentation/widgets/calendar_decisions.dart';
-import '../../../projects/presentation/project_button.dart';
 import '../../../task_recorder/application/booking_observation.dart'
     show dateRelation;
 import '../../../task_recorder/application/calendar_observation.dart';
@@ -56,7 +55,10 @@ import 'calendar_hub/calendar_step_bar.dart';
 /// exactly what the server allows for THAT member; a kind the server declines comes back LOCKED and is shown as
 /// such (#719).
 class CalendarHubScreen extends ConsumerStatefulWidget {
-  const CalendarHubScreen({super.key, this.deskAlerts, this.deskDay, this.onDeskDay});
+  const CalendarHubScreen({super.key, this.deskAlerts, this.deskDay, this.onDeskDay, this.projectsFor});
+
+  /// The way to the projects under a day, given by the app: the calendar does not import them.
+  final Widget Function(DateTime day)? projectsFor;
 
   final DateTime? deskDay;
   final ValueChanged<DateTime>? onDeskDay;
@@ -325,7 +327,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
         body: ControlsFeedBody(feed: feed, controls: [
           const HelpHint(HelpHintId.calendar),
           _decisions(alertsOffered), // #1306, #4055
-          Wrap(children: [ResourceAgenda(_from), ProjectButton(day: _from)]),
+          Wrap(children: [ResourceAgenda(_from), ?widget.projectsFor?.call(_from)]),
           _plainSelector(),
           chips,
         ]),
@@ -338,7 +340,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
       Wrap(children: [
         ResourceAgenda(_selection.anchor),
         if (permissions.contains(WorkspacePermission.issueInvoices) && _on(WorkspaceFeature.standaloneInvoicing))
-          ProjectButton(day: _selection.anchor),
+          ?widget.projectsFor?.call(_selection.anchor),
       ]),
       CalendarStepBar(label: _stepLabel(l10n), onStep: _step, onJump: _jump),
       if (_selection.view != CalendarView.agenda) ...[

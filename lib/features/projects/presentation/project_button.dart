@@ -55,3 +55,7 @@ class ProjectButton extends ConsumerWidget {
     );
   }
 }
+
+/// The projects button under a calendar [day], for the screens that are handed
+/// it.
+Widget projectButtonFor(DateTime day) => ProjectButton(day: day);

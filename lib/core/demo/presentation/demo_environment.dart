@@ -206,7 +206,8 @@ class _DemoControlsState extends State<DemoControls> {
         onPressed: () => _toggle(_Unfolded.viewpoints),
       ),
     );
-    final reset = action(DemoControls.resetKey, Icons.restart_alt, l10n.demoSessionReset, () => _toggle(_Unfolded.reset));
+    final reset =
+        action(DemoControls.resetKey, Icons.restart_alt, l10n.demoSessionReset, () => _toggle(_Unfolded.reset));
     final out = action(DemoControls.leaveKey, Icons.logout, leave, env.onLeave);
     if (narrow) {
       // One row on a phone (#4832): the date gives way, never the controls.

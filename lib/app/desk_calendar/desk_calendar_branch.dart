@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/ui/adaptive/window_class.dart';
 import '../../features/calendar/presentation/screens/calendar_branch.dart';
+import '../../features/projects/presentation/project_button.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
@@ -45,7 +46,7 @@ class DeskCalendarBranch extends ConsumerWidget {
     if (!desk && boards.contains(CalendarBoard.sessions) && CalendarBoard.named(query) == CalendarBoard.sessions) {
       return PlannerDayPage(query: query);
     }
-    if (!desk || boards.isEmpty) return const CalendarBranch();
+    if (!desk || boards.isEmpty) return const CalendarBranch(projectsFor: projectButtonFor);
     final board = CalendarBoard.of(query, boards);
     final boardSwitch = boards.length > 1 ? CalendarBoardSwitch(board: board, query: query) : null;
     return switch (board) {
