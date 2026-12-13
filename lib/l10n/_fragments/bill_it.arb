@@ -207,5 +207,13 @@
   "payOnlineReversedTitle": "Pagamento online stornato",
   "payOnlineReversedDetail": "Il pagamento {reference} ({amount} tramite {provider}) è stato stornato dal fornitore (un rimborso o una contestazione). L'azienda corregge il suo saldo.",
   "payOnlineTestKeys": "Il pagamento online non è disponibile: il fornitore di pagamento è configurato con credenziali di prova. L'azienda deve inserire le sue chiavi reali.",
-  "payOnlineReversedPartDetail": "Del pagamento {reference} ({amount} tramite {provider}), il fornitore ha stornato {reversed} (un rimborso o una contestazione). L'azienda corregge il suo saldo."
+  "payOnlineReversedPartDetail": "Del pagamento {reference} ({amount} tramite {provider}), il fornitore ha stornato {reversed} (un rimborso o una contestazione). L'azienda corregge il suo saldo.",
+  "billMonthDocuments": "I documenti del mese",
+  "@billMonthDocuments": {
+    "description": "Bill invoice card title when several documents charge the month (#4957)"
+  },
+  "billMonthRemaining": "Ancora da pagare per il mese",
+  "@billMonthRemaining": {
+    "description": "Bill invoice card: what every document of the month still owes in all (#4957)"
+  }
 }
