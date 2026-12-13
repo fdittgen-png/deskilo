@@ -446,6 +446,9 @@ void main() {
           .invalidate(customerOrdersProvider(setup.workspaceId));
       await _settle(tester);
       expect(find.textContaining(_en.ordersToDeliver), findsWidgets);
+      // a phone keeps the chips on one sideways row: the third is scrolled in
+      await tester.ensureVisible(find.byKey(const ValueKey('records-chip-to-deliver')));
+      await tester.pump();
       await tester.tap(find.byKey(const ValueKey('records-chip-to-deliver')));
       await _settle(tester);
       expect(find.byKey(const ValueKey('order-row-order-3')), findsOneWidget);

@@ -202,15 +202,31 @@ class _DemoControlsState extends State<DemoControls> {
       child: TextButton.icon(
         key: DemoControls.viewAsKey,
         icon: Icon(_unfolded == _Unfolded.viewpoints ? Icons.expand_less : Icons.expand_more, size: 18),
-        label: Text(narrow ? who : '${l10n.demoSessionViewAs}: $who'),
+        label: Text(narrow ? who : '${l10n.demoSessionViewAs}: $who', maxLines: 1, overflow: TextOverflow.ellipsis),
         onPressed: () => _toggle(_Unfolded.viewpoints),
       ),
     );
     final reset = action(DemoControls.resetKey, Icons.restart_alt, l10n.demoSessionReset, () => _toggle(_Unfolded.reset));
     final out = action(DemoControls.leaveKey, Icons.logout, leave, env.onLeave);
     if (narrow) {
-      // One row on a phone (#4832): the date gives way, never the controls.
-      return Row(children: [Expanded(child: date), viewAs, reset, out]);
+      // One row on a phone (#4832): the date gives way, never the controls. At 320 with large text the viewpoint's
+      // name alone outgrows what the two icons leave: it is held to that room and ellipsises, never overflowing.
+      return Row(
+        children: [
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, room) => Row(
+                children: [
+                  Expanded(child: date),
+                  ConstrainedBox(constraints: BoxConstraints(maxWidth: room.maxWidth), child: viewAs),
+                ],
+              ),
+            ),
+          ),
+          reset,
+          out,
+        ],
+      );
     }
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
