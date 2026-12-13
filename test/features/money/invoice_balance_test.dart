@@ -237,6 +237,50 @@ void main() {
     }
   });
 
+  group('#4959 -- the month says when a document awaits verification', () {
+    final unverifiedMonth = settlementOfPeriod(kTestPeriod, 'member-1', [_invoice('s', 10000)],
+        {'s': InvoiceMatch(invoiceId: 's', paidCents: 3000, resolution: 'over_split_future', matchedAt: kTestNow)});
+
+    testWidgets('on the phone: never settled, and the gap said', (tester) async {
+      await pumpStateScreen(
+        tester,
+        Scaffold(
+          body: SingleChildScrollView(
+            child: BillView(
+              statement: _statement,
+              ledger: const [],
+              pendingMoneyEvents: const [],
+              currencyCode: 'EUR',
+              memberId: 'member-1',
+              nowPeriod: kTestPeriod,
+              settlement: unverifiedMonth,
+              face: MoneyFace.statement,
+            ),
+          ),
+        ),
+        overrides: standardTestOverrides(),
+        size: const Size(390, 844),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const ValueKey('bill-balance-incomplete')), findsOneWidget);
+      expect(find.text(en.billSettled), findsNothing);
+    });
+
+    testWidgets('at the desk: the balance tile says it', (tester) async {
+      await pumpStateScreen(
+        tester,
+        Scaffold(body: StatementDesk(statement: _statement, currencyCode: 'EUR', settlement: unverifiedMonth)),
+        overrides: standardTestOverrides(),
+        size: const Size(1440, 900),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull);
+      expect(find.text(en.billBalanceIncomplete), findsOneWidget);
+      expect(find.text(en.statementDeskBalanceSettled), findsNothing);
+    });
+  });
+
   group('#4957 -- the month owes what every effective document of it still owes', () {
     final subscription = _invoice('s', 10000).copyWith(kind: InvoiceKind.subscription);
     final usage = _invoice('u', 2000).copyWith(kind: InvoiceKind.usage);

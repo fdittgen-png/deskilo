@@ -134,7 +134,8 @@ class _StatementDeskState extends State<StatementDesk> {
             KpiTile(
               label: l.bookReportBalance,
               figure: money.formatMinor(balance),
-              note: _balanceNote(l, balance),
+              // #4959 -- a document awaiting verification is not in the figure: said, never read as settled.
+              note: monthCoverageIncomplete(widget.settlement) ? l.billBalanceIncomplete : _balanceNote(l, balance),
               figureKey: const ValueKey('statement-desk-balance'),
             ),
             KpiTile(

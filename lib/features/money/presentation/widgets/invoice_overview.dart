@@ -25,6 +25,7 @@ class InvoiceExposure {
     required this.overdue,
     required this.dueCents,
     this.overdueCents = 0,
+    this.unverified = const [],
     required this.currency,
     required this.termDays,
   });
@@ -35,10 +36,14 @@ class InvoiceExposure {
 
   /// #4854 — what the overdue invoices still owe, by [invoiceBalanceOf].
   final int overdueCents;
+
+  /// #4959 -- invoices whose payment was matched under a resolution this app does not know: not in [dueCents] (what
+  /// they still owe is unknown), and said beside it.
+  final List<Invoice> unverified;
   final String currency;
   final int termDays;
 
-  bool get isEmpty => open.isEmpty;
+  bool get isEmpty => open.isEmpty && unverified.isEmpty;
 
   /// Days until (positive) or past (negative) the term of [invoice].
   int daysToTerm(Invoice invoice, DateTime now) => invoiceDue(
@@ -56,6 +61,7 @@ class InvoiceExposure {
     required String fallbackCurrency,
   }) {
     final open = <Invoice>[];
+    final unverified = <Invoice>[];
     int owed(Invoice i) =>
         invoiceBalanceOf(i, matches[i.id], all: invoices).remainingCents;
     for (final i in invoices) {
@@ -65,6 +71,10 @@ class InvoiceExposure {
       // #4892 — a partly paid invoice is still open for its remainder; one
       // its credit notes settled owes nothing and is not.
       final lifecycle = invoiceLifecycleOf(i, matches[i.id]);
+      if (lifecycle == InvoiceLifecycle.unverified) {
+        unverified.add(i);
+        continue;
+      }
       if (lifecycle != InvoiceLifecycle.open &&
           lifecycle != InvoiceLifecycle.partiallyPaid) {
         continue;
@@ -89,6 +99,7 @@ class InvoiceExposure {
       overdue: overdue,
       dueCents: open.fold(0, (sum, i) => sum + owed(i)),
       overdueCents: overdue.fold(0, (sum, i) => sum + owed(i)),
+      unverified: unverified,
       currency: open.isEmpty ? fallbackCurrency : open.first.currency,
       termDays: rules.firstAfterDays,
     );
@@ -205,13 +216,20 @@ class InvoiceSummaryCard extends ConsumerWidget {
                   Text(l10n.moneyOpenInvoicesTitle,
                       style: theme.textTheme.titleMedium),
                   const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    l10n.moneyOpenInvoicesSummary(
-                          exposure.open.length,
-                          money.formatMinor(exposure.dueCents),
-                        ),
-                    style: theme.textTheme.bodyLarge,
-                  ),
+                  if (exposure.open.isNotEmpty)
+                    Text(
+                      l10n.moneyOpenInvoicesSummary(
+                            exposure.open.length,
+                            money.formatMinor(exposure.dueCents),
+                          ),
+                      style: theme.textTheme.bodyLarge,
+                    ),
+                  // #4959 -- what the amount due leaves out, said.
+                  if (exposure.unverified.isNotEmpty)
+                    Text(
+                      l10n.moneyAwaitingVerification(exposure.unverified.length),
+                      key: const ValueKey('money-invoice-unverified'),
+                    ),
                   if (exposure.overdue.isNotEmpty) ...[
                     const SizedBox(height: AppSpacing.xs),
                     Text(

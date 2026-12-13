@@ -357,7 +357,9 @@ class _BalanceFooter extends StatelessWidget {
     // workspace owes back — and never as outstanding.
     final balanceCents = monthBalanceCents(statement.balanceCents, settlement);
     final isSettled = balanceCents >= 0;
-    final color = isSettled ? scheme.primary : scheme.error;
+    // #4959 -- a document awaiting verification: the figure leaves out what it owes, so it never reads settled.
+    final incomplete = monthCoverageIncomplete(settlement);
+    final color = incomplete ? scheme.onSurfaceVariant : isSettled ? scheme.primary : scheme.error;
     final style = Theme.of(context)
         .textTheme
         .titleMedium
@@ -367,7 +369,7 @@ class _BalanceFooter extends StatelessWidget {
                 ? Theme.of(context).textTheme.titleMedium : style),
             Chip(
               label: Text(
-                isSettled ? (l10n.billSettled)
+                incomplete ? l10n.invoiceStatusUnverified : isSettled ? (l10n.billSettled)
                     : (l10n.billOutstanding),
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color),
               ),
@@ -383,13 +385,20 @@ class _BalanceFooter extends StatelessWidget {
       color: prominent ? scheme.surfaceContainer : null,
       child: Padding(
         padding: prominent ? AppSpacing.xlAll : const EdgeInsets.all(AppSpacing.lg),
-        child: prominent ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Wrap(spacing: AppSpacing.md, runSpacing: AppSpacing.sm,
-              crossAxisAlignment: WrapCrossAlignment.center, children: content.take(2).toList()),
-          const SizedBox(height: AppSpacing.md),
-          content.last,
-        ]) : Wrap(spacing: AppSpacing.md, runSpacing: AppSpacing.sm,
-            crossAxisAlignment: WrapCrossAlignment.center, children: content),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          if (prominent) ...[
+            Wrap(spacing: AppSpacing.md, runSpacing: AppSpacing.sm,
+                crossAxisAlignment: WrapCrossAlignment.center, children: content.take(2).toList()),
+            const SizedBox(height: AppSpacing.md),
+            content.last,
+          ] else
+            Wrap(spacing: AppSpacing.md, runSpacing: AppSpacing.sm,
+                crossAxisAlignment: WrapCrossAlignment.center, children: content),
+          if (incomplete) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Text(l10n.billBalanceIncomplete, key: const ValueKey('bill-balance-incomplete')),
+          ],
+        ]),
       ),
     );
   }

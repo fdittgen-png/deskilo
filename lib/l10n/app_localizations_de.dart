@@ -5307,6 +5307,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billAccessorySupplements => 'Zubehör-Aufpreise';
 
   @override
+  String get billBalanceIncomplete =>
+      'Ein Beleg dieses Monats wartet auf Prüfung: Was darauf noch offen ist, ist in diesem Saldo nicht enthalten.';
+
+  @override
   String billCreditNoteCard(String number) {
     return 'Gutschrift $number';
   }
@@ -27645,6 +27649,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get moneyAmountLabel => 'Betrag';
+
+  @override
+  String moneyAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Rechnungen warten auf Prüfung: Was darauf noch offen ist, ist im fälligen Betrag nicht enthalten.',
+      one:
+          '$count Rechnung wartet auf Prüfung: Was darauf noch offen ist, ist im fälligen Betrag nicht enthalten.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get moneyBaseFee => 'Basis-Abo';

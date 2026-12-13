@@ -10301,6 +10301,7 @@ Map<String, _Getter> _part20() => {
   'biVendorCohortPartial': (l) => l.biVendorCohortPartial,
   'biVendorLagTitle': (l) => l.biVendorLagTitle,
   'biViewClearTeamDefault': (l) => l.biViewClearTeamDefault,
+  'billBalanceIncomplete': (l) => l.billBalanceIncomplete,
   'billMonthDocuments': (l) => l.billMonthDocuments,
   'billOpenPositions': (l) => l.billOpenPositions,
   'billServices': (l) => l.billServices,
