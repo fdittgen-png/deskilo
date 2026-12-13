@@ -22,9 +22,15 @@
 // visitor their own half-finished experiment instead of the product. The
 // session lasts as long as the app is open, and Reset is always one tap
 // away inside it.
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../i18n/shown_language.dart';
+import '../locale/device_locale.dart';
+import '../locale/locale_controller.dart';
 import 'demo_fixture.dart';
+import 'demo_names.dart';
 import 'demo_persona.dart';
 
 part 'demo_session.g.dart';
@@ -64,11 +70,23 @@ class DemoSession {
 @Riverpod(keepAlive: true)
 class DemoSessionController extends _$DemoSessionController {
   @override
-  DemoSession build() => DemoSession(
-        fixture: DemoFixture.build(),
-        generation: 0,
-        persona: initialDemoPersona,
-      );
+  DemoSession build() {
+    _nameInShownLanguage();
+    return DemoSession(
+      fixture: DemoFixture.build(),
+      generation: 0,
+      persona: initialDemoPersona,
+    );
+  }
+
+  /// #4819 -- the Demo's data is named in the language the visitor sees now, at entry and at each Reset, and keeps it
+  /// until the next Reset (renaming in place would mean rebuilding, losing what the visitor did).
+  void _nameInShownLanguage() {
+    DemoNames.language = shownLanguage(
+      chosen: ref.read(localeControllerProvider).value,
+      device: [ref.read(deviceLocaleProvider), ...PlatformDispatcher.instance.locales.skip(1)],
+    );
+  }
 
   /// Restores the canonical dataset.
   ///
@@ -77,6 +95,7 @@ class DemoSessionController extends _$DemoSessionController {
   /// bookings they were looking at come back where they were.
   void reset() {
     final seededAt = state.fixture.seededAt;
+    _nameInShownLanguage();
     state = DemoSession(
       fixture: DemoFixture.build(now: seededAt),
       generation: state.generation + 1,
