@@ -28,8 +28,8 @@ class SupabaseSessionResources implements SessionResourceRepository {
   }
 
   @override
-  Future<SessionRoom> saveRoom(String workspaceId,
-      {String? id, required String name, String kind = '', int capacity = 1, RoomPlace? place, int? expectedRevision}) async {
+  Future<SessionRoom> saveRoom(String workspaceId, RoomDraft draft, {String? id, int? expectedRevision}) async {
+    final (:name, :kind, :capacity, :place) = draft;
     final values = {
       'name': name.trim(),
       'kind': kind.trim().isEmpty ? null : kind.trim(),

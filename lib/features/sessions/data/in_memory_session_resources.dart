@@ -42,8 +42,8 @@ class InMemorySessionResources implements SessionResourceRepository {
       [...(_rooms[workspaceId] ?? const [])]..sort((a, b) => compareNames(a.name, b.name));
 
   @override
-  Future<SessionRoom> saveRoom(String workspaceId,
-      {String? id, required String name, String kind = '', int capacity = 1, RoomPlace? place, int? expectedRevision}) async {
+  Future<SessionRoom> saveRoom(String workspaceId, RoomDraft draft, {String? id, int? expectedRevision}) async {
+    final (:name, :kind, :capacity, :place) = draft;
     final all = _rooms.putIfAbsent(workspaceId, () => []);
     final held = id == null ? null : all.where((r) => r.id == id).firstOrNull;
     // #4801 -- a change over another revision than the one held is refused, as the server's (DKO05)
