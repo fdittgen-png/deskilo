@@ -1745,7 +1745,7 @@ Sie möchten wissen, wo eine Einstellung liegt, bevor Sie danach suchen.
 
 1. Öffnen Sie [Einstellungen](https://fdittgen-png.github.io/deskilo/#/settings). Nennt Ihr Workspace sie **Mein Konto**, ist es derselbe Bildschirm.
 2. Bleiben Sie auf **Meine Einstellungen** für alles, was Sie betrifft. Inhaber und Administratoren sehen zusätzlich **Workspace verwalten**, das die Konfiguration des Workspace enthält; Mitglieder, die nichts verwalten, sehen keinen zweiten Tab.
-3. Springen Sie mit den drei Abkürzungen unter den Tabs: **Mein Konto**, **Meine Mitgliedschaft**, **Erweitert**.
+3. Am Telefon springen Sie mit den drei Abkürzungen unter den Tabs: **Mein Konto**, **Meine Mitgliedschaft**, **Erweitert**. Am Computer ist jeder Bereich eine Karte der Seite, nebeneinander: sein Name, eine Zeile zu Ihrem Stand (Ihr Name, Ihre Rolle) und seine Einträge.
 4. Öffnen Sie **Zurück zu Ich**, um zu Ihrer Seite Ich zurückzukehren.
 
 **Gut zu wissen**

@@ -1672,7 +1672,7 @@ Vous voulez savoir où se trouve un réglage avant de le chercher partout.
 
 1. Ouvrez [Réglages](app:/settings). Si votre espace l'appelle **Mon compte**, c'est le même écran.
 2. Restez sur **Mes réglages** pour tout ce qui vous concerne. Les propriétaires et les administrateurs voient aussi **Gérer l’espace**, qui contient la configuration de l'espace ; les membres qui n'administrent rien ne voient pas de second onglet.
-3. Utilisez les trois raccourcis sous les onglets pour sauter directement : **Mon compte**, **Mon adhésion**, **Avancé**.
+3. Sur un téléphone, utilisez les trois raccourcis sous les onglets pour sauter directement : **Mon compte**, **Mon adhésion**, **Avancé**. Sur un ordinateur, chaque section est une carte de la page, côte à côte : son nom, une ligne sur votre situation (votre nom, votre rôle) et ses entrées.
 4. Ouvrez **Retour à Moi** pour revenir à votre page Moi.
 
 **Bon à savoir**

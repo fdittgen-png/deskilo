@@ -1745,7 +1745,7 @@ You want to know where a setting lives before you hunt for it.
 
 1. Open [Settings](https://fdittgen-png.github.io/deskilo/#/settings). If your workspace calls it **My account**, it is the same screen.
 2. Stay on **My settings** for everything about you. Owners and administrators also see **Manage workspace**, which holds the workspace configuration; members who administer nothing see no second tab.
-3. Use the three shortcuts under the tabs to jump: **My account**, **My membership**, **Advanced**.
+3. On a phone, use the three shortcuts under the tabs to jump: **My account**, **My membership**, **Advanced**. On a computer every section is a card of the page, side by side: its name, a line on where you stand (your name, your role), and its entries.
 4. Open **Back to Me** to return to your Me page.
 
 **Good to know**
