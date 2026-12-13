@@ -9,19 +9,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
-import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/date_field.dart';
-import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../money/providers/business_day_provider.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../domain/stock_where_is.dart';
 import '../providers/stock_providers.dart';
 import 'stock_chain_section.dart';
+import 'stock_page_shell.dart';
 import 'stock_read_failed.dart';
 
 class StockWhereIsScreen extends ConsumerStatefulWidget {
@@ -47,10 +45,10 @@ class _State extends ConsumerState<StockWhereIsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
-    return Scaffold(
-      appBar: pageBar(context, title: l10n.stockWhereIsTitle, actions: [HelpDot(l10n.stockWhereIsTitle, anchor: MoneyHelpAnchor.moneyStockWhereIs)]),
-      body: workspaceId == null ? const LoadingView() : _body(context, ref, workspaceId),
+    return StockPageShell(
+      title: l10n.stockWhereIsTitle,
+      anchor: MoneyHelpAnchor.moneyStockWhereIs,
+      body: _body,
     );
   }
 
