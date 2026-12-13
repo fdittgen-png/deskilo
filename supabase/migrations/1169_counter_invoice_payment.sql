@@ -8,7 +8,8 @@
 -- no lines and moves no stock, and every revenue reader (the day close, the French journal's sales totals, the period
 -- close, the German TSE amounts) counts sales only, so it adds no revenue: the invoice carries it. The drawer counts it,
 -- because the cash is in the drawer. Each partial payment is its own receipt (owner, 11 Dec: one receipt per payment),
--- and the request id stops a replay. The payment is confirmed at once: the cash is taken, so the invoice shows it paid.
+-- and the request id stops a replay. A payment in cash is confirmed at once: the cash is taken, so the invoice shows it
+-- paid; one in any other tender waits for the business's validation, as every payment does.
 --
 -- A country with a fiscal chain refuses it until its signing is built: Germany (a TSE-signed payment without a VAT split,
 -- #5016) and France (a journal entry of type payment outside the sales totals, #5017). A receipt is never left unsigned.
@@ -206,7 +207,10 @@ begin
   perform public.match_invoice_part(v_actor, p_invoice_id, v_ledger,
     case when p_amount_minor = v_due then 'exact' else 'under_accepted' end, 'Till payment ' || v_number, p_amount_minor::int);
   select jr.event_id into v_event from public.invoice_match_payments jr where jr.payment_ledger_id = v_ledger;
-  perform public.counter_invoice_part_confirm(v_event);
+  -- cash is in the drawer: confirmed at once; any other tender waits for the business's validation like any payment
+  if not exists (select 1 from jsonb_array_elements(p_tenders) t where t ->> 'kind' <> 'cash') then
+    perform public.counter_invoice_part_confirm(v_event);
+  end if;
   v_left := public.invoice_still_due_cents(p_invoice_id);
 
   v_frozen := jsonb_build_object(
@@ -283,6 +287,11 @@ begin
   -- the current open session: a closed day is never changed
   v_sess := public.counter_payment_session(p_workspace_id, p_till_session_id);
   v_op := public.counter_require_operation(p_workspace_id, 'settle_invoice');
+  -- a journalled business writes no payment receipt the journal would count as a sale (#5017), a reversal neither
+  if public.feature_effective(p_workspace_id, 'counterIscaFr') then
+    perform public.refuse('DKL01', jsonb_build_object('reason', 'journal', 'operation', 'settle_invoice'),
+      'a journalled till reverses no payment of an invoice yet');
+  end if;
 
   -- the invoice's part goes, and what is due reopens
   select * into v_part from public.invoice_match_payments jr

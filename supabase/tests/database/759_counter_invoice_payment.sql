@@ -6,7 +6,7 @@
 -- journalled till. The payments add nothing to the day's revenue and the drawer counts them; a reversal (with the right
 -- to pay money out, in an open session) reopens what is due and pays the cash back out. Rolled back.
 begin;
-select plan(27);
+select plan(28);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -95,7 +95,8 @@ insert into public.invoices (id, workspace_id, member_id, issuer_member_id, numb
   (pg_temp.u(305), pg_temp.u(105), pg_temp.u(205), pg_temp.u(205), 'O-1', 'Other', '[]', 3000, 'EUR', 'O', 'Other', 'O', 'sig', null),
   (pg_temp.u(306), pg_temp.u(106), pg_temp.u(206), pg_temp.u(206), 'FR-1', 'FR', '[]', 3000, 'EUR', 'O', 'FR', 'O', 'sig', null),
   (pg_temp.u(307), pg_temp.u(107), pg_temp.u(207), pg_temp.u(207), 'DE-1', 'DE', '[]', 3000, 'EUR', 'O', 'DE', 'O', 'sig', null),
-  (pg_temp.u(308), pg_temp.u(108), pg_temp.u(208), pg_temp.u(208), 'J-1', 'J', '[]', 3000, 'EUR', 'O', 'J', 'O', 'sig', null);
+  (pg_temp.u(308), pg_temp.u(108), pg_temp.u(208), pg_temp.u(208), 'J-1', 'J', '[]', 3000, 'EUR', 'O', 'J', 'O', 'sig', null),
+  (pg_temp.u(309), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-5', 'Course', '[]', 2000, 'EUR', 'C', 'Till IT', 'O', 'sig', null);
 -- a validation policy for invoice payments: a till payment is confirmed at once all the same
 insert into public.validation_policies (workspace_id, event_type, required_count) values (pg_temp.u(101), 'invoice_payment', 1);
 select set_config('t.till', pg_temp.till(9001, 'Till 1'), false);
@@ -114,6 +115,11 @@ select set_config('t.p2', pg_temp.pay(1, 101, 9102, current_setting('t.s')::uuid
 select is(pg_temp.f(current_setting('t.p2'), 'due_after_minor'), '0', 'a second payment of 60.00 pays the rest');
 select isnt(pg_temp.f(current_setting('t.p2'), 'number'), pg_temp.f(current_setting('t.p1'), 'number'), 'under a receipt number of its own');
 select is((select paid_cents || '/' || resolution from public.invoice_matches where invoice_id = pg_temp.u(301)), '10000/exact', 'the invoice is paid');
+select set_config('t.p4', pg_temp.pay(1, 101, 9103, current_setting('t.s')::uuid, pg_temp.u(309), 500, '[{"kind": "other", "amount_minor": 500}]'), false);
+select is((select e.status from public.events e join public.invoice_match_payments jr on jr.event_id = e.id
+            join public.counter_receipts r on (r.frozen #>> '{settles,ledger_id}')::uuid = jr.payment_ledger_id
+           where r.id = pg_temp.f(current_setting('t.p4'), 'receipt_id')::uuid), 'pending',
+          'a payment in another tender waits for the business''s validation');
 
 -- ── refusals, before a number is drawn ──
 select set_config('t.seq', pg_temp.seq(), false);
