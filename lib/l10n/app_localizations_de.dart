@@ -7103,6 +7103,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kurse und Unterricht: Yoga, Tanz, Musik, Kunst.';
 
   @override
+  String get businessKindFlagsMoved =>
+      'Nichts wurde gespeichert: Die Funktionen haben sich geändert, seit Sie dies geöffnet haben. Sehen Sie sich die Auswahl erneut an und bestätigen Sie sie.';
+
+  @override
   String get businessKindHidesNeverDeletes =>
       'Eine Funktion auszuschalten blendet sie aus; nichts wird gelöscht, und wieder eingeschaltet zeigt sie alles wie zuvor.';
 

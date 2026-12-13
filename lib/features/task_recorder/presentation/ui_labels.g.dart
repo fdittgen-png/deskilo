@@ -1651,6 +1651,7 @@ Map<String, _Getter> _part3() => {
   'bookReportJournalPurchases': (l) => l.bookReportJournalPurchases,
   'bookingRecoveryBannerAction': (l) => l.bookingRecoveryBannerAction,
   'businessExampleDoorTablet': (l) => l.businessExampleDoorTablet,
+  'businessKindFlagsMoved': (l) => l.businessKindFlagsMoved,
   'calendarDeskColumnPlace': (l) => l.calendarDeskColumnPlace,
   'calendarDeskModeTable': (l) => l.calendarDeskModeTable,
   'calendarDeskZoomOut': (l) => l.calendarDeskZoomOut,

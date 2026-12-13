@@ -4,5 +4,9 @@
   "businessKindDescFreelancer": "Une personne qui vend et facture ses propres services : clients, devis et factures, sans local.",
   "discoveryKindFreelancers": "Indépendant·es",
   "businessKindProfileChanged": "Ce genre d'activité a été mis à jour pendant votre choix. Fermez cette fenêtre et rouvrez-la pour revoir ce qu'il propose maintenant.",
-  "businessKindSavedFlagsRefused": "Le genre a été enregistré, mais ses fonctions n'ont pas été modifiées : elles ont changé entre-temps. Revoyez-les dans Fonctions."
+  "businessKindSavedFlagsRefused": "Le genre a été enregistré, mais ses fonctions n'ont pas été modifiées : elles ont changé entre-temps. Revoyez-les dans Fonctions.",
+  "businessKindFlagsMoved": "Rien n’a été enregistré : les fonctions ont changé depuis que vous avez ouvert ceci. Revoyez le choix et confirmez-le.",
+  "@businessKindFlagsMoved": {
+    "description": "#3713 the kind confirmation was refused whole: the features moved meanwhile, nothing saved"
+  }
 }
