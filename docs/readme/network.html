@@ -28,10 +28,69 @@ canvas{height:400px;margin:0 0 10px}
 canvas{cursor:pointer}
 @keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){#paths button{animation:enter .35s both;animation-delay:var(--delay)}}
+[hidden]{display:none!important}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#193049 0%,#0a1422 74%);background-attachment:fixed}
+#home{max-width:980px;margin:auto;text-align:center}
+#map{position:relative;margin:20px auto 12px;border-radius:26px;box-shadow:0 12px 60px #060e1a77}
+#map svg{display:block}
+.hot{position:absolute;width:24.8%;height:20.1%;padding:0;background:transparent;border:0;border-radius:16px;transition:box-shadow .25s,background .25s}
+.hot:hover,.hot:focus-visible{outline:2px solid #fff;background:#9be7e423;box-shadow:0 0 32px #74e6dd44}
+#home nav{justify-content:center}
+.primary{background:#88edda;color:#092235;font-weight:650;border:0;padding:13px 22px}
+.primary:hover,#next:hover{background:#b3fff1}
+#home h1{font-size:clamp(28px,4.2vw,48px);line-height:1.13}
+#home p{max-width:670px;margin:12px auto;color:#c6d9eb}
+#home nav button{min-height:46px}
+header b{display:flex;gap:8px;align-items:center}header b:before{display:none}
+header a{text-decoration:none;font-size:14px}
+#story{padding-bottom:32px}
+#story h1{font-size:clamp(23px,3vw,34px)}
+#story #paths button:hover{border-color:#82e7d0}
+#cards article:nth-child(2){border-left:3px solid #89b5fb}
+#cards article:first-child{border-left:3px solid #85ead1}
+@media(min-width:781px){#map{max-width:min(100%,98vh)}}
+@media(max-width:780px){#map{margin:22px -10px 12px}#home p{font-size:15px}#home nav{gap:10px}#home h1{margin-top:32px}#story canvas{height:275px}#story nav{gap:6px}#story button{padding:7px 8px}#key{font-size:12px}#story nav button{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){
+#map{animation:appear .55s both}#story:not([hidden]){animation:arrive .48s both}
+@keyframes appear{from{opacity:.55;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@keyframes arrive{from{opacity:.1;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){#map circle{display:none}}
 </style>
-<header><b>DesKilo</b><small>Interactive tour · Fictional example</small></header>
+<header><b><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#d32f2f"/><path d="M10 12h12M16 20h.1" stroke="white" stroke-width="5" stroke-linecap="round"/></svg>DesKilo</b><a href="https://fdittgen-png.github.io/deskilo/">Try the app →</a></header>
+<div id="home">
 <h1>One yoga class. Six perspectives.</h1>
-<nav aria-label="Story controls"><button id="prev">Back</button><button id="next">Next</button><button id="play">Play tour</button><button id="reset">Full map</button></nav>
+<p>Choose a person to see their day in <strong>Me Space</strong>. Choose a business to see what its team manages in a <strong>workspace</strong>.</p>
+<div id="map"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 960 468" role="group" aria-label="Léa books yoga at Willow. Sam teaches there, books a desk and invoices Willow. The studio orders mats.">
+<rect width="100%" rx="26" fill="#101e30"/>
+<g font-family="Arial,sans-serif" fill="#f3f8ff">
+<text x="40" y="52" font-size="26" font-weight="bold">One yoga class</text>
+<text x="922" y="50" text-anchor="end" fill="#b9ccdf" font-size="18">Tuesday  ·  18:00  /  Room A</text>
+<path d="M480 174L802 174" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M480 174L802 174" dur="4s" begin="-0.0s" repeatCount="indefinite"/></circle>
+<path d="M158 174L480 174" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M158 174L480 174" dur="4s" begin="-0.6s" repeatCount="indefinite"/></circle>
+<path d="M802 174L802 364" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M802 174L802 364" dur="4s" begin="-1.2s" repeatCount="indefinite"/></circle>
+<path d="M480 174L158 364" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M480 174L158 364" dur="4s" begin="-1.7999999999999998s" repeatCount="indefinite"/></circle>
+<path d="M480 364L480 174" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M480 364L480 174" dur="4s" begin="-2.4s" repeatCount="indefinite"/></circle>
+<path d="M802 174L480 364" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M802 174L480 364" dur="4s" begin="-3.0s" repeatCount="indefinite"/></circle>
+<text x="319" y="159" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Books</text>
+<text x="641" y="159" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Teaches</text>
+<text x="802" y="273" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Books a desk</text>
+<text x="315" y="258" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Orders mats</text>
+<text x="480" y="274" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Invoices</text>
+<text x="638" y="264" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Runs</text>
+<g transform="translate(480 174)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#ff989b" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">Willow Yoga</text><text text-anchor="middle" font-size="18" fill="#ff989b" y="24">Studio workspace</text></g>
+<g transform="translate(158 174)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#79e5ce" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">Léa · Customer</text><text text-anchor="middle" font-size="18" fill="#79e5ce" y="24">Me Space</text></g>
+<g transform="translate(802 174)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#79e5ce" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">Sam · Teacher</text><text text-anchor="middle" font-size="18" fill="#79e5ce" y="24">Me Space</text></g>
+<g transform="translate(802 364)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#a7c8ff" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">North Desk</text><text text-anchor="middle" font-size="18" fill="#a7c8ff" y="24">Coworking workspace</text></g>
+<g transform="translate(158 364)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#a7c8ff" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">Mat supplier</text><text text-anchor="middle" font-size="18" fill="#a7c8ff" y="24">Vendor workspace</text></g>
+<g transform="translate(480 364)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#a7c8ff" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">Sam Yoga</text><text text-anchor="middle" font-size="18" fill="#a7c8ff" y="24">Freelance workspace</text></g>
+</g></svg><button class="hot" aria-label="Explore Willow Yoga" style="left:37.60416666666667%;top:27.13675213675214%" onclick="enter(0)"></button><button class="hot" aria-label="Explore Léa · Customer" style="left:4.0625%;top:27.13675213675214%" onclick="enter(1)"></button><button class="hot" aria-label="Explore Sam · Teacher" style="left:71.14583333333334%;top:27.13675213675214%" onclick="enter(2)"></button><button class="hot" aria-label="Explore North Desk" style="left:71.14583333333334%;top:67.73504273504274%" onclick="enter(3)"></button><button class="hot" aria-label="Explore Mat supplier" style="left:4.0625%;top:67.73504273504274%" onclick="enter(4)"></button><button class="hot" aria-label="Explore Sam Yoga" style="left:37.60416666666667%;top:67.73504273504274%" onclick="enter(5)"></button></div>
+<nav aria-label="Choose a perspective"><button class="primary" onclick="enter(-1)">Play the story</button><button onclick="enter(2)">Follow Sam’s day</button><button onclick="enter(0)">Run the studio</button></nav>
+<small>Interactive example · Fictional businesses and people</small>
+</div>
+<div id="story" hidden>
+<h1>One yoga class. Six perspectives.</h1>
+<nav aria-label="Story controls"><button id="prev">Back</button><button id="next">Next</button><button id="play">Play tour</button><button id="reset">Map</button></nav>
 <div id="bar"><div></div></div>
 <main>
 <div>
@@ -44,12 +103,13 @@ canvas{cursor:pointer}
 <nav><select aria-label="Explore a participant"><option value="-1">Guided tour</option></select><button id="spin">Rotate</button></nav>
 <p>Drag to rotate. Select a participant to explore their connections. The moving dots illustrate relationships. They do not represent automatic data transfers.</p>
 <a href="https://fdittgen-png.github.io/deskilo/">Try DesKilo in your browser →</a>
+</div>
 <script>
 const [names,points,links,scenes,roles]=[["Willow Yoga", "Léa · Customer", "Sam · Teacher", "North Desk", "Mat supplier", "Sam Yoga"], [[0, 0, 0], [-264, -105, 45], [240, -104, -20], [316, 106, 65], [-298, 111, -65], [0, 142, -60]], [[0, 2, "Willow assigns Sam to teach the class."], [1, 0, "Léa books one of the studio’s twelve places."], [2, 3, "Sam reserves a desk at North Desk."], [0, 4, "Willow orders twelve mats from a supplier."], [5, 0, "Sam Yoga invoices Willow for teaching."], [2, 5, "Sam runs a freelance business as well as teaching."]], [["Meet the studio", "Willow Yoga is a small business that runs yoga classes. In DesKilo, its workspace is where the team manages rooms, teachers, bookings and purchases. The owner schedules a class and assigns Sam to teach it.", [0], ["Willow Yoga", "Tuesday · Room A", "18:00  /  Evening yoga", "12 places available"], ["Sam · Me Space", "Tuesday · Teaching", "18:00  /  Evening yoga", "Willow Yoga · Room A"]], ["Léa books a place", "Léa finds the class and books from her personal Me Space. She sees her own reservation. The studio sees the updated attendance list and knows how many places it can still offer.", [1], ["Léa · Me Space", "Tuesday · My bookings", "18:00  /  Evening yoga", "Confirmed · Room A"], ["Willow Yoga", "Class capacity", "1 booked  /  12 places", "11 places available"]], ["One calendar, two businesses", "Sam books a desk at North Desk to prepare the lesson. Me Space puts the desk booking and the teaching session on one calendar. North Desk sees the reservation for its desk. It has no access to the studio’s class list.", [2, 0], ["Sam · Me Space", "Tuesday · My calendar", "09:00  /  Desk 14", "18:00  /  Teach yoga"], ["North Desk", "Tuesday · Reservations", "09:00  /  Desk 14", "Reserved by Sam"]], ["The studio orders mats", "Willow orders mats for the class. The studio tracks a purchase and the vendor handles a sale. Léa’s booking stays personal. The supplier needs the order details, not the names of the students.", [3], ["Willow Yoga", "Purchases", "12 yoga mats", "Supplier · Mat supplier"], ["Mat supplier", "Sales", "12 yoga mats", "Customer · Willow Yoga"]], ["Sam invoices the studio", "After class, Sam switches from Me Space to the Sam Yoga business workspace to issue an invoice. Willow records a supplier bill. Sam can work for the studio without gaining access to its accounts.", [5, 4], ["Sam Yoga", "Sales invoice", "Teaching  /  1 session", "Bill to · Willow Yoga"], ["Willow Yoga", "Supplier bill", "Teaching  /  1 session", "From · Sam Yoga"]], ["One class, different views", "Me Space brings each person’s activities across businesses into one place. A workspace gives each business its own team, permissions and records. Select any participant in the map to explore their relationships.", [0, 1, 2, 3, 4, 5], ["Me Space", "Personal", "My bookings and calendar", "Across businesses"], ["Workspace", "Business", "Our team and operations", "Access by role"]]], [["Willow Yoga", "Studio workspace"], ["Léa · Customer", "Me Space"], ["Sam · Teacher", "Me Space"], ["North Desk", "Coworking workspace"], ["Mat supplier", "Vendor workspace"], ["Sam Yoga", "Freelance workspace"]]]
 const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),sel=$('select')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 names.forEach((name,i)=>sel.add(new Option(name,i)))
-let startTime=0,origin=[],neighbors=[]
+let startTime=0,origins=[],neighbors=[]
 let angle=0,tilt=0,active=-1,drag=null,items=[],auto=false,last=0,step=0,timer=null,rotate=false
 function pause(){clearInterval(timer);timer=null;$('#play').textContent='Play tour';$('#spin').textContent=rotate?'Pause rotation':'Rotate'}
 function show(i){
@@ -61,21 +121,21 @@ function show(i){
  $('h2').textContent=title;$('#copy').textContent=copy
  $('#cards').innerHTML=cards.map(([name,type,line,sub])=>'<article><strong>'+name+'</strong><span>'+type+'</span>'+line+'<span>'+sub+'</span></article>').join('')
  $('#next').textContent=step===5?'Start over':'Next →'
- $('#prev').disabled=step===0
+ $('#prev').disabled=step===0;$('#prev').textContent='Back'
  draw()
 }
 function focusRole(i){
  rotate=false;pause()
  if(i<0){show(step);return}
- origin=items.map(p=>({...p}))
+ origins=items.map(p=>({...p}))
  startTime=performance.now()
  active=i;sel.value=i;angle=tilt=0
  neighbors=links.filter(([a,b])=>a===i||b===i).map(([a,b])=>a===i?b:a)
  $('#hint').textContent='Select another dot to switch views. Select the center to replay.'
  $('#play').textContent='Play tour'
  $('#bar div').style.width='100%'
- $('#prev').disabled=false
- $('#next').textContent='Next view →'
+ $('#prev').disabled=false;$('#prev').textContent='Previous'
+ $('#next').textContent='Next view'
  $('#progress').textContent='EXPLORE  /  '+roles[i][1]
  $('h2').textContent=names[i]
  $('#copy').textContent=['Willow Yoga runs the class. Its workspace brings scheduling, capacity and purchases together.','Léa uses her own Me Space to keep track of the classes she books.','Sam uses Me Space to see personal bookings and teaching commitments together.','North Desk manages its desks and reservations in its own workspace.','The supplier manages orders for yoga equipment in its business workspace.','Sam Yoga is the teacher’s freelance business. It issues invoices separately from the studio.'][i]
@@ -92,7 +152,7 @@ function focusRole(i){
  draw()
 }
 function frame(now){
- if(now-last>32){
+ if(!$('#story').hidden&&now-last>32){
  if(rotate)angle+=Math.min(50,now-last)*.00022
  if(rotate||!reduced.matches)draw()
  last=now
@@ -102,7 +162,22 @@ function frame(now){
 sel.onchange=()=>focusRole(+sel.value)
 $('#next').onclick=()=>{pause();active<0?show(step+1):focusRole((active+1)%6)}
 $('#prev').onclick=()=>{pause();active<0?show(step-1):focusRole((active+5)%6)}
-$('#reset').onclick=()=>{pause();show(5)}
+function enter(i){
+ $('#home').hidden=true
+ $('#story').hidden=false
+ window.scrollTo(0,0)
+ show(0)
+ if(i<0){$('#play').onclick();return}
+ const locations=[[.5,.37],[.165,.37],[.835,.37],[.835,.78],[.165,.78],[.5,.78]]
+ items[i].x=locations[i][0]*c.clientWidth
+ items[i].y=locations[i][1]*c.clientHeight
+ focusRole(i)
+}
+function home(){
+ rotate=false;pause();$('#story').hidden=true;$('#home').hidden=false;window.scrollTo(0,0)
+}
+$('#reset').onclick=home
+window.addEventListener('keydown',e=>{if(e.key==='Escape')home()})
 $('#spin').onclick=()=>{rotate=!rotate;pause()}
 $('#play').onclick=()=>{
  if(timer){pause();return}
@@ -131,7 +206,7 @@ function draw(){
    const depth=Math.sin(theta)*Math.sin(tilt)*.22
    const dx=center?0:Math.cos(theta)*(W/2-61)*(1+depth)
    const dy=center?0:Math.sin(theta)*(H/2-53)*Math.cos(tilt)
-   const f=ease(elapsed/420),from=origin[active]||{x:W/2,y:H/2}
+   const f=ease(elapsed/420),from=origins[active]||{x:W/2,y:H/2}
    n.progress=center?1:ease((elapsed-320-index*440)/430)
    n.x=from.x+(W/2-from.x)*f+dx*n.progress
    n.y=from.y+(H/2-10-from.y)*f+dy*n.progress
@@ -185,7 +260,6 @@ c.onpointerup=e=>{
  drag=null
 }
 
-window.onresize=draw
-show(0)
+window.onresize=()=>{if(!$('#story').hidden)draw()}
 requestAnimationFrame(frame)
 </script></html>
