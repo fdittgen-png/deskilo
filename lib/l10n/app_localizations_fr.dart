@@ -34965,6 +34965,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les présences de cette séance sont closes.';
 
   @override
+  String get refusalSessionRosterMarkedAbsent =>
+      'L\'équipe vous a noté absent à cette séance : demandez-lui de vous pointer.';
+
+  @override
   String get refusalSessionRosterNoBooking =>
       'Aucune place n\'est réservée dans une séance ouverte en ce moment.';
 
@@ -39193,6 +39197,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionRosterUndo => 'Annuler';
+
+  @override
+  String get sessionRosterViaDoor => 'Pointé à l\'accueil';
+
+  @override
+  String get sessionRosterViaMe => 'Pointé depuis l\'app';
 
   @override
   String get sessionSaveFailed => 'L\'enregistrement a échoué.';

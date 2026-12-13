@@ -150,6 +150,8 @@ void main() {
         await _pump(tester, size: size, route: Routes.sessionRosterOf(_yoga));
         expect(find.text('Camille Roux'), findsOneWidget);
         expect(find.textContaining(RegExp(r'Came at \d\d:\d\d')), findsOneWidget);
+        // #3635 -- how the person came in, when it was not staff from the roster
+        expect(_text(tester, 'roster-state-demo-roster-booking-camille'), endsWith(' · Checked in from the app'));
         expect(_text(tester, 'roster-state-demo-roster-booking-hugo'), 'Did not come');
         expect(_text(tester, 'roster-state-demo-roster-booking-jade'), 'Booked');
         expect(tester.takeException(), isNull);

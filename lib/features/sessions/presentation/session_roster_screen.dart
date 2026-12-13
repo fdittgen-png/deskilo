@@ -179,7 +179,10 @@ class _PlaceTile extends ConsumerWidget {
     final state = place.state;
     final at = place.checkedInAt;
     final status = state == RosterPlaceState.attended && at != null
-        ? l10n.sessionRosterCameAt(format.time(at))
+        ? [
+            l10n.sessionRosterCameAt(format.time(at)),
+            ?rosterViaWords(l10n, place.checkedInVia),
+          ].join(' · ')
         : rosterStateWords(l10n, state);
     return Card(
       key: ValueKey('roster-place-${place.bookingId}'),
