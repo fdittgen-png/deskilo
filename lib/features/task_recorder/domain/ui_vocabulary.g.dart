@@ -5193,6 +5193,7 @@ const Set<String> uiKeys = {
   'stock-transfers-more',
   'stock-transfers-reload',
   'stock-unit-code',
+  'stock-unit-detail',
   'stock-unit-item',
   'stock-unit-kind',
   'stock-unit-label',

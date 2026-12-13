@@ -78,11 +78,12 @@ class StockRead<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final failed = value.hasError && !value.isLoading;
     final retry = ValueKey('$keyName-retry');
     final body = fills
         ? AsyncReadBody<T>(value: value, onRetry: onRetry, retryKey: retry, isEmpty: isEmpty, data: _data)
         : AsyncReadBody<T>.part(value: value, onRetry: onRetry, retryKey: retry, isEmpty: isEmpty, data: _data);
-    return value.hasError && !value.isLoading ? KeyedSubtree(key: ValueKey('$keyName-failed'), child: body) : body;
+    return failed ? KeyedSubtree(key: ValueKey('$keyName-failed'), child: body) : body;
   }
 }
 

@@ -202,13 +202,14 @@ class _UnitSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final detail = ref.watch(handlingUnitProvider((workspaceId: workspaceId, unitId: unitId)));
+    final read = handlingUnitProvider((workspaceId: workspaceId, unitId: unitId));
+    final detail = ref.watch(read);
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
         child: detail.when(
           loading: () => const LoadingView(),
-          error: (e, _) => Text(l10n.stockUnitsReadFailed),
+          error: (e, _) => StockReadFailed(keyName: 'stock-unit-detail', error: e, onRetry: () => ref.invalidate(read)),
           data: (d) => d == null
               ? Text(l10n.stockUnitsReadFailed)
               : SingleChildScrollView(

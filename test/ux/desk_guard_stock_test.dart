@@ -15,8 +15,8 @@ import 'package:deskilo/features/stock/domain/stock_cycle_counts.dart';
 import 'package:deskilo/features/stock/domain/stock_expiry.dart';
 import 'package:deskilo/features/stock/domain/stock_operations.dart';
 import 'package:deskilo/features/stock/domain/stock_reversals.dart';
-import 'package:deskilo/features/stock/presentation/stock_value_screen.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,6 +28,9 @@ import 'experience_guards.dart';
 
 const _desk = Size(1440, 900);
 const _phone = Size(390, 844);
+
+/// A row of the value page's table (the page keeps its name to itself).
+typedef _ValueRow = ({String key, String itemId, ExactQuantity quantity, int? valueMinor, bool noLot});
 
 /// One stock page of the slice: its address, its kind and its sheet's name.
 typedef _Page = ({String path, PageKind kind, String sheet});
@@ -55,7 +58,7 @@ const List<Type> _tableTypes = [
   RecordsHeader<ItemGroup>,
   RecordsHeader<HandlingUnit>,
   RecordsHeader<(int, ExpiryRow)>,
-  RecordsHeader<StockValueRow>,
+  RecordsHeader<_ValueRow>,
 ];
 
 const List<Type> _rowTypes = [
@@ -68,7 +71,7 @@ const List<Type> _rowTypes = [
   RecordRow<ItemGroup>,
   RecordRow<HandlingUnit>,
   RecordRow<(int, ExpiryRow)>,
-  RecordRow<StockValueRow>,
+  RecordRow<_ValueRow>,
 ];
 
 /// [path] of the Demo's reference business (opened from its stock), its owner signed in, at [size]: the routed app with the Demo's stock.

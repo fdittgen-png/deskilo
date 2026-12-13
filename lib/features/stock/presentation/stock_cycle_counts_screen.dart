@@ -62,7 +62,7 @@ class StockCycleCountsScreen extends ConsumerWidget {
             ? ListNew(
                 key: const ValueKey('stock-cycle-add-plan'),
                 label: l10n.stockCycleAddPlan,
-                onPressed: workspaceId == null ? null : () => editCountPlan(context, ref, workspaceId, null),
+                onPressed: workspaceId == null ? null : () => _PlanEditor(ref).edit(context, workspaceId, null),
               )
             : null,
         actions: [HelpDot(l10n.permModuleStock, anchor: MoneyHelpAnchor.moneyStockCycleCounts)],
@@ -83,26 +83,33 @@ String _day(BuildContext context, String iso) {
   return at == null ? iso : appFormatOf(context).dates(DateShape.date).format(at);
 }
 
-/// Adds a plan ([plan] null) or changes [plan]; the plans are read again once saved.
-Future<void> editCountPlan(BuildContext context, WidgetRef ref, String workspaceId, CountPlan? plan) => StockSheetOpener(ref).open(
-  context,
-  workspaceId,
-  what: 'plan',
-  sheet: (choices) => showCountPlanSheet(
+/// The plan sheet of the cycle counts: [edit] adds a plan or changes one, and the plans are read again once saved.
+class _PlanEditor {
+  const _PlanEditor(this._ref);
+
+  final WidgetRef _ref;
+
+  /// Adds a plan ([plan] null) or changes [plan].
+  Future<void> edit(BuildContext context, String workspaceId, CountPlan? plan) => StockSheetOpener(_ref).open(
     context,
-    ref.read(stockCycleCountsProvider),
-    workspaceId: workspaceId,
-    choices: (
-      items: choices.items,
-      places: choices.places,
-      separator: choices.separator,
-      currency: ref.read(currentWorkspaceProvider).value?.currencyCode ?? '',
+    workspaceId,
+    what: 'plan',
+    sheet: (choices) => showCountPlanSheet(
+      context,
+      _ref.read(stockCycleCountsProvider),
+      workspaceId: workspaceId,
+      choices: (
+        items: choices.items,
+        places: choices.places,
+        separator: choices.separator,
+        currency: _ref.read(currentWorkspaceProvider).value?.currencyCode ?? '',
+      ),
+      today: isoDay(stockDayOf(_ref, _ref.read(clockProvider).now())),
+      plan: plan,
     ),
-    today: isoDay(stockDayOf(ref, ref.read(clockProvider).now())),
-    plan: plan,
-  ),
-  reads: [stockCountPlansProvider(workspaceId)],
-);
+    reads: [stockCountPlansProvider(workspaceId)],
+  );
+}
 
 class _Tasks extends ConsumerWidget {
   const _Tasks({required this.workspaceId});
@@ -170,7 +177,7 @@ class _Plans extends ConsumerWidget {
         rows: plans,
         keyOf: (p) => p.id,
         searchText: (p) => p.name,
-        onOpen: (p) => unawaited(editCountPlan(context, ref, workspaceId, p)),
+        onOpen: (p) => unawaited(_PlanEditor(ref).edit(context, workspaceId, p)),
         empty: EmptyState(key: const ValueKey('stock-cycle-no-plans'), icon: Icons.event_repeat_outlined, title: l10n.stockCycleNoPlans),
         columns: [
           RecordColumn(id: 'name', label: l10n.stockCyclePlanName, flex: 2, cell: (context, p) => Text(p.name, key: ValueKey('stock-cycle-plan-${p.id}')), sortKey: (p) => p.name),
