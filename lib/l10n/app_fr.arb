@@ -28174,6 +28174,7 @@
   "tillDayDifferences": "Écart total des tiroirs : {amount}",
   "tillDayHelp": "Réunit les sessions fermées des caisses en un rapport numéroté. Chaque caisse doit d'abord être fermée.",
   "tillDayItem": "{number} · {date}",
+  "tillDayLastClose": "Dernière journée clôturée",
   "tillDayNone": "Aucune journée n'est encore clôturée.",
   "tillDayOpen": "Clôturer la journée",
   "tillDayPaidIn": "Espèces entrées : {amount}",

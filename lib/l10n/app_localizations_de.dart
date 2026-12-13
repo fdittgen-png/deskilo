@@ -49560,6 +49560,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get tillDayLastClose => 'Zuletzt abgeschlossener Tag';
+
+  @override
   String get tillDayNone => 'Es wurde noch kein Tag abgeschlossen.';
 
   @override

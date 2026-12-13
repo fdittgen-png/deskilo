@@ -49454,6 +49454,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get tillDayLastClose => 'Ultima giornata chiusa';
+
+  @override
   String get tillDayNone => 'Nessuna giornata è ancora stata chiusa.';
 
   @override
