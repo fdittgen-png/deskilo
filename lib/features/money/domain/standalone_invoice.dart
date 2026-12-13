@@ -317,36 +317,37 @@ class StandaloneSaved {
   final List<StandaloneLine> lines;
 }
 
-/// A saved draft with the header it was written with (customer, service and
-/// due days, references): what the invoice editor opens a draft made
-/// elsewhere (a project's) with.
-class StandaloneDraftSeed {
-  const StandaloneDraftSeed({
+/// #5004 -- the draft a project's billing made: the saved draft and the terms it starts from.
+class StandaloneProjectDraft {
+  const StandaloneProjectDraft({
     required this.saved,
     required this.customer,
     required this.day,
-    this.due,
-    this.reference = '',
-    this.order = '',
+    required this.due,
+    required this.reference,
+    required this.order,
   });
 
-  factory StandaloneDraftSeed.fromJson(Object? json) {
-    final r = JsonReader.of(json, context: 'project_work_v1 draft');
-    return StandaloneDraftSeed(
+  factory StandaloneProjectDraft.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'project_work_v1.draft');
+    return StandaloneProjectDraft(
       saved: StandaloneSaved.fromJson(json),
       customer: r.string('customer'),
-      day: DateTime.parse(r.string('day')),
+      day: r.dateTime('day'),
       due: DateTime.tryParse(r.raw('due')?.toString() ?? ''),
-      reference: r.stringOr('reference'),
-      order: r.stringOr('order'),
+      reference: r.string('reference'),
+      order: r.string('order'),
     );
   }
 
   final StandaloneSaved saved;
+
+  /// The customer's subject id.
   final String customer;
   final DateTime day;
   final DateTime? due;
-  final String reference, order;
+  final String reference;
+  final String order;
 }
 
 /// The invoice an issue made.

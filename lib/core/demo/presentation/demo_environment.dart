@@ -15,6 +15,7 @@ import '../../i18n/format_controller.dart';
 import '../../l10n/context_l10n.dart';
 import '../../theme/app_spacing.dart';
 import '../../time/clock.dart';
+import '../../ui/adaptive/window_class.dart';
 import '../demo_persona.dart';
 
 /// What a widget inside the Demo environment can find out about it.
@@ -108,7 +109,7 @@ class DemoControls extends StatefulWidget {
   static void resetWithNotice(BuildContext context, DemoEnvironment env) {
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.maybeOf(context);
-    final wide = MediaQuery.sizeOf(context).width >= 600;
+    final wide = WindowClass.ofWidth(MediaQuery.sizeOf(context).width).atLeast(WindowClass.medium);
     messenger?.clearSnackBars();
     env.onReset();
     messenger?.showSnackBar(
@@ -166,14 +167,20 @@ class _DemoControlsState extends State<DemoControls> {
   Widget _bar(BuildContext context, DemoEnvironment env) {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
-    final narrow = MediaQuery.sizeOf(context).width < 600;
+    final narrow = WindowClass.ofWidth(MediaQuery.sizeOf(context).width) == WindowClass.compact;
     final leave = env.returnsToWorkspace ? l10n.demoSessionReturn : l10n.demoSessionLeave;
     Widget action(Key key, IconData icon, String label, VoidCallback onPressed) => narrow
+        // the bar sits above the Navigator: no Overlay for a tooltip, so the label is said by Semantics
         ? Semantics(
             label: label,
             button: true,
             excludeSemantics: true,
-            child: IconButton(key: key, icon: Icon(icon), onPressed: onPressed),
+            child: TextButton(
+              key: key,
+              style: TextButton.styleFrom(minimumSize: const Size.square(kMinInteractiveDimension), padding: EdgeInsets.zero),
+              onPressed: onPressed,
+              child: Icon(icon),
+            ),
           )
         : TextButton.icon(key: key, icon: Icon(icon), label: Text(label), onPressed: onPressed);
     final date = Semantics(
@@ -196,13 +203,13 @@ class _DemoControlsState extends State<DemoControls> {
     // #4832 -- "View as" and the current viewpoint; a tap unfolds all four in the bar. On a phone the name alone,
     // with "View as" said to a screen reader.
     final viewAs = Semantics(
-      label: narrow ? '${l10n.demoSessionViewAs}: $who' : null,
+      label: narrow ? l10n.labelWithValue(l10n.demoSessionViewAs, who) : null,
       button: true,
       excludeSemantics: narrow,
       child: TextButton.icon(
         key: DemoControls.viewAsKey,
         icon: Icon(_unfolded == _Unfolded.viewpoints ? Icons.expand_less : Icons.expand_more, size: 18),
-        label: Text(narrow ? who : '${l10n.demoSessionViewAs}: $who'),
+        label: Text(narrow ? who : l10n.labelWithValue(l10n.demoSessionViewAs, who), maxLines: 1, overflow: TextOverflow.ellipsis),
         onPressed: () => _toggle(_Unfolded.viewpoints),
       ),
     );
@@ -210,8 +217,24 @@ class _DemoControlsState extends State<DemoControls> {
         action(DemoControls.resetKey, Icons.restart_alt, l10n.demoSessionReset, () => _toggle(_Unfolded.reset));
     final out = action(DemoControls.leaveKey, Icons.logout, leave, env.onLeave);
     if (narrow) {
-      // One row on a phone (#4832): the date gives way, never the controls.
-      return Row(children: [Expanded(child: date), viewAs, reset, out]);
+      // One row on a phone (#4832): the date gives way, never the controls. At 320 with large text the viewpoint's
+      // name alone outgrows what the two icons leave: it is held to that room and ellipsises, never overflowing.
+      return Row(
+        children: [
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, room) => Row(
+                children: [
+                  Expanded(child: date),
+                  ConstrainedBox(constraints: BoxConstraints(maxWidth: room.maxWidth), child: viewAs),
+                ],
+              ),
+            ),
+          ),
+          reset,
+          out,
+        ],
+      );
     }
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,

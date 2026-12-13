@@ -227,8 +227,19 @@ class SessionProductDraft {
 /// What can be wrong with a product before it is saved.
 enum SessionProductProblem { name, sessions, quota, validity, price }
 
+/// #4803 -- what a new product starts from: the business's own products, or nothing.
+typedef SessionProductLike = ({int? sessions, int? validityDays, int? quota});
+
 /// The rules of a product, the same as the table's checks (1073).
 abstract final class SessionProductRules {
+  /// #4803 -- the sessions and days of the first active pass of [catalogue] (read by name), and the quota of its first active
+  /// membership that has one.
+  static SessionProductLike like(List<SessionProduct> catalogue) {
+    final pass = catalogue.where((p) => p.active && p.kind == SessionProductKind.sessionPass).firstOrNull;
+    final membership = catalogue.where((p) => p.active && p.kind == SessionProductKind.membership && p.quota != null).firstOrNull;
+    return (sessions: pass?.sessions, validityDays: pass?.validityDays, quota: membership?.quota);
+  }
+
   static Set<SessionProductProblem> problems(SessionProductDraft draft) {
     final d = draft.normalised;
     bool within(int? v, int max) => v != null && v >= 1 && v <= max;

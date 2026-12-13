@@ -20,6 +20,10 @@ import '../route_env.dart';
 import 'shell_destinations.dart';
 import 'shell_screen.dart';
 
+/// The reserve hub's address: the place to open and the day to show.
+const _resourceParam = 'resource';
+const _dayParam = 'day';
+
 /// The shell around the five destinations.
 StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
   builder: (context, state, navigationShell) => ShellScreen(navigationShell: navigationShell),
@@ -111,8 +115,8 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
               : env.guard(const RouteAccess(features: [WorkspaceFeature.placeBooking]))(context, state),
           builder: (context, state) => ReserveScreen(
             key: ValueKey(state.uri.query),
-            resource: state.uri.queryParameters['resource'],
-            initialDay: DateTime.tryParse(state.uri.queryParameters['day'] ?? ''),
+            resource: state.uri.queryParameters[_resourceParam],
+            initialDay: DateTime.tryParse(state.uri.queryParameters[_dayParam] ?? ''),
           ),
         ),
       ],

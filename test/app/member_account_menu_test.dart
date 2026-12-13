@@ -184,7 +184,9 @@ void main() {
         (tester) async {
       await _pump(tester, _repo(flag: true));
 
-      expect(await _push(tester, '/workspace-settings'), '/calendar',
+      // #4866 — a closed page lands on the person's own start page: the
+      // floor plan of this business, which books places.
+      expect(await _push(tester, '/workspace-settings'), '/reserve',
           reason: 'the route guard reads the permission matrix, not the '
               'menu — renaming the entry withdraws nothing and grants '
               'nothing');

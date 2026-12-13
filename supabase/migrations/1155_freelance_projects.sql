@@ -23,8 +23,12 @@ create table public.project_entries (
  check(kind in ('Time','Sale') or sell is null), check(kind not in ('Partner','Event') or cost is null)
 );
 create index project_entries_by_project on public.project_entries(workspace_id,project);
-alter table public.freelance_projects enable row level security;
-alter table public.project_entries enable row level security;
+select public.ensure_system_columns('freelance_projects');
+select public.ensure_system_columns('project_entries');
+-- an entry names its supplier and cost: its read right is the purchases'
+select public.ensure_table_guards('public.freelance_projects', array['issueInvoices'], null);
+select public.ensure_table_guards('public.project_entries', array['managePurchases'], null);
+-- no client reads or writes them directly: project_work_v1 below is the one way in
 revoke all on public.freelance_projects,public.project_entries from public,anon,authenticated;
 
 -- One command boundary. Supplier bills stay unpaid drafts pending reconciliation.
@@ -41,7 +45,7 @@ declare
  zone_name text;
 begin
  perform public.issuing_member(w);
- if not public.feature_effective(w,'standaloneInvoicing') then raise exception 'Invoicing unavailable'; end if;
+ if not public.feature_effective(w,'standaloneInvoicing') then perform public.refuse('DKN01', '{"reason": "feature"}'::jsonb, 'invoicing is off'); end if;
  if op='list' then
   return jsonb_build_object('projects',(select coalesce(jsonb_agg(a order by starts desc),'[]') from public.freelance_projects a where workspace_id=w),
    'entries',(select coalesce(jsonb_agg(case when public.has_permission(w,'managePurchases') then to_jsonb(b)
@@ -56,22 +60,22 @@ begin
  if op in ('add','convert') then
   if op='convert' then
    delete from public.project_entries where workspace_id=w and project=p.id and id=key_id and kind='Event' and supplier is null and data->>'kind'='Time';
-   if not found then raise exception 'Event changed'; end if;
+   if not found then perform public.refuse('DK409', '{"reason": "event_changed"}'::jsonb, 'the event changed'); end if;
   end if;
-  if sid is not null and not public.has_permission(w,'managePurchases') then raise exception 'Purchase access required'; end if;
-  if sid is not null and not exists(select from public.suppliers where workspace_id=w and id=sid and status='active') then raise exception 'Unknown supplier'; end if;
+  if sid is not null and not public.has_permission(w,'managePurchases') then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
+  if sid is not null and not exists(select from public.suppliers where workspace_id=w and id=sid and status='active') then perform public.refuse('DKG11', '{"field": "supplier", "reason": "unknown"}'::jsonb, 'unknown supplier'); end if;
   insert into public.project_entries(id,workspace_id,project,kind,label,supplier,day,at_time,minutes,sell,cost)
    values(key_id,w,p.id,data->>'kind',data->>'label',sid,(data->>'day')::date,(data->>'at_time')::timestamptz,
     (data->>'minutes')::int,(data->>'sell')::numeric,(data->>'cost')::numeric) returning * into e;
   select timezone into strict zone_name from public.workspaces where id=w;
   if e.day<p.starts or e.day>p.ends or (e.at_time at time zone zone_name)::date<>e.day
-    or ((e.at_time+make_interval(mins=>e.minutes)-interval '1 microsecond') at time zone zone_name)::date>p.ends then
-    raise exception 'Outside project dates';
+    or ((e.at_time+make_interval(mins=>e.minutes)-make_interval(secs=>0.000001)) at time zone zone_name)::date>p.ends then
+    perform public.refuse('DKG11', '{"field": "day", "reason": "outside_project"}'::jsonb, 'outside the project dates');
   end if;
   return '{}';
  end if;
  select * into strict e from public.project_entries where workspace_id=w and project=p.id and id=key_id for update;
- if e.supplier is not null and not public.has_permission(w,'managePurchases') then raise exception 'Purchase access required'; end if;
+ if e.supplier is not null and not public.has_permission(w,'managePurchases') then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
  if op='remove' and e.invoice is null and e.bill is null then
   delete from public.project_entries where id=e.id;
   return '{}';
@@ -82,7 +86,7 @@ begin
    into strict sale from public.standalone_invoice_drafts where workspace_id=w and id=e.invoice;
   return sale;
  end if;
- if op is distinct from 'bill' or e.kind not in ('Time','Sale','Purchase') then raise exception 'Invalid project action'; end if;
+ if op is distinct from 'bill' or e.kind not in ('Time','Sale','Purchase') then perform public.refuse('DKG11', '{"field": "op", "reason": "invalid"}'::jsonb, 'invalid project action'); end if;
  if e.invoice is not null or e.bill is not null then return '{}'; end if;
  qty:=case when e.kind='Time' then round(e.minutes/60.0,6) else 1 end;
  if e.kind<>'Purchase' then
@@ -102,4 +106,11 @@ begin
 end $$;
 revoke execute on function public.project_work_v1(uuid,text,jsonb) from public,anon;
 grant execute on function public.project_work_v1(uuid,text,jsonb) to authenticated;
+
+-- the workspace export carries the projects and their entries
+-- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
+insert into public.export_tables (table_name, required_permission) values
+('freelance_projects', null),
+('project_entries', null);
+-- END EXPORT TABLE ROWS
 select public.set_deskilo_schema_version(1155);

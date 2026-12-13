@@ -90,6 +90,9 @@ Future<DrawerClosed?> showCloseTillSheet(BuildContext context, TillDrawerCommand
   return done ? form.closed : null;
 }
 
+/// The form error of a close with cash payments still to send.
+const _unsentKey = 'unsent';
+
 /// The state and the words of one close: what is typed, what it means, and what the server answered.
 class _CloseForm {
   _CloseForm(this._context, this._commands, this._input)
@@ -144,7 +147,7 @@ class _CloseForm {
 
   Map<String, String> _validate() => {
     ..._countErrors(),
-    if (_unsent.any && !_anyway) 'unsent': _l10n.tillDrawerUnsentFirst,
+    if (_unsent.any && !_anyway) _unsentKey: _l10n.tillDrawerUnsentFirst,
   };
 
   Map<String, String> _countErrors() => drawerFieldErrors(
@@ -242,7 +245,7 @@ class _CloseForm {
         ),
       Builder(
         builder: (c) {
-          final message = FormErrorsScope.maybeOf(c)?.errors['unsent'];
+          final message = FormErrorsScope.maybeOf(c)?.errors[_unsentKey];
           return message == null ? const SizedBox.shrink() : Text(message, key: const ValueKey('drawer-close-unsent-error'), style: TextStyle(color: error));
         },
       ),

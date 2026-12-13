@@ -41,6 +41,9 @@ class SettingsTaskSection extends StatelessWidget {
 /// #4844 -- a block of tiles that reads as loose rows on a phone (Help & about,
 /// Sign out) but is one of the listed sections at the desk, never a header
 /// drawn above whichever section is chosen.
+/// #4844 -- the address word that names the section to bring to the top.
+const _sectionParam = 'section';
+
 class SettingsLooseSection extends StatelessWidget {
   const SettingsLooseSection({required this.id, required this.title, required this.children, super.key});
   final String id, title;
@@ -128,7 +131,7 @@ class _SettingsTaskPaneState extends State<SettingsTaskPane> {
       // in a route pushed beside the router's own pages, which has none.
       final router = GoRouter.maybeOf(context);
       final asked = router == null || router.routerDelegate.currentConfiguration.isEmpty
-          ? null : router.state.uri.queryParameters['section'];
+          ? null : router.state.uri.queryParameters[_sectionParam];
       if (sections.any((s) => s.id == asked)) {
         WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) unawaited(_jump(asked!)); });
       }
