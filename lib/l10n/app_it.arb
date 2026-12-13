@@ -28775,6 +28775,7 @@
   "tillOpExportFiscal": "esportazione dei dati fiscali",
   "tillOpIssueReceipt": "emissione di uno scontrino",
   "tillOpReconcileTender": "riconciliazione di un pagamento con carta",
+  "tillOpSettleInvoice": "incasso di una fattura",
   "tillOpSignFiscal": "firma di uno scontrino fiscale",
   "tillPayCash": "Incassare in contanti",
   "tillPayInvoiceAboveDue": "È più di quanto ancora dovuto ({due}).",

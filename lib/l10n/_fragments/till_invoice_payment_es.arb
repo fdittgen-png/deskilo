@@ -17,5 +17,6 @@
   "refusalCounterInvoiceAboveDue": "El importe supera lo pendiente de esta factura. No se ha cobrado nada.",
   "refusalCounterInvoiceOther": "Esta factura no es de esta empresa. No se ha cobrado nada.",
   "refusalCounterInvoiceClosed": "Esta factura está anulada o saldada por otra factura. No se ha cobrado nada.",
-  "refusalCounterInvoiceCurrency": "Esta factura está en otra moneda que la de la caja. No se ha cobrado nada."
+  "refusalCounterInvoiceCurrency": "Esta factura está en otra moneda que la de la caja. No se ha cobrado nada.",
+  "tillOpSettleInvoice": "cobro de una factura"
 }

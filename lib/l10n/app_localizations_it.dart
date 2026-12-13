@@ -50641,6 +50641,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'riconciliazione di un pagamento con carta';
 
   @override
+  String get tillOpSettleInvoice => 'incasso di una fattura';
+
+  @override
   String get tillOpSignFiscal => 'firma di uno scontrino fiscale';
 
   @override

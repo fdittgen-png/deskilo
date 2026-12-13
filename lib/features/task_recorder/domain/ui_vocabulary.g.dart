@@ -19914,6 +19914,7 @@ const Set<String> uiLabelKeys = {
   'tillOpExportFiscal',
   'tillOpIssueReceipt',
   'tillOpReconcileTender',
+  'tillOpSettleInvoice',
   'tillOpSignFiscal',
   'tillPayCash',
   'tillPayInvoiceAmountBad',

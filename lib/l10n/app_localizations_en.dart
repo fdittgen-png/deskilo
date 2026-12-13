@@ -50170,6 +50170,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillOpReconcileTender => 'reconciling a card payment';
 
   @override
+  String get tillOpSettleInvoice => 'taking the payment of an invoice';
+
+  @override
   String get tillOpSignFiscal => 'signing a fiscal receipt';
 
   @override

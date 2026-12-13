@@ -50747,6 +50747,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillOpReconcileTender => 'Kartenzahlung abgleichen';
 
   @override
+  String get tillOpSettleInvoice => 'Zahlung einer Rechnung annehmen';
+
+  @override
   String get tillOpSignFiscal => 'fiskalischen Beleg signieren';
 
   @override

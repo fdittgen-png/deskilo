@@ -17,5 +17,6 @@
   "refusalCounterInvoiceAboveDue": "L'importo supera quanto ancora dovuto su questa fattura. Non è stato incassato nulla.",
   "refusalCounterInvoiceOther": "Questa fattura non è di questa attività. Non è stato incassato nulla.",
   "refusalCounterInvoiceClosed": "Questa fattura è annullata o saldata da un'altra fattura. Non è stato incassato nulla.",
-  "refusalCounterInvoiceCurrency": "Questa fattura è in un'altra valuta rispetto alla cassa. Non è stato incassato nulla."
+  "refusalCounterInvoiceCurrency": "Questa fattura è in un'altra valuta rispetto alla cassa. Non è stato incassato nulla.",
+  "tillOpSettleInvoice": "incasso di una fattura"
 }

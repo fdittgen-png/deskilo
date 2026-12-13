@@ -80017,6 +80017,12 @@ abstract class AppLocalizations {
   /// **'reconciling a card payment'**
   String get tillOpReconcileTender;
 
+  /// #4970 the counter operation of a country registry: taking the payment of an invoice at the till
+  ///
+  /// In en, this message translates to:
+  /// **'taking the payment of an invoice'**
+  String get tillOpSettleInvoice;
+
   /// #4366 the till
   ///
   /// In en, this message translates to:

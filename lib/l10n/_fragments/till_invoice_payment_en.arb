@@ -105,5 +105,9 @@
   "refusalCounterInvoiceCurrency": "This invoice is in another currency than the till's. Nothing was taken.",
   "@refusalCounterInvoiceCurrency": {
     "description": "#4970 refusal of a payment of an invoice at the till"
+  },
+  "tillOpSettleInvoice": "taking the payment of an invoice",
+  "@tillOpSettleInvoice": {
+    "description": "#4970 the counter operation of a country registry: taking the payment of an invoice at the till"
   }
 }

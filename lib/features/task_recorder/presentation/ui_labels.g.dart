@@ -3083,6 +3083,7 @@ Map<String, _Getter> _part5() => {
   'tillNoteOffline': (l) => l.tillNoteOffline,
   'tillOfflineDiscardBody': (l) => l.tillOfflineDiscardBody,
   'tillOfflineReasonClock': (l) => l.tillOfflineReasonClock,
+  'tillOpSettleInvoice': (l) => l.tillOpSettleInvoice,
   'tillQuantityRefused': (l) => l.tillQuantityRefused,
   'tillReadinessOffline': (l) => l.tillReadinessOffline,
   'tillRingUpFirst': (l) => l.tillRingUpFirst,

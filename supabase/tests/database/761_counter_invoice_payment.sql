@@ -3,10 +3,11 @@
 -- its own number, and the invoice is paid once they reach what is due; the same request again is a replay that credits
 -- nothing twice. Each refusal before a number is drawn: nothing due, an amount above what is due, an invoice of another
 -- business, a cancelled one, another currency, a closed till, tenders that do not add up, a country with a fiscal chain, a
--- journalled till. The payments add nothing to the day's revenue and the drawer counts them; a reversal (with the right
+-- journalled till. The success cases run in Spain, where a receipt is issued without a fiscal chain; Italy states the
+-- operation unavailable, as it states its receipts. The payments add nothing to the day's revenue and the drawer counts them; a reversal (with the right
 -- to pay money out, in an open session) reopens what is due and pays the cash back out. Rolled back.
 begin;
-select plan(30);
+select plan(31);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -64,16 +65,16 @@ insert into auth.users (id, instance_id, aud, role, email, encrypted_password, e
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'cpay-' || n || '@deskilo.test', '', now(), now(), now()
   from generate_series(1, 4) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags, role_permissions) values
-  (pg_temp.u(101), 'Till IT', 'IT', 'EUR', 'Europe/Rome', pg_temp.u(1), 'vat_registered',
+  (pg_temp.u(101), 'Till ES', 'ES', 'EUR', 'Europe/Madrid', pg_temp.u(1), 'vat_registered',
    '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true}',
    '{"member": ["issueInvoices"]}'),
-  (pg_temp.u(105), 'Other business', 'IT', 'EUR', 'Europe/Rome', pg_temp.u(4), 'vat_registered',
+  (pg_temp.u(105), 'Other business', 'ES', 'EUR', 'Europe/Madrid', pg_temp.u(4), 'vat_registered',
    '{"services": true, "invoicing": true, "counterReceipts": true}', '{}'),
   (pg_temp.u(106), 'Till FR', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'vat_registered',
    '{"services": true, "invoicing": true, "counterReceipts": true}', '{}'),
   (pg_temp.u(107), 'Till DE', 'DE', 'EUR', 'Europe/Berlin', pg_temp.u(1), 'vat_registered',
    '{"services": true, "invoicing": true, "counterReceipts": true}', '{}'),
-  (pg_temp.u(108), 'Till IT journalled', 'IT', 'EUR', 'Europe/Rome', pg_temp.u(1), 'vat_registered',
+  (pg_temp.u(108), 'Till ES journalled', 'ES', 'EUR', 'Europe/Madrid', pg_temp.u(1), 'vat_registered',
    '{"services": true, "invoicing": true, "counterReceipts": true, "counterIscaFr": true}', '{}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'),
@@ -88,16 +89,16 @@ select 'workspace', pg_temp.u(w), 'counter.fiscal_obligation', '"none"'::jsonb f
 -- invoices of member 203: one of 100.00, one cancelled, one in another currency; one of member 205 in the other business
 insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
                              workspace_name, issuer_name, signature, voided_at) values
-  (pg_temp.u(301), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-1', 'Course', '[]', 10000, 'EUR', 'C', 'Till IT', 'O', 'sig', null),
-  (pg_temp.u(302), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-2', 'Course', '[]', 5000, 'EUR', 'C', 'Till IT', 'O', 'sig', now()),
-  (pg_temp.u(303), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-3', 'Course', '[]', 5000, 'USD', 'C', 'Till IT', 'O', 'sig', null),
-  (pg_temp.u(304), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-4', 'Course', '[]', 3000, 'EUR', 'C', 'Till IT', 'O', 'sig', null),
+  (pg_temp.u(301), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-1', 'Course', '[]', 10000, 'EUR', 'C', 'Till ES', 'O', 'sig', null),
+  (pg_temp.u(302), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-2', 'Course', '[]', 5000, 'EUR', 'C', 'Till ES', 'O', 'sig', now()),
+  (pg_temp.u(303), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-3', 'Course', '[]', 5000, 'USD', 'C', 'Till ES', 'O', 'sig', null),
+  (pg_temp.u(304), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-4', 'Course', '[]', 3000, 'EUR', 'C', 'Till ES', 'O', 'sig', null),
   (pg_temp.u(305), pg_temp.u(105), pg_temp.u(205), pg_temp.u(205), 'O-1', 'Other', '[]', 3000, 'EUR', 'O', 'Other', 'O', 'sig', null),
   (pg_temp.u(306), pg_temp.u(106), pg_temp.u(206), pg_temp.u(206), 'FR-1', 'FR', '[]', 3000, 'EUR', 'O', 'FR', 'O', 'sig', null),
   (pg_temp.u(307), pg_temp.u(107), pg_temp.u(207), pg_temp.u(207), 'DE-1', 'DE', '[]', 3000, 'EUR', 'O', 'DE', 'O', 'sig', null),
   (pg_temp.u(308), pg_temp.u(108), pg_temp.u(208), pg_temp.u(208), 'J-1', 'J', '[]', 3000, 'EUR', 'O', 'J', 'O', 'sig', null),
-  (pg_temp.u(309), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-5', 'Course', '[]', 2000, 'EUR', 'C', 'Till IT', 'O', 'sig', null),
-  (pg_temp.u(310), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-6', 'Course', '[]', 2000, 'EUR', 'C', 'Till IT', 'O', 'sig', null);
+  (pg_temp.u(309), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-5', 'Course', '[]', 2000, 'EUR', 'C', 'Till ES', 'O', 'sig', null),
+  (pg_temp.u(310), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-6', 'Course', '[]', 2000, 'EUR', 'C', 'Till ES', 'O', 'sig', null);
 -- a validation policy for invoice payments: a till payment is confirmed at once all the same
 insert into public.validation_policies (workspace_id, event_type, required_count) values (pg_temp.u(101), 'invoice_payment', 1);
 select set_config('t.till', pg_temp.till(9001, 'Till 1'), false);
@@ -140,6 +141,8 @@ select is(pg_temp.pay(1, 101, 9206, current_setting('t.s')::uuid, pg_temp.u(304)
 select is(left(pg_temp.pay(1, 101, 9207, null, pg_temp.u(304), 1000), 9), 'ERR DKL12', 'without an open till: refused');
 select is(left(pg_temp.pay(1, 106, 9208, null, pg_temp.u(306), 1000), 9), 'ERR DKL01', 'France refuses it until the payment is journalled');
 select is(left(pg_temp.pay(1, 107, 9209, null, pg_temp.u(307), 1000), 9), 'ERR DKL01', 'Germany refuses it until the payment is signed');
+select is((select outcome from public.counter_country_operations where country_code = 'IT' and operation = 'settle_invoice' and regime = 'none'),
+          'unavailable', 'Italy states it unavailable, as it states its receipts');
 select is(pg_temp.pay(1, 108, 9210, null, pg_temp.u(308), 1000), 'ERR DKL01 {"reason": "journal", "operation": "settle_invoice"}',
           'a journalled till refuses it: no payment counted as a sale');
 select is(pg_temp.seq(), current_setting('t.seq'), 'and no receipt number was drawn');

@@ -28775,6 +28775,7 @@
   "tillOpExportFiscal": "Fiskaldaten exportieren",
   "tillOpIssueReceipt": "Beleg ausstellen",
   "tillOpReconcileTender": "Kartenzahlung abgleichen",
+  "tillOpSettleInvoice": "Zahlung einer Rechnung annehmen",
   "tillOpSignFiscal": "fiskalischen Beleg signieren",
   "tillPayCash": "Bar kassieren",
   "tillPayInvoiceAboveDue": "Das ist mehr als der offene Betrag ({due}).",

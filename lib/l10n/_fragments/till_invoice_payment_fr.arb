@@ -17,5 +17,6 @@
   "refusalCounterInvoiceAboveDue": "Le montant dépasse ce qui reste dû sur cette facture. Rien n'a été encaissé.",
   "refusalCounterInvoiceOther": "Cette facture n'est pas de cette entreprise. Rien n'a été encaissé.",
   "refusalCounterInvoiceClosed": "Cette facture est annulée ou réglée par une autre facture. Rien n'a été encaissé.",
-  "refusalCounterInvoiceCurrency": "Cette facture est dans une autre devise que celle de la caisse. Rien n'a été encaissé."
+  "refusalCounterInvoiceCurrency": "Cette facture est dans une autre devise que celle de la caisse. Rien n'a été encaissé.",
+  "tillOpSettleInvoice": "encaissement d'une facture"
 }

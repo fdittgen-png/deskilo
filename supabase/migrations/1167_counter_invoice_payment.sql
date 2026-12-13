@@ -205,7 +205,7 @@ begin
           'Till payment ' || v_number || ' of invoice ' || coalesce(v_inv.number, ''), to_char(v_today, 'YYYY-MM'), v_today,
           'explicit')
   returning id into v_ledger;
-  select * into v_actor from public.members m where m.id = v_me;
+  select * into v_actor from public.members m where m.id = v_me and m.user_id = auth.uid();
   perform public.match_invoice_part(v_actor, p_invoice_id, v_ledger,
     case when p_amount_minor = v_due then 'exact' else 'under_accepted' end, 'Till payment ' || v_number, p_amount_minor::int);
   select jr.event_id into v_event from public.invoice_match_payments jr where jr.payment_ledger_id = v_ledger;

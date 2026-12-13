@@ -65248,6 +65248,10 @@
   "@tillOpReconcileTender": {
     "description": "#4366 the till"
   },
+  "tillOpSettleInvoice": "taking the payment of an invoice",
+  "@tillOpSettleInvoice": {
+    "description": "#4970 the counter operation of a country registry: taking the payment of an invoice at the till"
+  },
   "tillOpSignFiscal": "signing a fiscal receipt",
   "@tillOpSignFiscal": {
     "description": "#4366 the till"

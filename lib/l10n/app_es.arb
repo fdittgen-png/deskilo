@@ -28775,6 +28775,7 @@
   "tillOpExportFiscal": "exportación de datos fiscales",
   "tillOpIssueReceipt": "emisión de un ticket",
   "tillOpReconcileTender": "conciliación de un pago con tarjeta",
+  "tillOpSettleInvoice": "cobro de una factura",
   "tillOpSignFiscal": "firma de un ticket fiscal",
   "tillPayCash": "Cobrar en efectivo",
   "tillPayInvoiceAboveDue": "Es más de lo pendiente ({due}).",

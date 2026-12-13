@@ -17,5 +17,6 @@
   "refusalCounterInvoiceAboveDue": "Der Betrag ist höher als der offene Betrag dieser Rechnung. Nichts wurde angenommen.",
   "refusalCounterInvoiceOther": "Diese Rechnung gehört nicht zu diesem Unternehmen. Nichts wurde angenommen.",
   "refusalCounterInvoiceClosed": "Diese Rechnung ist storniert oder durch eine andere beglichen. Nichts wurde angenommen.",
-  "refusalCounterInvoiceCurrency": "Diese Rechnung ist in einer anderen Währung als die Kasse. Nichts wurde angenommen."
+  "refusalCounterInvoiceCurrency": "Diese Rechnung ist in einer anderen Währung als die Kasse. Nichts wurde angenommen.",
+  "tillOpSettleInvoice": "Zahlung einer Rechnung annehmen"
 }

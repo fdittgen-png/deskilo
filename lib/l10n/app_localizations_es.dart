@@ -50579,6 +50579,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillOpReconcileTender => 'conciliación de un pago con tarjeta';
 
   @override
+  String get tillOpSettleInvoice => 'cobro de una factura';
+
+  @override
   String get tillOpSignFiscal => 'firma de un ticket fiscal';
 
   @override
