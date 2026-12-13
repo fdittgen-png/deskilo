@@ -4,7 +4,7 @@ CREATE OR REPLACE FUNCTION public.project_work_v1(w uuid, op text, data jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO 'public', 'pg_temp'
+ SET search_path TO 'public'
 AS $function$
 declare
  p public.freelance_projects;
