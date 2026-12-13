@@ -416,6 +416,27 @@ void main() {
           }).isEmpty;
     }
 
+    test('a type only the person told reads is no finance type, and the '
+        'administrator does not read it', () async {
+      final fixture = _as(DemoPersona.admin);
+      final personal = [
+        for (final e in fixture.events.events)
+          if (e.workspaceId == 'ws-1' && e.type == EventType.sessionBooked) e,
+      ];
+      expect(personal, isNotEmpty, reason: 'the Demo seeds session notices');
+      for (final e in personal) {
+        expect(eventTypeViewPermissions(e.type.dbName), isEmpty);
+        expect(finance(e), isFalse, reason: '${e.id} has no reader but its person');
+        expect(e.subjectMemberId, isNot(_chiara));
+      }
+      final open = await fixture.events.fetchEvents('ws-1');
+      expect(
+        open.map((e) => e.id),
+        isNot(anyElement(isIn(personal.map((e) => e.id)))),
+        reason: 'another person\'s session notice is theirs alone',
+      );
+    });
+
     test('an administrator explicitly without viewFinances and '
         'issueInvoices reads nobody else\'s payment events nor their '
         'decisions', () async {
