@@ -69064,6 +69064,126 @@ abstract class AppLocalizations {
   /// **'A document you may not see'**
   String get stockChainUnavailable;
 
+  /// #4795 slice 4: a column of the cycle count history: how exact the counts were
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get stockColAccuracy;
+
+  /// #4795 slice 4: a column of the movements table: why a movement was a loss, empty for other movements
+  ///
+  /// In en, this message translates to:
+  /// **'Loss'**
+  String get stockColCause;
+
+  /// #4795 slice 4: a column of a stock table: the code of a handling unit
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get stockColCode;
+
+  /// #4795 slice 4: a column of the counts table: what was counted against what the ledger held (a noun)
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get stockColCount;
+
+  /// #4795 slice 4: a column of the movements table: the day a movement took place
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get stockColDay;
+
+  /// #4795 slice 4: a column of the counts table: the buttons that apply, reject or cancel a count
+  ///
+  /// In en, this message translates to:
+  /// **'Decision'**
+  String get stockColDecision;
+
+  /// #4795 slice 4: a column of the expiry table: how many days until or since the goods expire
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry'**
+  String get stockColExpires;
+
+  /// #4795 slice 4: a column of a stock table: the goods a load or a line holds
+  ///
+  /// In en, this message translates to:
+  /// **'Goods'**
+  String get stockColGoods;
+
+  /// #4795 slice 4: a column of a stock table: the item
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get stockColItem;
+
+  /// #4795 slice 4: a column of the handling units table: the code of the label on the unit
+  ///
+  /// In en, this message translates to:
+  /// **'Label'**
+  String get stockColLabel;
+
+  /// #4795 slice 4: a column of the cycle count history: when an item at a place was last counted
+  ///
+  /// In en, this message translates to:
+  /// **'Last counted'**
+  String get stockColLastCounted;
+
+  /// #4795 slice 4: a column of the transfers table: the day the goods were loaded
+  ///
+  /// In en, this message translates to:
+  /// **'Loaded'**
+  String get stockColLoaded;
+
+  /// #4795 slice 4: a column of the expiry table: the lot code or the tag of a piece
+  ///
+  /// In en, this message translates to:
+  /// **'Lot or piece'**
+  String get stockColLot;
+
+  /// #4795 slice 4: a column of the cycle count plans table: what a plan counts, how often and when next
+  ///
+  /// In en, this message translates to:
+  /// **'What and when'**
+  String get stockColPlan;
+
+  /// #4795 slice 4: a column of a stock table: the quantity with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get stockColQuantity;
+
+  /// #4795 slice 4: a column of the transfers table: from which place to which place the goods go
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get stockColRoute;
+
+  /// #4795 slice 4: a column of the item groups table: the settings a group carries
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get stockColSettings;
+
+  /// #4795 slice 4: a column of a stock table: the state of a load, a count or a task
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get stockColState;
+
+  /// #4795 slice 4: a column of the stock value table: what a lot is worth at its recorded cost, or why its cost is unknown
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get stockColValue;
+
+  /// #4795 slice 4: a column of the stock on hand table: the place that holds the goods and their lot
+  ///
+  /// In en, this message translates to:
+  /// **'Place and lot'**
+  String get stockColWhere;
+
   /// #4161 the cost per unit of a movement
   ///
   /// In en, this message translates to:

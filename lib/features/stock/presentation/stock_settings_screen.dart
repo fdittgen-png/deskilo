@@ -13,13 +13,14 @@ import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/settings/settings.dart';
+import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/kit/sectioned_page.dart';
+import '../../../core/ui/loading_view.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/presentation/widgets/feature_switch_list.dart';
 import '../../workspace/presentation/widgets/settings_editor.dart';
 import '../../workspace/providers/workspace_providers.dart';
-import 'stock_page_shell.dart';
 import 'stock_scan_settings.dart';
 
 /// The stock features, parents first.
@@ -36,11 +37,10 @@ class StockSettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final held = ref.watch(myPermissionsProvider);
-    return StockPageShell(
-      title: l10n.stockSettingsTitle,
-      anchor: MoneyHelpAnchor.moneyStock,
-      helpTopic: l10n.permModuleStock,
-      body: (context, ref, workspaceId) => SectionedPage(
+    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+    return Scaffold(
+      appBar: pageBar(context, title: l10n.stockSettingsTitle, actions: [HelpDot(l10n.permModuleStock, anchor: MoneyHelpAnchor.moneyStock)]),
+      body: workspaceId == null ? const LoadingView() : SectionedPage(
         id: 'stock-settings',
         sections: [
           if (held.contains(WorkspacePermission.manageConfiguration))
