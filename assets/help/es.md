@@ -1675,7 +1675,7 @@ Usted quiere saber dónde está un ajuste antes de ponerse a buscarlo.
 
 1. Abra [Ajustes](app:/settings). Si su espacio los llama **Mi cuenta**, es la misma pantalla.
 2. Quédese en **Mis ajustes** para todo lo que le concierne a usted. Los propietarios y los administradores ven además **Gestionar espacio**, que contiene la configuración del espacio; los miembros que no administran nada no ven una segunda pestaña.
-3. Use los tres atajos bajo las pestañas para saltar: **Mi cuenta**, **Mi membresía**, **Avanzado**.
+3. En un teléfono, use los tres atajos bajo las pestañas para saltar: **Mi cuenta**, **Mi membresía**, **Avanzado**. En un ordenador, cada sección es una tarjeta de la página, una al lado de otra: su nombre, una línea sobre su situación (su nombre, su rol) y sus entradas.
 4. Abra **Volver a Yo** para regresar a su página Yo.
 
 **Conviene saber**

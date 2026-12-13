@@ -10,8 +10,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'desk_walk_kit.dart';
 import 'experience_guards.dart';
 
-/// The pages of #4608 and #4644.
+/// The pages of #4608 and #4644, and #4795's settings hub of section cards.
 const _pages = [
+  '/settings',
   '/nfc-config',
   '/availability',
   '/vat',
