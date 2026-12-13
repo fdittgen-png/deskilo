@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-label="Studio network linking customers, teachers, freelancers, vendors, shops and coworking through bookings, purchases and invoices">
+<defs><radialGradient id="bg"><stop stop-color="#203b50"/><stop offset="1" stop-color="#101c2c"/></radialGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#abcadc" opacity=".14"/></pattern></defs>
+<rect width="1000" height="420" rx="26" fill="url(#bg)"/><rect width="1000" height="420" rx="26" fill="url(#dots)"/>
+<g font-family="Arial,sans-serif" fill="#c7dae7" font-size="15" letter-spacing="3"><text x="34" y="40">DESKILO  /  NETWORK</text><text x="964" y="40" text-anchor="end">STUDIO EXAMPLE</text></g>
+<path id="e0" d="M202 197L349 95" stroke="#8ac4d3" stroke-opacity=".5" stroke-width="2"/>
+<circle r="3.5" fill="#96f4e3" opacity=".88"><animateMotion path="M202 197L349 95" dur="5s" begin="-0.00s" repeatCount="indefinite"/></circle>
+<path id="e1" d="M202 197L360 308" stroke="#8ac4d3" stroke-opacity=".5" stroke-width="2"/>
+<circle r="3.5" fill="#96f4e3" opacity=".88"><animateMotion path="M202 197L360 308" dur="6s" begin="-0.73s" repeatCount="indefinite"/></circle>
+<path id="e2" d="M202 197L150 324" stroke="#8ac4d3" stroke-opacity=".5" stroke-width="2"/>
+<circle r="3.5" fill="#96f4e3" opacity=".88"><animateMotion path="M202 197L150 324" dur="7s" begin="-1.46s" repeatCount="indefinite"/></circle>
+<path id="e3" d="M349 95L500 200" stroke="#8ac4d3" stroke-opacity=".5" stroke-width="2"/>
+<circle r="3.5" fill="#96f4e3" opacity=".88"><animateMotion path="M349 95L500 200" dur="8s" begin="-2.19s" repeatCount="indefinite"/></circle>
+<path id="e4" d="M360 308L500 200" stroke="#8ac4d3" stroke-opacity=".5" stroke-width="2"/>
+<circle r="3.5" fill="#96f4e3" opacity=".88"><animateMotion path="M360 308L500 200" dur="5s" begin="-2.92s" repeatCount="indefinite"/></circle>
+<path id="e5" d="M500 200L150 324" stroke="#8ac4d3" stroke-opacity=".5" stroke-width="2"/>
+<circle r="3.5" fill="#96f4e3" opacity=".88"><animateMotion path="M500 200L150 324" dur="6s" begin="-3.65s" repeatCount="indefinite"/></circle>
+<path id="e6" d="M500 200L818 189" stroke="#8ac4d3" stroke-opacity=".5" stroke-width="2"/>
+<circle r="3.5" fill="#96f4e3" opacity=".88"><animateMotion path="M500 200L818 189" dur="7s" begin="-4.38s" repeatCount="indefinite"/></circle>
+<path id="e7" d="M818 189L698 313" stroke="#8ac4d3" stroke-opacity=".5" stroke-width="2"/>
+<circle r="3.5" fill="#96f4e3" opacity=".88"><animateMotion path="M818 189L698 313" dur="8s" begin="-5.11s" repeatCount="indefinite"/></circle>
+<path id="e8" d="M360 308L698 313" stroke="#8ac4d3" stroke-opacity=".5" stroke-width="2"/>
+<circle r="3.5" fill="#96f4e3" opacity=".88"><animateMotion path="M360 308L698 313" dur="5s" begin="-5.84s" repeatCount="indefinite"/></circle>
+<path id="e9" d="M349 95L648 88" stroke="#8ac4d3" stroke-opacity=".5" stroke-width="2"/>
+<circle r="3.5" fill="#96f4e3" opacity=".88"><animateMotion path="M349 95L648 88" dur="6s" begin="-6.57s" repeatCount="indefinite"/></circle>
+<path id="e10" d="M648 88L500 200" stroke="#8ac4d3" stroke-opacity=".5" stroke-width="2"/>
+<circle r="3.5" fill="#96f4e3" opacity=".88"><animateMotion path="M648 88L500 200" dur="7s" begin="-7.30s" repeatCount="indefinite"/></circle>
+<path id="e11" d="M648 88L818 189" stroke="#8ac4d3" stroke-opacity=".5" stroke-width="2"/>
+<circle r="3.5" fill="#96f4e3" opacity=".88"><animateMotion path="M648 88L818 189" dur="8s" begin="-8.03s" repeatCount="indefinite"/></circle>
+<g transform="translate(500 200)"><circle r="27" fill="#ff7778" opacity=".13"/><circle r="17" fill="#ff7778" stroke="#101c2c" stroke-width="3"/><text y="46" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="23" stroke="#132334" stroke-width="6" paint-order="stroke" fill="white">Studio</text></g>
+<g transform="translate(202 197)"><circle r="20" fill="#64e3c9" opacity=".13"/><circle r="10" fill="#64e3c9" stroke="#101c2c" stroke-width="3"/><text y="39" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="23" stroke="#132334" stroke-width="6" paint-order="stroke" fill="white">Me Space</text></g>
+<g transform="translate(349 95)"><circle r="20" fill="#64e3c9" opacity=".13"/><circle r="10" fill="#64e3c9" stroke="#101c2c" stroke-width="3"/><text y="39" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="23" stroke="#132334" stroke-width="6" paint-order="stroke" fill="white">Teacher</text></g>
+<g transform="translate(360 308)"><circle r="20" fill="#64e3c9" opacity=".13"/><circle r="10" fill="#64e3c9" stroke="#101c2c" stroke-width="3"/><text y="39" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="23" stroke="#132334" stroke-width="6" paint-order="stroke" fill="white">Customer</text></g>
+<g transform="translate(150 324)"><circle r="20" fill="#96bbff" opacity=".13"/><circle r="10" fill="#96bbff" stroke="#101c2c" stroke-width="3"/><text y="39" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="23" stroke="#132334" stroke-width="6" paint-order="stroke" fill="white">Coworking</text></g>
+<g transform="translate(818 189)"><circle r="20" fill="#96bbff" opacity=".13"/><circle r="10" fill="#96bbff" stroke="#101c2c" stroke-width="3"/><text y="39" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="23" stroke="#132334" stroke-width="6" paint-order="stroke" fill="white">Vendor</text></g>
+<g transform="translate(698 313)"><circle r="20" fill="#96bbff" opacity=".13"/><circle r="10" fill="#96bbff" stroke="#101c2c" stroke-width="3"/><text y="39" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="23" stroke="#132334" stroke-width="6" paint-order="stroke" fill="white">Shop</text></g>
+<g transform="translate(648 88)"><circle r="20" fill="#96bbff" opacity=".13"/><circle r="10" fill="#96bbff" stroke="#101c2c" stroke-width="3"/><text y="39" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="23" stroke="#132334" stroke-width="6" paint-order="stroke" fill="white">Freelancer</text></g>
+</svg>
