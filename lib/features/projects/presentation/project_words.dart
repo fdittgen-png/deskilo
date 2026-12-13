@@ -42,6 +42,12 @@ String projectEntryClock(WorkspaceCalendar? calendar, ProjectEntry entry) => swi
   null => '',
 };
 
+/// A project's category: its service category's label, or the text kept from before marked as not a category.
+String projectCategoryText(AppLocalizations l10n, Project project) =>
+    project.categoryId == null && project.category.isNotEmpty
+    ? l10n.projectsCategoryNotListed(project.category)
+    : project.category;
+
 /// A project's customer, its period and the words for what is missing.
 ({String customer, String ends}) projectLineParts(
   AppLocalizations l10n,

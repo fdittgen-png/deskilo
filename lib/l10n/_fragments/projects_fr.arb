@@ -60,5 +60,7 @@
   "projectsAmount": "Utilisez un montant positif avec au plus deux décimales",
   "projectsChooseCustomer": "Sélectionnez un client",
   "projectsChooseProject": "Sélectionnez un projet",
-  "projectsChooseSupplier": "Sélectionnez un fournisseur"
+  "projectsChooseSupplier": "Sélectionnez un fournisseur",
+  "projectsChooseCategory": "Sélectionnez une catégorie",
+  "projectsCategoryNotListed": "{category} · pas une catégorie"
 }

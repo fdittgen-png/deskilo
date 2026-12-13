@@ -12,6 +12,7 @@ import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../money/presentation/widgets/service_category_picker.dart';
 import '../domain/project.dart';
 import '../domain/project_dates.dart';
 import '../domain/project_rules.dart';
@@ -90,7 +91,16 @@ List<Widget> _projectFields(
   ProjectEditorState editor,
   VoidCallback refresh,
 ) => [
-  _text(editor, 'category', l10n.servicesCategory),
+  ServiceCategoryPicker(
+    key: const ValueKey('project-field-category'),
+    fieldKey: ProjectField.category,
+    workspaceId: editor.request.workspaceId,
+    value: editor.category?.id,
+    onChanged: (c) {
+      editor.category = c == null ? null : (id: c.id, label: c.label);
+      refresh();
+    },
+  ),
   AppDropdownField<String>(
     key: const ValueKey('project-field-customer'),
     fieldKey: ProjectField.customer,

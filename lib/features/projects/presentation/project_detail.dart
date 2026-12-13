@@ -43,7 +43,7 @@ class ProjectDetail extends StatelessWidget {
         Text(
           l10n.projectsHeaderLine(
             parts.customer,
-            project.category,
+            projectCategoryText(l10n, project),
             project.starts,
             parts.ends,
           ),

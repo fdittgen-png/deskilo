@@ -10,6 +10,7 @@ class ProjectDraft {
     required this.id,
     required this.title,
     required this.category,
+    required this.categoryId,
     required this.customer,
     required this.starts,
     this.ends,
@@ -18,6 +19,9 @@ class ProjectDraft {
   });
 
   final String id, title, category;
+
+  /// The chosen service category; [category] is its label.
+  final String categoryId;
   final String? customer;
   final DateTime starts;
   final DateTime? ends;

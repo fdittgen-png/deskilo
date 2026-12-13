@@ -17821,7 +17821,9 @@
   "projectsAll": "Tutti i progetti",
   "projectsAmount": "Usa un importo positivo con al massimo due decimali",
   "projectsButton": "Progetti",
+  "projectsCategoryNotListed": "{category} · non è una categoria",
   "projectsChangeRefused": "Impossibile confermare le modifiche. Controlla date, permessi e tariffe, poi aggiorna.",
+  "projectsChooseCategory": "Seleziona una categoria",
   "projectsChooseCustomer": "Seleziona un cliente",
   "projectsChooseProject": "Seleziona un progetto",
   "projectsChooseStart": "Scegli l’ora di inizio",
@@ -21748,6 +21750,10 @@
   "serviceCategoriesEmpty": "Ancora nessuna categoria.",
   "@serviceCategoriesEmpty": {
     "description": "#4529 service categories: serviceCategoriesEmpty"
+  },
+  "serviceCategoriesReadFailed": "Non è stato possibile leggere le categorie di servizi.",
+  "@serviceCategoriesReadFailed": {
+    "description": "service categories: shown under a category picker when the categories could not be read"
   },
   "serviceCategoriesSubtitle": "Le categorie sotto cui sono presentati i servizi",
   "@serviceCategoriesSubtitle": {

@@ -19,16 +19,14 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../application/save_service.dart';
-import '../../domain/service_category.dart';
 import '../../domain/service_item.dart';
 import '../../providers/bank_statement_providers.dart' show WorkspaceFeature, enabledFeaturesSyncProvider;
 import '../../providers/money_providers.dart';
-import '../../providers/service_category_providers.dart';
 import '../../providers/service_sale_unit_provider.dart';
 import 'line_unit_picker.dart' show LineUnitPicker;
+import 'service_category_picker.dart';
 import 'service_offer_terms_fields.dart';
 import 'service_promotion_fields.dart';
 import 'service_session_fields.dart';
@@ -380,7 +378,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
 
 /// #4529 -- the category, picked among the business's own: the active ones, none, and the one the service already holds when it has
 /// been retired since (it stays, marked, and is not offered to another service).
-class _CategoryField extends ConsumerWidget {
+class _CategoryField extends StatelessWidget {
   const _CategoryField({super.key, required this.workspaceId, required this.held, required this.category});
 
   final String workspaceId;
@@ -388,30 +386,17 @@ class _CategoryField extends ConsumerWidget {
   final ValueNotifier<({String id, String label})> category;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final all = ref.watch(serviceCategoriesProvider(workspaceId)).value ?? const <ServiceCategory>[]; // empty-ok: only options; an unread list offers none
-    final heldId = held?.categoryId ?? '';
-    final options = [
-      for (final c in all)
-        if (!c.retired || c.id == heldId) c,
-    ];
-    return ValueListenableBuilder(
-      valueListenable: category,
-      builder: (context, current, _) => AppDropdownField<String>(
-        key: const ValueKey('services-category'),
-        label: l10n.servicesCategory,
-        value: options.any((c) => c.id == current.id) ? current.id : '',
-        items: [
-          ('', l10n.servicesCategoryNone),
-          for (final c in options) (c.id, c.retired ? l10n.servicesCategoryRetired(c.label) : c.label),
-        ],
-        onChanged: (v) {
-          if (v != null) category.value = (id: v, label: options.where((c) => c.id == v).map((c) => c.label).firstOrNull ?? '');
-        },
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: category,
+    builder: (context, current, _) => ServiceCategoryPicker(
+      dropdownKey: const ValueKey('services-category'),
+      workspaceId: workspaceId,
+      value: current.id,
+      held: held?.categoryId,
+      noneLabel: context.l10n.servicesCategoryNone,
+      onChanged: (c) => category.value = (id: c?.id ?? '', label: c?.label ?? ''),
+    ),
+  );
 }
 
 /// #4546 -- the unit the service is sold in, its own value; shown for a service already kept, where the composition root wires it.

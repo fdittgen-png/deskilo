@@ -4,7 +4,9 @@
 // supplier, a book the test writes, every call recorded, and the operations
 // the server refuses.
 import 'package:deskilo/features/money/domain/billing_customer.dart';
+import 'package:deskilo/features/money/domain/service_category.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
+import 'package:deskilo/features/money/providers/service_category_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/projects/providers/project_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -34,10 +36,23 @@ const customer = BillingParty(
 
 const supplier = Supplier(id: 's-1', number: '1', name: 'Studio Nord');
 
-ProjectRow project({String id = 'p-1', String title = 'Website'}) => {
+/// The business's service categories: 'Design' and 'Review'.
+InMemoryServiceCategories categories() => InMemoryServiceCategories.starter(ws, const ['Design', 'Review']);
+
+/// The id of the 'Design' category of [categories].
+const designCategory = '$ws-cat-s0';
+
+/// A project; its [category] names [categoryId], or (null) is a text kept from before.
+ProjectRow project({
+  String id = 'p-1',
+  String title = 'Website',
+  String category = 'Design',
+  String? categoryId = designCategory,
+}) => {
   'id': id,
   'title': title,
-  'category': 'Design',
+  'category': category,
+  'category_id': categoryId,
   'customer': 'c-1',
   'starts': '2026-11-01',
   'ends': null,
@@ -104,6 +119,7 @@ Future<void> pumpProjects(
   Set<WorkspacePermission> permissions = const {
     WorkspacePermission.issueInvoices,
   },
+  ServiceCategoryRepository? serviceCategories,
 }) async {
   tester.view.physicalSize = const Size(900, 1600);
   tester.view.devicePixelRatio = 1;
@@ -127,7 +143,7 @@ Future<void> pumpProjects(
       // A failed read stays failed until the person asks again.
       retry: (_, _) => null,
       overrides: [
-        ...standardTestOverrides(),
+        ...standardTestOverrides(serviceCategories: serviceCategories ?? categories()),
         projectCommandProvider.overrideWithValue(door.call),
         billingCustomersProvider.overrideWith((ref, w) async => [customer]),
         suppliersProvider.overrideWith((ref, w) async => [supplier]),

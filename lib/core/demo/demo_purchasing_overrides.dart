@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'data/company_lookup_repository.dart';
 import 'data/purchase_approval_reads.dart';
 import 'data/supplier_balance_repository.dart';
+import 'demo_space_ids.dart' show demoFreelancerSpaceId;
 import 'demo_space_pick.dart';
 import 'seed/demo_purchase_seed.dart';
 
@@ -35,8 +36,14 @@ List<Override> demoPurchasingOverrides(
   return [
     // #4512 -- the business's expense categories, kept in memory
     expenseCategoryRepositoryProvider.overrideWith((ref) => InMemoryExpenseCategories()),
-    // #4529 -- the business's service categories, kept in memory
-    serviceCategoryRepositoryProvider.overrideWith((ref) => InMemoryServiceCategories.starter(demoOpenSpace(ref).id, const ['Desks', 'Rooms', 'Events'])),
+    // #4529 -- the business's service categories, kept in memory; the freelancer's are what its projects are grouped under
+    serviceCategoryRepositoryProvider.overrideWith((ref) {
+      final id = demoOpenSpace(ref).id;
+      return InMemoryServiceCategories.starter(
+        id,
+        id == demoFreelancerSpaceId ? const ['Consulting', 'Workshops', 'Training'] : const ['Desks', 'Rooms', 'Events'],
+      );
+    }),
     // #4532 -- the business's accounting export profiles, kept in memory
     accountingExportProfileRepositoryProvider.overrideWith((ref) => InMemoryAccountingExportProfiles.starter(demoOpenSpace(ref).id)),
     // #4533 -- the business's VAT filing profiles, kept in memory: one for its own country
