@@ -76,7 +76,8 @@ void main() {
       expect(find.byKey(const ValueKey('day-none')), findsNothing);
 
       // the closed day is listed and opens again from the list
-      await tester.tap(find.byType(ListTile).first);
+      // #4795 slice 8 -- a row of the table at the desk, a card on a phone
+      await tester.tap(find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('day-row-')).first);
       await _settle(tester);
       expect(find.byKey(const ValueKey('day-report')), findsOneWidget);
     });
