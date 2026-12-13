@@ -28,5 +28,6 @@
   "invoiceMonthLeaveBlocked": "Die Rechnungen werden gerade ausgestellt. Bitte warten Sie, bis es fertig ist.",
   "invoiceMonthChecking": "Wird geprüft…",
   "invoiceMonthNotChecked": "Konnte nicht geprüft werden und bleibt außen vor, bis es geprüft ist.",
-  "invoiceMonthUncheckedCount": "{count, plural, one{1 noch nicht geprüft: bleibt bei diesem Lauf außen vor} other{{count} noch nicht geprüft: bleiben bei diesem Lauf außen vor}}"
+  "invoiceMonthUncheckedCount": "{count, plural, one{1 noch nicht geprüft: bleibt bei diesem Lauf außen vor} other{{count} noch nicht geprüft: bleiben bei diesem Lauf außen vor}}",
+  "invoiceMonthChangedSinceReview": "Dieser Monat hat sich geändert, seit Sie ihn geöffnet haben. Es wurde nichts ausgestellt: Schließen Sie ihn und öffnen Sie ihn erneut, um zu sehen, was jetzt abzurechnen ist."
 }

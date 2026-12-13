@@ -220,6 +220,7 @@ Map<String, _Getter> _part0() => {
   'invoiceMemberLabel': (l) => l.invoiceMemberLabel,
   'invoiceMissingSellerVatIdFormat': (l) => l.invoiceMissingSellerVatIdFormat,
   'invoiceMissingTerritoryOutsideVat': (l) => l.invoiceMissingTerritoryOutsideVat,
+  'invoiceMonthChangedSinceReview': (l) => l.invoiceMonthChangedSinceReview,
   'invoicePageNowWaiting': (l) => l.invoicePageNowWaiting,
   'invoicePdfDescription': (l) => l.invoicePdfDescription,
   'invoiceVoidAction': (l) => l.invoiceVoidAction,

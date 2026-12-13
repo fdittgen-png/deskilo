@@ -20574,6 +20574,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get invoiceMonthChangedSinceReview =>
+      'Questo mese è cambiato da quando l\'ha aperto. Non è stato emesso nulla: lo chiuda e lo riapra per vedere cosa resta da fatturare.';
+
+  @override
   String get invoiceMonthCheckAgain => 'Controlla di nuovo';
 
   @override

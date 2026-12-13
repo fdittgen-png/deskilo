@@ -26740,6 +26740,10 @@
       }
     }
   },
+  "invoiceMonthChangedSinceReview": "This month changed since you opened it. Nothing was issued: close it and open it again to see what is to invoice now.",
+  "@invoiceMonthChangedSinceReview": {
+    "description": "#4949 the month flow refuses to issue: the month to close or a ticked customer's amount changed since the flow was opened"
+  },
   "invoiceMonthCheckAgain": "Check again",
   "@invoiceMonthCheckAgain": {
     "description": "#3587 R1-e: look again for the customers whose answer was lost"

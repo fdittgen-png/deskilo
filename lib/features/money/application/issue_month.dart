@@ -155,6 +155,7 @@ Future<MonthIssueReport> retryNotDone({
       period: attempt.period,
       requestId: requestId(),
       direct: attempt.direct,
+      kind: attempt.kind, // #4947 the same part of the month as the first attempt, never the whole month again
     );
     changed[entry.key] = (attempt: again, outcome: await issuance.issue(again));
     onProgress?.call(entry.key, MonthLineProgress.done);
