@@ -1040,6 +1040,7 @@ constraint financial_command_receipts.system_columns_order CHECK ((modified_date
 constraint financial_command_receipts.system_company_present CHECK ((company_id IS NOT NULL))
 constraint freelance_projects.freelance_projects_budget_check CHECK ((budget > (0)::numeric))
 constraint freelance_projects.freelance_projects_category_check CHECK (((length(TRIM(BOTH FROM category)) >= 1) AND (length(TRIM(BOTH FROM category)) <= 60)))
+constraint freelance_projects.freelance_projects_category_id_fkey FOREIGN KEY (category_id) REFERENCES service_categories(id)
 constraint freelance_projects.freelance_projects_check CHECK ((ends >= starts))
 constraint freelance_projects.freelance_projects_hours_check CHECK ((hours > (0)::numeric))
 constraint freelance_projects.freelance_projects_pkey PRIMARY KEY (id)
@@ -4504,6 +4505,8 @@ routine public.finish_reminder_email(p_attempt_id uuid, p_outcome text, p_provid
 routine public.floor_plan_rows(p_tree jsonb) -> TABLE(key text, data jsonb) | function | invoker | immutable | exec:authenticated,service_role | body:a75fadf6de56
 routine public.format_locale_decimal_separator(p_locale text) -> text | function | invoker | immutable | exec:service_role | body:f6435adff6eb
 routine public.forward_message(p_kind text, p_message_id uuid, p_target_kind text, p_target_id uuid, p_expected_account uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:c8d07684e4eb
+routine public.freelance_projects_category_rules() -> trigger | function | definer | volatile | exec:service_role | body:b649f4900f20
+routine public.freelance_projects_follow_category() -> trigger | function | definer | volatile | exec:service_role | body:a2c798f21dbb
 routine public.gen_invite_code() -> text | function | invoker | volatile | exec:service_role | body:250cc8705573
 routine public.generate_closure_days(p_workspace_id uuid, p_country text, p_year integer, p_apply boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:880a7391ee48
 routine public.get_setup_journey(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2e0f71331bdd
@@ -5257,7 +5260,7 @@ routine public.profile_postal_block(p profiles, p_workspace_country text, p_lang
 routine public.profile_row_readable(p_subject uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:94cb2c4c6d95
 routine public.profiles_auth_locale() -> trigger | function | definer | volatile | exec:service_role | body:7875a9bd8362
 routine public.profiles_default_workspace_ref() -> trigger | function | definer | volatile | exec:service_role | body:8ca04a9d8556
-routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b5fc8be31f87
+routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:aecc985342a7
 routine public.propose_price_negotiation(p_member_id uuid, p_fee_cents integer, p_overage_fee_cents integer, p_discount_percent numeric, p_note text, p_valid_from date, p_subscription_pct integer, p_items jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:629fe93a2903
 routine public.protect_enrolled_installation() -> trigger | function | invoker | volatile | exec: | body:1bfa66ade934
 routine public.protect_federation_history() -> trigger | function | invoker | volatile | exec: | body:c94e1c8518c3
@@ -6477,6 +6480,7 @@ trigger fee_bands.fee_bands_use_catalogue CREATE TRIGGER fee_bands_use_catalogue
 trigger fee_bands.realtime_deletion_signal CREATE TRIGGER realtime_deletion_signal AFTER DELETE ON public.fee_bands REFERENCING OLD TABLE AS old_rows FOR EACH STATEMENT EXECUTE FUNCTION realtime_deletion_signal()
 trigger fee_bands.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.fee_bands FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger financial_command_receipts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.financial_command_receipts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger freelance_projects.freelance_projects_category_rules CREATE TRIGGER freelance_projects_category_rules BEFORE INSERT OR UPDATE OF category, category_id, workspace_id ON public.freelance_projects FOR EACH ROW EXECUTE FUNCTION freelance_projects_category_rules()
 trigger freelance_projects.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.freelance_projects FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger goods_deliveries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.goods_deliveries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger goods_delivery_lines.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.goods_delivery_lines FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -6826,6 +6830,7 @@ trigger seats.analytics_seat_history_update CREATE TRIGGER analytics_seat_histor
 trigger seats.realtime_deletion_signal CREATE TRIGGER realtime_deletion_signal AFTER DELETE ON public.seats REFERENCING OLD TABLE AS old_rows FOR EACH STATEMENT EXECUTE FUNCTION realtime_deletion_signal()
 trigger seats.seats_resource_guard CREATE TRIGGER seats_resource_guard BEFORE INSERT OR UPDATE ON public.seats FOR EACH ROW EXECUTE FUNCTION seats_resource_guard()
 trigger seats.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.seats FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger service_categories.freelance_projects_follow_category CREATE TRIGGER freelance_projects_follow_category AFTER UPDATE OF label ON public.service_categories FOR EACH ROW EXECUTE FUNCTION freelance_projects_follow_category()
 trigger service_categories.service_categories_follow CREATE TRIGGER service_categories_follow AFTER UPDATE OF label ON public.service_categories FOR EACH ROW EXECUTE FUNCTION service_categories_follow()
 trigger service_categories.service_categories_rules CREATE TRIGGER service_categories_rules BEFORE DELETE OR UPDATE ON public.service_categories FOR EACH ROW EXECUTE FUNCTION service_categories_guard()
 trigger service_categories.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.service_categories FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
