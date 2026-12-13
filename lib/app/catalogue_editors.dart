@@ -13,6 +13,7 @@ import '../features/money/presentation/catalogue_editor.dart';
 import '../features/money/presentation/screens/use_catalogue_screen.dart';
 import '../features/sessions/presentation/session_product_sheet.dart';
 import '../features/sessions/presentation/session_products_screen.dart';
+import '../features/sessions/presentation/session_refused_text.dart';
 import '../features/sessions/providers/session_product_providers.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';

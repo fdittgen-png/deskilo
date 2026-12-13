@@ -261,7 +261,7 @@ final class WorkspaceStatusProvider
   }
 }
 
-String _$workspaceStatusHash() => r'fe42d41172539076939f6983fda3ca67121210ec';
+String _$workspaceStatusHash() => r'fcc3b5751a2ac7fdabd6ad1b4afb4bb10a3f5f80';
 
 /// #934 — the workspace's status over a range of months.
 

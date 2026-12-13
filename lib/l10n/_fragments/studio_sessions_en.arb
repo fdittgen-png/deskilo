@@ -243,6 +243,14 @@
   "@sessionRoomNameTaken": {
     "description": "#3630 a room's name is unique among the rooms in use"
   },
+  "sessionPractitionerNameTaken": "Another practitioner in use already has this name.",
+  "@sessionPractitionerNameTaken": {
+    "description": "#4800 a practitioner saved under a name another active practitioner has"
+  },
+  "sessionPractitionerMemberTaken": "This member is already a practitioner of the studio.",
+  "@sessionPractitionerMemberTaken": {
+    "description": "#4800 a practitioner linked to a member who already is one (one practitioner per member)"
+  },
   "sessionHoursWeekly": "Weekly hours",
   "@sessionHoursWeekly": {
     "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursWeekly"
@@ -667,6 +675,14 @@
       }
     }
   },
+  "sessionBookingWaitingUnnumbered": "On the waiting list",
+  "@sessionBookingWaitingUnnumbered": {
+    "description": "#4804 the booking page: a person on a class's waiting list whose position is not known"
+  },
+  "sessionBookingJoinedUnnumbered": "You are on the waiting list. You are told if a place frees up.",
+  "@sessionBookingJoinedUnnumbered": {
+    "description": "#4804 the booking page: joined a waiting list, the position not known"
+  },
   "sessionBookingHeldForYou": "A place is held for you until {time}",
   "@sessionBookingHeldForYou": {
     "description": "#3632 the booking page",
@@ -845,7 +861,7 @@
   "@sessionPlannerBackToDraft": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
-  "sessionPlannerDraftEmpty": "Nothing planned yet. Click a free time, drag a class or press N.",
+  "sessionPlannerDraftEmpty": "No change in the draft. Click a free time, drag a class or press N.",
   "@sessionPlannerDraftEmpty": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
@@ -1112,5 +1128,18 @@
   "sessionPlannerKeptBody": "Somebody booked these dates, so they keep their old time, room and practitioner. Change them one by one if they should move too.",
   "@sessionPlannerKeptBody": {
     "description": "#3636 the week planner after Publish: why the listed booked dates did not move"
+  },
+  "sessionPlannerPublishedCount": "{count, plural, =0{No class published on these days} one{1 class published on these days} other{{count} classes published on these days}}",
+  "@sessionPlannerPublishedCount": {
+    "description": "#4837 the week planner at the desk: classes published on the days shown, apart from the draft",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionPlannerAllColumns": "All",
+  "@sessionPlannerAllColumns": {
+    "description": "#4837 the week planner: the chip that shows every room or practitioner"
   }
 }

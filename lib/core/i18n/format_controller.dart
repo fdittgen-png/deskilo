@@ -103,6 +103,8 @@ AppFormat businessFormat(Ref ref) {
     clock: prefs.clock,
     timeZoneMode: prefs.timeZoneMode,
     weekStart: _chosenWeekStart(prefs, region),
+    // #4818 -- an `auto` clock on a business page follows the business's country
+    clockRegion: country.isEmpty ? null : country,
   );
 }
 

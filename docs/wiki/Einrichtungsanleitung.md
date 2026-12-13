@@ -35,9 +35,7 @@ Nur die Stufe *Öffnen* ist zum Start nötig. Sie können nach jeder Stufe aufh�
 
 *Zwei Begleiter*
 
-- **Die Einrichtungsseite** (`setup.html`) lässt Sie alles in Ihrem Browser vorbereiten, bevor Sie die App anfassen: Die Antworten bleiben im Browser gespeichert, nichts wird irgendwohin gesendet, und Sie können eine Datei exportieren, die die App einliest. Hier können Sie am besten gemeinsam mit Ihrer Steuerberatung nachdenken. Siehe [Einen Space mit dem Einrichtungsfragebogen vorbereiten](Benutzerhandbuch#einen-space-mit-dem-einrichtungsfragebogen-vorbereiten).
-
-<p><img src="images/setup-guide-wizard.de.b8fa17aa9.jpg" width="280"></p>
+- **Die Einrichtungsführung der App** lässt Sie Ihr Unternehmen direkt in DesKilo einrichten. Folgen Sie den empfohlenen Aufgaben und prüfen Sie die Bereitschaft anhand der gespeicherten Einstellungen. Siehe [Ein Unternehmen mit der Einrichtungsführung der App einrichten](Benutzerhandbuch#ein-unternehmen-mit-der-einrichtungsführung-der-app-einrichten).
 
 - **Der Demobereich** lässt Sie zuerst üben, ohne dass etwas Echtes auf dem Spiel steht. Siehe [Der Demobereich](Benutzerhandbuch#der-demo-workspace).
 
@@ -2461,8 +2459,8 @@ Sie möchten das fertige Produkt sehen, bevor Sie Entscheidungen treffen. Der De
 **Schritte**
 
 1. Tippen Sie auf dem Anmeldebildschirm auf **Den Demobereich erkunden** und dann auf **Loslegen**. Sind Sie bereits angemeldet, tippen Sie stattdessen bei einem Einrichtungsschritt auf **In der Demo ausprobieren**: Sie bleiben angemeldet, und die Demo öffnet sich bei diesem Schritt. Siehe [Der Demo-Workspace](Benutzerhandbuch#der-demo-workspace).
-2. Wechseln Sie mit **Ansicht als** zwischen **Inhaber**, **Administrator:in** und **Mitglied**. Machen Sie unten die drei Übungen jeder Person.
-3. Tippen Sie auf **Demo zurücksetzen**, wenn Sie den Anfangszustand wiederhaben möchten.
+2. Wechseln Sie mit **Ansicht als** zwischen **Inhaber**, **Administrator:in** und **Mitglied**, und schauen Sie einmal durch **Das Kiosk-Tablet**, das Wandtablet, an dem Mitglieder einchecken. Machen Sie unten die drei Übungen jeder Person.
+3. Tippen Sie auf **Demo zurücksetzen** und bestätigen Sie, wenn Sie den Anfangszustand wiederhaben möchten: Was Sie dort getan haben, geht verloren.
 4. Haben Sie die Demo aus Ihrem Bereich geöffnet, tippen Sie am Ende auf **Zurück zu meinem Bereich**: Sie kehren zum selben Einrichtungsbildschirm zurück, mit den noch nicht angewendeten Auswahlen. Änderungen in der Demo erreichen nie Ihren Bereich.
 
 *Als Mitglied*
@@ -2478,7 +2476,7 @@ Sie möchten das fertige Produkt sehen, bevor Sie Entscheidungen treffen. Der De
 | Übung | Erwartetes Ergebnis |
 |---|---|
 | Öffnen Sie die Mitgliederliste und lesen Sie die Seite eines Mitglieds. | Sie sehen Tarif, Status und Konto. |
-| Beantworten Sie einen offenen Ausgabenantrag (zum Beispiel das Druckerpapier). Siehe [Validierungsregeln](Benutzerhandbuch#validierungsregeln-bereich-für-bereich). | Der Antrag verschwindet aus Ihrer Liste, und sein Status ändert sich für die antragstellende Person. Andere Anträge brauchen vielleicht auch den Inhaber und bleiben offen. |
+| Beantworten Sie den offenen Antrag eines anderen Mitglieds (zum Beispiel Brunos zusätzliche Halbtage). Siehe [Validierungsregeln](Benutzerhandbuch#validierungsregeln-bereich-für-bereich). | Der Antrag verschwindet aus Ihrer Liste, und sein Status ändert sich für die antragstellende Person. Ein Antrag, den Sie selbst gestellt haben, wie das Druckerpapier, wartet auf den Inhaber; andere brauchen vielleicht auch den Inhaber und bleiben offen. |
 | Öffnen Sie das [Rechnungsregister](https://fdittgen-png.github.io/deskilo/#/invoice-register) und lesen Sie eine Rechnung. | Sie sehen die Zeilen, den Status und ein Integritätszeichen. |
 
 *Als Inhaber*
@@ -2487,7 +2485,8 @@ Sie möchten das fertige Produkt sehen, bevor Sie Entscheidungen treffen. Der De
 |---|---|
 | Öffnen Sie [Funktionen](https://fdittgen-png.github.io/deskilo/#/features) und lesen Sie die Karten zweier Prozesse. Siehe [Funktionen und Prozesse](Benutzerhandbuch#ganze-prozesse-ein--oder-ausschalten). | Sie sehen, welche Fähigkeiten an sind und welche auf eine Voraussetzung warten, und warum. |
 | Öffnen Sie [Rollen](https://fdittgen-png.github.io/deskilo/#/roles) und vergleichen Sie **Administrator** mit **Inhaber**. | Der Inhaber hält jede Berechtigung, der Administrator einen Teil davon. |
-| Öffnen Sie den Berichtseditor und sehen Sie sich die **Vorschau** einer Rechnung an. Siehe [Der Berichtseditor](Benutzerhandbuch#der-berichtseditor). | Sie sehen eine Rechnung so, wie ein Mitglied sie erhalten würde. |
+| Beantworten Sie den Ausgabenantrag der Administratorin für das Druckerpapier. Siehe [Validierungsregeln](Benutzerhandbuch#validierungsregeln-bereich-für-bereich). | Der Antrag verschwindet aus Ihrer Liste, und die Administratorin sieht ihn von Ihnen bestätigt. |
+| Öffnen Sie den Berichtseditor und öffnen Sie die **Schnellvorschau** einer Rechnung. Siehe [Der Berichtseditor](Benutzerhandbuch#der-berichtseditor). | Sie sehen eine Rechnung, gesetzt mit der Vorlage, die Sie bearbeiten. |
 
 *Sie sind fertig, wenn*
 
@@ -2662,7 +2661,7 @@ Sie stecken bei einem Feld oder einer Entscheidung fest.
 **Schritte**
 
 1. Tippen Sie auf das **?** neben einem Feld. Die Anleitung öffnet sich an diesem Feld.
-2. Öffnen Sie die [Hilfe](https://fdittgen-png.github.io/deskilo/#/help) und springen Sie über **Inhalt**. Tipps auf Bildschirmen lassen sich mit **Nächster Tipp** durchblättern.
+2. Öffnen Sie die [Hilfe](https://fdittgen-png.github.io/deskilo/#/help) und suchen Sie darin, oder springen Sie über **Inhalt**. Tipps auf Bildschirmen lassen sich mit **Nächster Tipp** durchblättern.
 3. Wenn die App selbst versagt, öffnen Sie **Supportdetails** und senden Sie die Vorschau. Siehe [Supportdetails](Benutzerhandbuch#supportdetails).
 4. Bei einer Entscheidung zu Recht oder Steuern fragen Sie Ihren Steuerberater. Bei Ihrer Installation fragen Sie deren Betreiber. Wie andere Inhaber es gemacht haben, fragen Sie Ihre Community.
 

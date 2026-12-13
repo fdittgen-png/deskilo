@@ -72,7 +72,7 @@ In questo capitolo:
 - [Profili: un account, più spazi](help:user.profile.profiles)
 - [Orientarsi nell'app](help:user.start.navigation)
 - [La scheda Primi passi e i suggerimenti](help:user.start.get-started)
-- [Preparare uno spazio con il questionario di configurazione](help:user.start.questionnaire)
+- [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire)
 
 ### Che cos'è DesKilo e chi fa cosa
 
@@ -208,8 +208,8 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, Ate
 
 1. Nella schermata di accesso, tocchi **Esplora lo spazio dimostrativo**.
 2. Legga la nota, poi tocchi **Inizia**.
-3. Usi la barra in alto per scegliere con quali occhi guardare: **Proprietario**, **Membro** o **Amministratore**. Ogni tocco sul nome passa al successivo.
-4. Tocchi **Reimposta la demo** per rimettere tutto come all'inizio.
+3. Tocchi **Vedi come** nella barra in alto per scegliere con quali occhi guardare: **Proprietario**, **Amministratore**, **Membro** o **Il tablet del chiosco**, il tablet a parete dove i membri registrano l'arrivo. I quattro si aprono nella barra, con quello attuale segnato.
+4. Tocchi **Reimposta la demo** e confermi per rimettere tutto come all'inizio: quello che ha fatto lì va perso.
 5. Tocchi **Esci dalla demo** quando ha finito.
 
 ![](assets/help/images/user-start-demo--bar.it.b8fa17aa9.jpg)
@@ -275,7 +275,7 @@ Dirige una comunità e vuole uno spazio tutto suo. Ne diventa subito il propriet
 - Se la risposta si perde lungo il percorso, l'app conserva i suoi dati e propone **Riprova com'era**, così non crea mai lo spazio due volte.
 - Il nuovo spazio si apre non appena esiste. La sua configurazione è trattata nei capitoli per i proprietari.
 
-**Vedi anche:** [Preparare uno spazio con il questionario di configurazione](help:user.start.questionnaire) · [L'ID dello spazio](help:user.workspace.code)
+**Vedi anche:** [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire) · [L'ID dello spazio](help:user.workspace.code)
 
 ### Trovare uno spazio
 
@@ -491,27 +491,25 @@ Apre uno spazio e non sa da dove cominciare. La scheda **Primi passi** le indica
 
 **Vedi anche:** [Ripristinare i suggerimenti](help:user.profile.settings.restore-hints) · [Orientarsi nell'app](help:user.start.navigation)
 
-### Preparare uno spazio con il questionario di configurazione
+### Configurare un'attività con la configurazione guidata dell'app
 
 **Destinatari:** Proprietario
 
-Sta per aprire uno spazio e ha molte decisioni da prendere: com'è fatta una prenotazione, quanto costa un mese, che cosa deve dire una fattura. Il questionario di configurazione le permette di prenderle tutte insieme, prima di iniziare, su uno schermo grande e, se vuole, con il suo commercialista o il suo consiglio direttivo.
+Configuri la Sua attività direttamente in DesKilo. La configurazione guidata si adatta al tipo di attività, alle funzioni scelte e alle impostazioni salvate.
 
 **Passaggi**
 
-1. Apra il questionario in un browser: [setup.html](https://fdittgen-png.github.io/deskilo/setup.html). Non c'è nulla da installare e nessun account.
-2. Risponda ai passaggi in ordine: *Identità*, *Funzioni*, *Disponibilità*, *Piantina*, *Abbonamenti*, *Identità legale e IVA*, *Servizi e accessori*, *Istruzioni di pagamento*, *Ruoli e convalide*, *Membri e inviti*. Ogni passaggio chiede solo ciò che le risposte precedenti rendono possibile.
-3. Legga il *Riepilogo delle funzioni* e tolga la spunta a ciò che non vuole: quella funzione resta disattivata nell'app e nulla che la riguardi viene esportato.
-4. In *Controlla ed esporta*, risolva le voci bloccanti, poi tocchi **Esporta XML**.
-5. Nell'app, apra le impostazioni dello spazio e scelga **Importa lo spazio (XML)** per creare le impostazioni, gli accessori e la piantina.
-6. Conservi il file. *Carica file…* riporta le sue risposte più tardi e **Azzera** ricomincia da capo.
+1. Crei o apra il Suo spazio nell'app.
+2. Apra la configurazione guidata dal menu dello spazio.
+3. Scelga l'obiettivo pertinente ed esamini le attività richieste.
+4. Segua l'azione consigliata per configurare le impostazioni pertinenti e le salvi.
+5. Verifichi lo stato di preparazione e risolva le attività bloccate o non verificate prima di iniziare a operare davvero.
 
 **Da sapere**
 
-- Le sue risposte sono salvate nel suo browser e non vengono inviate da nessuna parte. Può chiudere la scheda e tornare.
-- Il file è testo semplice: lasci vuoti token e chiavi e li digiti nell'app.
-- Ogni domanda indica dove si trova l'impostazione nell'app, così può completare il resto schermata per schermata.
-- Saltarlo non costa nulla: ogni risposta è un'impostazione che può fare o modificare più tardi nell'app.
+- L'avanzamento riflette la configurazione salvata, non la semplice visita a un'attività.
+- Le attività dipendono dal tipo di attività, dai processi attivati e dai permessi.
+- La guida di avvio online è documentazione, non un modulo di configurazione separato.
 
 **Vedi anche:** [Creare uno spazio](help:user.start.create) · [Importare lo spazio (XML)](help:user.workspace.export.space-import)
 
@@ -3533,6 +3531,8 @@ Premere **Aprire la cassa**, digitare il **Fondo cassa nel cassetto** (o, se l'a
 
 Un conteggio che differisce dai contanti attesi si chiude solo con il suo motivo, che la cassa richiede: uno dei motivi dell'attività per una **Differenza di conteggio**. Dopo la chiusura la cassa indica quanto era atteso, quanto è stato contato e la differenza. I pagamenti con carta senza risposta sono elencati a parte e mai contati come contanti. Un conteggio chiuso non cambia mai: il denaro ritrovato dopo si registra con **Versamento o prelievo** nella sessione successiva della cassa.
 
+**Vendite non ancora inviate**. Il contante che questo dispositivo ha venduto offline nella sessione e non ha ancora inviato non è nei contanti attesi. La chiusura dice quante vendite e quanto contante attendono su questo dispositivo, e che una differenza che spiegano è quel denaro; **Inviarle ora** le invia e rilegge i contanti attesi. Finché attendono, chiude solo un responsabile, con **Chiudere comunque: le vendite restano su questo dispositivo per un responsabile**. La chiusura parla solo di questo dispositivo: un altro dispositivo della sessione tiene le proprie vendite e le invia da sé.
+
 **Motivi di contante**. I motivi si gestiscono in **Dati anagrafici** › **Motivi di contante**, dove li modifica chi può configurare le casse. Ogni attività ha **Resto**, **Spesa**, **Errore di conteggio** e **Altro**, indicati dall'app in ogni lingua. **Aggiungere un motivo** ne crea uno proprio con il suo **Nome** (così come viene digitato) e ciò per cui è **Usato per**: **Versamento**, **Prelievo** o una **Differenza di conteggio**. Un motivo **Archiviato** non è più proposto; i movimenti registrati con esso lo conservano. I motivi che un'attività digitava come un elenco sono diventati i suoi motivi una volta, le sue parole così come erano state digitate. Con la funzione **Motivi di contante** disattivata, la cassa propone i motivi così come sono, e nessuno viene modificato. Un motivo può servire anche per un **Prezzo modificato** o una **Differenza del conteggio di magazzino**: **Gesto commerciale** e **Danneggiato** vengono per un prezzo modificato, e **Errore di conteggio** e **Altro** servono anche al conteggio di magazzino. Con **Motivi dei conteggi di magazzino** attivato, un conteggio che differisce ne indica uno in **Motivo** accanto alle sue parole.
 
 #### Chiusura della giornata
@@ -3623,7 +3623,7 @@ Attivi **Vendere offline, solo in contanti** (richiede la funzione delle session
 
 La cassa cerca da sola la connessione, e **Cerca subito la connessione** lo fa subito. Quando la connessione torna, le vendite vengono inviate in ordine, ciascuna con il numero con cui è stata fatta, così una vendita già ricevuta non viene mai contata due volte. La cassa dice poi quante sono state registrate e, per ogni vendita rifiutata dal server, perché (ad esempio il prezzo è cambiato oltre il consentito, o l'articolo non è più in vendita); i contanti di una vendita rifiutata restano nel conteggio del cassetto. Se nel frattempo la sessione è stata chiusa, la cassa dice: «La sessione è stata chiusa: queste vendite restano sul dispositivo per un responsabile.» Le vendite restano sul dispositivo finché un responsabile non le ha trattate.
 
-Tre impostazioni dell'attività limitano ciò che viene accettato: **Durata massima offline (minuti)**, **Massimo di vendite offline per sessione di cassa** e **Differenza di prezzo ammessa offline (%)**. Se i dati offline del dispositivo non sono leggibili, non si vende nulla offline finché un responsabile non decide; **Elimina i dati offline** li elimina dopo un avviso, perché le vendite non ancora inviate vanno perse definitivamente.
+Tre impostazioni dell'attività limitano ciò che viene accettato: **Durata massima offline (minuti)**, **Massimo di vendite offline per sessione di cassa** e **Differenza di prezzo ammessa offline (%)**. Se i dati offline del dispositivo non sono leggibili, non si vende nulla offline e la cassa dice perché. I dati scritti da una versione più recente dell'app attendono il suo aggiornamento: non si elimina nulla. Se la memoria del dispositivo non ha risposto, **Rileggi** riprova. I dati leggibili ma non coerenti li ripara un responsabile con **Ripara i dati offline**: ogni vendita distinguibile viene conservata una volta e inviata, e due vendite diverse con lo stesso numero vengono trattenute. I dati del tutto illeggibili li elimina un responsabile con **Elimina i dati offline**, dopo un avviso: le loro vendite non vengono inviate. Prima di una riparazione o di un'eliminazione, i dati vengono messi da parte sul dispositivo così com'erano, con chi ha deciso; se non c'è spazio per questa copia, non si elimina nulla. Solo chi può configurare le casse ripara o elimina; a un cassiere viene detto che decide un responsabile.
 
 ### Scontrini e risposte della carta alla cassa
 
@@ -4524,6 +4524,8 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 **Sedi**: gli indirizzi dell’attività e i piani di ciascuno.
 
 **Professionisti**: vedi [Professionisti](help:user.sessions.practitioners).
+
+**Serie di numerazione**: come ogni registro numera i suoi documenti (prefisso, data, cifre, azzeramento del contatore), quando la funzione **Serie di numerazione** è attiva e ha **Gestire tariffe e regole di fatturazione**. La scheda apre [Serie di numerazione](app:/settings/number-sequences).
 
 **Politiche di conservazione** e **Archivi di dati**, quando l’attività tiene i propri registri della privacy (vedi [Registri della privacy](help:user.workspace.settings.privacy-records)).
 
@@ -7242,7 +7244,7 @@ Tutte le fatture in un unico elenco ordinabile.
 
 1. Apra [Registro fatture](app:/invoice-register).
 2. Scelga l'**Anno** o **Tutti gli anni**.
-3. Ordini per **Data**, **Nome** o **Importo**; il totale è in fondo.
+3. Ordini per **Numero**, **Data**, **Nome** o **Importo**; il totale è in fondo.
 
 **Da sapere**
 
@@ -7741,6 +7743,7 @@ Gli assistenti sono approvati a livelli, così una persona non può attivarne un
 - L'approvazione scade; la schermata indica i giorni rimanenti e Lei chiede di nuovo.
 - Una richiesta confermata segue comunque le regole di convalida dello spazio.
 - Senza un altro amministratore del database, l'operatore approva l'accesso, con un motivo, per un massimo di 30 giorni.
+- In **Indirizzo del visitatore**, l'operatore indica quale intestazione della richiesta dà l'indirizzo di un visitatore della ricerca di disponibilità: **Dietro Cloudflare**, **Proxy proprio** o **Nessuna**. Il limite per visitatore legge solo quell'intestazione; con **Nessuna** vale solo il tetto di ogni attività.
 
 **Vedi anche:** [Che cosa possono fare gli assistenti](help:user.advanced.assistants-policy)
 
@@ -7997,8 +8000,8 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, ape
 
 1. Nella schermata di accesso, tocchi **Esplora lo spazio dimostrativo**.
 2. Legga la breve nota, poi tocchi **Inizia**.
-3. Usi **Vedi come** per vedere lo stesso spazio come **Proprietario**, **Amministratore** o **Membro**.
-4. Tocchi **Reimposta la demo** per riportarla all'inizio, oppure **Esci dalla demo**.
+3. Tocchi **Vedi come** nella barra in alto: si aprono i quattro punti di vista, **Proprietario**, **Amministratore**, **Membro** e **Il tablet del chiosco**, con quello attuale segnato. Ne scelga uno per vedere lo stesso spazio attraverso di esso.
+4. Tocchi **Reimposta la demo** e confermi per riportarla all'inizio (quello che ha fatto lì va perso), oppure tocchi **Esci dalla demo**.
 
 **Da sapere**
 
@@ -8209,9 +8212,7 @@ Per cominciare è richiesto solo **Aprire**. Può fermarsi dopo qualsiasi livell
 
 *Due compagni di viaggio*
 
-- **La pagina della configurazione guidata** (`setup.html`) permette di preparare tutto nel browser prima di toccare l’app: le risposte restano nel browser, nulla viene inviato altrove e può esportare un file che l’app legge. È il posto migliore per ragionare insieme al suo commercialista. Veda [Preparare uno spazio con il questionario di configurazione](help:user.start.questionnaire).
-
-![](assets/help/images/setup-guide-wizard.it.b8fa17aa9.jpg)
+- **La configurazione guidata dell'app** Le permette di configurare la Sua attività direttamente in DesKilo. Segua le attività consigliate e verifichi lo stato di preparazione dalle impostazioni salvate. Veda [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire).
 
 - **Lo spazio dimostrativo** permette di fare pratica prima, senza rischi. Veda [Lo spazio dimostrativo](help:user.advanced.demo).
 
@@ -10552,8 +10553,8 @@ Vuole vedere il prodotto finito prima di prendere decisioni. Lo spazio dimostrat
 **Passaggi**
 
 1. Nella schermata di accesso, tocchi **Esplora lo spazio dimostrativo**, poi **Inizia**. Se ha già effettuato l'accesso, tocchi invece **Provarlo nella demo** in un passaggio di configurazione: la sessione resta aperta e la demo si apre su quel passaggio. Vedi [Lo spazio dimostrativo](help:user.advanced.demo).
-2. Usi **Vedi come** per passare tra **Proprietario**, **Amministratore** e **Membro**. Svolga i tre esercizi di ciascuna persona qui sotto.
-3. Tocchi **Reimposta la demo** quando la vuole come all'inizio.
+2. Usi **Vedi come** per passare tra **Proprietario**, **Amministratore** e **Membro**, e guardi una volta attraverso **Il tablet del chiosco**, il tablet a parete dove i membri registrano l'arrivo. Svolga i tre esercizi di ciascuna persona qui sotto.
+3. Tocchi **Reimposta la demo** e confermi quando la vuole come all'inizio: quello che ha fatto lì va perso.
 4. Se ha aperto la demo dal suo spazio, tocchi **Torna al mio spazio** al termine: torna alla stessa schermata di configurazione, con le scelte non ancora applicate. Le modifiche fatte nella demo non raggiungono mai il suo spazio.
 
 *Come membro*
@@ -10569,7 +10570,7 @@ Vuole vedere il prodotto finito prima di prendere decisioni. Lo spazio dimostrat
 | Esercizio | Risultato atteso |
 |---|---|
 | Apra l'elenco dei membri e legga la pagina di un membro. | Vede il suo piano, il suo stato e il suo conto. |
-| Risponda a una richiesta di spesa in attesa (per esempio la carta per la stampante). Vedi [Regole di convalida](help:user.validation.overview). | La richiesta lascia il Suo elenco e il suo stato cambia per chi l'ha fatta. Altre richieste possono richiedere anche il proprietario e restano aperte. |
+| Risponda alla richiesta in attesa di un altro membro (per esempio le mezze giornate aggiuntive di Bruno). Vedi [Regole di convalida](help:user.validation.overview). | La richiesta lascia il Suo elenco e il suo stato cambia per chi l'ha fatta. Una richiesta fatta da Lei, come la carta per la stampante, attende il proprietario; altre possono richiedere anche il proprietario e restano aperte. |
 | Apra il [Registro fatture](app:/invoice-register) e legga una fattura. | Vede le righe, lo stato e un contrassegno di integrità. |
 
 *Come proprietario*
@@ -10578,7 +10579,8 @@ Vuole vedere il prodotto finito prima di prendere decisioni. Lo spazio dimostrat
 |---|---|
 | Apra [Funzionalità](app:/features) e legga le schede di due processi. Vedi [Funzioni e processi](help:user.features.processes). | Vede quali funzioni sono attive, quali attendono un prerequisito e perché. |
 | Apra [Ruoli](app:/roles) e confronti **Amministratore** con **Proprietario**. | Il proprietario possiede ogni permesso, l'amministratore una parte. |
-| Apra l'editor dei report e guardi l'**Anteprima** di una fattura. Vedi [L'editor dei report](help:user.money.reports.editor). | Vede una fattura come la riceverebbe un membro. |
+| Risponda alla richiesta di spesa dell'amministratrice per la carta per la stampante. Vedi [Regole di convalida](help:user.validation.overview). | La richiesta lascia il Suo elenco e l'amministratrice la vede convalidata da Lei. |
+| Apra l'editor dei report e apra l'**Anteprima rapida** di una fattura. Vedi [L'editor dei report](help:user.money.reports.editor). | Vede una fattura impaginata con il modello che sta modificando. |
 
 *Ha finito quando*
 
@@ -10747,7 +10749,7 @@ Le decisioni che incontrerà hanno dei nomi. Ecco che cosa significa ciascuno in
 **Passaggi**
 
 1. Tocchi il **?** accanto a un campo. La guida si apre su quel campo.
-2. Apra [Aiuto](app:/help) e usi **Indice** per saltare. I suggerimenti sulle schermate si possono sfogliare con **Suggerimento successivo**.
+2. Apra [Aiuto](app:/help) e cerchi al suo interno, oppure usi **Indice** per saltare. I suggerimenti sulle schermate si possono sfogliare con **Suggerimento successivo**.
 3. Quando è l'app a non funzionare, apra **Dettagli per l’assistenza** e invii l'anteprima. Vedi [Dettagli per l'assistenza](help:user.advanced.support).
 4. Per una decisione di diritto o di fiscalità, chieda al commercialista. Per la Sua installazione, chieda al suo operatore. Per il modo in cui hanno fatto altri proprietari, chieda alla Sua comunità.
 

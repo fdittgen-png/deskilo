@@ -61,3 +61,23 @@ class ReservationStatusNote extends StatelessWidget {
     );
   }
 }
+
+/// #4814 — beside "change the time" of a booking still to come: its place is
+/// never changed, by cancel + rebook or otherwise (an atomic move is #4972).
+class ReservationPlaceChangeNote extends StatelessWidget {
+  const ReservationPlaceChangeNote({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.xs),
+      child: Text(
+        context.l10n.reservationPlaceChangeNote,
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+      ),
+    );
+  }
+}

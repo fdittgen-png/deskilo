@@ -21,6 +21,7 @@ import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/field_pair.dart';
 import '../../domain/vat_rates_in_force.dart';
 import '../../providers/money_providers.dart';
+import 'legal_identity_hints.dart';
 import 'vat_declaration_period_field.dart';
 import 'vat_tax_point_field.dart';
 
@@ -110,7 +111,7 @@ class LegalIdentityVatFields extends ConsumerWidget {
           key: const ValueKey('legal-identity-vat-account'),
           controller: vatAccount,
           label: l10n.vatAccountField,
-          helper: l10n.vatAccountHint,
+          helper: vatAccountHintOf(l10n, country),
           help: HelpDot(l10n.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatAccount),
         ),
         if (rates)

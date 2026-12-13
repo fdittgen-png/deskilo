@@ -33,6 +33,9 @@ class DemoMessengerBook {
   /// #4845 -- whether the person looking may answer message requests (the hosts); null: everyone.
   bool Function()? seesRequests;
 
+  /// #4839 -- rows read from a space's conversations at each call, as the signed-in person sees them now.
+  List<Map<String, Object?>> Function()? liveInboxRows;
+
   // ── groups of people (0384) ──
   final groups = <String, AccountGroupInfo>{};
   final groupRoster = <String, List<GroupMember>>{};

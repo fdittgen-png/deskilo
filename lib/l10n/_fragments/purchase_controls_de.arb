@@ -1,0 +1,23 @@
+{
+  "purchaseOrderLineRejected": "{rejected} abgelehnt",
+  "purchaseOrderReceiveRejected": "{description}: abgelehnt",
+  "purchaseOrderReceiveRejectionReason": "Grund der Ablehnung",
+  "purchaseOrderReceiveRejectionReasonNeeded": "Geben Sie an, warum diese Ware abgelehnt wird",
+  "purchasesClaimHeldVariance": "Gesperrt: weicht von der angenommenen Ware ab ({expected} netto)",
+  "purchasesReleaseAction": "Freigeben",
+  "purchasesReleaseTitle": "Gesperrte Rechnung freigeben",
+  "purchasesReleaseReason": "Warum sie bezahlt werden darf",
+  "purchasesReleaseReasonNeeded": "Geben Sie an, warum die Rechnung freigegeben wird",
+  "purchasesReleaseSaved": "Freigegeben: die Rechnung kann bezahlt werden",
+  "purchasesReleaseRefused": "Die Rechnung wurde nicht freigegeben",
+  "purchasesReleasedBecause": "Freigegeben: {reason}",
+  "refusalSupplierReferenceTaken": "Diese Rechnungsnummer ist für diesen Lieferanten bereits erfasst, auch wenn jene Rechnung storniert oder gutgeschrieben wurde.",
+  "refusalPayableHeld": "Diese Rechnung ist gesperrt: sie weicht von der angenommenen Ware ab. Eine Person, die Ausgaben genehmigt, gibt sie vor der Zahlung frei.",
+  "refusalPayableRelease": "Die gesperrte Rechnung wurde nicht freigegeben: geben Sie an, warum sie bezahlt werden darf.",
+  "refusalReceiptRejectionReason": "Geben Sie an, warum die Ware der Zeile {line} abgelehnt wird.",
+  "refusalReceiptQuantities": "Zeile {line}: angenommen und abgelehnt zusammen übersteigen nicht, was noch aussteht, und etwas muss ankommen.",
+  "settingLabelPurchaseVarianceTolerance": "Toleranz für Rechnungsabweichungen",
+  "settingHintPurchaseVarianceTolerance": "Eine Lieferantenrechnung zu einer Bestellung wird gesperrt, wenn ihr Nettobetrag um mehr als diesen Prozentsatz von der angenommenen Ware zu den bestellten Preisen abweicht. Nichts wird bezahlt, bis eine Person, die Ausgaben genehmigt, sie mit einer Begründung freigibt. 0 sperrt jede Abweichung.",
+  "settingUnitPercent": "Prozent",
+  "refusalPayableReleaseSelf": "Eine andere Person gibt eine gesperrte Rechnung frei, die Sie erfasst oder zur Genehmigung gesendet haben."
+}

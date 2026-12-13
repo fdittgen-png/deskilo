@@ -77,7 +77,7 @@ Dans ce chapitre :
 - [Profils : un compte, plusieurs espaces](#profils--un-compte-plusieurs-espaces)
 - [S'orienter dans l'application](#sorienter-dans-lapplication)
 - [La carte Premiers pas et les astuces](#la-carte-premiers-pas-et-les-astuces)
-- [Préparer un espace avec le questionnaire de mise en place](#préparer-un-espace-avec-le-questionnaire-de-mise-en-place)
+- [Configurer une entreprise avec le guide de configuration de l'application](#configurer-une-entreprise-avec-le-guide-de-configuration-de-lapplication)
 
 <!-- anchor: user.start.what-is -->
 ### Ce qu'est DesKilo et qui fait quoi
@@ -219,8 +219,8 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 
 1. Sur l'écran de connexion, touchez **Explorer l'espace de démonstration**.
 2. Lisez la note, puis touchez **Commencer**.
-3. Utilisez la bande en haut pour choisir à travers quel regard vous explorez : **Le propriétaire**, **Un membre** ou **Un administrateur**. Chaque appui sur le nom passe au suivant.
-4. Touchez **Réinitialiser la démo** pour tout remettre comme au départ.
+3. Touchez **Voir en tant que** dans la bande en haut pour choisir à travers quel regard vous explorez : **Le propriétaire**, **Un administrateur**, **Un membre** ou **La tablette d’accueil**, la tablette murale où les membres s’enregistrent. Les quatre se déplient dans la bande, l’actuel marqué.
+4. Touchez **Réinitialiser la démo** et confirmez pour tout remettre comme au départ : ce que vous y avez fait est perdu.
 5. Touchez **Quitter la démo** quand vous avez terminé.
 
 <p><img src="images/user-start-demo--bar.fr.b8fa17aa9.jpg" width="280"></p>
@@ -288,7 +288,7 @@ Vous animez une communauté et voulez un espace bien à vous. Vous en devenez au
 - Si la réponse se perd en chemin, l'application conserve votre saisie et propose **Relancer telle quelle** : vous ne créez donc jamais l'espace deux fois.
 - Le nouvel espace s'ouvre dès qu'il existe. Sa mise en place est détaillée dans les chapitres destinés aux propriétaires.
 
-**Voir aussi:** [Préparer un espace avec le questionnaire de mise en place](#préparer-un-espace-avec-le-questionnaire-de-mise-en-place) · [L'identifiant de l'espace](#lid-de-lespace)
+**Voir aussi:** [Configurer une entreprise avec le guide de configuration de l'application](#configurer-une-entreprise-avec-le-guide-de-configuration-de-lapplication) · [L'identifiant de l'espace](#lid-de-lespace)
 
 <!-- anchor: user.start.find -->
 ### Trouver un espace
@@ -513,27 +513,25 @@ Vous ouvrez un espace et ne savez pas par où commencer. La carte **Premiers pas
 **Voir aussi:** [Rétablir les astuces](#rétablir-les-astuces) · [S'orienter dans l'application](#sorienter-dans-lapplication)
 
 <!-- anchor: user.start.questionnaire -->
-### Préparer un espace avec le questionnaire de mise en place
+### Configurer une entreprise avec le guide de configuration de l'application
 
 **Public:** Propriétaire
 
-Vous êtes sur le point d'ouvrir un espace et avez beaucoup de décisions à prendre : à quoi ressemble une réservation, combien coûte un mois, ce que doit dire une facture. Le questionnaire de mise en place vous permet de les prendre toutes d'un coup, avant de commencer, sur grand écran et, si vous le souhaitez, avec votre comptable ou votre conseil d'administration.
+Configurez votre entreprise directement dans DesKilo. Le guide de configuration s'adapte au type d'activité, aux fonctionnalités choisies et aux réglages enregistrés.
 
 **Étapes**
 
-1. Ouvrez le questionnaire dans un navigateur : [setup.html](https://fdittgen-png.github.io/deskilo/setup.html). Il n'y a rien à installer et aucun compte à créer.
-2. Répondez aux étapes dans l'ordre : *Identité*, *Fonctionnalités*, *Disponibilité*, *Plan*, *Abonnements*, *Identité légale et TVA*, *Services et accessoires*, *Instructions de paiement*, *Rôles et validations*, *Membres et invitations*. Chaque étape ne pose que les questions que vos réponses précédentes rendent possibles.
-3. Lisez le *Récapitulatif des fonctionnalités* et décochez ce que vous ne voulez pas : cette fonctionnalité démarre désactivée dans l'application et rien à son sujet n'est exporté.
-4. À l'étape *Vérifier et exporter*, corrigez les points bloquants, puis touchez **Exporter le XML**.
-5. Dans l'application, ouvrez les réglages de l'espace et choisissez **Importer l'espace (XML)** pour créer les réglages, les accessoires et le plan.
-6. Conservez le fichier. *Charger un fichier…* rétablit vos réponses plus tard, et **Réinitialiser** repart de zéro.
+1. Créez ou ouvrez votre espace dans l'application.
+2. Ouvrez le guide de configuration depuis le menu de l'espace.
+3. Choisissez l'objectif qui vous concerne et passez en revue les tâches requises.
+4. Suivez l'action recommandée pour configurer les réglages concernés, puis enregistrez-les.
+5. Vérifiez l'état de préparation et résolvez les tâches bloquées ou non vérifiées avant de commencer pour de vrai.
 
 **Bon à savoir**
 
-- Vos réponses sont enregistrées dans votre propre navigateur et ne sont envoyées nulle part. Vous pouvez fermer l'onglet et revenir.
-- Le fichier est en texte brut : laissez les jetons et les clés vides et saisissez-les plutôt dans l'application.
-- Chaque question indique où se trouve le réglage dans l'application, ce qui vous permet de terminer le reste écran par écran.
-- Le sauter ne coûte rien : chaque réponse est un réglage que vous pourrez faire ou modifier plus tard dans l'application.
+- La progression reflète la configuration enregistrée, pas la simple visite d'une tâche.
+- Les tâches dépendent du type d'activité, des processus activés et des droits.
+- Le guide de mise en place en ligne est une documentation, pas un formulaire de configuration séparé.
 
 **Voir aussi:** [Créer un espace](#créer-un-espace) · [Importer l'espace (XML)](#importer-lespace-xml)
 
@@ -3703,6 +3701,8 @@ Appuyez sur **Ouvrir la caisse**, saisissez le **Fond de caisse** (ou, si votre 
 
 Un comptage qui diffère des espèces attendues ne se ferme qu'avec son motif, que la caisse demande : un des motifs de l'entreprise pour un **Écart de comptage**. Après la fermeture, la caisse indique ce qui était attendu, ce qui a été compté et l'écart. Les paiements par carte sans réponse sont listés à part et jamais comptés comme espèces. Un comptage fermé ne change jamais : l'argent retrouvé plus tard s'enregistre par **Entrée ou sortie d'espèces** dans la session suivante de la caisse.
 
+**Ventes pas encore envoyées**. Les espèces que cet appareil a vendues hors ligne dans la session et pas encore envoyées ne sont pas dans les espèces attendues. La fermeture dit combien de ventes et combien d'espèces attendent sur cet appareil, et qu'un écart qu'elles expliquent est cet argent ; **Les envoyer maintenant** les envoie et relit les espèces attendues. Tant qu'elles attendent, seul un responsable ferme, avec **Clôturer quand même : les ventes restent sur cet appareil pour un responsable**. La fermeture ne parle que de cet appareil : un autre appareil de la session garde ses propres ventes et les envoie lui-même.
+
 **Motifs d'espèces**. Les motifs se gèrent dans **Données de base** › **Motifs d'espèces**, où une personne qui peut configurer les caisses les modifie. Chaque entreprise a **Monnaie**, **Dépense**, **Erreur de comptage** et **Autre**, nommés par l'application dans chaque langue. **Ajouter un motif** en crée un à vous avec son **Nom** (tel que vous le tapez) et ce pour quoi il est **Utilisé pour** : **Entrée**, **Sortie** ou un **Écart de comptage**. Un motif **Archivé** n'est plus proposé ; les mouvements enregistrés avec lui le gardent. Les motifs qu'une entreprise tapait en une liste sont devenus ses motifs une fois, ses propres mots tels qu'elle les avait tapés. Fonction **Motifs d'espèces** désactivée, la caisse propose les motifs tels quels, et aucun n'est modifié. Un motif peut aussi servir à un **Prix modifié** ou à un **Écart de comptage de stock** : **Geste commercial** et **Abîmé** viennent pour un prix modifié, et **Erreur de comptage** et **Autre** servent aussi au comptage de stock. Avec **Motifs de comptage de stock** activé, un comptage qui diffère en nomme un dans **Motif** à côté de ses mots.
 
 <!-- anchor: user.money.till-drawer.day-close -->
@@ -3802,7 +3802,7 @@ Activez **Vendre hors ligne, en espèces seulement** (elle suppose la fonction d
 
 La caisse cherche d'elle-même sa connexion, et **Chercher la connexion maintenant** le fait aussitôt. Quand la connexion revient, les ventes sont envoyées dans l'ordre, chacune sous le numéro avec lequel elle a été faite : une vente déjà reçue n'est donc jamais comptée deux fois. La caisse indique alors combien ont été enregistrées et, pour chaque vente refusée par le serveur, pourquoi (par exemple le prix a changé au-delà de ce qui est permis, ou l'article n'est plus vendu) ; les espèces d'une vente refusée restent dans le comptage du tiroir. Si la session a été fermée entre-temps, la caisse dit : « La session a été fermée : ces ventes restent sur l'appareil pour un responsable. » Les ventes restent sur l'appareil jusqu'à ce qu'un responsable les ait traitées.
 
-Trois réglages de l'entreprise bornent ce qui est accepté : **Durée maximale hors ligne (minutes)**, **Nombre maximal de ventes hors ligne par session de caisse** et **Écart de prix toléré hors ligne (%)**. Si les données hors ligne de l'appareil sont illisibles, rien ne se vend hors ligne tant qu'un responsable n'a pas décidé ; **Supprimer les données hors ligne** les supprime après un avertissement, car les ventes non encore envoyées sont perdues définitivement.
+Trois réglages de l'entreprise bornent ce qui est accepté : **Durée maximale hors ligne (minutes)**, **Nombre maximal de ventes hors ligne par session de caisse** et **Écart de prix toléré hors ligne (%)**. Si les données hors ligne de l'appareil sont illisibles, rien ne se vend hors ligne, et la caisse dit pourquoi. Des données écrites par une version plus récente de l'application attendent sa mise à jour : rien n'est supprimé. Si le stockage de l'appareil n'a pas répondu, **Relire** essaie à nouveau. Des données lisibles mais incohérentes sont réparées par un responsable avec **Réparer les données hors ligne** : chaque vente identifiable est gardée une fois et envoyée, et deux ventes différentes sous un même numéro sont retenues. Des données illisibles sont supprimées par un responsable avec **Supprimer les données hors ligne**, après un avertissement : leurs ventes ne sont pas envoyées. Avant une réparation ou une suppression, les données sont mises de côté sur l'appareil telles quelles, avec qui a décidé ; sans place pour cette copie, rien n'est supprimé. Seul qui peut configurer les caisses répare ou supprime ; un caissier apprend qu'un responsable décide.
 
 <!-- anchor: user.money.till.receipts -->
 ### Tickets et réponses de carte à la caisse
@@ -4758,6 +4758,8 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 **Sites** : les adresses de l’entreprise et les niveaux de chacune.
 
 **Intervenants** : voir [Intervenants](#intervenants).
+
+**Séquences de numérotation** : comment chaque journal numérote ses documents (préfixe, date, chiffres, remise à zéro du compteur), quand la fonction **Séquences de numérotation** est active et que vous avez **Gérer les tarifs et règles de facturation**. La carte ouvre [Séquences de numérotation](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences).
 
 **Politiques de conservation** et **Stockages de données**, quand l’entreprise tient ses registres de confidentialité (voir [Registres de confidentialité](#registres-de-confidentialité)).
 
@@ -7669,7 +7671,7 @@ Toutes les factures dans une seule liste triable.
 
 1. Ouvrez [Registre des factures](https://fdittgen-png.github.io/deskilo/#/invoice-register).
 2. Choisissez l'**Année** ou **Toutes les années**.
-3. Triez par **Date**, **Nom** ou **Montant** ; le total est en bas.
+3. Triez par **Numéro**, **Date**, **Nom** ou **Montant** ; le total est en bas.
 
 **Bon à savoir**
 
@@ -8191,6 +8193,7 @@ Les assistants sont autorisés par couches, pour qu'une personne ne puisse pas e
 - L'autorisation expire ; l'écran indique les jours restants et vous la demandez à nouveau.
 - Une demande confirmée suit toujours les règles de validation de l'espace.
 - Sans autre administrateur de la base, l'opérateur autorise l'accès, avec un motif, pour 30 jours au plus.
+- Sous **Adresse de l'appelant**, l'opérateur indique quel en-tête de requête donne l'adresse d'un visiteur de la recherche de disponibilités : **Derrière Cloudflare**, **Votre proxy** ou **Aucun**. La limite par visiteur ne lit que cet en-tête ; avec **Aucun**, seul le plafond de chaque entreprise s'applique.
 
 **Voir aussi:** [Ce que les assistants peuvent faire](#ce-que-les-assistants-peuvent-faire-dans-un-espace)
 
@@ -8459,8 +8462,8 @@ Vous voulez regarder autour de vous avant de vous engager. La démo est un espac
 
 1. Sur l'écran de connexion, touchez **Explorer l'espace de démonstration**.
 2. Lisez la courte note, puis touchez **Commencer**.
-3. Utilisez **Voir en tant que** pour voir le même espace comme **Le propriétaire**, **Un administrateur** ou **Un membre**.
-4. Touchez **Réinitialiser la démo** pour la remettre comme au départ, ou **Quitter la démo**.
+3. Touchez **Voir en tant que** dans la bande en haut : les quatre regards se déplient, **Le propriétaire**, **Un administrateur**, **Un membre** et **La tablette d’accueil**, l’actuel marqué. Choisissez-en un pour voir le même espace à travers lui.
+4. Touchez **Réinitialiser la démo** et confirmez pour la remettre comme au départ (ce que vous y avez fait est perdu), ou touchez **Quitter la démo**.
 
 **Bon à savoir**
 

@@ -55,6 +55,7 @@ const Map<String, List<String>> _masterTables = {
   'dataStores': ['privacy_data_stores'],
   'vatFilingProfiles': ['vat_filing_profiles'],
   'paymentTermProfiles': ['payment_term_profiles'],
+  'numberSequences': ['number_sequences'], // #4996
   'bankAccounts': ['bank_accounts'],
   'chartOfAccounts': ['book_accounts', 'book_mappings'], // #4645
   'spaceRentalFees': ['space_rental_fees'], // #4690

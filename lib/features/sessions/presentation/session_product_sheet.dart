@@ -13,15 +13,16 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/kit/field_pair.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/service_category.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../money/providers/service_category_providers.dart' show serviceCategoriesProvider;
-import '../application/session_product_commands.dart';
 import '../domain/session_products.dart';
 import '../providers/session_product_providers.dart';
 import 'session_product_words.dart';
+import 'session_refused_text.dart';
 
 /// The sheet of a product.
 abstract final class SessionProductSheet {
@@ -36,11 +37,11 @@ abstract final class SessionProductSheet {
     final l10n = context.l10n;
     final commands = ref.read(sessionProductCommandsProvider);
     final form = _ProductForm(product, currency: product?.currency ?? currency, locale: appFormatOf(context).locale);
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: product == null ? l10n.sessionProductNew : l10n.sessionProductEdit,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('session-product-save'),
         onDispose: form.fields.dispose,
         validate: () => form.problems(l10n),
@@ -121,8 +122,13 @@ class _ProductForm {
         maxLength: SessionProductLimits.nameMaxLength,
       ),
       if (kind == SessionProductKind.sessionPass || kind == SessionProductKind.trial)
-        _numberField('productSessions', l10n.sessionProductSessions),
-      if (kind.counted) _numberField('productValidity', l10n.sessionProductValidity),
+        FieldPair(
+          labels: (l10n.sessionProductSessions, l10n.sessionProductValidity),
+          first: _numberField('productSessions', l10n.sessionProductSessions),
+          second: _numberField('productValidity', l10n.sessionProductValidity),
+        )
+      else if (kind.counted)
+        _numberField('productValidity', l10n.sessionProductValidity),
       if (kind == SessionProductKind.membership) ..._quota(context, refresh),
       AppAmountField(
         key: const ValueKey('session-product-price'),
@@ -232,10 +238,3 @@ class _ProductForm {
     ),
   );
 }
-
-/// What a refusal says.
-String sessionProductRefusalText(AppLocalizations l10n, SessionProductRefusal refusal) => switch (refusal) {
-  SessionProductRefusal.itemTaken => l10n.sessionProductItemTaken,
-  SessionProductRefusal.moved => l10n.sessionProductMoved,
-  SessionProductRefusal.failed => l10n.sessionSaveFailed,
-};

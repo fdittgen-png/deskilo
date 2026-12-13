@@ -37,8 +37,6 @@ Only **Open** is required to start. Stop after any level: nothing forces you on.
 
 - **The in-app setup guide** lets you configure your business directly in DesKilo. Follow the recommended tasks and verify readiness from saved settings. See [Configure a business with the in-app setup guide](User-Guide#configure-a-business-with-the-in-app-setup-guide).
 
-<p><img src="images/setup-guide-wizard.en.b8fa17aa9.jpg" width="280"></p>
-
 - **The demo workspace** lets you practise first, with nothing real at stake. See [The demo workspace](User-Guide#the-demo-workspace).
 
 **Good to know**
@@ -2461,8 +2459,8 @@ You want to see the finished product before you make decisions. The demo workspa
 **Steps**
 
 1. On the sign-in screen, tap **Explore the demo workspace**, then **Start exploring**. When you are already signed in, tap **Try it in the demo** on a setup step instead: you stay signed in and the demo opens at that step. See [The demo workspace](User-Guide#the-demo-workspace).
-2. Use **View as** to move between **The owner**, **An administrator** and **A member**. Do the three exercises of each person below.
-3. Tap **Reset the demo** when you want it back as it started.
+2. Use **View as** to move between **The owner**, **An administrator** and **A member**, and look once through **The kiosk tablet**, the wall tablet members check in at. Do the three exercises of each person below.
+3. Tap **Reset the demo** and confirm when you want it back as it started: what you did there is lost.
 4. If you opened the demo from your workspace, tap **Return to my workspace** when you finish: you come back to the same setup screen with the choices you had not applied yet. Changes made in the demo never reach your workspace.
 
 *As a member*
@@ -2478,7 +2476,7 @@ You want to see the finished product before you make decisions. The demo workspa
 | Exercise | Expected result |
 |---|---|
 | Open the members list and read one member's page. | You see their plan, their status and their account. |
-| Answer a pending expense request (for example the printer paper). See [Validation rules](User-Guide#validation-rules-domain-by-domain). | The request leaves your list and its status changes for the requester. Other requests may need the owner as well and stay open. |
+| Answer another member's pending request (for example Bruno's extra half-days). See [Validation rules](User-Guide#validation-rules-domain-by-domain). | The request leaves your list and its status changes for the requester. A request you made yourself, such as the printer paper, waits for the owner; others may need the owner as well and stay open. |
 | Open [Invoice register](https://fdittgen-png.github.io/deskilo/#/invoice-register) and read one invoice. | You see the lines, the status and an integrity mark. |
 
 *As the owner*
@@ -2487,7 +2485,8 @@ You want to see the finished product before you make decisions. The demo workspa
 |---|---|
 | Open [Features](https://fdittgen-png.github.io/deskilo/#/features) and read the cards of two processes. See [Features and processes](User-Guide#switch-whole-processes-on-or-off). | You see which capabilities are on, which are waiting for a prerequisite and why. |
 | Open [Roles](https://fdittgen-png.github.io/deskilo/#/roles) and compare **Administrator** with **Owner**. | The owner holds every permission, the administrator a part of them. |
-| Open the report editor and look at **Preview** on an invoice. See [The report editor](User-Guide#the-report-editor). | You see an invoice as a member would receive it. |
+| Answer the administrator's expense request for the printer paper. See [Validation rules](User-Guide#validation-rules-domain-by-domain). | The request leaves your list, and the administrator sees it validated by you. |
+| Open the report editor and open **Quick preview** on an invoice. See [The report editor](User-Guide#the-report-editor). | You see an invoice laid out by the template you are editing. |
 
 *You are done when*
 
@@ -2662,7 +2661,7 @@ You are stuck on one field or one decision.
 **Steps**
 
 1. Tap the **?** next to a field. The guide opens at that field.
-2. Open [Help](https://fdittgen-png.github.io/deskilo/#/help) and use **Contents** to jump. Tips on screens can be paged with **Next tip**.
+2. Open [Help](https://fdittgen-png.github.io/deskilo/#/help) and search it, or use **Contents** to jump. Tips on screens can be paged with **Next tip**.
 3. When it is the app that fails, open **Support details** and send the preview. See [Support details](User-Guide#support-details).
 4. For a decision about law or tax, ask your accountant. For your installation, ask its operator. For the way other owners did it, ask your community.
 

@@ -63,10 +63,14 @@ void main() {
       expect(run, contains('quality_shard.dart envelope --shard $shard '));
       expect(
         run,
-        contains('flutter test --coverage --concurrency "\$(nproc)"'),
-        reason: 'concurrency is explicit, not the runner default',
+        contains('bash scripts/test_shard_run.sh $shard'),
+        reason: 'one runner: bundles, the lone rerun and the verdict',
       );
-      expect(run, contains('--file-reporter json:shard/tests.jsonl'));
+      expect(
+        run,
+        isNot(contains('cp coverage/lcov.info')),
+        reason: 'the runner writes shard/lcov.info (the union of both runs)',
+      );
       expect('${job['timeout-minutes']}', _timeouts[shard], reason: shard);
       final uploads = [
         for (final s in job['steps'] as YamlList)
@@ -98,6 +102,54 @@ void main() {
       expect(run, contains('steps.tests.outcome'));
     }
     expect(_shardJobs.length, defaultShards(['test/a_test.dart']).length);
+  });
+
+  test('the shard runner runs every file with explicit concurrency, writes '
+      'the stream the envelope reads, and reruns a red bundled file alone', () {
+    final script = File('scripts/test_shard_run.sh').readAsStringSync();
+    expect(script, contains('--concurrency "\$jobs"'));
+    expect(script, contains('jobs=\${TEST_CONCURRENCY:-\$(nproc'));
+    expect(script, contains('--file-reporter "json:\$stream"'));
+    expect(script, contains('run_tests shard/files.txt shard/tests.jsonl'));
+    expect(script, contains('echo "\$1" > shard/tests-exit.txt'));
+    // The condition of bundling: red bundled -> the red files again, alone,
+    // in this job; the verdict is that lone run.
+    expect(script, contains('rcode=\$(run_tests shard/rerun.txt shard/rerun.jsonl)'));
+    expect(script, contains('[ "\$rcode" -ne 0 ] && finish "\$rcode"'));
+    expect(script, contains('test_bundles.dart merge'));
+    expect(
+      File('tool/test_bundles.dart').readAsStringSync(),
+      contains('BUNDLE LEAK'),
+    );
+  });
+
+  test('coverage is off only on a dispatched train or check run, bundles '
+      'off on the nightly; the aggregate and the report read the same '
+      'values', () {
+    final wf =
+        loadYaml(File('.github/workflows/quality.yml').readAsStringSync())
+            as YamlMap;
+    final env = wf['env'] as YamlMap;
+    expect(
+      env['TEST_COVERAGE'],
+      "\${{ github.event_name == 'workflow_dispatch' && "
+      "(startsWith(github.ref, 'refs/heads/train/') || "
+      "startsWith(github.ref, 'refs/heads/check/')) && 'off' || 'on' }}",
+      reason: 'a pull request (the batch) and master keep the 65% gate',
+    );
+    expect(
+      env['TEST_BUNDLES'],
+      "\${{ (github.event_name == 'schedule' || inputs.bundle == 'off') "
+      "&& 'off' || 'on' }}",
+    );
+    final code = _jobs()['code'] as YamlMap;
+    final run = _run(code);
+    expect(run, contains('plan --coverage "\$TEST_COVERAGE"'));
+    expect(run, contains('Coverage|not_measured|'));
+    expect(
+      File('scripts/quality_report.sh').readAsStringSync(),
+      contains('[ "\${TEST_COVERAGE:-on}" = "off" ]'),
+    );
   });
 
   test('the browser startup proof is executed, checked and gates the job', () {
@@ -135,7 +187,13 @@ void main() {
     const stops = r"${{ !cancelled() && needs.tested.outputs.skip != 'true' }}";
     const reports = "always() && needs.tested.outputs.skip != 'true'";
     final jobs = _jobs();
-    for (final id in [..._shardJobs.values, 'static', 'classify', 'database']) {
+    for (final id in [
+      ..._shardJobs.values,
+      'static',
+      'classify',
+      'database',
+      'database_lifecycle',
+    ]) {
       expect((jobs[id] as YamlMap)['if'], stops, reason: id);
     }
     for (final id in const ['code', 'report']) {
@@ -234,6 +292,7 @@ void main() {
             'testshard-core',
             'quality-code',
             'quality-database',
+            'quality-database-lifecycle',
             'quality-timings',
             'quality-report',
             'test-inventory',
@@ -271,21 +330,51 @@ void main() {
       });
     });
 
-    test('the report reads exactly classification, code and database rows '
-        'and gates on each download', () {
+    test('the report reads exactly classification, code and both database '
+        'jobs\' rows and gates on each download', () {
       expect(downloads('report'), [
         'quality-classification$_attempt',
         'quality-code$_attempt',
         'quality-database$_attempt',
+        'quality-database-lifecycle$_attempt',
       ]);
       final gate = _run(_jobs()['report'] as YamlMap);
-      for (final id in const ['dl_classification', 'dl_code', 'dl_database']) {
+      for (final id in const [
+        'dl_classification',
+        'dl_code',
+        'dl_database',
+        'dl_database_lifecycle',
+      ]) {
         expect(gate, contains('steps.$id.outcome'));
+        expect(gate, contains('steps.earlier.outputs.$id'));
       }
     });
 
-    test('the database job reads this attempt\'s classification', () {
-      expect(downloads('database'), ['quality-classification$_attempt']);
+    test('each database job reads this attempt\'s classification', () {
+      for (final id in const ['database', 'database_lifecycle']) {
+        expect(downloads(id), ['quality-classification$_attempt'], reason: id);
+      }
+    });
+
+    test('the report waits for both database jobs and fails closed on '
+        'either', () {
+      final report = _jobs()['report'] as YamlMap;
+      expect(
+        report['needs'] as YamlList,
+        containsAll(const ['database', 'database_lifecycle']),
+      );
+      final gate = _run(report);
+      expect(gate, contains('needs.database.result'));
+      expect(gate, contains('needs.database_lifecycle.result'));
+      // Both stand down on the one database verdict, and only with it.
+      for (final id in const ['database', 'database_lifecycle']) {
+        final env = (_jobs()[id] as YamlMap)['env'] as YamlMap;
+        expect(
+          env['DB_REQUIRED'],
+          r"${{ needs.classify.outputs.database != 'not_applicable' }}",
+          reason: id,
+        );
+      }
     });
   });
 }

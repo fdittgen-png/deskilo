@@ -386,7 +386,7 @@ void main() {
             destinations: const [],
             groups: const [],
             account: const [],
-            path: '/',
+            active: (entry: null, place: null),
             badgeOf: (_) => 0,
             onBackToMe: () {},
             current: long,

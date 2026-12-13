@@ -1,24 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460" viewBox="0 0 1280 460" role="img" aria-label="DesKilo — your space, working together">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460" viewBox="0 0 1280 460" role="img" aria-label="DesKilo — independent businesses, connected people. One app for service businesses: coworking, studios and classes, practices and appointments, shops with a till, associations; organisations with houses abroad, each in its own currency; and Me, one personal place across every business a person belongs to. Free software under AGPL-3.0, self-hostable, in five languages.">
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1420"/><stop offset="1" stop-color="#16202b"/></linearGradient>
-<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0b1220" flood-opacity="0.45"/></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1420"/><stop offset="1" stop-color="#13202a"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#a78bfa" stop-opacity="0.22"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0b1220" flood-opacity="0.45"/></filter>
 </defs>
 <g font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <rect width="1280" height="460" rx="28" fill="url(#bg)"/>
-<circle cx="120" cy="470" r="220" fill="#3cc3b4" opacity="0.14"/>
-<circle cx="1230" cy="20" r="180" fill="#d32f2f" opacity="0.12"/>
-<rect x="96" y="104" width="86" height="86" rx="22" fill="#d32f2f"/>
-<rect x="117" y="127" width="44" height="13" rx="6.5" fill="#fff"/>
-<rect x="131" y="150" width="16" height="16" rx="4" fill="#fff"/>
-<text x="204" y="170" font-size="76" font-weight="800" fill="#eef1f8" letter-spacing="-2">DesKilo</text>
-<text x="96" y="254" font-size="34" font-weight="700" fill="#3cc3b4">Your space. Working together.</text>
-<text x="96" y="298" font-size="19" fill="#a2abc0">Bookings, memberships and shared finances for</text>
-<text x="96" y="324" font-size="19" fill="#a2abc0">community-run coworking spaces.</text>
-<rect x="96" y="364" width="216" height="38" rx="19" fill="#1f2c3d" stroke="#2f3d52"/><text x="204.0" y="388" text-anchor="middle" font-size="15" font-weight="600" fill="#eef1f8">Free software · AGPL-3.0</text><rect x="324" y="364" width="138" height="38" rx="19" fill="#1f2c3d" stroke="#2f3d52"/><text x="393.0" y="388" text-anchor="middle" font-size="15" font-weight="600" fill="#eef1f8">Self-hostable</text><rect x="474" y="364" width="124" height="38" rx="19" fill="#1f2c3d" stroke="#2f3d52"/><text x="536.0" y="388" text-anchor="middle" font-size="15" font-weight="600" fill="#eef1f8">5 languages</text>
-<g filter="url(#sh)"><rect x="800" y="96" width="368" height="320" rx="26" fill="#1b2434" stroke="#2a3246"/></g>
-<text x="840" y="136" font-size="15" font-weight="700" fill="#eef1f8">Ground floor</text>
-<text x="1128" y="136" text-anchor="end" font-size="13" fill="#a2abc0">Wed 13 May</text>
-<rect x="840" y="150" width="50" height="50" rx="13" fill="#1b2434" stroke="#2f8f58" stroke-width="3"/><rect x="906" y="150" width="50" height="50" rx="13" fill="#4f86c6" stroke="#4f86c6" stroke-width="3"/><rect x="922" y="172" width="18" height="14" rx="3" fill="#fff"/><path d="M925 172 v-4 a6 6 0 0 1 12 0 v4" fill="none" stroke="#fff" stroke-width="3"/><rect x="972" y="150" width="50" height="50" rx="13" fill="#1b2434" stroke="#2f8f58" stroke-width="3"/><rect x="1038" y="150" width="50" height="50" rx="13" fill="#e0902c" stroke="#e0902c" stroke-width="3"/><path d="M1052 176 l8 8 14 -16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="1104" y="150" width="50" height="50" rx="13" fill="#1b2434" stroke="#2f8f58" stroke-width="3"/><rect x="840" y="216" width="50" height="50" rx="13" fill="#e5483f" stroke="#e5483f" stroke-width="3"/><path d="M865 230 l4.2 8.6 9.4 1.3 -6.8 6.6 1.6 9.3 -8.4 -4.4 -8.4 4.4 1.6 -9.3 -6.8 -6.6 9.4 -1.3z" fill="#fff"/><rect x="906" y="216" width="50" height="50" rx="13" fill="#1b2434" stroke="#2f8f58" stroke-width="3"/><rect x="972" y="216" width="50" height="50" rx="13" fill="#1b2434" stroke="#2f8f58" stroke-width="3"/><rect x="1038" y="216" width="50" height="50" rx="13" fill="#4f86c6" stroke="#4f86c6" stroke-width="3"/><rect x="1054" y="238" width="18" height="14" rx="3" fill="#fff"/><path d="M1057 238 v-4 a6 6 0 0 1 12 0 v4" fill="none" stroke="#fff" stroke-width="3"/><rect x="1104" y="216" width="50" height="50" rx="13" fill="#1b2434" stroke="#2f8f58" stroke-width="3"/><rect x="840" y="282" width="50" height="50" rx="13" fill="#1b2434" stroke="#2f8f58" stroke-width="3"/><rect x="906" y="282" width="50" height="50" rx="13" fill="#e0902c" stroke="#e0902c" stroke-width="3"/><path d="M920 308 l8 8 14 -16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="972" y="282" width="50" height="50" rx="13" fill="#1b2434" stroke="#2f8f58" stroke-width="3"/><rect x="1038" y="282" width="50" height="50" rx="13" fill="#4f86c6" stroke="#4f86c6" stroke-width="3"/><rect x="1054" y="304" width="18" height="14" rx="3" fill="#fff"/><path d="M1057 304 v-4 a6 6 0 0 1 12 0 v4" fill="none" stroke="#fff" stroke-width="3"/><rect x="1104" y="282" width="50" height="50" rx="13" fill="#1b2434" stroke="#2f8f58" stroke-width="3"/>
-<circle cx="846" cy="378" r="6" fill="#2f8f58"/><text x="858" y="383" font-size="14" fill="#a2abc0">Free</text><circle cx="916" cy="378" r="6" fill="#4f86c6"/><text x="928" y="383" font-size="14" fill="#a2abc0">Reserved</text><circle cx="1006" cy="378" r="6" fill="#e0902c"/><text x="1018" y="383" font-size="14" fill="#a2abc0">Checked in</text><circle cx="1116" cy="378" r="6" fill="#e5483f"/><text x="1128" y="383" font-size="14" fill="#a2abc0">Mine</text>
-</g>
-</svg>
+<circle cx="120" cy="470" r="220" fill="#2dd4bf" opacity="0.1"/>
+<circle cx="1230" cy="20" r="180" fill="#ef6b6b" opacity="0.08"/>
+<rect x="96" y="96" width="86" height="86" rx="22" fill="#ef6b6b"/>
+<rect x="117" y="119" width="44" height="13" rx="6.5" fill="#fff"/>
+<rect x="131" y="142" width="16" height="16" rx="4" fill="#fff"/>
+<text x="204" y="162" font-size="76" fill="#eef1f8" text-anchor="start" font-weight="800" letter-spacing="-2">DesKilo</text>
+<text x="96" y="240" font-size="34" fill="#2dd4bf" text-anchor="start" font-weight="700">Independent businesses.</text>
+<text x="96" y="280" font-size="34" fill="#a78bfa" text-anchor="start" font-weight="700">Connected people.</text>
+<text x="96" y="318" font-size="19" fill="#a2abc0" text-anchor="start">One app for coworking, studios, practices, shops and</text>
+<text x="96" y="344" font-size="19" fill="#a2abc0" text-anchor="start">associations, and Me: your place across all of them.</text>
+<rect x="96" y="372" width="216" height="38" rx="19" fill="#1b2434" stroke="#2f3d52"/>
+<text x="204.0" y="396" font-size="15" fill="#eef1f8" text-anchor="middle" font-weight="600">Free software · AGPL-3.0</text>
+<rect x="324" y="372" width="138" height="38" rx="19" fill="#1b2434" stroke="#2f3d52"/>
+<text x="393.0" y="396" font-size="15" fill="#eef1f8" text-anchor="middle" font-weight="600">Self-hostable</text>
+<rect x="474" y="372" width="124" height="38" rx="19" fill="#1b2434" stroke="#2f3d52"/>
+<text x="536.0" y="396" font-size="15" fill="#eef1f8" text-anchor="middle" font-weight="600">5 languages</text>
+<circle cx="960" cy="236" r="96" fill="#a78bfa" fill-opacity="0.10"/>
+<circle cx="960" cy="236" r="128" fill="none" stroke="#4b5a70" stroke-width="1.5" stroke-dasharray="3 7"/>
+<path d="M960,236 L960.0,72.2" stroke="#4b5a70" stroke-width="1.5" stroke-dasharray="4 6"/>
+<path d="M960,236 L1129.3,185.4" stroke="#4b5a70" stroke-width="1.5" stroke-dasharray="4 6"/>
+<path d="M960,236 L1064.6,368.5" stroke="#4b5a70" stroke-width="1.5" stroke-dasharray="4 6"/>
+<path d="M960,236 L855.4,368.5" stroke="#4b5a70" stroke-width="1.5" stroke-dasharray="4 6"/>
+<path d="M960,236 L790.7,185.4" stroke="#4b5a70" stroke-width="1.5" stroke-dasharray="4 6"/>
+<g filter="url(#sh)"><rect x="872.0" y="40.2" width="176" height="64" rx="16" fill="#1b2434" stroke="#2f3d52"/></g>
+<rect x="884.0" y="54.2" width="36" height="36" rx="10" fill="#4f86c6"/>
+<path d="M891.0,78.23999999999998 h22 M894.0,78.23999999999998 v6 M910.0,78.23999999999998 v6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="895.0" y="62.23999999999998" width="14" height="10" rx="2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="930.0" y="70.23999999999998" font-size="15" fill="#eef1f8" text-anchor="start" font-weight="700">Coworking</text>
+<text x="930.0" y="88.23999999999998" font-size="12" fill="#a2abc0" text-anchor="start">places · bookings</text>
+<g filter="url(#sh)"><rect x="1041.3" y="153.4" width="176" height="64" rx="16" fill="#1b2434" stroke="#2f3d52"/></g>
+<rect x="1053.3" y="167.4" width="36" height="36" rx="10" fill="#2f8f58"/>
+<circle cx="1071.2880599005373" cy="176.3953770011586" r="3" fill="#fff"/><path d="M1060.2880599005373,182.3953770011586 L1071.2880599005373,185.3953770011586 L1082.2880599005373,182.3953770011586 M1071.2880599005373,185.3953770011586 v6 L1065.2880599005373,197.3953770011586 M1071.2880599005373,191.3953770011586 L1077.2880599005373,197.3953770011586" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1099.2880599005373" y="183.3953770011586" font-size="15" fill="#eef1f8" text-anchor="start" font-weight="700">Studio</text>
+<text x="1099.2880599005373" y="201.3953770011586" font-size="12" fill="#a2abc0" text-anchor="start">classes · passes</text>
+<g filter="url(#sh)"><rect x="976.6" y="336.5" width="176" height="64" rx="16" fill="#1b2434" stroke="#2f3d52"/></g>
+<rect x="988.6" y="350.5" width="36" height="36" rx="10" fill="#e0902c"/>
+<path d="M998.6257749080603,356.4846229988414 h16 v24 l-4,-3 -4,3 -4,-3 -4,3 z M1002.6257749080603,363.4846229988414 h8 M1002.6257749080603,369.4846229988414 h8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1034.6257749080603" y="366.4846229988414" font-size="15" fill="#eef1f8" text-anchor="start" font-weight="700">Shop</text>
+<text x="1034.6257749080603" y="384.4846229988414" font-size="12" fill="#a2abc0" text-anchor="start">till · stock</text>
+<g filter="url(#sh)"><rect x="767.4" y="336.5" width="176" height="64" rx="16" fill="#1b2434" stroke="#2f3d52"/></g>
+<rect x="779.4" y="350.5" width="36" height="36" rx="10" fill="#0f766e"/>
+<rect x="786.3742250919398" y="359.4846229988414" width="22" height="20" rx="3" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M786.3742250919398,365.4846229988414 h22 M792.3742250919398,372.4846229988414 l3,3 6,-6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="825.3742250919398" y="366.4846229988414" font-size="15" fill="#eef1f8" text-anchor="start" font-weight="700">Practice</text>
+<text x="825.3742250919398" y="384.4846229988414" font-size="12" fill="#a2abc0" text-anchor="start">appointments</text>
+<g filter="url(#sh)"><rect x="702.7" y="153.4" width="176" height="64" rx="16" fill="#1b2434" stroke="#2f3d52"/></g>
+<rect x="714.7" y="167.4" width="36" height="36" rx="10" fill="#c2410c"/>
+<circle cx="723.7119400994627" cy="180.39537700115864" r="3.4" fill="#fff"/><path d="M717.7119400994627,194.39537700115864 a6 6 0 0 1 12 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="732.7119400994627" cy="180.39537700115864" r="3.4" fill="#fff"/><path d="M726.7119400994627,194.39537700115864 a6 6 0 0 1 12 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="741.7119400994627" cy="180.39537700115864" r="3.4" fill="#fff"/><path d="M735.7119400994627,194.39537700115864 a6 6 0 0 1 12 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="760.7119400994627" y="183.39537700115864" font-size="15" fill="#eef1f8" text-anchor="start" font-weight="700">Association</text>
+<text x="760.7119400994627" y="201.39537700115864" font-size="12" fill="#a2abc0" text-anchor="start">members · decisions</text>
+<g filter="url(#sh)"><circle cx="960" cy="236" r="52" fill="#a78bfa"/></g>
+<circle cx="960" cy="222" r="14" fill="#fff"/>
+<path d="M936,262 a24 20 0 0 1 48 0 z" fill="#fff"/>
+<text x="960" y="318" font-size="15" fill="#a78bfa" text-anchor="middle" font-weight="800">Me</text>
+<text x="908" y="437" font-size="12" fill="#a2abc0" text-anchor="end" font-weight="600">Houses abroad, each in its own currency</text>
+<rect x="920" y="420" width="52" height="24" rx="12" fill="#1b2434" stroke="#2f3d52"/>
+<text x="946" y="437" font-size="12" fill="#a2abc0" text-anchor="middle" font-weight="700">EUR</text>
+<rect x="980" y="420" width="52" height="24" rx="12" fill="#1b2434" stroke="#2f3d52"/>
+<text x="1006" y="437" font-size="12" fill="#a2abc0" text-anchor="middle" font-weight="700">GBP</text>
+<rect x="1040" y="420" width="52" height="24" rx="12" fill="#1b2434" stroke="#2f3d52"/>
+<text x="1066" y="437" font-size="12" fill="#a2abc0" text-anchor="middle" font-weight="700">USD</text>
+<rect x="1100" y="420" width="52" height="24" rx="12" fill="#1b2434" stroke="#2f3d52"/>
+<text x="1126" y="437" font-size="12" fill="#a2abc0" text-anchor="middle" font-weight="700">CHF</text>
+</g></svg>

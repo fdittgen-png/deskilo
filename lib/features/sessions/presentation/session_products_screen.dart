@@ -10,16 +10,15 @@ import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
-import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/kit/page_title.dart';
+import '../../../core/ui/kit/master_list_page.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../providers/session_product_providers.dart';
 import 'session_product_sheet.dart';
 import 'session_product_words.dart';
+import 'session_refused_text.dart';
+import 'widgets/session_setup_grid.dart';
 
 class SessionProductsScreen extends ConsumerWidget {
   const SessionProductsScreen({super.key});
@@ -28,39 +27,22 @@ class SessionProductsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final workspace = ref.watch(currentWorkspaceProvider).value;
-    return Scaffold(
-      appBar: AppBar(
-        title: PageTitle(l10n.sessionProductsTitle),
-        actions: [HelpDot(l10n.sessionProductsTitle, anchor: HelpAnchor.sessionProducts)],
+    return MasterListPage(
+      title: l10n.sessionProductsTitle,
+      intro: l10n.sessionProductsSubtitle,
+      actions: [HelpDot(l10n.sessionProductsTitle, anchor: HelpAnchor.sessionProducts)],
+      create: ListNew(
+        key: const ValueKey('session-product-add'),
+        label: l10n.sessionProductAdd,
+        onPressed: workspace == null ? null : () => SessionProductSheet.open(context, ref, workspace.id, workspace.currencyCode, null),
       ),
-      floatingActionButton: workspace == null
-          ? null
-          : FloatingActionButton.extended(
-              key: const ValueKey('session-product-add'),
-              onPressed: () => SessionProductSheet.open(context, ref, workspace.id, workspace.currencyCode, null),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.sessionProductAdd),
-            ),
-      body: workspace == null
+      table: workspace == null
           ? const SizedBox.shrink()
           : SingleChildScrollView(
-              padding: AppSpacing.gutterAll,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(l10n.sessionProductsSubtitle),
-                      const FormGap(),
-                      AsyncReadBody<List<SessionProduct>>.part(
-                        value: ref.watch(sessionProductsProvider(workspace.id)),
-                        onRetry: () => ref.invalidate(sessionProductsProvider(workspace.id)),
-                        data: (all) => _Products(workspaceId: workspace.id, currency: workspace.currencyCode, all: all),
-                      ),
-                    ],
-                  ),
-                ),
+              child: AsyncReadBody<List<SessionProduct>>.part(
+                value: ref.watch(sessionProductsProvider(workspace.id)),
+                onRetry: () => ref.invalidate(sessionProductsProvider(workspace.id)),
+                data: (all) => _Products(workspaceId: workspace.id, currency: workspace.currencyCode, all: all),
               ),
             ),
     );
@@ -107,24 +89,21 @@ class _Products extends ConsumerWidget {
                 icon: const Icon(Icons.archive_outlined),
                 onPressed: () => setActive(p, active: false),
               )
-            : TextButton(
+            : IconButton(
                 key: ValueKey('session-product-restore-${p.id}'),
                 onPressed: () => setActive(p, active: true),
-                child: Text(l10n.sessionRestore),
+                tooltip: l10n.sessionRestore,
+                icon: const Icon(Icons.unarchive_outlined),
               ),
       ),
     );
     final archived = [for (final p in all) if (!p.active) p];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
+    return SessionSetupGrid(
+      active: [
         for (final p in all) if (p.active) card(p),
-        if (archived.isNotEmpty) ...[
-          const FormGap.large(),
-          Text(l10n.sessionRetiredSection, style: Theme.of(context).textTheme.titleSmall),
-          const FormGap.small(),
-          for (final p in archived) card(p),
-        ],
+      ],
+      retired: [
+        for (final p in archived) card(p),
       ],
     );
   }

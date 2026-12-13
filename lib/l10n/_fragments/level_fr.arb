@@ -13,7 +13,7 @@
   "@bookingNotAllowedError": {
     "description": "Refusal when the member does not hold makeReservations (#3269)"
   },
-  "bookingOnePlace": "Vous avez déjà une réservation sur cette période — une place à la fois.",
+  "bookingSimultaneousLimit": "{count, plural, one{Vous pouvez détenir {count} réservation à la fois, et vous l’avez déjà sur cette période.} other{Vous pouvez détenir {count} réservations en même temps, et vous en avez déjà {count} sur cette période.}}",
   "bookingCheckedInElsewhere": "Vous êtes pointé ailleurs — partez d'abord là-bas.",
   "spaceNotWholeBookable": "Cet espace n'est pas configuré pour la réservation entière — le propriétaire active « Réservable en entier » dessus dans l'éditeur.",
   "levelFeatureOff": "Les réservations de bureau et de niveau sont désactivées dans les fonctionnalités.",
@@ -33,5 +33,6 @@
   "bookingSameDayError": "Une réservation se termine le jour où elle commence — réservez le lendemain séparément.",
   "bookingMembershipPaused": "Votre adhésion est suspendue — un administrateur la réactive dans Membres.",
   "bookingNotAMember": "Vous n'êtes plus membre de cet espace — demandez une invitation à un administrateur.",
-  "levelPriceLine": "{price} / Prix par demi-journée"
+  "levelPriceLine": "{price} / Prix par demi-journée",
+  "eventSpaceReservationRequested": "{actor} demande à réserver tout l'espace {place}"
 }

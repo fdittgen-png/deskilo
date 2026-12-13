@@ -11,14 +11,20 @@ import 'literal_ratchet.dart';
 /// Ceilings (the measure of 2026-11-10; `Colors.` is transparent and friends).
 const Map<String, int> _ceilings = {
   'Color(0x': 0,
-  'Colors.': 6,
+  'Colors.': 0,
   'BorderRadius.circular(<number>)': 0,
   'TextStyle(fontSize:': 0,
+  // #4921 S9 -- every duration is a MeMotion token (§5.5)
+  'Duration(<literal>)': 0,
 };
 
 void main() {
   test('Me presentation uses theme tokens, not literals (only falls)', () {
-    final files = handWrittenDartFiles('lib/features/me/presentation');
+    // #4921 -- the Me tokens are defined in kit/me_tokens.dart: the one file that holds Me's literal values.
+    final files = [
+      for (final f in handWrittenDartFiles('lib/features/me/presentation'))
+        if (!f.path.endsWith('kit/me_tokens.dart')) f,
+    ];
     final kinds = [
       LiteralKind('Color(0x', RegExp(r'\bColor\(0x')),
       LiteralKind('Colors.', RegExp(r'\bColors\.')),
@@ -27,6 +33,7 @@ void main() {
         RegExp(r'BorderRadius\.circular\(\s*[0-9]'),
       ),
       LiteralKind('TextStyle(fontSize:', RegExp(r'TextStyle\(\s*fontSize:')),
+      LiteralKind('Duration(<literal>)', RegExp(r'\bDuration\(\s*(?:milliseconds|seconds|microseconds|minutes):\s*[0-9]')),
     ];
     final counted = countLiterals(files, kinds);
     for (final k in kinds) {
