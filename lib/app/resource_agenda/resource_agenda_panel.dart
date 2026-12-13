@@ -49,9 +49,7 @@ class _PanelState extends ConsumerState<ResourceAgendaPanel> {
     }
     Navigator.pop(context);
     final chosen = id;
-    router.go(
-      '${Routes.reserve}?day=$date${chosen == null ? '' : '&resource=${places.reserved(chosen)}'}',
-    );
+    router.go('${Routes.reserve}?day=$date${chosen == null ? '' : '&resource=${places.reserved(chosen)}'}');
   }
 
   @override
@@ -64,83 +62,43 @@ class _PanelState extends ConsumerState<ResourceAgendaPanel> {
       from: WorkspaceTime.at(day.year, day.month, day.day).toUtc(),
       to: WorkspaceTime.at(day.year, day.month, day.day + 1).toUtc(),
     );
-    final sessions = ref
-        .watch(enabledFeaturesSyncProvider)
-        .contains(WorkspaceFeature.sessions);
+    final sessions = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessions);
     final perms = ref.watch(myPermissionsProvider);
-    final staff =
-        perms.contains(WorkspacePermission.manageServices) ||
-        perms.contains(WorkspacePermission.viewRoster);
+    final staff = perms.contains(WorkspacePermission.manageServices) || perms.contains(WorkspacePermission.viewRoster);
     final levels = ref.watch(levelsProvider);
     final bookings = ref.watch(reservationsForDayProvider(dayKeyOf(day)));
-    final rooms = sessions && staff
-        ? ref.watch(sessionRoomsProvider(w.id))
-        : null;
-    final plan = sessions && staff
-        ? ref.watch(sessionPlanWeekProvider(key))
-        : null;
+    final rooms = sessions && staff ? ref.watch(sessionRoomsProvider(w.id)) : null;
+    final plan = sessions && staff ? ref.watch(sessionPlanWeekProvider(key)) : null;
     final spans = sessions ? ref.watch(placeClassSpansProvider(key)) : null;
     final reads = <AsyncValue<Object?>?>[levels, bookings, rooms, plan, spans];
     final places = ResourceAgendaPlaces();
     final at = WorkspaceTime.at(day.year, day.month, day.day, 9);
-    for (final level in levels.value ?? const <Level>[]) {
-      // empty-ok: a failed read shows the "could not be loaded" line
+    for (final level in levels.value ?? const <Level>[]) { // empty-ok: a failed read shows the "could not be loaded" line
       final read = ref.watch(floorPlanProvider(level.id));
       reads.add(read);
       places.addLevel(level, read.value, at);
     }
-    for (final room in rooms?.value ?? const <SessionRoom>[]) {
-      // empty-ok: a failed read shows the "could not be loaded" line
+    for (final room in rooms?.value ?? const <SessionRoom>[]) { // empty-ok: a failed read shows the "could not be loaded" line
       places.addRoom(room);
     }
     final date = day.toIso8601String().split('T').first;
     return ListView(
       padding: AppSpacing.lgAll,
       children: [
-        ..._choice(
-          places,
-          day,
-          date,
-          sessions: sessions,
-          timetable: perms.contains(WorkspacePermission.manageServices),
-        ),
-        if (reads.any((r) => r?.isLoading ?? false))
-          const LinearProgressIndicator(),
+        ..._choice(places, day, date, sessions: sessions, timetable: perms.contains(WorkspacePermission.manageServices)),
+        if (reads.any((r) => r?.isLoading ?? false)) const LinearProgressIndicator(),
         if (reads.any((r) => r?.hasError ?? false))
-          const Text(
-            'Some resources could not be loaded. Availability is incomplete.',
-          ),
-        ..._bookingTiles(
-          places,
-          bookings.value ?? const [],
-        ), // empty-ok: a failed read shows the "could not be loaded" line
-        ..._sessionTiles(
-          places,
-          plan?.value ?? const [],
-          roster: perms.contains(WorkspacePermission.viewRoster),
-        ), // empty-ok: a failed read shows the "could not be loaded" line
-        ..._spanTiles(
-          places,
-          spans?.value ?? const [],
-          plan?.value ?? const [],
-          date,
-        ), // empty-ok: a failed read shows the "could not be loaded" line
+          const Text('Some resources could not be loaded. Availability is incomplete.'),
+        ..._bookingTiles(places, bookings.value ?? const []), // empty-ok: a failed read shows the "could not be loaded" line
+        ..._sessionTiles(places, plan?.value ?? const [], roster: perms.contains(WorkspacePermission.viewRoster)), // empty-ok: a failed read shows the "could not be loaded" line
+        ..._spanTiles(places, spans?.value ?? const [], plan?.value ?? const [], date), // empty-ok: a failed read shows the "could not be loaded" line
       ],
     );
   }
 
   /// The heading, the place chosen and the ways out: reserve it, its classes, the timetable.
-  List<Widget> _choice(
-    ResourceAgendaPlaces places,
-    DateTime day,
-    String date, {
-    required bool sessions,
-    required bool timetable,
-  }) => [
-    ListTile(
-      title: Text('Resource agenda · ${dayKeyOf(day)}'),
-      trailing: const CloseButton(),
-    ),
+  List<Widget> _choice(ResourceAgendaPlaces places, DateTime day, String date, {required bool sessions, required bool timetable}) => [
+    ListTile(title: Text('Resource agenda · ${dayKeyOf(day)}'), trailing: const CloseButton()),
     DropdownButtonFormField<String>(
       key: const ValueKey('resource-agenda-resource'),
       isExpanded: true,
@@ -148,8 +106,7 @@ class _PanelState extends ConsumerState<ResourceAgendaPanel> {
       decoration: const InputDecoration(labelText: 'Place or class room'),
       items: [
         const DropdownMenuItem(value: '', child: Text('All resources')),
-        for (final n in places.names.keys)
-          DropdownMenuItem(value: n, child: Text(places.label(n))),
+        for (final n in places.names.keys) DropdownMenuItem(value: n, child: Text(places.label(n))),
       ],
       onChanged: (v) => setState(() => id = v == '' ? null : v),
     ),
@@ -158,9 +115,7 @@ class _PanelState extends ConsumerState<ResourceAgendaPanel> {
       children: [
         FilledButton(
           key: const ValueKey('resource-agenda-go'),
-          onPressed: id != null && places.target(id) == null
-              ? null
-              : () => _reserve(places, date),
+          onPressed: id != null && places.target(id) == null ? null : () => _reserve(places, date),
           child: const Text('Reserve'),
         ),
         if (sessions)
@@ -179,10 +134,7 @@ class _PanelState extends ConsumerState<ResourceAgendaPanel> {
     ),
   ];
 
-  Iterable<Widget> _bookingTiles(
-    ResourceAgendaPlaces places,
-    List<Reservation> bookings,
-  ) sync* {
+  Iterable<Widget> _bookingTiles(ResourceAgendaPlaces places, List<Reservation> bookings) sync* {
     for (final b in bookings) {
       final place = b.seatId ?? b.deskId ?? b.officeId ?? b.levelId;
       if (!b.held || !places.matches(id, place)) continue;
@@ -196,56 +148,32 @@ class _PanelState extends ConsumerState<ResourceAgendaPanel> {
     }
   }
 
-  Iterable<Widget> _sessionTiles(
-    ResourceAgendaPlaces places,
-    List<PlannedSession> plan, {
-    required bool roster,
-  }) sync* {
+  Iterable<Widget> _sessionTiles(ResourceAgendaPlaces places, List<PlannedSession> plan, {required bool roster}) sync* {
     for (final s in plan) {
-      if (s.state.isOff ||
-          !places.matches(
-            id,
-            s.roomId == null ? null : places.parent[s.roomId] ?? s.roomId,
-          )) {
+      if (s.state.isOff || !places.matches(id, s.roomId == null ? null : places.parent[s.roomId] ?? s.roomId)) {
         continue;
       }
       yield ListTile(
         key: ValueKey('resource-agenda-session-${s.id}'),
         leading: const Icon(Icons.groups_outlined),
         title: Text(s.serviceName),
-        subtitle: Text(
-          '${time(s.startsAt)} – ${time(s.endsAt)} · ${places.names[s.roomId] ?? "—"}',
-        ),
-        onTap: () => _jump(
-          roster ? Routes.sessionRosterOf(s.id) : Routes.sessionTimetable,
-        ),
+        subtitle: Text('${time(s.startsAt)} – ${time(s.endsAt)} · ${places.names[s.roomId] ?? "—"}'),
+        onTap: () => _jump(roster ? Routes.sessionRosterOf(s.id) : Routes.sessionTimetable),
       );
     }
   }
 
-  Iterable<Widget> _spanTiles(
-    ResourceAgendaPlaces places,
-    List<PlaceClassSpan> spans,
-    List<PlannedSession> plan,
-    String date,
-  ) sync* {
+  Iterable<Widget> _spanTiles(ResourceAgendaPlaces places, List<PlaceClassSpan> spans, List<PlannedSession> plan, String date) sync* {
     for (final span in spans) {
       final planned = plan.any(
-        (s) =>
-            places.parent[s.roomId] == span.placeId &&
-            s.serviceName == span.title &&
-            span.overlaps(s.startsAt, s.endsAt),
+        (s) => places.parent[s.roomId] == span.placeId && s.serviceName == span.title && span.overlaps(s.startsAt, s.endsAt),
       );
       if (!places.matches(id, span.placeId) || planned) continue;
       yield ListTile(
-        key: ValueKey(
-          'resource-agenda-span-${span.placeId}-${span.startsAt.toIso8601String()}',
-        ),
+        key: ValueKey('resource-agenda-span-${span.placeId}-${span.startsAt.toIso8601String()}'),
         leading: const Icon(Icons.groups_outlined),
         title: Text(span.title),
-        subtitle: Text(
-          '${time(span.startsAt)} – ${time(span.endsAt)} · ${places.names[span.placeId] ?? "—"}',
-        ),
+        subtitle: Text('${time(span.startsAt)} – ${time(span.endsAt)} · ${places.names[span.placeId] ?? "—"}'),
         onTap: () => _jump('${Routes.sessionBooking}?day=$date'),
       );
     }

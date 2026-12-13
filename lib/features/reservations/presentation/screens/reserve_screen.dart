@@ -15,7 +15,6 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../plan/domain/half_day_windows.dart';
-import '../../../plan/providers/floor_plan_providers.dart';
 import '../../../plan/providers/plan_focus_controller.dart';
 import '../../../workspace/domain/booking_granularity.dart';
 import '../../../workspace/domain/workspace_availability.dart';
@@ -306,33 +305,20 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
   /// always taken the highlight parameters; the hub simply never passed
   /// them, because the Plan tab owned the jump.
   Future<void> _locate(String id) async {
+    final PlanFocus? target;
     try {
-      final levels = await ref.read(levelsProvider.future);
-      for (final l in levels) {
-        if (!mounted) return;
-        if (l.id == id) {
-          _applyFocus(PlanFocus(levelId: id, wholeLevel: true));
-          return;
-        }
-        final p = await ref.read(floorPlanProvider(l.id).future);
-        if (!mounted) return;
-        final target = PlanFocus(
-          levelId: l.id,
-          seatId: p.seats.any((s) => s.id == id) ? id : null,
-          deskId: p.desks.any((s) => s.id == id) ? id : null,
-          officeId: p.offices.any((s) => s.id == id) ? id : null,
-        );
-        if (target.seatId != null || target.deskId != null || target.officeId != null) {
-          _applyFocus(target);
-          return;
-        }
-      }
+      target = await ref.read(planFocusControllerProvider.notifier).focusOn(id);
     } on Object catch (e, st) {
       TraceLogger.instance.error('reserve', 'Resource location failed', error: e, stackTrace: st);
       if (mounted) AppSnack.error(context, context.l10n.reserveLocateFailed);
       return;
     }
-    if (mounted) AppSnack.error(context, context.l10n.reserveLocateNotOnPlan);
+    if (!mounted) return;
+    if (target == null) {
+      AppSnack.error(context, context.l10n.reserveLocateNotOnPlan);
+      return;
+    }
+    _applyFocus(target);
   }
 
   void _applyFocus(PlanFocus focus) {
