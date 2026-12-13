@@ -7475,6 +7475,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get calendarDeskNew => 'Neue Buchung';
 
   @override
+  String get calendarDeskNoLevel => 'Ohne Ebene';
+
+  @override
   String get calendarDeskRangeLabel => 'Zeitraum';
 
   @override
