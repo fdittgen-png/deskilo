@@ -211,10 +211,10 @@ void main() {
       testWidgets('taking goods out is offered only when its feature is on, and loses what was taken', (tester) async {
         final w = _World();
         await _open(tester, w, size);
-        expect(find.byKey(const ValueKey('stock-takeout-open')), findsNothing);
+        expect(find.byKey(const ValueKey('stock-transfers-more')), findsNothing);
 
         await _open(tester, w, size, takeOut: true);
-        await tester.tap(find.byKey(const ValueKey('stock-takeout-open')));
+        await _choose(tester, 'stock-transfers-more', _en.stockTakeOutOpen);
         await _settle(tester);
         await tester.tap(find.text(_en.stockTakeOutLoss));
         await _settle(tester);
@@ -233,7 +233,7 @@ void main() {
       testWidgets('a loss that does not say why is refused under its field and moves nothing; with its cause it is taken', (tester) async {
         final w = _World();
         await _open(tester, w, size, takeOut: true);
-        await tester.tap(find.byKey(const ValueKey('stock-takeout-open')));
+        await _choose(tester, 'stock-transfers-more', _en.stockTakeOutOpen);
         await _settle(tester);
         expect(find.byKey(const ValueKey('stock-move-cause')), findsNothing, reason: 'goods the business uses are asked no cause');
         await tester.tap(find.text(_en.stockTakeOutLoss));
@@ -258,7 +258,7 @@ void main() {
       testWidgets('goods used by the business are taken out without a cause', (tester) async {
         final w = _World();
         await _open(tester, w, size, takeOut: true);
-        await tester.tap(find.byKey(const ValueKey('stock-takeout-open')));
+        await _choose(tester, 'stock-transfers-more', _en.stockTakeOutOpen);
         await _settle(tester);
         await _choose(tester, 'stock-move-item', 'Coffee beans');
         await _choose(tester, 'stock-move-from', 'MAIN · Main store');
@@ -272,7 +272,7 @@ void main() {
       testWidgets('in French, half a kilo typed as 0,5 is taken out exactly', (tester) async {
         final w = _World();
         await _open(tester, w, size, takeOut: true, format: const AppFormat(locale: 'fr_FR', currencyCode: 'EUR'));
-        await tester.tap(find.byKey(const ValueKey('stock-takeout-open')));
+        await _choose(tester, 'stock-transfers-more', _en.stockTakeOutOpen);
         await _settle(tester);
         await tester.tap(find.text(_en.stockTakeOutLoss));
         await _settle(tester);
@@ -291,7 +291,7 @@ void main() {
         await _open(tester, w, size, held: {WorkspacePermission.viewStock}, takeOut: true);
         expect(find.byKey(const ValueKey('stock-transfer-demo-transfer-1')), findsOneWidget);
         expect(find.byKey(const ValueKey('stock-move-open')), findsNothing);
-        expect(find.byKey(const ValueKey('stock-takeout-open')), findsNothing);
+        expect(find.byKey(const ValueKey('stock-transfers-more')), findsNothing);
         expect(find.byKey(const ValueKey('stock-transfer-receive-demo-transfer-1')), findsNothing);
       });
     });
