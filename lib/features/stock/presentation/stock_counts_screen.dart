@@ -255,7 +255,8 @@ class _Decisions extends ConsumerWidget {
       spacing: AppSpacing.sm,
       children: [
         if (decisions.contains(StockCountDecision.apply))
-          FilledButton(
+          // tonal: the page's one filled action is "Count" in its bar
+          FilledButton.tonal(
             key: ValueKey('stock-count-apply-$id'),
             onPressed: () => _decide(context, ref, StockCountDecision.apply),
             child: Text(l10n.stockCountsApply),

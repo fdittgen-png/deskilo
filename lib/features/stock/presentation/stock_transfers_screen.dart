@@ -218,7 +218,8 @@ class _ReceiveButton extends StatelessWidget {
   final VoidCallback onPressed;
 
   @override
-  Widget build(BuildContext context) => FilledButton(
+  // outlined: the page's one filled action is "Move goods" in its bar
+  Widget build(BuildContext context) => OutlinedButton(
     key: ValueKey('stock-transfer-receive-${transfer.id}'),
     onPressed: onPressed,
     child: Text(context.l10n.stockTransferReceive),
