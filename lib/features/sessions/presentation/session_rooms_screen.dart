@@ -101,11 +101,8 @@ abstract final class _Editor {
         onSubmit: () async {
           final problem = await commands.saveRoom(
             workspaceId,
+            (name: fields.text('roomName'), kind: fields.text('roomKind'), capacity: capacity()!, place: place),
             id: room?.id,
-            name: fields.text('roomName'),
-            kind: fields.text('roomKind'),
-            capacity: capacity()!,
-            place: place,
             expectedRevision: room?.revision,
           );
           scope.invalidate(sessionRoomsProvider(workspaceId));

@@ -35,16 +35,16 @@ void main() {
   group('the repository', () {
     test('a room moves its revision on at each change, and a change over an older one is refused as changed', () async {
       final repo = fresh();
-      final room = await repo.saveRoom('ws-1', name: 'Studio', capacity: 10);
+      final room = await repo.saveRoom('ws-1', (name: 'Studio', kind: '', capacity: 10, place: null));
       expect(room.revision, 1);
-      final kept = await repo.saveRoom('ws-1', id: room.id, name: 'Studio', capacity: 12, expectedRevision: 1);
+      final kept = await repo.saveRoom('ws-1', (name: 'Studio', kind: '', capacity: 12, place: null), id: room.id, expectedRevision: 1);
       expect(kept.revision, 2);
       await expectLater(
-        repo.saveRoom('ws-1', id: room.id, name: 'Studio', capacity: 3, expectedRevision: 1),
+        repo.saveRoom('ws-1', (name: 'Studio', kind: '', capacity: 3, place: null), id: room.id, expectedRevision: 1),
         throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dko05)),
       );
       expect((await repo.rooms('ws-1')).single.capacity, 12, reason: 'the other manager\'s change stays');
-      expect((await repo.saveRoom('ws-1', id: room.id, name: 'Studio', capacity: 4)).revision, 3, reason: 'no revision: as before');
+      expect((await repo.saveRoom('ws-1', (name: 'Studio', kind: '', capacity: 4, place: null), id: room.id)).revision, 3, reason: 'no revision: as before');
     });
 
     test('a practitioner the same way', () async {
@@ -62,9 +62,9 @@ void main() {
   test('the commands name a change since it was read', () async {
     final repo = fresh();
     final commands = SessionResourceCommands(repo, const SystemClock());
-    final room = await repo.saveRoom('ws-1', name: 'Studio', capacity: 10);
-    await repo.saveRoom('ws-1', id: room.id, name: 'Studio', capacity: 11);
-    final refused = await commands.saveRoom('ws-1', id: room.id, name: 'Studio', capacity: 9, expectedRevision: room.revision);
+    final room = await repo.saveRoom('ws-1', (name: 'Studio', kind: '', capacity: 10, place: null));
+    await repo.saveRoom('ws-1', (name: 'Studio', kind: '', capacity: 11, place: null), id: room.id);
+    final refused = await commands.saveRoom('ws-1', (name: 'Studio', kind: '', capacity: 9, place: null), id: room.id, expectedRevision: room.revision);
     expect(refused?.reason, SessionResourceProblem.changed);
   });
 
@@ -74,7 +74,7 @@ void main() {
     addTearDown(tester.view.reset);
     final money = DemoMoney();
     final resources = fresh();
-    final room = await resources.saveRoom('ws-1', name: 'Studio A', capacity: 10);
+    final room = await resources.saveRoom('ws-1', (name: 'Studio A', kind: '', capacity: 10, place: null));
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -91,7 +91,7 @@ void main() {
     await tester.tap(find.byKey(ValueKey('session-room-open-${room.id}')));
     await _frames(tester);
     // another manager saves the room while this sheet is open
-    await resources.saveRoom('ws-1', id: room.id, name: 'Studio A', capacity: 20);
+    await resources.saveRoom('ws-1', (name: 'Studio A', kind: '', capacity: 20, place: null), id: room.id);
     await tester.enterText(find.byKey(const ValueKey('session-room-capacity')), '14');
     await tester.ensureVisible(find.byKey(const ValueKey('session-room-save')));
     await tester.tap(find.byKey(const ValueKey('session-room-save')));

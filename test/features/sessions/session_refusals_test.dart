@@ -33,12 +33,9 @@ class _Resources extends Fake implements SessionResourceRepository {
 
   @override
   Future<SessionRoom> saveRoom(
-    String workspaceId, {
+    String workspaceId,
+    RoomDraft room, {
     String? id,
-    required String name,
-    String kind = '',
-    int capacity = 1,
-    RoomPlace? place,
     int? expectedRevision,
   }) => Future.error(error);
 }
@@ -127,7 +124,7 @@ void main() {
     final refused = await SessionResourceCommands(
       _Resources(_unique('session_rooms_name_key')),
       FixedClock(DateTime.utc(2026, 5, 13)),
-    ).saveRoom('ws-1', name: 'Studio A', capacity: 10);
+    ).saveRoom('ws-1', (name: 'Studio A', kind: '', capacity: 10, place: null));
     expect(
       sessionResourceRefusalText(
         _en,
