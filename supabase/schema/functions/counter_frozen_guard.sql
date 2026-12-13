@@ -40,8 +40,8 @@ begin
     if tg_op = 'DELETE' then
       raise exception 'a tender is never deleted' using errcode = 'DKL03';
     end if;
-    v_old := to_jsonb(old) - v_sys - array['state', 'provider_ref', 'reconciliation', 'resolved_at', 'resolved_by_member_id'];
-    v_new := to_jsonb(new) - v_sys - array['state', 'provider_ref', 'reconciliation', 'resolved_at', 'resolved_by_member_id'];
+    v_old := to_jsonb(old) - v_sys - array['state', 'provider_ref', 'reconciliation', 'resolved_at', 'resolved_by_member_id', 'authorized_minor'];
+    v_new := to_jsonb(new) - v_sys - array['state', 'provider_ref', 'reconciliation', 'resolved_at', 'resolved_by_member_id', 'authorized_minor'];
     if v_old is distinct from v_new then
       raise exception 'what a tender is for and how much is never edited' using errcode = 'DKL03';
     end if;
