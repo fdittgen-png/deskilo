@@ -3743,9 +3743,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biEditorChangeFigure => 'Cambiar';
 
   @override
-  String get biEditorChooseFigure => 'Elegir una cifra';
-
-  @override
   String get biEditorClose => 'Cerrar el editor';
 
   @override

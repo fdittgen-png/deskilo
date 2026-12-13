@@ -1689,10 +1689,6 @@
   "@biEditorChangeFigure": {
     "description": "#2580 BI report editor"
   },
-  "biEditorChooseFigure": "Scelga un indicatore",
-  "@biEditorChooseFigure": {
-    "description": "#2580 BI report editor"
-  },
   "biEditorClose": "Chiuda l’editor",
   "@biEditorClose": {
     "description": "#2580 BI report editor"

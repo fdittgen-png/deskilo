@@ -5923,12 +5923,6 @@ abstract class AppLocalizations {
   /// #2580 BI report editor
   ///
   /// In en, this message translates to:
-  /// **'Choose a figure'**
-  String get biEditorChooseFigure;
-
-  /// #2580 BI report editor
-  ///
-  /// In en, this message translates to:
   /// **'Close the editor'**
   String get biEditorClose;
 
