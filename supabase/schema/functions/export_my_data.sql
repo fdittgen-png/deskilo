@@ -183,6 +183,18 @@ begin
                                      from public.tax_exemption_certificates c
                                     where c.workspace_id = p_workspace_id
                                       and c.member_id = v_me.id)
+  ) || jsonb_build_object(
+    -- #4997 -- their consent to be listed as a teacher in the class directory, without the account id
+    'class_teacher_opt_ins', (select coalesce(jsonb_agg(jsonb_build_object(
+                                 'workspace_id', t.workspace_id, 'practitioner_id', t.practitioner_id,
+                                 'member_id', t.member_id)), '[]'::jsonb)
+                                from public.class_teacher_opt_ins t
+                               where t.workspace_id = p_workspace_id and t.account_id = auth.uid()),
+    -- #4997 -- that a guest key links them to this business's guest record: the key itself never leaves
+    'class_guest_keys', (select coalesce(jsonb_agg(jsonb_build_object(
+                            'workspace_id', g.workspace_id, 'member_id', g.member_id, 'has_key', true)), '[]'::jsonb)
+                           from public.class_guest_keys g
+                          where g.workspace_id = p_workspace_id and g.account_id = auth.uid())
   );
 end;
 $function$
