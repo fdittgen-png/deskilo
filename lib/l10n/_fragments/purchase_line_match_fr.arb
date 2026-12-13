@@ -1,0 +1,22 @@
+{
+  "purchaseMatchTitle": "Comparaison avec la commande",
+  "purchaseMatchLine": "Commandé {ordered} · accepté {accepted} · déjà facturé {billed} · cette facture {proposed}",
+  "purchaseMatchUnmatched": "{quantity} non couvert par des marchandises acceptées · {amount} HT d'exposition",
+  "purchaseMatchPrice": "Le prix diffère de la commande de {amount} HT",
+  "purchaseMatchPending": "D'autres factures en attente d'approbation facturent aussi {quantity}",
+  "purchaseMatchOk": "Chaque ligne est couverte par les marchandises acceptées, aux prix commandés.",
+  "purchaseMatchExposure": "Exposition HT de cette facture : {amount}",
+  "purchaseMatchWhole": "Cette facture n'est comparée à aucune commande : {reason}.",
+  "purchaseMatchNotCompared": "{line} n'est pas comparé : {reason}.",
+  "purchaseMatchSkipNoOrder": "elle ne porte sur aucune commande",
+  "purchaseMatchSkipOtherCurrency": "elle est dans une autre devise que la commande, ce qui n'est pas encore pris en charge",
+  "purchaseMatchSkipAdvance": "c'est un acompte ou un dépôt",
+  "purchaseMatchSkipNotOnOrder": "la commande n'a pas cette ligne (un service, du fret ou un autre frais)",
+  "purchaseMatchSkipUnit": "son unité n'a pas de conversion exacte vers celle de la ligne de commande",
+  "purchaseMatchOrder": "Commande {reference}",
+  "purchaseMatchDelivery": "Livraison du {date}",
+  "purchaseMatchBillApproved": "Facture approuvée {reference}",
+  "purchaseMatchBillPending": "Facture en attente d'approbation {reference}",
+  "purchaseMatchChanged": "Une autre facture a été approuvée entre-temps pour les mêmes marchandises. Revoyez la comparaison avant d'approuver.",
+  "purchaseMatchReadFailed": "La comparaison avec la commande n'a pas pu être lue."
+}

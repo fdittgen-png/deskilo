@@ -1,0 +1,22 @@
+{
+  "purchaseMatchTitle": "Comparación con el pedido",
+  "purchaseMatchLine": "Pedido {ordered} · aceptado {accepted} · ya facturado {billed} · esta factura {proposed}",
+  "purchaseMatchUnmatched": "{quantity} sin mercancía aceptada · {amount} netos de exposición",
+  "purchaseMatchPrice": "El precio difiere del pedido en {amount} netos",
+  "purchaseMatchPending": "Otras facturas pendientes de aprobación también cargan {quantity}",
+  "purchaseMatchOk": "Cada línea está cubierta por la mercancía aceptada, a los precios del pedido.",
+  "purchaseMatchExposure": "Exposición neta de esta factura: {amount}",
+  "purchaseMatchWhole": "Esta factura no se compara con un pedido: {reason}.",
+  "purchaseMatchNotCompared": "{line} no se compara: {reason}.",
+  "purchaseMatchSkipNoOrder": "no corresponde a ningún pedido",
+  "purchaseMatchSkipOtherCurrency": "está en otra moneda que el pedido, lo que aún no se admite",
+  "purchaseMatchSkipAdvance": "es un anticipo o un depósito",
+  "purchaseMatchSkipNotOnOrder": "el pedido no tiene esa línea (un servicio, un flete u otro cargo)",
+  "purchaseMatchSkipUnit": "su unidad no tiene una conversión exacta a la de la línea del pedido",
+  "purchaseMatchOrder": "Pedido {reference}",
+  "purchaseMatchDelivery": "Entrega del {date}",
+  "purchaseMatchBillApproved": "Factura aprobada {reference}",
+  "purchaseMatchBillPending": "Factura pendiente de aprobación {reference}",
+  "purchaseMatchChanged": "Mientras tanto se aprobó otra factura por la misma mercancía. Revise de nuevo la comparación antes de aprobar.",
+  "purchaseMatchReadFailed": "No se pudo leer la comparación con el pedido."
+}
