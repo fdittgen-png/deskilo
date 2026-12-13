@@ -12874,6 +12874,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventSessionCalledOff => 'A session you booked was called off';
 
   @override
+  String get eventSessionMoved =>
+      'A session you booked has moved: your place stays yours';
+
+  @override
   String get eventSessionPaidBack => 'what paid for it comes back to you';
 
   @override
@@ -13045,6 +13049,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Session called off';
+
+  @override
+  String get eventTypeSessionMoved => 'Session moved';
 
   @override
   String get eventTypeSessionPlaceOffered => 'Place from the waiting list';
@@ -34464,6 +34471,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.';
 
   @override
+  String get refusalSessionBookedMoveRemoved =>
+      'A class taken off the timetable cannot move with the people booked: keep it or cancel it for them.';
+
+  @override
+  String get refusalSessionBookedUnknown =>
+      'A booked class is kept, moved or cancelled: choose one of the three.';
+
+  @override
   String get refusalSessionBookingClash =>
       'This person is booked in another session at that time.';
 
@@ -38202,6 +38217,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionPlannerBackToDraft => 'Back to the draft';
+
+  @override
+  String get sessionPlannerBookedCalledOffBody =>
+      'Cancelled for the people booked, each paid back what their place cost:';
+
+  @override
+  String get sessionPlannerBookedCancel => 'Cancel it for the people booked';
+
+  @override
+  String get sessionPlannerBookedKeep => 'Keep the class as it was';
+
+  @override
+  String get sessionPlannerBookedMove => 'Move it with the people booked';
+
+  @override
+  String get sessionPlannerBookedMovedBody =>
+      'Moved with the people booked, who keep their place:';
+
+  @override
+  String get sessionPlannerBookedNotNotified =>
+      'Members are not notified: notices are off.';
+
+  @override
+  String get sessionPlannerBookedQuestion =>
+      'Somebody booked this class. What becomes of them?';
+
+  @override
+  String get sessionPlannerBookedTitle => 'The booked classes';
 
   @override
   String get sessionPlannerCancelDate => 'Cancel this date';

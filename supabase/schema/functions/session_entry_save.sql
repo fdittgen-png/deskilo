@@ -12,8 +12,10 @@ declare
   v_result jsonb;
 begin
   perform public.session_timetable_guard(p_workspace_id);
-  if coalesce(p_booked, 'keep') <> 'keep' then
-    raise exception 'moving or cancelling booked sessions comes with their notices' using errcode = 'DKO06';
+  -- #3636 what becomes of the booked sessions the change touches: keep, move with it, or cancel (the people booked
+  -- are told while the session notices are on)
+  if coalesce(p_booked, 'keep') not in ('keep', 'move', 'cancel') then
+    raise exception 'a booked session is kept, moved or cancelled' using errcode = 'DKO01', detail = 'booked_unknown';
   end if;
   if p_entry_id is not null then
     perform pg_advisory_xact_lock(hashtextextended('session_entry:' || p_entry_id::text, 0));
@@ -84,7 +86,7 @@ begin
     returning * into e;
   end if;
 
-  v_result := public.session_generate(e.id, public.session_horizon(p_workspace_id));
+  v_result := public.session_generate(e.id, public.session_horizon(p_workspace_id), coalesce(p_booked, 'keep'));
   return jsonb_build_object('entry_id', e.id, 'revision', e.revision, 'sessions', v_result);
 end;
 $function$

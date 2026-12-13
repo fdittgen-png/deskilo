@@ -1,0 +1,14 @@
+{
+  "eventTypeSessionMoved": "Séance déplacée",
+  "eventSessionMoved": "Une séance que vous avez réservée a été déplacée : votre place reste la vôtre",
+  "sessionPlannerBookedQuestion": "Quelqu’un a réservé ce cours. Que devient sa réservation ?",
+  "sessionPlannerBookedKeep": "Garder le cours tel quel",
+  "sessionPlannerBookedMove": "Le déplacer avec les personnes inscrites",
+  "sessionPlannerBookedCancel": "L’annuler pour les personnes inscrites",
+  "sessionPlannerBookedTitle": "Les cours réservés",
+  "sessionPlannerBookedMovedBody": "Déplacés avec les personnes inscrites, qui gardent leur place :",
+  "sessionPlannerBookedCalledOffBody": "Annulés pour les personnes inscrites, chacune remboursée de ce que sa place a coûté :",
+  "refusalSessionBookedMoveRemoved": "Un cours retiré du planning ne peut pas être déplacé avec les personnes inscrites : gardez-le ou annulez-le pour elles.",
+  "refusalSessionBookedUnknown": "Un cours réservé est gardé, déplacé ou annulé : choisissez l’une des trois réponses.",
+  "sessionPlannerBookedNotNotified": "Les membres ne sont pas prévenus : les avis sont désactivés."
+}

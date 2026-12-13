@@ -255,6 +255,17 @@ void main() {
     }
   });
 
+  // #4819 -- the head is single-currency (its foreign-bill example is Zurich's): no analysis of its month is left
+  // unknown for a mix of currencies.
+  test('no analysis of the head\'s month is unknown for a mix of currencies', () async {
+    final (container, _) = await _open(fixture, 'ws-1');
+    for (final module in biModules) {
+      if (demoServerOnlyAnalyses.contains(module.id)) continue;
+      final r = await container.read(biModuleResultProvider('ws-1', module.id, const BiQueryContext()).future);
+      expect(r.total.current.reasons, isNot(contains('currency_mix')), reason: module.id);
+    }
+  });
+
   group('every analysis of the catalogue has a Demo answer', () {
     for (final (name, id) in _spaces) {
       test('in $name', () async {

@@ -17086,6 +17086,10 @@
   "@eventSessionCalledOff": {
     "description": "#3639 the account entry: a session the person booked was called off"
   },
+  "eventSessionMoved": "A session you booked has moved: your place stays yours",
+  "@eventSessionMoved": {
+    "description": "#3636 the account entry: a session the person booked moved with its people (its new time follows)"
+  },
   "eventSessionPaidBack": "what paid for it comes back to you",
   "@eventSessionPaidBack": {
     "description": "#3639 after a called-off session: what paid for it comes back"
@@ -17330,6 +17334,10 @@
   "eventTypeSessionCalledOff": "Session called off",
   "@eventTypeSessionCalledOff": {
     "description": "#3639 the type of an account entry"
+  },
+  "eventTypeSessionMoved": "Session moved",
+  "@eventTypeSessionMoved": {
+    "description": "#3636 the type of an account entry: a booked session moved"
   },
   "eventTypeSessionPlaceOffered": "Place from the waiting list",
   "@eventTypeSessionPlaceOffered": {
@@ -45276,6 +45284,14 @@
   "@refusalSessionBookedChangeWaits": {
     "description": "#3631 a refusal of the timetable: refusalSessionBookedChangeWaits"
   },
+  "refusalSessionBookedMoveRemoved": "A class taken off the timetable cannot move with the people booked: keep it or cancel it for them.",
+  "@refusalSessionBookedMoveRemoved": {
+    "description": "#3636 a refusal of the planner: a class taken off the timetable cannot move with its people"
+  },
+  "refusalSessionBookedUnknown": "A booked class is kept, moved or cancelled: choose one of the three.",
+  "@refusalSessionBookedUnknown": {
+    "description": "#3636 a refusal of the planner: an answer for a booked class this server does not know"
+  },
   "refusalSessionBookingClash": "This person is booked in another session at that time.",
   "@refusalSessionBookingClash": {
     "description": "#3632 a session booking refused"
@@ -49869,6 +49885,38 @@
   "sessionPlannerBackToDraft": "Back to the draft",
   "@sessionPlannerBackToDraft": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerBookedCalledOffBody": "Cancelled for the people booked, each paid back what their place cost:",
+  "@sessionPlannerBookedCalledOffBody": {
+    "description": "#3636 the planner: after Publish, the booked dates cancelled for their people"
+  },
+  "sessionPlannerBookedCancel": "Cancel it for the people booked",
+  "@sessionPlannerBookedCancel": {
+    "description": "#3636 the planner: the booked class is cancelled for its people, who are paid back and told"
+  },
+  "sessionPlannerBookedKeep": "Keep the class as it was",
+  "@sessionPlannerBookedKeep": {
+    "description": "#3636 the planner: the booked class stays as it was"
+  },
+  "sessionPlannerBookedMove": "Move it with the people booked",
+  "@sessionPlannerBookedMove": {
+    "description": "#3636 the planner: the booked class follows the change, its people keep their place and are told"
+  },
+  "sessionPlannerBookedMovedBody": "Moved with the people booked, who keep their place:",
+  "@sessionPlannerBookedMovedBody": {
+    "description": "#3636 the planner: after Publish, the booked dates moved with their people"
+  },
+  "sessionPlannerBookedNotNotified": "Members are not notified: notices are off.",
+  "@sessionPlannerBookedNotNotified": {
+    "description": "#3636 the planner: after Publish, with the session notices off, the people moved or called off were not told"
+  },
+  "sessionPlannerBookedQuestion": "Somebody booked this class. What becomes of them?",
+  "@sessionPlannerBookedQuestion": {
+    "description": "#3636 the planner: the question a change to a booked class asks"
+  },
+  "sessionPlannerBookedTitle": "The booked classes",
+  "@sessionPlannerBookedTitle": {
+    "description": "#3636 the planner: after Publish, the title of what became of the booked classes"
   },
   "sessionPlannerCancelDate": "Cancel this date",
   "@sessionPlannerCancelDate": {

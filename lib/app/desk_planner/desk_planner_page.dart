@@ -326,6 +326,7 @@ class _Week extends ConsumerWidget {
       draft: editing.draft,
       words: words,
       published: plannerPublishedOn(read.sessions, visible, calendar.dateOf),
+      sessions: read.sessions,
       copy: (
         from: calendar.at(span.from.year, span.from.month, span.from.day - DateTime.daysPerWeek),
         to: calendar.at(span.from.year, span.from.month, span.from.day),

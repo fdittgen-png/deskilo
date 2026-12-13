@@ -5,7 +5,6 @@
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import '../../../time/calendar_days.dart';
 import '../../data/purchase_repository.dart';
 import 'demo_purchase_documents.dart';
 import 'demo_purchase_suppliers.dart';
@@ -236,28 +235,4 @@ void _seedSettledCleaning(
       ),
     ],
   );
-}
-
-/// A yearly software licence billed in Swiss francs, sent for approval
-/// with the rate it was entered at: the approver confirms the rate.
-void seedDemoForeignBill(FakePurchaseRepository purchases, DateTime today) {
-  final received = addCalendarDays(today, -5);
-  final licence = demoPurchaseDocument(
-    'demo-bill-licence-chf',
-    PurchaseKind.bill,
-    PurchaseState.draft,
-    demoMeta('CH-2026-118', received, dueOn: addCalendarDays(today, 25)),
-    [demoBought(1, 'Booking software, yearly licence', 48000, null)],
-    currency: 'CHF',
-  );
-  purchases
-    ..rememberRate(
-      licence.summary,
-      ExchangeRateEntry(
-        rate: ExactDecimal.parse('1.0657'),
-        rateDate: received,
-        source: 'tax_authority',
-      ),
-    )
-    ..addPendingBill(licence);
 }

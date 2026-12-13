@@ -19,6 +19,7 @@ class TimetableSessionPlan implements SessionPlanReader {
     required this.location,
     required this.serviceName,
     this.dateChanges,
+    this.bookedDates,
   });
 
   final SessionTimetableRepository timetable;
@@ -27,6 +28,9 @@ class TimetableSessionPlan implements SessionPlanReader {
 
   /// What became of the dates of an entry, by recurrence date (the timetable's exceptions).
   final Map<DateTime, DateChange> Function(String entryId)? dateChanges;
+
+  /// #3636 -- the dates of an entry somebody booked (one person each, in memory).
+  final Set<DateTime> Function(String entryId)? bookedDates;
 
   @override
   Future<List<PlannedSession>> sessions(String workspaceId, {required DateTime from, required DateTime to}) async {
@@ -88,6 +92,7 @@ class TimetableSessionPlan implements SessionPlanReader {
             capacity: entry.capacity,
             entryId: entry.id,
             recurrenceDate: o.recurrenceDate,
+            booked: (bookedDates?.call(entry.id) ?? const <DateTime>{}).contains(o.recurrenceDate) ? 1 : 0,
           ),
         );
       }

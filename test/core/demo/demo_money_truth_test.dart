@@ -8,6 +8,7 @@
 // added to the space's own figures.
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
+import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
@@ -65,20 +66,38 @@ void main() {
     });
   }
 
-  test('the main space\'s purchase figures do not add a Swiss-franc licence to euros', () async {
+  // #4819 -- the head is single-currency: its waiting purchases add up to a figure. The foreign bill is Zurich's,
+  // and there francs are never added to euros.
+  test('the main space\'s waiting purchases are all in euros and add up', () async {
     final container = ProviderContainer(overrides: demoOverrides(fixture));
     addTearDown(container.dispose);
     final workspace = fixture.workspaces.workspaces.first;
     await container.read(currentWorkspaceProvider.future);
     final purchases = await container.read(purchaseRepositoryProvider).fetchPurchases('ws-1');
-    final waiting = purchases.where((p) => p.state == PurchaseState.pending).toList();
-    expect(waiting.any((p) => p.currency == 'CHF'), isTrue, reason: 'the licence in francs waits');
+    expect(purchases.every((p) => p.currency == 'EUR'), isTrue, reason: 'no purchase in another currency');
     final kpi = await container
         .read(purchaseKpiRepositoryProvider)
         .summary(workspace.id, fromMonth: '2026-01', toMonth: '2026-11');
     expect(kpi.currency, 'EUR');
+    expect(kpi.pendingMinor, isNotNull, reason: 'the waiting total is a figure');
+    expect(kpi.reasons, isNot(contains('currency_mix')));
+  });
+
+  test('Zurich\'s purchase figures do not add its euro licence to francs', () async {
+    final container = ProviderContainer(overrides: demoOverrides(fixture))..listen(currentWorkspaceProvider, (_, _) {});
+    addTearDown(container.dispose);
+    await container.read(currentWorkspaceProvider.future);
+    container.read(activeWorkspaceIdProvider.notifier).activate(demoZurichSpaceId);
+    expect((await container.read(currentWorkspaceProvider.future))?.id, demoZurichSpaceId);
+    final purchases = await container.read(purchaseRepositoryProvider).fetchPurchases(demoZurichSpaceId);
+    final waiting = purchases.where((p) => p.state == PurchaseState.pending).toList();
+    expect(waiting.any((p) => p.currency == 'EUR'), isTrue, reason: 'the licence in euros waits');
+    final kpi = await container
+        .read(purchaseKpiRepositoryProvider)
+        .summary(demoZurichSpaceId, fromMonth: '2026-01', toMonth: '2026-11');
+    expect(kpi.currency, 'CHF');
     expect(kpi.pendingCount, waiting.length, reason: 'every waiting document is counted');
-    expect(kpi.pendingMinor, isNull, reason: 'but francs are never added to euros');
+    expect(kpi.pendingMinor, isNull, reason: 'but euros are never added to francs');
     expect(kpi.reasons, contains('currency_mix'));
   });
 
