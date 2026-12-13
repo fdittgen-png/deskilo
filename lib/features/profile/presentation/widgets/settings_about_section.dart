@@ -9,7 +9,6 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/providers/sign_out.dart';
-import 'settings_section_header.dart';
 
 // About-section facts (#560): proper nouns and URLs, identical in every
 // UI language — consts like the endonyms, not l10n keys.
@@ -34,8 +33,6 @@ List<Widget> aboutSettingsTiles(
     required ColorScheme colorScheme,
   }) =>
       [
-          const Divider(),
-          SettingsSectionHeader(l10n.settingsSectionHelpAbout),
           // The guide site, in the app's language. Available to every member.
           ListTile(
             key: const ValueKey('settings-help'),
