@@ -31,8 +31,9 @@ void main() {
       "$open('payment', true, '{viewFinances,issueInvoices}'),\n('session_booked', false, '{}')\n$close",
       "$open('payment', false, '{viewFinances}')\n$close",
     ]);
-    expect(rows['payment'], (waits: false, viewers: ['viewFinances']));
-    expect(rows['session_booked'], (waits: false, viewers: <String>[]));
+    expect(rows['payment']!.waits, isFalse);
+    expect(rows['payment']!.viewers, ['viewFinances']);
+    expect((rows['session_booked']!.waits, rows['session_booked']!.viewers.isEmpty), (false, true));
   });
 
   test('the rows name every event type of the app, and only those', () {
