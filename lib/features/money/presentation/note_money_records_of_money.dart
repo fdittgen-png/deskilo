@@ -28,7 +28,7 @@ class MoneyNoteRecords implements NoteMoneyRecords {
   @override
   Future<List<NoteInvoice>> invoices(WidgetRef ref) async {
     final invoices = await ref.read(invoicesProvider.future);
-    final matches = ref.read(invoiceMatchesProvider).value ?? const {};
+    final matches = await ref.read(invoiceMatchesProvider.future);
     return [
       for (final invoice in invoices)
         (invoice: invoice, standing: _standingOf(invoiceLifecycleOf(invoice, matches[invoice.id]))),
@@ -42,12 +42,12 @@ class MoneyNoteRecords implements NoteMoneyRecords {
   Future<void> openInvoice(BuildContext context, WidgetRef ref, String id) async {
     final invoices = await ref.read(invoicesProvider.future);
     final invoice = invoices.where((i) => i.id == id).firstOrNull;
+    final matches = await ref.read(invoiceMatchesProvider.future);
     if (!context.mounted) return;
     if (invoice == null) {
       AppSnack.error(context, context.l10n.noteRefGone);
       return;
     }
-    final matches = ref.read(invoiceMatchesProvider).value ?? const {};
     final country = ref.read(currentWorkspaceProvider).value?.countryCode ?? '';
     await showInvoiceDetailSheet(
       context,
