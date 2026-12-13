@@ -10,6 +10,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import '../../time/calendar_days.dart';
 import '../data/purchase_order_repository.dart';
 import '../data/purchase_repository.dart';
+import 'purchasing/demo_purchase_documents.dart' show demoSupplierDateOf;
 import 'purchasing/demo_purchasing_domain.dart'; // #4404 the purchases through the Demo's door
 
 const _demoBeansBillId = 'demo-bill-beans';
@@ -32,6 +33,7 @@ void seedDemoBeansBill(FakePurchaseRepository purchases, FakePurchaseOrderReposi
         reference: 'CI-${now.year}-0412',
         currency: orders.currency,
         grossCents: gross,
+        originalDate: demoSupplierDateOf(received), // #4819 dated by its supplier: the billing lag reads it
         receivedOn: received,
         supplierId: order.supplierId,
       ),

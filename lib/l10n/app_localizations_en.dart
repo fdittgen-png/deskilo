@@ -28952,6 +28952,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overviewTitle => 'Overview';
 
   @override
+  String get overviewToday => 'Today';
+
+  @override
+  String get overviewTodayAll => 'All';
+
+  @override
+  String get overviewTodayBookings => 'Today\'s bookings';
+
+  @override
+  String get overviewTodayNoBookings => 'No more bookings today.';
+
+  @override
+  String get overviewTodaySomeone => 'A member';
+
+  @override
   String get overviewUnavailable => 'Not available';
 
   @override
@@ -34560,6 +34575,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The attendance of this session is closed.';
 
   @override
+  String get refusalSessionRosterMarkedAbsent =>
+      'Staff marked you as not come to this session: ask them to check you in.';
+
+  @override
   String get refusalSessionRosterNoBooking =>
       'No place is booked in a session that is open now.';
 
@@ -38733,6 +38752,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRosterUndo => 'Undo';
+
+  @override
+  String get sessionRosterViaDoor => 'Checked in at the door';
+
+  @override
+  String get sessionRosterViaMe => 'Checked in from the app';
 
   @override
   String get sessionSaveFailed => 'It could not be saved.';

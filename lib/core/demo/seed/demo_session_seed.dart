@@ -199,19 +199,20 @@ Map<String, bool> demoSessionSetupEvidence(String workspaceId, DateTime today) =
 };
 
 /// #3635 -- the rosters of the reference business on [now]'s day: a class under way whose roster holds each state once
-/// (one person checked in, one marked as not come, one still booked), a later class of the same practitioner, and one
-/// of the other practitioner that only "All" lists. [mine] holds the ids of the sessions of the practitioner the signed-in
-/// person is.
+/// (one person who checked themselves in from the app, one marked as not come, one still booked), a later class of the
+/// same practitioner, and one of the other practitioner that only "All" lists. [mine] holds the ids of the sessions of
+/// the practitioner the signed-in person is.
 ({List<SessionRoster> sessions, Set<String> mine}) demoSessionRosters(DateTime now) {
   final minute = DateTime(now.year, now.month, now.day, now.hour, now.minute);
-  RosterPlace place(String id, String person, RosterPlaceState state, {DateTime? at}) => RosterPlace(
-    bookingId: 'demo-roster-booking-$id',
-    memberId: 'demo-roster-member-$id',
-    person: person,
-    state: state,
-    checkedInAt: at,
-    checkedInVia: at == null ? null : 'roster',
-  );
+  RosterPlace place(String id, String person, RosterPlaceState state, {DateTime? at, String via = 'roster'}) =>
+      RosterPlace(
+        bookingId: 'demo-roster-booking-$id',
+        memberId: 'demo-roster-member-$id',
+        person: person,
+        state: state,
+        checkedInAt: at,
+        checkedInVia: at == null ? null : via,
+      );
   SessionRoster session(
     String id,
     String service,
@@ -234,7 +235,7 @@ Map<String, bool> demoSessionSetupEvidence(String workspaceId, DateTime today) =
   return (
     sessions: [
       session('yoga', 'Yoga flow', 'Inès Morel', under, 12, [
-        place('camille', 'Camille Roux', RosterPlaceState.attended, at: under.subtract(_rosterArrivedEarly)),
+        place('camille', 'Camille Roux', RosterPlaceState.attended, at: under.subtract(_rosterArrivedEarly), via: 'me'),
         place('hugo', 'Hugo Lambert', RosterPlaceState.noShow),
         place('jade', 'Jade Perrin', RosterPlaceState.booked),
       ]),

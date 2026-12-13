@@ -29243,6 +29243,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get overviewTitle => 'Überblick';
 
   @override
+  String get overviewToday => 'Heute';
+
+  @override
+  String get overviewTodayAll => 'Alle';
+
+  @override
+  String get overviewTodayBookings => 'Buchungen heute';
+
+  @override
+  String get overviewTodayNoBookings => 'Heute keine weiteren Buchungen.';
+
+  @override
+  String get overviewTodaySomeone => 'Ein Mitglied';
+
+  @override
   String get overviewUnavailable => 'Nicht verfügbar';
 
   @override
@@ -34921,6 +34936,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Anwesenheit dieser Sitzung ist abgeschlossen.';
 
   @override
+  String get refusalSessionRosterMarkedAbsent =>
+      'Das Team hat Sie für diese Sitzung als nicht erschienen vermerkt: Bitten Sie es, Sie einzuchecken.';
+
+  @override
   String get refusalSessionRosterNoBooking =>
       'Für eine jetzt geöffnete Sitzung ist kein Platz gebucht.';
 
@@ -39139,6 +39158,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionRosterUndo => 'Rückgängig';
+
+  @override
+  String get sessionRosterViaDoor => 'Am Eingang eingecheckt';
+
+  @override
+  String get sessionRosterViaMe => 'Über die App eingecheckt';
 
   @override
   String get sessionSaveFailed => 'Es konnte nicht gespeichert werden.';

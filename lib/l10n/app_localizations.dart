@@ -46040,6 +46040,36 @@ abstract class AppLocalizations {
   /// **'Overview'**
   String get overviewTitle;
 
+  /// #4935 the Overview's heading over what is happening in the house today
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get overviewToday;
+
+  /// #4935 the link in the Today's bookings card that opens the calendar on today
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get overviewTodayAll;
+
+  /// #4935 the Overview card listing the rest of today's reservations
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s bookings'**
+  String get overviewTodayBookings;
+
+  /// #4935 the Today's bookings card when no booking is left today
+  ///
+  /// In en, this message translates to:
+  /// **'No more bookings today.'**
+  String get overviewTodayNoBookings;
+
+  /// #4935 a booking whose member's name is not known to the reader
+  ///
+  /// In en, this message translates to:
+  /// **'A member'**
+  String get overviewTodaySomeone;
+
   /// #2583 the workspace overview
   ///
   /// In en, this message translates to:
@@ -54978,6 +55008,12 @@ abstract class AppLocalizations {
   /// **'The attendance of this session is closed.'**
   String get refusalSessionRosterClosed;
 
+  /// #3635 refusal DKO14 marked_absent: the person checks in from the app over a place staff marked as not come
+  ///
+  /// In en, this message translates to:
+  /// **'Staff marked you as not come to this session: ask them to check you in.'**
+  String get refusalSessionRosterMarkedAbsent;
+
   /// #3635 refusal DKO14 no_booking
   ///
   /// In en, this message translates to:
@@ -61504,6 +61540,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo'**
   String get sessionRosterUndo;
+
+  /// #3635 the roster: the person was checked in at the door with their badge
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in at the door'**
+  String get sessionRosterViaDoor;
+
+  /// #3635 the roster: the person checked themselves in from the app
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in from the app'**
+  String get sessionRosterViaMe;
 
   /// #3630 the rooms and practitioners editors: sessionSaveFailed
   ///
