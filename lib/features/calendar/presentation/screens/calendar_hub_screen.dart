@@ -391,7 +391,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
         },
       );
 
-  String _stepLabel(AppLocalizations l10n) => calendarStepLabel(l10n, ref.watch(appFormatProvider), _selection);
+  String _stepLabel(AppLocalizations l10n) => calendarStepLabel(l10n, ref.watch(appFormatProvider), _selection, at: WorkspaceTime.at);
 
   /// The step bar's arrows: one view back or forward.
   void _step(int by) {

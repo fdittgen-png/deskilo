@@ -6,6 +6,7 @@
 // own section of its day, opening its project; undated work and the project itself stay off the calendar. On another
 // member's calendar, the work that member recorded (the entry carries the account that filed it). Who may
 // see the projects sees it: Sales with standalone invoicing, to who issues invoices (the Projects menu entry's rule).
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/calendar/calendar_item.dart';
@@ -34,6 +35,7 @@ AsyncValue<List<CalendarItem>> _items(WidgetRef ref, DateTime from, DateTime to,
   final book = ref.watch(projectBookProvider(workspace));
   if (memberId == null) return book.whenData((book) => projectCalendarItems(book, from, to));
   final members = ref.watch(workspaceMembersProvider);
+  // #4414 kept: the members' failure is handed on as the work's, which the hub shows with its banner
   if (members.hasError && !members.hasValue) return AsyncError(members.error!, members.stackTrace ?? StackTrace.empty);
   final account = members.value?.where((m) => m.id == memberId).firstOrNull?.userId;
   if (members.value == null) return const AsyncLoading();
@@ -49,6 +51,7 @@ void _retry(WidgetRef ref) => ref
 /// The entries of [book] dated in `[from, to)` (with [recordedBy], those that account recorded), as calendar items of
 /// the projects' kind: the entry's label (else its project's title), its project beside it, its time span, and its
 /// project's record to open.
+@visibleForTesting
 List<CalendarItem> projectCalendarItems(ProjectBook book, DateTime from, DateTime to, {String? recordedBy}) => [
   for (final entry in book.timedBetween(from, to, recordedBy: recordedBy))
     if (entry.atTime case final at?)

@@ -239,7 +239,7 @@ Future<void> _bill(
   _Row project,
   _Row e,
 ) async {
-  final entryId = e['id'] as String;
+  final entryId = '${e['id']}';
   final timed = e['kind'] == 'Time';
   final minutes = timed ? e['minutes'] as int : 60;
   final quantity = minutes / 60;

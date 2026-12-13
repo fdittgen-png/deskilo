@@ -23,6 +23,7 @@ import '../../../../../core/calendar/calendar_projects.dart';
   final read = projects.items(ref, query.from, query.to, memberId: memberId);
   // a failed read is said (the hub's banner, with Try again), never an empty section; still reading shows none yet
   if (read.hasValue) return (items: read.requireValue, error: null);
+  // #4414 kept: the failure is handed to the hub, which shows it with ReadFailureBanner
   if (read.hasError) return (items: const <CalendarItem>[], error: read.error);
   return none;
 }
