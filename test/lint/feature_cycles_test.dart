@@ -59,7 +59,7 @@ const Map<String, int> _upwardImports = {
   'profile -> workspace': 43,
   'workspace -> directory': 21,
   'workspace -> events': 15,
-  'workspace -> money': 24, // #4766 money's printing door (money_letters.dart)
+  'workspace -> money': 17, // #4766 money's printing door; the messenger's money records behind a contract
   'workspace -> plan': 25,
   'workspace -> reservations': 9,
   'workspace -> task_recorder': 9,

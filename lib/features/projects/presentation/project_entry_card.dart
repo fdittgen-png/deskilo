@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/time/business_calendar.dart';
+import '../../workspace/providers/workspace_providers.dart';
 import '../domain/project.dart';
 import 'project_contacts.dart';
 import 'project_words.dart';
@@ -40,7 +40,7 @@ class ProjectEntryCard extends ConsumerWidget {
             subtitle: Text(
               l10n.projectsEntryLine(
                 e.day,
-                projectEntryClock(ref.watch(businessCalendarProvider), e),
+                projectEntryClock(ref.watch(readyWorkspaceContextProvider)?.calendar, e),
                 '${e.minutes}',
                 supplier ?? '',
                 e.sell?.toString() ?? l10n.projectsNoValue,

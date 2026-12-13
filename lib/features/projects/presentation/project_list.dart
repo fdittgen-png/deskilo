@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/time/business_calendar.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../workspace/providers/workspace_providers.dart';
 import '../domain/project.dart';
 import '../domain/project_dates.dart';
 import 'project_words.dart';
@@ -49,7 +49,7 @@ class ProjectList extends ConsumerWidget {
           for (final e in book.timedOn(projectDay(on)))
             ListTile(
               key: ValueKey('project-event-${e.id}'),
-              leading: Text(projectEntryClock(ref.watch(businessCalendarProvider), e)),
+              leading: Text(projectEntryClock(ref.watch(readyWorkspaceContextProvider)?.calendar, e)),
               title: Text(e.label),
               onTap: () => onOpen(e.project),
             ),

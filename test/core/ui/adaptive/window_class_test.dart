@@ -4,6 +4,7 @@
 // 1200 / 1600 logical pixels. It is read from the window (its physical size
 // over its pixel ratio), so the app's reading frame does not change it.
 import 'package:deskilo/core/ui/adaptive/window_class.dart';
+import 'package:deskilo/core/ui/app_frame.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -38,17 +39,7 @@ void main() {
       },
     );
     await tester.pumpWidget(
-      MaterialApp(
-        home: framed
-            // a frame narrows what the page measures, never the window
-            ? Builder(
-                builder: (context) => MediaQuery(
-                  data: MediaQuery.of(context).copyWith(size: const Size(400, 900)),
-                  child: probe,
-                ),
-              )
-            : probe,
-      ),
+      MaterialApp(home: framed ? AppFrame(maxWidth: 400, child: probe) : probe),
     );
     return seen;
   }

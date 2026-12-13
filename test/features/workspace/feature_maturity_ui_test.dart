@@ -3,12 +3,9 @@
 // #1850 — the maturity badges and filter on the real Features screen.
 import 'package:deskilo/features/workspace/domain/feature_lifecycle.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
-import 'package:deskilo/features/workspace/domain/workspace_process.dart';
 import 'package:deskilo/features/workspace/presentation/screens/features_screen.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/feature_maturity_badge.dart';
-import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
@@ -77,34 +74,23 @@ Future<void> _pumpBadge(
   textScale: textScale,
 );
 
-/// #4875 -- the features the switches list: the manifest less what the
-/// business's country neither counts nor switches on (the screen's own rule).
-Set<WorkspaceFeature> _shown(WidgetTester tester) {
-  final container = ProviderScope.containerOf(tester.element(find.byType(FeaturesScreen)));
-  final workspace = container.read(currentWorkspaceProvider).value;
-  final raw = workspace == null ? const <WorkspaceFeature>{} : resolveEnabledFeatures(workspace.featureFlags);
-  final hidden = notSelectableIn(workspace?.countryCode, raw);
-  return {for (final f in featureManifest.keys) if (!hidden.containsKey(f)) f};
-}
-
 void main() {
   testWidgets('every row of the real registry reads its assessment', (
     t,
   ) async {
     await _pumpScreen(t);
-    final shown = _shown(t);
     final rows = find.byType(FeatureMaturityBadge);
-    expect(rows, findsNWidgets(shown.length));
+    expect(rows, findsNWidgets(featureManifest.length));
     // #1850 B — the ledger-backed betas read Beta, every other row
     // Unreviewed; nothing is stable and nothing is past active.
-    final beta = featureAssessments.entries
-        .where((a) => shown.contains(a.key) && a.value.maturity == FeatureMaturity.beta)
+    final beta = featureAssessments.values
+        .where((a) => a.maturity == FeatureMaturity.beta)
         .length;
     expect(beta, greaterThan(0));
     expect(find.text('Beta'), findsNWidgets(beta));
     expect(
       find.text('Unreviewed'),
-      findsNWidgets(shown.length - beta),
+      findsNWidgets(featureManifest.length - beta),
     );
     expect(find.byKey(const ValueKey('feature-lifecycle')), findsNothing);
   });
@@ -157,7 +143,7 @@ void main() {
     await _filter(t, FeatureMaturityFilter.all);
     expect(
       find.byType(FeatureMaturityBadge),
-      findsNWidgets(_shown(t).length),
+      findsNWidgets(featureManifest.length),
     );
   });
 

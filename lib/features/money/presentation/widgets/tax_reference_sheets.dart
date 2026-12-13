@@ -309,8 +309,8 @@ class _VersionForm {
     };
   }
 
-  // #4501 -- a country, a currency or a time zone is picked, any other field is text (tax_reference_code_fields.dart)
-  Widget _codeOrText(String k, String label, {bool enabled = true, TextInputType? type}) =>
+  // #4501 -- a country, a currency or a time zone is picked (tax_reference_code_fields.dart)
+  Widget _text(String k, String label, {bool enabled = true, TextInputType? type}) =>
       taxReferenceField(fields[k], k, label, enabled: enabled, type: type);
 
   Widget _choice(String k, String label, String current, Iterable<String> items,
@@ -343,10 +343,10 @@ class _VersionForm {
   List<Widget> _domainFields(AppLocalizations l10n, VoidCallback refresh) =>
       switch (domain) {
         TaxDomain.threshold => [
-            _codeOrText('cents', l10n.taxRefCents, type: TextInputType.number),
+            _text('cents', l10n.taxRefCents, type: TextInputType.number),
             _pick('effect', l10n.taxRefEffect, thresholdEffects),
-            _codeOrText('currency', l10n.taxRefCurrency),
-            _codeOrText('charge_cents', l10n.taxRefChargeCents, type: TextInputType.number),
+            _text('currency', l10n.taxRefCurrency),
+            _text('charge_cents', l10n.taxRefChargeCents, type: TextInputType.number),
           ],
         TaxDomain.taxPoint => [
             _pick('standard', l10n.taxRefStandardRule,
@@ -357,23 +357,23 @@ class _VersionForm {
                 const ['none', 'end_of_following_year', 'one_year_after_issue']),
           ],
         TaxDomain.retention => [
-            _codeOrText('years', l10n.taxRefYears, type: TextInputType.number),
+            _text('years', l10n.taxRefYears, type: TextInputType.number),
             _pick('start', l10n.taxRefRetentionStart, const ['fiscal_year_end', 'document_date']),
           ],
         TaxDomain.mandate => [
             _pick('duty', l10n.taxRefDuty, MandateDuty.values.map((d) => d.wire)),
-            _codeOrText('from', l10n.taxRefFrom),
+            _text('from', l10n.taxRefFrom),
           ],
         TaxDomain.issuingGate => [
             _switch('supported', l10n.taxRefSupported, refresh),
             _switch('requires_tax_number', l10n.taxRefRequiresTaxNumber, refresh),
             _switch('national_channel_required', l10n.taxRefNationalChannel, refresh),
-            _codeOrText('currency', l10n.taxRefCurrency),
+            _text('currency', l10n.taxRefCurrency),
             _pick('tax_system', l10n.taxRefTaxSystem, const ['vat', salesTaxSystem]),
-            _codeOrText('outside_vat_postal_codes', l10n.taxRefOutsideVatPostalCodes),
+            _text('outside_vat_postal_codes', l10n.taxRefOutsideVatPostalCodes),
           ],
         TaxDomain.salesTax => [
-            _codeOrText('state', l10n.taxRefState),
+            _text('state', l10n.taxRefState),
             Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.md),
               child: salesTaxComponentsField(fields, l10n),
@@ -383,70 +383,70 @@ class _VersionForm {
             _pick('status', l10n.taxRefStatus, taxabilityStatuses),
           ],
         TaxDomain.country => [
-            _codeOrText('currency', l10n.taxRefCurrency), _codeOrText('time_zone', l10n.taxRefTimeZone),
+            _text('currency', l10n.taxRefCurrency), _text('time_zone', l10n.taxRefTimeZone),
             _pick('banking_scheme', l10n.taxRefBankingScheme, bankingSchemeNames),
-            _codeOrText('position', l10n.taxRefPosition, type: TextInputType.number),
-            _codeOrText('wallets', l10n.taxRefWallets), // #4648
+            _text('position', l10n.taxRefPosition, type: TextInputType.number),
+            _text('wallets', l10n.taxRefWallets), // #4648
           ],
-        TaxDomain.documentPaper => [_pick('paper', l10n.taxRefPaper, paperWires), _codeOrText('papers', l10n.taxRefPapers)],
-        TaxDomain.postalCountry || TaxDomain.subdivision => [for (final f in postalFieldsOf(l10n, domain)) _codeOrText(f.key, f.label)],
-        TaxDomain.documentLanguage => [_codeOrText('languages', l10n.taxRefLanguages),
-            _switch('customer_language', l10n.taxRefCustomerLanguage, refresh), _codeOrText('required_languages', l10n.taxRefRequiredLanguages)],
+        TaxDomain.documentPaper => [_pick('paper', l10n.taxRefPaper, paperWires), _text('papers', l10n.taxRefPapers)],
+        TaxDomain.postalCountry || TaxDomain.subdivision => [for (final f in postalFieldsOf(l10n, domain)) _text(f.key, f.label)],
+        TaxDomain.documentLanguage => [_text('languages', l10n.taxRefLanguages),
+            _switch('customer_language', l10n.taxRefCustomerLanguage, refresh), _text('required_languages', l10n.taxRefRequiredLanguages)],
         TaxDomain.rateComponent => [
-            _codeOrText('percent', l10n.taxRefPercent, type: TextInputType.number),
+            _text('percent', l10n.taxRefPercent, type: TextInputType.number),
             Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.md),
               child: rateComponentsField(fields, l10n),
             ),
           ],
         TaxDomain.rate => [
-            _codeOrText('label', l10n.taxRefLabel),
-            _codeOrText('percent', l10n.taxRefPercent, type: TextInputType.number),
+            _text('label', l10n.taxRefLabel),
+            _text('percent', l10n.taxRefPercent, type: TextInputType.number),
             _choice('group', l10n.taxRefGroup, group,
                 VatGroup.values.map((g) => g.wire), (x) => group = x),
             _choice('category', l10n.taxRefCategory, category,
                 const ['S', 'Z', 'E', 'O'], (x) { category = x; refresh(); }),
             _exemption('reason', l10n.taxRefExemptionReason),
-            _codeOrText('position', l10n.taxRefPosition, type: TextInputType.number),
+            _text('position', l10n.taxRefPosition, type: TextInputType.number),
           ],
         TaxDomain.formBox => [
-            _codeOrText('label', l10n.taxRefLabel),
-            _codeOrText('groups', l10n.taxRefGroups),
-            _codeOrText('exclude_groups', l10n.taxRefExcludeGroups),
-            _codeOrText('categories', l10n.taxRefCategories),
+            _text('label', l10n.taxRefLabel),
+            _text('groups', l10n.taxRefGroups),
+            _text('exclude_groups', l10n.taxRefExcludeGroups),
+            _text('categories', l10n.taxRefCategories),
           ],
         TaxDomain.accountMap => [
             _pick('format', l10n.taxRefFormat,
                 const ['coa', 'fec', 'datev', 'sage', 'saf_t', 'ch_kmu']),
-            _codeOrText('role', l10n.taxRefRole), Text([l10n.taxRefSafTKeys, l10n.taxRefChKmuKeys].join('\n')), // #2379 #2377
-            _codeOrText('account', l10n.taxRefAccount),
-            _codeOrText('tax_code', l10n.taxRefTaxCode),
-            _codeOrText('label', l10n.taxRefLabel),
+            _text('role', l10n.taxRefRole), Text([l10n.taxRefSafTKeys, l10n.taxRefChKmuKeys].join('\n')), // #2379 #2377
+            _text('account', l10n.taxRefAccount),
+            _text('tax_code', l10n.taxRefTaxCode),
+            _text('label', l10n.taxRefLabel),
           ],
         TaxDomain.euMember => [
             Text(l10n.taxRefMemberEmpty),
-            _codeOrText('alias_of', l10n.taxRefAliasOf),
+            _text('alias_of', l10n.taxRefAliasOf),
           ],
         TaxDomain.mention => [
-            _codeOrText('regime', l10n.taxRefRegime),
-            _codeOrText('text', l10n.taxRefText),
+            _text('regime', l10n.taxRefRegime),
+            _text('text', l10n.taxRefText),
           ],
-        TaxDomain.vatIdPattern => [_codeOrText('pattern', l10n.taxRefPattern)],
-        TaxDomain.catalogueNote => [_codeOrText('note', l10n.taxRefText)],
+        TaxDomain.vatIdPattern => [_text('pattern', l10n.taxRefPattern)],
+        TaxDomain.catalogueNote => [_text('note', l10n.taxRefText)],
         TaxDomain.groupExample => [
             _choice('group', l10n.taxRefGroup, group,
                 VatGroup.values.map((g) => g.wire), (x) => group = x),
-            _codeOrText('note', l10n.taxRefText),
-            _codeOrText('position', l10n.taxRefPosition, type: TextInputType.number),
+            _text('note', l10n.taxRefText),
+            _text('position', l10n.taxRefPosition, type: TextInputType.number),
           ],
       };
 
   List<Widget> build(AppLocalizations l10n, VoidCallback refresh) => [
-        _codeOrText('country', l10n.taxRefCountry, enabled: from == null),
-        _codeOrText('key', l10n.repartitionWeight, enabled: from == null),
+        _text('country', l10n.taxRefCountry, enabled: from == null),
+        _text('key', l10n.repartitionWeight, enabled: from == null),
         ..._domainFields(l10n, refresh),
-        _codeOrText('valid_from', l10n.taxRefValidFrom),
-        _codeOrText('source', l10n.taxRefSource),
+        _text('valid_from', l10n.taxRefValidFrom),
+        _text('source', l10n.taxRefSource),
         SwitchListTile(
           key: const ValueKey('tax-ref-confirmed'),
           contentPadding: EdgeInsets.zero,

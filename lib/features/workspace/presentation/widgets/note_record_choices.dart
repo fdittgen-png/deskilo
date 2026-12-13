@@ -9,12 +9,11 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/i18n/reference_when.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/note_money_records.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/domain/event_decision.dart';
 import '../../../events/presentation/event_labels.dart';
 import '../../../events/providers/event_providers.dart';
-import '../../../money/presentation/invoice_status.dart';
-import '../../../money/providers/money_providers.dart';
 import '../../domain/member_note_refs.dart';
 import '../../providers/workspace_providers.dart';
 import '../reference_locale.dart';
@@ -121,13 +120,12 @@ Future<NoteRecordChoices> noteRecordChoices(
       ];
     case NoteRecordKind.invoice:
     case NoteRecordKind.refund:
-      final invoices = await ref.read(invoicesProvider.future);
-      final matches = ref.read(invoiceMatchesProvider).value ?? const {};
+      final invoices = await ref.read(noteMoneyRecordsProvider).invoices(ref);
       final names = ref.read(memberNamesProvider).value ?? const <String, String>{};
       final moneyOf = moneyFormat(
           ref.read(currentWorkspaceProvider).value?.currencyCode, locale: ref.read(appFormatProvider).locale);
       formatAmount = moneyOf.formatMinor;
-      for (final invoice in invoices) {
+      for (final (:invoice, standing: where) in invoices) {
         // A number, a name and a period: nothing here is translated, so
         // the two languages produce the same words.
         final label = <String>[
@@ -138,18 +136,11 @@ Future<NoteRecordChoices> noteRecordChoices(
         baked[invoice.id] = label;
         // Where it stands: still owed, settled, refunded or cancelled —
         // the same derivation the archive and the open cards use.
-        final standing = switch (invoiceLifecycleOf(invoice, matches[invoice.id])) {
-          InvoiceLifecycle.open ||
-          InvoiceLifecycle.awaitingValidation || InvoiceLifecycle.unverified ||
-          InvoiceLifecycle.partiallyPaid =>
-            (id: 'open', label: l10n.refStatusOpen),
-          InvoiceLifecycle.paid ||
-          InvoiceLifecycle.remainderCancelled =>
-            (id: 'paid', label: l10n.refStatusPaid),
-          InvoiceLifecycle.refunded =>
-            (id: 'refunded', label: l10n.refStatusRefunded),
-          InvoiceLifecycle.erroneous =>
-            (id: 'cancelled', label: l10n.refStatusCancelled),
+        final standing = switch (where) {
+          NoteInvoiceStanding.open => (id: 'open', label: l10n.refStatusOpen),
+          NoteInvoiceStanding.paid => (id: 'paid', label: l10n.refStatusPaid),
+          NoteInvoiceStanding.refunded => (id: 'refunded', label: l10n.refStatusRefunded),
+          NoteInvoiceStanding.cancelled => (id: 'cancelled', label: l10n.refStatusCancelled),
         };
         final person = names[invoice.memberId] ?? invoice.memberName;
         candidates.add(refCandidate(
@@ -182,7 +173,7 @@ Future<NoteRecordChoices> noteRecordChoices(
         facet('type', l10n.refFacetType),
       ];
     case NoteRecordKind.payment:
-      final ledger = await ref.read(myLedgerProvider.future);
+      final ledger = await ref.read(noteMoneyRecordsProvider).myLedger(ref);
       final money = moneyFormat(
           ref.read(currentWorkspaceProvider).value?.currencyCode, locale: ref.read(appFormatProvider).locale);
       final seen = <String>{};

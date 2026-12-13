@@ -2,7 +2,6 @@
 //
 // The words the projects screens say for the domain's values, and the one
 // place they read the workspace's clock.
-import '../../../core/time/business_calendar.dart';
 import '../../../core/time/workspace_calendar.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/project.dart';
@@ -59,12 +58,16 @@ String projectCategoryText(AppLocalizations l10n, Project project) =>
   ends: project.ends ?? l10n.projectsOpenEnd,
 );
 
-/// [instant] on the business's wall clock ([calendar], from its context; UTC until it is read).
-DateTime projectWall(WorkspaceCalendar? calendar, DateTime instant) => businessWallOf(calendar, instant);
+/// [instant] on the business's wall clock ([calendar], from its context; the device's until it is read).
+DateTime projectWall(WorkspaceCalendar? calendar, DateTime instant) => calendar?.wall(instant) ?? instant.toLocal();
 
 /// The business's calendar day at [now].
-DateTime projectToday(WorkspaceCalendar? calendar, DateTime now) => businessDayOf(calendar, now);
+DateTime projectToday(WorkspaceCalendar? calendar, DateTime now) {
+  if (calendar != null) return calendar.dateOf(now);
+  final local = now.toLocal();
+  return DateTime(local.year, local.month, local.day);
+}
 
 /// [hour]:[minute] on [day] on the business's clock.
 DateTime projectAt(WorkspaceCalendar? calendar, DateTime day, int hour, int minute) =>
-    businessAt(calendar, day.year, day.month, day.day, hour, minute);
+    calendar?.at(day.year, day.month, day.day, hour, minute) ?? DateTime(day.year, day.month, day.day, hour, minute);

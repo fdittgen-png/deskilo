@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/time/business_calendar.dart';
 import '../../../core/time/workspace_calendar.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/form_kit.dart';
@@ -73,7 +72,7 @@ Future<bool> openProjectEditor(
   final title = projectKindName(context.l10n, request.kind);
   final save = context.l10n.commonSave;
   return showScopedFormSheet(context, (ref) {
-    final editor = ProjectEditorState(request, ref.read(businessCalendarProvider));
+    final editor = ProjectEditorState(request, ref.read(readyWorkspaceContextProvider)?.calendar);
     return AppFormSheet(
       title: title,
       submitLabel: save,

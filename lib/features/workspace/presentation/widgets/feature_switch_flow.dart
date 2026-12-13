@@ -12,7 +12,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../../task_recorder/application/booking_observation.dart'
     show errorObservation;
 import '../../../task_recorder/domain/action_registry.dart';
@@ -156,7 +155,7 @@ Future<bool> _confirmWaiting(
   if (waiting.isEmpty) return true;
   final l10n = context.l10n;
   final names = waiting.map((f) => featureName(l10n, f)).join(', ');
-  final yes = await showAppDialog<bool>(
+  final yes = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       key: const ValueKey('feature-switch-off-dialog'),
