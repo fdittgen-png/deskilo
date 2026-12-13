@@ -21,6 +21,7 @@
 #include "usb_http.h"
 #include "usb_link_mux.h"
 #include "usb_tls.h"
+#include "mbedtls/x509_crt.h"
 
 static const char *TAG = "usb_link";
 
@@ -79,6 +80,14 @@ bool usb_link_start(const char *server_url, const char *device_id, const char *f
 static int trust(mbedtls_ssl_config *conf) { return esp_crt_bundle_attach(conf) == ESP_OK ? 0 : -1; }
 
 static bool clock_trusted(void) { return (long long)time(NULL) > CLOCK_VALID; }
+
+static long long x509_epoch(const mbedtls_x509_time *t) { return uh_epoch(t->year, t->mon, t->day, t->hour, t->min, t->sec); }
+
+// Whether [date] lies within the validity of the certificate the server presented on [t]; false without one.
+static bool date_in_certificate(ut_t *t, long long date) {
+    const mbedtls_x509_crt *crt = mbedtls_ssl_get_peer_cert(&t->ssl);
+    return crt && date >= x509_epoch(&crt->valid_from) && date <= x509_epoch(&crt->valid_to);
+}
 
 static bool timed_out(int64_t started) { return esp_timer_get_time() - started > LINK_WAIT_MS * 1000LL; }
 
@@ -169,15 +178,19 @@ int usb_link_http(const char *method, const char *path, const char *anon, const 
                     r = uhp_feed(&p, (const char *)in, (size_t)n);
                 } else if (n == MBEDTLS_ERR_SSL_WANT_READ || n == MBEDTLS_ERR_SSL_WANT_WRITE) {
                     vTaskDelay(pdMS_TO_TICKS(5));
+                } else if (n == 0 || n == MBEDTLS_ERR_SSL_PEER_CLOSE_NOTIFY) {
+                    r = uhp_finish(&p);   // the server closed the TLS session in order: an answer that runs to the end is whole
+                    break;
                 } else {
-                    r = uhp_finish(&p);   // the server closed: an answer that runs to the end is whole
+                    r = UHP_E_BAD;        // any other end (the stream reset, the cable cut) is no answer, never a short one
                     break;
                 }
             }
             if (r == UHP_DONE) {
                 status = p.status;
-                // the clock from an answer read over a verified connection, once: never from the computer
-                if (!trusted && p.date > CLOCK_VALID) {
+                // the clock from an answer read over a verified connection, once, and only a time the server's own
+                // certificate is valid at (its dates were not checked without a clock): never from the computer
+                if (!trusted && p.date > CLOCK_VALID && date_in_certificate(&tls, p.date)) {
                     struct timeval tv = {.tv_sec = (time_t)p.date};
                     settimeofday(&tv, NULL);
                 }

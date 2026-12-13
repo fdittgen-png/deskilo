@@ -40,3 +40,5 @@ CONFIG_ESP_HOSTED_SDIO_GPIO_RESET_SLAVE=54
 # never on that port (the link's frames would mix with them) ----
 CONFIG_DESKILO_NET_USB_LINK=y
 CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+# the server's certificate is kept after the handshake: the board reads its validity before it takes a time from it
+CONFIG_MBEDTLS_SSL_KEEP_PEER_CERTIFICATE=y

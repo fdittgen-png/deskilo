@@ -37,6 +37,9 @@ uhp_result_t uhp_finish(uhp_t *p);
 size_t uhr_write(char *out, size_t cap, const char *method, const char *host, const char *path, const char *anon,
                  size_t body_len);
 
+// #4906 -- a UTC civil time in seconds since 1970 (month 1..12); what a certificate's dates and an HTTP date are read as.
+long long uh_epoch(int year, int month, int day, int hour, int minute, int second);
+
 // #4906 -- an HTTP date (IMF-fixdate, "Sun, 13 Dec 2026 10:00:00 GMT") in seconds since 1970, UTC; 0 when it is not one.
 long long uhp_http_date(const char *s);
 

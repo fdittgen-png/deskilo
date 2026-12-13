@@ -169,7 +169,11 @@ long long uhp_http_date(const char *s) {
     if (!at || strlen(mon) != 3 || (at - months) % 3) return 0;
     const unsigned m = (unsigned)((at - months) / 3 + 1);
     if (d < 1 || d > 31 || y < 1970 || hh < 0 || hh > 23 || mm < 0 || mm > 59 || ss < 0 || ss > 60) return 0;
-    return days_from_civil(y, m, (unsigned)d) * 86400LL + hh * 3600LL + mm * 60LL + ss;
+    return uh_epoch(y, (int)m, d, hh, mm, ss);
+}
+
+long long uh_epoch(int year, int month, int day, int hour, int minute, int second) {
+    return days_from_civil(year, (unsigned)month, (unsigned)day) * 86400LL + hour * 3600LL + minute * 60LL + second;
 }
 
 bool uh_split_url(const char *url, char *host, size_t hcap, char *path, size_t pcap) {
