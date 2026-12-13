@@ -252,6 +252,8 @@ abstract final class SettingDefaults {
   static const String sessionsNoShowCost = 'credit';
   /// `sessions.offer_hold_minutes`
   static const int sessionsOfferHoldMinutes = 30;
+  /// `sessions.reminder_lead_minutes`
+  static const int sessionsReminderLeadMinutes = 1440;
   /// `sessions.self_check_in_minutes`
   static const int sessionsSelfCheckInMinutes = 15;
   /// `sessions.waiting_list`

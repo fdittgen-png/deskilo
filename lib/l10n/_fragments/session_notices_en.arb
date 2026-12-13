@@ -1,0 +1,74 @@
+{
+  "featureSessionNoticesTitle": "Session notices",
+  "@featureSessionNoticesTitle": {
+    "description": "#3639 the feature: what a person who booked a session is told"
+  },
+  "featureSessionNoticesDesc": "A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder.",
+  "@featureSessionNoticesDesc": {
+    "description": "#3639 what the feature does"
+  },
+  "settingLabelSessionsReminderLeadMinutes": "Classes: remind a person who booked",
+  "@settingLabelSessionsReminderLeadMinutes": {
+    "description": "#3639 the setting: how long before a session its reminder is sent"
+  },
+  "settingHintSessionsReminderLeadMinutes": "How many minutes before a session a person who booked it is reminded, in their account and by push. 0 sends no reminder.",
+  "@settingHintSessionsReminderLeadMinutes": {
+    "description": "#3639 the setting's hint"
+  },
+  "eventTypeSessionBooked": "Session booked",
+  "@eventTypeSessionBooked": {
+    "description": "#3639 the type of an account entry"
+  },
+  "eventTypeSessionReminder": "Session reminder",
+  "@eventTypeSessionReminder": {
+    "description": "#3639 the type of an account entry"
+  },
+  "eventTypeSessionPlaceOffered": "Place from the waiting list",
+  "@eventTypeSessionPlaceOffered": {
+    "description": "#3639 the type of an account entry"
+  },
+  "eventTypeSessionCalledOff": "Session called off",
+  "@eventTypeSessionCalledOff": {
+    "description": "#3639 the type of an account entry"
+  },
+  "eventSessionBooked": "Your place in this session is booked",
+  "@eventSessionBooked": {
+    "description": "#3639 the account entry: a booking is confirmed (its time follows)"
+  },
+  "eventSessionReminder": "A session you booked starts soon",
+  "@eventSessionReminder": {
+    "description": "#3639 the account entry: a reminder before the start"
+  },
+  "eventSessionPlaceOffered": "A place from the waiting list is held for you: book it to keep it",
+  "@eventSessionPlaceOffered": {
+    "description": "#3639 the account entry: a place from the waiting list, held until they book it"
+  },
+  "eventSessionCalledOff": "A session you booked was called off",
+  "@eventSessionCalledOff": {
+    "description": "#3639 the account entry: a session the person booked was called off"
+  },
+  "eventSessionPaidBack": "what paid for it comes back to you",
+  "@eventSessionPaidBack": {
+    "description": "#3639 after a called-off session: what paid for it comes back"
+  },
+  "sessionNoticesTitle": "Notices I get",
+  "@sessionNoticesTitle": {
+    "description": "#3639 the dialog: which session notices this person gets"
+  },
+  "sessionNoticesIntro": "Told in your account and by push. A place held for you and a session called off are always told.",
+  "@sessionNoticesIntro": {
+    "description": "#3639 the dialog's first line"
+  },
+  "sessionNoticeBooked": "When a booking is confirmed",
+  "@sessionNoticeBooked": {
+    "description": "#3639 a switch: told when a booking is confirmed"
+  },
+  "sessionNoticeReminder": "A reminder before the session starts",
+  "@sessionNoticeReminder": {
+    "description": "#3639 a switch: a reminder before a session starts"
+  },
+  "sessionNoticesSaveFailed": "Your choice could not be saved. Try again.",
+  "@sessionNoticesSaveFailed": {
+    "description": "#3639 a choice could not be saved"
+  }
+}

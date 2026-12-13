@@ -34,6 +34,7 @@ import '../../workspace/providers/workspace_providers.dart' show currentWorkspac
 import '../application/session_booking_commands.dart';
 import '../domain/session_booking.dart';
 import '../providers/session_booking_providers.dart';
+import 'session_notices_dialog.dart';
 
 /// The booking page's address: the day to show and the session to bring forward.
 const _dayParam = 'day';
@@ -59,6 +60,7 @@ class SessionBookingScreen extends ConsumerWidget {
             onPressed: () => context.go(Routes.calendar),
           ),
           const SessionHoldingsButton(),
+          const SessionNoticesButton(), // #3639 the notices this person gets
           HelpDot(l10n.sessionBookingTitle, anchor: HelpAnchor.sessionBooking),
         ],
       ),

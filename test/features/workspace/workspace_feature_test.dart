@@ -31,6 +31,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.sessions,
   // #3633 — what pays for a session is asked for, under the sessions.
   WorkspaceFeature.sessionPasses,
+  // #3639 — what a person who booked a session is told is asked for, under the sessions.
+  WorkspaceFeature.sessionNotices,
   // #4620 — which main activity comes first is a business's own choice.
   WorkspaceFeature.mainActivitiesOrder,
   // #4681 — a promotional price is a business's own offer.
@@ -346,6 +348,7 @@ void main() {
       'invoiceCreditNotes': true,
       'sessions': true, // #3630
       'sessionPasses': true, // #3633
+      'sessionNotices': true, // #3639
       'mainActivitiesOrder': true, // #4620
       'promotions': true, // #4681
       'spaceRental': true, // #4690

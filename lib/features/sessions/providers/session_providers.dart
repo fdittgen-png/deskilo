@@ -40,6 +40,8 @@ export 'class_directory_provider.dart';
 export 'my_sessions_providers.dart' show mySessionBookingPortProvider, mySessionsRepositoryProvider; // #3634
 export 'session_booking_providers.dart' show sessionBookingPortProvider;
 export 'session_holding_providers.dart'; // #3633: what a person holds
+// #3639 -- the notices a person chooses, and where the Demo keeps them
+export 'session_notice_providers.dart' show InMemorySessionNoticeChoices, sessionNoticeChoicesPortProvider;
 export 'session_plan_providers.dart' show InMemorySessionChangeSets, sessionChangeSetPortProvider; // #3636: the drafts
 export 'session_product_providers.dart'; // #3633: the products beside the rooms and practitioners
 export 'session_roster_providers.dart' show sessionRosterPortProvider; // #3635

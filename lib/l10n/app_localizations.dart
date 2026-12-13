@@ -20301,6 +20301,36 @@ abstract class AppLocalizations {
   /// **'{name} ×{quantity} — {amount}'**
   String eventServiceChargeTitle(String name, int quantity, String amount);
 
+  /// #3639 the account entry: a booking is confirmed (its time follows)
+  ///
+  /// In en, this message translates to:
+  /// **'Your place in this session is booked'**
+  String get eventSessionBooked;
+
+  /// #3639 the account entry: a session the person booked was called off
+  ///
+  /// In en, this message translates to:
+  /// **'A session you booked was called off'**
+  String get eventSessionCalledOff;
+
+  /// #3639 after a called-off session: what paid for it comes back
+  ///
+  /// In en, this message translates to:
+  /// **'what paid for it comes back to you'**
+  String get eventSessionPaidBack;
+
+  /// #3639 the account entry: a place from the waiting list, held until they book it
+  ///
+  /// In en, this message translates to:
+  /// **'A place from the waiting list is held for you: book it to keep it'**
+  String get eventSessionPlaceOffered;
+
+  /// #3639 the account entry: a reminder before the start
+  ///
+  /// In en, this message translates to:
+  /// **'A session you booked starts soon'**
+  String get eventSessionReminder;
+
   /// #3510 the alert that a settlement report waits for review
   ///
   /// In en, this message translates to:
@@ -20576,6 +20606,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Service'**
   String get eventTypeServiceCharge;
+
+  /// #3639 the type of an account entry
+  ///
+  /// In en, this message translates to:
+  /// **'Session booked'**
+  String get eventTypeSessionBooked;
+
+  /// #3639 the type of an account entry
+  ///
+  /// In en, this message translates to:
+  /// **'Session called off'**
+  String get eventTypeSessionCalledOff;
+
+  /// #3639 the type of an account entry
+  ///
+  /// In en, this message translates to:
+  /// **'Place from the waiting list'**
+  String get eventTypeSessionPlaceOffered;
+
+  /// #3639 the type of an account entry
+  ///
+  /// In en, this message translates to:
+  /// **'Session reminder'**
+  String get eventTypeSessionReminder;
 
   /// #3510 the alert that a settlement report waits for review
   ///
@@ -24500,6 +24554,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Service catalog and consumption tracking.'**
   String get featureServicesDesc;
+
+  /// #3639 what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder.'**
+  String get featureSessionNoticesDesc;
+
+  /// #3639 the feature: what a person who booked a session is told
+  ///
+  /// In en, this message translates to:
+  /// **'Session notices'**
+  String get featureSessionNoticesTitle;
 
   /// #3633 what the feature does
   ///
@@ -60606,6 +60672,36 @@ abstract class AppLocalizations {
   /// **'Give it a name.'**
   String get sessionNameRequired;
 
+  /// #3639 a switch: told when a booking is confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'When a booking is confirmed'**
+  String get sessionNoticeBooked;
+
+  /// #3639 a switch: a reminder before a session starts
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder before the session starts'**
+  String get sessionNoticeReminder;
+
+  /// #3639 the dialog's first line
+  ///
+  /// In en, this message translates to:
+  /// **'Told in your account and by push. A place held for you and a session called off are always told.'**
+  String get sessionNoticesIntro;
+
+  /// #3639 a choice could not be saved
+  ///
+  /// In en, this message translates to:
+  /// **'Your choice could not be saved. Try again.'**
+  String get sessionNoticesSaveFailed;
+
+  /// #3639 the dialog: which session notices this person gets
+  ///
+  /// In en, this message translates to:
+  /// **'Notices I get'**
+  String get sessionNoticesTitle;
+
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
@@ -62489,6 +62585,12 @@ abstract class AppLocalizations {
   /// **'How long a place offered to a waiting person who must pay first is held for them.'**
   String get settingHintSessionsOfferHoldMinutes;
 
+  /// #3639 the setting's hint
+  ///
+  /// In en, this message translates to:
+  /// **'How many minutes before a session a person who booked it is reminded, in their account and by push. 0 sends no reminder.'**
+  String get settingHintSessionsReminderLeadMinutes;
+
   /// #3635 settings: hint of sessions.self_check_in_minutes
   ///
   /// In en, this message translates to:
@@ -63388,6 +63490,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: a place offered is held for'**
   String get settingLabelSessionsOfferHoldMinutes;
+
+  /// #3639 the setting: how long before a session its reminder is sent
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: remind a person who booked'**
+  String get settingLabelSessionsReminderLeadMinutes;
 
   /// #3635 settings: label of sessions.self_check_in_minutes
   ///
