@@ -384,7 +384,8 @@ class _InvoicingHomeState extends State<InvoicingHome> {
     final data = widget.data;
     return todoOf(
       data.receivables,
-      toInvoice: data.failed.contains(InvoicingSource.toInvoice)
+      // #4946 -- the customers read stay usable beside the named gap; a failed read of the whole list offers none.
+      toInvoice: data.failed.contains(InvoicingSource.toInvoice) && !data.toInvoicePartial
           ? const []
           : data.toInvoice,
       mode: data.mode,

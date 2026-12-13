@@ -75,7 +75,6 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
       unchecked: const <String>{},
     );
   }
-  final repo = ref.read(invoiceQueriesProvider);
   final period = previousPeriodOf(today);
   final members = (await ref.watch(workspaceMembersProvider.future))
       .where((m) => m.status == MemberStatus.active && !m.isKiosk)
@@ -86,25 +85,15 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
     for (final invoice in invoices) ?invoice.replacesInvoiceId,
   };
 
-  // #4947 -- what each member still owes the month, by the server's rule: a month whose subscription went ahead
-  // still lists its usage, and never proposes the subscription again.
-  Future<ToInvoiceEntry?> entryOf(Member member) async {
-    final kind = remainingKindOf(invoices, member.id, period);
-    if (kind == null) return null;
-    final preview = await repo.previewInvoice(workspaceId: workspace.id, memberId: member.id, period: period);
-    final lines = [for (final l in preview.lines) if (lineBelongsTo(l, kind)) l];
-    if (lines.isEmpty) return null;
-    return (
-      memberId: member.id,
-      name: names[member.id] ?? '',
-      totalCents: kind == InvoiceKind.full
-          ? preview.totalCents
-          : lines.fold<int>(0, (sum, l) => sum + l.amountCents + l.taxCents),
-      kind: kind,
-    );
-  }
+  // #4946 -- each member's month is read once and kept (memberMonthPreview): a retry reads only the failed ones again.
+  // Read, not watched (past the awaits above): the archive both depend on is watched here, and Try again invalidates
+  // this overview with the members it reads again.
+  Future<MemberMonthPreview> previewOf(Member member) =>
+      ref.read(memberMonthPreviewProvider(workspace.id, period, member.id).future);
+  ToInvoiceEntry entryOf(Member member, ({int totalCents, InvoiceKind kind}) line) =>
+      (memberId: member.id, name: names[member.id] ?? '', totalCents: line.totalCents, kind: line.kind);
 
-  final (:toInvoice, :unchecked) = await _previewAll(members, entryOf);
+  final (:toInvoice, :unchecked) = await _previewAll(members, previewOf, entryOf);
 
   // 0067/#504 — the lifecycle is EXPLICIT: an invoice stays open until
   // FULLY settled. A pending match awaits its quorum here; a standing
@@ -136,23 +125,77 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
 /// and is listed in `unchecked`, never read as a member with nothing to bill.
 Future<({List<ToInvoiceEntry> toInvoice, Set<String> unchecked})> _previewAll(
   List<Member> members,
-  Future<ToInvoiceEntry?> Function(Member member) entryOf,
+  Future<MemberMonthPreview> Function(Member member) previewOf,
+  ToInvoiceEntry Function(Member member, ({int totalCents, InvoiceKind kind}) line) entryOf,
 ) async {
   final toInvoice = <ToInvoiceEntry>[];
   final unchecked = <String>{};
   for (var at = 0; at < members.length; at += previewConcurrency) {
     final batch = members.skip(at).take(previewConcurrency).toList();
-    final outcomes = await Future.wait([
-      for (final member in batch)
-        entryOf(member).then<(ToInvoiceEntry?, bool)>((e) => (e, false), onError: (Object e, StackTrace st) {
-          TraceLogger.instance.warn('invoicing', 'overview: a member\'s preview failed', error: e, stackTrace: st);
-          return (null, true);
-        }),
-    ]);
-    for (final (i, (entry, failed)) in outcomes.indexed) {
-      if (failed) unchecked.add(batch[i].id);
-      if (entry != null) toInvoice.add(entry);
+    final outcomes = await Future.wait([for (final member in batch) previewOf(member)]);
+    for (final (i, preview) in outcomes.indexed) {
+      switch (preview) {
+        case _MonthPreviewFailed():
+          unchecked.add(batch[i].id);
+        case _MonthPreviewRead(:final line?):
+          toInvoice.add(entryOf(batch[i], line));
+        case _MonthPreviewRead():
+          break;
+      }
     }
   }
   return (toInvoice: toInvoice..sort((a, b) => compareNames(a.name, b.name)), unchecked: unchecked);
+}
+
+/// #4946 -- one member's month, as its preview read it: what is still to invoice of it (null: nothing), or a failed
+/// read. Never thrown: a failure is kept as an answer, so it is not retried behind the person's back and a retry reads
+/// it, and only it, again.
+sealed class MemberMonthPreview {
+  const MemberMonthPreview();
+}
+
+/// The preview answered: [line] is what of the month is still to invoice, or null when nothing is.
+final class _MonthPreviewRead extends MemberMonthPreview {
+  const _MonthPreviewRead(this.line);
+  final ({int totalCents, InvoiceKind kind})? line;
+}
+
+/// The preview failed (a timeout, a malformed answer, a refusal): the member is unchecked, never "nothing to bill".
+final class _MonthPreviewFailed extends MemberMonthPreview {
+  const _MonthPreviewFailed();
+}
+
+/// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until the archive changes or a retry invalidates
+/// it: keyed by the workspace, so a read of another workspace never answers this one.
+/// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
+/// usage, and never proposes the subscription again.
+@Riverpod(keepAlive: true)
+Future<MemberMonthPreview> memberMonthPreview(Ref ref, String workspaceId, String period, String memberId) async {
+  final invoices = await ref.watch(invoicesProvider.future);
+  final kind = remainingKindOf(invoices, memberId, period);
+  if (kind == null) return const _MonthPreviewRead(null);
+  try {
+    final preview =
+        await ref.read(invoiceQueriesProvider).previewInvoice(workspaceId: workspaceId, memberId: memberId, period: period);
+    final lines = [for (final l in preview.lines) if (lineBelongsTo(l, kind)) l];
+    if (lines.isEmpty) return const _MonthPreviewRead(null);
+    return _MonthPreviewRead((
+      totalCents: kind == InvoiceKind.full
+          ? preview.totalCents
+          : lines.fold<int>(0, (sum, l) => sum + l.amountCents + l.taxCents),
+      kind: kind,
+    ));
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('invoicing', 'overview: a member\'s preview failed', error: e, stackTrace: st);
+    return const _MonthPreviewFailed();
+  }
+}
+
+/// #4946 -- Try again on an incomplete month: reads again only the members [overview] could not read, in
+/// [workspaceId]; those already read keep their answer.
+void retryUncheckedPreviews(void Function(ProviderOrFamily) invalidate, String workspaceId, InvoicingOverview overview) {
+  for (final id in overview.unchecked) {
+    invalidate(memberMonthPreviewProvider(workspaceId, overview.period, id));
+  }
+  invalidate(invoicingOverviewProvider);
 }
