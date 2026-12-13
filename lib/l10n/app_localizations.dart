@@ -11105,6 +11105,12 @@ abstract class AppLocalizations {
   /// **'Classes and courses: yoga, dance, music, art.'**
   String get businessKindDescStudio;
 
+  /// #3713 the kind confirmation was refused whole: the features moved meanwhile, nothing saved
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved: the features changed since you opened this. Look at the choice again and confirm it.'**
+  String get businessKindFlagsMoved;
+
   /// #4619 the kind sheet: switching off hides, never deletes
   ///
   /// In en, this message translates to:
@@ -16632,7 +16638,7 @@ abstract class AppLocalizations {
   /// #4906 Settings › Devices: a scanned board that connects over USB through the app on its computer (being built); no code is given
   ///
   /// In en, this message translates to:
-  /// **'This board has no Wi-Fi: it can only reach your business through a computer, over its USB cable. Connecting a board that way is not available yet, so this board cannot be added for now.'**
+  /// **'This board has no Wi-Fi: it reaches your business through a computer. Plug it into a computer where DesKilo is open and, on that computer, press Connect through this computer under Boards on this computer in Devices. Then connect it here as any board.'**
   String get devicePairingUsbHost;
 
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one

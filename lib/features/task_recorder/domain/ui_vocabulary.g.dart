@@ -10188,6 +10188,7 @@ const Set<String> uiLabelKeys = {
   'businessKindDescService',
   'businessKindDescShop',
   'businessKindDescStudio',
+  'businessKindFlagsMoved',
   'businessKindHidesNeverDeletes',
   'businessKindMoreTitle',
   'businessKindNameCoworking',

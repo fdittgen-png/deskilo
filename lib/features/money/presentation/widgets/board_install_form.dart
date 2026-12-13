@@ -5,7 +5,7 @@
 // typed here and worded where it is shown.
 import 'package:flutter/widgets.dart';
 
-import '../../../../core/devices/device_code.dart' show BoardProfile;
+import '../../../../core/devices/device_code.dart' show BoardNetworkSetup, BoardProfile;
 import '../../../../core/devices/esp_rom/board_install.dart';
 import '../../../../core/devices/esp_rom/board_settings.dart';
 import '../../../../core/devices/esp_rom/firmware_package.dart';
@@ -101,6 +101,7 @@ class BoardInstallForm extends ChangeNotifier {
     ],
     server: target.server,
     publicKey: target.publicKey,
+    needsNetwork: model?.networkSetup != BoardNetworkSetup.usbHost,
   );
 
   /// Installs on the board with [installer], once the package, the model and the settings hold; otherwise says which does

@@ -7084,6 +7084,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Clases y cursos: yoga, danza, música, arte.';
 
   @override
+  String get businessKindFlagsMoved =>
+      'No se ha guardado nada: las funciones han cambiado desde que abrió esto. Revise la elección y confírmela.';
+
+  @override
   String get businessKindHidesNeverDeletes =>
       'Desactivar una función la oculta; no se borra nada, y al volver a activarla aparece como estaba.';
 
@@ -10601,7 +10605,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'Este terminal no tiene Wi-Fi: solo puede llegar a su empresa a través de un ordenador, por su cable USB. Conectar un terminal así aún no es posible, por lo que este terminal no se puede añadir por ahora.';
+      'Este terminal no tiene Wi-Fi: llega a su empresa a través de un ordenador. Conéctelo a un ordenador con DesKilo abierto y, en ese ordenador, toque Conectar a través de este ordenador en Terminales en este ordenador, dentro de Dispositivos. Después conéctelo aquí como cualquier terminal.';
 
   @override
   String get devicePairingWithdraw => 'Retirar el código';

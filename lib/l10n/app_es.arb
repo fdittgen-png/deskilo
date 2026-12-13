@@ -3871,6 +3871,10 @@
   "businessKindDescService": "Cualquier otro negocio que vende sus servicios.",
   "businessKindDescShop": "Mercancías compradas, guardadas en stock y vendidas: una tienda de comestibles, una panadería, una carnicería, una floristería o una tienda de barrio.",
   "businessKindDescStudio": "Clases y cursos: yoga, danza, música, arte.",
+  "businessKindFlagsMoved": "No se ha guardado nada: las funciones han cambiado desde que abrió esto. Revise la elección y confírmela.",
+  "@businessKindFlagsMoved": {
+    "description": "#3713 the kind confirmation was refused whole: the features moved meanwhile, nothing saved"
+  },
   "businessKindHidesNeverDeletes": "Desactivar una función la oculta; no se borra nada, y al volver a activarla aparece como estaba.",
   "businessKindKeepPlaces": "{floors, plural, one{Mantener la reserva de puestos: la planta y sus reservas quedan como están} other{Mantener la reserva de puestos: las {floors} plantas y sus reservas quedan como están}}",
   "businessKindMoreTitle": "También es… (opcional)",
@@ -5987,7 +5991,7 @@
   "devicePairingTitle": "Dispositivos",
   "devicePairingType": "Escribir el código",
   "devicePairingTypeHelper": "Los 10 caracteres junto al código QR del terminal, por ejemplo 3DNGP-UN9CG.",
-  "devicePairingUsbHost": "Este terminal no tiene Wi-Fi: solo puede llegar a su empresa a través de un ordenador, por su cable USB. Conectar un terminal así aún no es posible, por lo que este terminal no se puede añadir por ahora.",
+  "devicePairingUsbHost": "Este terminal no tiene Wi-Fi: llega a su empresa a través de un ordenador. Conéctelo a un ordenador con DesKilo abierto y, en ese ordenador, toque Conectar a través de este ordenador en Terminales en este ordenador, dentro de Dispositivos. Después conéctelo aquí como cualquier terminal.",
   "devicePairingWithdraw": "Retirar el código",
   "devicePairingWrongFingerprint": "La huella no corresponde a este dispositivo.",
   "devicesColBoard": "Placa",

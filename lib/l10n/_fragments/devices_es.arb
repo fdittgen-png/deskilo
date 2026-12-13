@@ -30,7 +30,7 @@
   "devicePairingScanToConnect": "El código escrito solo indica de qué terminal se trata. Para conectarlo, escanee el código QR de la pantalla del terminal con la cámara de arriba: mantenga pulsado el botón BOOT del terminal 3 segundos para mostrarlo.",
   "devicePairingNeedsFirmware": "Este dispositivo necesita el nuevo firmware antes de poder conectarse.",
   "devicePairingNetworkByUsb": "Este terminal recibe su red wifi solo por su cable USB: si aún no está en su red, conéctelo a un ordenador por USB y ejecute primero la herramienta de configuración de la caja. El código de conexión funciona una vez que el terminal está en línea.",
-  "devicePairingUsbHost": "Este terminal no tiene Wi-Fi: solo puede llegar a su empresa a través de un ordenador, por su cable USB. Conectar un terminal así aún no es posible, por lo que este terminal no se puede añadir por ahora.",
+  "devicePairingUsbHost": "Este terminal no tiene Wi-Fi: llega a su empresa a través de un ordenador. Conéctelo a un ordenador con DesKilo abierto y, en ese ordenador, toque Conectar a través de este ordenador en Terminales en este ordenador, dentro de Dispositivos. Después conéctelo aquí como cualquier terminal.",
   "devicePairingNotOwner": "Solo el propietario de la empresa conecta, aprueba o quita un dispositivo.",
   "devicePairingTillInactive": "Esta caja no está activa: elija otra.",
   "devicePairingWrongFingerprint": "La huella no corresponde a este dispositivo.",
