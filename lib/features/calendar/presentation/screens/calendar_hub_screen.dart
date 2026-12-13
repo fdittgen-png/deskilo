@@ -41,7 +41,6 @@ import 'calendar_hub/calendar_member_picker.dart';
 import 'calendar_hub/calendar_plain_selector.dart';
 import 'calendar_hub/calendar_step_bar.dart';
 import 'calendar_hub/calendar_step_label.dart';
-import 'calendar_hub/calendar_view_feed.dart';
 
 /// THE CALENDAR HUB (#718): the dated view of everything.
 ///
@@ -319,7 +318,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
     );
     final feed = switch (page) {
       AsyncData(:final value) => viewsOn
-          ? CalendarViewFeed(selection: _selection, page: value, names: names, projects: projects.items, today: _today, onOpen: _open)
+          ? _viewFeed(context, value, names, projects.items)
           : CalendarFeed(
               page: value,
               projects: projects.items,
@@ -416,6 +415,35 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
   void _selectDay(DateTime day) {
     setState(() => _selection = _selection.withAnchor(day));
     _recordDay(day);
+  }
+
+  /// The feed the view serves: the whole agenda or week, or the one
+  /// selected day of the month (from the month's page).
+  Widget _viewFeed(BuildContext context, CalendarPage page, Map<String, String> names, List<CalendarItem> projects) {
+    final l10n = context.l10n;
+    final s = _selection;
+    final empty = switch (s.view) {
+      CalendarView.agenda => l10n.calendarAgendaEmpty(calendarAgendaDays),
+      CalendarView.week => l10n.calendarWeekEmpty,
+      CalendarView.month => l10n.calendarDayEmpty,
+    };
+    // The agenda and the week list only the days that carry something (or are closed); the month's
+    // single day always shows its header.
+    return CalendarFeed(
+      page: calendarFeedPage(s, page, WorkspaceTime.dateOf),
+      projects: calendarFeedPage(s, withCalendarProjects(CalendarPage.empty, projects), WorkspaceTime.dateOf).items,
+      names: names,
+      onOpen: _open,
+      onRefresh: () async => ref.invalidate(calendarItemsProvider),
+      view: s.view,
+      today: _today,
+      days: calendarFeedDays(s),
+      closures: ref.watch(closureDaysProvider).value ?? const [],
+      openWeekdays: ref.watch(openWeekdaysProvider).value,
+      relative: true,
+      coloured: true,
+      emptyTitle: empty,
+    );
   }
 
   // ── the filters ────────────────────────────────────────────────────
