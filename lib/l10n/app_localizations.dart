@@ -32430,6 +32430,12 @@ abstract class AppLocalizations {
   /// **'Your business details are incomplete: {missing}'**
   String invoiceMonthBusinessFix(String missing);
 
+  /// #4949 the month flow refuses to issue: the month to close or a ticked customer's amount changed since the flow was opened
+  ///
+  /// In en, this message translates to:
+  /// **'This month changed since you opened it. Nothing was issued: close it and open it again to see what is to invoice now.'**
+  String get invoiceMonthChangedSinceReview;
+
   /// #3587 R1-e: look again for the customers whose answer was lost
   ///
   /// In en, this message translates to:
