@@ -48844,6 +48844,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillDrawerCloseAction => 'Contar y cerrar';
 
   @override
+  String get tillDrawerCloseAnyway =>
+      'Cerrar de todos modos: las ventas quedan en este dispositivo para un responsable';
+
+  @override
   String get tillDrawerCloseSubmit => 'Cerrar la caja';
 
   @override
@@ -49121,6 +49125,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillDrawerSellingPlaceStored => 'Un lugar que ya no se usa';
 
   @override
+  String get tillDrawerSendUnsent => 'Enviarlas ahora';
+
+  @override
   String get tillDrawerStateClosed => 'Cerrada';
 
   @override
@@ -49199,6 +49206,34 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillDrawerTse => 'Unidad de firma';
+
+  @override
+  String tillDrawerUnsent(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ventas',
+      one: '1 venta',
+    );
+    return '$_temp0 de esta sesión, $amount en efectivo, vendidas sin conexión en este dispositivo y aún no enviadas: el efectivo esperado no las cuenta.';
+  }
+
+  @override
+  String tillDrawerUnsentExplains(String amount) {
+    return 'De la diferencia, $amount es efectivo vendido en este dispositivo y aún no enviado.';
+  }
+
+  @override
+  String get tillDrawerUnsentFirst =>
+      'Envíe primero las ventas de este dispositivo; mientras esperan, solo un responsable cierra.';
+
+  @override
+  String get tillDrawerUnsentStill =>
+      'No todas las ventas se enviaron: el resto queda en este dispositivo.';
+
+  @override
+  String get tillDrawerUnsentUnknown =>
+      'Las ventas sin conexión de este dispositivo no se pueden leer: puede faltar efectivo vendido sin conexión en el efectivo esperado.';
 
   @override
   String get tillFailed => 'La caja no pudo hacerlo. Inténtelo de nuevo.';

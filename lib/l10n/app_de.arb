@@ -27966,6 +27966,7 @@
   "tillDrawerCashAction": "Einlage oder Entnahme",
   "tillDrawerChoose": "An welcher Kasse verkaufen?",
   "tillDrawerCloseAction": "Zählen und schließen",
+  "tillDrawerCloseAnyway": "Trotzdem schließen: Die Verkäufe bleiben für eine Leitung auf diesem Gerät",
   "tillDrawerCloseSubmit": "Kasse schließen",
   "tillDrawerCloseTitle": "{till} zählen und schließen",
   "tillDrawerClosedBanked": "Zur Bank gebracht: {amount}.",
@@ -28052,6 +28053,7 @@
   "tillDrawerSellingPlaceBusiness": "Der Verkaufsort des Betriebs ({code})",
   "tillDrawerSellingPlaceNote": "Ein Verkauf an dieser Kasse nimmt die Ware von diesem Ort und von allen Orten darunter, das früheste Datum zuerst. Von einem Ort daneben, etwa einem Lager, wird nicht verkauft.",
   "tillDrawerSellingPlaceStored": "Ein Ort, der nicht mehr genutzt wird",
+  "tillDrawerSendUnsent": "Jetzt senden",
   "tillDrawerStateClosed": "Geschlossen",
   "tillDrawerStateOff": "Abgeschaltet",
   "tillDrawerStateOpen": "Offen · Wechselgeld {float}",
@@ -28121,6 +28123,11 @@
   "@tillDrawerTse": {
     "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
   },
+  "tillDrawerUnsent": "{count, plural, one{1 Verkauf} other{{count} Verkäufe}} dieser Sitzung, {amount} in bar, offline auf diesem Gerät verkauft und noch nicht gesendet: Der erwartete Bargeldbestand zählt sie nicht.",
+  "tillDrawerUnsentExplains": "Von der Differenz sind {amount} Bargeld, das auf diesem Gerät verkauft und noch nicht gesendet wurde.",
+  "tillDrawerUnsentFirst": "Senden Sie zuerst die Verkäufe auf diesem Gerät; solange sie warten, schließt nur eine Leitung.",
+  "tillDrawerUnsentStill": "Nicht jeder Verkauf ging durch: Der Rest bleibt auf diesem Gerät.",
+  "tillDrawerUnsentUnknown": "Die Offline-Verkäufe auf diesem Gerät können nicht gelesen werden: Offline verkauftes Bargeld kann im erwarteten Bestand fehlen.",
   "tillFailed": "Die Kasse konnte das nicht ausführen. Versuchen Sie es erneut.",
   "tillJournalArchiveBroken": "{count, plural, one{Dieses Archiv ist nicht vollständig: ein Eintrag wurde entfernt, geändert oder verschoben, oder seine Signatur gilt nicht.} other{Dieses Archiv ist nicht vollständig: {count} Einträge wurden entfernt, geändert oder verschoben, oder ihre Signaturen gelten nicht.}}",
   "@tillJournalArchiveBroken": {

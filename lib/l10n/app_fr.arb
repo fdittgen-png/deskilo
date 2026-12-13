@@ -27966,6 +27966,7 @@
   "tillDrawerCashAction": "Entrée ou sortie d'espèces",
   "tillDrawerChoose": "Vendre sur quelle caisse ?",
   "tillDrawerCloseAction": "Compter et fermer",
+  "tillDrawerCloseAnyway": "Clôturer quand même : les ventes restent sur cet appareil pour un responsable",
   "tillDrawerCloseSubmit": "Fermer la caisse",
   "tillDrawerCloseTitle": "Compter et fermer {till}",
   "tillDrawerClosedBanked": "Déposé à la banque : {amount}.",
@@ -28052,6 +28053,7 @@
   "tillDrawerSellingPlaceBusiness": "Le lieu de vente de l’entreprise ({code})",
   "tillDrawerSellingPlaceNote": "Une vente à cette caisse prend les marchandises dans ce lieu et dans tous les lieux qui en dépendent, la date la plus proche d’abord. Un lieu voisin, comme une réserve, ne sert pas à la vente.",
   "tillDrawerSellingPlaceStored": "Un lieu qui n’est plus utilisé",
+  "tillDrawerSendUnsent": "Les envoyer maintenant",
   "tillDrawerStateClosed": "Fermée",
   "tillDrawerStateOff": "Désactivée",
   "tillDrawerStateOpen": "Ouverte · fond de caisse {float}",
@@ -28121,6 +28123,11 @@
   "@tillDrawerTse": {
     "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
   },
+  "tillDrawerUnsent": "{count, plural, one{{count} vente} other{{count} ventes}} de cette session, {amount} en espèces, vendues hors ligne sur cet appareil et pas encore envoyées : l'espèce attendue ne les compte pas.",
+  "tillDrawerUnsentExplains": "De l'écart, {amount} sont des espèces vendues sur cet appareil et pas encore envoyées.",
+  "tillDrawerUnsentFirst": "Envoyez d'abord les ventes de cet appareil ; seul un responsable clôture tant qu'elles attendent.",
+  "tillDrawerUnsentStill": "Toutes les ventes ne sont pas passées : le reste demeure sur cet appareil.",
+  "tillDrawerUnsentUnknown": "Les ventes hors ligne de cet appareil ne peuvent pas être lues : des espèces vendues hors ligne peuvent manquer dans l'espèce attendue.",
   "tillFailed": "La caisse n'a pas pu le faire. Réessayez.",
   "tillJournalArchiveBroken": "{count, plural, one{Cette archive n'est pas intègre : {count} écriture a été supprimée, modifiée ou déplacée, ou sa signature n'est pas valide.} other{Cette archive n'est pas intègre : {count} écritures ont été supprimées, modifiées ou déplacées, ou leurs signatures ne sont pas valides.}}",
   "@tillJournalArchiveBroken": {

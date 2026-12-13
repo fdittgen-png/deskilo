@@ -48448,6 +48448,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillDrawerCloseAction => 'Count and close';
 
   @override
+  String get tillDrawerCloseAnyway =>
+      'Close anyway: the sales stay on this device for a manager';
+
+  @override
   String get tillDrawerCloseSubmit => 'Close the till';
 
   @override
@@ -48724,6 +48728,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillDrawerSellingPlaceStored => 'A place no longer in use';
 
   @override
+  String get tillDrawerSendUnsent => 'Send them now';
+
+  @override
   String get tillDrawerStateClosed => 'Closed';
 
   @override
@@ -48801,6 +48808,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillDrawerTse => 'Signature unit';
+
+  @override
+  String tillDrawerUnsent(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales',
+      one: '1 sale',
+    );
+    return '$_temp0 of this session, $amount in cash, sold offline on this device and not sent yet: the expected cash does not count them.';
+  }
+
+  @override
+  String tillDrawerUnsentExplains(String amount) {
+    return 'Of the difference, $amount is cash sold on this device and not sent yet.';
+  }
+
+  @override
+  String get tillDrawerUnsentFirst =>
+      'Send the sales on this device first; only a manager closes while they wait.';
+
+  @override
+  String get tillDrawerUnsentStill =>
+      'Not every sale went through: the rest stays on this device.';
+
+  @override
+  String get tillDrawerUnsentUnknown =>
+      'The offline sales on this device cannot be read: cash sold offline may be missing from the expected cash.';
 
   @override
   String get tillFailed => 'The till could not do that. Try again.';

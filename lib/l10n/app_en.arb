@@ -62957,6 +62957,10 @@
   "@tillDrawerCloseAction": {
     "description": "#4367 till sessions: the cash drawer"
   },
+  "tillDrawerCloseAnyway": "Close anyway: the sales stay on this device for a manager",
+  "@tillDrawerCloseAnyway": {
+    "description": "#4961 the close sheet: a manager closes while offline sales wait"
+  },
   "tillDrawerCloseSubmit": "Close the till",
   "@tillDrawerCloseSubmit": {
     "description": "#4367 till sessions: the cash drawer"
@@ -63324,6 +63328,10 @@
   "@tillDrawerSellingPlaceStored": {
     "description": "#4492 the place a till sells from: the place a till still has although the list no longer offers it"
   },
+  "tillDrawerSendUnsent": "Send them now",
+  "@tillDrawerSendUnsent": {
+    "description": "#4961 the close sheet: button sending the unsent offline sales"
+  },
   "tillDrawerStateClosed": "Closed",
   "@tillDrawerStateClosed": {
     "description": "#4367 till sessions: the cash drawer"
@@ -63424,6 +63432,39 @@
   "tillDrawerTse": "Signature unit",
   "@tillDrawerTse": {
     "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
+  },
+  "tillDrawerUnsent": "{count, plural, one{1 sale} other{{count} sales}} of this session, {amount} in cash, sold offline on this device and not sent yet: the expected cash does not count them.",
+  "@tillDrawerUnsent": {
+    "description": "#4961 the close sheet: sales of the session this device sold offline and has not sent",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillDrawerUnsentExplains": "Of the difference, {amount} is cash sold on this device and not sent yet.",
+  "@tillDrawerUnsentExplains": {
+    "description": "#4961 the close sheet: the part of the difference that is unsent offline cash",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillDrawerUnsentFirst": "Send the sales on this device first; only a manager closes while they wait.",
+  "@tillDrawerUnsentFirst": {
+    "description": "#4961 the close sheet: why the close is refused while offline sales wait"
+  },
+  "tillDrawerUnsentStill": "Not every sale went through: the rest stays on this device.",
+  "@tillDrawerUnsentStill": {
+    "description": "#4961 the close sheet: after a send, some sales still wait"
+  },
+  "tillDrawerUnsentUnknown": "The offline sales on this device cannot be read: cash sold offline may be missing from the expected cash.",
+  "@tillDrawerUnsentUnknown": {
+    "description": "#4961 the close sheet: the device offline state cannot be read"
   },
   "tillFailed": "The till could not do that. Try again.",
   "@tillFailed": {

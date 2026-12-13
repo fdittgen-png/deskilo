@@ -27966,6 +27966,7 @@
   "tillDrawerCashAction": "Versamento o prelievo",
   "tillDrawerChoose": "Su quale cassa vendere?",
   "tillDrawerCloseAction": "Contare e chiudere",
+  "tillDrawerCloseAnyway": "Chiudere comunque: le vendite restano su questo dispositivo per un responsabile",
   "tillDrawerCloseSubmit": "Chiudere la cassa",
   "tillDrawerCloseTitle": "Contare e chiudere {till}",
   "tillDrawerClosedBanked": "Portato in banca: {amount}.",
@@ -28052,6 +28053,7 @@
   "tillDrawerSellingPlaceBusiness": "Il luogo di vendita dell’attività ({code})",
   "tillDrawerSellingPlaceNote": "Una vendita a questa cassa prende la merce da questo luogo e da tutti i luoghi sottostanti, prima quella che scade prima. Da un luogo accanto, come un retrobottega, non si vende.",
   "tillDrawerSellingPlaceStored": "Un luogo non più in uso",
+  "tillDrawerSendUnsent": "Inviarle ora",
   "tillDrawerStateClosed": "Chiusa",
   "tillDrawerStateOff": "Disattivata",
   "tillDrawerStateOpen": "Aperta · fondo cassa {float}",
@@ -28121,6 +28123,11 @@
   "@tillDrawerTse": {
     "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
   },
+  "tillDrawerUnsent": "{count, plural, one{1 vendita} other{{count} vendite}} di questa sessione, {amount} in contanti, vendute offline su questo dispositivo e non ancora inviate: il contante atteso non le conta.",
+  "tillDrawerUnsentExplains": "Della differenza, {amount} è contante venduto su questo dispositivo e non ancora inviato.",
+  "tillDrawerUnsentFirst": "Inviate prima le vendite di questo dispositivo; finché attendono, chiude solo un responsabile.",
+  "tillDrawerUnsentStill": "Non tutte le vendite sono passate: il resto resta su questo dispositivo.",
+  "tillDrawerUnsentUnknown": "Le vendite offline di questo dispositivo non si possono leggere: il contante venduto offline può mancare dal contante atteso.",
   "tillFailed": "La cassa non ha potuto eseguirlo. Riprovi.",
   "tillJournalArchiveBroken": "{count, plural, one{Questo archivio non è integro: una registrazione è stata rimossa, modificata o spostata, o la sua firma non è valida.} other{Questo archivio non è integro: {count} registrazioni sono state rimosse, modificate o spostate, o le loro firme non sono valide.}}",
   "@tillJournalArchiveBroken": {

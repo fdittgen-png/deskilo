@@ -6,7 +6,7 @@
 // it, and its menu (edit, lay out). The card fills the width it is given: the page decides how many stand
 // side by side.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
-    show tillCashValues;
+    show Currencies, tillCashValues;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -25,6 +25,7 @@ import '../../../../core/ui/kit/status_chip.dart';
 import '../../application/till_drawer_commands.dart';
 import '../../domain/till_drawer.dart';
 import '../../domain/till_drawer_rules.dart';
+import '../../domain/till_offline_queue.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart' show suppliersProvider;
 import '../../providers/till_drawer_providers.dart';
@@ -139,6 +140,10 @@ class TillCard extends ConsumerWidget {
           .future,
     );
     final reasons = await ref.read(cashReasonsProvider(workspaceId).future);
+    final offline = ref.read(tillOfflineEnabledProvider)
+        ? ref.read(tillOfflineQueueProvider((workspaceId: workspaceId, tillId: till.id)))
+        : null;
+    final unsent = await _unsentOf(offline, session.id);
     if (!context.mounted) return;
     final closed = await showCloseTillSheet(
       context,
@@ -151,11 +156,40 @@ class TillCard extends ConsumerWidget {
         expected: expected,
         values: tillCashValues(currency, till.denominations),
         reasons: reasons,
+        unsent: unsent,
+        mayCloseAnyway: canManage,
+        sendUnsent: offline == null
+            ? null
+            : () async {
+                await offline.sync(
+                  ref.read(tillOfflinePortProvider),
+                  workspaceId: workspaceId,
+                  minorDigits: Currencies.minorDigits(currency),
+                );
+                final again = await ref.refresh(
+                  drawerExpectedProvider((workspaceId: workspaceId, sessionId: session.id))
+                      .future,
+                );
+                return (expected: again, unsent: await _unsentOf(offline, session.id));
+              },
       ),
     );
     if (closed != null && context.mounted) {
       await showDrawerClosedDialog(context, closed, currency: currency);
     }
+  }
+
+  /// #4961 -- what this device sold offline in [sessionId] and has not sent; not known when its offline state cannot be read.
+  static Future<UnsentCash> _unsentOf(TillOfflineQueue? queue, String sessionId) async {
+    if (queue == null) return const UnsentCash();
+    try {
+      await queue.load();
+    } on OfflineStoreUnreadable catch (e, st) {
+      TraceLogger.instance.warn('money', 'the offline sales of the device are not known at the close', error: e, stackTrace: st);
+      return const UnsentCash(unreadable: true);
+    }
+    final waiting = queue.waitingIn(sessionId);
+    return UnsentCash(count: waiting.count, minor: waiting.minor);
   }
 
   /// The menu names an entry `<prefix>-<id>`: the id of the entry whose whole key is [key], so the key
