@@ -11,6 +11,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/workspace_feature.dart';
+import '../../domain/workspace_process.dart';
 import '../feature_copy.dart';
 import '../feature_names.dart';
 
@@ -40,7 +41,11 @@ class FeaturesTable extends StatelessWidget {
     final effective = effectiveFeatures(raw);
     return RecordsTable<FeatureManifestEntry>(
       tableId: 'features',
-      rows: featureManifest.values.toList(),
+      // #4875 -- the features the processes count, no more.
+      rows: [
+        for (final e in featureManifest.values)
+          if (!notSelectableIn(country, raw).containsKey(e.feature)) e,
+      ],
       keyOf: (e) => e.feature.name,
       searchText: (e) =>
           '${featureName(l, e.feature)} ${featureDescription(l, e.feature)}',

@@ -12,6 +12,7 @@ import '../../../../core/ui/loading_view.dart';
 import '../../domain/feature_lifecycle.dart';
 import '../../domain/feature_switch_rows.dart';
 import '../../domain/workspace_feature.dart';
+import '../../domain/workspace_process.dart';
 import '../../providers/workspace_providers.dart';
 import '../../providers/workspace_schema_providers.dart';
 import '../feature_copy.dart';
@@ -74,8 +75,10 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
 
     // #1190 — one row per feature, already filtered, so the tier
     // headings and the empty state can both ask "did anything survive".
+    // #4875 -- the features the processes count, no more.
+    final hidden = notSelectableIn(workspace?.countryCode, raw);
     final (:rows, :changedCount) = featureSwitchRows(
-      featureManifest.values,
+      featureManifest.values.where((e) => !hidden.containsKey(e.feature)),
       raw: raw,
       query: _query,
       changedOnly: _changedOnly,
@@ -113,6 +116,7 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
                   Expanded(
                     child: ProcessOverview(
                       raw: raw,
+                      country: workspace.countryCode,
                       onOpenFeature: (f) => _openFeature(featureName(l10n, f)),
                     ),
                   )

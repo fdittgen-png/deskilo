@@ -128,6 +128,7 @@ class _ProcessChangeSheetState extends ConsumerState<_ProcessChangeSheet> {
       subprocessKeys: widget.subprocessKeys,
       activate: widget.activate,
       mode: _mode,
+      internal: notSelectableIn(workspace.countryCode, raw), // #4875
     );
     final name = widget.subprocessKeys.length == 1
         ? processLabel(l10n, widget.subprocessKeys.single)
