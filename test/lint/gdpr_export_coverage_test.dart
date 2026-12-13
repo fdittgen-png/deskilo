@@ -53,12 +53,6 @@ String _latestExportBody() {
 /// Tables with a member or user column that `export_my_data` does not
 /// return, and why each is right to leave out.
 const Map<String, String> _notExported = {
-  // #4993 -- the class directory: a teacher's consent and a guest's roster key.
-  'class_teacher_opt_ins': 'a teacher\'s consent to be listed in the class directory: a switch the teacher sees and '
-      'changes in the directory, linking their own practitioner record to their account and holding nothing else',
-  'class_guest_keys': 'the key that links a sign-in account to the guest roster entry its class booking created: '
-      'an id of this installation, holding nothing about the person; the guest\'s classes are shown to them in '
-      'their Me calendar',
   // #4735 M3 -- the person's meetings belong to their account, not to a business.
   'me_meeting_guests': 'in export_my_personal_data_v1 (meeting_invitations)',
   // #4735 M2 -- the person's calendar address: the hash of a secret nobody can read back, and what it shows.
@@ -269,6 +263,8 @@ const Set<String> _exported = {
   'rights_requests', // #1915: the person's own rights requests and their outcome.
   'account_blocks', // 0387: the blocks the person set (anchored patch).
   'tax_exemption_certificates', // 0434: the customer's own exemption certificates (anchored patch).
+  'class_teacher_opt_ins', // #4997: their consent to be listed as a teacher, without the account id (anchored patch).
+  'class_guest_keys', // #4997: that a guest key links them to a business, never the key (anchored patch).
   'account_public_profiles', // 0389: whether I published my public profile (anchored patch).
   'public_person_cards', // 0390: what my published profile shows (anchored patch).
   'account_group_members', 'account_group_messages', // 0384: my groups, my memberships and what I wrote (anchored patch).

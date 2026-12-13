@@ -84,8 +84,8 @@ select set_config('t.books', pg_temp.books(), false);
 select set_config('o.a', pg_temp.save(1, null, null, jsonb_build_array(pg_temp.line('3', '24')), null), false);
 select is(current_setting('o.a')::jsonb ->> 'revision' || '|' || (current_setting('o.a')::jsonb ->> 'version'), '1|1',
   'the issuer drafts an order: revision 1, version 1');
-select is((select status || '|' || coalesce(reference, '-') from public.customer_orders where id = pg_temp.oid()::uuid), 'draft|-',
-  'it is a draft, with no number before it is confirmed');
+select is((select status || '|' || (reference like 'ORD-%') from public.customer_orders where id = pg_temp.oid()::uuid), 'draft|true',
+  'it is a draft, which already carries its number from the order series (#4996)');
 select is(pg_temp.save(1, pg_temp.oid(), 5, jsonb_build_array(pg_temp.line('3', '24'))), 'ERR DKQ02',
   'a stale draft version is refused');
 select is(pg_temp.save(1, pg_temp.oid(), 1, jsonb_build_array(pg_temp.line('4', '24')), '2000-01-01'), 'ERR DKQ06',

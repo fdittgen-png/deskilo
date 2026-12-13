@@ -54,6 +54,7 @@ import 'seed/demo_lease_seed.dart';
 import 'seed/demo_london_seed.dart';
 import 'seed/demo_main_books_seed.dart';
 import 'seed/demo_practice_seed.dart' show demoPracticeCountry;
+import 'seed/demo_purchase_order_seed.dart';
 import 'seed/demo_purchase_seed.dart';
 import 'seed/demo_room_seed.dart';
 import 'seed/demo_trade_city_seed.dart';
@@ -129,7 +130,8 @@ DemoSpaceStores buildDemoSpaceStores(DemoFixture fixture, DemoSpaceKey key) =>
       DemoSpaceKey.practice => _practice(fixture),
       DemoSpaceKey.house => _house(fixture),
       DemoSpaceKey.freelancer => _freelancer(fixture),
-      DemoSpaceKey.shop || DemoSpaceKey.studio => _withPurchases(fixture, key),
+      DemoSpaceKey.shop => _shop(fixture), // #4954
+      DemoSpaceKey.studio => _withPurchases(fixture, key),
       DemoSpaceKey.twin => _twin(fixture),
     };
 
@@ -205,6 +207,13 @@ DemoSpaceStores _withPurchases(DemoFixture fixture, DemoSpaceKey key, {void Func
   seed?.call(buying.purchases);
   final money = fixture.space(key).money;
   return _empty(fixture, key, buying, _emptyBooks(fixture, FakeBookProfileRepository(money: money, purchases: buying.purchases)), money);
+}
+
+/// #4954 -- the shop's stores: its roaster and one order of beans awaited, for its one purchase-to-sale cycle.
+DemoSpaceStores _shop(DemoFixture fixture) {
+  final stores = _withPurchases(fixture, DemoSpaceKey.shop);
+  seedDemoShopOrder(stores.buying.suppliers, stores.orders, fixture.seededAt);
+  return stores;
 }
 
 DemoSpaceStores _freelancer(DemoFixture fixture) => _withPurchases(

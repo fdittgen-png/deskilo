@@ -219,4 +219,14 @@ void main() {
       expect(p.lines.single.exactFacts?.amounts.netMinor, 12000);
     });
   });
+
+  test('#4938 -- a line\'s unit price reads at its currency\'s grain, never at two decimals for all', () {
+    StandaloneLine line(String price) =>
+        StandaloneLine(description: 'x', quantity: '1', unitCode: 'C62', unitLabel: '', unitPrice: price);
+    expect(line('100.5').unitPriceMinorIn('EUR'), 10050);
+    expect(line('1500').unitPriceMinorIn('JPY'), 1500);
+    expect(line('1500.5').unitPriceMinorIn('JPY'), isNull, reason: 'the yen has no decimals');
+    expect(line('1.250').unitPriceMinorIn('BHD'), 1250);
+    expect(line('1.25').unitPriceMinorIn('BHD'), 1250);
+  });
 }

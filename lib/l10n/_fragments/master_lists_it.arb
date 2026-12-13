@@ -4,5 +4,14 @@
   "masterListPlace": "Posizione",
   "masterListState": "Stato",
   "questionsColumn": "Domanda",
-  "rolesOfSpaceColumnMay": "Cosa può fare"
+  "rolesOfSpaceColumnMay": "Cosa può fare",
+  "kioskDevicesColumnDevice": "Dispositivo",
+  "kioskDevicesColumnEnrolled": "Registrato",
+  "kioskDevicesColumnUsed": "Ultimo utilizzo",
+  "customerLinksColumnRequest": "Richiesta",
+  "customerLinksColumnAsked": "Richiesto il",
+  "customerLinksColumnCode": "Codice",
+  "taxRefColumnValue": "Valore",
+  "taxRefColumnKey": "Chiave",
+  "sitesEmpty": "Ancora nessuna sede: l’indirizzo dello spazio è l’unico."
 }

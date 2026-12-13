@@ -191,5 +191,12 @@
   "tillDrawerEntryPurchaseSearch": "Lieferant oder Referenz eingeben.",
   "@tillDrawerEntryPurchaseSearch": {
     "description": "#4632 the paid-out purchase field: how a purchase is found"
-  }
+  },
+  "tillDrawerUnsent": "{count, plural, one{1 Verkauf} other{{count} Verkäufe}} dieser Sitzung, {amount} in bar, offline auf diesem Gerät verkauft und noch nicht gesendet: Der erwartete Bargeldbestand zählt sie nicht.",
+  "tillDrawerUnsentUnknown": "Die Offline-Verkäufe auf diesem Gerät können nicht gelesen werden: Offline verkauftes Bargeld kann im erwarteten Bestand fehlen.",
+  "tillDrawerSendUnsent": "Jetzt senden",
+  "tillDrawerUnsentStill": "Nicht jeder Verkauf ging durch: Der Rest bleibt auf diesem Gerät.",
+  "tillDrawerCloseAnyway": "Trotzdem schließen: Die Verkäufe bleiben für eine Leitung auf diesem Gerät",
+  "tillDrawerUnsentFirst": "Senden Sie zuerst die Verkäufe auf diesem Gerät; solange sie warten, schließt nur eine Leitung.",
+  "tillDrawerUnsentExplains": "Von der Differenz sind {amount} Bargeld, das auf diesem Gerät verkauft und noch nicht gesendet wurde."
 }

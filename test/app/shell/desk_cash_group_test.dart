@@ -49,6 +49,8 @@ class _Person implements AccessContext {
   Set<WorkspaceFeature> get enabledFeatures => features;
   @override
   bool featureEnabled(WorkspaceFeature feature) => features.contains(feature);
+  @override
+  String get startPage => '/reserve';
 }
 
 Future<void> _pumpMenu(

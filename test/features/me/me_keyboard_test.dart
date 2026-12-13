@@ -190,7 +190,10 @@ void main() {
       await tester.pump();
       await _press(tester, [LogicalKeyboardKey.enter]);
       expect(_key('me-peek'), findsOneWidget);
-      expect(router.state.uri.queryParameters['peek'], 'place:demo-quai');
+      expect(
+        router.state.uri.queryParameters['peek'],
+        'place:https://demo.invalid/demo-quai',
+      );
 
       await _press(tester, [LogicalKeyboardKey.escape]);
       expect(_key('me-peek'), findsNothing);
@@ -203,7 +206,11 @@ void main() {
       );
 
       // the address brings it back; the address without it (Back) closes it
-      await goTo(tester, router, '/me/discover?peek=place:demo-quai');
+      await goTo(
+        tester,
+        router,
+        '/me/discover?peek=place:https://demo.invalid/demo-quai',
+      );
       expect(_key('me-peek'), findsOneWidget);
       await goTo(tester, router, '/me/discover');
       expect(_key('me-peek'), findsNothing);

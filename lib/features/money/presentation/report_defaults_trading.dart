@@ -50,7 +50,8 @@ ReportBands _quoteBands(AppLocalizations l10n) {
         "${l10n.quoteValidUntil('{{ valid_until }}')}",
     continuation: '{{ workspace }} — $title {{ number }}\n---',
     body:
-        '{% for line in lines %}{{ line.label }} · {{ line.qty }} × '
+        // #4996 -- each line under its number
+        '{% for line in lines %}{% if line.no != "" %}{{ line.no }} {% endif %}{{ line.label }} · {{ line.qty }} × '
         '{{ line.unit_price }} | {{ line.amount }}\n{% endfor %}'
         '---\n${l10n.vatPdfNet} | {{ net_total }}\n'
         '{% if has_vat %}{% for v in vat %}${l10n.vatPdfVat} {{ v.rate }} | '
@@ -80,7 +81,8 @@ ReportBands _orderBands(AppLocalizations l10n) {
         "{% if origin_quote != \"\" %}\n> ${l10n.orderFromQuote('{{ origin_quote }}')}{% endif %}",
     continuation: '{{ workspace }} — $title {{ number }}\n---',
     body:
-        '{% for line in lines %}{{ line.label }} · {{ line.qty }} × '
+        // #4996 -- each line under its number
+        '{% for line in lines %}{% if line.no != "" %}{{ line.no }} {% endif %}{{ line.label }} · {{ line.qty }} × '
         '{{ line.unit_price }} | {{ line.amount }}\n{% endfor %}'
         '---\n${l10n.vatPdfNet} | {{ net_total }}\n'
         '{% if has_vat %}{% for v in vat %}${l10n.vatPdfVat} {{ v.rate }} | '

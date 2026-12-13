@@ -38,6 +38,7 @@ import 'desk_planner.dart';
 import 'desk_planner_draft.dart';
 import 'desk_planner_edits.dart';
 import 'desk_planner_grid.dart';
+import 'planner_column_pick.dart';
 import 'planner_overview.dart';
 import 'planner_view_control.dart';
 
@@ -269,12 +270,12 @@ class _Week extends ConsumerWidget {
     }
     // Focus one day without narrowing the week available to the move and copy commands.
     final visible = address.view == PlannerView.day ? [address.day] : days;
-    final grid = DeskPlannerGrid(
+    Widget gridOf(List<PlanColumn> shown) => DeskPlannerGrid(
       days: visible,
       onDay: openDay,
       focusDay: address.day,
       axes: _axes(visible, read.sessions, hours),
-      columns: columns,
+      columns: shown,
       source: source,
       sessions: read.sessions,
       roomBooked: read.booked,
@@ -300,6 +301,15 @@ class _Week extends ConsumerWidget {
               entries: editing.entries,
             ).actions,
     );
+    // #4837 -- a week of every column that does not fit shows one at a time, picked above the grid
+    final grid = PlannerColumnsBoard(
+      columns: columns,
+      focus: address.focus,
+      days: visible.length,
+      load: plannerColumnLoad(read.sessions.where((s) => visible.contains(calendar.dateOf(s.startsAt))), source),
+      grid: gridOf,
+      onPick: (f) => context.go(address.copyWith(focus: () => f).location),
+    );
     if (!editing.ready) return grid;
     final words = PlanChangeWords(
       l10n: context.l10n,
@@ -311,6 +321,7 @@ class _Week extends ConsumerWidget {
       workspaceId: workspaceId,
       draft: editing.draft,
       words: words,
+      published: plannerPublishedOn(read.sessions, visible, calendar.dateOf),
       copy: (
         from: calendar.at(span.from.year, span.from.month, span.from.day - DateTime.daysPerWeek),
         to: calendar.at(span.from.year, span.from.month, span.from.day),

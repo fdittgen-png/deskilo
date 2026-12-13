@@ -223,6 +223,18 @@
   "@billCreditNoteRefunded": {
     "description": "Bill credit-note card: the refund was validated and paid out"
   },
+  "memberFinancesHeading": "Finances",
+  "@memberFinancesHeading": {
+    "description": "#4846: heading of the money section on a member's page read by someone else"
+  },
+  "accountCardTitleTheirs": "Their account",
+  "@accountCardTitleTheirs": {
+    "description": "#4846: the account card on another member's page"
+  },
+  "accountImputationHintTheirs": "Their credit can settle open invoices — the workspace applies it when matching payments.",
+  "@accountImputationHintTheirs": {
+    "description": "#4846: the credit hint on the account card of another member's page"
+  },
   "accountCardTitle": "Your account",
   "@accountCardTitle": {
     "description": "Money tab: title of the cross-month account position card (#512)"

@@ -1,4 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #5003 -- the Demo's recovery cases: each opens its own permitted Demo destination, a second delivery accepts only
+// what is still open and a retry of it changes nothing, and an accepted instalment lowers the reminder while the
+// settlement keeps its evidence. The invariant: a recovery case is reachable, repeatable and leaves its records true.
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_recovery.dart';

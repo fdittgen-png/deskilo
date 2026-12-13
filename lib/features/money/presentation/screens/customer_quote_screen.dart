@@ -278,7 +278,7 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
     final acts =
         id != null && quote != null && canIssue && (quote.openForActions || quote.invoiceId != null);
     final actions = acts ? _actions(id, quote) : const <RecordPageAction>[];
-    // A quote nothing was sent of has no number yet.
+    // #4996 a quote is numbered when created; a server before 1160 left a draft without one.
     final title = switch (quote?.reference) {
       final reference? => l10n.quotePageTitle(reference),
       null => l10n.reportDocQuote,

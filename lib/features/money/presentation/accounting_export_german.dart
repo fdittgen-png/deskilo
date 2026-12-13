@@ -202,6 +202,7 @@ extension GermanAccountingExports on AccountingExportRun {
         final files = buildGobdPackage(
           GobdRequest(
             supplierName: company.name,
+            currency: workspace.currencyCode, // #4938
             dayOf: workspaceDayOf,
             supplierLocation: workspace.address,
             from: from,
