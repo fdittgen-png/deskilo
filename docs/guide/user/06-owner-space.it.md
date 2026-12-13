@@ -781,6 +781,8 @@ Tiene ciò che l'attività vende per pagare le sue sessioni: un carnet di più s
 
 Prenota un posto nelle lezioni delle prossime due settimane, si iscrive alla lista d'attesa di una lezione al completo e annulla.
 
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-class) · Léa prenota uno dei dodici posti. Confronta la conferma personale con gli undici posti ancora disponibili per il centro.
+
 **Passaggi**
 
 1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, il professionista e i posti — e su un telefono ogni corso è una scheda. Un professionista è indicato solo se ha accettato di essere mostrato.
@@ -813,6 +815,27 @@ I suoi carnet, lezioni di prova, lezioni singole e abbonamenti nell'attività in
 - Un carnet venduto e non ancora pagato mostra **In attesa del pagamento**; paga una lezione una volta saldato il suo pagamento.
 - Le date sospese spostano la fine di un carnet di altrettanti giorni; una lezione in quelle date non è pagata con esso.
 - Per sospendere o disdire un abbonamento, si rivolga all'attività: fa la modifica, e la fatturazione la segue.
+
+<!-- anchor: user.sessions.notices -->
+### Avvisi che ricevo
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Quando l’attività invia gli avvisi di sessione, viene avvisato nel suo account e con una notifica sulle lezioni che prenota: la prenotazione confermata, un promemoria prima dell’inizio, un posto tenuto per lei dalla lista d’attesa, una lezione annullata.
+
+**Passaggi**
+
+1. Apra **Lezioni** e tocchi **Avvisi che ricevo**.
+2. Attivi o disattivi **Quando una prenotazione è confermata** o **Un promemoria prima che inizi la sessione**. Ogni interruttore viene salvato subito.
+3. Tocchi una voce del suo account per aprire la lezione di cui parla.
+
+**Da sapere**
+
+- Un posto tenuto per lei e una lezione annullata sono sempre comunicati: cambiano ciò che deve fare o ciò che ha pagato.
+- Una notifica non dice mai quale lezione, quando né dove; la voce del suo account sì.
+- Un promemoria viene controllato di nuovo poco prima dell’invio: una lezione spostata, annullata o che lei ha disdetto non ne invia, e nemmeno un promemoria disattivato dopo la prenotazione.
+- L’attività stabilisce quanto prima di una lezione arriva il promemoria, nelle sue impostazioni (Corsi: ricordare a chi ha prenotato); 0 non ne invia.
+- Se una notifica non raggiunge il suo telefono, la voce del suo account resta e la sua prenotazione non viene toccata.
 
 <!-- anchor: user.sessions.roster -->
 ### Elenco presenze
@@ -1226,6 +1249,8 @@ Seleziona **Dotazioni** e **Accessibilità** solo per informazioni che puoi conf
 **Destinatari:** Proprietario · Comproprietario
 
 Vuole decidere quali permessi ha ciascun ruolo. **Ruoli** mostra una scheda per ruolo con una spunta per ogni permesso che possiede.
+
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-access) · Sam può insegnare senza accedere ai conti del centro. Confronta questo ruolo con lo spazio di lavoro della sua attività autonoma.
 
 <p><img src="images/user-roles-matrix.it.jpg" width="280"></p>
 

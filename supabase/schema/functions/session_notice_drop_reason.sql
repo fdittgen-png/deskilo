@@ -1,0 +1,44 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.session_notice_drop_reason(p_n session_notices)
+ RETURNS text
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_m public.members;
+  v_s public.sessions;
+  v_b public.session_bookings;
+begin
+  if not public.feature_effective(p_n.workspace_id, 'sessionNotices') then
+    return 'feature_off';
+  end if;
+  select * into v_m from public.members m where m.workspace_id = p_n.workspace_id and m.id = p_n.member_id;
+  if v_m.id is null or v_m.status <> 'active' or v_m.user_id is null then
+    return 'no_recipient';
+  end if;
+  select * into v_s from public.sessions s where s.workspace_id = p_n.workspace_id and s.id = p_n.session_id;
+  select * into v_b from public.session_bookings b where b.workspace_id = p_n.workspace_id and b.id = p_n.booking_id;
+  if p_n.kind = 'session_called_off' then
+    if v_s.state <> 'cancelled' then return 'superseded'; end if;
+  elsif p_n.kind = 'session_place_offered' then
+    if v_b.state <> 'offered' or v_b.offered_until <= now() or v_s.state <> 'scheduled' then return 'superseded'; end if;
+  elsif p_n.kind = 'session_booked' then
+    if v_b.state <> 'booked' or v_s.state <> 'scheduled' then return 'superseded'; end if;
+    if v_s.starts_at <= now() then return 'lapsed'; end if;
+  elsif p_n.kind = 'session_reminder' then
+    if v_b.state <> 'booked' or v_s.state <> 'scheduled' or p_n.occasion <> public.session_reminder_occasion(v_s) then
+      return 'superseded';
+    end if;
+    if v_s.starts_at <= now() then return 'lapsed'; end if;
+  end if;
+  if p_n.kind in ('session_booked', 'session_reminder')
+     and exists (select 1 from public.session_notice_choices c
+                  where c.workspace_id = p_n.workspace_id and c.member_id = p_n.member_id and c.kind = p_n.kind
+                    and not c.enabled) then
+    return 'declined';
+  end if;
+  return null;
+end;
+$function$

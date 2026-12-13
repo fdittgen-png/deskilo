@@ -781,6 +781,8 @@ Vous tenez ce que votre entreprise vend pour payer ses séances : une carte de p
 
 Vous réservez une place dans les cours des deux prochaines semaines, vous inscrivez sur la liste d'attente d'un cours complet, et annulez.
 
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-class) · Léa réserve une des douze places. Comparez sa confirmation dans son espace personnel avec les onze places encore disponibles pour le studio.
+
 **Étapes**
 
 1. Ouvrez **Cours**. Chaque cours indique son jour et son heure, et le nombre de places restantes ou de personnes en attente. Sur un ordinateur, ils forment un tableau — le jour, l'heure, le cours, la salle, l'intervenant et les places —, et sur un téléphone chaque cours est une carte. Un intervenant n'est nommé que s'il a accepté de l'être.
@@ -813,6 +815,27 @@ Vos cartes, cours d'essai, séances à l'unité et abonnements dans l'entreprise
 - Une carte vendue et pas encore payée affiche **En attente de son paiement** ; elle paie une séance une fois son paiement réglé.
 - Des dates de gel repoussent la fin d'une carte d'autant de jours ; une séance à ces dates n'est pas payée par elle.
 - Pour suspendre ou résilier un abonnement, adressez-vous à l'entreprise : elle fait le changement, et la facturation le suit.
+
+<!-- anchor: user.sessions.notices -->
+### Avis que je reçois
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Quand le commerce envoie les avis de séance, vous êtes averti dans votre compte et par notification pour les cours que vous réservez : la réservation confirmée, un rappel avant le début, une place gardée pour vous depuis la liste d’attente, un cours annulé.
+
+**Étapes**
+
+1. Ouvrez **Cours** et touchez **Avis que je reçois**.
+2. Activez ou désactivez **Quand une réservation est confirmée** ou **Un rappel avant le début de la séance**. Chaque interrupteur est enregistré aussitôt.
+3. Touchez une entrée de votre compte pour ouvrir le cours dont elle parle.
+
+**Bon à savoir**
+
+- Une place gardée pour vous et un cours annulé sont toujours signalés : ils changent ce que vous avez à faire ou ce que vous avez payé.
+- Une notification ne dit jamais quel cours, quand ni où ; l’entrée de votre compte le dit.
+- Un rappel est vérifié à nouveau juste avant son envoi : un cours déplacé, annulé ou que vous avez annulé n’en envoie aucun, pas plus qu’un rappel désactivé après la réservation.
+- Le commerce fixe combien de temps avant un cours vient le rappel, dans ses réglages (Cours : rappeler à qui a réservé) ; 0 n’en envoie aucun.
+- Si une notification ne peut pas atteindre votre téléphone, l’entrée de votre compte reste, et votre réservation n’est pas touchée.
 
 <!-- anchor: user.sessions.roster -->
 ### Liste d'appel
@@ -1226,6 +1249,8 @@ Choisissez **Équipements** et **Accessibilité** uniquement pour des faits que 
 **Public:** Propriétaire · Copropriétaire
 
 Vous voulez décider des permissions que détient chaque rôle. **Rôles** montre une carte par rôle, avec une coche pour chaque permission détenue.
+
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-access) · Sam peut donner un cours sans accéder aux comptes du studio. Comparez ce rôle avec son espace de travail indépendant.
 
 <p><img src="images/user-roles-matrix.fr.jpg" width="280"></p>
 

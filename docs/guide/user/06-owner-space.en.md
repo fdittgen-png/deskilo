@@ -781,6 +781,8 @@ You keep what your business sells to pay for its sessions: a pass of a number of
 
 You book a place in the business's classes of the next two weeks, join the waiting list of a full class, and cancel.
 
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-class) · Léa books one of twelve places. Compare her confirmation in Me Space with the eleven places still available to the studio.
+
 **Steps**
 
 1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown.
@@ -813,6 +815,27 @@ Your passes, trials, single sessions and memberships in the business you are in:
 - A pass sold and not yet paid shows **Waiting for its payment**; it pays for a session once its payment is settled.
 - Frozen dates move the end of a pass by as many days; a session on those dates is not paid from it.
 - To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.
+
+<!-- anchor: user.sessions.notices -->
+### Notices I get
+
+**Audience:** Member · Administrator · Owner
+
+When the business sends session notices, you are told in your account and by push about the classes you book: the booking confirmed, a reminder before the start, a place held for you from the waiting list, a class called off.
+
+**Steps**
+
+1. Open **Classes** and tap **Notices I get**.
+2. Turn **When a booking is confirmed** or **A reminder before the session starts** off or on. Each switch is saved at once.
+3. Tap an entry in your account to open the class it speaks about.
+
+**Good to know**
+
+- A place held for you and a class called off are always told: they change what you have to do or what you paid.
+- A push never says which class, when or where; the entry in your account does.
+- A reminder is checked again just before it goes out: a class that moved, was called off or that you cancelled sends none, and neither does a reminder you turned off after booking.
+- The business sets how long before a class the reminder comes, in its settings (Classes: remind a person who booked); 0 sends none.
+- If a push cannot reach your phone, the entry in your account stays, and your booking is not touched.
 
 <!-- anchor: user.sessions.roster -->
 ### Roster
@@ -1226,6 +1249,8 @@ Choose **Facilities** and **Accessibility** only for facts you can confirm. Leav
 **Audience:** Owner · Co-owner
 
 You want to decide which permissions each role holds. **Roles** shows one card per role with a tick for every permission it holds.
+
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-access) · Sam can teach a class without seeing the studio’s accounts. Compare the teaching role with Sam’s separate freelance workspace.
 
 <p><img src="images/user-roles-matrix.en.jpg" width="280"></p>
 

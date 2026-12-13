@@ -744,6 +744,8 @@ Un profil de paiement dit quand une facture ou une facture fournisseur est due :
 
 Un fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son contact d’achat préféré. Il porte aussi ce qui a été convenu une fois : la devise de ses commandes, les jours d’échéance de ses factures et les jours de livraison de ses commandes.
 
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-order) · Willow Yoga commande douze tapis. Comparez l’achat du studio et la vente du fournisseur. Celui-ci n’a pas besoin des coordonnées des élèves.
+
 **Étapes**
 
 1. Ouvrez **Achats**, puis **Fournisseurs**, et touchez **Contacts** sur un fournisseur.
@@ -828,6 +830,8 @@ Lorsqu'un client que vous facturez est une entreprise qui utilise aussi l'applic
 **Public:** Administrateur·rice · Propriétaire
 
 Vous avez rendu un service à un client désigné aujourd'hui (une consultation, un cours, un livrable convenu) et vous voulez le facturer tout de suite, sans réservation, sans abonnement ni mois derrière. Il faut le droit d'émettre des factures et la fonction **Factures ponctuelles**.
+
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-invoice) · Sam facture un cours à Willow Yoga. Comparez la facture de vente de Sam et la facture fournisseur enregistrée par le studio.
 
 **Étapes**
 

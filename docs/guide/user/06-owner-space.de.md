@@ -781,6 +781,8 @@ Sie führen, was Ihr Unternehmen verkauft, um seine Termine zu bezahlen: eine Me
 
 Sie buchen einen Platz in den Kursen der nächsten zwei Wochen, setzen sich auf die Warteliste eines vollen Kurses und stornieren.
 
+[Interaktives Beispiel auf Englisch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=de-class) · Léa bucht einen von zwölf Plätzen. Vergleichen Sie ihre persönliche Bestätigung mit den elf freien Plätzen in der Studioansicht.
+
 **Schritte**
 
 1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten. Am Computer sind sie eine Tabelle — Tag, Uhrzeit, Kurs, Raum, Fachkraft und Plätze —, am Telefon ist jeder Kurs eine Karte. Eine Fachkraft wird nur genannt, wenn sie zugestimmt hat.
@@ -813,6 +815,27 @@ Ihre Karten, Probestunden, Einzelstunden und Mitgliedschaften im Betrieb, in dem
 - Eine verkaufte, noch nicht bezahlte Karte zeigt **Wartet auf die Zahlung**; sie bezahlt eine Einheit, sobald ihre Zahlung beglichen ist.
 - Pausierte Tage verschieben das Ende einer Karte um ebenso viele Tage; eine Einheit an diesen Tagen wird nicht von ihr bezahlt.
 - Um ein Abonnement zu pausieren oder zu kündigen, wenden Sie sich an den Betrieb: Er nimmt die Änderung vor, und die Abrechnung folgt ihr.
+
+<!-- anchor: user.sessions.notices -->
+### Meine Hinweise
+
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
+
+Wenn der Betrieb Hinweise zu Einheiten sendet, werden Sie im Konto und per Push über die Kurse informiert, die Sie buchen: die bestätigte Buchung, eine Erinnerung vor dem Beginn, ein von der Warteliste für Sie freigehaltener Platz, ein abgesagter Kurs.
+
+**Schritte**
+
+1. Öffnen Sie **Kurse** und tippen Sie auf **Meine Hinweise**.
+2. Schalten Sie **Wenn eine Buchung bestätigt ist** oder **Eine Erinnerung vor Beginn der Einheit** aus oder ein. Jeder Schalter wird sofort gespeichert.
+3. Tippen Sie auf einen Eintrag in Ihrem Konto, um den Kurs zu öffnen, um den es geht.
+
+**Gut zu wissen**
+
+- Ein für Sie freigehaltener Platz und ein abgesagter Kurs werden immer mitgeteilt: Sie ändern, was Sie tun müssen oder was Sie bezahlt haben.
+- Ein Push nennt nie den Kurs, die Zeit oder den Ort; der Eintrag in Ihrem Konto tut es.
+- Eine Erinnerung wird kurz vor dem Versand erneut geprüft: Ein verschobener, abgesagter oder von Ihnen stornierter Kurs sendet keine, ebenso wenig eine nach der Buchung ausgeschaltete Erinnerung.
+- Der Betrieb legt in seinen Einstellungen fest, wie lange vor einem Kurs die Erinnerung kommt (Kurse: wer gebucht hat, erinnern); 0 sendet keine.
+- Erreicht ein Push Ihr Telefon nicht, bleibt der Eintrag in Ihrem Konto, und Ihre Buchung bleibt unberührt.
 
 <!-- anchor: user.sessions.roster -->
 ### Teilnehmerliste
@@ -1226,6 +1249,8 @@ Wählen Sie **Ausstattung** und **Barrierefreiheit** nur für Angaben, die Sie b
 **Zielgruppe:** Inhaber · Mitinhaber
 
 Sie möchten festlegen, welche Berechtigungen jede Rolle hat. **Rollen** zeigt eine Karte je Rolle mit einem Haken für jede Berechtigung, die sie hat.
+
+[Interaktives Beispiel auf Englisch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=de-access) · Sam kann unterrichten, ohne die Konten des Studios einzusehen. Vergleichen Sie diese Rolle mit Sams eigenem Geschäftsbereich.
 
 <p><img src="images/user-roles-matrix.de.jpg" width="280"></p>
 

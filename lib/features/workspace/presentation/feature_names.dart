@@ -68,6 +68,7 @@ String featureName(AppLocalizations l10n, WorkspaceFeature feature) => switch (f
       WorkspaceFeature.invoiceCreditNotes => l10n.featureInvoiceCreditNotesTitle,
       WorkspaceFeature.sessions => l10n.featureSessionsTitle,
       WorkspaceFeature.sessionPasses => l10n.featureSessionPassesTitle,
+      WorkspaceFeature.sessionNotices => l10n.featureSessionNoticesTitle,
       WorkspaceFeature.mainActivitiesOrder => l10n.featureMainActivitiesOrderTitle,
       WorkspaceFeature.validationScopes => l10n.featureValidationScopesTitle,
       WorkspaceFeature.validationChain => l10n.featureValidationChainTitle,

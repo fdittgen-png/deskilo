@@ -744,6 +744,8 @@ A payment-term profile says when an invoice or a bill falls due: the days after 
 
 A supplier has contacts, each with a role, and one of them is its preferred purchasing contact. It also carries what was agreed once: the currency of its orders, the days its bills are due and the days its orders take.
 
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-order) · Willow Yoga orders twelve mats. Compare the studio’s purchase with the supplier’s sale and see why the supplier needs no student details.
+
 **Steps**
 
 1. Open **Purchases**, then **Suppliers**, and tap **Contacts** on a supplier.
@@ -828,6 +830,8 @@ When a customer you invoice is a business that also uses the app, you can ask it
 **Audience:** Administrator · Owner
 
 You have done a job for a named customer today (a consultation, a lesson, an agreed deliverable) and want to invoice it now, without a booking, a subscription or a month behind it. You need the right to issue invoices and the **Standalone invoices** feature.
+
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-invoice) · Sam invoices Willow Yoga for one lesson. Compare the sales invoice in Sam’s freelance workspace with the supplier bill in the studio’s records.
 
 **Steps**
 

@@ -25,6 +25,8 @@ En este capítulo:
 
 Usted quiere saber para qué sirve la app y qué puede hacer en ella. DesKilo responde a tres preguntas cotidianas de un espacio compartido: dónde puedo trabajar, qué debo y quién tiene que aprobar esto. Alrededor de los espacios está **Yo**, su propia cuenta, que le acompaña a cada espacio al que pertenece.
 
+[Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-overview) · Explora Willow Yoga. Selecciona a Sam para ver su calendario personal y después Willow Yoga para ver qué gestiona el estudio.
+
 <p><img src="images/user-start-what-is.es.jpg" width="280"></p>
 
 Dentro de un espacio, lo que puede hacer depende de su rol. Los roles se suman: todos son miembros y los demás roles se añaden encima.
@@ -318,6 +320,8 @@ Usted pertenece a varios espacios y quiere su propio orden. Los corazones, los g
 **Público:** Todos
 
 Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Siempre está ahí. Si no lo usa, ocúltelo para usted en **Yo** → **Preferencias**: en el mismo lugar se ocultan **Reuniones compartidas**, **Exportación y suscripción del calendario**, **Descubrir** y **Mensajes**. Una función oculta desaparece de su menú y sus páginas en todos sus dispositivos y vuelve tal como estaba cuando la muestra de nuevo. **Inicio**, sus espacios y **Mis datos**, donde están las facturas recibidas, siempre permanecen.
+
+[Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-calendar) · Sam reserva un escritorio a las 9:00 e imparte yoga a las 18:00. Compara su calendario con la reserva que ve North Desk.
 
 **Pasos**
 

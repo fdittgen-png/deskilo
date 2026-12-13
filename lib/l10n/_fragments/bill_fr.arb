@@ -207,5 +207,13 @@
   "payOnlineReversedTitle": "Paiement en ligne annulé",
   "payOnlineReversedDetail": "Le paiement {reference} ({amount} via {provider}) a été annulé par le prestataire (un remboursement ou une contestation). L'entreprise corrige votre solde.",
   "payOnlineTestKeys": "Le paiement en ligne n'est pas disponible : le prestataire de paiement est configuré avec des identifiants de test. L'entreprise doit saisir ses clés de production.",
-  "payOnlineReversedPartDetail": "Sur le paiement {reference} ({amount} via {provider}), le prestataire a annulé {reversed} (un remboursement ou une contestation). L'entreprise corrige votre solde."
+  "payOnlineReversedPartDetail": "Sur le paiement {reference} ({amount} via {provider}), le prestataire a annulé {reversed} (un remboursement ou une contestation). L'entreprise corrige votre solde.",
+  "billMonthDocuments": "Les documents du mois",
+  "@billMonthDocuments": {
+    "description": "Bill invoice card title when several documents charge the month (#4957)"
+  },
+  "billMonthRemaining": "Reste à payer pour le mois",
+  "@billMonthRemaining": {
+    "description": "Bill invoice card: what every document of the month still owes in all (#4957)"
+  }
 }

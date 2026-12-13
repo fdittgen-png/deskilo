@@ -80,6 +80,8 @@ Dans ce chapitre :
 
 Vous voulez savoir à quoi sert l'application et ce que vous pouvez y faire. DesKilo répond à trois questions de tous les jours dans un espace partagé : où puis-je travailler, que dois-je, et qui doit valider ceci. Autour des espaces se trouve **Moi**, votre propre compte, qui vous suit dans chaque espace dont vous faites partie.
 
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-overview) · Explorez le studio Willow Yoga. Sélectionnez Sam pour voir son agenda personnel, puis Willow Yoga pour découvrir ce que gère le studio.
+
 ![](assets/help/images/user-start-what-is.fr.b8fa17aa9.jpg)
 
 Dans un espace, ce que vous pouvez faire dépend de votre rôle. Les rôles s'additionnent : tout le monde est membre, et les autres viennent en plus.
@@ -362,6 +364,8 @@ Vous appartenez à plusieurs espaces et voulez votre propre ordre. Les cœurs, l
 **Public:** Tout le monde
 
 Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes lié : vos réservations et les cours que vous suivez ou donnez, les demandes en attente et les décisions prises, et les factures et relances qu'une entreprise vous a envoyées, même si vous n'en êtes pas membre. Il est toujours là. Si vous ne l'utilisez pas, masquez-le pour vous-même dans **Moi** → **Préférences** : au même endroit se masquent **Réunions partagées**, **Export et abonnement de l'agenda**, **Découvrir** et **Messages**. Une fonction masquée quitte votre menu et vos pages sur tous vos appareils, et revient telle quelle quand vous l'affichez à nouveau. L'**Accueil**, vos espaces et **Mes données**, où se trouvent les factures reçues, restent toujours là.
+
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-calendar) · Sam réserve un bureau à 9 h et donne un cours de yoga à 18 h. Comparez son agenda avec la réservation visible chez North Desk.
 
 **Étapes**
 
@@ -714,6 +718,8 @@ Vous voulez savoir quels jours ont de la place. La vue **Mois** compte les place
 **Public:** Membre · Administrateur·rice · Propriétaire
 
 Vous voulez une place pour un jour et une heure donnés. Depuis le plan, quelques touches suffisent : le jour, l'heure, la place et une confirmation.
+
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-desk) · Voyez la réservation du bureau 14 par Sam du côté de North Desk. La liste des élèves de Willow Yoga reste privée.
 
 **Étapes**
 
@@ -3068,6 +3074,8 @@ Un profil de paiement dit quand une facture ou une facture fournisseur est due :
 
 Un fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son contact d’achat préféré. Il porte aussi ce qui a été convenu une fois : la devise de ses commandes, les jours d’échéance de ses factures et les jours de livraison de ses commandes.
 
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-order) · Willow Yoga commande douze tapis. Comparez l’achat du studio et la vente du fournisseur. Celui-ci n’a pas besoin des coordonnées des élèves.
+
 **Étapes**
 
 1. Ouvrez **Achats**, puis **Fournisseurs**, et touchez **Contacts** sur un fournisseur.
@@ -3147,6 +3155,8 @@ Lorsqu'un client que vous facturez est une entreprise qui utilise aussi l'applic
 **Public:** Administrateur·rice · Propriétaire
 
 Vous avez rendu un service à un client désigné aujourd'hui (une consultation, un cours, un livrable convenu) et vous voulez le facturer tout de suite, sans réservation, sans abonnement ni mois derrière. Il faut le droit d'émettre des factures et la fonction **Factures ponctuelles**.
+
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-invoice) · Sam facture un cours à Willow Yoga. Comparez la facture de vente de Sam et la facture fournisseur enregistrée par le studio.
 
 **Étapes**
 
@@ -4633,6 +4643,8 @@ Vous tenez ce que votre entreprise vend pour payer ses séances : une carte de p
 
 Vous réservez une place dans les cours des deux prochaines semaines, vous inscrivez sur la liste d'attente d'un cours complet, et annulez.
 
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-class) · Léa réserve une des douze places. Comparez sa confirmation dans son espace personnel avec les onze places encore disponibles pour le studio.
+
 **Étapes**
 
 1. Ouvrez **Cours**. Chaque cours indique son jour et son heure, et le nombre de places restantes ou de personnes en attente. Sur un ordinateur, ils forment un tableau — le jour, l'heure, le cours, la salle, l'intervenant et les places —, et sur un téléphone chaque cours est une carte. Un intervenant n'est nommé que s'il a accepté de l'être.
@@ -4664,6 +4676,26 @@ Vos cartes, cours d'essai, séances à l'unité et abonnements dans l'entreprise
 - Une carte vendue et pas encore payée affiche **En attente de son paiement** ; elle paie une séance une fois son paiement réglé.
 - Des dates de gel repoussent la fin d'une carte d'autant de jours ; une séance à ces dates n'est pas payée par elle.
 - Pour suspendre ou résilier un abonnement, adressez-vous à l'entreprise : elle fait le changement, et la facturation le suit.
+
+### Avis que je reçois
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Quand le commerce envoie les avis de séance, vous êtes averti dans votre compte et par notification pour les cours que vous réservez : la réservation confirmée, un rappel avant le début, une place gardée pour vous depuis la liste d’attente, un cours annulé.
+
+**Étapes**
+
+1. Ouvrez **Cours** et touchez **Avis que je reçois**.
+2. Activez ou désactivez **Quand une réservation est confirmée** ou **Un rappel avant le début de la séance**. Chaque interrupteur est enregistré aussitôt.
+3. Touchez une entrée de votre compte pour ouvrir le cours dont elle parle.
+
+**Bon à savoir**
+
+- Une place gardée pour vous et un cours annulé sont toujours signalés : ils changent ce que vous avez à faire ou ce que vous avez payé.
+- Une notification ne dit jamais quel cours, quand ni où ; l’entrée de votre compte le dit.
+- Un rappel est vérifié à nouveau juste avant son envoi : un cours déplacé, annulé ou que vous avez annulé n’en envoie aucun, pas plus qu’un rappel désactivé après la réservation.
+- Le commerce fixe combien de temps avant un cours vient le rappel, dans ses réglages (Cours : rappeler à qui a réservé) ; 0 n’en envoie aucun.
+- Si une notification ne peut pas atteindre votre téléphone, l’entrée de votre compte reste, et votre réservation n’est pas touchée.
 
 ### Liste d'appel
 
@@ -5059,6 +5091,8 @@ Choisissez **Équipements** et **Accessibilité** uniquement pour des faits que 
 **Public:** Propriétaire · Copropriétaire
 
 Vous voulez décider des permissions que détient chaque rôle. **Rôles** montre une carte par rôle, avec une coche pour chaque permission détenue.
+
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-access) · Sam peut donner un cours sans accéder aux comptes du studio. Comparez ce rôle avec son espace de travail indépendant.
 
 ![](assets/help/images/user-roles-matrix.fr.b8fa17aa9.jpg)
 

@@ -3051,6 +3051,14 @@
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
   },
+  "billMonthDocuments": "Belege dieses Monats",
+  "@billMonthDocuments": {
+    "description": "Bill invoice card title when several documents charge the month (#4957)"
+  },
+  "billMonthRemaining": "Für den Monat noch zu zahlen",
+  "@billMonthRemaining": {
+    "description": "Bill invoice card: what every document of the month still owes in all (#4957)"
+  },
   "billOpenPositions": "Offene Posten",
   "billOutstanding": "Offen",
   "billOverage": "{extra, plural, one{{extra} zusätzlicher halber Tag} other{{extra} zusätzliche halbe Tage}}",
@@ -7607,6 +7615,11 @@
   },
   "eventRoleTeacher": "Lehrkraft {name}, {count, plural, =0{kein künftiger Kurs} one{{count} künftiger Kurs} other{{count} künftige Kurse}}",
   "eventServiceChargeTitle": "{name} ×{quantity} — {amount}",
+  "eventSessionBooked": "Ihr Platz in dieser Einheit ist gebucht",
+  "eventSessionCalledOff": "Eine von Ihnen gebuchte Einheit wurde abgesagt",
+  "eventSessionPaidBack": "was dafür bezahlt wurde, erhalten Sie zurück",
+  "eventSessionPlaceOffered": "Ein Platz von der Warteliste wird für Sie freigehalten: buchen Sie ihn, um ihn zu behalten",
+  "eventSessionReminder": "Eine von Ihnen gebuchte Einheit beginnt bald",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{Der Anbieter hat die Kosten nach der Erfassung geändert} amount_changed{Der Anbieter hat den Betrag nach der Erfassung geändert} currency_mismatch{Ein Kostenposten ist in einer anderen Währung als die Abrechnung} other{Die Meldung weicht vom Erfassten ab}}. Nichts davon wurde gebucht; sie wartet auf Prüfung.",
   "eventSourceNotFound": "Zu dieser Anfrage wurde kein Einkaufsbeleg abgelegt, oder Sie dürfen ihn nicht sehen.",
   "eventSpaceReservationRequested": "{actor} möchte {place} ganz buchen",
@@ -7683,6 +7696,10 @@
   },
   "eventTypeRoleChange": "Rollenwechsel",
   "eventTypeServiceCharge": "Leistung",
+  "eventTypeSessionBooked": "Einheit gebucht",
+  "eventTypeSessionCalledOff": "Einheit abgesagt",
+  "eventTypeSessionPlaceOffered": "Platz von der Warteliste",
+  "eventTypeSessionReminder": "Erinnerung an eine Einheit",
   "eventTypeSettlementReview": "Zu prüfende Abrechnung",
   "eventTypeSpaceReservation": "Ganzraum-Reservierungen",
   "eventTypeStockCountOverdue": "Permanente Inventur überfällig",
@@ -8928,6 +8945,8 @@
   },
   "featureServices": "Leistungen",
   "featureServicesDesc": "Leistungskatalog und Verbrauchserfassung.",
+  "featureSessionNoticesDesc": "Wer eine Einheit gebucht hat, wird im eigenen Konto und per Push informiert: gebucht, eine Erinnerung vor dem Beginn, ein von der Warteliste freigehaltener Platz, eine abgesagte Einheit. Jede Person wählt, ob sie die Buchungsbestätigung und die Erinnerung erhält.",
+  "featureSessionNoticesTitle": "Hinweise zu Einheiten",
   "featureSessionPassesDesc": "Was eine Sitzung bezahlt: Karten, Probestunden, Einzelstunden und Mitgliedschaften, die eine Person hält, von der Buchung in der Reihenfolge verbraucht, die der Betrieb festlegt; eine Karte kann für Daten eingefroren werden.",
   "featureSessionPassesTitle": "Sitzungskarten",
   "featureSessionsDesc": "Eine Leistung wird als Kurs, Termin oder Kursreihe angeboten, gegeben von den Fachkräften des Unternehmens in seinen Räumen.",
@@ -11627,6 +11646,7 @@
   "invoiceMissingVies": "Eine gültige VIES-Prüfung der USt-IdNr. des Kunden (für die Steuerschuldnerschaft des Empfängers nötig; hat VIES nicht geantwortet, versuchen Sie es später erneut)",
   "invoiceMonthAll": "Alle",
   "invoiceMonthBusinessFix": "Die Angaben Ihres Betriebs sind unvollständig: {missing}",
+  "invoiceMonthChangedSinceReview": "Dieser Monat hat sich geändert, seit Sie ihn geöffnet haben. Es wurde nichts ausgestellt: Schließen Sie ihn und öffnen Sie ihn erneut, um zu sehen, was jetzt abzurechnen ist.",
   "invoiceMonthCheckAgain": "Erneut prüfen",
   "invoiceMonthChecking": "Wird geprüft…",
   "invoiceMonthDone": "Fertig",
@@ -22213,6 +22233,11 @@
   "sessionHoursWeekday": "Tag",
   "sessionHoursWeekly": "Wochenzeiten",
   "sessionNameRequired": "Geben Sie einen Namen ein.",
+  "sessionNoticeBooked": "Wenn eine Buchung bestätigt ist",
+  "sessionNoticeReminder": "Eine Erinnerung vor Beginn der Einheit",
+  "sessionNoticesIntro": "Im Konto und per Push. Ein für Sie freigehaltener Platz und eine abgesagte Einheit werden immer mitgeteilt.",
+  "sessionNoticesSaveFailed": "Ihre Wahl konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+  "sessionNoticesTitle": "Meine Hinweise",
   "sessionPlannerAddToDraft": "Zum Entwurf hinzufügen",
   "sessionPlannerAllColumns": "Alle",
   "sessionPlannerBackToDraft": "Zurück zum Entwurf",
@@ -22834,6 +22859,7 @@
   "@settingHintSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsReminderLeadMinutes": "Wie viele Minuten vor einer Einheit die Person, die sie gebucht hat, erinnert wird, im Konto und per Push. 0 sendet keine Erinnerung.",
   "settingHintSessionsSelfCheckInMinutes": "Wie viele Minuten vor einer Sitzung sich eine Person in der App selbst erfassen kann. 0: nur das Team und der Eingang erfassen.",
   "settingHintSessionsWaitingList": "Ein frei gewordener Platz geht an die erste wartende Person.",
   "@settingHintSessionsWaitingList": {
@@ -23164,6 +23190,7 @@
   "@settingLabelSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsReminderLeadMinutes": "Kurse: wer gebucht hat, erinnern",
   "settingLabelSessionsSelfCheckInMinutes": "Kurse: Selbsterfassung (Minuten vorher)",
   "settingLabelSessionsWaitingList": "Kurse: ein voller Kurs führt eine Warteliste",
   "@settingLabelSessionsWaitingList": {

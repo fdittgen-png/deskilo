@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="468" viewBox="0 0 960 468" role="img" aria-label="Léa books yoga at Willow. Sam teaches there, books a desk and invoices Willow. The studio orders mats.">
+<rect width="960" height="468" rx="26" fill="#101e30"/>
+<g font-family="Arial,sans-serif" fill="#f3f8ff">
+<text x="40" y="52" font-size="26" font-weight="bold">One yoga class</text>
+<text x="922" y="50" text-anchor="end" fill="#b9ccdf" font-size="18">Tuesday  ·  18:00  /  Room A</text>
+<path d="M480 174L802 174" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M480 174L802 174" dur="4s" begin="-0.0s" repeatCount="indefinite"/></circle>
+<path d="M158 174L480 174" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M158 174L480 174" dur="4s" begin="-0.6s" repeatCount="indefinite"/></circle>
+<path d="M802 174L802 364" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M802 174L802 364" dur="4s" begin="-1.2s" repeatCount="indefinite"/></circle>
+<path d="M480 174L158 364" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M480 174L158 364" dur="4s" begin="-1.7999999999999998s" repeatCount="indefinite"/></circle>
+<path d="M480 364L480 174" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M480 364L480 174" dur="4s" begin="-2.4s" repeatCount="indefinite"/></circle>
+<path d="M802 174L480 364" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M802 174L480 364" dur="4s" begin="-3.0s" repeatCount="indefinite"/></circle>
+<text x="319" y="159" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Books</text>
+<text x="641" y="159" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Teaches</text>
+<text x="802" y="273" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Books a desk</text>
+<text x="315" y="258" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Orders mats</text>
+<text x="480" y="274" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Invoices</text>
+<text x="638" y="264" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Runs</text>
+<g transform="translate(480 174)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#ff989b" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">Willow Yoga</text><text text-anchor="middle" font-size="18" fill="#ff989b" y="24">Studio workspace</text></g>
+<g transform="translate(158 174)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#79e5ce" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">Léa · Customer</text><text text-anchor="middle" font-size="18" fill="#79e5ce" y="24">Me Space</text></g>
+<g transform="translate(802 174)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#79e5ce" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">Sam · Teacher</text><text text-anchor="middle" font-size="18" fill="#79e5ce" y="24">Me Space</text></g>
+<g transform="translate(802 364)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#a7c8ff" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">North Desk</text><text text-anchor="middle" font-size="18" fill="#a7c8ff" y="24">Coworking workspace</text></g>
+<g transform="translate(158 364)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#a7c8ff" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">Mat supplier</text><text text-anchor="middle" font-size="18" fill="#a7c8ff" y="24">Vendor workspace</text></g>
+<g transform="translate(480 364)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#a7c8ff" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">Sam Yoga</text><text text-anchor="middle" font-size="18" fill="#a7c8ff" y="24">Freelance workspace</text></g>
+</g></svg>

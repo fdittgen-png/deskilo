@@ -5342,6 +5342,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billInvoiceTotal => 'Totale fattura';
 
   @override
+  String get billMonthDocuments => 'I documenti del mese';
+
+  @override
+  String get billMonthRemaining => 'Ancora da pagare per il mese';
+
+  @override
   String get billOpenPositions => 'Voci in sospeso';
 
   @override
@@ -12959,6 +12965,25 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get eventSessionBooked =>
+      'Il suo posto in questa sessione è prenotato';
+
+  @override
+  String get eventSessionCalledOff =>
+      'Una sessione che ha prenotato è stata annullata';
+
+  @override
+  String get eventSessionPaidBack => 'ciò che l’ha pagata le viene restituito';
+
+  @override
+  String get eventSessionPlaceOffered =>
+      'Le teniamo un posto dalla lista d’attesa: lo prenoti per tenerlo';
+
+  @override
+  String get eventSessionReminder =>
+      'Una sessione che ha prenotato inizia a breve';
+
+  @override
   String eventSettlementReview(String settlement, String reason) {
     String _temp0 = intl.Intl.selectLogic(reason, {
       'costs_changed':
@@ -13122,6 +13147,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eventTypeServiceCharge => 'Servizio';
+
+  @override
+  String get eventTypeSessionBooked => 'Sessione prenotata';
+
+  @override
+  String get eventTypeSessionCalledOff => 'Sessione annullata';
+
+  @override
+  String get eventTypeSessionPlaceOffered => 'Posto dalla lista d’attesa';
+
+  @override
+  String get eventTypeSessionReminder => 'Promemoria di sessione';
 
   @override
   String get eventTypeSettlementReview => 'Liquidazione da verificare';
@@ -15346,6 +15383,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get featureServicesDesc =>
       'Catalogo dei servizi e registrazione dei consumi.';
+
+  @override
+  String get featureSessionNoticesDesc =>
+      'Chi ha prenotato una sessione viene avvisato nel proprio account e con una notifica: prenotazione confermata, un promemoria prima dell’inizio, un posto tenuto per lui dalla lista d’attesa, una sessione annullata. Ognuno sceglie se ricevere la conferma e il promemoria.';
+
+  @override
+  String get featureSessionNoticesTitle => 'Avvisi di sessione';
 
   @override
   String get featureSessionPassesDesc =>
@@ -20534,6 +20578,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String invoiceMonthBusinessFix(String missing) {
     return 'I dati della sua attività sono incompleti: $missing';
   }
+
+  @override
+  String get invoiceMonthChangedSinceReview =>
+      'Questo mese è cambiato da quando l\'ha aperto. Non è stato emesso nulla: lo chiuda e lo riapra per vedere cosa resta da fatturare.';
 
   @override
   String get invoiceMonthCheckAgain => 'Controlla di nuovo';
@@ -38420,6 +38468,24 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionNameRequired => 'Dagli un nome.';
 
   @override
+  String get sessionNoticeBooked => 'Quando una prenotazione è confermata';
+
+  @override
+  String get sessionNoticeReminder =>
+      'Un promemoria prima che inizi la sessione';
+
+  @override
+  String get sessionNoticesIntro =>
+      'Nel suo account e con una notifica. Un posto tenuto per lei e una sessione annullata sono sempre comunicati.';
+
+  @override
+  String get sessionNoticesSaveFailed =>
+      'Non è stato possibile salvare la sua scelta. Riprovi.';
+
+  @override
+  String get sessionNoticesTitle => 'Avvisi che ricevo';
+
+  @override
   String get sessionPlannerAddToDraft => 'Aggiungi alla bozza';
 
   @override
@@ -39738,6 +39804,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Per quanto un posto è tenuto per una persona in attesa che deve prima pagare.';
 
   @override
+  String get settingHintSessionsReminderLeadMinutes =>
+      'Quanti minuti prima di una sessione chi l’ha prenotata riceve un promemoria, nel proprio account e con una notifica. 0 non invia alcun promemoria.';
+
+  @override
   String get settingHintSessionsSelfCheckInMinutes =>
       'Quanti minuti prima di una sessione una persona può registrarsi dall\'app. 0: registrano solo il personale e l\'ingresso.';
 
@@ -40308,6 +40378,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSessionsOfferHoldMinutes =>
       'Lezioni: un posto offerto è tenuto per';
+
+  @override
+  String get settingLabelSessionsReminderLeadMinutes =>
+      'Corsi: ricordare a chi ha prenotato';
 
   @override
   String get settingLabelSessionsSelfCheckInMinutes =>

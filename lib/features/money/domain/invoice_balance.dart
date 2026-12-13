@@ -152,7 +152,14 @@ typedef PeriodSettlement = ({
   /// #4957 -- what EVERY effective document of the month still owes (an April subscription unpaid beside a paid April
   /// usage still owes the subscription): the month's balance, while [invoice] is the latest document shown.
   int monthRemainingCents,
+
+  /// #4957 -- every effective document of the month, oldest first, each with its own state and balance: the bill's
+  /// breakdown. A credit note linked to an invoice is inside that invoice's balance, not a document of its own here.
+  List<PeriodDocument> documents,
 });
+
+/// One effective document of a month as its member reads it (#4957).
+typedef PeriodDocument = ({Invoice invoice, InvoiceLifecycle lifecycle, InvoiceBalance balance});
 
 /// The settlement of [period], or null while no invoice covers it (the
 /// raw ledger balance stays authoritative then). Voided and replaced
@@ -172,6 +179,7 @@ PeriodSettlement? settlementOfPeriod(
   final replaced = {for (final i in invoices) ?i.replacesInvoiceId};
   Invoice? covering;
   var remaining = 0;
+  final documents = <PeriodDocument>[];
   for (final invoice in invoices) {
     // The member filter matters for ADMINS: their RLS scope holds the
     // whole workspace's archive, but their own bill must only ever
@@ -187,7 +195,9 @@ PeriodSettlement? settlementOfPeriod(
     }
     // A credit note linked to an invoice is already subtracted from it (invoiceBalanceOf): counted once.
     if (invoice.creditOfInvoiceId == null) {
-      remaining += invoiceBalanceOf(invoice, matches[invoice.id], all: invoices).remainingCents;
+      final balance = invoiceBalanceOf(invoice, matches[invoice.id], all: invoices);
+      remaining += balance.remainingCents;
+      documents.add((invoice: invoice, lifecycle: invoiceLifecycleOf(invoice, matches[invoice.id]), balance: balance));
     }
   }
   if (covering == null) return null;
@@ -198,5 +208,6 @@ PeriodSettlement? settlementOfPeriod(
     lifecycle: invoiceLifecycleOf(covering, match),
     balance: invoiceBalanceOf(covering, match, all: invoices),
     monthRemainingCents: remaining,
+    documents: documents..sort((a, b) => a.invoice.issuedAt.compareTo(b.invoice.issuedAt)),
   );
 }

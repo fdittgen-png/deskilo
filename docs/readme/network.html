@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DesKilo · Explore a studio network</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:clamp(16px,4vw,48px);background:#0d1826;color:#edf6ff;font:16px/1.5 system-ui}
+header,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+b{margin-right:auto;font-size:21px}b:before{content:' ';display:inline-block;background:#ee5358;width:16px;height:16px;border-radius:5px;margin-right:9px}
+small,a{color:#8ce7d7}h1{font-size:clamp(26px,4vw,46px);margin:28px 0 0;letter-spacing:-.04em}p{color:#b6cadd;margin:6px 0 20px}
+button,select{background:#1b3045;color:white;border:1px solid #416079;border-radius:9px;font:inherit;padding:8px 12px;cursor:pointer}
+button:hover,select:hover{border-color:#8ce7d7}
+canvas{display:block;width:100%;height:clamp(340px,47vw,520px);border-radius:20px;touch-action:none;cursor:grab;background:radial-gradient(#203b50,#101e30);margin:16px 0}
+canvas:active{cursor:grabbing}h2{font-size:19px;color:#8ce7d7;margin:0}ul{padding-left:20px;columns:2;column-gap:40px}li{break-inside:avoid;margin-bottom:8px}li::marker{color:#65dfca}
+@media(max-width:650px){ul{columns:1}nav{gap:7px}button,select{font-size:14px;padding:7px}}
+main{display:grid;grid-template-columns:1.28fr 1fr;gap:26px;align-items:center}
+article{background:#162a3e;border:1px solid #33516b;border-radius:14px;padding:13px 17px;display:grid;gap:2px;margin:9px 0}
+article strong{color:#92edd7}article span{font-size:14px;color:#bed3e5}
+#next{background:#85ead1;color:#102334;font-weight:bold}
+nav{margin:16px 0}button:disabled{opacity:.45}
+h2{font-size:clamp(21px,2.4vw,28px);line-height:1.2;color:white;margin:8px 0}
+#bar{height:3px;background:#375065;margin:14px 0}#bar div{height:100%;background:#82e7d0}
+canvas{height:400px;margin:0 0 10px}
+#key{display:flex;justify-content:center;gap:15px;font-size:13px;color:#aecaff}
+#key span:first-child{color:#79e5ce}#key span:last-child{color:#ff9799}
+@media(max-width:780px){main{display:block}canvas{height:310px}#key{margin-bottom:14px}h1{margin-top:12px}nav{margin:10px 0}p{font-size:15px}header small{font-size:11px}}
+#paths button{display:block;width:100%;text-align:left;margin:8px 0;background:#162a3e;border-color:#33516b}
+#paths strong{display:block;color:#86e6d3}
+#hint{font-size:14px;color:#b5cddb;margin:8px 0}
+canvas{cursor:pointer}
+@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){#paths button{animation:enter .35s both;animation-delay:var(--delay)}}
+[hidden]{display:none!important}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#193049 0%,#0a1422 74%);background-attachment:fixed}
+#home{max-width:980px;margin:auto;text-align:center}
+#map{position:relative;margin:20px auto 12px;border-radius:26px;box-shadow:0 12px 60px #060e1a77}
+#map svg{display:block}
+.hot{position:absolute;width:24.8%;height:20.1%;padding:0;background:transparent;border:0;border-radius:16px;transition:box-shadow .25s,background .25s}
+.hot:hover,.hot:focus-visible{outline:2px solid #fff;background:#9be7e423;box-shadow:0 0 32px #74e6dd44}
+#home nav{justify-content:center}
+.primary{background:#88edda;color:#092235;font-weight:650;border:0;padding:13px 22px}
+.primary:hover,#next:hover{background:#b3fff1}
+#home h1{font-size:clamp(28px,4.2vw,48px);line-height:1.13}
+#home p{max-width:670px;margin:12px auto;color:#c6d9eb}
+#home nav button{min-height:46px}
+header b{display:flex;gap:8px;align-items:center}header b:before{display:none}
+header a{text-decoration:none;font-size:14px}
+#story{padding-bottom:32px}
+#story h1{font-size:clamp(23px,3vw,34px)}
+#story #paths button:hover{border-color:#82e7d0}
+#cards article:nth-child(2){border-left:3px solid #89b5fb}
+#cards article:first-child{border-left:3px solid #85ead1}
+@media(min-width:781px){#map{max-width:min(100%,98vh)}}
+@media(max-width:780px){#map{margin:22px -10px 12px}#home p{font-size:15px}#home nav{gap:10px}#home h1{margin-top:32px}#story canvas{height:275px}#story nav{gap:6px}#story button{padding:7px 8px}#key{font-size:12px}#story nav button{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){
+#map{animation:appear .55s both}#story:not([hidden]){animation:arrive .48s both}
+@keyframes appear{from{opacity:.55;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@keyframes arrive{from{opacity:.1;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){#map circle{display:none}}
+</style>
+<header><b><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#d32f2f"/><path d="M10 12h12M16 20h.1" stroke="white" stroke-width="5" stroke-linecap="round"/></svg>DesKilo</b><a href="https://fdittgen-png.github.io/deskilo/">Try the app →</a></header>
+<div id="home">
+<h1>One yoga class. Six perspectives.</h1>
+<p>Choose a person to see their day in <strong>Me Space</strong>. Choose a business to see what its team manages in a <strong>workspace</strong>.</p>
+<div id="map"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 960 468" role="group" aria-label="Léa books yoga at Willow. Sam teaches there, books a desk and invoices Willow. The studio orders mats.">
+<rect width="100%" rx="26" fill="#101e30"/>
+<g font-family="Arial,sans-serif" fill="#f3f8ff">
+<text x="40" y="52" font-size="26" font-weight="bold">One yoga class</text>
+<text x="922" y="50" text-anchor="end" fill="#b9ccdf" font-size="18">Tuesday  ·  18:00  /  Room A</text>
+<path d="M480 174L802 174" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M480 174L802 174" dur="4s" begin="-0.0s" repeatCount="indefinite"/></circle>
+<path d="M158 174L480 174" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M158 174L480 174" dur="4s" begin="-0.6s" repeatCount="indefinite"/></circle>
+<path d="M802 174L802 364" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M802 174L802 364" dur="4s" begin="-1.2s" repeatCount="indefinite"/></circle>
+<path d="M480 174L158 364" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M480 174L158 364" dur="4s" begin="-1.7999999999999998s" repeatCount="indefinite"/></circle>
+<path d="M480 364L480 174" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M480 364L480 174" dur="4s" begin="-2.4s" repeatCount="indefinite"/></circle>
+<path d="M802 174L480 364" stroke="#557e94" stroke-width="2"/><circle r="4" fill="#80efd6"><animateMotion path="M802 174L480 364" dur="4s" begin="-3.0s" repeatCount="indefinite"/></circle>
+<text x="319" y="159" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Books</text>
+<text x="641" y="159" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Teaches</text>
+<text x="802" y="273" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Books a desk</text>
+<text x="315" y="258" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Orders mats</text>
+<text x="480" y="274" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Invoices</text>
+<text x="638" y="264" text-anchor="middle" fill="#d3e2ed" font-size="19" stroke="#101e30" stroke-width="8" paint-order="stroke">Runs</text>
+<g transform="translate(480 174)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#ff989b" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">Willow Yoga</text><text text-anchor="middle" font-size="18" fill="#ff989b" y="24">Studio workspace</text></g>
+<g transform="translate(158 174)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#79e5ce" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">Léa · Customer</text><text text-anchor="middle" font-size="18" fill="#79e5ce" y="24">Me Space</text></g>
+<g transform="translate(802 174)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#79e5ce" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">Sam · Teacher</text><text text-anchor="middle" font-size="18" fill="#79e5ce" y="24">Me Space</text></g>
+<g transform="translate(802 364)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#a7c8ff" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">North Desk</text><text text-anchor="middle" font-size="18" fill="#a7c8ff" y="24">Coworking workspace</text></g>
+<g transform="translate(158 364)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#a7c8ff" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">Mat supplier</text><text text-anchor="middle" font-size="18" fill="#a7c8ff" y="24">Vendor workspace</text></g>
+<g transform="translate(480 364)"><rect x="-119" y="-47" width="238" height="94" rx="18" stroke="#a7c8ff" stroke-width="1.6" fill="#1c3248"/><text text-anchor="middle" font-weight="bold" font-size="23" y="-4">Sam Yoga</text><text text-anchor="middle" font-size="18" fill="#a7c8ff" y="24">Freelance workspace</text></g>
+</g></svg><button class="hot" aria-label="Explore Willow Yoga" style="left:37.60416666666667%;top:27.13675213675214%" onclick="enter(0)"></button><button class="hot" aria-label="Explore Léa · Customer" style="left:4.0625%;top:27.13675213675214%" onclick="enter(1)"></button><button class="hot" aria-label="Explore Sam · Teacher" style="left:71.14583333333334%;top:27.13675213675214%" onclick="enter(2)"></button><button class="hot" aria-label="Explore North Desk" style="left:71.14583333333334%;top:67.73504273504274%" onclick="enter(3)"></button><button class="hot" aria-label="Explore Mat supplier" style="left:4.0625%;top:67.73504273504274%" onclick="enter(4)"></button><button class="hot" aria-label="Explore Sam Yoga" style="left:37.60416666666667%;top:67.73504273504274%" onclick="enter(5)"></button></div>
+<nav aria-label="Choose a perspective"><button class="primary" onclick="enter(-1)">Play the story</button><button onclick="enter(2)">Follow Sam’s day</button><button onclick="enter(0)">Run the studio</button></nav>
+<small>Interactive example · Fictional businesses and people</small>
+</div>
+<div id="story" hidden>
+<h1>One yoga class. Six perspectives.</h1>
+<nav aria-label="Story controls"><button id="prev">Back</button><button id="next">Next</button><button id="play">Play tour</button><button id="reset">Map</button></nav>
+<div id="bar"><div></div></div>
+<main>
+<div>
+<div id="hint">Select a dot to see the class from that participant’s perspective.</div>
+<canvas aria-label="Rotatable network. Use the participant menu below to explore each connection."></canvas>
+<div id="key"><span>● Me Space</span><span>● Business</span><span>● Studio</span></div>
+</div>
+<section aria-live="polite"><small id="progress"></small><h2></h2><p id="copy"></p><div id="cards"></div></section>
+</main>
+<nav><select aria-label="Explore a participant"><option value="-1">Guided tour</option></select><button id="spin">Rotate</button></nav>
+<p>Drag to rotate. Select a participant to explore their connections. The moving dots illustrate relationships. They do not represent automatic data transfers.</p>
+<a href="https://fdittgen-png.github.io/deskilo/">Try DesKilo in your browser →</a>
+</div>
+<script>
+const [names,points,links,scenes,roles]=[["Willow Yoga", "Léa · Customer", "Sam · Teacher", "North Desk", "Mat supplier", "Sam Yoga"], [[0, 0, 0], [-264, -105, 45], [240, -104, -20], [316, 106, 65], [-298, 111, -65], [0, 142, -60]], [[0, 2, "Willow assigns Sam to teach the class."], [1, 0, "Léa books one of the studio’s twelve places."], [2, 3, "Sam reserves a desk at North Desk."], [0, 4, "Willow orders twelve mats from a supplier."], [5, 0, "Sam Yoga invoices Willow for teaching."], [2, 5, "Sam runs a freelance business as well as teaching."]], [["Meet the studio", "Willow Yoga is a small business that runs yoga classes. In DesKilo, its workspace is where the team manages rooms, teachers, bookings and purchases. The owner schedules a class and assigns Sam to teach it.", [0], ["Willow Yoga", "Tuesday · Room A", "18:00  /  Evening yoga", "12 places available"], ["Sam · Me Space", "Tuesday · Teaching", "18:00  /  Evening yoga", "Willow Yoga · Room A"]], ["Léa books a place", "Léa finds the class and books from her personal Me Space. She sees her own reservation. The studio sees the updated attendance list and knows how many places it can still offer.", [1], ["Léa · Me Space", "Tuesday · My bookings", "18:00  /  Evening yoga", "Confirmed · Room A"], ["Willow Yoga", "Class capacity", "1 booked  /  12 places", "11 places available"]], ["One calendar, two businesses", "Sam books a desk at North Desk to prepare the lesson. Me Space puts the desk booking and the teaching session on one calendar. North Desk sees the reservation for its desk. It has no access to the studio’s class list.", [2, 0], ["Sam · Me Space", "Tuesday · My calendar", "09:00  /  Desk 14", "18:00  /  Teach yoga"], ["North Desk", "Tuesday · Reservations", "09:00  /  Desk 14", "Reserved by Sam"]], ["The studio orders mats", "Willow orders mats for the class. The studio tracks a purchase and the vendor handles a sale. Léa’s booking stays personal. The supplier needs the order details, not the names of the students.", [3], ["Willow Yoga", "Purchases", "12 yoga mats", "Supplier · Mat supplier"], ["Mat supplier", "Sales", "12 yoga mats", "Customer · Willow Yoga"]], ["Sam invoices the studio", "After class, Sam switches from Me Space to the Sam Yoga business workspace to issue an invoice. Willow records a supplier bill. Sam can work for the studio without gaining access to its accounts.", [5, 4], ["Sam Yoga", "Sales invoice", "Teaching  /  1 session", "Bill to · Willow Yoga"], ["Willow Yoga", "Supplier bill", "Teaching  /  1 session", "From · Sam Yoga"]], ["One class, different views", "Me Space brings each person’s activities across businesses into one place. A workspace gives each business its own team, permissions and records. Select any participant in the map to explore their relationships.", [0, 1, 2, 3, 4, 5], ["Me Space", "Personal", "My bookings and calendar", "Across businesses"], ["Workspace", "Business", "Our team and operations", "Access by role"]]], [["Willow Yoga", "Studio workspace"], ["Léa · Customer", "Me Space"], ["Sam · Teacher", "Me Space"], ["North Desk", "Coworking workspace"], ["Mat supplier", "Vendor workspace"], ["Sam Yoga", "Freelance workspace"]]]
+const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),sel=$('select')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+names.forEach((name,i)=>sel.add(new Option(name,i)))
+let startTime=0,origins=[],neighbors=[]
+let angle=0,tilt=0,active=-1,drag=null,items=[],auto=false,last=0,step=0,timer=null,rotate=false
+function pause(){clearInterval(timer);timer=null;$('#play').textContent='Play tour';$('#spin').textContent=rotate?'Pause rotation':'Rotate'}
+function show(i){
+ step=(i+scenes.length)%scenes.length
+ active=-1;neighbors=[];sel.value=-1;$('#play').textContent=timer?'Pause tour':'Play tour';$('#hint').textContent='Select a dot to see the class from that participant’s perspective.';angle=tilt=0;rotate=false;$('#spin').textContent='Rotate'
+ const [title,copy,edges,...cards]=scenes[step]
+ $('#progress').textContent='STEP 0'+(step+1)+'   /   06'
+ $('#bar div').style.width=(step+1)/6*100+'%'
+ $('h2').textContent=title;$('#copy').textContent=copy
+ $('#cards').innerHTML=cards.map(([name,type,line,sub])=>'<article><strong>'+name+'</strong><span>'+type+'</span>'+line+'<span>'+sub+'</span></article>').join('')
+ $('#next').textContent=step===5?'Start over':'Next →'
+ $('#prev').disabled=step===0;$('#prev').textContent='Back'
+ draw()
+}
+function focusRole(i){
+ rotate=false;pause()
+ if(i<0){show(step);return}
+ origins=items.map(p=>({...p}))
+ startTime=performance.now()
+ active=i;sel.value=i;angle=tilt=0
+ neighbors=links.filter(([a,b])=>a===i||b===i).map(([a,b])=>a===i?b:a)
+ $('#hint').textContent='Select another dot to switch views. Select the center to replay.'
+ $('#play').textContent='Play tour'
+ $('#bar div').style.width='100%'
+ $('#prev').disabled=false;$('#prev').textContent='Previous'
+ $('#next').textContent='Next view'
+ $('#progress').textContent='EXPLORE  /  '+roles[i][1]
+ $('h2').textContent=names[i]
+ $('#copy').textContent=['Willow Yoga runs the class. Its workspace brings scheduling, capacity and purchases together.','Léa uses her own Me Space to keep track of the classes she books.','Sam uses Me Space to see personal bookings and teaching commitments together.','North Desk manages its desks and reservations in its own workspace.','The supplier manages orders for yoga equipment in its business workspace.','Sam Yoga is the teacher’s freelance business. It issues invoices separately from the studio.'][i]
+ const perspective=[
+ {1:'Léa has reserved one place. I can offer 11 more.',2:'Sam is teaching at 18:00 in Room A.',4:'I ordered 12 mats. The supplier needs only the order details.',5:'I record Sam’s teaching fee as a supplier bill.'},
+ {0:'My 18:00 booking is confirmed. I see Room A in my calendar. The other customers’ names and the studio’s bills stay private.'},
+ {0:'I teach in Room A at 18:00. My teaching role does not grant access to Willow’s accounts.',3:'I booked Desk 14 for 09:00. Both commitments appear in my calendar.',5:'I switch to my freelance workspace to bill Willow for the class.'},
+ {2:'Desk 14 is reserved for Sam at 09:00. I manage that desk without seeing Sam’s teaching schedule.'},
+ {0:'Willow ordered 12 mats. I can fulfil that order without seeing who booked the class.'},
+ {2:'Sam manages the freelance business separately from personal bookings.',0:'I bill Willow for one teaching session and keep the sales invoice in my own records.'}
+ ]
+ $('#cards').innerHTML='<div id="paths">'+neighbors.map((j,k)=>'<button style="--delay:'+(400+k*440)+'ms" data-role="'+j+'"><strong>'+names[j]+' →</strong>'+perspective[i][j]+'</button>').join('')+'</div>'
+ $('#cards').onclick=e=>{const target=e.target.closest('[data-role]');if(target)focusRole(+target.dataset.role)}
+ draw()
+}
+function frame(now){
+ if(!$('#story').hidden&&now-last>32){
+ if(rotate)angle+=Math.min(50,now-last)*.00022
+ if(rotate||!reduced.matches)draw()
+ last=now
+ }
+ requestAnimationFrame(frame)
+}
+sel.onchange=()=>focusRole(+sel.value)
+$('#next').onclick=()=>{pause();active<0?show(step+1):focusRole((active+1)%6)}
+$('#prev').onclick=()=>{pause();active<0?show(step-1):focusRole((active+5)%6)}
+function enter(i){
+ $('#home').hidden=true
+ $('#story').hidden=false
+ window.scrollTo(0,0)
+ show(0)
+ if(i<0){$('#play').onclick();return}
+ const locations=[[.5,.37],[.165,.37],[.835,.37],[.835,.78],[.165,.78],[.5,.78]]
+ items[i].x=locations[i][0]*c.clientWidth
+ items[i].y=locations[i][1]*c.clientHeight
+ focusRole(i)
+}
+function home(){
+ rotate=false;pause();$('#story').hidden=true;$('#home').hidden=false;window.scrollTo(0,0)
+}
+$('#reset').onclick=home
+window.addEventListener('keydown',e=>{if(e.key==='Escape')home()})
+$('#spin').onclick=()=>{rotate=!rotate;pause()}
+$('#play').onclick=()=>{
+ if(timer){pause();return}
+ show(active>=0||step===5?0:step)
+ $('#play').textContent='Pause tour'
+ timer=setInterval(()=>{show(step+1);if(step===5)pause()},13500)
+}
+function draw(){
+ const W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio,2)
+ if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}
+ g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H)
+ const scale=Math.min((W-96)/790,(H-90)/350),sy=W<610?.87:Math.min(1.05,scale)
+ items=points.map(([x,y,z],i)=>{
+ const u=x*Math.cos(angle)-z*Math.sin(angle),v=x*Math.sin(angle)+z*Math.cos(angle)
+ const depth=v*Math.cos(tilt)+y*Math.sin(tilt),k=1400/(1400-depth)
+ return {i,x:W/2+u*scale*k,y:Math.max(28,Math.min(H-38,H/2-9+(y*Math.cos(tilt)-v*Math.sin(tilt))*sy*k)),k}
+ })
+ const elapsed=reduced.matches?1e6:performance.now()-startTime
+ const ease=t=>1-(1-Math.max(0,Math.min(1,t)))**3
+ if(active>=0){
+  for(const n of items){
+   const index=neighbors.indexOf(n.i),center=n.i===active
+   n.hidden=!center&&index<0
+   if(n.hidden)continue
+   const theta=(neighbors.length===1?Math.PI/2:-Math.PI/2)+index*2*Math.PI/neighbors.length+angle
+   const depth=Math.sin(theta)*Math.sin(tilt)*.22
+   const dx=center?0:Math.cos(theta)*(W/2-61)*(1+depth)
+   const dy=center?0:Math.sin(theta)*(H/2-53)*Math.cos(tilt)
+   const f=ease(elapsed/420),from=origins[active]||{x:W/2,y:H/2}
+   n.progress=center?1:ease((elapsed-320-index*440)/430)
+   n.x=from.x+(W/2-from.x)*f+dx*n.progress
+   n.y=from.y+(H/2-10-from.y)*f+dy*n.progress
+   n.k=center?1.18:1+depth
+  }
+ }
+ const visible=new Set([active])
+ for(const [a,b] of links){
+ const on=active<0?scenes[step][2].includes(links.findIndex(l=>l[0]===a&&l[1]===b)):a===active||b===active
+ if(active>=0&&!on)continue
+ if(on){visible.add(a);visible.add(b)}
+ g.strokeStyle=on?('#91f7df'):'#284056';g.lineWidth=on?1.7:1
+ g.beginPath();g.moveTo(items[a].x,items[a].y);g.lineTo(items[b].x,items[b].y);g.stroke()
+ if(on&&!reduced.matches){
+  const t=(performance.now()/3400+a*.2)%1
+  g.fillStyle='#fff';g.beginPath();g.arc(items[a].x*(1-t)+items[b].x*t,items[a].y*(1-t)+items[b].y*t,3,0,Math.PI*2);g.fill()
+ }
+ }
+ const boxes=[]
+ for(const n of items.filter(n=>!n.hidden).sort((a,b)=>(b.i===active)-(a.i===active)||b.k-a.k)){
+ const {i,x,y,k}=n,r=(i===active?12:8)*k
+ if(n.progress<.65)continue
+ g.globalAlpha=visible.has(i)?1:.65
+ if(i===active){
+  g.strokeStyle='#e2f5ff';g.lineWidth=1.6;g.beginPath();g.arc(x,y,r+6,0,Math.PI*2);g.stroke()
+ }
+ g.fillStyle=i===0?'#ff8086':i<3?'#64e3c9':'#96bbff'
+ g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fill()
+ g.font='600 '+(W<610?12:15)+'px system-ui';g.textAlign='center'
+ const w=g.measureText(names[i]).width/2+4
+ let l=Math.min(W-w,Math.max(w,x)),t=y+r+18
+ for(let j=0;j<16;j++){
+ t=y+(j%2?-1:1)*(r+18+Math.floor(j/2)*23)
+ if(t>12&&t<H-11&&!boxes.some(b=>Math.abs(b.l-l)<b.w+w&&Math.abs(b.t-t)<21))break
+ }
+ n.label={l,t,w};boxes.push(n.label)
+ g.strokeStyle='#142638';g.lineWidth=4;g.strokeText(names[i],l,t+4);g.fillStyle='white';g.fillText(names[i],l,t+4)
+ }
+ g.globalAlpha=1
+}
+c.onpointerdown=e=>{rotate=false;pause();c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,tilt]}
+c.onpointermove=e=>{if(!drag)return;angle=drag[2]+(e.clientX-drag[0])*.009;tilt=Math.max(-.35,Math.min(.35,drag[3]+(e.clientY-drag[1])*.004));draw()}
+c.onpointercancel=()=>drag=null
+c.onpointerup=e=>{
+ if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){
+ const x=e.offsetX,y=e.offsetY
+ const targets=items.filter(p=>p.label&&!p.hidden)
+ const n=targets.find(({label:b})=>Math.abs(b.l-x)<b.w&&Math.abs(b.t-y)<12)||targets.sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y)).find(p=>Math.hypot(p.x-x,p.y-y)<23)
+ if(n)focusRole(n.i)
+ }
+ drag=null
+}
+
+window.onresize=()=>{if(!$('#story').hidden)draw()}
+// Guide links accept only the documented languages and lesson IDs.
+const lessons = {"overview": ["start.what-is", "map", 0], "calendar": ["me.calendar", "step", 2], "desk": ["reserve.book", "role", 3], "class": ["sessions.booking", "step", 1], "access": ["roles.matrix", "role", 2], "order": ["money.supplier.contacts", "step", 3], "invoice": ["money.invoices.standalone", "step", 4]}
+const backLabels = {"en": "Back to the guide", "fr": "Retour au guide", "de": "Zurück zum Handbuch", "es": "Volver a la guía", "it": "Torna alla guida"}
+function openGuideExample(){
+ const value=new URLSearchParams(location.search).get('guide') || ''
+ const match=/^(en|fr|de|es|it)-([a-z]+)$/.exec(value)
+ if(!match || !Object.hasOwn(lessons,match[2]))return
+ const [,language,topic]=match
+ const [anchor,mode,index]=lessons[topic]
+ const back=document.querySelector('header a')
+ back.textContent='← '+backLabels[language]
+ back.lang=language
+ back.href='https://fdittgen-png.github.io/deskilo/guide/'+language+'.html#user.'+anchor
+ if(mode==='role')enter(index)
+ if(mode==='step'){
+  $('#home').hidden=true
+  $('#story').hidden=false
+  show(index)
+ }
+}
+openGuideExample()
+requestAnimationFrame(frame)
+</script></html>

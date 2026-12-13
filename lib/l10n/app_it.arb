@@ -3051,6 +3051,14 @@
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
   },
+  "billMonthDocuments": "I documenti del mese",
+  "@billMonthDocuments": {
+    "description": "Bill invoice card title when several documents charge the month (#4957)"
+  },
+  "billMonthRemaining": "Ancora da pagare per il mese",
+  "@billMonthRemaining": {
+    "description": "Bill invoice card: what every document of the month still owes in all (#4957)"
+  },
   "billOpenPositions": "Voci in sospeso",
   "billOutstanding": "Aperto",
   "billOverage": "{extra, plural, one{{extra} mezza giornata extra} other{{extra} mezze giornate extra}}",
@@ -7607,6 +7615,11 @@
   },
   "eventRoleTeacher": "insegnante {name}, {count, plural, =0{nessuna lezione futura} one{{count} lezione futura} other{{count} lezioni future}}",
   "eventServiceChargeTitle": "{name} ×{quantity} — {amount}",
+  "eventSessionBooked": "Il suo posto in questa sessione è prenotato",
+  "eventSessionCalledOff": "Una sessione che ha prenotato è stata annullata",
+  "eventSessionPaidBack": "ciò che l’ha pagata le viene restituito",
+  "eventSessionPlaceOffered": "Le teniamo un posto dalla lista d’attesa: lo prenoti per tenerlo",
+  "eventSessionReminder": "Una sessione che ha prenotato inizia a breve",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{il fornitore ha modificato i costi dopo la registrazione} amount_changed{il fornitore ha modificato l'importo dopo la registrazione} currency_mismatch{un costo è in una valuta diversa da quella della liquidazione} other{il resoconto differisce da quanto registrato}}. Nulla è stato contabilizzato; attende una verifica.",
   "eventSourceNotFound": "Nessun documento di acquisto è stato archiviato per questa richiesta, oppure non può vederlo.",
   "eventSpaceReservationRequested": "{actor} chiede di prenotare tutto {place}",
@@ -7683,6 +7696,10 @@
   },
   "eventTypeRoleChange": "Cambio di ruolo",
   "eventTypeServiceCharge": "Servizio",
+  "eventTypeSessionBooked": "Sessione prenotata",
+  "eventTypeSessionCalledOff": "Sessione annullata",
+  "eventTypeSessionPlaceOffered": "Posto dalla lista d’attesa",
+  "eventTypeSessionReminder": "Promemoria di sessione",
   "eventTypeSettlementReview": "Liquidazione da verificare",
   "eventTypeSpaceReservation": "Prenotazioni di spazi interi",
   "eventTypeStockCountOverdue": "Inventario ciclico in ritardo",
@@ -8928,6 +8945,8 @@
   },
   "featureServices": "Servizi",
   "featureServicesDesc": "Catalogo dei servizi e registrazione dei consumi.",
+  "featureSessionNoticesDesc": "Chi ha prenotato una sessione viene avvisato nel proprio account e con una notifica: prenotazione confermata, un promemoria prima dell’inizio, un posto tenuto per lui dalla lista d’attesa, una sessione annullata. Ognuno sceglie se ricevere la conferma e il promemoria.",
+  "featureSessionNoticesTitle": "Avvisi di sessione",
   "featureSessionPassesDesc": "Ciò che paga una sessione: carnet, prove, sessioni singole e abbonamenti che una persona possiede, consumati dalla prenotazione nell'ordine che l'attività stabilisce; un carnet può essere congelato per alcune date.",
   "featureSessionPassesTitle": "Carnet di sessioni",
   "featureSessionsDesc": "Un servizio si offre come lezione, appuntamento o corso, tenuto dai professionisti dell'azienda nelle sue sale.",
@@ -11627,6 +11646,7 @@
   "invoiceMissingVies": "Una verifica VIES valida della partita IVA del cliente (necessaria per l'inversione contabile; se VIES non ha risposto, riprovi più tardi)",
   "invoiceMonthAll": "Tutti",
   "invoiceMonthBusinessFix": "I dati della sua attività sono incompleti: {missing}",
+  "invoiceMonthChangedSinceReview": "Questo mese è cambiato da quando l'ha aperto. Non è stato emesso nulla: lo chiuda e lo riapra per vedere cosa resta da fatturare.",
   "invoiceMonthCheckAgain": "Controlla di nuovo",
   "invoiceMonthChecking": "Verifica in corso…",
   "invoiceMonthDone": "Fatto",
@@ -22213,6 +22233,11 @@
   "sessionHoursWeekday": "Giorno",
   "sessionHoursWeekly": "Orari settimanali",
   "sessionNameRequired": "Dagli un nome.",
+  "sessionNoticeBooked": "Quando una prenotazione è confermata",
+  "sessionNoticeReminder": "Un promemoria prima che inizi la sessione",
+  "sessionNoticesIntro": "Nel suo account e con una notifica. Un posto tenuto per lei e una sessione annullata sono sempre comunicati.",
+  "sessionNoticesSaveFailed": "Non è stato possibile salvare la sua scelta. Riprovi.",
+  "sessionNoticesTitle": "Avvisi che ricevo",
   "sessionPlannerAddToDraft": "Aggiungi alla bozza",
   "sessionPlannerAllColumns": "Tutti",
   "sessionPlannerBackToDraft": "Torna alla bozza",
@@ -22834,6 +22859,7 @@
   "@settingHintSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsReminderLeadMinutes": "Quanti minuti prima di una sessione chi l’ha prenotata riceve un promemoria, nel proprio account e con una notifica. 0 non invia alcun promemoria.",
   "settingHintSessionsSelfCheckInMinutes": "Quanti minuti prima di una sessione una persona può registrarsi dall'app. 0: registrano solo il personale e l'ingresso.",
   "settingHintSessionsWaitingList": "Un posto liberato va alla prima persona in attesa.",
   "@settingHintSessionsWaitingList": {
@@ -23164,6 +23190,7 @@
   "@settingLabelSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsReminderLeadMinutes": "Corsi: ricordare a chi ha prenotato",
   "settingLabelSessionsSelfCheckInMinutes": "Lezioni: registrazione autonoma (minuti prima)",
   "settingLabelSessionsWaitingList": "Lezioni: lista d'attesa per una lezione al completo",
   "@settingLabelSessionsWaitingList": {
