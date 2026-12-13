@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What a person does with the projects of a workspace: file a project or an
-// entry, turn an event into time, bill an entry, remove it, open its draft.
+// What a person does with the projects of a workspace: file or change a
+// project, file an entry, turn an event into time, bill an entry, remove it, open its draft.
 // Each is the server's decision; a refusal is thrown to the caller.
 import '../data/project_repository.dart';
 import '../domain/project.dart';
@@ -16,6 +16,10 @@ class ProjectActions {
   /// Files [draft] as a new project.
   Future<void> create(String workspace, ProjectDraft draft) =>
       _repository.create(workspace, draft);
+
+  /// Files [draft] as the change of the project with its id.
+  Future<void> update(String workspace, ProjectDraft draft) =>
+      _repository.update(workspace, draft);
 
   /// Files [draft] as a new entry, or ([converting]) as the time the
   /// scheduled event with its id becomes.
