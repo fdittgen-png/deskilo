@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- A project is invoiced in one draft (1171): project_work_v1's 'invoice' puts every open time and sale of the project
+-- A project is invoiced in one draft (1169): project_work_v1's 'invoice' puts every open time and sale of the project
 -- into one standalone invoice draft, the time as its hours at the hourly net and each sale as one piece, named after the
 -- project, the time first; a partner's time also makes its supplier bill. A scheduled event stays out and open. Each billed entry names the draft, so a second
 -- invoice holds only what was added since, and nothing open is refused. A member without the right to issue invoices

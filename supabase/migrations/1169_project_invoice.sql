@@ -141,4 +141,4 @@ end $fn$;
 revoke execute on function public.project_work_v1(uuid, text, jsonb) from public, anon;
 grant execute on function public.project_work_v1(uuid, text, jsonb) to authenticated;
 
-select public.set_deskilo_schema_version(1171);
+select public.set_deskilo_schema_version(1169);
