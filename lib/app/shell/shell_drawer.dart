@@ -31,6 +31,7 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/widgets/workspace_avatar.dart';
 import '../../features/workspace/presentation/widgets/workspace_emblem.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
+import '../route_ownership.dart' show currentRouteOf;
 import 'desk_rail.dart';
 import 'house_switch.dart';
 import 'purchase_approval_badge.dart';
@@ -173,7 +174,7 @@ class ShellDrawer extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final path = GoRouter.of(context).routeInformationProvider.value.uri.path;
+    final path = currentRouteOf(GoRouter.of(context)).path;
     final features = ref.watch(enabledFeaturesSyncProvider);
     final attention = ref.watch(workspaceAttentionProvider);
     final workspace = ref.watch(currentWorkspaceProvider).value;

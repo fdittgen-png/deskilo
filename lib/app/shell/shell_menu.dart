@@ -17,6 +17,7 @@ import '../../features/workspace/presentation/widgets/setup_resume_banner.dart'
 import '../../features/workspace/presentation/widgets/workspace_reports.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_classes.dart' show placeOf;
+import '../route_ownership.dart' show currentRouteOf;
 import 'main_activity_lead.dart';
 import 'shell_destinations.dart';
 import 'shell_drawer_entries.dart';
@@ -66,14 +67,18 @@ class ShellMenu {
   }) {
     final (:tabTitles, :visibleBranches, :navs, :currentIndex, :onBranch) =
         tabs;
-    final uri = GoRouter.of(context).routeInformationProvider.value.uri;
+    // #4821 — the page shown now, after every redirect and pop.
+    final uri = currentRouteOf(GoRouter.of(context));
     final path = uri.path;
     final features = ref.watch(enabledFeaturesSyncProvider);
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final perms = ref.watch(myPermissionsProvider);
     void go(String route, {bool push = true}) {
       if (!permanent) Navigator.of(context).pop();
-      if (push) {
+      // #4821 — beside the page the menu is always there: what it opens is a
+      // navigation root, in place of the page before, with no back arrow. A
+      // phone's drawer belongs to the tabs: its page is pushed over them.
+      if (push && !permanent) {
         unawaited(context.push(route));
       } else {
         context.go(route);
