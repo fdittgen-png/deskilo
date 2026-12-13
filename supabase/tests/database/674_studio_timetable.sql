@@ -238,8 +238,11 @@ select is(pg_temp.run_as(2, format($s$select public.session_entry_save(%L, null,
           'ERR DKN01 not_allowed', 'a plain member does not write the timetable');
 select is(pg_temp.run_as(1, format($s$select public.session_entry_save(%L, null, null, '{}'::jsonb)::text$s$, pg_temp.u(103))),
           'ERR DKN01', 'nor anyone while the sessions are off');
-select is(pg_temp.run_as(1, format($s$select public.session_exception_save(%L, %L, 1, '2030-01-07', '{"kind": "cancelled"}')::text$s$,
-          pg_temp.u(101), pg_temp.u(702))), 'ERR DKO01 not_a_recurrence', 'an exception falls on a day of the entry');
+-- on 701, which still runs (702 was cancelled above): its current revision is read, so only the date can be refused
+select is(pg_temp.run_as(1, format($s$select public.session_exception_save(%L, %L, %s, '2030-01-07', '{"kind": "cancelled"}')::text$s$,
+          pg_temp.u(101), pg_temp.u(701),
+          (select t.revision from public.session_timetable_entries t where t.id = pg_temp.u(701)))),
+          'ERR DKO01 not_a_recurrence', 'an exception falls on a day of the entry');
 select is(pg_temp.run_as(1, format($s$insert into public.session_timetable_entries (workspace_id, service_id, practitioner_id,
           weekday, starts_local, duration_minutes, capacity, valid_from) values (%L, %L, %L, 1, '09:00', 60, 5, '2030-01-01')
           returning 'ok'$s$, pg_temp.u(101), pg_temp.u(301), pg_temp.u(502))), 'ERR 42501', 'nobody writes an entry directly');
