@@ -3503,6 +3503,26 @@ Um ihn **Nach Preis** zu verkaufen, wählen Sie diese Auswahl und geben im Feld 
 
 **Bar kassieren** fragt nach dem gegebenen Betrag (**Gegeben**); die angebotenen Scheine ergeben sich aus der Währung, und **Passend** nimmt den Gesamtbetrag. Weniger als der Gesamtbetrag wird abgelehnt, bevor etwas gesendet wird. Die Kasse nennt dann das Rückgeld, und **Nächster Kunde** beginnt einen leeren Warenkorb. Ist die Kartenzahlung eingerichtet, bezahlt **Mit Karte kassieren** denselben Warenkorb mit Karte.
 
+### Rechnung bezahlen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein Kunde bezahlt an der Kasse eine bereits ausgestellte Rechnung. Das ist kein neuer Verkauf: Die Rechnung wird um den gezahlten Betrag beglichen.
+
+**Schritte**
+
+1. Tippen Sie in **Kasse** auf **Rechnung bezahlen**.
+2. Wählen Sie die **Rechnung**: Die Kasse listet die offenen, vom Kunden des Verkaufs, wenn einer genannt ist.
+3. Geben Sie den gezahlten **Betrag** ein, höchstens den offenen Betrag, und wählen Sie **Bezahlt mit**.
+4. Tippen Sie auf **Zahlung annehmen**: Die Kasse nennt den Beleg und was noch offen ist.
+
+**Gut zu wissen**
+
+- Eine Zahlung ist ein eigener Beleg und erhöht den Umsatz nicht: Der Tagesabschluss zählt sie in der Kasse, nicht bei den Verkäufen.
+- Jede Teilzahlung hat ihren eigenen Beleg; die Rechnung ist bezahlt, sobald sie den offenen Betrag erreichen.
+- Eine Barzahlung ist sofort bestätigt; eine andere Zahlung wartet wie jede Zahlung auf ihre Freigabe.
+- Noch nicht in Frankreich und Deutschland: Die Kasse sagt es, und nichts wird angenommen.
+
 ### Den Beleg drucken und die Kassenlade öffnen
 
 **Zielgruppe:** Administrator:in · Inhaber

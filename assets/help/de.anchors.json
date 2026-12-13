@@ -163,6 +163,7 @@
   "user.money.till.keys": "Schnelltasten",
   "user.money.till.weighed": "Gewogene Ware",
   "user.money.till.pay": "Bar kassieren",
+  "user.money.till.invoice": "Rechnung bezahlen",
   "user.money.till-printer": "Den Beleg drucken und die Kassenlade öffnen",
   "user.money.till-drawer": "Kasse öffnen, zählen und schließen",
   "user.money.till-drawer.open": "Kasse öffnen",

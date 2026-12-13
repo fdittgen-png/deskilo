@@ -34737,6 +34737,26 @@ class AppLocalizationsDe extends AppLocalizations {
       'Waren können hier nicht verkauft oder zurückgenommen werden: Das Warenbuch ist aus, oder es gibt keinen Ort, von dem sie genommen oder an den sie zurückgelegt werden.';
 
   @override
+  String get refusalCounterInvoiceAboveDue =>
+      'Der Betrag ist höher als der offene Betrag dieser Rechnung. Nichts wurde angenommen.';
+
+  @override
+  String get refusalCounterInvoiceClosed =>
+      'Diese Rechnung ist storniert oder durch eine andere beglichen. Nichts wurde angenommen.';
+
+  @override
+  String get refusalCounterInvoiceCurrency =>
+      'Diese Rechnung ist in einer anderen Währung als die Kasse. Nichts wurde angenommen.';
+
+  @override
+  String get refusalCounterInvoiceNothingDue =>
+      'Auf dieser Rechnung ist nichts mehr offen. Nichts wurde angenommen.';
+
+  @override
+  String get refusalCounterInvoiceOther =>
+      'Diese Rechnung gehört nicht zu diesem Unternehmen. Nichts wurde angenommen.';
+
+  @override
   String get refusalCounterNotOpen =>
       'Dieser Beleg ist kein offener Entwurf mehr, oder für denselben Verkauf wurde schon ein Beleg ausgestellt.';
 
@@ -50905,10 +50925,64 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillOpReconcileTender => 'Kartenzahlung abgleichen';
 
   @override
+  String get tillOpSettleInvoice => 'Zahlung einer Rechnung annehmen';
+
+  @override
   String get tillOpSignFiscal => 'fiskalischen Beleg signieren';
 
   @override
   String get tillPayCash => 'Bar kassieren';
+
+  @override
+  String tillPayInvoiceAboveDue(String due) {
+    return 'Das ist mehr als der offene Betrag ($due).';
+  }
+
+  @override
+  String get tillPayInvoiceAmountBad => 'Geben Sie den gezahlten Betrag ein.';
+
+  @override
+  String get tillPayInvoiceAmountHelper =>
+      'Höchstens der offene Betrag; der Rest bleibt offen.';
+
+  @override
+  String get tillPayInvoiceChoose => 'Wählen Sie die Rechnung.';
+
+  @override
+  String tillPayInvoiceDone(String number, String due) {
+    return 'Beleg $number. Noch offen: $due.';
+  }
+
+  @override
+  String get tillPayInvoiceIntro =>
+      'Der Kunde bezahlt eine bereits ausgestellte Rechnung. Das ist kein neuer Verkauf: Die Rechnung wird um den gezahlten Betrag beglichen, der Rest bleibt offen.';
+
+  @override
+  String get tillPayInvoiceNone => 'Keine Rechnung ist mehr offen.';
+
+  @override
+  String get tillPayInvoiceOpen => 'Rechnung bezahlen';
+
+  @override
+  String tillPayInvoicePaid(String number) {
+    return 'Beleg $number. Die Rechnung ist bezahlt.';
+  }
+
+  @override
+  String tillPayInvoiceRow(String number, String customer, String due) {
+    return '$number · $customer · $due offen';
+  }
+
+  @override
+  String get tillPayInvoiceStart => 'Zahlung annehmen';
+
+  @override
+  String get tillPayInvoiceTender => 'Bezahlt mit';
+
+  @override
+  String tillPayInvoiceWaits(String number) {
+    return 'Beleg $number. Die Zahlung wartet auf ihre Freigabe.';
+  }
 
   @override
   String tillPieceTwice(String code) {

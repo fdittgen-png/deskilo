@@ -3503,6 +3503,26 @@ To sell it **By price**, tap that choice and type the **Amount asked**, for exam
 
 **Take cash** asks the **Cash given**; the notes offered are worked out from the currency, and **Exact amount** takes the total. Less than the total is refused before anything is sent. The till then says the change due, and **Next customer** starts a clean basket. Where card payments are set up, **Take card** pays the same basket by card.
 
+### Pay an invoice
+
+**Audience:** Administrator · Owner
+
+A customer pays an invoice you already issued, at the till. It is no new sale: the invoice is settled by what is paid.
+
+**Steps**
+
+1. In **Till**, press **Pay an invoice**.
+2. Choose the **Invoice**: the till lists those still due, of the sale's customer when one is named.
+3. Type the **Amount** paid, at most what is still due, and choose how it is **Paid by**.
+4. Press **Take the payment**: the till says the receipt and what is still due.
+
+**Good to know**
+
+- A payment is a receipt of its own and adds no revenue: the day close counts it in the drawer, not in the sales.
+- Each partial payment has its own receipt; the invoice is paid once they reach what was due.
+- A payment in cash is confirmed at once; one paid otherwise waits for its validation, like any payment.
+- Not yet in France or Germany: the till says so and nothing is taken.
+
 ### Print the receipt and open the drawer
 
 **Audience:** Administrator · Owner

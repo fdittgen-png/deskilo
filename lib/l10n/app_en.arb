@@ -45187,6 +45187,26 @@
   "@refusalCounterGoods": {
     "description": "#4185 refusal"
   },
+  "refusalCounterInvoiceAboveDue": "The amount is more than what is still due on this invoice. Nothing was taken.",
+  "@refusalCounterInvoiceAboveDue": {
+    "description": "#4970 refusal of a payment of an invoice at the till"
+  },
+  "refusalCounterInvoiceClosed": "This invoice is cancelled, or settled by another invoice. Nothing was taken.",
+  "@refusalCounterInvoiceClosed": {
+    "description": "#4970 refusal of a payment of an invoice at the till"
+  },
+  "refusalCounterInvoiceCurrency": "This invoice is in another currency than the till's. Nothing was taken.",
+  "@refusalCounterInvoiceCurrency": {
+    "description": "#4970 refusal of a payment of an invoice at the till"
+  },
+  "refusalCounterInvoiceNothingDue": "Nothing is due on this invoice any more. Nothing was taken.",
+  "@refusalCounterInvoiceNothingDue": {
+    "description": "#4970 refusal of a payment of an invoice at the till"
+  },
+  "refusalCounterInvoiceOther": "This invoice is not one of this business. Nothing was taken.",
+  "@refusalCounterInvoiceOther": {
+    "description": "#4970 refusal of a payment of an invoice at the till"
+  },
   "refusalCounterNotOpen": "This receipt is no longer an open draft, or a receipt was already issued for the same sale.",
   "@refusalCounterNotOpen": {
     "description": "#4185 refusal"
@@ -65443,6 +65463,10 @@
   "@tillOpReconcileTender": {
     "description": "#4366 the till"
   },
+  "tillOpSettleInvoice": "taking the payment of an invoice",
+  "@tillOpSettleInvoice": {
+    "description": "#4970 the counter operation of a country registry: taking the payment of an invoice at the till"
+  },
   "tillOpSignFiscal": "signing a fiscal receipt",
   "@tillOpSignFiscal": {
     "description": "#4366 the till"
@@ -65450,6 +65474,92 @@
   "tillPayCash": "Take cash",
   "@tillPayCash": {
     "description": "#4366 the till"
+  },
+  "tillPayInvoiceAboveDue": "That is more than what is still due ({due}).",
+  "@tillPayInvoiceAboveDue": {
+    "description": "#4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money",
+    "placeholders": {
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPayInvoiceAmountBad": "Type the amount paid.",
+  "@tillPayInvoiceAmountBad": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceAmountHelper": "At most what is still due; the rest stays due.",
+  "@tillPayInvoiceAmountHelper": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceChoose": "Choose the invoice.",
+  "@tillPayInvoiceChoose": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceDone": "Receipt {number}. Still due: {due}.",
+  "@tillPayInvoiceDone": {
+    "description": "#4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money. {number} is a reference: the receipt or invoice number as issued",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPayInvoiceIntro": "The customer pays an invoice already issued. It is no new sale: the invoice is settled by what is paid, the rest stays due.",
+  "@tillPayInvoiceIntro": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceNone": "No invoice is still due.",
+  "@tillPayInvoiceNone": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceOpen": "Pay an invoice",
+  "@tillPayInvoiceOpen": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoicePaid": "Receipt {number}. The invoice is paid.",
+  "@tillPayInvoicePaid": {
+    "description": "#4970 the till: a customer pays an invoice already issued. {number} is a reference: the receipt or invoice number as issued",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPayInvoiceRow": "{number} · {customer} · {due} due",
+  "@tillPayInvoiceRow": {
+    "description": "#4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money. {number} is a reference: the receipt or invoice number as issued",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "customer": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPayInvoiceStart": "Take the payment",
+  "@tillPayInvoiceStart": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceTender": "Paid by",
+  "@tillPayInvoiceTender": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceWaits": "Receipt {number}. The payment waits for its validation.",
+  "@tillPayInvoiceWaits": {
+    "description": "#4970 the till: a customer pays an invoice already issued. {number} is a reference: the receipt or invoice number as issued",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   },
   "tillPieceTwice": "Piece {code} is already in the basket.",
   "@tillPieceTwice": {

@@ -1,0 +1,113 @@
+{
+  "@@locale": "en",
+  "tillPayInvoiceOpen": "Pay an invoice",
+  "@tillPayInvoiceOpen": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceIntro": "The customer pays an invoice already issued. It is no new sale: the invoice is settled by what is paid, the rest stays due.",
+  "@tillPayInvoiceIntro": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceNone": "No invoice is still due.",
+  "@tillPayInvoiceNone": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceRow": "{number} · {customer} · {due} due",
+  "@tillPayInvoiceRow": {
+    "description": "#4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money. {number} is a reference: the receipt or invoice number as issued",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "customer": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPayInvoiceAmountHelper": "At most what is still due; the rest stays due.",
+  "@tillPayInvoiceAmountHelper": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceTender": "Paid by",
+  "@tillPayInvoiceTender": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceStart": "Take the payment",
+  "@tillPayInvoiceStart": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceDone": "Receipt {number}. Still due: {due}.",
+  "@tillPayInvoiceDone": {
+    "description": "#4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money. {number} is a reference: the receipt or invoice number as issued",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPayInvoicePaid": "Receipt {number}. The invoice is paid.",
+  "@tillPayInvoicePaid": {
+    "description": "#4970 the till: a customer pays an invoice already issued. {number} is a reference: the receipt or invoice number as issued",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPayInvoiceWaits": "Receipt {number}. The payment waits for its validation.",
+  "@tillPayInvoiceWaits": {
+    "description": "#4970 the till: a customer pays an invoice already issued. {number} is a reference: the receipt or invoice number as issued",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPayInvoiceAmountBad": "Type the amount paid.",
+  "@tillPayInvoiceAmountBad": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceAboveDue": "That is more than what is still due ({due}).",
+  "@tillPayInvoiceAboveDue": {
+    "description": "#4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money",
+    "placeholders": {
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPayInvoiceChoose": "Choose the invoice.",
+  "@tillPayInvoiceChoose": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "refusalCounterInvoiceNothingDue": "Nothing is due on this invoice any more. Nothing was taken.",
+  "@refusalCounterInvoiceNothingDue": {
+    "description": "#4970 refusal of a payment of an invoice at the till"
+  },
+  "refusalCounterInvoiceAboveDue": "The amount is more than what is still due on this invoice. Nothing was taken.",
+  "@refusalCounterInvoiceAboveDue": {
+    "description": "#4970 refusal of a payment of an invoice at the till"
+  },
+  "refusalCounterInvoiceOther": "This invoice is not one of this business. Nothing was taken.",
+  "@refusalCounterInvoiceOther": {
+    "description": "#4970 refusal of a payment of an invoice at the till"
+  },
+  "refusalCounterInvoiceClosed": "This invoice is cancelled, or settled by another invoice. Nothing was taken.",
+  "@refusalCounterInvoiceClosed": {
+    "description": "#4970 refusal of a payment of an invoice at the till"
+  },
+  "refusalCounterInvoiceCurrency": "This invoice is in another currency than the till's. Nothing was taken.",
+  "@refusalCounterInvoiceCurrency": {
+    "description": "#4970 refusal of a payment of an invoice at the till"
+  },
+  "tillOpSettleInvoice": "taking the payment of an invoice",
+  "@tillOpSettleInvoice": {
+    "description": "#4970 the counter operation of a country registry: taking the payment of an invoice at the till"
+  }
+}

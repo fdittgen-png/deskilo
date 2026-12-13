@@ -22,6 +22,7 @@ String tillOperationName(AppLocalizations l10n, TillOperation operation) => swit
   CounterOperation.reconcileTender => l10n.tillOpReconcileTender,
   CounterOperation.signFiscal => l10n.tillOpSignFiscal,
   CounterOperation.exportFiscal => l10n.tillOpExportFiscal,
+  CounterOperation.settleInvoice => l10n.tillOpSettleInvoice,
   CounterOperation.unknown => operation.operation,
 };
 
