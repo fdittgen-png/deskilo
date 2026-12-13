@@ -46,7 +46,7 @@ import 'standalone_missing_text.dart';
 
 class StandaloneInvoiceScreen extends ConsumerStatefulWidget {
   const StandaloneInvoiceScreen({super.key, this.engagementId, this.projectDraft});
-  final Map<String,dynamic>? projectDraft;
+  final StandaloneDraftSeed? projectDraft;
 
   /// #4636 -- the direct engagement this invoice bills: its customer and its line are written in, and the issued line is
   /// linked to it.
@@ -84,15 +84,14 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     super.initState();
     final project = widget.projectDraft;
     if (project != null) {
-      final saved = StandaloneSaved.fromJson(project);
-      _projectBasis = saved;
+      _projectBasis = project.saved;
       _doc
-        ..subject = project['customer'] as String
-        ..startDate = DateTime.parse(project['day'] as String)
-        ..endDate = DateTime.tryParse(project['due']?.toString() ?? '')
-        ..replaceLines(saved.lines);
-      _doc.reference.text = project['reference'] as String;
-      _doc.order.text = project['order'] as String;
+        ..subject = project.customer
+        ..startDate = project.day
+        ..endDate = project.due
+        ..replaceLines(project.saved.lines);
+      _doc.reference.text = project.reference;
+      _doc.order.text = project.order;
       return;
     }
     final id = widget.engagementId;

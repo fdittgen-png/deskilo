@@ -146,7 +146,7 @@ Future<void> _bill(
 /// [minutes] as hours in decimal text with six places, as the server's
 /// `round(minutes / 60.0, 6)`.
 String _hours(int minutes) {
-  final micro = (minutes * 1000000 / 60).round();
-  final fraction = (micro % 1000000).toString().padLeft(6, '0');
-  return '${micro ~/ 1000000}.$fraction';
+  // millionths of an hour in the minutes past the hour: rem / 60 * 10^6, rounded
+  final rest = (minutes % 60 * 50000 + 1) ~/ 3;
+  return '${minutes ~/ 60}.${rest.toString().padLeft(6, '0')}';
 }

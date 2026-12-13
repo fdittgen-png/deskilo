@@ -4,6 +4,7 @@
 // path is registered with the router, so each opens over the current page
 // with the argument the opener holds.
 import '../../../core/navigation/page_spec.dart';
+import '../../money/domain/standalone_invoice.dart' show StandaloneDraftSeed;
 import '../../money/presentation/standalone/standalone_invoice_screen.dart';
 import 'projects_screen.dart';
 
@@ -19,6 +20,8 @@ const projectsPage = PageSpec<ProjectsScreen>(
 /// The invoice editor over the sales draft a project entry made.
 final projectDraftPage = PageSpec<Map<String, dynamic>>(
   '/projects/draft',
-  (draft) => StandaloneInvoiceScreen(projectDraft: draft),
+  (draft) => StandaloneInvoiceScreen(
+    projectDraft: StandaloneDraftSeed.fromJson(draft),
+  ),
   fallback: '/',
 );

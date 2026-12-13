@@ -317,6 +317,38 @@ class StandaloneSaved {
   final List<StandaloneLine> lines;
 }
 
+/// A saved draft with the header it was written with (customer, service and
+/// due days, references): what the invoice editor opens a draft made
+/// elsewhere (a project's) with.
+class StandaloneDraftSeed {
+  const StandaloneDraftSeed({
+    required this.saved,
+    required this.customer,
+    required this.day,
+    this.due,
+    this.reference = '',
+    this.order = '',
+  });
+
+  factory StandaloneDraftSeed.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'project_work_v1 draft');
+    return StandaloneDraftSeed(
+      saved: StandaloneSaved.fromJson(json),
+      customer: r.string('customer'),
+      day: DateTime.parse(r.string('day')),
+      due: DateTime.tryParse(r.raw('due')?.toString() ?? ''),
+      reference: r.stringOr('reference'),
+      order: r.stringOr('order'),
+    );
+  }
+
+  final StandaloneSaved saved;
+  final String customer;
+  final DateTime day;
+  final DateTime? due;
+  final String reference, order;
+}
+
 /// The invoice an issue made.
 class StandaloneIssued {
   const StandaloneIssued({
