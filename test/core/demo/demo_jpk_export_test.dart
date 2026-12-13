@@ -3,11 +3,9 @@
 // #2379 — Demo's real approved foreign-currency bill reaches the existing
 // posting engine; a Polish JPK attempt refuses rather than inventing PLN or
 // statutory facts. This is a refusal scenario, not a filing simulation.
-import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
-import 'package:deskilo/core/demo/seed/demo_purchase_seed.dart';
-import 'package:deskilo/core/demo/seed/demo_setup_seed.dart';
-import 'package:deskilo/features/money/domain/book_chart.dart';
+import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -18,60 +16,26 @@ void main() {
   test(
     'Demo posted bill refuses a Polish export without Polish facts',
     () async {
+      // #4819 -- the reference business is single-currency: the foreign bill is Zurich's licence, billed in euros
       final demo = DemoFixture.build();
-      final purchasing = seedDemoPurchasing(demo.seededAt, money: demo.money);
-      await purchasing.purchases.decideBill(
-        'ws-1',
-        'demo-bill-licence-chf',
+      final zurich = demo.stores.at(DemoSpaceKey.zurich);
+      await zurich.buying.purchases.decideBill(
+        demoZurichSpaceId,
+        'ch-bill-abroad',
         1,
         approve: true,
         reason: '',
         requestId: 'demo-jpk',
       );
-      final profile = demoBookProfile(demo.seededAt);
-      final books = FakeBookProfileRepository(
-        money: demo.money,
-        purchases: purchasing.purchases,
-      );
-      for (final (role, code, type) in [
-        (BookRole.expenses, '606', AccountType.expense),
-        (BookRole.suppliers, '401', AccountType.liability),
-      ]) {
-        books.accounts.add(
-          BookAccount(
-            id: 'acc-$code',
-            workspaceId: 'ws-1',
-            issuerSiteId: profile.issuerSiteId,
-            code: code,
-            name: code,
-            type: type,
-            isPosting: true,
-            origin: AccountOrigin.manual,
-            revision: 1,
-          ),
-        );
-        books.mappings.add(
-          BookMapping(
-            id: role.wire,
-            workspaceId: 'ws-1',
-            issuerSiteId: profile.issuerSiteId,
-            role: role,
-            accountId: 'acc-$code',
-            effectiveFrom: DateTime(2020),
-            revision: 1,
-          ),
-        );
-      }
-      final set = await books.fetchPostings(
-        'ws-1',
+      final profile = (await zurich.books.fetchBookProfiles(demoZurichSpaceId)).first;
+      final set = await zurich.books.fetchPostings(
+        demoZurichSpaceId,
         profile.issuerSiteId,
         demo.seededAt.subtract(const Duration(days: 60)),
         demo.seededAt,
       );
       final bill = set.postings.singleWhere(
-        (p) =>
-            p.documentId == 'demo-bill-licence-chf' &&
-            p.kind == PostingKind.supplierBill,
+        (p) => p.documentId == 'ch-bill-abroad' && p.kind == PostingKind.supplierBill,
       );
       final result = buildSafTFinancial(
         SafTFinancialRequest(
