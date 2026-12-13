@@ -58,12 +58,17 @@ final createGroupPage = PageSpec<Null>(
   fallback: '/me',
 );
 
-/// Every page above, for the router.
+/// The pages above the router registers on its own.
 final directoryPages = <PageSpec<Object?>>[
   publicWorkspacePage,
   accountThreadPage,
-  contextThreadPage,
-  spaceInquiriesPage,
   starredMessagesPage,
   createGroupPage,
+];
+
+/// #4795 slice 9c -- the conversation pages Me's own shell draws, beside its
+/// dock, under Messages (me_routes.dart): on their own without that shell.
+final meMessagesPages = <PageSpec<Object?>>[
+  contextThreadPage,
+  spaceInquiriesPage,
 ];
