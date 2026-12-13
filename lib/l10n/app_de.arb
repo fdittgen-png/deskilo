@@ -16323,6 +16323,11 @@
     }
   },
   "overviewTitle": "Überblick",
+  "overviewToday": "Heute",
+  "overviewTodayAll": "Alle",
+  "overviewTodayBookings": "Buchungen heute",
+  "overviewTodayNoBookings": "Heute keine weiteren Buchungen.",
+  "overviewTodaySomeone": "Ein Mitglied",
   "overviewUnavailable": "Nicht verfügbar",
   "overviewUnpinTile": "{title} lösen",
   "@overviewUnpinTile": {

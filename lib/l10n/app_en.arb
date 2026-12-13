@@ -37856,6 +37856,26 @@
   "@overviewTitle": {
     "description": "#2583 the workspace overview"
   },
+  "overviewToday": "Today",
+  "@overviewToday": {
+    "description": "#4935 the Overview's heading over what is happening in the house today"
+  },
+  "overviewTodayAll": "All",
+  "@overviewTodayAll": {
+    "description": "#4935 the link in the Today's bookings card that opens the calendar on today"
+  },
+  "overviewTodayBookings": "Today's bookings",
+  "@overviewTodayBookings": {
+    "description": "#4935 the Overview card listing the rest of today's reservations"
+  },
+  "overviewTodayNoBookings": "No more bookings today.",
+  "@overviewTodayNoBookings": {
+    "description": "#4935 the Today's bookings card when no booking is left today"
+  },
+  "overviewTodaySomeone": "A member",
+  "@overviewTodaySomeone": {
+    "description": "#4935 a booking whose member's name is not known to the reader"
+  },
   "overviewUnavailable": "Not available",
   "@overviewUnavailable": {
     "description": "#2583 the workspace overview"

@@ -28965,6 +28965,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get overviewTitle => 'Panoramica';
 
   @override
+  String get overviewToday => 'Oggi';
+
+  @override
+  String get overviewTodayAll => 'Tutte';
+
+  @override
+  String get overviewTodayBookings => 'Prenotazioni di oggi';
+
+  @override
+  String get overviewTodayNoBookings => 'Nessun\'altra prenotazione oggi.';
+
+  @override
+  String get overviewTodaySomeone => 'Un membro';
+
+  @override
   String get overviewUnavailable => 'Non disponibile';
 
   @override

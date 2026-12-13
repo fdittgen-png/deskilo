@@ -28720,6 +28720,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overviewTitle => 'Overview';
 
   @override
+  String get overviewToday => 'Today';
+
+  @override
+  String get overviewTodayAll => 'All';
+
+  @override
+  String get overviewTodayBookings => 'Today\'s bookings';
+
+  @override
+  String get overviewTodayNoBookings => 'No more bookings today.';
+
+  @override
+  String get overviewTodaySomeone => 'A member';
+
+  @override
   String get overviewUnavailable => 'Not available';
 
   @override

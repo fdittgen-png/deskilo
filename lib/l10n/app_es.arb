@@ -16323,6 +16323,11 @@
     }
   },
   "overviewTitle": "Resumen",
+  "overviewToday": "Hoy",
+  "overviewTodayAll": "Todas",
+  "overviewTodayBookings": "Reservas de hoy",
+  "overviewTodayNoBookings": "No hay más reservas hoy.",
+  "overviewTodaySomeone": "Un miembro",
   "overviewUnavailable": "No disponible",
   "overviewUnpinTile": "Desfijar {title}",
   "@overviewUnpinTile": {
