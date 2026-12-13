@@ -7,6 +7,8 @@
 // refusal names the change it came from, and the person takes that change out or goes back to the draft.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
@@ -24,6 +26,8 @@ import '../../features/sessions/presentation/session_timetable_fields.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
 import '../../features/workspace/providers/operation_context_providers.dart';
+import '../../features/workspace/domain/workspace_feature.dart';
+import '../../features/workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider;
 import '../../l10n/app_localizations.dart';
 import 'desk_planner_grid.dart' show PlannerActions;
 import 'desk_planner_kept.dart';
@@ -91,8 +95,7 @@ class PlanChangeWords {
 abstract final class PlannerEdits {
   /// The words of a refusal: the server's, with the day a clash falls on.
   static String refusalWords(AppLocalizations l10n, PublishRefusal? refusal) {
-    final words =
-        FeatureRefusals.wordsFor(l10n, refusal?.code ?? '', refusal?.details) ?? l10n.sessionSaveFailed;
+    final words = FeatureRefusals.wordsFor(l10n, refusal?.code ?? '', refusal?.details) ?? l10n.sessionSaveFailed;
     return switch (refusal?.day) {
       final day? when day.isNotEmpty => l10n.sessionTimetableRefusedOn(words, day),
       _ => words,
@@ -246,12 +249,13 @@ class PlannerEditor {
 
   PlannerActions get actions => PlannerActions(onFreeTap: _newAt, onSessionTap: _open, onDrop: _drop);
 
-  Future<void> _newAt(DateTime day, PlanColumn column, DateTime at) => PlannerEdits.newEntry(context, ref, workspaceId, (
-    day: day,
-    minute: week.minuteOf(at),
-    roomId: week.source == PlanColumnSource.rooms ? column.id : null,
-    practitionerId: week.source == PlanColumnSource.practitioners ? column.id : null,
-  ));
+  Future<void> _newAt(DateTime day, PlanColumn column, DateTime at) =>
+      PlannerEdits.newEntry(context, ref, workspaceId, (
+        day: day,
+        minute: week.minuteOf(at),
+        roomId: week.source == PlanColumnSource.rooms ? column.id : null,
+        practitionerId: week.source == PlanColumnSource.practitioners ? column.id : null,
+      ));
 
   /// [session] dropped on [day] at [at] in [column]: its date moved (or only restaffed when it keeps its time).
   Future<void> _drop(PlannedSession session, DateTime day, PlanColumn column, DateTime at) async {
@@ -272,6 +276,9 @@ class PlannerEditor {
     final entry = entries[session.entryId];
     if (entry == null) return;
     final l10n = context.l10n;
+    final place = week.rooms.where((r) => r.id == session.roomId).firstOrNull?.place;
+    final canReserve = ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.placeBooking);
+    final router = GoRouter.of(context);
     final form = _DateForm.of(session, week);
     final day = businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(form.day);
     await showScopedFormSheet(
@@ -286,7 +293,18 @@ class PlannerEditor {
           final refused = await PlannerEdits.plan(ref, workspaceId, form.planned(session, entry, change));
           return refused != null ? l10n.sessionSaveFailed : null;
         },
-        builder: (context, refresh) => [_DateFields(form: form, session: session, week: week, refresh: refresh)],
+        builder: (context, refresh) => [
+          if (place != null && canReserve)
+            OutlinedButton.icon(
+              icon: const Icon(Icons.event_seat_outlined),
+              label: Text(l10n.directoryReservationsHeading),
+              onPressed: () {
+                Navigator.pop(context);
+                router.go('/reserve?day=${isoDay(form.sessionDay)}&resource=${place.id}');
+              },
+            ),
+          _DateFields(form: form, session: session, week: week, refresh: refresh),
+        ],
       ),
     );
   }
@@ -407,7 +425,11 @@ class _DateFields extends StatelessWidget {
       child: TextButton.icon(
         key: const ValueKey('planner-session-starts'),
         icon: const Icon(Icons.schedule_outlined),
-        label: Text(context.l10n.sessionTimetableStarts(businessClockFormatOf(context).wallTime(DateTime(2000, 1, 1, at.hour, at.minute)))),
+        label: Text(
+          context.l10n.sessionTimetableStarts(
+            businessClockFormatOf(context).wallTime(DateTime(2000, 1, 1, at.hour, at.minute)),
+          ),
+        ),
         onPressed: () async {
           final picked = await showAppTimePicker(context: context, initialTime: at);
           if (picked == null) return;

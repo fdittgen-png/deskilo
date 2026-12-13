@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../../core/calendar/calendar_item.dart';
 import '../../../../../core/navigation/routes.dart';
+import '../../../../../core/time/workspace_time.dart';
 import '../../../../money/domain/money_face.dart';
 import '../../../../money/presentation/invoice_actions.dart' show workspaceIsEu;
 import '../../../../money/presentation/widgets/invoice_detail_sheet.dart';
@@ -23,7 +24,11 @@ import '../../../../workspace/presentation/widgets/note_record_open.dart';
 mixin CalendarItemOpening<T extends ConsumerStatefulWidget> on ConsumerState<T> {
   /// Opens [item]'s source. An alert shows the calendar's Alerts view ([showAlerts]); an invoice asks the
   /// workspace's [country] once the invoice is found.
-  Future<void> openCalendarItem(CalendarItem item, {required VoidCallback showAlerts, required String Function() country}) async {
+  Future<void> openCalendarItem(
+    CalendarItem item, {
+    required VoidCallback showAlerts,
+    required String Function() country,
+  }) async {
     switch (item.link) {
       case ReservationLink(:final id):
         unawaited(context.push(Routes.reservation(id)));
@@ -38,8 +43,14 @@ mixin CalendarItemOpening<T extends ConsumerStatefulWidget> on ConsumerState<T> 
         }
         // Alerts live in the calendar now: show them there.
         showAlerts();
-      case SessionLink(:final staff): // #3636 the timetable for who runs the class, else the classes
-        unawaited(context.push(staff ? Routes.sessionTimetable : Routes.sessionBooking));
+      case SessionLink(:final id, :final staff): // #3636 the timetable for who runs the class, else the classes
+        unawaited(
+          context.push(
+            staff
+                ? '/calendar?board=sessions&day=${WorkspaceTime.dateOf(item.at).toIso8601String().split('T').first}'
+                : '${Routes.sessionBooking}?session=$id',
+          ),
+        );
       case LedgerLink(:final period):
         // #720 — a payment lands on the Payments face of that month.
         ref.read(moneyFaceControllerProvider.notifier).show(MoneyFace.payments);

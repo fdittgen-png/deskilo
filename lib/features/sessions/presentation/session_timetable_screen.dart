@@ -3,6 +3,9 @@
 // #3631 (studio S2) -- Master data › Timetable: the weekly classes by day, how many weeks ahead their sessions are made, and
 // the sheet that adds or changes an entry (session_timetable_editor.dart). Whoever manages the services adds an entry,
 // changes it, retires it (its sessions nobody booked go with it) and brings it back.
+import 'package:deskilo/features/reservations/presentation/resource_agenda.dart';
+import '../../../core/time/clock.dart';
+import '../../../core/time/workspace_time.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -21,8 +24,7 @@ import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
-import '../../workspace/providers/workspace_providers.dart'
-    show currentWorkspaceProvider;
+import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../providers/session_providers.dart';
 import 'class_directory_panel.dart';
 import 'session_timetable_board.dart';
@@ -49,6 +51,12 @@ class SessionTimetableScreen extends ConsumerWidget {
             leading: PageBackButton.fallback(context),
             title: PageTitle(l10n.sessionTimetableTitle),
             actions: [
+              IconButton(
+                icon: const Icon(Icons.calendar_month),
+                tooltip: l10n.sessionTimetableTitle,
+                onPressed: () => context.go('/calendar?board=sessions'),
+              ),
+              ResourceAgenda(WorkspaceTime.dateOf(ref.watch(clockProvider).now()), compact: true),
               if (workspace != null) ClassDirectoryButton(workspace: workspace.id),
               HelpDot(l10n.sessionTimetableTitle, anchor: HelpAnchor.sessionTimetable),
             ],
@@ -249,16 +257,8 @@ class _Entries extends ConsumerWidget {
           trailing: IconButton(
             key: ValueKey('session-timetable-retire-${e.id}'),
             tooltip: e.retired ? l10n.sessionRestore : l10n.sessionRetire,
-            icon: Icon(
-              e.retired ? Icons.unarchive_outlined : Icons.archive_outlined,
-            ),
-            onPressed: () => TimetableEditor.setRetired(
-              context,
-              ref,
-              workspaceId,
-              e,
-              retired: !e.retired,
-            ),
+            icon: Icon(e.retired ? Icons.unarchive_outlined : Icons.archive_outlined),
+            onPressed: () => TimetableEditor.setRetired(context, ref, workspaceId, e, retired: !e.retired),
           ),
         ),
       );
@@ -269,21 +269,14 @@ class _Entries extends ConsumerWidget {
       children: [
         // the days in the reader's order, each with its entries
         for (var i = 0; i < 7; i++)
-          if (active.where((e) => e.weekday == (first - 1 + i) % 7 + 1)
-              case final ofDay when ofDay.isNotEmpty) ...[
-            Text(
-              dayNames[i].full,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
+          if (active.where((e) => e.weekday == (first - 1 + i) % 7 + 1) case final ofDay when ofDay.isNotEmpty) ...[
+            Text(dayNames[i].full, style: Theme.of(context).textTheme.titleSmall),
             const FormGap.small(),
             for (final e in ofDay) card(e),
             const FormGap(),
           ],
         if (retired.isNotEmpty) ...[
-          Text(
-            l10n.sessionRetiredSection,
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
+          Text(l10n.sessionRetiredSection, style: Theme.of(context).textTheme.titleSmall),
           const FormGap.small(),
           for (final e in retired) card(e),
         ],

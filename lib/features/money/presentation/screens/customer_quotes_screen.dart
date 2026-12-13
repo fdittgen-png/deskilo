@@ -8,6 +8,7 @@
 // customer, state, validity and amount as columns (cards on a phone), a
 // filter, the states as chips and the total per currency.
 import 'package:flutter/material.dart';
+import '../../../projects/projects.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -47,6 +48,7 @@ class CustomerQuotesScreen extends ConsumerWidget {
         context,
         title: l10n.quotesTitle,
         actions: [
+          if (canIssue && workspace != null) const ProjectButton(),
           if (workspace != null && gates.canRentOut)
             IconButton(
               key: const ValueKey('quotes-rental'),
