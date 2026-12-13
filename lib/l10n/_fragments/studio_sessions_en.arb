@@ -1149,5 +1149,9 @@
   "sessionPlannerAllColumns": "All",
   "@sessionPlannerAllColumns": {
     "description": "#4837 the week planner: the chip that shows every room or practitioner"
+  },
+  "sessionResourceChanged": "Someone else changed this meanwhile; nothing was saved. Close it and open it again to see what it holds now.",
+  "@sessionResourceChanged": {
+    "description": "#4801 a room or practitioner changed by someone else since it was opened"
   }
 }

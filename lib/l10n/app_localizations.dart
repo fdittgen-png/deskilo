@@ -60242,6 +60242,12 @@ abstract class AppLocalizations {
   /// **'Passes and memberships'**
   String get sessionProductsTitle;
 
+  /// #4801 a room or practitioner changed by someone else since it was opened
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else changed this meanwhile; nothing was saved. Close it and open it again to see what it holds now.'**
+  String get sessionResourceChanged;
+
   /// #3630 the rooms and practitioners editors: sessionRestore
   ///
   /// In en, this message translates to:

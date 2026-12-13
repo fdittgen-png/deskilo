@@ -456,5 +456,6 @@
   "sessionPlannerKeptTitle": "Dates réservées gardées telles quelles",
   "sessionPlannerKeptBody": "Quelqu'un a réservé ces dates : elles gardent leur ancienne heure, leur salle et leur intervenant. Modifiez-les une à une si elles doivent changer aussi.",
   "sessionPlannerPublishedCount": "{count, plural, =0{Aucun cours publié ces jours-là} one{1 cours publié ces jours-là} other{{count} cours publiés ces jours-là}}",
-  "sessionPlannerAllColumns": "Tous"
+  "sessionPlannerAllColumns": "Tous",
+  "sessionResourceChanged": "Quelqu’un d’autre l’a modifié entre-temps ; rien n’a été enregistré. Fermez-le et rouvrez-le pour voir ce qu’il contient maintenant."
 }

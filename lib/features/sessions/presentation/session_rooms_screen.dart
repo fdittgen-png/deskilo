@@ -106,6 +106,7 @@ abstract final class _Editor {
             kind: fields.text('roomKind'),
             capacity: capacity()!,
             place: place,
+            expectedRevision: room?.revision,
           );
           scope.invalidate(sessionRoomsProvider(workspaceId));
           return problem == null

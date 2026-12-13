@@ -5615,12 +5615,13 @@ routine public.session_notice(p_b session_bookings, p_kind text, p_occasion text
 routine public.session_offers_tick() -> jsonb | function | definer | volatile | exec:service_role | body:e66b2258b9ef
 routine public.session_places_core(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> TABLE(session_id uuid, taken integer, waiting integer) | function | definer | stable | exec:service_role | body:b5a09bf80b27
 routine public.session_places_v1(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> TABLE(session_id uuid, taken integer, waiting integer) | function | definer | stable | exec:authenticated,service_role | body:b293ea69ec73
-routine public.session_practitioner_save_v1(p_workspace_id uuid, p_id uuid, p_display_name text, p_public_lines text, p_service_ids uuid[], p_hours jsonb) -> uuid | function | invoker | volatile | exec:authenticated,service_role | body:05906f497702
+routine public.session_practitioner_save_v1(p_workspace_id uuid, p_id uuid, p_display_name text, p_public_lines text, p_service_ids uuid[], p_hours jsonb, p_expected_revision integer) -> uuid | function | invoker | volatile | exec:authenticated,service_role | body:4061f1924268
 routine public.session_practitioner_services_rule() -> trigger | function | invoker | volatile | exec:service_role | body:42b44f7bfe89
 routine public.session_practitioners_consent_rule() -> trigger | function | invoker | volatile | exec:service_role | body:a9aeab4a4e68
 routine public.session_promote_first(p_workspace_id uuid, p_session_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:451b2314b2f0
 routine public.session_request_begin(p_workspace_id uuid, p_request_id uuid, p_operation text, p_digest text) -> jsonb | function | definer | volatile | exec:service_role | body:3ee153a540ac
 routine public.session_request_end(p_workspace_id uuid, p_request_id uuid, p_outcome jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:9cf16e9f2d24
+routine public.session_resource_next_revision() -> trigger | function | invoker | volatile | exec:service_role | body:b386a260664a
 routine public.session_room_place_clashes_v1(p_workspace_id uuid, p_room_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e1b48e532e78
 routine public.session_rooms_place_rule() -> trigger | function | definer | volatile | exec:service_role | body:fd4e7531e881
 routine public.session_rooms_seat_rule() -> trigger | function | invoker | volatile | exec:service_role | body:fc1ae63e2ef2
@@ -6836,9 +6837,11 @@ trigger session_practitioner_services.session_practitioner_services_offered CREA
 trigger session_practitioner_services.session_practitioner_services_rules CREATE TRIGGER session_practitioner_services_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_practitioner_services FOR EACH ROW EXECUTE FUNCTION session_model_rules()
 trigger session_practitioner_services.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_practitioner_services FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_practitioners.session_practitioners_consent CREATE TRIGGER session_practitioners_consent BEFORE INSERT OR UPDATE ON public.session_practitioners FOR EACH ROW EXECUTE FUNCTION session_practitioners_consent_rule()
+trigger session_practitioners.session_practitioners_next_revision CREATE TRIGGER session_practitioners_next_revision BEFORE UPDATE ON public.session_practitioners FOR EACH ROW EXECUTE FUNCTION session_resource_next_revision()
 trigger session_practitioners.session_practitioners_rules CREATE TRIGGER session_practitioners_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_practitioners FOR EACH ROW EXECUTE FUNCTION session_model_rules()
 trigger session_practitioners.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_practitioners FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_requests.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_requests FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_rooms.session_rooms_next_revision CREATE TRIGGER session_rooms_next_revision BEFORE UPDATE ON public.session_rooms FOR EACH ROW EXECUTE FUNCTION session_resource_next_revision()
 trigger session_rooms.session_rooms_place CREATE TRIGGER session_rooms_place BEFORE INSERT OR UPDATE OF place_kind, place_id ON public.session_rooms FOR EACH ROW EXECUTE FUNCTION session_rooms_place_rule()
 trigger session_rooms.session_rooms_rules CREATE TRIGGER session_rooms_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_rooms FOR EACH ROW EXECUTE FUNCTION session_model_rules()
 trigger session_rooms.session_rooms_seat CREATE TRIGGER session_rooms_seat BEFORE INSERT OR UPDATE ON public.session_rooms FOR EACH ROW EXECUTE FUNCTION session_rooms_seat_rule()

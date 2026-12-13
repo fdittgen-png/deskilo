@@ -118,6 +118,7 @@ abstract final class _Editor {
               exceptions: hours.exceptions,
             ),
             id: held?.id,
+            expectedRevision: held?.revision,
           );
           scope.invalidate(sessionPractitionersProvider(workspaceId));
           return problem == null

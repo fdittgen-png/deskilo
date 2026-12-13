@@ -22159,6 +22159,7 @@
   "sessionProductsEmpty": "Ancora nessun carnet né abbonamento.",
   "sessionProductsSubtitle": "Ciò che l’attività vende per pagare le sue sessioni. Una modifica vale per la prossima vendita; ciò che una persona possiede già conserva le condizioni con cui è stato venduto.",
   "sessionProductsTitle": "Carnet e abbonamenti",
+  "sessionResourceChanged": "Qualcun altro l’ha modificato nel frattempo; non è stato salvato nulla. Lo chiuda e lo riapra per vedere cosa contiene ora.",
   "sessionRestore": "Ripristina",
   "sessionRetire": "Ritira",
   "sessionRetiredSection": "Ritirati",

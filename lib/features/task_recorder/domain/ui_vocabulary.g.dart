@@ -16963,6 +16963,7 @@ const Set<String> uiLabelKeys = {
   'sessionProductsEmpty',
   'sessionProductsSubtitle',
   'sessionProductsTitle',
+  'sessionResourceChanged',
   'sessionRestore',
   'sessionRetire',
   'sessionRetiredSection',

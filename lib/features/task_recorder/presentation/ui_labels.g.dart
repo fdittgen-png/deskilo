@@ -4979,6 +4979,7 @@ Map<String, _Getter> _part9() => {
   'sessionHoursOverlap': (l) => l.sessionHoursOverlap,
   'sessionPlannerKeptBody': (l) => l.sessionPlannerKeptBody,
   'sessionPlannerNew': (l) => l.sessionPlannerNew,
+  'sessionResourceChanged': (l) => l.sessionResourceChanged,
   'sessionTimetableService': (l) => l.sessionTimetableService,
   'settingGroupBooking': (l) => l.settingGroupBooking,
   'settingGroupDirectory': (l) => l.settingGroupDirectory,

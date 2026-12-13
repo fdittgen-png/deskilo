@@ -37903,6 +37903,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionProductsTitle => 'Passes and memberships';
 
   @override
+  String get sessionResourceChanged =>
+      'Someone else changed this meanwhile; nothing was saved. Close it and open it again to see what it holds now.';
+
+  @override
   String get sessionRestore => 'Bring back';
 
   @override
