@@ -34,7 +34,7 @@ You want to see the finished product before you make decisions. The demo workspa
 | Exercise | Expected result |
 |---|---|
 | Open the members list and read one member's page. | You see their plan, their status and their account. |
-| Answer a pending expense request (for example the printer paper). See [Validation rules](help:user.validation.overview). | The request leaves your list and its status changes for the requester. Other requests may need the owner as well and stay open. |
+| Answer another member's pending request (for example Bruno's extra half-days). See [Validation rules](help:user.validation.overview). | The request leaves your list and its status changes for the requester. A request you made yourself, such as the printer paper, waits for the owner; others may need the owner as well and stay open. |
 | Open [Invoice register](app:/invoice-register) and read one invoice. | You see the lines, the status and an integrity mark. |
 
 *As the owner*
@@ -43,7 +43,8 @@ You want to see the finished product before you make decisions. The demo workspa
 |---|---|
 | Open [Features](app:/features) and read the cards of two processes. See [Features and processes](help:user.features.processes). | You see which capabilities are on, which are waiting for a prerequisite and why. |
 | Open [Roles](app:/roles) and compare **Administrator** with **Owner**. | The owner holds every permission, the administrator a part of them. |
-| Open the report editor and look at **Preview** on an invoice. See [The report editor](help:user.money.reports.editor). | You see an invoice as a member would receive it. |
+| Answer the administrator's expense request for the printer paper. See [Validation rules](help:user.validation.overview). | The request leaves your list, and the administrator sees it validated by you. |
+| Open the report editor and open **Quick preview** on an invoice. See [The report editor](help:user.money.reports.editor). | You see an invoice laid out by the template you are editing. |
 
 *You are done when*
 
