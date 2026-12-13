@@ -110,6 +110,20 @@
   "@refusalCounterPaymentNotReversible": {
     "description": "#5031 refusal of a reversal of a payment of an invoice at the till"
   },
+  "counterPaymentReverse": "Reverse this payment",
+  "@counterPaymentReverse": {
+    "description": "#5031 the action on a payment receipt that reverses the payment of an invoice taken at the till"
+  },
+  "counterPaymentReverseConfirm": "Reverse payment {number}? Its tenders are paid back out of the drawer and the amount is due again on the invoice. This cannot be undone.",
+  "@counterPaymentReverseConfirm": {
+    "description": "#5031 the question before a payment is reversed",
+    "placeholders": {"number": {"type": "String"}}
+  },
+  "counterPaymentReversed": "Payment reversed: receipt {number}",
+  "@counterPaymentReversed": {
+    "description": "#5031 said once a payment was reversed",
+    "placeholders": {"number": {"type": "String"}}
+  },
   "tillOpSettleInvoice": "taking the payment of an invoice",
   "@tillOpSettleInvoice": {
     "description": "#4970 the counter operation of a country registry: taking the payment of an invoice at the till"

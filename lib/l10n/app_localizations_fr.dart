@@ -8954,6 +8954,19 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get counterPaymentReverse => 'Annuler ce paiement';
+
+  @override
+  String counterPaymentReverseConfirm(String number) {
+    return 'Annuler le paiement $number ? Ses moyens de paiement sont rendus depuis le tiroir et le montant est de nouveau dû sur la facture. Cette opération est définitive.';
+  }
+
+  @override
+  String counterPaymentReversed(String number) {
+    return 'Paiement annulé : ticket $number';
+  }
+
+  @override
   String get counterSaleAnswerRefHint =>
       'Telle qu\'imprimée sur le journal ou le ticket du terminal (facultatif).';
 

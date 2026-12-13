@@ -3522,6 +3522,7 @@ Un client paie à la caisse une facture déjà émise. Ce n'est pas une nouvelle
 - Chaque paiement partiel a son propre ticket ; la facture est payée quand ils atteignent ce qui était dû.
 - Un paiement en espèces est confirmé aussitôt ; un paiement autrement attend sa validation, comme tout paiement.
 - Pas encore en France ni en Allemagne : la caisse le dit et rien n'est encaissé.
+- Pour défaire un paiement, ouvrez son ticket dans **Tickets de caisse** et touchez **Annuler ce paiement** (#5031) : ses moyens de paiement sont rendus depuis le tiroir de la caisse ouverte et le montant est de nouveau dû sur la facture. Le paiement le plus récent d'une facture s'annule en premier ; rien n'est supprimé des comptes.
 
 ### Imprimer le ticket et ouvrir le tiroir
 

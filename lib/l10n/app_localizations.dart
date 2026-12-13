@@ -13863,6 +13863,24 @@ abstract class AppLocalizations {
   /// **'Only {held} of the {asked} asked for is here. Nothing was sold.'**
   String counterLotsShort(String held, String asked);
 
+  /// #5031 the action on a payment receipt that reverses the payment of an invoice taken at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse this payment'**
+  String get counterPaymentReverse;
+
+  /// #5031 the question before a payment is reversed
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse payment {number}? Its tenders are paid back out of the drawer and the amount is due again on the invoice. This cannot be undone.'**
+  String counterPaymentReverseConfirm(String number);
+
+  /// #5031 said once a payment was reversed
+  ///
+  /// In en, this message translates to:
+  /// **'Payment reversed: receipt {number}'**
+  String counterPaymentReversed(String number);
+
   /// #4185 the counter sale: card at the till, receipts, corrections, refunds, returns
   ///
   /// In en, this message translates to:
