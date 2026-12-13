@@ -32,6 +32,8 @@ class InMemorySessionResources implements SessionResourceRepository {
   PostgrestException _refused(String detail) =>
       PostgrestException(message: 'session model: $detail', code: DkCode.dko01, details: detail);
 
+  PostgrestException _changed(String detail) => PostgrestException(message: 'changed since it was read', code: DkCode.dko05, details: detail);
+
   // a constraint of the table: a name required, within its bounds
   PostgrestException _check(String what) => PostgrestException(message: 'check: $what', code: PgCode.checkViolation, details: what);
 
@@ -40,16 +42,26 @@ class InMemorySessionResources implements SessionResourceRepository {
       [...(_rooms[workspaceId] ?? const [])]..sort((a, b) => compareNames(a.name, b.name));
 
   @override
-  Future<SessionRoom> saveRoom(String workspaceId,
-      {String? id, required String name, String kind = '', int capacity = 1, RoomPlace? place}) async {
+  Future<SessionRoom> saveRoom(String workspaceId, RoomDraft draft, {String? id, int? expectedRevision}) async {
+    final (:name, :kind, :capacity, :place) = draft;
     final all = _rooms.putIfAbsent(workspaceId, () => []);
+    final held = id == null ? null : all.where((r) => r.id == id).firstOrNull;
+    // #4801 -- a change over another revision than the one held is refused, as the server's (DKO05)
+    if (held != null && expectedRevision != null && held.revision != expectedRevision) throw _changed('room_changed');
     final trimmed = name.trim();
     if (trimmed.isEmpty || trimmed.length > SessionResourceLimits.nameMaxLength) throw _check('name');
     if (capacity < 1 || capacity > SessionResourceLimits.maxCapacity) throw _check('capacity');
     if (all.any((r) => !r.retired && r.id != id && r.name.trim().toLowerCase() == trimmed.toLowerCase())) {
       throw const PostgrestException(message: 'session_rooms_active_name', code: PgCode.uniqueViolation, details: 'name_taken');
     }
-    final room = SessionRoom(id: id ?? '$workspaceId-room-${_next++}', name: trimmed, kind: kind.trim(), capacity: capacity, place: place);
+    final room = SessionRoom(
+      id: id ?? '$workspaceId-room-${_next++}',
+      name: trimmed,
+      kind: kind.trim(),
+      capacity: capacity,
+      place: place,
+      revision: (held?.revision ?? 0) + 1,
+    );
     final at = id == null ? -1 : all.indexWhere((r) => r.id == id);
     if (at >= 0) {
       all[at] = room;
@@ -72,7 +84,7 @@ class InMemorySessionResources implements SessionResourceRepository {
     final at = all.indexWhere((r) => r.id == id);
     if (at < 0) return;
     final r = all[at];
-    all[at] = SessionRoom(id: r.id, name: r.name, kind: r.kind, capacity: r.capacity, retired: retiredAt != null);
+    all[at] = SessionRoom(id: r.id, name: r.name, kind: r.kind, capacity: r.capacity, retired: retiredAt != null, place: r.place, revision: r.revision + 1);
   }
 
   @override
@@ -80,7 +92,7 @@ class InMemorySessionResources implements SessionResourceRepository {
       [...(_practitioners[workspaceId] ?? const [])]..sort((a, b) => compareNames(a.displayName, b.displayName));
 
   @override
-  Future<SessionPractitioner> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id}) async {
+  Future<SessionPractitioner> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id, int? expectedRevision}) async {
     final name = draft.displayName.trim();
     if (name.isEmpty || name.length > SessionResourceLimits.nameMaxLength) throw _check('display_name');
     if (draft.publicLines.length > SessionResourceLimits.publicLinesMaxLength) throw _check('public_lines');
@@ -95,6 +107,7 @@ class InMemorySessionResources implements SessionResourceRepository {
     final all = _practitioners.putIfAbsent(workspaceId, () => []);
     final at = id == null ? -1 : all.indexWhere((p) => p.id == id);
     final before = at >= 0 ? all[at] : null;
+    if (before != null && expectedRevision != null && before.revision != expectedRevision) throw _changed('practitioner_changed');
     final saved = SessionPractitioner(
       id: id ?? '$workspaceId-practitioner-${_next++}',
       displayName: name,
@@ -106,6 +119,7 @@ class InMemorySessionResources implements SessionResourceRepository {
       serviceIds: {...draft.serviceIds},
       hours: PractitionerHours.sortedWeekly(draft.hours),
       exceptions: PractitionerHours.sortedExceptions(draft.exceptions),
+      revision: (before?.revision ?? 0) + 1,
     );
     if (at >= 0) {
       all[at] = saved;
@@ -131,6 +145,7 @@ class InMemorySessionResources implements SessionResourceRepository {
       hours: p.hours,
       exceptions: p.exceptions,
       retired: retiredAt != null,
+      revision: p.revision + 1,
     );
   }
 }

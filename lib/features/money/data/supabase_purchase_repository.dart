@@ -22,9 +22,9 @@ class SupabasePurchaseRepository implements PurchaseRepository {
     // #3070 — every page, whatever the server's row cap: a supplier's printed
     // cost is a sum, and a short list would understate it without a word.
     final rows = await fetchAllPages(
-      table: 'purchase_documents',
+      table: ServerTable.purchaseDocuments,
       build: () => _client
-          .from('purchase_documents')
+          .from(ServerTable.purchaseDocuments)
           .select(
             'id, kind, state, category, original_reference, currency, '
             'received_on, original_date, legacy_qualification, supplier_id, '

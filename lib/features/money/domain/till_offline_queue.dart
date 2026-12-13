@@ -396,8 +396,11 @@ class TillOfflineQueue {
       if (!_prices.containsKey(b.itemId)) throw const OfflineRecordRefused(OfflineRefusal.noPrice);
       if (tillQuantityOf(b.quantity) == null) throw const OfflineRecordRefused(OfflineRefusal.badQuantity);
     }
-    final lines = price(basket)!;
-    final total = lines.fold<int>(0, (a, l) => a + l.amountMinor);
+    final lines = price(basket);
+    if (lines == null) throw const OfflineRecordRefused(OfflineRefusal.badQuantity);
+    // #4942 -- a total above what a sale holds exactly is refused before any cash is taken
+    final total = tillAmountSum(lines.map((l) => l.amountMinor));
+    if (total == null) throw const OfflineRecordRefused(OfflineRefusal.tooLarge);
     if (cashGivenMinor < total) throw const OfflineRecordRefused(OfflineRefusal.cashShort);
     final sale = OfflineSale(
       seq: lane.nextSeq,
@@ -459,6 +462,13 @@ class TillOfflineQueue {
       for (final lane in _lanes.values)
         if (sends.containsKey(lane.sessionId) || lane.unread) lane.report(failure: sends[lane.sessionId]?.failure),
     ];
+  }
+
+  /// #4961 -- what this device sold offline in [sessionId] and has not sent: how many sales and their cash. Only this device's:
+  /// another device of the session keeps its own.
+  ({int count, int minor}) waitingIn(String sessionId) {
+    final waiting = _lanes[sessionId]?.pending ?? const <OfflineSale>[];
+    return (count: waiting.length, minor: waiting.fold(0, (a, s) => a + s.totalMinor));
   }
 
   /// #4941 -- what the server answered and has not been read yet, session by session (it survives closing the app).

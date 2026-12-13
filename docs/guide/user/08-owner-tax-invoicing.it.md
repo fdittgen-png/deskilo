@@ -1025,6 +1025,28 @@ Fattura un mese a un membro.
 
 **Vedi anche:** [L'assistente di chiusura mensile](help:user.invoicing.wizard)
 
+<!-- anchor: user.invoicing.projects -->
+### Raggruppare un progetto in una categoria di servizi
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Classificate un progetto cliente in una delle vostre categorie di servizi, così progetti e servizi sono raggruppati allo stesso modo.
+
+**Passaggi**
+
+1. Aprire [Progetti](app:/projects) e toccare **Nuovo progetto**.
+2. Scegliere la **Categoria** tra le vostre categorie di servizi, poi il cliente e le date.
+3. Toccare **Salva**.
+
+**Da sapere**
+
+- L'elenco è il vostro: aprire **Impostazioni**, poi **Dati anagrafici**, poi **Categorie di servizi** per aggiungerne o rinominarne una. Un nuovo nome compare su ogni progetto raggruppato in essa.
+- Una categoria ritirata non è proposta per un nuovo progetto.
+- Un progetto creato prima della scelta delle categorie conserva le parole che gli sono state date. Quando quelle parole sono il nome di una delle vostre categorie, il progetto vi è raggruppato; altrimenti mostra le sue parole seguite da «non è una categoria».
+- Se le categorie non possono essere lette, il selettore lo dice e il progetto non può essere salvato finché non sono lette.
+
+**Vedi anche:** [Emettere una fattura](help:user.invoicing.new-invoice)
+
 <!-- anchor: user.invoicing.open -->
 ### Seguire una fattura
 
@@ -1329,7 +1351,7 @@ Tutte le fatture in un unico elenco ordinabile.
 
 1. Apra [Registro fatture](app:/invoice-register).
 2. Scelga l'**Anno** o **Tutti gli anni**.
-3. Ordini per **Data**, **Nome** o **Importo**; il totale è in fondo.
+3. Ordini per **Numero**, **Data**, **Nome** o **Importo**; il totale è in fondo.
 
 **Da sapere**
 

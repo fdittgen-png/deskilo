@@ -29,7 +29,7 @@ void main() {
 
     for (final workflow in ValidationWorkflow.values) {
       expect(
-        find.byKey(ValueKey('validation-workflow-${workflow.name}')),
+        find.byKey(ValueKey('validation-section-${workflow.name}')),
         findsOneWidget,
         reason: workflow.name,
       );

@@ -15,10 +15,15 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/screens/inbox_screen.dart';
 import '../../features/workspace/presentation/screens/workspace_overview_screen.dart';
 import '../desk_calendar/desk_calendar_branch.dart';
+import '../resource_agenda/resource_agenda.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 import 'shell_destinations.dart';
 import 'shell_screen.dart';
+
+/// The reserve hub's address: the place to open and the day to show.
+const _resourceParam = 'resource';
+const _dayParam = 'day';
 
 /// The shell around the five destinations.
 StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
@@ -111,8 +116,9 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
               : env.guard(const RouteAccess(features: [WorkspaceFeature.placeBooking]))(context, state),
           builder: (context, state) => ReserveScreen(
             key: ValueKey(state.uri.query),
-            resource: state.uri.queryParameters['resource'],
-            initialDay: DateTime.tryParse(state.uri.queryParameters['day'] ?? ''),
+            resource: state.uri.queryParameters[_resourceParam],
+            initialDay: DateTime.tryParse(state.uri.queryParameters[_dayParam] ?? ''),
+            agenda: resourceAgendaOn,
           ),
         ),
       ],

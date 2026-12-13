@@ -16,13 +16,17 @@
   "@numberSequencesSubtitle": {
     "description": "#925 number sequences: numberSequencesSubtitle"
   },
-  "numberSequencesIntro": "Une série par journal, sans trou : le numéro est pris dans la base au moment où le document est émis, et un document qui n'aboutit pas ne consomme rien. Modifier le format ne change jamais un document déjà émis.",
+  "numberSequencesIntro": "Une série par journal, sans trou : le numéro est pris dans la base au moment où le document est émis, et un document qui n'aboutit pas ne consomme rien. Modifier le format ne change jamais un document déjà émis. Les devis et les commandes clients prennent le leur dès leur création.",
   "@numberSequencesIntro": {
     "description": "#925 number sequences: numberSequencesIntro"
   },
   "numberSequenceJournalCreditNote": "Avoirs",
   "@numberSequenceJournalCreditNote": {
     "description": "#925 number sequences: numberSequenceJournalCreditNote"
+  },
+  "numberSequenceJournalQuote": "Devis",
+  "@numberSequenceJournalQuote": {
+    "description": "#4996 number sequences: the series of quotations"
   },
   "numberSequencePrefix": "Préfixe",
   "@numberSequencePrefix": {
@@ -72,6 +76,10 @@
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
   },
+  "numberSequenceNextOnceSaved": "Prochain numéro une fois enregistrée",
+  "@numberSequenceNextOnceSaved": {
+    "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
+  },
   "numberSequenceGapless": "Sans trou — garanti",
   "@numberSequenceGapless": {
     "description": "#925 number sequences: numberSequenceGapless"
@@ -96,5 +104,6 @@
   "numberSequenceResetLimited": "Un numéro ne recommence pas plus souvent qu’il n’affiche sa date — sinon il réimprimerait un numéro déjà attribué.",
   "numberSequenceResetWasInvalid": "Cette série recommençait plus souvent qu’elle n’affiche sa date. Enregistrez pour garder une remise à zéro qui ne répète aucun numéro.",
   "numberSequenceDateRemovalBlocked": "Des numéros ont déjà été attribués avec la date. La retirer pourrait en répéter un — changez aussi le préfixe ou le suffixe.",
-  "numberSequenceCreditNoteUnsaved": "Pas encore enregistrée : tant que cette série ne l’est pas, les avoirs prennent des numéros de facture."
+  "numberSequenceCreditNoteUnsaved": "Pas encore enregistrée : tant que cette série ne l’est pas, les avoirs prennent des numéros de facture.",
+  "masterDataNumberSequencesDesc": "Comment chaque journal numérote ses documents : préfixe, date, chiffres et remise à zéro"
 }

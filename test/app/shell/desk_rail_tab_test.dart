@@ -28,7 +28,7 @@ void main() {
         destinations: [entry('home')],
         groups: groups,
         account: [entry('account')],
-        path: '/reserve',
+        active: (entry: 'home', place: null),
         badgeOf: (_) => 0,
         onBackToMe: () {},
       ),

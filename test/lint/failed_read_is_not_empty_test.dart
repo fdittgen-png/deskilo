@@ -69,9 +69,10 @@ const _ceilings = <String, int>{
   // #4017 counts `?? 0` on a read too: the unread notes' count is the 15th.
   'lib/features/me': 15,
   'lib/features/members': 19,
-  'lib/features/plan': 2,
+  'lib/features/plan': 0,
   'lib/features/profile': 6,
-  'lib/features/reservations': 28,
+  'lib/features/projects': 0,
+  'lib/features/reservations': 26,
   'lib/features/search': 0,
   // #4489: the places and items of the groups screen, an item's tags, the
   // reorder sheet's suppliers and the units of a line.
@@ -79,7 +80,7 @@ const _ceilings = <String, int>{
   'lib/features/stock': 4,
   'lib/features/task_recorder': 4,
   'lib/features/visits': 1,
-  'lib/features/workspace': 53,
+  'lib/features/workspace': 51,
 };
 
 int _count(String area) {

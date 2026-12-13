@@ -1,0 +1,70 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The words the projects screens say for the domain's values, and the one
+// place they read the workspace's clock.
+import '../../../core/time/business_calendar.dart';
+import '../../../core/time/workspace_calendar.dart';
+import '../../../l10n/app_localizations.dart';
+import '../domain/project.dart';
+import '../domain/project_rules.dart';
+
+/// The name of [kind].
+String projectKindName(AppLocalizations l10n, ProjectKind kind) =>
+    switch (kind) {
+      ProjectKind.project => l10n.projectsKindProject,
+      ProjectKind.event => l10n.projectsKindEvent,
+      ProjectKind.time => l10n.projectsKindTime,
+      ProjectKind.sale => l10n.projectsKindSale,
+      ProjectKind.purchase => l10n.projectsKindPurchase,
+      ProjectKind.partner => l10n.projectsKindPartner,
+    };
+
+/// The name of [unit].
+String projectUnitName(AppLocalizations l10n, ProjectDurationUnit unit) =>
+    switch (unit) {
+      ProjectDurationUnit.hours => l10n.projectsUnitHours,
+      ProjectDurationUnit.days => l10n.billingPackageDays,
+      ProjectDurationUnit.weeks => l10n.projectsUnitWeeks,
+      ProjectDurationUnit.months => l10n.projectsUnitMonths,
+    };
+
+/// The sentence under a field with [problem].
+String projectProblemText(AppLocalizations l10n, ProjectFieldProblem problem) =>
+    switch (problem) {
+      ProjectFieldProblem.required => l10n.projectsRequired,
+      ProjectFieldProblem.wholeNumber => l10n.projectsWholeNumber,
+      ProjectFieldProblem.amount => l10n.projectsAmount,
+    };
+
+/// The workspace's wall-clock time (`HH:mm`) an entry shows on the calendar
+/// at; empty for an entry with no time.
+String projectEntryClock(WorkspaceCalendar? calendar, ProjectEntry entry) => switch (entry.atTime) {
+  final at? => projectWall(calendar, at).toString().substring(11, 16),
+  null => '',
+};
+
+/// A project's category: its service category's label, or the text kept from before marked as not a category.
+String projectCategoryText(AppLocalizations l10n, Project project) =>
+    project.categoryId == null && project.category.isNotEmpty
+    ? l10n.projectsCategoryNotListed(project.category)
+    : project.category;
+
+/// A project's customer, its period and the words for what is missing.
+({String customer, String ends}) projectLineParts(
+  AppLocalizations l10n,
+  Project project,
+  Map<String, String> customers,
+) => (
+  customer: customers[project.customer] ?? l10n.projectsNoValue,
+  ends: project.ends ?? l10n.projectsOpenEnd,
+);
+
+/// [instant] on the business's wall clock ([calendar], from its context; UTC until it is read).
+DateTime projectWall(WorkspaceCalendar? calendar, DateTime instant) => businessWallOf(calendar, instant);
+
+/// The business's calendar day at [now].
+DateTime projectToday(WorkspaceCalendar? calendar, DateTime now) => businessDayOf(calendar, now);
+
+/// [hour]:[minute] on [day] on the business's clock.
+DateTime projectAt(WorkspaceCalendar? calendar, DateTime day, int hour, int minute) =>
+    businessAt(calendar, day.year, day.month, day.day, hour, minute);

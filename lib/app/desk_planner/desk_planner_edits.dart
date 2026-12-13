@@ -5,10 +5,10 @@
 // the timetable's own entry form (S2) beside the week; a session tapped opens its date's form (another day, hour, room or
 // practitioner, or the date cancelled); a session dropped elsewhere is that date moved. Publish applies the draft whole; a
 // refusal names the change it came from, and the person takes that change out or goes back to the draft.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
@@ -25,8 +25,8 @@ import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/presentation/session_timetable_fields.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
-import '../../features/workspace/providers/operation_context_providers.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
+import '../../features/workspace/providers/operation_context_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider;
 import '../../l10n/app_localizations.dart';
 import 'desk_planner_grid.dart' show PlannerActions;
@@ -120,7 +120,7 @@ abstract final class PlannerEdits {
   /// A new weekly class (N, or a click on a free time: its day, its hour and its column taken as given in [at]).
   static Future<void> newEntry(BuildContext context, WidgetRef ref, String workspaceId, [NewClassAt? at]) async {
     final l10n = context.l10n;
-    final draft = TimetableSheetDraft.of(null, at?.day ?? ref.read(businessDayProvider));
+    final draft = TimetableSheetDraft.of(null, at?.day ?? ref.read(businessDayProvider), dayStartMinute: timetableDayStart(ref));
     if (at?.minute case final minute?) draft.startMinute = minute;
     if (at?.roomId case final roomId?) draft.roomId = roomId;
     if (at?.practitionerId case final practitionerId?) draft.practitionerId = practitionerId;

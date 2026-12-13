@@ -17,11 +17,7 @@ import '../../../../core/time/workspace_time.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../money/domain/report_data_letters.dart';
-import '../../../money/presentation/invoice_documents.dart';
-import '../../../money/presentation/report_facts_of.dart';
-import '../../../money/presentation/report_layout_actions.dart';
-import '../../../money/presentation/report_strings_l10n.dart';
+import '../../../money/presentation/money_letters.dart'; // #4766 money's printing door
 import '../../../money/providers/money_providers.dart';
 import '../../../plan/presentation/plan_png.dart';
 import '../../../plan/providers/floor_plan_providers.dart';

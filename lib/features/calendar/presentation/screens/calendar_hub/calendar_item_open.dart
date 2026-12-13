@@ -11,7 +11,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../../core/calendar/calendar_item.dart';
 import '../../../../../core/navigation/routes.dart';
-import '../../../../../core/time/workspace_time.dart';
+import '../../../../../core/time/business_calendar.dart';
 import '../../../../money/domain/money_face.dart';
 import '../../../../money/presentation/invoice_actions.dart' show workspaceIsEu;
 import '../../../../money/presentation/widgets/invoice_detail_sheet.dart';
@@ -47,7 +47,7 @@ mixin CalendarItemOpening<T extends ConsumerStatefulWidget> on ConsumerState<T> 
         unawaited(
           context.push(
             staff
-                ? '/calendar?board=sessions&day=${WorkspaceTime.dateOf(item.at).toIso8601String().split('T').first}'
+                ? '/calendar?board=sessions&day=${businessDayOf(ref.read(businessCalendarProvider), item.at).toIso8601String().split('T').first}'
                 : '${Routes.sessionBooking}?session=$id',
           ),
         );

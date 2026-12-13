@@ -29,6 +29,9 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     this.currency = 'EUR',
   });
 
+  /// #4964 -- the bills [billOrders] files under an order, read at each call from the space's purchase documents.
+  List<MatchBill> Function(Map<String, String> billOrders, String orderId)? orderBills;
+
   /// The space's suppliers and catalogue, read at each call.
   final List<Supplier> Function() suppliers;
   final List<ServiceItem> Function() services;
@@ -428,5 +431,19 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
       throw _refused('a bill charges an order that was sent');
     }
     billOrders[purchaseId] = orderId;
+  }
+
+  @override
+  Future<String?> billOrderId(String workspaceId, String purchaseId) async => billOrders[purchaseId];
+
+  @override
+  Future<OrderBills?> fetchOrderBills(String workspaceId, String orderId) async {
+    final i = _index(orderId);
+    if (i < 0) return null;
+    return OrderBills(
+      order: orders[i],
+      receipts: [for (final r in receipts) if (r.orderId == orderId) r],
+      bills: orderBills?.call(billOrders, orderId) ?? const [],
+    );
   }
 }

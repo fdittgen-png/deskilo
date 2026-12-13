@@ -78,7 +78,7 @@ class PublicProfileFacts extends StatelessWidget {
           _section(
             context,
             'information',
-            l.publicProfileInformation,
+            l.portalPlans, // #4845 the editor's name for this field
             workspace.text('plans'),
           ),
       ],

@@ -187,6 +187,10 @@
   "@accessoriesName": {
     "description": "Label of the accessory name field"
   },
+  "accessoriesNameRequired": "Give the accessory a name.",
+  "@accessoriesNameRequired": {
+    "description": "#4795 the accessory editor: the name was left empty"
+  },
   "accessoriesNew": "New accessory",
   "@accessoriesNew": {
     "description": "FAB tooltip and sheet title when creating an accessory"
@@ -228,6 +232,10 @@
   "@accountCardTitle": {
     "description": "Money tab: title of the cross-month account position card (#512)"
   },
+  "accountCardTitleTheirs": "Their account",
+  "@accountCardTitleTheirs": {
+    "description": "#4846: the account card on another member's page"
+  },
   "accountCredit": "Credit on account",
   "@accountCredit": {
     "description": "Account card: unconsumed credit spendable on open invoices"
@@ -235,6 +243,10 @@
   "accountImputationHint": "Your credit can settle open invoices — the workspace applies it when matching payments.",
   "@accountImputationHint": {
     "description": "Account card hint shown when credit and open invoices coexist (#512)"
+  },
+  "accountImputationHintTheirs": "Their credit can settle open invoices — the workspace applies it when matching payments.",
+  "@accountImputationHintTheirs": {
+    "description": "#4846: the credit hint on the account card of another member's page"
   },
   "accountInvoiceIssued": "Invoice issued",
   "@accountInvoiceIssued": {
@@ -7699,6 +7711,31 @@
   "@billingPackagesNone": {
     "description": "#4689 the pricing page at the desk"
   },
+  "billingPlaceChangeOnPlan": "Change on the plan",
+  "@billingPlaceChangeOnPlan": {
+    "description": "#4916 /billing: link from a place's price to the plan editor where it is changed."
+  },
+  "billingPlaceHalfDay": "{place}, half day",
+  "@billingPlaceHalfDay": {
+    "description": "#4916 /billing: the tariff a half day of a place is charged at, as an invoice line names it. {place} is the place's name.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "billingPlacePrices": "Places' own prices",
+  "@billingPlacePrices": {
+    "description": "#4916 /billing: title of the read-only section listing each place's own price from the floor plan."
+  },
+  "billingPlacePricesHint": "A place booked as a whole is charged at the price set on its plan, per half day. Read here to check an invoice; changed on the plan.",
+  "@billingPlacePricesHint": {
+    "description": "#4916 /billing: line under the places' prices title: where the price comes from and where it is changed."
+  },
+  "billingPlacePricesNone": "No place booked as a whole has a price of its own.",
+  "@billingPlacePricesNone": {
+    "description": "#4916 /billing: said when no place booked as a whole has a price."
+  },
   "billingPricesVatHint": "Prices are gross — VAT {rate} (the workspace default rate) is included.",
   "@billingPricesVatHint": {
     "description": "Hint under the billing fee-band section under a VAT-charging regime (#537)",
@@ -8578,6 +8615,10 @@
   "bookingModeCheckInNow": "Check in now",
   "@bookingModeCheckInNow": {
     "description": "#2016 Reserve time choice: bookingModeCheckInNow"
+  },
+  "bookingModeReserveAhead": "Reserve a time",
+  "@bookingModeReserveAhead": {
+    "description": "#4849 Booking sheet mode choice beside Check in now; distinct from the Reserve action button"
   },
   "bookingMoreOptions": "More options",
   "@bookingMoreOptions": {
@@ -9617,6 +9658,10 @@
   "@calendarDeskNew": {
     "description": "#3626 The desk calendar's button that opens New booking beside the grid"
   },
+  "calendarDeskNoLevel": "Without a level",
+  "@calendarDeskNoLevel": {
+    "description": "#4847 The desk calendar's heading over the places whose level is not known (a booking of a place on no level)"
+  },
   "calendarDeskRangeLabel": "Range",
   "@calendarDeskRangeLabel": {
     "description": "#4056 — the desk calendar's choice of range (day, week, month): calendarDeskRangeLabel."
@@ -10150,7 +10195,7 @@
   "@carnetAdd": {
     "description": "#1279 carnets: carnetAdd"
   },
-  "carnetBalance": "{count, plural, =0{No half-days left} one{1 half-day left} other{{count} half-days left}}",
+  "carnetBalance": "{count, plural, =0{No carnet half-days left} one{1 carnet half-day left} other{{count} carnet half-days left}}",
   "@carnetBalance": {
     "description": "#1279 carnets: carnetBalance",
     "placeholders": {
@@ -10423,6 +10468,10 @@
   "@claimRefusedWithdrawn": {
     "description": "#3556 Refusal: retrying a payment whose invoices were withdrawn"
   },
+  "classAudienceLabel": "Shown to",
+  "@classAudienceLabel": {
+    "description": "#5000 Label of the row of choices that sets who sees a published class (hidden, members only, all accounts)."
+  },
   "classAudienceMembers": "Members only",
   "@classAudienceMembers": {
     "description": "#4993 a class audience: shown to the business members only."
@@ -10458,6 +10507,14 @@
   "classWorkspacePublic": "Allow public classes for registered users",
   "@classWorkspacePublic": {
     "description": "#4993 the business switch allowing its classes to be public for registered users."
+  },
+  "closedPageNotOpen": "This page isn't open to you.",
+  "@closedPageNotOpen": {
+    "description": "#4866 the notice on a person's start page after they asked for a page their role does not open"
+  },
+  "closedPageSwitchedOff": "This function is switched off in this business.",
+  "@closedPageSwitchedOff": {
+    "description": "#4866 the notice on a person's start page after they asked for a page whose function the business switched off"
   },
   "coOwnerAction": "Co-ownership",
   "@coOwnerAction": {
@@ -11971,6 +12028,18 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
+  "customerLinksColumnAsked": "Asked on",
+  "@customerLinksColumnAsked": {
+    "description": "#4795 the customer links table: the day it was asked"
+  },
+  "customerLinksColumnCode": "Code",
+  "@customerLinksColumnCode": {
+    "description": "#4795 the link codes table: the code, named by the day it was made"
+  },
+  "customerLinksColumnRequest": "Request",
+  "@customerLinksColumnRequest": {
+    "description": "#4795 the customer links table: who asks for which customer"
+  },
   "customerPageBalance": "Balance: {amount}",
   "@customerPageBalance": {
     "description": "#3840: the customer page, one currency's balance = still due minus not yet applied (the statement's)",
@@ -12861,6 +12930,10 @@
   "demoSessionReset": "Reset the demo",
   "@demoSessionReset": {
     "description": "#1375 demo session: demoSessionReset"
+  },
+  "demoSessionResetAsk": "Put the demo back as it started? What you did here is lost.",
+  "@demoSessionResetAsk": {
+    "description": "#4832 the Demo bar asks once before Reset throws away what the visitor did"
   },
   "demoSessionResetDone": "The demo is back as it started.",
   "@demoSessionResetDone": {
@@ -14719,6 +14792,19 @@
   "eInvoiceInboxTitle": "Supplier invoices",
   "@eInvoiceInboxTitle": {
     "description": "#2358 supplier e-invoice inbox"
+  },
+  "eInvoiceInboxTooManyDecimals": "An amount ({field}) has more decimals than its currency allows; it was not rounded.",
+  "@eInvoiceInboxTooManyDecimals": {
+    "description": "#4938 supplier e-invoice inbox: an amount finer than its currency's grain, refused",
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "eInvoiceInboxUnknownCurrency": "The invoice's currency is not one DesKilo knows, so its amounts cannot be read.",
+  "@eInvoiceInboxUnknownCurrency": {
+    "description": "#4938 supplier e-invoice inbox: the document currency (BT-5) is unknown"
   },
   "eInvoiceInboxUnreadable": "This file is not a UBL or CII invoice the inbox can read.",
   "@eInvoiceInboxUnreadable": {
@@ -20047,6 +20133,24 @@
   "@featureSurfaceSettingsHint": {
     "description": "#1221 the Features screen, grouped by where a feature shows up"
   },
+  "featureSwitchOffTitle": "Switch off {feature}?",
+  "@featureSwitchOffTitle": {
+    "description": "#4876: title of the question before switching off a feature others need",
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "featureSwitchOffWaits": "These stay switched on but wait until it is back on: {features}.",
+  "@featureSwitchOffWaits": {
+    "description": "#4876: the switched-on features that need the one being switched off, comma-separated",
+    "placeholders": {
+      "features": {
+        "type": "String"
+      }
+    }
+  },
   "featureTaskRecorderDesc": "Lets a person record the steps of a task on this workspace's screens, on their own device, review them and export a file without any value they typed. Nothing is uploaded. Off: nobody records here.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"
@@ -22756,6 +22860,43 @@
   "helpHintWorkspaceTopic": "Workspace settings",
   "@helpHintWorkspaceTopic": {
     "description": "Shown as a text in help tips (core), and 1 other place."
+  },
+  "helpSearchClear": "Clear the search",
+  "@helpSearchClear": {
+    "description": "#4834 the help screen: empties the search field"
+  },
+  "helpSearchHint": "A word or a heading",
+  "@helpSearchHint": {
+    "description": "#4834 the help screen: the search field's hint"
+  },
+  "helpSearchLabel": "Search the guide",
+  "@helpSearchLabel": {
+    "description": "#4834 the help screen: the search field's label"
+  },
+  "helpSearchNext": "Next match",
+  "@helpSearchNext": {
+    "description": "#4834 the help screen: moves to the next match (also Enter)"
+  },
+  "helpSearchNothing": "Nothing in the guide matches “{query}”.",
+  "@helpSearchNothing": {
+    "description": "#4834 the help screen: no heading or text of the guide matches the query",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "helpSearchPosition": "{current} of {total}",
+  "@helpSearchPosition": {
+    "description": "#4834 the help screen: which match is shown, of how many [not a count: current, total]",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
   "helpTitle": "Help",
   "@helpTitle": {
@@ -27408,6 +27549,10 @@
   "@invoiceStatusRemainderCancelled": {
     "description": "Partial payments stay open until a validated write-off (#504)"
   },
+  "invoiceStatusUnverified": "Awaiting verification",
+  "@invoiceStatusUnverified": {
+    "description": "#4959: an invoice matched under a settlement this app does not know: neither paid nor an amount owed"
+  },
   "invoiceSummaryOpen": "{count, plural, one{1 open} other{{count} open}} · {amount} outstanding",
   "@invoiceSummaryOpen": {
     "description": "Summary strip: open count + outstanding amount",
@@ -29507,6 +29652,18 @@
       }
     }
   },
+  "kioskDevicesColumnDevice": "Device",
+  "@kioskDevicesColumnDevice": {
+    "description": "#4795 the kiosk devices table: the column naming each device"
+  },
+  "kioskDevicesColumnEnrolled": "Enrolled",
+  "@kioskDevicesColumnEnrolled": {
+    "description": "#4795 the kiosk devices table: who enrolled the device and when"
+  },
+  "kioskDevicesColumnUsed": "Last use",
+  "@kioskDevicesColumnUsed": {
+    "description": "#4795 the kiosk devices table: its last use, or when it was revoked"
+  },
   "kioskDevicesEmpty": "No device is enrolled yet.",
   "@kioskDevicesEmpty": {
     "description": "#3675 — the kiosk devices screen."
@@ -29691,6 +29848,18 @@
   "kitActionBusy": "Working…",
   "@kitActionBusy": {
     "description": "Spoken by a screen reader on a button whose action is running; the button cannot be pressed again until it completes."
+  },
+  "kitCommitFailed": "Not saved. Try again.",
+  "@kitCommitFailed": {
+    "description": "#5000 Shown under a choice that saves on change when saving it failed without a reason; the choice shows its previous value again."
+  },
+  "kitCommitSaved": "Saved",
+  "@kitCommitSaved": {
+    "description": "#5000 Confirmation shown the moment a choice that saves on change (a switch, a choice chip) was saved; it offers Undo."
+  },
+  "kitCommitUndo": "Undo",
+  "@kitCommitUndo": {
+    "description": "#5000 Action on the confirmation of a choice that was saved on change: puts back the value it had before."
   },
   "kitCopied": "Copied to the clipboard",
   "@kitCopied": {
@@ -31015,6 +31184,57 @@
   "@libraryYours": {
     "description": "Shown as a title in workspace library screen (workspace)."
   },
+  "lineNumberFix": "Correct the line numbers first",
+  "@lineNumberFix": {
+    "description": "#4996 a save refused while a line number is refused"
+  },
+  "lineNumberLabel": "Line no.",
+  "@lineNumberLabel": {
+    "description": "#4996 label of a quotation or order line's number field"
+  },
+  "lineNumberMoveDown": "Move line {number} down",
+  "@lineNumberMoveDown": {
+    "description": "#4996 tooltip of the move-down control of a line; number arrives formatted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "lineNumberMoveUp": "Move line {number} up",
+  "@lineNumberMoveUp": {
+    "description": "#4996 tooltip of the move-up control of a line; number arrives formatted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "lineNumberNotDigits": "Digits only",
+  "@lineNumberNotDigits": {
+    "description": "#4996 refusal: a typed line number holds something other than digits"
+  },
+  "lineNumberOutOfRange": "A number from 1 to 9999, four digits at most",
+  "@lineNumberOutOfRange": {
+    "description": "#4996 refusal: a line number is not 1 to 9999"
+  },
+  "lineNumberRenumber": "Renumber lines",
+  "@lineNumberRenumber": {
+    "description": "#4996 the action that sets every line number back to the series"
+  },
+  "lineNumberRenumbered": "Renumbered to make room: {lines}",
+  "@lineNumberRenumbered": {
+    "description": "#4996 the note naming the lines an insert or move renumbered (from → to, joined)",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "lineNumberTaken": "Another line of this document has this number",
+  "@lineNumberTaken": {
+    "description": "#4996 refusal: another line holds the same number by value"
+  },
   "lineUnitAddConversion": "Add a conversion…",
   "@lineUnitAddConversion": {
     "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"
@@ -31304,6 +31524,10 @@
   "masterDataNoVat": "No VAT",
   "@masterDataNoVat": {
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataNoVat"
+  },
+  "masterDataNumberSequencesDesc": "How each journal numbers its documents: prefix, date, digits and restart",
+  "@masterDataNumberSequencesDesc": {
+    "description": "#4996 the number sequences card on the Master data page"
   },
   "masterDataPaymentTermProfilesDesc": "When invoices and bills fall due: your profiles, one of them the default.",
   "@masterDataPaymentTermProfilesDesc": {
@@ -32828,6 +33052,15 @@
   "@meCalendarFeedAskRenewTitle": {
     "description": "#4808 confirmation before the feed address is renewed."
   },
+  "meCalendarFeedBusyShown": "Your other calendar calls these times “{word}”, in the language you use here.",
+  "@meCalendarFeedBusyShown": {
+    "description": "#4829 the feed sheet: the word the other calendar shows for busy times, in the app language",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "meCalendarFeedBusyWord": "Busy",
   "@meCalendarFeedBusyWord": {
     "description": "#4735 M2 the title every busy time carries in the other calendar"
@@ -32975,6 +33208,32 @@
   "meCalendarUndo": "Undo",
   "@meCalendarUndo": {
     "description": "Action on a Me › Calendar notice: takes the last move back (#4921)."
+  },
+  "meCommandHint": "Places, people, a day, an action",
+  "@meCommandHint": {
+    "description": "#4921 the command bar's field: what it finds"
+  },
+  "meCommandNewMessage": "New message",
+  "@meCommandNewMessage": {
+    "description": "#4921 the command bar: the action that writes a new message"
+  },
+  "meCommandNone": "Nothing matches “{query}”",
+  "@meCommandNone": {
+    "description": "#4921 the command bar: nothing matches what the person typed",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "meCommandOpenDay": "The calendar on {date}",
+  "@meCommandOpenDay": {
+    "description": "#4921 the command bar: opens the calendar on the day typed in",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "meCommitmentBooked": "Booked",
   "@meCommitmentBooked": {
@@ -33261,6 +33520,14 @@
   "meJoinSpace": "Join with a code",
   "@meJoinSpace": {
     "description": "Button on the Me home: join a space with an invitation code."
+  },
+  "meKeysSwitch": "Single-key shortcuts",
+  "@meKeysSwitch": {
+    "description": "#4921 the Me functions card: the device switch for keys without Ctrl (WCAG 2.1.4)"
+  },
+  "meKeysSwitchDetail": "On this device. Off, only keys with Ctrl (⌘ on a Mac) answer, such as Ctrl+K.",
+  "@meKeysSwitchDetail": {
+    "description": "#4921 under the single-key switch: it is this device's, and what still answers when off"
   },
   "meLeaveAction": "Leave this place",
   "@meLeaveAction": {
@@ -34275,6 +34542,10 @@
   "@memberEInvoiceAddressNone": {
     "description": "#2358 member page: no address stated"
   },
+  "memberFinancesHeading": "Finances",
+  "@memberFinancesHeading": {
+    "description": "#4846: heading of the money section on a member's page read by someone else"
+  },
   "memberHomeSiteDefault": "Workspace address",
   "@memberHomeSiteDefault": {
     "description": "#945 sites: memberHomeSiteDefault"
@@ -34464,7 +34735,7 @@
   "@memberPageAddService": {
     "description": "Shown as a button or chip label in member activity tiles (members)."
   },
-  "memberPageAllBookings": "{count, plural, one{All bookings ({count})} other{All bookings ({count})}}",
+  "memberPageAllBookings": "{count, plural, one{All bookings ({count} upcoming)} other{All bookings ({count} upcoming)}}",
   "@memberPageAllBookings": {
     "description": "#4069 — under a member's next bookings: opens the calendar filtered to them, with how many they have.",
     "placeholders": {
@@ -36699,6 +36970,10 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalQuote": "Quotations",
+  "@numberSequenceJournalQuote": {
+    "description": "#4996 number sequences: the series of quotations"
+  },
   "numberSequenceJournalUnknown": "Another numbering series",
   "@numberSequenceJournalUnknown": {
     "description": "The name of a number series a newer server keeps and this app does not know"
@@ -36710,6 +36985,10 @@
   "numberSequenceNext": "Next number",
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
+  },
+  "numberSequenceNextOnceSaved": "Next number once saved",
+  "@numberSequenceNextOnceSaved": {
+    "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
   },
   "numberSequencePrefix": "Prefix",
   "@numberSequencePrefix": {
@@ -36747,7 +37026,7 @@
   "@numberSequenceSuffix": {
     "description": "#925 number sequences: numberSequenceSuffix"
   },
-  "numberSequencesIntro": "One series per journal, gapless: the number is taken in the database the moment the document is issued, and a document that fails takes nothing. Changing the format never touches a document already issued.",
+  "numberSequencesIntro": "One series per journal, gapless: the number is taken in the database the moment the document is issued, and a document that fails takes nothing. Changing the format never touches a document already issued. Quotations and sales orders take theirs when they are created.",
   "@numberSequencesIntro": {
     "description": "#925 number sequences: numberSequencesIntro"
   },
@@ -37285,6 +37564,10 @@
   "organisationOverviewTotals": "Totals per currency",
   "@organisationOverviewTotals": {
     "description": "#4007 Heading of the totals: one per currency, never added across currencies"
+  },
+  "organisationOverviewUnknown": "unknown",
+  "@organisationOverviewUnknown": {
+    "description": "#4938: an amount of a currency total the server did not give, in place of the figure"
   },
   "organisationRefusedAlreadyInOne": "This business is already in an organisation.",
   "@organisationRefusedAlreadyInOne": {
@@ -39106,6 +39389,10 @@
   "@placeFeedbackNoRating": {
     "description": "#2185 place feedback"
   },
+  "placeFeedbackRate": "Rate this place",
+  "@placeFeedbackRate": {
+    "description": "#4849 Screen-reader name of the compact rating button on a list row (it shows only the average or a dash)"
+  },
   "placeFeedbackStars": "{n, plural, one{1 star} other{{n} stars}}",
   "@placeFeedbackStars": {
     "description": "#2185 place feedback",
@@ -40158,7 +40445,7 @@
       }
     }
   },
-  "priceUnitHalfDays": "{count, plural, one{{count} half day} other{{count} half days}}",
+  "priceUnitHalfDays": "{count, plural, one{{count} half-day} other{{count} half-days}}",
   "@priceUnitHalfDays": {
     "description": "#4718: a number of uses counted in half days.",
     "placeholders": {
@@ -41275,6 +41562,351 @@
   "@profilesTitle": {
     "description": "Profile switcher screen (#89): one profile per workspace membership"
   },
+  "projectsAddKind": "+ {kind}",
+  "@projectsAddKind": {
+    "description": "Chip that adds an entry of a kind (time, sale, purchase, partner) to the open project.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsAll": "All projects",
+  "@projectsAll": {
+    "description": "Button that leaves the open project and shows the list of all projects."
+  },
+  "projectsAmount": "Use a positive amount with up to two decimals",
+  "@projectsAmount": {
+    "description": "Shown under a project amount field whose value is not a positive amount with up to two decimals."
+  },
+  "projectsButton": "Projects",
+  "@projectsButton": {
+    "description": "Projects button on the calendar and the quotes list; opens the freelance projects."
+  },
+  "projectsCategoryNotListed": "{category} · not a category",
+  "@projectsCategoryNotListed": {
+    "description": "A project whose category text, kept from before, names none of the service categories.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsChangeRefused": "Could not confirm changes. Check dates, permissions and rates, then refresh.",
+  "@projectsChangeRefused": {
+    "description": "Shown when a project change was not confirmed by the server."
+  },
+  "projectsChooseCategory": "Select a category",
+  "@projectsChooseCategory": {
+    "description": "Shown under the category picker of a project when none is chosen."
+  },
+  "projectsChooseCustomer": "Select a customer",
+  "@projectsChooseCustomer": {
+    "description": "Shown under the customer picker of a project when none is chosen."
+  },
+  "projectsChooseProject": "Select a project",
+  "@projectsChooseProject": {
+    "description": "Shown under the project picker of an event when none is chosen."
+  },
+  "projectsChooseStart": "Choose start time",
+  "@projectsChooseStart": {
+    "description": "Button choosing the start time of a scheduled event."
+  },
+  "projectsChooseSupplier": "Select a supplier",
+  "@projectsChooseSupplier": {
+    "description": "Shown under the supplier picker of a purchase or partner when none is chosen."
+  },
+  "projectsContactsPartial": "Some contacts could not be loaded.",
+  "@projectsContactsPartial": {
+    "description": "Shown above the projects when the customers or suppliers could not be read."
+  },
+  "projectsCreateBothDrafts": "Create both drafts",
+  "@projectsCreateBothDrafts": {
+    "description": "Button that makes the sales draft and the supplier bill draft of a project entry."
+  },
+  "projectsCreateDraft": "Create draft",
+  "@projectsCreateDraft": {
+    "description": "Button that makes the draft document of a project entry."
+  },
+  "projectsDraftUnavailable": "Draft unavailable. Check issued invoices.",
+  "@projectsDraftUnavailable": {
+    "description": "Shown when the draft of a project entry could not be opened."
+  },
+  "projectsEndHelper": "Optional: a duration, when given, takes priority.",
+  "@projectsEndHelper": {
+    "description": "Line under a project's last-day field: the field is optional and a duration wins over it."
+  },
+  "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nNet sale {sale} · Gross cost {cost}",
+  "@projectsEntryLine": {
+    "description": "Details of a project entry: day, time, minutes and supplier, then its net sale and gross cost on a second line.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "clock": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      },
+      "supplier": {
+        "type": "String"
+      },
+      "sale": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsEntryTitle": "{kind} · {label}",
+  "@projectsEntryTitle": {
+    "description": "Title of a project entry: its kind and its name.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsFieldBudget": "Net sales budget (optional)",
+  "@projectsFieldBudget": {
+    "description": "Label of a project's optional net sales budget field."
+  },
+  "projectsFieldCost": "Supplier gross",
+  "@projectsFieldCost": {
+    "description": "Label of the supplier's gross price of a sale or purchase."
+  },
+  "projectsFieldCostHourly": "Supplier gross / h",
+  "@projectsFieldCostHourly": {
+    "description": "Label of the supplier's gross hourly price of billable time."
+  },
+  "projectsFieldDuration": "Duration (optional)",
+  "@projectsFieldDuration": {
+    "description": "Label of a project's optional length field, in the chosen unit."
+  },
+  "projectsFieldDurationUnit": "Duration unit",
+  "@projectsFieldDurationUnit": {
+    "description": "Label of the picker of the unit a project's length is given in."
+  },
+  "projectsFieldEnd": "End",
+  "@projectsFieldEnd": {
+    "description": "Label of a project's last-day field."
+  },
+  "projectsFieldMinutes": "Minutes",
+  "@projectsFieldMinutes": {
+    "description": "Label of the minutes field of time or an event."
+  },
+  "projectsFieldName": "Name",
+  "@projectsFieldName": {
+    "description": "Label of the field naming a project or a project entry."
+  },
+  "projectsFieldRole": "Role",
+  "@projectsFieldRole": {
+    "description": "Label of the field naming a partner's role on a project."
+  },
+  "projectsFieldSell": "Customer net",
+  "@projectsFieldSell": {
+    "description": "Label of the customer's net price of a sale."
+  },
+  "projectsFieldSellHourly": "Customer net / h",
+  "@projectsFieldSellHourly": {
+    "description": "Label of the customer's net hourly price of billable time."
+  },
+  "projectsFieldSupplier": "Supplier · Deskilo or external",
+  "@projectsFieldSupplier": {
+    "description": "Label of the supplier picker of a project entry; the supplier is a Deskilo member or an external one."
+  },
+  "projectsFieldWorkType": "Work type",
+  "@projectsFieldWorkType": {
+    "description": "Label of the field naming the kind of work of billable time."
+  },
+  "projectsHeaderLine": "{customer} · {category} · {starts} → {ends}",
+  "@projectsHeaderLine": {
+    "description": "Line under an open project's title: its customer, category and period.",
+    "placeholders": {
+      "customer": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      },
+      "starts": {
+        "type": "String"
+      },
+      "ends": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsKindEvent": "Event",
+  "@projectsKindEvent": {
+    "description": "Kind of project entry: a scheduled event."
+  },
+  "projectsKindPartner": "Partner",
+  "@projectsKindPartner": {
+    "description": "Kind of project entry: a partner (supplier) working on the project."
+  },
+  "projectsKindProject": "Project",
+  "@projectsKindProject": {
+    "description": "Kind of record: a project (editor title)."
+  },
+  "projectsKindPurchase": "Purchase",
+  "@projectsKindPurchase": {
+    "description": "Kind of project entry: a purchase from a supplier."
+  },
+  "projectsKindSale": "Sale",
+  "@projectsKindSale": {
+    "description": "Kind of project entry: a sale to the customer."
+  },
+  "projectsKindTime": "Time",
+  "@projectsKindTime": {
+    "description": "Kind of project entry: billable working time."
+  },
+  "projectsListLine": "{category} · {customer} · {starts} → {ends}",
+  "@projectsListLine": {
+    "description": "A project's line in the list: its category, customer and period.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "customer": {
+        "type": "String"
+      },
+      "starts": {
+        "type": "String"
+      },
+      "ends": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsLogTime": "Log as billable time",
+  "@projectsLogTime": {
+    "description": "Button that turns a scheduled event into billable time."
+  },
+  "projectsNew": "New project",
+  "@projectsNew": {
+    "description": "Button that opens the editor of a new project."
+  },
+  "projectsNoValue": "—",
+  "@projectsNoValue": {
+    "description": "Stands for a value a project or entry does not have (no customer, no price)."
+  },
+  "projectsOpenEnd": "…",
+  "@projectsOpenEnd": {
+    "description": "Stands for the end of a project that has no end date."
+  },
+  "projectsOwnWork": "Own work",
+  "@projectsOwnWork": {
+    "description": "Choice of the supplier picker meaning no supplier: the person's own work."
+  },
+  "projectsProgress": "Time {hours} / {plannedHours} h     Net sales {sales} / {budget}",
+  "@projectsProgress": {
+    "description": "An open project's figures: logged hours against planned hours, net sales against the budget.",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "plannedHours": {
+        "type": "String"
+      },
+      "sales": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsRate": "{label} · {rate}/h",
+  "@projectsRate": {
+    "description": "Chip offering a rate already used on the project: the kind of work and its hourly price.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsRefresh": "Refresh projects",
+  "@projectsRefresh": {
+    "description": "Tooltip of the button that reads the projects again."
+  },
+  "projectsRemove": "Remove",
+  "@projectsRemove": {
+    "description": "Button that confirms removing a project entry."
+  },
+  "projectsRemoveEntry": "Remove entry",
+  "@projectsRemoveEntry": {
+    "description": "Tooltip of the button that removes a project entry."
+  },
+  "projectsRemoveEntryTitle": "Remove this entry?",
+  "@projectsRemoveEntryTitle": {
+    "description": "Question before a project entry is removed."
+  },
+  "projectsRequired": "Required",
+  "@projectsRequired": {
+    "description": "Shown under a project field that must be filled."
+  },
+  "projectsReviewBill": "Review supplier bill",
+  "@projectsReviewBill": {
+    "description": "Button that opens the supplier bill made from a project entry."
+  },
+  "projectsReviewInvoice": "Review invoice",
+  "@projectsReviewInvoice": {
+    "description": "Button that opens the sales invoice made from a project entry."
+  },
+  "projectsScheduleEvent": "Schedule event",
+  "@projectsScheduleEvent": {
+    "description": "Button that opens the editor of a scheduled event on a project."
+  },
+  "projectsShowOnCalendar": "Show on calendar (optional)",
+  "@projectsShowOnCalendar": {
+    "description": "Button choosing the optional start time that shows billable time on the calendar."
+  },
+  "projectsTimeInvalid": "Choose a valid local time",
+  "@projectsTimeInvalid": {
+    "description": "Shown when the chosen start time is missing or does not exist on that day in the workspace's time zone."
+  },
+  "projectsTitle": "Projects · {currency}",
+  "@projectsTitle": {
+    "description": "Title of the projects page; currency is the workspace's currency code.",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsUnavailable": "Projects unavailable. Check the workspace update and invoice access.",
+  "@projectsUnavailable": {
+    "description": "Shown when the projects could not be read for a reason other than the connection."
+  },
+  "projectsUnitHours": "Hours",
+  "@projectsUnitHours": {
+    "description": "Unit of a project's length: hours."
+  },
+  "projectsUnitMonths": "Months",
+  "@projectsUnitMonths": {
+    "description": "Unit of a project's length: months."
+  },
+  "projectsUnitWeeks": "Weeks",
+  "@projectsUnitWeeks": {
+    "description": "Unit of a project's length: weeks."
+  },
+  "projectsUnlimited": "∞",
+  "@projectsUnlimited": {
+    "description": "Stands for a project limit (hours, budget) that was not set."
+  },
+  "projectsWholeNumber": "Enter a positive whole number",
+  "@projectsWholeNumber": {
+    "description": "Shown under a project field that needs a positive whole number."
+  },
   "provenanceFromTemplate": "From template «{name}»",
   "@provenanceFromTemplate": {
     "description": "#1307 S4 provenance chip",
@@ -41491,6 +42123,16 @@
   "@purchaseApprovalsEmpty": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"
   },
+  "purchaseApprovalsOwnWaiting": "{count, plural, one{{count} supplier bill you submitted waits for another approver.} other{{count} supplier bills you submitted wait for another approver.}}",
+  "@purchaseApprovalsOwnWaiting": {
+    "description": "#4866 the approvals page: pending supplier bills the person submitted, which another approver must decide (maker/checker)",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
   "purchaseApprovalsRefused": "The supplier bills awaiting approval could not be read.",
   "@purchaseApprovalsRefused": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"
@@ -41601,6 +42243,156 @@
   "purchaseLinkInboxTitle": "Received invoices",
   "@purchaseLinkInboxTitle": {
     "description": "#2573 link a received e-invoice to a purchase document"
+  },
+  "purchaseMatchBillApproved": "Approved bill {reference}",
+  "@purchaseMatchBillApproved": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchBillPending": "Bill awaiting approval {reference}",
+  "@purchaseMatchBillPending": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchChanged": "Another bill was approved against the same goods meanwhile. Review the comparison again before approving.",
+  "@purchaseMatchChanged": {
+    "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchDelivery": "Delivery of {date}",
+  "@purchaseMatchDelivery": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchExposure": "Net exposure of this bill: {amount}",
+  "@purchaseMatchExposure": {
+    "description": "#4964 bill line comparison: the money not yet covered by received goods; the amount arrives already formatted in the bill's currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchLine": "Ordered {ordered} · accepted {accepted} · billed before {billed} · this bill {proposed}",
+  "@purchaseMatchLine": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "ordered": {
+        "type": "String"
+      },
+      "accepted": {
+        "type": "String"
+      },
+      "billed": {
+        "type": "String"
+      },
+      "proposed": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchNotCompared": "{line} is not compared: {reason}.",
+  "@purchaseMatchNotCompared": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchOk": "Every line is covered by the goods accepted, at the ordered prices.",
+  "@purchaseMatchOk": {
+    "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchOrder": "Order {reference}",
+  "@purchaseMatchOrder": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchPending": "Other bills awaiting approval also charge {quantity}",
+  "@purchaseMatchPending": {
+    "description": "#4964 bill line comparison: the quantity on other bills still waiting for approval; the quantity arrives already formatted with its unit",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchPrice": "Price differs from the order by {amount} net",
+  "@purchaseMatchPrice": {
+    "description": "#4964 bill line comparison: the unit price of the order line; the amount arrives already formatted in the bill's currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchReadFailed": "The comparison with the order could not be read.",
+  "@purchaseMatchReadFailed": {
+    "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchSkipAdvance": "it is an advance or a deposit",
+  "@purchaseMatchSkipAdvance": {
+    "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchSkipNoOrder": "it charges no order",
+  "@purchaseMatchSkipNoOrder": {
+    "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchSkipNotOnOrder": "the order has no such line (a service, freight or another charge)",
+  "@purchaseMatchSkipNotOnOrder": {
+    "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchSkipOtherCurrency": "it is in another currency than the order, which is not supported yet",
+  "@purchaseMatchSkipOtherCurrency": {
+    "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchSkipUnit": "its unit has no exact conversion to the order line's",
+  "@purchaseMatchSkipUnit": {
+    "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchTitle": "Compared with the order",
+  "@purchaseMatchTitle": {
+    "description": "#4964 bill line comparison"
+  },
+  "purchaseMatchUnmatched": "{quantity} not covered by accepted goods · {amount} net exposure",
+  "@purchaseMatchUnmatched": {
+    "description": "#4964 bill line comparison: what the bill asks beyond what was received; the quantity arrives formatted with its unit and the amount already formatted in the bill's currency",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseMatchWhole": "This bill is not compared with an order: {reason}.",
+  "@purchaseMatchWhole": {
+    "description": "#4964 bill line comparison",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
   },
   "purchaseNeedsReview": "Needs review",
   "@purchaseNeedsReview": {
@@ -46472,6 +47264,10 @@
   "@reservationNoteRecordedAfterEnd": {
     "description": "Reservation details: the booking was made after its period ended"
   },
+  "reservationPlaceChangeNote": "The place of a booking can't be changed. To use another place, book it, then cancel this booking.",
+  "@reservationPlaceChangeNote": {
+    "description": "Detail-sheet note beside Edit times on an upcoming booking: the place is not moved, a new booking is made and this one cancelled (#4814)"
+  },
   "reservationRecurring": "Recurring booking",
   "@reservationRecurring": {
     "description": "Generic repetition label for series bookings whose pattern predates 0034"
@@ -46519,6 +47315,14 @@
   "reserveLegendTooltip": "Colour legend",
   "@reserveLegendTooltip": {
     "description": "#3068 Reserve hub: the button in the view controls that opens the seat legend"
+  },
+  "reserveLocateFailed": "The plan could not be loaded to show this place. Try again.",
+  "@reserveLocateFailed": {
+    "description": "Shown when the plan could not be read to show the place a \"show on plan\" jump names."
+  },
+  "reserveLocateNotOnPlan": "This place is no longer on the plan, so it cannot be shown.",
+  "@reserveLocateNotOnPlan": {
+    "description": "Shown when a \"show on plan\" jump names a place the plan no longer holds."
   },
   "reserveMeetingRoom": "Meeting room",
   "@reserveMeetingRoom": {
@@ -46590,6 +47394,35 @@
   "reserveWeekView": "Week",
   "@reserveWeekView": {
     "description": "Reserve hub view segment paging one day timeline per day, synced with the date strip (#208)"
+  },
+  "resourceAgendaAll": "All resources",
+  "@resourceAgendaAll": {
+    "description": "Dropdown entry of the resource agenda that shows every place and room."
+  },
+  "resourceAgendaOpen": "Resource reservations",
+  "@resourceAgendaOpen": {
+    "description": "Tooltip of the icon button that opens the day's resource agenda (reservations and classes of every place and room)."
+  },
+  "resourceAgendaOpenWide": "Reservations & classes",
+  "@resourceAgendaOpenWide": {
+    "description": "Label of the button that opens the day's resource agenda."
+  },
+  "resourceAgendaPartial": "Some resources could not be loaded. Availability is incomplete.",
+  "@resourceAgendaPartial": {
+    "description": "Shown in the resource agenda when one of its reads failed, so what it lists is incomplete."
+  },
+  "resourceAgendaResource": "Place or class room",
+  "@resourceAgendaResource": {
+    "description": "Label of the dropdown choosing the place or class room the resource agenda shows."
+  },
+  "resourceAgendaTitle": "Resource agenda · {day}",
+  "@resourceAgendaTitle": {
+    "description": "Heading of the resource agenda sheet; {day} is the day, already formatted.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "retentionClassBooks": "Books",
   "@retentionClassBooks": {
@@ -47154,6 +47987,20 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "rolesPeopleWithPaused": "{people} · {paused, plural, one{{paused} paused} other{{paused} paused}}",
+  "@rolesPeopleWithPaused": {
+    "description": "#4846: a role's active holders, then how many paused members hold it too (left out of the count)",
+    "placeholders": {
+      "people": {
+        "type": "String",
+        "example": "Nobody"
+      },
+      "paused": {
+        "type": "int",
+        "example": "1"
       }
     }
   },
@@ -47826,6 +48673,10 @@
   "searchKindBookingToday": "Booking today",
   "@searchKindBookingToday": {
     "description": "#4936 search (Ctrl/Cmd+K): a booking of today found by the person's name"
+  },
+  "searchKindGuide": "Guide",
+  "@searchKindGuide": {
+    "description": "#4834 search (Ctrl/Cmd+K): a section of the guide"
   },
   "searchKindMember": "Member",
   "@searchKindMember": {
@@ -48678,6 +49529,10 @@
   "@sessionPlannerAddToDraft": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
+  "sessionPlannerAllColumns": "All",
+  "@sessionPlannerAllColumns": {
+    "description": "#4837 the week planner: the chip that shows every room or practitioner"
+  },
   "sessionPlannerBackToDraft": "Back to the draft",
   "@sessionPlannerBackToDraft": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
@@ -48839,7 +49694,7 @@
       }
     }
   },
-  "sessionPlannerDraftEmpty": "Nothing planned yet. Click a free time, drag a class or press N.",
+  "sessionPlannerDraftEmpty": "No change in the draft. Click a free time, drag a class or press N.",
   "@sessionPlannerDraftEmpty": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
@@ -48878,6 +49733,15 @@
   "sessionPlannerPublished": "{count, plural, one{{count} change published} other{{count} changes published}}",
   "@sessionPlannerPublished": {
     "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionPlannerPublishedCount": "{count, plural, =0{No class published on these days} one{1 class published on these days} other{{count} classes published on these days}}",
+  "@sessionPlannerPublishedCount": {
+    "description": "#4837 the week planner at the desk: classes published on the days shown, apart from the draft",
     "placeholders": {
       "count": {
         "type": "int"
@@ -49123,6 +49987,10 @@
   "sessionProductsTitle": "Passes and memberships",
   "@sessionProductsTitle": {
     "description": "#3633 the session products editor"
+  },
+  "sessionResourceChanged": "Someone else changed this meanwhile; nothing was saved. Close it and open it again to see what it holds now.",
+  "@sessionResourceChanged": {
+    "description": "#4801 a room or practitioner changed by someone else since it was opened"
   },
   "sessionRestore": "Bring back",
   "@sessionRestore": {
@@ -49645,9 +50513,17 @@
   "@sessionTimetableWeeksLabel": {
     "description": "#3631 the timetable: sessionTimetableWeeksLabel"
   },
-  "sessionTimetableWeeksRange": "From 1 to 52 weeks.",
+  "sessionTimetableWeeksRange": "From {min} to {max} weeks.",
   "@sessionTimetableWeeksRange": {
-    "description": "#3631 the timetable: sessionTimetableWeeksRange"
+    "description": "#3631 the timetable: sessionTimetableWeeksRange",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
   },
   "settingCouldNotSave": "The setting could not be saved",
   "@settingCouldNotSave": {
@@ -50129,6 +51005,10 @@
   "settingHintQuoteDefaultValidity": "How many days a new quote stays valid when its author states no end date. Never more than the longest validity.",
   "@settingHintQuoteDefaultValidity": {
     "description": "#4291 hint of the setting quotes.default_validity_days"
+  },
+  "settingHintQuoteLineNumberStep": "The gap between two line numbers of a quotation or a sales order: a new document numbers its lines this step, twice it and so on (0010, 0020 with 10). Renumber sets every line back to that series.",
+  "@settingHintQuoteLineNumberStep": {
+    "description": "#4996 hint of the setting quotes.line_number_step"
   },
   "settingHintQuoteMaxValidity": "The longest a quote may stay valid, counted from its offer date. A longer validity is refused when the quote is saved.",
   "@settingHintQuoteMaxValidity": {
@@ -50725,6 +51605,10 @@
   "settingLabelQuoteDefaultValidity": "Default validity of a quote",
   "@settingLabelQuoteDefaultValidity": {
     "description": "#4291 label of the setting quotes.default_validity_days"
+  },
+  "settingLabelQuoteLineNumberStep": "Line number step of quotes and orders",
+  "@settingLabelQuoteLineNumberStep": {
+    "description": "#4996 label of the setting quotes.line_number_step"
   },
   "settingLabelQuoteMaxValidity": "Longest validity of a quote",
   "@settingLabelQuoteMaxValidity": {
@@ -53961,9 +54845,37 @@
   "@shortcutClose": {
     "description": "#3610 a line of the keys overlay: what the key does"
   },
+  "shortcutDeclineItem": "Decline the invitation",
+  "@shortcutDeclineItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutDoItem": "Do what the item asks",
+  "@shortcutDoItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
   "shortcutFilter": "Filter this list",
   "@shortcutFilter": {
     "description": "#3610 a line of the keys overlay: what the key does"
+  },
+  "shortcutGoCalendar": "Go to the calendar",
+  "@shortcutGoCalendar": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutGoDiscover": "Go to Discover",
+  "@shortcutGoDiscover": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutGoMessages": "Go to the messages",
+  "@shortcutGoMessages": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutGoPlaces": "Go to my places",
+  "@shortcutGoPlaces": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
+  "shortcutGoToday": "Go to Today",
+  "@shortcutGoToday": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
   },
   "shortcutKeys": "The keys of this page",
   "@shortcutKeys": {
@@ -53977,6 +54889,10 @@
   "@shortcutNew": {
     "description": "#3610 a line of the keys overlay: what the key does"
   },
+  "shortcutNextItem": "Next item",
+  "@shortcutNextItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
+  },
   "shortcutNextPeriod": "Next day, week or month",
   "@shortcutNextPeriod": {
     "description": "#3626 a line of the keys overlay: what the calendar key does"
@@ -53984,6 +54900,10 @@
   "shortcutOpenCalendar": "Open a date field's calendar",
   "@shortcutOpenCalendar": {
     "description": "#3610 a line of the keys overlay: what the key does"
+  },
+  "shortcutPreviousItem": "Item before",
+  "@shortcutPreviousItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
   },
   "shortcutPreviousPeriod": "Previous day, week or month",
   "@shortcutPreviousPeriod": {
@@ -54008,6 +54928,10 @@
   "shortcutSearch": "Find a page, an action or a record",
   "@shortcutSearch": {
     "description": "#3610 the shortcut list: Ctrl/Cmd+K opens search"
+  },
+  "shortcutSnoozeItem": "Remind me tomorrow",
+  "@shortcutSnoozeItem": {
+    "description": "#4921 a line of the keys overlay: what the Me key does"
   },
   "shortcutSubmit": "Save or send",
   "@shortcutSubmit": {
@@ -54088,6 +55012,10 @@
   "sitesDefault": "Default site",
   "@sitesDefault": {
     "description": "#945 sites: sitesDefault"
+  },
+  "sitesEmpty": "No site yet: the workspace’s own address is the only one.",
+  "@sitesEmpty": {
+    "description": "#4795 the sites table when it holds no site"
   },
   "sitesIntro": "Every level belongs to a site; the default site carries the workspace's address. A member has a home site: that is the address on their documents.",
   "@sitesIntro": {
@@ -56580,6 +57508,10 @@
   "@stockPlaceEditTitle": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlaceInTransit": "In transit",
+  "@stockPlaceInTransit": {
+    "description": "#4812 a place of the server or the road, as the stock lists name it"
+  },
   "stockPlaceKind": "Kind of place",
   "@stockPlaceKind": {
     "description": "#4169 the stock editors: a label or message"
@@ -56611,6 +57543,10 @@
   "stockPlaceKindZone": "Zone",
   "@stockPlaceKindZone": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockPlaceLoss": "Loss",
+  "@stockPlaceLoss": {
+    "description": "#4812 a place of the server or the road, as the stock lists name it"
   },
   "stockPlaceName": "Name",
   "@stockPlaceName": {
@@ -61455,6 +62391,10 @@
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },
+  "taxRefColumnKey": "Key",
+  "@taxRefColumnKey": {
+    "description": "#4795 the tax reference table: the value's key"
+  },
   "taxRefComponents": "Jurisdictions, one per line: level, name, percent (level: state, county, city or district)",
   "@taxRefComponents": {
     "description": "#2362 sales tax: taxRefComponents"
@@ -62679,6 +63619,10 @@
   "@tillDrawerCloseAction": {
     "description": "#4367 till sessions: the cash drawer"
   },
+  "tillDrawerCloseAnyway": "Close anyway: the sales stay on this device for a manager",
+  "@tillDrawerCloseAnyway": {
+    "description": "#4961 the close sheet: a manager closes while offline sales wait"
+  },
   "tillDrawerCloseSubmit": "Close the till",
   "@tillDrawerCloseSubmit": {
     "description": "#4367 till sessions: the cash drawer"
@@ -63046,6 +63990,10 @@
   "@tillDrawerSellingPlaceStored": {
     "description": "#4492 the place a till sells from: the place a till still has although the list no longer offers it"
   },
+  "tillDrawerSendUnsent": "Send them now",
+  "@tillDrawerSendUnsent": {
+    "description": "#4961 the close sheet: button sending the unsent offline sales"
+  },
   "tillDrawerStateClosed": "Closed",
   "@tillDrawerStateClosed": {
     "description": "#4367 till sessions: the cash drawer"
@@ -63146,6 +64094,39 @@
   "tillDrawerTse": "Signature unit",
   "@tillDrawerTse": {
     "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
+  },
+  "tillDrawerUnsent": "{count, plural, one{1 sale} other{{count} sales}} of this session, {amount} in cash, sold offline on this device and not sent yet: the expected cash does not count them.",
+  "@tillDrawerUnsent": {
+    "description": "#4961 the close sheet: sales of the session this device sold offline and has not sent; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillDrawerUnsentExplains": "Of the difference, {amount} is cash sold on this device and not sent yet.",
+  "@tillDrawerUnsentExplains": {
+    "description": "#4961 the close sheet: the part of the difference that is unsent offline cash; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillDrawerUnsentFirst": "Send the sales on this device first; only a manager closes while they wait.",
+  "@tillDrawerUnsentFirst": {
+    "description": "#4961 the close sheet: why the close is refused while offline sales wait"
+  },
+  "tillDrawerUnsentStill": "Not every sale went through: the rest stays on this device.",
+  "@tillDrawerUnsentStill": {
+    "description": "#4961 the close sheet: after a send, some sales still wait"
+  },
+  "tillDrawerUnsentUnknown": "The offline sales on this device cannot be read: cash sold offline may be missing from the expected cash.",
+  "@tillDrawerUnsentUnknown": {
+    "description": "#4961 the close sheet: the device offline state cannot be read"
   },
   "tillFailed": "The till could not do that. Try again.",
   "@tillFailed": {
@@ -63695,6 +64676,19 @@
       }
     }
   },
+  "tillNeedsConnectionLine": "“{line}” cannot be sold offline as it is: it is sold once the connection is back. The basket is kept.",
+  "@tillNeedsConnectionLine": {
+    "description": "#4939 a line an offline sale cannot carry as it is",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "tillNeedsConnectionSale": "A sale to a customer or with a note is not made offline: it is made once the connection is back. The basket is kept.",
+  "@tillNeedsConnectionSale": {
+    "description": "#4939 a sale with a customer or a note is not made offline"
+  },
   "tillNextCustomer": "Next customer",
   "@tillNextCustomer": {
     "description": "#4366 the till"
@@ -63893,6 +64887,10 @@
         "type": "String"
       }
     }
+  },
+  "tillOfflineTooLarge": "This total is too large for one sale: split it into several.",
+  "@tillOfflineTooLarge": {
+    "description": "#4942 an offline sale whose total is above what a sale holds exactly"
   },
   "tillOfflineUnreadable": "The offline data on this device cannot be read. Nothing can be sold offline until a manager decides.",
   "@tillOfflineUnreadable": {
@@ -65490,6 +66488,15 @@
       }
     }
   },
+  "uxBookingAllowanceLeftOfMember": "{count, plural, =0{No half-days left in the allowance this month} one{1 half-day left in the allowance this month} other{{count} half-days left in the allowance this month}}",
+  "@uxBookingAllowanceLeftOfMember": {
+    "description": "#4843 on a member's billing tab, for the admin: half-days left in the member's monthly allowance, the figure the booking sheet shows.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "uxBookingChargePending": "The charge and allowance used depend on the member’s plan and are settled on the statement.",
   "@uxBookingChargePending": {
     "description": "Shown as the text in booking review summary (reservations)."
@@ -66398,6 +67405,10 @@
   "vatDeclFilingBn": "Enter the GST/HST business number of the workspace with its RT account (123456789 RT0001): the file names it.",
   "@vatDeclFilingBn": {
     "description": "#2361 VAT filing files: vatDeclFilingBn"
+  },
+  "vatDeclFilingCurrency": "The return is filed in the country's own currency, and these figures are in another; DesKilo does not convert them.",
+  "@vatDeclFilingCurrency": {
+    "description": "#4938: a VAT return or register refused because its figures are not in the country's currency"
   },
   "vatDeclFilingDeclarant": "The declarant needs both a valid codice fiscale and a codice carica from 1 to 9 or 11 to 15.",
   "@vatDeclFilingDeclarant": {

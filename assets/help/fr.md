@@ -208,8 +208,8 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 
 1. Sur l'écran de connexion, touchez **Explorer l'espace de démonstration**.
 2. Lisez la note, puis touchez **Commencer**.
-3. Utilisez la bande en haut pour choisir à travers quel regard vous explorez : **Le propriétaire**, **Un membre** ou **Un administrateur**. Chaque appui sur le nom passe au suivant.
-4. Touchez **Réinitialiser la démo** pour tout remettre comme au départ.
+3. Touchez **Voir en tant que** dans la bande en haut pour choisir à travers quel regard vous explorez : **Le propriétaire**, **Un administrateur**, **Un membre** ou **La tablette d’accueil**, la tablette murale où les membres s’enregistrent. Les quatre se déplient dans la bande, l’actuel marqué.
+4. Touchez **Réinitialiser la démo** et confirmez pour tout remettre comme au départ : ce que vous y avez fait est perdu.
 5. Touchez **Quitter la démo** quand vous avez terminé.
 
 ![](assets/help/images/user-start-demo--bar.fr.b8fa17aa9.jpg)
@@ -219,7 +219,7 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 - La bande porte la mention **Démo** et reste au-dessus de chaque écran : vous ne pouvez donc pas la confondre avec un espace réel.
 - Voir le même écran en tant que propriétaire, administrateur et membre est le moyen le plus rapide de comprendre ce que chaque rôle peut faire.
 - La démo reste sur cet appareil. La quitter ne crée pas de compte.
-- **Découvrir** dans Moi liste l'espace de démonstration et deux voisins inventés, Le Quai Numérique et La Fabrique des Halles. Lisez une page et ses **Formules et tarifs**, demandez à rejoindre ou **Écrire aux hôtes** : c'est la démo qui répond, et personne de réel ne reçoit quoi que ce soit. En propriétaire ou en administrateur, **Messages** contient une demande de visite d'une inconnue, à laquelle répondre.
+- **Découvrir** dans Moi liste l'espace de démonstration, ses deux voisins inventés Le Quai Numérique et La Fabrique des Halles, et les autres lieux de la démo. Lisez une page et ses **Formules et tarifs**, demandez à rejoindre ou **Envoyer un message** aux hôtes : c'est la démo qui répond, et personne de réel ne reçoit quoi que ce soit. En propriétaire ou en administrateur, **Messages** contient une demande de visite d'une inconnue, à laquelle répondre.
 
 **Voir aussi:** [Ce qu'est DesKilo et qui fait quoi](help:user.start.what-is) · [Créer un compte ou se connecter](help:user.start.account)
 
@@ -3215,6 +3215,8 @@ Quand le client a répondu, choisissez **Enregistrer la réponse** sur un devis 
 
 La durée pendant laquelle un nouveau devis reste valable quand vous n’indiquez pas de date de fin, et la validité la plus longue que vous acceptez, sont vos propres réglages : **Validité par défaut d’un devis** (30 jours au départ) et **Validité maximale d’un devis** (365 jours au départ), dans les paramètres de l’espace. Une validité plus longue est refusée à l’enregistrement du devis.
 
+**Numéros de ligne.** Chaque ligne d'un devis ou d'une commande client porte un numéro de quatre chiffres au plus, et les lignes se suivent dans l'ordre de leurs numéros. Un nouveau document numérote ses lignes 0010, 0020, 0030 ; une ligne ajoutée à la fin prend le dernier numéro plus 10. Les flèches à côté du numéro d'une ligne la montent ou la descendent : elle prend un numéro entre ses nouvelles voisines (la moitié du premier tout en haut) et les autres lignes gardent le leur. Seulement quand aucun numéro n'y est libre, les lignes suivantes avancent d'un, jusqu'au prochain écart, et une note nomme les lignes modifiées. Vous pouvez saisir un numéro vous-même, écrit comme vous le voulez (007 reste 007) : des chiffres uniquement, de 1 à 9999, et aucun numéro qu'une autre ligne porte déjà (007 et 0007 sont le même numéro). **Renuméroter les lignes** remet chaque ligne à 0010, 0020, …. Une commande faite d'un devis garde les numéros du devis, et le devis et la confirmation de commande imprimés les montrent. L'écart de 10 est votre réglage **Pas des numéros de ligne des devis et commandes**, dans les paramètres de l'espace.
+
 Sur un devis envoyé, **Partager le PDF** ouvre l’offre comme un document : un devis, avec sa propre référence et sa durée de validité, le client, les lignes et ce qu’elles représentent telles qu’elles ont été figées à l’envoi (le net, la TVA par taux et le total). Ce n’est jamais une facture et il ne porte aucun numéro de facture. Vous pouvez le consulter, l’enregistrer ou le partager.
 
 ### Commandes clients
@@ -3530,6 +3532,8 @@ Appuyez sur **Ouvrir la caisse**, saisissez le **Fond de caisse** (ou, si votre 
 #### Écart de comptage
 
 Un comptage qui diffère des espèces attendues ne se ferme qu'avec son motif, que la caisse demande : un des motifs de l'entreprise pour un **Écart de comptage**. Après la fermeture, la caisse indique ce qui était attendu, ce qui a été compté et l'écart. Les paiements par carte sans réponse sont listés à part et jamais comptés comme espèces. Un comptage fermé ne change jamais : l'argent retrouvé plus tard s'enregistre par **Entrée ou sortie d'espèces** dans la session suivante de la caisse.
+
+**Ventes pas encore envoyées**. Les espèces que cet appareil a vendues hors ligne dans la session et pas encore envoyées ne sont pas dans les espèces attendues. La fermeture dit combien de ventes et combien d'espèces attendent sur cet appareil, et qu'un écart qu'elles expliquent est cet argent ; **Les envoyer maintenant** les envoie et relit les espèces attendues. Tant qu'elles attendent, seul un responsable ferme, avec **Clôturer quand même : les ventes restent sur cet appareil pour un responsable**. La fermeture ne parle que de cet appareil : un autre appareil de la session garde ses propres ventes et les envoie lui-même.
 
 **Motifs d'espèces**. Les motifs se gèrent dans **Données de base** › **Motifs d'espèces**, où une personne qui peut configurer les caisses les modifie. Chaque entreprise a **Monnaie**, **Dépense**, **Erreur de comptage** et **Autre**, nommés par l'application dans chaque langue. **Ajouter un motif** en crée un à vous avec son **Nom** (tel que vous le tapez) et ce pour quoi il est **Utilisé pour** : **Entrée**, **Sortie** ou un **Écart de comptage**. Un motif **Archivé** n'est plus proposé ; les mouvements enregistrés avec lui le gardent. Les motifs qu'une entreprise tapait en une liste sont devenus ses motifs une fois, ses propres mots tels qu'elle les avait tapés. Fonction **Motifs d'espèces** désactivée, la caisse propose les motifs tels quels, et aucun n'est modifié. Un motif peut aussi servir à un **Prix modifié** ou à un **Écart de comptage de stock** : **Geste commercial** et **Abîmé** viennent pour un prix modifié, et **Erreur de comptage** et **Autre** servent aussi au comptage de stock. Avec **Motifs de comptage de stock** activé, un comptage qui diffère en nomme un dans **Motif** à côté de ses mots.
 
@@ -4522,6 +4526,8 @@ Les données de base sont les listes avec lesquelles votre entreprise est config
 **Sites** : les adresses de l’entreprise et les niveaux de chacune.
 
 **Intervenants** : voir [Intervenants](help:user.sessions.practitioners).
+
+**Séquences de numérotation** : comment chaque journal numérote ses documents (préfixe, date, chiffres, remise à zéro du compteur), quand la fonction **Séquences de numérotation** est active et que vous avez **Gérer les tarifs et règles de facturation**. La carte ouvre [Séquences de numérotation](app:/settings/number-sequences).
 
 **Politiques de conservation** et **Stockages de données**, quand l’entreprise tient ses registres de confidentialité (voir [Registres de confidentialité](help:user.workspace.settings.privacy-records)).
 
@@ -6982,6 +6988,27 @@ Vous facturez un membre pour un mois.
 
 **Voir aussi:** [Assistant de clôture](help:user.invoicing.wizard)
 
+### Classer un projet dans une catégorie de services
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous classez un projet client dans l'une de vos catégories de services, pour que projets et services soient regroupés de la même façon.
+
+**Étapes**
+
+1. Ouvrez [Projets](app:/projects) et touchez **Nouveau projet**.
+2. Choisissez la **Catégorie** parmi vos catégories de services, puis le client et les dates.
+3. Touchez **Enregistrer**.
+
+**Bon à savoir**
+
+- La liste est la vôtre : ouvrez **Paramètres**, puis **Données de référence**, puis **Catégories de services** pour en ajouter ou en renommer une. Un nouveau nom apparaît sur tous les projets qui y sont classés.
+- Une catégorie retirée n'est pas proposée pour un nouveau projet.
+- Un projet créé avant le choix des catégories garde les mots qu'on lui a donnés. Quand ces mots sont le nom de l'une de vos catégories, le projet y est classé ; sinon il affiche ses mots suivis de « pas une catégorie ».
+- Si les catégories ne peuvent pas être lues, le sélecteur le dit et le projet ne peut pas être enregistré tant qu'elles ne sont pas lues.
+
+**Voir aussi:** [Émettre une facture](help:user.invoicing.new-invoice)
+
 ### Suivre une facture
 
 **Public:** Propriétaire · Administrateur·rice facturation
@@ -7240,7 +7267,7 @@ Toutes les factures dans une seule liste triable.
 
 1. Ouvrez [Registre des factures](app:/invoice-register).
 2. Choisissez l'**Année** ou **Toutes les années**.
-3. Triez par **Date**, **Nom** ou **Montant** ; le total est en bas.
+3. Triez par **Numéro**, **Date**, **Nom** ou **Montant** ; le total est en bas.
 
 **Bon à savoir**
 
@@ -7996,8 +8023,8 @@ Vous voulez regarder autour de vous avant de vous engager. La démo est un espac
 
 1. Sur l'écran de connexion, touchez **Explorer l'espace de démonstration**.
 2. Lisez la courte note, puis touchez **Commencer**.
-3. Utilisez **Voir en tant que** pour voir le même espace comme **Le propriétaire**, **Un administrateur** ou **Un membre**.
-4. Touchez **Réinitialiser la démo** pour la remettre comme au départ, ou **Quitter la démo**.
+3. Touchez **Voir en tant que** dans la bande en haut : les quatre regards se déplient, **Le propriétaire**, **Un administrateur**, **Un membre** et **La tablette d’accueil**, l’actuel marqué. Choisissez-en un pour voir le même espace à travers lui.
+4. Touchez **Réinitialiser la démo** et confirmez pour la remettre comme au départ (ce que vous y avez fait est perdu), ou touchez **Quitter la démo**.
 
 **Bon à savoir**
 
@@ -9846,12 +9873,13 @@ Vous voulez savoir, avant la première facture, ce que vous ne pourrez plus chan
 
 **Étapes**
 
-1. Ouvrez [Séquences de numérotation](app:/settings/number-sequences) et réglez le préfixe, le suffixe, la partie date, les chiffres et la remise à zéro pour chaque journal (factures, avoirs, déclarations de TVA, membres, paiements). L'écran demande la fonction **Séquences de numérotation**.
+1. Ouvrez [Séquences de numérotation](app:/settings/number-sequences) et réglez le préfixe, le suffixe, la partie date, les chiffres et la remise à zéro pour chaque journal (factures, avoirs, déclarations de TVA, membres, paiements, et, quand l'entreprise en établit, devis et commandes clients). L'écran demande la fonction **Séquences de numérotation**.
 2. Montrez le résultat à votre expert-comptable avant la première facture.
 3. Choisissez le pays, la devise et le fuseau horaire dans [Réglages de l'espace](help:user.workspace.settings.country) avant que quiconque réserve.
 
 **Bon à savoir**
 
+- Un devis et une commande client prennent leur numéro dans leur propre série (QUO-, ORD- par défaut) dès leur création : un brouillon l'affiche déjà, et l'envoi ou la confirmation le garde. Les deux séries sont listées tant que **Devis clients** et **Commandes clients** sont activées.
 - Les numéros ne sont pas gaspillés : un document dont l'émission échoue n'en prend aucun.
 - Les deux états d'un espace, test et production, existent pour que rien de tout cela ne soit essayé pour de vrai ; voir [une répétition sans risque](help:setup.money.dry-run).
 
@@ -10549,8 +10577,8 @@ Vous voulez voir le produit terminé avant de prendre des décisions. L'espace d
 **Étapes**
 
 1. Sur l'écran de connexion, touchez **Explorer l'espace de démonstration**, puis **Commencer**. Si vous êtes déjà connecté, touchez plutôt **L’essayer dans la démo** sur une étape de mise en place : votre connexion est conservée et la démo s'ouvre à cette étape. Voir [L'espace de démonstration](help:user.advanced.demo).
-2. Utilisez **Voir en tant que** pour passer de **Le propriétaire** à **Un administrateur** puis **Un membre**. Faites les trois exercices de chaque personne ci-dessous.
-3. Touchez **Réinitialiser la démo** quand vous voulez la retrouver comme au départ.
+2. Utilisez **Voir en tant que** pour passer de **Le propriétaire** à **Un administrateur** puis **Un membre**, et regardez une fois à travers **La tablette d’accueil**, la tablette murale où les membres s’enregistrent. Faites les trois exercices de chaque personne ci-dessous.
+3. Touchez **Réinitialiser la démo** et confirmez quand vous voulez la retrouver comme au départ : ce que vous y avez fait est perdu.
 4. Si vous avez ouvert la démo depuis votre espace, touchez **Revenir à mon espace** quand vous avez terminé : vous retrouvez le même écran de mise en place, avec les choix que vous n'aviez pas encore appliqués. Les modifications faites dans la démo n'atteignent jamais votre espace.
 
 *En tant que membre*
@@ -10566,7 +10594,7 @@ Vous voulez voir le produit terminé avant de prendre des décisions. L'espace d
 | Exercice | Résultat attendu |
 |---|---|
 | Ouvrez la liste des membres et lisez la fiche d'un membre. | Vous voyez sa formule, son statut et son compte. |
-| Répondez à une demande de note de frais en attente (par exemple le papier de l'imprimante). Voir [Règles de validation](help:user.validation.overview). | La demande quitte votre liste et son statut change pour son auteur. D'autres demandes peuvent aussi exiger le propriétaire et restent ouvertes. |
+| Répondez à la demande en attente d'un autre membre (par exemple les demi-journées supplémentaires de Bruno). Voir [Règles de validation](help:user.validation.overview). | La demande quitte votre liste et son statut change pour son auteur. Une demande que vous avez faite vous-même, comme le papier de l'imprimante, attend le propriétaire ; d'autres peuvent aussi exiger le propriétaire et restent ouvertes. |
 | Ouvrez le [Registre des factures](app:/invoice-register) et lisez une facture. | Vous voyez les lignes, le statut et une marque d'intégrité. |
 
 *En tant que propriétaire*
@@ -10575,7 +10603,8 @@ Vous voulez voir le produit terminé avant de prendre des décisions. L'espace d
 |---|---|
 | Ouvrez [Fonctionnalités](app:/features) et lisez les cartes de deux processus. Voir [Fonctionnalités et processus](help:user.features.processes). | Vous voyez quelles capacités sont activées, lesquelles attendent un prérequis, et pourquoi. |
 | Ouvrez [Rôles](app:/roles) et comparez **Administrateur** et **Propriétaire**. | Le propriétaire détient tous les droits, l'administrateur une partie d'entre eux. |
-| Ouvrez l'éditeur de rapports et regardez l'**Aperçu** d'une facture. Voir [L'éditeur de rapports](help:user.money.reports.editor). | Vous voyez une facture telle qu'un membre la recevrait. |
+| Répondez à la note de frais de l'administratrice pour le papier de l'imprimante. Voir [Règles de validation](help:user.validation.overview). | La demande quitte votre liste, et l'administratrice la voit validée par vous. |
+| Ouvrez l'éditeur de rapports et ouvrez l'**Aperçu rapide** d'une facture. Voir [L'éditeur de rapports](help:user.money.reports.editor). | Vous voyez une facture mise en page par le modèle que vous modifiez. |
 
 *C'est terminé quand*
 
@@ -10744,7 +10773,7 @@ Vous butez sur un champ ou sur une décision.
 **Étapes**
 
 1. Touchez le **?** à côté d'un champ. Le guide s'ouvre à ce champ.
-2. Ouvrez l'[Aide](app:/help) et utilisez le **Sommaire** pour sauter à un sujet. Les astuces affichées sur les écrans se feuillettent avec **Astuce suivante**.
+2. Ouvrez l'[Aide](app:/help) et cherchez-y un mot, ou utilisez le **Sommaire** pour sauter à un sujet. Les astuces affichées sur les écrans se feuillettent avec **Astuce suivante**.
 3. Quand c'est l'app qui échoue, ouvrez **Détails pour l’assistance** et envoyez l'aperçu. Voir [Détails pour l'assistance](help:user.advanced.support).
 4. Pour une décision de droit ou de fiscalité, demandez à votre expert-comptable. Pour votre installation, demandez à son opérateur. Pour savoir comment d'autres propriétaires ont fait, demandez à votre communauté.
 

@@ -5,7 +5,6 @@
 // opens the same form as at the desk (another hour, room or practitioner, another day of its week, or the date
 // cancelled), which adds one change to the business's draft; the draft's count and Publish stand below the list. New
 // classes, drags and copies stay at the desk.
-import '../../features/reservations/presentation/resource_agenda.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -31,6 +30,7 @@ import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../desk_calendar/desk_calendar.dart' show DeskView, deskSpanOf, shiftDeskAnchor;
+import '../resource_agenda/resource_agenda.dart';
 import 'desk_planner.dart';
 import 'desk_planner_draft.dart' show deskPlannerPublishKey;
 import 'desk_planner_edits.dart';

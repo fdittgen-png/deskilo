@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/data/server_names.dart';
 import '../domain/purchase_order.dart';
 import '../domain/purchase_order_receipt.dart';
 
@@ -174,16 +175,21 @@ class SupabasePurchaseOrderRepository implements PurchaseOrderRepository {
   );
 
   @override
-  Future<List<PurchaseOrderReceipt>> fetchReceipts(String workspaceId) async {
-    final rows = await fetchAllPages(table: 'purchase_order_receipts', build: () => _client.from('purchase_order_receipts')
+  Future<List<PurchaseOrderReceipt>> fetchReceipts(String workspaceId) => _receipts(workspaceId);
+
+  Future<List<PurchaseOrderReceipt>> _receipts(String workspaceId, [String? orderId]) async {
+    final rows = await fetchAllPages(table: 'purchase_order_receipts', build: () {
+      final q = _client.from('purchase_order_receipts')
         .select(
           'id, order_id, received_on, note, '
           'purchase_order_receipt_lines(id, quantity, rejected_quantity, rejection_reason, purchase_order_lines(line_no))',
         )
-        .eq('workspace_id', workspaceId)
+        .eq('workspace_id', workspaceId);
+      return (orderId == null ? q : q.eq('order_id', orderId))
         .order('received_on', ascending: false)
         .order('created_datetime', ascending: false)
-        .order('id', ascending: true));
+        .order('id', ascending: true);
+    });
     return [for (final row in rows) PurchaseOrderReceipt.fromJson(row)];
   }
 
@@ -220,6 +226,42 @@ class SupabasePurchaseOrderRepository implements PurchaseOrderRepository {
         'p_purchase_id': purchaseId,
         'p_order_id': orderId,
       },
+    );
+  }
+
+  @override
+  Future<String?> billOrderId(String workspaceId, String purchaseId) async {
+    final row = await _client
+        .from(ServerTable.purchaseDocuments)
+        .select('purchase_order_id')
+        .eq('workspace_id', workspaceId)
+        .eq('id', purchaseId)
+        .maybeSingle();
+    return row == null ? null : JsonReader.of(row, context: 'bill order').stringOrNull('purchase_order_id');
+  }
+
+  @override
+  Future<OrderBills?> fetchOrderBills(String workspaceId, String orderId) async {
+    final order = await _client
+        .from('purchase_orders')
+        .select('*, purchase_order_lines(*), suppliers(name)')
+        .eq('workspace_id', workspaceId)
+        .eq('id', orderId)
+        .maybeSingle();
+    if (order == null) return null;
+    final bills = await fetchAllPages(table: ServerTable.purchaseDocuments, build: () => _client
+        .from(ServerTable.purchaseDocuments)
+        .select(
+          'id, kind, state, original_reference, '
+          'purchase_lines(line_no, description, service_id, quantity, unit, gross_cents, net_cents, tax_cents, recognition_kind)',
+        )
+        .eq('workspace_id', workspaceId)
+        .eq('purchase_order_id', orderId)
+        .order('id', ascending: true));
+    return OrderBills(
+      order: PurchaseOrder.fromJson(order),
+      receipts: await _receipts(workspaceId, orderId),
+      bills: [for (final b in bills) MatchBill.fromJson(b)],
     );
   }
 }

@@ -9,6 +9,7 @@
   "monthFreeCount": "{free}/{total}",
   "reservationRecurring": "Reserva recurrente",
   "reservationEditTimes": "Cambiar horario",
+  "reservationPlaceChangeNote": "El lugar de una reserva no se puede cambiar. Para usar otro lugar, resérvelo y luego cancele esta reserva.",
   "reservationUpdatedSnack": "Reserva actualizada.",
   "reservationCancelledSnack": "Reserva cancelada.",
   "bookingMoreOptions": "Más opciones",
@@ -130,6 +131,8 @@
   "scanCameraWebUnavailable": "El escaneo con cámara no está disponible en el navegador — escriba el código o acerque una etiqueta NFC al dispositivo (Chrome en Android).",
   "scanCameraProgramUnavailable": "El escaneo con cámara no está disponible en este programa — escriba el código.",
   "bookingGateBlocked": "No reservable así",
+  "reserveLocateNotOnPlan": "Este puesto ya no está en el plano, así que no se puede mostrar.",
+  "reserveLocateFailed": "No se pudo cargar el plano para mostrar este puesto. Reintente.",
   "reserveAvailabilityUnavailable": "No se pudo cargar toda la disponibilidad, por eso no se muestra ningún puesto como libre. Reintente.",
   "bookingRecordedPastSpaceWhen": "{space} registrado: {when}. Ese periodo ya ha terminado, así que se conserva como una visita pasada.",
   "@bookingRecordedPastSpaceWhen": {

@@ -81,7 +81,8 @@ void main() {
   });
 
   testWidgets('a workspace switch that hides the current destination lands '
-      'on Messages, never on an empty branch', (tester) async {
+      'on the person\'s start page, never on an empty branch (#4866)',
+      (tester) async {
     final workspace = FakeWorkspaceRepository.withWorkspace(
         featureFlags: const {'calendarTab': true});
     await tester.pumpWidget(ProviderScope(
@@ -101,7 +102,9 @@ void main() {
         .invalidate(myWorkspacesProvider);
     await tester.pumpAndSettle();
 
-    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Alerts')),
+    // #4866 — a closed page lands on the person's own start page: the
+    // floor plan of a business that books places.
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Reserve')),
         findsOneWidget);
     expect(find.text('Calendar'), findsNothing,
         reason: 'the destination went with its feature');

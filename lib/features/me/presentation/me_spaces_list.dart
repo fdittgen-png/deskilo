@@ -27,6 +27,7 @@ import '../../workspace/providers/my_business_kind_providers.dart';
 import '../../workspace/providers/organisation_providers.dart';
 import '../application/me_spaces_layout.dart';
 import '../providers/space_prefs_provider.dart';
+import 'kit/me_tokens.dart';
 import 'me_other_houses.dart';
 import 'me_space_card.dart';
 import 'me_space_group_actions.dart';
@@ -179,7 +180,7 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
           itemCount: keys.length,
           onReorderItem: (from, to) => notifier.reorder(keys, from, to),
           proxyDecorator: (child, _, animation) => Material(
-            color: Colors.transparent,
+            color: MeTokens.none,
             elevation: 8,
             borderRadius: AppRadius.xxlAll,
             child: child,

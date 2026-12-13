@@ -61,7 +61,7 @@ class DemoStockQueries implements StockQueries {
     StockCursor? after,
   }) async {
     await ready;
-    final rows = [
+    final kept = [
       if (_mine(workspaceId))
         for (final m in _ledger.movements)
           if ((itemId == null || m.itemId == itemId) &&
@@ -70,6 +70,14 @@ class DemoStockQueries implements StockQueries {
                   m.toLocationId == locationId))
             m,
     ];
+    // #4812 -- newest first, as the server reads them; two movements of one instant (the Demo's clock stands still within
+    // a step) in the order they were written, the later first: the ledger puts each new movement first
+    final at = [for (var i = 0; i < kept.length; i++) i]
+      ..sort((a, b) {
+        final x = kept[a].occurredAt, y = kept[b].occurredAt;
+        return x != y ? y.compareTo(x) : a.compareTo(b);
+      });
+    final rows = [for (final i in at) kept[i]];
     return _page(rows, limit, after);
   }
 

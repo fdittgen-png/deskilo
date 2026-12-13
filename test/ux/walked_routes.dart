@@ -25,7 +25,7 @@ const List<DeskWalkPage> deskWalkPages = [
   ('/settings/what-you-can-do', PageKind.task, 'settings', 'what-you-can-do'),
   // #3892 — booking and requests at the desk.
   // #3947 — controls named, targets of the kit's size.
-  ('/accessories', PageKind.document, 'money', 'accessories'),
+  ('/accessories', PageKind.records, 'money', 'accessories'),
   ('/documents', PageKind.document, 'reports', 'documents'),
   ('/money/settlement', PageKind.task, 'money', 'settlement'),
   ('/money/repartition', PageKind.task, 'money', 'repartition'),
@@ -48,7 +48,7 @@ const List<DeskWalkPage> deskWalkPages = [
   ('/editor/level/level-1', PageKind.task, 'places', 'level-canvas'),
   (
     '/reservations/period?from=2026-05&to=2026-05',
-    PageKind.document,
+    PageKind.records,
     'booking',
     'period-filled',
   ),

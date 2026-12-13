@@ -144,7 +144,7 @@
   "sessionTimetableSaved": "{count, plural, =0{Gespeichert: keine Sitzung in den kommenden Wochen.} one{Gespeichert: 1 Sitzung für die kommenden Wochen.} other{Gespeichert: {count} Sitzungen für die kommenden Wochen.}}",
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Sitzungen werden 1 Woche im Voraus angelegt} other{Sitzungen werden {weeks} Wochen im Voraus angelegt}}",
   "sessionTimetableWeeksLabel": "Wochen im Voraus",
-  "sessionTimetableWeeksRange": "Von 1 bis 52 Wochen.",
+  "sessionTimetableWeeksRange": "Von {min} bis {max} Wochen.",
   "sessionTimetableChooseService": "Wählen Sie einen Kurs.",
   "sessionTimetableChoosePractitioner": "Wählen Sie eine Fachkraft.",
   "sessionTimetableChooseRoom": "Wählen Sie einen Raum.",
@@ -377,7 +377,7 @@
   "sessionPlannerConflictNothing": "Nichts aus dem Entwurf wurde angewendet; er bleibt, wie er war.",
   "sessionPlannerRemoveChange": "Diese Änderung entfernen",
   "sessionPlannerBackToDraft": "Zurück zum Entwurf",
-  "sessionPlannerDraftEmpty": "Noch nichts geplant. Klicken Sie auf eine freie Zeit, ziehen Sie einen Kurs oder drücken Sie N.",
+  "sessionPlannerDraftEmpty": "Keine Änderung im Entwurf. Klicken Sie auf eine freie Zeit, ziehen Sie einen Kurs oder drücken Sie N.",
   "sessionPlannerChangeNew": "Neu: {service}, {day} {time}",
   "sessionPlannerChangeEntry": "Geändert: {service}, {day} {time}",
   "sessionPlannerChangeMoved": "{service} am {date}: auf {day} {time}",
@@ -454,5 +454,8 @@
   "sessionTimetableAddShort": "Hinzufügen",
   "sessionTimetableAddOn": "Einen Kurs am {day} hinzufügen",
   "sessionPlannerKeptTitle": "Gebuchte Termine unverändert",
-  "sessionPlannerKeptBody": "Jemand hat diese Termine gebucht, daher behalten sie ihre alte Uhrzeit, ihren Raum und ihre Fachkraft. Ändern Sie sie einzeln, wenn sie sich auch ändern sollen."
+  "sessionPlannerKeptBody": "Jemand hat diese Termine gebucht, daher behalten sie ihre alte Uhrzeit, ihren Raum und ihre Fachkraft. Ändern Sie sie einzeln, wenn sie sich auch ändern sollen.",
+  "sessionPlannerPublishedCount": "{count, plural, =0{Kein Kurs an diesen Tagen veröffentlicht} one{1 Kurs an diesen Tagen veröffentlicht} other{{count} Kurse an diesen Tagen veröffentlicht}}",
+  "sessionPlannerAllColumns": "Alle",
+  "sessionResourceChanged": "Jemand anderes hat dies inzwischen geändert; nichts wurde gespeichert. Schließen Sie es und öffnen Sie es erneut, um den aktuellen Stand zu sehen."
 }

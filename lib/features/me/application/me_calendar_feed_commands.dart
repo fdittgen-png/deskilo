@@ -28,4 +28,14 @@ class MeCalendarFeedCommands {
 
   /// No address any more.
   Future<MeCalendarFeed> remove() => _repository.revoke();
+
+  /// #4829 -- the busy times called by [busyWord], the word of the language the app is shown in now: an address whose
+  /// busy times carry another word (made while the app spoke another language) is renamed, the address itself kept.
+  /// Answers whether it was.
+  Future<bool> follow({required String busyWord}) async {
+    final feed = await _repository.read();
+    if (!feed.active || feed.busyLabel == busyWord) return false;
+    await _repository.show(feed.detail, busyLabel: busyWord);
+    return true;
+  }
 }

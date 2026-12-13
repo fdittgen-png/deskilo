@@ -130,9 +130,23 @@ class FakePurchaseRepository extends DemoPurchaseBook
   void addPendingBill(PurchaseDetail bill) =>
       add(demoInState(bill, PurchaseState.pending));
 
+  /// #4857 -- every purchase of the business, whoever reads: what the approval queue's own read sees.
+  List<PurchaseSummary> allPurchases(String workspaceId) => _reads.purchases(workspaceId);
+
   @override
-  Future<List<PurchaseSummary>> fetchPurchases(String workspaceId) async =>
-      _reads.purchases(workspaceId);
+  Future<List<PurchaseSummary>> fetchPurchases(String workspaceId) async {
+    final all = allPurchases(workspaceId);
+    final me = ownOnlyFor?.call();
+    if (me == null) return all;
+    // #4857 -- a member without finances or purchases rights reads what they submitted: their own receipts, the
+    // bills they sent
+    bool mine(String id) =>
+        billSubmitter[id] == me ||
+        billMaker[id] == me ||
+        payables.any((p) => p.obligation.purchaseId == id && p.obligation.creditorKind == CreditorKind.member &&
+            p.obligation.creditorId == me);
+    return [for (final p in all) if (mine(p.id)) p];
+  }
 
   @override
   Future<PurchaseDetail> fetchDetail(
@@ -271,6 +285,31 @@ class FakePurchaseRepository extends DemoPurchaseBook
     final o = payables.first.obligation;
     store(0, demoHeld(o, expectedCents));
   }
+
+  /// #4964 -- the bills [billOrders] files under [orderId], as the comparison with that order reads them.
+  List<MatchBill> orderBills(Map<String, String> billOrders, String orderId) => [
+    for (final d in held)
+      if (billOrders[d.summary.id] == orderId) _matchBill(d),
+  ];
+
+  static MatchBill _matchBill(PurchaseDetail d) => MatchBill(
+    id: d.summary.id,
+    reference: d.summary.reference,
+    approved: d.summary.state == PurchaseState.approved,
+    pending: d.summary.state == PurchaseState.pending,
+    credit: d.summary.kind == PurchaseKind.creditNote,
+    lines: [
+      for (final l in d.lines)
+        MatchBillLine(
+          serviceId: l.serviceId,
+          description: l.description,
+          quantity: orderQuantityOf(l.quantity),
+          unit: l.unit,
+          netCents: lineNetCents(netCents: l.netCents, grossCents: l.grossCents, taxCents: l.taxCents),
+          advance: l.purpose == PurchasePurpose.prepayment || l.purpose == PurchasePurpose.deposit,
+        ),
+    ],
+  );
 
   @override
   Future<String> saveDraft(

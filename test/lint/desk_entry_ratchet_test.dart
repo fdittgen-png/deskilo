@@ -21,7 +21,7 @@ import 'lint_sources.dart';
 
 /// Measured after the money module's dates and amounts moved (#3612).
 const int _pickerOnlyDateCeiling = 10;
-const int _numericWithoutFormatterCeiling = 66; // #4689 the pricing page's amounts and numbers are the kit's fields with their formatters, in tasks (74 -> 66); #4659 the change by law's new rate is the kit's field with its formatter (75 -> 74); #4501 the Italian declarant role is picked (76 -> 75)
+const int _numericWithoutFormatterCeiling = 65; // #4795 slice 6 the accessory's supplement is the kit's amount field (66 -> 65); #4689 the pricing page's amounts and numbers are the kit's fields with their formatters, in tasks (74 -> 66); #4659 the change by law's new rate is the kit's field with its formatter (75 -> 74); #4501 the Italian declarant role is picked (76 -> 75)
 
 const _dateField = 'lib/core/ui/date_field.dart';
 const _amountField = 'lib/core/ui/amount_field.dart';

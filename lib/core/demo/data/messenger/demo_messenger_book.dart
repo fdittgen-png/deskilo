@@ -24,6 +24,18 @@ class DemoMessengerBook {
   /// null shows every row.
   bool Function(Map<String, dynamic> row)? inboxVisible;
 
+  /// #4845 -- the spaces' names by id, as `my_inbox` titles an inquiry (0572: the space's name).
+  final spaceNames = <String, String>{};
+
+  /// #4845 -- the hosts' answer to a first inquiry, by space: the Demo answers, as its guide says.
+  final inquiryAnswers = <String, ({String host, String body})>{};
+
+  /// #4845 -- whether the person looking may answer message requests (the hosts); null: everyone.
+  bool Function()? seesRequests;
+
+  /// #4839 -- rows read from a space's conversations at each call, as the signed-in person sees them now.
+  List<Map<String, Object?>> Function()? liveInboxRows;
+
   // ── groups of people (0384) ──
   final groups = <String, AccountGroupInfo>{};
   final groupRoster = <String, List<GroupMember>>{};

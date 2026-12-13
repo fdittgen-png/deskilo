@@ -4,5 +4,13 @@
   "masterListPlace": "Rang",
   "masterListState": "État",
   "questionsColumn": "Intitulé",
-  "rolesOfSpaceColumnMay": "Ce qu’il permet"
+  "rolesOfSpaceColumnMay": "Ce qu’il permet",
+  "kioskDevicesColumnDevice": "Appareil",
+  "kioskDevicesColumnEnrolled": "Enregistré",
+  "kioskDevicesColumnUsed": "Dernière utilisation",
+  "customerLinksColumnRequest": "Demande",
+  "customerLinksColumnAsked": "Demandé le",
+  "customerLinksColumnCode": "Code de liaison",
+  "taxRefColumnKey": "Clé",
+  "sitesEmpty": "Aucun site pour l’instant : l’adresse de l’espace est la seule."
 }

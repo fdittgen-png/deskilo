@@ -1,0 +1,347 @@
+{
+  "projectsButton": "Projects",
+  "@projectsButton": {
+    "description": "Projects button on the calendar and the quotes list; opens the freelance projects."
+  },
+  "projectsTitle": "Projects · {currency}",
+  "@projectsTitle": {
+    "description": "Title of the projects page; currency is the workspace's currency code.",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsUnavailable": "Projects unavailable. Check the workspace update and invoice access.",
+  "@projectsUnavailable": {
+    "description": "Shown when the projects could not be read for a reason other than the connection."
+  },
+  "projectsRefresh": "Refresh projects",
+  "@projectsRefresh": {
+    "description": "Tooltip of the button that reads the projects again."
+  },
+  "projectsContactsPartial": "Some contacts could not be loaded.",
+  "@projectsContactsPartial": {
+    "description": "Shown above the projects when the customers or suppliers could not be read."
+  },
+  "projectsNew": "New project",
+  "@projectsNew": {
+    "description": "Button that opens the editor of a new project."
+  },
+  "projectsScheduleEvent": "Schedule event",
+  "@projectsScheduleEvent": {
+    "description": "Button that opens the editor of a scheduled event on a project."
+  },
+  "projectsAll": "All projects",
+  "@projectsAll": {
+    "description": "Button that leaves the open project and shows the list of all projects."
+  },
+  "projectsListLine": "{category} · {customer} · {starts} → {ends}",
+  "@projectsListLine": {
+    "description": "A project's line in the list: its category, customer and period.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "customer": {
+        "type": "String"
+      },
+      "starts": {
+        "type": "String"
+      },
+      "ends": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsHeaderLine": "{customer} · {category} · {starts} → {ends}",
+  "@projectsHeaderLine": {
+    "description": "Line under an open project's title: its customer, category and period.",
+    "placeholders": {
+      "customer": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      },
+      "starts": {
+        "type": "String"
+      },
+      "ends": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsNoValue": "—",
+  "@projectsNoValue": {
+    "description": "Stands for a value a project or entry does not have (no customer, no price)."
+  },
+  "projectsOpenEnd": "…",
+  "@projectsOpenEnd": {
+    "description": "Stands for the end of a project that has no end date."
+  },
+  "projectsUnlimited": "∞",
+  "@projectsUnlimited": {
+    "description": "Stands for a project limit (hours, budget) that was not set."
+  },
+  "projectsProgress": "Time {hours} / {plannedHours} h     Net sales {sales} / {budget}",
+  "@projectsProgress": {
+    "description": "An open project's figures: logged hours against planned hours, net sales against the budget.",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "plannedHours": {
+        "type": "String"
+      },
+      "sales": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsAddKind": "+ {kind}",
+  "@projectsAddKind": {
+    "description": "Chip that adds an entry of a kind (time, sale, purchase, partner) to the open project.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsKindProject": "Project",
+  "@projectsKindProject": {
+    "description": "Kind of record: a project (editor title)."
+  },
+  "projectsKindEvent": "Event",
+  "@projectsKindEvent": {
+    "description": "Kind of project entry: a scheduled event."
+  },
+  "projectsKindTime": "Time",
+  "@projectsKindTime": {
+    "description": "Kind of project entry: billable working time."
+  },
+  "projectsKindSale": "Sale",
+  "@projectsKindSale": {
+    "description": "Kind of project entry: a sale to the customer."
+  },
+  "projectsKindPurchase": "Purchase",
+  "@projectsKindPurchase": {
+    "description": "Kind of project entry: a purchase from a supplier."
+  },
+  "projectsKindPartner": "Partner",
+  "@projectsKindPartner": {
+    "description": "Kind of project entry: a partner (supplier) working on the project."
+  },
+  "projectsEntryTitle": "{kind} · {label}",
+  "@projectsEntryTitle": {
+    "description": "Title of a project entry: its kind and its name.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nNet sale {sale} · Gross cost {cost}",
+  "@projectsEntryLine": {
+    "description": "Details of a project entry: day, time, minutes and supplier, then its net sale and gross cost on a second line.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "clock": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      },
+      "supplier": {
+        "type": "String"
+      },
+      "sale": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsReviewInvoice": "Review invoice",
+  "@projectsReviewInvoice": {
+    "description": "Button that opens the sales invoice made from a project entry."
+  },
+  "projectsReviewBill": "Review supplier bill",
+  "@projectsReviewBill": {
+    "description": "Button that opens the supplier bill made from a project entry."
+  },
+  "projectsLogTime": "Log as billable time",
+  "@projectsLogTime": {
+    "description": "Button that turns a scheduled event into billable time."
+  },
+  "projectsCreateBothDrafts": "Create both drafts",
+  "@projectsCreateBothDrafts": {
+    "description": "Button that makes the sales draft and the supplier bill draft of a project entry."
+  },
+  "projectsCreateDraft": "Create draft",
+  "@projectsCreateDraft": {
+    "description": "Button that makes the draft document of a project entry."
+  },
+  "projectsRemoveEntry": "Remove entry",
+  "@projectsRemoveEntry": {
+    "description": "Tooltip of the button that removes a project entry."
+  },
+  "projectsRemoveEntryTitle": "Remove this entry?",
+  "@projectsRemoveEntryTitle": {
+    "description": "Question before a project entry is removed."
+  },
+  "projectsRemove": "Remove",
+  "@projectsRemove": {
+    "description": "Button that confirms removing a project entry."
+  },
+  "projectsDraftUnavailable": "Draft unavailable. Check issued invoices.",
+  "@projectsDraftUnavailable": {
+    "description": "Shown when the draft of a project entry could not be opened."
+  },
+  "projectsChangeRefused": "Could not confirm changes. Check dates, permissions and rates, then refresh.",
+  "@projectsChangeRefused": {
+    "description": "Shown when a project change was not confirmed by the server."
+  },
+  "projectsFieldWorkType": "Work type",
+  "@projectsFieldWorkType": {
+    "description": "Label of the field naming the kind of work of billable time."
+  },
+  "projectsFieldRole": "Role",
+  "@projectsFieldRole": {
+    "description": "Label of the field naming a partner's role on a project."
+  },
+  "projectsFieldName": "Name",
+  "@projectsFieldName": {
+    "description": "Label of the field naming a project or a project entry."
+  },
+  "projectsFieldBudget": "Net sales budget (optional)",
+  "@projectsFieldBudget": {
+    "description": "Label of a project's optional net sales budget field."
+  },
+  "projectsFieldDurationUnit": "Duration unit",
+  "@projectsFieldDurationUnit": {
+    "description": "Label of the picker of the unit a project's length is given in."
+  },
+  "projectsUnitHours": "Hours",
+  "@projectsUnitHours": {
+    "description": "Unit of a project's length: hours."
+  },
+  "projectsUnitWeeks": "Weeks",
+  "@projectsUnitWeeks": {
+    "description": "Unit of a project's length: weeks."
+  },
+  "projectsUnitMonths": "Months",
+  "@projectsUnitMonths": {
+    "description": "Unit of a project's length: months."
+  },
+  "projectsFieldDuration": "Duration (optional)",
+  "@projectsFieldDuration": {
+    "description": "Label of a project's optional length field, in the chosen unit."
+  },
+  "projectsFieldEnd": "End",
+  "@projectsFieldEnd": {
+    "description": "Label of a project's last-day field."
+  },
+  "projectsEndHelper": "Optional: a duration, when given, takes priority.",
+  "@projectsEndHelper": {
+    "description": "Line under a project's last-day field: the field is optional and a duration wins over it."
+  },
+  "projectsFieldMinutes": "Minutes",
+  "@projectsFieldMinutes": {
+    "description": "Label of the minutes field of time or an event."
+  },
+  "projectsShowOnCalendar": "Show on calendar (optional)",
+  "@projectsShowOnCalendar": {
+    "description": "Button choosing the optional start time that shows billable time on the calendar."
+  },
+  "projectsChooseStart": "Choose start time",
+  "@projectsChooseStart": {
+    "description": "Button choosing the start time of a scheduled event."
+  },
+  "projectsTimeInvalid": "Choose a valid local time",
+  "@projectsTimeInvalid": {
+    "description": "Shown when the chosen start time is missing or does not exist on that day in the workspace's time zone."
+  },
+  "projectsFieldSell": "Customer net",
+  "@projectsFieldSell": {
+    "description": "Label of the customer's net price of a sale."
+  },
+  "projectsFieldSellHourly": "Customer net / h",
+  "@projectsFieldSellHourly": {
+    "description": "Label of the customer's net hourly price of billable time."
+  },
+  "projectsFieldSupplier": "Supplier · Deskilo or external",
+  "@projectsFieldSupplier": {
+    "description": "Label of the supplier picker of a project entry; the supplier is a Deskilo member or an external one."
+  },
+  "projectsOwnWork": "Own work",
+  "@projectsOwnWork": {
+    "description": "Choice of the supplier picker meaning no supplier: the person's own work."
+  },
+  "projectsFieldCost": "Supplier gross",
+  "@projectsFieldCost": {
+    "description": "Label of the supplier's gross price of a sale or purchase."
+  },
+  "projectsFieldCostHourly": "Supplier gross / h",
+  "@projectsFieldCostHourly": {
+    "description": "Label of the supplier's gross hourly price of billable time."
+  },
+  "projectsRate": "{label} · {rate}/h",
+  "@projectsRate": {
+    "description": "Chip offering a rate already used on the project: the kind of work and its hourly price.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsRequired": "Required",
+  "@projectsRequired": {
+    "description": "Shown under a project field that must be filled."
+  },
+  "projectsWholeNumber": "Enter a positive whole number",
+  "@projectsWholeNumber": {
+    "description": "Shown under a project field that needs a positive whole number."
+  },
+  "projectsAmount": "Use a positive amount with up to two decimals",
+  "@projectsAmount": {
+    "description": "Shown under a project amount field whose value is not a positive amount with up to two decimals."
+  },
+  "projectsChooseCustomer": "Select a customer",
+  "@projectsChooseCustomer": {
+    "description": "Shown under the customer picker of a project when none is chosen."
+  },
+  "projectsChooseProject": "Select a project",
+  "@projectsChooseProject": {
+    "description": "Shown under the project picker of an event when none is chosen."
+  },
+  "projectsChooseSupplier": "Select a supplier",
+  "@projectsChooseSupplier": {
+    "description": "Shown under the supplier picker of a purchase or partner when none is chosen."
+  },
+  "projectsChooseCategory": "Select a category",
+  "@projectsChooseCategory": {
+    "description": "Shown under the category picker of a project when none is chosen."
+  },
+  "projectsCategoryNotListed": "{category} · not a category",
+  "@projectsCategoryNotListed": {
+    "description": "A project whose category text, kept from before, names none of the service categories.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  }
+}

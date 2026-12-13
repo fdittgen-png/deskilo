@@ -31,45 +31,40 @@ class PublicPersonScreen extends ConsumerWidget {
     return Scaffold(
       appBar: pageBar(context, title: l10n.publicProfileTitle),
       body: switch (person) {
-        AsyncData(value: final p?) => Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 640),
-            child: ListView(
-              key: const ValueKey('public-person'),
-              padding: AppSpacing.gutterAll,
-              children: [
-                CircleAvatar(
-                  radius: 40,
-                  child: Text(
-                    p.name.isEmpty
-                        ? '?'
-                        : p.name.characters.first.toUpperCase(),
-                    style: theme.textTheme.headlineMedium,
-                  ),
+        AsyncData(
+          value: final p?,
+        ) => // #4795 slice 9 -- its route's reading measure sets the width
+          ListView(
+            key: const ValueKey('public-person'),
+            padding: AppSpacing.gutterAll,
+            children: [
+              CircleAvatar(
+                radius: 40,
+                child: Text(
+                  p.name.isEmpty ? '?' : p.name.characters.first.toUpperCase(),
+                  style: theme.textTheme.headlineMedium,
                 ),
-                const SizedBox(height: AppSpacing.lg),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              Text(
+                p.name,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.headlineSmall?.strong,
+              ),
+              if (p.profession.isNotEmpty)
                 Text(
-                  p.name,
+                  p.profession,
                   textAlign: TextAlign.center,
-                  style: theme.textTheme.headlineSmall?.strong,
-                ),
-                if (p.profession.isNotEmpty)
-                  Text(
-                    p.profession,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
-                if (p.bio.isNotEmpty) ...[
-                  const SizedBox(height: AppSpacing.lg),
-                  Text(p.bio, style: theme.textTheme.bodyLarge),
-                ],
+                ),
+              if (p.bio.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.lg),
+                Text(p.bio, style: theme.textTheme.bodyLarge),
               ],
-            ),
+            ],
           ),
-        ),
         // #4414 kept: an unreadable public profile reads as gone, never probed
         AsyncData() || AsyncError() => gone,
         _ => const LoadingView(),

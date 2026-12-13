@@ -1730,12 +1730,13 @@ Vous voulez savoir, avant la première facture, ce que vous ne pourrez plus chan
 
 **Étapes**
 
-1. Ouvrez [Séquences de numérotation](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences) et réglez le préfixe, le suffixe, la partie date, les chiffres et la remise à zéro pour chaque journal (factures, avoirs, déclarations de TVA, membres, paiements). L'écran demande la fonction **Séquences de numérotation**.
+1. Ouvrez [Séquences de numérotation](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences) et réglez le préfixe, le suffixe, la partie date, les chiffres et la remise à zéro pour chaque journal (factures, avoirs, déclarations de TVA, membres, paiements, et, quand l'entreprise en établit, devis et commandes clients). L'écran demande la fonction **Séquences de numérotation**.
 2. Montrez le résultat à votre expert-comptable avant la première facture.
 3. Choisissez le pays, la devise et le fuseau horaire dans [Réglages de l'espace](Guide-utilisateur#pays) avant que quiconque réserve.
 
 **Bon à savoir**
 
+- Un devis et une commande client prennent leur numéro dans leur propre série (QUO-, ORD- par défaut) dès leur création : un brouillon l'affiche déjà, et l'envoi ou la confirmation le garde. Les deux séries sont listées tant que **Devis clients** et **Commandes clients** sont activées.
 - Les numéros ne sont pas gaspillés : un document dont l'émission échoue n'en prend aucun.
 - Les deux états d'un espace, test et production, existent pour que rien de tout cela ne soit essayé pour de vrai ; voir [une répétition sans risque](#une-répétition-sans-risque-dans-un-espace-de-test).
 
@@ -2459,8 +2460,8 @@ Vous voulez voir le produit terminé avant de prendre des décisions. L'espace d
 **Étapes**
 
 1. Sur l'écran de connexion, touchez **Explorer l'espace de démonstration**, puis **Commencer**. Si vous êtes déjà connecté, touchez plutôt **L’essayer dans la démo** sur une étape de mise en place : votre connexion est conservée et la démo s'ouvre à cette étape. Voir [L'espace de démonstration](Guide-utilisateur#lespace-de-démonstration).
-2. Utilisez **Voir en tant que** pour passer de **Le propriétaire** à **Un administrateur** puis **Un membre**. Faites les trois exercices de chaque personne ci-dessous.
-3. Touchez **Réinitialiser la démo** quand vous voulez la retrouver comme au départ.
+2. Utilisez **Voir en tant que** pour passer de **Le propriétaire** à **Un administrateur** puis **Un membre**, et regardez une fois à travers **La tablette d’accueil**, la tablette murale où les membres s’enregistrent. Faites les trois exercices de chaque personne ci-dessous.
+3. Touchez **Réinitialiser la démo** et confirmez quand vous voulez la retrouver comme au départ : ce que vous y avez fait est perdu.
 4. Si vous avez ouvert la démo depuis votre espace, touchez **Revenir à mon espace** quand vous avez terminé : vous retrouvez le même écran de mise en place, avec les choix que vous n'aviez pas encore appliqués. Les modifications faites dans la démo n'atteignent jamais votre espace.
 
 *En tant que membre*
@@ -2476,7 +2477,7 @@ Vous voulez voir le produit terminé avant de prendre des décisions. L'espace d
 | Exercice | Résultat attendu |
 |---|---|
 | Ouvrez la liste des membres et lisez la fiche d'un membre. | Vous voyez sa formule, son statut et son compte. |
-| Répondez à une demande de note de frais en attente (par exemple le papier de l'imprimante). Voir [Règles de validation](Guide-utilisateur#règles-de-validation-domaine-par-domaine). | La demande quitte votre liste et son statut change pour son auteur. D'autres demandes peuvent aussi exiger le propriétaire et restent ouvertes. |
+| Répondez à la demande en attente d'un autre membre (par exemple les demi-journées supplémentaires de Bruno). Voir [Règles de validation](Guide-utilisateur#règles-de-validation-domaine-par-domaine). | La demande quitte votre liste et son statut change pour son auteur. Une demande que vous avez faite vous-même, comme le papier de l'imprimante, attend le propriétaire ; d'autres peuvent aussi exiger le propriétaire et restent ouvertes. |
 | Ouvrez le [Registre des factures](https://fdittgen-png.github.io/deskilo/#/invoice-register) et lisez une facture. | Vous voyez les lignes, le statut et une marque d'intégrité. |
 
 *En tant que propriétaire*
@@ -2485,7 +2486,8 @@ Vous voulez voir le produit terminé avant de prendre des décisions. L'espace d
 |---|---|
 | Ouvrez [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features) et lisez les cartes de deux processus. Voir [Fonctionnalités et processus](Guide-utilisateur#activer-ou-désactiver-des-processus-entiers). | Vous voyez quelles capacités sont activées, lesquelles attendent un prérequis, et pourquoi. |
 | Ouvrez [Rôles](https://fdittgen-png.github.io/deskilo/#/roles) et comparez **Administrateur** et **Propriétaire**. | Le propriétaire détient tous les droits, l'administrateur une partie d'entre eux. |
-| Ouvrez l'éditeur de rapports et regardez l'**Aperçu** d'une facture. Voir [L'éditeur de rapports](Guide-utilisateur#léditeur-de-rapports). | Vous voyez une facture telle qu'un membre la recevrait. |
+| Répondez à la note de frais de l'administratrice pour le papier de l'imprimante. Voir [Règles de validation](Guide-utilisateur#règles-de-validation-domaine-par-domaine). | La demande quitte votre liste, et l'administratrice la voit validée par vous. |
+| Ouvrez l'éditeur de rapports et ouvrez l'**Aperçu rapide** d'une facture. Voir [L'éditeur de rapports](Guide-utilisateur#léditeur-de-rapports). | Vous voyez une facture mise en page par le modèle que vous modifiez. |
 
 *C'est terminé quand*
 
@@ -2660,7 +2662,7 @@ Vous butez sur un champ ou sur une décision.
 **Étapes**
 
 1. Touchez le **?** à côté d'un champ. Le guide s'ouvre à ce champ.
-2. Ouvrez l'[Aide](https://fdittgen-png.github.io/deskilo/#/help) et utilisez le **Sommaire** pour sauter à un sujet. Les astuces affichées sur les écrans se feuillettent avec **Astuce suivante**.
+2. Ouvrez l'[Aide](https://fdittgen-png.github.io/deskilo/#/help) et cherchez-y un mot, ou utilisez le **Sommaire** pour sauter à un sujet. Les astuces affichées sur les écrans se feuillettent avec **Astuce suivante**.
 3. Quand c'est l'app qui échoue, ouvrez **Détails pour l’assistance** et envoyez l'aperçu. Voir [Détails pour l'assistance](Guide-utilisateur#détails-pour-lassistance).
 4. Pour une décision de droit ou de fiscalité, demandez à votre expert-comptable. Pour votre installation, demandez à son opérateur. Pour savoir comment d'autres propriétaires ont fait, demandez à votre communauté.
 

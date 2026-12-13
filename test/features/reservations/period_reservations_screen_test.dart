@@ -2,6 +2,7 @@
 //
 // #2578 — the capacity figure drills into the bookings that make it: the
 // months it was read over, day by day, the place and the member named.
+import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/screens/period_reservations_screen.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
@@ -40,7 +41,7 @@ void main() {
     );
   });
 
-  testWidgets('the bookings of the months, grouped by day, the place and '
+  testWidgets('the bookings of the months, in the order they start, the place and '
       'the member named', (tester) async {
     await pumpApp(
       tester,
@@ -54,6 +55,7 @@ void main() {
           ],
         ),
         memberNamesProvider.overrideWith((ref) async => {'member-1': 'Ada'}),
+        periodPlaceSeatsProvider.overrideWith((ref) async => const {}),
         bookingTargetNamesProvider.overrideWith(
           (ref) async => {'seat-a1': 'A1'},
         ),
@@ -123,6 +125,7 @@ void main() {
           (ref) async => 'Ground',
         ),
         memberNamesProvider.overrideWith((ref) async => {'member-1': 'Ada'}),
+        periodPlaceSeatsProvider.overrideWith((ref) async => const {}),
         bookingTargetNamesProvider.overrideWith(
           (ref) async => {'seat-a1': 'A1'},
         ),
@@ -156,6 +159,7 @@ void main() {
           (ref) async => null,
         ),
         memberNamesProvider.overrideWith((ref) async => const {}),
+        periodPlaceSeatsProvider.overrideWith((ref) async => const {}),
         bookingTargetNamesProvider.overrideWith((ref) async => const {}),
       ],
     );
@@ -177,6 +181,7 @@ void main() {
           '2026-04',
         ).overrideWith((ref) async => const []),
         memberNamesProvider.overrideWith((ref) async => const {}),
+        periodPlaceSeatsProvider.overrideWith((ref) async => const {}),
         bookingTargetNamesProvider.overrideWith((ref) async => const {}),
       ],
     );
@@ -185,5 +190,67 @@ void main() {
       find.byKey(const ValueKey('period-reservations-empty')),
       findsOneWidget,
     );
+  });
+
+  testWidgets('#4795: the place column names the kind, a bay its electric or accessible kind in words, and the '
+      'table filters by kind', (tester) async {
+    Seat seat(String id, ResourceKind kind, [ParkingKind? parking]) => Seat(
+      id: id,
+      workspaceId: 'ws-1',
+      deskId: 'desk-1',
+      name: id,
+      x: 0,
+      y: 0,
+      orientation: SeatOrientation.n,
+      chair: '',
+      amenities: const [],
+      resourceKind: kind,
+      parkingKind: parking,
+    );
+    final handle = tester.ensureSemantics();
+    await pumpApp(
+      tester,
+      const PeriodReservationsScreen(fromMonth: '2026-03', toMonth: '2026-03'),
+      size: const Size(1440, 900),
+      overrides: [
+        periodReservationsProvider('2026-03', '2026-03').overrideWith(
+          (ref) async => [
+            _booking('desk', DateTime(2026, 3, 2, 9)),
+            _booking('ev', DateTime(2026, 3, 2, 10), seatId: 'bay-ev'),
+            _booking('acc', DateTime(2026, 3, 2, 11), seatId: 'bay-acc'),
+            _booking('room', DateTime(2026, 3, 2, 12), seatId: 'room-1'),
+          ],
+        ),
+        memberNamesProvider.overrideWith((ref) async => {'member-1': 'Ada'}),
+        bookingTargetNamesProvider.overrideWith(
+          (ref) async => {'seat-a1': 'A1', 'bay-ev': 'P1', 'bay-acc': 'P2', 'room-1': 'Blue'},
+        ),
+        periodPlaceSeatsProvider.overrideWith(
+          (ref) async => {
+            'seat-a1': seat('seat-a1', ResourceKind.seat),
+            'bay-ev': seat('bay-ev', ResourceKind.parking, ParkingKind.ev),
+            'bay-acc': seat('bay-acc', ResourceKind.parking, ParkingKind.accessible),
+            'room-1': seat('room-1', ResourceKind.room),
+          },
+        ),
+      ],
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Meeting room'), findsOneWidget);
+    expect(find.text('Electric (EV)'), findsOneWidget);
+    expect(find.byIcon(Icons.ev_station_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.accessible), findsOneWidget);
+    // A screen reader reads a bay's kind with the slot.
+    // (A row reads as one: its kind sits in the row's label.)
+    expect(find.bySemanticsLabel(RegExp(r'Parking slot, Electric \(EV\)')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Parking slot, Accessible')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('records-chip-kind-parking')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('period-reservation-ev')), findsOneWidget);
+    expect(find.byKey(const ValueKey('period-reservation-acc')), findsOneWidget);
+    expect(find.byKey(const ValueKey('period-reservation-desk')), findsNothing);
+    expect(find.byKey(const ValueKey('period-reservation-room')), findsNothing);
+    handle.dispose();
   });
 }

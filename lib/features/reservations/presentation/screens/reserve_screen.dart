@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:async';
-import '../resource_agenda.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,7 +16,6 @@ import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../plan/domain/half_day_windows.dart';
 import '../../../plan/providers/plan_focus_controller.dart';
-import '../../../plan/providers/floor_plan_providers.dart';
 import '../../../workspace/domain/booking_granularity.dart';
 import '../../../workspace/domain/workspace_availability.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -58,9 +56,12 @@ import 'reserve_window_rules.dart';
 /// (#2494); the header and the views are widgets reading them through
 /// [ReserveHubHost], the window arithmetic is [ReserveWindowRules].
 class ReserveScreen extends ConsumerStatefulWidget {
-  const ReserveScreen({super.key, this.initialDay, this.resource});
+  const ReserveScreen({super.key, this.initialDay, this.resource, this.agenda});
   final DateTime? initialDay;
   final String? resource;
+
+  /// The day's resource agenda opened on a resource, given by the app: reservations does not import sessions.
+  final Widget Function(DateTime day, String? resource)? agenda;
 
   @override
   ConsumerState<ReserveScreen> createState() => _ReserveScreenState();
@@ -304,31 +305,20 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
   /// always taken the highlight parameters; the hub simply never passed
   /// them, because the Plan tab owned the jump.
   Future<void> _locate(String id) async {
+    final PlanFocus? target;
     try {
-      final levels = await ref.read(levelsProvider.future);
-      for (final l in levels) {
-        if (!mounted) return;
-        if (l.id == id) {
-          _applyFocus(PlanFocus(levelId: id, wholeLevel: true));
-          return;
-        }
-        final p = await ref.read(floorPlanProvider(l.id).future);
-        if (!mounted) return;
-        final target = PlanFocus(
-          levelId: l.id,
-          seatId: p.seats.any((s) => s.id == id) ? id : null,
-          deskId: p.desks.any((s) => s.id == id) ? id : null,
-          officeId: p.offices.any((s) => s.id == id) ? id : null,
-        );
-        if (target.seatId != null || target.deskId != null || target.officeId != null) {
-          _applyFocus(target);
-          return;
-        }
-      }
+      target = await ref.read(planFocusControllerProvider.notifier).focusOn(id);
     } on Object catch (e, st) {
       TraceLogger.instance.error('reserve', 'Resource location failed', error: e, stackTrace: st);
+      if (mounted) AppSnack.error(context, context.l10n.reserveLocateFailed);
+      return;
     }
-    if (mounted) AppSnack.error(context, context.l10n.workspaceGenericError);
+    if (!mounted) return;
+    if (target == null) {
+      AppSnack.error(context, context.l10n.reserveLocateNotOnPlan);
+      return;
+    }
+    _applyFocus(target);
   }
 
   void _applyFocus(PlanFocus focus) {
@@ -476,7 +466,7 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
       header: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          ResourceAgenda(_selectedDay, resource: widget.resource),
+          ?widget.agenda?.call(_selectedDay, widget.resource),
           header,
         ],
       ),

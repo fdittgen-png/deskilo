@@ -1,0 +1,172 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The projects screens over a scripted projects door: one customer, one
+// supplier, a book the test writes, every call recorded, and the operations
+// the server refuses.
+import 'package:deskilo/features/money/domain/billing_customer.dart';
+import 'package:deskilo/features/money/domain/service_category.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
+import 'package:deskilo/features/money/providers/service_category_providers.dart';
+import 'package:deskilo/features/money/providers/supplier_providers.dart';
+import 'package:deskilo/features/projects/providers/project_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../helpers/mock_providers.dart';
+
+final en = AppLocalizationsEn();
+
+/// The workspace the fake workspace repository serves.
+const ws = 'ws-1';
+
+const customer = BillingParty(
+  subjectId: 'c-1',
+  revision: 1,
+  capacity: 'business',
+  draft: BillingPartyDraft(company: 'Atelier Lumi', countryCode: 'FR'),
+);
+
+const supplier = Supplier(id: 's-1', number: '1', name: 'Studio Nord');
+
+/// The business's service categories: 'Design' and 'Review'.
+InMemoryServiceCategories categories() => InMemoryServiceCategories.starter(ws, const ['Design', 'Review']);
+
+/// The id of the 'Design' category of [categories].
+const designCategory = '$ws-cat-s0';
+
+/// A project; its [category] names [categoryId], or (null) is a text kept from before.
+ProjectRow project({
+  String id = 'p-1',
+  String title = 'Website',
+  String category = 'Design',
+  String? categoryId = designCategory,
+}) => {
+  'id': id,
+  'title': title,
+  'category': category,
+  'category_id': categoryId,
+  'customer': 'c-1',
+  'starts': '2026-11-01',
+  'ends': null,
+  'hours': 10,
+  'budget': 1000,
+};
+
+ProjectRow entry(
+  String id,
+  String kind, {
+  String label = 'Design',
+  int minutes = 90,
+  num? sell = 80,
+  String? atTime,
+  String? supplier,
+  String? invoice,
+  String? bill,
+}) => {
+  'id': id,
+  'project': 'p-1',
+  'kind': kind,
+  'label': label,
+  'day': '2026-12-12',
+  'at_time': atTime,
+  'minutes': minutes,
+  'supplier': supplier,
+  'sell': sell,
+  'cost': supplier == null ? null : 40,
+  'invoice': invoice,
+  'bill': bill,
+};
+
+/// The scripted door: [projects] and [entries] answer `list`; an operation
+/// in [refused] throws; [answers] gives an operation its object.
+class FakeProjectDoor {
+  FakeProjectDoor({List<ProjectRow>? projects, List<ProjectRow>? entries})
+    : projects = projects ?? [project()],
+      entries = entries ?? [];
+
+  final List<ProjectRow> projects, entries;
+  final refused = <String>{};
+  final answers = <String, ProjectRow>{};
+  final calls = <(String, ProjectRow)>[];
+
+  List<(String, ProjectRow)> callsOf(String op) => [
+    for (final c in calls)
+      if (c.$1 == op) c,
+  ];
+
+  Future<ProjectRow> call(String w, String op, ProjectRow data) async {
+    calls.add((op, data));
+    if (refused.contains(op)) throw StateError('refused $op');
+    if (op == 'list') return {'projects': projects, 'entries': entries};
+    return answers[op] ?? {};
+  }
+}
+
+/// Pumps [screen] for a person who issues invoices, over [door]; the paths
+/// it opens show their address.
+Future<void> pumpProjects(
+  WidgetTester tester,
+  Widget screen,
+  FakeProjectDoor door, {
+  Set<WorkspacePermission> permissions = const {
+    WorkspacePermission.issueInvoices,
+  },
+  ServiceCategoryRepository? serviceCategories,
+}) async {
+  tester.view.physicalSize = const Size(900, 1600);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final router = GoRouter(
+    routes: [
+      GoRoute(path: '/', builder: (_, _) => screen),
+      GoRoute(
+        path: '/invoices/:id',
+        builder: (_, s) => Text('invoice-${s.pathParameters['id']}'),
+      ),
+      GoRoute(
+        path: '/money/purchases/doc/:id',
+        builder: (_, s) => Text('bill-${s.pathParameters['id']}'),
+      ),
+    ],
+  );
+  addTearDown(router.dispose);
+  await tester.pumpWidget(
+    ProviderScope(
+      // A failed read stays failed until the person asks again.
+      retry: (_, _) => null,
+      overrides: [
+        ...standardTestOverrides(serviceCategories: serviceCategories ?? categories()),
+        projectCommandProvider.overrideWithValue(door.call),
+        billingCustomersProvider.overrideWith((ref, w) async => [customer]),
+        suppliersProvider.overrideWith((ref, w) async => [supplier]),
+        myPermissionsProvider.overrideWithValue(permissions),
+        enabledFeaturesSyncProvider.overrideWithValue({
+          WorkspaceFeature.standaloneInvoicing,
+        }),
+      ],
+      child: MaterialApp.router(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: router,
+      ),
+    ),
+  );
+  await settle(tester);
+}
+
+/// Lets the reads and the animations finish.
+Future<void> settle(WidgetTester tester) async {
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+  await tester.pumpAndSettle();
+}

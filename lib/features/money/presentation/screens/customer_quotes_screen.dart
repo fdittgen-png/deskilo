@@ -8,7 +8,6 @@
 // customer, state, validity and amount as columns (cards on a phone), a
 // filter, the states as chips and the total per currency.
 import 'package:flutter/material.dart';
-import '../../../projects/projects.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -35,7 +34,10 @@ import 'customer_quote_screen.dart';
 import 'money_view_data.dart';
 
 class CustomerQuotesScreen extends ConsumerWidget {
-  const CustomerQuotesScreen({super.key});
+  const CustomerQuotesScreen({super.key, this.projects});
+
+  /// The way to the projects, given by the route: money does not import them.
+  final Widget? projects;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -48,7 +50,7 @@ class CustomerQuotesScreen extends ConsumerWidget {
         context,
         title: l10n.quotesTitle,
         actions: [
-          if (canIssue && workspace != null) const ProjectButton(),
+          if (canIssue && workspace != null) ?projects,
           if (workspace != null && gates.canRentOut)
             IconButton(
               key: const ValueKey('quotes-rental'),
@@ -167,7 +169,7 @@ class _QuotesTable extends StatelessWidget {
     // never a sum's)
     String amount(CustomerQuote q) => switch (q.shown?.totals) {
       final totals? => quoteAmount(context, totals),
-      null => switch ([for (final line in q.draft?.lines ?? const <StandaloneLine>[]) quoteLineNetMinor(line)]) {
+      null => switch ([for (final line in q.draft?.lines ?? const <StandaloneLine>[]) quoteLineNetMinor(line, appFormatOf(context).currencyCode)]) {
         final nets when nets.isNotEmpty && !nets.contains(null) => l10n.quoteNetSoFar(
           appFormatOf(context).money(nets.fold<int>(0, (a, b) => a + b!), currency: appFormatOf(context).currencyCode),
         ),
@@ -258,7 +260,7 @@ class _QuotesTable extends StatelessWidget {
         ),
       ],
       cardBuilder: (context, q) {
-        // A draft has no number yet: its customer names the card. The state
+        // Its number and its customer name the card (#4996: a draft has its number too). The state
         // is said once, in its chip under the amount, as the row says it.
         final head = [?q.reference, if (customer(q).isNotEmpty) customer(q)];
         return ListTile(

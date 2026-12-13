@@ -89,7 +89,7 @@ class QuoteRevision {
     purchaseOrder: r.stringOr('purchase_order'),
     notes: r.stringOr('notes'),
     lines: sent
-        ? [for (final l in frozen) frozenQuoteLine(l)]
+        ? [for (final l in frozen) frozenQuoteLine(l, numbers: lineNumbersOf(r))]
         : r.objects('lines', StandaloneLine.fromJson),
     // What each frozen line comes to, in the order of [lines]; none for a draft.
     amounts: [for (final l in frozen) QuoteLineAmounts.of(l)],
@@ -222,7 +222,7 @@ class CustomerQuote {
   /// The billing customer (the financial subject) the offer is made to.
   final String subjectId;
 
-  /// Null until the first send: a draft takes no number.
+  /// #4996 — taken when the quote is created; null only from a server before 1160.
   final String? reference;
   final QuoteStatus status;
 

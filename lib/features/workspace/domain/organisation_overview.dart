@@ -113,7 +113,8 @@ class OverviewTotal {
 
   factory OverviewTotal.fromJson(Object? raw) {
     final row = JsonReader.of(raw, context: 'overview total');
-    int minorOf(String key) => row.objectOrNull(key)?.intOrNull('minor') ?? 0;
+    // #4938 -- a figure the server did not give is unknown, never 0.
+    int? minorOf(String key) => row.objectOrNull(key)?.intOrNull('minor');
     return OverviewTotal(
       currencyCode: row.stringOr('currency'),
       houses: row.intOrNull('houses') ?? 0,
@@ -126,9 +127,11 @@ class OverviewTotal {
 
   final String currencyCode;
   final int houses;
-  final int invoiced;
-  final int collected;
-  final int overdue;
+
+  /// Null when the server gave no figure: unknown, never 0 (#4938).
+  final int? invoiced;
+  final int? collected;
+  final int? overdue;
 
   /// A house of this currency gave no figures, or one it marks unavailable.
   final bool incomplete;

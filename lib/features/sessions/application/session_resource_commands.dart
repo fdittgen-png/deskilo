@@ -3,6 +3,7 @@
 // #3630 (studio S1) -- what whoever manages the services does to the rooms and the practitioners of a business: add one,
 // change it, retire it, bring it back. The server decides (1065); what it refused is told by one of two reasons, never by its
 // sentence.
+import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/time/clock.dart';
@@ -18,6 +19,9 @@ enum SessionResourceProblem {
   /// #4800 -- the member is already a practitioner: one practitioner per member (session_practitioners_one_member).
   memberTaken,
 
+  /// #4801 -- another manager changed it since it was read: nothing was saved, it is read again.
+  changed,
+
   /// Anything else: no right, no connection, the sessions off, a rule of the server.
   failed,
 }
@@ -29,10 +33,14 @@ class SessionResourceCommands {
   final Clock _clock;
 
   /// A new room (no [id]) or the new name, kind, capacity and place (#4690) of [id].
-  Future<SessionRefused<SessionResourceProblem>?> saveRoom(String workspaceId,
-          {String? id, required String name, String kind = '', required int capacity, RoomPlace? place}) =>
+  Future<SessionRefused<SessionResourceProblem>?> saveRoom(String workspaceId, RoomDraft room,
+          {String? id, int? expectedRevision}) =>
       _do('save session room failed',
-          () => _repository.saveRoom(workspaceId, id: id, name: name.trim(), kind: kind.trim(), capacity: capacity, place: place));
+          () => _repository.saveRoom(
+              workspaceId,
+              (name: room.name.trim(), kind: room.kind.trim(), capacity: room.capacity, place: room.place),
+              id: id,
+              expectedRevision: expectedRevision));
 
   /// Retires the room [id], or brings it back.
   Future<SessionRefused<SessionResourceProblem>?> setRoomRetired(String workspaceId, String id, {required bool retired}) =>
@@ -40,8 +48,8 @@ class SessionResourceCommands {
           () => _repository.setRoomRetired(workspaceId, id, retiredAt: retired ? _clock.now() : null));
 
   /// A new practitioner (no [id]) or what [draft] says of [id].
-  Future<SessionRefused<SessionResourceProblem>?> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id}) =>
-      _do('save session practitioner failed', () => _repository.savePractitioner(workspaceId, draft, id: id));
+  Future<SessionRefused<SessionResourceProblem>?> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id, int? expectedRevision}) =>
+      _do('save session practitioner failed', () => _repository.savePractitioner(workspaceId, draft, id: id, expectedRevision: expectedRevision));
 
   /// Retires the practitioner [id], or brings them back.
   Future<SessionRefused<SessionResourceProblem>?> setPractitionerRetired(String workspaceId, String id, {required bool retired}) =>
@@ -61,6 +69,7 @@ class SessionResourceCommands {
         _ when serverErrorCode(e) == PgCode.uniqueViolation && _names(e, _oneMemberIndex) =>
           SessionResourceProblem.memberTaken.name,
         _ when serverErrorCode(e) == PgCode.uniqueViolation => SessionResourceProblem.nameTaken.name,
+        _ when serverErrorCode(e) == DkCode.dko05 => SessionResourceProblem.changed.name,
         _ => SessionResourceProblem.failed.name,
       },
     );

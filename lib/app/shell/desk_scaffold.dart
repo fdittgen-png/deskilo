@@ -209,13 +209,18 @@ class _FocusLeavesEmptyPages extends StatelessWidget {
         if (n.canRequestFocus && !n.skipTraversal && n is! FocusScopeNode) n,
     ];
     if (stops.isEmpty) return null;
-    // The desk's first stop in the order Tab walks (navigation, top bar,
-    // page), going back its last: the top bar's last control, not the one
-    // the tree happens to build last.
-    final walked = OrderedTraversalPolicy()
-        .sortDescendants(stops, stops.first)
-        .toList();
-    (forward ? walked.first : walked.last).requestFocus();
+    // Going forward, the desk's first stop in the order Tab walks: asked of
+    // the traversal itself, which sorts each group by its own policy — the
+    // navigation is groups within a group since #4836 (the rail's fixed head
+    // above its list), and one flat sort of every stop would put the list's
+    // first entry before the way back to Me. Going back, the last stop of
+    // the flat sort: the top bar's last control, not the one the tree
+    // happens to build last.
+    final policy = OrderedTraversalPolicy();
+    final target = forward
+        ? policy.findFirstFocus(stops.first, ignoreCurrentFocus: true)
+        : policy.sortDescendants(stops, stops.first).last;
+    (target ?? stops.first).requestFocus();
     return null;
   }
 }

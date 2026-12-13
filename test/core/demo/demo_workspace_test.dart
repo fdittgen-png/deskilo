@@ -98,6 +98,8 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(DemoControls.resetKey));
+    await tester.pump(); // the bar unfolds in place: one frame
+    await tester.tap(find.byKey(DemoControls.resetConfirmKey)); // #4832 reset asks once
     await tester.pumpAndSettle();
 
     expect(root.read(demoSessionControllerProvider).generation, 1);
@@ -123,10 +125,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('The owner'), findsOneWidget);
+    expect(find.text('View as: The owner'), findsOneWidget);
 
-    // One tap per persona: owner → member, the ring the bar cycles.
+    // #4832 -- the viewpoints unfold in the bar; the member is picked.
     await tester.tap(find.byKey(DemoControls.viewAsKey));
+    await tester.pump(); // the bar unfolds in place: one frame
+    await tester.tap(find.byKey(DemoControls.viewAsOption(DemoPersona.member))); // #4832 the viewpoints unfold
     await tester.pumpAndSettle();
 
     final session = root.read(demoSessionControllerProvider);
@@ -137,7 +141,7 @@ void main() {
       0,
       reason: 'a viewpoint changed, not the dataset',
     );
-    expect(find.text('A member'), findsOneWidget);
+    expect(find.text('View as: A member'), findsOneWidget);
   });
 
   testWidgets('a visitor\'s purchase, supplier, book period and bank match '

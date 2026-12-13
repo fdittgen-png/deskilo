@@ -16,13 +16,17 @@
   "@numberSequencesSubtitle": {
     "description": "#925 number sequences: numberSequencesSubtitle"
   },
-  "numberSequencesIntro": "Una serie por diario, sin huecos: el número se toma en la base de datos al emitir el documento, y un documento que falla no consume nada. Cambiar el formato nunca toca un documento ya emitido.",
+  "numberSequencesIntro": "Una serie por diario, sin huecos: el número se toma en la base de datos al emitir el documento, y un documento que falla no consume nada. Cambiar el formato nunca toca un documento ya emitido. Los presupuestos y los pedidos de clientes toman el suyo al crearse.",
   "@numberSequencesIntro": {
     "description": "#925 number sequences: numberSequencesIntro"
   },
   "numberSequenceJournalCreditNote": "Abonos",
   "@numberSequenceJournalCreditNote": {
     "description": "#925 number sequences: numberSequenceJournalCreditNote"
+  },
+  "numberSequenceJournalQuote": "Presupuestos",
+  "@numberSequenceJournalQuote": {
+    "description": "#4996 number sequences: the series of quotations"
   },
   "numberSequencePrefix": "Prefijo",
   "@numberSequencePrefix": {
@@ -72,6 +76,10 @@
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
   },
+  "numberSequenceNextOnceSaved": "Próximo número una vez guardada",
+  "@numberSequenceNextOnceSaved": {
+    "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
+  },
   "numberSequenceGapless": "Sin huecos — garantizado",
   "@numberSequenceGapless": {
     "description": "#925 number sequences: numberSequenceGapless"
@@ -96,5 +104,6 @@
   "numberSequenceResetLimited": "Un número se reinicia como mucho tan a menudo como muestra su fecha; si no, volvería a emitir un número anterior.",
   "numberSequenceResetWasInvalid": "Esta serie se reiniciaba más a menudo de lo que muestra su fecha. Guarde para mantener un reinicio que no repita ningún número.",
   "numberSequenceDateRemovalBlocked": "Ya se emitieron números con la fecha. Quitarla podría repetir uno: cambie también el prefijo o el sufijo.",
-  "numberSequenceCreditNoteUnsaved": "Aún sin guardar: mientras esta serie no se guarde, los abonos toman números de factura."
+  "numberSequenceCreditNoteUnsaved": "Aún sin guardar: mientras esta serie no se guarde, los abonos toman números de factura.",
+  "masterDataNumberSequencesDesc": "Cómo numera cada diario sus documentos: prefijo, fecha, dígitos y reinicio"
 }

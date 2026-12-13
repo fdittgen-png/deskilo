@@ -20,17 +20,23 @@ import 'package:go_router/go_router.dart';
 import '../../../app/shell/shell_drawer.dart';
 import '../../../core/help/guide_site.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/shortcuts/app_shortcuts.dart';
+import '../../../core/shortcuts/bare_keys_switch.dart';
+import '../../../core/shortcuts/shortcut_scope.dart';
 import '../../../core/theme/personal_theme.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../directory/presentation/messenger/conversation_pane.dart';
 import '../../directory/providers/conversation_pane_providers.dart';
 import '../../directory/providers/messenger_providers.dart';
 import '../../profile/presentation/widgets/personal_avatar.dart';
+import '../providers/me_calendar_providers.dart' show meCalendarFeedFollowsProvider;
 import '../providers/me_providers.dart' show meHiddenFunctionsProvider;
 import '../providers/personal_return_providers.dart';
 import 'kit/me_dock.dart';
+import 'kit/me_item_keys.dart';
 import 'kit/me_tokens.dart';
 import 'me_account_tab.dart';
+import 'me_commands.dart';
 import 'me_shell.dart';
 
 /// The Confidentiality-and-account utility at `/me/account`: the account
@@ -96,6 +102,21 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
       widget.navigationShell.goBranch(MeTab.destinations.indexOf(tab));
 
   void _openAccount() => context.go(MeTab.me.path);
+
+  /// #4921 S8 -- Me's keys (ME_DESIGN_LANGUAGE.md §7.5): G then a destination's letter, J and K through the items,
+  /// and E, S, X to the item the keyboard is in. A destination the person hides is not offered.
+  Map<AppShortcutId, VoidCallback> _keys(List<MeTab> tabs) => {
+        AppShortcutId.goToday: () => _open(MeTab.home),
+        if (tabs.contains(MeTab.calendar)) AppShortcutId.goCalendar: () => _open(MeTab.calendar),
+        if (tabs.contains(MeTab.spaces)) AppShortcutId.goPlaces: () => _open(MeTab.spaces),
+        if (tabs.contains(MeTab.messages)) AppShortcutId.goMessages: () => _open(MeTab.messages),
+        if (tabs.contains(MeTab.discover)) AppShortcutId.goDiscover: () => _open(MeTab.discover),
+        AppShortcutId.nextItem: () => FocusManager.instance.primaryFocus?.nextFocus(),
+        AppShortcutId.previousItem: () => FocusManager.instance.primaryFocus?.previousFocus(),
+        AppShortcutId.doItem: () => MeItemIntent.sendToFocused(MeItemAct.main),
+        AppShortcutId.snoozeItem: () => MeItemIntent.sendToFocused(MeItemAct.snooze),
+        AppShortcutId.declineItem: () => MeItemIntent.sendToFocused(MeItemAct.decline),
+      };
 
   Widget _icon(MeTab tab, IconData data, int unread) =>
       tab == MeTab.messages && unread > 0
@@ -195,6 +216,8 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
     final l10n = context.l10n;
     final shell = widget.navigationShell;
     final branch = MeTab.destinations[shell.currentIndex];
+    // #4829 -- the calendar address calls busy times by this language's word
+    ref.watch(meCalendarFeedFollowsProvider(l10n.meCalendarFeedBusyWord));
     // #4758 -- the destinations the person did not hide; a hidden one left open goes back to Today
     final tabs = visibleMeTabs(MeTab.navigation, ref.watch(meHiddenFunctionsProvider).value ?? const {}); // empty-ok: every tab shows until the person's own choice is read
     if (!tabs.contains(branch) && branch != MeTab.data) {
@@ -234,7 +257,15 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
     // The calendar brings its own header (its period and its actions); the bar stays, it is a destination.
     final ownHeader = branch == MeTab.calendar;
     final t = MeTokens.of(context);
-    return Scaffold(
+    // #4921 S8 -- Me answers its keys and Ctrl K (⌘K) wherever the keyboard is in it
+    return ShortcutHost(
+      enabled: true,
+      bareKeys: bareKeysOn(ref),
+      dialogContext: () => mounted ? context : null,
+      onSearch: () => unawaited(MeCommands(context, ref, tabs: tabs, open: _open).show()),
+      handlers: _keys(tabs),
+      // the keys arrive before anything in Me has the keyboard
+      child: Focus(autofocus: true, skipTraversal: true, child: Scaffold(
       key: const ValueKey('me-shell'),
       backgroundColor: t.canvas,
       appBar: nested || docked || ownHeader
@@ -257,7 +288,20 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
             compact: layout == PersonalLayout.rail,
           ),
         // A branch's semantics must not hide the navigation beside it.
-        Expanded(child: Semantics(container: true, child: shell)),
+        // #4795 slice 9 -- Me composes its own measure: the canvas, centred, at most MeLayout.canvasMaxWidth
+        Expanded(
+          child: Semantics(
+            container: true,
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                key: const ValueKey('me-canvas'),
+                constraints: const BoxConstraints(maxWidth: MeLayout.canvasMaxWidth),
+                child: shell,
+              ),
+            ),
+          ),
+        ),
       ]),
       // #4921 -- the floating bar rides over the canvas.
       extendBody: true,
@@ -270,6 +314,7 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
               onOpen: _open,
             )
           : null,
+    )),
     );
   }
 }

@@ -16,6 +16,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
+import '../../../../core/ui/app_tab_bar.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
@@ -91,11 +92,12 @@ class _ChartOfAccountsScreenState extends ConsumerState<ChartOfAccountsScreen> {
                     ).open(context),
             ),
           ],
-          bottom: TabBar(
-            key: const ValueKey('book-chart-tabs'),
+          bottom: AppTabBar.bottom(
+            context,
+            barKey: const ValueKey('book-chart-tabs'),
             tabs: [
-              Tab(key: const ValueKey('book-chart-tab-accounts'), text: l10n.bookChartTabAccounts),
-              Tab(key: const ValueKey('book-chart-tab-entries'), text: l10n.bookChartTabEntries),
+              AppTab(l10n.bookChartTabAccounts, key: const ValueKey('book-chart-tab-accounts')),
+              AppTab(l10n.bookChartTabEntries, key: const ValueKey('book-chart-tab-entries')),
             ],
           ),
         ),

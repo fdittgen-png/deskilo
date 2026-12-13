@@ -5,6 +5,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, clockFromMinutes, isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/codes/dk_code.dart';
 import '../../../core/data/paged_fetch.dart' show fetchAllPages;
 import '../domain/session_resources.dart';
 
@@ -27,8 +28,8 @@ class SupabaseSessionResources implements SessionResourceRepository {
   }
 
   @override
-  Future<SessionRoom> saveRoom(String workspaceId,
-      {String? id, required String name, String kind = '', int capacity = 1, RoomPlace? place}) async {
+  Future<SessionRoom> saveRoom(String workspaceId, RoomDraft draft, {String? id, int? expectedRevision}) async {
+    final (:name, :kind, :capacity, :place) = draft;
     final values = {
       'name': name.trim(),
       'kind': kind.trim().isEmpty ? null : kind.trim(),
@@ -37,9 +38,14 @@ class SupabaseSessionResources implements SessionResourceRepository {
       'place_kind': place?.kind,
       'place_id': place?.id,
     };
-    final row = id == null
-        ? await _client.from(_rooms).insert({'workspace_id': workspaceId, ...values}).select().single()
-        : await _client.from(_rooms).update(values).eq('id', id).eq('workspace_id', workspaceId).select().single();
+    if (id == null) return SessionRoom.fromRow(await _client.from(_rooms).insert({'workspace_id': workspaceId, ...values}).select().single());
+    // #4801 -- written over the revision read only (the table's trigger moves it on, 1157); none written: it changed since
+    var update = _client.from(_rooms).update(values).eq('id', id).eq('workspace_id', workspaceId);
+    if (expectedRevision != null) update = update.eq('revision', expectedRevision);
+    final row = await update.select().maybeSingle();
+    if (row == null) {
+      throw const PostgrestException(message: 'the room changed since it was read', code: DkCode.dko05, details: 'room_changed');
+    }
     return SessionRoom.fromRow(row);
   }
 
@@ -119,16 +125,18 @@ class SupabaseSessionResources implements SessionResourceRepository {
       hours: PractitionerHours.sortedWeekly(hoursOf[id] ?? const []),
       exceptions: PractitionerHours.sortedExceptions(exceptionsOf[id] ?? const []),
       retired: r.stringOrNull('retired_at') != null,
+      revision: r.intOrNull('revision') ?? 1,
     );
   }
 
   /// #4798 -- the practitioner, its services and its week and exceptions in one call (1148): all of it is kept, or none
   /// of it, so a connection lost halfway never leaves the practitioner without its hours.
   @override
-  Future<SessionPractitioner> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id}) async {
+  Future<SessionPractitioner> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id, int? expectedRevision}) async {
     final saved = await _client.rpc<String>('session_practitioner_save_v1', params: {
       'p_workspace_id': workspaceId,
       'p_id': id,
+      'p_expected_revision': expectedRevision,
       'p_display_name': draft.displayName.trim(),
       'p_public_lines': draft.publicLines.trim(),
       'p_service_ids': [...draft.serviceIds],

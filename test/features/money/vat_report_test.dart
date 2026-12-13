@@ -58,6 +58,11 @@ Invoice _invoice(
 }
 
 void main() {
+  // #4974: the report's days are the device's; another file sharing the
+  // isolate may leave a workspace time zone installed.
+  setUp(WorkspaceTime.reset);
+  tearDown(WorkspaceTime.reset);
+
   group('statutory mentions', () {
     test('an exempt seller gets its member state\'s wording; a VAT-charging '
         'one nothing', () {

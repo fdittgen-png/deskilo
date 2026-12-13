@@ -158,8 +158,8 @@ You want to look around before you commit to anything. The demo is a made-up spa
 
 1. On the sign-in screen, tap **Explore the demo workspace**.
 2. Read the note, then tap **Start exploring**.
-3. Use the strip at the top to choose who you look through: **The owner**, **A member** or **An administrator**. Each tap on the name moves to the next one.
-4. Tap **Reset the demo** to put everything back as it started.
+3. Tap **View as** in the strip at the top to choose who you look through: **The owner**, **An administrator**, **A member** or **The kiosk tablet**, the wall tablet members check in at. The four unfold in the strip, the current one marked.
+4. Tap **Reset the demo** and confirm to put everything back as it started: what you did there is lost.
 5. Tap **Leave the demo** when you are done.
 
 <p><img src="images/user-start-demo--bar.en.jpg" width="280"></p>
@@ -169,7 +169,7 @@ You want to look around before you commit to anything. The demo is a made-up spa
 - The strip is marked **Demo** and stays above every screen, so you cannot mistake it for a real space.
 - Seeing the same screen as the owner, an administrator and a member is the quickest way to learn what each role can do.
 - The demo stays on this device. Leaving it does not create an account.
-- **Discover** in Me lists the demo space and two invented neighbours, Le Quai Numérique and La Fabrique des Halles. Read a page and its **Plans and prices**, ask to join or **Write to the hosts**: the demo answers, and nobody real receives anything. As the owner or an administrator, **Messages** holds a stranger's visit request to answer.
+- **Discover** in Me lists the demo space, its two invented neighbours Le Quai Numérique and La Fabrique des Halles, and the demo's other places. Read a page and its **Plans and prices**, ask to join or **Send a message** to the hosts: the demo answers, and nobody real receives anything. As the owner or an administrator, **Messages** holds a stranger's visit request to answer.
 
 **See also:** [What DesKilo is and who does what](help:user.start.what-is) · [Create an account or sign in](help:user.start.account)
 

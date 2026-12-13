@@ -29,6 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #4971: 1156 restates counter_offline_sync_v1 from its snapshot (supabase/schema/functions, pg_get_functiondef of the
+  // replayed schema), which carries 0957's per-device source and 0965's line prices; against that body the one line that
+  // changes is the cash tender naming the cash given (`'cash_given_minor', v_given`). pgTAP 754 asserts it.
+  'counter_offline_sync_v1@1156',
   // #4881: 1149 restates respond_to_event from pg_get_functiondef on the dev project (10 Dec), carrying every anchored
   // patch since 0101 (0742's codes, 0800, 0803's and 0804's reading rules, 0813); a line diff of the live body against
   // 1149's is the subject's say limited to another's act (v_subject_decides) and three refusals naming DKN01, nothing
@@ -83,6 +87,13 @@ const _reviewed = {
   // is carried verbatim with every earlier patch (the DKK, DKI/DKD and DKN lists); it adds the six DKP codes to the caught
   // list and gives 'not authenticated' its DKN01; probed on dev with pgTAP 328, 327, 59, 61, 406 and 409, rolled back.
   'mcp_execute_v1@1104',
+  // #4996/1161 restates customer_quote_json and customer_quote_line_clean from the LIVE dev bodies (pg_get_functiondef at
+  // schema 1154, the function snapshots of supabase/schema/functions): each body is carried verbatim, every earlier patch
+  // with it (1114's payment terms and 1120's order on the quote, 0996's service on the line); they add only the line
+  // numbers (`line_numbers`, `line_no`), and the predicted snapshots differ from the old ones by those lines alone;
+  // probed on dev with pgTAP 755, rolled back.
+  'customer_quote_json@1161',
+  'customer_quote_line_clean@1161',
   // #3635/1097 restates has_permission_raw (and member_permission_raw) from the LIVE dev body (pg_get_functiondef at
   // schema 1092, the snapshot of 1055's text): the body is carried verbatim, every earlier patch with it; it only adds
   // viewRoster and checkInSessions to the admin defaults; probed on dev with pgTAP 474, 51 and 697, rolled back.

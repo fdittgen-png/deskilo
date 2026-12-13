@@ -357,6 +357,7 @@
   "user.invoicing.hub": "L'écran Facturation",
   "user.invoicing.month": "Facturer le mois",
   "user.invoicing.new-invoice": "Émettre une facture",
+  "user.invoicing.projects": "Classer un projet dans une catégorie de services",
   "user.invoicing.open": "Suivre une facture",
   "user.invoicing.reminders": "Partager les relances",
   "user.invoicing.payments": "Rapprocher un paiement reçu",

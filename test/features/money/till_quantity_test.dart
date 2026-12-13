@@ -2,6 +2,8 @@
 //
 // #4366 -- the quantity a till accepts: an exact decimal above zero, a comma read as a point, at most six decimals and
 // twelve integer digits; the sum of two is exact.
+import 'package:deskilo/features/money/domain/counter_till.dart';
+import 'package:deskilo/features/money/domain/till_basket.dart';
 import 'package:deskilo/features/money/domain/till_quantity.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -47,5 +49,54 @@ void main() {
     expect(tillQuantityForAmount(2400, 0), isNull);
     expect(tillQuantityForAmount(0, 500), isNull);
     expect(tillQuantityForAmount(300000000, 1), isNull, reason: 'six decimals hold no weight of it');
+  });
+
+  // #4942 -- the bounds hold after every step: an exact reference is BigInt arithmetic on the same texts
+  group('the bounds after a sum or a product (#4942)', () {
+    test('a sum that leaves twelve whole digits is refused, never wrapped', () {
+      expect(tillQuantitySum('999999999999', '1'), isNull);
+      expect(tillQuantitySum('999999999999.999999', '0.000001'), isNull, reason: 'the largest quantity plus one millionth');
+      expect(tillQuantitySum('999999999998.999999', '0.000001'), '999999999999');
+      expect(tillQuantitySum('0', '0'), isNull, reason: 'zero is not a quantity');
+      expect(tillQuantitySum('0.1', '0.2'), '0.3');
+    });
+
+    test('a line is rounded half up once, away from zero, from the exact product', () {
+      expect(tillLineAmount(1, '0.5'), 1, reason: 'half a cent goes up');
+      expect(tillLineAmount(1, '0.499999'), 0);
+      expect(tillLineAmount(-1, '0.5'), -1, reason: 'a half goes away from zero, as the server rounds');
+      expect(tillLineAmount(333, '0.35'), 117);
+    });
+
+    test('a large intermediate does not wrap: the exact amount, or a refusal above what an amount holds', () {
+      // 10 000 000 000 units at 1000 minor: the product in millionths is 10^19, past a signed 64-bit int
+      expect(tillLineAmount(1000, '10000000000'), 10000000000000);
+      expect(tillLineAmount(tillAmountMax, '1'), tillAmountMax);
+      expect(tillLineAmount(tillAmountMax, '1.000001'), isNull, reason: 'above 2^53 - 1 is refused, not rounded');
+      final exact = BigInt.from(999999) * BigInt.parse('999999999999');
+      expect(tillLineAmount(999999, '999999999999'), exact > BigInt.from(tillAmountMax) ? isNull : exact.toInt());
+    });
+
+    test('amounts are summed exactly, and a total above what an amount holds is refused', () {
+      expect(tillAmountSum([1, 2, 3]), 6);
+      expect(tillAmountSum([tillAmountMax, 0]), tillAmountMax);
+      expect(tillAmountSum([tillAmountMax, 1]), isNull);
+      expect(tillAmountSum(const []), 0);
+    });
+
+    TillRingUp ring(String quantity) => (itemId: 'flour', name: 'Flour', unit: 'kg', quantity: quantity, ageConfirmed: null, askedMinor: null, deposit: null);
+
+    test('a weighed item added past the largest quantity leaves the basket as it was', () {
+      final basket = tillLinesWithItem(const [], ring('999999999999.5'))!;
+      expect(tillLinesWithItem(basket, ring('0.5')), isNull);
+      expect(basket.single.quantity, '999999999999.5');
+      expect(tillLinesWithItem(basket, ring('0.4'))!.single.quantity, '999999999999.9');
+    });
+
+    test('a deposit brought back past the largest quantity leaves the basket as it was', () {
+      final basket = tillLinesWithReturn(const <TillLine>[], itemId: 'crate', name: 'Crate', unit: 'piece', quantity: '999999999999')!;
+      expect(tillLinesWithReturn(basket, itemId: 'crate', name: 'Crate', unit: 'piece', quantity: '1'), isNull);
+      expect(basket.single.quantity, '999999999999');
+    });
   });
 }

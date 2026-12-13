@@ -12,6 +12,7 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_sheet.dart';
+import '../../../core/ui/app_tab_bar.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../l10n/app_localizations.dart';
@@ -40,16 +41,11 @@ class DiagnosticsScreen extends StatelessWidget {
               anchor: HelpAnchor.advancedDiagnostics,
             ),
           ],
-          bottom: TabBar(
+          bottom: AppTabBar.bottom(
+            context,
             tabs: [
-              Tab(
-                key: const ValueKey('diagnostics-tab-errors'),
-                text: l10n.diagnosticsErrorsTab,
-              ),
-              Tab(
-                key: const ValueKey('diagnostics-tab-performance'),
-                text: l10n.diagnosticsPerformanceTab,
-              ),
+              AppTab(l10n.diagnosticsErrorsTab, key: const ValueKey('diagnostics-tab-errors')),
+              AppTab(l10n.diagnosticsPerformanceTab, key: const ValueKey('diagnostics-tab-performance')),
             ],
           ),
         ),

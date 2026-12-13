@@ -7,9 +7,9 @@ import 'package:flutter/material.dart';
 
 import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../features/reservations/presentation/widgets/resource_row_info.dart' show deskKindWords;
 import '../../l10n/app_localizations.dart';
 import 'desk_calendar.dart';
-import 'desk_filter_row.dart' show deskKindWords;
 import 'desk_metrics.dart';
 
 /// One line of a places-down grid: a level's header or a place.
@@ -26,20 +26,27 @@ class DeskGridEntry {
 }
 
 /// The entries of [rows]: with more than one level among them each group
-/// starts with its level's name from [levelNames].
+/// starts with its level's name from [levelNames] (`levelLabels`, so two
+/// levels of one name are told apart). #4847 -- a place on no level that
+/// [levelNames] knows is still drawn, under [noLevel].
 List<DeskGridEntry> deskGridEntries(
   List<DeskPlace> rows,
-  Map<String, String> levelNames,
-) {
-  final levels = {for (final r in rows) r.levelId};
-  final headers = levels.length > 1;
+  Map<String, String> levelNames, {
+  required String noLevel,
+}) {
+  String? groupOf(DeskPlace place) =>
+      levelNames.containsKey(place.levelId) ? place.levelId : null;
+  final headers = {for (final r in rows) groupOf(r)}.length > 1;
   final out = <DeskGridEntry>[];
+  var first = true;
   String? current;
   for (final place in rows) {
-    if (headers && place.levelId != current) {
-      current = place.levelId;
-      out.add(DeskGridEntry.header(levelNames[current] ?? ''));
+    final group = groupOf(place);
+    if (headers && (first || group != current)) {
+      current = group;
+      out.add(DeskGridEntry.header(levelNames[group] ?? noLevel));
     }
+    first = false;
     out.add(DeskGridEntry.place(place));
   }
   return out;

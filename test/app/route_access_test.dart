@@ -37,6 +37,8 @@ class _Person implements AccessContext {
   bool featureEnabled(WorkspaceFeature feature) => features.contains(feature);
   @override
   bool get isAdmin => canAdminister;
+  @override
+  String get startPage => '/start';
 }
 
 void main() {
@@ -150,13 +152,13 @@ void main() {
     });
 
     test(
-      'a permission opens it, nothing else does, the default is /messages',
+      'a permission opens it, nothing else does, the default is the start page',
       () {
         const access = RouteAccess(
           permission: WorkspacePermission.manageBilling,
         );
-        expect(access.redirectFor(_Person()), '/messages');
-        expect(access.redirectFor(_Person(actsAsOwner: true)), '/messages');
+        expect(access.redirectFor(_Person()), '/start');
+        expect(access.redirectFor(_Person(actsAsOwner: true)), '/start');
         expect(
           access.redirectFor(
             _Person(permissions: {WorkspacePermission.manageBilling}),
@@ -172,10 +174,10 @@ void main() {
         bypass: RoleBypass.owner,
       );
       expect(owner.redirectFor(_Person(actsAsOwner: true)), isNull);
-      expect(owner.redirectFor(_Person(canAdminister: true)), '/messages');
+      expect(owner.redirectFor(_Person(canAdminister: true)), '/start');
       const admin = RouteAccess(bypass: RoleBypass.administrator);
       expect(admin.redirectFor(_Person(canAdminister: true)), isNull);
-      expect(admin.redirectFor(_Person()), '/messages');
+      expect(admin.redirectFor(_Person()), '/start');
     });
 
     test('feature, person and the extra condition must all hold', () {

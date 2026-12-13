@@ -20,6 +20,7 @@ import 'data/auth_repository.dart';
 import 'data/book_profile_repository.dart';
 import 'data/booking_right_reservations.dart';
 import 'data/calendar_repository.dart';
+import 'data/conversation_visibility.dart';
 import 'data/credit_repository.dart';
 import 'data/decision_effects.dart';
 import 'data/demo_money.dart';
@@ -68,6 +69,7 @@ import 'seed/demo_decision_seed.dart';
 import 'seed/demo_flags.dart';
 import 'seed/demo_french_reporting_seed.dart';
 import 'seed/demo_history_seed.dart';
+import 'seed/demo_member_numbers_seed.dart';
 import 'seed/demo_money_finish.dart';
 import 'seed/demo_money_seed.dart';
 import 'seed/demo_network_seed.dart';
@@ -154,6 +156,17 @@ class DemoFixture implements DemoSpaceParts {
     );
   }
 
+  /// The space's feed as seeded: its events, the notices it raised and the decisions it holds. The payment notice
+  /// draws its number from [money]'s series (#4859), so it is seeded after the money.
+  static void _seedDemoFeed(FakeEventRepository events, DemoMoney money, DateTime today) {
+    seedDemoEvents(events, today);
+    seedDemoAttemptNotice(events, money, today); // #4136
+    seedDemoStockLow(events, today); // #4294
+    seedDemoCycleCountOverdue(events, today); // #4295
+    seedDemoDecisions(events, today);
+    seedDemoHistoryDecisions(events, today);
+  }
+
   /// Seeds the session. [now] is the instant the demo believes it is,
   /// so "today" is always a working day inside the opening hours.
   factory DemoFixture.build({DateTime? now}) {
@@ -221,12 +234,7 @@ class DemoFixture implements DemoSpaceParts {
     finishDemoMoney(money, today);
     seedDemoUseCases(workspaces: workspaces, floorPlan: floorPlan, money: money, now: today); // #3958
     seedDemoSites(workspaces, floorPlan);
-    seedDemoEvents(events, today);
-    seedDemoAttemptNotice(events, today); // #4136
-    seedDemoStockLow(events, today); // #4294
-    seedDemoCycleCountOverdue(events, today); // #4295
-    seedDemoDecisions(events, today);
-    seedDemoHistoryDecisions(events, today);
+    _seedDemoFeed(events, money, today);
     seedDemoAccessories(accessories, floorPlan);
     seedDemoIdentity(workspaces);
     seedDemoBadges(workspaces, today);
@@ -254,6 +262,7 @@ class DemoFixture implements DemoSpaceParts {
       ..kioskUserId = demoCast[1].userId
       ..kioskMemberId = demoCast[1].memberId // #3293: their own booking is no conflict
       ..kioskName = demoCast[1].name;
+    numberDemoMembers(workspaces, money); // #4859 the cast as seeded, each with its member number
     final problems = validateDemoFixture(workspaces: workspaces, plan: floorPlan,
         reservations: reservations, money: money);
     if (problems.isNotEmpty) {
@@ -287,7 +296,7 @@ class DemoFixture implements DemoSpaceParts {
           actingName: () => workspaces.memberNames[actor.memberId] ?? '',
         ),
         today,
-      ),
+      )..liveInboxRows = () => workspaces.inboxRowsAsSeenByMe('ws-1', demoSpaceName, workspaces.memberNames), // #4839
       biViews: demoBiViews(),
       files: FakeWorkspaceFiles(),
       imports: demoConfigurationImport(money, workspaces),

@@ -1674,14 +1674,14 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     (w) async {
       const yoga = ServiceSessionFacts(offeredAs: ServiceOffer.klass, usualCapacity: 12, delivery: ServiceDelivery.onSite);
       final repo = InMemorySessionResources(offered: (ws, id) async => id == 'demo-yoga' && yoga.offered);
-      final room = await repo.saveRoom(demoFirstSpaceId, name: 'Studio 1', kind: 'yoga', capacity: 12);
+      final room = await repo.saveRoom(demoFirstSpaceId, (name: 'Studio 1', kind: 'yoga', capacity: 12, place: null));
       final ana = await repo.savePractitioner(
         demoFirstSpaceId,
         const PractitionerDraft(displayName: 'Ana', serviceIds: {'demo-yoga'}, hours: [(weekday: 1, startMinute: 540, endMinute: 780)]),
       );
       var roomTaken = false;
       try {
-        await repo.saveRoom(demoFirstSpaceId, name: 'studio 1');
+        await repo.saveRoom(demoFirstSpaceId, (name: 'studio 1', kind: '', capacity: 1, place: null));
       } on PostgrestException catch (e) {
         roomTaken = e.details == 'name_taken';
       }
@@ -2325,8 +2325,12 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       final config = DemoStockConfigCommands(ws);
       final ledger = DemoStockLedger(ws, config);
       final stock = await DemoTillStock(ledger, DemoItemGroups(ws, config, () => DateTime(2026, 11, 28))).stockOnKeys(ws);
+      // #4812: over the places that hold stock -- the mugs on the road to the branch are on no shelf yet
+      final places = await ledger.placeConfigs();
       var mugs = ExactQuantity.zero;
       for (final row in await ledger.onHand(itemId: 'demo-item-mugs')) {
+        final place = places[row.locationId];
+        if (place != null && (place.virtual || place.inTransit)) continue;
         mugs = mugs + row.quantity;
       }
       return stock.keys.single == 'demo-item-mugs' && stock['demo-item-mugs'] == mugs.text;

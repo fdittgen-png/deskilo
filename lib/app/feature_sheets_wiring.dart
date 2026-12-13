@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../core/ids/request_id.dart';
 import '../core/navigation/feature_sheets.dart'
     show FeatureSheet, featureSheetsProvider, memberProfileOpenerProvider;
+import '../core/time/business_calendar.dart';
 import '../features/calendar/presentation/widgets/access_sheet.dart';
 import '../features/events/providers/event_providers.dart';
 import '../features/members/presentation/member_profile_link.dart';
@@ -26,6 +27,7 @@ import '../features/money/providers/item_variants_provider.dart';
 import '../features/money/providers/lease_site_names_provider.dart';
 import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/pickable_units_provider.dart';
+import '../features/money/providers/purchase_order_providers.dart' show purchaseUnitStepProvider;
 import '../features/money/providers/service_sale_unit_provider.dart';
 import '../features/money/providers/supplier_item_terms_provider.dart';
 import '../features/plan/providers/floor_plan_providers.dart' show levelsProvider;
@@ -47,6 +49,7 @@ import '../features/workspace/providers/allocation_categories_provider.dart';
 import '../features/workspace/providers/business_kind_providers.dart' show placesInUseProvider;
 import '../features/workspace/providers/setting_places_provider.dart';
 import '../features/workspace/providers/workspace_providers.dart';
+import 'billing_place_tariffs.dart';
 import 'stock_expiry_print.dart';
 import 'stock_service_creator.dart';
 
@@ -60,10 +63,19 @@ final List<Override> featureSheetsFromApp = [
     FeatureSheet.installationFeatures: (context, ref) => showInstallationFeaturesSheet(context),
   }),
   memberProfileOpenerProvider.overrideWithValue(openMemberProfile),
+  // #4795 -- the business's calendar for any feature, from its captured context (they never import the workspace).
+  businessCalendarProvider.overrideWith((ref) => ref.watch(readyWorkspaceContextProvider)?.calendar),
   // #4619 — the business's floors, read from the plan for the kind sheet (the workspace never imports it).
   placesInUseProvider.overrideWith((ref) async => (await ref.watch(levelsProvider.future)).length),
   // #4171 — what the stock adds to the order pane (money never imports it).
   purchaseOrderStockSeamProvider.overrideWithValue(const StockPurchaseOrderSeam()),
+  // #4916 — the places' own prices /billing lists, read from the plan (money never imports it).
+  billingPlaceTariffsFromPlan,
+  // #4964 — a bill's quantity read in its order line's unit by the business's general conversions (one step).
+  purchaseUnitStepProvider.overrideWith((ref, workspaceId) async {
+    final general = await ref.watch(stock_units.unitConversionListProvider(workspaceId).future);
+    return (String from, String to) => unitFactor(from: from, to: to, general: general);
+  }),
   // #4350 — a new item is made as a service, by the money feature's command (the stock never imports it).
   stockServiceCreatorProvider.overrideWith(MoneyStockServiceCreator.new),
   // #4431 — the expiry report is printed by the report engine (the stock never imports it).

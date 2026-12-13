@@ -9,8 +9,10 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../task_recorder/domain/action_registry.dart';
 import '../../../task_recorder/presentation/recorder_seam.dart';
 import '../../../workspace/domain/member.dart';
@@ -185,124 +187,68 @@ class ValidationSettingsScreen extends ConsumerWidget {
       appBar: pageBar(context,
         title: l10n.validationTitle,
       ),
-      body: switch (policiesAsync) {
-        // #3892 — built whole: each rule is a control a person changes, and a
-        // lazily built list would drop the rows Tab passes.
-        AsyncData(value: final policies) => SingleChildScrollView(
-            child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // #606 — contextual how-to; gated inside the widget.
-              const HelpHint(HelpHintId.validation),
-              // #840 — the invariant every rule below sits on, said once
-              // and in plain words, because a rule nobody can read is a
-              // rule nobody trusts.
-              Card(
-                key: const Key('validation-no-self-banner'),
-                margin: const EdgeInsets.fromLTRB(
-                    AppSpacing.md, AppSpacing.xs, AppSpacing.md, 0),
-                child: ListTile(
-                  leading: const Icon(Icons.gavel_outlined),
-                  title: Text(l10n.validationNoSelfTitle),
-                  subtitle: Text(l10n.validationNoSelfDesc),
-                ),
-              ),
-              ValidationPolicyCard(
-                label: l10n.validationDefaultPolicy,
-                effective: policies
-                        .where((p) => p.eventType == null)
-                        .firstOrNull ??
-                    ValidationPolicy.defaults(workspaceId, null),
-                customized: policies.any((p) => p.eventType == null),
-                onEdit: () => _edit(
-                  context,
-                  ref,
-                  eventType: null,
-                  label: l10n.validationDefaultPolicy,
-                ),
-              ),
-              // #1221 — grouped by the PROCESS a rule interrupts. The
-              // screen used to be twenty-four cards in one hand-ordered
-              // column, so finding the rule that was slowing something
-              // down meant already knowing which event type that thing
-              // emitted.
-              for (final workflow in ValidationWorkflow.values) ...[
-                _WorkflowHeading(workflow: workflow),
-                for (final type in _cardTypes)
-                  if (workflowOf(type) == workflow)
-                    ValidationPolicyCard(
-                      label: eventTypeLabel(l10n, type),
-                      effective: policies.isEmpty
-                          ? ValidationPolicy.defaults(workspaceId, type.dbName)
-                          : policyFor(type.dbName, policies),
-                      customized:
-                          policies.any((p) => p.eventType == type.dbName),
-                      onEdit: () => _edit(
-                        context,
-                        ref,
-                        eventType: type.dbName,
-                        label: eventTypeLabel(l10n, type),
-                      ),
-                    ),
-              ],
-            ],
-          ),
-          ),
-        AsyncError(:final error) => ReadFailureBanner(
-          error: error,
-          onRetry: () => ref.invalidate(validationPoliciesProvider),
-        ),
-        _ => const LoadingView(),
-      },
+      body: AsyncReadBody<List<ValidationPolicy>>(
+        value: policiesAsync,
+        onRetry: () => ref.invalidate(validationPoliciesProvider),
+        data: (policies) => _rules(context, ref, policies, workspaceId),
+      ),
     );
   }
-}
 
-
-
-/// #1221 — the heading of one workflow, with what is at stake while a
-/// rule in it is waiting.
-class _WorkflowHeading extends StatelessWidget {
-  const _WorkflowHeading({required this.workflow});
-
-  final ValidationWorkflow workflow;
-
-  @override
-  Widget build(BuildContext context) {
+  /// #4795 slice 6 -- a settings page: each process a rule interrupts is a section, named with what waits while a
+  /// rule in it is pending, beside its rules at the desk and above them on a phone. Built whole (#3892): each rule
+  /// is a control a person changes, and a lazily built list would drop the rows Tab passes.
+  Widget _rules(BuildContext context, WidgetRef ref, List<ValidationPolicy> policies, String workspaceId) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
-    return Padding(
-      key: ValueKey('validation-workflow-${workflow.name}'),
-      padding: const EdgeInsets.fromLTRB(
-          AppSpacing.md, AppSpacing.lg, AppSpacing.md, AppSpacing.xs),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(workflowIcon(workflow),
-              size: 20, color: theme.colorScheme.primary),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  workflowName(context, l10n, workflow).toUpperCase(),
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: theme.colorScheme.primary,
-                    letterSpacing: 1.1,
-                  ),
-                ),
-                Text(
-                  workflowStake(l10n, workflow),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
+    ValidationPolicyCard card(EventType? type, String label) => ValidationPolicyCard(
+      label: label,
+      effective: switch (type) {
+        null => policies.where((p) => p.eventType == null).firstOrNull ?? ValidationPolicy.defaults(workspaceId, null),
+        _ when policies.isEmpty => ValidationPolicy.defaults(workspaceId, type.dbName),
+        _ => policyFor(type.dbName, policies),
+      },
+      customized: policies.any((p) => p.eventType == type?.dbName),
+      onEdit: () => _edit(context, ref, eventType: type?.dbName, label: label),
+    );
+    return SectionedPage(
+      id: 'validation',
+      header: [
+        // #606 — contextual how-to; gated inside the widget.
+        const HelpHint(HelpHintId.validation),
+        // #840 — the invariant every rule below sits on, said once and in plain words, because a rule nobody can
+        // read is a rule nobody trusts.
+        KitCard(
+          key: const Key('validation-no-self-banner'),
+          padding: EdgeInsets.zero,
+          child: ListTile(
+            leading: const Icon(Icons.gavel_outlined),
+            title: Text(l10n.validationNoSelfTitle),
+            subtitle: Text(l10n.validationNoSelfDesc),
           ),
-        ],
-      ),
+        ),
+        const FormGap(),
+        card(null, l10n.validationDefaultPolicy),
+      ],
+      // #1221 — grouped by the PROCESS a rule interrupts: finding the rule that was slowing something down no
+      // longer means already knowing which event type that thing emitted.
+      sections: [
+        for (final workflow in ValidationWorkflow.values)
+          PageSection(
+            id: workflow.name,
+            title: workflowName(context, l10n, workflow),
+            description: workflowStake(l10n, workflow),
+            help: Padding(
+              padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm),
+              child: ExcludeSemantics(child: Icon(workflowIcon(workflow), color: Theme.of(context).colorScheme.primary)),
+            ),
+            // Each rule draws its own card, which opens its editor.
+            card: false,
+            children: [
+              for (final type in _cardTypes)
+                if (workflowOf(type) == workflow) card(type, eventTypeLabel(l10n, type)),
+            ],
+          ),
+      ],
     );
   }
 }

@@ -41,6 +41,9 @@ class ItVatFilingContribution extends VatFilingContribution {
   Set<String> get registers => const {'itRegistro'};
 
   @override
+  String get returnCurrency => 'EUR'; // #4938
+
+  @override
   Set<FilingSource> get requiredSources => const {
     FilingSource.declaration,
     FilingSource.party,

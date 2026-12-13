@@ -5,6 +5,10 @@
 // parents with the business's separator), never the bare code of its last level, which repeats
 // from bay to bay. A place the lists do not know falls back to the code the answer carries.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
+
+import '../../../l10n/app_localizations.dart';
+import '../../money/presentation/standalone/line_unit_text.dart' show lineUnitName;
 
 import '../domain/stock_config.dart';
 import '../providers/stock_providers.dart';
@@ -15,6 +19,29 @@ String stockPlaceTitle(StockPlaceConfig p, String separator) {
   final base = p.isAddressable ? stockAddress(p, separator) : p.code;
   return p.name.isEmpty ? base : '$base · ${p.name}';
 }
+
+/// #4812 -- a place as the stock's lists show it: the server's places (a supplier, a customer, a loss, the opening stock)
+/// and the road by the app's word in the reader's language, never their code; a place of the business by its title.
+@visibleForTesting
+String stockPlaceShown(AppLocalizations l10n, StockPlaceConfig p, String separator) => switch (p.placePart) {
+  StockPlacePart.supplier => l10n.purchasesSupplier,
+  StockPlacePart.customer => l10n.invoicingColCustomer,
+  StockPlacePart.loss => l10n.stockPlaceLoss,
+  StockPlacePart.opening => l10n.stockMoveReasonOpening,
+  StockPlacePart.inTransit => l10n.stockPlaceInTransit,
+  StockPlacePart.unknown => stockPlaceTitle(p, separator),
+};
+
+/// #4812 -- [stockPlaceShown] of each place of [workspaceId] by its id; empty while the places load or when they could not
+/// be read (the screens then show the code they were given).
+Map<String, String> stockPlaceWords(WidgetRef ref, AppLocalizations l10n, String workspaceId) {
+  final places = ref.watch(stockPlaceConfigsProvider(workspaceId)).value; // empty-ok: a fallback to the code
+  final separator = ref.watch(stockAddressSeparatorProvider);
+  return {if (places != null) for (final p in places) p.id: stockPlaceShown(l10n, p, separator)};
+}
+
+/// #4812 -- a stock unit in the reader's language: a piece by the app's word, a symbol as it is.
+String stockUnitWord(AppLocalizations l10n, String code) => lineUnitName(l10n, code: code);
 
 /// The address of each place of [workspaceId] by its id, with the business's separator; empty while
 /// the places load or when they could not be read (the screens then show the code they were given).

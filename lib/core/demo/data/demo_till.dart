@@ -36,7 +36,11 @@ export 'till/demo_till_store.dart' show DemoSeededLine, DemoSoldLine;
 
 class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPort, TillLotsSource {
   DemoTill({required this.country, required this.currency, required this.vatPercent, this.ready = true,
-    this.minorDigits = 2, this.drawer, this.clock, this.pricing = const DemoTillPricing(), this.tse, this.passes});
+    this.minorDigits = 2, this.drawer, this.clock, this.pricing = const DemoTillPricing(), this.tse, this.passes,
+    this.reducedRates});
+
+  /// #4819 -- the business's own reduced VAT rates, which price a food item.
+  final Iterable<num> Function()? reducedRates;
 
   /// #4811 -- the business's stock ledger the goods of a finalized sale leave; set with the till's port, null where
   /// the Demo keeps no stock for this business.
@@ -70,7 +74,7 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
 
   final _s = DemoTillStore();
   late final _setup = DemoTillSetup(country: country, currency: currency, vatPercent: vatPercent, ready: ready,
-      minorDigits: minorDigits, drawer: drawer, clock: clock, pricing: pricing, tse: tse);
+      minorDigits: minorDigits, drawer: drawer, clock: clock, pricing: pricing, tse: tse, reducedRates: reducedRates);
   late final _passes = DemoTillPasses(passes);
   late final _sale = DemoTillSale(_setup, _s, this, _passes, _line, () => goods?.call());
   late final _correction = DemoTillCorrection(_setup, _s, _passes);

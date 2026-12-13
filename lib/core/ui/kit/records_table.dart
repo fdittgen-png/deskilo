@@ -26,6 +26,7 @@ import 'records_table_cells.dart';
 import 'records_table_model.dart';
 import 'records_table_parts.dart';
 import 'records_table_reveal.dart';
+import 'records_table_toolbar.dart';
 import 'row_menu.dart';
 
 export 'records_table_model.dart';
@@ -135,7 +136,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
   final _menus = <String, GlobalKey<RowMenuState>>{};
 
   late final _rows = RowReveal(_scroll, () => mounted); // #3619
-  final _filter = TextEditingController();
+  late final _filter = TextEditingController(text: widget.initialQuery.text); // #4876 opened on a search: shown
   final _filterFocus = FocusNode();
   final _rowsFocus = FocusNode();
 
@@ -222,7 +223,15 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
             widget.onShown?.call([for (final r in shown) widget.keyOf(r)]);
             return Column(
               children: [
-                _toolbar(context, shown),
+                RecordsToolbar<T>(
+                  controller: _c,
+                  filter: (text: _filter, focus: _filterFocus),
+                  columns: widget.columns,
+                  onToggleColumn: _toggleColumn,
+                  compact: room == WindowClass.compact,
+                  fieldKey: widget.filterKey,
+                  hint: widget.filterHint,
+                ),
                 if (selected.isNotEmpty && widget.bulkActions.isNotEmpty)
                   RecordsBulkBar(
                     count: selected.length,
@@ -241,67 +250,6 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
             );
           },
         ),
-      ),
-    );
-  }
-
-  Widget _toolbar(BuildContext context, List<T> shown) {
-    final l10n = context.l10n;
-    final counts = chipCounts(
-      widget.rows,
-      _c.query.text,
-      searchText: widget.searchText,
-      chips: widget.chips,
-    );
-    // #3615 — the filter and the chips start the row, never centred in it.
-    return Container(
-      alignment: AlignmentDirectional.centerStart,
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.md,
-        AppSpacing.sm,
-        AppSpacing.md,
-        AppSpacing.xs,
-      ),
-      child: Wrap(
-        spacing: AppSpacing.sm,
-        runSpacing: AppSpacing.xs,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          RecordsFilterField(
-            controller: _filter,
-            focusNode: _filterFocus,
-            fieldKey: widget.filterKey,
-            hint: widget.filterHint,
-            onChanged: (t) => _c.setQuery(_c.query.copyWith(text: t)),
-          ),
-          for (final c in widget.chips)
-            FilterChip(
-              key: ValueKey('records-chip-${c.id}'),
-              label: Text('${c.label} ${counts[c.id] ?? 0}'),
-              selected: _c.query.chip == c.id,
-              onSelected: (on) =>
-                  _c.setQuery(_c.query.copyWith(chip: () => on ? c.id : null)),
-            ),
-          if (widget.columns.any((c) => c.hideable))
-            MenuAnchor(
-              menuChildren: [
-                for (final c in widget.columns)
-                  if (c.hideable)
-                    CheckboxMenuButton(
-                      key: ValueKey('records-column-${c.id}'),
-                      value: !_c.hidden.contains(c.id),
-                      onChanged: (_) => _toggleColumn(c.id),
-                      child: Text(c.label),
-                    ),
-              ],
-              builder: (context, menu, _) => IconButton(
-                key: const ValueKey('records-columns'),
-                tooltip: l10n.recordsColumns,
-                icon: const Icon(Icons.view_column_outlined),
-                onPressed: () => menu.isOpen ? menu.close() : menu.open(),
-              ),
-            ),
-        ],
       ),
     );
   }

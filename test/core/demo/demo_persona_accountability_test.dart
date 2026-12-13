@@ -10,6 +10,7 @@
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/event_visibility.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
+import 'package:deskilo/core/demo/demo_clock.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
@@ -319,6 +320,20 @@ void main() {
         expect(await reads(fixture, direct, 'Perfect'), isTrue);
       },
     );
+
+    test('#4838 -- a message is dated the Demo\'s day, in the order sent, '
+        'in the home space and in another space', () async {
+      final fixture = _as(DemoPersona.owner);
+      await fixture.workspaces.sendConversationMessage(direct, 'See you Thursday.');
+      await fixture.workspaces.sendConversationMessage(direct, 'Bring the keys.');
+      final sent = fixture.workspaces.memberNotes.reversed.take(2).toList().reversed.toList();
+      // Within a minute of the Demo's now (a second per message already sent), in the order sent.
+      for (final n in sent) {
+        expect(n.createdAt.toUtc().difference(demoSeedNow.toUtc()).inMinutes, 0);
+      }
+      expect(sent.last.createdAt.isAfter(sent.first.createdAt), isTrue);
+      expect(fixture.secondSpace.workspaces.conversationClock(), demoSeedNow);
+    });
 
     test('a third person cannot write into a direct thread', () async {
       final fixture = _as(DemoPersona.admin);

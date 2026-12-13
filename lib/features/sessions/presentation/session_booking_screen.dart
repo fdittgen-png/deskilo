@@ -16,6 +16,7 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
@@ -34,6 +35,10 @@ import '../application/session_booking_commands.dart';
 import '../domain/session_booking.dart';
 import '../providers/session_booking_providers.dart';
 
+/// The booking page's address: the day to show and the session to bring forward.
+const _dayParam = 'day';
+const _sessionParam = 'session';
+
 class SessionBookingScreen extends ConsumerWidget {
   const SessionBookingScreen({super.key, this.query = const {}});
   final Map<String, String> query;
@@ -48,9 +53,10 @@ class SessionBookingScreen extends ConsumerWidget {
         title: PageTitle(l10n.sessionBookingTitle),
         actions: [
           IconButton(
+            key: const ValueKey('session-booking-calendar'),
             icon: const Icon(Icons.calendar_today_outlined),
             tooltip: l10n.sessionBookingTitle,
-            onPressed: () => context.go('/calendar'),
+            onPressed: () => context.go(Routes.calendar),
           ),
           const SessionHoldingsButton(),
           HelpDot(l10n.sessionBookingTitle, anchor: HelpAnchor.sessionBooking),
@@ -78,7 +84,7 @@ class _Sessions extends ConsumerStatefulWidget {
 }
 
 class _SessionsState extends ConsumerState<_Sessions> {
-  late DateTime? _day = DateTime.tryParse(widget.query['day'] ?? '');
+  late DateTime? _day = DateTime.tryParse(widget.query[_dayParam] ?? '');
   bool _focused = true;
   String get workspaceId => widget.workspaceId;
   String get memberId => widget.memberId;
@@ -122,7 +128,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
     DateTime dateOf(BookableSession s) => DateUtils.dateOnly(format.wall(s.startsAt));
-    final focus = widget.query['session'];
+    final focus = widget.query[_sessionParam];
     final exact = _focused && focus != null
         ? sessions.where((s) => s.id == focus || mine[s.id]?.id == focus).toList()
         : const <BookableSession>[];
@@ -138,7 +144,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (exact.isNotEmpty)
-          ActionChip(label: Text(l10n.calendarDeskAll), onPressed: () => setState(() => _focused = false))
+          ActionChip(key: const ValueKey('session-booking-all'), label: Text(l10n.calendarDeskAll), onPressed: () => setState(() => _focused = false))
         else
           Text(l10n.sessionBookingSubtitle),
         if (days.length > 1 && exact.isEmpty)
@@ -181,7 +187,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
               ?teachers[s.practitionerId],
             ].join(' '),
             // a class has no page of its own: its act is in its row
-            onOpen: (s) => context.go('/calendar?day=${dateOf(s).toIso8601String().split('T').first}&board=sessions'),
+            onOpen: (s) => context.go(Routes.calendarSessionsOn(dateOf(s))),
             empty: Text(l10n.sessionBookingNone, key: const ValueKey('session-booking-none')),
             cardBuilder: (context, s) => _SessionTile(
               session: s,

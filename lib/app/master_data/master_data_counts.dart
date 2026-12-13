@@ -54,6 +54,7 @@ ProviderBase<AsyncValue<List<Object?>>> masterDataSource(
   MasterDataKind.spaceRentalFees => spaceRentalLinesProvider(workspaceId), // #4690, #4720 the rate-card lines
   MasterDataKind.expenseCategories => expenseCategoriesProvider(workspaceId),
   MasterDataKind.paymentTermProfiles => paymentTermProfilesProvider(workspaceId),
+  MasterDataKind.numberSequences => numberSequencesProvider, // #4996 one series per journal
   MasterDataKind.serviceCategories => serviceCategoriesProvider(workspaceId),
   MasterDataKind.accountingExportProfiles => accountingExportProfilesProvider(workspaceId),
   MasterDataKind.retentionPolicies => retentionPoliciesProvider(workspaceId),

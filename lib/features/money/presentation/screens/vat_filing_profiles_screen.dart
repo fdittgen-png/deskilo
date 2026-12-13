@@ -27,7 +27,6 @@ import '../../application/vat_filing_profile_commands.dart';
 import '../../domain/vat_filing_profile.dart';
 import '../../providers/bank_statement_providers.dart' show currentWorkspaceProvider;
 import '../../providers/vat_filing_profile_providers.dart';
-import '../widgets/ordered_names_table.dart';
 
 /// What the refusal of a change says.
 String _problemText(AppLocalizations l10n, VatFilingProfileProblem problem) => switch (problem) {

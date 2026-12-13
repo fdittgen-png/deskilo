@@ -7,5 +7,6 @@
   "classTeacherConsent": "Meine Kurse für alle Deskilo-Konten freigeben",
   "classNeedsConsent": "Öffentlich nur mit Freigabe des Betriebs und der Lehrkraft unter Mein Bereich → Entdecken → Kurse.",
   "classDirectoryEmpty": "Keine bevorstehenden Kurse.",
-  "classRequiresPass": "Gültiger Pass erforderlich"
+  "classRequiresPass": "Gültiger Pass erforderlich",
+  "classAudienceLabel": "Sichtbar für"
 }

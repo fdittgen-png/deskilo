@@ -2,6 +2,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../workspace/providers/workspace_providers.dart';
+import 'floor_plan_providers.dart';
 
 part 'plan_focus_controller.g.dart';
 
@@ -55,4 +56,26 @@ class PlanFocusController extends _$PlanFocusController {
   void setFocus(PlanFocus focus) => state = focus;
 
   void clear() => state = null;
+
+  /// Where the plan opens on [id]: the whole level it names, or the office,
+  /// desk or seat of the level that holds it; null when no level holds it.
+  /// A failed read of the levels or a floor throws. The floors come from
+  /// the repository: this controller is kept alive, so it never holds the
+  /// auto-disposed per-level plan provider.
+  Future<PlanFocus?> focusOn(String id) async {
+    final levels = await ref.read(levelsProvider.future);
+    final repository = ref.read(floorPlanRepositoryProvider);
+    for (final l in levels) {
+      if (l.id == id) return PlanFocus(levelId: id, wholeLevel: true);
+      final p = await repository.fetchPlan(l.id);
+      final target = PlanFocus(
+        levelId: l.id,
+        seatId: p.seats.any((s) => s.id == id) ? id : null,
+        deskId: p.desks.any((s) => s.id == id) ? id : null,
+        officeId: p.offices.any((s) => s.id == id) ? id : null,
+      );
+      if (target.seatId != null || target.deskId != null || target.officeId != null) return target;
+    }
+    return null;
+  }
 }

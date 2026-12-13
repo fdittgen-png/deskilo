@@ -10,11 +10,10 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
-import '../../features/projects/project_store.dart';
-import 'data/demo_projects.dart';
 import 'data/company_lookup_repository.dart';
 import 'data/purchase_approval_reads.dart';
 import 'data/supplier_balance_repository.dart';
+import 'demo_space_ids.dart' show demoFreelancerSpaceId;
 import 'demo_space_pick.dart';
 import 'seed/demo_purchase_seed.dart';
 
@@ -35,11 +34,16 @@ List<Override> demoPurchasingOverrides(
 }) {
   final DemoSpaces<DemoPurchasing> all = spaces ?? DemoSpaces((_) => purchasing);
   return [
-    projectCommandProvider.overrideWith(demoProjects),
     // #4512 -- the business's expense categories, kept in memory
     expenseCategoryRepositoryProvider.overrideWith((ref) => InMemoryExpenseCategories()),
-    // #4529 -- the business's service categories, kept in memory
-    serviceCategoryRepositoryProvider.overrideWith((ref) => InMemoryServiceCategories.starter(demoOpenSpace(ref).id, const ['Desks', 'Rooms', 'Events'])),
+    // #4529 -- the business's service categories, kept in memory; the freelancer's are what its projects are grouped under
+    serviceCategoryRepositoryProvider.overrideWith((ref) {
+      final id = demoOpenSpace(ref).id;
+      return InMemoryServiceCategories.starter(
+        id,
+        id == demoFreelancerSpaceId ? const ['Consulting', 'Workshops', 'Training'] : const ['Desks', 'Rooms', 'Events'],
+      );
+    }),
     // #4532 -- the business's accounting export profiles, kept in memory
     accountingExportProfileRepositoryProvider.overrideWith((ref) => InMemoryAccountingExportProfiles.starter(demoOpenSpace(ref).id)),
     // #4533 -- the business's VAT filing profiles, kept in memory: one for its own country
@@ -56,9 +60,15 @@ List<Override> demoPurchasingOverrides(
       FakeCompanyLookupRepository(),
     ),
     purchaseRepositoryProvider.overrideWith((ref) {
+      // #4857 -- watched, so the repository and the lists read through it follow the viewer and their rights
+      final seesAll = ref.watch(maySeeAllPurchasesProvider);
+      final me = ref.watch(myMemberProvider).value?.id;
       final purchases = demoPickSpace(ref, all).purchases
-        ..mayDecide = (workspaceId) =>
-            ref.read(purchaseApprovalAccessProvider(workspaceId));
+        ..mayDecide = ((workspaceId) =>
+            ref.read(purchaseApprovalAccessProvider(workspaceId)))
+        // #4857 -- as the server's policy: all of them for finances or purchases rights, else the viewer's own (all
+        // until the viewer is known; the repository is built again once they are)
+        ..ownOnlyFor = () => seesAll || me == null ? null : me;
       return purchases;
     }),
     purchaseApprovalReadsProvider.overrideWith(

@@ -82,6 +82,8 @@ The direction is the dependency: `a -> b` means files in `a` import `b`. A pair 
 - `profile -> mcp`
 - `profile -> reservations`
 - `profile -> workspace`
+- `projects -> money`
+- `projects -> workspace`
 - `reservations -> calendar`
 - `reservations -> events`
 - `reservations -> money`

@@ -272,4 +272,61 @@ void main() {
     expect(x.session.offline.value.active, false);
     expect(x.session.state.value.problem, isNotNull);
   });
+
+  // #4939 -- a basket the offline sale cannot carry as it is never goes offline as something else: it waits for the connection
+  group('a basket that needs the connection (#4939)', () {
+    const lot = TillLot(id: 'lot-1', code: 'L1', quantity: '10');
+    final cases = <String, Future<void> Function(TillSession s)>{
+      'a deposit brought back': (s) => s.addReturn(itemId: 'bread', name: 'Baguette', unit: 'piece'),
+      'a discount': (s) => s.setPricing(0, discount: '10'),
+      'a price of its own': (s) => s.setPricing(0, price: '0.80', reason: 'stale'),
+      'a lot': (s) => s.setLot(0, lot),
+      'a named piece': (s) => s.addPiece(itemId: 'bread', name: 'Baguette', unit: 'piece', tag: 'P-1', twice: 'twice'),
+      'a customer': (s) => s.setCustomer(const TillCustomer(id: 'm-1', name: 'Ada')),
+      'a note': (s) => s.setNote('for the party'),
+    };
+    for (final MapEntry(key: what, value: change) in cases.entries) {
+      test('$what, when the pricing gets no answer: no charge, no sale, nothing kept; back online it is priced as it was', () async {
+        final x = await make();
+        await ring(x.session, bread);
+        expect(x.session.state.value.draft, isNotNull);
+        x.server.down = true;
+        await change(x.session);
+        final state = x.session.state.value;
+        expect(state.problem, isA<TillNeedsConnection>(), reason: what);
+        expect(state.draft, isNull, reason: 'nothing to pay');
+        expect(state.sold, isNull);
+        expect(x.session.offline.value.active, false, reason: 'the till does not sell this offline');
+        await x.session.payCash(1000);
+        expect(x.session.state.value.sold, isNull);
+        expect(x.queue.pendingCount, 0, reason: 'no sale is kept on the device');
+        final kept = x.session.state.value.lines;
+
+        x.server.down = false;
+        await x.session.retry();
+        expect(x.session.state.value.draft, isNotNull, reason: 'priced online, as it was');
+        expect(x.session.state.value.lines, kept);
+        expect(x.session.state.value.lines.any((l) => l.returned), what == 'a deposit brought back');
+      });
+    }
+
+    test('offline already, a line it cannot carry is refused by name and the basket stays; a plain sale still goes', () async {
+      final x = await make();
+      x.server.down = true;
+      await ring(x.session, bread);
+      expect(x.session.offline.value.active, true);
+      await x.session.setPricing(0, discount: '10');
+      expect(x.session.state.value.problem, isA<TillNeedsConnection>().having((p) => p.line, 'line', 'Baguette'));
+      expect(x.session.state.value.draft, isNull);
+      await x.session.payCash(500);
+      expect(x.queue.pendingCount, 0);
+      await x.session.setPricing(0);
+      expect(x.session.state.value.draft, isNotNull, reason: 'the plain line sells offline again');
+      await x.session.payCash(120);
+      expect(x.queue.pendingCount, 1);
+      x.server.down = false;
+      await x.session.reconnect();
+      expect(x.server.received, hasLength(1), reason: 'an ordinary cash sale is sent exactly once');
+    });
+  });
 }

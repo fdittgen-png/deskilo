@@ -66,6 +66,8 @@ begin
     'vat_rate_id', v_rate,
     'service_id', v_service,
     'item_id', case when v_supply = 'goods' then p_line ->> 'item_id' end,
-    'variant_id', case when v_supply = 'goods' then nullif(p_line ->> 'variant_id', '') end)));
+    'variant_id', case when v_supply = 'goods' then nullif(p_line ->> 'variant_id', '') end,
+    -- #4996: the line number as typed or given, kept as text; document_lines_numbered judges it
+    'line_no', nullif(btrim(coalesce(p_line ->> 'line_no', '')), ''))));
 end
 $function$

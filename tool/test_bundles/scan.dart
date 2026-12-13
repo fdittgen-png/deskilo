@@ -34,6 +34,16 @@ String? unbundleableReason(
   if (source.contains('HttpOverrides.global')) {
     return 'it sets HttpOverrides.global';
   }
+  if (source.contains('LeakTesting.enable()')) {
+    // #4974: it cannot be switched off, so every later file of the bundle is
+    // leak-tracked and its leaks are reported in this file's tearDownAll
+    return 'it enables leak tracking for the whole isolate';
+  }
+  // A widget test earlier in the same isolate installs the test binding,
+  // which answers every real HttpClient request with 400 (#4974).
+  if (source.contains('HttpServer.bind')) {
+    return 'it serves and calls real HTTP, which a test binding answers with 400';
+  }
   if (_binding.hasMatch(source)) {
     return 'it installs a test binding other than the default one';
   }

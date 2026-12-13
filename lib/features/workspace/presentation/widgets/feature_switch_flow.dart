@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../task_recorder/application/booking_observation.dart'
     show errorObservation;
 import '../../../task_recorder/domain/action_registry.dart';
@@ -53,26 +54,8 @@ Future<void> switchWorkspaceFeature(
     value: value,
     needsOptIn: (f) => featureNeedsOptIn(f, assessments: assessments),
   );
-  final alsoOn = plan.alsoOn;
-  if (plan.needsConsent.isNotEmpty &&
-      !await confirmExperimentalOptIn(
-        context,
-        [for (final f in plan.needsConsent) featureName(l10n, f)],
-        stages: [
-          for (final f in plan.needsConsent)
-            featureMaturityLabel(
-              l10n,
-              featureAssessmentOf(f, assessments: assessments).maturity,
-            ),
-        ],
-        alsoOn: [
-          for (final f in alsoOn)
-            if (f != feature) featureName(l10n, f),
-        ],
-      )) {
-    if (context.mounted) {
-      recordTaskStep(ref, RecorderActions.declineOptIn); // #1884
-    }
+  final the = (feature: feature, value: value, enabled: enabled, assessments: assessments);
+  if (!await _asked(context, plan, the, onDeclined: () => recordTaskStep(ref, RecorderActions.declineOptIn))) {
     return;
   }
   if (!context.mounted) return;
@@ -148,13 +131,85 @@ Future<void> switchWorkspaceFeature(
   recorded?.resolve(RecorderOutcomes.settingSaved);
   // Naming what else came on: a cascade nobody sees is a surprise the
   // next time they read the list.
-  if (value && alsoOn.isNotEmpty && context.mounted) {
+  if (value && plan.alsoOn.isNotEmpty && context.mounted) {
     AppSnack.info(
       context,
       l10n.featureAlsoEnabled(
-            alsoOn.map((f) => featureName(l10n, f)).join(', '),
+            plan.alsoOn.map((f) => featureName(l10n, f)).join(', '),
           ),
       replace: true,
     );
   }
+}
+
+/// #4876 -- before [feature] goes off, the switched-on features that need it
+/// are named, and the owner decides; true when nothing waits or they confirm.
+Future<bool> _confirmWaiting(
+  BuildContext context,
+  WorkspaceFeature feature,
+  Set<WorkspaceFeature> enabled,
+) async {
+  final waiting = [
+    for (final f in dependentFeatures(feature))
+      if (enabled.contains(f)) f,
+  ];
+  if (waiting.isEmpty) return true;
+  final l10n = context.l10n;
+  final names = waiting.map((f) => featureName(l10n, f)).join(', ');
+  final yes = await showAppDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      key: const ValueKey('feature-switch-off-dialog'),
+      title: Text(l10n.featureSwitchOffTitle(featureName(l10n, feature))),
+      content: Text(l10n.featureSwitchOffWaits(names)),
+      actions: [
+        TextButton(
+          key: const ValueKey('feature-switch-off-cancel'),
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+        ),
+        FilledButton(
+          key: const ValueKey('feature-switch-off-confirm'),
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(l10n.processSwitchOff),
+        ),
+      ],
+    ),
+  );
+  return yes ?? false;
+}
+
+/// The questions a switch asks before it writes: #4876 the switched-on features that wait when it goes off, and
+/// #1851 B the experimental features that need a yes when it goes on. True when the person said yes to each;
+/// [onDeclined] runs when the experimental opt-in is refused.
+Future<bool> _asked(
+  BuildContext context,
+  FeatureSwitchPlan plan,
+  ({
+    WorkspaceFeature feature,
+    bool value,
+    Set<WorkspaceFeature> enabled,
+    Map<WorkspaceFeature, FeatureAssessment> assessments,
+  }) the, {
+  required VoidCallback onDeclined,
+}) async {
+  final (:feature, :value, :enabled, :assessments) = the;
+  final l10n = context.l10n;
+  if (!value && !await _confirmWaiting(context, feature, enabled)) return false;
+  if (!context.mounted) return false;
+  if (plan.needsConsent.isEmpty) return true;
+  final yes = await confirmExperimentalOptIn(
+    context,
+    [for (final f in plan.needsConsent) featureName(l10n, f)],
+    stages: [
+      for (final f in plan.needsConsent)
+        featureMaturityLabel(l10n, featureAssessmentOf(f, assessments: assessments).maturity),
+    ],
+    alsoOn: [
+      for (final f in plan.alsoOn)
+        if (f != feature) featureName(l10n, f),
+    ],
+  );
+  if (!yes && context.mounted) onDeclined();
+  return yes;
 }

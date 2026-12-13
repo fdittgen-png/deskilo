@@ -65,9 +65,12 @@ class EInvoiceInboxSection extends ConsumerWidget {
     if (problem != null) {
       AppSnack.error(
         context,
-        problem.problem == InboundEInvoiceProblem.missingField
-            ? l10n.eInvoiceInboxMissingField(problem.field)
-            : l10n.eInvoiceInboxUnreadable,
+        switch (problem.problem) {
+          InboundEInvoiceProblem.missingField => l10n.eInvoiceInboxMissingField(problem.field),
+          InboundEInvoiceProblem.unknownCurrency => l10n.eInvoiceInboxUnknownCurrency, // #4938
+          InboundEInvoiceProblem.tooManyDecimals => l10n.eInvoiceInboxTooManyDecimals(problem.field),
+          InboundEInvoiceProblem.notXml || InboundEInvoiceProblem.unsupportedRoot => l10n.eInvoiceInboxUnreadable,
+        },
       );
       return;
     }

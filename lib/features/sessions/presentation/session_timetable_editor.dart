@@ -110,8 +110,8 @@ abstract final class TimetableEditor {
         onDispose: fields.dispose,
         validate: () => {
           if (int.tryParse(fields.text('weeksAhead')) case final n
-              when n == null || n < 1 || n > 52)
-            'weeksAhead': l10n.sessionTimetableWeeksRange,
+              when n == null || n < TimetableLimits.minWeeksAhead || n > TimetableLimits.maxWeeksAhead)
+            'weeksAhead': l10n.sessionTimetableWeeksRange('${TimetableLimits.minWeeksAhead}', '${TimetableLimits.maxWeeksAhead}'),
         },
         onSubmit: () async {
           final ok = await ref
@@ -145,7 +145,7 @@ abstract final class TimetableEditor {
   }) async {
     final l10n = context.l10n;
     final today = ref.read(businessDayProvider);
-    final draft = TimetableSheetDraft.of(held, today);
+    final draft = TimetableSheetDraft.of(held, today, dayStartMinute: timetableDayStart(ref));
     if (held == null && at != null) {
       draft
         ..weekday = at.weekday

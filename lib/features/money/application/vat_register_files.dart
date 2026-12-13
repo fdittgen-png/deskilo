@@ -122,6 +122,7 @@ class VatRegisterFiles {
           RegisterProblem.unmappedAmount => VatFilingFileProblem.unmappedBox,
           RegisterProblem.exoneratedByImmediateSupply =>
             VatFilingFileProblem.exoneratedBySii,
+          RegisterProblem.currency => VatFilingFileProblem.currency, // #4938
         }),
         st,
       );

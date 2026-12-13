@@ -133,7 +133,7 @@ class QuoteLinesCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(line.description),
+                      Text(numberedLineText(line)),
                       Text(
                         quoteLineText(l10n, appFormatOf(context), line, shown.totals?.currency ?? appFormatOf(context).currencyCode),
                         style: quiet,

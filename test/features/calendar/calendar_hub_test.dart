@@ -64,6 +64,9 @@ void main() {
     expect(find.byKey(const ValueKey('calendar-item-r1')), findsOneWidget);
     expect(find.byKey(const ValueKey('calendar-item-m1')), findsNothing);
     expect(find.text('Me · Bookings'), findsOneWidget);
+    // Below the resource agenda and project row (#5004, #5006): scrolled in.
+    await tester.ensureVisible(find.byKey(const ValueKey('calendar-reset-filters')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('calendar-reset-filters')));
     await tester.pumpAndSettle();
     expect(r.calendar.queries.last.kinds, isNull);
@@ -94,6 +97,10 @@ void main() {
       (tester) async {
     final r = await pumpHub(tester);
     // #4021 — the kinds sit in the Filters sheet.
+    // The resource agenda and project row sit above the filters now (#5004,
+    // #5006): on a phone the capped controls scroll them into view first.
+    await tester.ensureVisible(find.byKey(const ValueKey('calendar-filters')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('calendar-filters')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('calendar-kind-payment')));
@@ -114,6 +121,10 @@ void main() {
     final r = await pumpHub(tester);
     r.calendar.locked = {CalendarKind.message};
     // #4021 — the kinds sit in the Filters sheet.
+    // The resource agenda and project row sit above the filters now (#5004,
+    // #5006): on a phone the capped controls scroll them into view first.
+    await tester.ensureVisible(find.byKey(const ValueKey('calendar-filters')));
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('calendar-filters')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('calendar-kind-message')));

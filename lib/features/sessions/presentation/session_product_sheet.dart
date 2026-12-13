@@ -3,6 +3,9 @@
 // #3633 (studio S4, PR 4) -- the sheet of a session product: what it is, what it gives (its sessions and days, or a
 // membership's quota), its price, the service categories it covers and the till item it is sold as. It checks the table's
 // rules before it saves (SessionProductRules); the server checks them again.
+//
+// #4803 -- a new product starts from the business's own catalogue: the sessions and days of its first active pass by name, the
+// quota of its first active membership that has one. A business with none yet starts with the fields empty: the sheet asks.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,7 +39,12 @@ abstract final class SessionProductSheet {
   ) async {
     final l10n = context.l10n;
     final commands = ref.read(sessionProductCommandsProvider);
-    final form = _ProductForm(product, currency: product?.currency ?? currency, locale: appFormatOf(context).locale);
+    final form = _ProductForm(
+      product,
+      currency: product?.currency ?? currency,
+      locale: appFormatOf(context).locale,
+      like: SessionProductRules.like(ref.read(sessionProductsProvider(workspaceId)).value ?? const []), // empty-ok: unread, the fields start empty and the sheet asks
+    );
     await showScopedFormSheet(
       context,
       (ref) => AppFormSheet(
@@ -58,16 +66,16 @@ abstract final class SessionProductSheet {
 
 /// What the sheet holds while it is open.
 class _ProductForm {
-  _ProductForm(SessionProduct? product, {required this.currency, required this.locale})
+  _ProductForm(SessionProduct? product, {required this.currency, required this.locale, required SessionProductLike like})
     : kind = product?.kind ?? SessionProductKind.sessionPass,
       period = product?.quotaPeriod,
       categories = {...?product?.categoryIds},
       item = product?.catalogueItemId,
       fields = FormControllers({
         'productName': product?.name ?? '',
-        'productSessions': '${product?.sessions ?? 10}',
-        'productValidity': '${product?.validityDays ?? 180}',
-        'productQuota': '${product?.quota ?? 2}',
+        'productSessions': '${product?.sessions ?? like.sessions ?? ''}',
+        'productValidity': '${product?.validityDays ?? like.validityDays ?? ''}',
+        'productQuota': '${product?.quota ?? like.quota ?? ''}',
         'productPrice': product == null ? '' : amountInputText(product.priceMinor, currency: product.currency, locale: locale),
       });
 

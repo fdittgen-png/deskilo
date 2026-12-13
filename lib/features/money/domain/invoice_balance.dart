@@ -36,6 +36,10 @@ enum InvoiceLifecycle {
 
   /// Tagged erroneous (0061); a replacement may carry the corrected data.
   erroneous,
+
+  /// #4959 -- matched under a resolution this app does not know (a newer server): neither paid nor owing a figure it
+  /// could only invent. Its remainder is unknown, nothing is collected or reminded, until it is verified.
+  unverified,
 }
 
 InvoiceLifecycle invoiceLifecycleOf(Invoice invoice, InvoiceMatch? match) {
@@ -48,11 +52,11 @@ InvoiceLifecycle invoiceLifecycleOf(Invoice invoice, InvoiceMatch? match) {
       match.writeoffAt == null
           ? InvoiceLifecycle.partiallyPaid
           : InvoiceLifecycle.remainderCancelled,
-    // A resolution this app does not know reads as a standing match.
     MatchResolution.exact ||
     MatchResolution.overCreditNote ||
-    MatchResolution.overForced ||
-    MatchResolution.unknown => InvoiceLifecycle.paid,
+    MatchResolution.overForced => InvoiceLifecycle.paid,
+    // #4959 -- a resolution this app does not know is not read as paid: awaiting verification.
+    MatchResolution.unknown => InvoiceLifecycle.unverified,
   };
 }
 
@@ -67,6 +71,7 @@ class InvoiceBalance {
     required this.paidCents,
     required this.creditedCents,
     required this.remainingCents,
+    this.remainingUnknown = false,
   });
 
   final int totalCents;
@@ -78,10 +83,14 @@ class InvoiceBalance {
   final int creditedCents;
   final int remainingCents;
 
+  /// #4959 -- matched under a resolution this app does not know: what remains is not known (never 0, never invented);
+  /// [remainingCents] is 0 so nothing is collected or reminded until it is verified.
+  final bool remainingUnknown;
+
   /// Something was paid or credited and something is still left: the
   /// reader is shown what was paid and what remains, not only the total.
   bool get showsRemainder =>
-      totalCents > 0 && remainingCents != 0 && (paidCents > 0 || creditedCents > 0);
+      remainingUnknown || totalCents > 0 && remainingCents != 0 && (paidCents > 0 || creditedCents > 0);
 
   /// #4892 — a payment or a credit changed what is owed: a printed document
   /// states the total, what was credited and paid, and what remains, a zero
@@ -121,6 +130,7 @@ InvoiceBalance invoiceBalanceOf(
     paidCents: paid,
     creditedCents: credited,
     remainingCents: invoice.totalCents > 0 && owed < 0 ? 0 : owed,
+    remainingUnknown: lifecycle == InvoiceLifecycle.unverified,
   );
 }
 
@@ -129,7 +139,7 @@ InvoiceBalance invoiceBalanceOf(
 /// invoice covers the month, what that invoice still owes; before, the
 /// statement's own ledger balance.
 int monthBalanceCents(int statementBalanceCents, PeriodSettlement? settlement) =>
-    settlement == null ? statementBalanceCents : -settlement.balance.remainingCents;
+    settlement == null ? statementBalanceCents : -settlement.monthRemainingCents;
 
 /// How one billing PERIOD stands once an invoice covers it (#510): the
 /// covering document, its lifecycle, and its [InvoiceBalance].
@@ -138,11 +148,16 @@ typedef PeriodSettlement = ({
   InvoiceMatch? match,
   InvoiceLifecycle lifecycle,
   InvoiceBalance balance,
+
+  /// #4957 -- what EVERY effective document of the month still owes (an April subscription unpaid beside a paid April
+  /// usage still owes the subscription): the month's balance, while [invoice] is the latest document shown.
+  int monthRemainingCents,
 });
 
 /// The settlement of [period], or null while no invoice covers it (the
 /// raw ledger balance stays authoritative then). Voided and replaced
-/// documents don't count; if several cover the month, the latest wins.
+/// documents don't count; if several cover the month, the latest is the one shown, and the month's balance is what all
+/// of them still owe (#4957: [PeriodSettlement.monthRemainingCents]).
 ///
 /// This is the member-side twin of the hub's open list: once the month
 /// is INVOICED the debt lives on the document — the payment that
@@ -156,6 +171,7 @@ PeriodSettlement? settlementOfPeriod(
 ) {
   final replaced = {for (final i in invoices) ?i.replacesInvoiceId};
   Invoice? covering;
+  var remaining = 0;
   for (final invoice in invoices) {
     // The member filter matters for ADMINS: their RLS scope holds the
     // whole workspace's archive, but their own bill must only ever
@@ -169,6 +185,10 @@ PeriodSettlement? settlementOfPeriod(
     if (covering == null || invoice.issuedAt.isAfter(covering.issuedAt)) {
       covering = invoice;
     }
+    // A credit note linked to an invoice is already subtracted from it (invoiceBalanceOf): counted once.
+    if (invoice.creditOfInvoiceId == null) {
+      remaining += invoiceBalanceOf(invoice, matches[invoice.id], all: invoices).remainingCents;
+    }
   }
   if (covering == null) return null;
   final match = matches[covering.id];
@@ -177,5 +197,6 @@ PeriodSettlement? settlementOfPeriod(
     match: match,
     lifecycle: invoiceLifecycleOf(covering, match),
     balance: invoiceBalanceOf(covering, match, all: invoices),
+    monthRemainingCents: remaining,
   );
 }

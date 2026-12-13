@@ -3,9 +3,6 @@
 // #3631 (studio S2) -- Master data › Timetable: the weekly classes by day, how many weeks ahead their sessions are made, and
 // the sheet that adds or changes an entry (session_timetable_editor.dart). Whoever manages the services adds an entry,
 // changes it, retires it (its sessions nobody booked go with it) and brings it back.
-import 'package:deskilo/features/reservations/presentation/resource_agenda.dart';
-import '../../../core/time/clock.dart';
-import '../../../core/time/workspace_time.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -17,6 +14,9 @@ import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/time/business_calendar.dart';
+import '../../../core/time/clock.dart';
+
 import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
@@ -34,7 +34,10 @@ import 'session_timetable_editor.dart';
 const double _boardMinWidth = 720;
 
 class SessionTimetableScreen extends ConsumerWidget {
-  const SessionTimetableScreen({super.key});
+  const SessionTimetableScreen({super.key, this.agenda});
+
+  /// The day's agenda of the places and rooms, given by the app (it reads the bookings, which this feature does not).
+  final Widget Function(DateTime day)? agenda;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -52,11 +55,12 @@ class SessionTimetableScreen extends ConsumerWidget {
             title: PageTitle(l10n.sessionTimetableTitle),
             actions: [
               IconButton(
+                key: const ValueKey('session-timetable-calendar'),
                 icon: const Icon(Icons.calendar_month),
                 tooltip: l10n.sessionTimetableTitle,
-                onPressed: () => context.go('/calendar?board=sessions'),
+                onPressed: () => context.go(Routes.calendarSessions),
               ),
-              ResourceAgenda(WorkspaceTime.dateOf(ref.watch(clockProvider).now()), compact: true),
+              if (agenda case final agenda?) agenda(_today(ref)),
               if (workspace != null) ClassDirectoryButton(workspace: workspace.id),
               HelpDot(l10n.sessionTimetableTitle, anchor: HelpAnchor.sessionTimetable),
             ],
@@ -284,3 +288,6 @@ class _Entries extends ConsumerWidget {
     );
   }
 }
+
+/// Today on the business's calendar, from its context; UTC's until it is read.
+DateTime _today(WidgetRef ref) => businessDayOf(ref.watch(businessCalendarProvider), ref.watch(clockProvider).now());

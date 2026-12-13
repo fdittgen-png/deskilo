@@ -1,0 +1,253 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The projects editor files what was typed, as the server takes it: a new
+// project with its customer and limits (then open), an entry on the open
+// project, and a scheduled event turned into time under the event's id. A
+// field that breaks a rule says so under itself and nothing is sent; a
+// refusal of the server keeps the sheet open with what was typed. The category
+// is picked from the business's service categories; a failed read says so
+// through the shared failure view, and Try again reads them again.
+import 'package:deskilo/features/money/domain/service_category.dart';
+import 'package:deskilo/features/money/providers/service_category_providers.dart';
+import 'package:deskilo/features/projects/presentation/projects_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'projects_fixture.dart';
+
+const _screen = ProjectsScreen(workspaceId: ws);
+
+Future<void> _tap(WidgetTester tester, String key) async {
+  await tester.tap(find.byKey(ValueKey(key)));
+  await settle(tester);
+}
+
+Future<void> _type(WidgetTester tester, String field, String text) =>
+    tester.enterText(
+      find.descendant(
+        of: find.byKey(ValueKey('project-field-$field')),
+        matching: find.byType(TextField),
+      ),
+      text,
+    );
+
+Future<void> _pick(WidgetTester tester, String field, String choice) async {
+  await _tap(tester, 'project-field-$field');
+  await tester.tap(find.text(choice).last);
+  await settle(tester);
+}
+
+void main() {
+  testWidgets('a new project is checked, filed and opened; a refusal keeps '
+      'the sheet open', (tester) async {
+    final door = FakeProjectDoor(projects: []);
+    await pumpProjects(tester, _screen, door);
+    await _tap(tester, 'projects-new');
+
+    await _tap(tester, 'project-editor-save');
+    expect(find.text(en.projectsRequired), findsOneWidget);
+    expect(find.text(en.projectsChooseCategory), findsOneWidget);
+    expect(find.text(en.projectsChooseCustomer), findsOneWidget);
+    expect(door.callsOf('create'), isEmpty);
+
+    await _type(tester, 'label', 'Website');
+    await _pick(tester, 'category', 'Design');
+    await _pick(tester, 'customer', 'Atelier Lumi');
+    await _type(tester, 'budget', '12,5');
+    await _type(tester, 'duration', '40');
+
+    door.refused.add('create');
+    await _tap(tester, 'project-editor-save');
+    expect(find.byKey(const ValueKey('form-sheet-error')), findsOneWidget);
+    expect(find.text(en.projectsChangeRefused), findsOneWidget);
+
+    door.refused.clear();
+    await _tap(tester, 'project-editor-save');
+    final filed = door.callsOf('create').last.$2;
+    expect(filed['title'], 'Website');
+    expect(filed['category_id'], designCategory);
+    expect(filed['category'], 'Design');
+    expect(filed['customer'], 'c-1');
+    expect(filed['budget'], '12.5');
+    expect(filed['hours'], 40);
+    expect(filed['ends'], isNull);
+    expect(find.byKey(const ValueKey('project-editor-save')), findsNothing);
+  });
+
+  testWidgets('the category picker lists the service categories', (
+    tester,
+  ) async {
+    await pumpProjects(tester, _screen, FakeProjectDoor(projects: []));
+    await _tap(tester, 'projects-new');
+    expect(find.byKey(const ValueKey('read-failure')), findsNothing);
+    await _tap(tester, 'project-field-category');
+    expect(find.text('Design'), findsWidgets);
+    expect(find.text('Review'), findsWidgets);
+    await tester.tap(find.text('Review').last);
+    await settle(tester);
+  });
+
+  testWidgets('a failed read of the service categories shows its failure, '
+      'and Try again reads them again', (tester) async {
+    final categories = _FailingCategories();
+    await pumpProjects(
+      tester,
+      _screen,
+      FakeProjectDoor(projects: []),
+      serviceCategories: categories,
+    );
+    await _tap(tester, 'projects-new');
+    expect(find.byKey(const ValueKey('read-failure')), findsOneWidget);
+    expect(find.text(en.readStateFailed), findsOneWidget);
+
+    categories.failing = false;
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('service-categories-retry')),
+    );
+    await _tap(tester, 'service-categories-retry');
+    expect(find.byKey(const ValueKey('read-failure')), findsNothing);
+    await _tap(tester, 'project-field-category');
+    expect(find.text('Review'), findsWidgets);
+  });
+
+  testWidgets('a length in weeks gives the project its last day', (
+    tester,
+  ) async {
+    final door = FakeProjectDoor(projects: []);
+    await pumpProjects(
+      tester,
+      ProjectsScreen(workspaceId: ws, day: DateTime(2026, 12, 7)),
+      door,
+    );
+    await _tap(tester, 'projects-new');
+    await _type(tester, 'label', 'Audit');
+    await _pick(tester, 'category', 'Review');
+    await _pick(tester, 'customer', 'Atelier Lumi');
+    await _pick(tester, 'unit', en.projectsUnitWeeks);
+    await _type(tester, 'duration', '2');
+    await _tap(tester, 'project-editor-save');
+
+    final filed = door.callsOf('create').single.$2;
+    expect(filed['starts'], '2026-12-07');
+    expect(filed['ends'], '2026-12-20');
+    expect(filed['hours'], isNull);
+  });
+
+  testWidgets('time on the open project is filed with its price; a wrong '
+      'amount is said under its field', (tester) async {
+    final door = FakeProjectDoor();
+    await pumpProjects(
+      tester,
+      ProjectsScreen(workspaceId: ws, day: DateTime(2026, 12, 12)),
+      door,
+    );
+    await tester.tap(find.byKey(const ValueKey('project-p-1')));
+    await settle(tester);
+    await _tap(tester, 'project-add-time');
+
+    await _type(tester, 'label', 'Design');
+    await _type(tester, 'minutes', '0');
+    await _type(tester, 'sell', '80.123');
+    await _tap(tester, 'project-editor-save');
+    expect(find.text(en.projectsWholeNumber), findsOneWidget);
+    expect(find.text(en.projectsAmount), findsOneWidget);
+    expect(door.callsOf('add'), isEmpty);
+
+    await _type(tester, 'minutes', '90');
+    await _type(tester, 'sell', '80');
+    await _tap(tester, 'project-editor-save');
+    final filed = door.callsOf('add').single.$2;
+    expect(filed['kind'], 'Time');
+    expect(filed['project'], 'p-1');
+    expect(filed['day'], '2026-12-12');
+    expect(filed['minutes'], 90);
+    expect(filed['sell'], '80');
+    expect(filed['supplier'], isNull);
+    expect(filed['at_time'], isNull);
+  });
+
+  testWidgets('a purchase needs its supplier and the supplier\'s price', (
+    tester,
+  ) async {
+    final door = FakeProjectDoor();
+    await pumpProjects(
+      tester,
+      ProjectsScreen(workspaceId: ws, day: DateTime(2026, 12, 12)),
+      door,
+    );
+    await tester.tap(find.byKey(const ValueKey('project-p-1')));
+    await settle(tester);
+    await _tap(tester, 'project-add-purchase');
+
+    await _type(tester, 'label', 'Fonts');
+    await _tap(tester, 'project-editor-save');
+    expect(find.text(en.projectsChooseSupplier), findsOneWidget);
+
+    await _pick(tester, 'supplier', 'Studio Nord');
+    await _type(tester, 'cost', '30');
+    await _tap(tester, 'project-editor-save');
+    final filed = door.callsOf('add').single.$2;
+    expect(filed['kind'], 'Purchase');
+    expect(filed['supplier'], 's-1');
+    expect(filed['cost'], '30');
+    expect(filed['minutes'], 1);
+  });
+
+  testWidgets('a scheduled event needs a project and a start time', (
+    tester,
+  ) async {
+    final door = FakeProjectDoor();
+    await pumpProjects(tester, _screen, door);
+    await _tap(tester, 'projects-schedule-event');
+
+    await _type(tester, 'label', 'Kickoff');
+    await _type(tester, 'minutes', '30');
+    await _tap(tester, 'project-editor-save');
+    expect(find.text(en.projectsChooseProject), findsOneWidget);
+    expect(find.byKey(const ValueKey('project-time-problem')), findsOneWidget);
+    expect(door.callsOf('add'), isEmpty);
+  });
+
+  testWidgets('Log as billable time turns the event into time under its id', (
+    tester,
+  ) async {
+    final door = FakeProjectDoor(
+      entries: [
+        entry(
+          'e-1',
+          'Event',
+          label: 'Kickoff',
+          minutes: 30,
+          sell: null,
+          atTime: '2026-12-12T09:00:00Z',
+        ),
+      ],
+    );
+    await pumpProjects(tester, _screen, door);
+    await tester.tap(find.byKey(const ValueKey('project-p-1')));
+    await settle(tester);
+    await _tap(tester, 'project-entry-log-e-1');
+
+    await _type(tester, 'sell', '60');
+    await _tap(tester, 'project-editor-save');
+    final filed = door.callsOf('convert').single.$2;
+    expect(filed['id'], 'e-1');
+    expect(filed['kind'], 'Time');
+    expect(filed['label'], 'Kickoff');
+    expect(filed['minutes'], 30);
+    expect(filed['day'], '2026-12-12');
+    expect(filed['at_time'], isNotNull);
+    expect(door.callsOf('add'), isEmpty);
+  });
+}
+
+/// Service categories whose read fails until [failing] is cleared.
+class _FailingCategories extends InMemoryServiceCategories {
+  _FailingCategories() : super.starter(ws, const ['Design', 'Review']);
+
+  bool failing = true;
+
+  @override
+  Future<List<ServiceCategory>> categories(String workspaceId) async =>
+      failing ? throw StateError('categories unread') : super.categories(workspaceId);
+}

@@ -20,6 +20,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/record_row_action.dart';
 
 const _ws = 'ws-1';
 const _where = 'security.badge_signin_where';
@@ -158,14 +159,13 @@ void main() {
     await tester.tap(_key('kiosk-enrol'));
     await tester.pumpAndSettle();
     final id = (await pumped.store.read())!.deviceId;
-    await tester.tap(_key('kiosk-device-revoke-$id'));
-    await tester.pumpAndSettle();
+    await tapRowAction(tester, 'kiosk-device', 'revoke', id);
     await tester.tap(_key('kiosk-revoke-confirm'));
     await tester.pumpAndSettle();
     expect(await pumped.store.read(), isNull);
     expect(
-      _key('kiosk-device-revoke-$id'),
-      findsNothing,
+      await rowOffers(tester, 'kiosk-device', 'revoke', id),
+      isFalse,
       reason: 'revoked: nothing to revoke',
     );
     expect(
@@ -179,10 +179,10 @@ void main() {
     tester,
   ) async {
     await _pump(tester, _Devices(failReads: 1));
-    expect(_key('kiosk-devices-failed'), findsOneWidget);
+    expect(_key('records-failed'), findsOneWidget); // #4795 -- the records table says it
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
-    expect(_key('kiosk-devices-failed'), findsNothing);
+    expect(_key('records-failed'), findsNothing);
     expect(
       _key('kiosk-device-${DemoKioskDevices.frontDeskId}'),
       findsOneWidget,

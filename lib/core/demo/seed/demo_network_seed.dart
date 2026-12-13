@@ -95,7 +95,7 @@ const _demoNeighbourHalles = PublicWorkspace(
 );
 
 const _demoSpaceDescription =
-    'Eight desks and a meeting room above the market '
+    'Six desks and a meeting room above the market '
     'square. Day passes, carnets and monthly memberships.';
 // The carnets are the ones the space sells (`seedDemoCarnets`); the
 // monthly fees rise every January of the history, so none is quoted.
@@ -323,7 +323,7 @@ FakeMessengerRepository demoMessenger(
         userId: 'user-4',
         name: 'Dov Meir',
         body:
-            'Hello! I applied to join last week. Could I come by on '
+            'Hello! I applied to join a few weeks ago. Could I come by on '
             'Thursday to see the desks before you decide?',
       ),
     )
@@ -335,6 +335,19 @@ FakeMessengerRepository demoMessenger(
       HostRosterEntry(name: demoCast.first.name, role: 'owner'),
     ]
     ..roster[_demoNeighbourQuai.id] = _demoQuaiHosts
+    ..spaceNames.addAll({
+      'ws-1': demoSpaceName,
+      _demoNeighbourQuai.id: _demoNeighbourQuai.name,
+      _demoNeighbourPractice.id: _demoNeighbourPractice.name,
+    })
+    // #4845 -- the guide's promise: write to the hosts, and the demo answers.
+    ..inquiryAnswers[_demoNeighbourQuai.id] = (
+      host: _demoQuaiHosts.first.name,
+      body:
+          'Hello, and thank you for writing! A desk is free whenever you '
+          'like: come by at 9:00 and ask for Inès.',
+    )
+    ..seesRequests = (actingMember == null ? null : () => hosts.contains(actingMember()))
     // #3554 — La Fabrique des Halles takes no inquiries: nobody is listed
     // (0760). Cabinet Garrigue's owner answers hers.
     ..roster[_demoNeighbourPractice.id] = const [
@@ -363,16 +376,10 @@ FakeMessengerRepository demoMessenger(
         createdAt: asked,
       ),
     ]
-    // Ada's unread conversations in each of her spaces, as Me lists them:
-    // each space's card on Me › Home counts its own.
+    // Ada's unread conversation in Leipzig, as Me lists it: each space's
+    // card on Me › Home counts its own. The Atelier's rows are read from
+    // its conversations (#4839, liveInboxRows).
     ..inboxRows.addAll([
-      _spaceRow(
-        ('ws-1', demoSpaceName),
-        'demo-conv-bruno',
-        demoCast[1].name,
-        'Thank you! I will bring the coffee.',
-        now.subtract(const Duration(hours: 2)),
-      ),
       _spaceRow(
         (demoSecondSpaceId, demoSecondSpaceName),
         'de-conv-jonas',

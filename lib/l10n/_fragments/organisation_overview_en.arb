@@ -94,5 +94,9 @@
         "type": "String"
       }
     }
+  },
+  "organisationOverviewUnknown": "unknown",
+  "@organisationOverviewUnknown": {
+    "description": "#4938: an amount of a currency total the server did not give, in place of the figure"
   }
 }

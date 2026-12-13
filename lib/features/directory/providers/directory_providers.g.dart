@@ -463,6 +463,95 @@ final class PublicWorkspaceDetailFamily extends $Family
   String toString() => r'publicWorkspaceDetailProvider';
 }
 
+/// #4992 -- the place an address names (its source and id): found, no longer listed, or on a source the directory no
+/// longer names. The address carries no key; the source's is found among the directory's sources.
+
+@ProviderFor(placeAtAddress)
+final placeAtAddressProvider = PlaceAtAddressFamily._();
+
+/// #4992 -- the place an address names (its source and id): found, no longer listed, or on a source the directory no
+/// longer names. The address carries no key; the source's is found among the directory's sources.
+
+final class PlaceAtAddressProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<PlaceAtAddress>,
+          PlaceAtAddress,
+          FutureOr<PlaceAtAddress>
+        >
+    with $FutureModifier<PlaceAtAddress>, $FutureProvider<PlaceAtAddress> {
+  /// #4992 -- the place an address names (its source and id): found, no longer listed, or on a source the directory no
+  /// longer names. The address carries no key; the source's is found among the directory's sources.
+  PlaceAtAddressProvider._({
+    required PlaceAtAddressFamily super.from,
+    required (String, String) super.argument,
+  }) : super(
+         retry: null,
+         name: r'placeAtAddressProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$placeAtAddressHash();
+
+  @override
+  String toString() {
+    return r'placeAtAddressProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<PlaceAtAddress> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<PlaceAtAddress> create(Ref ref) {
+    final argument = this.argument as (String, String);
+    return placeAtAddress(ref, argument.$1, argument.$2);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is PlaceAtAddressProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$placeAtAddressHash() => r'c831f9b021dbd7376c993bec840afdd84af259df';
+
+/// #4992 -- the place an address names (its source and id): found, no longer listed, or on a source the directory no
+/// longer names. The address carries no key; the source's is found among the directory's sources.
+
+final class PlaceAtAddressFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<PlaceAtAddress>, (String, String)> {
+  PlaceAtAddressFamily._()
+    : super(
+        retry: null,
+        name: r'placeAtAddressProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// #4992 -- the place an address names (its source and id): found, no longer listed, or on a source the directory no
+  /// longer names. The address carries no key; the source's is found among the directory's sources.
+
+  PlaceAtAddressProvider call(String source, String id) =>
+      PlaceAtAddressProvider._(argument: (source, id), from: this);
+
+  @override
+  String toString() => r'placeAtAddressProvider';
+}
+
 @ProviderFor(accountContactRepository)
 final accountContactRepositoryProvider = AccountContactRepositoryFamily._();
 

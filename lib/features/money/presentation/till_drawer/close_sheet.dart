@@ -4,6 +4,11 @@
 // denomination; when the business counts blind the expected cash is not given until the count is made, so the difference
 // and its reason are asked for when the server says the count differs. Someone who may see the finances sees the expected
 // cash and the difference as they type. The figures of the close are shown after it.
+//
+// #4961 -- cash this device sold offline in the session and has not sent is not in the expected cash yet: the sheet says so,
+// sends it on request and reads the expected cash again, and a difference it explains is said to be that cash. While such
+// sales wait the session is closed only by a manager, who closes it anyway; the sales then stay on the device for a manager.
+// The sheet speaks of this device only: another device of the session keeps its own.
 import 'package:flutter/material.dart';
 
 import '../../../../core/help/help_anchors.dart';
@@ -25,6 +30,21 @@ import 'cash_reasons_missing.dart';
 import 'drawer_inputs.dart';
 import 'drawer_text.dart';
 
+/// #4961 -- the cash of the session this device sold offline and has not sent. [unreadable]: the device's offline state cannot
+/// be read, so what it holds is not known.
+class UnsentCash {
+  const UnsentCash({this.count = 0, this.minor = 0, this.unreadable = false});
+
+  final int count;
+  final int minor;
+  final bool unreadable;
+
+  bool get any => count > 0 || unreadable;
+}
+
+/// What sending the unsent cash came to: the expected cash read again, and what still waits.
+typedef UnsentSent = ({DrawerCash? expected, UnsentCash unsent});
+
 /// What the close sheet is opened over: the session, its till, how the business counts and what the server gave as expected
 /// (null while the count is blind).
 class CloseSheetInput {
@@ -36,7 +56,19 @@ class CloseSheetInput {
     required this.expected,
     this.values = const [],
     this.reasons = const [],
+    this.unsent = const UnsentCash(),
+    this.sendUnsent,
+    this.mayCloseAnyway = false,
   });
+
+  /// #4961 -- what this device sold offline in the session and has not sent.
+  final UnsentCash unsent;
+
+  /// Sends it; null when this device does not sell offline.
+  final Future<UnsentSent> Function()? sendUnsent;
+
+  /// Whether this person may close while it waits (a manager).
+  final bool mayCloseAnyway;
 
   /// #4514 -- the business's cash reasons; a difference is closed with an active count-difference one.
   final List<CashReason> reasons;
@@ -58,6 +90,9 @@ Future<DrawerClosed?> showCloseTillSheet(BuildContext context, TillDrawerCommand
   return done ? form.closed : null;
 }
 
+/// The form error of a close with cash payments still to send.
+const _unsentKey = 'unsent';
+
 /// The state and the words of one close: what is typed, what it means, and what the server answered.
 class _CloseForm {
   _CloseForm(this._context, this._commands, this._input)
@@ -76,13 +111,18 @@ class _CloseForm {
   bool _askReason = false;
   String? _reason;
   VoidCallback _refreshSheet = () {};
+  late DrawerCash? _expected = _input.expected;
+  late UnsentCash _unsent = _input.unsent;
+  bool _anyway = false;
+  bool _sending = false;
+  bool _stillWaiting = false;
 
   String get _currency => _input.currency;
   int? _read(String key) => _format.readAmount(_fields.text(key), currency: _currency, allowNegative: true).minor; // #4820 a sign typed is refused in words by the rules
   Denominations? _counted() => _input.byDenomination ? _rows.read(_context) : null;
   int? _countedMinor() => _input.byDenomination ? _counted()?.totalMinor : _read('counted');
   int? _bankedMinor() => _fields.text('banked').isEmpty ? null : _read('banked');
-  int? get _known => _input.expected?.expectedMinor;
+  int? get _known => _expected?.expectedMinor;
   bool get _differs {
     final c = _countedMinor();
     final e = _known;
@@ -105,7 +145,12 @@ class _CloseForm {
     },
   );
 
-  Map<String, String> _validate() => drawerFieldErrors(
+  Map<String, String> _validate() => {
+    ..._countErrors(),
+    if (_unsent.any && !_anyway) _unsentKey: _l10n.tillDrawerUnsentFirst,
+  };
+
+  Map<String, String> _countErrors() => drawerFieldErrors(
     _l10n,
     checkClose(
       countedMinor: _countedMinor(),
@@ -121,6 +166,9 @@ class _CloseForm {
     final count = _countedMinor()!;
     final reason = _reason ?? '';
     final denominations = _counted();
+    if (_unsent.any) {
+      TraceLogger.instance.warn('money', 'a drawer is closed by a manager while this device holds offline sales of it not sent');
+    }
     try {
       closed = await _commands.closeSession(
         requestId: _intent.idFor('${_input.session.id}|$count|${denominations?.toJson()}|$reason|${_bankedMinor()}'),
@@ -144,11 +192,17 @@ class _CloseForm {
     final difference = counted != null && known != null ? counted - known : null;
     final money = _format.moneyIn(_currency);
     return [
-      if (_input.expected != null) ..._expectedLines(context, _input.expected!),
+      if (_expected != null) ..._expectedLines(context, _expected!),
+      if (_unsent.any) ..._unsentLines(context),
       _countField(refresh),
       if (difference != null) ...[
         const FormGap.small(),
         Text(_l10n.tillDrawerDifferenceLive(money.formatMinor(difference)), key: const ValueKey('drawer-close-difference')),
+        if (difference > 0 && _unsent.minor > 0)
+          Text(
+            _l10n.tillDrawerUnsentExplains(money.formatMinor(difference < _unsent.minor ? difference : _unsent.minor)),
+            key: const ValueKey('drawer-close-unsent-explains'),
+          ),
       ],
       if (_askReason || _differs) ..._reasonField(),
       const FormGap(),
@@ -162,6 +216,57 @@ class _CloseForm {
         allowNegative: false,
       ),
     ];
+  }
+
+  /// #4961 -- the cash this device holds of the session and has not sent, how to send it, and the manager's way past it.
+  List<Widget> _unsentLines(BuildContext context) {
+    final money = _format.moneyIn(_currency);
+    final error = Theme.of(context).colorScheme.error;
+    return [
+      Text(
+        _unsent.unreadable ? _l10n.tillDrawerUnsentUnknown : _l10n.tillDrawerUnsent(_unsent.count, money.formatMinor(_unsent.minor)),
+        key: const ValueKey('drawer-close-unsent'),
+      ),
+      if (_stillWaiting) Text(_l10n.tillDrawerUnsentStill, key: const ValueKey('drawer-close-unsent-still'), style: TextStyle(color: error)),
+      if (_input.sendUnsent != null && _unsent.count > 0)
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton(key: const ValueKey('drawer-close-send'), onPressed: _sending ? null : _send, child: Text(_l10n.tillDrawerSendUnsent)),
+        ),
+      if (_input.mayCloseAnyway)
+        AppSwitchRow(
+          key: const ValueKey('drawer-close-anyway'),
+          title: _l10n.tillDrawerCloseAnyway,
+          value: _anyway,
+          onChanged: (v) {
+            _anyway = v;
+            _refreshSheet();
+          },
+        ),
+      Builder(
+        builder: (c) {
+          final message = FormErrorsScope.maybeOf(c)?.errors[_unsentKey];
+          return message == null ? const SizedBox.shrink() : Text(message, key: const ValueKey('drawer-close-unsent-error'), style: TextStyle(color: error));
+        },
+      ),
+      const FormGap(),
+    ];
+  }
+
+  Future<void> _send() async {
+    _sending = true;
+    _refreshSheet();
+    try {
+      final sent = await _input.sendUnsent!();
+      _expected = sent.expected ?? _expected;
+      _unsent = sent.unsent;
+      _stillWaiting = _unsent.any;
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the offline sales of the drawer were not sent', error: e, stackTrace: st);
+      _stillWaiting = true;
+    }
+    _sending = false;
+    _refreshSheet();
   }
 
   List<Widget> _expectedLines(BuildContext context, DrawerCash expected) {
