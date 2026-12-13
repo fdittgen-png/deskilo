@@ -17,7 +17,7 @@ declare
 begin
   v_me := public.counter_actor(p_workspace_id);
   if p_request_id is null or p_tender_id is null or p_outcome not in ('accepted', 'refused', 'unknown') or char_length(coalesce(p_provider_ref, '')) > 200 then
-    raise exception 'an answer is recorded with a request id, a tender and its outcome' using errcode = '22023';
+    raise exception 'an answer is recorded with a request id, a tender and its outcome' using errcode = 'DKL06', detail = 'tender_answer';
   end if;
   v_digest := md5(p_tender_id::text || '|' || p_outcome || '|' || coalesce(p_provider_ref, '') || '|' || coalesce(p_authorized_minor::text, ''));
   v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'counter_tender_resolve', v_digest);
