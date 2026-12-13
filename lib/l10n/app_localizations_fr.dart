@@ -7117,6 +7117,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cours et ateliers : yoga, danse, musique, art.';
 
   @override
+  String get businessKindFlagsMoved =>
+      'Rien n’a été enregistré : les fonctions ont changé depuis que vous avez ouvert ceci. Revoyez le choix et confirmez-le.';
+
+  @override
   String get businessKindHidesNeverDeletes =>
       'Désactiver une fonction la masque ; rien n\'est supprimé, et la réactiver la montre telle qu\'elle était.';
 

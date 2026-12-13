@@ -87,6 +87,7 @@ class SupabaseBusinessKindRepository implements BusinessKindRepository {
         kindStage: r.string('kind_stage'),
         flagsStage: r.string('flags_stage'),
         refusal: r.stringOrNull('refusal') ?? '',
+        moved: r.strings('moved'),
       );
     } on PostgrestException catch (e, st) {
       if (isMissingFunction(e)) {

@@ -450,16 +450,16 @@ class BusinessKindTile extends ConsumerWidget {
             raw: choice.raw,
             reviewed: choice.chosen,
           );
-      if (outcome == BusinessKindOutcome.kindSavedFlagsRefused) {
-        TraceLogger.instance.warn(
-          'workspace',
-          'business kind saved, its features refused: the flags moved',
-        );
+      // a refused write: the flags moved since this was opened (#3713: nothing saved; before 1171: the kind saved)
+      if (outcome != BusinessKindOutcome.applied) {
+        TraceLogger.instance.warn('workspace', 'business kind: the flags moved (${outcome.name})');
         ref
           ..invalidate(currentSettingsProvider)
           ..invalidate(businessProfileProvider)
           ..invalidate(myWorkspacesProvider);
-        return l10n.businessKindSavedFlagsRefused;
+        return outcome == BusinessKindOutcome.flagsMoved
+            ? l10n.businessKindFlagsMoved
+            : l10n.businessKindSavedFlagsRefused;
       }
     } on BusinessKindProfileChanged catch (e, st) {
       TraceLogger.instance.warn(

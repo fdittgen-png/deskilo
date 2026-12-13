@@ -11111,6 +11111,12 @@ abstract class AppLocalizations {
   /// **'Classes and courses: yoga, dance, music, art.'**
   String get businessKindDescStudio;
 
+  /// #3713 the kind confirmation was refused whole: the features moved meanwhile, nothing saved
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved: the features changed since you opened this. Look at the choice again and confirm it.'**
+  String get businessKindFlagsMoved;
+
   /// #4619 the kind sheet: switching off hides, never deletes
   ///
   /// In en, this message translates to:

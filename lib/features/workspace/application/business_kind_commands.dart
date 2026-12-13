@@ -26,8 +26,13 @@ enum BusinessKindOutcome {
   applied,
 
   /// The kind is saved; the features were refused because the stored flags
-  /// moved since the proposal was planned: none was written.
+  /// moved since the proposal was planned: none was written. Only a server from
+  /// before #3713 (1171) answers this; a later one refuses the whole ([flagsMoved]).
   kindSavedFlagsRefused,
+
+  /// #3713 -- nothing was written, the kind included: the stored features moved
+  /// since the proposal was planned. The owner reviews it again.
+  flagsMoved,
 }
 
 /// The profile the owner reviewed is no longer the kind's profile.
@@ -87,6 +92,7 @@ class BusinessKindCommands {
         flags: flags,
         expected: expected,
       );
+      if (applied.flagsMoved) return BusinessKindOutcome.flagsMoved;
       if (applied.kindRefused) {
         throw BusinessKindProfileChanged(kind);
       }

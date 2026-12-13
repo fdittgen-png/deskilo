@@ -207,5 +207,17 @@ void main() {
 
     kinds.applied = const BusinessKindApplied(kindStage: 'refused', flagsStage: 'none', refusal: 'profile_changed');
     await expectLater(save(), throwsA(isA<BusinessKindProfileChanged>()));
+
+    // #3713 (1171) -- a server that writes the confirmation whole refuses it whole: nothing saved, the moved named
+    kinds.applied = const BusinessKindApplied(
+      kindStage: 'refused',
+      flagsStage: 'refused',
+      refusal: 'flags_moved',
+      moved: ['invoicing'],
+    );
+    expect(kinds.applied!.moved, ['invoicing']);
+    expect(await save(), BusinessKindOutcome.flagsMoved, reason: 'never read as a changed profile');
+    expect(kinds.writes, isEmpty, reason: 'no earlier writer saves the kind behind it');
+    expect(workspace.flagWrites, isEmpty);
   });
 }

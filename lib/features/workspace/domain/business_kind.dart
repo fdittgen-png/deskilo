@@ -106,6 +106,7 @@ class BusinessKindApplied {
     required this.kindStage,
     required this.flagsStage,
     this.refusal = '',
+    this.moved = const [],
   });
 
   /// `applied`, `no_change` or `refused`.
@@ -116,6 +117,13 @@ class BusinessKindApplied {
 
   /// The typed refusal of the stage that was refused, else empty.
   final String refusal;
+
+  /// #3713 -- the features that moved since they were read, when the whole confirmation was refused for them.
+  final List<String> moved;
+
+  /// #3713 -- the whole confirmation was refused because the features moved meanwhile: nothing was written, the kind
+  /// included (1171). A server from before writes the kind and refuses only the features ([flagsRefused]).
+  bool get flagsMoved => kindRefused && refusal == 'flags_moved';
 
   /// Whether the server refused the kind itself.
   bool get kindRefused => ApplyStage.fromWire(kindStage) == ApplyStage.refused;
