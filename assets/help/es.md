@@ -3215,6 +3215,8 @@ Cuando el cliente haya respondido, elija **Registrar la respuesta** en un presup
 
 El tiempo que un presupuesto nuevo permanece válido cuando no indica fecha de fin, y la validez máxima que acepta, son sus propios ajustes: **Validez predeterminada de un presupuesto** (30 días al principio) y **Validez máxima de un presupuesto** (365 días al principio), en los ajustes del espacio. Una validez mayor se rechaza al guardar el presupuesto.
 
+**Números de línea.** Cada línea de un presupuesto o de un pedido de cliente tiene un número de cuatro cifras como máximo, y las líneas van en el orden de sus números. Un documento nuevo numera sus líneas 0010, 0020, 0030; una línea añadida al final toma el último número más 10. Las flechas junto al número de una línea la suben o la bajan: toma un número entre sus nuevas vecinas (la mitad del primero arriba del todo) y las demás líneas conservan el suyo. Solo cuando no queda ningún número libre ahí, las líneas siguientes avanzan uno, hasta el siguiente hueco, y una nota nombra las líneas cambiadas. Puede escribir un número usted mismo, tal como lo quiera (007 sigue siendo 007): solo cifras, de 1 a 9999, y ninguno que ya tenga otra línea (007 y 0007 son el mismo número). **Renumerar las líneas** devuelve cada línea a 0010, 0020, …. Un pedido hecho a partir de un presupuesto conserva sus números, y el presupuesto y la confirmación del pedido impresos los muestran. El hueco de 10 es su ajuste **Paso de los números de línea de presupuestos y pedidos**, en los ajustes del espacio.
+
 En un presupuesto enviado, **Compartir el PDF** abre la oferta como documento: un presupuesto, con su propia referencia y su plazo de validez, el cliente, las líneas y lo que suman tal como se fijaron al enviarlo (el neto, el IVA por tipo y el total). Nunca es una factura y no lleva número de factura. Puede verlo, guardarlo o compartirlo.
 
 ### Pedidos de clientes
@@ -9850,12 +9852,13 @@ Quiere saber, antes de la primera factura, qué no podrá cambiar después.
 
 **Pasos**
 
-1. Abra [Series de numeración](app:/settings/number-sequences) y fije el prefijo, el sufijo, la parte de fecha, los dígitos y el reinicio de cada diario (facturas, facturas rectificativas, declaraciones de IVA, miembros, pagos). La pantalla necesita la función **Series de numeración**.
+1. Abra [Series de numeración](app:/settings/number-sequences) y fije el prefijo, el sufijo, la parte de fecha, los dígitos y el reinicio de cada diario (facturas, facturas rectificativas, declaraciones de IVA, miembros, pagos y, cuando la empresa los emite, presupuestos y pedidos de clientes). La pantalla necesita la función **Series de numeración**.
 2. Enseñe el resultado a su gestor antes de la primera factura.
 3. Elija el país, la moneda y la zona horaria en los [Ajustes del espacio](help:user.workspace.settings.country) antes de que nadie reserve.
 
 **Conviene saber**
 
+- Un presupuesto y un pedido de cliente toman su número de su propia serie (QUO-, ORD- por defecto) en el momento en que se crean: un borrador ya lo muestra, y enviarlo o confirmarlo lo conserva. Las dos series aparecen mientras **Presupuestos de clientes** y **Pedidos de clientes** están activados.
 - Los números no se desperdician: un documento que no llega a emitirse no consume ninguno.
 - Los dos estados de un espacio, prueba y producción, existen para que nada de esto se ensaye de verdad; véase [un ensayo seguro](help:setup.money.dry-run).
 

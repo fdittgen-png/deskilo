@@ -1730,12 +1730,13 @@ Vous voulez savoir, avant la première facture, ce que vous ne pourrez plus chan
 
 **Étapes**
 
-1. Ouvrez [Séquences de numérotation](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences) et réglez le préfixe, le suffixe, la partie date, les chiffres et la remise à zéro pour chaque journal (factures, avoirs, déclarations de TVA, membres, paiements). L'écran demande la fonction **Séquences de numérotation**.
+1. Ouvrez [Séquences de numérotation](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences) et réglez le préfixe, le suffixe, la partie date, les chiffres et la remise à zéro pour chaque journal (factures, avoirs, déclarations de TVA, membres, paiements, et, quand l'entreprise en établit, devis et commandes clients). L'écran demande la fonction **Séquences de numérotation**.
 2. Montrez le résultat à votre expert-comptable avant la première facture.
 3. Choisissez le pays, la devise et le fuseau horaire dans [Réglages de l'espace](Guide-utilisateur#pays) avant que quiconque réserve.
 
 **Bon à savoir**
 
+- Un devis et une commande client prennent leur numéro dans leur propre série (QUO-, ORD- par défaut) dès leur création : un brouillon l'affiche déjà, et l'envoi ou la confirmation le garde. Les deux séries sont listées tant que **Devis clients** et **Commandes clients** sont activées.
 - Les numéros ne sont pas gaspillés : un document dont l'émission échoue n'en prend aucun.
 - Les deux états d'un espace, test et production, existent pour que rien de tout cela ne soit essayé pour de vrai ; voir [une répétition sans risque](#une-répétition-sans-risque-dans-un-espace-de-test).
 

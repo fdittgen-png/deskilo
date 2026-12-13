@@ -3215,6 +3215,8 @@ Quand le client a répondu, choisissez **Enregistrer la réponse** sur un devis 
 
 La durée pendant laquelle un nouveau devis reste valable quand vous n’indiquez pas de date de fin, et la validité la plus longue que vous acceptez, sont vos propres réglages : **Validité par défaut d’un devis** (30 jours au départ) et **Validité maximale d’un devis** (365 jours au départ), dans les paramètres de l’espace. Une validité plus longue est refusée à l’enregistrement du devis.
 
+**Numéros de ligne.** Chaque ligne d'un devis ou d'une commande client porte un numéro de quatre chiffres au plus, et les lignes se suivent dans l'ordre de leurs numéros. Un nouveau document numérote ses lignes 0010, 0020, 0030 ; une ligne ajoutée à la fin prend le dernier numéro plus 10. Les flèches à côté du numéro d'une ligne la montent ou la descendent : elle prend un numéro entre ses nouvelles voisines (la moitié du premier tout en haut) et les autres lignes gardent le leur. Seulement quand aucun numéro n'y est libre, les lignes suivantes avancent d'un, jusqu'au prochain écart, et une note nomme les lignes modifiées. Vous pouvez saisir un numéro vous-même, écrit comme vous le voulez (007 reste 007) : des chiffres uniquement, de 1 à 9999, et aucun numéro qu'une autre ligne porte déjà (007 et 0007 sont le même numéro). **Renuméroter les lignes** remet chaque ligne à 0010, 0020, …. Une commande faite d'un devis garde les numéros du devis, et le devis et la confirmation de commande imprimés les montrent. L'écart de 10 est votre réglage **Pas des numéros de ligne des devis et commandes**, dans les paramètres de l'espace.
+
 Sur un devis envoyé, **Partager le PDF** ouvre l’offre comme un document : un devis, avec sa propre référence et sa durée de validité, le client, les lignes et ce qu’elles représentent telles qu’elles ont été figées à l’envoi (le net, la TVA par taux et le total). Ce n’est jamais une facture et il ne porte aucun numéro de facture. Vous pouvez le consulter, l’enregistrer ou le partager.
 
 ### Commandes clients
@@ -9850,12 +9852,13 @@ Vous voulez savoir, avant la première facture, ce que vous ne pourrez plus chan
 
 **Étapes**
 
-1. Ouvrez [Séquences de numérotation](app:/settings/number-sequences) et réglez le préfixe, le suffixe, la partie date, les chiffres et la remise à zéro pour chaque journal (factures, avoirs, déclarations de TVA, membres, paiements). L'écran demande la fonction **Séquences de numérotation**.
+1. Ouvrez [Séquences de numérotation](app:/settings/number-sequences) et réglez le préfixe, le suffixe, la partie date, les chiffres et la remise à zéro pour chaque journal (factures, avoirs, déclarations de TVA, membres, paiements, et, quand l'entreprise en établit, devis et commandes clients). L'écran demande la fonction **Séquences de numérotation**.
 2. Montrez le résultat à votre expert-comptable avant la première facture.
 3. Choisissez le pays, la devise et le fuseau horaire dans [Réglages de l'espace](help:user.workspace.settings.country) avant que quiconque réserve.
 
 **Bon à savoir**
 
+- Un devis et une commande client prennent leur numéro dans leur propre série (QUO-, ORD- par défaut) dès leur création : un brouillon l'affiche déjà, et l'envoi ou la confirmation le garde. Les deux séries sont listées tant que **Devis clients** et **Commandes clients** sont activées.
 - Les numéros ne sont pas gaspillés : un document dont l'émission échoue n'en prend aucun.
 - Les deux états d'un espace, test et production, existent pour que rien de tout cela ne soit essayé pour de vrai ; voir [une répétition sans risque](help:setup.money.dry-run).
 

@@ -190,7 +190,7 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     final order = read == null || read.hasError ? null : read.value;
     final acts = id != null && order != null && canIssue && (order.openForActions || order.invoice != null);
     final actions = acts ? _actions(id, order) : const <RecordPageAction>[];
-    // An order never confirmed has no number yet.
+    // #4996 an order is numbered when created; a server before 1160 left a draft without one.
     final title = switch (order?.reference) {
       final reference? => l10n.orderPageTitle(reference),
       null => l10n.orderDocName,

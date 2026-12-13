@@ -23918,6 +23918,41 @@ class AppLocalizationsFr extends AppLocalizations {
   String get libraryYours => 'Vos modèles';
 
   @override
+  String get lineNumberFix => 'Corrigez d\'abord les numéros de ligne';
+
+  @override
+  String get lineNumberLabel => 'N° de ligne';
+
+  @override
+  String lineNumberMoveDown(String number) {
+    return 'Descendre la ligne $number';
+  }
+
+  @override
+  String lineNumberMoveUp(String number) {
+    return 'Monter la ligne $number';
+  }
+
+  @override
+  String get lineNumberNotDigits => 'Chiffres uniquement';
+
+  @override
+  String get lineNumberOutOfRange =>
+      'Un nombre de 1 à 9999, quatre chiffres au plus';
+
+  @override
+  String get lineNumberRenumber => 'Renuméroter les lignes';
+
+  @override
+  String lineNumberRenumbered(String lines) {
+    return 'Renumérotées pour faire de la place : $lines';
+  }
+
+  @override
+  String get lineNumberTaken =>
+      'Une autre ligne de ce document porte ce numéro';
+
+  @override
   String get lineUnitAddConversion => 'Ajouter une conversion…';
 
   @override
@@ -28311,6 +28346,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get numberSequenceJournalMember => 'Adhérents';
 
   @override
+  String get numberSequenceJournalOrder => 'Commandes clients';
+
+  @override
+  String get numberSequenceJournalQuote => 'Devis';
+
+  @override
   String get numberSequenceJournalUnknown => 'Une autre série de numérotation';
 
   @override
@@ -28354,7 +28395,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get numberSequencesIntro =>
-      'Une série par journal, sans trou : le numéro est pris dans la base au moment où le document est émis, et un document qui n\'aboutit pas ne consomme rien. Modifier le format ne change jamais un document déjà émis.';
+      'Une série par journal, sans trou : le numéro est pris dans la base au moment où le document est émis, et un document qui n\'aboutit pas ne consomme rien. Modifier le format ne change jamais un document déjà émis. Les devis et les commandes clients prennent le leur dès leur création.';
 
   @override
   String get numberSequencesSubtitle =>
@@ -39164,6 +39205,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Nombre de jours pendant lesquels un nouveau devis reste valable quand son auteur n’indique pas de date de fin. Jamais plus que la validité maximale.';
 
   @override
+  String get settingHintQuoteLineNumberStep =>
+      'L\'écart entre deux numéros de ligne d\'un devis ou d\'une commande client : un nouveau document numérote ses lignes de ce pas, du double, et ainsi de suite (0010, 0020 avec 10). Renuméroter remet chaque ligne sur cette série.';
+
+  @override
   String get settingHintQuoteMaxValidity =>
       'La durée la plus longue pendant laquelle un devis peut rester valable, à compter de sa date d’offre. Une validité plus longue est refusée à l’enregistrement du devis.';
 
@@ -39728,6 +39773,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelQuoteDefaultValidity =>
       'Validité par défaut d’un devis';
+
+  @override
+  String get settingLabelQuoteLineNumberStep =>
+      'Pas des numéros de ligne des devis et commandes';
 
   @override
   String get settingLabelQuoteMaxValidity => 'Validité maximale d’un devis';

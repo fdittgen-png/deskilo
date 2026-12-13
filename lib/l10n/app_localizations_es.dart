@@ -23810,6 +23810,41 @@ class AppLocalizationsEs extends AppLocalizations {
   String get libraryYours => 'Sus plantillas';
 
   @override
+  String get lineNumberFix => 'Corrija primero los números de línea';
+
+  @override
+  String get lineNumberLabel => 'N.º de línea';
+
+  @override
+  String lineNumberMoveDown(String number) {
+    return 'Bajar la línea $number';
+  }
+
+  @override
+  String lineNumberMoveUp(String number) {
+    return 'Subir la línea $number';
+  }
+
+  @override
+  String get lineNumberNotDigits => 'Solo cifras';
+
+  @override
+  String get lineNumberOutOfRange =>
+      'Un número de 1 a 9999, cuatro cifras como máximo';
+
+  @override
+  String get lineNumberRenumber => 'Renumerar las líneas';
+
+  @override
+  String lineNumberRenumbered(String lines) {
+    return 'Renumeradas para dejar sitio: $lines';
+  }
+
+  @override
+  String get lineNumberTaken =>
+      'Otra línea de este documento tiene este número';
+
+  @override
   String get lineUnitAddConversion => 'Añadir una conversión…';
 
   @override
@@ -28181,6 +28216,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get numberSequenceJournalMember => 'Socios';
 
   @override
+  String get numberSequenceJournalOrder => 'Pedidos de clientes';
+
+  @override
+  String get numberSequenceJournalQuote => 'Presupuestos';
+
+  @override
   String get numberSequenceJournalUnknown => 'Otra serie de numeración';
 
   @override
@@ -28223,7 +28264,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get numberSequencesIntro =>
-      'Una serie por diario, sin huecos: el número se toma en la base de datos al emitir el documento, y un documento que falla no consume nada. Cambiar el formato nunca toca un documento ya emitido.';
+      'Una serie por diario, sin huecos: el número se toma en la base de datos al emitir el documento, y un documento que falla no consume nada. Cambiar el formato nunca toca un documento ya emitido. Los presupuestos y los pedidos de clientes toman el suyo al crearse.';
 
   @override
   String get numberSequencesSubtitle => 'Cómo se numeran facturas y abonos.';
@@ -38993,6 +39034,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuántos días permanece válido un presupuesto nuevo cuando su autor no indica fecha de fin. Nunca más que la validez máxima.';
 
   @override
+  String get settingHintQuoteLineNumberStep =>
+      'La distancia entre dos números de línea de un presupuesto o de un pedido: un documento nuevo numera sus líneas con este paso, el doble y así sucesivamente (0010, 0020 con 10). Renumerar devuelve cada línea a esa serie.';
+
+  @override
   String get settingHintQuoteMaxValidity =>
       'El máximo de tiempo que puede permanecer válido un presupuesto, contado desde su fecha de oferta. Una validez mayor se rechaza al guardar el presupuesto.';
 
@@ -39561,6 +39606,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelQuoteDefaultValidity =>
       'Validez predeterminada de un presupuesto';
+
+  @override
+  String get settingLabelQuoteLineNumberStep =>
+      'Paso de los números de línea de presupuestos y pedidos';
 
   @override
   String get settingLabelQuoteMaxValidity => 'Validez máxima de un presupuesto';

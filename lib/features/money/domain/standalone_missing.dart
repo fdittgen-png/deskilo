@@ -21,6 +21,11 @@ enum StandaloneLineFact {
   /// #4510 -- a service the business does not offer.
   service('service'),
 
+  // #4996 -- a quotation's or an order's line number: not digits, not 1 to 9999, or held by another line.
+  lineNoDigits('line_no_digits'),
+  lineNoRange('line_no_range'),
+  lineNoTaken('line_no_taken'),
+
   // #4433 -- a goods line: what it sells, and what the stock says when it would leave.
   item('item'),
   variant('variant'),

@@ -23878,6 +23878,41 @@ class AppLocalizationsDe extends AppLocalizations {
   String get libraryYours => 'Ihre Vorlagen';
 
   @override
+  String get lineNumberFix => 'Zuerst die Positionsnummern korrigieren';
+
+  @override
+  String get lineNumberLabel => 'Positionsnr.';
+
+  @override
+  String lineNumberMoveDown(String number) {
+    return 'Position $number nach unten';
+  }
+
+  @override
+  String lineNumberMoveUp(String number) {
+    return 'Position $number nach oben';
+  }
+
+  @override
+  String get lineNumberNotDigits => 'Nur Ziffern';
+
+  @override
+  String get lineNumberOutOfRange =>
+      'Eine Zahl von 1 bis 9999, höchstens vier Ziffern';
+
+  @override
+  String get lineNumberRenumber => 'Positionen neu nummerieren';
+
+  @override
+  String lineNumberRenumbered(String lines) {
+    return 'Neu nummeriert, um Platz zu schaffen: $lines';
+  }
+
+  @override
+  String get lineNumberTaken =>
+      'Eine andere Position dieses Dokuments hat diese Nummer';
+
+  @override
   String get lineUnitAddConversion => 'Umrechnung hinzufügen…';
 
   @override
@@ -28265,6 +28300,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get numberSequenceJournalMember => 'Mitglieder';
 
   @override
+  String get numberSequenceJournalOrder => 'Kundenaufträge';
+
+  @override
+  String get numberSequenceJournalQuote => 'Angebote';
+
+  @override
   String get numberSequenceJournalUnknown => 'Ein anderer Nummernkreis';
 
   @override
@@ -28307,7 +28348,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get numberSequencesIntro =>
-      'Ein Kreis je Journal, lückenlos: Die Nummer wird in der Datenbank genommen, sobald der Beleg ausgestellt wird, und ein Beleg, der scheitert, verbraucht nichts. Eine Formatänderung berührt nie einen bereits ausgestellten Beleg.';
+      'Ein Kreis je Journal, lückenlos: Die Nummer wird in der Datenbank genommen, sobald der Beleg ausgestellt wird, und ein Beleg, der scheitert, verbraucht nichts. Eine Formatänderung berührt nie einen bereits ausgestellten Beleg. Angebote und Kundenaufträge erhalten ihre Nummer schon beim Anlegen.';
 
   @override
   String get numberSequencesSubtitle =>
@@ -39111,6 +39152,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie viele Tage ein neues Angebot gültig bleibt, wenn der Ersteller kein Enddatum angibt. Nie länger als die längste Gültigkeit.';
 
   @override
+  String get settingHintQuoteLineNumberStep =>
+      'Der Abstand zwischen zwei Positionsnummern eines Angebots oder Auftrags: Ein neues Dokument nummeriert seine Positionen in diesem Schritt, dem Doppelten und so weiter (0010, 0020 bei 10). Neu nummerieren setzt jede Position auf diese Reihe zurück.';
+
+  @override
   String get settingHintQuoteMaxValidity =>
       'Die längste Zeit, die ein Angebot gültig bleiben darf, gerechnet ab seinem Angebotsdatum. Eine längere Gültigkeit wird beim Speichern des Angebots abgelehnt.';
 
@@ -39664,6 +39709,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelQuoteDefaultValidity =>
       'Standardgültigkeit eines Angebots';
+
+  @override
+  String get settingLabelQuoteLineNumberStep =>
+      'Schrittweite der Positionsnummern von Angeboten und Aufträgen';
 
   @override
   String get settingLabelQuoteMaxValidity =>

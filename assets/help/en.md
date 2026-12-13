@@ -3215,6 +3215,8 @@ Once the customer has answered, choose **Record the answer** on a sent quote: yo
 
 How long a new quote stays valid when you state no end date, and the longest validity you accept, are your own settings: **Default validity of a quote** (30 days to begin with) and **Longest validity of a quote** (365 days to begin with), in the workspace settings. A longer validity is refused when the quote is saved.
 
+**Line numbers.** Each line of a quote or a sales order has a number of up to four digits, and the lines stand in the order of their numbers. A new document numbers its lines 0010, 0020, 0030; a line added at the end takes the last number plus 10. The arrows beside a line's number move it up or down: it takes a number between its new neighbours (half the first one at the top) and the other lines keep theirs. Only when no number is free there do the following lines move up by one, as far as the next gap, and a note names the lines that changed. You may type a number yourself, as you want it written (007 stays 007): digits only, from 1 to 9999, and not one another line already has (007 and 0007 are the same number). **Renumber lines** sets every line back to 0010, 0020, …. An order made from a quote keeps the quote's numbers, and the printed quote and order confirmation show them. The gap of 10 is your setting **Line number step of quotes and orders**, in the workspace settings.
+
 On a sent quote, **Share the PDF** opens the offer as a document: a quote, with its own reference and how long it is valid, the customer, the lines and what they come to as they were frozen when it was sent (the net, the VAT per rate and the total). It is never an invoice and carries no invoice number. You can view it, save it or share it.
 
 ### Sales orders
@@ -9850,12 +9852,13 @@ You want to know, before the first invoice, what you will not be able to change 
 
 **Steps**
 
-1. Open [Number sequences](app:/settings/number-sequences) and set the prefix, the suffix, the date part, the digits and the restart for each journal (invoices, credit notes, VAT declarations, members, payments). The screen needs the **Number sequences** feature.
+1. Open [Number sequences](app:/settings/number-sequences) and set the prefix, the suffix, the date part, the digits and the restart for each journal (invoices, credit notes, VAT declarations, members, payments, and, while the business makes them, quotations and sales orders). The screen needs the **Number sequences** feature.
 2. Show the result to your accountant before the first invoice.
 3. Choose the country, currency and time zone in [Workspace settings](help:user.workspace.settings.country) before anybody books.
 
 **Good to know**
 
+- A quotation and a sales order take their number from their own series (QUO-, ORD- by default) the moment they are created, so a draft already shows it; sending or confirming keeps it. The two series are listed while **Customer quotes** and **Sales orders** are on.
 - Numbers are not wasted: a document that fails to issue takes none.
 - The two states of a space, test and production, exist so that nothing here is tried for real; see [a safe dry run](help:setup.money.dry-run).
 

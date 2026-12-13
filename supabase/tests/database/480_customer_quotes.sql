@@ -85,9 +85,9 @@ select set_config('q.a', pg_temp.as_user(1, format(
 select is(current_setting('q.a')::jsonb ->> 'revision' || '|' || (current_setting('q.a')::jsonb ->> 'version'), '1|1',
   'the issuer drafts a quote: revision 1, version 1');
 select is((select status from public.customer_quotes where id = (current_setting('q.a')::jsonb ->> 'quote_id')::uuid), 'draft',
-  'it is a draft, with no reference yet');
-select ok((select reference is null from public.customer_quotes where id = (current_setting('q.a')::jsonb ->> 'quote_id')::uuid),
-  'and takes no number before it is sent');
+  'it is a draft');
+select ok((select reference like 'QUO-%' from public.customer_quotes where id = (current_setting('q.a')::jsonb ->> 'quote_id')::uuid),
+  'which already carries its number from the quote series (#4996)');
 select ok((select (lines -> 0 ->> 'line_id') is not null from public.customer_quote_revisions
             where quote_id = (current_setting('q.a')::jsonb ->> 'quote_id')::uuid), 'every line gets a stable line_id');
 select is(pg_temp.as_user(1, format(

@@ -1730,12 +1730,13 @@ You want to know, before the first invoice, what you will not be able to change 
 
 **Steps**
 
-1. Open [Number sequences](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences) and set the prefix, the suffix, the date part, the digits and the restart for each journal (invoices, credit notes, VAT declarations, members, payments). The screen needs the **Number sequences** feature.
+1. Open [Number sequences](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences) and set the prefix, the suffix, the date part, the digits and the restart for each journal (invoices, credit notes, VAT declarations, members, payments, and, while the business makes them, quotations and sales orders). The screen needs the **Number sequences** feature.
 2. Show the result to your accountant before the first invoice.
 3. Choose the country, currency and time zone in [Workspace settings](User-Guide#country) before anybody books.
 
 **Good to know**
 
+- A quotation and a sales order take their number from their own series (QUO-, ORD- by default) the moment they are created, so a draft already shows it; sending or confirming keeps it. The two series are listed while **Customer quotes** and **Sales orders** are on.
 - Numbers are not wasted: a document that fails to issue takes none.
 - The two states of a space, test and production, exist so that nothing here is tried for real; see [a safe dry run](#a-safe-dry-run-in-a-test-space).
 

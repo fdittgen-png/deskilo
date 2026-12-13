@@ -28,6 +28,7 @@ class StandaloneLine {
     this.pieceTags = const [],
     this.serviceId,
     this.variantId,
+    this.lineNo,
   });
 
   /// The line's own identity, kept across saves; null until the server gave it.
@@ -63,6 +64,10 @@ class StandaloneLine {
   /// #4544 -- the variant of [itemId] the line sells; null for an item that has none and for a line that sells no goods.
   final String? variantId;
 
+  /// #4996 -- the line number of a quotation or a sales order line, the digit string as typed or given (`0010`, `007`);
+  /// null on an invoice line and on a line not numbered yet (`line_numbering.dart`).
+  final String? lineNo;
+
   /// Whether the line sells goods from the stock.
   bool get isGoods => itemId != null;
 
@@ -92,6 +97,7 @@ class StandaloneLine {
     pieceTags: pieceTags,
     serviceId: serviceId,
     variantId: variantId,
+    lineNo: lineNo,
   );
 
   /// The same line selling [goods] (the item, or none, and the piece tags): the supply kind follows the item, and a line
@@ -112,6 +118,7 @@ class StandaloneLine {
     pieceTags: goods.itemId == null ? const [] : goods.tags,
     serviceId: goods.itemId == null ? serviceId : null,
     variantId: goods.itemId == null || goods.itemId != itemId ? null : variantId,
+    lineNo: lineNo,
   );
 
   /// #4544 -- the same line selling [variant] of its item (null: none).
@@ -131,6 +138,7 @@ class StandaloneLine {
     pieceTags: pieceTags,
     serviceId: serviceId,
     variantId: itemId == null ? null : variant,
+    lineNo: lineNo,
   );
 
   /// #4817 -- the quantity as a number (the canonical dot-decimal the line keeps); null while it is not one yet.
@@ -158,6 +166,7 @@ class StandaloneLine {
     if (itemId != null && variantId != null) 'variant_id': variantId,
     if (serviceId != null) 'service_id': serviceId,
     if (pieceTags.isNotEmpty) 'units': [for (final t in pieceTags) {'tag': t}],
+    if (lineNo != null) 'line_no': lineNo,
   };
 
   /// The same line picked from the catalogue service [id] (or from none): a service line supplies [supply], `property` or `general`.
@@ -177,6 +186,27 @@ class StandaloneLine {
     pieceTags: pieceTags,
     serviceId: isGoods ? null : id,
     variantId: variantId,
+    lineNo: lineNo,
+  );
+
+  /// #4996 -- the same line under the line number [number] (null: none).
+  StandaloneLine withLineNo(String? number) => StandaloneLine(
+    lineId: lineId,
+    description: description,
+    quantity: quantity,
+    unitCode: unitCode,
+    unitLabel: unitLabel,
+    unEceCode: unEceCode,
+    unitPrice: unitPrice,
+    grossPrice: grossPrice,
+    baseQuantity: baseQuantity,
+    supply: supply,
+    vatRateId: vatRateId,
+    itemId: itemId,
+    pieceTags: pieceTags,
+    serviceId: serviceId,
+    variantId: variantId,
+    lineNo: number,
   );
 
   StandaloneLine withLineId(String? id) => StandaloneLine(
@@ -195,6 +225,7 @@ class StandaloneLine {
     pieceTags: pieceTags,
     serviceId: serviceId,
     variantId: variantId,
+    lineNo: lineNo,
   );
 
   factory StandaloneLine.fromJson(JsonReader r) {
@@ -214,6 +245,7 @@ class StandaloneLine {
       itemId: r.stringOrNull('item_id'),
       variantId: r.stringOrNull('variant_id'),
       serviceId: r.stringOrNull('service_id'),
+      lineNo: r.stringOrNull('line_no'),
       pieceTags: [
         for (final u in r.objects('units', (u) => u.stringOr('tag')))
           if (u.isNotEmpty) u,
