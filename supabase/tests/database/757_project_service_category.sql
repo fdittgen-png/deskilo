@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- A project's category is one of the business's service categories (1164). Projects in the shape before it carry a typed
+-- A project's category is one of the business's service categories (1163). Projects in the shape before it carry a typed
 -- text: one that is a category's label in another case and with edge spaces ('  coaching '), one no category matches
 -- ('Mentoring'), one that names a retired category ('Old'), and one that names a category of another business. The rows are
 -- written with no category id, as an app that has not been updated writes them; the assertions read that a matching text is
@@ -29,7 +29,7 @@ insert into public.service_categories (id, workspace_id, code, label, sort_order
   (pg_temp.u(302), pg_temp.u(101), 'old', 'Old', 20, now()),
   (pg_temp.u(303), pg_temp.u(102), 'design', 'Design', 10, null);
 
--- ── the shape before 1164: the category is the text typed on the project ──
+-- ── the shape before 1163: the category is the text typed on the project ──
 insert into public.freelance_projects (id, workspace_id, customer, title, category, starts)
 select pg_temp.u(p), pg_temp.u(101), pg_temp.u(201), 'Project ' || p, txt, '2026-01-05'
   from (values (401, '  coaching '), (402, 'Mentoring'), (403, 'Old'), (404, 'Design')) v (p, txt);
