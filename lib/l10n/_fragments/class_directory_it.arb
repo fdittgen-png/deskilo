@@ -8,5 +8,10 @@
   "classNeedsConsent": "Serve il consenso dello spazio e del docente in Il mio spazio → Scopri → Corsi.",
   "classDirectoryEmpty": "Nessun corso in programma.",
   "classRequiresPass": "È necessario un pass valido",
-  "classAudienceLabel": "Visibile a"
+  "classAudienceLabel": "Visibile a",
+  "classFilterChosen": "{filter}: {value}",
+  "classFilterNone": "Nessun corso corrisponde a questi filtri.",
+  "classBookedTitle": "Il suo posto è prenotato",
+  "classBookedZone": "Orari nel fuso orario dell’attività ({zone})",
+  "classAddToCalendar": "Aggiungi al mio calendario"
 }

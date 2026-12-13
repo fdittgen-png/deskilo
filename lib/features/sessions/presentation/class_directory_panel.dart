@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/files/file_delivery.dart';
+import '../../../core/files/file_delivery_notice.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -17,10 +20,13 @@ import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_choice_controls.dart' show AppChoice;
 import '../../../core/ui/form_commit_controls.dart';
 import '../../../core/ui/open_modal.dart';
+import '../domain/class_calendar_file.dart';
 import '../domain/session_booking.dart';
 import '../providers/class_directory_provider.dart';
 import '../providers/my_sessions_providers.dart';
 import '../providers/session_booking_providers.dart';
+import 'class_booked_dialog.dart';
+import 'class_filter_rows.dart';
 
 class ClassDirectoryButton extends StatelessWidget {
   const ClassDirectoryButton({this.workspace, this.onClosed, super.key});
@@ -67,6 +73,7 @@ class _DirectoryState extends ConsumerState<_Directory> {
   int offset = 0;
   bool busy = false;
   AsyncValue<ClassFeed> feed = const AsyncLoading();
+  ClassFilter filter = ClassFilter.none;
   ClassDirectory get directory => ref.read(classDirectoryProvider(widget.workspace));
 
   @override
@@ -92,12 +99,15 @@ class _DirectoryState extends ConsumerState<_Directory> {
     unawaited(load());
   }
 
-  Future<void> send(Future<void> Function() command, {String? success}) async {
-    if (busy) return;
+  /// Sends [command], then reads the page again; true when the command was done.
+  Future<bool> send(Future<void> Function() command, {String? success}) async {
+    if (busy) return false;
     setState(() => busy = true);
+    var done = false;
     try {
       await command();
-      if (!mounted) return;
+      done = true;
+      if (!mounted) return done;
       ref
         ..invalidate(upcomingSessionsProvider)
         ..invalidate(memberSessionBookingsProvider)
@@ -108,11 +118,44 @@ class _DirectoryState extends ConsumerState<_Directory> {
       if (mounted) AppSnack.error(context, knownRefusalText(context.l10n, error) ?? context.l10n.sessionBookingFailed);
     } finally {
       if (mounted) {
-        busy = false;
-        reload();
+        setState(() {
+          busy = false;
+          feed = const AsyncLoading();
+        });
+        await load();
       }
     }
+    return done;
   }
+
+  /// #3634 -- books [row]; once booked, the confirmation names the business, the time in its zone and the free
+  /// cancellation, read back from the page (the server's answer, never the row tapped).
+  Future<void> book(ClassListing row) async {
+    final l = context.l10n;
+    if (!await send(() => directory.reserve(row.workspace, row.id, null)) || !mounted) return;
+    final now = feed.value?.items.where((r) => r.id == row.id).firstOrNull;
+    if (now == null || now.state != SessionBookingState.booked) {
+      AppSnack.success(
+        context,
+        now?.state == SessionBookingState.waiting ? l.sessionBookingJoinedUnnumbered : l.sessionBookingBooked,
+      );
+      return;
+    }
+    await showAppDialog<void>(
+      context: context,
+      builder: (dialog) => ClassBookedDialog(row: now, format: format, onCalendar: () => unawaited(addToCalendar(now))),
+    );
+  }
+
+  /// #3634 -- the booked [row] as a calendar file, handed out the way this platform can.
+  Future<void> addToCalendar(ClassListing row) async {
+    final file = classCalendarFile(row, now: ref.read(clockProvider).now());
+    if (file == null) return;
+    final delivery = await deliverFile(context, ref, bytes: utf8.encode(file.text), fileName: file.fileName);
+    if (mounted) announceFileDelivery(context, delivery);
+  }
+
+  AppFormat get format => widget.workspace == null ? personalFormatOf(context) : appFormatOf(context);
 
   /// #5000 -- a publication choice saves the moment it changes (the kit's committing controls): null when it was
   /// saved, else the refusal shown under the control. The page is then read again behind the controls.
@@ -160,6 +203,17 @@ class _DirectoryState extends ConsumerState<_Directory> {
     final material = MaterialLocalizations.of(context);
     final l = context.l10n;
     final ws = widget.workspace;
+    final rows = data.items.take(page).toList();
+    // #3634 -- the service, the teacher (only one named) and the level narrow the classes of the page
+    String serviceKey(ClassListing r) => r.serviceId ?? r.service;
+    final choices = (
+      services: classFilterChoices(rows, (r) => (key: serviceKey(r), label: r.service)),
+      practitioners: classFilterChoices(rows, (r) => (key: r.practitioner ?? '', label: r.teacher ?? '')),
+      levels: classFilterChoices(rows, (r) => (key: r.level ?? '', label: r.level ?? '')),
+    );
+    final shown = rows
+        .where((r) => filter.keeps(service: serviceKey(r), practitioner: r.practitioner, level: r.level))
+        .toList();
     return ListView(
       key: ValueKey(offset),
       padding: AppSpacing.gutterAll,
@@ -181,8 +235,10 @@ class _DirectoryState extends ConsumerState<_Directory> {
             value: t.enabled,
             onCommit: (v) => publish(t.workspace, 'teacher', t.id, v ? 'on' : 'off'),
           ),
-        if (data.items.isEmpty) Text(l.classDirectoryEmpty),
-        for (final row in data.items.take(page)) item(row),
+        ClassFilterRows(key: const ValueKey('class-filters-row'), choices: choices, filter: filter, onChanged: (f) => setState(() => filter = f)),
+        if (data.items.isEmpty) Text(l.classDirectoryEmpty)
+        else if (shown.isEmpty) Text(l.classFilterNone, key: const ValueKey('class-filter-none')),
+        for (final row in shown) item(row),
         Wrap(alignment: WrapAlignment.spaceBetween, children: [
           if (offset > 0) TextButton(key: const ValueKey('class-directory-previous'),
               onPressed: () => reload(-page), child: Text(material.previousPageTooltip)),
@@ -195,7 +251,7 @@ class _DirectoryState extends ConsumerState<_Directory> {
 
   Widget item(ClassListing row) {
     final l = context.l10n;
-    final format = widget.workspace == null ? personalFormatOf(context) : appFormatOf(context);
+    final format = this.format;
     return Card(
       key: ValueKey('published-class-${row.id}'),
       child: Padding(
@@ -241,7 +297,11 @@ class _DirectoryState extends ConsumerState<_Directory> {
     return switch (row.state) {
       SessionBookingState.booked => [
         Text(l.sessionBookingYouAreIn),
-        TextButton(key: ValueKey('class-cancel-${row.id}'), onPressed: () => cancel(row), child: Text(l.sessionBookingCancel)),
+        Wrap(children: [
+          TextButton(key: ValueKey('class-cancel-${row.id}'), onPressed: () => cancel(row), child: Text(l.sessionBookingCancel)),
+          TextButton.icon(key: ValueKey('class-calendar-${row.id}'), onPressed: () => unawaited(addToCalendar(row)),
+              icon: const Icon(Icons.event_available_outlined), label: Text(l.classAddToCalendar)),
+        ]),
       ],
       SessionBookingState.waiting => [Text(l.sessionBookingJoinedUnnumbered)],
       SessionBookingState.held => [Text(l.sessionBookingYouAreIn)],
@@ -249,7 +309,7 @@ class _DirectoryState extends ConsumerState<_Directory> {
         FilledButton(
           key: ValueKey('class-book-${row.id}'),
           onPressed: row.bookable
-              ? () => send(() => directory.reserve(row.workspace, row.id, null), success: l.sessionBookingBooked)
+              ? () => unawaited(book(row))
               : null,
           child: Text(switch (row.state) {
             SessionBookingState.offered => l.sessionBookingTakePlace,
@@ -267,7 +327,12 @@ class _DirectoryState extends ConsumerState<_Directory> {
     final late = deadline != null && ref.read(clockProvider).now().isAfter(deadline);
     final yes = await showAppDialog<bool>(context: context, builder: (dialog) => AlertDialog(
       title: Text(late ? l.sessionBookingLateTitle : l.sessionBookingCancel),
-      content: late ? Text(l.sessionBookingLateBody) : Text(row.service),
+      // #3634 -- the class, the business it is booked with and its day in that business's zone, before anything changes
+      content: Text([
+        if (late) l.sessionBookingLateBody,
+        [row.service, ?row.name].join(' · '),
+        classBookedWords(context, format, row).when,
+      ].join('\n'), key: const ValueKey('class-cancel-what')),
       actions: [
         TextButton(key: const ValueKey('class-cancel-keep'), onPressed: () => Navigator.pop(dialog, false),
             child: Text(l.sessionBookingKeep)),

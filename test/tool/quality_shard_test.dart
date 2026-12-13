@@ -248,6 +248,7 @@ void main() {
       int exit = 0,
       bool lcovFile = true,
       String? stream,
+      String? scope,
     }) {
       final files = _dart(['select', '--shard', id]).stdout
           .toString()
@@ -278,11 +279,15 @@ void main() {
         's',
         '--out',
         '${d.path}/envelope.json',
+        if (scope != null) ...['--scope', scope],
       ]);
     }
 
-    ProcessResult plan() => _dart([
+    ProcessResult plan({String? scope, String coverage = 'on'}) => _dart([
       'plan',
+      '--coverage',
+      coverage,
+      if (scope != null) ...['--scope', scope],
       '--candidate',
       'abc',
       '--run-id',
@@ -407,11 +412,58 @@ void main() {
       expect(rows().exitCode, 1);
     });
 
+    test('a scoped run: the shards the scope leaves out record skippedByScope, '
+        'the scoped plan accepts them and the rows stay readable', () {
+      const scope = 'money,rest';
+      for (final id in _allShards) {
+        final inScope = _dart(['in-scope', '--shard', id, '--scope', scope]);
+        expect(inScope.exitCode, 0, reason: '${inScope.stderr}');
+        final runs = const {gateShard, moneyShard, restShard}.contains(id);
+        expect('${inScope.stdout}'.trim(), 'run=$runs', reason: id);
+        // A skipped shard's job runs no tests: no stream, exit file missing.
+        final r = runs
+            ? envelope(id, lcovFile: false, scope: scope)
+            : envelope(id, exit: 1, lcovFile: false, scope: scope,
+                stream: '');
+        expect(r.exitCode, 0, reason: '${r.stdout}${r.stderr}');
+      }
+      final skipped = jsonDecode(
+        File('${dir.path}/testshard-core/envelope.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      expect(skipped['skippedByScope'], isTrue);
+      expect(skipped['exitCode'], 0);
+      expect(skipped['streamSha256'], isNull);
+
+      expect(plan(scope: scope, coverage: 'off').exitCode, 0);
+      final r = rows();
+      expect(r.exitCode, 0, reason: '${r.stdout}${r.stderr}');
+      final psv = File('${dir.path}/tests.psv').readAsStringSync();
+      expect(psv, startsWith('Tests|success|'));
+      expect(psv, contains('core: skipped by scope'));
+
+      // The same envelopes against a full plan: every skipped shard is red.
+      expect(plan(coverage: 'off').exitCode, 0);
+      expect(rows().exitCode, 1);
+    });
+
+    test('an unknown scope id fails in-scope, envelope and plan', () {
+      expect(
+        _dart(['in-scope', '--shard', 'money', '--scope', 'money,web'])
+            .exitCode,
+        1,
+      );
+      expect(plan(scope: 'nonsense').exitCode, 1);
+      expect(envelope(restShard, scope: 'nonsense').exitCode, 1);
+      expect(_dart(['in-scope', '--shard', 'nope', '--scope', 'full']).exitCode,
+          1);
+    });
+
     test('usage errors exit 2', () {
       expect(_dart([]).exitCode, 2);
       expect(_dart(['select']).exitCode, 2);
       expect(_dart(['envelope', '--shard', 'gate']).exitCode, 2);
       expect(_dart(['select', '--shard', 'nope']).exitCode, 1);
+      expect(_dart(['in-scope']).exitCode, 2);
     });
   });
 }

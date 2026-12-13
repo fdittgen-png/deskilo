@@ -1,0 +1,75 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Which shard runs a test file, by rule (the split and its measurements are
+// documented in selection.dart). Kept free of packages and dart:io, so the
+// change classifier and the scope calculator (tool/quality_scope.dart) run
+// it with a bare `dart <file>` in a checkout that has no resolved packages.
+
+const gateShard = 'gate';
+const gate2Shard = 'gate2';
+const moneyShard = 'money';
+const reservationsShard = 'reservations';
+const money2Shard = 'money2';
+const restShard = 'rest';
+const workspaceShard = 'workspace';
+const coreShard = 'core';
+
+/// #3166 — the folders each shard runs, by measured weight.
+const _moneyRoot = 'test/features/money/';
+
+/// The first path under [_moneyRoot] that belongs to money2: names before
+/// it run in money, names from it on in money2.
+const _moneySplit = 'n';
+const _reservationsFolders = ['test/features/reservations/'];
+const _money2Folders = ['test/features/me/', 'test/features/auth/'];
+const _workspaceFolders = ['test/features/workspace/'];
+
+/// #4252 — the UX walks are the second half of the gate, by folder.
+const _uxRoot = 'test/ux/';
+
+/// #3475 — the demo folder of the core shard, split by file name.
+const _demoRoot = 'test/core/demo/';
+const _demoToGate = 'demo_h';
+const _demoToWorkspace = 'demo_m';
+
+/// The heaviest folders of core, moved by measured weight (the 28 full runs
+/// up to 11 Dec 2026; one run's streams: core 4,809 file-seconds, 28.7 min of
+/// tests, against about 20 for the others, UX 11.9 and reservations 8.0).
+/// test/a11y/ (475 s: responsive_matrix, screen_guidelines) and
+/// test/app/shell/ (880 s: desk_place_names and the shell walks) run in
+/// reservations, test/app/desk_measures_test.dart (138 s) in UX: core about
+/// 3,300 file-seconds (about 20 min), reservations about 2,370 (about 15),
+/// UX about 2,410 (about 13). A new file under a moved folder follows it.
+const _coreToReservations = ['test/a11y/', 'test/app/shell/'];
+const _coreToUx = ['test/app/desk_measures_test.dart'];
+const _coreRoots = [
+  'test/core/',
+  'test/app/',
+  'test/a11y/',
+  'test/features/profile/',
+];
+
+/// The shard that runs [path] under the default plan.
+String shardOf(String path) {
+  bool under(List<String> roots) => roots.any(path.startsWith);
+  if (path.startsWith(_demoRoot)) {
+    final name = path.substring(_demoRoot.length);
+    if (name.compareTo(_demoToWorkspace) >= 0) return workspaceShard;
+    if (name.compareTo(_demoToGate) >= 0) return gateShard;
+    return coreShard;
+  }
+  if (under(_coreToReservations)) return reservationsShard;
+  if (under(_coreToUx)) return gate2Shard;
+  if (under(_coreRoots)) return coreShard;
+  if (path.startsWith(_uxRoot)) return gate2Shard;
+  if (path.startsWith(_moneyRoot)) {
+    return path.substring(_moneyRoot.length).compareTo(_moneySplit) < 0
+        ? moneyShard
+        : money2Shard;
+  }
+  if (!path.startsWith('test/features/')) return gateShard;
+  if (under(_reservationsFolders)) return reservationsShard;
+  if (under(_money2Folders)) return money2Shard;
+  if (under(_workspaceFolders)) return workspaceShard;
+  return restShard;
+}

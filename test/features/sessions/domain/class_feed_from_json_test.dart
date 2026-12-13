@@ -44,6 +44,16 @@ void main() {
     expect(closed.bookable, isFalse);
   });
 
+  // #3634 -- the service, its level, the practitioner (where named) and the business's zone; a server before them names none
+  test('the filter keys and the zone read typed, and an older page leaves them null', () {
+    final c = classFeedFromJson({'items': [{..._class(), 'service_id': 's1', 'level': 'Beginner', 'practitioner': 'p1',
+        'time_zone': 'Europe/Paris'}]}).items.single;
+    expect((c.serviceId, c.level, c.practitioner, c.timeZone), ('s1', 'Beginner', 'p1', 'Europe/Paris'));
+
+    final old = classFeedFromJson({'items': [_class()]}).items.single;
+    expect((old.serviceId, old.level, old.practitioner, old.timeZone), (null, null, null, null));
+  });
+
   test('a class without its required fields is refused, naming the RPC', () {
     expect(
       () => classFeedFromJson({'items': [{'id': 'c1'}]}),

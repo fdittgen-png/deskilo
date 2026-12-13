@@ -36,6 +36,45 @@ conditional=$(grep -vE '^[[:space:]]*(#|$)' "$MANIFEST" | awk -F'|' '$4 == "cond
 # outcome is red.
 coverage_rows=$(grep -vE '^[[:space:]]*(#|$)' "$MANIFEST" | awk -F'|' '$4 == "coverage" {print $1}')
 not_measured_ok() { [ "${TEST_COVERAGE:-on}" = "off" ] && grep -qxF "$1" <<<"$coverage_rows"; }
+# A tests row may say `not_in_scope` only when every shard its tests live in
+# sat outside the run's scope. Two records must agree on that: QUALITY_SCOPE
+# (the scope quality.yml's scope job COMPUTED from the change: `full` on every
+# run but a dispatched train/* or check/* run, never typed by a dispatcher)
+# and report/plan.json (the code job's plan, which marks each shard that scope
+# excludes `skippedByScope`). Every plan file the row's manifest paths cover
+# must sit in a shard the plan skipped AND the computed scope leaves out (the
+# gate shard is never out), and at least one file must be covered. A full
+# run, a missing or unreadable plan, a plan for the full run, or one covered
+# file in a shard that ran: red. Only a row derived from the test streams
+# (kind `tests`) can be out of scope.
+tests_rows=$(grep -vE '^[[:space:]]*(#|$)' "$MANIFEST" | awk -F'|' '$3 == "tests" {print $1}')
+paths_of() { grep -vE '^[[:space:]]*(#|$)' "$MANIFEST" | awk -F'|' -v n="$1" '$1 == n {print $5}'; }
+# `shard|skipped|runs` and the file, one line per planned file; empty when the
+# plan is missing, unreadable or for the full run.
+plan_files=$( [ -f "$DIR/plan.json" ] && jq -r 'select(.scope != "full") | .shards[]
+  | .id as $id | (if .skippedByScope == true then "skipped" else "runs" end) as $s
+  | .files[] | "\($id)|\($s)|\(.)"' "$DIR/plan.json" 2>/dev/null || true)
+not_in_scope_ok() {
+  [ -n "${QUALITY_SCOPE:-}" ] && [ "${QUALITY_SCOPE}" != "full" ] || return 1
+  grep -qxF "$1" <<<"$tests_rows" || return 1
+  local paths; paths=$(paths_of "$1")
+  [ -n "$paths" ] && [ -n "$plan_files" ] || return 1
+  awk -F'|' -v paths="$paths" -v scope=",${QUALITY_SCOPE// /}," '
+    BEGIN { n = split(paths, p, ",") }
+    {
+      covered = 0
+      for (i = 1; i <= n; i++) {
+        q = p[i]
+        if (q == "") continue
+        if (substr(q, length(q)) == "/") { if (index($3, q) == 1) covered = 1 }
+        else if ($3 == q || index($3, q "/") == 1) covered = 1
+      }
+      if (!covered) next
+      found = 1
+      if ($2 != "skipped" || $1 == "gate" || index(scope, "," $1 ",") > 0) bad = 1
+    }
+    END { exit (found && !bad) ? 0 : 1 }' <<<"$plan_files"
+}
 # #1446 C2 — a row may say `not_applicable` only for a job the checked-in
 # classifier stood down, and the classifier's own verdict travels as
 # report/classification.txt. A row claiming it without that evidence fails.
@@ -71,6 +110,12 @@ stood_down_row() {
           mark='➖ NOT MEASURED (train run without coverage)'
         else
           mark='❌ FAIL (not measured on a run that keeps coverage)'
+        fi ;;
+      not_in_scope)
+        if not_in_scope_ok "$name"; then
+          mark="➖ NOT IN SCOPE (queue run scoped to: ${QUALITY_SCOPE})"
+        else
+          mark='❌ FAIL (claims not in scope, but a shard of its tests is in the computed scope or the plan ran it)'
         fi ;;
       not_applicable)
         if stood_down_row "$name"; then
@@ -152,6 +197,11 @@ while IFS='|' read -r name outcome detail; do
     not_measured)
       if ! not_measured_ok "$name"; then
         echo "::error::'$name' was not measured, but this run keeps coverage"
+        status=1
+      fi ;;
+    not_in_scope)
+      if ! not_in_scope_ok "$name"; then
+        echo "::error::'$name' claims not in scope, but the computed scope (${QUALITY_SCOPE:-full}) and the plan do not leave out every shard its tests run in"
         status=1
       fi ;;
     not_applicable)
