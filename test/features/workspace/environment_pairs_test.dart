@@ -21,8 +21,11 @@ import '../../helpers/settings_sections.dart';
 Future<FakeWorkspaceRepository> _pump(WidgetTester tester,
     {required FakeWorkspaceRepository workspace, String route = '/profiles',
     Size size = const Size(900, 1600)}) async {
-  await tester.binding.setSurfaceSize(size);
-  addTearDown(() => tester.binding.setSurfaceSize(null));
+  // The window itself, so what the app measures (MediaQuery) is this size too:
+  // a surface size alone leaves the app reading the default window.
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
   await tester.pumpWidget(ProviderScope(
     overrides: standardTestOverrides(workspace: workspace),
     child: const DeskiloApp(),
@@ -175,7 +178,8 @@ void main() {
   testWidgets('a lone workspace gets its twin from the environment tile',
       (tester) async {
     final workspace = FakeWorkspaceRepository.withWorkspace();
-    await _pump(tester, workspace: workspace, route: '/settings');
+    // The settings' one list, as on the window this test has always laid out in (800 x 600).
+    await _pump(tester, workspace: workspace, route: '/settings', size: const Size(800, 600));
     await showWorkspaceSettings(tester);
     final twin = find.byKey(const ValueKey('workspace-create-twin'));
     await tester.scrollUntilVisible(twin, 300,

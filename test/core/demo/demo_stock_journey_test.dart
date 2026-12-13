@@ -98,8 +98,8 @@ void main() {
     expect(find.text('32.5 kg'), findsOneWidget, reason: '12.5 kg and the 20 kg that were put away');
     expect(find.text('12 piece'), findsOneWidget, reason: '18 mugs less the 6 that moved');
     expect(find.text('16 piece'), findsOneWidget, reason: '12 on the shelf less the 2 sold, and the 6 that moved there');
-    expect(find.text('TRANSIT'), findsNothing, reason: 'the in-transit place is a place of its own, not a filter');
-    expect(find.textContaining('TRANSIT'), findsOneWidget, reason: 'the 6 mugs loaded for the branch are on the way, and the screen says where');
+    expect(find.text('TRANSIT'), findsNothing, reason: 'the in-transit place is named in words (#4812), never by its code');
+    expect(find.textContaining('In transit'), findsOneWidget, reason: 'the 6 mugs loaded for the branch are on the way, and the screen says where');
     expect(find.text('6 piece'), findsOneWidget);
 
     // the branch receives them: nothing is on the way any more, the branch holds 6
@@ -111,7 +111,7 @@ void main() {
     await _settle(tester);
     container.read(routerProvider).go('/stock');
     await _settle(tester);
-    expect(find.textContaining('TRANSIT'), findsNothing);
+    expect(find.textContaining('In transit'), findsNothing);
     expect(find.textContaining('BRANCH'), findsOneWidget);
     expect(find.text('6 piece'), findsOneWidget);
     expect(await operations.openTransfers(demoFirstSpaceId), isEmpty);

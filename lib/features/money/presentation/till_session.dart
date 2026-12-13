@@ -12,12 +12,13 @@ import '../../../core/ids/request_id.dart';
 import '../../../core/net/net_timeouts.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
-import '../domain/counter_book.dart' show TenderKind, TenderState;
+import '../domain/counter_book.dart' show TenderKind;
 import '../domain/counter_till.dart';
 import '../domain/till_attempt.dart';
 import '../domain/till_basket.dart';
 import '../domain/till_keypad.dart';
 import '../domain/till_quantity.dart';
+import 'till_card_flow.dart';
 import 'till_offline_controller.dart';
 import 'till_offline_mode.dart';
 import 'till_state.dart';
@@ -53,7 +54,9 @@ class TillSession {
   final ValueNotifier<TillCustomer?> customer = ValueNotifier(null);
 
   /// #4373 -- selling offline: what the till shows of it, and what it needs to do it (no kit: the business sells online only).
-  late final TillOfflineController _offlineMode = TillOfflineController(_Host(this));
+  late final _host = _Host(this);
+  late final TillOfflineController _offlineMode = TillOfflineController(_host);
+  late final TillCardFlow _card = TillCardFlow(_host);
   ValueNotifier<TillOfflineStatus> get offline => _offlineMode.status;
   void configureOffline(TillOfflineKit? kit, {String? sessionId}) => _offlineMode.configure(kit, sessionId: sessionId);
   Future<void> cacheOfflinePrices(List<TillKey> keys) => _offlineMode.cachePrices(keys);
@@ -71,8 +74,6 @@ class TillSession {
 
   TillAttempt? _draftAttempt;
   TillAttempt? _finalAttempt;
-  TillAttempt? _cardAttempt;
-  TillAttempt? _answerAttempt;
   List<TillTender>? _tenders;
   int _givenMinor = 0;
 
@@ -321,59 +322,11 @@ class TillSession {
     await _finalize(draft, [TillTender(kind: 'cash', amountMinor: total)]);
   });
 
-  /// #4185 -- asks the terminal for the total by card: the server records the authorization (its key is what the
-  /// terminal is given), and the till waits for the terminal's answer. A retry after a lost answer goes under the same
-  /// request id, so the authorization is recorded once.
-  Future<void> payCard() => _serial(() async {
-    final draft = _now.draft;
-    if (draft == null || !_open) return;
-    final total = draft.totals.grossMinor;
-    final key = '${draft.receiptId}|${draft.revision}|card:$total';
-    final attempt = TillAttempt.again(_cardAttempt, key, _requestIds);
-    _cardAttempt = attempt;
-    _set(_now.copyWith(problem: () => null));
-    try {
-      final asked = await port.requestCard(workspaceId, requestId: attempt.requestId, receiptId: draft.receiptId, amountMinor: total).timeout(callTimeout);
-      _set(_now.withCard(asked));
-    } on Object catch (e, st) {
-      TraceLogger.instance.error('money', 'till card authorization not recorded', error: e, stackTrace: st);
-      if (serverAnswered(e)) _cardAttempt = null;
-      _set(_now.copyWith(problem: () => e));
-    }
-  });
+  /// #4185 -- asks the terminal for the total by card ([TillCardFlow.ask]).
+  Future<void> payCard() => _serial(_card.ask);
 
-  /// #4185 -- the terminal's answer to the card asked: `accepted` makes the sale with it, `refused` leaves the sale to be
-  /// paid, `unknown` (no answer, the terminal is off) leaves it waiting in the receipts for someone who may see the
-  /// finances. The same answer again goes under the same request id.
-  Future<void> cardAnswer(String outcome, {String providerRef = ''}) => _serial(() async {
-    final card = _now.card;
-    final draft = _now.draft;
-    if (card == null || draft == null || _now.cardUnknown || _now.sold != null) return;
-    final key = '${card.tenderId}|$outcome|$providerRef';
-    final attempt = TillAttempt.again(_answerAttempt, key, _requestIds);
-    _answerAttempt = attempt;
-    _set(_now.copyWith(problem: () => null));
-    try {
-      final answer = await port
-          .resolveCard(workspaceId, requestId: attempt.requestId, tenderId: card.tenderId, outcome: outcome, providerRef: providerRef)
-          .timeout(callTimeout);
-      _answerAttempt = null;
-      switch (TenderState.of(answer.state)) {
-        case TenderState.accepted:
-          _givenMinor = draft.totals.grossMinor;
-          await _finalize(draft, [TillTender(kind: TenderKind.card.wire, amountMinor: card.amountMinor, tenderId: card.tenderId)]);
-        case TenderState.refused:
-          _cardAttempt = null;
-          _set(_now.withCard(null).copyWith(problem: () => const TillCardDeclined()));
-        case TenderState.recorded || TenderState.requested || TenderState.unknown:
-          _set(_now.withCardUnknown(value: true));
-      }
-    } on Object catch (e, st) {
-      TraceLogger.instance.error('money', 'till card answer not recorded', error: e, stackTrace: st);
-      if (serverAnswered(e)) _answerAttempt = null;
-      _set(_now.copyWith(problem: () => e));
-    }
-  });
+  /// #4185 -- the terminal's answer to the card asked ([TillCardFlow.answer]).
+  Future<void> cardAnswer(String outcome, {String providerRef = ''}) => _serial(() => _card.answer(outcome, providerRef: providerRef));
 
   /// Sends the sale again, under the request id it has: what a sale whose answer was lost does. The server answers with
   /// the sale it made, or makes it once.
@@ -443,8 +396,7 @@ class TillSession {
     if (_queued > 0 || _now.unconfirmed || (_now.card != null && !_now.cardUnknown && _now.sold == null)) return;
     _draftAttempt = null;
     _finalAttempt = null;
-    _cardAttempt = null;
-    _answerAttempt = null;
+    _card.clear();
     _tenders = null;
     _last = null;
     _offlineMode.clearSale();
@@ -473,8 +425,9 @@ class TillSession {
   }
 }
 
-/// The session as the offline selling sees it: what the till shows, how an act is run in order, and how the basket is priced again.
-class _Host implements TillOfflineHost {
+/// The session as its offline selling and its card payment see it: what the till shows, how an act is run in order, how the
+/// basket is priced again and a sale made.
+class _Host implements TillOfflineHost, TillCardHost {
   _Host(this._session);
 
   final TillSession _session;
@@ -499,4 +452,16 @@ class _Host implements TillOfflineHost {
 
   @override
   Duration get callTimeout => _session.callTimeout;
+
+  @override
+  bool get open => _session._open;
+
+  @override
+  String requestId() => _session._requestIds();
+
+  @override
+  Future<void> sellBy(TillDraft draft, TillTender tender) {
+    _session._givenMinor = draft.totals.grossMinor;
+    return _session._finalize(draft, [tender]);
+  }
 }

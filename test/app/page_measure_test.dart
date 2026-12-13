@@ -113,7 +113,7 @@ void main() {
       kFormColumnWidth,
     );
     expect(
-      await _width(tester, const ReadingColumn(child: measured), 1920),
+      await _width(tester, framePage('/privacy', measured, inside: true), 1920),
       kReadingColumnWidth,
     );
     expect(
