@@ -229,6 +229,7 @@
   "user.sessions.rooms": "Salles des séances",
   "user.sessions.practitioners": "Intervenants",
   "user.sessions.practitioners.hours": "Horaires et exceptions",
+  "user.sessions.practitioners.engagements": "Engagements",
   "user.sessions.timetable": "Emploi du temps",
   "user.sessions.products": "Cartes et abonnements",
   "user.sessions.booking": "Cours",
