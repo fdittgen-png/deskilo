@@ -6,7 +6,7 @@
 // DKO07 a sale or a grant of a session product refused. (1079): DKO11 a subscription changed since it was read.
 // #3631 (1074) -- the timetable's: DKO05 the entry changed since it was read, DKO06 moving or cancelling booked
 // sessions waits for their messages. #3636 (1095) -- DKO01 already_copied: a session copied twice into one date.
-// #4690 -- DKO15: the room's place is booked then. #3636 (1168) -- DKO06 booked_move_removed; DKO01
+// #4690 -- DKO15: the room's place is booked then. #3636 (1167) -- DKO06 booked_move_removed; DKO01
 // booked_unknown.
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
@@ -34,7 +34,7 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
     _ => l10n.refusalSessionFreezeRefused,
   },
   DkCode.dko05 => l10n.refusalSessionEntryChanged,
-  // #3636 (1168): a class taken off the timetable cannot move with its people
+  // #3636 (1167): a class taken off the timetable cannot move with its people
   DkCode.dko06 => _bookedWords(l10n, details),
   // #3632 (1078): a booking refused, the reason naming why; a cancellation refused; a request id reused
   DkCode.dko08 => _bookingWords(l10n, details),
@@ -48,7 +48,7 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   _ => null,
 };
 
-/// What became of a booked class refused (1168): a class taken off cannot move.
+/// What became of a booked class refused (1167): a class taken off cannot move.
 String _bookedWords(AppLocalizations l10n, String? details) => switch (details) {
   _bookedMoveRemoved => l10n.refusalSessionBookedMoveRemoved,
   _ => l10n.refusalSessionBookedChangeWaits,
@@ -127,6 +127,6 @@ const _notARecurrence = 'not_a_recurrence';
 const _closedDay = 'closed_day';
 // #3636 -- and 1095: a session copied into a date it was already copied into
 const _alreadyCopied = 'already_copied';
-// #3636 -- and 1168: what becomes of a booked class
+// #3636 -- and 1167: what becomes of a booked class
 const _bookedMoveRemoved = 'booked_move_removed';
 const _bookedUnknown = 'booked_unknown';

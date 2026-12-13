@@ -63,7 +63,7 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
     final moved = <String, KeptSession>{};
     final calledOff = <String, KeptSession>{};
     for (final change in held.changes) {
-      // #3636 (1168) -- the booked classes it touches: kept, moved with their people, or cancelled for them
+      // #3636 (1167) -- the booked classes it touches: kept, moved with their people, or cancelled for them
       for (final k in await _keptBy(workspaceId, change)) {
         switch (change.booked) {
           case BookedAnswer.keep:
@@ -121,7 +121,7 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
       if (change case EntryPlanned(:final entry) when timetableProblems(entry, roomNeeded: false).isNotEmpty) {
         throw PostgrestException(message: 'check: timetable_entry', code: DkCode.dko01, details: 'item_malformed', hint: hint);
       }
-      // #3636 (1168) -- a class taken off the timetable cannot move with its people
+      // #3636 (1167) -- a class taken off the timetable cannot move with its people
       if (change.booked == BookedAnswer.move && change.removes && (await _keptBy(workspaceId, change)).isNotEmpty) {
         throw PostgrestException(message: 'booked class removed', code: DkCode.dko06, details: 'booked_move_removed', hint: hint);
       }

@@ -622,4 +622,4 @@ end;
 $fn$;
 revoke execute on function public.session_notices_dispatch(int) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1168);
+select public.set_deskilo_schema_version(1167);

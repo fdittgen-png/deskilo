@@ -29,11 +29,11 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
-  // #3636: 1168 restates session_generate from its snapshot (supabase/schema/functions, pg_get_functiondef of the
+  // #3636: 1167 restates session_generate from its snapshot (supabase/schema/functions, pg_get_functiondef of the
   // replayed schema), which carries 1105's patch (no shared-room refusal; a DKO15 occurrence skipped and reported as
   // `skipped`); against that body the change is p_booked (move / cancel of the booked sessions) and the `moved` and
-  // `called_off` lists. pgTAP 760 runs, rolled back on dev over 1165..1168.
-  'session_generate@1168',
+  // `called_off` lists. pgTAP 760 runs, rolled back on dev over 1165..1167.
+  'session_generate@1167',
   // #5011: 1165 restates project_work_v1 from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed
   // schema through 1164), which carries 1162's minor digits, 1163's category_id and 1164's search_path; against that body
   // the change is the 'update' action. pgTAP 758 runs, rolled back on dev over 1156..1165.
