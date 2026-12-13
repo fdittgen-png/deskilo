@@ -47,7 +47,7 @@ double _lineWidth(BuildContext context, String text, TextStyle? style) {
 }
 
 /// Workspace identity, not a workspace switcher — except, #4006, between the
-/// houses of one organisation: a tap opens their sheet. The page's
+/// houses of one organisation: a tap opens their menu (a sheet on a phone). The page's
 /// name comes first and is never cut where the box can hold it: the avatar
 /// is dropped where it would crowd the name out, and the business's line
 /// is left out where it cannot be read whole — the drawer names it.
@@ -190,6 +190,7 @@ class SpaceChip extends ConsumerWidget {
       ref,
       chip: chip,
       label: role == null ? base : '$base, $role',
+      current: space,
       houses: houses,
     );
   }
@@ -203,6 +204,7 @@ Widget _announced(
   WidgetRef ref, {
   required Widget chip,
   required String label,
+  required Workspace? current,
   required List<Workspace> houses,
 }) {
   if (houses.isEmpty) {
@@ -225,7 +227,11 @@ Widget _announced(
       child: InkWell(
         key: const ValueKey('space-chip-houses'),
         onTap: () async {
-          final picked = await HouseSheet.open(context, houses);
+          final picked = await openHouses(
+            context,
+            current: current,
+            houses: houses,
+          );
           if (picked == null || !context.mounted) return;
           unawaited(enterSpace(context, ref, picked));
         },

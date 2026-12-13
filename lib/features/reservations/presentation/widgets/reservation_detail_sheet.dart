@@ -264,11 +264,14 @@ class _ReservationDetailSheetState
                 children: [
                   if (offered.editable) ...[
                     Expanded(
-                      child: OutlinedButton.icon(
-                        key: const ValueKey('reservation-edit'),
-                        icon: const Icon(Icons.edit_calendar_outlined),
-                        onPressed: () => actions.editTimes(context, ref),
-                        label: Text(l10n.reservationEditTimes),
+                      child: Builder(
+                        builder: (button) => OutlinedButton.icon(
+                          key: const ValueKey('reservation-edit'),
+                          icon: const Icon(Icons.edit_calendar_outlined),
+                          onPressed: () =>
+                              actions.editTimes(context, ref, anchor: button),
+                          label: Text(l10n.reservationEditTimes),
+                        ),
                       ),
                     ),
                     const SizedBox(width: AppSpacing.sm),
