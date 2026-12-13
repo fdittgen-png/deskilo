@@ -20,6 +20,7 @@ class InvoicingHomeData {
     required this.currency,
     required this.mode,
     this.toInvoice = const [],
+    this.toInvoicePartial = false,
     this.toInvoiceMonth = '',
     this.received = const [],
     this.failed = const {},
@@ -39,6 +40,10 @@ class InvoicingHomeData {
   final String currency;
   final ReminderMode mode;
   final List<ToInvoice> toInvoice;
+
+  /// #4946 -- some customers of the month could not be read: [toInvoice] holds those that were, usable beside the
+  /// named gap ([failed] names it), and is no complete list of the month.
+  final bool toInvoicePartial;
   final List<ReceivedPayment> received;
   final Set<InvoicingSource> failed;
 

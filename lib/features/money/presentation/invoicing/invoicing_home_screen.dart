@@ -285,12 +285,13 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
         for (final p in received.value ?? const <ReceivedPayment>[]) // empty-ok: a failed read is the named source `payments`
           (currency: p.currency, minor: p.minor, on: dayOf(p.on)),
       ],
+      toInvoicePartial: _partial(overview),
       failed: {
         ...ref.watch(invoicingFailedSourcesProvider),
         // #4414 kept: the failed sources the banner names
         if (received.hasError) InvoicingSource.payments,
         // #4414 kept: same; #4946 a member whose preview failed leaves the month's list incomplete: named, retried
-        if (overview.hasError || (overview.value?.unchecked.isNotEmpty ?? false)) InvoicingSource.toInvoice,
+        if (overview.hasError || _partial(overview)) InvoicingSource.toInvoice,
       },
       holdsUnassigned: holdsUnassigned,
       creditsKnown: creditsKnown,
@@ -313,9 +314,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
           InvoicingSource.payments => ref.invalidate(
             receivedPaymentsProvider(window),
           ),
-          InvoicingSource.toInvoice => ref.invalidate(
-            invoicingOverviewProvider,
-          ),
+          InvoicingSource.toInvoice => _retryToInvoice(overview),
           _ => retryInvoicingSource(ref, source),
         },
         onNewInvoice: () => showInvoiceIssueSheet(context, ref),
@@ -382,6 +381,20 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
 
   /// The month to invoice, full screen with the list the app has today,
   /// until the month flow replaces it (R1-e).
+  /// #4946 -- some customers of the month could not be read, the others were: the list is incomplete, not failed.
+  static bool _partial(AsyncValue<InvoicingOverview> overview) =>
+      overview.value != null && overview.error == null && overview.value!.unchecked.isNotEmpty;
+
+  /// #4946 -- an incomplete month reads again only the customers it could not read; a failed one, all of it.
+  void _retryToInvoice(AsyncValue<InvoicingOverview> overview) {
+    final workspace = ref.read(currentWorkspaceProvider).value;
+    if (_partial(overview) && workspace != null) {
+      retryUncheckedPreviews(ref.invalidate, workspace.id, overview.value!);
+    } else {
+      ref.invalidate(invoicingOverviewProvider);
+    }
+  }
+
   /// The month's flow (R1-e): every customer of the month with what is
   /// invoiced, the ones that need a fix said apart with their Fix, one
   /// Issue for the selection, and the result. A Fix opens the customer's

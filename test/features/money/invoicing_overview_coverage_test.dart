@@ -30,6 +30,13 @@ class _Previews extends DemoInvoiceQueries {
   int inFlight = 0;
   int peak = 0;
 
+  /// How many times each member's preview was read, by `workspace/member`.
+  final Map<String, int> reads = {};
+
+  /// While set, a preview of this workspace waits for it.
+  Completer<void>? hold;
+  String? holdWorkspace;
+
   @override
   Future<({List<InvoiceLine> lines, int totalCents})> previewInvoice({
     required String workspaceId,
@@ -38,8 +45,10 @@ class _Previews extends DemoInvoiceQueries {
   }) async {
     inFlight++;
     if (inFlight > peak) peak = inFlight;
+    reads.update('$workspaceId/$memberId', (n) => n + 1, ifAbsent: () => 1);
     try {
       await Future<void>.delayed(Duration.zero);
+      if (hold != null && workspaceId == holdWorkspace) await hold!.future;
       if (failing.contains(memberId) || memberId.startsWith('timeout')) throw TimeoutException('preview');
       if (memberId.startsWith('bad')) throw const FormatException('malformed preview');
       if (memberId.startsWith('empty')) return (lines: const <InvoiceLine>[], totalCents: 0);
@@ -98,5 +107,71 @@ void main() {
     final overview = await _overview(money, [for (var i = 0; i < 250; i++) 'charge-$i']);
     expect(overview.toInvoice, hasLength(250));
     expect(previews.peak, lessThanOrEqualTo(previewConcurrency));
+  });
+
+  group('Try again reads only the customers it could not read', () {
+    test('the customers already read keep their answer; the failed one is read again, once', () async {
+      final money = _Money();
+      final previews = money.previews..failing.add('charge-2');
+      final spaces = FakeWorkspaceRepository.withWorkspace();
+      final space = (await spaces.fetchMyWorkspaces()).first;
+      final container = ProviderContainer(
+        overrides: [
+          ...standardTestOverrides(workspace: spaces, money: money),
+          currentWorkspaceProvider.overrideWith((ref) async => space),
+          workspaceMembersProvider.overrideWith((ref) async => [_member('charge-1'), _member('charge-2')]),
+        ],
+      );
+      addTearDown(container.dispose);
+      final first = await container.read(invoicingOverviewProvider.future);
+      expect(first.unchecked, {'charge-2'});
+      expect([for (final e in first.toInvoice) e.memberId], ['charge-1'], reason: 'the read customer stays usable');
+      previews.failing.clear();
+      retryUncheckedPreviews(container.invalidate, space.id, first);
+      final retried = await container.read(invoicingOverviewProvider.future);
+      expect([for (final e in retried.toInvoice) e.memberId]..sort(), ['charge-1', 'charge-2']);
+      expect(retried.unchecked, isEmpty);
+      expect(previews.reads['${space.id}/charge-1'], 1, reason: 'not read again');
+      expect(previews.reads['${space.id}/charge-2'], 2);
+    });
+
+    test("a workspace switched during the retry: the old workspace's answers never fill the new review", () async {
+      final money = _Money();
+      final previews = money.previews..failing.add('charge-old');
+      final spaces = FakeWorkspaceRepository.withWorkspace();
+      final first = (await spaces.fetchMyWorkspaces()).first;
+      final second = first.copyWith(id: 'ws-2', name: 'Second');
+      var current = first;
+      final container = ProviderContainer(
+        overrides: [
+          ...standardTestOverrides(workspace: spaces, money: money),
+          currentWorkspaceProvider.overrideWith((ref) async => current),
+          workspaceMembersProvider.overrideWith((ref) async {
+            final space = await ref.watch(currentWorkspaceProvider.future);
+            return space?.id == second.id ? [_member('charge-new')] : [_member('charge-old')];
+          }),
+        ],
+      );
+      addTearDown(container.dispose);
+      final before = await container.read(invoicingOverviewProvider.future);
+      expect(before.unchecked, {'charge-old'});
+      // The retry of the first workspace is slow; the person switches before it answers.
+      previews
+        ..failing.clear()
+        ..hold = Completer<void>()
+        ..holdWorkspace = first.id;
+      retryUncheckedPreviews(container.invalidate, first.id, before);
+      final pending = container.read(invoicingOverviewProvider.future);
+      current = second;
+      container.invalidate(currentWorkspaceProvider);
+      final after = await container.read(invoicingOverviewProvider.future);
+      previews.hold!.complete();
+      await pending.then((_) {}, onError: (_) {});
+      final latest = await container.read(invoicingOverviewProvider.future);
+      for (final overview in [after, latest]) {
+        expect([for (final e in overview.toInvoice) e.memberId], ['charge-new']);
+        expect(overview.unchecked, isEmpty);
+      }
+    });
   });
 }
