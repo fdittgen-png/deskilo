@@ -32072,22 +32072,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsCreateDraft => 'Créer le brouillon';
 
   @override
-  String projectsDate(String date) {
-    return 'Jour · $date';
-  }
-
-  @override
   String get projectsDraftUnavailable =>
       'Brouillon indisponible. Vérifiez les factures émises.';
 
   @override
-  String projectsEnd(String date) {
-    return 'Fin · $date';
-  }
-
-  @override
-  String get projectsEndOptional =>
-      'Fin · facultatif (la durée est prioritaire)';
+  String get projectsEndHelper =>
+      'Facultatif : une durée indiquée est prioritaire.';
 
   @override
   String projectsEntryLine(
@@ -32120,6 +32110,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsFieldDurationUnit => 'Unité de durée';
+
+  @override
+  String get projectsFieldEnd => 'Fin';
 
   @override
   String get projectsFieldMinutes => 'Nombre de minutes';

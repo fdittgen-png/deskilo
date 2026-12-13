@@ -31927,22 +31927,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsCreateDraft => 'Crear borrador';
 
   @override
-  String projectsDate(String date) {
-    return 'Fecha · $date';
-  }
-
-  @override
   String get projectsDraftUnavailable =>
       'Borrador no disponible. Compruebe las facturas emitidas.';
 
   @override
-  String projectsEnd(String date) {
-    return 'Fin · $date';
-  }
-
-  @override
-  String get projectsEndOptional =>
-      'Fin · opcional (la duración tiene prioridad)';
+  String get projectsEndHelper =>
+      'Opcional: una duración indicada tiene prioridad.';
 
   @override
   String projectsEntryLine(
@@ -31975,6 +31965,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectsFieldDurationUnit => 'Unidad de duración';
+
+  @override
+  String get projectsFieldEnd => 'Fin';
 
   @override
   String get projectsFieldMinutes => 'Minutos';

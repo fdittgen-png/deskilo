@@ -5,20 +5,22 @@
 // start; time and sales the customer's price; everything but a project and
 // an event its supplier and, once one is chosen, the supplier's price.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/ui/app_date_picker.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/project.dart';
-import '../domain/project_dates.dart';
 import '../domain/project_rules.dart';
 import 'project_editor.dart';
 import 'project_words.dart';
 
 const _numbers = TextInputType.numberWithOptions(decimal: true);
+
+/// What a number field takes: digits and a decimal separator.
+final _numberChars = [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))];
 
 /// The fields of [editor]; [refresh] redraws them after a choice.
 List<Widget> projectEditorFields(
@@ -66,6 +68,7 @@ Widget _text(
   fieldKey: key,
   label: label,
   keyboardType: keyboard ?? TextInputType.text,
+  inputFormatters: keyboard == _numbers ? _numberChars : null,
 );
 
 /// The rates used on the project, one tap filling the work type and price.
@@ -156,33 +159,27 @@ Widget _dayButton(
   required bool last,
 }) {
   final l10n = context.l10n;
-  final end = editor.end;
-  return TextButton(
+  return AppDateField(
     key: ValueKey(last ? 'project-field-end' : 'project-field-day'),
-    onPressed: () async {
-      final d = await showAppDatePicker(
-        context: context,
-        initialDate: last ? end ?? editor.day : editor.day,
-        firstDate: last ? editor.day : DateTime(1900),
-        lastDate: DateTime(2200),
-      );
-      if (d == null || !context.mounted) return;
+    label: last ? l10n.projectsFieldEnd : l10n.sessionHoursExceptionDate,
+    helper: last ? l10n.projectsEndHelper : null,
+    value: last ? editor.end : editor.day,
+    first: last ? editor.day : DateTime(1900),
+    last: DateTime(2200),
+    isRequired: !last,
+    onChanged: (read) {
+      final d = read.date;
       if (last) {
         editor.end = d;
-      } else {
+      } else if (d != null && d != editor.day) {
         editor
           ..day = d
           ..end = null;
+      } else {
+        return;
       }
       refresh();
     },
-    child: Text(
-      !last
-          ? l10n.projectsDate(projectDay(editor.day))
-          : end == null
-          ? l10n.projectsEndOptional
-          : l10n.projectsEnd(projectDay(end)),
-    ),
   );
 }
 

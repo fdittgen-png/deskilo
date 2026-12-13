@@ -31696,21 +31696,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsCreateDraft => 'Create draft';
 
   @override
-  String projectsDate(String date) {
-    return 'Date · $date';
-  }
-
-  @override
   String get projectsDraftUnavailable =>
       'Draft unavailable. Check issued invoices.';
 
   @override
-  String projectsEnd(String date) {
-    return 'End · $date';
-  }
-
-  @override
-  String get projectsEndOptional => 'End · optional (duration takes priority)';
+  String get projectsEndHelper =>
+      'Optional: a duration, when given, takes priority.';
 
   @override
   String projectsEntryLine(
@@ -31743,6 +31734,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsFieldDurationUnit => 'Duration unit';
+
+  @override
+  String get projectsFieldEnd => 'End';
 
   @override
   String get projectsFieldMinutes => 'Minutes';

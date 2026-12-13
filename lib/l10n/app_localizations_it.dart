@@ -31970,22 +31970,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get projectsCreateDraft => 'Crea bozza';
 
   @override
-  String projectsDate(String date) {
-    return 'Data · $date';
-  }
-
-  @override
   String get projectsDraftUnavailable =>
       'Bozza non disponibile. Controlla le fatture emesse.';
 
   @override
-  String projectsEnd(String date) {
-    return 'Fine · $date';
-  }
-
-  @override
-  String get projectsEndOptional =>
-      'Fine · facoltativa (la durata ha la precedenza)';
+  String get projectsEndHelper =>
+      'Facoltativa: una durata indicata ha la precedenza.';
 
   @override
   String projectsEntryLine(
@@ -32018,6 +32008,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get projectsFieldDurationUnit => 'Unità di durata';
+
+  @override
+  String get projectsFieldEnd => 'Fine';
 
   @override
   String get projectsFieldMinutes => 'Minuti';

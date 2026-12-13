@@ -41615,31 +41615,13 @@
   "@projectsCreateDraft": {
     "description": "Button that makes the draft document of a project entry."
   },
-  "projectsDate": "Date · {date}",
-  "@projectsDate": {
-    "description": "Button showing and changing the day of a project or an entry.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "projectsDraftUnavailable": "Draft unavailable. Check issued invoices.",
   "@projectsDraftUnavailable": {
     "description": "Shown when the draft of a project entry could not be opened."
   },
-  "projectsEnd": "End · {date}",
-  "@projectsEnd": {
-    "description": "Button showing and changing the last day of a project.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "projectsEndOptional": "End · optional (duration takes priority)",
-  "@projectsEndOptional": {
-    "description": "Button choosing a project's last day while none is chosen."
+  "projectsEndHelper": "Optional: a duration, when given, takes priority.",
+  "@projectsEndHelper": {
+    "description": "Line under a project's last-day field: the field is optional and a duration wins over it."
   },
   "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nNet sale {sale} · Gross cost {cost}",
   "@projectsEntryLine": {
@@ -41696,6 +41678,10 @@
   "projectsFieldDurationUnit": "Duration unit",
   "@projectsFieldDurationUnit": {
     "description": "Label of the picker of the unit a project's length is given in."
+  },
+  "projectsFieldEnd": "End",
+  "@projectsFieldEnd": {
+    "description": "Label of a project's last-day field."
   },
   "projectsFieldMinutes": "Minutes",
   "@projectsFieldMinutes": {

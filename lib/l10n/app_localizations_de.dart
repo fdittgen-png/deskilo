@@ -32024,21 +32024,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsCreateDraft => 'Entwurf erstellen';
 
   @override
-  String projectsDate(String date) {
-    return 'Datum · $date';
-  }
-
-  @override
   String get projectsDraftUnavailable =>
       'Entwurf nicht verfügbar. Prüfen Sie die ausgestellten Rechnungen.';
 
   @override
-  String projectsEnd(String date) {
-    return 'Ende · $date';
-  }
-
-  @override
-  String get projectsEndOptional => 'Ende · optional (die Dauer hat Vorrang)';
+  String get projectsEndHelper =>
+      'Optional: eine angegebene Dauer hat Vorrang.';
 
   @override
   String projectsEntryLine(
@@ -32071,6 +32062,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsFieldDurationUnit => 'Einheit der Dauer';
+
+  @override
+  String get projectsFieldEnd => 'Ende';
 
   @override
   String get projectsFieldMinutes => 'Minuten';

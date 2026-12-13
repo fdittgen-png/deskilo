@@ -50341,29 +50341,17 @@ abstract class AppLocalizations {
   /// **'Create draft'**
   String get projectsCreateDraft;
 
-  /// Button showing and changing the day of a project or an entry.
-  ///
-  /// In en, this message translates to:
-  /// **'Date · {date}'**
-  String projectsDate(String date);
-
   /// Shown when the draft of a project entry could not be opened.
   ///
   /// In en, this message translates to:
   /// **'Draft unavailable. Check issued invoices.'**
   String get projectsDraftUnavailable;
 
-  /// Button showing and changing the last day of a project.
+  /// Line under a project's last-day field: the field is optional and a duration wins over it.
   ///
   /// In en, this message translates to:
-  /// **'End · {date}'**
-  String projectsEnd(String date);
-
-  /// Button choosing a project's last day while none is chosen.
-  ///
-  /// In en, this message translates to:
-  /// **'End · optional (duration takes priority)'**
-  String get projectsEndOptional;
+  /// **'Optional: a duration, when given, takes priority.'**
+  String get projectsEndHelper;
 
   /// Details of a project entry: day, time, minutes and supplier, then its net sale and gross cost on a second line.
   ///
@@ -50413,6 +50401,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Duration unit'**
   String get projectsFieldDurationUnit;
+
+  /// Label of a project's last-day field.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get projectsFieldEnd;
 
   /// Label of the minutes field of time or an event.
   ///

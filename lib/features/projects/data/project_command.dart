@@ -4,7 +4,7 @@
 // Demo answers the same calls from memory.
 
 /// One JSON object the projects door takes or answers.
-typedef ProjectRow = Map<String, dynamic>;
+typedef ProjectRow = Map<String, Object?>;
 
 /// Runs [operation] with [data] in [workspace] and answers the server's
 /// object.
