@@ -145,7 +145,7 @@ class SupabaseSessionPlan implements SessionPlanReader {
           .from(sessionsTable)
           .select(
             'id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, state, revision, entry_id, '
-            'recurrence_date, services(name)',
+            'recurrence_date, services(name), session_bookings(state)',
           )
           .eq('workspace_id', workspaceId)
           .neq('state', PlannedSessionState.draft.wire)
@@ -175,6 +175,11 @@ PlannedSession plannedSessionOf(Map<String, Object?> row) {
     state: PlannedSessionState.of(r.stringOrNull('state')),
     revision: r.intOrNull('revision') ?? 1,
     entryId: r.stringOrNull('entry_id'),
+    // #3636 the people holding a place: every booking not cancelled
+    booked: [
+      for (final b in r.list('session_bookings'))
+        if (JsonReader.of(b, context: 'session_bookings').stringOrNull('state') != 'cancelled') b,
+    ].length,
     recurrenceDate: switch (r.stringOrNull('recurrence_date')) {
       final d? => DateTime.parse(d),
       null => null,

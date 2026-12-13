@@ -29,6 +29,7 @@ import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/providers/operation_context_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider;
 import '../../l10n/app_localizations.dart';
+import 'desk_planner_booked.dart' show PlannerBookedFormChoice;
 import 'desk_planner_grid.dart' show PlannerActions;
 import 'desk_planner_kept.dart';
 
@@ -168,7 +169,8 @@ abstract final class PlannerEdits {
       AppSnack.success(context, l10n.sessionPlannerPublished(published.applied));
       // #3636 -- the booked dates it kept as they were, named
       if (ref.read(readyWorkspaceContextProvider)?.calendar case final calendar?) {
-        await showKeptSessions(context, kept: published.kept, calendar: calendar, words: words);
+        await showKeptSessions(context, kept: published.kept, moved: published.moved, calledOff: published.calledOff,
+            calendar: calendar, words: words);
       }
       return;
     }
@@ -278,6 +280,8 @@ class PlannerEditor {
     final l10n = context.l10n;
     final place = week.rooms.where((r) => r.id == session.roomId).firstOrNull?.place;
     final canReserve = ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.placeBooking);
+    // #3636 -- a booked date asks what becomes of its people, while they can be told
+    final asksBooked = session.booked > 0 && ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionNotices);
     final router = GoRouter.of(context);
     final form = _DateForm.of(session, week);
     final day = businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(form.day);
@@ -303,7 +307,7 @@ class PlannerEditor {
                 router.go('/reserve?day=${isoDay(form.sessionDay)}&resource=${place.id}');
               },
             ),
-          _DateFields(form: form, session: session, week: week, refresh: refresh),
+          _DateFields(form: form, session: session, week: week, refresh: refresh, asksBooked: asksBooked),
         ],
       ),
     );
@@ -328,6 +332,9 @@ class _DateForm {
   String practitionerId;
   bool cancel = false;
 
+  /// #3636 -- what becomes of the people booked on the date.
+  BookedAnswer booked = BookedAnswer.keep;
+
   /// The change, or null when nothing changed.
   DateChange? change(PlannedSession session) {
     if (cancel) return const DateCancelled();
@@ -345,22 +352,38 @@ class _DateForm {
     expectedRevision: entry.revision,
     recurrenceDate: session.recurrenceDate!,
     change: change,
+    booked: change is DateCancelled && booked == BookedAnswer.move ? BookedAnswer.keep : booked,
   );
 }
 
 /// The date form's fields: cancel the date, or its day, hour, room and practitioner.
 class _DateFields extends StatelessWidget {
-  const _DateFields({required this.form, required this.session, required this.week, required this.refresh});
+  const _DateFields({
+    required this.form,
+    required this.session,
+    required this.week,
+    required this.refresh,
+    this.asksBooked = false,
+  });
 
   final _DateForm form;
   final PlannedSession session;
   final PlannerWeek week;
   final VoidCallback refresh;
+  final bool asksBooked;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final title = Theme.of(context).textTheme.titleSmall;
+    final booked = PlannerBookedFormChoice(
+      answer: form.booked,
+      removes: form.cancel,
+      onChanged: (a) {
+        form.booked = a;
+        refresh();
+      },
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -373,6 +396,7 @@ class _DateFields extends StatelessWidget {
             refresh();
           },
         ),
+        if (asksBooked) ...[const FormGap(), booked],
         if (!form.cancel) ...[
           const FormGap(),
           ListTile(

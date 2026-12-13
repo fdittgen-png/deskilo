@@ -3,7 +3,9 @@
 // #3636 (studio S7) -- editing the week in the Demo: a class dragged to Wednesday and the same class moved by its form make
 // the same change of the draft; Publish moves the class and closes the draft; N opens the form of a new class; a change
 // planned on an entry that changed since is refused with its position, nothing applied, and taken out from the dialog;
-// a publication that touches the Demo's booked Thursday names it after Publish, kept as it was (1131).
+// a publication that touches the Demo's booked Thursday names it after Publish, kept as it was (1131). #3636 (1167) -- the
+// booked Thursday asks its question, in its date form and under its change in the draft; cancel is kept on the change
+// and the publication names the class called off for its people.
 import 'package:deskilo/app/desk_planner/desk_planner_draft.dart';
 import 'package:deskilo/app/desk_planner/desk_planner_page.dart';
 import 'package:deskilo/features/sessions/domain/session_change_set.dart';
@@ -150,6 +152,42 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('planner-kept-close')));
     await _settle(tester);
     expect(find.byKey(const ValueKey('planner-kept')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a change to the booked date asks what becomes of its people; cancel is published and named', (tester) async {
+    await _open(tester);
+    // the 18:30 class lies below the first hours shown
+    await tester.ensureVisible(_block(_thursday, _thu()));
+    await _settle(tester);
+    await tester.tap(_block(_thursday, _thu()));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('planner-session-booked')), findsOneWidget, reason: 'the date form asks too');
+    expect(find.byKey(const ValueKey('planner-session-booked-move')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('planner-session-cancel')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('planner-session-booked-move')), findsNothing, reason: 'a cancelled date never moves');
+    await tester.tap(find.byKey(const ValueKey('planner-session-booked-cancel')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('planner-session-add')));
+    await _settle(tester);
+    expect((await _draft(tester))!.changes.single.booked, BookedAnswer.cancel, reason: 'the form keeps the answer');
+
+    // the draft row asks the same question, and its answer is saved on the change
+    expect(find.byKey(const ValueKey('planner-booked-0')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('planner-booked-0-keep')));
+    await _settle(tester);
+    expect((await _draft(tester))!.changes.single.booked, BookedAnswer.keep);
+    await tester.tap(find.byKey(const ValueKey('planner-booked-0-cancel')));
+    await _settle(tester);
+    expect((await _draft(tester))!.changes.single.booked, BookedAnswer.cancel);
+
+    await tester.tap(find.byKey(deskPlannerPublishKey));
+    await _settle(tester);
+    expect(find.byKey(ValueKey('planner-called-off-$_thursday@${_iso(_thu())}')), findsOneWidget);
+    expect(find.byKey(ValueKey('planner-kept-$_thursday@${_iso(_thu())}')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('planner-kept-close')));
+    await _settle(tester);
     expect(tester.takeException(), isNull);
   });
 }

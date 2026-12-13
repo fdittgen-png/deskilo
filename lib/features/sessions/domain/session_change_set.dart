@@ -56,13 +56,40 @@ final class DateRestaffed extends DateChange {
   Map<String, Object?> toPayload() => {'kind': 'restaffed', 'practitioner_id': practitionerId, 'room_id': roomId};
 }
 
+/// #3636 -- what becomes of the booked classes a change touches (1167): kept as they were, moved with the change (the
+/// people keep their place and are told), or cancelled (the people are let go, paid back and told).
+enum BookedAnswer {
+  keep('keep'),
+  move('move'),
+  cancel('cancel');
+
+  const BookedAnswer(this.wire);
+
+  final String wire;
+
+  /// An answer this app does not know reads as keep: the server's own default.
+  static BookedAnswer of(String? wire) => values.where((a) => a.wire == wire).firstOrNull ?? keep;
+}
+
 /// One change of a draft.
 @immutable
 sealed class PlanChange {
-  const PlanChange();
+  const PlanChange({this.booked = BookedAnswer.keep});
 
   /// The entry it changes; null for a new one.
   String? get entryId;
+
+  /// #3636 -- what becomes of the booked classes it touches; sent at Publish (session_change_set_publish's `booked`).
+  final BookedAnswer booked;
+
+  /// The same change with [answer] for its booked classes.
+  PlanChange withBooked(BookedAnswer answer);
+
+  /// Whether the change takes its class off the timetable: its booked classes are kept or cancelled, never moved.
+  bool get removes;
+
+  /// The `booked` an item carries: only an answer other than keep, so a draft without one reads as before.
+  Map<String, Object?> get _bookedItem => booked == BookedAnswer.keep ? const {} : {'booked': booked.wire};
 
   /// What the server's draft holds (one element of session_change_sets.items).
   Map<String, Object?> toItem();
@@ -70,7 +97,7 @@ sealed class PlanChange {
 
 /// An entry made ([entryId] null) or changed whole from [expectedRevision].
 final class EntryPlanned extends PlanChange {
-  const EntryPlanned(this.entry, {this.entryId, this.expectedRevision})
+  const EntryPlanned(this.entry, {this.entryId, this.expectedRevision, super.booked})
     : assert((entryId == null) == (expectedRevision == null), 'a changed entry names the revision it was read at');
 
   final TimetableEntryDraft entry;
@@ -79,11 +106,19 @@ final class EntryPlanned extends PlanChange {
   final int? expectedRevision;
 
   @override
+  PlanChange withBooked(BookedAnswer answer) =>
+      EntryPlanned(entry, entryId: entryId, expectedRevision: expectedRevision, booked: answer);
+
+  @override
+  bool get removes => entry.retired;
+
+  @override
   Map<String, Object?> toItem() => {
     'kind': 'entry',
     'entry_id': entryId,
     'expected_revision': expectedRevision,
     'entry': entry.toPayload(),
+    ..._bookedItem,
   };
 }
 
@@ -94,6 +129,7 @@ final class DatePlanned extends PlanChange {
     required this.expectedRevision,
     required this.recurrenceDate,
     required this.change,
+    super.booked,
   });
 
   @override
@@ -103,12 +139,25 @@ final class DatePlanned extends PlanChange {
   final DateChange? change;
 
   @override
+  PlanChange withBooked(BookedAnswer answer) => DatePlanned(
+    entryId: entryId,
+    expectedRevision: expectedRevision,
+    recurrenceDate: recurrenceDate,
+    change: change,
+    booked: answer,
+  );
+
+  @override
+  bool get removes => change is DateCancelled;
+
+  @override
   Map<String, Object?> toItem() => {
     'kind': 'exception',
     'entry_id': entryId,
     'expected_revision': expectedRevision,
     'recurrence_date': isoDay(recurrenceDate),
     'change': change?.toPayload(),
+    ..._bookedItem,
   };
 }
 
@@ -151,25 +200,31 @@ class PublishRefusal {
 /// A booked session a publication left as it was (1131): its time, room and practitioner stay the old ones.
 typedef KeptSession = ({String sessionId, DateTime startsAt, String serviceId});
 
-/// What a publication did: how many changes it applied, and the booked sessions it kept, in the order they start.
+/// What a publication did: how many changes it applied, and the booked sessions it kept as they were, moved with their
+/// people and called off for them (1167), each in the order they start.
 @immutable
 class PlanPublished {
-  const PlanPublished({required this.applied, this.kept = const []});
+  const PlanPublished({required this.applied, this.kept = const [], this.moved = const [], this.calledOff = const []});
 
-  /// session_change_set_publish's answer.
+  /// session_change_set_publish's answer; a server before 1167 names no moved or called-off session.
   factory PlanPublished.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'session_change_set_publish');
+    List<KeptSession> listed(String key) => [
+      for (final s in r.list(key).map((k) => JsonReader.of(k, context: 'session_change_set_publish.$key')))
+          (sessionId: s.string('session_id'), startsAt: s.dateTime('starts_at'), serviceId: s.string('service_id')),
+    ];
     return PlanPublished(
       applied: r.list('applied').length,
-      kept: [
-        for (final s in r.list('kept').map((k) => JsonReader.of(k, context: 'session_change_set_publish.kept')))
-          (sessionId: s.string('session_id'), startsAt: s.dateTime('starts_at'), serviceId: s.string('service_id')),
-      ],
+      kept: listed('kept'),
+      moved: listed('moved'),
+      calledOff: listed('called_off'),
     );
   }
 
   final int applied;
   final List<KeptSession> kept;
+  final List<KeptSession> moved;
+  final List<KeptSession> calledOff;
 }
 
 /// Where a business's drafts are kept and published.

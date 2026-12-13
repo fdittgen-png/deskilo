@@ -12841,6 +12841,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine von Ihnen gebuchte Einheit wurde abgesagt';
 
   @override
+  String get eventSessionMoved =>
+      'Eine von Ihnen gebuchte Einheit wurde verlegt: Ihr Platz bleibt Ihnen';
+
+  @override
   String get eventSessionPaidBack =>
       'was dafür bezahlt wurde, erhalten Sie zurück';
 
@@ -13021,6 +13025,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Einheit abgesagt';
+
+  @override
+  String get eventTypeSessionMoved => 'Einheit verlegt';
 
   @override
   String get eventTypeSessionPlaceOffered => 'Platz von der Warteliste';
@@ -34612,6 +34619,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Gebuchte Sitzungen bleiben vorerst, wie sie sind: Verschieben oder Absagen kommt mit den Nachrichten an die Gebuchten.';
 
   @override
+  String get refusalSessionBookedMoveRemoved =>
+      'Ein aus dem Stundenplan genommener Kurs kann nicht mit den Gebuchten verlegt werden: Lassen Sie ihn bestehen oder sagen Sie ihn für sie ab.';
+
+  @override
+  String get refusalSessionBookedNoticesOff =>
+      'Wer einen gebuchten Kurs verlegt oder absagt, benachrichtigt die Gebuchten: Schalten Sie zuerst die Hinweise zu Einheiten ein.';
+
+  @override
+  String get refusalSessionBookedUnknown =>
+      'Ein gebuchter Kurs wird beibehalten, verlegt oder abgesagt: Wählen Sie eine der drei Antworten.';
+
+  @override
   String get refusalSessionBookingClash =>
       'Diese Person ist zu dieser Zeit in einer anderen Sitzung gebucht.';
 
@@ -38392,6 +38411,30 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionPlannerBackToDraft => 'Zurück zum Entwurf';
+
+  @override
+  String get sessionPlannerBookedCalledOffBody =>
+      'Für die Gebuchten abgesagt, jede Person einmal benachrichtigt und mit dem erstattet, was ihr Platz gekostet hat:';
+
+  @override
+  String get sessionPlannerBookedCancel => 'Für die Gebuchten absagen';
+
+  @override
+  String get sessionPlannerBookedKeep => 'Kurs unverändert lassen';
+
+  @override
+  String get sessionPlannerBookedMove => 'Mit den Gebuchten verlegen';
+
+  @override
+  String get sessionPlannerBookedMovedBody =>
+      'Mit den Gebuchten verlegt, jede Person einmal benachrichtigt:';
+
+  @override
+  String get sessionPlannerBookedQuestion =>
+      'Jemand hat diesen Kurs gebucht. Was wird aus der Buchung?';
+
+  @override
+  String get sessionPlannerBookedTitle => 'Die gebuchten Kurse';
 
   @override
   String get sessionPlannerCancelDate => 'Diesen Termin absagen';

@@ -1,0 +1,14 @@
+{
+  "eventTypeSessionMoved": "Sessione spostata",
+  "eventSessionMoved": "Una sessione che ha prenotato è stata spostata: il suo posto resta suo",
+  "sessionPlannerBookedQuestion": "Qualcuno ha prenotato questa lezione. Che ne è della prenotazione?",
+  "sessionPlannerBookedKeep": "Lasciare la lezione com’era",
+  "sessionPlannerBookedMove": "Spostarla con le persone iscritte",
+  "sessionPlannerBookedCancel": "Annullarla per le persone iscritte",
+  "sessionPlannerBookedTitle": "Le lezioni prenotate",
+  "sessionPlannerBookedMovedBody": "Spostate con le persone iscritte, ciascuna avvisata una volta:",
+  "sessionPlannerBookedCalledOffBody": "Annullate per le persone iscritte, ciascuna avvisata una volta e rimborsata di quanto le è costato il posto:",
+  "refusalSessionBookedMoveRemoved": "Una lezione tolta dall’orario non può essere spostata con le persone iscritte: lasciatela o annullatela per loro.",
+  "refusalSessionBookedNoticesOff": "Spostare o annullare una lezione prenotata avvisa le persone iscritte: attivate prima gli avvisi di sessione.",
+  "refusalSessionBookedUnknown": "Una lezione prenotata si lascia, si sposta o si annulla: scegliete una delle tre risposte."
+}

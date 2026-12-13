@@ -72,7 +72,7 @@ Set<WorkspacePermission> eventTypeViewPermissions(String type) {
     // #3855
     'supplier_party_link' => const ['managePurchases'],
     // #3639 -- a person's session notices: nobody reads them but that person
-    'session_booked' || 'session_reminder' || 'session_place_offered' || 'session_called_off' => const <String>[],
+    'session_booked' || 'session_reminder' || 'session_place_offered' || 'session_called_off' || 'session_moved' => const <String>[],
     // #4294 (0856)
     'stock_low' => const ['manageStock', 'managePurchases'],
     _ => const ['manageConfiguration'],

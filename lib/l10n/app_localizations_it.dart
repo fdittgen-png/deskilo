@@ -12810,6 +12810,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una sessione che ha prenotato è stata annullata';
 
   @override
+  String get eventSessionMoved =>
+      'Una sessione che ha prenotato è stata spostata: il suo posto resta suo';
+
+  @override
   String get eventSessionPaidBack => 'ciò che l’ha pagata le viene restituito';
 
   @override
@@ -12990,6 +12994,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Sessione annullata';
+
+  @override
+  String get eventTypeSessionMoved => 'Sessione spostata';
 
   @override
   String get eventTypeSessionPlaceOffered => 'Posto dalla lista d’attesa';
@@ -34551,6 +34558,18 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le sessioni prenotate restano come sono per ora: spostarle o annullarle arriverà con i messaggi a chi ha prenotato.';
 
   @override
+  String get refusalSessionBookedMoveRemoved =>
+      'Una lezione tolta dall’orario non può essere spostata con le persone iscritte: lasciatela o annullatela per loro.';
+
+  @override
+  String get refusalSessionBookedNoticesOff =>
+      'Spostare o annullare una lezione prenotata avvisa le persone iscritte: attivate prima gli avvisi di sessione.';
+
+  @override
+  String get refusalSessionBookedUnknown =>
+      'Una lezione prenotata si lascia, si sposta o si annulla: scegliete una delle tre risposte.';
+
+  @override
   String get refusalSessionBookingClash =>
       'Questa persona è prenotata in un\'altra sessione a quell\'ora.';
 
@@ -38326,6 +38345,30 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionPlannerBackToDraft => 'Torna alla bozza';
+
+  @override
+  String get sessionPlannerBookedCalledOffBody =>
+      'Annullate per le persone iscritte, ciascuna avvisata una volta e rimborsata di quanto le è costato il posto:';
+
+  @override
+  String get sessionPlannerBookedCancel => 'Annullarla per le persone iscritte';
+
+  @override
+  String get sessionPlannerBookedKeep => 'Lasciare la lezione com’era';
+
+  @override
+  String get sessionPlannerBookedMove => 'Spostarla con le persone iscritte';
+
+  @override
+  String get sessionPlannerBookedMovedBody =>
+      'Spostate con le persone iscritte, ciascuna avvisata una volta:';
+
+  @override
+  String get sessionPlannerBookedQuestion =>
+      'Qualcuno ha prenotato questa lezione. Che ne è della prenotazione?';
+
+  @override
+  String get sessionPlannerBookedTitle => 'Le lezioni prenotate';
 
   @override
   String get sessionPlannerCancelDate => 'Annulla questa data';

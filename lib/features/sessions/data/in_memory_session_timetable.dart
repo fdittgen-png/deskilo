@@ -22,11 +22,12 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     required this.location,
     Map<String, List<TimetableEntry>> entries = const {},
     this.productWeeksAhead = 8,
-    this.booked = const {},
+    Map<String, Set<DateTime>> booked = const {},
     Map<String, Map<DateTime, DateChange>> dates = const {},
   }) : _entries = {
          for (final e in entries.entries) e.key: [...e.value],
-       } {
+       },
+       booked = {for (final e in booked.entries) e.key: {...e.value}} {
     for (final e in dates.entries) {
       _dates[e.key] = {...e.value};
     }
@@ -40,8 +41,16 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
   final Map<String, List<TimetableEntry>> _entries;
   final Map<String, int> _weeks = {};
 
-  /// The dates somebody booked, by entry id.
+  /// The dates somebody booked, by entry id; a date whose class was cancelled for its people leaves it (#3636).
   final Map<String, Set<DateTime>> booked;
+
+  /// #3636 -- the people of the booked session [sessionId] (as [bookedOf] names it: `<entry>@<date>`) let go, the
+  /// planner's cancel.
+  void letGo(String sessionId) {
+    final at = sessionId.lastIndexOf('@');
+    if (at < 0) return;
+    booked[sessionId.substring(0, at)]?.remove(DateTime.parse(sessionId.substring(at + 1)));
+  }
 
   /// What becomes of a date of an entry, by entry id and recurrence date.
   final Map<String, Map<DateTime, DateChange>> _dates = {};
