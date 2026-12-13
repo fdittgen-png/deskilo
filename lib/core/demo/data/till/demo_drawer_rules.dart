@@ -10,6 +10,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
+import '../../demo_names.dart';
 import 'demo_till_domain.dart';
 
 /// #4530 -- the Demo shop's till categories, the shelves its items sit on (demo_stock_ledger.dart names them by code).
@@ -20,11 +21,12 @@ const List<TillCategory> demoDrawerCategories = [
 ];
 
 /// The Demo business's tills as a visitor finds them.
-const demoDrawerTills = [
-  DrawerTill(id: 'demo-till-front', name: 'Front counter', active: true),
-  DrawerTill(id: 'demo-till-market', name: 'Market stall', active: true),
+/// #4819 -- named in the language the Demo was entered in.
+List<DrawerTill> get demoDrawerTills => [
+  DrawerTill(id: 'demo-till-front', name: DemoNames.of(DemoName.frontCounter), active: true),
+  DrawerTill(id: 'demo-till-market', name: DemoNames.of(DemoName.marketStall), active: true),
   // #4448 -- laid out with the Bakery template, a keypad and a calculator (demo_till_layouts.dart)
-  DrawerTill(id: 'demo-till-bakery', name: 'Bakery counter', active: true),
+  DrawerTill(id: 'demo-till-bakery', name: DemoNames.of(DemoName.bakeryCounter), active: true),
 ];
 
 /// The server's refusal: its SQLSTATE as the code, its words as the message, its reason and facts as the details.

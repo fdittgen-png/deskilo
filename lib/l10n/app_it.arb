@@ -5528,6 +5528,42 @@
   "demoExampleStudio": "Pianificare i corsi della settimana",
   "demoExampleStudioWho": "Come titolare di uno studio",
   "demoExamplesTitle": "Oppure inizi con un esempio",
+  "demoNameBakeryCounter": "Banco della panetteria",
+  "@demoNameBakeryCounter": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameBoardroom": "Sala riunioni",
+  "@demoNameBoardroom": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameFirstFloor": "Primo piano",
+  "@demoNameFirstFloor": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameFrontCounter": "Bancone",
+  "@demoNameFrontCounter": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameGroundFloor": "Piano terra",
+  "@demoNameGroundFloor": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameMainRoom": "Sala principale",
+  "@demoNameMainRoom": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameMarketStall": "Banco del mercato",
+  "@demoNameMarketStall": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameParking": "Parcheggio",
+  "@demoNameParking": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameWindowDesk": "Postazione alla finestra",
+  "@demoNameWindowDesk": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
   "demoNewVersion": "Da quando questa pagina è stata aperta è stata pubblicata una nuova versione di DesKilo. Ricarichi la pagina per aprire la demo.",
   "demoOrganisationBody": "Questa demo è un’organizzazione: {organisation}, con case in {countries, plural, one{{countries} paese} other{{countries} paesi}} e {currencies, plural, one{{currencies} valuta} other{{currencies} valute}}. Ogni casa conserva le regole del suo paese e la propria valuta; nulla viene sommato tra loro.",
   "@demoOrganisationBody": {

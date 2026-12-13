@@ -13,6 +13,7 @@ import '../data/floor_plan_repository.dart';
 import '../data/reservation_repository.dart';
 import '../data/room_rental_repository.dart';
 import '../demo_clock.dart';
+import '../demo_names.dart';
 
 /// The studio's rental, and what it costs a month.
 const demoStudioRentalId = 'demo-rental-studio';
@@ -21,13 +22,13 @@ const demoStudioRentCents = 40000;
 FakeRoomRentalRepository seedDemoRooms(DateTime now) =>
     FakeRoomRentalRepository(
       supplierName: 'Immobilière du Midi',
-      levels: const [
+      levels: [
         RoomLevel(
           id: 'demo-level-own',
-          name: 'Ground floor',
+          name: DemoNames.of(DemoName.groundFloor), // #4819
           kind: LevelKind.own,
         ),
-        RoomLevel(
+        const RoomLevel(
           id: 'demo-level-annex',
           name: 'Annex, 1st floor',
           kind: LevelKind.external,
