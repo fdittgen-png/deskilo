@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_xlsx/deskilo_xlsx.dart';
 
 /// The Invoices sheet of the workbook: one row per invoice, with what it froze
@@ -38,7 +39,7 @@ XlsxSheet workspaceInvoicesSheet({
           i.kind.name, i.title, major(i.netCents), major(i.vatCents),
           [
             for (final t in i.vatTotals)
-              '${t.percent}%: ${major(t.vatCents).value.toStringAsFixed(2)}',
+              '${t.percent}%: ${minorToText(t.vatCents, i.currency)}', // #4938 the invoice currency's grain
           ].join('; '),
           day(i.dueOn), i.issuerName,
           i.documentLanguage, i.formatLocale, i.paper,
@@ -47,3 +48,7 @@ XlsxSheet workspaceInvoicesSheet({
     ],
   );
 }
+
+/// #4938 -- [minor] units of [currency] as a sheet's amount: the major-unit number, shown with the currency's decimals.
+XlsxAmount xlsxAmountIn(int minor, String currency) =>
+    XlsxAmount(minor / Currencies.minorPerMajor(currency), digits: Currencies.minorDigits(currency));

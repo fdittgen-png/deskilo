@@ -6,6 +6,7 @@
 // receipts), the takings by tender with the card, the takings by tax rate, the correction and the refund.
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
+import 'package:deskilo/core/demo/seed/demo_money_seed.dart' show demoFrenchVatRates;
 import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/domain/till_drawer.dart';
@@ -22,6 +23,8 @@ void main() {
       currency: 'EUR',
       vatPercent: 20,
       drawer: drawer,
+      // #4819 -- the business's reduced rates: food at the lowest
+      reducedRates: () => [for (final r in demoFrenchVatRates) if (r.groupKey == 'reduced') r.percent],
     );
     final session = await drawer.openSession(
       _ws,
@@ -113,12 +116,13 @@ void main() {
     expect(day.salesByTender, {'cash': cashSales, 'card': sale.totalMinor});
     expect(day.correctionsMinor, mugPrice);
     expect(day.refunds, {'cash': mugPrice});
-    expect(day.salesByRate.single.percent, '20');
-    expect(day.salesByRate.single.grossMinor, cashSales + sale.totalMinor);
-    expect(
-      day.salesByRate.single.netMinor + day.salesByRate.single.taxMinor,
-      day.salesByRate.single.grossMinor,
-    );
+    // #4819 -- the mug at the standard rate, the oat milk at the reduced rate for food, the highest first.
+    expect([for (final r in day.salesByRate) r.percent], ['20', '5.5']);
+    expect(day.salesByRate.first.grossMinor, sale.totalMinor);
+    expect(day.salesByRate.last.grossMinor, cashSales);
+    for (final r in day.salesByRate) {
+      expect(r.netMinor + r.taxMinor, r.grossMinor, reason: r.percent);
+    }
     expect(
       day.sessions.single.differenceMinor,
       0,

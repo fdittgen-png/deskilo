@@ -24,6 +24,9 @@ class DemoMessengerBook {
   /// null shows every row.
   bool Function(Map<String, dynamic> row)? inboxVisible;
 
+  /// #4839 -- rows read from a space's conversations at each call, as the signed-in person sees them now.
+  List<Map<String, Object?>> Function()? liveInboxRows;
+
   // ── groups of people (0384) ──
   final groups = <String, AccountGroupInfo>{};
   final groupRoster = <String, List<GroupMember>>{};

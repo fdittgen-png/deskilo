@@ -35,11 +35,7 @@ const _notGuardedYet = <String, String>{
   '/sessions/roster': '#4691 the day\'s list beside a session\'s people: session_roster_screen_test renders it at phone width and at 1024, 1440 and 1920; joins the guards with the sessions guard',
   '/sessions/roster/:sessionId': '#3635 a list of people with their actions: session_roster_screen_test renders it at phone and tablet widths',
   '/sessions/held': '#3633 a list: session_holdings_screen_test renders it at desk width and on a phone; joins the guards with the sessions guard (S2)',
-  '/settings/customer-links': '#4168 a list of requests with their answers: its widget tests render it at 390 and 1440',
-  '/settings/retention-policies': '#4534 a list and a sheet: privacy_records_screen_test renders it at phone and desk widths',
-  '/settings/data-stores': '#4534 a list and a sheet: privacy_records_screen_test renders it at phone and desk widths',
   '/settings/devices': '#4466 a form: its widget tests measure it at phone and desk widths; joins the guards with the till guard',
-  '/settings/units': '#4442 a list by dimension and a sheet: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
   '/stock/units': '#4435 a list and sheets: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
   '/stock/expiry': '#4431 a filter form and a list of rows: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
   '/stock/groups': '#4361 a list of groups and a sheet: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
@@ -59,6 +55,12 @@ const _notGuardedYet = <String, String>{
   // An address that only redirects: it draws no page.
   '/money/sales': '#3874 redirects to /invoices, draws nothing',
   '/invoicing/standalone/new': '#4165 a composer behind its feature: joins the guards with the payment part',
+  '/me/spaces/manage': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
+  '/me/account/connections': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
+  '/me/messages/thread': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
+  '/me/messages/inquiries': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
+  '/me/messages/new': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
+  '/me/messages/:ref': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
 };
 
 /// The route patterns the desk guards' [sources] open: every address
@@ -85,12 +87,14 @@ List<String> unguarded(
 
 /// The guards that open pages on the desk: every guard of `test/ux` but
 /// the phones' (`pocket_guards_test.dart`), and the lists the desk walk runs
-/// on (`walked_routes.dart`, #4077).
+/// on (`walked_routes.dart`, #4077) -- and Me's screens, which
+/// me_experience_test renders at 1280 (`me_screens.dart`, #4795 slice 9).
 Iterable<String> _deskGuards() => [
   for (final f in filesWithExtension('test/ux', '.dart'))
     if (f.uri.pathSegments.last case final name
         when (name.contains('guard') && name != 'pocket_guards_test.dart') ||
-            name == 'walked_routes.dart')
+            name == 'walked_routes.dart' ||
+            name == 'me_screens.dart')
       f.readAsStringSync(),
 ];
 

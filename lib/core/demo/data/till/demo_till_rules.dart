@@ -128,8 +128,20 @@ TillReadiness demoTillReadiness(String country, {required bool ready}) {
 }
 
 /// The tax inside [gross] at [vatPercent], half away from zero.
-int demoTillTax(int gross, int vatPercent) =>
+int demoTillTax(int gross, num vatPercent) =>
     gross - (gross * 100 / (100 + vatPercent)).round();
+
+/// #4819 -- the Demo's food items: the rate belongs to the product, and food is taxed at a reduced rate.
+const _foodItems = {'demo-item-beans', 'demo-item-milk', 'demo-item-syrup'};
+
+/// #4819 -- the rate of [itemId] at a till whose standard rate is [standard], given the business's own reduced
+/// rates [reduced]: food takes the lowest of them, anything else (or food where none is set up) the standard one.
+/// No country is named: each business's rates are its own configuration.
+num demoTillRateFor(String itemId, Iterable<num> reduced, int standard) {
+  if (!_foodItems.contains(itemId) || reduced.isEmpty) return standard;
+  // fold, not reduce: the rates may arrive as a List<double> typed as Iterable<num>
+  return reduced.fold<num>(reduced.first, (a, b) => a < b ? a : b);
+}
 
 /// [unit] (minor units of one inventory unit) times [quantity] (an exact decimal text), half away from zero.
 int demoTillTimes(int unit, String quantity) =>

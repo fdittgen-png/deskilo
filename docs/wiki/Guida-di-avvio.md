@@ -1730,12 +1730,13 @@ Vuole sapere, prima della prima fattura, che cosa non potrà più cambiare in se
 
 **Passaggi**
 
-1. Apra [Serie di numerazione](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences) e imposti prefisso, suffisso, parte della data, cifre e azzeramento per ogni giornale (fatture, note di credito, dichiarazioni IVA, membri, pagamenti). La schermata richiede la funzione **Serie di numerazione**.
+1. Apra [Serie di numerazione](https://fdittgen-png.github.io/deskilo/#/settings/number-sequences) e imposti prefisso, suffisso, parte della data, cifre e azzeramento per ogni giornale (fatture, note di credito, dichiarazioni IVA, membri, pagamenti e, quando l'azienda li emette, preventivi e ordini clienti). La schermata richiede la funzione **Serie di numerazione**.
 2. Mostri il risultato al commercialista prima della prima fattura.
 3. Scelga paese, valuta e fuso orario nelle [Impostazioni dello spazio](Guida-utente#paese) prima che qualcuno prenoti.
 
 **Da sapere**
 
+- Un preventivo e un ordine cliente prendono il numero dalla propria serie (QUO-, ORD- per impostazione) al momento della creazione: una bozza lo mostra già, e l'invio o la conferma lo mantengono. Le due serie compaiono finché **Preventivi ai clienti** e **Ordini clienti** sono attivi.
 - I numeri non si sprecano: un documento la cui emissione fallisce non ne consuma alcuno.
 - I due stati di uno spazio, prova e produzione, esistono perché nulla di tutto questo venga provato per davvero; vedi [una prova sicura](#una-prova-sicura-in-uno-spazio-di-prova).
 
@@ -2459,8 +2460,8 @@ Vuole vedere il prodotto finito prima di prendere decisioni. Lo spazio dimostrat
 **Passaggi**
 
 1. Nella schermata di accesso, tocchi **Esplora lo spazio dimostrativo**, poi **Inizia**. Se ha già effettuato l'accesso, tocchi invece **Provarlo nella demo** in un passaggio di configurazione: la sessione resta aperta e la demo si apre su quel passaggio. Vedi [Lo spazio dimostrativo](Guida-utente#lo-spazio-dimostrativo).
-2. Usi **Vedi come** per passare tra **Proprietario**, **Amministratore** e **Membro**. Svolga i tre esercizi di ciascuna persona qui sotto.
-3. Tocchi **Reimposta la demo** quando la vuole come all'inizio.
+2. Usi **Vedi come** per passare tra **Proprietario**, **Amministratore** e **Membro**, e guardi una volta attraverso **Il tablet del chiosco**, il tablet a parete dove i membri registrano l'arrivo. Svolga i tre esercizi di ciascuna persona qui sotto.
+3. Tocchi **Reimposta la demo** e confermi quando la vuole come all'inizio: quello che ha fatto lì va perso.
 4. Se ha aperto la demo dal suo spazio, tocchi **Torna al mio spazio** al termine: torna alla stessa schermata di configurazione, con le scelte non ancora applicate. Le modifiche fatte nella demo non raggiungono mai il suo spazio.
 
 *Come membro*
@@ -2476,7 +2477,7 @@ Vuole vedere il prodotto finito prima di prendere decisioni. Lo spazio dimostrat
 | Esercizio | Risultato atteso |
 |---|---|
 | Apra l'elenco dei membri e legga la pagina di un membro. | Vede il suo piano, il suo stato e il suo conto. |
-| Risponda a una richiesta di spesa in attesa (per esempio la carta per la stampante). Vedi [Regole di convalida](Guida-utente#regole-di-convalida-ambito-per-ambito). | La richiesta lascia il Suo elenco e il suo stato cambia per chi l'ha fatta. Altre richieste possono richiedere anche il proprietario e restano aperte. |
+| Risponda alla richiesta in attesa di un altro membro (per esempio le mezze giornate aggiuntive di Bruno). Vedi [Regole di convalida](Guida-utente#regole-di-convalida-ambito-per-ambito). | La richiesta lascia il Suo elenco e il suo stato cambia per chi l'ha fatta. Una richiesta fatta da Lei, come la carta per la stampante, attende il proprietario; altre possono richiedere anche il proprietario e restano aperte. |
 | Apra il [Registro fatture](https://fdittgen-png.github.io/deskilo/#/invoice-register) e legga una fattura. | Vede le righe, lo stato e un contrassegno di integrità. |
 
 *Come proprietario*
@@ -2485,7 +2486,8 @@ Vuole vedere il prodotto finito prima di prendere decisioni. Lo spazio dimostrat
 |---|---|
 | Apra [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features) e legga le schede di due processi. Vedi [Funzioni e processi](Guida-utente#attivare-o-disattivare-interi-processi). | Vede quali funzioni sono attive, quali attendono un prerequisito e perché. |
 | Apra [Ruoli](https://fdittgen-png.github.io/deskilo/#/roles) e confronti **Amministratore** con **Proprietario**. | Il proprietario possiede ogni permesso, l'amministratore una parte. |
-| Apra l'editor dei report e guardi l'**Anteprima** di una fattura. Vedi [L'editor dei report](Guida-utente#leditor-dei-report). | Vede una fattura come la riceverebbe un membro. |
+| Risponda alla richiesta di spesa dell'amministratrice per la carta per la stampante. Vedi [Regole di convalida](Guida-utente#regole-di-convalida-ambito-per-ambito). | La richiesta lascia il Suo elenco e l'amministratrice la vede convalidata da Lei. |
+| Apra l'editor dei report e apra l'**Anteprima rapida** di una fattura. Vedi [L'editor dei report](Guida-utente#leditor-dei-report). | Vede una fattura impaginata con il modello che sta modificando. |
 
 *Ha finito quando*
 
@@ -2660,7 +2662,7 @@ Le decisioni che incontrerà hanno dei nomi. Ecco che cosa significa ciascuno in
 **Passaggi**
 
 1. Tocchi il **?** accanto a un campo. La guida si apre su quel campo.
-2. Apra [Aiuto](https://fdittgen-png.github.io/deskilo/#/help) e usi **Indice** per saltare. I suggerimenti sulle schermate si possono sfogliare con **Suggerimento successivo**.
+2. Apra [Aiuto](https://fdittgen-png.github.io/deskilo/#/help) e cerchi al suo interno, oppure usi **Indice** per saltare. I suggerimenti sulle schermate si possono sfogliare con **Suggerimento successivo**.
 3. Quando è l'app a non funzionare, apra **Dettagli per l’assistenza** e invii l'anteprima. Vedi [Dettagli per l'assistenza](Guida-utente#dettagli-per-lassistenza).
 4. Per una decisione di diritto o di fiscalità, chieda al commercialista. Per la Sua installazione, chieda al suo operatore. Per il modo in cui hanno fatto altri proprietari, chieda alla Sua comunità.
 

@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -177,7 +178,16 @@ class PlaceFeedbackChip extends ConsumerWidget {
               kind: kind, id: id, on: !feedback.favorite),
         ),
       ),
-      InkWell(
+      // #4849 -- the button shows only "–" or the average: name it for a screen reader.
+      Semantics(
+        container: true,
+        button: true,
+        label: l10n.placeFeedbackRate,
+        value: feedback.count == 0
+            ? l10n.placeFeedbackNoRating
+            : l10n.placeFeedbackAverage(
+                ref.watch(appFormatProvider).number(feedback.average!, decimals: 1), feedback.count),
+        child: InkWell(
         key: rateKey(id),
         borderRadius: AppRadius.lgAll,
         onTap: () => showAppSheet<void>(
@@ -194,7 +204,7 @@ class PlaceFeedbackChip extends ConsumerWidget {
             ),
           ),
         ),
-        child: Padding(
+        child: ExcludeSemantics(child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: AppSpacing.sm),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(
@@ -210,7 +220,8 @@ class PlaceFeedbackChip extends ConsumerWidget {
               style: theme.textTheme.labelMedium,
             ),
           ]),
-        ),
+        )),
+      ),
       ),
     ]);
   }

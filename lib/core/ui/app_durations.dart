@@ -18,4 +18,10 @@ abstract final class AppDurations {
 
   /// #4421 -- a bulk reader types a burst of tags: the tally is asked once this long after the last one.
   static const Duration bulkReadQuiet = Duration(milliseconds: 600);
+
+  /// #4849 -- how long a notice (snackbar) stays: Flutter's own default.
+  static const Duration notice = Duration(milliseconds: 4000);
+
+  /// #4849 -- a notice with a follow-up, read by a screen reader: long enough to reach its action.
+  static const Duration assistedNotice = Duration(seconds: 10);
 }

@@ -6,7 +6,7 @@
 --   bill 144.00 and bill 300.00; single-approval limit 200 units;
 --   payment-checker limit 100 units on a 144.00 payable
 begin;
-select plan(15);
+select plan(17);
 create function pg_temp.act_as(p_user uuid) returns void language plpgsql as $$
 begin
   perform set_config('request.jwt.claims', jsonb_build_object(
@@ -177,6 +177,18 @@ select is(pg_temp.decide(pg_temp.u(1), current_setting('t.p1'), pg_temp.rev(curr
 select set_config('t.p2', pg_temp.draft_and_submit('NC-2', 30000, 110), true);
 select ok((pg_temp.decide(pg_temp.u(1), current_setting('t.p2'), pg_temp.rev(current_setting('t.p2')), true, '', 112)::text) like '%another person must decide%',
   'a 300.00 bill is above the limit: another person is needed');
+-- #4938 -- the limit is in whole units of the space's currency, at that currency's own grain (0, 2 or 3 decimals)
+create function pg_temp.maker_may(p_currency text, p_units text) returns boolean language plpgsql as $$
+begin
+  update public.workspaces set currency_code = p_currency where id = current_setting('t.a')::uuid;
+  perform pg_temp.setting('purchase.single_approval_below_units', p_units);
+  return exists (select 1 from public.purchase_approval_eligible(current_setting('t.a')::uuid, pg_temp.mem(1, 't.a')) e
+                  where e.id = current_setting('t.p2')::uuid and e.can_approve);
+end;
+$$;
+select is(pg_temp.maker_may('JPY', '400'), false, 'a 30 000 yen bill is above a 400 yen limit: another person is needed');
+select is(pg_temp.maker_may('BHD', '200'), true, 'a 30.000 dinar bill is below a 200 dinar limit: its sender may approve it');
+select pg_temp.maker_may('EUR', '200');
 select is(pg_temp.decide(pg_temp.u(4), current_setting('t.p2'), pg_temp.rev(current_setting('t.p2')), true, '', 113) ->> 'state', 'approved', 'and the second person approves it');
 
 -- ── payments ───────────────────────────────────────────────────────────

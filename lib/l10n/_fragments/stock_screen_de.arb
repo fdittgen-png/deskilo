@@ -17,5 +17,9 @@
   "stockReadFailed": "Der Bestand konnte nicht gelesen werden. Nichts wird als leer angezeigt: Versuchen Sie es erneut.",
   "stockMovementNotFound": "Diese Bewegung gibt es nicht, oder Sie dürfen sie nicht sehen.",
   "stockQuantityWithUnit": "{quantity} {unit}",
-  "stockLotTitle": "Charge"
+  "stockLotTitle": "Charge",
+  "stockPlaceSupplier": "Lieferant",
+  "stockPlaceCustomer": "Kunde",
+  "stockPlaceLoss": "Verlust",
+  "stockPlaceInTransit": "Unterwegs"
 }

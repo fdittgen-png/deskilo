@@ -17,18 +17,42 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';
 
-/// Measured 2026-11-11 on the branch that introduced `showTask`.
-const int _formSheetCeiling = 21;
+/// Measured 2026-11-11 on the branch that introduced `showTask` (21); re-measured by #5000 once private widgets and
+/// widget functions are followed too (the 23 more are the forms whose body is a private class of the calling file).
+const int _formSheetCeiling = 44;
 
 final _call = RegExp(r'\bshowAppSheet\s*(<[^(]*>)?\s*\(');
 final _field = RegExp(
   r'\b(AppTextField|AmountField|DateField|TextField|TextFormField)\s*\(',
 );
-final _built = RegExp(r'\b([A-Z]\w*)\s*(?:<[^(]*>)?\s*\(');
+// #5000 -- what a call builds: a widget class, public or private (`_Body(`: a task's body is often a private class of
+// the calling file), or a top-level function that returns a widget (`classDirectoryBody(`).
+final _built = RegExp(r'(?<![\w.$])(_?[A-Za-z]\w*)\s*(?:<[^(]*>)?\s*\(');
 final _declared = RegExp(
-  r'^(?:abstract\s+|final\s+)?class\s+(\w+)',
+  r'^(?:(?:abstract\s+|final\s+)?class\s+(\w+)|Widget\s+(\w+)\s*\()',
   multiLine: true,
 );
+
+/// Where the widget classes and functions are declared: a public one by its name anywhere in lib, a private one only
+/// in [from] (its name means nothing outside its file).
+typedef _Declarations = String? Function(String name, String from);
+
+_Declarations _declarations(Map<String, String> code) {
+  final public = <String, String>{};
+  final private = <String, Set<String>>{};
+  for (final e in code.entries) {
+    for (final m in _declared.allMatches(e.value)) {
+      final name = m.group(1) ?? m.group(2)!;
+      if (name.startsWith('_')) {
+        (private[e.key] ??= {}).add(name);
+      } else {
+        public[name] = e.key;
+      }
+    }
+  }
+  return (name, from) =>
+      name.startsWith('_') ? ((private[from]?.contains(name) ?? false) ? from : null) : public[name];
+}
 
 /// The text of the call's arguments: from its `(` to the matching `)`.
 String _arguments(String code, int open) {
@@ -53,10 +77,7 @@ List<String> formSheetCalls() {
   final withField = <String, bool>{
     for (final e in code.entries) e.key: _field.hasMatch(e.value),
   };
-  final declaredIn = <String, String>{
-    for (final e in code.entries)
-      for (final m in _declared.allMatches(e.value)) m.group(1)!: e.key,
-  };
+  final declaredIn = _declarations(code);
   final found = <String>[];
   for (final e in code.entries) {
     if (e.key.startsWith('lib/core/ui/')) continue;
@@ -66,7 +87,7 @@ List<String> formSheetCalls() {
           _field.hasMatch(args) ||
           _built
               .allMatches(args)
-              .map((b) => declaredIn[b.group(1)])
+              .map((b) => declaredIn(b.group(1)!, e.key))
               .any((path) => path != null && withField[path]!);
       if (carries) found.add('${e.key}:${m.start}');
     }
@@ -80,7 +101,9 @@ List<String> formSheetCalls() {
 /// it was changed. Counted in the arguments of each `showTask`,
 /// `showTaskSurface`, `showAppFormSheet` and `showScopedFormSheet` (#4910) call outside lib/core/ui, and in
 /// the files that declare a widget such a call builds; each region once.
-const int _rawChoiceCeiling = 14;
+/// #5000 -- 14 while only public classes were followed; re-measured once private widgets and widget functions are
+/// followed too (39, less the class directory's three moved to the kit's committing controls).
+const int _rawChoiceCeiling = 36;
 
 final _taskCall = RegExp(
   r'\b(showTask|showTaskSurface|showAppFormSheet|showScopedFormSheet)\s*(<[^(]*>)?\s*\(',
@@ -95,10 +118,7 @@ final _rawChoice = RegExp(
 Map<String, int> rawChoicesInTasks() {
   final files = handWrittenDartFiles('lib').toList();
   final code = {for (final f in files) f.path: _code(f)};
-  final declaredIn = <String, String>{
-    for (final e in code.entries)
-      for (final m in _declared.allMatches(e.value)) m.group(1)!: e.key,
-  };
+  final declaredIn = _declarations(code);
   final regions = <String, String>{};
   for (final e in code.entries) {
     if (e.key.startsWith('lib/core/ui/')) continue;
@@ -106,13 +126,15 @@ Map<String, int> rawChoicesInTasks() {
       final args = _arguments(e.value, m.end - 1);
       regions['${e.key}:${m.start}'] = args;
       for (final b in _built.allMatches(args)) {
-        final path = declaredIn[b.group(1)];
+        final path = declaredIn(b.group(1)!, e.key);
         if (path != null && !path.startsWith('lib/core/ui/')) {
           regions[path] = code[path]!;
         }
       }
     }
   }
+  // each region once: a call's arguments are already inside its file when the whole file is a region
+  regions.removeWhere((key, _) => key.contains(':') && regions.containsKey(key.substring(0, key.lastIndexOf(':'))));
   return {
     for (final r in regions.entries)
       if (_rawChoice.allMatches(r.value).length case final n when n > 0)
@@ -147,7 +169,7 @@ void main() {
       reason:
           'A form opened by showAppSheet grew the count to ${calls.length} '
           '(ceiling $_formSheetCeiling). Open it with showTask '
-          '(lib/core/ui/adaptive/task_surface.dart) or showAppFormSheet.',
+          '(lib/core/ui/adaptive/task_surface.dart) or showAppFormSheet.\n$calls',
     );
     expect(
       calls.length,

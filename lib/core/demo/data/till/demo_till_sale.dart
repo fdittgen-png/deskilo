@@ -92,8 +92,11 @@ class DemoTillSale {
         _t.pricing,
         index: priced.length + 1,
       );
+      // #4819 -- each line at its own product's rate
+      final rate = _t.rateFor(l.itemId);
+      final lineTax = demoTillTax(amount, rate);
       gross += amount;
-      tax += _t.tax(amount);
+      tax += lineTax;
       priced.add(
         TillPricedLine(label: l.name, grossMinor: amount, quantity: l.quantity),
       );
@@ -101,11 +104,12 @@ class DemoTillSale {
         demoTillFrozenLine(
           l,
           amount,
-          _t.tax(amount),
-          vatPercent: _t.vatPercent,
+          lineTax,
+          vatPercent: rate,
           currency: _t.currency,
         ),
       );
+      _s.lineRates['$id-line-${booked.length + 1}'] = rate;
       booked.add(
         CounterBookLine(
           id: '$id-line-${booked.length + 1}',
@@ -252,27 +256,21 @@ class DemoTillSale {
     _s.lines.remove(receiptId);
     final row = demoTillRowFor(_t.country)!;
     final t = draft.totals;
+    final lines = _s.frozenLines.remove(receiptId);
+    final rates = demoTillRatesOf(lines ?? const []); // #4819 the tax by rate, as the lines carry it
     _s.frozen[receiptId] = {
       'version': 1,
       'number': sold.number,
       'currency': _t.currency,
       'price_basis': 'gross',
-      'lines': _s.frozenLines.remove(receiptId),
+      'lines': lines,
       'totals': {
         'net_minor': '${t.netMinor}',
         'tax_minor': '${t.taxMinor}',
         'gross_minor': '${t.grossMinor}',
         'currency': _t.currency,
       },
-      'tax_breakdown': [
-        {
-          'percent': _t.vatPercent,
-          'category': 'S',
-          'gross_minor': '${t.grossMinor}',
-          'net_minor': '${t.netMinor}',
-          'tax_minor': '${t.taxMinor}',
-        },
-      ],
+      'tax_breakdown': demoTillBreakdown(rates),
       'source': {'kind': 'counter', 'ref': ''},
       'financial_subject_id': _s.book[receiptId]?.subjectId,
       'operation': {
@@ -297,16 +295,29 @@ class DemoTillSale {
     if (till != null) {
       // #4867 -- the whole sale reaches the day: its cash into the drawer, the rest by card, and its tax by rate
       _s.soldOn[receiptId] = till;
-      _t.drawer?.recordSale(
-        till,
-        grossMinor: draft.totals.grossMinor,
-        taxMinor: draft.totals.taxMinor,
-        vatPercent: _t.vatPercent,
-        cashMinor: tenders.where((t) => t.kind == 'cash').fold(0, (a, t) => a + t.amountMinor),
-        number: sold.number,
-      );
+      _recordByRate(till, rates, tenders, sold.number);
     }
     return _s.done[requestId] = sold;
+  }
+
+  /// #4819 -- the sale reaches [till]'s day by rate: the cash is counted against the rates in turn, so the drawer's
+  /// cash and the day's sales by rate both add up to the receipt.
+  void _recordByRate(String till, Map<num, ({int gross, int tax})> rates, List<TillTender> tenders, String number) {
+    var cash = tenders.where((t) => t.kind == 'cash').fold(0, (a, t) => a + t.amountMinor);
+    var first = true;
+    for (final e in rates.entries) {
+      final inCash = cash < e.value.gross ? cash : e.value.gross;
+      cash -= inCash;
+      _t.drawer?.recordSale(
+        till,
+        grossMinor: e.value.gross,
+        taxMinor: e.value.tax,
+        vatPercent: e.key,
+        cashMinor: inCash,
+        number: first ? number : '',
+      );
+      first = false;
+    }
   }
 
   /// #4369 -- one piece of [itemId] sold for cash, drafted and finalized as a cashier does; the receipt's id.

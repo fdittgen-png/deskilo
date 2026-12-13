@@ -165,7 +165,7 @@ class _QuotesTable extends StatelessWidget {
     // never a sum's)
     String amount(CustomerQuote q) => switch (q.shown?.totals) {
       final totals? => quoteAmount(context, totals),
-      null => switch ([for (final line in q.draft?.lines ?? const <StandaloneLine>[]) quoteLineNetMinor(line)]) {
+      null => switch ([for (final line in q.draft?.lines ?? const <StandaloneLine>[]) quoteLineNetMinor(line, appFormatOf(context).currencyCode)]) {
         final nets when nets.isNotEmpty && !nets.contains(null) => l10n.quoteNetSoFar(
           appFormatOf(context).money(nets.fold<int>(0, (a, b) => a + b!), currency: appFormatOf(context).currencyCode),
         ),
@@ -256,7 +256,7 @@ class _QuotesTable extends StatelessWidget {
         ),
       ],
       cardBuilder: (context, q) {
-        // A draft has no number yet: its customer names the card. The state
+        // Its number and its customer name the card (#4996: a draft has its number too). The state
         // is said once, in its chip under the amount, as the row says it.
         final head = [?q.reference, if (customer(q).isNotEmpty) customer(q)];
         return ListTile(

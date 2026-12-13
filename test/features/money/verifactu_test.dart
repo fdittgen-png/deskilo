@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart' show RegisterProblem, RegisterRefusal;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xml/xml.dart';
 
@@ -362,5 +363,21 @@ void main() {
       expect(alta.getElement('sum1:Huella')!.innerText, test.huella);
       expect(xml, contains('&amp;'), reason: 'the issuer name is escaped');
     });
+  });
+
+  test('#4938 -- a record states euros: a yen or a dinar invoice is refused by name, never converted', () {
+    for (final currency in ['JPY', 'BHD']) {
+      expect(
+        () => verifactuRecordFor(
+          invoice: _invoice('F-9').copyWith(currency: currency),
+          seller: _seller,
+          buyer: _buyer,
+          previousHuella: '',
+          generatedAt: _at,
+        ),
+        throwsA(isA<RegisterRefusal>().having((e) => e.problem, 'problem', RegisterProblem.currency)),
+        reason: currency,
+      );
+    }
   });
 }

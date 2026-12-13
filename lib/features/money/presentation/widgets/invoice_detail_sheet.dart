@@ -273,8 +273,9 @@ class _InvoiceDetailBody extends ConsumerWidget {
 
               ReminderEvidenceList(invoiceId: invoice.id),
               ...sections.amounts(context, association: association),
-              // #4561 — with goods deliveries on, an issued invoice's goods leave on deliveries of their own
-              if (canIssue && !invoice.isVoided &&
+              // #4561 — with goods deliveries on, an issued invoice's goods leave on deliveries of their own;
+              // #4859 a credit note takes nothing back to deliver
+              if (canIssue && !invoice.isVoided && !invoice.isCreditNote &&
                   MoneyViewData.gates(ref).goodsDeliveryOn)
                 GoodsDeliverySection(
                   workspaceId: invoice.workspaceId,

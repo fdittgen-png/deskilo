@@ -48,6 +48,9 @@ abstract final class _Metrics {
 }
 
 class DeskPlannerGrid extends StatelessWidget {
+  /// #4837 -- whether [days] of [columns] each fit [width] at a readable column width.
+  static bool fits(double width, int days, int columns) => _Metrics.ruler + days * (columns < 1 ? 1 : columns) * _Metrics.minColumn <= width;
+
   const DeskPlannerGrid({
     required this.days,
     required this.axes,

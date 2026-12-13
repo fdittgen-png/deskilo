@@ -32,6 +32,7 @@ class PurchaseApprovalsTable extends ConsumerWidget {
     required this.docs,
     required this.onOpen,
     required this.onDecided,
+    this.emptyText,
   });
 
   final String workspaceId;
@@ -40,6 +41,9 @@ class PurchaseApprovalsTable extends ConsumerWidget {
 
   /// After a selection was decided: the queue is read again.
   final VoidCallback onDecided;
+
+  /// #4866 — what the empty table says instead of that none wait.
+  final String? emptyText;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -52,7 +56,10 @@ class PurchaseApprovalsTable extends ConsumerWidget {
       keyOf: (p) => p.id,
       searchText: (p) => '${p.reference} ${p.category}',
       onOpen: (p) => onOpen(p.id),
-      empty: Center(child: Text(l.purchaseApprovalsEmpty)),
+      empty: Center(
+        key: emptyText == null ? null : const ValueKey('approvals-own-waiting'),
+        child: Text(emptyText ?? l.purchaseApprovalsEmpty),
+      ),
       initialQuery: const RecordsQuery(sortColumn: 'date'),
       amountOf: (p) => (currency: p.currency, minor: p.grossCents),
       formatAmount: (c, m) => format.moneyIn(c).formatMinor(m),

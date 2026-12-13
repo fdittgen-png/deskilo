@@ -7,12 +7,16 @@
 // panel at the desk). The page never caps its own width and never repeats its title inside the column: the route
 // declares the measure (route_classes.dart) and the bar or the desk's crumbs name the page.
 //
+// A list that retires rather than deletes takes [retireActions] and [retiredChips]: one "Retire" / "Bring back" and
+// one "In use" / "Retired" for every such list.
+//
 // A page gives only what is its own: its title, its sentence, its "New" and its table (columns, chips and row
 // actions). The phone's card of a row is [RecordCard]: the row's name and facts, and the same row actions as
 // buttons, keyed per row so a test and the recorder press what a person presses.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../../theme/app_spacing.dart';
 import '../form_kit.dart';
 import 'page_bar.dart';
@@ -138,3 +142,32 @@ class RecordCard<T> extends StatelessWidget {
           ),
   );
 }
+
+/// The action of a row a business retires rather than deletes: "Retire" while it is in use ([retired] false),
+/// "Bring back" once retired; keyed `retire` and `restore`.
+List<RecordAction<T>> retireActions<T>(
+  AppLocalizations l10n, {
+  required bool retired,
+  required void Function(T row, {required bool retired}) run,
+}) => [
+  if (retired)
+    RecordAction(
+      id: 'restore',
+      label: l10n.expenseCategoryRestore,
+      icon: Icons.unarchive_outlined,
+      onRun: (r) => run(r, retired: false),
+    )
+  else
+    RecordAction(
+      id: 'retire',
+      label: l10n.expenseCategoryRetire,
+      icon: Icons.archive_outlined,
+      onRun: (r) => run(r, retired: true),
+    ),
+];
+
+/// The chips of a list that retires: "In use" and "Retired".
+List<RecordChip<T>> retiredChips<T>(AppLocalizations l10n, bool Function(T row) retired) => [
+  RecordChip(id: 'in-use', label: l10n.masterListInUse, keeps: (r) => !retired(r)),
+  RecordChip(id: 'retired', label: l10n.expenseCategoryRetiredMark, keeps: retired),
+];

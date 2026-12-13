@@ -2,7 +2,7 @@
 //
 // #4069 — the Demo walked on a phone and at the desk: the directory's
 // search finds Ada by part of her name, her page shows her next bookings
-// and "All bookings (14)", and that link opens the calendar filtered to her
+// and "All bookings (14 upcoming)", and that link opens the calendar filtered to her
 // (the phone's hub names her as whose calendar it is; the desk's member
 // filter holds her).
 import 'package:deskilo/app/desk_calendar/desk_filter_row.dart';
@@ -45,7 +45,7 @@ Future<String> _toAdasBookings(WidgetTester tester, Size size) async {
   await tester.ensureVisible(all);
   await tester.pumpAndSettle();
   expect(
-    find.descendant(of: all, matching: find.text('All bookings (14)')),
+    find.descendant(of: all, matching: find.text('All bookings (14 upcoming)')),
     findsOneWidget,
   );
   await tester.tap(all);

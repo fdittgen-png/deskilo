@@ -66,4 +66,10 @@ void main() {
   ) async {
     expect(await _titleAt(tester, '/me'), 'DesKilo');
   });
+
+  testWidgets('#4795 row 13: an account page is named by its own name', (
+    tester,
+  ) async {
+    expect(await _titleAt(tester, '/assistants'), 'Assistants — DesKilo');
+  });
 }

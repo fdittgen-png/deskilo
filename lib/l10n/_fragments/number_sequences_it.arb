@@ -16,13 +16,21 @@
   "@numberSequencesSubtitle": {
     "description": "#925 number sequences: numberSequencesSubtitle"
   },
-  "numberSequencesIntro": "Una serie per registro, senza buchi: il numero è preso nel database al momento dell’emissione, e un documento che fallisce non consuma nulla. Cambiare il formato non tocca mai un documento già emesso.",
+  "numberSequencesIntro": "Una serie per registro, senza buchi: il numero è preso nel database al momento dell’emissione, e un documento che fallisce non consuma nulla. Cambiare il formato non tocca mai un documento già emesso. I preventivi e gli ordini clienti prendono il loro alla creazione.",
   "@numberSequencesIntro": {
     "description": "#925 number sequences: numberSequencesIntro"
   },
   "numberSequenceJournalCreditNote": "Note di credito",
   "@numberSequenceJournalCreditNote": {
     "description": "#925 number sequences: numberSequenceJournalCreditNote"
+  },
+  "numberSequenceJournalQuote": "Preventivi",
+  "@numberSequenceJournalQuote": {
+    "description": "#4996 number sequences: the series of quotations"
+  },
+  "numberSequenceJournalOrder": "Ordini clienti",
+  "@numberSequenceJournalOrder": {
+    "description": "#4996 number sequences: the series of sales orders"
   },
   "numberSequencePrefix": "Prefisso",
   "@numberSequencePrefix": {
@@ -71,6 +79,10 @@
   "numberSequenceNext": "Prossimo numero",
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
+  },
+  "numberSequenceNextOnceSaved": "Prossimo numero una volta salvata",
+  "@numberSequenceNextOnceSaved": {
+    "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
   },
   "numberSequenceGapless": "Senza buchi — garantito",
   "@numberSequenceGapless": {

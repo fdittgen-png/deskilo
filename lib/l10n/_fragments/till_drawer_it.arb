@@ -191,5 +191,12 @@
   "tillDrawerEntryPurchaseSearch": "Digiti il fornitore o il riferimento.",
   "@tillDrawerEntryPurchaseSearch": {
     "description": "#4632 the paid-out purchase field: how a purchase is found"
-  }
+  },
+  "tillDrawerUnsent": "{count, plural, one{1 vendita} other{{count} vendite}} di questa sessione, {amount} in contanti, vendute offline su questo dispositivo e non ancora inviate: il contante atteso non le conta.",
+  "tillDrawerUnsentUnknown": "Le vendite offline di questo dispositivo non si possono leggere: il contante venduto offline può mancare dal contante atteso.",
+  "tillDrawerSendUnsent": "Inviarle ora",
+  "tillDrawerUnsentStill": "Non tutte le vendite sono passate: il resto resta su questo dispositivo.",
+  "tillDrawerCloseAnyway": "Chiudere comunque: le vendite restano su questo dispositivo per un responsabile",
+  "tillDrawerUnsentFirst": "Inviate prima le vendite di questo dispositivo; finché attendono, chiude solo un responsabile.",
+  "tillDrawerUnsentExplains": "Della differenza, {amount} è contante venduto su questo dispositivo e non ancora inviato."
 }

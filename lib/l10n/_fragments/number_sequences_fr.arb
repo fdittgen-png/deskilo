@@ -16,13 +16,21 @@
   "@numberSequencesSubtitle": {
     "description": "#925 number sequences: numberSequencesSubtitle"
   },
-  "numberSequencesIntro": "Une série par journal, sans trou : le numéro est pris dans la base au moment où le document est émis, et un document qui n'aboutit pas ne consomme rien. Modifier le format ne change jamais un document déjà émis.",
+  "numberSequencesIntro": "Une série par journal, sans trou : le numéro est pris dans la base au moment où le document est émis, et un document qui n'aboutit pas ne consomme rien. Modifier le format ne change jamais un document déjà émis. Les devis et les commandes clients prennent le leur dès leur création.",
   "@numberSequencesIntro": {
     "description": "#925 number sequences: numberSequencesIntro"
   },
   "numberSequenceJournalCreditNote": "Avoirs",
   "@numberSequenceJournalCreditNote": {
     "description": "#925 number sequences: numberSequenceJournalCreditNote"
+  },
+  "numberSequenceJournalQuote": "Devis",
+  "@numberSequenceJournalQuote": {
+    "description": "#4996 number sequences: the series of quotations"
+  },
+  "numberSequenceJournalOrder": "Commandes clients",
+  "@numberSequenceJournalOrder": {
+    "description": "#4996 number sequences: the series of sales orders"
   },
   "numberSequencePrefix": "Préfixe",
   "@numberSequencePrefix": {
@@ -71,6 +79,10 @@
   "numberSequenceNext": "Prochain numéro",
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
+  },
+  "numberSequenceNextOnceSaved": "Prochain numéro une fois enregistrée",
+  "@numberSequenceNextOnceSaved": {
+    "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
   },
   "numberSequenceGapless": "Sans trou — garanti",
   "@numberSequenceGapless": {

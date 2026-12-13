@@ -20,5 +20,11 @@
   "helpHintMessagesTip5": "Verlinken Sie eine Reservierung oder einen Bereich, statt ihn zu beschreiben; ein Tippen führt zum richtigen.",
   "@helpHintMessagesTip5": {
     "description": "#695 - messaging help hints"
-  }
+  },
+  "helpSearchLabel": "Im Handbuch suchen",
+  "helpSearchHint": "Ein Wort oder eine Überschrift",
+  "helpSearchNothing": "Nichts im Handbuch passt zu „{query}“.",
+  "helpSearchPosition": "{current} von {total}",
+  "helpSearchNext": "Nächster Treffer",
+  "helpSearchClear": "Suche leeren"
 }
