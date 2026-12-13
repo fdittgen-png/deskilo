@@ -69076,29 +69076,11 @@ abstract class AppLocalizations {
   /// **'Loss'**
   String get stockColCause;
 
-  /// #4795 slice 4: a column of a stock table: the code of a handling unit
-  ///
-  /// In en, this message translates to:
-  /// **'Code'**
-  String get stockColCode;
-
   /// #4795 slice 4: a column of the counts table: what was counted against what the ledger held (a noun)
   ///
   /// In en, this message translates to:
   /// **'Count'**
   String get stockColCount;
-
-  /// #4795 slice 4: a column of the movements table: the day a movement took place
-  ///
-  /// In en, this message translates to:
-  /// **'Date'**
-  String get stockColDay;
-
-  /// #4795 slice 4: a column of the counts table: the buttons that apply, reject or cancel a count
-  ///
-  /// In en, this message translates to:
-  /// **'Decision'**
-  String get stockColDecision;
 
   /// #4795 slice 4: a column of the expiry table: how many days until or since the goods expire
   ///
@@ -69111,12 +69093,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Goods'**
   String get stockColGoods;
-
-  /// #4795 slice 4: a column of a stock table: the item
-  ///
-  /// In en, this message translates to:
-  /// **'Item'**
-  String get stockColItem;
 
   /// #4795 slice 4: a column of the handling units table: the code of the label on the unit
   ///
@@ -69148,12 +69124,6 @@ abstract class AppLocalizations {
   /// **'What and when'**
   String get stockColPlan;
 
-  /// #4795 slice 4: a column of a stock table: the quantity with its unit
-  ///
-  /// In en, this message translates to:
-  /// **'Quantity'**
-  String get stockColQuantity;
-
   /// #4795 slice 4: a column of the transfers table: from which place to which place the goods go
   ///
   /// In en, this message translates to:
@@ -69171,12 +69141,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'State'**
   String get stockColState;
-
-  /// #4795 slice 4: a column of the stock value table: what a lot is worth at its recorded cost, or why its cost is unknown
-  ///
-  /// In en, this message translates to:
-  /// **'Value'**
-  String get stockColValue;
 
   /// #4795 slice 4: a column of the stock on hand table: the place that holds the goods and their lot
   ///

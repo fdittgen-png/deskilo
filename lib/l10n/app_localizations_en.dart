@@ -43581,25 +43581,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockColCause => 'Loss';
 
   @override
-  String get stockColCode => 'Code';
-
-  @override
   String get stockColCount => 'Count';
-
-  @override
-  String get stockColDay => 'Date';
-
-  @override
-  String get stockColDecision => 'Decision';
 
   @override
   String get stockColExpires => 'Expiry';
 
   @override
   String get stockColGoods => 'Goods';
-
-  @override
-  String get stockColItem => 'Item';
 
   @override
   String get stockColLabel => 'Label';
@@ -43617,9 +43605,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockColPlan => 'What and when';
 
   @override
-  String get stockColQuantity => 'Quantity';
-
-  @override
   String get stockColRoute => 'Route';
 
   @override
@@ -43627,9 +43612,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockColState => 'State';
-
-  @override
-  String get stockColValue => 'Value';
 
   @override
   String get stockColWhere => 'Place and lot';

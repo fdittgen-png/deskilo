@@ -155,9 +155,9 @@ class _Value extends ConsumerWidget {
             amountColumn: 'value',
             formatAmount: (currency, minor) => fmt.moneyIn(currency).formatMinor(minor),
             columns: [
-              RecordColumn(id: 'item', label: l10n.stockColItem, flex: 3, cell: (context, g) => Text(name(g.itemId), key: ValueKey(g.key)), sortKey: (g) => name(g.itemId)),
-              RecordColumn(id: 'quantity', label: l10n.stockColQuantity, numeric: true, cell: (context, g) => Text(quantity(g))),
-              RecordColumn(id: 'value', label: l10n.stockColValue, numeric: true, flex: 2, cell: (context, g) => Text(worth(g))),
+              RecordColumn(id: 'item', label: l10n.acctMapKindItem, flex: 3, cell: (context, g) => Text(name(g.itemId), key: ValueKey(g.key)), sortKey: (g) => name(g.itemId)),
+              RecordColumn(id: 'quantity', label: l10n.standaloneInvoiceLineQuantity, numeric: true, cell: (context, g) => Text(quantity(g))),
+              RecordColumn(id: 'value', label: l10n.biPrintColValue, numeric: true, flex: 2, cell: (context, g) => Text(worth(g))),
             ],
             cardBuilder: (context, g) => ListTile(
               key: ValueKey(g.key),

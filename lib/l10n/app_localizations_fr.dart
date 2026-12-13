@@ -44130,25 +44130,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockColCause => 'Perte';
 
   @override
-  String get stockColCode => 'Code';
-
-  @override
   String get stockColCount => 'Comptage';
-
-  @override
-  String get stockColDay => 'Date';
-
-  @override
-  String get stockColDecision => 'Décision';
 
   @override
   String get stockColExpires => 'Péremption';
 
   @override
   String get stockColGoods => 'Marchandises';
-
-  @override
-  String get stockColItem => 'Article';
 
   @override
   String get stockColLabel => 'Étiquette';
@@ -44166,9 +44154,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockColPlan => 'Quoi et quand';
 
   @override
-  String get stockColQuantity => 'Quantité';
-
-  @override
   String get stockColRoute => 'Trajet';
 
   @override
@@ -44176,9 +44161,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockColState => 'État';
-
-  @override
-  String get stockColValue => 'Valeur';
 
   @override
   String get stockColWhere => 'Emplacement et lot';

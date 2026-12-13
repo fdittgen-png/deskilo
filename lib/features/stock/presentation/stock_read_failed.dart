@@ -94,6 +94,7 @@ class StockReload extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => IconButton(
+    key: const ValueKey('stock-reload-button'),
     icon: const Icon(Icons.refresh),
     tooltip: context.l10n.overviewLayoutReload,
     onPressed: () {

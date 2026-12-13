@@ -145,7 +145,7 @@ class _Counts extends ConsumerWidget {
         columns: [
           RecordColumn(id: 'count', label: l10n.stockColCount, flex: 4, cell: (context, c) => view(c).line(context)),
           RecordColumn(id: 'state', label: l10n.stockColState, flex: 2, cell: (context, c) => view(c).state(context)),
-          RecordColumn(id: 'decide', label: l10n.stockColDecision, flex: 3, cell: (context, c) => view(c).buttons(context)),
+          RecordColumn(id: 'decide', label: l10n.exportColumnNameDecision, flex: 3, cell: (context, c) => view(c).buttons(context)),
         ],
         cardBuilder: (context, c) => KitCard(
           child: Column(
