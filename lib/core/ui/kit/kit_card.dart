@@ -37,7 +37,7 @@ class KitCard extends StatelessWidget {
   final EdgeInsetsGeometry padding;
 
   /// #4795 -- a card that opens something: the whole card is the target, its
-  /// ink drawn inside the card's rounded edge.
+  /// ink drawn inside the card's rounded edge. [tapKey] names that target.
   final VoidCallback? onTap;
   final Key? tapKey;
 
@@ -46,14 +46,14 @@ class KitCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final hero = tone == KitCardTone.hero;
     final padded = Padding(padding: padding, child: child);
-    final tap = onTap;
-    final inside = tap == null
+    // A [tapKey] without [onTap] keeps its inert ink well: the key still names the card, which is no button.
+    final inside = onTap == null && tapKey == null
         ? padded
         : Material(
             type: MaterialType.transparency,
             child: InkWell(
               key: tapKey,
-              onTap: tap,
+              onTap: onTap,
               borderRadius: AppRadius.xlAll,
               child: padded,
             ),
