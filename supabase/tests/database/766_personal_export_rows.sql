@@ -222,11 +222,12 @@ $function$;
 
 -- the export of user n in business w: the function now, as that user signed in; the one before, as its definer ran it
 create function pg_temp.export_now(n int, w int) returns jsonb language plpgsql as $f$
-declare v jsonb;
+declare v jsonb; ws uuid := pg_temp.u(w);
 begin
+  -- every pg_temp value is computed before the role changes: authenticated may not call pg_temp's helpers
   perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(n), 'role', 'authenticated', 'aal', 'aal2')::text, true);
   execute 'set local role authenticated';
-  v := public.export_my_data(pg_temp.u(w));
+  v := public.export_my_data(ws);
   execute 'reset role';
   perform set_config('request.jwt.claims', '', true);
   return v;

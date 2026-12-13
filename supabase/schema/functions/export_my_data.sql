@@ -130,7 +130,7 @@ begin
       case v_entry.scope
         when 'account' then format('t.%I = $2', v_entry.person_column)
         when 'account_in_workspace' then format('t.workspace_id = $3 and t.%I = $2', v_entry.person_column)
-        when 'account_members' then format('t.%I in (select m.id from public.members m where m.user_id = $2)', v_entry.person_column)
+        when 'account_members' then format('t.%I in (select m.id from public.members m where m.user_id = auth.uid())', v_entry.person_column)
         when 'member' then format('t.%I = $1', v_entry.person_column)
         else format('t.workspace_id = $3 and t.%I = $1', v_entry.person_column)
       end)
