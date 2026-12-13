@@ -48,14 +48,10 @@ class MasterListPage extends StatelessWidget {
     this.intro,
     this.create,
     this.actions = const [],
-    this.bottom,
     super.key,
   });
 
   final String title;
-
-  /// Below the title: the tabs of a list that has several (`AppTabBar.bottom`).
-  final PreferredSizeWidget? bottom;
 
   /// The list: a `RecordsTable`, or what stands in for it while the business is not known yet.
   final Widget table;
@@ -72,7 +68,6 @@ class MasterListPage extends StatelessWidget {
         if (create case final c?) pageBarAction(key: c.key, label: c.label, onPressed: c.onPressed),
         ...actions,
       ],
-      bottom: bottom,
     ),
     body: Padding(
       padding: AppSpacing.gutterAll,

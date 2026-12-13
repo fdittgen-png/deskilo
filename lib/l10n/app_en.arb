@@ -56622,62 +56622,6 @@
   "@stockChainUnavailable": {
     "description": "#4432 G18 trace chain"
   },
-  "stockColAccuracy": "Accuracy",
-  "@stockColAccuracy": {
-    "description": "#4795 slice 4: a column of the cycle count history: how exact the counts were"
-  },
-  "stockColCause": "Loss",
-  "@stockColCause": {
-    "description": "#4795 slice 4: a column of the movements table: why a movement was a loss, empty for other movements"
-  },
-  "stockColCount": "Count",
-  "@stockColCount": {
-    "description": "#4795 slice 4: a column of the counts table: what was counted against what the ledger held (a noun)"
-  },
-  "stockColExpires": "Expiry",
-  "@stockColExpires": {
-    "description": "#4795 slice 4: a column of the expiry table: how many days until or since the goods expire"
-  },
-  "stockColGoods": "Goods",
-  "@stockColGoods": {
-    "description": "#4795 slice 4: a column of a stock table: the goods a load or a line holds"
-  },
-  "stockColLabel": "Label",
-  "@stockColLabel": {
-    "description": "#4795 slice 4: a column of the handling units table: the code of the label on the unit"
-  },
-  "stockColLastCounted": "Last counted",
-  "@stockColLastCounted": {
-    "description": "#4795 slice 4: a column of the cycle count history: when an item at a place was last counted"
-  },
-  "stockColLoaded": "Loaded",
-  "@stockColLoaded": {
-    "description": "#4795 slice 4: a column of the transfers table: the day the goods were loaded"
-  },
-  "stockColLot": "Lot or piece",
-  "@stockColLot": {
-    "description": "#4795 slice 4: a column of the expiry table: the lot code or the tag of a piece"
-  },
-  "stockColPlan": "What and when",
-  "@stockColPlan": {
-    "description": "#4795 slice 4: a column of the cycle count plans table: what a plan counts, how often and when next"
-  },
-  "stockColRoute": "Route",
-  "@stockColRoute": {
-    "description": "#4795 slice 4: a column of the transfers table: from which place to which place the goods go"
-  },
-  "stockColSettings": "Settings",
-  "@stockColSettings": {
-    "description": "#4795 slice 4: a column of the item groups table: the settings a group carries"
-  },
-  "stockColState": "State",
-  "@stockColState": {
-    "description": "#4795 slice 4: a column of a stock table: the state of a load, a count or a task"
-  },
-  "stockColWhere": "Place and lot",
-  "@stockColWhere": {
-    "description": "#4795 slice 4: a column of the stock on hand table: the place that holds the goods and their lot"
-  },
   "stockCostLabel": "Cost per unit",
   "@stockCostLabel": {
     "description": "#4161 the cost per unit of a movement"

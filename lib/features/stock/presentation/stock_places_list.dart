@@ -4,16 +4,13 @@
 // with the page's bar (add a place, print the labels of the places shown). The editor of one place and
 // the words both share are in stock_place_editor.dart.
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdf/widgets.dart' as pw;
-
 import '../../../core/files/file_delivery.dart';
 import '../../../core/files/file_delivery_notice.dart';
 import '../../../core/help/help_anchors.dart';
-import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/capitalize.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/scan/scan_scope.dart';
@@ -32,6 +29,7 @@ import '../domain/stock_config.dart';
 import '../domain/stock_config_check.dart';
 import '../domain/stock_tags.dart';
 import '../providers/stock_providers.dart';
+import 'stock_page_shell.dart';
 import 'stock_place_editor.dart';
 import 'stock_read_failed.dart';
 import 'stock_screen_scan.dart';
@@ -210,22 +208,20 @@ class _PlacesSheetState extends ConsumerState<StockPlacesBody> {
     final l10n = context.l10n;
     final all = _places.value;
     final separator = ref.watch(stockAddressSeparatorProvider);
-    return Scaffold(
-      appBar: pageBar(
-        context,
-        title: l10n.stockPlacesTitle,
-        actions: [
-          HelpDot(l10n.permModuleStock, anchor: MoneyHelpAnchor.moneyStockPlaces),
-          _printButton(context, all, separator),
-          if (widget.canEdit)
-            pageBarAction(
-              key: const ValueKey('stock-place-add'),
-              label: l10n.stockPlacesAdd,
-              onPressed: all == null ? null : () => _edit(all, null),
-            ),
-        ],
-      ),
-      body: ScanScope(
+    return StockPageShell(
+      title: l10n.stockPlacesTitle,
+      anchor: MoneyHelpAnchor.moneyStockPlaces,
+      helpTopic: l10n.permModuleStock,
+      actions: (context, _) => [
+        _printButton(context, all, separator),
+        if (widget.canEdit)
+          pageBarAction(
+            key: const ValueKey('stock-place-add'),
+            label: l10n.stockPlacesAdd,
+            onPressed: all == null ? null : () => _edit(all, null),
+          ),
+      ],
+      body: (context, _, _) => ScanScope(
         enabled: StockScreenScan(ref).on,
         onScan: (code) => unawaited(_fromScanner(code)),
         child: _content(context, separator),
