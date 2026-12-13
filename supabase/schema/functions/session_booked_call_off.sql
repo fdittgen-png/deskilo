@@ -1,0 +1,28 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.session_booked_call_off(p_s sessions)
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_b public.session_bookings;
+  v_count int := 0;
+begin
+  for v_b in select * from public.session_bookings b
+              where b.workspace_id = p_s.workspace_id and b.session_id = p_s.id and b.state <> 'cancelled'
+              order by b.id for update
+  loop
+    update public.session_bookings
+       set state = 'cancelled', waiting_position = null, offered_until = null, held_until = null,
+           cancelled_at = now(), cancelled_late = false
+     where id = v_b.id;
+    perform public.session_entitlement_give_back(p_s.workspace_id, v_b.id);
+    -- the booking as it was: the notice says whether what paid for it comes back
+    perform public.session_notice(v_b, 'session_called_off', p_s.id::text);
+    v_count := v_count + 1;
+  end loop;
+  return v_count;
+end;
+$function$
