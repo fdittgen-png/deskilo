@@ -217,6 +217,11 @@ PeriodSettlement? settlementOfPeriod(
   );
 }
 
+/// #4959 -- a document of the month awaits verification: what it still owes is not in the month's balance, and every
+/// surface that states that balance says so.
+bool monthCoverageIncomplete(PeriodSettlement? settlement) =>
+    settlement != null && monthBalanceOf(settlement).remainingUnknown;
+
 /// #4957 -- the month's balance as one [InvoiceBalance]: every document of [settlement] added up (what they total, what
 /// was paid and credited on them, what they still owe), so a printed statement states paid and credited for the same
 /// documents its balance counts. A settlement without its documents reads its covering invoice's balance.

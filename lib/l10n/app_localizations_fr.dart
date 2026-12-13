@@ -5322,6 +5322,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billAccessorySupplements => 'Suppléments d\'accessoires';
 
   @override
+  String get billBalanceIncomplete =>
+      'Un document du mois est en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ce solde.';
+
+  @override
   String billCreditNoteCard(String number) {
     return 'Avoir $number';
   }
@@ -21607,6 +21611,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get invoicingActionRemind => 'Relancer';
 
   @override
+  String invoicingAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count factures en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ces montants.',
+      one:
+          '$count facture en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ces montants.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingCaughtUp => 'Tout est à jour.';
 
   @override
@@ -27696,6 +27713,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get moneyAmountLabel => 'Montant';
+
+  @override
+  String moneyAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count factures en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans le montant dû.',
+      one:
+          '$count facture en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans le montant dû.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get moneyBaseFee => 'Abonnement de base';
