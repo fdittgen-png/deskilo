@@ -17070,6 +17070,26 @@
       }
     }
   },
+  "eventSessionBooked": "Your place in this session is booked",
+  "@eventSessionBooked": {
+    "description": "#3639 the account entry: a booking is confirmed (its time follows)"
+  },
+  "eventSessionCalledOff": "A session you booked was called off",
+  "@eventSessionCalledOff": {
+    "description": "#3639 the account entry: a session the person booked was called off"
+  },
+  "eventSessionPaidBack": "what paid for it comes back to you",
+  "@eventSessionPaidBack": {
+    "description": "#3639 after a called-off session: what paid for it comes back"
+  },
+  "eventSessionPlaceOffered": "A place from the waiting list is held for you: book it to keep it",
+  "@eventSessionPlaceOffered": {
+    "description": "#3639 the account entry: a place from the waiting list, held until they book it"
+  },
+  "eventSessionReminder": "A session you booked starts soon",
+  "@eventSessionReminder": {
+    "description": "#3639 the account entry: a reminder before the start"
+  },
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{the provider changed its costs after it was recorded} amount_changed{the provider changed its amount after it was recorded} currency_mismatch{a cost is in another currency than the settlement} other{the report differs from what was recorded}}. Nothing of it was booked; it waits for review.",
   "@eventSettlementReview": {
     "description": "#3510 the alert that a settlement report waits for review",
@@ -17294,6 +17314,22 @@
   "eventTypeServiceCharge": "Service",
   "@eventTypeServiceCharge": {
     "description": "Event type label / filter chip for service charges"
+  },
+  "eventTypeSessionBooked": "Session booked",
+  "@eventTypeSessionBooked": {
+    "description": "#3639 the type of an account entry"
+  },
+  "eventTypeSessionCalledOff": "Session called off",
+  "@eventTypeSessionCalledOff": {
+    "description": "#3639 the type of an account entry"
+  },
+  "eventTypeSessionPlaceOffered": "Place from the waiting list",
+  "@eventTypeSessionPlaceOffered": {
+    "description": "#3639 the type of an account entry"
+  },
+  "eventTypeSessionReminder": "Session reminder",
+  "@eventTypeSessionReminder": {
+    "description": "#3639 the type of an account entry"
   },
   "eventTypeSettlementReview": "Settlement to review",
   "@eventTypeSettlementReview": {
@@ -20054,6 +20090,14 @@
   "featureServicesDesc": "Service catalog and consumption tracking.",
   "@featureServicesDesc": {
     "description": "One-line description under the Services switch"
+  },
+  "featureSessionNoticesDesc": "A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder.",
+  "@featureSessionNoticesDesc": {
+    "description": "#3639 what the feature does"
+  },
+  "featureSessionNoticesTitle": "Session notices",
+  "@featureSessionNoticesTitle": {
+    "description": "#3639 the feature: what a person who booked a session is told"
   },
   "featureSessionPassesDesc": "What pays for a session: passes, trials, single sessions and memberships a person holds, spent by the booking in the order the business sets; a pass can be frozen for dates.",
   "@featureSessionPassesDesc": {
@@ -49760,6 +49804,26 @@
   "@sessionNameRequired": {
     "description": "#3630 the rooms and practitioners editors: sessionNameRequired"
   },
+  "sessionNoticeBooked": "When a booking is confirmed",
+  "@sessionNoticeBooked": {
+    "description": "#3639 a switch: told when a booking is confirmed"
+  },
+  "sessionNoticeReminder": "A reminder before the session starts",
+  "@sessionNoticeReminder": {
+    "description": "#3639 a switch: a reminder before a session starts"
+  },
+  "sessionNoticesIntro": "Told in your account and by push. A place held for you and a session called off are always told.",
+  "@sessionNoticesIntro": {
+    "description": "#3639 the dialog's first line"
+  },
+  "sessionNoticesSaveFailed": "Your choice could not be saved. Try again.",
+  "@sessionNoticesSaveFailed": {
+    "description": "#3639 a choice could not be saved"
+  },
+  "sessionNoticesTitle": "Notices I get",
+  "@sessionNoticesTitle": {
+    "description": "#3639 the dialog: which session notices this person gets"
+  },
   "sessionPlannerAddToDraft": "Add to the draft",
   "@sessionPlannerAddToDraft": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
@@ -51345,6 +51409,10 @@
   "@settingHintSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsReminderLeadMinutes": "How many minutes before a session a person who booked it is reminded, in their account and by push. 0 sends no reminder.",
+  "@settingHintSessionsReminderLeadMinutes": {
+    "description": "#3639 the setting's hint"
+  },
   "settingHintSessionsSelfCheckInMinutes": "How many minutes before a session a person can check themselves in from the app. 0: only staff and the door check people in.",
   "@settingHintSessionsSelfCheckInMinutes": {
     "description": "#3635 settings: hint of sessions.self_check_in_minutes"
@@ -51944,6 +52012,10 @@
   "settingLabelSessionsOfferHoldMinutes": "Classes: a place offered is held for",
   "@settingLabelSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsReminderLeadMinutes": "Classes: remind a person who booked",
+  "@settingLabelSessionsReminderLeadMinutes": {
+    "description": "#3639 the setting: how long before a session its reminder is sent"
   },
   "settingLabelSessionsSelfCheckInMinutes": "Classes: self check-in (minutes before)",
   "@settingLabelSessionsSelfCheckInMinutes": {

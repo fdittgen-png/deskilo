@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4970 (1169): a payment at the till settles an invoice. Two partial payments are two receipts of kind payment, each with
+-- #4970 (1167): a payment at the till settles an invoice. Two partial payments are two receipts of kind payment, each with
 -- its own number, and the invoice is paid once they reach what is due; the same request again is a replay that credits
 -- nothing twice. Each refusal before a number is drawn: nothing due, an amount above what is due, an invoice of another
 -- business, a cancelled one, another currency, a closed till, tenders that do not add up, a country with a fiscal chain, a

@@ -4927,6 +4927,27 @@ Ihre Karten, Probestunden, Einzelstunden und Mitgliedschaften im Betrieb, in dem
 - Pausierte Tage verschieben das Ende einer Karte um ebenso viele Tage; eine Einheit an diesen Tagen wird nicht von ihr bezahlt.
 - Um ein Abonnement zu pausieren oder zu kündigen, wenden Sie sich an den Betrieb: Er nimmt die Änderung vor, und die Abrechnung folgt ihr.
 
+<!-- anchor: user.sessions.notices -->
+### Meine Hinweise
+
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
+
+Wenn der Betrieb Hinweise zu Einheiten sendet, werden Sie im Konto und per Push über die Kurse informiert, die Sie buchen: die bestätigte Buchung, eine Erinnerung vor dem Beginn, ein von der Warteliste für Sie freigehaltener Platz, ein abgesagter Kurs.
+
+**Schritte**
+
+1. Öffnen Sie **Kurse** und tippen Sie auf **Meine Hinweise**.
+2. Schalten Sie **Wenn eine Buchung bestätigt ist** oder **Eine Erinnerung vor Beginn der Einheit** aus oder ein. Jeder Schalter wird sofort gespeichert.
+3. Tippen Sie auf einen Eintrag in Ihrem Konto, um den Kurs zu öffnen, um den es geht.
+
+**Gut zu wissen**
+
+- Ein für Sie freigehaltener Platz und ein abgesagter Kurs werden immer mitgeteilt: Sie ändern, was Sie tun müssen oder was Sie bezahlt haben.
+- Ein Push nennt nie den Kurs, die Zeit oder den Ort; der Eintrag in Ihrem Konto tut es.
+- Eine Erinnerung wird kurz vor dem Versand erneut geprüft: Ein verschobener, abgesagter oder von Ihnen stornierter Kurs sendet keine, ebenso wenig eine nach der Buchung ausgeschaltete Erinnerung.
+- Der Betrieb legt in seinen Einstellungen fest, wie lange vor einem Kurs die Erinnerung kommt (Kurse: wer gebucht hat, erinnern); 0 sendet keine.
+- Erreicht ein Push Ihr Telefon nicht, bleibt der Eintrag in Ihrem Konto, und Ihre Buchung bleibt unberührt.
+
 <!-- anchor: user.sessions.roster -->
 ### Teilnehmerliste
 

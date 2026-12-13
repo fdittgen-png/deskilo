@@ -1,0 +1,20 @@
+{
+  "featureSessionNoticesTitle": "Hinweise zu Einheiten",
+  "featureSessionNoticesDesc": "Wer eine Einheit gebucht hat, wird im eigenen Konto und per Push informiert: gebucht, eine Erinnerung vor dem Beginn, ein von der Warteliste freigehaltener Platz, eine abgesagte Einheit. Jede Person wählt, ob sie die Buchungsbestätigung und die Erinnerung erhält.",
+  "settingLabelSessionsReminderLeadMinutes": "Kurse: wer gebucht hat, erinnern",
+  "settingHintSessionsReminderLeadMinutes": "Wie viele Minuten vor einer Einheit die Person, die sie gebucht hat, erinnert wird, im Konto und per Push. 0 sendet keine Erinnerung.",
+  "eventTypeSessionBooked": "Einheit gebucht",
+  "eventTypeSessionReminder": "Erinnerung an eine Einheit",
+  "eventTypeSessionPlaceOffered": "Platz von der Warteliste",
+  "eventTypeSessionCalledOff": "Einheit abgesagt",
+  "eventSessionBooked": "Ihr Platz in dieser Einheit ist gebucht",
+  "eventSessionReminder": "Eine von Ihnen gebuchte Einheit beginnt bald",
+  "eventSessionPlaceOffered": "Ein Platz von der Warteliste wird für Sie freigehalten: buchen Sie ihn, um ihn zu behalten",
+  "eventSessionCalledOff": "Eine von Ihnen gebuchte Einheit wurde abgesagt",
+  "eventSessionPaidBack": "was dafür bezahlt wurde, erhalten Sie zurück",
+  "sessionNoticesTitle": "Meine Hinweise",
+  "sessionNoticesIntro": "Im Konto und per Push. Ein für Sie freigehaltener Platz und eine abgesagte Einheit werden immer mitgeteilt.",
+  "sessionNoticeBooked": "Wenn eine Buchung bestätigt ist",
+  "sessionNoticeReminder": "Eine Erinnerung vor Beginn der Einheit",
+  "sessionNoticesSaveFailed": "Ihre Wahl konnte nicht gespeichert werden. Versuchen Sie es erneut."
+}

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4970 -- the server's payment of an invoice at the till (counter_invoice_payment_v1, 1169).
+// #4970 -- the server's payment of an invoice at the till (counter_invoice_payment_v1, 1167).
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/till_invoice_payment.dart';
