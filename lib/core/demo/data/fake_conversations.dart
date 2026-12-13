@@ -314,19 +314,28 @@ mixin FakeConversations implements ConversationRepository {
     // get their receipt, and only once — re-opening must not move a
     // stamp that already exists, or the sender watches the read time
     // drift every time the reader glances at the thread.
+    // #4839 -- only this conversation's messages, stamped in its thread too:
+    // the thread is what the sender's ticks are read from.
+    MemberNote read(MemberNote n) =>
+        n.conversationId == conversationId && n.toMemberId == myMember.id && n.readAt == null
+            ? MemberNote(
+                id: n.id,
+                workspaceId: n.workspaceId,
+                fromMemberId: n.fromMemberId,
+                toMemberId: n.toMemberId,
+                body: n.body,
+                createdAt: n.createdAt,
+                readAt: conversationClock(),
+                conversationId: n.conversationId,
+              )
+            : n;
     for (var i = 0; i < memberNotes.length; i++) {
-      final n = memberNotes[i];
-      if (n.toMemberId == myMember.id && n.readAt == null) {
-        memberNotes[i] = MemberNote(
-          id: n.id,
-          workspaceId: n.workspaceId,
-          fromMemberId: n.fromMemberId,
-          toMemberId: n.toMemberId,
-          body: n.body,
-          createdAt: n.createdAt,
-          readAt: DateTime.utc(2026, 5, 12, 10),
-          conversationId: n.conversationId,
-        );
+      memberNotes[i] = read(memberNotes[i]);
+    }
+    final thread = conversationMessages[conversationId];
+    if (thread != null) {
+      for (var i = 0; i < thread.length; i++) {
+        thread[i] = read(thread[i]);
       }
     }
   }
