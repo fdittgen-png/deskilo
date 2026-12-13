@@ -3,7 +3,9 @@
 // #4993 -- the class directory reads one typed page: a read that failed shows the failure with Try again (never an
 // empty directory) and Try again reads the page; a person books a class with places left and the page then offers its
 // cancellation; a manager publishes a class to its members, while "all accounts" stays closed until the business and
-// its teacher allow public classes.
+// its teacher allow public classes. #5000 -- the three publication choices are the kit's committing controls: a refused
+// publication shows its refusal under the switch, which shows the saved value again.
+import 'package:deskilo/core/ui/form_commit_controls.dart';
 import 'package:deskilo/features/sessions/presentation/class_directory_panel.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:flutter/material.dart';
@@ -22,6 +24,9 @@ class _Directory implements ClassDirectory {
   final List<Object> answers;
   final calls = <String>[];
 
+  /// Thrown by every publication when set.
+  Exception? refuse;
+
   @override
   Future<ClassFeed> read(int offset, {String? booking}) async {
     final next = answers.length > 1 ? answers.removeAt(0) : answers.single;
@@ -30,8 +35,10 @@ class _Directory implements ClassDirectory {
   }
 
   @override
-  Future<void> publish(String workspace, String kind, String? id, String value) async =>
-      calls.add('publish $workspace $kind $id $value');
+  Future<void> publish(String workspace, String kind, String? id, String value) async {
+    calls.add('publish $workspace $kind $id $value');
+    if (refuse case final error?) throw error;
+  }
 
   @override
   Future<void> reserve(String workspace, String id, String? cancel) async => calls.add('reserve $workspace $id $cancel');
@@ -114,5 +121,30 @@ void main() {
     await _frames(tester);
 
     expect(directory.calls, ['publish ws-1 listing c1 members']);
+  });
+
+  testWidgets('the three publication choices are the kit committing controls; a refusal shows and reverts', (tester) async {
+    final directory = _Directory([
+      ClassFeed(
+        configure: true,
+        teachers: const [ClassTeacherOptIn(id: 't1', workspace: 'ws-1', name: 'Ana', enabled: false)],
+        items: [_yoga()],
+      ),
+    ]);
+    await _open(tester, directory, workspace: 'ws-1');
+
+    expect(tester.widget(_key('workspace-public-classes')), isA<AppCommitSwitchRow>());
+    expect(tester.widget(_key('class-teacher-t1')), isA<AppCommitSwitchRow>());
+    expect(tester.widget(_key('class-audience-c1')), isA<AppCommitChoiceChips<ClassAudience>>());
+    expect(find.byType(Switch), findsNWidgets(2));
+
+    directory.refuse = Exception('offline');
+    await tester.tap(_key('workspace-public-classes'));
+    await _frames(tester);
+
+    expect(directory.calls, ['publish ws-1 workspace null on']);
+    expect(_key('kit-commit-failure'), findsOneWidget);
+    final row = find.descendant(of: _key('workspace-public-classes'), matching: find.byType(SwitchListTile));
+    expect(tester.widget<SwitchListTile>(row).value, isFalse);
   });
 }

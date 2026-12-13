@@ -7,6 +7,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../workspace/domain/workspace_branding.dart';
 import '../../workspace/presentation/widgets/brand_swatch.dart';
 import 'hold_to_move.dart';
+import 'kit/me_tokens.dart';
 
 /// One of my spaces on Me › Home: a soft card with the identity on top —
 /// avatar, name, role, what I marked it with, one options menu — and the
@@ -49,7 +50,7 @@ class MeWorkspaceRow extends StatelessWidget {
           key: ValueKey('me-hold-move-$dragIndex'),
           index: dragIndex!,
           // The whole strip answers to the hold, not only its text.
-          child: ColoredBox(color: Colors.transparent, child: identity),
+          child: ColoredBox(color: MeTokens.none, child: identity),
         );
 
   Widget identity(ThemeData theme, ColorScheme scheme) => Row(
@@ -98,7 +99,7 @@ class MeWorkspaceRow extends StatelessWidget {
           border: Border.all(
             color: lastUsed
                 ? scheme.primary.withValues(alpha: .45)
-                : Colors.transparent,
+                : MeTokens.none,
             width: 1.5,
           ),
         ),

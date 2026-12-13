@@ -48,6 +48,7 @@ import '../features/workspace/providers/allocation_categories_provider.dart';
 import '../features/workspace/providers/business_kind_providers.dart' show placesInUseProvider;
 import '../features/workspace/providers/setting_places_provider.dart';
 import '../features/workspace/providers/workspace_providers.dart';
+import 'billing_place_tariffs.dart';
 import 'stock_expiry_print.dart';
 import 'stock_service_creator.dart';
 
@@ -65,6 +66,8 @@ final List<Override> featureSheetsFromApp = [
   placesInUseProvider.overrideWith((ref) async => (await ref.watch(levelsProvider.future)).length),
   // #4171 — what the stock adds to the order pane (money never imports it).
   purchaseOrderStockSeamProvider.overrideWithValue(const StockPurchaseOrderSeam()),
+  // #4916 — the places' own prices /billing lists, read from the plan (money never imports it).
+  billingPlaceTariffsFromPlan,
   // #4964 — a bill's quantity read in its order line's unit by the business's general conversions (one step).
   purchaseUnitStepProvider.overrideWith((ref, workspaceId) async {
     final general = await ref.watch(stock_units.unitConversionListProvider(workspaceId).future);

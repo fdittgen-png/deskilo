@@ -89,7 +89,7 @@ class DemoTillDrawer implements TillDrawerPort {
       _cash.recordCardSale(tillId, amountMinor, number: number);
 
   /// #4867 -- a sale on [tillId]'s open session: its cash into the drawer, all of it into the day's sales by tender and rate.
-  void recordSale(String tillId, {required int grossMinor, required int taxMinor, required int vatPercent,
+  void recordSale(String tillId, {required int grossMinor, required int taxMinor, required num vatPercent,
       required int cashMinor, String number = ''}) =>
       _cash.recordSale(tillId, grossMinor: grossMinor, taxMinor: taxMinor, vatPercent: vatPercent, cashMinor: cashMinor,
           number: number);

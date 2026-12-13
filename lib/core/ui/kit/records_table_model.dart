@@ -354,6 +354,10 @@ class RecordsController<T> extends ChangeNotifier {
   int get focused => _focused;
   Set<String> get hidden => Set.unmodifiable(_hidden);
 
+  /// Every row the table holds, and its chips (#4858: the toolbar counts).
+  List<T> get rows => _rows;
+  List<RecordChip<T>> get chips => _chips;
+
   /// The rows the query keeps, in its order.
   List<T> get shown => _shown ??= queryRows(
     _rows,

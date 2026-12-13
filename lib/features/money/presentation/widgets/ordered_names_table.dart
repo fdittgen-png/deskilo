@@ -5,44 +5,13 @@
 // The rows in the business's order (the retired ones after them), each with its place, its name and whether it is
 // built in or retired; "In use" and "Retired" as chips. A row opens its edit task; moving up and down, retiring and
 // bringing back are the row's actions (the desk's row menu, the phone card's buttons), keyed `<prefix>-<action>-<id>`.
-// The retire and bring-back actions and the "In use" / "Retired" chips are shared with every money list that retires
-// rather than deletes (the payment-term, VAT filing and accounting export profiles).
+// The retire and bring-back actions and the "In use" / "Retired" chips are the kit's (master_list_page.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/records_table.dart';
-import '../../../../l10n/app_localizations.dart';
-
-/// The action of a row a business retires rather than deletes: "Retire" while it is in use ([retired] false),
-/// "Bring back" once retired; keyed `retire` and `restore`.
-List<RecordAction<T>> retireActions<T>(
-  AppLocalizations l10n, {
-  required bool retired,
-  required void Function(T row, {required bool retired}) run,
-}) => [
-  if (retired)
-    RecordAction(
-      id: 'restore',
-      label: l10n.expenseCategoryRestore,
-      icon: Icons.unarchive_outlined,
-      onRun: (r) => run(r, retired: false),
-    )
-  else
-    RecordAction(
-      id: 'retire',
-      label: l10n.expenseCategoryRetire,
-      icon: Icons.archive_outlined,
-      onRun: (r) => run(r, retired: true),
-    ),
-];
-
-/// The chips of a list that retires: "In use" and "Retired".
-List<RecordChip<T>> retiredChips<T>(AppLocalizations l10n, bool Function(T row) retired) => [
-  RecordChip(id: 'in-use', label: l10n.masterListInUse, keeps: (r) => !retired(r)),
-  RecordChip(id: 'retired', label: l10n.expenseCategoryRetiredMark, keeps: retired),
-];
 
 /// One name as the table reads it.
 typedef OrderedName = ({String id, String name, bool builtIn, bool retired});

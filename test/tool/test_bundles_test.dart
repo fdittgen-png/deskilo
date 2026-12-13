@@ -165,6 +165,10 @@ void main() {
         contains('HttpOverrides'),
       );
       expect(
+        why('${main}s = await HttpServer.bind(a, 0);'),
+        contains('real HTTP'),
+      );
+      expect(
         why('${main}LiveTestWidgetsFlutterBinding();'),
         contains('binding'),
       );

@@ -14,9 +14,8 @@ class DemoMessengerInbox {
   List<Map<String, Object?>> rows() {
     _b.guard();
     final visible = _b.inboxVisible;
-    return visible == null
-        ? _b.inboxRows
-        : _b.inboxRows.where(visible).toList();
+    final all = [..._b.inboxRows, ...?_b.liveInboxRows?.call()];
+    return visible == null ? all : all.where(visible).toList();
   }
 
   void setFlags(

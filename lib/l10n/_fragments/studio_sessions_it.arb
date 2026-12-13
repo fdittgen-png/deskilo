@@ -377,7 +377,7 @@
   "sessionPlannerConflictNothing": "Nulla della bozza è stato applicato; resta com’era.",
   "sessionPlannerRemoveChange": "Togli questa modifica",
   "sessionPlannerBackToDraft": "Torna alla bozza",
-  "sessionPlannerDraftEmpty": "Ancora nulla di pianificato. Clicchi su un orario libero, trascini un corso o prema N.",
+  "sessionPlannerDraftEmpty": "Nessuna modifica nella bozza. Clicchi su un orario libero, trascini un corso o prema N.",
   "sessionPlannerChangeNew": "Nuovo: {service}, {day} {time}",
   "sessionPlannerChangeEntry": "Modificato: {service}, {day} {time}",
   "sessionPlannerChangeMoved": "{service} del {date}: a {day} {time}",
@@ -454,5 +454,7 @@
   "sessionTimetableAddShort": "Aggiungi",
   "sessionTimetableAddOn": "Aggiungi una lezione il {day}",
   "sessionPlannerKeptTitle": "Date prenotate lasciate com’erano",
-  "sessionPlannerKeptBody": "Qualcuno ha prenotato queste date, quindi mantengono l’orario, la sala e il professionista di prima. Modificale una alla volta se devono cambiare anche loro."
+  "sessionPlannerKeptBody": "Qualcuno ha prenotato queste date, quindi mantengono l’orario, la sala e il professionista di prima. Modificale una alla volta se devono cambiare anche loro.",
+  "sessionPlannerPublishedCount": "{count, plural, =0{Nessun corso pubblicato in questi giorni} one{1 corso pubblicato in questi giorni} other{{count} corsi pubblicati in questi giorni}}",
+  "sessionPlannerAllColumns": "Tutti"
 }

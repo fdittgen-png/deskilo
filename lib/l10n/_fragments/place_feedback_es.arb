@@ -49,5 +49,6 @@
     "description": "#2185 place feedback"
   },
   "placeFeedbackMine": "Su valoración: {n, plural, one{1 estrella} other{{n} estrellas}}",
-  "placeFeedbackMineNone": "No la ha valorado"
+  "placeFeedbackMineNone": "No la ha valorado",
+  "placeFeedbackRate": "Valorar este sitio"
 }

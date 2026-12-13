@@ -126,7 +126,7 @@ class _SearchPaletteState extends ConsumerState<_SearchPalette> {
   List<SearchResult> _results() {
     final fixed = [for (final o in _offers.fixed) o.result];
     final sources = {for (final s in _offers.sources) s.id};
-    bool offered(SearchResult r) => r.kind == SearchKind.record
+    bool offered(SearchResult r) => r.kind.found
         ? sources.contains(r.source)
         : fixed.contains(r);
     final query = _text.text.trim();
@@ -135,7 +135,7 @@ class _SearchPaletteState extends ConsumerState<_SearchPalette> {
       // current words, a record only while its source may be asked.
       return [
         for (final r in ref.watch(searchRecentsProvider))
-          if (offered(r) && r.kind == SearchKind.record)
+          if (offered(r) && r.kind.found)
             r
           else if (offered(r))
             fixed[fixed.indexOf(r)],
@@ -147,11 +147,24 @@ class _SearchPaletteState extends ConsumerState<_SearchPalette> {
       return i < 0 ? recent.length : i;
     }
 
-    return [
+    // #4834 — the guide after the pages and the records; otherwise the
+    // order found, the recent first.
+    final found = [
       for (final r in fixed)
         if (searchMatches(query, [r.title, r.where])) r,
       ..._records.where(offered),
-    ]..sort((a, b) => rank(a).compareTo(rank(b)));
+    ];
+    int order(SearchResult r) => r.kind == SearchKind.guide ? 1 : 0;
+    final at = {for (final (i, r) in found.indexed) r: i};
+    return found..sort(
+      (a, b) => switch (order(a).compareTo(order(b))) {
+        0 => switch (rank(a).compareTo(rank(b))) {
+          0 => at[a]!.compareTo(at[b]!),
+          final c => c,
+        },
+        final c => c,
+      },
+    );
   }
 
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
@@ -169,6 +182,7 @@ class _SearchPaletteState extends ConsumerState<_SearchPalette> {
   IconData _icon(SearchKind kind) => switch (kind) {
     SearchKind.page => Icons.article_outlined,
     SearchKind.action => Icons.bolt_outlined,
+    SearchKind.guide => Icons.menu_book_outlined,
     SearchKind.record => Icons.description_outlined,
   };
 

@@ -5,7 +5,7 @@
 import '../demo_till_drawer.dart';
 import '../demo_till_parts.dart' show DemoTillPricing;
 import '../demo_tse_signer.dart';
-import 'demo_till_rules.dart' show demoTillRowFor, demoTillTax;
+import 'demo_till_rules.dart' show demoTillRateFor, demoTillRowFor, demoTillTax;
 
 class DemoTillSetup {
   const DemoTillSetup({
@@ -18,11 +18,16 @@ class DemoTillSetup {
     required this.clock,
     required this.pricing,
     required this.tse,
+    this.reducedRates,
   });
 
   final String country;
   final String currency;
   final int vatPercent;
+
+  /// #4819 -- the business's own reduced VAT rates, read when a line is priced; null keeps every line at
+  /// [vatPercent].
+  final Iterable<num> Function()? reducedRates;
   final bool ready;
   final int minorDigits;
   final DemoTillDrawer? drawer;
@@ -32,6 +37,9 @@ class DemoTillSetup {
 
   /// The tax inside [gross] at this till's VAT.
   int tax(int gross) => demoTillTax(gross, vatPercent);
+
+  /// #4819 -- the rate [itemId] is sold at here.
+  num rateFor(String itemId) => demoTillRateFor(itemId, reducedRates?.call() ?? const [], vatPercent);
 
   /// Whether this till issues a receipt: ready, and its country's registry row supported.
   bool get supported => ready && (demoTillRowFor(country)?.supported ?? false);

@@ -72,6 +72,10 @@
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
   },
+  "numberSequenceNextOnceSaved": "Next number once saved",
+  "@numberSequenceNextOnceSaved": {
+    "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
+  },
   "numberSequenceGapless": "Gapless — guaranteed",
   "@numberSequenceGapless": {
     "description": "#925 number sequences: numberSequenceGapless"
@@ -111,5 +115,9 @@
   "numberSequenceCreditNoteUnsaved": "Not saved yet: until this series is saved, credit notes take invoice numbers.",
   "@numberSequenceCreditNoteUnsaved": {
     "description": "#2356 number sequences: numberSequenceCreditNoteUnsaved"
+  },
+  "masterDataNumberSequencesDesc": "How each journal numbers its documents: prefix, date, digits and restart",
+  "@masterDataNumberSequencesDesc": {
+    "description": "#4996 the number sequences card on the Master data page"
   }
 }

@@ -14,19 +14,13 @@ import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/form_choice_controls.dart' show AppChoice;
+import '../../../core/ui/form_commit_controls.dart';
 import '../../../core/ui/open_modal.dart';
 import '../domain/session_booking.dart';
 import '../providers/class_directory_provider.dart';
 import '../providers/my_sessions_providers.dart';
 import '../providers/session_booking_providers.dart';
-
-Future<void> openClassBooking(BuildContext context, String booking, String title) async {
-  await showTask<void>(
-    context,
-    size: TaskSize.standard,
-    builder: (_) => _Directory(workspace: null, title: title, booking: booking),
-  );
-}
 
 class ClassDirectoryButton extends StatelessWidget {
   const ClassDirectoryButton({this.workspace, this.onClosed, super.key});
@@ -52,6 +46,11 @@ class ClassDirectoryButton extends StatelessWidget {
             onPressed: open, icon: const Icon(Icons.publish_outlined));
   }
 }
+
+/// The class directory itself, with its own close and refresh row: the workspace opens it in a task window, Me in its
+/// peek (#4921). [workspace] null is the person's directory of classes to book; [booking] opens on that booking.
+Widget classDirectoryBody({required String? workspace, required String title, String? booking}) =>
+    _Directory(workspace: workspace, title: title, booking: booking);
 
 class _Directory extends ConsumerStatefulWidget {
   const _Directory({required this.workspace, required this.title, this.booking});
@@ -115,8 +114,24 @@ class _DirectoryState extends ConsumerState<_Directory> {
     }
   }
 
-  void publish(String workspace, String kind, String? id, String value) =>
-      unawaited(send(() => directory.publish(workspace, kind, id, value)));
+  /// #5000 -- a publication choice saves the moment it changes (the kit's committing controls): null when it was
+  /// saved, else the refusal shown under the control. The page is then read again behind the controls.
+  Future<String?> publish(String workspace, String kind, String? id, String value) async {
+    final l = context.l10n;
+    try {
+      await directory.publish(workspace, kind, id, value);
+      ref
+        ..invalidate(upcomingSessionsProvider)
+        ..invalidate(memberSessionBookingsProvider)
+        ..invalidate(mySessionsComposerProvider);
+      return null;
+    } on Object catch (error, st) {
+      TraceLogger.instance.warn('sessions', 'a class publication failed', error: error, stackTrace: st);
+      return knownRefusalText(l, error) ?? l.sessionBookingFailed;
+    } finally {
+      if (mounted) unawaited(load());
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -150,21 +165,21 @@ class _DirectoryState extends ConsumerState<_Directory> {
       padding: AppSpacing.gutterAll,
       children: [
         if (ws != null) ...[
-          SwitchListTile(
+          AppCommitSwitchRow(
             key: const ValueKey('workspace-public-classes'),
-            title: Text(l.classWorkspacePublic),
+            title: l.classWorkspacePublic,
             value: data.enabled,
-            onChanged: data.configure ? (v) => publish(ws, 'workspace', null, v ? 'on' : 'off') : null,
+            onCommit: data.configure ? (v) => publish(ws, 'workspace', null, v ? 'on' : 'off') : null,
           ),
           Text(l.classNeedsConsent),
         ],
         for (final t in data.teachers)
-          SwitchListTile(
+          AppCommitSwitchRow(
             key: ValueKey('class-teacher-${t.id}'),
-            title: Text(l.classTeacherConsent),
-            subtitle: Text(t.name),
+            title: l.classTeacherConsent,
+            subtitle: t.name,
             value: t.enabled,
-            onChanged: (v) => publish(t.workspace, 'teacher', t.id, v ? 'on' : 'off'),
+            onCommit: (v) => publish(t.workspace, 'teacher', t.id, v ? 'on' : 'off'),
           ),
         if (data.items.isEmpty) Text(l.classDirectoryEmpty),
         for (final row in data.items.take(page)) item(row),
@@ -204,17 +219,21 @@ class _DirectoryState extends ConsumerState<_Directory> {
       ClassAudience.registered => l.classAudienceRegistered,
       ClassAudience.off || ClassAudience.unknown => l.classAudienceOff,
     };
-    return Wrap(spacing: AppSpacing.sm, children: [
-      for (final option in ClassAudience.choices)
-        ChoiceChip(
-          key: ValueKey('class-${row.id}-${option.wire}'),
-          label: Text(label(option)),
-          selected: row.shownAudience == option,
-          onSelected: option == ClassAudience.registered && !row.public
-              ? null
-              : (_) => publish(row.workspace, 'listing', row.id, option.wire),
-        ),
-    ]);
+    return AppCommitChoiceChips<ClassAudience>(
+      key: ValueKey('class-audience-${row.id}'),
+      label: l.classAudienceLabel,
+      selected: row.shownAudience,
+      choices: [
+        for (final option in ClassAudience.choices)
+          AppChoice(
+            value: option,
+            label: label(option),
+            key: ValueKey('class-${row.id}-${option.wire}'),
+            enabled: option != ClassAudience.registered || row.public,
+          ),
+      ],
+      onCommit: (option) => publish(row.workspace, 'listing', row.id, option.wire),
+    );
   }
 
   List<Widget> booking(ClassListing row) {

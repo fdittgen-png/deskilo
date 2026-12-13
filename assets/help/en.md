@@ -208,8 +208,8 @@ You want to look around before you commit to anything. The demo is a made-up spa
 
 1. On the sign-in screen, tap **Explore the demo workspace**.
 2. Read the note, then tap **Start exploring**.
-3. Use the strip at the top to choose who you look through: **The owner**, **A member** or **An administrator**. Each tap on the name moves to the next one.
-4. Tap **Reset the demo** to put everything back as it started.
+3. Tap **View as** in the strip at the top to choose who you look through: **The owner**, **An administrator**, **A member** or **The kiosk tablet**, the wall tablet members check in at. The four unfold in the strip, the current one marked.
+4. Tap **Reset the demo** and confirm to put everything back as it started: what you did there is lost.
 5. Tap **Leave the demo** when you are done.
 
 ![](assets/help/images/user-start-demo--bar.en.b8fa17aa9.jpg)
@@ -3531,6 +3531,8 @@ Press **Open the till**, type the **Float in the drawer** (or, when your busines
 
 A count that differs from the expected cash is closed only with its reason, which the till asks for: one of the business's reasons for a **Count difference**. After the close the till says what was expected, what was counted and the difference. Card payments still unanswered are listed apart and never counted as cash. A closed count is never changed: money found later is recorded with **Paid in or out** in the till's next session.
 
+**Sales not sent yet**. Cash this device sold offline in the session and has not sent yet is not in the expected cash. The close says how many sales and how much cash wait on this device, and that a difference they explain is that cash; **Send them now** sends them and reads the expected cash again. While they wait, only a manager closes, with **Close anyway: the sales stay on this device for a manager**. The close speaks of this device only: another device of the session keeps its own sales and sends them itself.
+
 **Cash reasons**. The reasons are kept on **Master data** › **Cash reasons**, where someone who may configure the tills edits them. Every business has **Change**, **Expense**, **Counting error** and **Other**, named by the app in every language. **Add a reason** gives one of your own with its **Name** (as you type it) and what it is **Used for**: **Paid in**, **Paid out** or a **Count difference**. A reason marked **Archived** is no longer offered; the entries recorded with it keep it. The reasons a business used to type as one list became its reasons once, its own words as it typed them. With the **Cash reasons** feature off, the till still offers the reasons as they are, and none is edited. A reason may also be used for a **Changed price** or a **Stock count difference**: **Goodwill** and **Damaged** come for a changed price, and **Counting error** and **Other** serve a stock count too. With **Stock count reasons** on, a count that differs names one in **Reason** beside its words.
 
 #### Day close
@@ -4522,6 +4524,8 @@ Master data is the lists your business is set up with and that its pickers read:
 **Sites**: the business's addresses and the levels at each.
 
 **Practitioners**: see [Practitioners](help:user.sessions.practitioners).
+
+**Number sequences**: how each journal numbers its documents (prefix, date, digits, when the counter restarts), when the **Number sequences** feature is on and you hold **Manage tariffs and billing rules**. The card opens [Number sequences](app:/settings/number-sequences).
 
 **Retention policies** and **Data stores**, when the business keeps its privacy records (see [Privacy records](help:user.workspace.settings.privacy-records)).
 
@@ -7240,7 +7244,7 @@ All invoices in one sortable list.
 
 1. Open [Invoice register](app:/invoice-register).
 2. Pick the **Year** or **All years**.
-3. Sort by **Date**, **Name** or **Amount**; the total is at the bottom.
+3. Sort by **Number**, **Date**, **Name** or **Amount**; the total is at the bottom.
 
 **Good to know**
 
@@ -7996,8 +8000,8 @@ You want to look around before you commit. The demo is an invented space, open t
 
 1. On the sign-in screen, tap **Explore the demo workspace**.
 2. Read the short note, then tap **Start exploring**.
-3. Use **View as** to see the same space as **The owner**, **An administrator** or **A member**.
-4. Tap **Reset the demo** to bring it back as it started, or **Leave the demo**.
+3. Tap **View as** in the strip at the top: the four viewpoints unfold, **The owner**, **An administrator**, **A member** and **The kiosk tablet**, the current one marked. Pick one to see the same space through it.
+4. Tap **Reset the demo** and confirm to bring it back as it started (what you did there is lost), or tap **Leave the demo**.
 
 **Good to know**
 
@@ -10549,8 +10553,8 @@ You want to see the finished product before you make decisions. The demo workspa
 **Steps**
 
 1. On the sign-in screen, tap **Explore the demo workspace**, then **Start exploring**. When you are already signed in, tap **Try it in the demo** on a setup step instead: you stay signed in and the demo opens at that step. See [The demo workspace](help:user.advanced.demo).
-2. Use **View as** to move between **The owner**, **An administrator** and **A member**. Do the three exercises of each person below.
-3. Tap **Reset the demo** when you want it back as it started.
+2. Use **View as** to move between **The owner**, **An administrator** and **A member**, and look once through **The kiosk tablet**, the wall tablet members check in at. Do the three exercises of each person below.
+3. Tap **Reset the demo** and confirm when you want it back as it started: what you did there is lost.
 4. If you opened the demo from your workspace, tap **Return to my workspace** when you finish: you come back to the same setup screen with the choices you had not applied yet. Changes made in the demo never reach your workspace.
 
 *As a member*
@@ -10566,7 +10570,7 @@ You want to see the finished product before you make decisions. The demo workspa
 | Exercise | Expected result |
 |---|---|
 | Open the members list and read one member's page. | You see their plan, their status and their account. |
-| Answer a pending expense request (for example the printer paper). See [Validation rules](help:user.validation.overview). | The request leaves your list and its status changes for the requester. Other requests may need the owner as well and stay open. |
+| Answer another member's pending request (for example Bruno's extra half-days). See [Validation rules](help:user.validation.overview). | The request leaves your list and its status changes for the requester. A request you made yourself, such as the printer paper, waits for the owner; others may need the owner as well and stay open. |
 | Open [Invoice register](app:/invoice-register) and read one invoice. | You see the lines, the status and an integrity mark. |
 
 *As the owner*
@@ -10575,7 +10579,8 @@ You want to see the finished product before you make decisions. The demo workspa
 |---|---|
 | Open [Features](app:/features) and read the cards of two processes. See [Features and processes](help:user.features.processes). | You see which capabilities are on, which are waiting for a prerequisite and why. |
 | Open [Roles](app:/roles) and compare **Administrator** with **Owner**. | The owner holds every permission, the administrator a part of them. |
-| Open the report editor and look at **Preview** on an invoice. See [The report editor](help:user.money.reports.editor). | You see an invoice as a member would receive it. |
+| Answer the administrator's expense request for the printer paper. See [Validation rules](help:user.validation.overview). | The request leaves your list, and the administrator sees it validated by you. |
+| Open the report editor and open **Quick preview** on an invoice. See [The report editor](help:user.money.reports.editor). | You see an invoice laid out by the template you are editing. |
 
 *You are done when*
 
@@ -10744,7 +10749,7 @@ You are stuck on one field or one decision.
 **Steps**
 
 1. Tap the **?** next to a field. The guide opens at that field.
-2. Open [Help](app:/help) and use **Contents** to jump. Tips on screens can be paged with **Next tip**.
+2. Open [Help](app:/help) and search it, or use **Contents** to jump. Tips on screens can be paged with **Next tip**.
 3. When it is the app that fails, open **Support details** and send the preview. See [Support details](help:user.advanced.support).
 4. For a decision about law or tax, ask your accountant. For your installation, ask its operator. For the way other owners did it, ask your community.
 

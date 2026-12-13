@@ -151,5 +151,8 @@
   "tillOfflineUnreadableInconsistent": "Die Offline-Daten auf diesem Gerät sind lesbar, aber nicht stimmig. Eine Leitung repariert sie: Jeder unterscheidbare Verkauf bleibt einmal erhalten und wird gesendet.",
   "tillOfflineReadAgain": "Erneut lesen",
   "tillOfflineRepair": "Offline-Daten reparieren",
-  "tillOfflineManagerDecides": "Was damit geschieht, entscheidet eine Leitung."
+  "tillOfflineManagerDecides": "Was damit geschieht, entscheidet eine Leitung.",
+  "tillNeedsConnectionLine": "„{line}“ kann offline nicht so verkauft werden: Es wird verkauft, sobald die Verbindung zurück ist. Der Warenkorb bleibt.",
+  "tillNeedsConnectionSale": "Ein Verkauf an eine Kundin oder einen Kunden oder mit einer Notiz wird nicht offline gemacht: Er erfolgt, sobald die Verbindung zurück ist. Der Warenkorb bleibt.",
+  "tillOfflineReportSession": "Sitzung offline seit {since}"
 }

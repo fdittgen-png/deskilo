@@ -26,7 +26,8 @@ class NavGroup {
   }) : open = false;
 
   /// A second level of a group: a heading quieter than its group's, without
-  /// an icon. [open]: shown open whenever its group is.
+  /// an icon. [open]: shown open whenever its group is, under a label that is
+  /// not a fold control (#4836): its daily pages cannot be hidden.
   const NavGroup.level(
     this.id,
     this.title,
@@ -55,15 +56,24 @@ class NavGroup {
     for (final g in sub) ...g.everyEntry,
   ];
 
-  /// Whether [path] is inside: one of its entries or of a level's is the
-  /// current page, or the route names the group itself.
-  bool holds(String path) =>
-      groupIsCurrent(id, entries, path) || sub.any((g) => g.holds(path));
+  /// Whether the page shown now is inside: its one owning entry is here or
+  /// in a level, or its route is placed on the group itself.
+  bool holds(NavActive active) =>
+      id == active.place ||
+      entries.any((e) => e.key == active.entry) ||
+      sub.any((g) => g.holds(active));
 
-  /// Whether it is shown open at [path], the same in every rendering: where
-  /// the person is, and a level that opens with its group.
-  bool opensAt(String path) => open || holds(path);
+  /// Whether it is shown open, the same in every rendering: where the person
+  /// is, and a level that opens with its group.
+  bool opensAt(NavActive active) => open || holds(active);
 }
+
+/// #4836 — the page shown now, as every rendering of the menu marks it: the
+/// key of the ONE entry that owns it (`RouteOwner.entry`, route_ownership.dart;
+/// null when none is offered) and the place its route declares (a group's id
+/// for a route placed on a group). Exactly one row is highlighted, and the
+/// group and level holding it are open.
+typedef NavActive = ({String? entry, String? place});
 
 /// One group of the menu: its entries by level, as drawer keys.
 typedef _GroupSpec = ({

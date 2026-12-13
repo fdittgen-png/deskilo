@@ -6,5 +6,8 @@
   "kitCopyValue": "Copia {value}",
   "kitCopied": "Copiato negli appunti",
   "shellBarHideAction": "Nascondi la barra di navigazione",
-  "shellBarShowAction": "Mostra la barra di navigazione"
+  "shellBarShowAction": "Mostra la barra di navigazione",
+  "kitCommitSaved": "Salvato",
+  "kitCommitUndo": "Annulla",
+  "kitCommitFailed": "Non salvato. Riprova."
 }

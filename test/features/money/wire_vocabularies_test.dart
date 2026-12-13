@@ -100,18 +100,24 @@ void main() {
       expect(MatchResolution.sendable, isNot(contains(MatchResolution.unknown)));
     });
 
-    test('a match of an unknown resolution reads as a standing match, never '
-        'as partly paid or refunded', () {
+    test('#4959 -- a match of an unknown resolution awaits verification: never paid, never an invented remainder', () {
       final match = InvoiceMatch(
         invoiceId: 'inv-1',
-        paidCents: 25000,
+        paidCents: 3000,
         resolution: 'over_split_future',
         matchedAt: kTestNow,
       );
       expect(match.settles, MatchResolution.unknown);
       final lifecycle = invoiceLifecycleOf(_invoice(), match);
-      expect(lifecycle, InvoiceLifecycle.paid);
-      expect(invoiceLifecycleLabel(_en, lifecycle), _en.invoiceMatchedBadge);
+      expect(lifecycle, InvoiceLifecycle.unverified);
+      expect(invoiceLifecycleLabel(_en, lifecycle), _en.invoiceStatusUnverified);
+      final balance = invoiceBalanceOf(_invoice(), match);
+      expect(balance.remainingUnknown, isTrue);
+      expect(balance.remainingCents, 0, reason: 'nothing is collected or reminded until it is verified');
+      // a supported resolution, read again, is what it always was
+      final known = InvoiceMatch(invoiceId: 'inv-1', paidCents: 3000, resolution: 'under_accepted', matchedAt: kTestNow);
+      expect(invoiceLifecycleOf(_invoice(), known), InvoiceLifecycle.partiallyPaid);
+      expect(invoiceBalanceOf(_invoice(), known).remainingUnknown, isFalse);
     });
   });
 

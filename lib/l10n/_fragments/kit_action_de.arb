@@ -6,5 +6,8 @@
   "kitCopyValue": "{value} kopieren",
   "kitCopied": "In die Zwischenablage kopiert",
   "shellBarHideAction": "Navigationsleiste ausblenden",
-  "shellBarShowAction": "Navigationsleiste einblenden"
+  "shellBarShowAction": "Navigationsleiste einblenden",
+  "kitCommitSaved": "Gespeichert",
+  "kitCommitUndo": "Rückgängig",
+  "kitCommitFailed": "Nicht gespeichert. Bitte erneut versuchen."
 }

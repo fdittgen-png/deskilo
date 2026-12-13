@@ -92,6 +92,14 @@ class TillReturnOffline implements TypedRefusal {
   const TillReturnOffline();
 }
 
+/// #4939 -- the basket cannot be sold offline as it is: [line] (its name) needs the connection, or, when null, the sale's
+/// customer or note does. Nothing is sold or kept; the basket stays for when the connection is back.
+class TillNeedsConnection implements TypedRefusal {
+  const TillNeedsConnection([this.line]);
+
+  final String? line;
+}
+
 /// A weighed or counted line was rung up without a quantity above zero: the till asks for the weight first.
 class TillQuantityMissing implements TypedRefusal {
   const TillQuantityMissing();

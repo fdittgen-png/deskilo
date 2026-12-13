@@ -119,14 +119,14 @@ class _RolesDeskState extends ConsumerState<RolesDesk> {
     );
   }
 
-  /// The active members who are people (not a kiosk).
-  List<Member> _people() => [
+  /// The members who are people (not a kiosk) with [status].
+  List<Member> _people([MemberStatus status = MemberStatus.active]) => [
     for (final m
         in ref.watch(workspaceMembersProvider).value ??
             const <
               Member
             >[]) // empty-ok: nobody is counted before the members are read
-      if (m.status == MemberStatus.active && !m.isKiosk) m,
+      if (m.status == status && !m.isKiosk) m,
   ];
 
   @override
@@ -143,15 +143,23 @@ class _RolesDeskState extends ConsumerState<RolesDesk> {
       for (final r in widget.roles)
         if (r.own != null) r.own!,
     ];
-    int holders(DeskRole r) {
+    int holders(DeskRole r, [List<Member>? among]) {
       final base = r.base;
       if (base != null) {
-        return people.where((m) => permissionRoleOf(m) == base).length;
+        return (among ?? people).where((m) => permissionRoleOf(m) == base).length;
       }
       final id = r.own?.id;
-      return people
+      return (among ?? people)
           .where((m) => assignments[m.id]?.contains(id) ?? false)
           .length;
+    }
+
+    // #4846 -- the count is of active people; a paused holder is named beside it.
+    final paused = _people(MemberStatus.paused);
+    String count(DeskRole r) {
+      final active = l.rolesPeopleCount(holders(r));
+      final resting = holders(r, paused);
+      return resting == 0 ? active : l.rolesPeopleWithPaused(active, resting);
     }
 
     final wanted = _inAddress() ?? _chosen;
@@ -173,7 +181,7 @@ class _RolesDeskState extends ConsumerState<RolesDesk> {
                     key: ValueKey('roles-desk-role-${r.id}'),
                     selected: r.id == chosen.id,
                     title: Text(r.name),
-                    subtitle: Text(l.rolesPeopleCount(holders(r))),
+                    subtitle: Text(count(r)),
                     onTap: () => _choose(r.id),
                   ),
               ],

@@ -8,6 +8,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/data/paged_fetch.dart' show fetchAllPages;
 import '../../../core/data/retry.dart';
 import '../domain/session_booking.dart';
 import '../domain/session_plan.dart';
@@ -124,11 +125,12 @@ class SupabaseSessionBooking implements SessionBookingPort {
       );
 }
 
-/// A week holds far fewer; the cap keeps a runaway read bounded.
-const _planRowCap = 2000;
+/// #4837 -- the most sessions one read of the planner takes: far above a busy month; past it the read fails, never cut short.
+const _planRowCap = 50000;
 
 /// #3636 -- the planner's week: every member reads the business's sessions (sessions_select), the planner's route asks
-/// the right to manage the services. Drafts are left out.
+/// the right to manage the services. Drafts are left out. #4837 -- a month is read whole, page by page in a stable order
+/// ([fetchAllPages]): the server answers at most its own page size per request, so one request could cut a busy month short.
 class SupabaseSessionPlan implements SessionPlanReader {
   SupabaseSessionPlan(this._client);
 
@@ -136,9 +138,10 @@ class SupabaseSessionPlan implements SessionPlanReader {
 
   @override
   Future<List<PlannedSession>> sessions(String workspaceId, {required DateTime from, required DateTime to}) async {
-    final rows = await retryTransient(
-      'session_plan_week',
-      () => _client
+    final rows = await fetchAllPages(
+      table: sessionsTable,
+      maxRows: _planRowCap,
+      build: () => _client
           .from(sessionsTable)
           .select(
             'id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, state, revision, entry_id, '
@@ -149,7 +152,7 @@ class SupabaseSessionPlan implements SessionPlanReader {
           .gte('starts_at', from.toUtc().toIso8601String())
           .lt('starts_at', to.toUtc().toIso8601String())
           .order('starts_at', ascending: true)
-          .limit(_planRowCap),
+          .order('id', ascending: true),
     );
     return [for (final row in rows) plannedSessionOf(row)];
   }

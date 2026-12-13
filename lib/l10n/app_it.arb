@@ -131,6 +131,7 @@
   "@accountCardTitle": {
     "description": "Money tab: title of the cross-month account position card (#512)"
   },
+  "accountCardTitleTheirs": "Conto del membro",
   "accountCredit": "Credito disponibile",
   "@accountCredit": {
     "description": "Account card: unconsumed credit spendable on open invoices"
@@ -139,6 +140,7 @@
   "@accountImputationHint": {
     "description": "Account card hint shown when credit and open invoices coexist (#512)"
   },
+  "accountImputationHintTheirs": "Il credito del membro può saldare le fatture aperte: lo spazio lo imputa durante la riconciliazione dei pagamenti.",
   "accountInvoiceIssued": "Fattura emessa",
   "accountInvoiceRegrouped": "Incluso in una fattura di conguaglio",
   "accountInvoiceVoided": "Fattura annullata",
@@ -3245,6 +3247,11 @@
   "billingPackages": "Pacchetti di giorni",
   "billingPackagesHint": "I membri con piano a pacchetto li acquistano quando finiscono i giorni.",
   "billingPackagesNone": "Ancora nessun pacchetto giornaliero.",
+  "billingPlaceChangeOnPlan": "Modifica sulla pianta",
+  "billingPlaceHalfDay": "{place}, mezza giornata",
+  "billingPlacePrices": "Prezzi propri degli spazi",
+  "billingPlacePricesHint": "Uno spazio prenotato per intero è addebitato al prezzo fissato sulla sua pianta, per mezza giornata. Letto qui per verificare una fattura; si modifica sulla pianta.",
+  "billingPlacePricesNone": "Nessuno spazio prenotato per intero ha un prezzo proprio.",
   "billingPricesVatHint": "I prezzi sono lordi — l’IVA {rate} (aliquota predefinita dello spazio) è inclusa.",
   "@billingPricesVatHint": {
     "description": "Hint under the billing fee-band section under a VAT-charging regime (#537)",
@@ -3575,6 +3582,7 @@
   },
   "bookingMembershipPaused": "La sua iscrizione è sospesa — un amministratore la riattiva in Membri.",
   "bookingModeCheckInNow": "Check-in adesso",
+  "bookingModeReserveAhead": "Prenota un orario",
   "bookingMoreOptions": "Altre opzioni",
   "bookingNoLongerCheckedIn": "Questa prenotazione non è più in corso — è stata chiusa nel frattempo.",
   "bookingNoLongerReserved": "Questa prenotazione non è più riservata; il check-in non è possibile.",
@@ -4080,6 +4088,7 @@
   "calendarDeskModeTable": "Tutte le prenotazioni",
   "calendarDeskMore": "{count, plural, one{altra {count}} other{altre {count}}}",
   "calendarDeskNew": "Nuova prenotazione",
+  "calendarDeskNoLevel": "Senza livello",
   "calendarDeskRangeLabel": "Periodo",
   "calendarDeskRepeatedHour": "{time}, per la seconda volta: gli orologi sono tornati indietro",
   "calendarDeskViewLabel": "Vista",
@@ -4377,7 +4386,7 @@
   "captureRecordingHidden": "Nascosto mentre lo schermo viene registrato o duplicato.",
   "captureWebNotice": "Il suo browser non può impedire gli screenshot di questa conversazione.",
   "carnetAdd": "Aggiungi carnet",
-  "carnetBalance": "{count, plural, =0{Nessuna mezza giornata rimasta} one{1 mezza giornata rimasta} other{{count} mezze giornate rimaste}}",
+  "carnetBalance": "{count, plural, =0{Nessuna mezza giornata di carnet rimasta} one{1 mezza giornata di carnet rimasta} other{{count} mezze giornate di carnet rimaste}}",
   "carnetEdit": "Correggere il carnet",
   "@carnetEdit": {
     "description": "Title of the sheet, and the tooltip of the button, that corrects a carnet."
@@ -4468,6 +4477,7 @@
   "claimRefusedRequestChanged": "Questo pagamento è già stato inviato con altri dati. Controlli i pagamenti dichiarati e riprovi.",
   "claimRefusedStandaloneInMonthly": "Una fattura senza mese si paga da sola, separatamente dalle fatture mensili. Non è stato addebitato nulla.",
   "claimRefusedWithdrawn": "Ha ritirato questo pagamento. Selezioni di nuovo le fatture per pagarle.",
+  "classAudienceLabel": "Visibile a",
   "classAudienceMembers": "Solo iscritti",
   "classAudienceOff": "Nascosta",
   "classAudienceRegistered": "Tutti gli account Deskilo",
@@ -4477,6 +4487,8 @@
   "classRequiresPass": "È necessario un pass valido",
   "classTeacherConsent": "Offri i miei corsi a tutti gli account Deskilo",
   "classWorkspacePublic": "Consenti corsi pubblici per utenti registrati",
+  "closedPageNotOpen": "Questa pagina non è aperta per lei.",
+  "closedPageSwitchedOff": "Questa funzione è disattivata in questa attività.",
   "coOwnerAction": "Comproprietà",
   "coOwnerActivate": "Promuovi a proprietario ora",
   "coOwnerActive": "Comproprietario attivo — permessi da proprietario subito, successione automatica",
@@ -5077,6 +5089,9 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
+  "customerLinksColumnAsked": "Richiesto il",
+  "customerLinksColumnCode": "Codice",
+  "customerLinksColumnRequest": "Richiesta",
   "customerPageBalance": "Saldo: {amount}",
   "customerPageCredit": "Credito: {amount}",
   "customerPageCreditHint": "Pagamenti che nessuna fattura ha ancora preso.",
@@ -5441,6 +5456,19 @@
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
+  "demoExampleConsultancy": "Seguire il lavoro di una consulenza",
+  "demoExampleConsultancyWho": "Come membro di una consulenza",
+  "demoExampleCoworking": "Prenotare una scrivania per domani",
+  "demoExampleCoworkingWho": "Come membro di uno spazio di coworking",
+  "demoExamplePersonal": "Le sue prenotazioni e fatture, in ogni spazio",
+  "demoExamplePersonalWho": "Come membro di più attività",
+  "demoExamplePractice": "Vedere gli appuntamenti del giorno",
+  "demoExamplePracticeWho": "Come titolare di uno studio medico",
+  "demoExampleShop": "Trovare e contare le scorte",
+  "demoExampleShopWho": "Come membro di un negozio di alimentari",
+  "demoExampleStudio": "Pianificare i corsi della settimana",
+  "demoExampleStudioWho": "Come titolare di uno studio",
+  "demoExamplesTitle": "Oppure inizi con un esempio",
   "demoNewVersion": "Da quando questa pagina è stata aperta è stata pubblicata una nuova versione di DesKilo. Ricarichi la pagina per aprire la demo.",
   "demoOrganisationBody": "Questa demo è un’organizzazione: {organisation}, con case in {countries, plural, one{{countries} paese} other{{countries} paesi}} e {currencies, plural, one{{currencies} valuta} other{{currencies} valute}}. Ogni casa conserva le regole del suo paese e la propria valuta; nulla viene sommato tra loro.",
   "@demoOrganisationBody": {
@@ -5508,6 +5536,7 @@
   "@demoSessionReset": {
     "description": "#1375 demo session: demoSessionReset"
   },
+  "demoSessionResetAsk": "Riportare la demo all'inizio? Quello che ha fatto qui andrà perso.",
   "demoSessionResetDone": "La demo è tornata come all'inizio.",
   "@demoSessionResetDone": {
     "description": "#1375 demo session: demoSessionResetDone"
@@ -10075,6 +10104,12 @@
   "helpHintValidationTopic": "conferme",
   "helpHintWorkspace": "Paese, valuta, lingua e dati di fatturazione: documenti e imposte seguono queste impostazioni.",
   "helpHintWorkspaceTopic": "Impostazioni dello spazio",
+  "helpSearchClear": "Cancella la ricerca",
+  "helpSearchHint": "Una parola o un titolo",
+  "helpSearchLabel": "Cerca nella guida",
+  "helpSearchNext": "Risultato successivo",
+  "helpSearchNothing": "Nulla nella guida corrisponde a «{query}».",
+  "helpSearchPosition": "{current} di {total}",
   "helpTitle": "Aiuto",
   "helpTopicAccounting": "Esportazioni contabili",
   "helpTopicBilling": "Fatturazione",
@@ -12119,6 +12154,7 @@
   "@invoiceStatusRemainderCancelled": {
     "description": "Partial payments stay open until a validated write-off (#504)"
   },
+  "invoiceStatusUnverified": "In attesa di verifica",
   "invoiceSummaryOpen": "{count, plural, one{1 aperta} other{{count} aperte}} · {amount} in sospeso",
   "@invoiceSummaryOpen": {
     "placeholders": {
@@ -13173,6 +13209,9 @@
   "kioskDeviceRevokeDone": "«{name}» è revocato.",
   "kioskDeviceRevokeFailed": "Non è stato possibile revocare il dispositivo. Riprovi.",
   "kioskDeviceRevokedOn": "Revocato il {date}",
+  "kioskDevicesColumnDevice": "Dispositivo",
+  "kioskDevicesColumnEnrolled": "Registrato",
+  "kioskDevicesColumnUsed": "Ultimo utilizzo",
   "kioskDevicesEmpty": "Nessun dispositivo è ancora registrato.",
   "kioskDevicesEntryHint": "Registri questo dispositivo, veda e revochi i chioschi dell’azienda",
   "kioskDevicesIntro": "I dispositivi che questa azienda usa come chioschi. L’accesso con badge vi saluta ogni persona per nome e può essere limitato a essi.",
@@ -13233,6 +13272,9 @@
   "kioskSigninWhereSwitch": "Passa",
   "kioskTapHint": "Tocchi un posto per fare check-in",
   "kitActionBusy": "In corso…",
+  "kitCommitFailed": "Non salvato. Riprova.",
+  "kitCommitSaved": "Salvato",
+  "kitCommitUndo": "Annulla",
   "kitCopied": "Copiato negli appunti",
   "kitCopy": "Copia",
   "kitCopyValue": "Copia {value}",
@@ -14240,6 +14282,7 @@
   "@masterDataNoVat": {
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataNoVat"
   },
+  "masterDataNumberSequencesDesc": "Come ogni registro numera i suoi documenti: prefisso, data, cifre e azzeramento",
   "masterDataPaymentTermProfilesDesc": "Quando scadono le fatture: i Suoi profili, uno dei quali predefinito.",
   "@masterDataPaymentTermProfilesDesc": {
     "description": "#4522 payment-term profiles: masterDataPaymentTermProfilesDesc"
@@ -14615,6 +14658,7 @@
   "meCalendarFeedAskRemoveTitle": "Rimuovere l’indirizzo?",
   "meCalendarFeedAskRenewBody": "I calendari abbonati con il vecchio indirizzo non ricevono più le sue date finché non si abbonano a quello nuovo.",
   "meCalendarFeedAskRenewTitle": "Creare un nuovo indirizzo?",
+  "meCalendarFeedBusyShown": "L'altro Suo calendario chiama questi momenti «{word}», nella lingua che usa qui.",
   "meCalendarFeedBusyWord": "Occupato",
   "meCalendarFeedCopied": "Indirizzo copiato",
   "meCalendarFeedCopy": "Copia l'indirizzo",
@@ -14681,6 +14725,10 @@
     "description": "#4735 the Me calendar's page and menu entry"
   },
   "meCalendarUndo": "Annulla",
+  "meCommandHint": "Posti, persone, un giorno, un'azione",
+  "meCommandNewMessage": "Nuovo messaggio",
+  "meCommandNone": "Nessun risultato per «{query}»",
+  "meCommandOpenDay": "Il calendario al {date}",
   "meCommitmentBooked": "Prenotata",
   "meCommitmentCancelBy": "Cancellazione gratuita fino alle {time}",
   "meCommitmentKindSession": "Lezione",
@@ -14745,6 +14793,8 @@
   "meInvitationBody": "Entri nel posto che la ha invitata",
   "meInvitationTitle": "Ho un codice d'invito",
   "meJoinSpace": "Entra con un codice",
+  "meKeysSwitch": "Scorciatoie a un tasto",
+  "meKeysSwitchDetail": "Su questo dispositivo. Disattivate, rispondono solo i tasti con Ctrl (⌘ su Mac), come Ctrl+K.",
   "meLeaveAction": "Lascia questo posto",
   "meLeaveBody": "Smette di essere membro. Prenotazioni, fatture e messaggi restano presso l'attività. Per cancellare anche i suoi dati, usi Privacy.",
   "meLeaveDone": "Ha lasciato {name}.",
@@ -15070,6 +15120,7 @@
   "@memberEInvoiceAddressNone": {
     "description": "#2358 member page: no address stated"
   },
+  "memberFinancesHeading": "Finanze",
   "memberHomeSiteDefault": "Indirizzo dello spazio",
   "@memberHomeSiteDefault": {
     "description": "#945 sites: memberHomeSiteDefault"
@@ -15160,7 +15211,7 @@
   "memberOveragePolicyLabel": "Quando i giorni finiscono",
   "memberOveragePolicyTooltip": "Consumo extra",
   "memberPageAddService": "Aggiungi un servizio",
-  "memberPageAllBookings": "{count, plural, one{Tutte le prenotazioni ({count})} other{Tutte le prenotazioni ({count})}}",
+  "memberPageAllBookings": "{count, plural, one{Tutte le prenotazioni ({count} in arrivo)} other{Tutte le prenotazioni ({count} in arrivo)}}",
   "memberPageCheckedIn": "Check-in · {seat} · dalle {time}",
   "@memberPageCheckedIn": {
     "placeholders": {
@@ -15890,6 +15941,10 @@
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
   },
+  "numberSequenceNextOnceSaved": "Prossimo numero una volta salvata",
+  "@numberSequenceNextOnceSaved": {
+    "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
+  },
   "numberSequencePrefix": "Prefisso",
   "@numberSequencePrefix": {
     "description": "#925 number sequences: numberSequencePrefix"
@@ -16073,6 +16128,7 @@
   "organisationOverviewTitle": "Panoramica",
   "organisationOverviewTotalLine": "{currency}: fatturato {invoiced} · incassato {collected} · scaduto {overdue}",
   "organisationOverviewTotals": "Totali per valuta",
+  "organisationOverviewUnknown": "sconosciuto",
   "organisationRefusedAlreadyInOne": "Questa attività fa già parte di un’organizzazione.",
   "organisationRefusedDemoOneHouse": "La demo aggiunge una casa all’estero: in Polonia, in złoty. Scelga la Polonia per aggiungerla.",
   "organisationRefusedFeatureOff": "L’organizzazione è disattivata in questa attività: la attivi prima nelle sue funzioni.",
@@ -16918,6 +16974,7 @@
   "@placeFeedbackNoRating": {
     "description": "#2185 place feedback"
   },
+  "placeFeedbackRate": "Valuta questo posto",
   "placeFeedbackStars": "{n, plural, one{1 stella} other{{n} stelle}}",
   "@placeFeedbackStars": {
     "description": "#2185 place feedback",
@@ -17794,6 +17851,7 @@
   "@purchaseApprovalsEmpty": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"
   },
+  "purchaseApprovalsOwnWaiting": "{count, plural, one{{count} fattura fornitore che lei ha presentato attende un altro approvatore.} other{{count} fatture fornitore che lei ha presentato attendono un altro approvatore.}}",
   "purchaseApprovalsRefused": "Non è stato possibile leggere le fatture fornitori da approvare.",
   "@purchaseApprovalsRefused": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"
@@ -20651,6 +20709,7 @@
   },
   "reservationNoteOverNotCheckedIn": "Questo periodo è finito senza check-in.",
   "reservationNoteRecordedAfterEnd": "Registrata dopo la fine di questo periodo, quindi resta come visita passata.",
+  "reservationPlaceChangeNote": "Il posto di una prenotazione non si può cambiare. Per usare un altro posto, prenotalo, poi annulla questa prenotazione.",
   "reservationRecurring": "Prenotazione ricorrente",
   "reservationUnreadable": "Questa prenotazione esiste, ma questa versione dell'app non può mostrarla. Aggiorna l'app per vederla.",
   "reservationUpdatedSnack": "Prenotazione aggiornata.",
@@ -21147,6 +21206,7 @@
     "description": "#2085 giving roles: rolesOwnRolesLink"
   },
   "rolesPeopleCount": "{count, plural, =0{Nessuno} one{1 persona} other{{count} persone}}",
+  "rolesPeopleWithPaused": "{people} · {paused, plural, one{{paused} in pausa} other{{paused} in pausa}}",
   "rolesTitle": "Ruoli",
   "@rolesTitle": {
     "description": "Roles screen title (#513)"
@@ -21500,6 +21560,7 @@
   "searchHint": "Una pagina, un'azione, un membro, una fattura…",
   "searchKindAction": "Azione",
   "searchKindBookingToday": "Prenotazione di oggi",
+  "searchKindGuide": "Guida",
   "searchKindMember": "Membro",
   "searchKindPage": "Pagina",
   "searchNothing": "Nessun risultato per «{query}».",
@@ -21979,6 +22040,7 @@
   "sessionHoursWeekly": "Orari settimanali",
   "sessionNameRequired": "Dagli un nome.",
   "sessionPlannerAddToDraft": "Aggiungi alla bozza",
+  "sessionPlannerAllColumns": "Tutti",
   "sessionPlannerBackToDraft": "Torna alla bozza",
   "sessionPlannerCancelDate": "Annulla questa data",
   "sessionPlannerCancelled": "Annullata",
@@ -21997,7 +22059,7 @@
   "sessionPlannerDayEmpty": "Nessuna lezione in questo giorno.",
   "sessionPlannerDiscard": "Scarta la bozza",
   "sessionPlannerDraftCount": "{count, plural, one{{count} modifica da pubblicare} other{{count} modifiche da pubblicare}}",
-  "sessionPlannerDraftEmpty": "Ancora nulla di pianificato. Clicchi su un orario libero, trascini un corso o prema N.",
+  "sessionPlannerDraftEmpty": "Nessuna modifica nella bozza. Clicchi su un orario libero, trascini un corso o prema N.",
   "sessionPlannerEmpty": "Non ci sono ancora sale o professionisti da pianificare.",
   "sessionPlannerKeptBody": "Qualcuno ha prenotato queste date, quindi mantengono l’orario, la sala e il professionista di prima. Modificale una alla volta se devono cambiare anche loro.",
   "sessionPlannerKeptTitle": "Date prenotate lasciate com’erano",
@@ -22007,6 +22069,7 @@
   "sessionPlannerPublish": "Pubblica",
   "sessionPlannerPublishLost": "Non è arrivata alcuna risposta. Pubblichi di nuovo: nulla viene applicato due volte.",
   "sessionPlannerPublished": "{count, plural, one{{count} modifica pubblicata} other{{count} modifiche pubblicate}}",
+  "sessionPlannerPublishedCount": "{count, plural, =0{Nessun corso pubblicato in questi giorni} one{1 corso pubblicato in questi giorni} other{{count} corsi pubblicati in questi giorni}}",
   "sessionPlannerRemoveChange": "Togli questa modifica",
   "sessionPlannerRoomBooked": "Sala prenotata",
   "sessionPlannerSessionTitle": "{service} il {date}",
@@ -23898,18 +23961,28 @@
   "shopTypeFlorist": "Fiorista",
   "shopTypeGrocery": "Alimentari",
   "shortcutClose": "Chiudi",
+  "shortcutDeclineItem": "Rifiutare l'invito",
+  "shortcutDoItem": "Fare ciò che chiede l'elemento",
   "shortcutFilter": "Filtra questo elenco",
+  "shortcutGoCalendar": "Andare al calendario",
+  "shortcutGoDiscover": "Andare a Scopri",
+  "shortcutGoMessages": "Andare ai messaggi",
+  "shortcutGoPlaces": "Andare ai miei posti",
+  "shortcutGoToday": "Andare a Oggi",
   "shortcutKeys": "I tasti di questa pagina",
   "shortcutKeysTitle": "Tasti della tastiera",
   "shortcutNew": "Nuovo",
+  "shortcutNextItem": "Elemento successivo",
   "shortcutNextPeriod": "Giorno, settimana o mese successivo",
   "shortcutOpenCalendar": "Apri il calendario di un campo data",
+  "shortcutPreviousItem": "Elemento precedente",
   "shortcutPreviousPeriod": "Giorno, settimana o mese precedente",
   "shortcutPreviousStep": "Tornare al passo precedente",
   "shortcutPrint": "Il documento di questa pagina",
   "shortcutRedo": "Ripeti",
   "shortcutSave": "Salva",
   "shortcutSearch": "Trova una pagina, un'azione o una scheda",
+  "shortcutSnoozeItem": "Ricordamelo domani",
   "shortcutSubmit": "Salva o invia",
   "shortcutToday": "Vai a oggi",
   "shortcutUndo": "Annulla",
@@ -23972,6 +24045,7 @@
   "@sitesDefault": {
     "description": "#945 sites: sitesDefault"
   },
+  "sitesEmpty": "Ancora nessuna sede: l’indirizzo dello spazio è l’unico.",
   "sitesIntro": "Ogni piano appartiene a una sede; la sede predefinita porta l'indirizzo dello spazio. Un socio ha una sede di riferimento: è l'indirizzo sui suoi documenti.",
   "@sitesIntro": {
     "description": "#945 sites: sitesIntro"
@@ -27404,6 +27478,8 @@
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },
+  "taxRefColumnKey": "Chiave",
+  "taxRefColumnValue": "Valore",
   "taxRefComponents": "Giurisdizioni, una per riga: livello, nome, percentuale (livello: state, county, city o district)",
   "@taxRefComponents": {
     "description": "#2362 sales tax: taxRefComponents"
@@ -27914,6 +27990,7 @@
   "tillDrawerCashAction": "Versamento o prelievo",
   "tillDrawerChoose": "Su quale cassa vendere?",
   "tillDrawerCloseAction": "Contare e chiudere",
+  "tillDrawerCloseAnyway": "Chiudere comunque: le vendite restano su questo dispositivo per un responsabile",
   "tillDrawerCloseSubmit": "Chiudere la cassa",
   "tillDrawerCloseTitle": "Contare e chiudere {till}",
   "tillDrawerClosedBanked": "Portato in banca: {amount}.",
@@ -28000,6 +28077,7 @@
   "tillDrawerSellingPlaceBusiness": "Il luogo di vendita dell’attività ({code})",
   "tillDrawerSellingPlaceNote": "Una vendita a questa cassa prende la merce da questo luogo e da tutti i luoghi sottostanti, prima quella che scade prima. Da un luogo accanto, come un retrobottega, non si vende.",
   "tillDrawerSellingPlaceStored": "Un luogo non più in uso",
+  "tillDrawerSendUnsent": "Inviarle ora",
   "tillDrawerStateClosed": "Chiusa",
   "tillDrawerStateOff": "Disattivata",
   "tillDrawerStateOpen": "Aperta · fondo cassa {float}",
@@ -28069,6 +28147,11 @@
   "@tillDrawerTse": {
     "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
   },
+  "tillDrawerUnsent": "{count, plural, one{1 vendita} other{{count} vendite}} di questa sessione, {amount} in contanti, vendute offline su questo dispositivo e non ancora inviate: il contante atteso non le conta.",
+  "tillDrawerUnsentExplains": "Della differenza, {amount} è contante venduto su questo dispositivo e non ancora inviato.",
+  "tillDrawerUnsentFirst": "Inviate prima le vendite di questo dispositivo; finché attendono, chiude solo un responsabile.",
+  "tillDrawerUnsentStill": "Non tutte le vendite sono passate: il resto resta su questo dispositivo.",
+  "tillDrawerUnsentUnknown": "Le vendite offline di questo dispositivo non si possono leggere: il contante venduto offline può mancare dal contante atteso.",
   "tillFailed": "La cassa non ha potuto eseguirlo. Riprovi.",
   "tillJournalArchiveBroken": "{count, plural, one{Questo archivio non è integro: una registrazione è stata rimossa, modificata o spostata, o la sua firma non è valida.} other{Questo archivio non è integro: {count} registrazioni sono state rimosse, modificate o spostate, o le loro firme non sono valide.}}",
   "@tillJournalArchiveBroken": {
@@ -28307,6 +28390,8 @@
   "tillLotLine": "Lotto {code}",
   "tillLotNone": "{item} non ha un lotto da scegliere: si vende così com'è.",
   "tillLotOnHand": "{quantity} {unit} disponibili",
+  "tillNeedsConnectionLine": "«{line}» non si può vendere offline così com'è: si vende quando torna la connessione. Il carrello resta.",
+  "tillNeedsConnectionSale": "Una vendita a un cliente o con una nota non si fa offline: si fa quando torna la connessione. Il carrello resta.",
   "tillNextCustomer": "Cliente successivo",
   "tillNotForCounter": "Questo articolo non è in vendita al banco.",
   "@tillNotForCounter": {
@@ -28434,6 +28519,7 @@
       }
     }
   },
+  "tillOfflineReportSession": "Sessione offline dal {since}",
   "tillOfflineReportTitle": "Vendite offline inviate",
   "@tillOfflineReportTitle": {
     "description": "#4373 the answer of the send: title"
@@ -29069,6 +29155,7 @@
     }
   },
   "uxBookingAllowanceLeft": "{count, plural, =0{Nessuna mezza giornata rimasta nel suo pacchetto questo mese} one{1 mezza giornata rimasta nel suo pacchetto questo mese} other{{count} mezze giornate rimaste nel suo pacchetto questo mese}}",
+  "uxBookingAllowanceLeftOfMember": "{count, plural, =0{Nessuna mezza giornata rimasta nel pacchetto questo mese} one{1 mezza giornata rimasta nel pacchetto questo mese} other{{count} mezze giornate rimaste nel pacchetto questo mese}}",
   "uxBookingChargePending": "L’importo e l’uso della quota dipendono dal piano del socio e vengono saldati nell’estratto conto.",
   "uxBookingCheckInHelp": "Indicare anche la mia presenza alla conferma di questa prenotazione.",
   "uxBookingFor": "Prenotazione per",

@@ -2,7 +2,8 @@
 //
 // Invariant: the destinations a person moves between (Reserve, Calendar,
 // Alerts, Members, Finances) share one column width; only canvas screens are
-// wider, and a prefix never matches a longer word (`/me` is not `/messages`).
+// wider, and a prefix never matches a longer word (`/discover` is not
+// `/discover-availability`).
 import 'package:deskilo/core/ui/app_frame.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -16,14 +17,17 @@ void main() {
   });
 
   // #3619 — the workspace's canvases (/editor, /kiosk) are work pages now:
-  // the wide frame is left to the account's and the public pages.
-  test('Me and the public canvas keep the wide frame, children included', () {
-    for (final path in ['/me', '/me/privacy', '/discover']) {
+  // the wide frame is left to the public canvas. #4795 slice 9 — Me left the
+  // frame: its routes declare the shell measure (page_measure_test).
+  test('the public canvas keeps the wide frame, children included', () {
+    for (final path in ['/discover', '/discover/workspace']) {
       expect(frameWidthFor(path), kAppFrameMaxWidth, reason: path);
     }
+    expect(frameWidthFor('/me'), kReadingColumnMaxWidth);
   });
 
   test('a longer word is not the prefix', () {
+    expect(frameWidthFor('/discover-availability'), kReadingColumnMaxWidth);
     expect(frameWidthFor('/messages'), kReadingColumnMaxWidth);
     expect(frameWidthFor('/members'), kReadingColumnMaxWidth);
     expect(frameWidthFor('/editorial'), kReadingColumnMaxWidth);
