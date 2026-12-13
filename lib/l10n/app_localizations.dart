@@ -12555,6 +12555,18 @@ abstract class AppLocalizations {
   /// **'Allow public classes for registered users'**
   String get classWorkspacePublic;
 
+  /// #4866 the notice on a person's start page after they asked for a page their role does not open
+  ///
+  /// In en, this message translates to:
+  /// **'This page isn\'t open to you.'**
+  String get closedPageNotOpen;
+
+  /// #4866 the notice on a person's start page after they asked for a page whose function the business switched off
+  ///
+  /// In en, this message translates to:
+  /// **'This function is switched off in this business.'**
+  String get closedPageSwitchedOff;
+
   /// Member-sheet action opening the co-owner dialog (0058)
   ///
   /// In en, this message translates to:
@@ -50424,6 +50436,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No supplier bills await your approval.'**
   String get purchaseApprovalsEmpty;
+
+  /// #4866 the approvals page: pending supplier bills the person submitted, which another approver must decide (maker/checker)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} supplier bill you submitted waits for another approver.} other{{count} supplier bills you submitted wait for another approver.}}'**
+  String purchaseApprovalsOwnWaiting(int count);
 
   /// #3070 purchases and suppliers navigation group and approvals queue
   ///

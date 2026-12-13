@@ -4486,6 +4486,8 @@
   "classRequiresPass": "Pass valide requis",
   "classTeacherConsent": "Ouvrir mes cours à tous les comptes Deskilo",
   "classWorkspacePublic": "Autoriser les cours ouverts aux utilisateurs inscrits",
+  "closedPageNotOpen": "Cette page ne vous est pas ouverte.",
+  "closedPageSwitchedOff": "Cette fonction est désactivée dans cette entreprise.",
   "coOwnerAction": "Copropriété",
   "coOwnerActivate": "Promouvoir propriétaire maintenant",
   "coOwnerActive": "Copropriétaire actif — permissions de propriétaire immédiates, succession automatique",
@@ -17843,6 +17845,7 @@
   "@purchaseApprovalsEmpty": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"
   },
+  "purchaseApprovalsOwnWaiting": "{count, plural, one{{count} facture fournisseur que vous avez soumise attend un autre approbateur.} other{{count} factures fournisseur que vous avez soumises attendent un autre approbateur.}}",
   "purchaseApprovalsRefused": "Les factures fournisseurs à approuver n’ont pas pu être lues.",
   "@purchaseApprovalsRefused": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"

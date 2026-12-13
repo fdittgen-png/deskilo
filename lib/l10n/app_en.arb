@@ -10500,6 +10500,14 @@
   "@classWorkspacePublic": {
     "description": "#4993 the business switch allowing its classes to be public for registered users."
   },
+  "closedPageNotOpen": "This page isn't open to you.",
+  "@closedPageNotOpen": {
+    "description": "#4866 the notice on a person's start page after they asked for a page their role does not open"
+  },
+  "closedPageSwitchedOff": "This function is switched off in this business.",
+  "@closedPageSwitchedOff": {
+    "description": "#4866 the notice on a person's start page after they asked for a page whose function the business switched off"
+  },
   "coOwnerAction": "Co-ownership",
   "@coOwnerAction": {
     "description": "Member-sheet action opening the co-owner dialog (0058)"
@@ -41655,6 +41663,16 @@
   "purchaseApprovalsEmpty": "No supplier bills await your approval.",
   "@purchaseApprovalsEmpty": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"
+  },
+  "purchaseApprovalsOwnWaiting": "{count, plural, one{{count} supplier bill you submitted waits for another approver.} other{{count} supplier bills you submitted wait for another approver.}}",
+  "@purchaseApprovalsOwnWaiting": {
+    "description": "#4866 the approvals page: pending supplier bills the person submitted, which another approver must decide (maker/checker)",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
   },
   "purchaseApprovalsRefused": "The supplier bills awaiting approval could not be read.",
   "@purchaseApprovalsRefused": {

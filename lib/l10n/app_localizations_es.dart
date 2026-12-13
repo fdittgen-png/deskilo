@@ -8084,6 +8084,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Permitir clases públicas para usuarios registrados';
 
   @override
+  String get closedPageNotOpen => 'Esta página no está abierta para usted.';
+
+  @override
+  String get closedPageSwitchedOff =>
+      'Esta función está desactivada en este negocio.';
+
+  @override
   String get coOwnerAction => 'Copropiedad';
 
   @override
@@ -31983,6 +31990,19 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get purchaseApprovalsEmpty =>
       'Ninguna factura de proveedor espera su aprobación.';
+
+  @override
+  String purchaseApprovalsOwnWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count facturas de proveedor que usted presentó esperan a otro aprobador.',
+      one:
+          '$count factura de proveedor que usted presentó espera a otro aprobador.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get purchaseApprovalsRefused =>
