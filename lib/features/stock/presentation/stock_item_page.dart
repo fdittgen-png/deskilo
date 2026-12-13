@@ -12,12 +12,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/help/help_anchors.dart';
-import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/list_detail_route.dart';
-import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/adaptive/window_class.dart';
-import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart';
@@ -26,6 +23,7 @@ import '../application/stock_walk.dart';
 import '../domain/stock_registry.dart';
 import '../providers/stock_providers.dart';
 import 'stock_item_view.dart';
+import 'stock_page_shell.dart';
 import 'stock_read_failed.dart';
 
 /// Whether the window holds an item beside the items list: from the expanded window class (a tablet on its side,
@@ -60,32 +58,23 @@ class StockItemPage extends ConsumerWidget {
         ? const <StockRegistryRow>[]
         : _rowsOf(ref.watch(stockRegistryWalkProvider(_registry(workspaceId))));
     final service = _serviceOf(ref);
-    return Scaffold(
+    return StockPageShell(
       key: ValueKey('stock-item-page-$itemId'),
-      appBar: pageBar(
-        context,
-        title:
-            service?.name ?? rows.firstOrNull?.itemName ?? l10n.stockItemsTitle,
-        impliesBack: onClose == null,
-        actions: [
-          HelpDot(l10n.stockItemsTitle, anchor: MoneyHelpAnchor.moneyStockItem),
-          if (workspaceId != null)
-            if (onClose case final close?)
-              CloseButton(
-                key: const ValueKey('stock-item-close'),
-                onPressed: close,
-              ),
-        ],
-      ),
-      // a record reads in the reading column, beside its list or as its own page
-      body: workspaceId == null
-          ? const LoadingView()
-          : Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
-                child: _ItemBody(workspaceId: workspaceId, itemId: itemId),
-              ),
-            ),
+      title:
+          service?.name ?? rows.firstOrNull?.itemName ?? l10n.stockItemsTitle,
+      anchor: MoneyHelpAnchor.moneyStockItem,
+      helpTopic: l10n.stockItemsTitle,
+      reading: true,
+      impliesBack: onClose == null,
+      actions: (context, _) => [
+        if (onClose case final close?)
+          CloseButton(
+            key: const ValueKey('stock-item-close'),
+            onPressed: close,
+          ),
+      ],
+      body: (context, ref, workspaceId) =>
+          _ItemBody(workspaceId: workspaceId, itemId: itemId),
     );
   }
 
