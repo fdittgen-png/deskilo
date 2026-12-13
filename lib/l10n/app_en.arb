@@ -17086,6 +17086,10 @@
   "@eventSessionCalledOff": {
     "description": "#3639 the account entry: a session the person booked was called off"
   },
+  "eventSessionMoved": "A session you booked has moved: your place stays yours",
+  "@eventSessionMoved": {
+    "description": "#3636 the account entry: a session the person booked moved with its people (its new time follows)"
+  },
   "eventSessionPaidBack": "what paid for it comes back to you",
   "@eventSessionPaidBack": {
     "description": "#3639 after a called-off session: what paid for it comes back"
@@ -17330,6 +17334,10 @@
   "eventTypeSessionCalledOff": "Session called off",
   "@eventTypeSessionCalledOff": {
     "description": "#3639 the type of an account entry"
+  },
+  "eventTypeSessionMoved": "Session moved",
+  "@eventTypeSessionMoved": {
+    "description": "#3636 the type of an account entry: a booked session moved"
   },
   "eventTypeSessionPlaceOffered": "Place from the waiting list",
   "@eventTypeSessionPlaceOffered": {
@@ -41867,17 +41875,9 @@
       }
     }
   },
-  "projectsAll": "All projects",
-  "@projectsAll": {
-    "description": "Button that leaves the open project and shows the list of all projects."
-  },
   "projectsAmount": "Use a positive amount with up to two decimals",
   "@projectsAmount": {
     "description": "Shown under a project amount field whose value is not a positive amount with up to two decimals."
-  },
-  "projectsButton": "Projects",
-  "@projectsButton": {
-    "description": "Projects button on the calendar and the quotes list; opens the freelance projects."
   },
   "projectsCategoryNotListed": "{category} · not a category",
   "@projectsCategoryNotListed": {
@@ -41912,6 +41912,10 @@
   "@projectsChooseSupplier": {
     "description": "Shown under the supplier picker of a purchase or partner when none is chosen."
   },
+  "projectsColPeriod": "Period",
+  "@projectsColPeriod": {
+    "description": "Column of the projects table: the project's start and end."
+  },
   "projectsContactsPartial": "Some contacts could not be loaded.",
   "@projectsContactsPartial": {
     "description": "Shown above the projects when the customers or suppliers could not be read."
@@ -41931,6 +41935,10 @@
   "projectsEditProject": "Edit project",
   "@projectsEditProject": {
     "description": "The action on an open project, and the title of its form, that changes the project on the form it was created with."
+  },
+  "projectsEmpty": "No projects yet.",
+  "@projectsEmpty": {
+    "description": "Shown in the projects table when the business has no project."
   },
   "projectsEndHelper": "Optional: a duration, when given, takes priority.",
   "@projectsEndHelper": {
@@ -42033,6 +42041,10 @@
   "@projectsFieldWorkType": {
     "description": "Label of the field naming the kind of work of billable time."
   },
+  "projectsGone": "This project no longer exists.",
+  "@projectsGone": {
+    "description": "Shown on a project's page when the project it names is not among the business's projects."
+  },
   "projectsHeaderLine": "{customer} · {category} · {starts} → {ends}",
   "@projectsHeaderLine": {
     "description": "Line under an open project's title: its customer, category and period.",
@@ -42050,6 +42062,10 @@
         "type": "String"
       }
     }
+  },
+  "projectsInvoice": "Invoice time and sales",
+  "@projectsInvoice": {
+    "description": "Button of a project that puts its open recorded time and sales into one invoice draft and opens it."
   },
   "projectsKindEvent": "Event",
   "@projectsKindEvent": {
@@ -42096,6 +42112,10 @@
   "projectsLogTime": "Log as billable time",
   "@projectsLogTime": {
     "description": "Button that turns a scheduled event into billable time."
+  },
+  "projectsMenu": "Projects",
+  "@projectsMenu": {
+    "description": "Entry of the Sales menu that opens the freelance projects."
   },
   "projectsNew": "New project",
   "@projectsNew": {
@@ -45275,6 +45295,14 @@
   "refusalSessionBookedChangeWaits": "Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.",
   "@refusalSessionBookedChangeWaits": {
     "description": "#3631 a refusal of the timetable: refusalSessionBookedChangeWaits"
+  },
+  "refusalSessionBookedMoveRemoved": "A class taken off the timetable cannot move with the people booked: keep it or cancel it for them.",
+  "@refusalSessionBookedMoveRemoved": {
+    "description": "#3636 a refusal of the planner: a class taken off the timetable cannot move with its people"
+  },
+  "refusalSessionBookedUnknown": "A booked class is kept, moved or cancelled: choose one of the three.",
+  "@refusalSessionBookedUnknown": {
+    "description": "#3636 a refusal of the planner: an answer for a booked class this server does not know"
   },
   "refusalSessionBookingClash": "This person is booked in another session at that time.",
   "@refusalSessionBookingClash": {
@@ -49869,6 +49897,38 @@
   "sessionPlannerBackToDraft": "Back to the draft",
   "@sessionPlannerBackToDraft": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerBookedCalledOffBody": "Cancelled for the people booked, each paid back what their place cost:",
+  "@sessionPlannerBookedCalledOffBody": {
+    "description": "#3636 the planner: after Publish, the booked dates cancelled for their people"
+  },
+  "sessionPlannerBookedCancel": "Cancel it for the people booked",
+  "@sessionPlannerBookedCancel": {
+    "description": "#3636 the planner: the booked class is cancelled for its people, who are paid back and told"
+  },
+  "sessionPlannerBookedKeep": "Keep the class as it was",
+  "@sessionPlannerBookedKeep": {
+    "description": "#3636 the planner: the booked class stays as it was"
+  },
+  "sessionPlannerBookedMove": "Move it with the people booked",
+  "@sessionPlannerBookedMove": {
+    "description": "#3636 the planner: the booked class follows the change, its people keep their place and are told"
+  },
+  "sessionPlannerBookedMovedBody": "Moved with the people booked, who keep their place:",
+  "@sessionPlannerBookedMovedBody": {
+    "description": "#3636 the planner: after Publish, the booked dates moved with their people"
+  },
+  "sessionPlannerBookedNotNotified": "Members are not notified: notices are off.",
+  "@sessionPlannerBookedNotNotified": {
+    "description": "#3636 the planner: after Publish, with the session notices off, the people moved or called off were not told"
+  },
+  "sessionPlannerBookedQuestion": "Somebody booked this class. What becomes of them?",
+  "@sessionPlannerBookedQuestion": {
+    "description": "#3636 the planner: the question a change to a booked class asks"
+  },
+  "sessionPlannerBookedTitle": "The booked classes",
+  "@sessionPlannerBookedTitle": {
+    "description": "#3636 the planner: after Publish, the title of what became of the booked classes"
   },
   "sessionPlannerCancelDate": "Cancel this date",
   "@sessionPlannerCancelDate": {

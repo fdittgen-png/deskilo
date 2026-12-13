@@ -52,6 +52,9 @@ enum RecorderValue {
   decision('decision'),
   payment('payment'),
   invoice('invoice'),
+
+  /// #5012 -- a project's dated work opened from the calendar.
+  project('project'),
   accept('accept'),
   decline('decline'),
   owner('owner'),

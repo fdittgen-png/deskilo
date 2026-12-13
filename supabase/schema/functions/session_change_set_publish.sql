@@ -16,6 +16,8 @@ declare
   v_result jsonb;
   v_applied jsonb := '[]'::jsonb;
   v_kept uuid[] := array[]::uuid[];
+  v_moved uuid[] := array[]::uuid[];
+  v_called_off uuid[] := array[]::uuid[];
   v_outcome jsonb;
   v_state text;
   v_message text;
@@ -48,10 +50,12 @@ begin
     v_expected := coalesce((v_revisions ->> v_entry::text)::int, (v_item ->> 'expected_revision')::int);
     begin
       if v_item ->> 'kind' = 'entry' then
-        v_result := public.session_entry_save(p_workspace_id, v_entry, v_expected, v_item -> 'entry');
+        v_result := public.session_entry_save(p_workspace_id, v_entry, v_expected, v_item -> 'entry',
+                                              coalesce(v_item ->> 'booked', 'keep'));
       else
         v_result := public.session_exception_save(p_workspace_id, v_entry, v_expected,
-                                                  (v_item ->> 'recurrence_date')::date, v_item -> 'change');
+                                                  (v_item ->> 'recurrence_date')::date, v_item -> 'change',
+                                                  coalesce(v_item ->> 'booked', 'keep'));
       end if;
     -- the refusals of the timetable's commands, and a change whose values its table refuses
     exception when sqlstate 'DKO01' or sqlstate 'DKO02' or sqlstate 'DKO05' or sqlstate 'DKO06' or check_violation
@@ -64,16 +68,22 @@ begin
             hint = 'item:' || v_position || coalesce(' ' || nullif(v_hint, ''), '');
     end;
     v_revisions := v_revisions || jsonb_build_object(v_result ->> 'entry_id', (v_result ->> 'revision')::int);
-    -- the booked sessions the change left as they were (session_generate's affected)
+    -- the booked sessions the change left as they were, moved with their people, or called off for them
     v_kept := v_kept || array(select jsonb_array_elements_text(coalesce(v_result -> 'sessions' -> 'affected', '[]'))::uuid);
+    v_moved := v_moved || array(select jsonb_array_elements_text(coalesce(v_result -> 'sessions' -> 'moved', '[]'))::uuid);
+    v_called_off := v_called_off
+      || array(select jsonb_array_elements_text(coalesce(v_result -> 'sessions' -> 'called_off', '[]'))::uuid);
     v_applied := v_applied || jsonb_build_array(jsonb_build_object(
       'position', v_position, 'entry_id', v_result ->> 'entry_id', 'revision', (v_result ->> 'revision')::int));
   end loop;
 
   v_outcome := jsonb_build_object('set_id', s.id, 'revision', s.revision + 1, 'applied', v_applied,
-    'kept', (select coalesce(jsonb_agg(jsonb_build_object('session_id', k.id, 'starts_at', k.starts_at,
-                                                         'service_id', k.service_id) order by k.starts_at, k.id), '[]')
-               from public.sessions k where k.id = any(v_kept)));
+    -- a session a later change called off or moved is named there, not as kept
+    'kept', public.session_publish_list(array(select unnest(v_kept) except select unnest(v_moved || v_called_off))),
+    'moved', public.session_publish_list(array(select unnest(v_moved) except select unnest(v_called_off))),
+    'called_off', public.session_publish_list(v_called_off),
+    -- whether the people moved or called off were told: not while the session notices are off
+    'notified', public.feature_effective(p_workspace_id, 'sessionNotices'));
   update public.session_change_sets
      set state = 'published', published_at = now(), published_request_id = p_request_id, publish_outcome = v_outcome,
          revision = revision + 1

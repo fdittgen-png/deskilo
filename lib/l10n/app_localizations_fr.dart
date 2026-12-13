@@ -13029,6 +13029,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une séance que vous avez réservée est annulée';
 
   @override
+  String get eventSessionMoved =>
+      'Une séance que vous avez réservée a été déplacée : votre place reste la vôtre';
+
+  @override
   String get eventSessionPaidBack => 'ce qui l’a payée vous est rendu';
 
   @override
@@ -13210,6 +13214,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Séance annulée';
+
+  @override
+  String get eventTypeSessionMoved => 'Séance déplacée';
 
   @override
   String get eventTypeSessionPlaceOffered => 'Place depuis la liste d’attente';
@@ -32283,14 +32290,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get projectsAll => 'Tous les projets';
-
-  @override
   String get projectsAmount =>
       'Utilisez un montant positif avec au plus deux décimales';
-
-  @override
-  String get projectsButton => 'Projets';
 
   @override
   String projectsCategoryNotListed(String category) {
@@ -32317,6 +32318,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsChooseSupplier => 'Sélectionnez un fournisseur';
 
   @override
+  String get projectsColPeriod => 'Période';
+
+  @override
   String get projectsContactsPartial =>
       'Certains contacts n’ont pas pu être chargés.';
 
@@ -32332,6 +32336,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsEditProject => 'Modifier le projet';
+
+  @override
+  String get projectsEmpty => 'Aucun projet pour l’instant.';
 
   @override
   String get projectsEndHelper =>
@@ -32405,6 +32412,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsFieldWorkType => 'Type de travail';
 
   @override
+  String get projectsGone => 'Ce projet n’existe plus.';
+
+  @override
   String projectsHeaderLine(
     String customer,
     String category,
@@ -32413,6 +32423,9 @@ class AppLocalizationsFr extends AppLocalizations {
   ) {
     return '$customer · $category · $starts → $ends';
   }
+
+  @override
+  String get projectsInvoice => 'Facturer le temps et les ventes';
 
   @override
   String get projectsKindEvent => 'Événement';
@@ -32444,6 +32457,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsLogTime => 'Saisir comme temps facturable';
+
+  @override
+  String get projectsMenu => 'Projets';
 
   @override
   String get projectsNew => 'Nouveau projet';
@@ -34865,6 +34881,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionBookedChangeWaits =>
       'Les séances réservées restent telles quelles pour l\'instant : les déplacer ou les annuler viendra avec les messages aux personnes inscrites.';
+
+  @override
+  String get refusalSessionBookedMoveRemoved =>
+      'Un cours retiré du planning ne peut pas être déplacé avec les personnes inscrites : gardez-le ou annulez-le pour elles.';
+
+  @override
+  String get refusalSessionBookedUnknown =>
+      'Un cours réservé est gardé, déplacé ou annulé : choisissez l’une des trois réponses.';
 
   @override
   String get refusalSessionBookingClash =>
@@ -38658,6 +38682,36 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionPlannerBackToDraft => 'Retour au brouillon';
+
+  @override
+  String get sessionPlannerBookedCalledOffBody =>
+      'Annulés pour les personnes inscrites, chacune remboursée de ce que sa place a coûté :';
+
+  @override
+  String get sessionPlannerBookedCancel =>
+      'L’annuler pour les personnes inscrites';
+
+  @override
+  String get sessionPlannerBookedKeep => 'Garder le cours tel quel';
+
+  @override
+  String get sessionPlannerBookedMove =>
+      'Le déplacer avec les personnes inscrites';
+
+  @override
+  String get sessionPlannerBookedMovedBody =>
+      'Déplacés avec les personnes inscrites, qui gardent leur place :';
+
+  @override
+  String get sessionPlannerBookedNotNotified =>
+      'Les membres ne sont pas prévenus : les avis sont désactivés.';
+
+  @override
+  String get sessionPlannerBookedQuestion =>
+      'Quelqu’un a réservé ce cours. Que devient sa réservation ?';
+
+  @override
+  String get sessionPlannerBookedTitle => 'Les cours réservés';
 
   @override
   String get sessionPlannerCancelDate => 'Annuler cette date';

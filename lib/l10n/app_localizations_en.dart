@@ -12874,6 +12874,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventSessionCalledOff => 'A session you booked was called off';
 
   @override
+  String get eventSessionMoved =>
+      'A session you booked has moved: your place stays yours';
+
+  @override
   String get eventSessionPaidBack => 'what paid for it comes back to you';
 
   @override
@@ -13045,6 +13049,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Session called off';
+
+  @override
+  String get eventTypeSessionMoved => 'Session moved';
 
   @override
   String get eventTypeSessionPlaceOffered => 'Place from the waiting list';
@@ -31906,13 +31913,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get projectsAll => 'All projects';
-
-  @override
   String get projectsAmount => 'Use a positive amount with up to two decimals';
-
-  @override
-  String get projectsButton => 'Projects';
 
   @override
   String projectsCategoryNotListed(String category) {
@@ -31939,6 +31940,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsChooseSupplier => 'Select a supplier';
 
   @override
+  String get projectsColPeriod => 'Period';
+
+  @override
   String get projectsContactsPartial => 'Some contacts could not be loaded.';
 
   @override
@@ -31953,6 +31957,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsEditProject => 'Edit project';
+
+  @override
+  String get projectsEmpty => 'No projects yet.';
 
   @override
   String get projectsEndHelper =>
@@ -32026,6 +32033,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsFieldWorkType => 'Work type';
 
   @override
+  String get projectsGone => 'This project no longer exists.';
+
+  @override
   String projectsHeaderLine(
     String customer,
     String category,
@@ -32034,6 +32044,9 @@ class AppLocalizationsEn extends AppLocalizations {
   ) {
     return '$customer · $category · $starts → $ends';
   }
+
+  @override
+  String get projectsInvoice => 'Invoice time and sales';
 
   @override
   String get projectsKindEvent => 'Event';
@@ -32065,6 +32078,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsLogTime => 'Log as billable time';
+
+  @override
+  String get projectsMenu => 'Projects';
 
   @override
   String get projectsNew => 'New project';
@@ -34462,6 +34478,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionBookedChangeWaits =>
       'Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.';
+
+  @override
+  String get refusalSessionBookedMoveRemoved =>
+      'A class taken off the timetable cannot move with the people booked: keep it or cancel it for them.';
+
+  @override
+  String get refusalSessionBookedUnknown =>
+      'A booked class is kept, moved or cancelled: choose one of the three.';
 
   @override
   String get refusalSessionBookingClash =>
@@ -38202,6 +38226,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionPlannerBackToDraft => 'Back to the draft';
+
+  @override
+  String get sessionPlannerBookedCalledOffBody =>
+      'Cancelled for the people booked, each paid back what their place cost:';
+
+  @override
+  String get sessionPlannerBookedCancel => 'Cancel it for the people booked';
+
+  @override
+  String get sessionPlannerBookedKeep => 'Keep the class as it was';
+
+  @override
+  String get sessionPlannerBookedMove => 'Move it with the people booked';
+
+  @override
+  String get sessionPlannerBookedMovedBody =>
+      'Moved with the people booked, who keep their place:';
+
+  @override
+  String get sessionPlannerBookedNotNotified =>
+      'Members are not notified: notices are off.';
+
+  @override
+  String get sessionPlannerBookedQuestion =>
+      'Somebody booked this class. What becomes of them?';
+
+  @override
+  String get sessionPlannerBookedTitle => 'The booked classes';
 
   @override
   String get sessionPlannerCancelDate => 'Cancel this date';

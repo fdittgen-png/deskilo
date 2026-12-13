@@ -13005,6 +13005,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine von Ihnen gebuchte Einheit wurde abgesagt';
 
   @override
+  String get eventSessionMoved =>
+      'Eine von Ihnen gebuchte Einheit wurde verlegt: Ihr Platz bleibt Ihnen';
+
+  @override
   String get eventSessionPaidBack =>
       'was dafür bezahlt wurde, erhalten Sie zurück';
 
@@ -13185,6 +13189,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Einheit abgesagt';
+
+  @override
+  String get eventTypeSessionMoved => 'Einheit verlegt';
 
   @override
   String get eventTypeSessionPlaceOffered => 'Platz von der Warteliste';
@@ -32235,14 +32242,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get projectsAll => 'Alle Projekte';
-
-  @override
   String get projectsAmount =>
       'Verwenden Sie einen positiven Betrag mit höchstens zwei Nachkommastellen';
-
-  @override
-  String get projectsButton => 'Projekte';
 
   @override
   String projectsCategoryNotListed(String category) {
@@ -32269,6 +32270,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsChooseSupplier => 'Wählen Sie einen Lieferanten';
 
   @override
+  String get projectsColPeriod => 'Zeitraum';
+
+  @override
   String get projectsContactsPartial =>
       'Einige Kontakte konnten nicht geladen werden.';
 
@@ -32284,6 +32288,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsEditProject => 'Projekt bearbeiten';
+
+  @override
+  String get projectsEmpty => 'Noch keine Projekte.';
 
   @override
   String get projectsEndHelper =>
@@ -32357,6 +32364,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsFieldWorkType => 'Tätigkeit';
 
   @override
+  String get projectsGone => 'Dieses Projekt existiert nicht mehr.';
+
+  @override
   String projectsHeaderLine(
     String customer,
     String category,
@@ -32365,6 +32375,9 @@ class AppLocalizationsDe extends AppLocalizations {
   ) {
     return '$customer · $category · $starts → $ends';
   }
+
+  @override
+  String get projectsInvoice => 'Zeit und Verkäufe abrechnen';
 
   @override
   String get projectsKindEvent => 'Termin';
@@ -32396,6 +32409,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsLogTime => 'Als abrechenbare Zeit erfassen';
+
+  @override
+  String get projectsMenu => 'Projekte';
 
   @override
   String get projectsNew => 'Neues Projekt';
@@ -34819,6 +34835,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionBookedChangeWaits =>
       'Gebuchte Sitzungen bleiben vorerst, wie sie sind: Verschieben oder Absagen kommt mit den Nachrichten an die Gebuchten.';
+
+  @override
+  String get refusalSessionBookedMoveRemoved =>
+      'Ein aus dem Stundenplan genommener Kurs kann nicht mit den Gebuchten verlegt werden: Lassen Sie ihn bestehen oder sagen Sie ihn für sie ab.';
+
+  @override
+  String get refusalSessionBookedUnknown =>
+      'Ein gebuchter Kurs wird beibehalten, verlegt oder abgesagt: Wählen Sie eine der drei Antworten.';
 
   @override
   String get refusalSessionBookingClash =>
@@ -38605,6 +38629,34 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionPlannerBackToDraft => 'Zurück zum Entwurf';
+
+  @override
+  String get sessionPlannerBookedCalledOffBody =>
+      'Für die Gebuchten abgesagt, jede Person mit dem erstattet, was ihr Platz gekostet hat:';
+
+  @override
+  String get sessionPlannerBookedCancel => 'Für die Gebuchten absagen';
+
+  @override
+  String get sessionPlannerBookedKeep => 'Kurs unverändert lassen';
+
+  @override
+  String get sessionPlannerBookedMove => 'Mit den Gebuchten verlegen';
+
+  @override
+  String get sessionPlannerBookedMovedBody =>
+      'Mit den Gebuchten verlegt, die ihren Platz behalten:';
+
+  @override
+  String get sessionPlannerBookedNotNotified =>
+      'Die Mitglieder werden nicht benachrichtigt: Die Hinweise sind ausgeschaltet.';
+
+  @override
+  String get sessionPlannerBookedQuestion =>
+      'Jemand hat diesen Kurs gebucht. Was wird aus der Buchung?';
+
+  @override
+  String get sessionPlannerBookedTitle => 'Die gebuchten Kurse';
 
   @override
   String get sessionPlannerCancelDate => 'Diesen Termin absagen';

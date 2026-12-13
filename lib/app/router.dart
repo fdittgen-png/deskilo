@@ -40,6 +40,7 @@ import 'routes/money_routes.dart';
 import 'routes/plan_routes.dart';
 import 'routes/privacy_record_routes.dart';
 import 'routes/profile_routes.dart';
+import 'routes/project_routes.dart';
 import 'routes/reservations_routes.dart';
 import 'routes/service_fulfilment_routes.dart';
 import 'routes/session_routes.dart';
@@ -145,6 +146,7 @@ GoRouter router(Ref ref) {
       ...stockRoutes(env),
       ...customerQuoteRoutes(env),
       ...customerOrderRoutes(env), // #4623
+      ...projectRoutes(env), // #5012
       ...serviceFulfilmentRoutes(env),
     ],
   );

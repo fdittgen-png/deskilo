@@ -20325,6 +20325,12 @@ abstract class AppLocalizations {
   /// **'A session you booked was called off'**
   String get eventSessionCalledOff;
 
+  /// #3636 the account entry: a session the person booked moved with its people (its new time follows)
+  ///
+  /// In en, this message translates to:
+  /// **'A session you booked has moved: your place stays yours'**
+  String get eventSessionMoved;
+
   /// #3639 after a called-off session: what paid for it comes back
   ///
   /// In en, this message translates to:
@@ -20630,6 +20636,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Session called off'**
   String get eventTypeSessionCalledOff;
+
+  /// #3636 the type of an account entry: a booked session moved
+  ///
+  /// In en, this message translates to:
+  /// **'Session moved'**
+  String get eventTypeSessionMoved;
 
   /// #3639 the type of an account entry
   ///
@@ -50647,23 +50659,11 @@ abstract class AppLocalizations {
   /// **'+ {kind}'**
   String projectsAddKind(String kind);
 
-  /// Button that leaves the open project and shows the list of all projects.
-  ///
-  /// In en, this message translates to:
-  /// **'All projects'**
-  String get projectsAll;
-
   /// Shown under a project amount field whose value is not a positive amount with up to two decimals.
   ///
   /// In en, this message translates to:
   /// **'Use a positive amount with up to two decimals'**
   String get projectsAmount;
-
-  /// Projects button on the calendar and the quotes list; opens the freelance projects.
-  ///
-  /// In en, this message translates to:
-  /// **'Projects'**
-  String get projectsButton;
 
   /// A project whose category text, kept from before, names none of the service categories.
   ///
@@ -50707,6 +50707,12 @@ abstract class AppLocalizations {
   /// **'Select a supplier'**
   String get projectsChooseSupplier;
 
+  /// Column of the projects table: the project's start and end.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get projectsColPeriod;
+
   /// Shown above the projects when the customers or suppliers could not be read.
   ///
   /// In en, this message translates to:
@@ -50736,6 +50742,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit project'**
   String get projectsEditProject;
+
+  /// Shown in the projects table when the business has no project.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects yet.'**
+  String get projectsEmpty;
 
   /// Line under a project's last-day field: the field is optional and a duration wins over it.
   ///
@@ -50846,6 +50858,12 @@ abstract class AppLocalizations {
   /// **'Work type'**
   String get projectsFieldWorkType;
 
+  /// Shown on a project's page when the project it names is not among the business's projects.
+  ///
+  /// In en, this message translates to:
+  /// **'This project no longer exists.'**
+  String get projectsGone;
+
   /// Line under an open project's title: its customer, category and period.
   ///
   /// In en, this message translates to:
@@ -50856,6 +50874,12 @@ abstract class AppLocalizations {
     String starts,
     String ends,
   );
+
+  /// Button of a project that puts its open recorded time and sales into one invoice draft and opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice time and sales'**
+  String get projectsInvoice;
 
   /// Kind of project entry: a scheduled event.
   ///
@@ -50909,6 +50933,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log as billable time'**
   String get projectsLogTime;
+
+  /// Entry of the Sales menu that opens the freelance projects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get projectsMenu;
 
   /// Button that opens the editor of a new project.
   ///
@@ -54833,6 +54863,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.'**
   String get refusalSessionBookedChangeWaits;
+
+  /// #3636 a refusal of the planner: a class taken off the timetable cannot move with its people
+  ///
+  /// In en, this message translates to:
+  /// **'A class taken off the timetable cannot move with the people booked: keep it or cancel it for them.'**
+  String get refusalSessionBookedMoveRemoved;
+
+  /// #3636 a refusal of the planner: an answer for a booked class this server does not know
+  ///
+  /// In en, this message translates to:
+  /// **'A booked class is kept, moved or cancelled: choose one of the three.'**
+  String get refusalSessionBookedUnknown;
 
   /// #3632 a session booking refused
   ///
@@ -60785,6 +60827,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to the draft'**
   String get sessionPlannerBackToDraft;
+
+  /// #3636 the planner: after Publish, the booked dates cancelled for their people
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled for the people booked, each paid back what their place cost:'**
+  String get sessionPlannerBookedCalledOffBody;
+
+  /// #3636 the planner: the booked class is cancelled for its people, who are paid back and told
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel it for the people booked'**
+  String get sessionPlannerBookedCancel;
+
+  /// #3636 the planner: the booked class stays as it was
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the class as it was'**
+  String get sessionPlannerBookedKeep;
+
+  /// #3636 the planner: the booked class follows the change, its people keep their place and are told
+  ///
+  /// In en, this message translates to:
+  /// **'Move it with the people booked'**
+  String get sessionPlannerBookedMove;
+
+  /// #3636 the planner: after Publish, the booked dates moved with their people
+  ///
+  /// In en, this message translates to:
+  /// **'Moved with the people booked, who keep their place:'**
+  String get sessionPlannerBookedMovedBody;
+
+  /// #3636 the planner: after Publish, with the session notices off, the people moved or called off were not told
+  ///
+  /// In en, this message translates to:
+  /// **'Members are not notified: notices are off.'**
+  String get sessionPlannerBookedNotNotified;
+
+  /// #3636 the planner: the question a change to a booked class asks
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody booked this class. What becomes of them?'**
+  String get sessionPlannerBookedQuestion;
+
+  /// #3636 the planner: after Publish, the title of what became of the booked classes
+  ///
+  /// In en, this message translates to:
+  /// **'The booked classes'**
+  String get sessionPlannerBookedTitle;
 
   /// #3636 the week planner at the desk: its draft and its publication
   ///

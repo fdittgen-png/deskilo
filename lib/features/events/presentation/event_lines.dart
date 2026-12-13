@@ -312,6 +312,7 @@ String _otherLine(
   EventType.sessionBooked => l10n.eventSessionBooked,
   EventType.sessionReminder => l10n.eventSessionReminder,
   EventType.sessionPlaceOffered => l10n.eventSessionPlaceOffered,
+  EventType.sessionMoved => l10n.eventSessionMoved,
   EventType.sessionCalledOff => noticePaidBackOf(event)
       ? '${l10n.eventSessionCalledOff} · ${l10n.eventSessionPaidBack}'
       : l10n.eventSessionCalledOff,

@@ -15,6 +15,8 @@ declare
  sale jsonb;
  buy jsonb;
  zone_name text;
+ draft_lines jsonb;
+ last_day date;
 begin
  perform public.issuing_member(w);
  if not public.feature_effective(w,'standaloneInvoicing') then perform public.refuse('DKN01', '{"reason": "feature"}'::jsonb, 'invoicing is off'); end if;
@@ -42,6 +44,36 @@ begin
   return '{}';
  end if;
  select * into strict p from public.freelance_projects where workspace_id=w and id=(data->>'project')::uuid for update;
+ if op='invoice' then
+  -- every open time and sale of the project the person may bill: the time first, then the sales, each as it was done
+  select coalesce(jsonb_agg(jsonb_build_object('description',p.title||' · '||x.label,
+     'quantity',(case when x.kind='Time' then round(x.minutes/60.0,6) else 1 end)::text,'unit_price',x.sell::text,
+     'basis','net','base_quantity','1','supply','general',
+     'unit',case when x.kind='Time' then '{"code":"hour","label":"h","un_ece_code":"HUR"}'::jsonb
+      else '{"code":"piece","label":"pc","un_ece_code":"C62"}'::jsonb end)
+    order by x.kind desc,x.day,x.at_time nulls last,x.id),'[]'::jsonb),max(x.day)
+   into draft_lines,last_day
+   from public.project_entries x where x.workspace_id=w and x.project=p.id and x.kind in ('Time','Sale')
+    and x.invoice is null and x.bill is null and (x.supplier is null or public.has_permission(w,'managePurchases'));
+  if jsonb_array_length(draft_lines)=0 then perform public.refuse('DKG11', '{"field": "entries", "reason": "none_open"}'::jsonb, 'nothing open to invoice'); end if;
+  sale:=public.save_standalone_invoice_draft_v1(w,null,null,p.customer,last_day,null,'','',draft_lines);
+  for e in select * from public.project_entries x where x.workspace_id=w and x.project=p.id and x.kind in ('Time','Sale')
+    and x.invoice is null and x.bill is null and (x.supplier is null or public.has_permission(w,'managePurchases')) loop
+   buy:=null;
+   if e.supplier is not null then
+    qty:=case when e.kind='Time' then round(e.minutes/60.0,6) else 1 end;
+    buy:=public.save_purchase_draft_v1(w,gen_random_uuid(),null,jsonb_build_object('kind','bill','supplier_id',e.supplier,
+     'service_from',e.day,'service_to',e.day,'lines',jsonb_build_array(jsonb_build_object('description',p.title||' · '||e.label,
+      'quantity',qty,'unit',case when e.kind='Time' then 'hour' else 'piece' end,
+      'gross_cents',round(e.cost*power(10, public.currency_minor_digits((select y.currency_code from public.workspaces y where y.id = w)))*qty)))));
+   end if;
+   update public.project_entries set invoice=(sale->>'draft_id')::uuid,bill=(buy->>'purchase_id')::uuid where id=e.id;
+  end loop;
+  select jsonb_build_object('issued',issued_invoice_id,'draft_id',id,'revision',revision,'lines',lines,'day',service_date,'due',due_on,
+    'reference',buyer_reference,'order',purchase_order,'customer',subject_member_id)
+   into strict sale from public.standalone_invoice_drafts where workspace_id=w and id=(sale->>'draft_id')::uuid;
+  return sale;
+ end if;
  if op in ('add','convert') then
   if op='convert' then
    delete from public.project_entries where workspace_id=w and project=p.id and id=key_id and kind='Event' and supplier is null and data->>'kind'='Time';

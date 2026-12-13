@@ -1026,6 +1026,7 @@ Usted quiere todo lo que tiene fecha en un solo lugar: sus reservas, registros d
 
 - Las reservas aparecen para todos en el espacio, porque el plano muestra la ocupación a todos. Los mensajes y el dinero permanecen privados para usted y para las personas que las reglas del espacio permitan.
 - Un miembro con el permiso de finanzas o de miembros puede cambiar la lista a otro miembro con el chip **Yo**. Lo que el servidor no permite aparece bloqueado, no como un día vacío.
+- Si usted emite facturas desde Ventas, cada día termina con una sección **Proyectos**: el trabajo de proyecto que lleva fecha y hora, como el tiempo registrado. Se ve como la fila de una clase y abre su proyecto. El trabajo sin hora, y el propio proyecto, quedan fuera del Calendario, En el Calendario de otro miembro, la sección muestra el trabajo que ese miembro registró, previsto o realizado. Elija **Proyectos** en los filtros, junto a **Clases**, para mostrarla u ocultarla.
 - Si su espacio mantiene el calendario más simple, usted elige un día o un intervalo de días en lugar de las tres vistas.
 
 **Véase también:** [Agenda, Semana y Mes en el Calendario](help:user.reserve.calendar-views) · [Guardar una reserva en su propio calendario](help:user.reserve.calendar-file)
@@ -4607,8 +4608,10 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 - **Cuando cambia la hora ese día** decide una hora que el cambio de hora salta o repite: **Hora de antes del cambio** o **Hora de después del cambio**.
 - Retirar una entrada quita sus sesiones sin reservas; una sesión reservada se queda como está.
 - En una pantalla ancha, **Planificador semanal** en **Clases y citas** muestra las sesiones de la semana con las **Salas de sesiones** o los **Profesionales** como columnas y las horas hacia abajo; las flechas y **Hoy** cambian de semana. Un negocio que también reserva plazas pasa de uno a otro con **Plazas** y **Clases** arriba del **Calendario**.
+- En el **Planificador semanal**, **Proyectos** junto a **Profesionales** muestra el trabajo de proyecto con fecha en lugar de las clases, una columna por día, cada trabajo como la fila de una clase; un toque abre su proyecto. Se ofrece a quien emite facturas desde Ventas.
 - En el **Planificador semanal**, un clic en un hueco libre (o N) añade una clase nueva, una clase arrastrada a otro día, otra hora u otra columna mueve esa fecha, y un toque en una clase la mueve, le da otra sala u otro profesional, o cancela esa fecha. Cada cambio va al **Borrador** junto a la semana, donde puede quitarse; nada llega al horario ni a quienes reservan antes de **Publicar**, que aplica todos los cambios o ninguno. Cuando un cambio ya no puede aplicarse (la clase cambió entretanto, una sala o un profesional está ocupado), el borrador queda como estaba y el planificador nombra ese cambio, para que pueda quitarlo o volver al borrador.
 - Después de **Publicar**, una fecha que alguien había reservado conserva su hora, su sala y su profesional anteriores, para que ninguna reserva cambie sin aviso. El planificador lista entonces esas fechas en **Fechas reservadas sin cambios**, cada una con su clase, su día y su hora; cámbielas una a una si también deben cambiar.
+- Cuando un cambio del borrador toca una clase que alguien reservó, pregunta bajo su línea en el **Borrador** (y en el formulario de esa fecha): **Mantener la clase como estaba**, **Moverla con las personas inscritas** o **Cancelarla para las personas inscritas**. La respuesta se guarda con el cambio y se aplica al **Publicar**, con el resto o nada. Mover conserva la plaza de cada persona y la avisa una vez, en su cuenta y por notificación; cancelar libera a las personas, devuelve lo que pagó su plaza (la clase vuelve a su bono) y avisa a cada una una vez. Un **Publicar** repetido no avisa a nadie dos veces ni reembolsa a nadie dos veces. Una fecha retirada del horario se mantiene o se cancela, nunca se mueve. Las dos respuestas funcionan siempre. Con los **Avisos de sesión** desactivados, el cambio o la cancelación se aplica igualmente y nadie recibe aviso: la lista después de **Publicar**, que nombra las clases mantenidas, movidas y canceladas, indica entonces **Los miembros no reciben aviso: los avisos están desactivados.**
 - En un teléfono, el **Planificador semanal** muestra un día como lista; las flechas llevan al día anterior o al siguiente. Un toque en una clase abre las mismas opciones (otra hora, sala o profesional, otro día de su semana, o esa fecha cancelada), que van al borrador; **Publicar** está debajo de la lista. Las clases nuevas y la copia de una semana se hacen en el escritorio.
 - **Copiar la semana pasada** añade al borrador cada clase de la semana anterior que el horario no repite por sí mismo (una clase de una sola fecha), a la hora y en la sala en que tuvo lugar; cada copia nombra la clase de la que procede, y una clase ya copiada en ese día no se copia otra vez. Las clases semanales se dejan fuera: vuelven por sí mismas.
 
@@ -7054,7 +7057,7 @@ Clasifica un proyecto de cliente en una de sus categorías de servicios, para qu
 
 **Pasos**
 
-1. Abra [Proyectos](app:/projects) y toque **Nuevo proyecto**.
+1. En **Ventas y cobros**, abra [Proyectos](app:/money/projects) y toque **Nuevo proyecto**.
 2. Elija la **Categoría** entre sus categorías de servicios, luego el cliente y las fechas.
 3. Toque **Guardar**.
 
@@ -7066,6 +7069,8 @@ Clasifica un proyecto de cliente en una de sus categorías de servicios, para qu
 - Para cambiar un proyecto, ábralo y toque **Editar proyecto**: se abre el formulario con el que se creó, con su nombre, cliente, categoría, fechas y límites. Unas palabras que no son una categoría se muestran bajo el selector seguidas de «no es una categoría» hasta que elija una; guardado sin elegir, el proyecto conserva sus palabras.
 - Si el cambio se rechaza, por ejemplo porque un nuevo periodo dejaría trabajo registrado fuera, el formulario sigue abierto con lo que escribió y lo indica.
 - Si las categorías no se pueden leer, el selector lo indica y el proyecto no se puede guardar hasta que se lean.
+- Los proyectos están en **Ventas y cobros**, junto a los presupuestos y los pedidos. En una pantalla ancha, un proyecto se abre junto a la lista.
+- Para facturar un proyecto, ábralo y toque **Facturar tiempo y ventas**. Su tiempo registrado (las horas a la tarifa por hora) y sus ventas (una unidad cada una a su precio) van a un borrador de factura, cada línea con el nombre del proyecto, el tiempo primero. El borrador se abre para revisarlo y emitirlo como cualquier factura. Cada entrada nombra después ese borrador, así que nada se factura dos veces; un evento programado no se factura. El botón aparece mientras el proyecto tenga tiempo o ventas sin facturar.
 
 **Véase también:** [Emitir una factura](help:user.invoicing.new-invoice)
 

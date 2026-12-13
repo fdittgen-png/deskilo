@@ -34,10 +34,7 @@ import 'customer_quote_screen.dart';
 import 'money_view_data.dart';
 
 class CustomerQuotesScreen extends ConsumerWidget {
-  const CustomerQuotesScreen({super.key, this.projects});
-
-  /// The way to the projects, given by the route: money does not import them.
-  final Widget? projects;
+  const CustomerQuotesScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -50,7 +47,6 @@ class CustomerQuotesScreen extends ConsumerWidget {
         context,
         title: l10n.quotesTitle,
         actions: [
-          if (canIssue && workspace != null) ?projects,
           if (workspace != null && gates.canRentOut)
             IconButton(
               key: const ValueKey('quotes-rental'),

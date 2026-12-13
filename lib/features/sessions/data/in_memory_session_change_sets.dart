@@ -13,9 +13,13 @@ import '../domain/session_timetable.dart';
 import 'in_memory_session_timetable.dart';
 
 class InMemorySessionChangeSets implements SessionChangeSetPort {
-  InMemorySessionChangeSets(this._timetable);
+  InMemorySessionChangeSets(this._timetable, {bool Function(String workspaceId)? notifies})
+    : _notifies = notifies ?? ((_) => true);
 
   final InMemorySessionTimetable _timetable;
+
+  /// #3636 -- whether a business tells the people it moves or calls off (its session notices on).
+  final bool Function(String workspaceId) _notifies;
   final Map<String, SessionChangeSet> _drafts = {};
 
   /// The answer to each request already answered.
@@ -56,9 +60,20 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
     await _check(workspaceId, held.changes);
     final revisions = <String, int>{};
     final kept = <String, KeptSession>{};
+    final moved = <String, KeptSession>{};
+    final calledOff = <String, KeptSession>{};
     for (final change in held.changes) {
+      // #3636 (1167) -- the booked classes it touches: kept, moved with their people, or cancelled for them
       for (final k in await _keptBy(workspaceId, change)) {
-        kept[k.sessionId] ??= k;
+        switch (change.booked) {
+          case BookedAnswer.keep:
+            kept[k.sessionId] ??= k;
+          case BookedAnswer.move:
+            moved[k.sessionId] = k;
+          case BookedAnswer.cancel:
+            calledOff[k.sessionId] = k;
+            _timetable.letGo(k.sessionId);
+        }
       }
       switch (change) {
         case EntryPlanned(:final entry, :final entryId, :final expectedRevision):
@@ -80,9 +95,13 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
       }
     }
     _drafts.remove(workspaceId);
+    List<KeptSession> ordered(Iterable<KeptSession> s) => s.toList()..sort((a, b) => a.startsAt.compareTo(b.startsAt));
     return _published[requestId] = PlanPublished(
       applied: held.changes.length,
-      kept: kept.values.toList()..sort((a, b) => a.startsAt.compareTo(b.startsAt)),
+      kept: ordered(kept.values.where((k) => !moved.containsKey(k.sessionId) && !calledOff.containsKey(k.sessionId))),
+      moved: ordered(moved.values.where((k) => !calledOff.containsKey(k.sessionId))),
+      calledOff: ordered(calledOff.values),
+      notified: _notifies(workspaceId),
     );
   }
 
@@ -101,6 +120,10 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
       final hint = 'item:${i + 1}';
       if (change case EntryPlanned(:final entry) when timetableProblems(entry, roomNeeded: false).isNotEmpty) {
         throw PostgrestException(message: 'check: timetable_entry', code: DkCode.dko01, details: 'item_malformed', hint: hint);
+      }
+      // #3636 (1167) -- a class taken off the timetable cannot move with its people
+      if (change.booked == BookedAnswer.move && change.removes && (await _keptBy(workspaceId, change)).isNotEmpty) {
+        throw PostgrestException(message: 'booked class removed', code: DkCode.dko06, details: 'booked_move_removed', hint: hint);
       }
       final entryId = change.entryId;
       // a second change to an entry is planned on the revision the first leaves, as the server applies it

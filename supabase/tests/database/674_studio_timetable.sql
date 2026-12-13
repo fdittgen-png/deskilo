@@ -6,9 +6,9 @@
 -- and keep what somebody booked as affected; a practitioner or a room already taken -- buffers included -- refuses the run
 -- naming the day. The hourly run makes every business's sessions ahead: one business's failing entry is recorded and the
 -- others are made. The commands are whoever manages the services', while the sessions are on, from the revision read; moving
--- or cancelling booked sessions waits for the notices; nobody writes the entries directly. Rolled back.
+-- or cancelling booked sessions works whether or not notices are on; nobody writes the entries directly. Rolled back.
 begin;
-select plan(43);
+select plan(44);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003631' || lpad(n::text, 4, '0'))::uuid;
@@ -104,7 +104,7 @@ select is(pg_temp.srv($s$select public.session_generate(pg_temp.u(701), '2030-02
 select is((select count(*)::int from public.sessions s where s.entry_id = pg_temp.u(701) and s.recurrence_date = '2030-01-15'), 0,
           'none on the closure day');
 select is(pg_temp.srv($s$select public.session_generate(pg_temp.u(701), '2030-02-28')::text$s$),
-          '{"made": 0, "changed": 0, "skipped": [], "affected": [], "cancelled": 0}', 'a second run makes nothing new');
+          '{"made": 0, "moved": [], "changed": 0, "skipped": [], "affected": [], "cancelled": 0, "called_off": []}', 'a second run makes nothing new');
 select is((select count(*)::int from public.sessions s where s.entry_id = pg_temp.u(701)), 8, 'still eight');
 select is((select s.occupied from public.sessions s where s.entry_id = pg_temp.u(701) and s.recurrence_date = '2030-01-08'),
           tstzrange('2030-01-08 09:00Z', '2030-01-08 10:15Z', '[)'), 'its occupied range holds the buffer after it');
@@ -137,7 +137,7 @@ select is((select to_char(s.starts_at at time zone 'Europe/Paris', 'YYYY-MM-DD H
 insert into public.session_bookings (workspace_id, session_id, member_id, state)
 values (pg_temp.u(101), (select id from moved), pg_temp.u(202), 'booked');
 select is(pg_temp.srv($s$select public.session_generate(pg_temp.u(701), '2030-02-28')::text$s$),
-          '{"made": 0, "changed": 0, "skipped": [], "affected": [], "cancelled": 0}', 'a rerun leaves the moved, booked session alone');
+          '{"made": 0, "moved": [], "changed": 0, "skipped": [], "affected": [], "cancelled": 0, "called_off": []}', 'a rerun leaves the moved, booked session alone');
 select is((select count(*)::int from public.session_bookings b where b.session_id = (select id from moved)), 1,
           'its booking is still there');
 
@@ -222,8 +222,14 @@ select is(pg_temp.run_as(1, format($s$select public.session_entry_save(%L, %L, 0
           pg_temp.u(101), pg_temp.u(702), jsonb_build_object('service_id', pg_temp.u(301), 'practitioner_id', pg_temp.u(502),
             'room_id', pg_temp.u(402), 'weekday', 6, 'starts_local', '09:00', 'valid_from', '2030-01-05'))), 'ERR DKO05 1',
           'a change from an old revision is refused, naming the current one');
-select is(pg_temp.run_as(1, format($s$select public.session_entry_save(%L, %L, 1, '{}'::jsonb, 'cancel')::text$s$,
-          pg_temp.u(101), pg_temp.u(702))), 'ERR DKO06', 'cancelling booked sessions waits for the notices');
+select is(pg_temp.run_as(1, format($s$select public.session_entry_save(%L, %L, 1, %L::jsonb, 'cancel') ->> 'revision'$s$,
+          pg_temp.u(101), pg_temp.u(702), jsonb_build_object('service_id', pg_temp.u(301), 'practitioner_id', pg_temp.u(502),
+            'room_id', pg_temp.u(402), 'weekday', 6, 'starts_local', '09:00', 'valid_from', '2030-01-05',
+            'valid_until', '2030-01-05'))), '2',
+          'cancelling a booked session works with notices off (decision 13 Dec 2026)');
+select is((select count(*)::int from public.session_notices n join public.session_bookings b on b.id = n.booking_id
+            join public.sessions s on s.id = b.session_id where s.entry_id = pg_temp.u(702)), 0,
+          'and with notices off nobody is told');
 select is(pg_temp.run_as(1, format($s$select public.session_entry_save(%L, null, null, %L::jsonb)::text$s$,
           pg_temp.u(101), jsonb_build_object('service_id', pg_temp.u(302), 'practitioner_id', pg_temp.u(502), 'weekday', 1,
             'starts_local', '09:00', 'valid_from', '2030-01-05'))), 'ERR DKO01 appointment_not_timetabled',
@@ -232,8 +238,11 @@ select is(pg_temp.run_as(2, format($s$select public.session_entry_save(%L, null,
           'ERR DKN01 not_allowed', 'a plain member does not write the timetable');
 select is(pg_temp.run_as(1, format($s$select public.session_entry_save(%L, null, null, '{}'::jsonb)::text$s$, pg_temp.u(103))),
           'ERR DKN01', 'nor anyone while the sessions are off');
-select is(pg_temp.run_as(1, format($s$select public.session_exception_save(%L, %L, 1, '2030-01-07', '{"kind": "cancelled"}')::text$s$,
-          pg_temp.u(101), pg_temp.u(702))), 'ERR DKO01 not_a_recurrence', 'an exception falls on a day of the entry');
+-- on 701, which still runs (702 was cancelled above): its current revision is read, so only the date can be refused
+select is(pg_temp.run_as(1, format($s$select public.session_exception_save(%L, %L, %s, '2030-01-07', '{"kind": "cancelled"}')::text$s$,
+          pg_temp.u(101), pg_temp.u(701),
+          (select t.revision from public.session_timetable_entries t where t.id = pg_temp.u(701)))),
+          'ERR DKO01 not_a_recurrence', 'an exception falls on a day of the entry');
 select is(pg_temp.run_as(1, format($s$insert into public.session_timetable_entries (workspace_id, service_id, practitioner_id,
           weekday, starts_local, duration_minutes, capacity, valid_from) values (%L, %L, %L, 1, '09:00', 60, 5, '2030-01-01')
           returning 'ok'$s$, pg_temp.u(101), pg_temp.u(301), pg_temp.u(502))), 'ERR 42501', 'nobody writes an entry directly');

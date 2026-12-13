@@ -117,6 +117,7 @@ const Set<String> validationRuleKeys = {
   'session_reminder',
   'session_place_offered',
   'session_called_off',
+  'session_moved',
 };
 
 /// The validation rule that applies when a type has none of its own.

@@ -28,7 +28,8 @@ String? eventDestination(WorkspaceEvent event) =>
         '/sessions/practitioners',
       (EventType.memberRolesLeft, _) => '/money/suppliers',
       // #3639 -- a session notice opens Classes on the session it speaks about.
-      (EventType.sessionBooked || EventType.sessionReminder || EventType.sessionPlaceOffered || EventType.sessionCalledOff,
+      (EventType.sessionBooked || EventType.sessionReminder || EventType.sessionPlaceOffered || EventType.sessionCalledOff ||
+              EventType.sessionMoved,
           _) when noticeSessionIdOf(event) != null =>
         '/sessions/book?session=${Uri.encodeQueryComponent(noticeSessionIdOf(event)!)}',
       _ => null,
