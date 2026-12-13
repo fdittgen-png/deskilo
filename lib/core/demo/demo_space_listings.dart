@@ -53,6 +53,7 @@ import 'seed/demo_trade_city_seed.dart';
     twin.listing,
   ]) {
     listing.viewAs(memberId);
+    listing.workspaces.conversationClock = () => today; // #4838
   }
   return (listings, twin);
 }

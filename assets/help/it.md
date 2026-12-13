@@ -208,8 +208,8 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, Ate
 
 1. Nella schermata di accesso, tocchi **Esplora lo spazio dimostrativo**.
 2. Legga la nota, poi tocchi **Inizia**.
-3. Usi la barra in alto per scegliere con quali occhi guardare: **Proprietario**, **Membro** o **Amministratore**. Ogni tocco sul nome passa al successivo.
-4. Tocchi **Reimposta la demo** per rimettere tutto come all'inizio.
+3. Tocchi **Vedi come** nella barra in alto per scegliere con quali occhi guardare: **Proprietario**, **Amministratore**, **Membro** o **Il tablet del chiosco**, il tablet a parete dove i membri registrano l'arrivo. I quattro si aprono nella barra, con quello attuale segnato.
+4. Tocchi **Reimposta la demo** e confermi per rimettere tutto come all'inizio: quello che ha fatto lì va perso.
 5. Tocchi **Esci dalla demo** quando ha finito.
 
 ![](assets/help/images/user-start-demo--bar.it.b8fa17aa9.jpg)
@@ -3215,6 +3215,8 @@ Quando il cliente ha risposto, scegliere **Registrare la risposta** su un preven
 
 Per quanto tempo un nuovo preventivo resta valido quando non indica una data di fine, e la validità massima che accetta, sono impostazioni proprie: **Validità predefinita di un preventivo** (all’inizio 30 giorni) e **Validità massima di un preventivo** (all’inizio 365 giorni), nelle impostazioni dello spazio. Una validità maggiore viene rifiutata al salvataggio del preventivo.
 
+**Numeri di riga.** Ogni riga di un preventivo o di un ordine cliente ha un numero di al massimo quattro cifre, e le righe seguono l'ordine dei loro numeri. Un nuovo documento numera le righe 0010, 0020, 0030; una riga aggiunta in fondo prende l'ultimo numero più 10. Le frecce accanto al numero di una riga la spostano su o giù: prende un numero tra le sue nuove vicine (la metà del primo in cima) e le altre righe tengono il loro. Solo quando lì non resta alcun numero libero, le righe seguenti avanzano di uno, fino al prossimo spazio, e una nota indica le righe cambiate. Può scrivere un numero da sé, come lo vuole (007 resta 007): solo cifre, da 1 a 9999, e nessuno che un'altra riga abbia già (007 e 0007 sono lo stesso numero). **Rinumera le righe** riporta ogni riga a 0010, 0020, …. Un ordine fatto da un preventivo tiene i numeri del preventivo, e il preventivo e la conferma d'ordine stampati li mostrano. Lo scarto di 10 è la sua impostazione **Passo dei numeri di riga di preventivi e ordini**, nelle impostazioni dello spazio.
+
 Su un preventivo inviato, **Condividi il PDF** apre l’offerta come documento: un preventivo, con un riferimento proprio e la durata di validità, il cliente, le righe e quanto risultano, così come sono state fissate all’invio (il netto, l’IVA per aliquota e il totale). Non è mai una fattura e non reca alcun numero di fattura. Può visualizzarlo, salvarlo o condividerlo.
 
 ### Ordini clienti
@@ -3530,6 +3532,8 @@ Premere **Aprire la cassa**, digitare il **Fondo cassa nel cassetto** (o, se l'a
 #### Differenza di conteggio
 
 Un conteggio che differisce dai contanti attesi si chiude solo con il suo motivo, che la cassa richiede: uno dei motivi dell'attività per una **Differenza di conteggio**. Dopo la chiusura la cassa indica quanto era atteso, quanto è stato contato e la differenza. I pagamenti con carta senza risposta sono elencati a parte e mai contati come contanti. Un conteggio chiuso non cambia mai: il denaro ritrovato dopo si registra con **Versamento o prelievo** nella sessione successiva della cassa.
+
+**Vendite non ancora inviate**. Il contante che questo dispositivo ha venduto offline nella sessione e non ha ancora inviato non è nei contanti attesi. La chiusura dice quante vendite e quanto contante attendono su questo dispositivo, e che una differenza che spiegano è quel denaro; **Inviarle ora** le invia e rilegge i contanti attesi. Finché attendono, chiude solo un responsabile, con **Chiudere comunque: le vendite restano su questo dispositivo per un responsabile**. La chiusura parla solo di questo dispositivo: un altro dispositivo della sessione tiene le proprie vendite e le invia da sé.
 
 **Motivi di contante**. I motivi si gestiscono in **Dati anagrafici** › **Motivi di contante**, dove li modifica chi può configurare le casse. Ogni attività ha **Resto**, **Spesa**, **Errore di conteggio** e **Altro**, indicati dall'app in ogni lingua. **Aggiungere un motivo** ne crea uno proprio con il suo **Nome** (così come viene digitato) e ciò per cui è **Usato per**: **Versamento**, **Prelievo** o una **Differenza di conteggio**. Un motivo **Archiviato** non è più proposto; i movimenti registrati con esso lo conservano. I motivi che un'attività digitava come un elenco sono diventati i suoi motivi una volta, le sue parole così come erano state digitate. Con la funzione **Motivi di contante** disattivata, la cassa propone i motivi così come sono, e nessuno viene modificato. Un motivo può servire anche per un **Prezzo modificato** o una **Differenza del conteggio di magazzino**: **Gesto commerciale** e **Danneggiato** vengono per un prezzo modificato, e **Errore di conteggio** e **Altro** servono anche al conteggio di magazzino. Con **Motivi dei conteggi di magazzino** attivato, un conteggio che differisce ne indica uno in **Motivo** accanto alle sue parole.
 
@@ -7242,7 +7246,7 @@ Tutte le fatture in un unico elenco ordinabile.
 
 1. Apra [Registro fatture](app:/invoice-register).
 2. Scelga l'**Anno** o **Tutti gli anni**.
-3. Ordini per **Data**, **Nome** o **Importo**; il totale è in fondo.
+3. Ordini per **Numero**, **Data**, **Nome** o **Importo**; il totale è in fondo.
 
 **Da sapere**
 
@@ -7998,8 +8002,8 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, ape
 
 1. Nella schermata di accesso, tocchi **Esplora lo spazio dimostrativo**.
 2. Legga la breve nota, poi tocchi **Inizia**.
-3. Usi **Vedi come** per vedere lo stesso spazio come **Proprietario**, **Amministratore** o **Membro**.
-4. Tocchi **Reimposta la demo** per riportarla all'inizio, oppure **Esci dalla demo**.
+3. Tocchi **Vedi come** nella barra in alto: si aprono i quattro punti di vista, **Proprietario**, **Amministratore**, **Membro** e **Il tablet del chiosco**, con quello attuale segnato. Ne scelga uno per vedere lo stesso spazio attraverso di esso.
+4. Tocchi **Reimposta la demo** e confermi per riportarla all'inizio (quello che ha fatto lì va perso), oppure tocchi **Esci dalla demo**.
 
 **Da sapere**
 
@@ -9848,12 +9852,13 @@ Vuole sapere, prima della prima fattura, che cosa non potrà più cambiare in se
 
 **Passaggi**
 
-1. Apra [Serie di numerazione](app:/settings/number-sequences) e imposti prefisso, suffisso, parte della data, cifre e azzeramento per ogni giornale (fatture, note di credito, dichiarazioni IVA, membri, pagamenti). La schermata richiede la funzione **Serie di numerazione**.
+1. Apra [Serie di numerazione](app:/settings/number-sequences) e imposti prefisso, suffisso, parte della data, cifre e azzeramento per ogni giornale (fatture, note di credito, dichiarazioni IVA, membri, pagamenti e, quando l'azienda li emette, preventivi e ordini clienti). La schermata richiede la funzione **Serie di numerazione**.
 2. Mostri il risultato al commercialista prima della prima fattura.
 3. Scelga paese, valuta e fuso orario nelle [Impostazioni dello spazio](help:user.workspace.settings.country) prima che qualcuno prenoti.
 
 **Da sapere**
 
+- Un preventivo e un ordine cliente prendono il numero dalla propria serie (QUO-, ORD- per impostazione) al momento della creazione: una bozza lo mostra già, e l'invio o la conferma lo mantengono. Le due serie compaiono finché **Preventivi ai clienti** e **Ordini clienti** sono attivi.
 - I numeri non si sprecano: un documento la cui emissione fallisce non ne consuma alcuno.
 - I due stati di uno spazio, prova e produzione, esistono perché nulla di tutto questo venga provato per davvero; vedi [una prova sicura](help:setup.money.dry-run).
 
@@ -10551,8 +10556,8 @@ Vuole vedere il prodotto finito prima di prendere decisioni. Lo spazio dimostrat
 **Passaggi**
 
 1. Nella schermata di accesso, tocchi **Esplora lo spazio dimostrativo**, poi **Inizia**. Se ha già effettuato l'accesso, tocchi invece **Provarlo nella demo** in un passaggio di configurazione: la sessione resta aperta e la demo si apre su quel passaggio. Vedi [Lo spazio dimostrativo](help:user.advanced.demo).
-2. Usi **Vedi come** per passare tra **Proprietario**, **Amministratore** e **Membro**. Svolga i tre esercizi di ciascuna persona qui sotto.
-3. Tocchi **Reimposta la demo** quando la vuole come all'inizio.
+2. Usi **Vedi come** per passare tra **Proprietario**, **Amministratore** e **Membro**, e guardi una volta attraverso **Il tablet del chiosco**, il tablet a parete dove i membri registrano l'arrivo. Svolga i tre esercizi di ciascuna persona qui sotto.
+3. Tocchi **Reimposta la demo** e confermi quando la vuole come all'inizio: quello che ha fatto lì va perso.
 4. Se ha aperto la demo dal suo spazio, tocchi **Torna al mio spazio** al termine: torna alla stessa schermata di configurazione, con le scelte non ancora applicate. Le modifiche fatte nella demo non raggiungono mai il suo spazio.
 
 *Come membro*
@@ -10568,7 +10573,7 @@ Vuole vedere il prodotto finito prima di prendere decisioni. Lo spazio dimostrat
 | Esercizio | Risultato atteso |
 |---|---|
 | Apra l'elenco dei membri e legga la pagina di un membro. | Vede il suo piano, il suo stato e il suo conto. |
-| Risponda a una richiesta di spesa in attesa (per esempio la carta per la stampante). Vedi [Regole di convalida](help:user.validation.overview). | La richiesta lascia il Suo elenco e il suo stato cambia per chi l'ha fatta. Altre richieste possono richiedere anche il proprietario e restano aperte. |
+| Risponda alla richiesta in attesa di un altro membro (per esempio le mezze giornate aggiuntive di Bruno). Vedi [Regole di convalida](help:user.validation.overview). | La richiesta lascia il Suo elenco e il suo stato cambia per chi l'ha fatta. Una richiesta fatta da Lei, come la carta per la stampante, attende il proprietario; altre possono richiedere anche il proprietario e restano aperte. |
 | Apra il [Registro fatture](app:/invoice-register) e legga una fattura. | Vede le righe, lo stato e un contrassegno di integrità. |
 
 *Come proprietario*
@@ -10577,7 +10582,8 @@ Vuole vedere il prodotto finito prima di prendere decisioni. Lo spazio dimostrat
 |---|---|
 | Apra [Funzionalità](app:/features) e legga le schede di due processi. Vedi [Funzioni e processi](help:user.features.processes). | Vede quali funzioni sono attive, quali attendono un prerequisito e perché. |
 | Apra [Ruoli](app:/roles) e confronti **Amministratore** con **Proprietario**. | Il proprietario possiede ogni permesso, l'amministratore una parte. |
-| Apra l'editor dei report e guardi l'**Anteprima** di una fattura. Vedi [L'editor dei report](help:user.money.reports.editor). | Vede una fattura come la riceverebbe un membro. |
+| Risponda alla richiesta di spesa dell'amministratrice per la carta per la stampante. Vedi [Regole di convalida](help:user.validation.overview). | La richiesta lascia il Suo elenco e l'amministratrice la vede convalidata da Lei. |
+| Apra l'editor dei report e apra l'**Anteprima rapida** di una fattura. Vedi [L'editor dei report](help:user.money.reports.editor). | Vede una fattura impaginata con il modello che sta modificando. |
 
 *Ha finito quando*
 
@@ -10746,7 +10752,7 @@ Le decisioni che incontrerà hanno dei nomi. Ecco che cosa significa ciascuno in
 **Passaggi**
 
 1. Tocchi il **?** accanto a un campo. La guida si apre su quel campo.
-2. Apra [Aiuto](app:/help) e usi **Indice** per saltare. I suggerimenti sulle schermate si possono sfogliare con **Suggerimento successivo**.
+2. Apra [Aiuto](app:/help) e cerchi al suo interno, oppure usi **Indice** per saltare. I suggerimenti sulle schermate si possono sfogliare con **Suggerimento successivo**.
 3. Quando è l'app a non funzionare, apra **Dettagli per l’assistenza** e invii l'anteprima. Vedi [Dettagli per l'assistenza](help:user.advanced.support).
 4. Per una decisione di diritto o di fiscalità, chieda al commercialista. Per la Sua installazione, chieda al suo operatore. Per il modo in cui hanno fatto altri proprietari, chieda alla Sua comunità.
 

@@ -367,6 +367,19 @@ void main() {
       },
     );
 
+    testWidgets('#4846 -- read by somebody else, the page says their account', (
+      tester,
+    ) async {
+      await pump(tester);
+      expect(find.text('FINANCES'), findsOneWidget);
+      expect(find.text('Their account'), findsOneWidget);
+      expect(find.text('MY FINANCES'), findsNothing);
+      expect(find.text('Your account'), findsNothing);
+      await pump(tester, isSelf: true);
+      expect(find.text('MY FINANCES'), findsOneWidget);
+      expect(find.text('Your account'), findsOneWidget);
+    });
+
     testWidgets('no move without the bank import, nor on your own page', (
       tester,
     ) async {

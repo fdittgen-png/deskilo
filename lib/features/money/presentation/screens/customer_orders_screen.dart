@@ -219,7 +219,7 @@ class _OrdersTable extends StatelessWidget {
         ),
       ],
       cardBuilder: (context, o) {
-        // A draft has no number yet: its customer names the card.
+        // Its number and its customer name the card (#4996: a draft has its number too).
         final head = [?o.reference, if (customer(o).isNotEmpty) customer(o)];
         return ListTile(
           key: ValueKey('order-row-${o.id}'),

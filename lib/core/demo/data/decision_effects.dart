@@ -5,8 +5,10 @@
 // rule of 0113). Before, a Demo approval only changed the request's
 // status: the booking a deletion was approved for stayed on the plan, an
 // approved join left the member waiting, an approved expense was never
-// credited. Effects the Demo does not hold a store for (a quota extension,
-// a negotiated price) stay the request's status, named in the audit.
+// credited. An accepted request for extra half-days records the month's
+// extension (#4843), which the statement and what the member holds count.
+// Effects the Demo does not hold a store for (a negotiated price) stay the
+// request's status, named in the audit.
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/invoice_commands.dart' show PaymentAllocation;
 import 'package:deskilo/features/reservations/domain/reservation.dart';
@@ -40,6 +42,11 @@ void wireDecisionEffects(
     final m = rows.where((r) => r.id == id).firstOrNull;
     if (m != null && m.status == MemberStatus.pending) await workspaces.updateMemberStatus(m.id, to);
   }
+  // A refused request to join ends the wait: the person leaves.
+  Future<void> refusedJoin(WorkspaceEvent e) async {
+    if (e.type == EventType.memberJoin) await memberStatus(e.subjectMemberId, MemberStatus.exited);
+  }
+
 
   // #4840 -- approving a join decides its pending request, as the server does.
   workspaces.decideJoinRequest = (memberId, {required approve}) async {
@@ -80,7 +87,7 @@ void wireDecisionEffects(
       cancel(e.reservationId, const {ReservationStatus.reserved, ReservationStatus.checkedIn});
       // a refused declaration frees the invoices it named (0797)
       money.claims.remove(e.id);
-      if (e.type == EventType.memberJoin) await memberStatus(e.subjectMemberId, MemberStatus.exited);
+      await refusedJoin(e);
       return;
     }
     switch (e.type) {
@@ -96,20 +103,32 @@ void wireDecisionEffects(
             note, occurredOn: DateTime.tryParse(e.payload['paid_on'] as String? ?? ''));
         await _applyDeclared(money, e, credit, note);
       case EventType.expense:
-        final supply = e.payload['supply'];
-        ledger(e, LedgerKind.credit, LedgerCategory.expense, intOf(e.payload['amount_cents']),
-            e.payload['note'] as String? ?? (supply is Map ? '${supply['name']}' : ''));
+        ledger(e, LedgerKind.credit, LedgerCategory.expense, intOf(e.payload['amount_cents']), _expenseNote(e));
+      case EventType.quota:
+        _grantExtraHalfDays(e, money, now());
       case EventType.serviceCharge:
-        // #2860 — 0016 writes a unit price; an older row carries the amount.
-        final quantity = intOf(e.payload['quantity']);
-        final cents = e.payload['amount_cents'] != null
-            ? intOf(e.payload['amount_cents'])
-            : intOf(e.payload['price_cents']) * quantity;
+        final (:cents, :quantity) = _serviceCharge(e);
         ledger(e, LedgerKind.charge, LedgerCategory.service, cents, '${e.payload['name']} x$quantity');
       default:
         break;
     }
   };
+}
+
+/// An expense's ledger note: its own, else the supply it names.
+String _expenseNote(WorkspaceEvent e) {
+  final supply = e.payload['supply'];
+  return e.payload['note'] as String? ?? (supply is Map ? '${supply['name']}' : '');
+}
+
+/// #2860 — 0016 writes a unit price; an older row carries the amount.
+({int cents, int quantity}) _serviceCharge(WorkspaceEvent e) {
+  int intOf(Object? v) => (v as num?)?.toInt() ?? 0;
+  final quantity = intOf(e.payload['quantity']);
+  final cents = e.payload['amount_cents'] != null
+      ? intOf(e.payload['amount_cents'])
+      : intOf(e.payload['price_cents']) * quantity;
+  return (cents: cents, quantity: quantity);
 }
 
 /// #4224 — as 0797 on a server: an approved declared payment that names
@@ -135,4 +154,17 @@ Future<void> _applyDeclared(
     allocations: parts,
     note: note,
   );
+}
+
+/// #4843 — an accepted request for extra half-days, as 0101 inserts into
+/// quota_extensions for the month asked (this month when it names none).
+void _grantExtraHalfDays(WorkspaceEvent e, DemoMoney money, DateTime at) {
+  final halfDays = (e.payload['half_days'] as num?)?.toInt() ?? 0;
+  if (halfDays <= 0) return;
+  money.useCatalogue.extensions.add((
+    memberId: e.subjectMemberId,
+    period: e.payload['period'] as String? ?? yearMonth(at.year, at.month),
+    halfDays: halfDays,
+    lineId: null,
+  ));
 }

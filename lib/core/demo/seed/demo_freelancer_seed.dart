@@ -19,7 +19,6 @@ import 'package:meta/meta.dart';
 
 import '../../../features/events/domain/workspace_event.dart';
 import '../../../features/money/domain/billing_customer.dart';
-import '../../../features/money/domain/purchase.dart';
 import '../../../features/money/domain/service_fulfilment.dart';
 import '../../../features/money/domain/standalone_invoice.dart';
 import '../../../features/workspace/domain/business_kind_proposal.dart';
@@ -42,6 +41,7 @@ import '../demo_persona.dart';
 import '../demo_space_ids.dart';
 import '../demo_spaces.dart';
 import 'demo_practice_seed.dart' show demoPracticeSpace;
+import 'purchasing/demo_purchasing_domain.dart'; // #4404 the purchases through the Demo's door
 
 const _name = 'Kessler Conseil';
 

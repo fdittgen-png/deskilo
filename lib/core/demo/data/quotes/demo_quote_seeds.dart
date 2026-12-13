@@ -34,9 +34,7 @@ class DemoQuoteSeeds {
       _b.freeze(workspaceId, q, rev);
       rev.superseded = rev != q.revisions.last;
     }
-    q
-      ..reference = _b.newReference()
-      ..status = QuoteStatus.sent;
+    q.status = QuoteStatus.sent;
     _b.of(workspaceId).add(q);
   }
 

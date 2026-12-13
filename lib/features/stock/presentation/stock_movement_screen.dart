@@ -84,7 +84,7 @@ class _Detail extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final m = movement;
-    final addresses = ref.watch(stockAddressesProvider(m.workspaceId));
+    final addresses = stockPlaceWords(ref, l10n, m.workspaceId);
     final day = appFormatOf(context).dates(DateShape.fullDate).format(stockDayOf(ref, m.occurredAt));
     final cost = !seesCost
         ? l10n.stockCostNotShown
@@ -110,12 +110,12 @@ class _Detail extends ConsumerWidget {
         row(
           'stored',
           l10n.stockStoredLabel,
-          l10n.stockQuantityWithUnit(appFormatOf(context).quantity(m.quantity), m.unit),
+          l10n.stockQuantityWithUnit(appFormatOf(context).quantity(m.quantity), stockUnitWord(l10n, m.unit)),
         ),
         row(
           'entered',
           l10n.stockEnteredLabel,
-          l10n.stockQuantityWithUnit(appFormatOf(context).quantity(m.enteredQuantity), m.enteredUnit),
+          l10n.stockQuantityWithUnit(appFormatOf(context).quantity(m.enteredQuantity), stockUnitWord(l10n, m.enteredUnit)),
         ),
         row('when', l10n.stockWhenLabel, day),
         row('reason', l10n.creditMoveReasonLabel, stockMoveReasonText(l10n, m.reason)),
@@ -174,14 +174,14 @@ class _Reversals extends ConsumerWidget {
                 title: Text(
                   a.fullyReversed
                       ? l10n.stockReversalFully
-                      : l10n.stockReversalRemaining(appFormatOf(context).quantity(a.remaining), movement.unit, appFormatOf(context).quantity(a.reversed)),
+                      : l10n.stockReversalRemaining(appFormatOf(context).quantity(a.remaining), stockUnitWord(l10n, movement.unit), appFormatOf(context).quantity(a.reversed)),
                 ),
               ),
               for (final r in a.reversals)
                 ListTile(
                   dense: true,
                   key: ValueKey('stock-reversal-${r.lineId}'),
-                  title: Text(l10n.stockReversalEntry(_kindText(l10n, r.kind), appFormatOf(context).quantity(r.quantity), movement.unit)),
+                  title: Text(l10n.stockReversalEntry(_kindText(l10n, r.kind), appFormatOf(context).quantity(r.quantity), stockUnitWord(l10n, movement.unit))),
                 ),
               if (mayManage && !a.fullyReversed)
                 Padding(

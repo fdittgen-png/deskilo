@@ -6,6 +6,7 @@
 // list. A text typed before is never rewritten: when it reads as a form of the list the owner is offered the entry.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,6 +22,10 @@ import '../invoice_documents.dart' show l10nForLanguage, resolveMemberReportLang
 
 /// What the owner has chosen for the legal form: the mention (composed for a picked form, typed for "Other"), the code
 /// of the picked form and the share capital in whole units of the business's currency.
+/// #4938 -- minor units per whole unit of a share capital in [currency]: its own grain (1 for JPY, 1 000 for BHD); a
+/// capital stored before its currency was recorded (or in one the app does not know) was kept in hundredths.
+int capitalGrainOf(String currency) => Currencies.isKnown(currency) ? Currencies.minorPerMajor(currency) : 100;
+
 class LegalFormState {
   LegalFormState()
     : text = TextEditingController(),
@@ -44,18 +49,18 @@ class LegalFormState {
     text.text = legal.legalForm;
     code = legal.legalFormCode;
     final cents = legal.shareCapitalCents;
-    capital.text = cents == null ? '' : '${cents ~/ 100}';
+    capital.text = cents == null ? '' : '${cents ~/ capitalGrainOf(legal.shareCapitalCurrency)}';
   }
 
-  /// The share capital in minor units, null when none is typed.
-  int? get capitalCents {
+  /// #4938 -- the share capital typed (whole units) in [currency]'s minor units, null when none is typed.
+  int? capitalCentsIn(String currency) {
     final units = int.tryParse(capital.text.trim());
-    return units == null ? null : units * 100;
+    return units == null ? null : units * capitalGrainOf(currency);
   }
 
   /// [base] with the legal form this state holds.
   InvoiceLegal applyTo(InvoiceLegal base, String currency) =>
-      base.withLegalForm(legalForm: text.text, code: code, capitalCents: capitalCents, currency: currency);
+      base.withLegalForm(legalForm: text.text, code: code, capitalCents: capitalCentsIn(currency), currency: currency);
 
   /// #4646 -- fires on every keystroke in the form's fields.
   Listenable get changes => Listenable.merge([text, capital, _code]);
@@ -124,7 +129,7 @@ class _LegalFormFieldState extends ConsumerState<LegalFormField> {
   void _recompose() {
     final s = widget.state;
     final e = _entry(s.code);
-    if (e != null) s.text.text = _compose(e, e.takesCapital ? s.capitalCents : null);
+    if (e != null) s.text.text = _compose(e, e.takesCapital ? s.capitalCentsIn(widget.currency) : null);
     widget.onChanged?.call();
     setState(() {});
   }

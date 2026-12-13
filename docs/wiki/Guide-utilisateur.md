@@ -219,8 +219,8 @@ Vous voulez jeter un coup d'œil avant de vous engager. La démo est un espace f
 
 1. Sur l'écran de connexion, touchez **Explorer l'espace de démonstration**.
 2. Lisez la note, puis touchez **Commencer**.
-3. Utilisez la bande en haut pour choisir à travers quel regard vous explorez : **Le propriétaire**, **Un membre** ou **Un administrateur**. Chaque appui sur le nom passe au suivant.
-4. Touchez **Réinitialiser la démo** pour tout remettre comme au départ.
+3. Touchez **Voir en tant que** dans la bande en haut pour choisir à travers quel regard vous explorez : **Le propriétaire**, **Un administrateur**, **Un membre** ou **La tablette d’accueil**, la tablette murale où les membres s’enregistrent. Les quatre se déplient dans la bande, l’actuel marqué.
+4. Touchez **Réinitialiser la démo** et confirmez pour tout remettre comme au départ : ce que vous y avez fait est perdu.
 5. Touchez **Quitter la démo** quand vous avez terminé.
 
 <p><img src="images/user-start-demo--bar.fr.b8fa17aa9.jpg" width="280"></p>
@@ -3364,6 +3364,8 @@ Quand le client a répondu, choisissez **Enregistrer la réponse** sur un devis 
 
 La durée pendant laquelle un nouveau devis reste valable quand vous n’indiquez pas de date de fin, et la validité la plus longue que vous acceptez, sont vos propres réglages : **Validité par défaut d’un devis** (30 jours au départ) et **Validité maximale d’un devis** (365 jours au départ), dans les paramètres de l’espace. Une validité plus longue est refusée à l’enregistrement du devis.
 
+**Numéros de ligne.** Chaque ligne d'un devis ou d'une commande client porte un numéro de quatre chiffres au plus, et les lignes se suivent dans l'ordre de leurs numéros. Un nouveau document numérote ses lignes 0010, 0020, 0030 ; une ligne ajoutée à la fin prend le dernier numéro plus 10. Les flèches à côté du numéro d'une ligne la montent ou la descendent : elle prend un numéro entre ses nouvelles voisines (la moitié du premier tout en haut) et les autres lignes gardent le leur. Seulement quand aucun numéro n'y est libre, les lignes suivantes avancent d'un, jusqu'au prochain écart, et une note nomme les lignes modifiées. Vous pouvez saisir un numéro vous-même, écrit comme vous le voulez (007 reste 007) : des chiffres uniquement, de 1 à 9999, et aucun numéro qu'une autre ligne porte déjà (007 et 0007 sont le même numéro). **Renuméroter les lignes** remet chaque ligne à 0010, 0020, …. Une commande faite d'un devis garde les numéros du devis, et le devis et la confirmation de commande imprimés les montrent. L'écart de 10 est votre réglage **Pas des numéros de ligne des devis et commandes**, dans les paramètres de l'espace.
+
 Sur un devis envoyé, **Partager le PDF** ouvre l’offre comme un document : un devis, avec sa propre référence et sa durée de validité, le client, les lignes et ce qu’elles représentent telles qu’elles ont été figées à l’envoi (le net, la TVA par taux et le total). Ce n’est jamais une facture et il ne porte aucun numéro de facture. Vous pouvez le consulter, l’enregistrer ou le partager.
 
 <!-- anchor: user.money.orders -->
@@ -3700,6 +3702,8 @@ Appuyez sur **Ouvrir la caisse**, saisissez le **Fond de caisse** (ou, si votre 
 #### Écart de comptage
 
 Un comptage qui diffère des espèces attendues ne se ferme qu'avec son motif, que la caisse demande : un des motifs de l'entreprise pour un **Écart de comptage**. Après la fermeture, la caisse indique ce qui était attendu, ce qui a été compté et l'écart. Les paiements par carte sans réponse sont listés à part et jamais comptés comme espèces. Un comptage fermé ne change jamais : l'argent retrouvé plus tard s'enregistre par **Entrée ou sortie d'espèces** dans la session suivante de la caisse.
+
+**Ventes pas encore envoyées**. Les espèces que cet appareil a vendues hors ligne dans la session et pas encore envoyées ne sont pas dans les espèces attendues. La fermeture dit combien de ventes et combien d'espèces attendent sur cet appareil, et qu'un écart qu'elles expliquent est cet argent ; **Les envoyer maintenant** les envoie et relit les espèces attendues. Tant qu'elles attendent, seul un responsable ferme, avec **Clôturer quand même : les ventes restent sur cet appareil pour un responsable**. La fermeture ne parle que de cet appareil : un autre appareil de la session garde ses propres ventes et les envoie lui-même.
 
 **Motifs d'espèces**. Les motifs se gèrent dans **Données de base** › **Motifs d'espèces**, où une personne qui peut configurer les caisses les modifie. Chaque entreprise a **Monnaie**, **Dépense**, **Erreur de comptage** et **Autre**, nommés par l'application dans chaque langue. **Ajouter un motif** en crée un à vous avec son **Nom** (tel que vous le tapez) et ce pour quoi il est **Utilisé pour** : **Entrée**, **Sortie** ou un **Écart de comptage**. Un motif **Archivé** n'est plus proposé ; les mouvements enregistrés avec lui le gardent. Les motifs qu'une entreprise tapait en une liste sont devenus ses motifs une fois, ses propres mots tels qu'elle les avait tapés. Fonction **Motifs d'espèces** désactivée, la caisse propose les motifs tels quels, et aucun n'est modifié. Un motif peut aussi servir à un **Prix modifié** ou à un **Écart de comptage de stock** : **Geste commercial** et **Abîmé** viennent pour un prix modifié, et **Erreur de comptage** et **Autre** servent aussi au comptage de stock. Avec **Motifs de comptage de stock** activé, un comptage qui diffère en nomme un dans **Motif** à côté de ses mots.
 
@@ -7669,7 +7673,7 @@ Toutes les factures dans une seule liste triable.
 
 1. Ouvrez [Registre des factures](https://fdittgen-png.github.io/deskilo/#/invoice-register).
 2. Choisissez l'**Année** ou **Toutes les années**.
-3. Triez par **Date**, **Nom** ou **Montant** ; le total est en bas.
+3. Triez par **Numéro**, **Date**, **Nom** ou **Montant** ; le total est en bas.
 
 **Bon à savoir**
 
@@ -8460,8 +8464,8 @@ Vous voulez regarder autour de vous avant de vous engager. La démo est un espac
 
 1. Sur l'écran de connexion, touchez **Explorer l'espace de démonstration**.
 2. Lisez la courte note, puis touchez **Commencer**.
-3. Utilisez **Voir en tant que** pour voir le même espace comme **Le propriétaire**, **Un administrateur** ou **Un membre**.
-4. Touchez **Réinitialiser la démo** pour la remettre comme au départ, ou **Quitter la démo**.
+3. Touchez **Voir en tant que** dans la bande en haut : les quatre regards se déplient, **Le propriétaire**, **Un administrateur**, **Un membre** et **La tablette d’accueil**, l’actuel marqué. Choisissez-en un pour voir le même espace à travers lui.
+4. Touchez **Réinitialiser la démo** et confirmez pour la remettre comme au départ (ce que vous y avez fait est perdu), ou touchez **Quitter la démo**.
 
 **Bon à savoir**
 

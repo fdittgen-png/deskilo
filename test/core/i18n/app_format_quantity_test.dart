@@ -38,4 +38,13 @@ void main() {
     expect(q('fr_FR', '1.5', unit: 'kg'), '1,5 kg');
     expect(q('en_US', '1.5', unit: ''), '1.5');
   });
+
+  test('#4818 a basket quantity stored as text reads with the locale\'s separator, its unit after it', () {
+    String t(String locale, String text, String unit) =>
+        _plain(AppFormat(locale: locale, currencyCode: 'EUR').quantityText(text, unit: unit));
+    expect(t('de_DE', '0.35', 'kg'), '0,35 kg');
+    expect(t('en_US', '0.35', 'kg'), '0.35 kg');
+    expect(t('fr_FR', '2', ''), '2', reason: 'no unit, no trailing space');
+    expect(t('de_DE', 'two', 'pc'), 'two pc', reason: 'a text that is not a quantity is shown as it is');
+  });
 }

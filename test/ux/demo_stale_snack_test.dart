@@ -5,6 +5,7 @@
 // visitor goes to another business, or becomes someone else, that notice
 // and its action are gone: an action of the old context never acts in the
 // new one.
+import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/presentation/demo_workspace.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';
@@ -60,6 +61,8 @@ void main() {
     // The Demo bar's persona control: the visitor is someone else now.
     await tester.tap(find.byKey(DemoControls.viewAsKey));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(DemoControls.viewAsOption(DemoPersona.member))); // #4832 the viewpoints unfold
+    await tester.pumpAndSettle();
 
     expect(find.byKey(_open), findsNothing);
   });
@@ -70,6 +73,8 @@ void main() {
     await _book(tester);
 
     await tester.tap(find.byKey(DemoControls.resetKey));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(DemoControls.resetConfirmKey)); // #4832 reset asks once
     await tester.pumpAndSettle();
 
     expect(find.byKey(_open), findsNothing);

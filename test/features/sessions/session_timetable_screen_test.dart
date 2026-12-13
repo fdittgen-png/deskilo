@@ -348,6 +348,16 @@ void main() {
     });
   }
 
+  for (final language in const ['en', 'de']) {
+    testWidgets('#4818 in $language a French business\'s timetable reads 24-hour times', (tester) async {
+      tester.platformDispatcher.localesTestValue = [Locale(language)];
+      addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+      await _pump(tester, entries: [entry('e-mon', 'yoga', 1, 9 * 60)]);
+      expect(find.textContaining('09:00 – 10:00'), findsWidgets);
+      expect(find.textContaining('AM'), findsNothing);
+    });
+  }
+
   for (final language in const ['en', 'fr', 'de', 'es', 'it']) {
     for (final width in const [390.0, 1440.0]) {
       testWidgets('#4709 in $language at ${width.toInt()}, text at 1.3: nothing overflows', (tester) async {

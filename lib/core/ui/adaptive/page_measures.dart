@@ -19,6 +19,10 @@ enum PageMeasure {
 
   /// The whole content area, with gutters, [kWorkAreaMaxWidth] at most.
   work,
+
+  /// #4795 slice 9 -- a page that brings its own shell and composes its own measure (Me: its dock, a canvas of at most
+  /// `MeLayout.canvasMaxWidth`, its peek). The frame adds no gutter and no cap; only Me's routes declare it.
+  shell,
 }
 
 /// The widest a reading page is drawn.

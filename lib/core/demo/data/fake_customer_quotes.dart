@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4166 (cut 2) -- the in-memory customer quotes the Demo and the widget tests
-// read, with the server's own rules: a draft has no amounts and no number, a
-// send freezes the revision (its amounts worked out at the Demo seller's tax
-// rate) and takes the next reference, an amendment is another revision, a stale
+// read, with the server's own rules: a draft has no amounts but its number
+// (#4996), a send freezes the revision (its amounts worked out at the Demo
+// seller's tax rate), an amendment is another revision, a stale
 // version is refused. Nothing here is a second tax engine: the Demo seller has
 // one rate, and the real issuer computes every real amount.
 //

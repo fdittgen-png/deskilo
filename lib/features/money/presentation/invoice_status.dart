@@ -23,6 +23,7 @@ String invoiceLifecycleLabel(AppLocalizations l10n, InvoiceLifecycle status) =>
         l10n.invoiceStatusRemainderCancelled,
       InvoiceLifecycle.refunded => l10n.refStatusRefunded,
       InvoiceLifecycle.erroneous => l10n.invoiceVoidedChip,
+      InvoiceLifecycle.unverified => l10n.invoiceStatusUnverified, // #4959
     };
 
 /// #3999 — the kit's tone of [status]: open says nothing to act on, waiting
@@ -30,19 +31,24 @@ String invoiceLifecycleLabel(AppLocalizations l10n, InvoiceLifecycle status) =>
 /// remainder cancelled is a warning, an erroneous document is due.
 StatusTone _lifecycleTone(InvoiceLifecycle status) => switch (status) {
   InvoiceLifecycle.open => StatusTone.neutral,
-  InvoiceLifecycle.awaitingValidation => StatusTone.info,
+  InvoiceLifecycle.awaitingValidation || InvoiceLifecycle.unverified => StatusTone.info,
   InvoiceLifecycle.paid || InvoiceLifecycle.refunded => StatusTone.ok,
   InvoiceLifecycle.partiallyPaid ||
   InvoiceLifecycle.remainderCancelled => StatusTone.warn,
   InvoiceLifecycle.erroneous => StatusTone.due,
 };
 
-/// The status chip of an invoice in [status]: its word on its tone.
-StatusChip invoiceStatusChip(BuildContext context, InvoiceLifecycle status) =>
-    StatusChip(
-      label: invoiceLifecycleLabel(context.l10n, status),
-      tone: _lifecycleTone(status),
-    );
+/// The status chip of an invoice in [status]: its word on its tone;
+/// [whole] wraps a long status instead of cutting it (#4858).
+StatusChip invoiceStatusChip(
+  BuildContext context,
+  InvoiceLifecycle status, {
+  bool whole = false,
+}) => StatusChip(
+  label: invoiceLifecycleLabel(context.l10n, status),
+  tone: _lifecycleTone(status),
+  whole: whole,
+);
 
 /// #802/#804 — what a document CHARGES FOR, in the reader's language.
 ///

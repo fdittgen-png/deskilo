@@ -27,6 +27,9 @@ String? _lineFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact) 
   StandaloneLineFact.amount => l.standaloneFieldAmount,
   StandaloneLineFact.lineId => l.standaloneFieldLineId,
   StandaloneLineFact.service => l.standaloneFieldService,
+  StandaloneLineFact.lineNoDigits => l.lineNumberNotDigits,
+  StandaloneLineFact.lineNoRange => l.lineNumberOutOfRange,
+  StandaloneLineFact.lineNoTaken => l.lineNumberTaken,
   _ => null,
 };
 

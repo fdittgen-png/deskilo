@@ -116,12 +116,14 @@ Map<String, Object?> quoteReportData(
   };
 }
 
-/// A line as a quote or an order prints it (#4623): its label, quantity with unit, unit price and net amount.
+/// A line as a quote or an order prints it (#4623): its number (#4996, as stored), label, quantity with unit, unit price
+/// and net amount.
 Map<String, Object?> documentRow(
   StandaloneLine line,
   QuoteLineAmounts? amounts,
   QuoteFormats format,
 ) => {
+  'no': line.lineNo ?? '',
   'label': line.description,
   'qty': [
     format.quantity(line.quantity),

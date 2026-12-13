@@ -25,13 +25,13 @@ import 'lint_sources.dart';
 /// estimates in #4795's plan where a rule counts more than the page files the plan listed: the raw bar counts every
 /// Scaffold of a full-screen dialog too, the insets every presentation file.)
 const _ceilings = <String, int>{
-  'floatingActionButton': 13, // slice 8: the till's reasons, categories and layout; slice 3: the money master lists, the questions and the roles of the space
-  'rawAppBar': 65, // slice 1: the stock shell and the desk booking pane; slice 8: the till's back office; slice 2: the quotes, orders, their editors and the members; slice 3: the money master lists
+  'floatingActionButton': 9, // slice 8: the till's reasons, categories and layout; slice 3: the money master lists, the questions and the roles of the space; part 2: the privacy records, the sites, the units and the tax references
+  'rawAppBar': 62, // slice 1: the stock shell and the desk booking pane; slice 8: the till's back office; slice 2: the quotes, orders, their editors and the members; slice 3: the money master lists; part 2: the privacy records, the kiosks and the customer links
   'popupMenuButton': 25, // slice 2: the invoices' page menus (PageMoreMenu), their row and selection menus (RowMenu), the sort (a menu at its control)
   'rawProgress': 15,
   'rawTabBar': 4,
   'numericEdgeInsets': 155, // slice 2: the quote editor; 155 after #4994's line form took AppSpacing
-  'tileListScreen': 36, // slice 3: the questions and the roles of the space
+  'tileListScreen': 32, // slice 3: the questions and the roles of the space; part 2: the kiosks, the customer links, the sites and the tax references
 };
 
 /// The chrome itself: the shell's bars and Me's, outside the raw-bar count.

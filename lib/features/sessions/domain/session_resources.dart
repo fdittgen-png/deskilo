@@ -212,6 +212,9 @@ abstract final class SessionResourceLimits {
   static const int kindMaxLength = 40;
   static const int publicLinesMaxLength = 500;
   static const int maxCapacity = 1000;
+
+  /// #4803 -- the smallest room, and what a new room holds until it is told more (the table's default, 1065).
+  static const int minCapacity = 1;
 }
 
 /// The port the screens use. A refusal is the server's (DKO01, DKN01, 42501).

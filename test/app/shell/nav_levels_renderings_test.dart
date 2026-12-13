@@ -294,7 +294,7 @@ void main() {
   });
 
   testWidgets('Tab walks a group of the sidebar in reading order: the '
-      'group, each level, the entries of an open level', (tester) async {
+      'group, its operations, each other level, the entries of an open level', (tester) async {
     final router = await _pump(tester, _sidebar);
     await _go(tester, router, '/payment-methods');
     final stops = await _tabStops(tester);
@@ -305,7 +305,7 @@ void main() {
     final sales = menuTargetTree(desk: true)['sales']! as Map;
     expect(stops.sublist(from, to), [
       'drawer-group-sales-true',
-      'drawer-group-sales-operations-true',
+      // #4836 — Operations is a label, not a stop: its pages follow the group.
       for (final key in sales['sales-operations'] as List) 'drawer-$key',
       'drawer-group-sales-reports-false',
       'drawer-group-sales-setup-true',
@@ -324,9 +324,8 @@ void main() {
     final stops = await _tabStops(tester);
     final from = stops.indexOf('drawer-group-people-false');
     expect(from, isNonNegative, reason: '$stops');
-    expect(stops.sublist(from, from + 4), [
+    expect(stops.sublist(from, from + 3), [
       'drawer-group-people-false',
-      'drawer-group-people-operations-true',
       'drawer-members',
       'drawer-group-people-setup-false',
     ]);

@@ -28,6 +28,7 @@ const _toronto = RecordsLocation(
 
 GobdRequest _request() => GobdRequest(
   supplierName: 'Maple Desk Ltd',
+  currency: 'GBP',
   supplierLocation: '100 King St W, Toronto ON',
   dayOf: WorkspaceTime.dateOf,
   from: DateTime(2026),
@@ -123,6 +124,7 @@ void main() {
     final files = readableHandoverFiles(
       GobdRequest(
         supplierName: 'Empty',
+        currency: 'EUR',
         supplierLocation: '',
         dayOf: WorkspaceTime.dateOf,
         from: DateTime(2026),

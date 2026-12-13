@@ -149,7 +149,8 @@ void main() {
 <AccountingSupplierParty><Party><PartyName><Name>S</Name></PartyName></Party></AccountingSupplierParty>
 <LegalMonetaryTotal><TaxExclusiveAmount>1.005</TaxExclusiveAmount>
 <TaxInclusiveAmount>1.005</TaxInclusiveAmount></LegalMonetaryTotal></Invoice>''';
-    expect(problem(badAmount), InboundEInvoiceProblem.missingField);
+    // #4938 -- a euro amount with three decimals is named for what it is, never rounded
+    expect(problem(badAmount), InboundEInvoiceProblem.tooManyDecimals);
     expect(
       problem(
         badAmount
@@ -158,5 +159,50 @@ void main() {
       ),
       InboundEInvoiceProblem.missingField,
     );
+  });
+
+  group('#4938 -- amounts at the document currency\'s grain, never rounded', () {
+    String note(String currency, String net, String gross) => '''<?xml version="1.0"?>
+<CreditNote xmlns="urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2"
+  xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+  xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:ID>AV-8</cbc:ID><cbc:IssueDate>2026-08-01</cbc:IssueDate>
+  <cbc:DocumentCurrencyCode>$currency</cbc:DocumentCurrencyCode>
+  <cac:AccountingSupplierParty><cac:Party>
+    <cac:PartyName><cbc:Name>Supplier</cbc:Name></cac:PartyName>
+  </cac:Party></cac:AccountingSupplierParty>
+  <cac:LegalMonetaryTotal>
+    <cbc:TaxExclusiveAmount currencyID="$currency">$net</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="$currency">$gross</cbc:TaxInclusiveAmount>
+  </cac:LegalMonetaryTotal>
+</CreditNote>''';
+    InboundEInvoiceProblem? problem(String xml) {
+      try {
+        parseInboundEInvoice(xml);
+      } on InboundEInvoiceException catch (e) {
+        return e.problem;
+      }
+      return null;
+    }
+
+    test('a yen amount has no decimals', () {
+      final p = parseInboundEInvoice(note('JPY', '1500', '1650'));
+      expect((p.netCents, p.grossCents, p.taxCents), (1500, 1650, 150));
+    });
+    test('a dinar amount has three', () {
+      final p = parseInboundEInvoice(note('BHD', '1.250', '1.375'));
+      expect((p.netCents, p.grossCents, p.taxCents), (1250, 1375, 125));
+    });
+    test('trailing zeros add no precision', () {
+      expect(parseInboundEInvoice(note('EUR', '12.500', '13.50')).netCents, 1250);
+    });
+    test('more decimals than the currency has are refused, by name', () {
+      expect(problem(note('JPY', '1500.5', '1650')), InboundEInvoiceProblem.tooManyDecimals);
+      expect(problem(note('EUR', '12.345', '13.50')), InboundEInvoiceProblem.tooManyDecimals);
+      expect(problem(note('BHD', '1.2345', '1.375')), InboundEInvoiceProblem.tooManyDecimals);
+    });
+    test('a currency the app does not know is refused, by name', () {
+      expect(problem(note('XYZ', '12.50', '13.50')), InboundEInvoiceProblem.unknownCurrency);
+    });
   });
 }
