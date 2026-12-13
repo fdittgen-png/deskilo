@@ -2,12 +2,13 @@
 -- #4168 (A1, 0835): what a kind's confirmation did, observed on the server. The
 -- stage adapter refuses a profile that is no longer the one reviewed (nothing
 -- written, the refusal recorded), saves the kind and records that stage, writes
--- the confirmed features against the read-set and records a refused write as
--- refused while the kind stays saved; the same request answers the same outcome
+-- the confirmed features against the read-set; #3713 (1170): a refused feature
+-- write refuses the whole confirmation, the kind rolled back with it and the
+-- moved features named; the same request answers the same outcome
 -- and writes nothing again; a recorded stage is never changed or deleted; only
 -- the owner of THAT business reads the events and nobody writes them directly.
 begin;
-select plan(26);
+select plan(29);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select x, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'kc4168-' || x || '@deskilo.test', '', now(), now(), now()
@@ -47,6 +48,8 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 
 select set_config('t.ver', (select profile_version::text from public.business_kinds where code = 'freelancer'), false);
 select set_config('t.dig', (select profile_digest from public.business_kinds where code = 'freelancer'), false);
+select set_config('t.pver', (select profile_version::text from public.business_kinds where code = 'practice'), false);
+select set_config('t.pdig', (select profile_digest from public.business_kinds where code = 'practice'), false);
 
 -- the confirmation: the kind and its features
 select set_config('t.a', pg_temp.apply('00000000-0000-4000-8000-000000048601', '00000000-0000-4000-8000-000000048640', 'freelancer', current_setting('t.ver'), current_setting('t.dig'),
@@ -75,15 +78,20 @@ select is(public.setting_value('00000000-0000-4000-8000-000000048610', 'business
 select is((select outcome || '|' || refusal from public.configuration_choice_events where request_id = '00000000-0000-4000-8000-000000048641' and stage = 'kind'),
   'refused|profile_changed', 'the refusal is recorded');
 
--- the read-set moved meanwhile: the kind is saved, the features refused
-select is(pg_temp.apply('00000000-0000-4000-8000-000000048601', '00000000-0000-4000-8000-000000048642', 'freelancer', current_setting('t.ver'), current_setting('t.dig'),
-  '{"invoicing": false}', '{"invoicing": false}')::jsonb ->> 'flags_stage', 'refused',
-  'features planned on a read-set that moved are refused while the kind stays saved');
-select is((select refusal from public.configuration_choice_events where request_id = '00000000-0000-4000-8000-000000048642' and stage = 'flags'), 'DK409', 'with the typed refusal recorded');
+-- #3713 -- the read-set moved meanwhile: the whole confirmation is refused, another kind included
+select set_config('t.m', pg_temp.apply('00000000-0000-4000-8000-000000048601', '00000000-0000-4000-8000-000000048642', 'practice', current_setting('t.pver'), current_setting('t.pdig'),
+  '{"invoicing": false}', '{"invoicing": false}'), false);
+select is(current_setting('t.m')::jsonb ->> 'kind_stage' || '|' || (current_setting('t.m')::jsonb ->> 'flags_stage') || '|' || (current_setting('t.m')::jsonb ->> 'refusal'),
+  'refused|refused|flags_moved', 'features planned on a read-set that moved refuse the whole confirmation');
+select is(current_setting('t.m')::jsonb -> 'moved', '["invoicing"]'::jsonb, 'the answer names the features that moved, as data');
+select is(public.setting_value('00000000-0000-4000-8000-000000048610', 'business.kind') #>> '{}', 'freelancer', 'the other kind is not saved: nothing is written');
+select is((select (feature_flags ->> 'invoicing')::boolean from public.workspaces where id = '00000000-0000-4000-8000-000000048610'), true, 'nor any feature');
+select is((select string_agg(stage || ':' || outcome || ':' || refusal, ',' order by stage) from public.configuration_choice_events where request_id = '00000000-0000-4000-8000-000000048642'),
+  'flags:refused:DK409,kind:refused:flags_moved', 'both stages are recorded as refused, with their typed reasons');
 
 -- who may
-select is(pg_temp.apply('00000000-0000-4000-8000-000000048602', '00000000-0000-4000-8000-000000048643', 'freelancer', current_setting('t.ver'), current_setting('t.dig')), 'ERR 42501', 'an ordinary member is refused');
-select is(pg_temp.apply('00000000-0000-4000-8000-000000048601', '00000000-0000-4000-8000-000000048644', 'freelancer', current_setting('t.ver'), current_setting('t.dig'), '{}', null, 'assistant'), 'ERR 42501', 'an assistant session is refused');
+select is(pg_temp.apply('00000000-0000-4000-8000-000000048602', '00000000-0000-4000-8000-000000048643', 'freelancer', current_setting('t.ver'), current_setting('t.dig')), 'ERR DKN01', 'an ordinary member is refused');
+select is(pg_temp.apply('00000000-0000-4000-8000-000000048601', '00000000-0000-4000-8000-000000048644', 'freelancer', current_setting('t.ver'), current_setting('t.dig'), '{}', null, 'assistant'), 'ERR DKN01', 'an assistant session is refused');
 select is((select count(*)::int from public.configuration_choice_events where request_id in ('00000000-0000-4000-8000-000000048643', '00000000-0000-4000-8000-000000048644')), 0, 'and neither leaves an event');
 
 -- the record
