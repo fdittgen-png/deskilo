@@ -139,7 +139,7 @@ void main() {
       await _frames(tester);
       final returnTile = find.byKey(ValueKey('stock-movement-${customerReturn.id}'));
       expect(returnTile, findsOneWidget, reason: 'the movements list shows the return first');
-      expect(find.descendant(of: returnTile, matching: find.textContaining('CUSTOMER →')), findsOneWidget);
+      expect(find.descendant(of: returnTile, matching: find.textContaining('Customer →')), findsOneWidget);
 
       // a count of the beans corrects the book
       router.go('/stock/counts');

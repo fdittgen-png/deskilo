@@ -23,13 +23,13 @@ String stockPlaceTitle(StockPlaceConfig p, String separator) {
 /// #4812 -- a place as the stock's lists show it: the server's places (a supplier, a customer, a loss, the opening stock)
 /// and the road by the app's word in the reader's language, never their code; a place of the business by its title.
 @visibleForTesting
-String stockPlaceShown(AppLocalizations l10n, StockPlaceConfig p, String separator) => switch (p.kind) {
-  'supplier' => l10n.purchasesSupplier,
-  'customer' => l10n.invoicingColCustomer,
-  'loss' => l10n.stockPlaceLoss,
-  'opening' => l10n.stockMoveReasonOpening,
-  _ when p.inTransit => l10n.stockPlaceInTransit,
-  _ => stockPlaceTitle(p, separator),
+String stockPlaceShown(AppLocalizations l10n, StockPlaceConfig p, String separator) => switch (p.placePart) {
+  StockPlacePart.supplier => l10n.purchasesSupplier,
+  StockPlacePart.customer => l10n.invoicingColCustomer,
+  StockPlacePart.loss => l10n.stockPlaceLoss,
+  StockPlacePart.opening => l10n.stockMoveReasonOpening,
+  StockPlacePart.inTransit => l10n.stockPlaceInTransit,
+  StockPlacePart.unknown => stockPlaceTitle(p, separator),
 };
 
 /// #4812 -- [stockPlaceShown] of each place of [workspaceId] by its id; empty while the places load or when they could not
