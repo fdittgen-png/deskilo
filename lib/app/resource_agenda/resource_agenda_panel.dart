@@ -11,6 +11,7 @@ import '../../core/l10n/context_l10n.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/places/place_class_span.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/time/business_calendar.dart';
 import '../../core/time/workspace_calendar.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/dropdown_field.dart';
@@ -39,10 +40,9 @@ class ResourceAgendaPanel extends ConsumerStatefulWidget {
 class _PanelState extends ConsumerState<ResourceAgendaPanel> {
   late String? id = widget.resource;
   /// The business's calendar, from its context (#4795: not the process-wide static); the device's until it is read.
-  WorkspaceCalendar? get _calendar => ref.read(readyWorkspaceContextProvider)?.calendar;
-  String time(DateTime t) => (_calendar?.wall(t) ?? t.toLocal()).toString().substring(11, 16);
-  DateTime _at(DateTime day, [int hour = 0]) =>
-      _calendar?.at(day.year, day.month, day.day, hour) ?? DateTime(day.year, day.month, day.day, hour);
+  WorkspaceCalendar? get _calendar => ref.read(businessCalendarProvider);
+  String time(DateTime t) => businessWallOf(_calendar, t).toString().substring(11, 16);
+  DateTime _at(DateTime day, [int hour = 0]) => businessAt(_calendar, day.year, day.month, day.day, hour);
 
   void _jump(String path) {
     final router = GoRouter.of(context);
