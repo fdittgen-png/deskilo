@@ -54,7 +54,7 @@ final class PlanFocusControllerProvider
 }
 
 String _$planFocusControllerHash() =>
-    r'75027f89565de23262293c8a63bf8a71775a9bc7';
+    r'54149553adfceaf12c147130fcbaf3f307e4aaf1';
 
 /// Cross-tab signal carrier for [PlanFocus] (#182). KeepAlive on purpose:
 /// `PlanScreen` lives in the shell's indexed stack, so the request must
