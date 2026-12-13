@@ -10,13 +10,13 @@ import '../../../../core/i18n/country_names.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/workspace_locale_fields.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/feature_sheets.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/settings/settings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/help_row.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../money/presentation/widgets/money_settings_rows.dart';
 import '../../domain/invitation_message.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
@@ -415,7 +415,7 @@ class WorkspaceParameterTiles {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    onTap: () => MoneySettingsRows.openReminderRules(context, ref),
+                    onTap: () => openFeatureSheet(context, ref, FeatureSheet.reminderRules),
                   ),
                   // #3673 — the business's one e-mail sender: its orders,
                   // its reminders and its invoices by e-mail go out with it.
@@ -469,17 +469,12 @@ class WorkspaceParameterTiles {
                       subtitle: Text(
                         l10n.billingRulesSubtitle,
                       ),
-                      onTap: () => MoneySettingsRows.openBillingRules(context, ref),
+                      onTap: () => openFeatureSheet(context, ref, FeatureSheet.billingRules),
                     ),
       ];
 
   /// #3673 — opens the business's e-mail sender.
-  Future<void> _openMailSender() async {
-    final workspaceId = ref.read(currentWorkspaceProvider).value?.id;
-    if (workspaceId != null) {
-      await MoneySettingsRows.openMailSender(context, ref, workspaceId);
-    }
-  }
+  Future<void> _openMailSender() => openFeatureSheet(context, ref, FeatureSheet.mailSender);
 
   /// #763 — a control with no free suffix slot gets the ? at its side.
   Widget _withDot(Widget field, String topic, {required String anchor}) => Row(
