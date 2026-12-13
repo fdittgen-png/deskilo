@@ -153,7 +153,7 @@ const int _sheetCallCeiling = 126;
 /// #4795 slice 10 -- a `showAppDialog` whose body holds two fields or more is a form: it opens as a task
 /// (`showTask`), which is a dialog at the desk and a sheet on a phone, with the form kit's change tracking. Measured
 /// on 13 Dec 2026; only falls.
-const int _formDialogCeiling = 42;
+const int _formDialogCeiling = 40;
 
 final _dialogCall = RegExp(r'\bshowAppDialog\s*(<[^(]*>)?\s*\(');
 
@@ -165,7 +165,8 @@ List<String> sheetCalls() => [
 ];
 
 /// The `showAppDialog` calls outside lib/core/ui whose body holds two text fields or more: in the call itself, or in
-/// the files that declare a widget the call builds (each file once), as `path:offset`.
+/// the files outside the kit that declare a widget the call builds (each file once; a kit part's own insides are not
+/// the body), as `path:offset`.
 List<String> formDialogCalls() {
   final files = handWrittenDartFiles('lib').toList();
   final code = {for (final f in files) f.path: _code(f)};
@@ -176,7 +177,10 @@ List<String> formDialogCalls() {
     for (final m in _dialogCall.allMatches(e.value)) {
       final args = _arguments(e.value, m.end - 1);
       final from = {
-        for (final b in _built.allMatches(args)) ?declaredIn(b.group(1)!, e.key),
+        for (final b in _built.allMatches(args))
+          if (declaredIn(b.group(1)!, e.key) case final path?
+              when !path.startsWith('lib/core/ui/'))
+            path,
       };
       final fields =
           _field.allMatches(args).length +
