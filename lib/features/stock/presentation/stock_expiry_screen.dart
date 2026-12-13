@@ -11,22 +11,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
-import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
-import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/kit/master_list_page.dart';
-import '../../../core/ui/kit/records_table.dart';
-import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/stock_expiry.dart';
 import '../providers/stock_providers.dart';
-import 'stock_read_failed.dart';
+import 'stock_page_shell.dart';
 
 class StockExpiryScreen extends ConsumerStatefulWidget {
   const StockExpiryScreen({super.key});
@@ -62,48 +57,20 @@ class _StockExpiryState extends ConsumerState<StockExpiryScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
-    // #4795 slice 4 -- a Records page: the filters in the table's bar, the rows in a table at the desk and cards on a
-    // phone, "Print" worded in the page's bar
-    return ValueListenableBuilder<ExpiryQuery>(
-      valueListenable: _query,
-      builder: (context, query, _) {
-        final provider = workspaceId == null ? null : stockExpiryReportProvider((workspaceId: workspaceId, query: query));
-        final report = provider == null ? null : ref.watch(provider).value;
-        final printer = ref.watch(stockExpiryPrinterProvider);
-        return MasterListPage(
-          title: l10n.stockExpiryTitle,
-          create: printer != null && report != null && report.rows.isNotEmpty
-              ? ListNew(
-                  key: const ValueKey('stock-expiry-print'),
-                  label: l10n.stockExpiryPrint,
-                  onPressed: () => unawaited(printer.print(context, ref, report: report, query: query)),
-                )
-              : null,
-          actions: [HelpDot(l10n.stockExpiryTitle, anchor: MoneyHelpAnchor.moneyStockExpiry)],
-          table: workspaceId == null || provider == null
-              ? const LoadingView()
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _Filters(workspaceId: workspaceId, query: query, horizon: _horizon, set: _set),
-                    const FormGap(),
-                    Expanded(
-                      child: StockRead(
-                        keyName: 'stock-expiry',
-                        fills: true,
-                        value: ref.watch(provider),
-                        onRetry: () => ref.invalidate(provider),
-                        isEmpty: (report) => report.rows.isEmpty,
-                        empty: l10n.stockExpiryNone,
-                        emptyIcon: Icons.event_available_outlined,
-                        data: (report) => _Rows(report: report),
-                      ),
-                    ),
-                  ],
-                ),
-        );
-      },
+    return StockPageShell(
+      title: l10n.stockExpiryTitle,
+      anchor: MoneyHelpAnchor.moneyStockExpiry,
+      body: (context, ref, workspaceId) => ValueListenableBuilder<ExpiryQuery>(
+        valueListenable: _query,
+        builder: (context, query, _) => ListView(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          children: [
+            _Filters(workspaceId: workspaceId, query: query, horizon: _horizon, set: _set),
+            const FormGap(),
+            _Answer(workspaceId: workspaceId, query: query),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -127,66 +94,116 @@ class _Filters extends ConsumerWidget {
     final l10n = context.l10n;
     final places = ref.watch(stockPlaceConfigsProvider(workspaceId)).value ?? const []; // empty-ok: a place is a choice, not a need
     final groups = ref.watch(itemGroupListProvider(workspaceId)).value ?? const []; // empty-ok: a group is a choice, not a need
-    // two filters to a line where a line holds fewer than two of their full width (a phone)
-    return LayoutBuilder(
-      builder: (context, box) {
-        final width = box.maxWidth < 2 * kFilterFieldMaxWidth + AppSpacing.md ? (box.maxWidth - AppSpacing.md) / 2 : kFilterFieldMaxWidth;
-        Widget field(Widget child) => SizedBox(width: width, child: child);
-        return Wrap(
-          spacing: AppSpacing.md,
-          runSpacing: AppSpacing.sm,
-          children: [
-            field(AppDateField(
-              key: const ValueKey('stock-expiry-date'),
-              label: l10n.stockExpiryDate,
-              value: query.on,
-              onChanged: (d) => set(on: d.date),
-            )),
-            field(AppDropdownField<ExpiryScope>(
-              key: const ValueKey('stock-expiry-scope'),
-              label: l10n.stockExpiryScope,
-              value: query.scope,
-              items: [for (final s in ExpiryScope.values) (s, _scopeText(l10n, s))],
-              onChanged: (v) => set(scope: v),
-            )),
-            field(AppTextField(
-              key: const ValueKey('stock-expiry-horizon'),
-              controller: horizon,
-              label: l10n.stockExpiryHorizon,
-              helper: l10n.stockExpiryHorizonHint,
-              keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              onChanged: (v) => set(horizon: () => int.tryParse(v.trim())),
-            )),
-            field(AppDropdownField<String?>(
-              key: const ValueKey('stock-expiry-place'),
-              label: l10n.stockExpiryPlace,
-              value: query.locationId,
-              items: [(null, l10n.stockExpiryAny), for (final p in places) (p.id, p.code)],
-              onChanged: (v) => set(place: () => v),
-            )),
-            if (groups.isNotEmpty)
-              field(AppDropdownField<String?>(
-                key: const ValueKey('stock-expiry-group'),
-                label: l10n.stockExpiryGroup,
-                value: query.groupId,
-                items: [(null, l10n.stockExpiryAny), for (final g in groups) (g.id, g.name)],
-                onChanged: (v) => set(group: () => v),
-              )),
-          ],
-        );
-      },
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppDateField(
+          key: const ValueKey('stock-expiry-date'),
+          label: l10n.stockExpiryDate,
+          value: query.on,
+          onChanged: (d) => set(on: d.date),
+        ),
+        const FormGap(),
+        AppDropdownField<ExpiryScope>(
+          key: const ValueKey('stock-expiry-scope'),
+          label: l10n.stockExpiryScope,
+          value: query.scope,
+          items: [for (final s in ExpiryScope.values) (s, _scopeText(l10n, s))],
+          onChanged: (v) => set(scope: v),
+        ),
+        const FormGap(),
+        AppTextField(
+          key: const ValueKey('stock-expiry-horizon'),
+          controller: horizon,
+          label: l10n.stockExpiryHorizon,
+          helper: l10n.stockExpiryHorizonHint,
+          keyboardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          onChanged: (v) => set(horizon: () => int.tryParse(v.trim())),
+        ),
+        const FormGap(),
+        AppDropdownField<String?>(
+          key: const ValueKey('stock-expiry-place'),
+          label: l10n.stockExpiryPlace,
+          value: query.locationId,
+          items: [(null, l10n.stockExpiryAny), for (final p in places) (p.id, p.code)],
+          onChanged: (v) => set(place: () => v),
+        ),
+        if (groups.isNotEmpty) ...[
+          const FormGap(),
+          AppDropdownField<String?>(
+            key: const ValueKey('stock-expiry-group'),
+            label: l10n.stockExpiryGroup,
+            value: query.groupId,
+            items: [(null, l10n.stockExpiryAny), for (final g in groups) (g.id, g.name)],
+            onChanged: (v) => set(group: () => v),
+          ),
+        ],
+      ],
     );
   }
 }
 
-/// The rows of a read report that has rows, with the notice of a list that was cut.
-class _Rows extends StatelessWidget {
-  const _Rows({required this.report});
+class _Answer extends ConsumerWidget {
+  const _Answer({required this.workspaceId, required this.query});
+
+  final String workspaceId;
+  final ExpiryQuery query;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final provider = stockExpiryReportProvider((workspaceId: workspaceId, query: query));
+    return StockRead(
+      keyName: 'stock-expiry',
+      value: ref.watch(provider),
+      onRetry: () => ref.invalidate(provider),
+      isEmpty: (report) => report.rows.isEmpty,
+      empty: context.l10n.stockExpiryNone,
+      emptyIcon: Icons.event_available_outlined,
+      data: (report) => _Rows(report: report, query: query),
+    );
+  }
+}
+
+/// The rows of a read report that has rows, with its print button and the notice of a list that was cut.
+class _Rows extends ConsumerWidget {
+  const _Rows({required this.report, required this.query});
 
   final ExpiryReport report;
+  final ExpiryQuery query;
 
-  String _days(AppLocalizations l10n, ExpiryRow row) => switch (row.days) {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final printer = ref.watch(stockExpiryPrinterProvider);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (printer != null)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FilledButton.icon(
+              key: const ValueKey('stock-expiry-print'),
+              icon: const Icon(Icons.print_outlined),
+              label: Text(l10n.stockExpiryPrint),
+              onPressed: () => unawaited(printer.print(context, ref, report: report, query: query)),
+            ),
+          ),
+        if (report.cut)
+          Padding(padding: const EdgeInsets.only(top: AppSpacing.sm), child: Text(l10n.stockExpiryCut('${report.rows.length}'), key: const ValueKey('stock-expiry-cut'))),
+        for (final (i, r) in report.rows.indexed) _RowTile(index: i, row: r),
+      ],
+    );
+  }
+}
+
+class _RowTile extends StatelessWidget {
+  const _RowTile({required this.index, required this.row});
+
+  final int index;
+  final ExpiryRow row;
+
+  String _days(AppLocalizations l10n) => switch (row.days) {
     < 0 => l10n.stockExpiryDaysPast('${-row.days}'),
     0 => l10n.taskRecorderValueToday,
     _ => l10n.stockExpiryDaysAhead('${row.days}'),
@@ -195,51 +212,19 @@ class _Rows extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final fmt = appFormatOf(context);
-    final error = TextStyle(color: Theme.of(context).colorScheme.error);
-    String item(ExpiryRow r) => [r.itemName, if (r.variantLabel.isNotEmpty) r.variantLabel].join(' · ');
-    String lot(ExpiryRow r) => [if (r.lotCode.isNotEmpty) r.lotCode, if (r.tag.isNotEmpty) r.tag].join(' · ');
-    String place(ExpiryRow r) => [r.locationCode, if (r.locationName.isNotEmpty) r.locationName].join(' · ');
-    String quantity(ExpiryRow r) => '${fmt.quantity(r.quantity)} ${r.unit}'.trim();
-    Widget days(ExpiryRow r) => Text(_days(l10n, r), style: r.days < 0 ? error : null);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (report.cut)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: Text(l10n.stockExpiryCut('${report.rows.length}'), key: const ValueKey('stock-expiry-cut')),
-          ),
-        Expanded(
-          child: RecordsTable<(int, ExpiryRow)>(
-            tableId: 'stock-expiry',
-            rows: [...report.rows.indexed],
-            keyOf: (e) => '${e.$1}',
-            searchText: (e) => '${item(e.$2)} ${lot(e.$2)} ${place(e.$2)}',
-            onOpen: (_) {},
-            empty: const SizedBox.shrink(),
-            columns: [
-              RecordColumn(
-                id: 'item',
-                label: l10n.acctMapKindItem,
-                flex: 2,
-                cell: (context, e) => Text(item(e.$2), key: ValueKey('stock-expiry-row-${e.$1}')),
-                sortKey: (e) => item(e.$2),
-              ),
-              RecordColumn(id: 'lot', label: l10n.stockColLot, flex: 2, cell: (context, e) => Text(lot(e.$2))),
-              RecordColumn(id: 'place', label: l10n.stockExpiryPlace, flex: 2, cell: (context, e) => Text(place(e.$2)), sortKey: (e) => place(e.$2)),
-              RecordColumn(id: 'quantity', label: l10n.standaloneInvoiceLineQuantity, numeric: true, cell: (context, e) => Text(quantity(e.$2))),
-              RecordColumn(id: 'expires', label: l10n.stockColExpires, cell: (context, e) => days(e.$2), sortKey: (e) => e.$2.days),
-            ],
-            cardBuilder: (context, e) => ListTile(
-              key: ValueKey('stock-expiry-row-${e.$1}'),
-              title: Text(item(e.$2)),
-              subtitle: Text([lot(e.$2), place(e.$2), quantity(e.$2)].where((t) => t.isNotEmpty).join(' · ')),
-              trailing: days(e.$2),
-            ),
-          ),
-        ),
-      ],
+    final r = row;
+    return ListTile(
+      key: ValueKey('stock-expiry-row-$index'),
+      contentPadding: EdgeInsets.zero,
+      title: Text([r.itemName, if (r.variantLabel.isNotEmpty) r.variantLabel].join(' · ')),
+      subtitle: Text([
+        if (r.lotCode.isNotEmpty) r.lotCode,
+        if (r.tag.isNotEmpty) r.tag,
+        r.locationCode,
+        if (r.locationName.isNotEmpty) r.locationName,
+        '${appFormatOf(context).quantity(r.quantity)} ${r.unit}'.trim(),
+      ].join(' · ')),
+      trailing: Text(_days(l10n), style: r.days < 0 ? TextStyle(color: Theme.of(context).colorScheme.error) : null),
     );
   }
 }
