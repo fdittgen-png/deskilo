@@ -18,6 +18,7 @@ import '../data/demo_money.dart';
 import '../data/fake_customer_quotes.dart';
 import '../data/money/demo_goods_delivery.dart';
 import '../demo_dataset.dart' show demoCast;
+import '../demo_names.dart';
 
 const _consulting = StandaloneLine(
   description: 'Consulting',
@@ -111,8 +112,8 @@ const _creditedGoodsRequests = (
   credit: 'demo-seed-goods-credit',
 );
 
-const _cable = StandaloneLine(
-  description: 'Installation cable',
+StandaloneLine get _cable => StandaloneLine( // #4819 in the Demo's language
+  description: DemoNames.of(DemoName.installationCable),
   quantity: '10',
   unitCode: 'm',
   unitLabel: 'm',
@@ -135,7 +136,7 @@ Future<void> seedDemoCreditedGoods(
       subjectMemberId: demoCast[1].memberId,
       serviceDate: day,
       dueOn: addCalendarDays(day, 30),
-      lines: const [_cable],
+      lines: [_cable],
     ),
   );
   final sold = await commands.issue(
@@ -160,8 +161,8 @@ const _deliveredGoodsRequests = (invoice: 'demo-seed-delivery-invoice', delivery
 String? demoDeliveredInvoiceId(DemoMoney money, String workspaceId) =>
     money.invoiceReceipts['$workspaceId|${_deliveredGoodsRequests.invoice}'];
 
-const _mugs = StandaloneLine(
-  description: 'Mugs',
+StandaloneLine get _mugs => StandaloneLine( // #4819 in the Demo's language
+  description: DemoNames.of(DemoName.mugs),
   quantity: '20',
   unitCode: 'piece',
   unitLabel: 'pc',
@@ -183,7 +184,7 @@ Future<void> seedDemoDeliveredGoods(DemoMoney money, DemoInvoiceGoods goods, Str
         subjectMemberId: demoCast[2].memberId,
         serviceDate: day,
         dueOn: addCalendarDays(day, 30),
-        lines: const [_mugs],
+        lines: [_mugs],
       ),
     );
     final sold = await commands.issue(

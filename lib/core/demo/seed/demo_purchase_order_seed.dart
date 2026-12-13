@@ -14,10 +14,11 @@ import '../../../features/money/domain/purchase_order_receipt.dart';
 import '../../time/calendar_days.dart';
 import '../data/purchase_order_repository.dart';
 import '../data/supplier_repository.dart';
+import '../demo_names.dart';
 
 /// The Demo shop's own items, by order number (the shop keeps them in stock).
 const _shopItem = {3: 'demo-item-mugs', 5: 'demo-item-beans'};
-const _shopName = {3: 'Mugs', 5: 'Coffee beans'};
+Map<int, String> get _shopName => {3: DemoNames.of(DemoName.mugs), 5: DemoNames.of(DemoName.coffeeBeans)}; // #4819
 const _shopUnit = {3: 'box', 5: 'kg'};
 
 void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
@@ -71,7 +72,7 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
           // #4171 -- the awaited and the partly received orders are for goods
           // the Demo shop keeps in stock, so a delivery can be put away.
           serviceId: _shopItem[n] ?? item(n),
-          description: _shopName[n] ?? (name(n).isEmpty ? 'Coffee beans' : name(n)),
+          description: _shopName[n] ?? (name(n).isEmpty ? DemoNames.of(DemoName.coffeeBeans) : name(n)),
           quantity: 40,
           unit: _shopUnit[n] ?? 'unit',
           unitPriceCents: 90,
@@ -205,7 +206,7 @@ void seedDemoShopOrder(
         PurchaseOrderLine(
           lineNo: 1,
           serviceId: 'demo-item-beans',
-          description: 'Coffee beans',
+          description: DemoNames.of(DemoName.coffeeBeans),
           quantity: 6,
           unit: 'kg',
           unitPriceCents: 1650,
