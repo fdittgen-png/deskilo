@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4466 -- what installing a board says: each step, and each reason an install stops, in the person's words.
+import '../../../../core/devices/esp_rom/board_install.dart';
+import '../../../../core/devices/esp_rom/board_settings.dart';
+import '../../../../core/devices/esp_rom/esp_rom_loader.dart';
+import '../../../../core/devices/esp_rom/firmware_package.dart';
+import '../../../../core/i18n/rate_format.dart';
+import '../../../../l10n/app_localizations.dart';
+
+/// Where an install is; [percent] is how much is written, as the person's language writes a percentage.
+String boardInstallStepText(AppLocalizations l10n, BoardInstallStep step, int percent) => switch (step) {
+  BoardInstallStep.connecting => l10n.boardInstallStepConnecting,
+  BoardInstallStep.checking => l10n.boardInstallStepChecking,
+  BoardInstallStep.writing => l10n.boardInstallStepWriting(ratePercentText(percent, locale: l10n.localeName)),
+  BoardInstallStep.restarting => l10n.boardInstallStepRestarting,
+  BoardInstallStep.done => l10n.boardInstallStepDone,
+};
+
+/// Why a package is not installed.
+String firmwarePackageRefusalText(AppLocalizations l10n, FirmwarePackageRefused refused) => switch (refused.problem) {
+  FirmwarePackageProblem.unreadable => l10n.boardInstallRefusedUnreadable,
+  FirmwarePackageProblem.otherBoard => l10n.boardInstallRefusedOtherBoard,
+  FirmwarePackageProblem.otherChip => l10n.boardInstallRefusedOtherChip,
+  FirmwarePackageProblem.imageChanged => l10n.boardInstallRefusedImageChanged,
+  FirmwarePackageProblem.imageMissing => l10n.boardInstallRefusedImageMissing(refused.detail),
+};
+
+/// Why the settings are not written; null for a problem the form cannot have (it offers three networks and the board's
+/// own languages).
+String? boardSettingsProblemText(AppLocalizations l10n, BoardSettingsProblem problem) => switch (problem) {
+  BoardSettingsProblem.noNetwork => l10n.boardInstallNoNetwork,
+  BoardSettingsProblem.networkName => l10n.boardInstallNetworkNameBad,
+  BoardSettingsProblem.networkPassword => l10n.boardInstallNetworkPasswordBad,
+  BoardSettingsProblem.server => l10n.boardInstallServerBad,
+  BoardSettingsProblem.publicKey => l10n.boardInstallKeyBad,
+  BoardSettingsProblem.tooManyNetworks || BoardSettingsProblem.language => null,
+};
+
+/// Why an install stopped once it began.
+String boardInstallFailureText(AppLocalizations l10n, Object error) => switch (error) {
+  FirmwarePackageRefused() => firmwarePackageRefusalText(l10n, error),
+  BoardInstallOverlap() => l10n.boardInstallOverlap,
+  EspNoAnswer() => l10n.boardInstallNoAnswer,
+  EspRefused() => l10n.boardInstallBoardRefused,
+  EspVerifyFailed() => l10n.boardInstallVerifyFailed,
+  _ => l10n.boardInstallFailed,
+};
