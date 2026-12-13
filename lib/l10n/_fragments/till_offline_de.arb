@@ -152,6 +152,7 @@
   "tillOfflineReadAgain": "Erneut lesen",
   "tillOfflineRepair": "Offline-Daten reparieren",
   "tillOfflineManagerDecides": "Was damit geschieht, entscheidet eine Leitung.",
+  "tillOfflineTooLarge": "Diese Summe ist für einen Verkauf zu groß: Teilen Sie sie auf mehrere auf.",
   "tillNeedsConnectionLine": "„{line}“ kann offline nicht so verkauft werden: Es wird verkauft, sobald die Verbindung zurück ist. Der Warenkorb bleibt.",
   "tillNeedsConnectionSale": "Ein Verkauf an eine Kundin oder einen Kunden oder mit einer Notiz wird nicht offline gemacht: Er erfolgt, sobald die Verbindung zurück ist. Der Warenkorb bleibt.",
   "tillOfflineReportSession": "Sitzung offline seit {since}"

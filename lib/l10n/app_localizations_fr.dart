@@ -50242,6 +50242,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get tillOfflineTooLarge =>
+      'Ce total est trop grand pour une seule vente : répartissez-le sur plusieurs.';
+
+  @override
   String get tillOfflineUnreadable =>
       'Les données hors ligne de cet appareil sont illisibles. Rien ne se vend hors ligne tant qu\'un responsable n\'a pas décidé.';
 

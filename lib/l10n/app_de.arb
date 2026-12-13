@@ -28622,6 +28622,7 @@
       }
     }
   },
+  "tillOfflineTooLarge": "Diese Summe ist für einen Verkauf zu groß: Teilen Sie sie auf mehrere auf.",
   "tillOfflineUnreadable": "Die Offline-Daten auf diesem Gerät sind nicht lesbar. Offline wird nichts verkauft, bis eine Leitung entscheidet.",
   "@tillOfflineUnreadable": {
     "description": "#4373 the offline data of the device cannot be read"

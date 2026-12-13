@@ -64522,6 +64522,10 @@
       }
     }
   },
+  "tillOfflineTooLarge": "This total is too large for one sale: split it into several.",
+  "@tillOfflineTooLarge": {
+    "description": "#4942 an offline sale whose total is above what a sale holds exactly"
+  },
   "tillOfflineUnreadable": "The offline data on this device cannot be read. Nothing can be sold offline until a manager decides.",
   "@tillOfflineUnreadable": {
     "description": "#4373 the offline data of the device cannot be read"

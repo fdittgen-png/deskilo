@@ -50189,6 +50189,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get tillOfflineTooLarge =>
+      'Diese Summe ist für einen Verkauf zu groß: Teilen Sie sie auf mehrere auf.';
+
+  @override
   String get tillOfflineUnreadable =>
       'Die Offline-Daten auf diesem Gerät sind nicht lesbar. Offline wird nichts verkauft, bis eine Leitung entscheidet.';
 

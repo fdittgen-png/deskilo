@@ -214,6 +214,20 @@ void main() {
     expect(next.seq, 2);
   });
 
+  test('#4942 an offline total above what a sale holds is refused before any cash is taken, and nothing is kept', () async {
+    final store = FaultyOfflineStore();
+    final q = make(store);
+    await q.cachePrices(const [OfflinePrice(itemId: 'gold', name: 'Gold', unit: 'kg', grossMinor: 9000000000000)]);
+    await q.goOffline(sessionId: 's1', now: t0);
+    final big = [for (var i = 0; i < 2; i++) const OfflineBasketLine(itemId: 'gold', quantity: '999')];
+    expect(q.price(big), isNotNull, reason: 'each line holds');
+    await expectLater(
+      q.record(basket: big, cashGivenMinor: 9007199254740991, now: t0),
+      throwsA(isA<OfflineRecordRefused>().having((e) => e.refusal, 'refusal', OfflineRefusal.tooLarge)),
+    );
+    expect(q.pendingCount, 0);
+  });
+
   test('more than 200 sales go in batches, in order', () async {
     final q = await ready(FaultyOfflineStore());
     for (var i = 0; i < 205; i++) {
