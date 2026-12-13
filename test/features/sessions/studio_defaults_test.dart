@@ -6,7 +6,6 @@
 import 'package:deskilo/features/sessions/domain/session_products.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
-import 'package:deskilo/features/sessions/presentation/session_product_sheet.dart';
 import 'package:deskilo/features/sessions/presentation/session_timetable_fields.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,7 +25,7 @@ SessionProduct _product(String id, SessionProductKind kind, {int? sessions, int?
 
 void main() {
   test('a new product starts from the first active pass and membership of the catalogue', () {
-    final like = sessionProductLike([
+    final like = SessionProductRules.like([
       _product('archived pass', SessionProductKind.sessionPass, sessions: 20, validity: 365, active: false),
       _product('pass', SessionProductKind.sessionPass, sessions: 8, validity: 90),
       _product('unlimited', SessionProductKind.membership),
@@ -36,7 +35,7 @@ void main() {
   });
 
   test('a business with no product yet starts with nothing: the sheet asks', () {
-    expect(sessionProductLike(const []), (sessions: null, validityDays: null, quota: null));
+    expect(SessionProductRules.like(const []), (sessions: null, validityDays: null, quota: null));
   });
 
   test('a new timetable entry starts when the working day starts; an entry held keeps its own time', () {

@@ -34,6 +34,10 @@ import '../application/session_booking_commands.dart';
 import '../domain/session_booking.dart';
 import '../providers/session_booking_providers.dart';
 
+/// The booking page's address: the day to show and the session to bring forward.
+const _dayParam = 'day';
+const _sessionParam = 'session';
+
 class SessionBookingScreen extends ConsumerWidget {
   const SessionBookingScreen({super.key, this.query = const {}});
   final Map<String, String> query;
@@ -78,7 +82,7 @@ class _Sessions extends ConsumerStatefulWidget {
 }
 
 class _SessionsState extends ConsumerState<_Sessions> {
-  late DateTime? _day = DateTime.tryParse(widget.query['day'] ?? '');
+  late DateTime? _day = DateTime.tryParse(widget.query[_dayParam] ?? '');
   bool _focused = true;
   String get workspaceId => widget.workspaceId;
   String get memberId => widget.memberId;
@@ -122,7 +126,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
     DateTime dateOf(BookableSession s) => DateUtils.dateOnly(format.wall(s.startsAt));
-    final focus = widget.query['session'];
+    final focus = widget.query[_sessionParam];
     final exact = _focused && focus != null
         ? sessions.where((s) => s.id == focus || mine[s.id]?.id == focus).toList()
         : const <BookableSession>[];

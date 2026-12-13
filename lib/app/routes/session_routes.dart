@@ -7,6 +7,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
+import '../../features/reservations/presentation/resource_agenda.dart';
 import '../../features/sessions/presentation/session_holdings_screen.dart';
 import '../../features/sessions/presentation/session_practitioners_screen.dart';
 import '../../features/sessions/presentation/session_rooms_screen.dart';
@@ -47,7 +48,7 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
     redirect: env.guard(
       const RouteAccess(permission: WorkspacePermission.manageServices, features: [WorkspaceFeature.sessions]),
     ),
-    builder: (context, state) => const SessionTimetableScreen(),
+    builder: (context, state) => SessionTimetableScreen(agenda: (day) => ResourceAgenda(day, compact: true)),
   ),
   // #3633 -- the passes and memberships the business sells
   GoRoute(

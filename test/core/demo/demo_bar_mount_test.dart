@@ -71,9 +71,10 @@ void main() {
       DemoPersona.owner,
     );
     await tester.tap(find.byKey(DemoControls.viewAsKey));
-    await tester.pumpAndSettle();
+    await tester.pump(); // the bar unfolds in place: one frame
     await tester.tap(find.byKey(DemoControls.viewAsOption(DemoPersona.member))); // #4832 the viewpoints unfold
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500)); // the switch, bounded
     expect(
       container.read(demoSessionControllerProvider).persona,
       DemoPersona.member,
@@ -89,16 +90,16 @@ void main() {
     final before = container.read(demoSessionControllerProvider).generation;
 
     await tester.tap(find.byKey(DemoControls.resetKey));
-    await tester.pumpAndSettle();
+    await tester.pump(); // the bar unfolds in place: one frame
     expect(find.text('Put the demo back as it started? What you did here is lost.'), findsOneWidget);
     expect(container.read(demoSessionControllerProvider).generation, before, reason: 'asking resets nothing');
     await tester.tap(find.byKey(DemoControls.resetCancelKey));
-    await tester.pumpAndSettle();
+    await tester.pump(); // the bar unfolds in place: one frame
     expect(container.read(demoSessionControllerProvider).generation, before);
     expect(find.byKey(DemoControls.resetConfirmKey), findsNothing);
 
     await tester.tap(find.byKey(DemoControls.resetKey));
-    await tester.pumpAndSettle();
+    await tester.pump(); // the bar unfolds in place: one frame
     await tester.tap(find.byKey(DemoControls.resetConfirmKey));
     await tester.pumpAndSettle();
     expect(container.read(demoSessionControllerProvider).generation, greaterThan(before));
@@ -112,13 +113,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('View as: The owner'), findsOneWidget);
     await tester.tap(find.byKey(DemoControls.viewAsKey));
-    await tester.pumpAndSettle();
+    await tester.pump(); // the bar unfolds in place: one frame
     for (final p in DemoPersona.values) {
       final chip = tester.widget<ChoiceChip>(find.byKey(DemoControls.viewAsOption(p)));
       expect(chip.selected, p == DemoPersona.owner, reason: p.name);
     }
     await tester.tap(find.byKey(DemoControls.viewAsOption(DemoPersona.admin)));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500)); // the switch, bounded
     expect(container.read(demoSessionControllerProvider).persona, DemoPersona.admin, reason: 'straight there, no stop on the way');
     expect(find.byKey(DemoControls.viewAsOption(DemoPersona.kiosk)), findsNothing, reason: 'the choice folds away');
     expect(tester.takeException(), isNull);
@@ -158,7 +160,7 @@ void main() {
     expect(find.text('Booked'), findsOneWidget);
 
     await tester.tap(find.byKey(DemoControls.viewAsKey));
-    await tester.pumpAndSettle();
+    await tester.pump(); // the bar unfolds in place: one frame
     await tester.tap(find.byKey(DemoControls.viewAsOption(DemoPersona.member))); // #4832 the viewpoints unfold
     await tester.pumpAndSettle();
     expect(find.text('Booked'), findsNothing);

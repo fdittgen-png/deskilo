@@ -11,8 +11,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../features/projects/project_store.dart';
-import 'data/demo_projects.dart';
 import 'data/company_lookup_repository.dart';
+import 'data/demo_projects.dart';
 import 'data/purchase_approval_reads.dart';
 import 'data/supplier_balance_repository.dart';
 import 'demo_space_pick.dart';

@@ -157,12 +157,12 @@ void main() {
     // Round the persona ring, then put it back, then walk out.
     for (final p in [...DemoControls.personas.skip(1), DemoControls.personas.first]) {
       await tester.tap(find.byKey(DemoControls.viewAsKey));
-      await tester.pumpAndSettle();
+      await tester.pump(); // the bar unfolds in place: one frame
       await tester.tap(find.byKey(DemoControls.viewAsOption(p)));
       await tester.pumpAndSettle();
     }
     await tester.tap(find.byKey(DemoControls.resetKey));
-    await tester.pumpAndSettle();
+    await tester.pump(); // the bar unfolds in place: one frame
     await tester.tap(find.byKey(DemoControls.resetConfirmKey)); // #4832 reset asks once
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(DemoControls.leaveKey));

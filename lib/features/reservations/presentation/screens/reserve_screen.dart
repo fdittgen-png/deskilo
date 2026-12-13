@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:async';
-import '../resource_agenda.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,8 +15,8 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../plan/domain/half_day_windows.dart';
-import '../../../plan/providers/plan_focus_controller.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
+import '../../../plan/providers/plan_focus_controller.dart';
 import '../../../workspace/domain/booking_granularity.dart';
 import '../../../workspace/domain/workspace_availability.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -27,6 +26,7 @@ import '../../providers/default_period_controller.dart';
 import '../../providers/reservation_providers.dart';
 import '../booking_gate_scope.dart';
 import '../reserve_seat_actions.dart';
+import '../resource_agenda.dart';
 import '../widgets/booking_sheet.dart';
 import '../widgets/reservation_detail_sheet.dart';
 import '../widgets/reserve_canvas.dart';
