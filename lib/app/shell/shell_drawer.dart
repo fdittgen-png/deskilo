@@ -398,8 +398,8 @@ Widget _drawerHeading(
                     button,
                     current: current,
                     houses: houses,
-                    prefix: 'drawer-house',
-                    backKey: 'drawer-house-back-to-me',
+                    lineKey: drawerHouseKey,
+                    backKey: const ValueKey('drawer-house-back-to-me'),
                     onBackToMe: onBackToMe,
                   );
                   if (picked != null) onHouse(picked);
