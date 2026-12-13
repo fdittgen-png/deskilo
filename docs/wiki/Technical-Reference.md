@@ -668,7 +668,7 @@ User-facing and system functions refuse a delegated (MCP) token before any privi
 Run the lint folder yourself: `flutter test test/lint`. Rules of the road: [Implementation](Implementation).
 
 <details>
-<summary><b>Client: shape of the code, registries, tokens, money (51 gates)</b></summary>
+<summary><b>Client: shape of the code, registries, tokens, money (49 gates)</b></summary>
 
 | Gate (`test/lint/<name>_test.dart`) | Promise |
 |---|---|
@@ -702,11 +702,9 @@ Run the lint folder yourself: `flutter test test/lint`. Rules of the road: [Impl
 | `no_frozen_counts` | orientation documents carry no count of the repository |
 | `no_hand_rolled_cents` | amounts go through parseCentsInput / centsToMajor, never hand-rolled |
 | `no_inline_border_radius` | corner radii come from the AppRadius tokens |
-| `no_raw_dateformat` | times go through AppFormat, which honours the member's clock and time zone |
 | `no_render_tree_blur` | the retired Demo blur mechanism does not come back |
 | `no_silent_catch` | no empty catch; every exception is traced |
 | `no_wall_clock` | nothing a widget test pumps reads the wall clock |
-| `pezenas_template` | the Pézenas variant stays within what its source document said |
 | `platform_checks` | Platform.isX lives behind a core/ seam, never inline |
 | `process_registry` | every capability has one business home or an explicit internal reason |
 | `provider_watch_before_await` | a provider registers its dependencies before its first await |
@@ -769,7 +767,7 @@ Run the lint folder yourself: `flutter test test/lint`. Rules of the road: [Impl
 </details>
 
 <details>
-<summary><b>Docs and words: help, guides, setup, five languages (16 gates)</b></summary>
+<summary><b>Docs and words: help, guides, setup, five languages (13 gates)</b></summary>
 
 | Gate (`test/lint/<name>_test.dart`) | Promise |
 |---|---|
@@ -783,9 +781,6 @@ Run the lint folder yourself: `flutter test test/lint`. Rules of the road: [Impl
 | `help_host_inventory` | the inventory of help-card hosts, and a guard against new ones |
 | `l10n_audit` | no user-facing literal outside the decided ones; the one localization scanner |
 | `legal_terms` | the words a tax authority reads are pinned per language |
-| `setup_html` | the setup questionnaire never lags the app |
-| `setup_l10n` | the setup questionnaire speaks the five languages |
-| `setup_runs` | the questionnaire's JavaScript executes without error |
 | `spdx_headers` | every source file declares AGPL-3.0-or-later and nothing else |
 | `user_guide` | the guides are chapter files per language; everything else is derived |
 | `welcome_page` | the welcome page speaks the five languages |
@@ -812,6 +807,197 @@ Run the lint folder yourself: `flutter test test/lint`. Rules of the road: [Impl
 | `workflow_naming` | workflow names carry their group (CI, Nightly, Release, Publish, Status, Tools) |
 | `workflow_pins` | every workflow builds with the same Flutter, declared once |
 | `workflow_source_identity` | the release train resolves one commit; every leg builds it |
+
+</details>
+
+<details>
+<summary><b>Further gates, each as its own header states it (183 gates)</b></summary>
+
+| Gate (`test/lint/<name>_test.dart`) | Promise |
+|---|---|
+| `accounting_export_run_no_format_ids` | the accounting export run has no format-id branches |
+| `accounting_interchange_boundary` | the accounting interchange package is the contract the export formats are written against, and the formats that live in it import the money … |
+| `accounting_targets_sql` | the server's list of connectable accounting targets IS the app's target registry |
+| `android_launch_bitmap` | Launch and app-switcher backgrounds resolve bitmap sources in every resource configuration |
+| `app_channels` | the channels the apps are distributed on live in three places, and they are one list |
+| `app_failure_boundary` | the SDK's exception types are named in a data layer only (`lib/core/data`, `lib/core/*/data`, which holds the Demo's stand-ins for the server, and … |
+| `arb_plural` | a number in a sentence gets its plural |
+| `bound_confirmation_boundary` | a confirmation cannot skip the binding |
+| `bounded_reads` | no list read is cut short without a word |
+| `branch_check_workflow` | the branch check runs whatever paths a contributor names, each on a hosted runner of its own |
+| `business_date_source` | a business date comes from the BUSINESS's calendar |
+| `business_kind_literals` | a business kind is a `KnownBusinessKind` (lib/features/workspace/domain/known_business_kind.dart) |
+| `business_literals` | a business value is a SETTING (the registry, migration 0428), not a constant |
+| `business_literals_census` | the business-literals rule as a census |
+| `cash_denominations_parity` | the notes and coins are one reference |
+| `code_health` | the code-health ratchet holds IDENTIFIED functions |
+| `command_boilerplate` | a command starts with `command_actor(...)` and `request_begin(...)` (0948), not with the copies each command carried |
+| `consumed_payments_one_definition` | what is left of a payment is said once (`paymentUseOf` in `unassigned_money.dart`) |
+| `consumer_contract` | the consumer contract is complete, and every new migration says what it does to installed apps |
+| `contract_check_target` | the contract and the readable schema describe the SAME database, or the run produces no evidence |
+| `controlled_fields` | a field whose value comes from a declared reference (a country, a currency, a time zone, a locale or language, a VAT rate, a unit, a category, a … |
+| `country_literals` | a rule of one country belongs in that country's add-on (`packages/deskilo_jurisdiction_<cc>`), behind a contract surface |
+| `currency_reference_parity` | the currencies are one reference |
+| `data_names` | a server name the app calls is spelled once |
+| `db_preview_workflow` | the database preview says what `quality · database` will say only while it runs the SAME replay and the SAME three checks |
+| `decidable_event_types` | the event types that can wait for a decision are those a validation rule decides |
+| `decimal_input_parsing` | a number a member types is read by `parseDecimalInput` / `parseMinorInput` (lib/core/format) and nowhere else |
+| `default_currency` | no currency is ever a default in the app either |
+| `definer_effective_contract` | the text scan and the effective contract agree on which elevated functions a signed-in person can call |
+| `definer_event_readers` | every server function that reads events, bookings or places follows their reading rules or is listed with what it returns |
+| `demo_deferred_seam` | the Demo's code and seed data are a deferred library on the web |
+| `demo_fakes_ratchet` | a Demo fake finds a row by id with `DemoTable.indexOfId` / `byId` and replays a request with `Replay` |
+| `demo_seams` | The Demo runs in its own root container (DemoWorkspace), so a seam the app wires in main.dart reaches no Demo screen unless the Demo wires it too |
+| `demo_session_reads` | the Demo's session provider lives above the Demo's own container and builds the whole Demo dataset wherever it is first read |
+| `desk_entry_ratchet` | A date is typed or picked, and an amount accepts only an amount |
+| `desk_measure_guarded` | a route measured for the desk (any measure but `framed`) is a page someone has looked at on the desk |
+| `desk_places` | every route shown on the desk declares its place in the business's navigation (route_classes.dart), and that place is an entry or a group the … |
+| `dialog_scrolls` | A dialog whose content is a Column must scroll |
+| `dk_codes` | no DK code goes unread |
+| `document_language_parity` | the languages the app ships documents in are written twice |
+| `domain_contract` | Docs-parity lint: a domain contract keeps the shape that lets an issue cite it and a reviewer check it (ADR 0048, #3335, #3571) |
+| `eas_schemes_parity` | the e-invoicing address schemes are one list |
+| `einvoice_providers` | three places name the e-invoice connectors |
+| `einvoice_validation` | the app claims "passes the official validator" for exactly the formats in einvoice_validation.dart |
+| `export_reference_guard` | an accounting export reads the workspace's tax reference ONCE, at the start of the run (`AccountingExportRun.taxReference`, set by the "context … |
+| `external_hosts` | a web address outside this app is spelled once |
+| `failed_read_is_not_empty` | a failed read is never shown as an empty answer |
+| `failure_ceilings` | two counts that only fall, per area (a feature, a folder of core, a package's library) |
+| `fdroid_audit_scope` | The FOSS audit follows its dependency, flavour and Android build inputs on both entry points, while unrelated packages and guides do not start it |
+| `feature_audit` | the feature structure is proved from the code, and the findings may only leave |
+| `feature_cycles` | the ratchet on the WHOLE feature graph, not on pairs |
+| `feature_shape` | every feature keeps the feature-first shape |
+| `feature_unchosen_default` | a flag nobody has chosen resolves exactly as a new workspace stores it, on the client and on the server |
+| `file_delivery_outcome` | The untyped local save (`fileSaverProvider`) answers a string a screen cannot tell apart — a path the person can open, a browser's file name, an … |
+| `file_drop_ratchet` | a place that takes a file through the picker also takes one dropped onto it (the desktop apps and the desktop web) |
+| `form_gap` | the static net under the measured form guard (test/ux/form_layout_test.dart) |
+| `form_sheet_scope` | a form sheet reads and saves through its own scope, never through the page that opened it |
+| `format_boundary` | what a person reads is formatted by the boundary (`lib/core/i18n/app_format.dart`, `rate_format.dart`, `capitalize.dart`), never by hand |
+| `format_locale_decimal_separator` | the database's one decimal separator (format_locale_decimal_separator, the latest migration that defines it) agrees with intl for every format … |
+| `format_seam` | every number, amount, date and time a member reads goes through `AppFormat` (`ref.watch(appFormatProvider)`, or `appFormatOf(context)` without a ref) |
+| `function_verify_jwt` | the invariant: the functions that must not demand a JWT at the gateway are declared the same way in the instance builder and in supabase/config.toml |
+| `guide_webmcp` | The user guide's WebMCP index and tools (W2 of #2500) |
+| `help_dot_title_budget` | the rows that still put the help symbol INSIDE the title (`HelpDotTitle(`) only fall |
+| `installation_flags` | a flag of the person's own layer is the installation's decision |
+| `instance_assets_listed` | since the instance bundle goes through an asset transformer, the instance assets are listed one by one in pubspec.yaml instead of as a directory |
+| `instance_doctor_words` | the instance doctor's words are ARB, not core literals |
+| `intl_global_locale` | the app writes no locale into intl's globals and reads none from them |
+| `invoice_model_boundary` | the invoice model package imports core Dart, the money kernel, the tax-reference package, the VAT declaration package, the jurisdiction standards, … |
+| `jurisdiction_api_boundary` | the architecture of the jurisdiction contract |
+| `jurisdiction_importers` | the application reaches a country's add-on through the contract and the installed compositions (`installed_*.dart`), never by importing … |
+| `jurisdiction_removal_check` | the physical removal check can say no |
+| `kit_action_button_lint` | a kit action button in the money and the me features is given an async callback through the kit, never `onPressed |
+| `label_format_parity` | the label formats are one list |
+| `label_value_joins` | a label and its value on one line are joined by the language (`l10n.labelWithValue(label, value)` |
+| `letter_reads` | a printed document reads the owner's template (and the dunning rules) before it is drawn |
+| `line_unit_picker_only` | one picker and one rule for the unit of a line |
+| `lint_sources` | : source enumeration belongs in lint_sources.dart |
+| `locked_fields` | a fact that cannot be edited is text, not a disabled field |
+| `master_data_fields` | a field that names master data (a country, a currency, a time zone, a locale, a language) is a lookup, never free text |
+| `master_data_registry` | master data lives on the Master data page (docs/AGENT_RULES.md "Master data lives on the Master data page") |
+| `master_upgrade_fixtures` | a migration that changes the shape of a master and carries its rows has a kept upgrade fixture |
+| `mcp_operation_literals` | an MCP operation is named in Dart through the generated McpOperationId, never as a string literal |
+| `me_kit_only` | Me speaks its own design language (docs/design/ME_DESIGN_LANGUAGE.md §6, §9) |
+| `me_presentation_neutral` | Me is neutral to the business type |
+| `me_scaffold_table` | a screen of Me is walked by the experience guards or it does not exist |
+| `me_tokens` | Me wears the personal theme and nothing else |
+| `me_wording` | Me and Discover say "place" for where you go and "business" for who runs it |
+| `migration_currency_default` | no currency is ever a default |
+| `migration_review_classes` | Three classes of defect that reviews found again and again in migrations, caught here without a review |
+| `migration_size` | the instance installer hands each migration to psql as one argument of at most `maxSqlBytes` |
+| `mirrored_bounds` | a limit that lives on the server and in the app cannot differ between them, and a new copy cannot be added without saying where its source is |
+| `modal_once` | every dialog, sheet and picker opens once |
+| `money_kernel_boundary` | the money kernel is the bottom of the accounting model |
+| `name_sorting` | a name list is sorted with `compareNames` (lib/core/text), not with Dart's UTF-16 `compareTo`, which puts every accented initial after Z |
+| `newest_attempt_artifact` | a re-run of only the failed jobs does not run the jobs that passed again, so their rows exist only under the earlier attempt's number |
+| `no_free_function_commands` | a command is a class behind a provider (AGENT_RULES |
+| `no_navigator_push` | a page has a path |
+| `no_nullable_l10n` | strings come from `context.l10n` (lib/core/l10n/context_l10n.dart), which is never null |
+| `no_test_file_imports` | a test file never imports another `*_test.dart` |
+| `one_kit` | one kit |
+| `one_notice_path` | one way to raise a notice |
+| `one_owner_screen` | one editing screen per setting |
+| `order_direction` | every server read names the direction of its order |
+| `organisation_refusals` | the app says the organisation's refusals in words by matching the server's sentences (`SupabaseOrganisationRepository.refusalOf`) |
+| `package_quality` | code moved into a package must not silently leave CI |
+| `page_language` | one design language across the app |
+| `page_measure_declared` | the route table is the only place a page's measure is declared (route_classes.dart, `measure:`) |
+| `part_of` | `part of` does not grow |
+| `payer_text_names_the_business` | what a payer reads at the provider names the business they pay, never the product |
+| `payment_resend_window` | a checkout is sent again under its original request only while its provider still keeps that request's key |
+| `perf_fixture_2578` | the performance proof's invoice allocation, checked without a database |
+| `personal_money` | a personal surface lists the documents of businesses in different countries, so every amount on it goes through `AppFormat.moneyNamed` |
+| `personal_surface_inventory` | every personal surface carries the restrictive `personal_native_session` policy, so a token issued to an identity-only client (or a delegated one, … |
+| `personal_workspace_context` | the process-wide client is named in few places |
+| `pgtap_business_today` | a database test never builds a business date from the database clock's own `current_date` (or `now()::date`) |
+| `phone_links` | a link for calling or messaging is built from a validated international number, and only in lib/core/phone/phone_entry.dart (whatsappLink, … |
+| `picked_units_and_vat` | a unit and a VAT rate are picked from the master data, never typed |
+| `platform_default_reason` | "no platform entry with `defaultOn |
+| `postal_region_rules_sql` | the server's region facts ARE the app's postal layouts |
+| `preflight_test_map` | the table of tests a changed path drags in (`tool/preflight/ test_map.json`) stays true |
+| `presentation_patterns` | one way to open a sheet (`showAppSheet`, lib/core/ui/app_sheet.dart) and one debouncer (`Debouncer`, lib/core/ui/debouncer.dart) |
+| `provenance_registry` | the provenance registry is the single source of what produces a durable result |
+| `public_page_service_limit` | the number of public services the public page carries has one source |
+| `pump_and_settle_budget` | : measure per-file pumpAndSettle calls without rejecting a needed interaction test solely for cost |
+| `quality_shards_workflow` | the sharded quality run is fail-closed by construction |
+| `quantity_display` | a quantity a member reads is formatted by `AppFormat.quantity` (`1,5 kg` in French, `1.5 kg` in English), not printed as the canonical dot-decimal … |
+| `race_cron_pause_guard` | a race script may rest a scheduled database job while it runs, but only on the local or CI stack, a database on this machine that is thrown away … |
+| `raw_error_text` | an exception's own text never reaches a screen |
+| `reactive_eu_guard` | `workspaceIsEu(` reads the workspace's tax reference ONCE and answers false while the context is not ready |
+| `recorder_vocabulary_drift` | the task recorder's generated vocabulary is what its tool writes |
+| `refusal_codes` | a refusal is read by its code, never by its sentence |
+| `removability_matrix` | the removability acceptance map is a ratchet, not a claim |
+| `reservation_refusal_boundary` | the booking refusal boundary |
+| `review_findings` | three review findings that recurred on #3464–#3491, as checks |
+| `riverpod_hash` | A generated provider file carries, for each provider, the SHA-1 of its declaration as the analyzer prints it (annotation included, doc comment not) |
+| `route_ownership` | every path the router registers has its owner in the route-ownership map (lib/app/route_ownership.dart) |
+| `route_reachability` | the owner's rule: there is no page a person cannot reach from the menu |
+| `route_symbols` | a route path is a symbol |
+| `route_walk_coverage` | every route is rendered by a walk or says why it is not |
+| `row_action_parity` | nothing is reachable by a gesture alone |
+| `row_key_budget` | a row key is read where the row is read |
+| `schema_needs_pin` | "needs at least" is raised only by a change the app cannot work without, and every raise carries its reason |
+| `sentence_joins` | the joined-sentence scan reads string EXPRESSIONS |
+| `sentence_one_message` | a sentence is one message, not pieces joined in code |
+| `server_columns` | every column a server read or write names exists in the schema |
+| `setstate_budget` | screen state belongs in a notifier, not in `setState` |
+| `setup_guide_kind` | the five written setup guides open with the kind of business and name, in the section "what a business without places does not get", every step … |
+| `setup_levels_contract` | The setup levels have one home, `setup_levels.dart` |
+| `setup_routes` | the setup checklist's "Set up" buttons open the screen the server names |
+| `setup_step_coverage` | the setup steps hold together with the rest of the app |
+| `setup_steps_contract` | the setup step catalogue has one canonical home, `setup_steps.dart` |
+| `sql_state_literal` | a refusal code is spelled once |
+| `standards_not_single_country` | the standards package holds what SEVERAL countries share |
+| `stock_exact_quantity` | a stock quantity is an `ExactQuantity` from the field to the RPC parameter, in the app and in the Demo |
+| `stock_nav_group` | the Stock group of the navigation |
+| `stock_presentation_ratchet` | The stock screens share one page shell, one read answer and one refusal path |
+| `stock_typed_saves` | no map crosses a stock port |
+| `storage_path_columns` | the server removes stored files no column names (invoice_originals_sweep_claim_v1) |
+| `table_guards` | a new table gets its guards from `ensure_table_guards(...)` (1017), as it gets its system columns from `ensure_system_columns` |
+| `task_surface_ratchet` | a form opens as a task (`showTask`, or `showAppFormSheet` which is one), so that at the desk it is a side panel or a dialog and not a phone sheet … |
+| `tax_literals` | the VAT code may not grow a tax literal |
+| `tax_reference_boundary` | the tax reference package is the data model only |
+| `text_limits_pinned` | a client text limit that repeats a SQL cap is pinned to it |
+| `tool_lines_check` | a tool or AI mention in a commit message or a pull request's title or text fails the static gates, naming the commit or the text and the line |
+| `tool_process` | a test starts a repository tool with `dart <file>` through `test/helpers/tool_process.dart`, never with `dart run tool/...` |
+| `tree_tested` | a push to master whose tree a pull request already tested green does not run Quality again |
+| `unit_rule_pgtap_drift` | the pgTAP file that asks the server the units rule's cases is GENERATED from test/fixtures/unit_rule_cases.json |
+| `unknown_wire_value` | an app reads what it does not know |
+| `vat_declaration_boundary` | the VAT declaration package is the declaration model |
+| `vat_regime_wire` | the VAT regime has three wire values, and two places spell them |
+| `web_content_policy` | each page the web build publishes says what it may load and where it may connect, in a content policy that runs no inline script and no eval |
+| `web_safe_int_literals` | Web lint: no integer literal the web build cannot hold |
+| `web_size_budget` | the web size budget has ONE home, tool/web/size_budget.json, and the workflow runs the checker after the build it already makes |
+| `webmcp_pages` | The welcome and product pages' WebMCP tools (W3 of #2500) |
+| `week_start` | the week starts where the reader's format locale starts it, and they may choose otherwise |
+| `window_class` | the posture of the window comes from `WindowClass` (lib/core/ui/adaptive/) |
+| `wire_literal_compare` | a wire vocabulary is an enum |
+| `wire_switch_throw` | the other spellings of the defect `wire_enum_test.dart` finds |
+| `workflow_credentials` | Workflow credentials stay outside pull requests and public reports, and temporary signing material is removed after success or failure |
+| `workflow_hygiene` | CI supply chain and workflow hygiene, as ratchets |
+| `workspace_business_inputs` | the workspace calendar and the tax reference are captured into the `WorkspaceContext` from the selected workspace's own installation |
+| `workspace_xml_reference` | the published schema of workspace XML is the contract the app writes to |
+| `xlsx_boundary` | the XLSX writer is shared by the application's exports and the country add-ons' registers, so it stays a leaf |
 
 </details>
 

@@ -6042,6 +6042,163 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boardCashierTitle => 'Till boards';
 
   @override
+  String get boardInstallBoardRefused =>
+      'The board refused a step of the install. Unplug it, plug it in again and try again.';
+
+  @override
+  String get boardInstallFailed =>
+      'The install stopped. Check the cable, close any other app that uses this port, and try again.';
+
+  @override
+  String boardInstallIntro(String port) {
+    return 'Writes the firmware and the board\'s settings on the board plugged into $port. What the board held is replaced.';
+  }
+
+  @override
+  String get boardInstallKeyBad =>
+      'This installation\'s public key does not fit on the board.';
+
+  @override
+  String get boardInstallLanguage => 'Language of its screen';
+
+  @override
+  String get boardInstallModel => 'Board model';
+
+  @override
+  String get boardInstallModelHelper =>
+      'As printed on the board. A package built for another model is refused.';
+
+  @override
+  String get boardInstallModelRequired => 'Choose the board model.';
+
+  @override
+  String boardInstallNetworkName(String number) {
+    return 'Network $number';
+  }
+
+  @override
+  String get boardInstallNetworkNameBad =>
+      'A network name is 1 to 32 bytes, on one line.';
+
+  @override
+  String boardInstallNetworkPassword(String number) {
+    return 'Password of network $number';
+  }
+
+  @override
+  String get boardInstallNetworkPasswordBad =>
+      'A Wi-Fi password is at most 64 bytes, on one line.';
+
+  @override
+  String get boardInstallNetworks =>
+      'Wi-Fi networks, in the order the board tries them';
+
+  @override
+  String get boardInstallNoAnswer =>
+      'The board did not answer. Check the cable; on some boards, hold BOOT while plugging it in.';
+
+  @override
+  String get boardInstallNoNetwork => 'Name at least one Wi-Fi network.';
+
+  @override
+  String get boardInstallNoServer =>
+      'The address of your installation is not known yet: sign in to it first.';
+
+  @override
+  String get boardInstallOpen => 'Install on a board';
+
+  @override
+  String get boardInstallOverlap =>
+      'This package leaves no room for the board\'s settings. Nothing was written.';
+
+  @override
+  String boardInstallPackage(String version, String model) {
+    return 'Firmware $version for $model';
+  }
+
+  @override
+  String get boardInstallPackageRequired => 'Choose the package files.';
+
+  @override
+  String get boardInstallPick => 'Choose the package files';
+
+  @override
+  String get boardInstallPickHelper =>
+      'install.json and the images it names, as the firmware build packages them.';
+
+  @override
+  String get boardInstallRefusedImageChanged =>
+      'An image is not what the package says it is. Nothing was written: take the package again.';
+
+  @override
+  String boardInstallRefusedImageMissing(String file) {
+    return 'The package names $file, which was not chosen with it.';
+  }
+
+  @override
+  String get boardInstallRefusedOtherBoard =>
+      'This package is built for another board model. Nothing was written.';
+
+  @override
+  String get boardInstallRefusedOtherChip =>
+      'The board\'s chip is not the one this package is built for. Nothing was written.';
+
+  @override
+  String get boardInstallRefusedUnreadable =>
+      'These files are not a firmware package: install.json is missing or cannot be read.';
+
+  @override
+  String get boardInstallRole => 'Use';
+
+  @override
+  String get boardInstallRoleAuto => 'Chosen later in Devices';
+
+  @override
+  String get boardInstallRoleRoll => 'Receipt roll';
+
+  @override
+  String get boardInstallRoleSeat => 'Seat display';
+
+  @override
+  String get boardInstallRoleTag => 'Price tag';
+
+  @override
+  String boardInstallServer(String server) {
+    return 'The board will reach $server.';
+  }
+
+  @override
+  String get boardInstallServerBad =>
+      'A board reaches only a plain https address; this installation\'s address is not one.';
+
+  @override
+  String get boardInstallStart => 'Install';
+
+  @override
+  String get boardInstallStepChecking =>
+      'Checking the package against the board…';
+
+  @override
+  String get boardInstallStepConnecting =>
+      'Putting the board in its download mode…';
+
+  @override
+  String get boardInstallStepDone =>
+      'Installed. The board restarts with its new firmware and settings.';
+
+  @override
+  String get boardInstallStepRestarting => 'Restarting the board…';
+
+  @override
+  String boardInstallStepWriting(String percent) {
+    return 'Writing: $percent';
+  }
+
+  @override
+  String get boardInstallVerifyFailed =>
+      'What was written did not read back, so the board was not restarted on it. Try again.';
+
+  @override
   String get bookAccountAdd => 'Add an account';
 
   @override
@@ -43416,6 +43573,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockChainUnavailable => 'A document you may not see';
+
+  @override
+  String get stockColAccuracy => 'Accuracy';
+
+  @override
+  String get stockColCause => 'Loss';
+
+  @override
+  String get stockColCount => 'Count';
+
+  @override
+  String get stockColExpires => 'Expiry';
+
+  @override
+  String get stockColGoods => 'Goods';
+
+  @override
+  String get stockColLabel => 'Label';
+
+  @override
+  String get stockColLastCounted => 'Last counted';
+
+  @override
+  String get stockColLoaded => 'Loaded';
+
+  @override
+  String get stockColLot => 'Lot or piece';
+
+  @override
+  String get stockColPlan => 'What and when';
+
+  @override
+  String get stockColRoute => 'Route';
+
+  @override
+  String get stockColSettings => 'Settings';
+
+  @override
+  String get stockColState => 'State';
+
+  @override
+  String get stockColWhere => 'Place and lot';
 
   @override
   String get stockCostLabel => 'Cost per unit';

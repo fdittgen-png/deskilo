@@ -6111,6 +6111,164 @@ class AppLocalizationsFr extends AppLocalizations {
   String get boardCashierTitle => 'Terminaux de caisse';
 
   @override
+  String get boardInstallBoardRefused =>
+      'Le terminal a refusé une étape de l\'installation. Débranchez-le, rebranchez-le et réessayez.';
+
+  @override
+  String get boardInstallFailed =>
+      'L\'installation s\'est arrêtée. Vérifiez le câble, fermez toute autre application qui utilise ce port et réessayez.';
+
+  @override
+  String boardInstallIntro(String port) {
+    return 'Écrit le micrologiciel et les réglages du terminal branché sur $port. Ce que le terminal contenait est remplacé.';
+  }
+
+  @override
+  String get boardInstallKeyBad =>
+      'La clé publique de cette installation ne tient pas sur le terminal.';
+
+  @override
+  String get boardInstallLanguage => 'Langue de son écran';
+
+  @override
+  String get boardInstallModel => 'Modèle de terminal';
+
+  @override
+  String get boardInstallModelHelper =>
+      'Tel qu\'imprimé sur le terminal. Un paquet construit pour un autre modèle est refusé.';
+
+  @override
+  String get boardInstallModelRequired => 'Choisissez le modèle de terminal.';
+
+  @override
+  String boardInstallNetworkName(String number) {
+    return 'Réseau $number';
+  }
+
+  @override
+  String get boardInstallNetworkNameBad =>
+      'Un nom de réseau fait de 1 à 32 octets, sur une ligne.';
+
+  @override
+  String boardInstallNetworkPassword(String number) {
+    return 'Mot de passe du réseau $number';
+  }
+
+  @override
+  String get boardInstallNetworkPasswordBad =>
+      'Un mot de passe Wi-Fi fait au plus 64 octets, sur une ligne.';
+
+  @override
+  String get boardInstallNetworks =>
+      'Réseaux Wi-Fi, dans l\'ordre où le terminal les essaie';
+
+  @override
+  String get boardInstallNoAnswer =>
+      'Le terminal n\'a pas répondu. Vérifiez le câble ; sur certains terminaux, maintenez BOOT en le branchant.';
+
+  @override
+  String get boardInstallNoNetwork => 'Indiquez au moins un réseau Wi-Fi.';
+
+  @override
+  String get boardInstallNoServer =>
+      'L\'adresse de votre installation n\'est pas encore connue : connectez-vous d\'abord.';
+
+  @override
+  String get boardInstallOpen => 'Installer sur un terminal';
+
+  @override
+  String get boardInstallOverlap =>
+      'Ce paquet ne laisse pas de place aux réglages du terminal. Rien n\'a été écrit.';
+
+  @override
+  String boardInstallPackage(String version, String model) {
+    return 'Micrologiciel $version pour $model';
+  }
+
+  @override
+  String get boardInstallPackageRequired =>
+      'Choisissez les fichiers du paquet.';
+
+  @override
+  String get boardInstallPick => 'Choisir les fichiers du paquet';
+
+  @override
+  String get boardInstallPickHelper =>
+      'install.json et les images qu\'il nomme, tels que la compilation du micrologiciel les emballe.';
+
+  @override
+  String get boardInstallRefusedImageChanged =>
+      'Une image ne correspond pas à ce qu\'annonce le paquet. Rien n\'a été écrit : reprenez le paquet.';
+
+  @override
+  String boardInstallRefusedImageMissing(String file) {
+    return 'Le paquet nomme $file, qui n\'a pas été choisi avec lui.';
+  }
+
+  @override
+  String get boardInstallRefusedOtherBoard =>
+      'Ce paquet est construit pour un autre modèle de terminal. Rien n\'a été écrit.';
+
+  @override
+  String get boardInstallRefusedOtherChip =>
+      'La puce du terminal n\'est pas celle pour laquelle ce paquet est construit. Rien n\'a été écrit.';
+
+  @override
+  String get boardInstallRefusedUnreadable =>
+      'Ces fichiers ne sont pas un paquet de micrologiciel : install.json manque ou est illisible.';
+
+  @override
+  String get boardInstallRole => 'Usage';
+
+  @override
+  String get boardInstallRoleAuto => 'Choisi plus tard dans Appareils';
+
+  @override
+  String get boardInstallRoleRoll => 'Rouleau de tickets';
+
+  @override
+  String get boardInstallRoleSeat => 'Affichage de place';
+
+  @override
+  String get boardInstallRoleTag => 'Étiquette de prix';
+
+  @override
+  String boardInstallServer(String server) {
+    return 'Le terminal joindra $server.';
+  }
+
+  @override
+  String get boardInstallServerBad =>
+      'Un terminal ne joint qu\'une adresse https simple ; celle de cette installation n\'en est pas une.';
+
+  @override
+  String get boardInstallStart => 'Installer';
+
+  @override
+  String get boardInstallStepChecking =>
+      'Vérification du paquet par rapport au terminal…';
+
+  @override
+  String get boardInstallStepConnecting =>
+      'Passage du terminal en mode téléchargement…';
+
+  @override
+  String get boardInstallStepDone =>
+      'Installé. Le terminal redémarre avec son nouveau micrologiciel et ses réglages.';
+
+  @override
+  String get boardInstallStepRestarting => 'Redémarrage du terminal…';
+
+  @override
+  String boardInstallStepWriting(String percent) {
+    return 'Écriture : $percent';
+  }
+
+  @override
+  String get boardInstallVerifyFailed =>
+      'Ce qui a été écrit ne s\'est pas relu à l\'identique : le terminal n\'a pas été redémarré dessus. Réessayez.';
+
+  @override
   String get bookAccountAdd => 'Ajouter un compte';
 
   @override
@@ -43964,6 +44122,48 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stockChainUnavailable =>
       'Un document que vous ne pouvez pas consulter';
+
+  @override
+  String get stockColAccuracy => 'Exactitude';
+
+  @override
+  String get stockColCause => 'Perte';
+
+  @override
+  String get stockColCount => 'Comptage';
+
+  @override
+  String get stockColExpires => 'Péremption';
+
+  @override
+  String get stockColGoods => 'Marchandises';
+
+  @override
+  String get stockColLabel => 'Étiquette';
+
+  @override
+  String get stockColLastCounted => 'Dernier comptage';
+
+  @override
+  String get stockColLoaded => 'Chargé le';
+
+  @override
+  String get stockColLot => 'Lot ou pièce';
+
+  @override
+  String get stockColPlan => 'Quoi et quand';
+
+  @override
+  String get stockColRoute => 'Trajet';
+
+  @override
+  String get stockColSettings => 'Réglages';
+
+  @override
+  String get stockColState => 'État';
+
+  @override
+  String get stockColWhere => 'Emplacement et lot';
 
   @override
   String get stockCostLabel => 'Coût par unité';

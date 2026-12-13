@@ -54,6 +54,11 @@ typedef _RwD = int Function(int fd, Pointer<Uint8> buf, int n);
 // fcntl is variadic: its third argument must be passed as one (on arm64 a variadic argument goes on the stack)
 typedef _FcntlC = Int32 Function(Int32 fd, Int32 cmd, VarArgs<(Int32,)> arg);
 typedef _FcntlD = int Function(int fd, int cmd, int arg);
+// ioctl is variadic too: its argument, a pointer, is passed as one
+typedef _IoctlC = Int32 Function(Int32 fd, UnsignedLong request, VarArgs<(Pointer<Uint8>,)> arg);
+typedef _IoctlD = int Function(int fd, int request, Pointer<Uint8> arg);
+typedef _SpeedC = Int32 Function(Pointer<Uint8> attrs, UnsignedLong speed);
+typedef _SpeedD = int Function(Pointer<Uint8> attrs, int speed);
 typedef _CloseC = Int32 Function(Int32 fd);
 typedef _CloseD = int Function(int fd);
 typedef _ErrnoC = Pointer<Int32> Function();
@@ -75,6 +80,8 @@ class PosixLibc {
       _write = l.lookupFunction<_RwC, _RwD>('write'),
       _close = l.lookupFunction<_CloseC, _CloseD>('close'),
       _fcntl = l.lookupFunction<_FcntlC, _FcntlD>('fcntl'),
+      _ioctl = l.lookupFunction<_IoctlC, _IoctlD>('ioctl'),
+      _cfsetspeed = l.lookupFunction<_SpeedC, _SpeedD>('cfsetspeed'),
       _malloc = l.lookupFunction<_MallocC, _MallocD>('malloc'),
       _free = l.lookupFunction<_FreeC, _FreeD>('free'),
       _errno = Platform.isMacOS
@@ -91,6 +98,8 @@ class PosixLibc {
   final _RwD _write;
   final _CloseD _close;
   final _FcntlD _fcntl;
+  final _IoctlD _ioctl;
+  final _SpeedD _cfsetspeed;
   final _MallocD _malloc;
   final _FreeD _free;
   final _ErrnoD _errno;
@@ -126,6 +135,43 @@ class PosixLibc {
     if (flags < 0 || _fcntl(fd, 4, flags | _nonBlock) < 0) return false;
     // read back: a read on a blocking descriptor would hold the isolate, where no timeout can end it
     return (_fcntl(fd, 3, 0) & _nonBlock) != 0;
+  }
+
+  /// #4466 -- sets ([on]) or clears the modem lines [bits] (`TIOCMBIS`/`TIOCMBIC`). False when refused.
+  bool modemBits(int fd, int bits, {required bool on}) {
+    final arg = malloc(8);
+    try {
+      arg.cast<Int32>().value = bits;
+      final request = Platform.isMacOS ? (on ? 0x8004746c : 0x8004746b) : (on ? 0x5416 : 0x5417);
+      return _ioctl(fd, request, arg) == 0;
+    } finally {
+      free(arg);
+    }
+  }
+
+  /// `TIOCM_DTR` and `TIOCM_RTS`, the same on macOS and Linux.
+  static const int dtrBit = 0x002, rtsBit = 0x004;
+
+  /// #4466 -- the port's speed. macOS takes any speed through `IOSSIOSPEED`; Linux one of its `B` constants. False when
+  /// refused or not one Linux names.
+  bool setSpeed(int fd, int baud) {
+    if (Platform.isMacOS) {
+      final arg = malloc(8);
+      try {
+        arg.cast<Uint64>().value = baud;
+        return _ioctl(fd, 0x80085402, arg) == 0;
+      } finally {
+        free(arg);
+      }
+    }
+    final code = const {9600: 0x000d, 19200: 0x000e, 38400: 0x000f, 57600: 0x1001, 115200: 0x1002, 230400: 0x1003, 460800: 0x1004, 921600: 0x1007}[baud];
+    if (code == null) return false;
+    final attrs = malloc(256);
+    try {
+      return tcgetattr(fd, attrs) == 0 && _cfsetspeed(attrs, code) == 0 && tcsetattr(fd, 0, attrs) == 0;
+    } finally {
+      free(attrs);
+    }
   }
 
   int get _nonBlock => Platform.isMacOS ? 0x0004 : 0x800;
@@ -172,7 +218,7 @@ class PosixSerialPorts implements UsbSerialPorts {
 
 /// One port opened raw: termios' `cfmakeraw`, so no byte is translated, echoed or taken as a signal.
 @visibleForTesting
-class PosixSerialPort implements UsbSerialPort {
+class PosixSerialPort implements UsbSerialPort, UsbSerialLines {
   PosixSerialPort._(this.path, this._fd) {
     _poll = Timer.periodic(const Duration(milliseconds: 10), (_) => _drain());
   }
@@ -236,6 +282,24 @@ class PosixSerialPort implements UsbSerialPort {
     } finally {
       c.free(buf);
     }
+  }
+
+  /// #4466 -- the control lines: what puts an ESP32 in its download mode and restarts it.
+  @override
+  void setSignals({required bool dtr, required bool rts}) {
+    if (_fd < 0) throw StateError('the port is closed');
+    final c = PosixLibc.instance;
+    if (!c.modemBits(_fd, PosixLibc.dtrBit, on: dtr) || !c.modemBits(_fd, PosixLibc.rtsBit, on: rts)) {
+      throw FileSystemException('the control lines cannot be set (errno ${c.errno})', path);
+    }
+  }
+
+  /// #4466 -- the port's speed.
+  @override
+  void setBaudRate(int baud) {
+    if (_fd < 0) throw StateError('the port is closed');
+    final c = PosixLibc.instance;
+    if (!c.setSpeed(_fd, baud)) throw FileSystemException('the speed $baud cannot be set (errno ${c.errno})', path);
   }
 
   @override

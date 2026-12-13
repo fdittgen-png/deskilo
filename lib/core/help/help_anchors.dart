@@ -279,6 +279,9 @@ abstract final class HelpAnchor {
 
   /// #4466 — Settings › Devices: a till board connected by its QR code or its typed code.
   static const settingsDevices = 'user.workspace.settings.devices';
+
+  /// #4466 — Settings › Devices: a board on this computer's cable installed from the app.
+  static const settingsDevicesInstall = 'user.workspace.settings.devices-install';
   /// #4485 — the Master data page and its groups.
   static const masterData = 'user.workspace.settings.master-data';
   static const settingsPrivacyRecords = 'user.workspace.settings.privacy-records'; // #4534
