@@ -11,7 +11,6 @@
   "customerLinksColumnRequest": "Richiesta",
   "customerLinksColumnAsked": "Richiesto il",
   "customerLinksColumnCode": "Codice",
-  "taxRefColumnValue": "Valore",
   "taxRefColumnKey": "Chiave",
   "sitesEmpty": "Ancora nessuna sede: l’indirizzo dello spazio è l’unico."
 }

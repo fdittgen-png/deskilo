@@ -17,6 +17,8 @@ import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_setting_seed.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/seed/demo_practice_seed.dart';
+import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/core/navigation/navigation_style.dart';
 import 'package:deskilo/features/money/presentation/widgets/carnets_editor.dart';
 import 'package:deskilo/features/money/presentation/widgets/member_carnet_tile.dart';
@@ -124,7 +126,9 @@ void main() {
     router.go('/invoice-register');
     await tester.pumpAndSettle();
     expect(find.text(mine.memberName), findsWidgets);
-    expect(find.text('13/05/2026'), findsWidgets);
+    // the register writes the day in the business's own format (its date shape), whatever that spells
+    final day = appFormatOf(tester.element(find.byType(Scaffold).first)).dates(DateShape.date).format(DateTime(2026, 5, 13));
+    expect(find.text(day), findsWidgets);
     expect(_placeWordsShown(tester), isEmpty);
   });
 

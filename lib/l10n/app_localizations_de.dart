@@ -28322,9 +28322,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get numberSequenceJournalMember => 'Mitglieder';
 
   @override
-  String get numberSequenceJournalOrder => 'Kundenaufträge';
-
-  @override
   String get numberSequenceJournalQuote => 'Angebote';
 
   @override
@@ -44493,9 +44490,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockPlaceCode => 'Code des Lagerorts';
 
   @override
-  String get stockPlaceCustomer => 'Kunde';
-
-  @override
   String get stockPlaceEditTitle => 'Lagerort';
 
   @override
@@ -44561,9 +44555,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockPlaceRoleReserve => 'Reserve (Lagerbestand)';
-
-  @override
-  String get stockPlaceSupplier => 'Lieferant';
 
   @override
   String get stockPlaceVirtual => 'Vom System geführt';
@@ -48303,9 +48294,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get taxRefColumnKey => 'Schlüssel';
-
-  @override
-  String get taxRefColumnValue => 'Wert';
 
   @override
   String get taxRefComponents =>

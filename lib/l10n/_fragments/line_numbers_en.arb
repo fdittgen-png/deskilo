@@ -5,7 +5,7 @@
   },
   "lineNumberMoveUp": "Move line {number} up",
   "@lineNumberMoveUp": {
-    "description": "#4996 tooltip of the move-up control of a line",
+    "description": "#4996 tooltip of the move-up control of a line; number arrives formatted",
     "placeholders": {
       "number": {
         "type": "String"
@@ -14,7 +14,7 @@
   },
   "lineNumberMoveDown": "Move line {number} down",
   "@lineNumberMoveDown": {
-    "description": "#4996 tooltip of the move-down control of a line",
+    "description": "#4996 tooltip of the move-down control of a line; number arrives formatted",
     "placeholders": {
       "number": {
         "type": "String"

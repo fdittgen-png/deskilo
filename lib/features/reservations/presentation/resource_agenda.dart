@@ -44,12 +44,14 @@ class ResourceAgenda extends ConsumerWidget {
     ));
     if (compact) {
       return IconButton(
+        key: const ValueKey('resource-agenda-open'),
         tooltip: 'Resource reservations',
         onPressed: open,
         icon: const Icon(Icons.meeting_room_outlined),
       );
     }
     return TextButton.icon(
+      key: const ValueKey('resource-agenda-open-wide'),
       onPressed: open,
       icon: const Icon(Icons.meeting_room_outlined),
       label: const Text('Reservations & classes'),
@@ -182,6 +184,7 @@ class _PanelState extends ConsumerState<_Panel> {
   List<Widget> _choice(_Places places, DateTime day, String date, {required bool sessions, required bool timetable}) => [
     ListTile(title: Text('Resource agenda · ${dayKeyOf(day)}'), trailing: const CloseButton()),
     DropdownButtonFormField<String>(
+      key: const ValueKey('resource-agenda-resource'),
       isExpanded: true,
       initialValue: places.names.containsKey(id) ? id : '',
       decoration: const InputDecoration(labelText: 'Place or class room'),
@@ -195,13 +198,22 @@ class _PanelState extends ConsumerState<_Panel> {
       spacing: AppSpacing.sm,
       children: [
         FilledButton(
+          key: const ValueKey('resource-agenda-go'),
           onPressed: id != null && places.target(id) == null ? null : () => _reserve(places, date),
           child: const Text('Reserve'),
         ),
         if (sessions)
-          TextButton(onPressed: () => _jump('${Routes.sessionBooking}?day=$date'), child: const Text('Classes')),
+          TextButton(
+            key: const ValueKey('resource-agenda-classes'),
+            onPressed: () => _jump('${Routes.sessionBooking}?day=$date'),
+            child: const Text('Classes'),
+          ),
         if (sessions && timetable)
-          TextButton(onPressed: () => _jump(Routes.sessionTimetable), child: const Text('Timetable')),
+          TextButton(
+            key: const ValueKey('resource-agenda-timetable'),
+            onPressed: () => _jump(Routes.sessionTimetable),
+            child: const Text('Timetable'),
+          ),
       ],
     ),
   ];
@@ -211,6 +223,7 @@ class _PanelState extends ConsumerState<_Panel> {
       final place = b.seatId ?? b.deskId ?? b.officeId ?? b.levelId;
       if (!b.held || !places.matches(id, place)) continue;
       yield ListTile(
+        key: ValueKey('resource-agenda-booking-${b.id}'),
         leading: const Icon(Icons.event_seat_outlined),
         title: Text(places.names[place] ?? 'Booking'),
         subtitle: Text('${time(b.startsAt)} – ${time(b.endsAt)}'),
@@ -225,6 +238,7 @@ class _PanelState extends ConsumerState<_Panel> {
         continue;
       }
       yield ListTile(
+        key: ValueKey('resource-agenda-session-${s.id}'),
         leading: const Icon(Icons.groups_outlined),
         title: Text(s.serviceName),
         subtitle: Text('${time(s.startsAt)} – ${time(s.endsAt)} · ${places.names[s.roomId] ?? "—"}'),
@@ -240,6 +254,7 @@ class _PanelState extends ConsumerState<_Panel> {
       );
       if (!places.matches(id, span.placeId) || planned) continue;
       yield ListTile(
+        key: ValueKey('resource-agenda-span-${span.placeId}-${span.startsAt.toIso8601String()}'),
         leading: const Icon(Icons.groups_outlined),
         title: Text(span.title),
         subtitle: Text('${time(span.startsAt)} – ${time(span.endsAt)} · ${places.names[span.placeId] ?? "—"}'),

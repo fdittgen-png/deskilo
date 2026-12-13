@@ -15988,10 +15988,6 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
-  "numberSequenceJournalOrder": "Commandes clients",
-  "@numberSequenceJournalOrder": {
-    "description": "#4996 number sequences: the series of sales orders"
-  },
   "numberSequenceJournalQuote": "Devis",
   "@numberSequenceJournalQuote": {
     "description": "#4996 number sequences: the series of quotations"
@@ -25360,7 +25356,6 @@
   "@stockPlaceCode": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockPlaceCustomer": "Client",
   "stockPlaceEditTitle": "Emplacement",
   "@stockPlaceEditTitle": {
     "description": "#4169 the stock editors: a label or message"
@@ -25410,7 +25405,6 @@
   "stockPlaceRoleNone": "Non précisé",
   "stockPlaceRolePicking": "Prélèvement (en rayon)",
   "stockPlaceRoleReserve": "Réserve (surstock)",
-  "stockPlaceSupplier": "Fournisseur",
   "stockPlaceVirtual": "Tenu par le système",
   "@stockPlaceVirtual": {
     "description": "#4169 the stock editors: a label or message"
@@ -27556,7 +27550,6 @@
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },
   "taxRefColumnKey": "Clé",
-  "taxRefColumnValue": "Valeur",
   "taxRefComponents": "Juridictions, une par ligne : niveau, nom, pourcentage (niveau : state, county, city ou district)",
   "@taxRefComponents": {
     "description": "#2362 sales tax: taxRefComponents"

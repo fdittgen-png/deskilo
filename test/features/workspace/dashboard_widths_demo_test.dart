@@ -213,9 +213,12 @@ void main() {
       expect(grids, findsWidgets, reason: 'the Demo owner reads figures');
       for (final e in grids.evaluate()) {
         final grid = find.byWidget(e.widget);
+        // #4935 -- from the large window class the figures take two thirds beside what needs the person
+        final full = _gridWidth(width, AppSpacing.screenGutter);
+        final expected = WindowClass.ofWidth(width).atLeast(WindowClass.large) ? (full - AppSpacing.lg) * 2 / 3 : full;
         expect(
           tester.getSize(grid).width,
-          _gridWidth(width, AppSpacing.screenGutter),
+          moreOrLessEquals(expected, epsilon: 0.01),
           reason: '${_keyOf(e.widget)} at $width',
         );
         expect(
