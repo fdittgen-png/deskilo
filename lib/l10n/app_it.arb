@@ -20847,6 +20847,8 @@
   "reserveFullDayChip": "Giornata intera",
   "reserveLegendSheetTitle": "Cosa significano i colori",
   "reserveLegendTooltip": "Legenda dei colori",
+  "reserveLocateFailed": "Non è stato possibile caricare la pianta per mostrare questo posto. Riprovi.",
+  "reserveLocateNotOnPlan": "Questo posto non è più sulla pianta, quindi non può essere mostrato.",
   "reserveMeetingRoom": "Sala riunioni",
   "@reserveMeetingRoom": {
     "description": "#2631 resource_reserve: reserveMeetingRoom"

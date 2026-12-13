@@ -36588,6 +36588,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reserveLegendTooltip => 'Légende des couleurs';
 
   @override
+  String get reserveLocateFailed =>
+      'Le plan n\'a pas pu être chargé pour afficher cette place. Réessayez.';
+
+  @override
+  String get reserveLocateNotOnPlan =>
+      'Cette place ne figure plus sur le plan : elle ne peut pas être affichée.';
+
+  @override
   String get reserveMeetingRoom => 'Salle de réunion';
 
   @override

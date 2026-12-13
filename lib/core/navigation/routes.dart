@@ -12,6 +12,8 @@
 // interpolated. A query a page reads (`?tab=`, `?join=`) is part of the
 // symbol.
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
+
 /// The locations the app opens, by name.
 /// #4418 -- the id a quote's editor is opened with for a quote not yet made (`Routes.moneyQuoteNew`).
 const newQuoteId = 'new';
@@ -32,6 +34,9 @@ abstract final class Routes {
   static const badgeKiosks = '/badge-kiosks';
   static const bi = '/bi';
   static const billing = '/billing';
+  static const calendar = '/calendar';
+  /// #3636 -- the calendar on its sessions board (the planner of the classes).
+  static const calendarSessions = '/calendar?board=sessions';
   static const connections = '/connections';
   static const consentReview = '/consent?review=1';
   static const databaseAssistantApprovals = '/database/assistant-approvals';
@@ -186,6 +191,8 @@ abstract final class Routes {
   static String moneyOrderEdit(String id) => '/money/orders/$id/edit';
   static String moneyQuote(String id) => '/money/quotes/$id';
   static String moneyQuoteEdit(String id) => '/money/quotes/$id/edit';
+  /// #3636 -- the calendar's sessions board on [day].
+  static String calendarSessionsOn(DateTime day) => '/calendar?day=${isoDay(day)}&board=sessions';
   static String sessionRosterOf(String sessionId) => '/sessions/roster/$sessionId';
   static String reservation(String id) => '/res/$id';
   static String setupStep(String id) => '/setup/step/$id';

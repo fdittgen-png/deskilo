@@ -57708,6 +57708,18 @@ abstract class AppLocalizations {
   /// **'Colour legend'**
   String get reserveLegendTooltip;
 
+  /// Shown when the plan could not be read to show the place a "show on plan" jump names.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan could not be loaded to show this place. Try again.'**
+  String get reserveLocateFailed;
+
+  /// Shown when a "show on plan" jump names a place the plan no longer holds.
+  ///
+  /// In en, this message translates to:
+  /// **'This place is no longer on the plan, so it cannot be shown.'**
+  String get reserveLocateNotOnPlan;
+
   /// #2631 resource_reserve: reserveMeetingRoom
   ///
   /// In en, this message translates to:

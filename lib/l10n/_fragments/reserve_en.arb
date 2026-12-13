@@ -257,6 +257,14 @@
   "@bookingGateBlocked": {
     "description": "Shown as the text in booking sheet (reservations), and 2 other places."
   },
+  "reserveLocateNotOnPlan": "This place is no longer on the plan, so it cannot be shown.",
+  "@reserveLocateNotOnPlan": {
+    "description": "Shown when a \"show on plan\" jump names a place the plan no longer holds."
+  },
+  "reserveLocateFailed": "The plan could not be loaded to show this place. Try again.",
+  "@reserveLocateFailed": {
+    "description": "Shown when the plan could not be read to show the place a \"show on plan\" jump names."
+  },
   "reserveAvailabilityUnavailable": "Availability could not be loaded completely, so no seat is shown as free. Retry to see it.",
   "@reserveAvailabilityUnavailable": {
     "description": "Shown as the text in availability unavailable banner (core)."

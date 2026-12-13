@@ -36160,6 +36160,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reserveLegendTooltip => 'Colour legend';
 
   @override
+  String get reserveLocateFailed =>
+      'The plan could not be loaded to show this place. Try again.';
+
+  @override
+  String get reserveLocateNotOnPlan =>
+      'This place is no longer on the plan, so it cannot be shown.';
+
+  @override
   String get reserveMeetingRoom => 'Meeting room';
 
   @override

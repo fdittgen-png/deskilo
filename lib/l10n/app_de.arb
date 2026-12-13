@@ -20847,6 +20847,8 @@
   "reserveFullDayChip": "Ganzer Tag",
   "reserveLegendSheetTitle": "Was die Farben bedeuten",
   "reserveLegendTooltip": "Farblegende",
+  "reserveLocateFailed": "Der Plan konnte nicht geladen werden, um diesen Platz zu zeigen. Erneut versuchen.",
+  "reserveLocateNotOnPlan": "Dieser Platz ist nicht mehr im Plan und kann daher nicht angezeigt werden.",
   "reserveMeetingRoom": "Besprechungsraum",
   "@reserveMeetingRoom": {
     "description": "#2631 resource_reserve: reserveMeetingRoom"

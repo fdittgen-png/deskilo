@@ -26,7 +26,6 @@ import '../../providers/default_period_controller.dart';
 import '../../providers/reservation_providers.dart';
 import '../booking_gate_scope.dart';
 import '../reserve_seat_actions.dart';
-import '../resource_agenda.dart';
 import '../widgets/booking_sheet.dart';
 import '../widgets/reservation_detail_sheet.dart';
 import '../widgets/reserve_canvas.dart';
@@ -58,9 +57,12 @@ import 'reserve_window_rules.dart';
 /// (#2494); the header and the views are widgets reading them through
 /// [ReserveHubHost], the window arithmetic is [ReserveWindowRules].
 class ReserveScreen extends ConsumerStatefulWidget {
-  const ReserveScreen({super.key, this.initialDay, this.resource});
+  const ReserveScreen({super.key, this.initialDay, this.resource, this.agenda});
   final DateTime? initialDay;
   final String? resource;
+
+  /// The day's resource agenda opened on a resource, given by the app: reservations does not import sessions.
+  final Widget Function(DateTime day, String? resource)? agenda;
 
   @override
   ConsumerState<ReserveScreen> createState() => _ReserveScreenState();
@@ -327,8 +329,10 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
       }
     } on Object catch (e, st) {
       TraceLogger.instance.error('reserve', 'Resource location failed', error: e, stackTrace: st);
+      if (mounted) AppSnack.error(context, context.l10n.reserveLocateFailed);
+      return;
     }
-    if (mounted) AppSnack.error(context, context.l10n.workspaceGenericError);
+    if (mounted) AppSnack.error(context, context.l10n.reserveLocateNotOnPlan);
   }
 
   void _applyFocus(PlanFocus focus) {
@@ -476,7 +480,7 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
       header: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          ResourceAgenda(_selectedDay, resource: widget.resource),
+          ?widget.agenda?.call(_selectedDay, widget.resource),
           header,
         ],
       ),

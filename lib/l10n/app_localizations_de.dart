@@ -36540,6 +36540,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reserveLegendTooltip => 'Farblegende';
 
   @override
+  String get reserveLocateFailed =>
+      'Der Plan konnte nicht geladen werden, um diesen Platz zu zeigen. Erneut versuchen.';
+
+  @override
+  String get reserveLocateNotOnPlan =>
+      'Dieser Platz ist nicht mehr im Plan und kann daher nicht angezeigt werden.';
+
+  @override
   String get reserveMeetingRoom => 'Besprechungsraum';
 
   @override

@@ -36476,6 +36476,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reserveLegendTooltip => 'Legenda dei colori';
 
   @override
+  String get reserveLocateFailed =>
+      'Non è stato possibile caricare la pianta per mostrare questo posto. Riprovi.';
+
+  @override
+  String get reserveLocateNotOnPlan =>
+      'Questo posto non è più sulla pianta, quindi non può essere mostrato.';
+
+  @override
   String get reserveMeetingRoom => 'Sala riunioni';
 
   @override

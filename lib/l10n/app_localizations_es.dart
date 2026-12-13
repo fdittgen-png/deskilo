@@ -36433,6 +36433,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reserveLegendTooltip => 'Leyenda de colores';
 
   @override
+  String get reserveLocateFailed =>
+      'No se pudo cargar el plano para mostrar este puesto. Reintente.';
+
+  @override
+  String get reserveLocateNotOnPlan =>
+      'Este puesto ya no está en el plano, así que no se puede mostrar.';
+
+  @override
   String get reserveMeetingRoom => 'Sala de reuniones';
 
   @override

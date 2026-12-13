@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo/features/reservations/presentation/resource_agenda.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -55,7 +54,10 @@ import 'calendar_hub/calendar_step_bar.dart';
 /// exactly what the server allows for THAT member; a kind the server declines comes back LOCKED and is shown as
 /// such (#719).
 class CalendarHubScreen extends ConsumerStatefulWidget {
-  const CalendarHubScreen({super.key, this.deskAlerts, this.deskDay, this.onDeskDay, this.projectsFor});
+  const CalendarHubScreen({super.key, this.deskAlerts, this.deskDay, this.onDeskDay, this.projectsFor, this.agendaFor});
+
+  /// The day's resource agenda, given by the app: the calendar does not import it.
+  final Widget Function(DateTime day)? agendaFor;
 
   /// The way to the projects under a day, given by the app: the calendar does not import them.
   final Widget Function(DateTime day)? projectsFor;
@@ -327,7 +329,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
         body: ControlsFeedBody(feed: feed, controls: [
           const HelpHint(HelpHintId.calendar),
           _decisions(alertsOffered), // #1306, #4055
-          Wrap(children: [ResourceAgenda(_from), ?widget.projectsFor?.call(_from)]),
+          Wrap(children: [?widget.agendaFor?.call(_from), ?widget.projectsFor?.call(_from)]),
           _plainSelector(),
           chips,
         ]),
@@ -338,7 +340,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
     final selector = Column(mainAxisSize: MainAxisSize.min, children: [
       ?viewBar,
       Wrap(children: [
-        ResourceAgenda(_selection.anchor),
+        ?widget.agendaFor?.call(_selection.anchor),
         // the button gates itself: the right to issue invoices where standalone invoicing is on
         ?widget.projectsFor?.call(_selection.anchor),
       ]),

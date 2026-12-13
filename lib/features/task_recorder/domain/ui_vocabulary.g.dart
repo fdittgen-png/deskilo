@@ -16671,6 +16671,8 @@ const Set<String> uiLabelKeys = {
   'reserveFullDayChip',
   'reserveLegendSheetTitle',
   'reserveLegendTooltip',
+  'reserveLocateFailed',
+  'reserveLocateNotOnPlan',
   'reserveMeetingRoom',
   'reserveMonthView',
   'reserveParkingAccessible',
