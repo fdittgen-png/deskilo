@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // A Demo approver recovers, reads an exact foreign rate and decides the bill.
 import 'package:deskilo/core/demo/data/purchase_approval_reads.dart';
-import 'package:deskilo/core/demo/seed/demo_purchase_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_city_purchase_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_trade_city_seed.dart';
 import 'package:deskilo/features/money/domain/purchase_approval_reads.dart';
 import 'package:deskilo/features/money/presentation/screens/purchase_approvals_screen.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
@@ -41,28 +42,29 @@ void main() {
     tester.view.physicalSize = const Size(900, 1800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final demo = seedDemoPurchasing(DateTime(2026, 11, 2));
+    // #4819 -- the reference business is single-currency: the foreign bill waiting for approval is Zurich's
+    final demo = tradeCityPurchasing(demoZurich, DateTime(2026, 11, 2), actor: () => 'member-1');
     await tester.pumpWidget(ProviderScope(
       overrides: [
         purchaseApprovalAccessProvider.overrideWith((ref, id) => true),
         purchaseRepositoryProvider.overrideWithValue(demo.purchases),
-        purchaseApprovalReadsProvider.overrideWithValue(_RetryApprovalReads(FakePurchaseApprovalReads(demo.purchases))),
+        purchaseApprovalReadsProvider.overrideWithValue(_RetryApprovalReads(FakePurchaseApprovalReads(demo.purchases, allowedWorkspaceId: demoZurichSpaceId, spaceCurrency: 'CHF'))),
       ],
       child: const MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(body: PurchaseApprovalsView(workspaceId: 'ws-1')),
+        home: Scaffold(body: PurchaseApprovalsView(workspaceId: demoZurichSpaceId)),
       ),
     ));
     await tester.pumpAndSettle();
-    final row = _approval('demo-bill-approval-fx');
+    final row = _approval('ch-bill-abroad');
     expect(row, findsOneWidget);
     await tester.tap(row);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('approval-detail-retry')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('approval-detail-retry')));
     await tester.pumpAndSettle();
-    expect(find.textContaining('1 CHF = 1.0456789012 EUR'), findsOneWidget);
+    expect(find.textContaining('1 EUR = 0.9383 CHF'), findsOneWidget);
     expect(find.byKey(const ValueKey('purchase-fx-edit')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('purchase-approve')));
     await tester.pumpAndSettle();

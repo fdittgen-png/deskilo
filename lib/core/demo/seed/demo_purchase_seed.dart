@@ -58,7 +58,6 @@ DemoPurchasing seedDemoPurchasing(
   seedDemoInbox(inbox, today);
   seedDemoBills(purchases, today);
   seedDemoPurchaseApproval(purchases, today, demoPurchaseSuppliers[2]);
-  seedDemoForeignBill(purchases, today);
   seedDemoReimbursedReceipt(purchases, today);
   seedDemoPurchaseHistory(purchases, now);
   return DemoPurchasing(suppliers: suppliers, inbox: inbox, purchases: purchases);
