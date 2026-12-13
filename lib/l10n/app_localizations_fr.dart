@@ -7854,9 +7854,9 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count demi-journées restantes',
-      one: '1 demi-journée restante',
-      zero: 'Plus de demi-journée',
+      other: '$count demi-journées de carnet restantes',
+      one: '1 demi-journée de carnet restante',
+      zero: 'Plus de demi-journée de carnet',
     );
     return '$_temp0';
   }
@@ -51232,6 +51232,18 @@ class AppLocalizationsFr extends AppLocalizations {
       other: '$count demi-journées restantes dans votre forfait ce mois-ci',
       one: '1 demi-journée restante dans votre forfait ce mois-ci',
       zero: 'Plus aucune demi-journée dans votre forfait ce mois-ci',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String uxBookingAllowanceLeftOfMember(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count demi-journées restantes dans le forfait ce mois-ci',
+      one: '1 demi-journée restante dans le forfait ce mois-ci',
+      zero: 'Plus aucune demi-journée dans le forfait ce mois-ci',
     );
     return '$_temp0';
   }

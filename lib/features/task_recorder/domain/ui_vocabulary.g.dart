@@ -3085,6 +3085,7 @@ const Set<String> uiKeys = {
   'member-admin-actions-cancel-2',
   'member-admin-actions-reservation-limit-none',
   'member-admin-actions-save',
+  'member-allowance-left',
   'member-bookings',
   'member-bookings-none',
   'member-carnets',
