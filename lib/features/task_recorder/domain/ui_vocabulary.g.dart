@@ -2584,6 +2584,7 @@ const Set<String> uiKeys = {
   'invoicing-summary',
   'invoicing-summary-month',
   'invoicing-summary-review',
+  'invoicing-summary-unverified',
   'invoicing-todo',
   'invoicing-todo-selected',
   'invoicing-tools',

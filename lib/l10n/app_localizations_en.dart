@@ -21345,6 +21345,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicingActionRemind => 'Remind';
 
   @override
+  String invoicingAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count invoices await verification: what they still owe is not in these amounts.',
+      one:
+          '$count invoice awaits verification: what it still owes is not in these amounts.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingCaughtUp => 'You are all caught up.';
 
   @override

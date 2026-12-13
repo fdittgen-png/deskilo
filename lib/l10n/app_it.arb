@@ -12312,6 +12312,15 @@
   "@invoicingActionRemind": {
     "description": "#3587 a customer line's action: share a reminder"
   },
+  "invoicingAwaitingVerification": "{count, plural, one{{count} fattura in attesa di verifica: quanto resta da pagare non è compreso in questi importi.} other{{count} fatture in attesa di verifica: quanto resta da pagare non è compreso in questi importi.}}",
+  "@invoicingAwaitingVerification": {
+    "description": "Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invoicingCaughtUp": "È tutto in ordine.",
   "@invoicingCaughtUp": {
     "description": "#3587 To do without entries"
