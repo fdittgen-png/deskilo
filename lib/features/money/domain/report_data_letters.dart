@@ -98,7 +98,8 @@ Map<String, Object?> statementReportData(
     // #4892 — once an invoice covers the month, what it still owes (#4851).
     ...documentTotalData(currencyCode, currency,
         monthBalanceCents(statement.balanceCents, facts.settlement).abs()),
-    ...invoiceBalanceData(strings, currencyCode, facts.settlement?.balance),
+    // #4957 -- paid and credited of every document the balance counts.
+    ...invoiceBalanceData(strings, currencyCode, switch (facts.settlement) { final s? => monthBalanceOf(s), null => null }),
     'net_total': currency.formatMinor(statement.feeCents + statement.overageCents),
     'vat_total': currency.formatMinor(0),
     'charges': currency.formatMinor(statement.feeCents + statement.overageCents),

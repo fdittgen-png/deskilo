@@ -2642,18 +2642,6 @@
    "shows": "the permanent sidebar on a wide window"
   },
   {
-   "id": "user-start-what-is",
-   "lang": "fr",
-   "file": "user-start-what-is.fr.b8fa17aa9.jpg",
-   "parts": [],
-   "persona": "owner",
-   "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
-   "shows": "What you can do here, the roles an administrator holds"
-  },
-  {
    "id": "user-validation-auto-validate-admin",
    "lang": "fr",
    "file": "user-validation-auto-validate-admin.fr.b8fa17aa9.jpg",

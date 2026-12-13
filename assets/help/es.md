@@ -82,7 +82,7 @@ Usted quiere saber para qué sirve la app y qué puede hacer en ella. DesKilo re
 
 [Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-overview) · Explora Willow Yoga. Selecciona a Sam para ver su calendario personal y después Willow Yoga para ver qué gestiona el estudio.
 
-![](assets/help/images/user-start-what-is.es.b8fa17aa9.jpg)
+![](assets/help/images/user-roles-matrix.es.b8fa17aa9.jpg)
 
 Dentro de un espacio, lo que puede hacer depende de su rol. Los roles se suman: todos son miembros y los demás roles se añaden encima.
 

@@ -188,7 +188,7 @@ class MoneyMemberDocuments {
     // #4892 — once an invoice covers the month, the bill prints what it still owes.
     final settlement = settlementOfPeriod(statement.period, member.id,
         await _ref.read(invoicesProvider.future),
-        await _ref.read(invoiceMatchesProvider.future));
+        await _ref.read(invoiceMatchesProvider.future), currency: workspace.currencyCode);
     if (!context.mounted) return;
     final memberName =
         _ref.read(memberNamesProvider).value?[member.id] ?? '';

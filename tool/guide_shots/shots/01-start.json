@@ -1,27 +1,6 @@
 {
  "shots": [
   {
-   "id": "user-start-what-is",
-   "persona": "owner",
-   "view": "phone",
-   "shows": "What you can do here, the roles an administrator holds",
-   "full": false,
-   "steps": [
-    {
-     "click": "@demoPersonaOwner",
-     "wait": 3500
-    },
-    {
-     "click": "@demoPersonaMember",
-     "wait": 3500
-    },
-    {
-     "hash": "#/settings/what-you-can-do"
-    }
-   ],
-   "fresh": true
-  },
-  {
    "id": "user-start-account",
    "fresh": true,
    "persona": "owner",
