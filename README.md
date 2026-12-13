@@ -25,9 +25,9 @@
 
 **Me Space is personal.** Léa uses hers to book a class. Sam uses a separate Me Space to see teaching commitments and desk reservations across businesses. Each person has one calendar, and each business controls access to its own records.
 
-[![Willow Yoga runs a class. Léa books it, Sam teaches it and invoices the studio, and a vendor supplies mats.](docs/readme/network.svg)](docs/readme/network.html?raw=true)
+[![Willow Yoga runs a class. Léa books it, Sam teaches it and invoices the studio, and a vendor supplies mats.](docs/readme/network.svg)](https://deskilo-studio-network.lively-yak-9409.chatgpt.site)
 
-<img src="docs/readme/icon-network.svg" width="21" alt=""> &nbsp;**[Download the interactive 3D tour](docs/readme/network.html?raw=true)** · Open the file in a browser and select **Play tour**. Tap **Sam · Teacher** to see the network rebuild around Sam’s day. Then tap **Willow Yoga** to see the same class from the studio’s side. Works offline.
+<img src="docs/readme/icon-network.svg" width="21" alt=""> &nbsp;**[Download the interactive 3D tour](https://deskilo-studio-network.lively-yak-9409.chatgpt.site)** · Open the file in a browser and select **Play tour**. Tap **Sam · Teacher** to see the network rebuild around Sam’s day. Then tap **Willow Yoga** to see the same class from the studio’s side. Works offline.
 
 <img src="docs/readme/icon-plan.svg" width="21" alt=""> &nbsp; **One booking, two views**<br>
 Léa sees **Evening yoga · 18:00 · Confirmed** in Me Space. Willow sees **1 booked · 11 places left** in its workspace.
