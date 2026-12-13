@@ -7,12 +7,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../providers/stock_providers.dart';
-import 'stock_page_shell.dart';
 import 'stock_places_list.dart';
 
 class StockPlacesScreen extends ConsumerWidget {
@@ -26,11 +27,13 @@ class StockPlacesScreen extends ConsumerWidget {
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
     if (workspaceId == null) {
       // the bar and the wait for the open business, as on every stock page
-      return StockPageShell(
-        title: context.l10n.stockPlacesTitle,
-        anchor: MoneyHelpAnchor.moneyStockPlaces,
-        helpTopic: context.l10n.permModuleStock,
-        body: (_, _, _) => const LoadingView(),
+      return Scaffold(
+        appBar: pageBar(
+          context,
+          title: context.l10n.stockPlacesTitle,
+          actions: [HelpDot(context.l10n.permModuleStock, anchor: MoneyHelpAnchor.moneyStockPlaces)],
+        ),
+        body: const LoadingView(),
       );
     }
     return StockPlacesBody(

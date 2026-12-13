@@ -6,15 +6,21 @@
 // movements at their recorded lot costs, as of a cutoff and the time it was calculated, never a
 // posted stock-book balance and never a cost of goods. Seeing what goods cost needs the right to
 // manage purchases or to read the finances; a failed read can be asked again.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/ui/kit/dashboard_grid.dart';
+import '../../../core/ui/kit/master_list_page.dart';
+import '../../../core/ui/kit/page_bar.dart';
+import '../../../core/ui/kit/records_table.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -22,7 +28,6 @@ import '../domain/stock_page.dart';
 import '../domain/stock_trace.dart';
 import '../providers/stock_providers.dart';
 import 'stock_day.dart';
-import 'stock_page_shell.dart';
 import 'stock_read_failed.dart';
 
 class StockValueScreen extends ConsumerWidget {
@@ -33,24 +38,37 @@ class StockValueScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final held = ref.watch(myPermissionsProvider);
     final seesCost = held.contains(WorkspacePermission.viewFinances) || held.contains(WorkspacePermission.managePurchases);
-    return StockPageShell(
-      title: l10n.stockValueTitle,
-      anchor: MoneyHelpAnchor.moneyStockValue,
-      helpTopic: l10n.permModuleStock,
-      body: (context, ref, workspaceId) {
-        if (!seesCost) {
-          return Center(key: const ValueKey('stock-value-needs-right'), child: Padding(padding: const EdgeInsets.all(AppSpacing.md), child: Text(l10n.stockValueNeedsRight)));
-        }
-        final provider = stockValuationProvider(workspaceId);
-        return switch (ref.watch(provider)) {
-          AsyncLoading() => const LoadingView(),
-          AsyncError(:final error) => StockReadFailed(keyName: 'stock-value', error: error, onRetry: () => ref.invalidate(provider)),
-          AsyncData(:final value) => _Value(valuation: value, workspaceId: workspaceId),
-        };
-      },
+    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+    final Widget body;
+    if (workspaceId == null) {
+      body = const LoadingView();
+    } else if (!seesCost) {
+      body = Center(key: const ValueKey('stock-value-needs-right'), child: Text(l10n.stockValueNeedsRight));
+    } else {
+      final provider = stockValuationProvider(workspaceId);
+      body = StockRead<StockValuation>(
+        keyName: 'stock-value',
+        fills: true,
+        value: ref.watch(provider),
+        onRetry: () => ref.invalidate(provider),
+        data: (value) => _Value(valuation: value, workspaceId: workspaceId),
+      );
+    }
+    // #4795 slice 4 -- a dashboard: the known-cost figure as a tile, what it says of itself beside it, and the goods
+    // valued and unpriced in one table below
+    return Scaffold(
+      appBar: pageBar(
+        context,
+        title: l10n.stockValueTitle,
+        actions: [HelpDot(l10n.permModuleStock, anchor: MoneyHelpAnchor.moneyStockValue)],
+      ),
+      body: Padding(padding: AppSpacing.gutterAll, child: body),
     );
   }
 }
+
+/// One row of the stock value table: a valued lot, or goods whose cost is unknown (left out of the total).
+typedef StockValueRow = ({String key, String itemId, ExactQuantity quantity, int? valueMinor, bool noLot});
 
 class _Value extends ConsumerWidget {
   const _Value({required this.valuation, required this.workspaceId});
@@ -67,47 +85,89 @@ class _Value extends ConsumerWidget {
     final items = {for (final i in ref.watch(stockItemsProvider(workspaceId)).value ?? const <StockItem>[]) i.id: i}; // empty-ok: a name falls back to its id
     String name(String id) => items[id]?.name ?? id;
     String unit(String id) => items[id]?.unit ?? '';
-    final dates = appFormatOf(context).dates(DateShape.date);
+    final dates = fmt.dates(DateShape.date);
     String stamp(DateTime at) => dates.format(stockDayOf(ref, at));
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.md),
+    String quantity(StockValueRow g) => l10n.stockQuantityWithUnit(fmt.quantity(g.quantity), unit(g.itemId));
+    String worth(StockValueRow g) => switch (g.valueMinor) {
+      final minor? => money.formatMinor(minor),
+      null => g.noLot ? l10n.stockValueUncostedNoLot : l10n.stockValueUncostedNoCost,
+    };
+    final goods = <StockValueRow>[
+      for (final u in v.uncosted)
+        (key: 'stock-value-uncosted-${u.itemId}-${u.variantId ?? ''}', itemId: u.itemId, quantity: u.quantity, valueMinor: null, noLot: u.noLot),
+      for (final line in v.lines)
+        (key: 'stock-value-line-${line.lotId ?? line.itemId}', itemId: line.itemId, quantity: line.quantity, valueMinor: line.valueMinor, noLot: false),
+    ];
+    final small = Theme.of(context).textTheme.bodySmall;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.stockValueBasis, key: const ValueKey('stock-value-basis'), style: Theme.of(context).textTheme.bodySmall),
-        const SizedBox(height: AppSpacing.md),
-        Text(l10n.stockValueKnownTotal(money.formatMinor(v.knownTotalMinor)), key: const ValueKey('stock-value-total'), style: Theme.of(context).textTheme.headlineSmall),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          v.complete ? l10n.stockValueComplete : l10n.stockValueIncomplete,
-          key: ValueKey(v.complete ? 'stock-value-complete' : 'stock-value-incomplete'),
-          style: v.complete ? null : TextStyle(color: Theme.of(context).colorScheme.error).emphasised,
+        DashboardGrid(
+          minTileWidth: kpiTileMinWidth,
+          children: [
+            KpiTile(
+              label: l10n.stockValueTitle,
+              figure: l10n.stockValueKnownTotal(money.formatMinor(v.knownTotalMinor)),
+              figureKey: const ValueKey('stock-value-total'),
+              note: stamp(v.cutoff),
+            ),
+          ],
         ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(l10n.stockValueCutoff(stamp(v.cutoff), stamp(v.calculatedAt), v.movementsCounted), key: const ValueKey('stock-value-cutoff')),
-        Text(l10n.stockValueMovesLater, style: Theme.of(context).textTheme.bodySmall),
-        if (v.uncosted.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.md),
-          Text(l10n.stockValueUncostedTitle, style: Theme.of(context).textTheme.titleMedium),
-          for (final u in v.uncosted)
-            ListTile(
-              key: ValueKey('stock-value-uncosted-${u.itemId}-${u.variantId ?? ''}'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(name(u.itemId)),
-              subtitle: Text('${l10n.stockQuantityWithUnit(appFormatOf(context).quantity(u.quantity), unit(u.itemId))} · ${u.noLot ? l10n.stockValueUncostedNoLot : l10n.stockValueUncostedNoCost}'),
+        const SizedBox(height: AppSpacing.md),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: MasterListMetrics.introMaxWidth),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  v.complete ? l10n.stockValueComplete : l10n.stockValueIncomplete,
+                  key: ValueKey(v.complete ? 'stock-value-complete' : 'stock-value-incomplete'),
+                  style: v.complete ? null : TextStyle(color: Theme.of(context).colorScheme.error).emphasised,
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(l10n.stockValueCutoff(stamp(v.cutoff), stamp(v.calculatedAt), v.movementsCounted), key: const ValueKey('stock-value-cutoff')),
+                Text(l10n.stockValueMovesLater, style: small),
+                const SizedBox(height: AppSpacing.xs),
+                Text(l10n.stockValueBasis, key: const ValueKey('stock-value-basis'), style: small),
+              ],
             ),
-          if (v.uncostedTruncated) Text(l10n.stockTraceMore),
-        ],
-        if (v.lines.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.md),
-          Text(l10n.stockValueLinesTitle, style: Theme.of(context).textTheme.titleMedium),
-          for (final line in v.lines)
-            ListTile(
-              key: ValueKey('stock-value-line-${line.lotId ?? line.itemId}'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(name(line.itemId)),
-              subtitle: Text(l10n.stockValueLine(l10n.stockQuantityWithUnit(appFormatOf(context).quantity(line.quantity), unit(line.itemId)), money.formatMinor(line.valueMinor))),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        Expanded(
+          child: RecordsTable<StockValueRow>(
+            tableId: 'stock-value',
+            rows: goods,
+            keyOf: (g) => g.key,
+            searchText: (g) => name(g.itemId),
+            onOpen: (_) {},
+            empty: const SizedBox.shrink(),
+            chips: [
+              RecordChip(id: 'unpriced', label: l10n.stockValueUncostedTitle, keeps: (g) => g.valueMinor == null),
+              RecordChip(id: 'priced', label: l10n.stockValueLinesTitle, keeps: (g) => g.valueMinor != null),
+            ],
+            amountOf: (g) => switch (g.valueMinor) {
+              final minor? => (currency: v.currency, minor: minor),
+              null => null,
+            },
+            amountColumn: 'value',
+            formatAmount: (currency, minor) => fmt.moneyIn(currency).formatMinor(minor),
+            columns: [
+              RecordColumn(id: 'item', label: l10n.acctMapKindItem, flex: 3, cell: (context, g) => Text(name(g.itemId), key: ValueKey(g.key)), sortKey: (g) => name(g.itemId)),
+              RecordColumn(id: 'quantity', label: l10n.standaloneInvoiceLineQuantity, numeric: true, cell: (context, g) => Text(quantity(g))),
+              RecordColumn(id: 'value', label: l10n.biPrintColValue, numeric: true, flex: 2, cell: (context, g) => Text(worth(g))),
+            ],
+            cardBuilder: (context, g) => ListTile(
+              key: ValueKey(g.key),
+              title: Text(name(g.itemId)),
+              subtitle: Text('${quantity(g)} · ${worth(g)}'),
             ),
-          if (v.linesTruncated) Text(l10n.stockTraceMore),
-        ],
+          ),
+        ),
+        if (v.linesTruncated || v.uncostedTruncated)
+          Padding(padding: const EdgeInsets.only(top: AppSpacing.sm), child: Text(l10n.stockTraceMore)),
       ],
     );
   }

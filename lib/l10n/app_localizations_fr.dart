@@ -44231,6 +44231,48 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un document que vous ne pouvez pas consulter';
 
   @override
+  String get stockColAccuracy => 'Exactitude';
+
+  @override
+  String get stockColCause => 'Perte';
+
+  @override
+  String get stockColCount => 'Comptage';
+
+  @override
+  String get stockColExpires => 'Péremption';
+
+  @override
+  String get stockColGoods => 'Marchandises';
+
+  @override
+  String get stockColLabel => 'Étiquette';
+
+  @override
+  String get stockColLastCounted => 'Dernier comptage';
+
+  @override
+  String get stockColLoaded => 'Chargé le';
+
+  @override
+  String get stockColLot => 'Lot ou pièce';
+
+  @override
+  String get stockColPlan => 'Quoi et quand';
+
+  @override
+  String get stockColRoute => 'Trajet';
+
+  @override
+  String get stockColSettings => 'Réglages';
+
+  @override
+  String get stockColState => 'État';
+
+  @override
+  String get stockColWhere => 'Emplacement et lot';
+
+  @override
   String get stockCostLabel => 'Coût par unité';
 
   @override
