@@ -118,19 +118,19 @@ const String kMeHome = '/me';
 /// router.dart in step both ways.
 @visibleForTesting
 const List<RouteRule> routeRules = [
-  RouteRule(kMeHome, RouteClass.nativeAccount),
+  RouteRule(kMeHome, RouteClass.nativeAccount, measure: PageMeasure.shell),
   // #2552 — the personal shell's branches and the pages inside them: the
   // account's own, like `/me`. (`/me/messages/new` and `:ref` sit after the
   // messenger's named pages below, which must match first.)
-  RouteRule('/me/spaces', RouteClass.nativeAccount),
-  RouteRule('/me/spaces/manage', RouteClass.nativeAccount),
-  RouteRule('/me/discover', RouteClass.nativeAccount),
-  RouteRule('/me/messages', RouteClass.nativeAccount),
-  RouteRule('/me/calendar', RouteClass.nativeAccount), // #4735
-  RouteRule('/me/data', RouteClass.nativeAccount),
-  RouteRule('/me/formats', RouteClass.nativeAccount),
-  RouteRule('/me/account', RouteClass.nativeAccount),
-  RouteRule('/me/account/connections', RouteClass.nativeAccount),
+  RouteRule('/me/spaces', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/spaces/manage', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/discover', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/calendar', RouteClass.nativeAccount, measure: PageMeasure.shell), // #4735
+  RouteRule('/me/data', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/formats', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/account', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/account/connections', RouteClass.nativeAccount, measure: PageMeasure.shell),
   RouteRule('/discover', RouteClass.publicEntry),
   // #2833 — the availability search over the businesses Discover lists; opened from Discover.
   RouteRule('/discover-availability', RouteClass.publicEntry, openedFrom: '/discover', measure: PageMeasure.form),
@@ -191,12 +191,12 @@ const List<RouteRule> routeRules = [
   // with no path): each has the class of the screen it is opened from.
   RouteRule('/discover/workspace', RouteClass.publicEntry),
   RouteRule('/account-messages/thread', RouteClass.nativeAccount),
-  RouteRule('/me/messages/thread', RouteClass.nativeAccount),
-  RouteRule('/me/messages/inquiries', RouteClass.nativeAccount),
-  RouteRule('/me/messages/starred', RouteClass.nativeAccount),
-  RouteRule('/me/messages/new-group', RouteClass.nativeAccount),
-  RouteRule('/me/messages/new', RouteClass.nativeAccount),
-  RouteRule('/me/messages/:ref', RouteClass.nativeAccount),
+  RouteRule('/me/messages/thread', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages/inquiries', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages/starred', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages/new-group', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages/new', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages/:ref', RouteClass.nativeAccount, measure: PageMeasure.shell),
   RouteRule('/templates/compare', RouteClass.nativeAccount),
   RouteRule('/templates/detail', RouteClass.nativeAccount),
   RouteRule('/task-recorder/guide', RouteClass.nativeAccount),
@@ -243,7 +243,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/library', RouteClass.workspace, place: 'drawer-setup-guide', measure: PageMeasure.work),
   RouteRule('/workspace-code', RouteClass.workspace, place: 'drawer-settings', measure: PageMeasure.reading),
   RouteRule('/nfc-config', RouteClass.workspace, place: 'drawer-nfc-config', measure: PageMeasure.work),
-  RouteRule('/badge-kiosks', RouteClass.workspace, place: 'drawer-nfc-config', measure: PageMeasure.form),
+  RouteRule('/badge-kiosks', RouteClass.workspace, place: 'drawer-nfc-config', measure: PageMeasure.work), // #4795 a records page
   RouteRule('/payment-config', RouteClass.workspace, namesRole: true, place: 'drawer-payment-config', measure: PageMeasure.form),
   RouteRule('/money/space-rental', RouteClass.workspace, namesRole: true, place: 'drawer-space-rental', measure: PageMeasure.work), // #4690
   RouteRule('/billing', RouteClass.workspace, namesRole: true, place: 'drawer-billing', measure: PageMeasure.work), // #3614: a settings form; #4644 sections beside their cards
@@ -283,9 +283,9 @@ const List<RouteRule> routeRules = [
   RouteRule('/roles', RouteClass.workspace, namesRole: true, place: 'drawer-roles', measure: PageMeasure.work),
   RouteRule('/settings/personal-info', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
   RouteRule('/settings/payment-terms', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
-  RouteRule('/settings/sites', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #3948: a settings form
-  RouteRule('/settings/retention-policies', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4534
-  RouteRule('/settings/data-stores', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4534
+  RouteRule('/settings/sites', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #3948; #4795 a records page
+  RouteRule('/settings/retention-policies', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4534; #4795 a records page
+  RouteRule('/settings/data-stores', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4534; #4795 a records page
   RouteRule('/money/status', RouteClass.workspace, namesRole: true, place: 'drawer-tab-${ShellBranch.money}', measure: PageMeasure.work),
   RouteRule('/money/purchases', RouteClass.workspace, namesRole: true, place: 'drawer-purchases', measure: PageMeasure.work), // #3615
   RouteRule('/money/purchases/doc/:id', RouteClass.workspace, namesRole: true, place: 'drawer-purchases', measure: PageMeasure.work), // #3615
@@ -363,9 +363,9 @@ const List<RouteRule> routeRules = [
   RouteRule('/settings/roles-of-this-space', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4795 a records page
   RouteRule('/settings/what-you-can-do', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.reading),
   RouteRule('/settings/questions', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4795 a records page
-  RouteRule('/settings/units', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4442
+  RouteRule('/settings/units', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4442; #4795 a records page
   RouteRule('/settings/devices', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4466
-  RouteRule('/settings/customer-links', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.reading), // #4168
+  RouteRule('/settings/customer-links', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4168; #4795 a records page
   RouteRule('/settings/master-data', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.work), // #4485
   RouteRule('/attention', RouteClass.workspace, place: 'drawer-attention', measure: PageMeasure.work),
   RouteRule('/reservations/period', RouteClass.workspace, place: 'drawer-bi', measure: PageMeasure.work),

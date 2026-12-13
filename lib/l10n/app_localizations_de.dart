@@ -5902,6 +5902,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingPackagesNone => 'Noch kein Tagespaket.';
 
   @override
+  String get billingPlaceChangeOnPlan => 'Im Plan ändern';
+
+  @override
+  String billingPlaceHalfDay(String place) {
+    return '$place, halber Tag';
+  }
+
+  @override
+  String get billingPlacePrices => 'Eigene Preise der Plätze';
+
+  @override
+  String get billingPlacePricesHint =>
+      'Ein als Ganzes gebuchter Platz wird zum Preis aus seinem Plan berechnet, je halben Tag. Hier zum Prüfen einer Rechnung; geändert wird er im Plan.';
+
+  @override
+  String get billingPlacePricesNone =>
+      'Kein als Ganzes buchbarer Platz hat einen eigenen Preis.';
+
+  @override
   String billingPricesVatHint(String rate) {
     return 'Preise sind brutto — die USt $rate (Standardsatz des Space) ist enthalten.';
   }
@@ -9187,6 +9206,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get customerCapacitySaveError =>
       'Die Kundeneigenschaft wurde nicht gespeichert.';
+
+  @override
+  String get customerLinksColumnAsked => 'Angefragt am';
+
+  @override
+  String get customerLinksColumnCode => 'Verknüpfungscode';
+
+  @override
+  String get customerLinksColumnRequest => 'Anfrage';
 
   @override
   String customerPageBalance(String amount) {
@@ -17469,6 +17497,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get helpHintWorkspaceTopic => 'Workspace-Einstellungen';
 
   @override
+  String get helpSearchClear => 'Suche leeren';
+
+  @override
+  String get helpSearchHint => 'Ein Wort oder eine Überschrift';
+
+  @override
+  String get helpSearchLabel => 'Im Handbuch suchen';
+
+  @override
+  String get helpSearchNext => 'Nächster Treffer';
+
+  @override
+  String helpSearchNothing(String query) {
+    return 'Nichts im Handbuch passt zu „$query“.';
+  }
+
+  @override
+  String helpSearchPosition(int current, int total) {
+    return '$current von $total';
+  }
+
+  @override
   String get helpTitle => 'Hilfe';
 
   @override
@@ -22659,6 +22709,15 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get kioskDevicesColumnDevice => 'Gerät';
+
+  @override
+  String get kioskDevicesColumnEnrolled => 'Angemeldet';
+
+  @override
+  String get kioskDevicesColumnUsed => 'Zuletzt genutzt';
+
+  @override
   String get kioskDevicesEmpty => 'Noch ist kein Gerät registriert.';
 
   @override
@@ -25246,6 +25305,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meCalendarFeedAskRenewTitle => 'Neue Adresse erstellen?';
+
+  @override
+  String meCalendarFeedBusyShown(String word) {
+    return 'Ihr anderer Kalender nennt diese Zeiten „$word“, in der Sprache, die Sie hier verwenden.';
+  }
 
   @override
   String get meCalendarFeedBusyWord => 'Belegt';
@@ -37072,6 +37136,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get searchKindBookingToday => 'Buchung heute';
 
   @override
+  String get searchKindGuide => 'Handbuch';
+
+  @override
   String get searchKindMember => 'Mitglied';
 
   @override
@@ -42276,6 +42343,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sitesDefault => 'Standard-Standort';
+
+  @override
+  String get sitesEmpty =>
+      'Noch kein Standort: die Adresse des Arbeitsbereichs ist die einzige.';
 
   @override
   String get sitesIntro =>
@@ -47955,6 +48026,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get taxRefChargeCents =>
       'Darüber fälliger Betrag (kleinste Einheit, Stempelsteuer)';
+
+  @override
+  String get taxRefColumnKey => 'Schlüssel';
+
+  @override
+  String get taxRefColumnValue => 'Wert';
 
   @override
   String get taxRefComponents =>

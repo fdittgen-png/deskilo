@@ -3245,6 +3245,11 @@
   "billingPackages": "Tagespakete",
   "billingPackagesHint": "Mitglieder im Paket-Tarif kaufen diese, wenn ihre Tage aufgebraucht sind.",
   "billingPackagesNone": "Noch kein Tagespaket.",
+  "billingPlaceChangeOnPlan": "Im Plan ändern",
+  "billingPlaceHalfDay": "{place}, halber Tag",
+  "billingPlacePrices": "Eigene Preise der Plätze",
+  "billingPlacePricesHint": "Ein als Ganzes gebuchter Platz wird zum Preis aus seinem Plan berechnet, je halben Tag. Hier zum Prüfen einer Rechnung; geändert wird er im Plan.",
+  "billingPlacePricesNone": "Kein als Ganzes buchbarer Platz hat einen eigenen Preis.",
   "billingPricesVatHint": "Preise sind brutto — die USt {rate} (Standardsatz des Space) ist enthalten.",
   "@billingPricesVatHint": {
     "description": "Hint under the billing fee-band section under a VAT-charging regime (#537)",
@@ -5078,6 +5083,9 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
+  "customerLinksColumnAsked": "Angefragt am",
+  "customerLinksColumnCode": "Verknüpfungscode",
+  "customerLinksColumnRequest": "Anfrage",
   "customerPageBalance": "Saldo: {amount}",
   "customerPageCredit": "Guthaben: {amount}",
   "customerPageCreditHint": "Zahlungen, die noch keine Rechnung beglichen haben.",
@@ -10089,6 +10097,12 @@
   "helpHintValidationTopic": "Bestätigungen",
   "helpHintWorkspace": "Land, Währung, Sprache und Rechnungsdaten — Dokumente und Steuern folgen diesen Einstellungen.",
   "helpHintWorkspaceTopic": "Workspace-Einstellungen",
+  "helpSearchClear": "Suche leeren",
+  "helpSearchHint": "Ein Wort oder eine Überschrift",
+  "helpSearchLabel": "Im Handbuch suchen",
+  "helpSearchNext": "Nächster Treffer",
+  "helpSearchNothing": "Nichts im Handbuch passt zu „{query}“.",
+  "helpSearchPosition": "{current} von {total}",
   "helpTitle": "Hilfe",
   "helpTopicAccounting": "Buchhaltungsexporte",
   "helpTopicBilling": "Abrechnung",
@@ -13187,6 +13201,9 @@
   "kioskDeviceRevokeDone": "„{name}“ ist widerrufen.",
   "kioskDeviceRevokeFailed": "Das Gerät konnte nicht widerrufen werden. Versuchen Sie es erneut.",
   "kioskDeviceRevokedOn": "Widerrufen am {date}",
+  "kioskDevicesColumnDevice": "Gerät",
+  "kioskDevicesColumnEnrolled": "Angemeldet",
+  "kioskDevicesColumnUsed": "Zuletzt genutzt",
   "kioskDevicesEmpty": "Noch ist kein Gerät registriert.",
   "kioskDevicesEntryHint": "Dieses Gerät registrieren, die Kioske des Unternehmens sehen und widerrufen",
   "kioskDevicesIntro": "Die Geräte, die dieses Unternehmen als Kiosk nutzt. Die Anmeldung per Ausweis begrüßt dort jede Person mit Namen und lässt sich auf sie beschränken.",
@@ -14630,6 +14647,7 @@
   "meCalendarFeedAskRemoveTitle": "Adresse entfernen?",
   "meCalendarFeedAskRenewBody": "Kalender, die mit der alten Adresse abonniert sind, erhalten Ihre Termine erst wieder, wenn sie die neue abonnieren.",
   "meCalendarFeedAskRenewTitle": "Neue Adresse erstellen?",
+  "meCalendarFeedBusyShown": "Ihr anderer Kalender nennt diese Zeiten „{word}“, in der Sprache, die Sie hier verwenden.",
   "meCalendarFeedBusyWord": "Belegt",
   "meCalendarFeedCopied": "Adresse kopiert",
   "meCalendarFeedCopy": "Adresse kopieren",
@@ -21501,6 +21519,7 @@
   "searchHint": "Eine Seite, eine Aktion, ein Mitglied, eine Rechnung…",
   "searchKindAction": "Aktion",
   "searchKindBookingToday": "Buchung heute",
+  "searchKindGuide": "Handbuch",
   "searchKindMember": "Mitglied",
   "searchKindPage": "Seite",
   "searchNothing": "Nichts gefunden für „{query}“.",
@@ -23983,6 +24002,7 @@
   "@sitesDefault": {
     "description": "#945 sites: sitesDefault"
   },
+  "sitesEmpty": "Noch kein Standort: die Adresse des Arbeitsbereichs ist die einzige.",
   "sitesIntro": "Jede Ebene gehört zu einem Standort; der Standard-Standort trägt die Adresse des Arbeitsbereichs. Ein Mitglied hat einen Heimatstandort: das ist die Adresse auf seinen Belegen.",
   "@sitesIntro": {
     "description": "#945 sites: sitesIntro"
@@ -27415,6 +27435,8 @@
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },
+  "taxRefColumnKey": "Schlüssel",
+  "taxRefColumnValue": "Wert",
   "taxRefComponents": "Jurisdiktionen, eine je Zeile: Ebene, Name, Prozent (Ebene: state, county, city oder district)",
   "@taxRefComponents": {
     "description": "#2362 sales tax: taxRefComponents"

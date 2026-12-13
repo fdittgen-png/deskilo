@@ -133,6 +133,7 @@ wait "$old" 2>/dev/null || true
 [ "$tls" = 0 ] || exit "$tls"
 # #4460 -- the release package: signature, slot sizes, release identity (keys made for the run only)
 python3 "$here/../../tools/package_release_test.py"
+python3 "$here/../../tools/package_install_test.py"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" \
   "$here/ota_activation_guard_test.c" "$ota/update_controller.c" -o "$out/ota_activation_guard_test"
 "$out/ota_activation_guard_test"

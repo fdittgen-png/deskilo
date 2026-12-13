@@ -5847,6 +5847,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingPackagesNone => 'No day package yet.';
 
   @override
+  String get billingPlaceChangeOnPlan => 'Change on the plan';
+
+  @override
+  String billingPlaceHalfDay(String place) {
+    return '$place, half day';
+  }
+
+  @override
+  String get billingPlacePrices => 'Places\' own prices';
+
+  @override
+  String get billingPlacePricesHint =>
+      'A place booked as a whole is charged at the price set on its plan, per half day. Read here to check an invoice; changed on the plan.';
+
+  @override
+  String get billingPlacePricesNone =>
+      'No place booked as a whole has a price of its own.';
+
+  @override
   String billingPricesVatHint(String rate) {
     return 'Prices are gross — VAT $rate (the workspace default rate) is included.';
   }
@@ -9099,6 +9118,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get customerCapacitySaveError =>
       'The customer capacity was not saved.';
+
+  @override
+  String get customerLinksColumnAsked => 'Asked on';
+
+  @override
+  String get customerLinksColumnCode => 'Code';
+
+  @override
+  String get customerLinksColumnRequest => 'Request';
 
   @override
   String customerPageBalance(String amount) {
@@ -17293,6 +17321,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpHintWorkspaceTopic => 'Workspace settings';
 
   @override
+  String get helpSearchClear => 'Clear the search';
+
+  @override
+  String get helpSearchHint => 'A word or a heading';
+
+  @override
+  String get helpSearchLabel => 'Search the guide';
+
+  @override
+  String get helpSearchNext => 'Next match';
+
+  @override
+  String helpSearchNothing(String query) {
+    return 'Nothing in the guide matches “$query”.';
+  }
+
+  @override
+  String helpSearchPosition(int current, int total) {
+    return '$current of $total';
+  }
+
+  @override
   String get helpTitle => 'Help';
 
   @override
@@ -22429,6 +22479,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get kioskDevicesColumnDevice => 'Device';
+
+  @override
+  String get kioskDevicesColumnEnrolled => 'Enrolled';
+
+  @override
+  String get kioskDevicesColumnUsed => 'Last use';
+
+  @override
   String get kioskDevicesEmpty => 'No device is enrolled yet.';
 
   @override
@@ -24984,6 +25043,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meCalendarFeedAskRenewTitle => 'Make a new address?';
+
+  @override
+  String meCalendarFeedBusyShown(String word) {
+    return 'Your other calendar calls these times “$word”, in the language you use here.';
+  }
 
   @override
   String get meCalendarFeedBusyWord => 'Busy';
@@ -36687,6 +36751,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchKindBookingToday => 'Booking today';
 
   @override
+  String get searchKindGuide => 'Guide';
+
+  @override
   String get searchKindMember => 'Member';
 
   @override
@@ -41824,6 +41891,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sitesDefault => 'Default site';
+
+  @override
+  String get sitesEmpty =>
+      'No site yet: the workspace’s own address is the only one.';
 
   @override
   String get sitesIntro =>
@@ -47408,6 +47479,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get taxRefChargeCents =>
       'Charged once passed (minor units, stamp duty)';
+
+  @override
+  String get taxRefColumnKey => 'Key';
+
+  @override
+  String get taxRefColumnValue => 'Value';
 
   @override
   String get taxRefComponents =>

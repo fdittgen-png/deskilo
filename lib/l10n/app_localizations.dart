@@ -9233,6 +9233,36 @@ abstract class AppLocalizations {
   /// **'No day package yet.'**
   String get billingPackagesNone;
 
+  /// #4916 /billing: link from a place's price to the plan editor where it is changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Change on the plan'**
+  String get billingPlaceChangeOnPlan;
+
+  /// #4916 /billing: the tariff a half day of a place is charged at, as an invoice line names it. {place} is the place's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{place}, half day'**
+  String billingPlaceHalfDay(String place);
+
+  /// #4916 /billing: title of the read-only section listing each place's own price from the floor plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Places\' own prices'**
+  String get billingPlacePrices;
+
+  /// #4916 /billing: line under the places' prices title: where the price comes from and where it is changed.
+  ///
+  /// In en, this message translates to:
+  /// **'A place booked as a whole is charged at the price set on its plan, per half day. Read here to check an invoice; changed on the plan.'**
+  String get billingPlacePricesHint;
+
+  /// #4916 /billing: said when no place booked as a whole has a price.
+  ///
+  /// In en, this message translates to:
+  /// **'No place booked as a whole has a price of its own.'**
+  String get billingPlacePricesNone;
+
   /// Hint under the billing fee-band section under a VAT-charging regime (#537)
   ///
   /// In en, this message translates to:
@@ -14312,6 +14342,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The customer capacity was not saved.'**
   String get customerCapacitySaveError;
+
+  /// #4795 the customer links table: the day it was asked
+  ///
+  /// In en, this message translates to:
+  /// **'Asked on'**
+  String get customerLinksColumnAsked;
+
+  /// #4795 the link codes table: the code, named by the day it was made
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get customerLinksColumnCode;
+
+  /// #4795 the customer links table: who asks for which customer
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get customerLinksColumnRequest;
 
   /// #3840: the customer page, one currency's balance = still due minus not yet applied (the statement's)
   ///
@@ -27679,6 +27727,42 @@ abstract class AppLocalizations {
   /// **'Workspace settings'**
   String get helpHintWorkspaceTopic;
 
+  /// #4834 the help screen: empties the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get helpSearchClear;
+
+  /// #4834 the help screen: the search field's hint
+  ///
+  /// In en, this message translates to:
+  /// **'A word or a heading'**
+  String get helpSearchHint;
+
+  /// #4834 the help screen: the search field's label
+  ///
+  /// In en, this message translates to:
+  /// **'Search the guide'**
+  String get helpSearchLabel;
+
+  /// #4834 the help screen: moves to the next match (also Enter)
+  ///
+  /// In en, this message translates to:
+  /// **'Next match'**
+  String get helpSearchNext;
+
+  /// #4834 the help screen: no heading or text of the guide matches the query
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in the guide matches “{query}”.'**
+  String helpSearchNothing(String query);
+
+  /// #4834 the help screen: which match is shown, of how many [not a count: current, total]
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {total}'**
+  String helpSearchPosition(int current, int total);
+
   /// Shown as a tooltip in settings screen (profile), and 3 other places.
   ///
   /// In en, this message translates to:
@@ -35356,6 +35440,24 @@ abstract class AppLocalizations {
   /// **'Revoked on {date}'**
   String kioskDeviceRevokedOn(String date);
 
+  /// #4795 the kiosk devices table: the column naming each device
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get kioskDevicesColumnDevice;
+
+  /// #4795 the kiosk devices table: who enrolled the device and when
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled'**
+  String get kioskDevicesColumnEnrolled;
+
+  /// #4795 the kiosk devices table: its last use, or when it was revoked
+  ///
+  /// In en, this message translates to:
+  /// **'Last use'**
+  String get kioskDevicesColumnUsed;
+
   /// #3675 — the kiosk devices screen.
   ///
   /// In en, this message translates to:
@@ -39650,6 +39752,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Make a new address?'**
   String get meCalendarFeedAskRenewTitle;
+
+  /// #4829 the feed sheet: the word the other calendar shows for busy times, in the app language
+  ///
+  /// In en, this message translates to:
+  /// **'Your other calendar calls these times “{word}”, in the language you use here.'**
+  String meCalendarFeedBusyShown(String word);
 
   /// #4735 M2 the title every busy time carries in the other calendar
   ///
@@ -58431,6 +58539,12 @@ abstract class AppLocalizations {
   /// **'Booking today'**
   String get searchKindBookingToday;
 
+  /// #4834 search (Ctrl/Cmd+K): a section of the guide
+  ///
+  /// In en, this message translates to:
+  /// **'Guide'**
+  String get searchKindGuide;
+
   /// #3610 search (Ctrl/Cmd+K): searchKindMember
   ///
   /// In en, this message translates to:
@@ -66366,6 +66480,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Default site'**
   String get sitesDefault;
+
+  /// #4795 the sites table when it holds no site
+  ///
+  /// In en, this message translates to:
+  /// **'No site yet: the workspace’s own address is the only one.'**
+  String get sitesEmpty;
 
   /// #945 sites: sitesIntro
   ///
@@ -75635,6 +75755,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Charged once passed (minor units, stamp duty)'**
   String get taxRefChargeCents;
+
+  /// #4795 the tax reference table: the value's key
+  ///
+  /// In en, this message translates to:
+  /// **'Key'**
+  String get taxRefColumnKey;
+
+  /// #4795 the tax reference table: the value in force
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get taxRefColumnValue;
 
   /// #2362 sales tax: taxRefComponents
   ///

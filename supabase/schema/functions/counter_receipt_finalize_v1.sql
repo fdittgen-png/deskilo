@@ -139,6 +139,11 @@ begin
     if coalesce(v_t ->> 'amount_minor', '') !~ '^[0-9]{1,12}$' or (v_t ->> 'amount_minor')::bigint <= 0 then
       raise exception 'this tender has no amount' using errcode = 'DKL06', detail = 'tender_amount';
     end if;
+    -- #4971: the cash handed over, with a cash tender only, never short of it
+    if v_t ? 'cash_given_minor' and (v_kind <> 'cash' or coalesce(v_t ->> 'cash_given_minor', '') !~ '^[0-9]{1,12}$'
+        or (v_t ->> 'cash_given_minor')::bigint < (v_t ->> 'amount_minor')::bigint) then
+      raise exception 'the cash given does not cover this tender' using errcode = 'DKL06', detail = 'cash_given';
+    end if;
     v_sum := v_sum + (v_t ->> 'amount_minor')::bigint;
   end loop;
   -- an accepted card tender of this receipt that the caller did not name is still money taken: it counts
@@ -179,8 +184,10 @@ begin
   for v_t in select value from jsonb_array_elements(p_tenders) loop
     if v_t ? 'tender_id' then continue; end if;
     v_part := v_part + 1;
-    insert into public.counter_tenders (workspace_id, receipt_id, part, kind, amount_minor, state, request_id, resolved_at, recorded_by_member_id)
-    values (p_workspace_id, v_rec.id, v_part, v_t ->> 'kind', (v_t ->> 'amount_minor')::bigint, 'accepted', p_request_id, now(), v_me);
+    insert into public.counter_tenders (workspace_id, receipt_id, part, kind, amount_minor, state, request_id, resolved_at, recorded_by_member_id,
+                                        cash_given_minor, change_minor)
+    values (p_workspace_id, v_rec.id, v_part, v_t ->> 'kind', (v_t ->> 'amount_minor')::bigint, 'accepted', p_request_id, now(), v_me,
+            (v_t ->> 'cash_given_minor')::bigint, (v_t ->> 'cash_given_minor')::bigint - (v_t ->> 'amount_minor')::bigint);
   end loop;
   -- goods: the movements of each goods line through the one stock path, in this transaction and under this request id,
   -- linked to this receipt and to the line: a line that cannot leave (not enough, expired, a variant, a lot or the pieces

@@ -24,4 +24,6 @@ Widget framePage(String path, Widget child, {required bool inside}) =>
       PageMeasure.reading => ReadingColumn(child: child),
       PageMeasure.form => FormColumn(child: child),
       PageMeasure.work => WorkArea(child: child),
+      // #4795 slice 9 -- the page composes its own measure inside its own shell
+      PageMeasure.shell => child,
     };

@@ -3245,6 +3245,11 @@
   "billingPackages": "Paquetes de días",
   "billingPackagesHint": "Los miembros con plan de paquetes los compran cuando se les acaban los días.",
   "billingPackagesNone": "Aún no hay ningún bono de días.",
+  "billingPlaceChangeOnPlan": "Cambiar en el plano",
+  "billingPlaceHalfDay": "{place}, medio día",
+  "billingPlacePrices": "Precios propios de los espacios",
+  "billingPlacePricesHint": "Un espacio reservado entero se cobra al precio fijado en su plano, por medio día. Se lee aquí para comprobar una factura; se cambia en el plano.",
+  "billingPlacePricesNone": "Ningún espacio reservado entero tiene precio propio.",
   "billingPricesVatHint": "Los precios son brutos — el IVA {rate} (tipo por defecto del espacio) está incluido.",
   "@billingPricesVatHint": {
     "description": "Hint under the billing fee-band section under a VAT-charging regime (#537)",
@@ -5078,6 +5083,9 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
+  "customerLinksColumnAsked": "Solicitado el",
+  "customerLinksColumnCode": "Código",
+  "customerLinksColumnRequest": "Solicitud",
   "customerPageBalance": "Saldo: {amount}",
   "customerPageCredit": "Saldo a favor: {amount}",
   "customerPageCreditHint": "Pagos que ninguna factura ha tomado todavía.",
@@ -10089,6 +10097,12 @@
   "helpHintValidationTopic": "confirmaciones",
   "helpHintWorkspace": "País, moneda, idioma y datos de facturación: documentos e impuestos siguen estos ajustes.",
   "helpHintWorkspaceTopic": "Ajustes del espacio",
+  "helpSearchClear": "Borrar la búsqueda",
+  "helpSearchHint": "Una palabra o un título",
+  "helpSearchLabel": "Buscar en la guía",
+  "helpSearchNext": "Siguiente coincidencia",
+  "helpSearchNothing": "Nada en la guía coincide con «{query}».",
+  "helpSearchPosition": "{current} de {total}",
   "helpTitle": "Ayuda",
   "helpTopicAccounting": "Exportaciones contables",
   "helpTopicBilling": "Facturación",
@@ -13187,6 +13201,9 @@
   "kioskDeviceRevokeDone": "«{name}» está revocado.",
   "kioskDeviceRevokeFailed": "No se pudo revocar el dispositivo. Inténtelo de nuevo.",
   "kioskDeviceRevokedOn": "Revocado el {date}",
+  "kioskDevicesColumnDevice": "Dispositivo",
+  "kioskDevicesColumnEnrolled": "Registrado",
+  "kioskDevicesColumnUsed": "Último uso",
   "kioskDevicesEmpty": "Aún no hay ningún dispositivo registrado.",
   "kioskDevicesEntryHint": "Registre este dispositivo, vea y revoque los quioscos de la empresa",
   "kioskDevicesIntro": "Los dispositivos que esta empresa usa como quioscos. El acceso con credencial saluda en ellos a cada persona por su nombre y puede limitarse a ellos.",
@@ -14630,6 +14647,7 @@
   "meCalendarFeedAskRemoveTitle": "¿Eliminar la dirección?",
   "meCalendarFeedAskRenewBody": "Los calendarios suscritos con la dirección antigua dejan de recibir sus fechas hasta que se suscriban con la nueva.",
   "meCalendarFeedAskRenewTitle": "¿Crear una dirección nueva?",
+  "meCalendarFeedBusyShown": "Su otro calendario llama a estos momentos «{word}», en el idioma que usa aquí.",
   "meCalendarFeedBusyWord": "Ocupado",
   "meCalendarFeedCopied": "Dirección copiada",
   "meCalendarFeedCopy": "Copiar la dirección",
@@ -21501,6 +21519,7 @@
   "searchHint": "Una página, una acción, un miembro, una factura…",
   "searchKindAction": "Acción",
   "searchKindBookingToday": "Reserva de hoy",
+  "searchKindGuide": "Guía",
   "searchKindMember": "Miembro",
   "searchKindPage": "Página",
   "searchNothing": "No se encontró nada para «{query}».",
@@ -23983,6 +24002,7 @@
   "@sitesDefault": {
     "description": "#945 sites: sitesDefault"
   },
+  "sitesEmpty": "Aún no hay sedes: la dirección del espacio es la única.",
   "sitesIntro": "Cada planta pertenece a una sede; la sede por defecto lleva la dirección del espacio. Un socio tiene una sede de referencia: es la dirección de sus documentos.",
   "@sitesIntro": {
     "description": "#945 sites: sitesIntro"
@@ -27415,6 +27435,8 @@
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },
+  "taxRefColumnKey": "Clave",
+  "taxRefColumnValue": "Valor",
   "taxRefComponents": "Jurisdicciones, una por línea: nivel, nombre, porcentaje (nivel: state, county, city o district)",
   "@taxRefComponents": {
     "description": "#2362 sales tax: taxRefComponents"

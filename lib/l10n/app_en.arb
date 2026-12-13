@@ -7699,6 +7699,31 @@
   "@billingPackagesNone": {
     "description": "#4689 the pricing page at the desk"
   },
+  "billingPlaceChangeOnPlan": "Change on the plan",
+  "@billingPlaceChangeOnPlan": {
+    "description": "#4916 /billing: link from a place's price to the plan editor where it is changed."
+  },
+  "billingPlaceHalfDay": "{place}, half day",
+  "@billingPlaceHalfDay": {
+    "description": "#4916 /billing: the tariff a half day of a place is charged at, as an invoice line names it. {place} is the place's name.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "billingPlacePrices": "Places' own prices",
+  "@billingPlacePrices": {
+    "description": "#4916 /billing: title of the read-only section listing each place's own price from the floor plan."
+  },
+  "billingPlacePricesHint": "A place booked as a whole is charged at the price set on its plan, per half day. Read here to check an invoice; changed on the plan.",
+  "@billingPlacePricesHint": {
+    "description": "#4916 /billing: line under the places' prices title: where the price comes from and where it is changed."
+  },
+  "billingPlacePricesNone": "No place booked as a whole has a price of its own.",
+  "@billingPlacePricesNone": {
+    "description": "#4916 /billing: said when no place booked as a whole has a price."
+  },
   "billingPricesVatHint": "Prices are gross — VAT {rate} (the workspace default rate) is included.",
   "@billingPricesVatHint": {
     "description": "Hint under the billing fee-band section under a VAT-charging regime (#537)",
@@ -11974,6 +11999,18 @@
   "customerCapacitySaveError": "The customer capacity was not saved.",
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
+  },
+  "customerLinksColumnAsked": "Asked on",
+  "@customerLinksColumnAsked": {
+    "description": "#4795 the customer links table: the day it was asked"
+  },
+  "customerLinksColumnCode": "Code",
+  "@customerLinksColumnCode": {
+    "description": "#4795 the link codes table: the code, named by the day it was made"
+  },
+  "customerLinksColumnRequest": "Request",
+  "@customerLinksColumnRequest": {
+    "description": "#4795 the customer links table: who asks for which customer"
   },
   "customerPageBalance": "Balance: {amount}",
   "@customerPageBalance": {
@@ -22761,6 +22798,43 @@
   "@helpHintWorkspaceTopic": {
     "description": "Shown as a text in help tips (core), and 1 other place."
   },
+  "helpSearchClear": "Clear the search",
+  "@helpSearchClear": {
+    "description": "#4834 the help screen: empties the search field"
+  },
+  "helpSearchHint": "A word or a heading",
+  "@helpSearchHint": {
+    "description": "#4834 the help screen: the search field's hint"
+  },
+  "helpSearchLabel": "Search the guide",
+  "@helpSearchLabel": {
+    "description": "#4834 the help screen: the search field's label"
+  },
+  "helpSearchNext": "Next match",
+  "@helpSearchNext": {
+    "description": "#4834 the help screen: moves to the next match (also Enter)"
+  },
+  "helpSearchNothing": "Nothing in the guide matches “{query}”.",
+  "@helpSearchNothing": {
+    "description": "#4834 the help screen: no heading or text of the guide matches the query",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "helpSearchPosition": "{current} of {total}",
+  "@helpSearchPosition": {
+    "description": "#4834 the help screen: which match is shown, of how many [not a count: current, total]",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "helpTitle": "Help",
   "@helpTitle": {
     "description": "Shown as a tooltip in settings screen (profile), and 3 other places."
@@ -29511,6 +29585,18 @@
       }
     }
   },
+  "kioskDevicesColumnDevice": "Device",
+  "@kioskDevicesColumnDevice": {
+    "description": "#4795 the kiosk devices table: the column naming each device"
+  },
+  "kioskDevicesColumnEnrolled": "Enrolled",
+  "@kioskDevicesColumnEnrolled": {
+    "description": "#4795 the kiosk devices table: who enrolled the device and when"
+  },
+  "kioskDevicesColumnUsed": "Last use",
+  "@kioskDevicesColumnUsed": {
+    "description": "#4795 the kiosk devices table: its last use, or when it was revoked"
+  },
   "kioskDevicesEmpty": "No device is enrolled yet.",
   "@kioskDevicesEmpty": {
     "description": "#3675 — the kiosk devices screen."
@@ -32835,6 +32921,15 @@
   "meCalendarFeedAskRenewTitle": "Make a new address?",
   "@meCalendarFeedAskRenewTitle": {
     "description": "#4808 confirmation before the feed address is renewed."
+  },
+  "meCalendarFeedBusyShown": "Your other calendar calls these times “{word}”, in the language you use here.",
+  "@meCalendarFeedBusyShown": {
+    "description": "#4829 the feed sheet: the word the other calendar shows for busy times, in the app language",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
   },
   "meCalendarFeedBusyWord": "Busy",
   "@meCalendarFeedBusyWord": {
@@ -47869,6 +47964,10 @@
   "@searchKindBookingToday": {
     "description": "#4936 search (Ctrl/Cmd+K): a booking of today found by the person's name"
   },
+  "searchKindGuide": "Guide",
+  "@searchKindGuide": {
+    "description": "#4834 search (Ctrl/Cmd+K): a section of the guide"
+  },
   "searchKindMember": "Member",
   "@searchKindMember": {
     "description": "#3610 search (Ctrl/Cmd+K): searchKindMember"
@@ -54170,6 +54269,10 @@
   "sitesDefault": "Default site",
   "@sitesDefault": {
     "description": "#945 sites: sitesDefault"
+  },
+  "sitesEmpty": "No site yet: the workspace’s own address is the only one.",
+  "@sitesEmpty": {
+    "description": "#4795 the sites table when it holds no site"
   },
   "sitesIntro": "Every level belongs to a site; the default site carries the workspace's address. A member has a home site: that is the address on their documents.",
   "@sitesIntro": {
@@ -61536,6 +61639,14 @@
   "taxRefChargeCents": "Charged once passed (minor units, stamp duty)",
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
+  },
+  "taxRefColumnKey": "Key",
+  "@taxRefColumnKey": {
+    "description": "#4795 the tax reference table: the value's key"
+  },
+  "taxRefColumnValue": "Value",
+  "@taxRefColumnValue": {
+    "description": "#4795 the tax reference table: the value in force"
   },
   "taxRefComponents": "Jurisdictions, one per line: level, name, percent (level: state, county, city or district)",
   "@taxRefComponents": {
