@@ -62,13 +62,14 @@ final createGroupPage = PageSpec<Null>(
 final directoryPages = <PageSpec<Object?>>[
   publicWorkspacePage,
   accountThreadPage,
-  starredMessagesPage,
-  createGroupPage,
 ];
 
-/// #4795 slice 9c -- the conversation pages Me's own shell draws, beside its
-/// dock, under Messages (me_routes.dart): on their own without that shell.
+/// #4795 slices 9c and 9d -- the conversation pages Me's own shell draws,
+/// beside its dock, under Messages (me_routes.dart): on their own without
+/// that shell.
 final meMessagesPages = <PageSpec<Object?>>[
   contextThreadPage,
   spaceInquiriesPage,
+  starredMessagesPage,
+  createGroupPage,
 ];

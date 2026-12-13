@@ -237,11 +237,10 @@ StatefulShellRoute _personalShell(RouteEnv env) =>
                 ),
               ),
               routes: [
-                // #4795 slice 9c -- a conversation about something and a
-                // space's inquiries, drawn beside the dock; listed first, so
-                // they match ahead of `:ref`. `/starred` and `/new-group`
-                // are pages the router registers before this list
-                // (page_routes.dart).
+                // #4795 slices 9c and 9d -- a conversation about something,
+                // a space's inquiries, the starred messages and a new group,
+                // drawn beside the dock; listed first, so they match ahead
+                // of `:ref`.
                 for (final page in meMessagesPages)
                   page.route(under: MeTab.messages.path),
                 GoRoute(

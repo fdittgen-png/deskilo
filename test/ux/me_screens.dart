@@ -450,6 +450,19 @@ final List<MeScreen> meScreens = [
     states: {'populated': _populated},
     extra: _spaceInquiries,
   ),
+  // #4795 slice 9d -- the starred messages and a new group, from the inbox.
+  const MeScreen(
+    id: 'messages · starred',
+    route: '/me/messages/starred',
+    sources: [],
+    states: {'populated': _populated},
+  ),
+  const MeScreen(
+    id: 'messages · new group',
+    route: '/me/messages/new-group',
+    sources: [],
+    states: {'populated': _populated},
+  ),
   // #4795 slice 9c -- the spaces this server manages, opened from Places.
   const MeScreen(
     id: 'spaces · manage',
