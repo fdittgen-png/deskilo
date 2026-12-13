@@ -28,5 +28,6 @@
   "invoiceMonthLeaveBlocked": "L'emissione è in corso. Attenda che finisca.",
   "invoiceMonthChecking": "Verifica in corso…",
   "invoiceMonthNotChecked": "Non è stato possibile verificarlo: resta escluso finché non lo è.",
-  "invoiceMonthUncheckedCount": "{count, plural, one{1 non ancora verificato: escluso da questa emissione} other{{count} non ancora verificati: esclusi da questa emissione}}"
+  "invoiceMonthUncheckedCount": "{count, plural, one{1 non ancora verificato: escluso da questa emissione} other{{count} non ancora verificati: esclusi da questa emissione}}",
+  "invoiceMonthChangedSinceReview": "Questo mese è cambiato da quando l'ha aperto. Non è stato emesso nulla: lo chiuda e lo riapra per vedere cosa resta da fatturare."
 }

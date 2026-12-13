@@ -163,6 +163,7 @@ class DemoFixture implements DemoSpaceParts {
     seedDemoAttemptNotice(events, money, today); // #4136
     seedDemoStockLow(events, today); // #4294
     seedDemoCycleCountOverdue(events, today); // #4295
+    seedDemoSessionNotices(events, today); // #3639
     seedDemoDecisions(events, today);
     seedDemoHistoryDecisions(events, today);
   }

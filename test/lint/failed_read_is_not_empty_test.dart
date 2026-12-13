@@ -80,7 +80,7 @@ const _ceilings = <String, int>{
   'lib/features/stock': 4,
   'lib/features/task_recorder': 4,
   'lib/features/visits': 1,
-  'lib/features/workspace': 51,
+  'lib/features/workspace': 49,
 };
 
 int _count(String area) {

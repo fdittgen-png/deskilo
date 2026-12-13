@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../domain/party_roles_from_json.dart';
+import '../domain/session_notice_from_json.dart';
 import '../domain/workspace_event.dart';
 
 /// Where the row of [event] leads, or null when it leads nowhere: #4136 —
@@ -26,6 +27,10 @@ String? eventDestination(WorkspaceEvent event) =>
       (EventType.memberRolesLeft, _) when RolesLeft.fromJson(event.payload).teachers.isNotEmpty =>
         '/sessions/practitioners',
       (EventType.memberRolesLeft, _) => '/money/suppliers',
+      // #3639 -- a session notice opens Classes on the session it speaks about.
+      (EventType.sessionBooked || EventType.sessionReminder || EventType.sessionPlaceOffered || EventType.sessionCalledOff,
+          _) when noticeSessionIdOf(event) != null =>
+        '/sessions/book?session=${Uri.encodeQueryComponent(noticeSessionIdOf(event)!)}',
       _ => null,
     };
 

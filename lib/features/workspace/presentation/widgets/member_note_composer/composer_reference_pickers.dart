@@ -13,6 +13,7 @@ import '../../../../../core/i18n/reference_when.dart';
 import '../../../../../core/l10n/context_l10n.dart';
 import '../../../../../core/time/calendar_days.dart';
 import '../../../../../core/time/clock.dart';
+import '../../../../../core/trace/trace_logger.dart';
 import '../../../../../core/ui/app_sheet.dart';
 import '../../../../../core/ui/app_snack.dart';
 import '../../../../plan/providers/floor_plan_providers.dart';
@@ -24,6 +25,7 @@ import '../../../providers/workspace_providers.dart';
 import '../../reference_locale.dart';
 import '../member_note_composer.dart';
 import '../note_record_choices.dart';
+import '../note_record_open.dart';
 import '../ref_picker_sheet.dart';
 
 mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
@@ -214,8 +216,16 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
   /// sheet, because every one of them is long in a real workspace.
   Future<void> pickRecord(NoteRecordKind kind) async {
     final l10n = context.l10n;
-    final (:candidates, :baked, :facets, :formatAmount) =
-        await noteRecordChoices(ref, context, kind);
+    final NoteRecordChoices choices;
+    try {
+      choices = await noteRecordChoices(ref, context, kind);
+    } on Object catch (e, st) {
+      // #3680 -- a list that could not be read is not an empty one.
+      TraceLogger.instance.error('workspace', 'reference choices read failed', error: e, stackTrace: st);
+      if (mounted) showRecordReadFailed(context, e, () => pickRecord(kind));
+      return;
+    }
+    final (:candidates, :baked, :facets, :formatAmount) = choices;
 
     if (!mounted) return;
     if (candidates.isEmpty) {

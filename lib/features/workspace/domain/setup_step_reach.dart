@@ -53,7 +53,8 @@ const Map<String, Set<WorkspaceFeature>> setupStepTakesIn = {
   'notifications': {_F.memberNotifications, _F.pushNotifications},
   // The availability rules every booking surface checks, and the values
   // the space sets for itself.
-  'limits': {_F.bookingGate, _F.configurableSettings},
+  // #3639 -- the reminder's lead time is one of the values the business sets for itself.
+  'limits': {_F.bookingGate, _F.configurableSettings, _F.sessionNotices},
   'kiosk': {_F.nfcBadges, _F.qrBadges, _F.kioskMemberPhotos, _F.badgeSignIn, _F.kioskEnrolment},
   // Billing, one tap away: carnets, a member's own conditions and the
   // billing rules that invoice the fee ahead and the usage after.

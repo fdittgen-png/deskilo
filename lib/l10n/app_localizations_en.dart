@@ -12861,6 +12861,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get eventSessionBooked => 'Your place in this session is booked';
+
+  @override
+  String get eventSessionCalledOff => 'A session you booked was called off';
+
+  @override
+  String get eventSessionPaidBack => 'what paid for it comes back to you';
+
+  @override
+  String get eventSessionPlaceOffered =>
+      'A place from the waiting list is held for you: book it to keep it';
+
+  @override
+  String get eventSessionReminder => 'A session you booked starts soon';
+
+  @override
   String eventSettlementReview(String settlement, String reason) {
     String _temp0 = intl.Intl.selectLogic(reason, {
       'costs_changed': 'the provider changed its costs after it was recorded',
@@ -13016,6 +13032,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeServiceCharge => 'Service';
+
+  @override
+  String get eventTypeSessionBooked => 'Session booked';
+
+  @override
+  String get eventTypeSessionCalledOff => 'Session called off';
+
+  @override
+  String get eventTypeSessionPlaceOffered => 'Place from the waiting list';
+
+  @override
+  String get eventTypeSessionReminder => 'Session reminder';
 
   @override
   String get eventTypeSettlementReview => 'Settlement to review';
@@ -15223,6 +15251,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureServicesDesc => 'Service catalog and consumption tracking.';
+
+  @override
+  String get featureSessionNoticesDesc =>
+      'A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder.';
+
+  @override
+  String get featureSessionNoticesTitle => 'Session notices';
 
   @override
   String get featureSessionPassesDesc =>
@@ -20363,6 +20398,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String invoiceMonthBusinessFix(String missing) {
     return 'Your business details are incomplete: $missing';
   }
+
+  @override
+  String get invoiceMonthChangedSinceReview =>
+      'This month changed since you opened it. Nothing was issued: close it and open it again to see what is to invoice now.';
 
   @override
   String get invoiceMonthCheckAgain => 'Check again';
@@ -38096,6 +38135,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionNameRequired => 'Give it a name.';
 
   @override
+  String get sessionNoticeBooked => 'When a booking is confirmed';
+
+  @override
+  String get sessionNoticeReminder => 'A reminder before the session starts';
+
+  @override
+  String get sessionNoticesIntro =>
+      'Told in your account and by push. A place held for you and a session called off are always told.';
+
+  @override
+  String get sessionNoticesSaveFailed =>
+      'Your choice could not be saved. Try again.';
+
+  @override
+  String get sessionNoticesTitle => 'Notices I get';
+
+  @override
   String get sessionPlannerAddToDraft => 'Add to the draft';
 
   @override
@@ -39413,6 +39469,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How long a place offered to a waiting person who must pay first is held for them.';
 
   @override
+  String get settingHintSessionsReminderLeadMinutes =>
+      'How many minutes before a session a person who booked it is reminded, in their account and by push. 0 sends no reminder.';
+
+  @override
   String get settingHintSessionsSelfCheckInMinutes =>
       'How many minutes before a session a person can check themselves in from the app. 0: only staff and the door check people in.';
 
@@ -39952,6 +40012,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSessionsOfferHoldMinutes =>
       'Classes: a place offered is held for';
+
+  @override
+  String get settingLabelSessionsReminderLeadMinutes =>
+      'Classes: remind a person who booked';
 
   @override
   String get settingLabelSessionsSelfCheckInMinutes =>

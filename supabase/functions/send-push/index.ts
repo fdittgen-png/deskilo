@@ -49,6 +49,11 @@ const BODIES: Record<Locale, Record<string, string>> = {
     invoice_reminder: "A payment reminder is waiting for you.",
     // #3672 -- a new invoice: its customer, nobody else.
     invoice_issued: "A new invoice is waiting for you.",
+    // #3639 -- what a person who booked a session is told: never the session, its time or its place.
+    session_booked: "Your booking is confirmed.",
+    session_reminder: "A session you booked starts soon.",
+    session_place_offered: "A place is being held for you.",
+    session_called_off: "A session you booked was called off.",
     update: "You have an update.",
   },
   fr: {
@@ -58,6 +63,10 @@ const BODIES: Record<Locale, Record<string, string>> = {
     member_mention: "Vous avez été mentionné dans une conversation.",
     invoice_reminder: "Un rappel de paiement vous attend.",
     invoice_issued: "Une nouvelle facture vous attend.",
+    session_booked: "Votre réservation est confirmée.",
+    session_reminder: "Une séance réservée commence bientôt.",
+    session_place_offered: "Une place vous est réservée.",
+    session_called_off: "Une séance que vous aviez réservée est annulée.",
     update: "Vous avez du nouveau.",
   },
   de: {
@@ -67,6 +76,10 @@ const BODIES: Record<Locale, Record<string, string>> = {
     member_mention: "Sie wurden in einer Unterhaltung erwähnt.",
     invoice_reminder: "Eine Zahlungserinnerung wartet auf Sie.",
     invoice_issued: "Eine neue Rechnung wartet auf Sie.",
+    session_booked: "Ihre Buchung ist bestätigt.",
+    session_reminder: "Eine gebuchte Einheit beginnt bald.",
+    session_place_offered: "Ein Platz wird für Sie freigehalten.",
+    session_called_off: "Eine gebuchte Einheit wurde abgesagt.",
     update: "Es gibt etwas Neues für Sie.",
   },
   es: {
@@ -76,6 +89,10 @@ const BODIES: Record<Locale, Record<string, string>> = {
     member_mention: "Le han mencionado en una conversación.",
     invoice_reminder: "Tiene un recordatorio de pago.",
     invoice_issued: "Tiene una factura nueva.",
+    session_booked: "Su reserva está confirmada.",
+    session_reminder: "Una sesión que reservó empieza pronto.",
+    session_place_offered: "Le estamos guardando una plaza.",
+    session_called_off: "Una sesión que reservó se ha cancelado.",
     update: "Tiene una novedad.",
   },
   it: {
@@ -85,6 +102,10 @@ const BODIES: Record<Locale, Record<string, string>> = {
     member_mention: "È stato menzionato in una conversazione.",
     invoice_reminder: "La attende un promemoria di pagamento.",
     invoice_issued: "La attende una nuova fattura.",
+    session_booked: "La sua prenotazione è confermata.",
+    session_reminder: "Una sessione prenotata inizia a breve.",
+    session_place_offered: "Le teniamo un posto.",
+    session_called_off: "Una sessione prenotata è stata annullata.",
     update: "Ha una novità.",
   },
 };
@@ -93,6 +114,38 @@ const BODIES: Record<Locale, Record<string, string>> = {
  * that customer is who acted (the owner's own invoice; the sweep acts as the
  * owner) — #726 reminders, #3672 a new invoice. */
 export const INVOICE_KINDS = new Set(["invoice_reminder", "invoice_issued"]);
+
+/** #3639 -- the kinds of a session notice: each is an event type of its own
+ * and a word of the app's EventType, and send-push is asked for them only
+ * through a delivery of session_notice_deliveries, never by the events trigger. */
+export const SESSION_KINDS = new Set([
+  "session_booked",
+  "session_reminder",
+  "session_place_offered",
+  "session_called_off",
+]);
+
+/** What a session delivery's push reached, as the database reconciles it:
+ * `sent` devices accepted, `unknown` with no answer (not resent), `retryable`
+ * worth another attempt, `devices` the endpoints tried. */
+export type DeliveryCounts = {
+  devices: number;
+  sent: number;
+  unknown: number;
+  retryable: number;
+  rejected: number;
+};
+
+export function deliveryCounts(outcomes: Outcome[]): DeliveryCounts {
+  const counts = { devices: outcomes.length, sent: 0, unknown: 0, retryable: 0, rejected: 0 };
+  for (const o of outcomes) {
+    if (o === "sent") counts.sent++;
+    else if (o === "unknown") counts.unknown++;
+    else if (o === "retryable") counts.retryable++;
+    else counts.rejected++;
+  }
+  return counts;
+}
 
 /** Who an event's push is for, among the workspace's active members other
  * than its actor: a removed reservation tells its subject and the admins and
@@ -469,25 +522,36 @@ export async function handle(
       readEnv(KEYS.supabaseServiceRoleKey))) {
     return Response.json({ error: "unauthorized" }, { status: 401 });
   }
+  const body = await req.json().catch(() => ({}));
+  // #3639 -- a session delivery asks for what its push reached: the database
+  // reconciles the counts (an unknown delivery and one with no device answer
+  // alike); a failure before any device was tried is worth another attempt.
+  const session = typeof body?.session_delivery_id === "string";
   try {
-    await deliver(req, supabase ?? db());
+    const outcomes = await deliver(body, supabase ?? db());
+    if (session) return Response.json(deliveryCounts(outcomes ?? []), { status: 200 });
   } catch {
     // Delivery diagnostics belong in private logs, never an identifier oracle.
     logLine("error", "send-push", "delivery_failed");
+    if (session) return Response.json({ error: "delivery_failed" }, { status: 503 });
   }
   return Response.json({ accepted: true }, { status: 202 });
 }
 
-async function deliver(req: Request, supabase: SupabaseClient): Promise<void> {
+async function deliver(
+  // deno-lint-ignore no-explicit-any
+  body: any,
+  supabase: SupabaseClient,
+): Promise<Outcome[] | null> {
   const saRaw = readEnv(KEYS.fcmServiceAccount);
   if (!saRaw) {
-    return;
+    return null;
   }
   const sa = JSON.parse(saRaw);
 
-  const { event_id, note_id } = await req.json().catch(() => ({}));
-  if (!event_id && !note_id) {
-    return;
+  const { event_id, note_id, session_delivery_id } = body ?? {};
+  if (!event_id && !note_id && !session_delivery_id) {
+    return null;
   }
 
   let kind: string;
@@ -498,7 +562,20 @@ async function deliver(req: Request, supabase: SupabaseClient): Promise<void> {
   // #2216 — the members a group message mentions (0391; empty while the
   // workspace has messageMentions off).
   let mentioned = new Set<string>();
-  if (note_id) {
+  if (session_delivery_id) {
+    // #3639 -- a session notice's push: the delivery names its one recipient,
+    // its kind and the account entry it leads to; nothing comes from the caller.
+    const { data: delivery } = await supabase
+      .from("session_notice_deliveries")
+      .select("id, workspace_id, member_id, kind, channel, event_id")
+      .eq("id", session_delivery_id)
+      .maybeSingle();
+    if (!delivery || delivery.channel !== "push" || !SESSION_KINDS.has(delivery.kind)) return null;
+    kind = delivery.kind;
+    workspaceId = delivery.workspace_id;
+    object = { kind: "event", id: delivery.event_id ?? delivery.id };
+    recipients = [{ id: delivery.member_id }];
+  } else if (note_id) {
     // Member note (#456): load it ourselves — recipient is the target;
     // a GROUP message (#1822) goes to the conversation's current
     // participants except the sender, never to the admins; only the
@@ -509,7 +586,7 @@ async function deliver(req: Request, supabase: SupabaseClient): Promise<void> {
       .select("id, workspace_id, from_member_id, to_member_id, conversation_id")
       .eq("id", note_id)
       .maybeSingle();
-    if (!note) return;
+    if (!note) return null;
     kind = "member_note";
     workspaceId = note.workspace_id;
     object = {
@@ -574,7 +651,7 @@ async function deliver(req: Request, supabase: SupabaseClient): Promise<void> {
       .select("id, workspace_id, type, action, status, actor_member_id, subject_member_id")
       .eq("id", event_id)
       .maybeSingle();
-    if (!event) return;
+    if (!event) return null;
 
     const eventKind = event.status === "pending"
       ? "pending_request"
@@ -585,7 +662,7 @@ async function deliver(req: Request, supabase: SupabaseClient): Promise<void> {
       : event.type === "invoice_issued"
       ? "invoice_issued"
       : null;
-    if (!eventKind) return;
+    if (!eventKind) return null;
     kind = eventKind;
     workspaceId = event.workspace_id;
     object = { kind: "event", id: event.id };
@@ -604,7 +681,7 @@ async function deliver(req: Request, supabase: SupabaseClient): Promise<void> {
     );
     recipients = eventRecipients(kind, members, event.subject_member_id);
   }
-  if (recipients.length === 0) return;
+  if (recipients.length === 0) return [];
 
   const endpoints: { member_id: string; endpoint: string }[] = [];
   for (const ids of chunked(recipients.map((m) => m.id))) {
@@ -620,7 +697,7 @@ async function deliver(req: Request, supabase: SupabaseClient): Promise<void> {
       ),
     );
   }
-  if (endpoints.length === 0) return;
+  if (endpoints.length === 0) return [];
 
   const token = await cachedAccessToken(sa);
 
@@ -684,6 +761,7 @@ async function deliver(req: Request, supabase: SupabaseClient): Promise<void> {
     }
   }
   logLine("info", "send-push", "delivery_outcomes", { ...tally });
+  return results.map((r) => r.outcome);
 }
 
 if (import.meta.main) Deno.serve((req) => handle(req));

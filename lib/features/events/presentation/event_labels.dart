@@ -22,6 +22,10 @@ String eventTypeLabel(AppLocalizations l10n, EventType type) {
         l10n.eventTypeBillingPartyLinkRequested,
     EventType.supplierPartyLink: l10n.eventTypeSupplierPartyLink,
     EventType.memberRolesLeft: l10n.eventTypeMemberRolesLeft,
+    EventType.sessionBooked: l10n.eventTypeSessionBooked,
+    EventType.sessionReminder: l10n.eventTypeSessionReminder,
+    EventType.sessionPlaceOffered: l10n.eventTypeSessionPlaceOffered,
+    EventType.sessionCalledOff: l10n.eventTypeSessionCalledOff,
     EventType.partyLinkRequested: l10n.eventTypePartyLinkRequested,
     EventType.paymentInstructionsChange:
         l10n.eventTypePaymentInstructionsChange,

@@ -160,6 +160,14 @@ enum EventType {
   /// those who manage the members. Nobody decides it.
   memberRolesLeft('member_roles_left'),
 
+  /// #3639 -- what a person who booked a session is told, in their own account only (nobody else reads it): booked, a
+  /// reminder before the start, a place held for them from the waiting list, the session called off (with whether what
+  /// paid for it comes back). The payload names the session and its times; the entry leads to it. Nobody decides it.
+  sessionBooked('session_booked'),
+  sessionReminder('session_reminder'),
+  sessionPlaceOffered('session_place_offered'),
+  sessionCalledOff('session_called_off'),
+
   /// #1088 — a wire word THIS build does not know. The `events.type`
   /// constraint has been widened six times; a client that has not been
   /// updated yet must still show the rest of the feed, and must still

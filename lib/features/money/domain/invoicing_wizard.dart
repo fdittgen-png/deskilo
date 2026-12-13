@@ -97,6 +97,27 @@ InvoiceKind? remainingKindOf(Iterable<Invoice> invoices, String memberId, String
   return null;
 }
 
+/// One customer's line of a month to invoice: what is still to invoice of it, and its amount.
+typedef MonthLine = ({int totalCents, InvoiceKind kind});
+
+/// #4949 -- what changed between the month a person reviewed and the month as it reads now, for the customers they
+/// ticked: the month to close moved ([periodMoved]), or a ticked customer's amount or remaining part changed, or the
+/// customer has nothing left to invoice ([changed]). Nothing is issued while either holds: the person reads the month
+/// again first.
+({bool periodMoved, Set<String> changed}) monthReviewChange({
+  required String reviewedPeriod,
+  required Map<String, MonthLine> reviewed,
+  required String currentPeriod,
+  required Map<String, MonthLine> current,
+  required Iterable<String> ticked,
+}) => (
+  periodMoved: reviewedPeriod != currentPeriod,
+  changed: {
+    for (final id in ticked)
+      if (reviewed[id] != current[id]) id,
+  },
+);
+
 /// One member on the issue step: what would be issued, or what already
 /// was.
 class WizardIssueItem {

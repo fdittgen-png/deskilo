@@ -130,7 +130,8 @@ void main() {
     // #4731 — performanceTraces: form timings are asked for.
     // #4735 — meCalendar was asked for until the owner made it on by default (9 Dec).
     // #2833 — availabilitySearch: the installation's search is asked for.
-    expect(onCount, featureManifest.length - 102);
+    // #3639 — sessionNotices: what a person who booked a session is told is asked for.
+    expect(onCount, featureManifest.length - 103);
   });
 
   testWidgets(

@@ -4908,6 +4908,27 @@ I suoi carnet, lezioni di prova, lezioni singole e abbonamenti nell'attività in
 - Le date sospese spostano la fine di un carnet di altrettanti giorni; una lezione in quelle date non è pagata con esso.
 - Per sospendere o disdire un abbonamento, si rivolga all'attività: fa la modifica, e la fatturazione la segue.
 
+<!-- anchor: user.sessions.notices -->
+### Avvisi che ricevo
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Quando l’attività invia gli avvisi di sessione, viene avvisato nel suo account e con una notifica sulle lezioni che prenota: la prenotazione confermata, un promemoria prima dell’inizio, un posto tenuto per lei dalla lista d’attesa, una lezione annullata.
+
+**Passaggi**
+
+1. Apra **Lezioni** e tocchi **Avvisi che ricevo**.
+2. Attivi o disattivi **Quando una prenotazione è confermata** o **Un promemoria prima che inizi la sessione**. Ogni interruttore viene salvato subito.
+3. Tocchi una voce del suo account per aprire la lezione di cui parla.
+
+**Da sapere**
+
+- Un posto tenuto per lei e una lezione annullata sono sempre comunicati: cambiano ciò che deve fare o ciò che ha pagato.
+- Una notifica non dice mai quale lezione, quando né dove; la voce del suo account sì.
+- Un promemoria viene controllato di nuovo poco prima dell’invio: una lezione spostata, annullata o che lei ha disdetto non ne invia, e nemmeno un promemoria disattivato dopo la prenotazione.
+- L’attività stabilisce quanto prima di una lezione arriva il promemoria, nelle sue impostazioni (Corsi: ricordare a chi ha prenotato); 0 non ne invia.
+- Se una notifica non raggiunge il suo telefono, la voce del suo account resta e la sua prenotazione non viene toccata.
+
 <!-- anchor: user.sessions.roster -->
 ### Elenco presenze
 

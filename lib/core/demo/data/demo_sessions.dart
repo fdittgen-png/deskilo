@@ -99,6 +99,8 @@ List<Override> demoSessionOverrides(
       (id: p.id, kind: p.kind.wire, name: p.name, priceMinor: p.priceMinor, currency: p.currency, active: p.active,
        sessions: p.sessions, validityDays: p.validityDays, quota: p.quota, quotaPeriod: p.quotaPeriod?.name),
   ]),
+  // #3639 -- the notices the Demo's person gets: every one, until they turn one off
+  sessionNoticeChoicesPortProvider.overrideWith((ref) => InMemorySessionNoticeChoices()),
   // #3633 -- what each person holds in the reference business
   sessionHoldingsPortProvider.overrideWith((ref) {
     final now = money(ref).clock();

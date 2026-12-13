@@ -2384,6 +2384,12 @@
       "capabilities": []
     },
     {
+      "key": "sessionNotices",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "sessionPasses",
       "maturity": "beta",
       "lifecycle": "active",

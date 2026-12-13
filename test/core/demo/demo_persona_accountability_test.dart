@@ -405,12 +405,37 @@ void main() {
     // A type only the two finance rights read (a payment, a service
     // charge): a quota is also manageReservations', an expense
     // approveExpenses'.
-    bool finance(WorkspaceEvent e) => eventTypeViewPermissions(e.type.dbName)
-        .difference({
-          WorkspacePermission.viewFinances,
-          WorkspacePermission.issueInvoices,
-        })
-        .isEmpty;
+    // A type nobody but its own person reads (#3639's session notices) is
+    // no finance type: its reader set is empty, not the finance rights.
+    bool finance(WorkspaceEvent e) {
+      final readers = eventTypeViewPermissions(e.type.dbName);
+      return readers.isNotEmpty &&
+          readers.difference({
+            WorkspacePermission.viewFinances,
+            WorkspacePermission.issueInvoices,
+          }).isEmpty;
+    }
+
+    test('a type only the person told reads is no finance type, and the '
+        'administrator does not read it', () async {
+      final fixture = _as(DemoPersona.admin);
+      final personal = [
+        for (final e in fixture.events.events)
+          if (e.workspaceId == 'ws-1' && e.type == EventType.sessionBooked) e,
+      ];
+      expect(personal, isNotEmpty, reason: 'the Demo seeds session notices');
+      for (final e in personal) {
+        expect(eventTypeViewPermissions(e.type.dbName), isEmpty);
+        expect(finance(e), isFalse, reason: '${e.id} has no reader but its person');
+        expect(e.subjectMemberId, isNot(_chiara));
+      }
+      final open = await fixture.events.fetchEvents('ws-1');
+      expect(
+        open.map((e) => e.id),
+        isNot(anyElement(isIn(personal.map((e) => e.id)))),
+        reason: 'another person\'s session notice is theirs alone',
+      );
+    });
 
     test('an administrator explicitly without viewFinances and '
         'issueInvoices reads nobody else\'s payment events nor their '
