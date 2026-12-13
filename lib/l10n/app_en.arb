@@ -6940,6 +6940,14 @@
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
   },
+  "billMonthDocuments": "This month's documents",
+  "@billMonthDocuments": {
+    "description": "Bill invoice card title when several documents charge the month (#4957)"
+  },
+  "billMonthRemaining": "Still to pay for the month",
+  "@billMonthRemaining": {
+    "description": "Bill invoice card: what every document of the month still owes in all (#4957)"
+  },
   "billOpenPositions": "Open positions",
   "@billOpenPositions": {
     "description": "Bill section header for pending money events that are not on the bill yet"

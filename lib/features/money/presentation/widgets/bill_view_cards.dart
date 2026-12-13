@@ -4,12 +4,15 @@
 // subscription and the consumed services, and the line they share with
 // [BillView]'s other cards.
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/overage_policy.dart';
 import '../../domain/bill_sections.dart';
@@ -35,6 +38,7 @@ class BillInvoiceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (settlement.documents.length > 1) return _monthDocuments(context);
     final l10n = context.l10n;
     final invoice = settlement.invoice;
     final isCreditNote = invoice.totalCents < 0;
@@ -78,6 +82,53 @@ class BillInvoiceCard extends StatelessWidget {
                 ),
               ),
             ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// #4957 -- several documents charge the month (its subscription ahead, its usage after): each with its state and
+  /// what it still owes, opened by a tap, and what the month still owes in all.
+  Widget _monthDocuments(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return Card(
+      key: const ValueKey('bill-invoice-card'),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l10n.billMonthDocuments, style: theme.textTheme.sectionTitle),
+            const SizedBox(height: AppSpacing.xs),
+            for (final d in settlement.documents)
+              InkWell(
+                key: ValueKey('bill-invoice-doc-${d.invoice.id}'),
+                onTap: () => context.push(Routes.invoice(d.invoice.id)),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(d.invoice.totalCents < 0
+                            ? l10n.billCreditNoteCard(d.invoice.number)
+                            : l10n.billInvoiceCard(d.invoice.number)),
+                      ),
+                      invoiceStatusChip(context, d.lifecycle),
+                      const SizedBox(width: AppSpacing.sm),
+                      Text(d.balance.remainingUnknown ? l10n.invoiceStatusUnverified : money(d.balance.remainingCents)),
+                      const Icon(Icons.chevron_right),
+                    ],
+                  ),
+                ),
+              ),
+            BillLine(
+              key: const ValueKey('bill-month-remaining'),
+              label: l10n.billMonthRemaining,
+              value: money(settlement.monthRemainingCents),
+              emphasized: true,
+            ),
           ],
         ),
       ),

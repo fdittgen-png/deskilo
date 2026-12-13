@@ -209,6 +209,8 @@ Usted quiere saber qué días tienen sitio. La vista **Mes** cuenta las plazas l
 
 Usted quiere una plaza para un día y una hora concretos. Desde el plano bastan unos toques: el día, la hora, la plaza y una confirmación.
 
+[Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-desk) · Consulta la reserva del escritorio 14 desde North Desk. El equipo ve la reserva de Sam, pero no la lista de alumnos de Willow Yoga.
+
 **Pasos**
 
 1. Abra [Reservar](app:/reserve) y elija el día y la hora, como se describe en [Elegir el día y la hora](help:user.reserve.when).

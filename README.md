@@ -106,7 +106,7 @@ Test a change against your production settings and master data in a paired devel
 
 Deployment requires paired workspaces, the Deployments feature and the appropriate permissions. Owners can grant separate permissions for DEV and PROD. Deployments exclude members, bookings, invoices, payments, events, badge tags and credentials.
 
-[Read the deployment guide](https://fdittgen-png.github.io/deskilo/guide/en.html#user.advanced.deploy)
+[Read the deployment guide](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/en.html#user.advanced.deploy)
 
 </details>
 
@@ -138,7 +138,7 @@ The software is free and stays free: there is no software license fee. Hosting b
 ## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> Get started
 
 1. **[Open the web app](https://fdittgen-png.github.io/deskilo/)** and choose **Explore the demo workspace**. Try a booking with fictional data before signing in.
-2. **[Set up your business](https://fdittgen-png.github.io/deskilo/guide/setup-en.html)** in the live app. Use the [configurator](#configure-your-erp-in-the-app) to choose a template or set up your sites, resources and roles manually.
+2. **[Set up your business](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-en.html)** in the live app. Use the [configurator](#configure-your-erp-in-the-app) to choose a template or set up your sites, resources and roles manually.
 3. **Invite a colleague** by QR code or workspace ID. Walk through a booking or sale together and check what each role can see.
 
 | Platform | Status |
@@ -166,9 +166,9 @@ The software is free and stays free: there is no software license fee. Hosting b
 
 ## <img src="web/icons/Icon-192.png" width="20" height="20" alt=""> Documentation
 
-<img src="docs/readme/icon-plan.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**User guide** · [English](https://fdittgen-png.github.io/deskilo/guide/en.html) · [Français](https://fdittgen-png.github.io/deskilo/guide/fr.html) · [Deutsch](https://fdittgen-png.github.io/deskilo/guide/de.html) · [Español](https://fdittgen-png.github.io/deskilo/guide/es.html) · [Italiano](https://fdittgen-png.github.io/deskilo/guide/it.html)
+<img src="docs/readme/icon-plan.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**User guide** · [English](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/en.html) · [Français](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/fr.html) · [Deutsch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/de.html) · [Español](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/es.html) · [Italiano](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/it.html)
 
-<img src="docs/readme/icon-tune.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Setup guide** · [English](https://fdittgen-png.github.io/deskilo/guide/setup-en.html) · [Français](https://fdittgen-png.github.io/deskilo/guide/setup-fr.html) · [Deutsch](https://fdittgen-png.github.io/deskilo/guide/setup-de.html) · [Español](https://fdittgen-png.github.io/deskilo/guide/setup-es.html) · [Italiano](https://fdittgen-png.github.io/deskilo/guide/setup-it.html)
+<img src="docs/readme/icon-tune.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Setup guide** · [English](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-en.html) · [Français](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-fr.html) · [Deutsch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-de.html) · [Español](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-es.html) · [Italiano](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-it.html)
 
 | Audience | Guides |
 | --- | --- |
@@ -185,7 +185,7 @@ The software is free and stays free: there is no software license fee. Hosting b
 
 A working deployment needs the **full Supabase backend**: PostgreSQL and migrations, Auth, Storage, Realtime and the required Edge Functions. Authentication redirects, service credentials and backups also need configuration.
 
-1. Read [How to run your own server](https://fdittgen-png.github.io/deskilo/guide/en.html#user.backend.how) in the user guide for the in-app wizard and how to point the app at your instance, and the [setup guide](https://fdittgen-png.github.io/deskilo/guide/setup-en.html) for what to decide first. The reference deployment uses hosted Supabase; operating the Supabase platform itself is a separate infrastructure task.
+1. Read [How to run your own server](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/en.html#user.backend.how) in the user guide for the in-app wizard and how to point the app at your instance, and the [setup guide](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-en.html) for what to decide first. The reference deployment uses hosted Supabase; operating the Supabase platform itself is a separate infrastructure task.
 2. Follow [Building & running](docs/wiki/Implementation.md#building--running) for the pinned Flutter setup, localization/code generation and platform build instructions.
 3. Connect the client to your instance, configure the workspace, and follow the [operations guide](docs/guides/OPERATIONS.md) for health checks, backup, restore and upgrades.
 

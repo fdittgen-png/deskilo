@@ -209,6 +209,8 @@ Sie möchten wissen, an welchen Tagen noch Platz ist. Die Ansicht **Monat** zäh
 
 Sie möchten einen Platz für einen bestimmten Tag und eine bestimmte Zeit. Vom Plan aus sind es wenige Tipps: der Tag, die Zeit, der Platz und eine Bestätigung.
 
+[Interaktives Beispiel auf Englisch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=de-desk) · Sehen Sie die Buchung von Tisch 14 aus Sicht von North Desk. Die Teilnehmerliste von Willow Yoga bleibt für North Desk unsichtbar.
+
 **Schritte**
 
 1. Öffnen Sie [Reservieren](app:/reserve) und wählen Sie Tag und Uhrzeit, wie unter [Tag und Uhrzeit wählen](help:user.reserve.when) beschrieben.

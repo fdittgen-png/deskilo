@@ -209,6 +209,8 @@ Vuole sapere quali giorni hanno ancora posto. La vista **Mese** conta i posti li
 
 Vuole un posto per un certo giorno e un certo orario. Dalla piantina bastano pochi tocchi: il giorno, l'orario, il posto e una conferma.
 
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-desk) · Guarda la prenotazione della scrivania 14 dal punto di vista di North Desk. I nomi degli allievi di Willow Yoga restano riservati.
+
 **Passaggi**
 
 1. Apra [Prenota](app:/reserve) e scelga il giorno e l'orario, come descritto in [Scegliere il giorno e l'orario](help:user.reserve.when).

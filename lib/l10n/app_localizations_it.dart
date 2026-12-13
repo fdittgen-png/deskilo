@@ -5342,6 +5342,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billInvoiceTotal => 'Totale fattura';
 
   @override
+  String get billMonthDocuments => 'I documenti del mese';
+
+  @override
+  String get billMonthRemaining => 'Ancora da pagare per il mese';
+
+  @override
   String get billOpenPositions => 'Voci in sospeso';
 
   @override
