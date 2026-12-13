@@ -28,11 +28,11 @@ void main() {
         (EngagementKind.employee, demoStudioDaliaMemberId, true),
       );
       final fixture = DemoFixture.build();
-      final names = await fixture
-          .space(DemoSpaceKey.studio)
-          .workspaces
-          .fetchMemberNames(demoStudioSpaceId);
-      expect(names[demoStudioDaliaMemberId], 'Dalia Okafor');
+      final members = fixture.space(DemoSpaceKey.studio).workspaces.otherMembers;
+      expect(
+        members.where((m) => m.id == demoStudioDaliaMemberId && m.workspaceId == demoStudioSpaceId),
+        hasLength(1),
+      );
     },
   );
 
