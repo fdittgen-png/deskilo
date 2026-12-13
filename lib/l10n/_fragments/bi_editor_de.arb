@@ -162,10 +162,6 @@
   "@biEditorChangeFigure": {
     "description": "#2580 BI report editor"
   },
-  "biEditorChooseFigure": "Kennzahl wählen",
-  "@biEditorChooseFigure": {
-    "description": "#2580 BI report editor"
-  },
   "biEditorKind": "Darstellung",
   "@biEditorKind": {
     "description": "#2580 BI report editor"

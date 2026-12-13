@@ -235,13 +235,15 @@ class _Binding extends ConsumerWidget {
                   ),
           ),
           subtitle: module == null ? null : Text(biFigureFacts(l10n, module)),
-          trailing: TextButton(
-            key: ValueKey('bi-prop-metric-change-$id'),
-            onPressed: () async {
-              final metric = await pickBiMetric(context, biBindableModules(ref));
-              if (metric != null) bind((v) => biBindMetric(v, metric));
-            },
-            child: Text(l10n.biEditorChangeFigure),
+          trailing: Builder(
+            builder: (button) => TextButton(
+              key: ValueKey('bi-prop-metric-change-$id'),
+              onPressed: () async {
+                final metric = await pickBiMetric(button, biBindableModules(ref));
+                if (metric != null) bind((v) => biBindMetric(v, metric));
+              },
+              child: Text(l10n.biEditorChangeFigure),
+            ),
           ),
         ),
         BiChoiceField<BiVisualType>(

@@ -10,10 +10,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../core/l10n/context_l10n.dart';
-import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/trace/trace_logger.dart';
-import '../../../../../core/ui/app_sheet.dart';
 import '../../../../../core/ui/app_snack.dart';
+import '../../../../../core/ui/kit/choice_menu.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../application/workbench_import.dart';
 import '../../../domain/stored_recording.dart';
@@ -26,45 +25,35 @@ import 'task_wizard_rules.dart';
 
 /// The two ways to add a guide.
 /// [fromFile] takes a task file through the picker: it stays beside the screen's drop zone (#3623).
-Future<void> addGuide(BuildContext context, WidgetRef ref, {required Future<void> Function() fromFile}) async {
+/// #4795 slice 7 -- both choices open as a menu under [anchor] (the control that asked) at the desk, a sheet on a
+/// phone.
+Future<void> addGuide(
+  BuildContext context,
+  WidgetRef ref, {
+  required Future<void> Function() fromFile,
+  BuildContext? anchor,
+}) async {
   final l10n = context.l10n;
-  final choice = await showAppSheet<_AddChoice>(
-    context: context,
-    showDragHandle: true,
-    builder: (sheet) => SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ListTile(
-            key: const ValueKey('task-wizard-add-from-recording'),
-            leading: const Icon(Icons.list_alt),
-            title: Text(
-              l10n.taskWizardFromRecording,
-            ),
-            subtitle: Text(
-              l10n.taskWizardFromRecordingHint,
-            ),
-            onTap: () => Navigator.of(sheet).pop(_AddChoice.recording),
-          ),
-          ListTile(
-            key: const ValueKey('task-wizard-add-from-file'),
-            leading: const Icon(Icons.inventory_2_outlined),
-            title: Text(
-              l10n.taskWizardFromFile,
-            ),
-            subtitle: Text(
-              l10n.taskWizardFromFileHint,
-            ),
-            onTap: () => Navigator.of(sheet).pop(_AddChoice.file),
-          ),
-        ],
-      ),
+  final choice = await showChoiceMenu<_AddChoice>(context, anchor: anchor, [
+    MenuChoice<_AddChoice>(
+      key: const ValueKey('task-wizard-add-from-recording'),
+      label: l10n.taskWizardFromRecording,
+      subtitle: l10n.taskWizardFromRecordingHint,
+      value: _AddChoice.recording,
+      leading: const Icon(Icons.list_alt),
     ),
-  );
+    MenuChoice<_AddChoice>(
+      key: const ValueKey('task-wizard-add-from-file'),
+      label: l10n.taskWizardFromFile,
+      subtitle: l10n.taskWizardFromFileHint,
+      value: _AddChoice.file,
+      leading: const Icon(Icons.inventory_2_outlined),
+    ),
+  ]);
   if (choice == null || !context.mounted) return;
   switch (choice) {
     case _AddChoice.recording:
-      await _pickRecording(context, ref);
+      await _pickRecording(context, ref, anchor);
     case _AddChoice.file:
       await fromFile();
   }
@@ -72,7 +61,7 @@ Future<void> addGuide(BuildContext context, WidgetRef ref, {required Future<void
 
 enum _AddChoice { recording, file }
 
-Future<void> _pickRecording(BuildContext context, WidgetRef ref) async {
+Future<void> _pickRecording(BuildContext context, WidgetRef ref, BuildContext? anchor) async {
   final l10n = context.l10n;
   final recordings =
       (ref.read(myRecordingsProvider).value ?? const <StoredRecording>[])
@@ -85,38 +74,17 @@ Future<void> _pickRecording(BuildContext context, WidgetRef ref) async {
     );
     return;
   }
-  final picked = await showAppSheet<StoredRecording>(
-    context: context,
-    showDragHandle: true,
-    isScrollControlled: true,
-    builder: (sheet) => SafeArea(
-      child: ListView(
-        shrinkWrap: true,
-        children: [
-          Padding(
-            padding: AppSpacing.gutterH,
-            child: Text(
-              l10n.taskWizardFromRecording,
-              style: Theme.of(sheet).textTheme.titleMedium,
-            ),
-          ),
-          for (final r in recordings)
-            ListTile(
-              key: ValueKey('task-wizard-pick-${r.id}'),
-              leading: const Icon(Icons.list_alt),
-              title: Text(
-                r.recording!.title ??
-                    (l10n.taskRecorderUntitled),
-              ),
-              subtitle: Text(
-                l10n.taskRecorderStepCount(r.recording!.steps.length),
-              ),
-              onTap: () => Navigator.of(sheet).pop(r),
-            ),
-        ],
+  // The menu follows the choice it came from, so it needs no title of its own.
+  final picked = await showChoiceMenu<StoredRecording>(context, anchor: anchor, [
+    for (final r in recordings)
+      MenuChoice<StoredRecording>(
+        key: ValueKey('task-wizard-pick-${r.id}'),
+        label: r.recording!.title ?? l10n.taskRecorderUntitled,
+        subtitle: l10n.taskRecorderStepCount(r.recording!.steps.length),
+        value: r,
+        leading: const Icon(Icons.list_alt),
       ),
-    ),
-  );
+  ]);
   if (picked == null || !context.mounted) return;
   await makeGuide(context, ref, picked);
 }
