@@ -3,7 +3,7 @@
 // #4821 — THE route-ownership map: for the route the app is on, who owns it in
 // the business's navigation. One answer read by the desk's breadcrumb
 // (desk_frame.dart), the window's title (window_title.dart), the highlighted
-// entry (shell_drawer_tiles.dart, desk_rail.dart: `entryIsCurrent`) and the
+// entry (shell_drawer.dart, desk_rail.dart: `activeAt`) and the
 // menu's way of opening a page (shell_menu.dart): a navigation root is opened
 // in place of the page before, so it has no back arrow; the same page reached
 // from a task or a link keeps its way back.
@@ -16,15 +16,19 @@
 // - the breadcrumb and the title: the place's group and entry
 //   (`ShellMenu.crumbsOf`), followed by the page's own name when the page on
 //   top gives one (`PageNameScope`);
-// - the root: a route a menu entry opens itself.
+// - the root: a route a menu entry opens itself;
+// - the highlighted row: the owner's entry, one per route (`activeAt`), drawn
+//   by the drawer, the sidebar and the rail (#4836).
 //
 // Every one of them is read for the CURRENT route ([currentRouteOf]): what the
 // router shows now, never an address it was asked for and then redirected
 // from (`/events` → `/calendar?view=alerts`) or a page that was popped.
 import 'package:go_router/go_router.dart';
 
+import 'route_classes.dart' show placeOf;
 import 'shell/shell_drawer_entries.dart';
 import 'shell/shell_menu.dart';
+import 'shell/shell_nav_groups.dart' show NavActive;
 
 /// The address of the page [router] shows now: the page on top (a pushed
 /// page's own address), after every redirect. The address the router was
@@ -48,15 +52,24 @@ typedef RouteOwner = ({List<DeskCrumb> crumbs, DrawerEntry? entry, bool root});
 
 /// The map, read from the navigation one person is offered.
 extension RouteOwnership on ShellMenu {
-  /// Who owns [path] (no query).
-  RouteOwner ownerOf(String path) {
-    final crumbs = crumbsOf(path);
+  /// Who owns [path]; [query] decides only between views of one page that
+  /// menu entries open by their query (#4836: the week planner).
+  RouteOwner ownerOf(String path, {Map<String, String> query = const {}}) {
+    final crumbs = crumbsOf(path, query: query);
     return (
       crumbs: crumbs,
       entry: crumbs.lastOrNull?.entry,
       root: isNavigationRoot(path),
     );
   }
+
+  /// #4836 — what every rendering of the menu marks at [uri]: the one entry
+  /// that owns it (exactly one highlighted row), and the place its route
+  /// declares (a group placed on with no entry of its own).
+  NavActive activeAt(Uri uri) => (
+    entry: ownerOf(uri.path, query: uri.queryParameters).entry?.key,
+    place: placeOf(uri.path),
+  );
 
   /// Whether a menu entry opens [path] itself: the page is where the
   /// navigation leads, not one opened over another.

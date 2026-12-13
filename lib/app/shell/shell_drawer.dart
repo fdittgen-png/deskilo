@@ -31,7 +31,7 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/widgets/workspace_avatar.dart';
 import '../../features/workspace/presentation/widgets/workspace_emblem.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
-import '../route_ownership.dart' show currentRouteOf;
+import '../route_ownership.dart' show RouteOwnership, currentRouteOf;
 import 'desk_rail.dart';
 import 'house_switch.dart';
 import 'purchase_approval_badge.dart';
@@ -172,9 +172,8 @@ class ShellDrawer extends ConsumerWidget {
   // #1306 — the bar's own icon table; one list, one set of icons.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
     final theme = Theme.of(context);
-    final path = currentRouteOf(GoRouter.of(context)).path;
+    final uri = currentRouteOf(GoRouter.of(context));
     final features = ref.watch(enabledFeaturesSyncProvider);
     final attention = ref.watch(workspaceAttentionProvider);
     final workspace = ref.watch(currentWorkspaceProvider).value;
@@ -204,6 +203,8 @@ class ShellDrawer extends ConsumerWidget {
     final administration = menu.administration;
     final account = menu.account;
     final groups = menu.groups;
+    // #4836 — the one entry that owns the page: one highlighted row.
+    final active = menu.activeAt(uri);
     void backToMe() {
       if (!permanent) Navigator.of(context).pop();
       context.go(Routes.me);
@@ -220,9 +221,10 @@ class ShellDrawer extends ConsumerWidget {
         'drawer-tab-${ShellBranch.calendar}': pendingEvents,
     };
     int badgeOf(DrawerEntry e) => badges[e.key] ?? 0;
-    Widget tile(DrawerEntry e) => DrawerTile(
+    Widget tile(DrawerEntry e, [int depth = 0]) => DrawerTile(
       entry: e,
-      path: path,
+      selected: e.key == active.entry,
+      depth: depth,
       badge: badgeOf(e),
       trailing: e.key == 'drawer-purchase-approvals' && approvals != null
           ? PurchaseApprovalBadge(value: approvals)
@@ -237,7 +239,7 @@ class ShellDrawer extends ConsumerWidget {
         destinations: navigation,
         groups: groups,
         account: account,
-        path: path,
+        active: active,
         badgeOf: badgeOf,
         onBackToMe: backToMe,
         current: workspace,
@@ -247,53 +249,59 @@ class ShellDrawer extends ConsumerWidget {
     }
     // A group, then its second levels: each open as the table says.
     Widget group(NavGroup g) => DrawerGroup(
-      id: g.id, title: g.title, icon: g.icon, entries: g.entries,
-      tile: tile, expanded: g.opensAt(path),
+      group: g,
+      tile: tile,
+      expanded: g.opensAt(active),
       after: [for (final s in g.sub) if (!s.isEmpty) group(s)],
     );
 
+    // #4836 — the business and the way back to Me stay above the list: a
+    // long menu scrolls under them, never them away.
     final content = SafeArea(
-        child: ListTileTheme(
+      child: ListTileTheme(
         data: ListTileThemeData(
           titleTextStyle: theme.textTheme.labelLarge?.copyWith(
             color: theme.colorScheme.onSurface,
           ),
         ),
-          // #3943 — built whole: as Tab scrolls the navigation, every entry
-          // stays a stop (a lazily built list dropped those scrolled away).
-          child: SingleChildScrollView(
-          padding: AppSpacing.smH,
-          child: Column(
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _drawerHeading(
+            _drawerHead(
               context,
-              workspace?.name ?? 'DesKilo',
-              theme,
+              ref,
+              name: workspace?.name ?? 'DesKilo',
               houses: houses,
-              onHouse: (house) => unawaited(enterSpace(context, ref, house)),
               onBackToMe: backToMe,
             ),
-            ListTile(
-              key: const ValueKey('drawer-back-to-me'),
-              leading: const PersonalAvatar(),
-              title: Text(l10n.spaceBackToMe),
-              subtitle: Text(l10n.meMySpaces),
-              onTap: backToMe,
+            Expanded(
+              // #3943 — built whole: as Tab scrolls the navigation, every
+              // entry stays a stop (a lazily built list dropped those
+              // scrolled away). Its own traversal group: Tab walks it in
+              // its order while it scrolls under the fixed head.
+              child: FocusTraversalGroup(
+                child: SingleChildScrollView(
+                  key: const ValueKey('drawer-list'),
+                  padding: AppSpacing.smH,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final e in navigation) tile(e),
+                      if (!groups.first.isEmpty) ...[
+                        const Divider(),
+                        group(groups.first),
+                      ],
+                      if (administration.isNotEmpty) const Divider(),
+                      // Each group hides itself when empty (shell_nav_groups.dart).
+                      for (final g in groups.skip(1)) group(g),
+                      const Divider(),
+                      for (final e in account) tile(e),
+                    ],
+                  ),
+                ),
+              ),
             ),
-            const Divider(),
-            for (final e in navigation) tile(e),
-            if (!groups.first.isEmpty) ...[
-              const Divider(),
-              group(groups.first),
-            ],
-            if (administration.isNotEmpty) const Divider(),
-            // Each group hides itself when empty (shell_nav_groups.dart).
-            for (final g in groups.skip(1)) group(g),
-            const Divider(),
-            for (final e in account) tile(e),
           ],
-        ),
         ),
       ),
     );
@@ -305,6 +313,45 @@ class ShellDrawer extends ConsumerWidget {
           )
         : Drawer(key: const ValueKey('shell-drawer'), child: content);
   }
+}
+
+/// #4836 — the part of the menu that never scrolls: the business, its other
+/// houses, and the way back to Me.
+Widget _drawerHead(
+  BuildContext context,
+  WidgetRef ref, {
+  required String name,
+  required List<Workspace> houses,
+  required VoidCallback onBackToMe,
+}) {
+  final l10n = context.l10n;
+  return FocusTraversalGroup(
+    child: Padding(
+      key: const ValueKey('drawer-head'),
+      padding: AppSpacing.smH,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _drawerHeading(
+            context,
+            name,
+            Theme.of(context),
+            houses: houses,
+            onHouse: (house) => unawaited(enterSpace(context, ref, house)),
+            onBackToMe: onBackToMe,
+          ),
+          ListTile(
+            key: const ValueKey('drawer-back-to-me'),
+            leading: const PersonalAvatar(),
+            title: Text(l10n.spaceBackToMe),
+            subtitle: Text(l10n.meMySpaces),
+            onTap: onBackToMe,
+          ),
+          const Divider(),
+        ],
+      ),
+    ),
+  );
 }
 
 /// The sidebar's head: the business's name; where the person has other
