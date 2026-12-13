@@ -31,7 +31,13 @@ class ProjectRepository {
 
   /// Files a new project.
   Future<void> create(String workspace, ProjectDraft d) =>
-      _run(workspace, 'create', {
+      _run(workspace, 'create', _projectRow(d));
+
+  /// Files the change of the project with the draft's id.
+  Future<void> update(String workspace, ProjectDraft d) =>
+      _run(workspace, 'update', _projectRow(d));
+
+  static ProjectRow _projectRow(ProjectDraft d) => {
         'id': d.id,
         'title': d.title,
         'category': d.category,
@@ -41,7 +47,7 @@ class ProjectRepository {
         'ends': d.ends == null ? null : projectDay(d.ends!),
         'hours': d.hours,
         'budget': d.budget,
-      });
+      };
 
   /// Files a new entry, or ([converting]) turns the scheduled event with the
   /// draft's id into the draft's time.

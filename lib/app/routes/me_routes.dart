@@ -21,6 +21,7 @@ import '../../features/auth/providers/auth_providers.dart';
 import '../../features/directory/domain/conversation_link.dart';
 import '../../features/directory/presentation/account_messenger_screen.dart';
 import '../../features/directory/presentation/connections_screen.dart';
+import '../../features/directory/presentation/directory_pages.dart';
 import '../../features/me/domain/me_calendar.dart';
 import '../../features/me/presentation/me_calendar_entry.dart';
 import '../../features/me/presentation/me_calendar_screen.dart';
@@ -91,6 +92,9 @@ String _query(GoRouterState state, String key) =>
 /// The four-tab shell at `/me` (#1823), and every personal-shell address
 /// leading to the legacy screen that holds the same thing.
 List<RouteBase> _legacyMe() => [
+      // #4795 slice 9c -- without the personal shell, pages of their own,
+      // ahead of `${MeTab.messages.path}/:ref`.
+      for (final page in meMessagesPages) page.route(),
       GoRoute(
         path: MeTab.home.path,
         builder: (context, state) => MeShell(
@@ -233,9 +237,12 @@ StatefulShellRoute _personalShell(RouteEnv env) =>
                 ),
               ),
               routes: [
-                // `/me/messages/thread`, `/inquiries`, `/starred` and
-                // `/new-group` are pages the router registers before this
-                // list (page_routes.dart), so they match ahead of `:ref`.
+                // #4795 slices 9c and 9d -- a conversation about something,
+                // a space's inquiries, the starred messages and a new group,
+                // drawn beside the dock; listed first, so they match ahead
+                // of `:ref`.
+                for (final page in meMessagesPages)
+                  page.route(under: MeTab.messages.path),
                 GoRoute(
                   path: 'new',
                   // #2556 — a person or group picked here opens in the

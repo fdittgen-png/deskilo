@@ -31743,8 +31743,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Draft unavailable. Check issued invoices.';
 
   @override
+  String get projectsEditProject => 'Edit project';
+
+  @override
   String get projectsEndHelper =>
       'Optional: a duration, when given, takes priority.';
+
+  @override
+  String projectsEntriesOutside(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries fall outside the new dates',
+      one: '1 entry falls outside the new dates',
+    );
+    return '$_temp0: move them first.';
+  }
 
   @override
   String projectsEntryLine(

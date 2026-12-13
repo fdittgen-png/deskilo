@@ -86,7 +86,8 @@ ProjectRow entry(
 };
 
 /// The scripted door: [projects] and [entries] answer `list`; an operation
-/// in [refused] throws; [answers] gives an operation its object.
+/// in [refused] throws, one in [failures] throws its error; [answers] gives
+/// an operation its object.
 class FakeProjectDoor {
   FakeProjectDoor({List<ProjectRow>? projects, List<ProjectRow>? entries})
     : projects = projects ?? [project()],
@@ -94,6 +95,7 @@ class FakeProjectDoor {
 
   final List<ProjectRow> projects, entries;
   final refused = <String>{};
+  final failures = <String, Exception>{};
   final answers = <String, ProjectRow>{};
   final calls = <(String, ProjectRow)>[];
 
@@ -105,6 +107,7 @@ class FakeProjectDoor {
   Future<ProjectRow> call(String w, String op, ProjectRow data) async {
     calls.add((op, data));
     if (refused.contains(op)) throw StateError('refused $op');
+    if (failures[op] case final error?) throw error;
     if (op == 'list') return {'projects': projects, 'entries': entries};
     return answers[op] ?? {};
   }
