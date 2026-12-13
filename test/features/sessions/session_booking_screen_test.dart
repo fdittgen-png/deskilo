@@ -77,7 +77,10 @@ void main() {
   // to be shown; a teacher who did not is not named
   testWidgets('at the desk the classes are a table with their room and their teacher', (tester) async {
     await _pump(tester, size: const Size(1440, 900));
-    await _tap(tester, _key('session-class-demo-session-yoga-3'));
+    // a row now opens the class's day in the calendar (#5006): only scrolled to here
+    await tester.scrollUntilVisible(_key('session-class-demo-session-yoga-3'), 200,
+        scrollable: find.byWidgetPredicate((w) => w is Scrollable && axisDirectionToAxis(w.axisDirection) == Axis.vertical).last);
+    await tester.pump();
     expect(_key('session-class-demo-session-yoga-3'), findsOneWidget);
     expect(find.descendant(of: _key('session-teacher-demo-session-yoga-3'), matching: find.text('Inès Morel'), matchRoot: true), findsOneWidget);
     expect(tester.widget<Text>(_key('session-teacher-demo-session-pilates-3')).data, '', reason: 'Tom did not agree to be shown');

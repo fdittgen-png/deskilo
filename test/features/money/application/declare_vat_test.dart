@@ -66,6 +66,12 @@ VatDeclarationDraft _draft(
     );
 
 void main() {
+  // The days are counted on the workspace clock; UTC here, so neither the
+  // device's zone nor one another bundled file left installed moves the
+  // last evening of the period into the next month.
+  setUp(() => WorkspaceTime.install('UTC'));
+  tearDown(WorkspaceTime.reset);
+
   test('on the accrual basis the period holds what it ISSUED', () {
     final draft = _draft([
       _invoice(id: 'a', issuedAt: DateTime.utc(2026, 9, 10)),
