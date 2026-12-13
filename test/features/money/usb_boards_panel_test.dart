@@ -3,13 +3,16 @@
 // #4906 -- Settings › Devices on a computer that hosts boards on its cables: a port is listed with "Connect through this
 // computer"; connected, it says it waits until the board's hello names it, then names the board; Stop closes its port;
 // a port that cannot be opened is said so; where the platform has no serial port nothing shows.
+// #4466 -- a free port offers to install a board on it where this computer can write one, and opens the install task.
 import 'dart:async';
 import 'dart:convert';
 
 import 'package:deskilo/core/devices/usb_link_frame.dart';
 import 'package:deskilo/core/devices/usb_link_host.dart';
 import 'package:deskilo/core/devices/usb_serial.dart';
+import 'package:deskilo/features/money/presentation/widgets/board_install_task.dart';
 import 'package:deskilo/features/money/presentation/widgets/usb_boards_panel.dart';
+import 'package:deskilo/features/money/providers/board_install_providers.dart';
 import 'package:deskilo/features/money/providers/usb_link_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
@@ -59,12 +62,14 @@ Future<_Ports> _pump(
   WidgetTester tester, {
   bool available = true,
   bool opens = true,
+  bool installs = false,
 }) async {
   final ports = _Ports(opens: opens);
   await pumpApp(
     tester,
     const Scaffold(body: UsbBoardsPanel()),
     overrides: [
+      if (installs) boardInstallerProvider.overrideWithValue((path, job, {step, progress}) async {}),
       usbLinkHostProvider.overrideWithValue(
         UsbLinkHost(
           ports: available ? ports : null,
@@ -139,5 +144,20 @@ void main() {
   ) async {
     await _pump(tester, available: false);
     expect(find.byKey(const ValueKey('devices-usb')), findsNothing);
+  });
+
+  testWidgets('without a way to write a board on this computer, a free port offers no install', (
+    tester,
+  ) async {
+    await _pump(tester);
+    expect(find.byKey(const ValueKey('devices-usb-install-$_path')), findsNothing);
+  });
+
+  testWidgets('installing on a free port opens the install task for that port', (tester) async {
+    await _pump(tester, installs: true);
+    await tester.tap(find.byKey(const ValueKey('devices-usb-install-$_path')));
+    await tester.pumpAndSettle();
+    expect(find.byType(BoardInstallTask), findsOneWidget);
+    expect(find.text(_en.boardInstallIntro(_path)), findsOneWidget);
   });
 }

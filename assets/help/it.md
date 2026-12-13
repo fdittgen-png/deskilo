@@ -4781,6 +4781,28 @@ Un terminale di cassa è il piccolo schermo al banco che incassa. Lo si collega 
 - La scheda di ogni terminale indica il suo firmware e **Ultimo contatto** con la data e l'ora in cui il server lo ha sentito l'ultima volta, oppure **Nessun contatto finora**. È un'ora, non un segno che il terminale sia acceso: la legga guardando l'orologio.
 - Un codice non contiene mai 0, O, 1, I o L. Un carattere sbagliato, o due invertiti, viene rifiutato subito, a parole sotto il campo; maiuscole, spazi e trattini non contano.
 
+### Installa su un terminale
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Un terminale nuovo, o uno da far ripartire da zero, si installa dal computer a cui è collegato: l'app scrive il firmware e le impostazioni del terminale tramite il cavo USB, senza altri programmi.
+
+**Passaggi**
+
+1. Colleghi il terminale a questo computer con un cavo USB che trasmette dati. Compare sotto **Terminali su questo computer** in [Dispositivi](app:/settings/devices).
+2. Tocchi **Installa su un terminale** accanto alla sua porta.
+3. Tocchi **Scegli i file del pacchetto** e scelga install.json e le immagini che nomina, come le impacchetta la compilazione del firmware per il suo terminale.
+4. Verifichi il **Modello di terminale**, come stampato sul terminale. Scelga il suo **Uso** e la **Lingua del suo schermo**.
+5. Inserisca fino a tre reti Wi-Fi e le loro password, nell'ordine in cui il terminale le prova.
+6. Tocchi **Installa**. L'app mostra ogni passo: il terminale in modalità download, il pacchetto verificato, la scrittura, il riavvio.
+
+**Da sapere**
+
+- Il terminale raggiungerà l'installazione a cui questa app è collegata, con la sua chiave pubblica: non c'è altro da inserire.
+- Un pacchetto costruito per un altro modello di terminale o un altro chip viene rifiutato prima di scrivere qualsiasi cosa. Così anche un'immagine che non è ciò che il pacchetto dichiara.
+- Il terminale rilegge ogni immagine dopo averla scritta. Se una non si rilegge uguale, il terminale non viene riavviato: riprovi.
+- Ciò che il terminale conteneva viene sostituito, comprese le sue reti Wi-Fi. Poi lo colleghi con il suo codice QR, come sopra.
+
 ### Organizzazione
 
 **Destinatari:** Proprietario

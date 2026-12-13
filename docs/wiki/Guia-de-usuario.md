@@ -5027,6 +5027,29 @@ Un terminal de caja es la pequeña pantalla del mostrador que cobra. Lo conecta 
 - La ficha de cada terminal indica su firmware y **Último contacto** con la fecha y la hora en que el servidor supo de él por última vez, o **Aún sin contacto**. Es una hora, no una señal de que el terminal esté encendido: léala mirando el reloj.
 - Un código nunca contiene 0, O, 1, I ni L. Un carácter erróneo, o dos intercambiados, se rechaza al instante, con palabras bajo el campo; mayúsculas, espacios y guiones no importan.
 
+<!-- anchor: user.workspace.settings.devices-install -->
+### Instalar en un terminal
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Un terminal nuevo, o uno que debe empezar de nuevo, se instala desde el ordenador al que está conectado: la aplicación escribe el firmware y los ajustes del terminal por el cable USB, sin otro programa.
+
+**Pasos**
+
+1. Conecte el terminal a este ordenador con un cable USB que transmita datos. Aparece en **Terminales en este ordenador** en [Dispositivos](https://fdittgen-png.github.io/deskilo/#/settings/devices).
+2. Toque **Instalar en un terminal** junto a su puerto.
+3. Toque **Elegir los archivos del paquete** y elija install.json y las imágenes que nombra, tal como las empaqueta la compilación del firmware para su terminal.
+4. Compruebe el **Modelo de terminal**, tal como está impreso en el terminal. Elija su **Uso** y el **Idioma de su pantalla**.
+5. Escriba hasta tres redes Wi-Fi y sus contraseñas, en el orden en que el terminal las prueba.
+6. Toque **Instalar**. La aplicación muestra cada paso: el terminal en modo de descarga, el paquete comprobado, la escritura, el reinicio.
+
+**Conviene saber**
+
+- El terminal se conectará a la instalación en la que ha iniciado sesión esta aplicación, con su clave pública: no hay que escribir nada más.
+- Un paquete hecho para otro modelo de terminal u otro chip se rechaza antes de escribir nada. También una imagen que no es lo que dice el paquete.
+- El terminal vuelve a leer cada imagen después de escribirla. Si una no se lee igual, el terminal no se reinicia con ella: inténtelo de nuevo.
+- Lo que contenía el terminal se sustituye, también sus redes Wi-Fi. Después, conéctelo con su código QR, como arriba.
+
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organización
 

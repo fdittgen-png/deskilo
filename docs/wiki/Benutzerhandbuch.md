@@ -5027,6 +5027,29 @@ Ein Kassenterminal ist der kleine Bildschirm an der Theke, der Zahlungen annimmt
 - Die Karte jedes Terminals zeigt seine Firmware und **Letzter Kontakt** mit Datum und Uhrzeit, zu der der Server zuletzt von ihm gehört hat, oder **Noch kein Kontakt**. Das ist eine Zeit, kein Zeichen, dass das Terminal gerade an ist: Lesen Sie sie mit Blick auf die Uhr.
 - Ein Code enthält nie 0, O, 1, I oder L. Ein falsches Zeichen oder zwei vertauschte werden sofort abgelehnt, in Worten unter dem Feld; Groß- und Kleinschreibung, Leerzeichen und Bindestriche spielen keine Rolle.
 
+<!-- anchor: user.workspace.settings.devices-install -->
+### Auf ein Terminal installieren
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Ein neues Terminal, oder eines, das neu beginnen soll, wird von dem Computer aus installiert, an dem es steckt: Die App schreibt die Firmware und die Einstellungen des Terminals über das USB-Kabel, ohne weiteres Programm.
+
+**Schritte**
+
+1. Stecken Sie das Terminal mit einem datenfähigen USB-Kabel an diesen Computer. Es erscheint unter **Terminals an diesem Computer** in [Geräte](https://fdittgen-png.github.io/deskilo/#/settings/devices).
+2. Tippen Sie neben seinem Anschluss auf **Auf ein Terminal installieren**.
+3. Tippen Sie auf **Paketdateien wählen** und wählen Sie install.json und die darin genannten Abbilder, so wie der Firmware-Build sie für Ihr Terminal packt.
+4. Prüfen Sie das **Terminalmodell**, wie auf dem Terminal aufgedruckt. Wählen Sie seine **Verwendung** und die **Sprache des Bildschirms**.
+5. Geben Sie bis zu drei WLAN-Netze und ihre Passwörter ein, in der Reihenfolge, in der das Terminal sie versucht.
+6. Tippen Sie auf **Installieren**. Die App zeigt jeden Schritt: das Terminal im Download-Modus, das geprüfte Paket, das Schreiben, den Neustart.
+
+**Gut zu wissen**
+
+- Das Terminal erreicht die Installation, bei der diese App angemeldet ist, mit deren öffentlichem Schlüssel: Sonst ist nichts einzugeben.
+- Ein Paket für ein anderes Terminalmodell oder einen anderen Chip wird abgelehnt, bevor etwas geschrieben wird. Ebenso ein Abbild, das nicht dem entspricht, was das Paket angibt.
+- Jedes Abbild wird nach dem Schreiben vom Terminal zurückgelesen. Liest sich eines nicht gleich zurück, wird das Terminal nicht damit neu gestartet: Versuchen Sie es erneut.
+- Was das Terminal enthielt, wird ersetzt, auch seine WLAN-Netze. Verbinden Sie es danach mit seinem QR-Code, wie oben.
+
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organisation
 

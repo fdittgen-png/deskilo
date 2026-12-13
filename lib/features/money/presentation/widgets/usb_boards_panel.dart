@@ -3,14 +3,18 @@
 // #4906 -- Settings › Devices on a computer that can host a board on its cable: the ports a board may be on, and for each
 // one connected, what it says of itself. A board without Wi-Fi reaches the business this way while the app stays open.
 // Nothing shows where the platform has no serial port (the web, a phone).
+// #4466 -- a port with no board connected through it offers to install a board on it (BoardInstallTask).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/devices/usb_link_host.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../providers/board_install_providers.dart';
 import '../../providers/usb_link_providers.dart';
+import 'board_install_task.dart';
 
 class UsbBoardsPanel extends ConsumerWidget {
   const UsbBoardsPanel({super.key});
@@ -19,17 +23,21 @@ class UsbBoardsPanel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final host = ref.watch(usbLinkHostProvider);
     if (!host.available) return const SizedBox.shrink();
+    final installable = ref.watch(boardInstallerProvider) != null;
     return ListenableBuilder(
       listenable: host,
-      builder: (context, _) => _Panel(host: host),
+      builder: (context, _) => _Panel(host: host, installable: installable),
     );
   }
 }
 
 class _Panel extends StatelessWidget {
-  const _Panel({required this.host});
+  const _Panel({required this.host, required this.installable});
 
   final UsbLinkHost host;
+
+  /// #4466 -- whether a board may be installed on a free port from here.
+  final bool installable;
 
   @override
   Widget build(BuildContext context) {
@@ -75,10 +83,23 @@ class _Panel extends StatelessWidget {
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: board == null
-                ? FilledButton.tonal(
-                    key: ValueKey('devices-usb-connect-$path'),
-                    onPressed: () => _start(context, path),
-                    child: Text(l10n.devicesUsbConnect),
+                ? Wrap(
+                    alignment: WrapAlignment.end,
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.xs,
+                    children: [
+                      if (installable)
+                        TextButton(
+                          key: ValueKey('devices-usb-install-$path'),
+                          onPressed: () => _install(context, path),
+                          child: Text(l10n.boardInstallOpen),
+                        ),
+                      FilledButton.tonal(
+                        key: ValueKey('devices-usb-connect-$path'),
+                        onPressed: () => _start(context, path),
+                        child: Text(l10n.devicesUsbConnect),
+                      ),
+                    ],
                   )
                 : TextButton(
                     key: ValueKey('devices-usb-stop-$path'),
@@ -90,6 +111,14 @@ class _Panel extends StatelessWidget {
       ),
     );
   }
+
+  /// #4466 -- installing is a task: a side panel at the desk, a sheet on a phone.
+  Future<void> _install(BuildContext context, String path) => showTask<void>(
+    context,
+    size: TaskSize.standard,
+    sessionKey: ('board-install', path),
+    builder: (_) => BoardInstallTask(path: path),
+  );
 
   void _start(BuildContext context, String path) {
     if (!host.start(path)) {

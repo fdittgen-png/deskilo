@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:async';
 
+import 'package:meta/meta.dart' show visibleForTesting;
+
 import '../../../core/backend/auth_secret_store.dart';
+import '../../../core/browser/cross_tab_lock.dart';
 import '../domain/till_offline_queue.dart';
 
 /// #4373 -- the offline state of one till, kept in the app's existing secure store (the platform key store; on the web it
@@ -13,8 +16,17 @@ import '../domain/till_offline_queue.dart';
 /// A state kept before (per installation and business, or per business alone) belongs to the first till that reads it: the
 /// read moves it to that till's entry, so a second till never sends the same sales again. Every read and write of a
 /// business's entries goes one at a time in this app, so a compare-and-write ([writeIf]) and that move are one step each.
+/// On the web each step also holds the browser's lock of the business's entries, so a second tab of the app never lands
+/// between one tab's read and its write.
 class SecureOfflineStore implements OfflineStore {
-  SecureOfflineStore(this._secrets, {required this.workspaceId, required this.installation, required this.tillId});
+  SecureOfflineStore(
+    this._secrets, {
+    required this.workspaceId,
+    required this.installation,
+    required this.tillId,
+    this.lock = underCrossTabLock,
+    @visibleForTesting Map<String, Future<void>>? turns,
+  }) : _turns = turns ?? _appTurns;
 
   final AuthSecretStore _secrets;
   final String workspaceId;
@@ -29,13 +41,18 @@ class SecureOfflineStore implements OfflineStore {
   String get _key => '$_business.$tillId';
   List<String> get _before => [_business, 'till.offline.$workspaceId'];
 
-  static final Map<String, Future<void>> _turns = {};
+  /// #4960 -- holds each step for every open copy of the app (a browser tab).
+  final CrossTabLock lock;
+
+  // the steps of this app, one at a time per business; a test gives a second app its own
+  final Map<String, Future<void>> _turns;
+  static final Map<String, Future<void>> _appTurns = {};
 
   Future<T> _inTurn<T>(Future<T> Function() act) {
     final before = _turns[_business] ?? Future<void>.value();
     final done = Completer<void>();
     _turns[_business] = done.future;
-    return before.then((_) => act()).whenComplete(done.complete);
+    return before.then((_) => lock(_business, act)).whenComplete(done.complete);
   }
 
   Future<String?> _held() async {
