@@ -180,7 +180,7 @@ class _BadgeSignInSheetState extends ConsumerState<_BadgeSignInSheet> {
             style: Theme.of(context).textTheme.titleLarge,
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.lg),
           if (who == null) ..._scanStep(l10n) else ..._pinStep(l10n, who),
           if (_failure != null) ...[
             const SizedBox(height: AppSpacing.lg),

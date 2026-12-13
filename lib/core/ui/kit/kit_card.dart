@@ -16,6 +16,10 @@ enum KitCardTone {
 
   /// The one card a page leads with: the primary colour, no border.
   hero,
+
+  /// A card that asks for something (#4066): the surface, outlined in the
+  /// primary colour. Its words say what it asks; the outline only repeats it.
+  asking,
 }
 
 class KitCard extends StatelessWidget {
@@ -24,22 +28,45 @@ class KitCard extends StatelessWidget {
     required this.child,
     this.tone = KitCardTone.normal,
     this.padding = const EdgeInsets.all(KitMetrics.cardPadding),
+    this.onTap,
+    this.tapKey,
   });
 
   final Widget child;
   final KitCardTone tone;
   final EdgeInsetsGeometry padding;
 
+  /// #4795 -- a card that opens something: the whole card is the target, its
+  /// ink drawn inside the card's rounded edge. [tapKey] names that target.
+  final VoidCallback? onTap;
+  final Key? tapKey;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final hero = tone == KitCardTone.hero;
-    final inside = Padding(padding: padding, child: child);
+    final padded = Padding(padding: padding, child: child);
+    // A [tapKey] without [onTap] keeps its inert ink well: the key still names the card, which is no button.
+    final inside = onTap == null && tapKey == null
+        ? padded
+        : Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              key: tapKey,
+              onTap: onTap,
+              borderRadius: AppRadius.xlAll,
+              child: padded,
+            ),
+          );
     return DecoratedBox(
       decoration: BoxDecoration(
         color: hero ? scheme.primary : scheme.surface,
         borderRadius: AppRadius.xlAll,
-        border: hero ? null : Border.all(color: scheme.outlineVariant),
+        border: switch (tone) {
+          KitCardTone.hero => null,
+          KitCardTone.asking => Border.all(color: scheme.primary, width: 2),
+          KitCardTone.normal => Border.all(color: scheme.outlineVariant),
+        },
       ),
       child: hero
           ? DefaultTextStyle.merge(

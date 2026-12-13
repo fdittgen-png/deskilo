@@ -146,7 +146,7 @@ class UsageRecordCard extends ConsumerWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 2),
+            const SizedBox(height: AppSpacing.xs),
             Text(
               [
                 l10n.usageBookedDuration(usageDuration(record.reservedMinutes)),

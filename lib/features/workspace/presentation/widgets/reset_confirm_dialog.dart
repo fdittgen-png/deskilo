@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../domain/workspace_reset.dart';
 
 /// Destructive reset confirmation (0039): the confirm button unlocks only
@@ -44,14 +45,12 @@ class ResetConfirmDialogState extends State<ResetConfirmDialog> {
                 ?.copyWith(color: theme.colorScheme.error),
           ),
           const SizedBox(height: AppSpacing.lg),
-          TextField(
+          AppTextField(
             key: const Key('workspaceResetConfirmField'),
             controller: _controller,
+            label: l10n.workspaceResetConfirmLabel(widget.phrase),
             autofocus: true,
             onChanged: (_) => setState(() {}),
-            decoration: InputDecoration(
-              labelText: l10n.workspaceResetConfirmLabel(widget.phrase),
-            ),
           ),
         ],
       ),
