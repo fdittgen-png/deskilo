@@ -22,7 +22,7 @@ begin
     execute p_sql into v;
   exception when others then
     get stacked diagnostics d = pg_exception_detail;
-    v := 'ERR ' || sqlstate || coalesce(' ' || d, '');
+    v := 'ERR ' || sqlstate || coalesce(' ' || nullif(d, ''), '');
   end;
   reset role;
   perform set_config('request.jwt.claims', '', true);
@@ -69,13 +69,13 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
    '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true}',
    '{"member": ["issueInvoices"]}'),
   (pg_temp.u(105), 'Other business', 'ES', 'EUR', 'Europe/Madrid', pg_temp.u(4), 'vat_registered',
-   '{"services": true, "invoicing": true, "counterReceipts": true}', '{}'),
+   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true}', '{}'),
   (pg_temp.u(106), 'Till FR', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'vat_registered',
-   '{"services": true, "invoicing": true, "counterReceipts": true}', '{}'),
+   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true}', '{}'),
   (pg_temp.u(107), 'Till DE', 'DE', 'EUR', 'Europe/Berlin', pg_temp.u(1), 'vat_registered',
-   '{"services": true, "invoicing": true, "counterReceipts": true}', '{}'),
+   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true}', '{}'),
   (pg_temp.u(108), 'Till ES journalled', 'ES', 'EUR', 'Europe/Madrid', pg_temp.u(1), 'vat_registered',
-   '{"services": true, "invoicing": true, "counterReceipts": true, "counterIscaFr": true}', '{}');
+   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterIscaFr": true}', '{}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'),
   (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active'),

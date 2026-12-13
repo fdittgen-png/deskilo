@@ -7,7 +7,7 @@
 -- edited; a correction is a new receipt that cites the original; the same source finalizes once; the tables take
 -- no direct write; the versioned reader refuses a version it does not know. Rolled back.
 begin;
-select plan(32);
+select plan(33);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
