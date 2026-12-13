@@ -979,5 +979,14 @@
   "vatDeclOpenVatSettings": "Open VAT settings",
   "@vatDeclOpenVatSettings": {
     "description": "#4695 the VAT declarations page of a space that charges no VAT: the way to the regime"
+  },
+  "moneyAwaitingVerification": "{count, plural, one{{count} invoice awaits verification: what it still owes is not in the amount due.} other{{count} invoices await verification: what they still owe is not in the amount due.}}",
+  "@moneyAwaitingVerification": {
+    "description": "Member's open-invoices summary: invoices whose payment was matched under a resolution the app does not know (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

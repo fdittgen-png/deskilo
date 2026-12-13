@@ -5322,6 +5322,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billAccessorySupplements => 'Suppléments d\'accessoires';
 
   @override
+  String get billBalanceIncomplete =>
+      'Un document du mois est en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ce solde.';
+
+  @override
   String billCreditNoteCard(String number) {
     return 'Avoir $number';
   }
@@ -27717,6 +27721,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get moneyAmountLabel => 'Montant';
 
   @override
+  String moneyAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count factures en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans le montant dû.',
+      one:
+          '$count facture en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans le montant dû.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get moneyBaseFee => 'Abonnement de base';
 
   @override
@@ -44213,6 +44230,48 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stockChainUnavailable =>
       'Un document que vous ne pouvez pas consulter';
+
+  @override
+  String get stockColAccuracy => 'Exactitude';
+
+  @override
+  String get stockColCause => 'Perte';
+
+  @override
+  String get stockColCount => 'Comptage';
+
+  @override
+  String get stockColExpires => 'Péremption';
+
+  @override
+  String get stockColGoods => 'Marchandises';
+
+  @override
+  String get stockColLabel => 'Étiquette';
+
+  @override
+  String get stockColLastCounted => 'Dernier comptage';
+
+  @override
+  String get stockColLoaded => 'Chargé le';
+
+  @override
+  String get stockColLot => 'Lot ou pièce';
+
+  @override
+  String get stockColPlan => 'Quoi et quand';
+
+  @override
+  String get stockColRoute => 'Trajet';
+
+  @override
+  String get stockColSettings => 'Réglages';
+
+  @override
+  String get stockColState => 'État';
+
+  @override
+  String get stockColWhere => 'Emplacement et lot';
 
   @override
   String get stockCostLabel => 'Coût par unité';

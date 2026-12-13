@@ -5307,6 +5307,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billAccessorySupplements => 'Zubehör-Aufpreise';
 
   @override
+  String get billBalanceIncomplete =>
+      'Ein Beleg dieses Monats wartet auf Prüfung: Was darauf noch offen ist, ist in diesem Saldo nicht enthalten.';
+
+  @override
   String billCreditNoteCard(String number) {
     return 'Gutschrift $number';
   }
@@ -27666,6 +27670,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get moneyAmountLabel => 'Betrag';
 
   @override
+  String moneyAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Rechnungen warten auf Prüfung: Was darauf noch offen ist, ist im fälligen Betrag nicht enthalten.',
+      one:
+          '$count Rechnung wartet auf Prüfung: Was darauf noch offen ist, ist im fälligen Betrag nicht enthalten.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get moneyBaseFee => 'Basis-Abo';
 
   @override
@@ -44143,6 +44160,48 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stockChainUnavailable =>
       'Ein Dokument, das Sie nicht sehen dürfen';
+
+  @override
+  String get stockColAccuracy => 'Genauigkeit';
+
+  @override
+  String get stockColCause => 'Verlust';
+
+  @override
+  String get stockColCount => 'Zählung';
+
+  @override
+  String get stockColExpires => 'Ablauf';
+
+  @override
+  String get stockColGoods => 'Waren';
+
+  @override
+  String get stockColLabel => 'Etikett';
+
+  @override
+  String get stockColLastCounted => 'Zuletzt gezählt';
+
+  @override
+  String get stockColLoaded => 'Verladen';
+
+  @override
+  String get stockColLot => 'Charge oder Stück';
+
+  @override
+  String get stockColPlan => 'Was und wann';
+
+  @override
+  String get stockColRoute => 'Weg';
+
+  @override
+  String get stockColSettings => 'Einstellungen';
+
+  @override
+  String get stockColState => 'Status';
+
+  @override
+  String get stockColWhere => 'Ort und Charge';
 
   @override
   String get stockCostLabel => 'Kosten je Einheit';

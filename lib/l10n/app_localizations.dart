@@ -8298,6 +8298,12 @@ abstract class AppLocalizations {
   /// **'Accessory supplements'**
   String get billAccessorySupplements;
 
+  /// Bill balance: a document of the month was matched under a resolution the app does not know, so the balance leaves out what it owes (#4959)
+  ///
+  /// In en, this message translates to:
+  /// **'One document of this month awaits verification: what it still owes is not in this balance.'**
+  String get billBalanceIncomplete;
+
   /// Bill card title when the covering document is a credit note (#508)
   ///
   /// In en, this message translates to:
@@ -43503,6 +43509,12 @@ abstract class AppLocalizations {
   /// **'Amount'**
   String get moneyAmountLabel;
 
+  /// Member's open-invoices summary: invoices whose payment was matched under a resolution the app does not know (#4959)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice awaits verification: what it still owes is not in the amount due.} other{{count} invoices await verification: what they still owe is not in the amount due.}}'**
+  String moneyAwaitingVerification(int count);
+
   /// Statement line for the plan's monthly fee
   ///
   /// In en, this message translates to:
@@ -69219,6 +69231,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A document you may not see'**
   String get stockChainUnavailable;
+
+  /// #4795 slice 4: a column of the cycle count history: how exact the counts were
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get stockColAccuracy;
+
+  /// #4795 slice 4: a column of the movements table: why a movement was a loss, empty for other movements
+  ///
+  /// In en, this message translates to:
+  /// **'Loss'**
+  String get stockColCause;
+
+  /// #4795 slice 4: a column of the counts table: what was counted against what the ledger held (a noun)
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get stockColCount;
+
+  /// #4795 slice 4: a column of the expiry table: how many days until or since the goods expire
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry'**
+  String get stockColExpires;
+
+  /// #4795 slice 4: a column of a stock table: the goods a load or a line holds
+  ///
+  /// In en, this message translates to:
+  /// **'Goods'**
+  String get stockColGoods;
+
+  /// #4795 slice 4: a column of the handling units table: the code of the label on the unit
+  ///
+  /// In en, this message translates to:
+  /// **'Label'**
+  String get stockColLabel;
+
+  /// #4795 slice 4: a column of the cycle count history: when an item at a place was last counted
+  ///
+  /// In en, this message translates to:
+  /// **'Last counted'**
+  String get stockColLastCounted;
+
+  /// #4795 slice 4: a column of the transfers table: the day the goods were loaded
+  ///
+  /// In en, this message translates to:
+  /// **'Loaded'**
+  String get stockColLoaded;
+
+  /// #4795 slice 4: a column of the expiry table: the lot code or the tag of a piece
+  ///
+  /// In en, this message translates to:
+  /// **'Lot or piece'**
+  String get stockColLot;
+
+  /// #4795 slice 4: a column of the cycle count plans table: what a plan counts, how often and when next
+  ///
+  /// In en, this message translates to:
+  /// **'What and when'**
+  String get stockColPlan;
+
+  /// #4795 slice 4: a column of the transfers table: from which place to which place the goods go
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get stockColRoute;
+
+  /// #4795 slice 4: a column of the item groups table: the settings a group carries
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get stockColSettings;
+
+  /// #4795 slice 4: a column of a stock table: the state of a load, a count or a task
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get stockColState;
+
+  /// #4795 slice 4: a column of the stock on hand table: the place that holds the goods and their lot
+  ///
+  /// In en, this message translates to:
+  /// **'Place and lot'**
+  String get stockColWhere;
 
   /// #4161 the cost per unit of a movement
   ///

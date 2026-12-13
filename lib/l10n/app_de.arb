@@ -3008,6 +3008,10 @@
   "biViewsMine": "Meine Ansichten",
   "biViewsTeam": "Team-Ansichten",
   "billAccessorySupplements": "Zubehör-Aufpreise",
+  "billBalanceIncomplete": "Ein Beleg dieses Monats wartet auf Prüfung: Was darauf noch offen ist, ist in diesem Saldo nicht enthalten.",
+  "@billBalanceIncomplete": {
+    "description": "Bill balance: a document of the month was matched under a resolution the app does not know, so the balance leaves out what it owes (#4959)"
+  },
   "billCreditNoteCard": "Gutschrift {number}",
   "@billCreditNoteCard": {
     "description": "Bill card title when the covering document is a credit note (#508)",
@@ -15669,6 +15673,15 @@
   "mfaVerify": "Bestätigen",
   "mfaWrong": "Dieser Code wurde nicht akzeptiert. Versuchen Sie den aktuellen.",
   "moneyAmountLabel": "Betrag",
+  "moneyAwaitingVerification": "{count, plural, one{{count} Rechnung wartet auf Prüfung: Was darauf noch offen ist, ist im fälligen Betrag nicht enthalten.} other{{count} Rechnungen warten auf Prüfung: Was darauf noch offen ist, ist im fälligen Betrag nicht enthalten.}}",
+  "@moneyAwaitingVerification": {
+    "description": "Member's open-invoices summary: invoices whose payment was matched under a resolution the app does not know (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "moneyBaseFee": "Basis-Abo",
   "moneyCredits": "Zahlungen & Gutschriften",
   "moneyCurrencyUnavailable": "Währung nicht verfügbar",
@@ -24932,6 +24945,20 @@
   "stockChainTookPiece": "Stück {tag}",
   "stockChainTruncated": "Nur die ersten Bewegungen werden angezeigt.",
   "stockChainUnavailable": "Ein Dokument, das Sie nicht sehen dürfen",
+  "stockColAccuracy": "Genauigkeit",
+  "stockColCause": "Verlust",
+  "stockColCount": "Zählung",
+  "stockColExpires": "Ablauf",
+  "stockColGoods": "Waren",
+  "stockColLabel": "Etikett",
+  "stockColLastCounted": "Zuletzt gezählt",
+  "stockColLoaded": "Verladen",
+  "stockColLot": "Charge oder Stück",
+  "stockColPlan": "Was und wann",
+  "stockColRoute": "Weg",
+  "stockColSettings": "Einstellungen",
+  "stockColState": "Status",
+  "stockColWhere": "Ort und Charge",
   "stockCostLabel": "Kosten je Einheit",
   "stockCostNotShown": "Kosten nicht angezeigt",
   "stockCostUnknown": "Kosten nicht erfasst",

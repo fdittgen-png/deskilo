@@ -258,6 +258,8 @@ class MoneyMemberDocuments {
         outstanding: l10n.billOutstanding,
         paidSoFar: l10n.billInvoicePaid,
         credited: l10n.billInvoiceCredited,
+        unverified: l10n.invoiceStatusUnverified,
+        incomplete: l10n.billBalanceIncomplete,
         continuationLine: l10n.billPdfContinuation('{workspace}', '{title}', '{member}', '{period}'),
       );
 

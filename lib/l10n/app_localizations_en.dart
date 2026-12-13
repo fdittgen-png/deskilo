@@ -5259,6 +5259,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billAccessorySupplements => 'Accessory supplements';
 
   @override
+  String get billBalanceIncomplete =>
+      'One document of this month awaits verification: what it still owes is not in this balance.';
+
+  @override
   String billCreditNoteCard(String number) {
     return 'Credit note $number';
   }
@@ -27385,6 +27389,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moneyAmountLabel => 'Amount';
 
   @override
+  String moneyAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count invoices await verification: what they still owe is not in the amount due.',
+      one:
+          '$count invoice awaits verification: what it still owes is not in the amount due.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get moneyBaseFee => 'Base subscription';
 
   @override
@@ -43662,6 +43679,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockChainUnavailable => 'A document you may not see';
+
+  @override
+  String get stockColAccuracy => 'Accuracy';
+
+  @override
+  String get stockColCause => 'Loss';
+
+  @override
+  String get stockColCount => 'Count';
+
+  @override
+  String get stockColExpires => 'Expiry';
+
+  @override
+  String get stockColGoods => 'Goods';
+
+  @override
+  String get stockColLabel => 'Label';
+
+  @override
+  String get stockColLastCounted => 'Last counted';
+
+  @override
+  String get stockColLoaded => 'Loaded';
+
+  @override
+  String get stockColLot => 'Lot or piece';
+
+  @override
+  String get stockColPlan => 'What and when';
+
+  @override
+  String get stockColRoute => 'Route';
+
+  @override
+  String get stockColSettings => 'Settings';
+
+  @override
+  String get stockColState => 'State';
+
+  @override
+  String get stockColWhere => 'Place and lot';
 
   @override
   String get stockCostLabel => 'Cost per unit';

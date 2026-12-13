@@ -102,6 +102,8 @@ void main() {
       await _choose(tester, 'stock-move-to', 'MAIN-SHELF-A · Shelf A');
       await tester.enterText(find.byKey(const ValueKey('stock-move-quantity')), '3');
       await _tap(tester, find.byKey(const ValueKey('stock-move-submit')));
+      // #4795 slice 4 -- taking goods out is under the page's More
+      await _tap(tester, find.byKey(const ValueKey('stock-transfers-more')));
       await _tap(tester, find.byKey(const ValueKey('stock-takeout-open')));
       await _tap(tester, find.text(_en.stockTakeOutLoss));
       await _choose(tester, 'stock-move-item', 'Coffee beans');

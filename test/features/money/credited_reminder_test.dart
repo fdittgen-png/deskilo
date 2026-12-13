@@ -144,4 +144,41 @@ void main() {
       expect(exposure([_invoice120], {'i': paid}).isEmpty, isTrue);
     });
   });
+
+  // #4959 -- a payment matched under a resolution this app does not know (a newer wire value): never reminded, never
+  // counted in the amount due, and said beside it; read again under a known resolution, it is what it always was.
+  group('#4959 -- an invoice awaiting verification', () {
+    final unknown = InvoiceMatch(invoiceId: 'i', paidCents: 3000, resolution: 'over_split_future', matchedAt: DateTime(2026, 8, 10));
+    ReceivablesReader reader(Map<String, InvoiceMatch> matches) =>
+        ReceivablesReader(matches: matches, reminders: const {}, rules: _rules, now: _late, dayOf: _day);
+
+    test('is not reminded and owes nothing collectable', () {
+      final r = reader({'i': unknown}).read([_invoice120]).single;
+      expect(r.reminderDueLevel, isNull);
+      expect(r.openMinor, 0);
+      expect(reminderToShare(r, ReminderMode.byHand), isFalse);
+    });
+
+    test('is left out of the amount due and listed apart', () {
+      final other = _invoice('j', 3000);
+      final e = InvoiceExposure.of(
+        invoices: [_invoice120, other], matches: {'i': unknown},
+        rules: _rules, now: _late, fallbackCurrency: 'EUR');
+      expect(e.open.map((i) => i.id), ['j']);
+      expect(e.dueCents, 3000);
+      expect(e.unverified.map((i) => i.id), ['i']);
+      expect(e.isEmpty, isFalse, reason: 'never "nothing open" while one awaits verification');
+    });
+
+    test('read again under a known resolution, it is reminded for its remainder once', () {
+      final known = InvoiceMatch(invoiceId: 'i', paidCents: 3000, resolution: 'under_accepted', matchedAt: DateTime(2026, 8, 10));
+      final r = reader({'i': known}).read([_invoice120]).single;
+      expect(r.openMinor, 9000);
+      expect(r.reminderDueLevel, 1);
+      final e = InvoiceExposure.of(invoices: [_invoice120], matches: {'i': known},
+          rules: _rules, now: _late, fallbackCurrency: 'EUR');
+      expect(e.dueCents, 9000);
+      expect(e.unverified, isEmpty);
+    });
+  });
 }
