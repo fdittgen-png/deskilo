@@ -8298,6 +8298,12 @@ abstract class AppLocalizations {
   /// **'Accessory supplements'**
   String get billAccessorySupplements;
 
+  /// Bill balance: a document of the month was matched under a resolution the app does not know, so the balance leaves out what it owes (#4959)
+  ///
+  /// In en, this message translates to:
+  /// **'One document of this month awaits verification: what it still owes is not in this balance.'**
+  String get billBalanceIncomplete;
+
   /// Bill card title when the covering document is a credit note (#508)
   ///
   /// In en, this message translates to:
@@ -43472,6 +43478,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Amount'**
   String get moneyAmountLabel;
+
+  /// Member's open-invoices summary: invoices whose payment was matched under a resolution the app does not know (#4959)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice awaits verification: what it still owes is not in the amount due.} other{{count} invoices await verification: what they still owe is not in the amount due.}}'**
+  String moneyAwaitingVerification(int count);
 
   /// Statement line for the plan's monthly fee
   ///

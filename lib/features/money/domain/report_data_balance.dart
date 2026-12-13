@@ -25,6 +25,7 @@ Map<String, Object?> invoiceBalanceData(
   return {
     'paid_so_far': amount(balance?.paidCents ?? 0),
     'credited': amount(-(balance?.creditedCents ?? 0)),
-    'remaining_to_pay': moved ? currency.formatMinor(balance.remainingCents) : '',
+    // #4959 -- a remainder this app cannot know is said, never printed as an amount.
+    'remaining_to_pay': !moved ? '' : balance.remainingUnknown ? strings.awaitingVerification : currency.formatMinor(balance.remainingCents),
   };
 }
