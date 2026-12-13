@@ -2459,8 +2459,8 @@ Quiere ver el producto terminado antes de tomar decisiones. El espacio de demost
 **Pasos**
 
 1. En la pantalla de inicio de sesión, pulse **Explorar el espacio de demostración** y después **Empezar**. Si ya ha iniciado sesión, pulse en cambio **Probarlo en la demo** en un paso de configuración: su sesión sigue abierta y la demo se abre en ese paso. Véase [El espacio de demostración](Guia-de-usuario#el-espacio-de-demostración).
-2. Use **Ver como** para pasar entre **Propietario**, **Administrador/a** y **Miembro**. Haga los tres ejercicios de cada persona que figuran a continuación.
-3. Pulse **Reiniciar la demo** cuando quiera dejarla como al principio.
+2. Use **Ver como** para pasar entre **Propietario**, **Administrador/a** y **Miembro**, y mire una vez a través de **La tableta del quiosco**, la tableta de pared donde los miembros registran su llegada. Haga los tres ejercicios de cada persona que figuran a continuación.
+3. Pulse **Reiniciar la demo** y confirme cuando quiera dejarla como al principio: lo que hizo allí se pierde.
 4. Si abrió la demo desde su espacio, pulse **Volver a mi espacio** al terminar: vuelve a la misma pantalla de configuración, con las elecciones que aún no había aplicado. Los cambios hechos en la demo nunca llegan a su espacio.
 
 *Como miembro*

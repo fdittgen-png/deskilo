@@ -15385,6 +15385,12 @@ abstract class AppLocalizations {
   /// **'Reset the demo'**
   String get demoSessionReset;
 
+  /// #4832 the Demo bar asks once before Reset throws away what the visitor did
+  ///
+  /// In en, this message translates to:
+  /// **'Put the demo back as it started? What you did here is lost.'**
+  String get demoSessionResetAsk;
+
   /// #1375 demo session: demoSessionResetDone
   ///
   /// In en, this message translates to:

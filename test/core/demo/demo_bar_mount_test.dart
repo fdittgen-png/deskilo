@@ -65,17 +65,77 @@ void main() {
     expect(find.byKey(DemoControls.viewAsKey), findsOneWidget);
     expect(find.byKey(DemoControls.leaveKey), findsOneWidget);
 
-    // The persona ring: one tap moves to the next, with no menu to open.
+    // #4832 -- the viewpoints unfold in the bar itself: no menu, no Overlay.
     expect(
       container.read(demoSessionControllerProvider).persona,
       DemoPersona.owner,
     );
     await tester.tap(find.byKey(DemoControls.viewAsKey));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(DemoControls.viewAsOption(DemoPersona.member))); // #4832 the viewpoints unfold
+    await tester.pumpAndSettle();
     expect(
       container.read(demoSessionControllerProvider).persona,
       DemoPersona.member,
     );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('#4832 -- Reset asks once: no keeps the visit, yes puts it back', (tester) async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(container: container, child: appShapedLikeTheRealOne()));
+    await tester.pumpAndSettle();
+    final before = container.read(demoSessionControllerProvider).generation;
+
+    await tester.tap(find.byKey(DemoControls.resetKey));
+    await tester.pumpAndSettle();
+    expect(find.text('Put the demo back as it started? What you did here is lost.'), findsOneWidget);
+    expect(container.read(demoSessionControllerProvider).generation, before, reason: 'asking resets nothing');
+    await tester.tap(find.byKey(DemoControls.resetCancelKey));
+    await tester.pumpAndSettle();
+    expect(container.read(demoSessionControllerProvider).generation, before);
+    expect(find.byKey(DemoControls.resetConfirmKey), findsNothing);
+
+    await tester.tap(find.byKey(DemoControls.resetKey));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(DemoControls.resetConfirmKey));
+    await tester.pumpAndSettle();
+    expect(container.read(demoSessionControllerProvider).generation, greaterThan(before));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('#4832 -- the viewpoints are a choice: all four, the current one marked', (tester) async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(container: container, child: appShapedLikeTheRealOne()));
+    await tester.pumpAndSettle();
+    expect(find.text('View as: The owner'), findsOneWidget);
+    await tester.tap(find.byKey(DemoControls.viewAsKey));
+    await tester.pumpAndSettle();
+    for (final p in DemoPersona.values) {
+      final chip = tester.widget<ChoiceChip>(find.byKey(DemoControls.viewAsOption(p)));
+      expect(chip.selected, p == DemoPersona.owner, reason: p.name);
+    }
+    await tester.tap(find.byKey(DemoControls.viewAsOption(DemoPersona.admin)));
+    await tester.pumpAndSettle();
+    expect(container.read(demoSessionControllerProvider).persona, DemoPersona.admin, reason: 'straight there, no stop on the way');
+    expect(find.byKey(DemoControls.viewAsOption(DemoPersona.kiosk)), findsNothing, reason: 'the choice folds away');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('#4832 -- on a phone the bar is one row', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(container: container, child: appShapedLikeTheRealOne()));
+    await tester.pumpAndSettle();
+    final row = tester.getCenter(find.byKey(DemoControls.viewAsKey)).dy;
+    expect(tester.getCenter(find.byKey(DemoControls.resetKey)).dy, row);
+    expect(tester.getCenter(find.byKey(DemoControls.leaveKey)).dy, row);
+    expect(tester.getCenter(find.byKey(const ValueKey('demo-bar-date'))).dy, row);
     expect(tester.takeException(), isNull);
   });
 
@@ -98,6 +158,8 @@ void main() {
     expect(find.text('Booked'), findsOneWidget);
 
     await tester.tap(find.byKey(DemoControls.viewAsKey));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(DemoControls.viewAsOption(DemoPersona.member))); // #4832 the viewpoints unfold
     await tester.pumpAndSettle();
     expect(find.text('Booked'), findsNothing);
   });
