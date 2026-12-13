@@ -73,8 +73,8 @@ insert into public.personal_export_tables (export_key, table_name, person_column
 
 -- export_my_data whole, once more (its live body: 1081 as patched by 1159 and 1166): the keys read whole come from the
 -- rows above; the rest is its code unchanged.
--- restates 1081: K of N lines change
-CREATE OR REPLACE FUNCTION public.export_my_data(p_workspace_id uuid)
+-- restates 1081: 24 of 140 lines change
+create or replace function public.export_my_data(p_workspace_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER

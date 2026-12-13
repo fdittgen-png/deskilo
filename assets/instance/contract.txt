@@ -1971,6 +1971,13 @@ constraint payment_term_profiles.payment_term_profiles_workspace_id_code_key UNI
 constraint payment_term_profiles.payment_term_profiles_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint payment_term_profiles.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint payment_term_profiles.system_company_present CHECK ((company_id IS NOT NULL))
+constraint personal_export_tables.personal_export_tables_export_key_check CHECK ((export_key ~ '^[a-z_][a-z0-9_]*$'::text))
+constraint personal_export_tables.personal_export_tables_ord_key UNIQUE (ord)
+constraint personal_export_tables.personal_export_tables_person_column_check CHECK ((person_column ~ '^[a-z_][a-z0-9_]*$'::text))
+constraint personal_export_tables.personal_export_tables_pkey PRIMARY KEY (export_key)
+constraint personal_export_tables.personal_export_tables_scope_check CHECK ((scope = ANY (ARRAY['account'::text, 'account_in_workspace'::text, 'account_members'::text, 'member'::text, 'member_in_workspace'::text])))
+constraint personal_export_tables.personal_export_tables_table_name_check CHECK ((table_name ~ '^[a-z_][a-z0-9_]*$'::text))
+constraint personal_export_tables.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint personal_invoice_group_items.personal_invoice_group_items_group FOREIGN KEY (group_id, user_id) REFERENCES personal_invoice_groups(id, user_id) ON DELETE CASCADE
 constraint personal_invoice_group_items.personal_invoice_group_items_label CHECK ((char_length(label) <= 80))
 constraint personal_invoice_group_items.personal_invoice_group_items_network_id CHECK ((network_id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text))
@@ -4498,7 +4505,7 @@ routine public.expense_vat_payload(p_workspace_id uuid, p_vat jsonb) -> jsonb | 
 routine public.expire_einvoice_dispatches_v1(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:910c58d00fe0
 routine public.export_entities(p_workspace_id uuid, p_entities text[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:918db3b450bc
 routine public.export_floor_plan(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:fba8d3f34792
-routine public.export_my_data(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:405803cc9bdd
+routine public.export_my_data(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d362a724de03
 routine public.export_my_personal_data_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:551e350dc3dd
 routine public.export_workspace_configuration(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:92590453f1db
 routine public.export_workspace_records(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5844666a90df
@@ -6749,6 +6756,7 @@ trigger payment_reconciliation_schedule.zz_system_columns_stamp CREATE TRIGGER z
 trigger payment_reconciliation_state.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.payment_reconciliation_state FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger payment_term_profiles.payment_term_profiles_rules CREATE TRIGGER payment_term_profiles_rules BEFORE DELETE OR UPDATE ON public.payment_term_profiles FOR EACH ROW EXECUTE FUNCTION payment_term_profiles_guard()
 trigger payment_term_profiles.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.payment_term_profiles FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger personal_export_tables.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.personal_export_tables FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger personal_invoice_group_items.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.personal_invoice_group_items FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger personal_invoice_groups.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.personal_invoice_groups FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger plan_images.realtime_deletion_signal CREATE TRIGGER realtime_deletion_signal AFTER DELETE ON public.plan_images REFERENCING OLD TABLE AS old_rows FOR EACH STATEMENT EXECUTE FUNCTION realtime_deletion_signal()

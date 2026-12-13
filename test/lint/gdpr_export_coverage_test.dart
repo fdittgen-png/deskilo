@@ -12,9 +12,65 @@
 // what is left out has to be an argument rather than an accident. Each
 // exemption below carries its reason; a new table with a member column
 // and no decision fails this test.
+//
+// #4352 — since [_rowsFrom] a table the export reads whole is a ROW of
+// `personal_export_tables`, carried between the personal export row markers
+// of the migration that adds it; this test reads every block, in migration
+// order, as the exported set, and no later migration restates or patches
+// `export_my_data` (as feature_registry_sql_test holds `feature_registry()`).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'lint_sources.dart';
+
+/// The migration that makes the personal export rows: from it on, nothing restates or patches the function.
+const _rowsFrom = '9999';
+
+const _rowsBegin = '-- BEGIN PERSONAL EXPORT ROWS';
+const _rowsEnd = '-- END PERSONAL EXPORT ROWS';
+final _row = RegExp(r"^\('([a-z_][a-z0-9_]*)', '([a-z_][a-z0-9_]*)', '([a-z_][a-z0-9_]*)', '([a-z_]+)'\)", multiLine: true);
+final _rowDeleted = RegExp(r"delete from public\.personal_export_tables where export_key = '([a-z_][a-z0-9_]*)'");
+
+/// Key → table of the rows [sources] (migration texts, in order) leave in `personal_export_tables`: every block between
+/// the markers, a deleted key leaving the set.
+Map<String, String> personalExportRows(Iterable<String> sources) {
+  final rows = <String, String>{};
+  for (final sql in sources) {
+    var from = 0;
+    while (true) {
+      final begin = sql.indexOf(_rowsBegin, from);
+      if (begin < 0) break;
+      final end = sql.indexOf(_rowsEnd, begin);
+      final block = end < 0 ? sql.substring(begin) : sql.substring(begin, end);
+      for (final m in _rowDeleted.allMatches(block)) {
+        rows.remove(m.group(1));
+      }
+      for (final m in _row.allMatches(block)) {
+        rows[m.group(1)!] = m.group(2)!;
+      }
+      from = end < 0 ? sql.length : end;
+    }
+  }
+  return rows;
+}
+
+/// The migrations after [_rowsFrom] that restate or patch `export_my_data`: [sources] maps a four-digit number to its text.
+List<String> exportRestatementsAfterRows(Map<String, String> sources) => [
+  for (final MapEntry(:key, :value) in sources.entries)
+    if (key.compareTo(_rowsFrom) > 0 &&
+        (RegExp(r'create\s+or\s+replace\s+function\s+public\.export_my_data\s*\(', caseSensitive: false).hasMatch(value) ||
+            value.contains("pg_get_functiondef('public.export_my_data")))
+      key,
+]..sort();
+
+Map<String, String> _migrations() => {
+  for (final f in sqlFiles('supabase/migrations')) f.uri.pathSegments.last.substring(0, 4): f.readAsStringSync(),
+};
+
+/// The tables the personal export rows name, accumulated over every migration.
+Set<String> _rowTables() {
+  final sources = _migrations();
+  return personalExportRows([for (final k in sources.keys.toList()..sort()) sources[k]!]).values.toSet();
+}
 
 /// The LATEST definition of `export_my_data` across every migration —
 /// an anchored patch may redefine it, and reading the first definition
@@ -32,11 +88,11 @@ String _latestExportBody() {
   final patches = <String>[];
   for (final f in files) {
     final sql = f.readAsStringSync();
-    final at = sql.indexOf(
+    final at = sql.toLowerCase().indexOf(
         'create or replace function public.export_my_data');
     if (at >= 0) {
-      final end = sql.indexOf(r'$$;', at);
-      body = end < 0 ? sql.substring(at) : sql.substring(at, end);
+      final ends = [r'$$;', r'$function$;'].map((e) => sql.indexOf(e, at)).where((e) => e >= 0).toList()..sort();
+      body = ends.isEmpty ? sql.substring(at) : sql.substring(at, ends.first);
       patches.clear();
     }
     // An anchored patch: from the read of the current definition to the
@@ -246,60 +302,38 @@ const Map<String, String> _notExported = {
 };
 
 
-/// What `export_my_data` returns today.
+/// The tables `export_my_data`'s own code reads: a key that joins, renames,
+/// leaves a column out or answers one object. A table read whole is a row of
+/// `personal_export_tables` instead (#4352), never an entry here.
 const Set<String> _exported = {
-  // #1791: private account controls, employment and own conversations.
-  'account_contact_settings', 'member_public_contact', 'member_employment',
-  'account_conversations', 'account_messages', 'public_directory_sources',
-  'account_field_audience', 'account_field_audience_spaces', // #1823: own visibility choices.
+  // #1791: private account controls and own conversations.
+  'account_contact_settings', 'account_conversations', 'account_messages',
   'account_about', // #1823: own profession and bio.
   'presence', // #3123: the last-seen heartbeat, moved out of profiles.
   'profile_birthdays', // #3278 (0669): the birthday, moved out of profiles.
-  'workspace_applications', // #1791: account ownership of the subject's requests.
   'workspace_application_messages', // #1791: own replies and admission discussions.
   'member_preference_overrides', // #1791: own scoped preferences accompany the profile.
+  'directory_people', // the person's own preferences.
   'members',
   'privacy_notice_acknowledgments', // #1914: which notice versions the person acknowledged.
-  'rights_requests', // #1915: the person's own rights requests and their outcome.
-  'account_blocks', // 0387: the blocks the person set (anchored patch).
-  'tax_exemption_certificates', // 0434: the customer's own exemption certificates (anchored patch).
-  'class_teacher_opt_ins', // #4997: their consent to be listed as a teacher, without the account id (anchored patch).
-  'class_guest_keys', // #4997: that a guest key links them to a business, never the key (anchored patch).
-  'account_public_profiles', // 0389: whether I published my public profile (anchored patch).
-  'public_person_cards', // 0390: what my published profile shows (anchored patch).
-  'account_group_members', 'account_group_messages', // 0384: my groups, my memberships and what I wrote (anchored patch).
-  'message_reactions', 'message_stars', // 0382: the person's own reactions and bookmarks (anchored patch).
+  'rights_requests', // #1915: the person's own rights requests and their outcome, without who decided.
+  'class_teacher_opt_ins', // #4997: their consent to be listed as a teacher, without the account id.
+  'class_guest_keys', // #4997: that a guest key links them to a business, never the key.
   'workspace_favorites', 'workspace_ratings', // #2185: own marks on workspaces (0376).
-  'resource_favorites', 'resource_ratings', // #2185: own marks on places (0374, anchored patch).
-  'bi_views', // #1923 C: the Web-BI views the person saved (0350, anchored patch).
-  // #1287 — which roles this member was given, and when. 0247 adds the
-  // key by an anchored patch, not a restatement.
+  'resource_favorites', 'resource_ratings', // #2185: own marks on places (0374).
+  'bi_views', // #1923 C: the Web-BI views the person saved (0350).
+  // #1287 — which roles this member was given, and when (0247).
   'workspace_role_members',
   // #1288 — the answers this member gave to the workspace's own
   // questions, with the question in every language it was asked. 0248.
   'workspace_field_values',
-  // #1238 — the six the export was missing, added by migration 0209.
-  'price_negotiations',
-  'quota_extensions',
-  'usage_records',
-  'payment_intents',
-  'event_decisions',
   'member_badges',
   'profiles',
-  'reservations',
-  'ledger_entries',
-  'invoices',
-  'member_notes',
   'events',
-  'data_access_log',
-  // #1279 — carnets.
-  'member_credits',
-  // #3858 — the member's own dated plan changes and pauses (0766, anchored patch).
-  'member_term_changes',
-  'member_period_terms',
-  'session_bookings', 'session_enrolments', 'session_notices', // #3632 (1080): their sessions and what they were told.
-  'session_entitlements', 'session_subscriptions', // #3633 (1081): what they hold.
-  'session_notice_choices', 'session_notice_deliveries', // #3639 (1166): which notices they chose, how each reached them.
+  'member_credit_uses', // #1279: the uses of their carnets.
+  // #3633 (1081): the uses and freezes of what they hold, the months and changes of their subscriptions.
+  'session_entitlement_uses', 'session_entitlement_freezes',
+  'session_subscription_periods', 'session_subscription_changes',
 };
 
 Set<String> _tablesWithAMemberColumn() {
@@ -327,16 +361,19 @@ void main() {
   test('every table holding a member\'s data is exported, or exempt with '
       'a reason', () {
     final carrying = _tablesWithAMemberColumn();
-    final undecided =
-        carrying.difference(_exported).difference(_notExported.keys.toSet());
+    final undecided = carrying
+        .difference(_exported)
+        .difference(_rowTables())
+        .difference(_notExported.keys.toSet());
     expect(
       undecided,
       isEmpty,
       reason: 'these tables carry a member or user column and are neither '
           'in the GDPR export nor on the exempt list. A subject-access '
-          'right is not "most of your data": add the table to '
-          'export_my_data, or to _notExported with the reason it is not '
-          'the subject\'s:\n${undecided.join('\n')}',
+          'right is not "most of your data": append its row between the '
+          'personal export row markers ($_rowsFrom), or add it to '
+          '_notExported with the reason it is not the subject\'s:\n'
+          '${undecided.join('\n')}',
     );
   });
 
@@ -355,5 +392,44 @@ void main() {
       expect(fn, contains(table),
           reason: '_exported names $table; export_my_data does not read it');
     }
+  });
+
+  test('#4352 a table is a row once: never also code, never also exempt, and it exists', () {
+    final sources = _migrations();
+    final rows = personalExportRows([for (final k in sources.keys.toList()..sort()) sources[k]!]);
+    expect(rows, isNotEmpty, reason: 'no personal export rows found ($_rowsFrom)');
+    final tables = rows.values.toSet();
+    expect(tables.intersection(_exported), isEmpty, reason: 'a row-backed table is not listed as code in _exported');
+    expect(tables.intersection(_notExported.keys.toSet()), isEmpty, reason: 'a row-backed table is exported, not exempt');
+    final created = RegExp(r'create table (?:if not exists )?public\.(\w+)', caseSensitive: false);
+    final all = {for (final s in sources.values) for (final m in created.allMatches(s)) m.group(1)!};
+    expect(tables.difference(all), isEmpty, reason: 'a row names a table no migration creates');
+    final body = _latestExportBody();
+    expect([for (final k in rows.keys) if (body.contains("'$k',")) k], isEmpty,
+        reason: 'a row\'s key is also a key the function\'s code writes');
+  });
+
+  test('#4352 no migration after $_rowsFrom restates or patches export_my_data: a personal table is a row', () {
+    expect(exportRestatementsAfterRows(_migrations()), isEmpty,
+        reason: 'append the table\'s row between the personal export row markers instead ($_rowsFrom)');
+  });
+
+  test('#4352 the row reader and the restatement guard can fail', () {
+    const block = '''
+$_rowsBegin
+insert into public.personal_export_tables (export_key, table_name, person_column, scope) values
+('ledger', 'ledger_entries', 'member_id', 'member'),
+('stars', 'message_stars', 'user_id', 'account');
+$_rowsEnd''';
+    expect(personalExportRows([block]), {'ledger': 'ledger_entries', 'stars': 'message_stars'});
+    expect(
+        personalExportRows([block, "$_rowsBegin\ndelete from public.personal_export_tables where export_key = 'stars';\n$_rowsEnd"]),
+        {'ledger': 'ledger_entries'});
+    expect(personalExportRows(["('x', 'y', 'z', 'member')"]), isEmpty, reason: 'only rows between the markers count');
+    final later = (int.parse(_rowsFrom) + 1).toString().padLeft(4, '0');
+    expect(exportRestatementsAfterRows({later: 'CREATE OR REPLACE FUNCTION public.export_my_data(p_workspace_id uuid)'}), [later]);
+    expect(exportRestatementsAfterRows({later: "v_def text := pg_get_functiondef('public.export_my_data(uuid)'::regprocedure);"}),
+        [later]);
+    expect(exportRestatementsAfterRows({_rowsFrom: 'create or replace function public.export_my_data(p uuid)'}), isEmpty);
   });
 }
