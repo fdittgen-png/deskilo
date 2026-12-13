@@ -9,5 +9,6 @@
   "accessoriesPerHalfDay": "{amount} / halber Tag",
   "accessoriesNoSupplement": "Kein Aufpreis",
   "accessoriesInactive": "Inaktiv",
-  "accessoriesActive": "Aktiv"
+  "accessoriesActive": "Aktiv",
+  "accessoriesNameRequired": "Geben Sie dem Zubehör einen Namen."
 }

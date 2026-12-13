@@ -119,6 +119,7 @@
   "accessoriesEmpty": "Aún no hay accesorios.",
   "accessoriesInactive": "Inactivo",
   "accessoriesName": "Nombre",
+  "accessoriesNameRequired": "Dé un nombre al accesorio.",
   "accessoriesNew": "Nuevo accesorio",
   "accessoriesNoSupplement": "Sin suplemento",
   "accessoriesPerHalfDay": "{amount} / media jornada",

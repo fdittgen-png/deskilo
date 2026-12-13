@@ -187,6 +187,10 @@
   "@accessoriesName": {
     "description": "Label of the accessory name field"
   },
+  "accessoriesNameRequired": "Give the accessory a name.",
+  "@accessoriesNameRequired": {
+    "description": "#4795 the accessory editor: the name was left empty"
+  },
   "accessoriesNew": "New accessory",
   "@accessoriesNew": {
     "description": "FAB tooltip and sheet title when creating an accessory"

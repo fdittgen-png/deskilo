@@ -13,6 +13,7 @@ import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock.dart';
+import '../../core/ui/app_tab_bar.dart';
 import '../../core/ui/kit/form_scroll.dart';
 import '../../core/ui/kit/record_pane_bar.dart';
 import '../../features/members/presentation/screens/member_page.dart';
@@ -87,12 +88,11 @@ class MemberRecord extends ConsumerWidget {
       title: name,
       onClose: onClose,
       closeKey: const ValueKey('member-close'),
-      bottom: TabBar(
-        isScrollable: true,
-        tabAlignment: TabAlignment.start,
+      bottom: AppTabBar.bottom(
+        context,
         tabs: [
           for (final (id, label, _) in tabs)
-            Tab(key: ValueKey('member-tab-$id'), text: label),
+            AppTab(label, key: ValueKey('member-tab-$id')),
         ],
       ),
     );

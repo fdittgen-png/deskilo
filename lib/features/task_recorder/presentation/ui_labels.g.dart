@@ -7687,6 +7687,7 @@ Map<String, _Getter> _part14() => {
 
 Map<String, _Getter> _part15() => {
   'accessoriesActive': (l) => l.accessoriesActive,
+  'accessoriesNameRequired': (l) => l.accessoriesNameRequired,
   'accountActivityScope': (l) => l.accountActivityScope,
   'accountingExportProfileNewTitle': (l) => l.accountingExportProfileNewTitle,
   'accountingJournalsNotAllowed': (l) => l.accountingJournalsNotAllowed,
