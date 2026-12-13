@@ -343,5 +343,9 @@
         "type": "String"
       }
     }
+  },
+  "projectsEditProject": "Edit project",
+  "@projectsEditProject": {
+    "description": "The action on an open project, and the title of its form, that changes the project on the form it was created with."
   }
 }

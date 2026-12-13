@@ -32084,6 +32084,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Brouillon indisponible. Vérifiez les factures émises.';
 
   @override
+  String get projectsEditProject => 'Modifier le projet';
+
+  @override
   String get projectsEndHelper =>
       'Facultatif : une durée indiquée est prioritaire.';
 

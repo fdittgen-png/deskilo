@@ -41632,6 +41632,10 @@
   "@projectsDraftUnavailable": {
     "description": "Shown when the draft of a project entry could not be opened."
   },
+  "projectsEditProject": "Edit project",
+  "@projectsEditProject": {
+    "description": "The action on an open project, and the title of its form, that changes the project on the form it was created with."
+  },
   "projectsEndHelper": "Optional: a duration, when given, takes priority.",
   "@projectsEndHelper": {
     "description": "Line under a project's last-day field: the field is optional and a duration wins over it."

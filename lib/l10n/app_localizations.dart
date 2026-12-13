@@ -50359,6 +50359,12 @@ abstract class AppLocalizations {
   /// **'Draft unavailable. Check issued invoices.'**
   String get projectsDraftUnavailable;
 
+  /// The action on an open project, and the title of its form, that changes the project on the form it was created with.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit project'**
+  String get projectsEditProject;
+
   /// Line under a project's last-day field: the field is optional and a duration wins over it.
   ///
   /// In en, this message translates to:

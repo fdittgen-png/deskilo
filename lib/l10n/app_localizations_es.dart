@@ -31939,6 +31939,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Borrador no disponible. Compruebe las facturas emitidas.';
 
   @override
+  String get projectsEditProject => 'Editar proyecto';
+
+  @override
   String get projectsEndHelper =>
       'Opcional: una duración indicada tiene prioridad.';
 

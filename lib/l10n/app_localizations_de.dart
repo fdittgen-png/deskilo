@@ -32036,6 +32036,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Entwurf nicht verfügbar. Prüfen Sie die ausgestellten Rechnungen.';
 
   @override
+  String get projectsEditProject => 'Projekt bearbeiten';
+
+  @override
   String get projectsEndHelper =>
       'Optional: eine angegebene Dauer hat Vorrang.';
 

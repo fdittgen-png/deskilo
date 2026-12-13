@@ -17832,6 +17832,7 @@
   "projectsCreateBothDrafts": "Crea entrambe le bozze",
   "projectsCreateDraft": "Crea bozza",
   "projectsDraftUnavailable": "Bozza non disponibile. Controlla le fatture emesse.",
+  "projectsEditProject": "Modifica progetto",
   "projectsEndHelper": "Facoltativa: una durata indicata ha la precedenza.",
   "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nVendita netta {sale} · Costo lordo {cost}",
   "projectsEntryTitle": "{kind} · {label}",

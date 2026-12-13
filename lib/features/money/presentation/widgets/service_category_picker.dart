@@ -19,6 +19,7 @@ class ServiceCategoryPicker extends ConsumerWidget {
     required this.value,
     required this.onChanged,
     this.held,
+    this.helper,
     this.noneLabel,
     this.fieldKey,
     this.dropdownKey,
@@ -31,6 +32,9 @@ class ServiceCategoryPicker extends ConsumerWidget {
 
   /// The category the record already holds: offered even when it has been retired.
   final String? held;
+
+  /// The words under the picker, unless the categories say something there.
+  final String? helper;
 
   /// The words of the "no category" choice, offered (as the empty id) only when given.
   final String? noneLabel;
@@ -60,7 +64,7 @@ class ServiceCategoryPicker extends ConsumerWidget {
       label: l10n.servicesCategory,
       value: chosen,
       error: failed ? l10n.serviceCategoriesReadFailed : null,
-      helper: !failed && read.hasValue && options.isEmpty ? l10n.serviceCategoriesEmpty : null,
+      helper: !failed && read.hasValue && options.isEmpty ? l10n.serviceCategoriesEmpty : helper,
       items: [
         if (none != null) ('', none),
         for (final c in options) (c.id, c.retired ? l10n.servicesCategoryRetired(c.label) : c.label),

@@ -61,5 +61,6 @@
   "projectsChooseProject": "Seleccione un proyecto",
   "projectsChooseSupplier": "Seleccione un proveedor",
   "projectsChooseCategory": "Seleccione una categoría",
-  "projectsCategoryNotListed": "{category} · no es una categoría"
+  "projectsCategoryNotListed": "{category} · no es una categoría",
+  "projectsEditProject": "Editar proyecto"
 }

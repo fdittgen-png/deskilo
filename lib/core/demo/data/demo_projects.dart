@@ -37,6 +37,10 @@ demoProjects(
       });
       return {};
     }
+    if (op == 'update') {
+      _change(book, data);
+      return {};
+    }
     final project = book.projects.singleWhere(
       (p) => p['id'] == data['project'],
     );
@@ -56,6 +60,27 @@ demoProjects(
     if (op != 'bill') throw StateError('Unknown action');
     await _bill(commands, purchases(), w, project, e);
     return {};
+  };
+}
+
+/// Changes the project with the id of [data] to its values, as the server
+/// does: refused when it is unknown or an entry would lie outside its period.
+void _change(_Book book, _Row data) {
+  final at = book.projects.indexWhere((p) => p['id'] == data['id']);
+  if (at < 0) throw StateError('Unknown project');
+  final starts = data['starts'] as String;
+  final ends = data['ends'] as String?;
+  for (final e in book.entries.where((e) => e['project'] == data['id'])) {
+    final day = e['day'] as String;
+    if (day.compareTo(starts) < 0 || ends != null && day.compareTo(ends) > 0) {
+      throw StateError('Outside project dates');
+    }
+  }
+  final budget = data['budget'] as String?;
+  book.projects[at] = {
+    ...book.projects[at],
+    ...data,
+    'budget': budget == null ? null : num.parse(budget),
   };
 }
 

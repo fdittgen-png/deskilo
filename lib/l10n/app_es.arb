@@ -17832,6 +17832,7 @@
   "projectsCreateBothDrafts": "Crear ambos borradores",
   "projectsCreateDraft": "Crear borrador",
   "projectsDraftUnavailable": "Borrador no disponible. Compruebe las facturas emitidas.",
+  "projectsEditProject": "Editar proyecto",
   "projectsEndHelper": "Opcional: una duración indicada tiene prioridad.",
   "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nVenta neta {sale} · Coste bruto {cost}",
   "projectsEntryTitle": "{kind} · {label}",

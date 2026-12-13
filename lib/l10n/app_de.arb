@@ -17832,6 +17832,7 @@
   "projectsCreateBothDrafts": "Beide Entwürfe erstellen",
   "projectsCreateDraft": "Entwurf erstellen",
   "projectsDraftUnavailable": "Entwurf nicht verfügbar. Prüfen Sie die ausgestellten Rechnungen.",
+  "projectsEditProject": "Projekt bearbeiten",
   "projectsEndHelper": "Optional: eine angegebene Dauer hat Vorrang.",
   "projectsEntryLine": "{day} {clock} · {minutes} Min.  {supplier}\nNettoverkauf {sale} · Bruttokosten {cost}",
   "projectsEntryTitle": "{kind} · {label}",

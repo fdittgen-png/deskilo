@@ -31982,6 +31982,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Bozza non disponibile. Controlla le fatture emesse.';
 
   @override
+  String get projectsEditProject => 'Modifica progetto';
+
+  @override
   String get projectsEndHelper =>
       'Facoltativa: una durata indicata ha la precedenza.';
 

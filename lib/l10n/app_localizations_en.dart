@@ -31708,6 +31708,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Draft unavailable. Check issued invoices.';
 
   @override
+  String get projectsEditProject => 'Edit project';
+
+  @override
   String get projectsEndHelper =>
       'Optional: a duration, when given, takes priority.';
 
