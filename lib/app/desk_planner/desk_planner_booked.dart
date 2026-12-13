@@ -35,7 +35,7 @@ bool plannerTouchesBooked(PlanChange change, List<PlannedSession> sessions) =>
     };
 
 /// The words of [answer].
-String bookedAnswerWords(AppLocalizations l10n, BookedAnswer answer) =>
+String _bookedAnswerWords(AppLocalizations l10n, BookedAnswer answer) =>
     switch (answer) {
       BookedAnswer.keep => l10n.sessionPlannerBookedKeep,
       BookedAnswer.move => l10n.sessionPlannerBookedMove,
@@ -43,6 +43,7 @@ String bookedAnswerWords(AppLocalizations l10n, BookedAnswer answer) =>
     };
 
 /// The answers a change may carry: never move for one that takes its class off the timetable.
+@visibleForTesting
 List<BookedAnswer> bookedAnswersFor(PlanChange change) => [
   for (final a in BookedAnswer.values)
     if (a != BookedAnswer.move || !change.removes) a,
@@ -81,7 +82,7 @@ class PlannerBookedQuestion extends ConsumerWidget {
             for (final a in bookedAnswersFor(change))
               AppChoice(
                 value: a,
-                label: bookedAnswerWords(l10n, a),
+                label: _bookedAnswerWords(l10n, a),
                 key: ValueKey('planner-booked-$position-${a.wire}'),
               ),
           ],
@@ -131,7 +132,7 @@ class PlannerBookedFormChoice extends StatelessWidget {
               if (a != BookedAnswer.move || !removes)
                 AppChoice(
                   value: a,
-                  label: bookedAnswerWords(l10n, a),
+                  label: _bookedAnswerWords(l10n, a),
                   key: ValueKey('planner-session-booked-${a.wire}'),
                 ),
           ],

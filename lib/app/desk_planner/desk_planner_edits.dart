@@ -169,8 +169,7 @@ abstract final class PlannerEdits {
       AppSnack.success(context, l10n.sessionPlannerPublished(published.applied));
       // #3636 -- the booked dates it kept as they were, named
       if (ref.read(readyWorkspaceContextProvider)?.calendar case final calendar?) {
-        await showKeptSessions(context, kept: published.kept, moved: published.moved, calledOff: published.calledOff,
-            notified: published.notified, calendar: calendar, words: words);
+        await showKeptSessions(context, published: published, calendar: calendar, words: words);
       }
       return;
     }

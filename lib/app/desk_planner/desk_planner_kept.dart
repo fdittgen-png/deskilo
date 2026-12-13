@@ -14,16 +14,15 @@ import '../../core/ui/open_modal.dart';
 import '../../features/sessions/domain/session_change_set.dart';
 import 'desk_planner_edits.dart' show PlanChangeWords;
 
-/// The booked sessions [kept], [moved] and [calledOff] listed, read on [calendar]; nothing is shown when there are none.
+/// The booked sessions [published] kept, moved and called off, listed and read on [calendar], and whether their people
+/// were notified; nothing is shown when there are none.
 Future<void> showKeptSessions(
   BuildContext context, {
-  required List<KeptSession> kept,
+  required PlanPublished published,
   required WorkspaceCalendar calendar,
   required PlanChangeWords words,
-  List<KeptSession> moved = const [],
-  List<KeptSession> calledOff = const [],
-  bool notified = true,
 }) async {
+  final PlanPublished(:kept, :moved, :calledOff, :notified) = published;
   if (kept.isEmpty && moved.isEmpty && calledOff.isEmpty) return;
   Iterable<Widget> listed(List<KeptSession> sessions, String prefix, IconData icon) => [
     for (final k in sessions)

@@ -103,7 +103,7 @@ values (pg_temp.u(801), pg_temp.u(101), 'session_pass', 'Five classes', 5, 90, 6
 insert into public.session_entitlements (id, workspace_id, member_id, product_id, product, sessions_left, valid_from, state,
                                          source_kind, granted_by_member_id, grant_reason)
 values (pg_temp.u(802), pg_temp.u(101), pg_temp.u(202), pg_temp.u(801), '{"kind": "session_pass", "sessions": 5}', 4,
-        current_date, 'active', 'grant', pg_temp.u(201), 'welcome');
+        public.workspace_today(pg_temp.u(101)), 'active', 'grant', pg_temp.u(201), 'welcome');
 insert into public.session_entitlement_uses (id, workspace_id, entitlement_id, booking_id, period_date)
 values (pg_temp.u(803), pg_temp.u(101), pg_temp.u(802), pg_temp.u(602), pg_temp.d());
 update public.session_bookings set paid_kind = 'session_entitlement', paid_ref = pg_temp.u(803) where id = pg_temp.u(602);
