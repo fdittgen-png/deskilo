@@ -4,6 +4,7 @@ import 'project_dates.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/ids/request_id.dart';
+import '../../core/ui/adaptive/page_measures.dart';
 import '../money/presentation/invoicing/invoicing_customer_actions.dart'
     show invoicesPath;
 import '../money/presentation/screens/purchases_desk.dart' show purchaseDocPath;
@@ -145,7 +146,7 @@ class _State extends ConsumerState<_Projects> {
       ),
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 920),
+          constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
           child: read.when(
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (_, _) => const Center(
