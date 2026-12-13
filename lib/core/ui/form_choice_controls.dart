@@ -101,7 +101,8 @@ class AppSwitchRow extends StatelessWidget {
 class AppCheckbox extends StatelessWidget {
   const AppCheckbox({super.key, required this.value, required this.onChanged, this.title, this.semanticLabel});
 
-  final bool value;
+  /// Ticked or not; null shows the box mixed (some of several hold it), and a change then names false.
+  final bool? value;
   final ValueChanged<bool>? onChanged;
   final String? title;
   final String? semanticLabel;
@@ -119,11 +120,15 @@ class AppCheckbox extends StatelessWidget {
       return CheckboxListTile(
         contentPadding: EdgeInsets.zero,
         controlAffinity: ListTileControlAffinity.leading,
+        tristate: value == null,
         value: value,
         title: Text(title),
         onChanged: tick,
       );
     }
-    return Semantics(label: semanticLabel, child: Checkbox(value: value, onChanged: tick));
+    return Semantics(
+      label: semanticLabel,
+      child: Checkbox(tristate: value == null, value: value, onChanged: tick),
+    );
   }
 }

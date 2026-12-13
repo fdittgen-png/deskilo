@@ -13,8 +13,8 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/address_region_field.dart';
-import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -84,9 +84,9 @@ Future<void> _showMemberTaxCertificates(
   BuildContext context, {
   required String workspaceId,
   required String memberId,
-}) => showAppSheet<void>(
-  context: context,
-  isScrollControlled: true,
+}) => showTask<void>(
+  context,
+  size: TaskSize.standard,
   builder: (context) =>
       _CertificatesSheet(workspaceId: workspaceId, memberId: memberId),
 );

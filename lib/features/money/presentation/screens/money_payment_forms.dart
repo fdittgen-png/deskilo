@@ -11,6 +11,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -138,22 +139,21 @@ class _RecordPaymentSheetState extends State<RecordPaymentSheet> {
 
   /// #154 — payment method chips (spec §7: amount + date + method + note).
   /// Tapping the selected chip deselects it.
-  Widget _methodChips(AppLocalizations l10n) => Wrap(
-        spacing: 8,
-        runSpacing: 4,
-        children: [
-          // displayOrder, not values: the enum is append-only (#192 added
-          // methods after `other`), but the catch-all chip must stay last.
+  Widget _methodChips(AppLocalizations l10n) => AppChoiceChips<PaymentMethod>(
+        // displayOrder, not values: the enum is append-only (#192 added
+        // methods after `other`), but the catch-all chip must stay last.
+        choices: [
           for (final candidate in PaymentMethod.displayOrder)
-            ChoiceChip(
+            AppChoice(
+              value: candidate,
+              label: paymentMethodLabel(l10n, candidate),
               key: ValueKey('money-choice-chip-${candidate.name}'),
-              label: Text(paymentMethodLabel(l10n, candidate)),
-              selected: _draft.method == candidate,
-              onSelected: (selected) => setState(
-                () => _draft.method = selected ? candidate : null,
-              ),
             ),
         ],
+        selected: _draft.method,
+        onSelected: (candidate) => setState(
+          () => _draft.method = _draft.method == candidate ? null : candidate,
+        ),
       );
 
   /// WHEN the money moved.

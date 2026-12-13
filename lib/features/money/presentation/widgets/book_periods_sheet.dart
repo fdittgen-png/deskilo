@@ -11,7 +11,7 @@ import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -25,9 +25,9 @@ Future<void> showBookPeriodsSheet(
   BuildContext context,
   String workspaceId, {
   required bool isOwner,
-}) => showAppSheet<void>(
-  context: context,
-  isScrollControlled: true,
+}) => showTask<void>(
+  context,
+  size: TaskSize.standard,
   builder: (_) => BookPeriodsView(workspaceId: workspaceId, isOwner: isOwner),
 );
 

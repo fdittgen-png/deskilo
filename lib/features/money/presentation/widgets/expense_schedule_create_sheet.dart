@@ -13,7 +13,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
@@ -116,9 +116,9 @@ Future<bool> showCreateExpenseScheduleSheet(
   );
   final workspaceId = workspace.id;
 
-  final submitted = await showAppSheet<bool>(
-    context: context,
-    isScrollControlled: true,
+  final submitted = await showTask<bool>(
+    context,
+    size: TaskSize.standard,
     builder: (context) => StatefulBuilder(
       builder: (context, setSheetState) => SheetShell(
         title: l10n.scheduleNew,
