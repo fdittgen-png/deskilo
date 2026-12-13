@@ -6,6 +6,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/help/help_anchors.dart';
+import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
@@ -91,7 +93,12 @@ class _SessionNoticesDialogState extends ConsumerState<SessionNoticesDialog> {
     final l10n = context.l10n;
     final choices = ref.watch(sessionNoticeChoicesProvider(widget.workspaceId));
     return AlertDialog(
-      title: Text(l10n.sessionNoticesTitle),
+      title: Row(
+        children: [
+          Expanded(child: Text(l10n.sessionNoticesTitle)),
+          HelpDot(l10n.sessionNoticesTitle, anchor: HelpAnchor.sessionNotices),
+        ],
+      ),
       content: SingleChildScrollView(
         child: AsyncReadBody<List<SessionNoticeChoice>>.part(
           value: choices,

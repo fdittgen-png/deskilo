@@ -4665,6 +4665,26 @@ Your passes, trials, single sessions and memberships in the business you are in:
 - Frozen dates move the end of a pass by as many days; a session on those dates is not paid from it.
 - To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.
 
+### Notices I get
+
+**Audience:** Member · Administrator · Owner
+
+When the business sends session notices, you are told in your account and by push about the classes you book: the booking confirmed, a reminder before the start, a place held for you from the waiting list, a class called off.
+
+**Steps**
+
+1. Open **Classes** and tap **Notices I get**.
+2. Turn **When a booking is confirmed** or **A reminder before the session starts** off or on. Each switch is saved at once.
+3. Tap an entry in your account to open the class it speaks about.
+
+**Good to know**
+
+- A place held for you and a class called off are always told: they change what you have to do or what you paid.
+- A push never says which class, when or where; the entry in your account does.
+- A reminder is checked again just before it goes out: a class that moved, was called off or that you cancelled sends none, and neither does a reminder you turned off after booking.
+- The business sets how long before a class the reminder comes, in its settings (Classes: remind a person who booked); 0 sends none.
+- If a push cannot reach your phone, the entry in your account stays, and your booking is not touched.
+
 ### Roster
 
 **Audience:** Administrator · Owner
