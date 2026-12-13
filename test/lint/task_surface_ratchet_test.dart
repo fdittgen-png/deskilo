@@ -157,8 +157,10 @@ const int _sheetCallCeiling = 99;
 
 /// #4795 slice 10 -- a `showAppDialog` whose body holds two fields or more is a form: it opens as a task
 /// (`showTask`), which is a dialog at the desk and a sheet on a phone, with the form kit's change tracking. Measured
-/// on 13 Dec 2026; only falls.
-const int _formDialogCeiling = 40;
+/// on 13 Dec 2026; only falls; 17 once the export accounts, the level booking, the saved view, the allocation rule,
+/// the server connection, the till price, the valuation, the equipment and the bank match forms open as tasks (#4795
+/// slice 10).
+const int _formDialogCeiling = 17;
 
 final _dialogCall = RegExp(r'\bshowAppDialog\s*(<[^(]*>)?\s*\(');
 

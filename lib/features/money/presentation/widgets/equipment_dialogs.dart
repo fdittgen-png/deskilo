@@ -9,18 +9,22 @@ import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/loading_view.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../domain/workspace_asset.dart';
 import '../../providers/asset_providers.dart';
 import 'premises_lease_dialogs.dart';
 
 /// Registers one of the equipment lines nobody has registered yet.
 Future<bool?> showEquipmentRegisterDialog(BuildContext context, String workspaceId) =>
-    showAppDialog<bool>(
-      context: context,
+    showTask<bool>(
+      context,
+      size: TaskSize.standard,
       builder: (_) => _RegisterDialog(workspaceId: workspaceId),
     );
 
@@ -29,8 +33,9 @@ Future<bool?> showEquipmentDecideDialog(
   BuildContext context,
   String workspaceId,
   WorkspaceAsset asset,
-) => showAppDialog<bool>(
-  context: context,
+) => showTask<bool>(
+  context,
+  size: TaskSize.standard,
   builder: (_) => _DecideDialog(workspaceId: workspaceId, asset: asset),
 );
 
@@ -92,10 +97,9 @@ class _RegisterDialogState extends ConsumerState<_RegisterDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final lines = ref.watch(assetCandidateLinesProvider(widget.workspaceId));
-    return AlertDialog(
-      title: Text(l10n.equipmentRegisterTitle),
-      content: SingleChildScrollView(
-        child: lines.when(
+    return TaskChoice(
+      title: l10n.equipmentRegisterTitle,
+      content: lines.when(
           loading: () => const LoadingView(),
           error: (e, _) => ReadFailureBanner(
             error: e,
@@ -109,21 +113,17 @@ class _RegisterDialogState extends ConsumerState<_RegisterDialog> {
                   children: [
                     Text(l10n.equipmentRegisterHint, style: Theme.of(context).textTheme.bodySmall),
                     const SizedBox(height: AppSpacing.sm),
-                    DropdownButtonFormField<AssetCandidateLine>(
+                    AppDropdownField<AssetCandidateLine>(
                       key: const ValueKey('equipment-line'),
-                      initialValue: _line,
-                      isExpanded: true,
-                      decoration: InputDecoration(labelText: l10n.equipmentFieldLine),
+                      value: _line,
+                      label: l10n.equipmentFieldLine,
                       items: [
                         for (final r in rows)
-                          DropdownMenuItem(
-                            value: r,
-                            child: Text(
-                              '${r.description.isEmpty ? '—' : r.description} · '
-                              '${appFormatOf(context).moneyIn(r.currency).formatMinor(r.grossCents)}'
-                              '${r.supplierName.isEmpty ? '' : ' · ${r.supplierName}'}',
-                              overflow: TextOverflow.ellipsis,
-                            ),
+                          (
+                            r,
+                            '${r.description.isEmpty ? '—' : r.description} · '
+                                '${appFormatOf(context).moneyIn(r.currency).formatMinor(r.grossCents)}'
+                                '${r.supplierName.isEmpty ? '' : ' · ${r.supplierName}'}',
                           ),
                       ],
                       onChanged: (v) => setState(() {
@@ -148,12 +148,11 @@ class _RegisterDialogState extends ConsumerState<_RegisterDialog> {
                       ),
                   ],
                 ),
-        ),
       ),
       actions: [
         TextButton(
           key: const ValueKey('equipment-cancel'),
-          onPressed: () => Navigator.of(context).pop(false),
+          onPressed: () => Navigator.of(context).maybePop(false),
           child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
         ),
         FilledButton(
@@ -240,10 +239,9 @@ class _DecideDialogState extends ConsumerState<_DecideDialog> {
     final l10n = context.l10n;
     final now = ref.read(clockProvider).now();
     final unknownCost = widget.asset.acquisitionCostCents == null;
-    return AlertDialog(
-      title: Text(l10n.equipmentDecideTitle(widget.asset.description)),
-      content: SingleChildScrollView(
-        child: Column(
+    return TaskChoice(
+      title: l10n.equipmentDecideTitle(widget.asset.description),
+      content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -257,24 +255,23 @@ class _DecideDialogState extends ConsumerState<_DecideDialog> {
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
               ),
-            RadioGroup<AssetDecision>(
+            const SizedBox(height: AppSpacing.sm),
+            AppChoiceChips<AssetDecision>(
               key: const ValueKey('equipment-decision'),
-              groupValue: _decision,
-              onChanged: (v) => setState(() => _decision = v ?? _decision),
-              child: Column(
-                children: [
-                  RadioListTile<AssetDecision>(
-                    key: const ValueKey('equipment-capitalise'),
-                    value: AssetDecision.capitalise,
-                    title: Text(l10n.equipmentDecisionCapitalise),
-                  ),
-                  RadioListTile<AssetDecision>(
-                    key: const ValueKey('equipment-expense'),
-                    value: AssetDecision.expense,
-                    title: Text(l10n.equipmentDecisionExpense),
-                  ),
-                ],
-              ),
+              choices: [
+                AppChoice(
+                  value: AssetDecision.capitalise,
+                  label: l10n.equipmentDecisionCapitalise,
+                  key: const ValueKey('equipment-capitalise'),
+                ),
+                AppChoice(
+                  value: AssetDecision.expense,
+                  label: l10n.equipmentDecisionExpense,
+                  key: const ValueKey('equipment-expense'),
+                ),
+              ],
+              selected: _decision,
+              onSelected: (v) => setState(() => _decision = v),
             ),
             AppTextField(
               key: const ValueKey('equipment-basis'),
@@ -308,11 +305,10 @@ class _DecideDialogState extends ConsumerState<_DecideDialog> {
               ),
           ],
         ),
-      ),
       actions: [
         TextButton(
           key: const ValueKey('equipment-cancel'),
-          onPressed: () => Navigator.of(context).pop(false),
+          onPressed: () => Navigator.of(context).maybePop(false),
           child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
         ),
         FilledButton(

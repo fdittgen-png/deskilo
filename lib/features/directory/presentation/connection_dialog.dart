@@ -13,12 +13,24 @@ import '../../../core/backend/connected_installations.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/ui/adaptive/task_choice.dart';
+import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/form_choice_controls.dart';
+import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../providers/discovery_listing_providers.dart';
 import 'connection_outcome_text.dart';
+
+/// Opens the form that connects an account on another server ([origin] and [publicKey] prefill it) as a task: a sheet
+/// on a phone, a side panel at the desk. True once connected.
+Future<bool?> showConnectionTask(BuildContext context, {String origin = '', String publicKey = ''}) => showTask<bool>(
+  context,
+  size: TaskSize.standard,
+  builder: (_) => ConnectionDialog(origin: origin, publicKey: publicKey),
+);
 
 class ConnectionDialog extends ConsumerStatefulWidget {
   const ConnectionDialog({
@@ -212,55 +224,46 @@ class _ConnectionState extends ConsumerState<ConnectionDialog> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return AlertDialog(
-      title: Text(l.portalConnect),
-      content: SingleChildScrollView(
-        child: Column(
+    return TaskChoice(
+      title: l.portalConnect,
+      content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             ..._joinOrCreate(context.l10n),
-            TextField(
+            AppTextField(
               key: const ValueKey('connection-dialog-url'),
               controller: _url,
               onChanged: (_) => setState(() {}),
               enabled: !_busy,
-              decoration: InputDecoration(
-                labelText: l.backendUrlLabel,
-              ),
+              label: l.backendUrlLabel,
             ),
-            TextField(
+            AppTextField(
               key: const ValueKey('connection-dialog-key'),
               controller: _key,
               onChanged: (_) => setState(() {}),
               enabled: !_busy,
-              decoration: InputDecoration(
-                labelText: l.backendKeyLabel,
-              ),
+              label: l.backendKeyLabel,
             ),
-            TextField(
+            AppTextField(
+              key: const ValueKey('connection-dialog-email'),
               controller: _email,
               enabled: !_busy,
               keyboardType: TextInputType.emailAddress,
               autofillHints: const [AutofillHints.email],
-              decoration: InputDecoration(
-                labelText: l.authEmailLabel,
-              ),
+              label: l.authEmailLabel,
             ),
-            TextField(
+            AppTextField(
+              key: const ValueKey('connection-dialog-credential'),
               controller: _credential,
               enabled: !_busy,
               obscureText: !_code,
-              decoration: InputDecoration(
-                labelText: _code
-                    ? (l.portalEmailCode)
-                    : (l.authPasswordLabel),
-              ),
+              label: _code ? l.portalEmailCode : l.authPasswordLabel,
             ),
-            SwitchListTile(
+            AppSwitchRow(
               key: const ValueKey('connection-dialog-portal-use-code'),
               value: _code,
               onChanged: _busy ? null : (v) => setState(() => _code = v),
-              title: Text(l.portalUseCode),
+              title: l.portalUseCode,
             ),
             TextButton(
               key: const ValueKey('connection-dialog-portal-send-code'),
@@ -270,11 +273,10 @@ class _ConnectionState extends ConsumerState<ConnectionDialog> {
             ..._otherWays(context.l10n),
           ],
         ),
-      ),
       actions: [
         TextButton(
           key: const ValueKey('connection-dialog-text-button'),
-          onPressed: _busy ? null : () => Navigator.of(context).pop(),
+          onPressed: _busy ? null : () => Navigator.of(context).maybePop(),
           child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
         ),
         FilledButton(
