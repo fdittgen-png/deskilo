@@ -329,7 +329,7 @@ Usted quiere un único lugar que muestre quién es y todos los espacios a los qu
 - El motivo del borde izquierdo de la tarjeta es la identidad propia del espacio. Si las animaciones están desactivadas, el espacio simplemente se abre.
 - Un espacio que sigue **Pendiente de aprobación** muestra eso en lugar de su rol.
 - Un espacio que vive en otro servidor muestra **Abrir en** ese servidor; al abrirlo se cambia de servidor y se le pide iniciar sesión allí.
-- **A continuación** muestra también una clase reservada, no solo una plaza. Mientras el negocio abre el registro, **Registrarse** registra su llegada a la clase; si lo rechaza (demasiado pronto, o el equipo le marcó como no presentado), el mensaje dice por qué (#3635).
+- **A continuación** muestra también una clase reservada, no solo una plaza. Mientras el negocio abre el registro, **Registrarse** registra su llegada a la clase; si lo rechaza (demasiado pronto, o el equipo le marcó como no presentado), el mensaje dice por qué.
 
 **Véase también:** [Mantener sus espacios en orden](help:user.me.organise) · [Perfiles: una cuenta, varios espacios](help:user.profile.profiles)
 
@@ -4714,7 +4714,7 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 
 - Necesita los derechos **Ver las listas de asistencia de las clases** para leer una lista y **Registrar la asistencia a las clases** para registrar llegadas. Los administradores los tienen por defecto; los demás los reciben mediante la gestión de roles.
 - El equipo registra llegadas desde 30 minutos antes del inicio por defecto (ajuste **Clases: apertura del registro (minutos antes)**); una persona se registra desde la app desde 15 minutos antes hasta el final (**Clases: registro propio (minutos antes)**, 0 lo desactiva), nunca sobre una plaza que el equipo marcó como ausente.
-- Junto a la hora de llegada, la lista dice cómo se registró cuando no fue el equipo: **Registrado desde la app** para una persona que se registró ella misma, **Registrado en la entrada** para una tarjeta en la tableta de la entrada (#3635).
+- Junto a la hora de llegada, la lista dice cómo se registró cuando no fue el equipo: **Registrado desde la app** para una persona que se registró ella misma, **Registrado en la entrada** para una tarjeta en la tableta de la entrada.
 - La asistencia se cierra 30 minutos después del final por defecto (ajuste **Clases: cierre de la asistencia (minutos después)**): después ya no se registra ni se marca a nadie, y quien no ha venido cuenta entonces como ausente según la regla de ausencias del negocio.
 - La palabra para las personas sigue el tipo de negocio (participantes, o clientes para una consulta o un salón) y se puede renombrar en **Vocabulario**.
 

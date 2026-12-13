@@ -329,7 +329,7 @@ Sie möchten einen Ort, der zeigt, wer Sie sind und welchen Spaces Sie angehöre
 - Das Muster am linken Rand der Karte ist die Identität des Spaces. Sind Animationen ausgeschaltet, öffnet sich der Space einfach.
 - Ein Space, der noch **Wartet auf Freigabe**, zeigt das statt Ihrer Rolle.
 - Ein Space auf einem anderen Server zeigt *Auf … öffnen* mit dem Namen dieses Servers; beim Öffnen wechselt die App den Server und bittet Sie, sich dort anzumelden.
-- **Als Nächstes** zeigt auch einen gebuchten Kurs, nicht nur einen Platz. Solange der Betrieb die Erfassung öffnet, erfasst **Einchecken** Sie dort für den Kurs; lehnt er ab (zu früh, oder das Team hat Sie als nicht erschienen vermerkt), nennt die Meldung den Grund (#3635).
+- **Als Nächstes** zeigt auch einen gebuchten Kurs, nicht nur einen Platz. Solange der Betrieb die Erfassung öffnet, erfasst **Einchecken** Sie dort für den Kurs; lehnt er ab (zu früh, oder das Team hat Sie als nicht erschienen vermerkt), nennt die Meldung den Grund.
 
 **Siehe auch:** [Ihre Spaces ordnen](help:user.me.organise) · [Profile: ein Konto, mehrere Spaces](help:user.profile.profiles)
 
@@ -4714,7 +4714,7 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 
 - Sie brauchen die Rechte **Teilnehmerlisten der Kurse sehen**, um eine Liste zu lesen, und **Anwesenheit in Kursen erfassen**, um einzuchecken. Administratoren haben sie standardmäßig; andere erhalten sie über die Rollenverwaltung.
 - Das Team erfasst standardmäßig ab 30 Minuten vor dem Beginn (Einstellung **Kurse: Erfassung öffnet (Minuten vorher)**); eine Person erfasst sich in der App ab 15 Minuten vorher bis zum Ende selbst (**Kurse: Selbsterfassung (Minuten vorher)**, 0 schaltet es aus), nie über einen Platz, den das Team als nicht erschienen markiert hat.
-- Neben der Ankunftszeit nennt die Teilnehmerliste, wie erfasst wurde, wenn es nicht das Team war: **Über die App eingecheckt** für eine Person, die sich selbst erfasst hat, **Am Eingang eingecheckt** für einen Badge am Tablet am Eingang (#3635).
+- Neben der Ankunftszeit nennt die Teilnehmerliste, wie erfasst wurde, wenn es nicht das Team war: **Über die App eingecheckt** für eine Person, die sich selbst erfasst hat, **Am Eingang eingecheckt** für einen Badge am Tablet am Eingang.
 - Die Anwesenheit schließt standardmäßig 30 Minuten nach dem Ende (Einstellung **Kurse: Anwesenheit schließt (Minuten danach)**): danach wird niemand mehr erfasst oder markiert, und wer nicht gekommen ist, gilt dann nach der No-Show-Regel des Betriebs als nicht erschienen.
 - Das Wort für die Personen folgt der Art des Betriebs (Teilnehmer, oder Kunden für eine Praxis oder einen Salon) und kann unter **Wortwahl** umbenannt werden.
 

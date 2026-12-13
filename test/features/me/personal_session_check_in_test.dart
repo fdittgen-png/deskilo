@@ -6,6 +6,7 @@
 // outside the window the action is Details.
 import 'dart:io' show SocketException;
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/data/host_read.dart' show PersonalSource;
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/reservations/domain/my_reservations.dart';
@@ -128,7 +129,7 @@ void main() {
 
   testWidgets('a refusal is said in the sessions\' words', (tester) async {
     final (host, _) = await _pump(tester);
-    host.failure = const PostgrestException(message: 'refused', code: 'DKO14', details: '{"reason": "not_from_me"}');
+    host.failure = const PostgrestException(message: 'refused', code: DkCode.dko14, details: '{"reason": "not_from_me"}');
     await _tapAction(tester);
     expect(find.text('Checking in from the app is not open for this session.'), findsOneWidget);
     expect(find.text('Checked in.'), findsNothing);

@@ -34818,7 +34818,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refusalSessionRosterMarkedAbsent =>
-      'El equipo te ha marcado como no presentado en esta sesión: pídele que registre tu llegada.';
+      'El equipo le ha marcado como no presentado en esta sesión: pídale que registre su llegada.';
 
   @override
   String get refusalSessionRosterNoBooking =>

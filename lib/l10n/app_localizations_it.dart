@@ -34859,7 +34859,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalSessionRosterMarkedAbsent =>
-      'Lo staff ti ha segnato come assente a questa sessione: chiedigli di registrarti.';
+      'Lo staff L\'ha segnata come assente a questa sessione: chieda di registrarLa.';
 
   @override
   String get refusalSessionRosterNoBooking =>

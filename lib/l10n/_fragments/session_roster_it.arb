@@ -43,7 +43,7 @@
   "refusalSessionRosterTooEarly": "Troppo presto: la registrazione si apre poco prima dell'inizio e nessuno viene segnato assente prima.",
   "refusalSessionRosterNotBooked": "Questa persona non ha un posto prenotato in questa sessione.",
   "refusalSessionRosterNotFromMe": "La registrazione dall'app non è aperta per questa sessione.",
-  "refusalSessionRosterMarkedAbsent": "Lo staff ti ha segnato come assente a questa sessione: chiedigli di registrarti.",
+  "refusalSessionRosterMarkedAbsent": "Lo staff L'ha segnata come assente a questa sessione: chieda di registrarLa.",
   "refusalSessionRosterBadgeUnknown": "Questo badge non è riconosciuto.",
   "refusalSessionRosterNoBooking": "Nessun posto è prenotato in una sessione aperta adesso.",
   "refusalSessionRosterSpan": "Quel periodo è troppo lungo: ne scelga uno più breve.",

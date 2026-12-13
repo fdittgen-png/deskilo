@@ -43,7 +43,7 @@
   "refusalSessionRosterTooEarly": "Demasiado pronto: el registro se abre poco antes del inicio y nadie se marca como ausente antes.",
   "refusalSessionRosterNotBooked": "Esta persona no tiene una plaza reservada en esta sesión.",
   "refusalSessionRosterNotFromMe": "El registro desde la app no está abierto para esta sesión.",
-  "refusalSessionRosterMarkedAbsent": "El equipo te ha marcado como no presentado en esta sesión: pídele que registre tu llegada.",
+  "refusalSessionRosterMarkedAbsent": "El equipo le ha marcado como no presentado en esta sesión: pídale que registre su llegada.",
   "refusalSessionRosterBadgeUnknown": "Esta credencial no se reconoce.",
   "refusalSessionRosterNoBooking": "No hay ninguna plaza reservada en una sesión abierta ahora.",
   "refusalSessionRosterSpan": "Ese periodo es demasiado largo: elija uno más corto.",
