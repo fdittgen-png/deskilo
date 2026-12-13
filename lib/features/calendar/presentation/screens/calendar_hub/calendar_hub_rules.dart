@@ -7,12 +7,18 @@ import '../../../../../core/calendar/calendar_item.dart';
 import '../../../../../core/ui/calendar/calendar_view.dart';
 
 /// The kinds to ask for: null means "everything the workspace offers", which is not the same as everything the
-/// server knows. #843 -- with decisions off the timeline, the query never asks for them.
+/// server knows. #843 -- with decisions off the timeline, the query never asks for them. #5012 -- nor for the
+/// projects' work, which the app reads itself: chosen alone, the server is asked for nothing.
 Set<CalendarKind>? askedCalendarKinds(Set<CalendarKind>? chosen, {required bool validations}) {
-  if (chosen != null) return chosen;
+  if (chosen != null) return {...chosen}..remove(CalendarKind.project);
   if (validations) return null;
-  return CalendarKind.values.toSet()..remove(CalendarKind.validation);
+  return CalendarKind.values.toSet()..remove(CalendarKind.validation)..remove(CalendarKind.project);
 }
+
+/// #5012 -- [page] with the projects' work beside its items: what the day markers count.
+CalendarPage withCalendarProjects(CalendarPage page, List<CalendarItem> projects) => projects.isEmpty
+    ? page
+    : CalendarPage(subjectMemberId: page.subjectMemberId, locked: page.locked, items: [...page.items, ...projects]);
 
 /// "My bookings": nobody else's calendar, and the reservation as the one kind.
 bool onlyMyBookings(String? memberId, Set<CalendarKind>? kinds) =>

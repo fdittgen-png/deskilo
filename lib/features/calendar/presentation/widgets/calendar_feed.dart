@@ -20,10 +20,14 @@ import 'calendar_item_row.dart';
 /// a day header reads *Today · Wed 2 Sep* rather than a bare date, a
 /// closed day says so before its rows, and the empty state names the
 /// view ("nothing in the next 30 days", not "nothing on these dates").
+///
+/// #5012 — the projects' dated work stands in its own section of each day, under the day's other rows, each one
+/// the same row a class is.
 class CalendarFeed extends ConsumerWidget {
   const CalendarFeed({
     super.key,
     required this.page,
+    this.projects = const [],
     required this.names,
     required this.onOpen,
     required this.onRefresh,
@@ -38,6 +42,9 @@ class CalendarFeed extends ConsumerWidget {
   });
 
   final CalendarPage page;
+
+  /// #5012 — the projects' dated work ([CalendarKind.project]), shown apart from [page]'s items.
+  final List<CalendarItem> projects;
   final Map<String, String> names;
   final void Function(CalendarItem item) onOpen;
   final Future<void> Function() onRefresh;
@@ -61,19 +68,16 @@ class CalendarFeed extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final format = ref.watch(appFormatProvider);
-    final byDay = <DateTime, List<CalendarItem>>{};
-    for (final item in page.items) {
-      final day = WorkspaceTime.dateOf(item.at);
-      byDay.putIfAbsent(DateTime(day.year, day.month, day.day), () => []).add(item);
-    }
+    final byDay = _byDay(page.items);
+    final projectsByDay = _byDay(projects);
     // Every covered day when asked; otherwise the days that have items.
     final shown = days == null
-        ? (byDay.keys.toList()..sort())
+        ? ({...byDay.keys, ...projectsByDay.keys}.toList()..sort())
         : [
             for (final d in days!)
-              if (byDay.containsKey(d) || !_open(d)) d,
+              if (byDay.containsKey(d) || projectsByDay.containsKey(d) || !_open(d)) d,
           ];
-    if (page.items.isEmpty && page.locked.isEmpty && shown.isEmpty) {
+    if (page.items.isEmpty && projects.isEmpty && page.locked.isEmpty && shown.isEmpty) {
       return EmptyState(
         icon: Icons.event_available_outlined,
         title: emptyTitle ??
@@ -113,6 +117,7 @@ class CalendarFeed extends ConsumerWidget {
           // time attached to nothing.
           if (!relative &&
               page.items.isEmpty &&
+              projects.isEmpty &&
               shown.every((d) => !byDay.containsKey(d)))
             Padding(
               padding: AppSpacing.lgAll,
@@ -164,7 +169,7 @@ class CalendarFeed extends ConsumerWidget {
                 ],
               ]),
             ),
-            if (relative && !byDay.containsKey(day))
+            if (relative && !byDay.containsKey(day) && !projectsByDay.containsKey(day))
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                 child: Text(
@@ -181,10 +186,38 @@ class CalendarFeed extends ConsumerWidget {
                 coloured: coloured,
                 onTap: () => onOpen(item),
               ),
+            if (projectsByDay[day] case final work?) ...[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, 0),
+                child: Text(
+                  calendarKindLabel(l10n, CalendarKind.project),
+                  key: ValueKey('calendar-projects-${day.year}-${day.month}-${day.day}'),
+                  style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
+              ),
+              for (final item in work)
+                CalendarItemRow(
+                  key: ValueKey('calendar-feed-calendar-item-row-${item.id}'),
+                  item: item,
+                  memberName: '',
+                  coloured: coloured,
+                  onTap: () => onOpen(item),
+                ),
+            ],
           ],
         ],
       ),
     );
+  }
+
+  /// [items] by the workspace day they fall on, in their order.
+  static Map<DateTime, List<CalendarItem>> _byDay(List<CalendarItem> items) {
+    final byDay = <DateTime, List<CalendarItem>>{};
+    for (final item in items) {
+      final day = WorkspaceTime.dateOf(item.at);
+      byDay.putIfAbsent(DateTime(day.year, day.month, day.day), () => []).add(item);
+    }
+    return byDay;
   }
 
   bool _isToday(DateTime day) =>

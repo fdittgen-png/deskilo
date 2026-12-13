@@ -121,7 +121,10 @@ class ProjectBook {
   List<ProjectEntry> entriesOf(String? project) =>
       entries.where((e) => e.project == project).toList();
 
-  /// The entries that show on the calendar on [day] (`yyyy-mm-dd`).
-  List<ProjectEntry> timedOn(String day) =>
-      entries.where((e) => e.atTime != null && e.day == day).toList();
+  /// The entries that show on the calendar between [from] and [to] (half-open): the dated work, a recorded time or
+  /// a task with its hour. An entry with no time stays off the calendar, and so does the project itself.
+  List<ProjectEntry> timedBetween(DateTime from, DateTime to) => [
+    for (final e in entries)
+      if (e.atTime case final at? when !at.isBefore(from) && at.isBefore(to)) e,
+  ];
 }

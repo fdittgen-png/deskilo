@@ -56,8 +56,8 @@ class CalendarItemRow extends ConsumerWidget {
       CalendarKind.lease => item.isLeaseNotice
           ? l10n.calendarLeaseNotice(item.title)
           : l10n.calendarLeaseEnd(item.title),
-      // #3636 — the class and its room.
-      CalendarKind.session => item.body.isEmpty ? item.title : l10n.calendarSessionInRoom(item.title, item.body),
+      // #3636 — the class and its room; #5012 — a project's work and its project, read the same way.
+      CalendarKind.session || CalendarKind.project => item.body.isEmpty ? item.title : l10n.calendarSessionInRoom(item.title, item.body),
       _ => item.title.isEmpty ? calendarKindLabel(l10n, item.kind) : item.title,
     };
     final money = item.amountCents == null
