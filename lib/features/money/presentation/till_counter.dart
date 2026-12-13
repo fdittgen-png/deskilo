@@ -64,7 +64,9 @@ class TillCounter extends ConsumerStatefulWidget {
 class _TillCounterState extends ConsumerState<TillCounter> {
   late final TillSession _session = ref.read(
     tillSessionProvider(widget.workspaceId),
-  )..tillId = widget.till?.id;
+  )
+    ..tillId = widget.till?.id
+    ..currency = widget.currency;
   OfflineReport? _reported;
 
   @override

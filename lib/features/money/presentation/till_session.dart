@@ -43,6 +43,9 @@ class TillSession {
   final ValueNotifier<String?> chosenTill = ValueNotifier(null);
   String? tillId;
 
+  /// #4955 -- the currency the till sells in: a draft priced in another is not this basket's price. Null: not checked.
+  String? currency;
+
   /// #4583 -- the customer's note the receipt prints: kept with the basket and sent with every draft; empty for none.
   final ValueNotifier<String> note = ValueNotifier('');
 
@@ -240,7 +243,8 @@ class TillSession {
     }
     try {
       final draft = await _draft(lines, receiptId: _last?.receiptId, revision: _last?.revision, reuse: again ? _draftAttempt : null);
-      if (!tillDraftDescribes(draft, lines)) throw const TillDraftMismatch();
+      final ids = tillLineIdsFor(_draftAttempt!.requestId, lines.length);
+      if (!tillDraftDescribes(draft, lines, lineIds: ids, currency: currency)) throw const TillDraftMismatch();
       _set(_now.copyWith(draft: () => draft));
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'till pricing refused', error: e, stackTrace: st);
