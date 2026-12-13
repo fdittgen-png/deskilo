@@ -14,6 +14,7 @@ import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/time/business_calendar.dart';
 import '../../../core/time/clock.dart';
 
 import '../../../core/ui/adaptive/page_measures.dart';
@@ -23,7 +24,7 @@ import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
-import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, readyWorkspaceContextProvider;
+import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../providers/session_providers.dart';
 import 'class_directory_panel.dart';
 import 'session_timetable_board.dart';
@@ -288,11 +289,5 @@ class _Entries extends ConsumerWidget {
   }
 }
 
-/// Today on the business's calendar, from its context; the device's until it is read.
-DateTime _today(WidgetRef ref) {
-  final now = ref.watch(clockProvider).now();
-  final calendar = ref.watch(readyWorkspaceContextProvider)?.calendar;
-  if (calendar != null) return calendar.dateOf(now);
-  final local = now.toLocal();
-  return DateTime(local.year, local.month, local.day);
-}
+/// Today on the business's calendar, from its context; UTC's until it is read.
+DateTime _today(WidgetRef ref) => businessDayOf(ref.watch(businessCalendarProvider), ref.watch(clockProvider).now());

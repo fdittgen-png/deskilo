@@ -130,7 +130,8 @@ void main() {
       expect(router.state.uri.toString(), '/profiles');
       expect(find.byKey(const ValueKey('profiles-unavailable')),
           findsOneWidget);
-      expect(find.byType(FloatingActionButton), findsNothing,
+      // #4795 slice 9b -- "Add a profile" is the bar's worded action.
+      expect(find.byKey(const ValueKey('profiles-add')), findsNothing,
           reason: 'no "add a profile" over an unknown list');
 
       // The server answers now: the list is back, the person stays on
@@ -141,7 +142,7 @@ void main() {
       expect(router.state.uri.toString(), '/profiles');
       expect(find.byKey(const ValueKey('profiles-unavailable')), findsNothing);
       expect(find.text('Test Space'), findsOneWidget);
-      expect(find.byType(FloatingActionButton), findsOneWidget);
+      expect(find.byKey(const ValueKey('profiles-add')), findsOneWidget);
     });
 
     testWidgets('profile unavailable: the consent shows a retry, not the '

@@ -24,7 +24,10 @@ import '../helpers/screens/desk_calendar.dart' show goTo;
 
 Future<void> _tap(WidgetTester tester, String key) async {
   final target = find.byKey(ValueKey(key));
-  await tester.ensureVisible(target);
+  // Mid-view, as the pay-selection walk does: a row brought to the top edge
+  // sits under the page's header, and the selection bar covers the bottom.
+  await Scrollable.ensureVisible(tester.element(target), alignment: 0.3);
+  await tester.pump();
   await tester.tap(target);
   await tester.pumpAndSettle();
 }
