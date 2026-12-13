@@ -84,6 +84,8 @@ void main() {
       // three mugs are taken out
       router.go('/stock/transfers');
       await _frames(tester);
+      // #4795 slice 4 -- taking goods out is under the page's More
+      await _tap(tester, find.byKey(const ValueKey('stock-transfers-more')));
       await _tap(tester, find.byKey(const ValueKey('stock-takeout-open')));
       await _choose(tester, 'stock-move-item', 'Mugs');
       await _choose(tester, 'stock-move-from', 'MAIN · Main store');
@@ -139,7 +141,11 @@ void main() {
       await _frames(tester);
       final returnTile = find.byKey(ValueKey('stock-movement-${customerReturn.id}'));
       expect(returnTile, findsOneWidget, reason: 'the movements list shows the return first');
-      expect(find.descendant(of: returnTile, matching: find.textContaining('Customer →')), findsOneWidget);
+      // #4795 slice 4 -- the route is a cell of the desk's row, a line of the phone's card
+      final returnRow = find.byWidgetPredicate(
+        (w) => w.key == ValueKey('records-row-${customerReturn.id}') || w.key == ValueKey('records-card-${customerReturn.id}'),
+      );
+      expect(find.descendant(of: returnRow, matching: find.textContaining('Customer →')), findsOneWidget);
 
       // a count of the beans corrects the book
       router.go('/stock/counts');
