@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 
@@ -31,15 +32,13 @@ Future<String?> askDeletionReason(BuildContext context, {bool completed = false}
         children: [
           Text(l10n.reservationDeleteRequestExplain),
           const SizedBox(height: AppSpacing.md),
-          TextField(
+          AppTextField(
             key: const ValueKey('reservation-delete-reason'),
             controller: reasonController,
+            label: l10n.reservationDeleteReasonLabel,
             maxLength: TextLimits.reservationDeletionReason,
             maxLines: 2,
-            decoration: InputDecoration(
-              labelText: l10n.reservationDeleteReasonLabel,
-              counterText: '',
-            ),
+            counter: false,
           ),
         ],
       ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 
 /// Correct a message you wrote (0382): the words in a field, nothing else.
@@ -16,9 +17,10 @@ Future<String?> showEditMessageDialog(BuildContext context, String initial) {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          TextField(
+          AppTextField(
             key: const ValueKey('message-edit-field'),
             controller: controller,
+            label: '',
             autofocus: true,
             minLines: 1,
             maxLines: 6,
