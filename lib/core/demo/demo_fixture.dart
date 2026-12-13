@@ -81,6 +81,7 @@ import 'seed/demo_reachable_seed.dart';
 import 'seed/demo_resource_seed.dart';
 import 'seed/demo_room_seed.dart';
 import 'seed/demo_second_space_seed.dart';
+import 'seed/demo_session_notice_seed.dart';
 import 'seed/demo_space_seed.dart';
 import 'seed/demo_stock_low_seed.dart';
 import 'seed/demo_trade_city_seed.dart';
@@ -163,6 +164,7 @@ class DemoFixture implements DemoSpaceParts {
     seedDemoAttemptNotice(events, money, today); // #4136
     seedDemoStockLow(events, today); // #4294
     seedDemoCycleCountOverdue(events, today); // #4295
+    seedDemoSessionNotices(events, today); // #3639
     seedDemoDecisions(events, today);
     seedDemoHistoryDecisions(events, today);
   }
