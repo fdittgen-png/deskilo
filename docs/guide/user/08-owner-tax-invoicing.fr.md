@@ -1025,6 +1025,28 @@ Vous facturez un membre pour un mois.
 
 **Voir aussi:** [Assistant de clôture](help:user.invoicing.wizard)
 
+<!-- anchor: user.invoicing.projects -->
+### Classer un projet dans une catégorie de services
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous classez un projet client dans l'une de vos catégories de services, pour que projets et services soient regroupés de la même façon.
+
+**Étapes**
+
+1. Ouvrez [Projets](app:/projects) et touchez **Nouveau projet**.
+2. Choisissez la **Catégorie** parmi vos catégories de services, puis le client et les dates.
+3. Touchez **Enregistrer**.
+
+**Bon à savoir**
+
+- La liste est la vôtre : ouvrez **Paramètres**, puis **Données de référence**, puis **Catégories de services** pour en ajouter ou en renommer une. Un nouveau nom apparaît sur tous les projets qui y sont classés.
+- Une catégorie retirée n'est pas proposée pour un nouveau projet.
+- Un projet créé avant le choix des catégories garde les mots qu'on lui a donnés. Quand ces mots sont le nom de l'une de vos catégories, le projet y est classé ; sinon il affiche ses mots suivis de « pas une catégorie ».
+- Si les catégories ne peuvent pas être lues, le sélecteur le dit et le projet ne peut pas être enregistré tant qu'elles ne sont pas lues.
+
+**Voir aussi:** [Émettre une facture](help:user.invoicing.new-invoice)
+
 <!-- anchor: user.invoicing.open -->
 ### Suivre une facture
 
