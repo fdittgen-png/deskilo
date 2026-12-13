@@ -1647,7 +1647,6 @@ const Set<String> uiKeys = {
   'discovery-list',
   'discovery-map',
   'discovery-selected-row',
-  'dk-demo-terminal-0001',
   'document-audience-cancel',
   'document-audience-edit',
   'document-audience-save',
