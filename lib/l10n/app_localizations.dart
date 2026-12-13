@@ -46040,6 +46040,36 @@ abstract class AppLocalizations {
   /// **'Overview'**
   String get overviewTitle;
 
+  /// #4935 the Overview's heading over what is happening in the house today
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get overviewToday;
+
+  /// #4935 the link in the Today's bookings card that opens the calendar on today
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get overviewTodayAll;
+
+  /// #4935 the Overview card listing the rest of today's reservations
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s bookings'**
+  String get overviewTodayBookings;
+
+  /// #4935 the Today's bookings card when no booking is left today
+  ///
+  /// In en, this message translates to:
+  /// **'No more bookings today.'**
+  String get overviewTodayNoBookings;
+
+  /// #4935 a booking whose member's name is not known to the reader
+  ///
+  /// In en, this message translates to:
+  /// **'A member'**
+  String get overviewTodaySomeone;
+
   /// #2583 the workspace overview
   ///
   /// In en, this message translates to:

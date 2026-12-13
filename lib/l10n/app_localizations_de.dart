@@ -29243,6 +29243,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get overviewTitle => 'Überblick';
 
   @override
+  String get overviewToday => 'Heute';
+
+  @override
+  String get overviewTodayAll => 'Alle';
+
+  @override
+  String get overviewTodayBookings => 'Buchungen heute';
+
+  @override
+  String get overviewTodayNoBookings => 'Heute keine weiteren Buchungen.';
+
+  @override
+  String get overviewTodaySomeone => 'Ein Mitglied';
+
+  @override
   String get overviewUnavailable => 'Nicht verfügbar';
 
   @override

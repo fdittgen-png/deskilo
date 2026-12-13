@@ -16406,6 +16406,11 @@
     }
   },
   "overviewTitle": "Panoramica",
+  "overviewToday": "Oggi",
+  "overviewTodayAll": "Tutte",
+  "overviewTodayBookings": "Prenotazioni di oggi",
+  "overviewTodayNoBookings": "Nessun'altra prenotazione oggi.",
+  "overviewTodaySomeone": "Un membro",
   "overviewUnavailable": "Non disponibile",
   "overviewUnpinTile": "Sblocchi {title}",
   "@overviewUnpinTile": {

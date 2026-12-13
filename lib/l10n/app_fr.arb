@@ -16406,6 +16406,11 @@
     }
   },
   "overviewTitle": "Vue d'ensemble",
+  "overviewToday": "Aujourd'hui",
+  "overviewTodayAll": "Toutes",
+  "overviewTodayBookings": "Réservations du jour",
+  "overviewTodayNoBookings": "Plus de réservations aujourd'hui.",
+  "overviewTodaySomeone": "Un membre",
   "overviewUnavailable": "Non disponible",
   "overviewUnpinTile": "Désépingler {title}",
   "@overviewUnpinTile": {

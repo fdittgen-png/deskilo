@@ -29289,6 +29289,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get overviewTitle => 'Vue d\'ensemble';
 
   @override
+  String get overviewToday => 'Aujourd\'hui';
+
+  @override
+  String get overviewTodayAll => 'Toutes';
+
+  @override
+  String get overviewTodayBookings => 'Réservations du jour';
+
+  @override
+  String get overviewTodayNoBookings => 'Plus de réservations aujourd\'hui.';
+
+  @override
+  String get overviewTodaySomeone => 'Un membre';
+
+  @override
   String get overviewUnavailable => 'Non disponible';
 
   @override
