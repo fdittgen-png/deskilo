@@ -163,6 +163,16 @@ void main() {
     expect(calendar.queries.last.kinds, isEmpty, reason: 'the projects alone ask the server for nothing');
   });
 
+  testWidgets('the Projects chip stands directly beside the Classes chip in the filters', (tester) async {
+    await _pump(tester, _door());
+    await tester.ensureVisible(find.byKey(const ValueKey('calendar-filters')));
+    await tester.tap(find.byKey(const ValueKey('calendar-filters')));
+    await tester.pumpAndSettle();
+    final chips = find.descendant(of: find.byKey(const ValueKey('calendar-filters-sheet')), matching: find.byType(FilterChip));
+    final keys = [for (final chip in tester.widgetList<FilterChip>(chips)) (chip.key! as ValueKey<String>).value];
+    expect(keys[keys.indexOf('calendar-kind-session') + 1], 'calendar-kind-project');
+  });
+
   testWidgets('who may not see the projects has neither the section nor its filter', (tester) async {
     final door = _door();
     await _pump(tester, door, permissions: const {});

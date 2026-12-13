@@ -15,6 +15,13 @@ Set<CalendarKind>? askedCalendarKinds(Set<CalendarKind>? chosen, {required bool 
   return CalendarKind.values.toSet()..remove(CalendarKind.validation)..remove(CalendarKind.project);
 }
 
+/// #5012 -- the kinds in the order of the filter chips: the projects' work directly beside the classes, every other
+/// kind where it always stood.
+final List<CalendarKind> calendarChipOrder = [
+  for (final kind in CalendarKind.values)
+    if (kind != CalendarKind.project) ...[kind, if (kind == CalendarKind.session) CalendarKind.project],
+];
+
 /// #5012 -- [page] with the projects' work beside its items: what the day markers count.
 CalendarPage withCalendarProjects(CalendarPage page, List<CalendarItem> projects) => projects.isEmpty
     ? page

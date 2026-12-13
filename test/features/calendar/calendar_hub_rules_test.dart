@@ -32,6 +32,12 @@ void main() {
     });
   });
 
+  test('the projects\' chip stands directly beside the classes\' chip; every kind has its one chip (#5012)', () {
+    expect(calendarChipOrder.toSet(), CalendarKind.values.toSet());
+    expect(calendarChipOrder, hasLength(CalendarKind.values.length));
+    expect(calendarChipOrder[calendarChipOrder.indexOf(CalendarKind.session) + 1], CalendarKind.project);
+  });
+
   test('my bookings: nobody else, and the reservation as the one kind', () {
     expect(onlyMyBookings(null, {CalendarKind.reservation}), isTrue);
     expect(onlyMyBookings('m-2', {CalendarKind.reservation}), isFalse);

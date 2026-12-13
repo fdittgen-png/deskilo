@@ -298,7 +298,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
       // #843 — a workspace that does not want decisions on its timeline is not offered the chip
       // either.
       offered: [
-        for (final kind in CalendarKind.values)
+        for (final kind in calendarChipOrder)
           if (calendarKindOffered(kind, validations: _validationsOn, sessions: _on(WorkspaceFeature.sessions),
               projects: widget.projects?.offered(ref) ?? false)) kind,
       ],
