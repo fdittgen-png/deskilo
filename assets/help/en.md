@@ -4763,6 +4763,28 @@ A till board is the small screen at the counter that takes payments. You connect
 - Each board's card shows the firmware it runs and **Last contact** with the date and time the server last heard from it, or **No contact yet**. It is a time, not a sign that the board is on now: read it against the clock.
 - A code never holds 0, O, 1, I or L. One wrong character, or two swapped, is refused at once, in words under the field; capitals, spaces and dashes do not matter.
 
+### Install on a board
+
+**Audience:** Owner · Administrator with the permission
+
+A new board, or one to start again, is installed from the computer it is plugged into: the app writes the firmware and the board's settings over the USB cable, with no other program.
+
+**Steps**
+
+1. Plug the board into this computer with a USB cable that carries data. It appears under **Boards on this computer** in [Devices](app:/settings/devices).
+2. Tap **Install on a board** beside its port.
+3. Tap **Choose the package files** and pick install.json and the images it names, as the firmware build packages them for your board.
+4. Check the **Board model**, as printed on the board. Choose its **Use** and the **Language of its screen**.
+5. Type up to three Wi-Fi networks and their passwords, in the order the board tries them.
+6. Tap **Install**. The app shows each step: the board in its download mode, the package checked, the writing, the restart.
+
+**Good to know**
+
+- The board will reach the installation this app is signed in to, with its public key: nothing else is typed.
+- A package built for another board model or chip is refused before anything is written. So is an image that is not what the package says.
+- Each image is read back by the board after it is written. When one does not read back, the board is not restarted on it: try again.
+- What the board held is replaced, its Wi-Fi networks included. Then connect it with its QR code, as above.
+
 ### Organisation
 
 **Audience:** Owner

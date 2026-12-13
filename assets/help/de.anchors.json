@@ -237,6 +237,7 @@
   "user.workspace.settings.privacy-records": "Datenschutzverzeichnisse",
   "user.workspace.settings.units": "Maßeinheiten",
   "user.workspace.settings.devices": "Geräte",
+  "user.workspace.settings.devices-install": "Auf ein Terminal installieren",
   "user.workspace.settings.organisation": "Organisation",
   "user.businesses.summary": "Meine Unternehmen",
   "user.workspace.settings.address": "Adresse im Briefkopf",
