@@ -28,13 +28,6 @@ const Map<String, String> _offShape = {
       'the recorded-guide package format, a sub-module of the recorder',
   'task_recorder/storyboard':
       'the storyboard model and renderer, a sub-module of the recorder',
-  // #5008 -- the freelance projects (#5004) arrived flat; lane C moves them into the shape
-  'projects/project_dates.dart':
-      'arrived flat with #5004; moved into domain/ by #5008',
-  'projects/project_store.dart':
-      'arrived flat with #5004; moved into data/ by #5008',
-  'projects/projects.dart':
-      'arrived flat with #5004; split into the layers by #5008',
 };
 
 /// Every off-shape place of every feature: `<feature>/<first segment>`.
