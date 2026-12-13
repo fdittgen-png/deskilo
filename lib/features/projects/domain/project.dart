@@ -78,9 +78,13 @@ class ProjectEntry {
     this.cost,
     this.invoice,
     this.bill,
+    this.recordedBy,
   });
 
   final String id, project, label, day;
+
+  /// The account of the person who recorded it (the server's stamp of who filed the entry); null when not known.
+  final String? recordedBy;
   final ProjectKind kind;
   final int minutes;
 
@@ -121,7 +125,12 @@ class ProjectBook {
   List<ProjectEntry> entriesOf(String? project) =>
       entries.where((e) => e.project == project).toList();
 
-  /// The entries that show on the calendar on [day] (`yyyy-mm-dd`).
-  List<ProjectEntry> timedOn(String day) =>
-      entries.where((e) => e.atTime != null && e.day == day).toList();
+  /// The entries that show on the calendar between [from] and [to] (half-open): the dated work, a recorded time or
+  /// a task with its hour. An entry with no time stays off the calendar, and so does the project itself. With
+  /// [recordedBy], only the work that account recorded.
+  List<ProjectEntry> timedBetween(DateTime from, DateTime to, {String? recordedBy}) => [
+    for (final e in entries)
+      if (e.atTime case final at? when !at.isBefore(from) && at.isBefore(to))
+        if (recordedBy == null || e.recordedBy == recordedBy) e,
+  ];
 }

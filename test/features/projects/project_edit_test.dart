@@ -8,13 +8,11 @@
 // again as it was when none is. On a desk and on a phone.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
-import 'package:deskilo/features/projects/presentation/projects_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'projects_fixture.dart';
 
-const _screen = ProjectsScreen(workspaceId: ws);
 
 Future<void> _tap(WidgetTester tester, String key) async {
   await tester.ensureVisible(find.byKey(ValueKey(key)));
@@ -33,10 +31,9 @@ Future<void> _openEdit(
   FakeProjectDoor door, {
   Size size = const Size(900, 1600),
 }) async {
-  await pumpProjects(tester, _screen, door);
-  tester.view.physicalSize = size;
+  await pumpProjects(tester, door, size: size);
+  await tester.tap(find.text('Website'));
   await settle(tester);
-  await _tap(tester, 'project-p-1');
   await _tap(tester, 'project-edit');
 }
 

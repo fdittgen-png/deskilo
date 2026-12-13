@@ -1034,7 +1034,7 @@ Classificate un progetto cliente in una delle vostre categorie di servizi, così
 
 **Passaggi**
 
-1. Aprire [Progetti](app:/projects) e toccare **Nuovo progetto**.
+1. In **Vendite e incassi**, aprire [Progetti](app:/money/projects) e toccare **Nuovo progetto**.
 2. Scegliere la **Categoria** tra le vostre categorie di servizi, poi il cliente e le date.
 3. Toccare **Salva**.
 
@@ -1046,6 +1046,8 @@ Classificate un progetto cliente in una delle vostre categorie di servizi, così
 - Per modificare un progetto, aprirlo e toccare **Modifica progetto**: si apre il modulo con cui è stato creato, compilato con nome, cliente, categoria, date e limiti. Parole che non sono una categoria compaiono sotto il selettore seguite da «non è una categoria» finché non se ne sceglie una; salvato senza scelta, il progetto conserva le sue parole.
 - Se la modifica viene rifiutata, per esempio perché un nuovo periodo lascerebbe fuori lavoro registrato, il modulo resta aperto con quanto inserito e lo dice.
 - Se le categorie non possono essere lette, il selettore lo dice e il progetto non può essere salvato finché non sono lette.
+- I progetti stanno in **Vendite e incassi**, accanto ai preventivi e agli ordini. Su uno schermo ampio un progetto si apre accanto all'elenco.
+- Per fatturare un progetto, aprirlo e toccare **Fatturare tempo e vendite**. Il tempo registrato (le ore alla tariffa oraria) e le vendite (un'unità ciascuna al suo prezzo) entrano in una bozza di fattura, ogni riga con il nome del progetto, prima il tempo. La bozza si apre per essere verificata ed emessa come ogni fattura. Ogni voce indica poi quella bozza, così nulla viene fatturato due volte; un evento pianificato non viene fatturato. Il pulsante compare finché il progetto ha tempo o vendite non ancora fatturati.
 
 **Vedi anche:** [Emettere una fattura](help:user.invoicing.new-invoice)
 

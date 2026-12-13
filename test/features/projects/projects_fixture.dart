@@ -3,11 +3,16 @@
 // The projects screens over a scripted projects door: one customer, one
 // supplier, a book the test writes, every call recorded, and the operations
 // the server refuses.
+import 'package:deskilo/core/navigation/list_detail_route.dart';
+import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/service_category.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
+import 'package:deskilo/features/projects/presentation/project_record_screen.dart';
+import 'package:deskilo/features/projects/presentation/projects_screen.dart';
 import 'package:deskilo/features/projects/providers/project_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -113,23 +118,35 @@ class FakeProjectDoor {
   }
 }
 
-/// Pumps [screen] for a person who issues invoices, over [door]; the paths
-/// it opens show their address.
+/// Pumps the Sales projects at [at] for a person who issues invoices, over
+/// [door], in a window of [size]; the paths they open show their address.
 Future<void> pumpProjects(
   WidgetTester tester,
-  Widget screen,
   FakeProjectDoor door, {
+  String at = Routes.moneyProjects,
+  Size size = const Size(900, 1600),
   Set<WorkspacePermission> permissions = const {
     WorkspacePermission.issueInvoices,
   },
   ServiceCategoryRepository? serviceCategories,
+  Clock? clock,
 }) async {
-  tester.view.physicalSize = const Size(900, 1600);
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final router = GoRouter(
+    initialLocation: at,
     routes: [
-      GoRoute(path: '/', builder: (_, _) => screen),
+      GoRoute(
+        path: Routes.moneyProjects,
+        builder: (_, _) => const ProjectsScreen(),
+        routes: [
+          GoRoute(
+            path: ':id',
+            pageBuilder: (context, state) => recordPage(context, state, (id) => ProjectRecordScreen(projectId: id)),
+          ),
+        ],
+      ),
       GoRoute(
         path: '/invoices/:id',
         builder: (_, s) => Text('invoice-${s.pathParameters['id']}'),
@@ -146,7 +163,7 @@ Future<void> pumpProjects(
       // A failed read stays failed until the person asks again.
       retry: (_, _) => null,
       overrides: [
-        ...standardTestOverrides(serviceCategories: serviceCategories ?? categories()),
+        ...standardTestOverrides(serviceCategories: serviceCategories ?? categories(), clock: clock),
         projectCommandProvider.overrideWithValue(door.call),
         billingCustomersProvider.overrideWith((ref, w) async => [customer]),
         suppliersProvider.overrideWith((ref, w) async => [supplier]),

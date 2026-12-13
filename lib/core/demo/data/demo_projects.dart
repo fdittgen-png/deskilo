@@ -5,8 +5,12 @@
 // names no projects type.
 import 'dart:convert';
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
+
 import '../../codes/dk_code.dart';
 import '../../failure/app_failure.dart';
+import '../demo_clock.dart';
+import '../demo_space_ids.dart';
 import 'money/demo_standalone_invoice_commands.dart';
 import 'money/standalone/demo_standalone_domain.dart';
 import 'purchases/demo_purchases_domain.dart';
@@ -27,7 +31,7 @@ demoProjects(
   return (w, op, data) async {
     final book = books.putIfAbsent(
       w,
-      () => (projects: <_Row>[], entries: <_Row>[]),
+      () => w == demoFreelancerSpaceId ? _kesslerBook() : (projects: <_Row>[], entries: <_Row>[]),
     );
     if (op == 'list') {
       return {'projects': book.projects, 'entries': book.entries};
@@ -52,6 +56,11 @@ demoProjects(
       _file(book, project, data, converting: op == 'convert');
       return {};
     }
+    if (op == 'invoice') {
+      final commands = sales();
+      if (commands is! DemoStandaloneInvoiceCommands) throw StateError('Unknown action');
+      return _invoice(commands, purchases(), w, book, project);
+    }
     final e = book.entries.singleWhere((r) => r['id'] == data['id']);
     if (op == 'remove' && e['invoice'] == null && e['bill'] == null) {
       book.entries.remove(e);
@@ -65,6 +74,39 @@ demoProjects(
     await _bill(commands, purchases(), w, project, e);
     return {};
   };
+}
+
+/// #5012 -- Kessler Conseil's project, for the freelancer's walk: the Domaine des Aires' website, two hours of design
+/// recorded two days ago at 10:00, a hosting sold yesterday, and a review planned tomorrow at 09:00 (on the calendar,
+/// not invoiced).
+_Book _kesslerBook() {
+  final today = demoDateOf(demoSeedNow);
+  String day(int offset) => isoDay(DateTime(today.year, today.month, today.day + offset));
+  String at(int offset, int hour) =>
+      demoAt(today.year, today.month, today.day + offset, hour).toIso8601String();
+  return (
+    projects: <_Row>[
+      {
+        'id': 'kessler-project-website',
+        'title': 'Vineyard website',
+        'category': 'Consulting',
+        'category_id': null,
+        'customer': 'kessler-customer-aires',
+        'starts': day(-14),
+        'ends': null,
+        'hours': 20,
+        'budget': 2000,
+      },
+    ],
+    entries: <_Row>[
+      {'id': 'kessler-entry-review', 'project': 'kessler-project-website', 'kind': 'Event', 'label': 'Review',
+        'day': day(1), 'at_time': at(1, 9), 'minutes': 60},
+      {'id': 'kessler-entry-hosting', 'project': 'kessler-project-website', 'kind': 'Sale', 'label': 'Hosting',
+        'day': day(-1), 'minutes': 1, 'sell': 120},
+      {'id': 'kessler-entry-design', 'project': 'kessler-project-website', 'kind': 'Time', 'label': 'Design',
+        'day': day(-2), 'at_time': at(-2, 10), 'minutes': 120, 'sell': 90},
+    ],
+  );
 }
 
 /// Changes the project with the id of [data] to its values, as the server
@@ -136,6 +178,59 @@ _Row _draft(DemoStandaloneInvoiceCommands commands, _Row e) {
   };
 }
 
+/// One sales draft of the open time and sales of [project], as the server makes it: the time first, then the sales,
+/// each in the order it was done and named after the project; a partner's time also makes its supplier bill. Nothing
+/// open is refused.
+Future<_Row> _invoice(
+  DemoStandaloneInvoiceCommands sales,
+  PurchaseRepository purchases,
+  String w,
+  _Book book,
+  _Row project,
+) async {
+  final open = [
+    for (final e in book.entries)
+      if (e['project'] == project['id'] && (e['kind'] == 'Time' || e['kind'] == 'Sale') &&
+          e['invoice'] == null && e['bill'] == null)
+        e,
+  ]..sort((a, b) {
+      final kind = (b['kind'] as String).compareTo(a['kind'] as String);
+      return kind != 0 ? kind : (a['day'] as String).compareTo(b['day'] as String);
+    });
+  if (open.isEmpty) {
+    throw Refusal(
+      code: DkCode.dkg11,
+      message: 'nothing open to invoice',
+      details: jsonEncode({'field': 'entries', 'reason': 'none_open'}),
+    );
+  }
+  final last = open.map((e) => e['day'] as String).reduce((a, b) => a.compareTo(b) >= 0 ? a : b);
+  final saved = await sales.saveDraft(
+    workspaceId: w,
+    draft: StandaloneDraft(
+      subjectMemberId: project['customer'] as String,
+      serviceDate: DateTime.parse(last),
+      dueOn: DateTime.parse(last),
+      lines: [
+        for (final e in open)
+          StandaloneLine(
+            description: '${project["title"]} · ${e["label"]}',
+            quantity: e['kind'] == 'Time' ? _hours(e['minutes'] as int) : '1',
+            unitCode: e['kind'] == 'Time' ? 'hour' : 'piece',
+            unitLabel: e['kind'] == 'Time' ? 'h' : 'pc',
+            unEceCode: e['kind'] == 'Time' ? 'HUR' : 'C62',
+            unitPrice: '${e['sell']}',
+          ),
+      ],
+    ),
+  );
+  for (final e in open) {
+    e['invoice'] = saved.draftId;
+    await _bill(sales, purchases, w, project, e);
+  }
+  return _draft(sales, open.first);
+}
+
 /// Makes the sales draft and, with a supplier, the supplier bill of [e].
 Future<void> _bill(
   StandaloneInvoiceCommands sales,
@@ -144,7 +239,7 @@ Future<void> _bill(
   _Row project,
   _Row e,
 ) async {
-  final entryId = e['id'] as String;
+  final entryId = '${e['id']}';
   final timed = e['kind'] == 'Time';
   final minutes = timed ? e['minutes'] as int : 60;
   final quantity = minutes / 60;

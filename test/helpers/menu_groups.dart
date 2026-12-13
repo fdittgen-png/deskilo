@@ -118,6 +118,7 @@ Map<String, Object> menuTargetTree({required bool desk}) => {
     'sales-operations': [
       'quotes',
       'orders', // #4623
+      'projects', // #5012
       'invoices',
       'till-drawer',
       'engagements',

@@ -7,15 +7,16 @@
 // refusal of the server keeps the sheet open with what was typed. The category
 // is picked from the business's service categories; a failed read says so
 // through the shared failure view, and Try again reads them again.
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/service_category.dart';
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
-import 'package:deskilo/features/projects/presentation/projects_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'projects_fixture.dart';
 
-const _screen = ProjectsScreen(workspaceId: ws);
+/// The business's clock on [day], mid-morning.
+Clock _on(int day) => FixedClock(DateTime.utc(2026, 12, day, 10));
 
 Future<void> _tap(WidgetTester tester, String key) async {
   await tester.tap(find.byKey(ValueKey(key)));
@@ -41,7 +42,7 @@ void main() {
   testWidgets('a new project is checked, filed and opened; a refusal keeps '
       'the sheet open', (tester) async {
     final door = FakeProjectDoor(projects: []);
-    await pumpProjects(tester, _screen, door);
+    await pumpProjects(tester, door);
     await _tap(tester, 'projects-new');
 
     await _tap(tester, 'project-editor-save');
@@ -77,7 +78,7 @@ void main() {
   testWidgets('the category picker lists the service categories', (
     tester,
   ) async {
-    await pumpProjects(tester, _screen, FakeProjectDoor(projects: []));
+    await pumpProjects(tester, FakeProjectDoor(projects: []));
     await _tap(tester, 'projects-new');
     expect(find.byKey(const ValueKey('read-failure')), findsNothing);
     await _tap(tester, 'project-field-category');
@@ -92,7 +93,6 @@ void main() {
     final categories = _FailingCategories();
     await pumpProjects(
       tester,
-      _screen,
       FakeProjectDoor(projects: []),
       serviceCategories: categories,
     );
@@ -116,8 +116,8 @@ void main() {
     final door = FakeProjectDoor(projects: []);
     await pumpProjects(
       tester,
-      ProjectsScreen(workspaceId: ws, day: DateTime(2026, 12, 7)),
       door,
+      clock: _on(7),
     );
     await _tap(tester, 'projects-new');
     await _type(tester, 'label', 'Audit');
@@ -138,10 +138,10 @@ void main() {
     final door = FakeProjectDoor();
     await pumpProjects(
       tester,
-      ProjectsScreen(workspaceId: ws, day: DateTime(2026, 12, 12)),
       door,
+      clock: _on(12),
     );
-    await tester.tap(find.byKey(const ValueKey('project-p-1')));
+    await tester.tap(find.text('Website'));
     await settle(tester);
     await _tap(tester, 'project-add-time');
 
@@ -172,10 +172,10 @@ void main() {
     final door = FakeProjectDoor();
     await pumpProjects(
       tester,
-      ProjectsScreen(workspaceId: ws, day: DateTime(2026, 12, 12)),
       door,
+      clock: _on(12),
     );
-    await tester.tap(find.byKey(const ValueKey('project-p-1')));
+    await tester.tap(find.text('Website'));
     await settle(tester);
     await _tap(tester, 'project-add-purchase');
 
@@ -197,7 +197,7 @@ void main() {
     tester,
   ) async {
     final door = FakeProjectDoor();
-    await pumpProjects(tester, _screen, door);
+    await pumpProjects(tester, door);
     await _tap(tester, 'projects-schedule-event');
 
     await _type(tester, 'label', 'Kickoff');
@@ -223,8 +223,8 @@ void main() {
         ),
       ],
     );
-    await pumpProjects(tester, _screen, door);
-    await tester.tap(find.byKey(const ValueKey('project-p-1')));
+    await pumpProjects(tester, door);
+    await tester.tap(find.text('Website'));
     await settle(tester);
     await _tap(tester, 'project-entry-log-e-1');
 

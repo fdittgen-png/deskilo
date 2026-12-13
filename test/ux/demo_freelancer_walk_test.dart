@@ -9,7 +9,8 @@ import 'freelancer_walk_kit.dart';
 
 void main() {
   testWidgets(
-    'on a phone, Bruno enters Kessler Conseil and its entries reach its own quotes, customers and invoices',
+    'on a phone, Bruno enters Kessler Conseil and its entries reach its own quotes, customers and invoices, and his '
+    'project in Sales becomes an invoice draft',
     (tester) => walkKessler(tester, const Size(390, 844)),
   );
 }

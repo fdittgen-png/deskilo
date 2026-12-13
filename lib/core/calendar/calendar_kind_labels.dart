@@ -24,6 +24,7 @@ IconData calendarKindIcon(CalendarKind kind) => switch (kind) {
   CalendarKind.scheduled => Icons.event_repeat_outlined,
   CalendarKind.lease => Icons.vpn_key_outlined,
   CalendarKind.session => Icons.self_improvement_outlined,
+  CalendarKind.project => Icons.work_outline,
 };
 
 String calendarKindLabel(AppLocalizations l10n, CalendarKind kind) =>
@@ -42,4 +43,5 @@ String calendarKindLabel(AppLocalizations l10n, CalendarKind kind) =>
       CalendarKind.lease => l10n.calendarKindLease,
       CalendarKind.session => l10n.calendarKindSession,
       CalendarKind.validation => l10n.calendarKindValidation,
+      CalendarKind.project => l10n.projectsMenu,
     };

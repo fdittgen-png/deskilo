@@ -96,6 +96,8 @@ signed-out on  /money/orders/:id -> /auth
 signed-out on  /money/orders/:id/edit -> /auth
 signed-out on  /money/payment-term-profiles -> /auth
 signed-out on  /money/payments -> /auth
+signed-out on  /money/projects -> /auth
+signed-out on  /money/projects/:id -> /auth
 signed-out on  /money/purchase-orders -> /auth
 signed-out on  /money/purchase-orders/:id/edit -> /auth
 signed-out on  /money/purchase-orders/new -> /auth
@@ -129,6 +131,7 @@ signed-out on  /pending -> /auth
 signed-out on  /plan -> /auth
 signed-out on  /privacy -> (open)
 signed-out on  /profiles -> /auth
+signed-out on  /projects -> /auth
 signed-out on  /report-editor -> /auth
 signed-out on  /reports -> /auth
 signed-out on  /res/:id -> /auth
@@ -312,6 +315,8 @@ signed-out off /money/orders/:id -> /auth
 signed-out off /money/orders/:id/edit -> /auth
 signed-out off /money/payment-term-profiles -> /auth
 signed-out off /money/payments -> /auth
+signed-out off /money/projects -> /auth
+signed-out off /money/projects/:id -> /auth
 signed-out off /money/purchase-orders -> /auth
 signed-out off /money/purchase-orders/:id/edit -> /auth
 signed-out off /money/purchase-orders/new -> /auth
@@ -345,6 +350,7 @@ signed-out off /pending -> /auth
 signed-out off /plan -> /auth
 signed-out off /privacy -> (open)
 signed-out off /profiles -> /auth
+signed-out off /projects -> /auth
 signed-out off /report-editor -> /auth
 signed-out off /reports -> /auth
 signed-out off /res/:id -> /auth
@@ -528,6 +534,8 @@ no-space on  /money/orders/:id -> /me
 no-space on  /money/orders/:id/edit -> /me
 no-space on  /money/payment-term-profiles -> /me
 no-space on  /money/payments -> /me
+no-space on  /money/projects -> /me
+no-space on  /money/projects/:id -> /me
 no-space on  /money/purchase-orders -> /me
 no-space on  /money/purchase-orders/:id/edit -> /me
 no-space on  /money/purchase-orders/new -> /me
@@ -561,6 +569,7 @@ no-space on  /pending -> /me
 no-space on  /plan -> /me
 no-space on  /privacy -> (open)
 no-space on  /profiles -> (open)
+no-space on  /projects -> /me
 no-space on  /report-editor -> /me
 no-space on  /reports -> /me
 no-space on  /res/:id -> /me
@@ -744,6 +753,8 @@ no-space off /money/orders/:id -> /me
 no-space off /money/orders/:id/edit -> /me
 no-space off /money/payment-term-profiles -> /me
 no-space off /money/payments -> /me
+no-space off /money/projects -> /me
+no-space off /money/projects/:id -> /me
 no-space off /money/purchase-orders -> /me
 no-space off /money/purchase-orders/:id/edit -> /me
 no-space off /money/purchase-orders/new -> /me
@@ -777,6 +788,7 @@ no-space off /pending -> /me
 no-space off /plan -> /me
 no-space off /privacy -> (open)
 no-space off /profiles -> (open)
+no-space off /projects -> /me
 no-space off /report-editor -> /me
 no-space off /reports -> /me
 no-space off /res/:id -> /me
@@ -960,6 +972,8 @@ member on  /money/orders/:id -> /money
 member on  /money/orders/:id/edit -> /money
 member on  /money/payment-term-profiles -> /reserve
 member on  /money/payments -> /reserve
+member on  /money/projects -> /reserve
+member on  /money/projects/:id -> /reserve
 member on  /money/purchase-orders -> /reserve
 member on  /money/purchase-orders/:id/edit -> /money
 member on  /money/purchase-orders/new -> /money
@@ -993,6 +1007,7 @@ member on  /pending -> /reserve
 member on  /plan -> /reserve
 member on  /privacy -> (open)
 member on  /profiles -> (open)
+member on  /projects -> /reserve
 member on  /report-editor -> /reserve
 member on  /reports -> /settings
 member on  /res/:id -> (open)
@@ -1176,6 +1191,8 @@ member off /money/orders/:id -> /messages
 member off /money/orders/:id/edit -> /messages
 member off /money/payment-term-profiles -> /messages
 member off /money/payments -> /messages
+member off /money/projects -> /messages
+member off /money/projects/:id -> /messages
 member off /money/purchase-orders -> /messages
 member off /money/purchase-orders/:id/edit -> /messages
 member off /money/purchase-orders/new -> /messages
@@ -1209,6 +1226,7 @@ member off /pending -> /messages
 member off /plan -> /messages
 member off /privacy -> (open)
 member off /profiles -> (open)
+member off /projects -> /messages
 member off /report-editor -> /messages
 member off /reports -> /settings
 member off /res/:id -> /messages
@@ -1392,6 +1410,8 @@ admin on  /money/orders/:id -> /money
 admin on  /money/orders/:id/edit -> /money
 admin on  /money/payment-term-profiles -> /calendar
 admin on  /money/payments -> (open)
+admin on  /money/projects -> /calendar
+admin on  /money/projects/:id -> /calendar
 admin on  /money/purchase-orders -> /money
 admin on  /money/purchase-orders/:id/edit -> /money
 admin on  /money/purchase-orders/new -> /money
@@ -1425,6 +1445,7 @@ admin on  /pending -> /reserve
 admin on  /plan -> /reserve
 admin on  /privacy -> (open)
 admin on  /profiles -> (open)
+admin on  /projects -> /calendar
 admin on  /report-editor -> (open)
 admin on  /reports -> (open)
 admin on  /res/:id -> (open)
@@ -1609,6 +1630,8 @@ admin off /money/orders/:id -> /messages
 admin off /money/orders/:id/edit -> /messages
 admin off /money/payment-term-profiles -> /messages
 admin off /money/payments -> /messages
+admin off /money/projects -> /messages
+admin off /money/projects/:id -> /messages
 admin off /money/purchase-orders -> /messages
 admin off /money/purchase-orders/:id/edit -> /messages
 admin off /money/purchase-orders/new -> /messages
@@ -1642,6 +1665,7 @@ admin off /pending -> /messages
 admin off /plan -> /messages
 admin off /privacy -> (open)
 admin off /profiles -> (open)
+admin off /projects -> /messages
 admin off /report-editor -> /messages
 admin off /reports -> /settings
 admin off /res/:id -> /messages
@@ -1825,6 +1849,8 @@ owner on  /money/orders/:id -> /money
 owner on  /money/orders/:id/edit -> /money
 owner on  /money/payment-term-profiles -> (open)
 owner on  /money/payments -> (open)
+owner on  /money/projects -> /money
+owner on  /money/projects/:id -> /money
 owner on  /money/purchase-orders -> /money
 owner on  /money/purchase-orders/:id/edit -> /money
 owner on  /money/purchase-orders/new -> /money
@@ -1858,6 +1884,7 @@ owner on  /pending -> /reserve
 owner on  /plan -> /reserve
 owner on  /privacy -> (open)
 owner on  /profiles -> (open)
+owner on  /projects -> /money
 owner on  /report-editor -> (open)
 owner on  /reports -> (open)
 owner on  /res/:id -> (open)
@@ -2042,6 +2069,8 @@ owner off /money/orders/:id -> /messages
 owner off /money/orders/:id/edit -> /messages
 owner off /money/payment-term-profiles -> /messages
 owner off /money/payments -> /messages
+owner off /money/projects -> /messages
+owner off /money/projects/:id -> /messages
 owner off /money/purchase-orders -> /messages
 owner off /money/purchase-orders/:id/edit -> /messages
 owner off /money/purchase-orders/new -> /messages
@@ -2075,6 +2104,7 @@ owner off /pending -> /messages
 owner off /plan -> /messages
 owner off /privacy -> (open)
 owner off /profiles -> (open)
+owner off /projects -> /messages
 owner off /report-editor -> /messages
 owner off /reports -> (open)
 owner off /res/:id -> /messages

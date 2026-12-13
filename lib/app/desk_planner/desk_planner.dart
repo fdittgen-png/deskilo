@@ -50,7 +50,11 @@ class DeskPlannerAddress {
     this.explicitWeek = false,
     this.columns = PlanColumnSource.rooms,
     this.focus,
+    this.projects = false,
   });
+
+  /// #5012 -- the projects' dated work in place of the rooms or the practitioners (`cols=projects`).
+  final bool projects;
 
   /// #4837 -- the column the week shows (`all`, or one column's word); null: all of them when they fit, else the first.
   final String? focus;
@@ -73,6 +77,7 @@ class DeskPlannerAddress {
     day: _dayOf(query[_day]) ?? today,
     columns: PlanColumnSource.of(query[_cols]),
     focus: query[_col],
+    projects: query[_cols] == 'projects',
   );
 
   static DateTime? _dayOf(String? text) {
@@ -84,13 +89,15 @@ class DeskPlannerAddress {
   }
 
   /// A change of [columns] (rooms or practitioners) lets go of the column kept.
-  DeskPlannerAddress copyWith({PlannerView? view, DateTime? day, PlanColumnSource? columns, String? Function()? focus}) =>
+  /// A change of [columns] lets go of the projects; [projects] chooses them.
+  DeskPlannerAddress copyWith({PlannerView? view, DateTime? day, PlanColumnSource? columns, String? Function()? focus, bool? projects}) =>
       DeskPlannerAddress(
         view: view ?? this.view,
         explicitWeek: view == PlannerView.week || (view == null && explicitWeek),
         day: day ?? this.day,
         columns: columns ?? this.columns,
         focus: focus != null ? focus() : (columns == null || columns == this.columns ? this.focus : null),
+        projects: projects ?? (columns == null && this.projects),
       );
 
   /// The address as a location of the app.
@@ -100,7 +107,7 @@ class DeskPlannerAddress {
       _board: CalendarBoard.sessions.wire,
       _day: isoDay(day),
       if (view != PlannerView.week || explicitWeek) 'view': view.name,
-      if (columns != PlanColumnSource.rooms) _cols: columns.wire,
+      if (projects) _cols: 'projects' else if (columns != PlanColumnSource.rooms) _cols: columns.wire,
       _col: ?focus,
     },
   ).toString();
