@@ -17,6 +17,7 @@ const _demoKeepsTheDefault = {
   'tillOfflineEnabledFromApp':
       'offline cash stays off in the Demo, which has no offline store',
   'tillTagReaderFromApp': "the NFC reader is the device's hardware; the Demo sells tagged pieces from its list",
+  'tillInvoicePaymentFromApp': 'the Demo takes no payment of an invoice at its till: the action is not offered there',
   'usbLinkHostFromApp': "a board's cable is this computer's hardware; a Demo session shows no port and hosts no board",
   'boardInstallerFromApp': "a board is written over this computer's cable; a Demo session installs no board",
   'boardInstallTargetFromApp': 'a Demo session installs no board, so no board is told where its business is',

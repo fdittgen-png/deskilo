@@ -1193,6 +1193,27 @@ Para venderlo **Por precio**, pulse esa opción y escriba el **Importe pedido**,
 
 **Cobrar en efectivo** pide el **Efectivo entregado**; los billetes propuestos se calculan a partir de la moneda, e **Importe exacto** toma el total. Un importe menor que el total se rechaza antes de enviar nada. La caja indica entonces el cambio a devolver, y **Siguiente cliente** abre una cesta vacía. Cuando el pago con tarjeta está configurado, **Cobrar con tarjeta** paga la misma cesta con tarjeta.
 
+<!-- anchor: user.money.till.invoice -->
+### Pagar una factura
+
+**Público:** Administrador/a · Propietario
+
+Un cliente paga en la caja una factura ya emitida. No es una venta nueva: la factura se salda por lo pagado.
+
+**Pasos**
+
+1. En **Caja**, toque **Pagar una factura**.
+2. Elija la **Factura**: la caja lista las pendientes, del cliente de la venta si se ha indicado.
+3. Escriba el **Importe** pagado, como máximo lo pendiente, y elija **Pagado con**.
+4. Toque **Cobrar**: la caja indica el recibo y lo que sigue pendiente.
+
+**Conviene saber**
+
+- Un pago es un recibo propio y no suma ventas: el cierre del día lo cuenta en el cajón, no en las ventas.
+- Cada pago parcial tiene su propio recibo; la factura queda pagada cuando alcanzan lo debido.
+- Un pago en efectivo se confirma en el acto; uno de otro modo espera su validación, como cualquier pago.
+- Todavía no en Francia ni en Alemania: la caja lo indica y no se cobra nada.
+
 <!-- anchor: user.money.till-printer -->
 ### Imprimir el tique y abrir el cajón
 

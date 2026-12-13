@@ -1748,7 +1748,7 @@ Vuole sapere dove si trova un'impostazione prima di mettersi a cercarla.
 
 1. Apra [Impostazioni](https://fdittgen-png.github.io/deskilo/#/settings). Se il suo spazio di lavoro la chiama **Il mio account**, è la stessa schermata.
 2. Resti su **Le mie impostazioni** per tutto ciò che la riguarda. I proprietari e gli amministratori vedono anche **Gestisci spazio**, che contiene la configurazione dello spazio di lavoro; i membri che non amministrano nulla non vedono una seconda scheda.
-3. Usi le tre scorciatoie sotto le schede per spostarsi: **Il mio account**, **La mia iscrizione**, **Avanzate**.
+3. Su un telefono, usi le tre scorciatoie sotto le schede per spostarsi: **Il mio account**, **La mia iscrizione**, **Avanzate**. Su un computer ogni sezione è una scheda della pagina, una accanto all'altra: il suo nome, una riga sulla sua situazione (il suo nome, il suo ruolo) e le sue voci.
 4. Apra **Torna a Io** per tornare alla sua pagina Io.
 
 **Da sapere**
@@ -3667,6 +3667,27 @@ Per venderlo **A prezzo**, tocchi questa scelta e digiti l'**Importo richiesto**
 #### Incassare in contanti
 
 **Incassare in contanti** chiede i **Contanti dati**; le banconote proposte sono calcolate dalla valuta, e **Importo esatto** prende il totale. Un importo inferiore al totale è rifiutato prima di inviare qualsiasi cosa. La cassa indica poi il resto da dare, e **Cliente successivo** apre un carrello vuoto. Quando il pagamento con carta è configurato, **Incassare con carta** paga lo stesso carrello con carta.
+
+<!-- anchor: user.money.till.invoice -->
+### Pagare una fattura
+
+**Destinatari:** Amministratore · Proprietario
+
+Un cliente paga alla cassa una fattura già emessa. Non è una nuova vendita: la fattura viene saldata per quanto pagato.
+
+**Passaggi**
+
+1. In **Cassa**, tocchi **Pagare una fattura**.
+2. Scelga la **Fattura**: la cassa elenca quelle ancora dovute, del cliente della vendita se indicato.
+3. Inserisca l'**Importo** pagato, al massimo quanto ancora dovuto, e scelga **Pagato con**.
+4. Tocchi **Incassare**: la cassa indica lo scontrino e quanto resta dovuto.
+
+**Da sapere**
+
+- Un pagamento è uno scontrino a sé e non aggiunge incassi di vendita: la chiusura del giorno lo conta nel cassetto, non nelle vendite.
+- Ogni pagamento parziale ha il proprio scontrino; la fattura è pagata quando raggiungono il dovuto.
+- Un pagamento in contanti è confermato subito; uno pagato diversamente attende la convalida, come ogni pagamento.
+- Non ancora in Francia né in Germania: la cassa lo dice e non viene incassato nulla.
 
 <!-- anchor: user.money.till-printer -->
 ### Stampare lo scontrino e aprire il cassetto

@@ -1748,7 +1748,7 @@ Sie möchten wissen, wo eine Einstellung liegt, bevor Sie danach suchen.
 
 1. Öffnen Sie [Einstellungen](https://fdittgen-png.github.io/deskilo/#/settings). Nennt Ihr Workspace sie **Mein Konto**, ist es derselbe Bildschirm.
 2. Bleiben Sie auf **Meine Einstellungen** für alles, was Sie betrifft. Inhaber und Administratoren sehen zusätzlich **Workspace verwalten**, das die Konfiguration des Workspace enthält; Mitglieder, die nichts verwalten, sehen keinen zweiten Tab.
-3. Springen Sie mit den drei Abkürzungen unter den Tabs: **Mein Konto**, **Meine Mitgliedschaft**, **Erweitert**.
+3. Am Telefon springen Sie mit den drei Abkürzungen unter den Tabs: **Mein Konto**, **Meine Mitgliedschaft**, **Erweitert**. Am Computer ist jeder Bereich eine Karte der Seite, nebeneinander: sein Name, eine Zeile zu Ihrem Stand (Ihr Name, Ihre Rolle) und seine Einträge.
 4. Öffnen Sie **Zurück zu Ich**, um zu Ihrer Seite Ich zurückzukehren.
 
 **Gut zu wissen**
@@ -3667,6 +3667,27 @@ Um ihn **Nach Preis** zu verkaufen, wählen Sie diese Auswahl und geben im Feld 
 #### Bar kassieren
 
 **Bar kassieren** fragt nach dem gegebenen Betrag (**Gegeben**); die angebotenen Scheine ergeben sich aus der Währung, und **Passend** nimmt den Gesamtbetrag. Weniger als der Gesamtbetrag wird abgelehnt, bevor etwas gesendet wird. Die Kasse nennt dann das Rückgeld, und **Nächster Kunde** beginnt einen leeren Warenkorb. Ist die Kartenzahlung eingerichtet, bezahlt **Mit Karte kassieren** denselben Warenkorb mit Karte.
+
+<!-- anchor: user.money.till.invoice -->
+### Rechnung bezahlen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein Kunde bezahlt an der Kasse eine bereits ausgestellte Rechnung. Das ist kein neuer Verkauf: Die Rechnung wird um den gezahlten Betrag beglichen.
+
+**Schritte**
+
+1. Tippen Sie in **Kasse** auf **Rechnung bezahlen**.
+2. Wählen Sie die **Rechnung**: Die Kasse listet die offenen, vom Kunden des Verkaufs, wenn einer genannt ist.
+3. Geben Sie den gezahlten **Betrag** ein, höchstens den offenen Betrag, und wählen Sie **Bezahlt mit**.
+4. Tippen Sie auf **Zahlung annehmen**: Die Kasse nennt den Beleg und was noch offen ist.
+
+**Gut zu wissen**
+
+- Eine Zahlung ist ein eigener Beleg und erhöht den Umsatz nicht: Der Tagesabschluss zählt sie in der Kasse, nicht bei den Verkäufen.
+- Jede Teilzahlung hat ihren eigenen Beleg; die Rechnung ist bezahlt, sobald sie den offenen Betrag erreichen.
+- Eine Barzahlung ist sofort bestätigt; eine andere Zahlung wartet wie jede Zahlung auf ihre Freigabe.
+- Noch nicht in Frankreich und Deutschland: Die Kasse sagt es, und nichts wird angenommen.
 
 <!-- anchor: user.money.till-printer -->
 ### Den Beleg drucken und die Kassenlade öffnen

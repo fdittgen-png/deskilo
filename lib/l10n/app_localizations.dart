@@ -15615,6 +15615,60 @@ abstract class AppLocalizations {
   /// **'Or start with an example'**
   String get demoExamplesTitle;
 
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Bakery counter'**
+  String get demoNameBakeryCounter;
+
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Boardroom'**
+  String get demoNameBoardroom;
+
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'First floor'**
+  String get demoNameFirstFloor;
+
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Front counter'**
+  String get demoNameFrontCounter;
+
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Ground floor'**
+  String get demoNameGroundFloor;
+
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Main room'**
+  String get demoNameMainRoom;
+
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Market stall'**
+  String get demoNameMarketStall;
+
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Parking'**
+  String get demoNameParking;
+
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Window desk'**
+  String get demoNameWindowDesk;
+
   /// #4831 the demo cannot load because a new build was published since the page was opened.
   ///
   /// In en, this message translates to:
@@ -54720,6 +54774,36 @@ abstract class AppLocalizations {
   /// **'Goods cannot be sold or taken back here: the goods ledger is off, or there is no place to take them from or put them back.'**
   String get refusalCounterGoods;
 
+  /// #4970 refusal of a payment of an invoice at the till
+  ///
+  /// In en, this message translates to:
+  /// **'The amount is more than what is still due on this invoice. Nothing was taken.'**
+  String get refusalCounterInvoiceAboveDue;
+
+  /// #4970 refusal of a payment of an invoice at the till
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice is cancelled, or settled by another invoice. Nothing was taken.'**
+  String get refusalCounterInvoiceClosed;
+
+  /// #4970 refusal of a payment of an invoice at the till
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice is in another currency than the till\'s. Nothing was taken.'**
+  String get refusalCounterInvoiceCurrency;
+
+  /// #4970 refusal of a payment of an invoice at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is due on this invoice any more. Nothing was taken.'**
+  String get refusalCounterInvoiceNothingDue;
+
+  /// #4970 refusal of a payment of an invoice at the till
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice is not one of this business. Nothing was taken.'**
+  String get refusalCounterInvoiceOther;
+
   /// #4185 refusal
   ///
   /// In en, this message translates to:
@@ -80275,6 +80359,12 @@ abstract class AppLocalizations {
   /// **'reconciling a card payment'**
   String get tillOpReconcileTender;
 
+  /// #4970 the counter operation of a country registry: taking the payment of an invoice at the till
+  ///
+  /// In en, this message translates to:
+  /// **'taking the payment of an invoice'**
+  String get tillOpSettleInvoice;
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -80286,6 +80376,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Take cash'**
   String get tillPayCash;
+
+  /// #4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money
+  ///
+  /// In en, this message translates to:
+  /// **'That is more than what is still due ({due}).'**
+  String tillPayInvoiceAboveDue(String due);
+
+  /// #4970 the till: a customer pays an invoice already issued
+  ///
+  /// In en, this message translates to:
+  /// **'Type the amount paid.'**
+  String get tillPayInvoiceAmountBad;
+
+  /// #4970 the till: a customer pays an invoice already issued
+  ///
+  /// In en, this message translates to:
+  /// **'At most what is still due; the rest stays due.'**
+  String get tillPayInvoiceAmountHelper;
+
+  /// #4970 the till: a customer pays an invoice already issued
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the invoice.'**
+  String get tillPayInvoiceChoose;
+
+  /// #4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money. {number} is a reference: the receipt or invoice number as issued
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {number}. Still due: {due}.'**
+  String tillPayInvoiceDone(String number, String due);
+
+  /// #4970 the till: a customer pays an invoice already issued
+  ///
+  /// In en, this message translates to:
+  /// **'The customer pays an invoice already issued. It is no new sale: the invoice is settled by what is paid, the rest stays due.'**
+  String get tillPayInvoiceIntro;
+
+  /// #4970 the till: a customer pays an invoice already issued
+  ///
+  /// In en, this message translates to:
+  /// **'No invoice is still due.'**
+  String get tillPayInvoiceNone;
+
+  /// #4970 the till: a customer pays an invoice already issued
+  ///
+  /// In en, this message translates to:
+  /// **'Pay an invoice'**
+  String get tillPayInvoiceOpen;
+
+  /// #4970 the till: a customer pays an invoice already issued. {number} is a reference: the receipt or invoice number as issued
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {number}. The invoice is paid.'**
+  String tillPayInvoicePaid(String number);
+
+  /// #4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money. {number} is a reference: the receipt or invoice number as issued
+  ///
+  /// In en, this message translates to:
+  /// **'{number} · {customer} · {due} due'**
+  String tillPayInvoiceRow(String number, String customer, String due);
+
+  /// #4970 the till: a customer pays an invoice already issued
+  ///
+  /// In en, this message translates to:
+  /// **'Take the payment'**
+  String get tillPayInvoiceStart;
+
+  /// #4970 the till: a customer pays an invoice already issued
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get tillPayInvoiceTender;
+
+  /// #4970 the till: a customer pays an invoice already issued. {number} is a reference: the receipt or invoice number as issued
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {number}. The payment waits for its validation.'**
+  String tillPayInvoiceWaits(String number);
 
   /// #4436 the till: a piece scanned a second time into the same basket
   ///

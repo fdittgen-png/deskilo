@@ -10001,6 +10001,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String get demoExamplesTitle => 'Ou commencez par un exemple';
 
   @override
+  String get demoNameBakeryCounter => 'Comptoir boulangerie';
+
+  @override
+  String get demoNameBoardroom => 'Salle de réunion';
+
+  @override
+  String get demoNameFirstFloor => 'Premier étage';
+
+  @override
+  String get demoNameFrontCounter => 'Comptoir';
+
+  @override
+  String get demoNameGroundFloor => 'Rez-de-chaussée';
+
+  @override
+  String get demoNameMainRoom => 'Salle principale';
+
+  @override
+  String get demoNameMarketStall => 'Stand du marché';
+
+  @override
+  String get demoNameParking => 'Places de stationnement';
+
+  @override
+  String get demoNameWindowDesk => 'Bureau côté fenêtre';
+
+  @override
   String get demoNewVersion =>
       'Une nouvelle version de DesKilo a été publiée depuis l’ouverture de cette page. Rechargez la page pour ouvrir la démo.';
 
@@ -34783,6 +34810,26 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les marchandises ne peuvent pas être vendues ou reprises ici : le registre des marchandises est désactivé, ou il n\'y a pas de lieu d\'où les prendre ou où les remettre.';
 
   @override
+  String get refusalCounterInvoiceAboveDue =>
+      'Le montant dépasse ce qui reste dû sur cette facture. Rien n\'a été encaissé.';
+
+  @override
+  String get refusalCounterInvoiceClosed =>
+      'Cette facture est annulée ou réglée par une autre facture. Rien n\'a été encaissé.';
+
+  @override
+  String get refusalCounterInvoiceCurrency =>
+      'Cette facture est dans une autre devise que celle de la caisse. Rien n\'a été encaissé.';
+
+  @override
+  String get refusalCounterInvoiceNothingDue =>
+      'Plus rien n\'est dû sur cette facture. Rien n\'a été encaissé.';
+
+  @override
+  String get refusalCounterInvoiceOther =>
+      'Cette facture n\'est pas de cette entreprise. Rien n\'a été encaissé.';
+
+  @override
   String get refusalCounterNotOpen =>
       'Ce ticket n\'est plus un brouillon ouvert, ou un ticket a déjà été émis pour la même vente.';
 
@@ -50961,10 +51008,64 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillOpReconcileTender => 'rapprochement d\'un paiement par carte';
 
   @override
+  String get tillOpSettleInvoice => 'encaissement d\'une facture';
+
+  @override
   String get tillOpSignFiscal => 'signature d\'un ticket fiscal';
 
   @override
   String get tillPayCash => 'Encaisser en espèces';
+
+  @override
+  String tillPayInvoiceAboveDue(String due) {
+    return 'C\'est plus que ce qui reste dû ($due).';
+  }
+
+  @override
+  String get tillPayInvoiceAmountBad => 'Saisissez le montant payé.';
+
+  @override
+  String get tillPayInvoiceAmountHelper =>
+      'Au plus ce qui reste dû ; le reste reste dû.';
+
+  @override
+  String get tillPayInvoiceChoose => 'Choisissez la facture.';
+
+  @override
+  String tillPayInvoiceDone(String number, String due) {
+    return 'Ticket $number. Reste dû : $due.';
+  }
+
+  @override
+  String get tillPayInvoiceIntro =>
+      'Le client paie une facture déjà émise. Ce n\'est pas une nouvelle vente : la facture est réglée de ce qui est payé, le reste reste dû.';
+
+  @override
+  String get tillPayInvoiceNone => 'Aucune facture n\'est encore due.';
+
+  @override
+  String get tillPayInvoiceOpen => 'Payer une facture';
+
+  @override
+  String tillPayInvoicePaid(String number) {
+    return 'Ticket $number. La facture est payée.';
+  }
+
+  @override
+  String tillPayInvoiceRow(String number, String customer, String due) {
+    return '$number · $customer · $due dû';
+  }
+
+  @override
+  String get tillPayInvoiceStart => 'Encaisser';
+
+  @override
+  String get tillPayInvoiceTender => 'Payé par';
+
+  @override
+  String tillPayInvoiceWaits(String number) {
+    return 'Ticket $number. Le paiement attend sa validation.';
+  }
 
   @override
   String tillPieceTwice(String code) {

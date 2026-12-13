@@ -7,7 +7,7 @@
 -- edited; a correction is a new receipt that cites the original; the same source finalizes once; the tables take
 -- no direct write; the versioned reader refuses a version it does not know. Rolled back.
 begin;
-select plan(32);
+select plan(33);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -59,19 +59,25 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
   (pg_temp.u(214), pg_temp.u(104), pg_temp.u(4), true, true, 'active');
 
 -- ── the registry ──
-select is((select count(*)::int from public.counter_country_operations), 32, 'the registry has 8 rows for each of the four countries');
+-- #4970 (1171): settle_invoice adds a row per country and case
+select is((select count(*)::int from public.counter_country_operations), 40, 'the registry has 10 rows for each of the four countries');
 select is((select string_agg(country_code, ',' order by country_code) from (select distinct country_code from public.counter_country_operations where outcome = 'supported') s), 'DE,ES,FR',
   'only FR, DE and ES have a supported operation: Italy has none');
 select is((select string_agg(country_code || ':' || operation || ':' || adapter, ',' order by operation, country_code) from public.counter_country_operations where outcome = 'supported' and regime <> 'none'),
   'DE:correct_receipt:fiskaly_sign_de_v2,FR:correct_receipt:isca_fr_v1,DE:issue_receipt:fiskaly_sign_de_v2,FR:issue_receipt:isca_fr_v1,DE:reconcile_tender:fiskaly_sign_de_v2,FR:reconcile_tender:isca_fr_v1,DE:sign_fiscal:fiskaly_sign_de_v2',
   'under a declared fiscal register only an adapter that signs or chains serves: Germany''s cloud TSE (1067; its corrections 1070) and France''s journal (#4371), nothing else');
 select is((select count(*)::int from public.counter_country_operations where outcome = 'supported' and (adapter is null or evidence = '')), 0, 'a supported row names its adapter and its evidence');
+select is((select count(*)::int from (select c.country_code, r.regime from (select distinct country_code from public.counter_country_operations) c
+                  cross join (values ('none'), ('register_required')) r(regime)
+                  where not exists (select 1 from public.counter_country_operations o where o.country_code = c.country_code
+                                      and o.regime = r.regime and o.operation = 'settle_invoice')) m), 0,
+  'every country states settle_invoice for each case: none missing (#4970)');
 select is((select count(*)::int from public.counter_country_operations where confirmed), 0, 'no row claims a confirmation no tax professional gave');
 
 -- ── readiness: the registry AND an implemented adapter ──
 select is((pg_temp.ready(1, 101)::jsonb ->> 'ready') || ' ' || (pg_temp.ready(1, 101)::jsonb ->> 'fiscal_obligation'), 'false register_required',
   'a business that has not declared otherwise is not ready: a fiscal register is assumed');
-select is((select count(*)::int from jsonb_array_elements(pg_temp.ready(1, 101)::jsonb -> 'operations') e where e ->> 'outcome' = 'unavailable'), 5, 'and every operation is unavailable, none refused silently');
+select is((select count(*)::int from jsonb_array_elements(pg_temp.ready(1, 101)::jsonb -> 'operations') e where e ->> 'outcome' = 'unavailable'), 6, 'and every operation is unavailable, none refused silently');
 insert into public.setting_values (scope, workspace_id, key, value) values
   ('workspace', pg_temp.u(101), 'counter.fiscal_obligation', '"none"'::jsonb), ('workspace', pg_temp.u(102), 'counter.fiscal_obligation', '"none"'::jsonb);
 select is((select e ->> 'registry_outcome' from jsonb_array_elements(pg_temp.ready(1, 101)::jsonb -> 'operations') e where e ->> 'operation' = 'issue_receipt'), 'supported',

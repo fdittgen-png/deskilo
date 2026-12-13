@@ -27,6 +27,9 @@ enum CounterOperation {
   signFiscal('sign_fiscal'),
   exportFiscal('export_fiscal'),
 
+  /// #4970 -- taking the payment of an invoice already issued.
+  settleInvoice('settle_invoice'),
+
   /// An operation a newer server names and this app does not know (#3730): shown as its own name, never needed to sell.
   unknown('');
 

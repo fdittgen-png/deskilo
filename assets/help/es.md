@@ -1675,7 +1675,7 @@ Usted quiere saber dónde está un ajuste antes de ponerse a buscarlo.
 
 1. Abra [Ajustes](app:/settings). Si su espacio los llama **Mi cuenta**, es la misma pantalla.
 2. Quédese en **Mis ajustes** para todo lo que le concierne a usted. Los propietarios y los administradores ven además **Gestionar espacio**, que contiene la configuración del espacio; los miembros que no administran nada no ven una segunda pestaña.
-3. Use los tres atajos bajo las pestañas para saltar: **Mi cuenta**, **Mi membresía**, **Avanzado**.
+3. En un teléfono, use los tres atajos bajo las pestañas para saltar: **Mi cuenta**, **Mi membresía**, **Avanzado**. En un ordenador, cada sección es una tarjeta de la página, una al lado de otra: su nombre, una línea sobre su situación (su nombre, su rol) y sus entradas.
 4. Abra **Volver a Yo** para regresar a su página Yo.
 
 **Conviene saber**
@@ -3502,6 +3502,26 @@ Para venderlo **Por precio**, pulse esa opción y escriba el **Importe pedido**,
 #### Cobrar en efectivo
 
 **Cobrar en efectivo** pide el **Efectivo entregado**; los billetes propuestos se calculan a partir de la moneda, e **Importe exacto** toma el total. Un importe menor que el total se rechaza antes de enviar nada. La caja indica entonces el cambio a devolver, y **Siguiente cliente** abre una cesta vacía. Cuando el pago con tarjeta está configurado, **Cobrar con tarjeta** paga la misma cesta con tarjeta.
+
+### Pagar una factura
+
+**Público:** Administrador/a · Propietario
+
+Un cliente paga en la caja una factura ya emitida. No es una venta nueva: la factura se salda por lo pagado.
+
+**Pasos**
+
+1. En **Caja**, toque **Pagar una factura**.
+2. Elija la **Factura**: la caja lista las pendientes, del cliente de la venta si se ha indicado.
+3. Escriba el **Importe** pagado, como máximo lo pendiente, y elija **Pagado con**.
+4. Toque **Cobrar**: la caja indica el recibo y lo que sigue pendiente.
+
+**Conviene saber**
+
+- Un pago es un recibo propio y no suma ventas: el cierre del día lo cuenta en el cajón, no en las ventas.
+- Cada pago parcial tiene su propio recibo; la factura queda pagada cuando alcanzan lo debido.
+- Un pago en efectivo se confirma en el acto; uno de otro modo espera su validación, como cualquier pago.
+- Todavía no en Francia ni en Alemania: la caja lo indica y no se cobra nada.
 
 ### Imprimir el tique y abrir el cajón
 

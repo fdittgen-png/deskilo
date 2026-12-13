@@ -9887,6 +9887,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoExamplesTitle => 'Or start with an example';
 
   @override
+  String get demoNameBakeryCounter => 'Bakery counter';
+
+  @override
+  String get demoNameBoardroom => 'Boardroom';
+
+  @override
+  String get demoNameFirstFloor => 'First floor';
+
+  @override
+  String get demoNameFrontCounter => 'Front counter';
+
+  @override
+  String get demoNameGroundFloor => 'Ground floor';
+
+  @override
+  String get demoNameMainRoom => 'Main room';
+
+  @override
+  String get demoNameMarketStall => 'Market stall';
+
+  @override
+  String get demoNameParking => 'Parking';
+
+  @override
+  String get demoNameWindowDesk => 'Window desk';
+
+  @override
   String get demoNewVersion =>
       'A new version of DesKilo was published since this page opened. Reload the page to open the demo.';
 
@@ -34380,6 +34407,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Goods cannot be sold or taken back here: the goods ledger is off, or there is no place to take them from or put them back.';
 
   @override
+  String get refusalCounterInvoiceAboveDue =>
+      'The amount is more than what is still due on this invoice. Nothing was taken.';
+
+  @override
+  String get refusalCounterInvoiceClosed =>
+      'This invoice is cancelled, or settled by another invoice. Nothing was taken.';
+
+  @override
+  String get refusalCounterInvoiceCurrency =>
+      'This invoice is in another currency than the till\'s. Nothing was taken.';
+
+  @override
+  String get refusalCounterInvoiceNothingDue =>
+      'Nothing is due on this invoice any more. Nothing was taken.';
+
+  @override
+  String get refusalCounterInvoiceOther =>
+      'This invoice is not one of this business. Nothing was taken.';
+
+  @override
   String get refusalCounterNotOpen =>
       'This receipt is no longer an open draft, or a receipt was already issued for the same sale.';
 
@@ -50328,10 +50375,64 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillOpReconcileTender => 'reconciling a card payment';
 
   @override
+  String get tillOpSettleInvoice => 'taking the payment of an invoice';
+
+  @override
   String get tillOpSignFiscal => 'signing a fiscal receipt';
 
   @override
   String get tillPayCash => 'Take cash';
+
+  @override
+  String tillPayInvoiceAboveDue(String due) {
+    return 'That is more than what is still due ($due).';
+  }
+
+  @override
+  String get tillPayInvoiceAmountBad => 'Type the amount paid.';
+
+  @override
+  String get tillPayInvoiceAmountHelper =>
+      'At most what is still due; the rest stays due.';
+
+  @override
+  String get tillPayInvoiceChoose => 'Choose the invoice.';
+
+  @override
+  String tillPayInvoiceDone(String number, String due) {
+    return 'Receipt $number. Still due: $due.';
+  }
+
+  @override
+  String get tillPayInvoiceIntro =>
+      'The customer pays an invoice already issued. It is no new sale: the invoice is settled by what is paid, the rest stays due.';
+
+  @override
+  String get tillPayInvoiceNone => 'No invoice is still due.';
+
+  @override
+  String get tillPayInvoiceOpen => 'Pay an invoice';
+
+  @override
+  String tillPayInvoicePaid(String number) {
+    return 'Receipt $number. The invoice is paid.';
+  }
+
+  @override
+  String tillPayInvoiceRow(String number, String customer, String due) {
+    return '$number · $customer · $due due';
+  }
+
+  @override
+  String get tillPayInvoiceStart => 'Take the payment';
+
+  @override
+  String get tillPayInvoiceTender => 'Paid by';
+
+  @override
+  String tillPayInvoiceWaits(String number) {
+    return 'Receipt $number. The payment waits for its validation.';
+  }
 
   @override
   String tillPieceTwice(String code) {

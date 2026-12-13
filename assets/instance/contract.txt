@@ -523,7 +523,7 @@ constraint counter_country_operations.counter_country_operations_check1 CHECK ((
 constraint counter_country_operations.counter_country_operations_country_code_check CHECK ((country_code ~ '^[A-Z]{2}$'::text))
 constraint counter_country_operations.counter_country_operations_country_code_operation_regime_key UNIQUE (country_code, operation, regime)
 constraint counter_country_operations.counter_country_operations_evidence_check CHECK ((btrim(evidence) <> ''::text))
-constraint counter_country_operations.counter_country_operations_operation_check CHECK ((operation = ANY (ARRAY['issue_receipt'::text, 'correct_receipt'::text, 'reconcile_tender'::text, 'sign_fiscal'::text, 'export_fiscal'::text])))
+constraint counter_country_operations.counter_country_operations_operation_check CHECK ((operation = ANY (ARRAY['issue_receipt'::text, 'correct_receipt'::text, 'reconcile_tender'::text, 'sign_fiscal'::text, 'export_fiscal'::text, 'settle_invoice'::text])))
 constraint counter_country_operations.counter_country_operations_outcome_check CHECK ((outcome = ANY (ARRAY['supported'::text, 'unavailable'::text])))
 constraint counter_country_operations.counter_country_operations_pkey PRIMARY KEY (id)
 constraint counter_country_operations.counter_country_operations_regime_check CHECK ((regime = ANY (ARRAY['none'::text, 'register_required'::text])))
@@ -619,10 +619,10 @@ constraint counter_receipt_lines.counter_receipt_lines_workspace_id_variant_id_f
 constraint counter_receipt_lines.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint counter_receipt_lines.system_company_present CHECK ((company_id IS NOT NULL))
 constraint counter_receipts.counter_receipts_check CHECK (((state = 'finalized'::text) = ((number IS NOT NULL) AND (frozen IS NOT NULL) AND (finalized_at IS NOT NULL) AND (operation_id IS NOT NULL))))
-constraint counter_receipts.counter_receipts_check1 CHECK (((kind = 'correction'::text) = (corrects_receipt_id IS NOT NULL)))
+constraint counter_receipts.counter_receipts_corrects_check CHECK ((((kind <> 'correction'::text) OR (corrects_receipt_id IS NOT NULL)) AND ((kind <> 'sale'::text) OR (corrects_receipt_id IS NULL))))
 constraint counter_receipts.counter_receipts_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
 constraint counter_receipts.counter_receipts_fiscal_assumption_check CHECK (((fiscal_assumption IS NULL) OR (fiscal_assumption = ANY (ARRAY['none'::text, 'register_required'::text]))))
-constraint counter_receipts.counter_receipts_kind_check CHECK ((kind = ANY (ARRAY['sale'::text, 'correction'::text])))
+constraint counter_receipts.counter_receipts_kind_check CHECK ((kind = ANY (ARRAY['sale'::text, 'correction'::text, 'payment'::text])))
 constraint counter_receipts.counter_receipts_operation_id_fkey FOREIGN KEY (operation_id) REFERENCES counter_country_operations(id)
 constraint counter_receipts.counter_receipts_pkey PRIMARY KEY (id)
 constraint counter_receipts.counter_receipts_price_basis_check CHECK ((price_basis = ANY (ARRAY['gross'::text, 'net'::text])))
@@ -4266,6 +4266,8 @@ routine public.counter_finance_actor(p_workspace_id uuid) -> uuid | function | d
 routine public.counter_frozen_guard() -> trigger | function | invoker | volatile | exec:service_role | body:6bd781500980
 routine public.counter_goods_parts(p_workspace_id uuid, p_item_id uuid, p_variant_id uuid, p_from uuid, p_quantity text, p_unit text, p_input jsonb, p_taken jsonb, p_below boolean) -> jsonb | function | definer | stable | exec:service_role | body:52598915243d
 routine public.counter_goods_return_v1(p_workspace_id uuid, p_request_id uuid, p_correction_id uuid, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9db1a025103b
+routine public.counter_invoice_part_confirm(p_event_id uuid, p_member_id uuid) -> void | function | definer | volatile | exec:service_role | body:ef2ef0133ea0
+routine public.counter_invoice_payment_v1(p_workspace_id uuid, p_request_id uuid, p_till_session_id uuid, p_invoice_id uuid, p_amount_minor bigint, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5efe362876c2
 routine public.counter_item_lots_v1(p_workspace_id uuid, p_item_id uuid, p_till_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0e5d55f1597e
 routine public.counter_journal_append(p_workspace_id uuid, p_stream text, p_kind text, p_ref_id uuid, p_body jsonb) -> counter_journal_entries | function | definer | volatile | exec:service_role | body:3693ac39dd41
 routine public.counter_journal_archive_v1(p_workspace_id uuid, p_close_entry_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9bbf483d67bf
@@ -4297,6 +4299,8 @@ routine public.counter_offline_sync_v1(p_workspace_id uuid, p_session_id uuid, p
 routine public.counter_open_session(p_workspace_id uuid, p_till text) -> uuid | function | definer | volatile | exec:service_role | body:3fb1d7861f42
 routine public.counter_operation_row(p_workspace_id uuid, p_operation text) -> counter_country_operations | function | definer | stable | exec:service_role | body:59a85833376f
 routine public.counter_operation_state(p_workspace_id uuid, p_operation text) -> text | function | definer | stable | exec:service_role | body:b59b96f02cf4
+routine public.counter_payment_session(p_workspace_id uuid, p_session_id uuid) -> counter_till_sessions | function | definer | volatile | exec:service_role | body:7b590dc4a6b3
+routine public.counter_payment_tenders(p_tenders jsonb, p_amount bigint) -> void | function | invoker | immutable | exec:service_role | body:73a3b5167517
 routine public.counter_period_close_v1(p_workspace_id uuid, p_request_id uuid, p_kind text, p_period text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:af581a5b75bf
 routine public.counter_quantity_for_amount(p_unit_minor numeric, p_asked_minor bigint) -> text | function | invoker | immutable | exec:authenticated,service_role | body:6fb9761805af
 routine public.counter_readiness_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:66e46be1f7e7
@@ -4313,9 +4317,10 @@ routine public.counter_require_operation(p_workspace_id uuid, p_operation text) 
 routine public.counter_selling_place(p_workspace_id uuid, p_till_id uuid) -> uuid | function | definer | stable | exec:service_role | body:0b8c8a80ff7b
 routine public.counter_selling_place_ok(p_workspace_id uuid, p_place_id uuid) -> boolean | function | definer | stable | exec:service_role | body:a0fec05f7ce4
 routine public.counter_selling_places_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d0103416b782
-routine public.counter_session_cash(p_session_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:57d24e3a0822
+routine public.counter_session_cash(p_session_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:a793b62d3eb2
 routine public.counter_session_close_v1(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_counted_minor bigint, p_denominations jsonb, p_difference_reason text, p_banked_minor bigint) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ce6c06a827f1
 routine public.counter_session_expected_v1(p_workspace_id uuid, p_session_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:41c554e70aa8
+routine public.counter_session_invoice_cash(p_session_id uuid) -> bigint | function | definer | stable | exec:service_role | body:df275406a4ed
 routine public.counter_session_open_v1(p_workspace_id uuid, p_request_id uuid, p_till_id uuid, p_float_minor bigint, p_denominations jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8683106a6db7
 routine public.counter_tender_reconcile_v1(p_workspace_id uuid, p_request_id uuid, p_tender_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:405814ff2609
 routine public.counter_tender_request_v1(p_workspace_id uuid, p_request_id uuid, p_receipt_id uuid, p_kind text, p_amount_minor bigint) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7abb8d7623ef

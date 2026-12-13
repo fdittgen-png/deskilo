@@ -9953,6 +9953,33 @@ class AppLocalizationsIt extends AppLocalizations {
   String get demoExamplesTitle => 'Oppure inizi con un esempio';
 
   @override
+  String get demoNameBakeryCounter => 'Banco della panetteria';
+
+  @override
+  String get demoNameBoardroom => 'Sala riunioni';
+
+  @override
+  String get demoNameFirstFloor => 'Primo piano';
+
+  @override
+  String get demoNameFrontCounter => 'Bancone';
+
+  @override
+  String get demoNameGroundFloor => 'Piano terra';
+
+  @override
+  String get demoNameMainRoom => 'Sala principale';
+
+  @override
+  String get demoNameMarketStall => 'Banco del mercato';
+
+  @override
+  String get demoNameParking => 'Parcheggio';
+
+  @override
+  String get demoNameWindowDesk => 'Postazione alla finestra';
+
+  @override
   String get demoNewVersion =>
       'Da quando questa pagina è stata aperta è stata pubblicata una nuova versione di DesKilo. Ricarichi la pagina per aprire la demo.';
 
@@ -34676,6 +34703,26 @@ class AppLocalizationsIt extends AppLocalizations {
       'Qui le merci non si possono vendere né riprendere: il registro delle merci è spento, oppure non c\'è un luogo da cui prenderle o in cui rimetterle.';
 
   @override
+  String get refusalCounterInvoiceAboveDue =>
+      'L\'importo supera quanto ancora dovuto su questa fattura. Non è stato incassato nulla.';
+
+  @override
+  String get refusalCounterInvoiceClosed =>
+      'Questa fattura è annullata o saldata da un\'altra fattura. Non è stato incassato nulla.';
+
+  @override
+  String get refusalCounterInvoiceCurrency =>
+      'Questa fattura è in un\'altra valuta rispetto alla cassa. Non è stato incassato nulla.';
+
+  @override
+  String get refusalCounterInvoiceNothingDue =>
+      'Su questa fattura non è più dovuto nulla. Non è stato incassato nulla.';
+
+  @override
+  String get refusalCounterInvoiceOther =>
+      'Questa fattura non è di questa attività. Non è stato incassato nulla.';
+
+  @override
   String get refusalCounterNotOpen =>
       'Questo scontrino non è più una bozza aperta, oppure per la stessa vendita ne è già stato emesso uno.';
 
@@ -50799,10 +50846,64 @@ class AppLocalizationsIt extends AppLocalizations {
       'riconciliazione di un pagamento con carta';
 
   @override
+  String get tillOpSettleInvoice => 'incasso di una fattura';
+
+  @override
   String get tillOpSignFiscal => 'firma di uno scontrino fiscale';
 
   @override
   String get tillPayCash => 'Incassare in contanti';
+
+  @override
+  String tillPayInvoiceAboveDue(String due) {
+    return 'È più di quanto ancora dovuto ($due).';
+  }
+
+  @override
+  String get tillPayInvoiceAmountBad => 'Inserisca l\'importo pagato.';
+
+  @override
+  String get tillPayInvoiceAmountHelper =>
+      'Al massimo quanto ancora dovuto; il resto resta dovuto.';
+
+  @override
+  String get tillPayInvoiceChoose => 'Scelga la fattura.';
+
+  @override
+  String tillPayInvoiceDone(String number, String due) {
+    return 'Scontrino $number. Ancora dovuto: $due.';
+  }
+
+  @override
+  String get tillPayInvoiceIntro =>
+      'Il cliente paga una fattura già emessa. Non è una nuova vendita: la fattura viene saldata per quanto pagato, il resto resta dovuto.';
+
+  @override
+  String get tillPayInvoiceNone => 'Nessuna fattura è ancora dovuta.';
+
+  @override
+  String get tillPayInvoiceOpen => 'Pagare una fattura';
+
+  @override
+  String tillPayInvoicePaid(String number) {
+    return 'Scontrino $number. La fattura è pagata.';
+  }
+
+  @override
+  String tillPayInvoiceRow(String number, String customer, String due) {
+    return '$number · $customer · $due dovuto';
+  }
+
+  @override
+  String get tillPayInvoiceStart => 'Incassare';
+
+  @override
+  String get tillPayInvoiceTender => 'Pagato con';
+
+  @override
+  String tillPayInvoiceWaits(String number) {
+    return 'Scontrino $number. Il pagamento attende la convalida.';
+  }
 
   @override
   String tillPieceTwice(String code) {
