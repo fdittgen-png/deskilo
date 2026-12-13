@@ -21,10 +21,6 @@ const _notGuardedYet = <String, String>{
   '/money/catalogue': '#4718 a read-only list by kind: use_catalogue_test renders it at phone and desk widths; joins the guards with P2b',
   '/businesses': '#4621 a card per business: businesses_summary_page_test renders it at phone and desk widths',
   '/app-update': '#3726 a notice with one way out, shown only when the installation refuses this app: test/app/app_floor_gate_test.dart draws it; it needs an installation floor above the app to open in a desk guard',
-  '/stock/where/:itemId': '#4434 the places of an item, the road, the documents and the pieces: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
-  '/stock/counts': '#4172 a list of cards: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
-  '/stock/reorder': '#4294 two lists of rows and cards: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
-  '/stock/value': '#4173 a total, a list of unpriced goods and a list of priced goods: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
   '/sessions/rooms': '#3630 a list and a sheet: its widget tests render it at desk width, the practitioners at phone width; joins the guards with the sessions guard (S2)',
   '/sessions/products': '#3633 a list and a sheet: session_products_screen_test renders it at desk width and on a phone; joins the guards with the sessions guard (S2)',
   '/sessions/practitioners': '#3630 a list and a sheet: its widget tests render it at phone width, the rooms at desk width; joins the guards with the sessions guard (S2)',
@@ -35,12 +31,6 @@ const _notGuardedYet = <String, String>{
   '/sessions/roster/:sessionId': '#3635 a list of people with their actions: session_roster_screen_test renders it at phone and tablet widths',
   '/sessions/held': '#3633 a list: session_holdings_screen_test renders it at desk width and on a phone; joins the guards with the sessions guard (S2)',
   '/settings/devices': '#4466 a form: its widget tests measure it at phone and desk widths; joins the guards with the till guard',
-  '/stock/units': '#4435 a list and sheets: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
-  '/stock/expiry': '#4431 a filter form and a list of rows: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
-  '/stock/groups': '#4361 a list of groups and a sheet: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
-  '/stock/cycle-counts': '#4295 tabs of lists and a plan sheet: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
-  '/stock/cycle-counts/:taskId': '#4295 a list of lines and two sheets: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
-  '/stock/transfers': '#4170 a list of cards: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
   // A record at its address under a guarded list.
   // The purchase orders: guarded by their own leaf.
   // Each had two causes, fixed on two branches (#3946 its Tab order, #3947
