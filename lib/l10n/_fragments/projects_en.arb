@@ -40,10 +40,6 @@
   "@projectsGone": {
     "description": "Shown on a project's page when the project it names is not among the business's projects."
   },
-  "projectsColCategory": "Category",
-  "@projectsColCategory": {
-    "description": "Column of the projects table: the service category a project is filed under."
-  },
   "projectsColPeriod": "Period",
   "@projectsColPeriod": {
     "description": "Column of the projects table: the project's start and end."

@@ -190,6 +190,7 @@ String _valueLabel(AppLocalizations l10n, String value) => switch (RecorderValue
   RecorderValue.decision => l10n.taskRecorderValueDecision,
   RecorderValue.payment => l10n.taskRecorderValuePayment,
   RecorderValue.invoice => l10n.taskRecorderValueInvoice,
+  RecorderValue.project => l10n.projectsKindProject,
   RecorderValue.accept => l10n.taskRecorderValueAccept,
   RecorderValue.decline => l10n.taskRecorderValueDecline,
   RecorderValue.owner => l10n.taskRecorderValueRoleOwner,

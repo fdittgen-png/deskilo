@@ -32016,9 +32016,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsChooseSupplier => 'Wählen Sie einen Lieferanten';
 
   @override
-  String get projectsColCategory => 'Kategorie';
-
-  @override
   String get projectsColPeriod => 'Zeitraum';
 
   @override

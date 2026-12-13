@@ -50323,12 +50323,6 @@ abstract class AppLocalizations {
   /// **'Select a supplier'**
   String get projectsChooseSupplier;
 
-  /// Column of the projects table: the service category a project is filed under.
-  ///
-  /// In en, this message translates to:
-  /// **'Category'**
-  String get projectsColCategory;
-
   /// Column of the projects table: the project's start and end.
   ///
   /// In en, this message translates to:

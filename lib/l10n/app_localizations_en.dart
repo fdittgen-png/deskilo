@@ -31689,9 +31689,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsChooseSupplier => 'Select a supplier';
 
   @override
-  String get projectsColCategory => 'Category';
-
-  @override
   String get projectsColPeriod => 'Period';
 
   @override

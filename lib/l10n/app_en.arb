@@ -41608,10 +41608,6 @@
   "@projectsChooseSupplier": {
     "description": "Shown under the supplier picker of a purchase or partner when none is chosen."
   },
-  "projectsColCategory": "Category",
-  "@projectsColCategory": {
-    "description": "Column of the projects table: the service category a project is filed under."
-  },
   "projectsColPeriod": "Period",
   "@projectsColPeriod": {
     "description": "Column of the projects table: the project's start and end."

@@ -9995,7 +9995,6 @@ Map<String, _Getter> _part19() => {
   'privacyOutcomeRemoved': (l) => l.privacyOutcomeRemoved,
   'privacyRecordsRetiredSection': (l) => l.privacyRecordsRetiredSection,
   'privacySpaceNotice': (l) => l.privacySpaceNotice,
-  'projectsColCategory': (l) => l.projectsColCategory,
   'publicHolidaysLocked': (l) => l.publicHolidaysLocked,
   'purchaseApprovalFxUnavailable': (l) => l.purchaseApprovalFxUnavailable,
   'purchaseLinkInboxFailed': (l) => l.purchaseLinkInboxFailed,

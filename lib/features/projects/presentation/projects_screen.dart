@@ -202,7 +202,7 @@ class _ProjectsTable extends StatelessWidget {
         ),
         RecordColumn(
           id: 'category',
-          label: l10n.projectsColCategory,
+          label: l10n.servicesCategory,
           flex: 3,
           sortKey: (p) => projectCategoryText(l10n, p).toLowerCase(),
           cell: (_, p) => Text(projectCategoryText(l10n, p), overflow: TextOverflow.ellipsis),

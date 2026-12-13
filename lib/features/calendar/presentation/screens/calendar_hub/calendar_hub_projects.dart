@@ -21,5 +21,8 @@ import '../../../../../core/calendar/calendar_projects.dart';
   if (projects == null || !projects.offered(ref)) return none;
   if (kinds != null && !kinds.contains(CalendarKind.project)) return none;
   final read = projects.items(ref, query.from, query.to, memberId: memberId);
-  return (items: read.value ?? const [], error: read.hasError && !read.hasValue ? read.error : null);
+  // a failed read is said (the hub's banner, with Try again), never an empty section; still reading shows none yet
+  if (read.hasValue) return (items: read.requireValue, error: null);
+  if (read.hasError) return (items: const <CalendarItem>[], error: read.error);
+  return none;
 }

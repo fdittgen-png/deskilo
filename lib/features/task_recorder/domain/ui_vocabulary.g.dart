@@ -15590,7 +15590,6 @@ const Set<String> uiLabelKeys = {
   'projectsChooseProject',
   'projectsChooseStart',
   'projectsChooseSupplier',
-  'projectsColCategory',
   'projectsColPeriod',
   'projectsContactsPartial',
   'projectsCreateBothDrafts',

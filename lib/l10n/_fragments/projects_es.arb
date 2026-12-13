@@ -8,7 +8,6 @@
   "projectsScheduleEvent": "Programar evento",
   "projectsEmpty": "Todavía no hay proyectos.",
   "projectsGone": "Este proyecto ya no existe.",
-  "projectsColCategory": "Categoría",
   "projectsColPeriod": "Periodo",
   "projectsListLine": "{category} · {customer} · {starts} → {ends}",
   "projectsHeaderLine": "{customer} · {category} · {starts} → {ends}",
