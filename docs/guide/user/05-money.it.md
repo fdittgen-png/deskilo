@@ -744,6 +744,8 @@ Un profilo di pagamento dice quando scade una fattura o una fattura del fornitor
 
 Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatto di acquisto preferito. Porta anche quanto concordato una volta: la valuta dei suoi ordini, i giorni di scadenza delle sue fatture e i giorni di consegna dei suoi ordini.
 
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-order) · Willow Yoga ordina dodici tappetini. Confronta l’acquisto del centro con la vendita del fornitore, che non ha bisogno dei dati degli allievi.
+
 **Passaggi**
 
 1. Aprire **Acquisti**, poi **Fornitori**, e toccare **Contatti** su un fornitore.
@@ -828,6 +830,8 @@ Quando un cliente a cui emette fattura è un'azienda che usa anch'essa l'app, pu
 **Destinatari:** Amministratore · Proprietario
 
 Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un risultato concordato) e vuole fatturarlo subito, senza prenotazione, abbonamento o mese alle spalle. Servono il diritto di emettere fatture e la funzione **Fatture singole**.
+
+[Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-invoice) · Sam fattura una lezione a Willow Yoga. Confronta la fattura di vendita di Sam con la fattura di acquisto registrata dal centro.
 
 **Passaggi**
 

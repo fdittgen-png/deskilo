@@ -261,5 +261,26 @@ c.onpointerup=e=>{
 }
 
 window.onresize=()=>{if(!$('#story').hidden)draw()}
+// Guide links accept only the documented languages and lesson IDs.
+const lessons = {"overview": ["start.what-is", "map", 0], "calendar": ["me.calendar", "step", 2], "desk": ["reserve.book", "role", 3], "class": ["sessions.booking", "step", 1], "access": ["roles.matrix", "role", 2], "order": ["money.supplier.contacts", "step", 3], "invoice": ["money.invoices.standalone", "step", 4]}
+const backLabels = {"en": "Back to the guide", "fr": "Retour au guide", "de": "Zurück zum Handbuch", "es": "Volver a la guía", "it": "Torna alla guida"}
+function openGuideExample(){
+ const value=new URLSearchParams(location.search).get('guide') || ''
+ const match=/^(en|fr|de|es|it)-([a-z]+)$/.exec(value)
+ if(!match || !Object.hasOwn(lessons,match[2]))return
+ const [,language,topic]=match
+ const [anchor,mode,index]=lessons[topic]
+ const back=document.querySelector('header a')
+ back.textContent='← '+backLabels[language]
+ back.lang=language
+ back.href='https://fdittgen-png.github.io/deskilo/guide/'+language+'.html#user.'+anchor
+ if(mode==='role')enter(index)
+ if(mode==='step'){
+  $('#home').hidden=true
+  $('#story').hidden=false
+  show(index)
+ }
+}
+openGuideExample()
 requestAnimationFrame(frame)
 </script></html>
