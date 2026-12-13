@@ -52,4 +52,4 @@ end $$;
 revoke execute on function public.class_feed_v1(uuid,int,uuid) from public, anon;
 grant execute on function public.class_feed_v1(uuid,int,uuid) to authenticated;
 
-select public.set_deskilo_schema_version(1170);
+select public.set_deskilo_schema_version(1169);
