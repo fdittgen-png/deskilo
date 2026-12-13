@@ -781,6 +781,8 @@ Lleva lo que su negocio vende para pagar sus sesiones: un bono de varias sesione
 
 Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lista de espera de una clase completa y cancela.
 
+[Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-class) · Léa reserva una de las doce plazas. Compara su confirmación personal con las once plazas que aún puede ofrecer el estudio.
+
 **Pasos**
 
 1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Un profesional solo se nombra si aceptó mostrarse.
@@ -1226,6 +1228,8 @@ Seleccione **Equipamiento** y **Accesibilidad** solo para datos que pueda confir
 **Público:** Propietario · Copropietario
 
 Usted quiere decidir qué permisos tiene cada rol. **Roles** muestra una tarjeta por rol con una marca por cada permiso que tiene.
+
+[Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-access) · Sam puede dar clase sin acceder a las cuentas del estudio. Compara ese rol con el espacio de trabajo de su propio negocio.
 
 <p><img src="images/user-roles-matrix.es.jpg" width="280"></p>
 

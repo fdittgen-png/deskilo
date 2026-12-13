@@ -209,6 +209,8 @@ Vous voulez savoir quels jours ont de la place. La vue **Mois** compte les place
 
 Vous voulez une place pour un jour et une heure donnés. Depuis le plan, quelques touches suffisent : le jour, l'heure, la place et une confirmation.
 
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-desk) · Voyez la réservation du bureau 14 par Sam du côté de North Desk. La liste des élèves de Willow Yoga reste privée.
+
 **Étapes**
 
 1. Ouvrez [Réserver](app:/reserve) et choisissez le jour et l'heure, comme décrit dans [Choisir le jour et l'heure](help:user.reserve.when).

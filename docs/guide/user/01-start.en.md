@@ -25,6 +25,8 @@ In this chapter:
 
 You want to know what the app is for and what you may do in it. A workspace represents a business, not necessarily a building. A grocery store, freelancer, yoga studio, language school or coworking operator selects the processes it needs. A small organization may have sites in different countries. **Me** connects your personal activities across businesses: for example, an independent teacher may run a business, teach for a studio and rent a coworking desk. Business records and permissions remain separate.
 
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-overview) · Explore Willow Yoga. Select Sam to see a personal calendar, then Willow Yoga to see the studio’s responsibilities.
+
 <p><img src="images/user-start-what-is.en.jpg" width="280"></p>
 
 Inside a space, what you may do depends on your role. Roles add up: everyone is a member, and the others come on top.
@@ -318,6 +320,8 @@ You belong to several spaces and want your own order. Hearts, groups, stars and 
 **Audience:** Everyone
 
 One calendar holds the dates of every business you are connected to: your bookings and the classes you attend or teach, the requests you are waiting on and the decisions taken on them, and the invoices and reminders a business sent you even where you are not a member. It is always there. If you do not use it, hide it for yourself in **Me** → **Preferences**: the same place hides **Shared meetings**, **Calendar export and subscription**, **Discover** and **Messages**. A hidden function leaves your menu and pages on every device, and comes back as it was when you show it again. **Home**, your spaces and **My data**, where the invoices you received are, always stay.
+
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-calendar) · Sam books a desk at 09:00 and teaches yoga at 18:00. Compare Sam’s calendar with the reservation North Desk sees.
 
 **Steps**
 

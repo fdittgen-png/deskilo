@@ -781,6 +781,8 @@ You keep what your business sells to pay for its sessions: a pass of a number of
 
 You book a place in the business's classes of the next two weeks, join the waiting list of a full class, and cancel.
 
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-class) · Léa books one of twelve places. Compare her confirmation in Me Space with the eleven places still available to the studio.
+
 **Steps**
 
 1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown.
@@ -1226,6 +1228,8 @@ Choose **Facilities** and **Accessibility** only for facts you can confirm. Leav
 **Audience:** Owner · Co-owner
 
 You want to decide which permissions each role holds. **Roles** shows one card per role with a tick for every permission it holds.
+
+[Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-access) · Sam can teach a class without seeing the studio’s accounts. Compare the teaching role with Sam’s separate freelance workspace.
 
 <p><img src="images/user-roles-matrix.en.jpg" width="280"></p>
 

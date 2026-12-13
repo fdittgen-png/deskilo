@@ -25,6 +25,8 @@ Dans ce chapitre :
 
 Vous voulez savoir à quoi sert l'application et ce que vous pouvez y faire. DesKilo répond à trois questions de tous les jours dans un espace partagé : où puis-je travailler, que dois-je, et qui doit valider ceci. Autour des espaces se trouve **Moi**, votre propre compte, qui vous suit dans chaque espace dont vous faites partie.
 
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-overview) · Explorez le studio Willow Yoga. Sélectionnez Sam pour voir son agenda personnel, puis Willow Yoga pour découvrir ce que gère le studio.
+
 <p><img src="images/user-start-what-is.fr.jpg" width="280"></p>
 
 Dans un espace, ce que vous pouvez faire dépend de votre rôle. Les rôles s'additionnent : tout le monde est membre, et les autres viennent en plus.
@@ -318,6 +320,8 @@ Vous appartenez à plusieurs espaces et voulez votre propre ordre. Les cœurs, l
 **Public:** Tout le monde
 
 Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes lié : vos réservations et les cours que vous suivez ou donnez, les demandes en attente et les décisions prises, et les factures et relances qu'une entreprise vous a envoyées, même si vous n'en êtes pas membre. Il est toujours là. Si vous ne l'utilisez pas, masquez-le pour vous-même dans **Moi** → **Préférences** : au même endroit se masquent **Réunions partagées**, **Export et abonnement de l'agenda**, **Découvrir** et **Messages**. Une fonction masquée quitte votre menu et vos pages sur tous vos appareils, et revient telle quelle quand vous l'affichez à nouveau. L'**Accueil**, vos espaces et **Mes données**, où se trouvent les factures reçues, restent toujours là.
+
+[Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-calendar) · Sam réserve un bureau à 9 h et donne un cours de yoga à 18 h. Comparez son agenda avec la réservation visible chez North Desk.
 
 **Étapes**
 
