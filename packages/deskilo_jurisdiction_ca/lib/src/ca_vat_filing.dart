@@ -45,6 +45,9 @@ class CaVatFilingContribution extends VatFilingContribution {
   Set<String> get legalIdentityFields => const {'canadaTax'};
 
   @override
+  String get returnCurrency => 'CAD'; // #4938
+
+  @override
   Set<FilingSource> get requiredSources => const {
     FilingSource.declaration,
     FilingSource.party,

@@ -6,6 +6,7 @@ import '../../../core/backend/context_client_providers.dart';
 import '../../../core/backend/personal_home_providers.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../application/directory_actions.dart';
+import '../application/place_at_address.dart';
 import '../data/supabase_account_contact_repository.dart';
 import '../data/supabase_directory_participant_repository.dart';
 import '../data/supabase_public_discovery_repository.dart';
@@ -77,6 +78,12 @@ Future<PublicWorkspace?> publicWorkspaceDetail(
 ) => ref
     .watch(publicDiscoveryRepositoryProvider)
     .detail(PublicWorkspace(id, source, key, const {}));
+/// #4992 -- the place an address names (its source and id): found, no longer listed, or on a source the directory no
+/// longer names. The address carries no key; the source's is found among the directory's sources.
+@riverpod
+Future<PlaceAtAddress> placeAtAddress(Ref ref, String source, String id) =>
+    readPlaceAtAddress(ref.watch(publicDiscoveryRepositoryProvider), source, id);
+
 @riverpod
 AccountContactRepository accountContactRepository(
   Ref ref, {

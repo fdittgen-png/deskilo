@@ -2680,12 +2680,13 @@
 </table>
 <h4 class="lbl lbl-steps">Étapes</h4>
 <ol>
-<li>Ouvrez <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/number-sequences">Séquences de numérotation</a> et réglez le préfixe, le suffixe, la partie date, les chiffres et la remise à zéro pour chaque journal (factures, avoirs, déclarations de TVA, membres, paiements). L'écran demande la fonction <strong>Séquences de numérotation</strong>.</li>
+<li>Ouvrez <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/settings/number-sequences">Séquences de numérotation</a> et réglez le préfixe, le suffixe, la partie date, les chiffres et la remise à zéro pour chaque journal (factures, avoirs, déclarations de TVA, membres, paiements, et, quand l'entreprise en établit, devis et commandes clients). L'écran demande la fonction <strong>Séquences de numérotation</strong>.</li>
 <li>Montrez le résultat à votre expert-comptable avant la première facture.</li>
 <li>Choisissez le pays, la devise et le fuseau horaire dans <a href="fr.html#user.workspace.settings.country">Réglages de l'espace</a> avant que quiconque réserve.</li>
 </ol>
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
+<li>Un devis et une commande client prennent leur numéro dans leur propre série (QUO-, ORD- par défaut) dès leur création : un brouillon l'affiche déjà, et l'envoi ou la confirmation le garde. Les deux séries sont listées tant que <strong>Devis clients</strong> et <strong>Commandes clients</strong> sont activées.</li>
 <li>Les numéros ne sont pas gaspillés : un document dont l'émission échoue n'en prend aucun.</li>
 <li>Les deux états d'un espace, test et production, existent pour que rien de tout cela ne soit essayé pour de vrai ; voir <a href="#une-r%C3%A9p%C3%A9tition-sans-risque-dans-un-espace-de-test">une répétition sans risque</a>.</li>
 </ul>
@@ -3787,8 +3788,8 @@
 <h4 class="lbl lbl-steps">Étapes</h4>
 <ol>
 <li>Sur l'écran de connexion, touchez <strong>Explorer l'espace de démonstration</strong>, puis <strong>Commencer</strong>. Si vous êtes déjà connecté, touchez plutôt <strong>L’essayer dans la démo</strong> sur une étape de mise en place : votre connexion est conservée et la démo s'ouvre à cette étape. Voir <a href="fr.html">L'espace de démonstration</a>.</li>
-<li>Utilisez <strong>Voir en tant que</strong> pour passer de <strong>Le propriétaire</strong> à <strong>Un administrateur</strong> puis <strong>Un membre</strong>. Faites les trois exercices de chaque personne ci-dessous.</li>
-<li>Touchez <strong>Réinitialiser la démo</strong> quand vous voulez la retrouver comme au départ.</li>
+<li>Utilisez <strong>Voir en tant que</strong> pour passer de <strong>Le propriétaire</strong> à <strong>Un administrateur</strong> puis <strong>Un membre</strong>, et regardez une fois à travers <strong>La tablette d’accueil</strong>, la tablette murale où les membres s’enregistrent. Faites les trois exercices de chaque personne ci-dessous.</li>
+<li>Touchez <strong>Réinitialiser la démo</strong> et confirmez quand vous voulez la retrouver comme au départ : ce que vous y avez fait est perdu.</li>
 <li>Si vous avez ouvert la démo depuis votre espace, touchez <strong>Revenir à mon espace</strong> quand vous avez terminé : vous retrouvez le même écran de mise en place, avec les choix que vous n'aviez pas encore appliqués. Les modifications faites dans la démo n'atteignent jamais votre espace.</li>
 </ol>
 <p><em>En tant que membre</em></p>
@@ -3828,8 +3829,8 @@
 <td>Vous voyez sa formule, son statut et son compte.</td>
 </tr>
 <tr>
-<td>Répondez à une demande de note de frais en attente (par exemple le papier de l'imprimante). Voir <a href="fr.html">Règles de validation</a>.</td>
-<td>La demande quitte votre liste et son statut change pour son auteur. D'autres demandes peuvent aussi exiger le propriétaire et restent ouvertes.</td>
+<td>Répondez à la demande en attente d'un autre membre (par exemple les demi-journées supplémentaires de Bruno). Voir <a href="fr.html">Règles de validation</a>.</td>
+<td>La demande quitte votre liste et son statut change pour son auteur. Une demande que vous avez faite vous-même, comme le papier de l'imprimante, attend le propriétaire ; d'autres peuvent aussi exiger le propriétaire et restent ouvertes.</td>
 </tr>
 <tr>
 <td>Ouvrez le <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoice-register">Registre des factures</a> et lisez une facture.</td>
@@ -3855,8 +3856,12 @@
 <td>Le propriétaire détient tous les droits, l'administrateur une partie d'entre eux.</td>
 </tr>
 <tr>
-<td>Ouvrez l'éditeur de rapports et regardez l'<strong>Aperçu</strong> d'une facture. Voir <a href="fr.html">L'éditeur de rapports</a>.</td>
-<td>Vous voyez une facture telle qu'un membre la recevrait.</td>
+<td>Répondez à la note de frais de l'administratrice pour le papier de l'imprimante. Voir <a href="fr.html">Règles de validation</a>.</td>
+<td>La demande quitte votre liste, et l'administratrice la voit validée par vous.</td>
+</tr>
+<tr>
+<td>Ouvrez l'éditeur de rapports et ouvrez l'<strong>Aperçu rapide</strong> d'une facture. Voir <a href="fr.html">L'éditeur de rapports</a>.</td>
+<td>Vous voyez une facture mise en page par le modèle que vous modifiez.</td>
 </tr>
 </tbody>
 </table>
@@ -4057,7 +4062,7 @@
 <h4 class="lbl lbl-steps">Étapes</h4>
 <ol>
 <li>Touchez le <strong>?</strong> à côté d'un champ. Le guide s'ouvre à ce champ.</li>
-<li>Ouvrez l'<a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/help">Aide</a> et utilisez le <strong>Sommaire</strong> pour sauter à un sujet. Les astuces affichées sur les écrans se feuillettent avec <strong>Astuce suivante</strong>.</li>
+<li>Ouvrez l'<a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/help">Aide</a> et cherchez-y un mot, ou utilisez le <strong>Sommaire</strong> pour sauter à un sujet. Les astuces affichées sur les écrans se feuillettent avec <strong>Astuce suivante</strong>.</li>
 <li>Quand c'est l'app qui échoue, ouvrez <strong>Détails pour l’assistance</strong> et envoyez l'aperçu. Voir <a href="fr.html">Détails pour l'assistance</a>.</li>
 <li>Pour une décision de droit ou de fiscalité, demandez à votre expert-comptable. Pour votre installation, demandez à son opérateur. Pour savoir comment d'autres propriétaires ont fait, demandez à votre communauté.</li>
 </ol>

@@ -12,6 +12,7 @@
   "@purchaseApprovalsEmpty": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"
   },
+  "purchaseApprovalsOwnWaiting": "{count, plural, one{{count} fattura fornitore che lei ha presentato attende un altro approvatore.} other{{count} fatture fornitore che lei ha presentato attendono un altro approvatore.}}",
   "purchaseApprovalsRefused": "Non è stato possibile leggere le fatture fornitori da approvare.",
   "@purchaseApprovalsRefused": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"

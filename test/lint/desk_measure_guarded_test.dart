@@ -55,6 +55,12 @@ const _notGuardedYet = <String, String>{
   // An address that only redirects: it draws no page.
   '/money/sales': '#3874 redirects to /invoices, draws nothing',
   '/invoicing/standalone/new': '#4165 a composer behind its feature: joins the guards with the payment part',
+  '/me/spaces/manage': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
+  '/me/account/connections': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
+  '/me/messages/thread': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
+  '/me/messages/inquiries': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
+  '/me/messages/new': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
+  '/me/messages/:ref': "#4921 a page inside Me's shell, opened from a destination me_screens.dart guards at 1280: its own state joins me_screens with #4795 slice 9c",
 };
 
 /// The route patterns the desk guards' [sources] open: every address
@@ -81,12 +87,14 @@ List<String> unguarded(
 
 /// The guards that open pages on the desk: every guard of `test/ux` but
 /// the phones' (`pocket_guards_test.dart`), and the lists the desk walk runs
-/// on (`walked_routes.dart`, #4077).
+/// on (`walked_routes.dart`, #4077) -- and Me's screens, which
+/// me_experience_test renders at 1280 (`me_screens.dart`, #4795 slice 9).
 Iterable<String> _deskGuards() => [
   for (final f in filesWithExtension('test/ux', '.dart'))
     if (f.uri.pathSegments.last case final name
         when (name.contains('guard') && name != 'pocket_guards_test.dart') ||
-            name == 'walked_routes.dart')
+            name == 'walked_routes.dart' ||
+            name == 'me_screens.dart')
       f.readAsStringSync(),
 ];
 

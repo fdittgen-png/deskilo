@@ -18,6 +18,7 @@
 // report (bi_overview_layout.dart), so two people's layouts are independent
 // and it survives a restart; without one, the registry's grouped layout.
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart' show OrdinalSortKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -25,15 +26,19 @@ import '../../../../app/house/house_prices.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/clock.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/dashboard_grid.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/attention.dart';
+import '../../domain/bi_analysis.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_overview_layout.dart';
 import '../../domain/bi_query.dart';
+import '../../domain/bi_result.dart';
 import '../../domain/bi_saved_view.dart';
 import '../../domain/business_entries.dart';
 import '../../domain/kpi_contract.dart';
@@ -147,33 +152,60 @@ class _WorkspaceOverviewScreenState
           // #4168 — a business without places opens on its own entries.
           if (!features.contains(WorkspaceFeature.placeBooking) && entries.isNotEmpty)
             BusinessEntriesCard(entries: entries),
-          heading(l10n.overviewNeedsAttention, 'overview-attention'),
-          if (workspace != null &&
-              modules.any((m) => m.id == _pendingActions))
-            _SpacePending(workspaceId: workspace.id),
-          ..._attentionRows(attentionAsync),
-          if (modules.isNotEmpty) ...[
-            heading(l10n.overviewIndicators, 'overview-indicators'),
-            if (workspace != null)
-              ..._indicators(
-                workspace.id,
-                modules,
-                views,
-                canCustomize: canCustomize,
-              ),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                key: const ValueKey('overview-all-indicators'),
-                onPressed: () => context.push(Routes.bi),
-                icon: const Icon(Icons.insights_outlined),
-                label: Text(l10n.overviewAllIndicators),
-              ),
-            ),
-          ],
+          ..._attentionAndFigures(
+            attention: [
+              heading(l10n.overviewNeedsAttention, 'overview-attention'),
+              if (workspace != null && modules.any((m) => m.id == _pendingActions))
+                _SpacePending(workspaceId: workspace.id),
+              ..._attentionRows(attentionAsync),
+            ],
+            figures: [
+              if (modules.isNotEmpty) ...[
+                heading(l10n.overviewIndicators, 'overview-indicators'),
+                if (workspace != null) ..._indicators(workspace.id, modules, views, canCustomize: canCustomize),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    key: const ValueKey('overview-all-indicators'),
+                    onPressed: () => context.push(Routes.bi),
+                    icon: const Icon(Icons.insights_outlined),
+                    label: Text(l10n.overviewAllIndicators),
+                  ),
+                ),
+              ],
+            ],
+          ),
         ],
       ),
     );
+  }
+
+  /// #4935 -- from the large window class the figures and what needs the person stand side by side, what needs the
+  /// person on the right yet first for a screen reader and the keyboard; below it, what needs the person comes first,
+  /// above the figures.
+  List<Widget> _attentionAndFigures({required List<Widget> attention, required List<Widget> figures}) {
+    if (figures.isEmpty || WindowClass.of(context).index < WindowClass.large.index) return [...attention, ...figures];
+    Widget column(List<Widget> children, double order) => FocusTraversalOrder(
+      order: NumericFocusOrder(order),
+      child: Semantics(
+        sortKey: OrdinalSortKey(order),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+      ),
+    );
+    return [
+      FocusTraversalGroup(
+        policy: OrderedTraversalPolicy(),
+        child: Row(
+          key: const ValueKey('overview-side-by-side'),
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(flex: 2, child: column(figures, 1)),
+            const SizedBox(width: AppSpacing.lg),
+            Expanded(child: column(attention, 0)),
+          ],
+        ),
+      ),
+    ];
   }
 
   /// What needs the person: loading, the rows, "nothing" only for a read that
@@ -383,6 +415,7 @@ class _IndicatorTile extends ConsumerWidget {
       AsyncData() || AsyncError() => l10n.overviewUnavailable,
       _ => '…',
     };
+    final trend = _trend(context, ref, result.value, view);
     return KpiTile(
       key: ValueKey('overview-tile-${module.id}'),
       tapKey: ValueKey('overview-open-${module.id}'),
@@ -390,7 +423,53 @@ class _IndicatorTile extends ConsumerWidget {
       label: view.title(l10n),
       figure: value,
       note: l10n.overviewThisMonth,
+      trend: trend?.direction,
+      trendChange: trend?.words,
       onTap: () => context.push(Routes.bi),
+    );
+  }
+}
+
+/// #4935 -- how this month compares with the one before, read from the module's own series and judged as its page
+/// judges it (biBasis): the arrow and the words, "≈" while the month runs; none for a module that compares nothing,
+/// a month without a figure, or a previous month unfinished or missing (a gap is never a zero).
+extension on _IndicatorTile {
+  ({KpiTrendDirection direction, String words})? _trend(
+    BuildContext context,
+    WidgetRef ref,
+    BiResult? result,
+    BiModuleView view,
+  ) {
+    if (result == null || !module.comparisons.contains(BiComparison.previousPeriod)) return null;
+    final series = ref
+        .watch(biModuleSeriesProvider(workspaceId, module.id, result.period.grain, result.period, 2))
+        .value;
+    if (series == null) return null;
+    final interval = biInterval(result.period);
+    final compared = biChangeVsPrevious(
+      series,
+      from: interval.from,
+      to: interval.to,
+      now: ref.read(clockProvider).now(),
+      aggregation: module.aggregation,
+    );
+    if (compared == null) return null;
+    final l10n = context.l10n;
+    final locale = Localizations.localeOf(context).toString();
+    final words = biChangeLabel(
+      compared.change,
+      l10n,
+      locale,
+      format: (v) => view.value(v, locale, result.currency),
+    );
+    final direction = switch (directionOf(compared.change)) {
+      BiDirection.up => KpiTrendDirection.up,
+      BiDirection.down => KpiTrendDirection.down,
+      BiDirection.flat || BiDirection.unknown => KpiTrendDirection.flat,
+    };
+    return (
+      direction: direction,
+      words: l10n.biChangeVsPrevious('${compared.provisional ? '≈ ' : ''}$words'),
     );
   }
 }

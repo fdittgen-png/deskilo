@@ -59,5 +59,9 @@
   "vatDeclFilingAnnualVolume": "A space in SII states the year’s volume of operations on its last return, a page this file does not write; file the last period in the form itself.",
   "@vatDeclFilingAnnualVolume": {
     "description": "#2363 VAT filing files (ES, IT): vatDeclFilingAnnualVolume"
+  },
+  "vatDeclFilingCurrency": "The return is filed in the country's own currency, and these figures are in another; DesKilo does not convert them.",
+  "@vatDeclFilingCurrency": {
+    "description": "#4938: a VAT return or register refused because its figures are not in the country's currency"
   }
 }

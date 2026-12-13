@@ -74,7 +74,7 @@ class _DeskFilters {
   final List<Level> levels;
   final Map<String, String> members;
 
-  Map<String, String> get _levels => {for (final l in levels) l.id: l.name};
+  Map<String, String> get _levels => levelLabels(levels); // #4847
 
   Map<ResourceKind, String> get _kinds => {
     for (final k in ResourceKind.values) k: deskKindWords(l10n, k),

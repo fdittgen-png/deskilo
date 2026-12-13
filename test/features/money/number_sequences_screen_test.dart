@@ -7,6 +7,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
@@ -36,6 +37,16 @@ Future<DemoMoney> pumpSettings(
 const _on = {'invoicing': true, 'numberSequences': true};
 final _tile = find.byKey(const ValueKey('settings-number-sequences'));
 
+/// Settings, then the number sequences screen, with [flags] on.
+Future<void> openSeries(WidgetTester tester, Map<String, dynamic> flags) async {
+  await pumpSettings(tester, featureFlags: flags);
+  await tester.scrollUntilVisible(_tile, 300, scrollable: find.byType(Scrollable).first);
+  await tester.ensureVisible(_tile);
+  await tester.pumpAndSettle();
+  await tester.tap(_tile);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('the tile is absent while the feature is off', (tester) async {
     await pumpSettings(tester, featureFlags: {'invoicing': true});
@@ -44,16 +55,7 @@ void main() {
 
   testWidgets('every series on one screen, previewed on the workspace clock',
       (tester) async {
-    await pumpSettings(tester, featureFlags: _on);
-    await tester.scrollUntilVisible(
-      _tile,
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.ensureVisible(_tile);
-    await tester.pumpAndSettle();
-    await tester.tap(_tile);
-    await tester.pumpAndSettle();
+    await openSeries(tester, _on);
 
     // The fake's invoice series is untouched: INV-, year, 4 digits, next 1.
     expect(find.byKey(const ValueKey('number-sequence-invoice')), findsOneWidget);
@@ -70,6 +72,25 @@ void main() {
       find.byKey(const ValueKey('number-sequence-preview-credit_note')),
     );
     expect(credit.data, contains('2026-0001'));
+  });
+
+  testWidgets('#4996 the quotation and sales-order series are absent while '
+      'those documents are off', (tester) async {
+    await openSeries(tester, _on);
+    expect(find.byKey(const ValueKey('number-sequence-quote'), skipOffstage: false), findsNothing);
+    expect(find.byKey(const ValueKey('number-sequence-order'), skipOffstage: false), findsNothing);
+  });
+
+  testWidgets('#4996 the quotation and sales-order series are listed while '
+      'those documents are on, previewed with their own prefix', (tester) async {
+    await openSeries(tester, {..._on, 'customerQuotes': true, 'billingCustomers': true,
+        'standaloneInvoicing': true, 'salesOrders': true});
+    for (final journal in ['quote', 'order']) {
+      final preview = find.byKey(ValueKey('number-sequence-preview-$journal'));
+      await tester.scrollUntilVisible(preview, 300, scrollable: find.byType(Scrollable).first);
+      final prefix = journal == 'quote' ? 'QUO-' : 'ORD-';
+      expect(tester.widget<Text>(preview).data, contains('${prefix}2026-0001'));
+    }
   });
 
   testWidgets('typing reformats the preview live; save goes through the '
@@ -150,6 +171,40 @@ void main() {
     expect(tester.widget<FilledButton>(save).onPressed, isNotNull,
         reason: 'a new prefix keeps the new numbers apart');
   });
+
+  testWidgets('#4877 -- leaving with an unsaved series asks; once saved, it leaves at once', (tester) async {
+    await pumpSettings(tester, featureFlags: _on);
+    // Timed steps, within the file's settle budget: a scroll, a page, a dialog each finish in well under a second.
+    Future<void> step() async {
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    await tester.scrollUntilVisible(_tile, 300, scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(_tile);
+    await step();
+    await tester.tap(_tile);
+    await step();
+    await tester.enterText(find.byKey(const ValueKey('number-sequence-prefix-invoice')), 'FA-');
+    await tester.pump();
+
+    void leave() => GoRouter.of(tester.element(find.byKey(const ValueKey('number-sequence-invoice')))).go('/settings');
+    leave();
+    await step();
+    expect(find.byKey(const ValueKey('unsaved-changes-dialog')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('unsaved-changes-keep')));
+    await step();
+    expect(find.textContaining('FA-2026-0001'), findsOneWidget, reason: 'still editing');
+
+    final save = find.byKey(const ValueKey('number-sequence-save-invoice'));
+    await tester.ensureVisible(save);
+    await tester.tap(save);
+    await step();
+    leave();
+    await step();
+    expect(find.byKey(const ValueKey('unsaved-changes-dialog')), findsNothing);
+    expect(find.byKey(const ValueKey('number-sequence-invoice')), findsNothing, reason: 'left');
+  });
 }
 
 Future<void> _openSequences(WidgetTester tester) async {
@@ -172,6 +227,7 @@ Future<void> _pickDate(WidgetTester tester, String label) async {
   await tester.pumpAndSettle();
   await tester.tap(find.text(label).last);
   await tester.pumpAndSettle();
+
 }
 
 /// The restarts the invoice card's picker offers — read from the picker,

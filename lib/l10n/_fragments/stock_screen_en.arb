@@ -84,5 +84,21 @@
   "stockLotTitle": "Lot",
   "@stockLotTitle": {
     "description": "#4161 the label of a movement's lot row"
+  },
+  "stockPlaceSupplier": "Supplier",
+  "@stockPlaceSupplier": {
+    "description": "#4812 a place of the server or the road, as the stock lists name it"
+  },
+  "stockPlaceCustomer": "Customer",
+  "@stockPlaceCustomer": {
+    "description": "#4812 a place of the server or the road, as the stock lists name it"
+  },
+  "stockPlaceLoss": "Loss",
+  "@stockPlaceLoss": {
+    "description": "#4812 a place of the server or the road, as the stock lists name it"
+  },
+  "stockPlaceInTransit": "In transit",
+  "@stockPlaceInTransit": {
+    "description": "#4812 a place of the server or the road, as the stock lists name it"
   }
 }

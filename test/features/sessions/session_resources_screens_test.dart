@@ -236,4 +236,29 @@ void main() {
     expect(find.text('1 service'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('#4794 practitioners reflow from a phone list to a desk grid and back', (tester) async {
+    await _pump(tester, '/sessions/practitioners', size: _phone);
+    for (final name in ['Ana', 'Bea']) {
+      await _tap(tester, _key('session-practitioner-add'));
+      await tester.enterText(_key('session-practitioner-name'), name);
+      await _tap(tester, _key('session-practitioner-save'));
+    }
+
+    Offset position(String name) => tester.getTopLeft(find.text(name));
+    for (final size in [_phone, const Size(1600, 960), _phone]) {
+      tester.view.physicalSize = size;
+      await _frames(tester);
+      expect(tester.takeException(), isNull);
+      final ana = position('Ana');
+      final bea = position('Bea');
+      if (size == _phone) {
+        expect(ana.dx, bea.dx);
+        expect(ana.dy, isNot(bea.dy));
+      } else {
+        expect(ana.dy, bea.dy);
+        expect(ana.dx, isNot(bea.dx));
+      }
+    }
+  });
 }

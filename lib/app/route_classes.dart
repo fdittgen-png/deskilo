@@ -118,19 +118,19 @@ const String kMeHome = '/me';
 /// router.dart in step both ways.
 @visibleForTesting
 const List<RouteRule> routeRules = [
-  RouteRule(kMeHome, RouteClass.nativeAccount),
+  RouteRule(kMeHome, RouteClass.nativeAccount, measure: PageMeasure.shell),
   // #2552 — the personal shell's branches and the pages inside them: the
   // account's own, like `/me`. (`/me/messages/new` and `:ref` sit after the
   // messenger's named pages below, which must match first.)
-  RouteRule('/me/spaces', RouteClass.nativeAccount),
-  RouteRule('/me/spaces/manage', RouteClass.nativeAccount),
-  RouteRule('/me/discover', RouteClass.nativeAccount),
-  RouteRule('/me/messages', RouteClass.nativeAccount),
-  RouteRule('/me/calendar', RouteClass.nativeAccount), // #4735
-  RouteRule('/me/data', RouteClass.nativeAccount),
-  RouteRule('/me/formats', RouteClass.nativeAccount),
-  RouteRule('/me/account', RouteClass.nativeAccount),
-  RouteRule('/me/account/connections', RouteClass.nativeAccount),
+  RouteRule('/me/spaces', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/spaces/manage', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/discover', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/calendar', RouteClass.nativeAccount, measure: PageMeasure.shell), // #4735
+  RouteRule('/me/data', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/formats', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/account', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/account/connections', RouteClass.nativeAccount, measure: PageMeasure.shell),
   RouteRule('/discover', RouteClass.publicEntry),
   // #2833 — the availability search over the businesses Discover lists; opened from Discover.
   RouteRule('/discover-availability', RouteClass.publicEntry, openedFrom: '/discover', measure: PageMeasure.form),
@@ -191,12 +191,12 @@ const List<RouteRule> routeRules = [
   // with no path): each has the class of the screen it is opened from.
   RouteRule('/discover/workspace', RouteClass.publicEntry),
   RouteRule('/account-messages/thread', RouteClass.nativeAccount),
-  RouteRule('/me/messages/thread', RouteClass.nativeAccount),
-  RouteRule('/me/messages/inquiries', RouteClass.nativeAccount),
-  RouteRule('/me/messages/starred', RouteClass.nativeAccount),
-  RouteRule('/me/messages/new-group', RouteClass.nativeAccount),
-  RouteRule('/me/messages/new', RouteClass.nativeAccount),
-  RouteRule('/me/messages/:ref', RouteClass.nativeAccount),
+  RouteRule('/me/messages/thread', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages/inquiries', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages/starred', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages/new-group', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages/new', RouteClass.nativeAccount, measure: PageMeasure.shell),
+  RouteRule('/me/messages/:ref', RouteClass.nativeAccount, measure: PageMeasure.shell),
   RouteRule('/templates/compare', RouteClass.nativeAccount),
   RouteRule('/templates/detail', RouteClass.nativeAccount),
   RouteRule('/task-recorder/guide', RouteClass.nativeAccount),
@@ -228,6 +228,8 @@ const List<RouteRule> routeRules = [
     '/calendar',
     RouteClass.workspace,
     place: 'drawer-tab-${ShellBranch.calendar}',
+    // #4836 — its view `?board=sessions` is the week planner's: the entry
+    // that opens a view by its query owns it (ShellMenu.crumbsOf).
     // #3626 — the desk calendar: places and days fill the whole work area.
     measure: PageMeasure.work,
   ),
@@ -270,7 +272,7 @@ const List<RouteRule> routeRules = [
   RouteRule(
     '/invoice-register',
     RouteClass.workspace, namesRole: true,
-    place: 'drawer-accounting-export',
+    place: 'drawer-invoice-register', // #4836: its own entry, Sales & collections › Reports
     // #3606 — a records table: the whole work area.
     measure: PageMeasure.work,
   ),
@@ -349,7 +351,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/sessions/book', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.work), // #3632; #4689 the classes as a table at the desk
   RouteRule('/sessions/roster', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.work), // #3635; #4691 the day's list beside a session's people at the desk
   RouteRule('/sessions/roster/:sessionId', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.form), // #3635
-  RouteRule('/sessions/held', RouteClass.workspace, place: 'drawer-reserve', measure: PageMeasure.form), // #3633
+  RouteRule('/sessions/held', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.form), // #3633; #4836 opened from Classes
   RouteRule('/money/payment-term-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work), // #4522; #4795 a records page
   RouteRule('/money/catalogue', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4718
   RouteRule('/money/supplier-contact-roles', RouteClass.workspace, namesRole: true, place: 'drawer-suppliers', measure: PageMeasure.work), // #4518; #4795 a records page

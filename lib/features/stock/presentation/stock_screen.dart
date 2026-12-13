@@ -128,7 +128,7 @@ class _Filters extends ConsumerWidget {
     // read everything.
     final items = ref.watch(stockItemsProvider(workspaceId)).value ?? const []; // empty-ok: no item filter is offered
     final places = ref.watch(stockPlacesProvider(workspaceId)).value ?? const []; // empty-ok: no place filter is offered
-    final addresses = ref.watch(stockAddressesProvider(workspaceId));
+    final addresses = stockPlaceWords(ref, l10n, workspaceId);
     final notifier = ref.read(stockViewProvider.notifier);
     Widget pick<T>(
       Key key,
@@ -184,7 +184,7 @@ class _OnHandList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final provider = stockOnHandWalkProvider(_filtersOf(workspaceId, view));
-    final addresses = ref.watch(stockAddressesProvider(workspaceId));
+    final addresses = stockPlaceWords(ref, l10n, workspaceId);
     final walk = ref.watch(provider);
     return _Walk<StockOnHandRow>(
       walk: walk,
@@ -200,7 +200,7 @@ class _OnHandList extends ConsumerWidget {
           '${row.lotCode == null ? l10n.stockNoLot : l10n.stockLotLabel(row.lotCode!)}',
         ),
         trailing: Text(
-          l10n.stockQuantityWithUnit(appFormatOf(context).quantity(row.quantity), row.unit),
+          l10n.stockQuantityWithUnit(appFormatOf(context).quantity(row.quantity), stockUnitWord(l10n, row.unit)),
           style: Theme.of(context).textTheme.titleMedium,
         ),
         // #4434 -- where else the item is, and where it was on a past day
@@ -220,7 +220,7 @@ class _MovementsList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final provider = stockMovementsWalkProvider(_filtersOf(workspaceId, view));
-    final addresses = ref.watch(stockAddressesProvider(workspaceId));
+    final addresses = stockPlaceWords(ref, l10n, workspaceId);
     final walk = ref.watch(provider);
     final day = appFormatOf(context).dates(DateShape.numeric);
     return _Walk<StockMovementRow>(
@@ -238,7 +238,7 @@ class _MovementsList extends ConsumerWidget {
           '${m.lossCause == null ? '' : ' · ${stockLossCauseText(l10n, m.lossCause!)}'}',
         ),
         trailing: Text(
-          l10n.stockQuantityWithUnit(appFormatOf(context).quantity(m.quantity), m.unit),
+          l10n.stockQuantityWithUnit(appFormatOf(context).quantity(m.quantity), stockUnitWord(l10n, m.unit)),
           style: Theme.of(context).textTheme.titleMedium,
         ),
         onTap: () => context.push(Routes.stockMovement(m.id)),

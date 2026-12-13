@@ -34,6 +34,11 @@ String? unbundleableReason(
   if (source.contains('HttpOverrides.global')) {
     return 'it sets HttpOverrides.global';
   }
+  // A widget test earlier in the same isolate installs the test binding,
+  // which answers every real HttpClient request with 400 (#4974).
+  if (source.contains('HttpServer.bind')) {
+    return 'it serves and calls real HTTP, which a test binding answers with 400';
+  }
   if (_binding.hasMatch(source)) {
     return 'it installs a test binding other than the default one';
   }

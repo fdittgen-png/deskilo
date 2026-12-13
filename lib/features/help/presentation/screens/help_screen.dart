@@ -12,12 +12,16 @@ import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
+import '../../domain/guide_index.dart';
 import '../../providers/help_providers.dart';
 import '../help_assets.dart';
+import '../widgets/guide_contents.dart';
+import '../widgets/guide_search.dart';
 
 /// In-app help: the wiki user guide, bundled at build time and rendered
 /// natively — fully offline, identical on Android, iOS, and F-Droid.
-/// The outline button opens a table of contents that jumps to a section.
+/// The outline button opens the contents by chapter; the field above the
+/// text searches it (#4834).
 class HelpScreen extends ConsumerStatefulWidget {
   const HelpScreen({super.key, this.topic, this.anchor});
 
@@ -38,7 +42,7 @@ class HelpScreen extends ConsumerStatefulWidget {
 }
 
 class _HelpScreenState extends ConsumerState<HelpScreen> {
-  final _toc = TocController();
+  final _toc = _ReadingToc();
   var _jumpScheduled = false;
 
   @override
@@ -53,6 +57,9 @@ class _HelpScreenState extends ConsumerState<HelpScreen> {
   /// match several, first one wins. The anchor is tried first.
   void _jump({String? anchor, String? topic, Map<String, String> anchors = const {}}) {
     if (!mounted) return;
+    // #4834 — the index knows which of two equal headings an anchor names.
+    final section = anchor == null ? null : _index()?.sectionFor(anchor);
+    if (section != null && _open(section)) return;
     final heading = anchor == null ? null : anchors[anchor];
     if (heading != null && heading.isNotEmpty) {
       final wanted = heading.toLowerCase().trim();
@@ -68,6 +75,11 @@ class _HelpScreenState extends ConsumerState<HelpScreen> {
 
   void _jumpToTopic(String topic) {
     if (!mounted) return;
+    // #4834 — a heading named exactly (a section found by search) first.
+    final exact = guideFold(topic);
+    for (final s in _index()?.sections ?? const <GuideSection>[]) {
+      if (guideFold(s.title) == exact && _open(s)) return;
+    }
     final needle = foldForSearch(topic);
     for (final toc in _toc.tocList) {
       // childrenSpan, not build(): h1/h2 builds wrap the text in a
@@ -78,6 +90,38 @@ class _HelpScreenState extends ConsumerState<HelpScreen> {
         return;
       }
     }
+  }
+
+  GuideIndex? _index() => ref
+      .read(guideIndexProvider(Localizations.localeOf(context).languageCode))
+      .value;
+
+  /// #4834 — jumps to [section]: the heading of the rendered guide with its
+  /// title, the same occurrence of it when two share a title. False when the
+  /// guide shows no such heading.
+  bool _open(GuideSection section) {
+    if (!mounted) return false;
+    final wanted = guideFold(section.title);
+    var seen = 0;
+    for (final toc in _toc.tocList) {
+      if (guideFold(toc.node.childrenSpan.toPlainText()) != wanted) continue;
+      if (seen++ == section.occurrence) {
+        _toc.jumpToIndex(toc.widgetIndex);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// The ordinal of the heading being read: the last one at or above the
+  /// top of the view.
+  int _reading() {
+    var current = 0;
+    for (final toc in _toc.tocList) {
+      if (toc.widgetIndex > _toc.top) break;
+      current = toc.selfIndex;
+    }
+    return current;
   }
 
   @override
@@ -108,7 +152,23 @@ class _HelpScreenState extends ConsumerState<HelpScreen> {
         ],
       ),
       endDrawer: Drawer(
-        child: SafeArea(child: TocWidget(controller: _toc)),
+        child: SafeArea(
+          // Built as the drawer opens: the chapter being read is open.
+          child: Consumer(
+            builder: (context, ref, _) {
+              final index = ref.watch(guideIndexProvider(languageCode)).value;
+              if (index == null) return const SizedBox.shrink();
+              return GuideContents(
+                index: index,
+                current: _reading(),
+                onOpen: (section) {
+                  Scaffold.of(context).closeEndDrawer();
+                  _open(section);
+                },
+              );
+            },
+          ),
+        ),
       ),
       body: Builder(
         builder: (context) {
@@ -135,7 +195,7 @@ class _HelpScreenState extends ConsumerState<HelpScreen> {
               ),
             );
           }
-          return MarkdownWidget(
+          final guide = MarkdownWidget(
             data: data,
             tocController: _toc,
             // Selection leaves a pending SelectionArea timer (and help is
@@ -171,8 +231,34 @@ class _HelpScreenState extends ConsumerState<HelpScreen> {
               ),
             ]),
           );
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // #4834 — its own state and its own watch: typing and the
+              // index arriving never rebuild the guide below.
+              Consumer(
+                builder: (context, ref, _) => GuideSearch(
+                  index: ref.watch(guideIndexProvider(languageCode)).value,
+                  onOpen: _open,
+                ),
+              ),
+              Expanded(child: guide),
+            ],
+          );
         },
       ),
     );
+  }
+}
+
+/// The contents controller, remembering which part of the guide is at the
+/// top of the view (#4834: the drawer opens that chapter).
+class _ReadingToc extends TocController {
+  int top = 0;
+
+  @override
+  void onIndexChanged(int index) {
+    top = index;
+    super.onIndexChanged(index);
   }
 }

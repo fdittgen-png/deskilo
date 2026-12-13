@@ -20,10 +20,21 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/money_providers.dart';
+import 'money_view_data.dart';
+
+/// #4996 — the series of quotations and of sales orders are listed while the
+/// business makes those documents; every other series always.
+bool _shown(NumberJournal journal, MoneyViewData gates) => switch (journal) {
+  NumberJournal.quote => gates.customerQuotesOn,
+  NumberJournal.order => gates.salesOrdersOn,
+  _ => true,
+};
 
 class NumberSequencesScreen extends ConsumerWidget {
   const NumberSequencesScreen({super.key});
@@ -32,6 +43,7 @@ class NumberSequencesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final sequences = ref.watch(numberSequencesProvider);
+    final gates = MoneyViewData.gates(ref);
     return Scaffold(
       appBar: pageBar(context,
         title: l10n.numberSequencesTitle,
@@ -45,7 +57,8 @@ class NumberSequencesScreen extends ConsumerWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: AppSpacing.lg),
-            for (final s in rows) NumberSequenceCard(sequence: s),
+            for (final s in rows)
+              if (_shown(s.kind, gates)) NumberSequenceCard(sequence: s),
           ],
         ),
         AsyncError(:final error) => ReadFailureBanner(
@@ -83,6 +96,12 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
   late final _suffix = TextEditingController(text: widget.sequence.suffix);
   bool _saving = false;
 
+  /// #4877 -- the series as last stored: leaving with anything else asks.
+  late NumberSequence _stored = _draft;
+
+  bool _dirty() =>
+      _draft.copyWith(prefix: _prefix.text.trim(), suffix: _suffix.text.trim()) != _stored;
+
   @override
   void dispose() {
     _prefix.dispose();
@@ -117,6 +136,7 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
     setState(() => _saving = false);
     ref.invalidate(numberSequencesProvider);
     if (saved) {
+      _stored = draft;
       AppSnack.success(context, l10n.numberSequenceSaved);
     }
   }
@@ -133,7 +153,10 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
         .copyWith(prefix: _prefix.text.trim(), suffix: _suffix.text.trim())
         .removesDateFrom(widget.sequence);
     final repairedPair = !widget.sequence.isValidPair;
-    return Card(
+    return UnsavedChangesGuard(
+      isDirty: _dirty,
+      refreshOn: Listenable.merge([_prefix, _suffix]),
+      child: Card(
       key: ValueKey('number-sequence-${_draft.journal}'),
       margin: const EdgeInsets.only(bottom: AppSpacing.md),
       child: Padding(
@@ -157,6 +180,7 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
           ],
         ),
       ),
+      ),
     );
   }
 
@@ -171,18 +195,21 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(numberJournalLabel(l10n, _draft.kind), style: theme.textTheme.titleMedium),
-          Chip(
-            label: Text(
-              l10n.numberSequenceGapless,
-            ),
-            visualDensity: VisualDensity.compact,
+          // #4859 -- a statement about the series, never a control: a Chip
+          // reads as an unticked box to a screen reader on the web.
+          StatusChip(
+            key: ValueKey('number-sequence-gapless-${_draft.journal}'),
+            label: l10n.numberSequenceGapless,
+            tone: StatusTone.ok,
           ),
         ],
       ),
       const SizedBox(height: AppSpacing.sm),
-      // The live preview is the reason the screen exists.
+      // The live preview is the reason the screen exists. #4859 -- a
+      // credit-note series not saved yet numbers nothing: its preview is
+      // the number it starts at once saved.
       Text(
-        '${l10n.numberSequenceNext} · $preview',
+        '${_creditNoteUnsaved ? l10n.numberSequenceNextOnceSaved : l10n.numberSequenceNext} · $preview',
         key: ValueKey('number-sequence-preview-${_draft.journal}'),
         style: theme.textTheme.titleLarge?.copyWith(
           fontFeatures: const [FontFeature.tabularFigures()],
@@ -190,7 +217,7 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
       ),
       // #2356 — a credit note draws from its own series only once
       // the series was saved; until then it takes an invoice number.
-      if (_draft.kind == NumberJournal.creditNote && !widget.sequence.stored)
+      if (_creditNoteUnsaved)
         Padding(
           key: const ValueKey('number-sequence-credit-note-unsaved'),
           padding: const EdgeInsets.only(top: AppSpacing.xs),
@@ -200,6 +227,9 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
           ),
         ),
     ];
+
+  bool get _creditNoteUnsaved =>
+      _draft.kind == NumberJournal.creditNote && !widget.sequence.stored;
 
   Widget _affixRow(AppLocalizations l10n) {
     return Row(

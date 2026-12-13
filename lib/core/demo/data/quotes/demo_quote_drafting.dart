@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4166 / #4718 -- a quote's life before its decision, by the server's rules: a draft has no amounts and no number,
-// a send freezes the revision and takes the next reference, an amendment is another revision, a stale version is
+// #4166 / #4718 -- a quote's life before its decision, by the server's rules: a draft has no amounts (its number it
+// takes when it is created, #4996), a send freezes the revision, an amendment is another revision, a stale version is
 // refused; a sent quote may be cancelled, a never-sent draft discarded.
 import 'demo_quote_book.dart';
 import 'demo_quote_records.dart';

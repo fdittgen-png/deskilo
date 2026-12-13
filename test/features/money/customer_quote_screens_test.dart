@@ -275,13 +275,13 @@ void main() {
   });
 
   testWidgets('#4492 on a phone a quote is a card with the same facts; a draft '
-      'without a number is named by its customer and says its state once', (tester) async {
+      'is named by its number and its customer (#4996) and says its state once', (tester) async {
     await _open(tester, const CustomerQuotesScreen(), size: const Size(390, 844));
     final sent = find.byKey(const ValueKey('quote-row-quote-1'));
     final draft = find.byKey(const ValueKey('quote-row-quote-2'));
     expect(find.descendant(of: sent, matching: find.textContaining('QUO-0001')), findsOneWidget);
     expect(find.descendant(of: sent, matching: find.textContaining('144')), findsOneWidget);
-    expect(find.descendant(of: draft, matching: find.text('Atelier Lumi')), findsOneWidget);
+    expect(find.descendant(of: draft, matching: find.text('QUO-0002 · Atelier Lumi')), findsOneWidget);
     // the state is its chip on the card, as on the row, and is said once
     expect(
       find.descendant(of: sent, matching: find.widgetWithText(StatusChip, _en.quoteStatusSent)),
@@ -386,15 +386,15 @@ void main() {
     expect(find.textContaining(_en.quoteStatusCancelled), findsWidgets);
   });
 
-  testWidgets('a draft is sent from its page: the first send takes the next '
-      'reference; an incomplete one names what is missing', (tester) async {
+  testWidgets('a draft is sent from its page and keeps the number it was created '
+      'with (#4996); an incomplete one names what is missing', (tester) async {
     final setup = await _open(tester, const CustomerQuoteScreen(quoteId: 'quote-2'));
     expect(find.byKey(const ValueKey('quote-amounts-on-send')), findsOneWidget);
     expect(find.byKey(const ValueKey('quote-total')), findsNothing);
-    // #4492 — a draft has no number: the bar names the page, and "Draft" is
+    // #4996 — a draft has its number: the bar names it, and "Draft" is
     // said once, in its chip
     expect(
-      find.descendant(of: find.byType(AppBar), matching: find.text(_en.reportDocQuote)),
+      find.descendant(of: find.byType(AppBar), matching: find.text(_en.quotePageTitle('QUO-0002'))),
       findsOneWidget,
     );
     expect(find.text(_en.invoicingStatusDraft), findsOneWidget);
@@ -446,6 +446,33 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('quote-retry')));
     await _settle(tester);
     expect(_inBar('quote-record-answer'), findsOneWidget);
+  });
+
+  testWidgets('#4996 the editor numbers the lines, moves one up, renumbers and refuses a taken number', (tester) async {
+    await _open(tester, const CustomerQuoteEditorScreen(quoteId: 'new'));
+    // what each line's number field and description show
+    Finder shows(String key, String text) => find.descendant(of: find.byKey(ValueKey(key)), matching: find.text(text));
+    expect(shows('quote-line-0-no', '0010'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('quote-add-line')));
+    await tester.tap(find.byKey(const ValueKey('quote-add-line')));
+    await _settle(tester);
+    expect(shows('quote-line-1-no', '0020'), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('standalone-line-1-description')), 'Second');
+    await tester.ensureVisible(find.byKey(const ValueKey('quote-line-1-up')));
+    await tester.tap(find.byKey(const ValueKey('quote-line-1-up')));
+    await _settle(tester);
+    // moved to the top: half of the first number, the other line keeps its own
+    expect(shows('quote-line-0-no', '0005'), findsOneWidget);
+    expect(shows('quote-line-1-no', '0010'), findsOneWidget);
+    expect(shows('standalone-line-0-description', 'Second'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('quote-renumber')));
+    await tester.tap(find.byKey(const ValueKey('quote-renumber')));
+    await _settle(tester);
+    expect(shows('quote-line-0-no', '0010'), findsOneWidget);
+    expect(shows('quote-line-1-no', '0020'), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('quote-line-1-no')), '010');
+    await _settle(tester);
+    expect(find.text(_en.lineNumberTaken), findsWidgets);
   });
 
   testWidgets('#4492 the editor keeps Save draft and Send in its bottom bar', (tester) async {

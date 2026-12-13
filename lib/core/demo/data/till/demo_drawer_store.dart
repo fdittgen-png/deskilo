@@ -38,7 +38,7 @@ class DemoDrawerSession {
 
   /// #4867 -- the session's sales by tax rate (percent -> gross and tax), its corrections and its refunds by tender,
   /// as the day's report names them.
-  final Map<int, ({int gross, int tax})> byRate = {};
+  final Map<num, ({int gross, int tax})> byRate = {};
   int corrections = 0;
   final Map<String, int> refunds = {};
   bool closed = false;

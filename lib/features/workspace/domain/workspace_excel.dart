@@ -133,8 +133,7 @@ class _ExcelExport {
   }
 
   // #1140 — the workspace currency's minor digits, never a literal 100.
-  XlsxAmount major(int cents) => XlsxAmount(
-      cents / Currencies.minorPerMajor(workspace.currencyCode));
+  XlsxAmount major(int cents) => xlsxAmountIn(cents, workspace.currencyCode);
 
   List<XlsxSheet> sheets() => [
         ...workspaceOverviewSheets(workspace, enabledFeatures),
@@ -413,8 +412,7 @@ int exportedSignedCents(LedgerEntry e) =>
 
 /// The detail sheets, in workbook order.
 List<XlsxSheet> buildWorkspaceExcelDetailSheets(WorkspaceExportDetails d) {
-  XlsxAmount major(int cents) => XlsxAmount(
-      cents / Currencies.minorPerMajor(d.workspace.currencyCode));
+  XlsxAmount major(int cents) => xlsxAmountIn(cents, d.workspace.currencyCode);
   String? name(String? memberId) =>
       memberId == null ? null : d.memberName[memberId] ?? memberId;
   final levelName = {for (final l in d.levels) l.id: l.name};

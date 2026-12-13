@@ -183,5 +183,6 @@
   "demoExampleConsultancy": "Die Arbeit einer Beratung verfolgen",
   "demoExampleConsultancyWho": "Als Mitglied einer Beratung",
   "demoExamplePersonal": "Ihre eigenen Buchungen und Rechnungen, in jedem Bereich",
-  "demoExamplePersonalWho": "Als Mitglied mehrerer Betriebe"
+  "demoExamplePersonalWho": "Als Mitglied mehrerer Betriebe",
+  "demoSessionResetAsk": "Die Demo auf den Anfang zurücksetzen? Was Sie hier getan haben, geht verloren."
 }

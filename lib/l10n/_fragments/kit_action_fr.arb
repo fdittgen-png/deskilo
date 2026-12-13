@@ -6,5 +6,8 @@
   "kitCopyValue": "Copier {value}",
   "kitCopied": "Copié dans le presse-papiers",
   "shellBarHideAction": "Masquer la barre de navigation",
-  "shellBarShowAction": "Afficher la barre de navigation"
+  "shellBarShowAction": "Afficher la barre de navigation",
+  "kitCommitSaved": "Enregistré",
+  "kitCommitUndo": "Annuler",
+  "kitCommitFailed": "Non enregistré. Réessayez."
 }

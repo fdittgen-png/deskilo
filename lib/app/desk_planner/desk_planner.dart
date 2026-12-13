@@ -13,6 +13,7 @@ const _day = 'day';
 const _view = 'view';
 const _mode = 'mode';
 const _cols = 'cols';
+const _col = 'col';
 
 /// What `/calendar` shows at the desk: the places booked, or the sessions planned.
 enum CalendarBoard {
@@ -48,7 +49,11 @@ class DeskPlannerAddress {
     this.view = PlannerView.week,
     this.explicitWeek = false,
     this.columns = PlanColumnSource.rooms,
+    this.focus,
   });
+
+  /// #4837 -- the column the week shows (`all`, or one column's word); null: all of them when they fit, else the first.
+  final String? focus;
 
   final PlannerView view;
 
@@ -67,6 +72,7 @@ class DeskPlannerAddress {
     view: PlannerView.values.where((v) => v.name == query[_view]).firstOrNull ?? PlannerView.week,
     day: _dayOf(query[_day]) ?? today,
     columns: PlanColumnSource.of(query[_cols]),
+    focus: query[_col],
   );
 
   static DateTime? _dayOf(String? text) {
@@ -77,12 +83,14 @@ class DeskPlannerAddress {
     return day.year == y && day.month == mo && day.day == d ? day : null;
   }
 
-  DeskPlannerAddress copyWith({PlannerView? view, DateTime? day, PlanColumnSource? columns}) =>
+  /// A change of [columns] (rooms or practitioners) lets go of the column kept.
+  DeskPlannerAddress copyWith({PlannerView? view, DateTime? day, PlanColumnSource? columns, String? Function()? focus}) =>
       DeskPlannerAddress(
         view: view ?? this.view,
         explicitWeek: view == PlannerView.week || (view == null && explicitWeek),
         day: day ?? this.day,
         columns: columns ?? this.columns,
+        focus: focus != null ? focus() : (columns == null || columns == this.columns ? this.focus : null),
       );
 
   /// The address as a location of the app.
@@ -93,6 +101,7 @@ class DeskPlannerAddress {
       _day: isoDay(day),
       if (view != PlannerView.week || explicitWeek) 'view': view.name,
       if (columns != PlanColumnSource.rooms) _cols: columns.wire,
+      _col: ?focus,
     },
   ).toString();
 }
