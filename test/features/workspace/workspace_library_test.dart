@@ -11,6 +11,7 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
+import 'package:deskilo/core/ui/form_choice_controls.dart';
 import 'package:deskilo/features/workspace/domain/local_setup.dart';
 import 'package:deskilo/features/workspace/domain/template_inspection.dart';
 import 'package:deskilo/features/workspace/domain/template_outline.dart';
@@ -253,7 +254,7 @@ void main() {
       final workspace = await openPublish(tester);
       final box = find.byKey(const ValueKey('save-template-invitations'));
       await tester.ensureVisible(box);
-      expect(tester.widget<CheckboxListTile>(box).value, isFalse,
+      expect(tester.widget<AppCheckbox>(box).value, isFalse,
           reason: 'never implied by publishing everything');
       await tester.tap(box);
       await tester.pumpAndSettle();

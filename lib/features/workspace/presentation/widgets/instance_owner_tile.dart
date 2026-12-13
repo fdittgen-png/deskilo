@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -38,10 +38,9 @@ class InstanceOwnerTile extends ConsumerWidget {
       title: Text(l10n.instanceOwnerTitle),
       subtitle: Text(subtitle),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => showAppSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        showDragHandle: true,
+      onTap: () => showTask<void>(
+        context,
+        size: TaskSize.standard,
         builder: (_) => const InstanceOwnerSheet(),
       ),
     );

@@ -6,7 +6,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
@@ -83,10 +83,9 @@ class _ApplicationsState extends ConsumerState<WorkspaceApplicationsScreen> {
                           ].where((value) => value.isNotEmpty).join(' · '),
                         ),
                         trailing: const Icon(Icons.chat_bubble_outline),
-                        onTap: () => showAppSheet<void>(
-                          context: context,
-                          isScrollControlled: true,
-                          useSafeArea: true,
+                        onTap: () => showTask<void>(
+                          context,
+                          size: TaskSize.standard,
                           builder: (_) => WorkspaceApplicationThread(
                             application: application,
                             account: account,

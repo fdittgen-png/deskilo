@@ -8,7 +8,9 @@ import '../../../../core/text/collation.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/form_commit_controls.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../directory/domain/group_details.dart';
 import '../../../directory/providers/message_marks_providers.dart';
@@ -31,9 +33,9 @@ Future<void> showGroupInfoSheet(
   WidgetRef ref, {
   required Conversation conversation,
 }) =>
-    showAppSheet<void>(
-      context: context,
-      isScrollControlled: true,
+    showTask<void>(
+      context,
+      size: TaskSize.standard,
       builder: (_) => _GroupInfoSheet(conversation: conversation),
     );
 
@@ -132,19 +134,7 @@ class _GroupInfoSheet extends ConsumerWidget {
               onTap: iAmAdmin ? () => _editDescription(context, ref, details) : null,
             ),
           if (iAmAdmin)
-            SwitchListTile(
-              key: const ValueKey('group-announce-only'),
-              secondary: const Icon(Icons.campaign_outlined),
-              title: Text(l10n.groupAnnounceOnly),
-              subtitle: Text(l10n.groupAnnounceOnlyHint),
-              value: details?.announceOnly ?? false,
-              onChanged: (value) => _setDetails(
-                context,
-                ref,
-                description: details?.description ?? '',
-                announceOnly: value,
-              ),
-            ),
+            _announceOnly(context, ref, details),
           if (iAmAdmin)
             ListTile(
               key: const ValueKey('group-add-people'),
@@ -432,14 +422,36 @@ class _GroupInfoSheet extends ConsumerWidget {
     );
   }
 
-  Future<void> _setDetails(
+  /// #4795 -- saves the moment it changes: the task is not marked changed.
+  Widget _announceOnly(BuildContext context, WidgetRef ref, ConversationDetails? details) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: AppSpacing.lgH,
+      child: AppCommitSwitchRow(
+        key: const ValueKey('group-announce-only'),
+        title: l10n.groupAnnounceOnly,
+        subtitle: l10n.groupAnnounceOnlyHint,
+        value: details?.announceOnly ?? false,
+        onCommit: (value) async => await _setDetails(
+          context,
+          ref,
+          description: details?.description ?? '',
+          announceOnly: value,
+        )
+            ? null
+            : l10n.portalActionFailed,
+      ),
+    );
+  }
+
+  Future<bool> _setDetails(
     BuildContext context,
     WidgetRef ref, {
     required String description,
     required bool announceOnly,
   }) async {
     final l10n = context.l10n;
-    await runGuarded(
+    final ok = await runGuarded(
       context,
       domain: 'workspace',
       message: 'group details failed',
@@ -451,6 +463,7 @@ class _GroupInfoSheet extends ConsumerWidget {
           ),
     );
     ref.invalidate(conversationDetailsProvider(conversation.id));
+    return ok;
   }
 
   Future<void> _setAdmin(

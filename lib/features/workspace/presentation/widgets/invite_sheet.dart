@@ -11,7 +11,6 @@ import '../../../../core/share/text_sharer.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
-import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_sheet.dart';
@@ -107,9 +106,9 @@ Future<void> showInviteSheet(
         size: TaskSize.short,
         builder: (_) => _InviteSheet(workspace: workspace, role: role),
       )
-    : showAppSheet<void>(
-      context: context,
-      isScrollControlled: true,
+    : showTask<void>(
+      context,
+      size: TaskSize.standard,
       builder: (_) => _InviteSheet(
         workspace: workspace,
         role: role,
