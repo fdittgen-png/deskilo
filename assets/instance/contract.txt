@@ -4492,8 +4492,8 @@ routine public.event_readable(p_workspace_id uuid, p_type text, p_actor uuid, p_
 routine public.event_readable_by(p_member_id uuid, p_workspace_id uuid, p_type text, p_actor uuid, p_subject uuid) -> boolean | function | definer | stable | exec:service_role | body:093182d139f5
 routine public.event_type_restriction(p_type text) -> text | function | invoker | immutable | exec:authenticated,service_role | body:cca2a41d1160
 routine public.event_type_restriction_holds(p_workspace_id uuid, p_type text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:9070566b65dc
-routine public.event_type_view_permissions(p_type text) -> text[] | function | definer | stable | exec:authenticated,service_role | body:17af72d7d809
-routine public.event_type_waits_for_decision(p_type text) -> boolean | function | definer | stable | exec:authenticated,service_role | body:0f9a26891988
+routine public.event_type_view_permissions(p_type text) -> text[] | function | definer | stable | exec:service_role | body:17af72d7d809
+routine public.event_type_waits_for_decision(p_type text) -> boolean | function | definer | stable | exec:service_role | body:0f9a26891988
 routine public.event_types_in_view() -> TABLE(ws_id uuid, event_type text) | function | definer | stable | exec:authenticated,service_role | body:5f4ba165c976
 routine public.expense_categories_guard() -> trigger | function | invoker | volatile | exec:service_role | body:8d3ffb1a0cc1
 routine public.expense_categories_seed(p_workspace_id uuid) -> void | function | definer | volatile | exec:service_role | body:8f5a7e9022bc
@@ -5683,7 +5683,7 @@ routine public.session_generate(p_entry_id uuid, p_until date, p_booked text) ->
 routine public.session_generate_ahead() -> integer | function | definer | volatile | exec:service_role | body:013fe6d00347
 routine public.session_horizon(p_workspace_id uuid) -> date | function | invoker | stable | exec:authenticated,service_role | body:a80bf4c57e72
 routine public.session_late_check_in_decided() -> trigger | function | definer | volatile | exec:service_role | body:a4339ffad533
-routine public.session_late_check_in_v1(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9bf3c7302bd5
+routine public.session_late_check_in_v1(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bd62fc97f2aa
 routine public.session_mark_attendance_v1(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid, p_came boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1b4dfc955dcc
 routine public.session_may_act_for(p_workspace_id uuid, p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:b5bd6d131dae
 routine public.session_model_rules() -> trigger | function | invoker | volatile | exec:service_role | body:9761e4831044
