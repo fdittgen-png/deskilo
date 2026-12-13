@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4896 (1170): a card tender's reference is six symbols a cashier keys in on the terminal: none of 0, O, 1, I or L, the
+-- #4896 (1169): a card tender's reference is six symbols a cashier keys in on the terminal: none of 0, O, 1, I or L, the
 -- same in the answer and in the stored tender, a different one for each card tender of the business, and a reference the
 -- business already holds is never stored twice. A retried request answers the same reference. Rolled back.
 begin;
