@@ -3,12 +3,14 @@
 // #4819 -- the Demo's levels, places and tills are named in the language the
 // visitor saw when the Demo was entered or reset, and keep that language until
 // the next Reset; anything built without a language reads them in English.
+import 'package:deskilo/core/demo/data/demo_money.dart' show demoStudioPasses;
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/till/demo_drawer_rules.dart';
 import 'package:deskilo/core/demo/data/till/demo_till_rules.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_names.dart';
 import 'package:deskilo/core/demo/demo_session.dart';
+import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show demoSessionProducts;
 import 'package:deskilo/core/locale/locale_controller.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -43,6 +45,12 @@ void main() {
     DemoNames.language = 'de';
     expect(DemoStockLedger.items.map((i) => i.name), containsAll(['Kaffeebohnen', 'Hafermilch', 'Tassen', 'Sirup']));
     expect(demoTillBeansName, 'Kaffeebohnen');
+  });
+
+  test('built in German, the studio\'s passes read in German', () {
+    DemoNames.language = 'de';
+    expect(demoStudioPasses.map((p) => p.name), ['10er-Karte', 'Probestunde']);
+    expect(demoSessionProducts['ws-1']!.map((p) => p.name), containsAll(['10er-Karte', 'Probestunde']));
   });
 
   test('built without a language, they read in English', () {

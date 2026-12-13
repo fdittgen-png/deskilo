@@ -10824,6 +10824,8 @@ const Set<String> uiLabelKeys = {
   'demoNameOatMilk',
   'demoNameParking',
   'demoNameSyrup',
+  'demoNameTenClassCard',
+  'demoNameTrialClass',
   'demoNameWindowDesk',
   'demoNewVersion',
   'demoOrganisationEnter',
