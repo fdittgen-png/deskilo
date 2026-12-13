@@ -9557,6 +9557,264 @@ abstract class AppLocalizations {
   /// **'Till boards'**
   String get boardCashierTitle;
 
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'The board refused a step of the install. Unplug it, plug it in again and try again.'**
+  String get boardInstallBoardRefused;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'The install stopped. Check the cable, close any other app that uses this port, and try again.'**
+  String get boardInstallFailed;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Writes the firmware and the board\'s settings on the board plugged into {port}. What the board held is replaced.'**
+  String boardInstallIntro(String port);
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'This installation\'s public key does not fit on the board.'**
+  String get boardInstallKeyBad;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Language of its screen'**
+  String get boardInstallLanguage;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Board model'**
+  String get boardInstallModel;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'As printed on the board. A package built for another model is refused.'**
+  String get boardInstallModelHelper;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the board model.'**
+  String get boardInstallModelRequired;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Network {number}'**
+  String boardInstallNetworkName(String number);
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'A network name is 1 to 32 bytes, on one line.'**
+  String get boardInstallNetworkNameBad;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Password of network {number}'**
+  String boardInstallNetworkPassword(String number);
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'A Wi-Fi password is at most 64 bytes, on one line.'**
+  String get boardInstallNetworkPasswordBad;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi networks, in the order the board tries them'**
+  String get boardInstallNetworks;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'The board did not answer. Check the cable; on some boards, hold BOOT while plugging it in.'**
+  String get boardInstallNoAnswer;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Name at least one Wi-Fi network.'**
+  String get boardInstallNoNetwork;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'The address of your installation is not known yet: sign in to it first.'**
+  String get boardInstallNoServer;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Install on a board'**
+  String get boardInstallOpen;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'This package leaves no room for the board\'s settings. Nothing was written.'**
+  String get boardInstallOverlap;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware {version} for {model}'**
+  String boardInstallPackage(String version, String model);
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the package files.'**
+  String get boardInstallPackageRequired;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the package files'**
+  String get boardInstallPick;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'install.json and the images it names, as the firmware build packages them.'**
+  String get boardInstallPickHelper;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'An image is not what the package says it is. Nothing was written: take the package again.'**
+  String get boardInstallRefusedImageChanged;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'The package names {file}, which was not chosen with it.'**
+  String boardInstallRefusedImageMissing(String file);
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'This package is built for another board model. Nothing was written.'**
+  String get boardInstallRefusedOtherBoard;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'The board\'s chip is not the one this package is built for. Nothing was written.'**
+  String get boardInstallRefusedOtherChip;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'These files are not a firmware package: install.json is missing or cannot be read.'**
+  String get boardInstallRefusedUnreadable;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get boardInstallRole;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen later in Devices'**
+  String get boardInstallRoleAuto;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Kiosk'**
+  String get boardInstallRoleKiosk;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt roll'**
+  String get boardInstallRoleRoll;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Seat display'**
+  String get boardInstallRoleSeat;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Price tag'**
+  String get boardInstallRoleTag;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Till'**
+  String get boardInstallRoleTill;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'The board will reach {server}.'**
+  String boardInstallServer(String server);
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'A board reaches only a plain https address; this installation\'s address is not one.'**
+  String get boardInstallServerBad;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get boardInstallStart;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the package against the board…'**
+  String get boardInstallStepChecking;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Putting the board in its download mode…'**
+  String get boardInstallStepConnecting;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Installed. The board restarts with its new firmware and settings.'**
+  String get boardInstallStepDone;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Restarting the board…'**
+  String get boardInstallStepRestarting;
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'Writing: {percent}'**
+  String boardInstallStepWriting(String percent);
+
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  ///
+  /// In en, this message translates to:
+  /// **'What was written did not read back, so the board was not restarted on it. Try again.'**
+  String get boardInstallVerifyFailed;
+
   /// #4645 chart of accounts page
   ///
   /// In en, this message translates to:

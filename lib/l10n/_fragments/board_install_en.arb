@@ -1,0 +1,213 @@
+{
+  "@@locale": "en",
+  "boardInstallOpen": "Install on a board",
+  "@boardInstallOpen": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallIntro": "Writes the firmware and the board's settings on the board plugged into {port}. What the board held is replaced.",
+  "@boardInstallIntro": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer",
+    "placeholders": {
+      "port": {
+        "type": "String"
+      }
+    }
+  },
+  "boardInstallPick": "Choose the package files",
+  "@boardInstallPick": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallPickHelper": "install.json and the images it names, as the firmware build packages them.",
+  "@boardInstallPickHelper": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallPackage": "Firmware {version} for {model}",
+  "@boardInstallPackage": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "boardInstallModel": "Board model",
+  "@boardInstallModel": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallModelHelper": "As printed on the board. A package built for another model is refused.",
+  "@boardInstallModelHelper": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallRole": "Use",
+  "@boardInstallRole": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallRoleTill": "Till",
+  "@boardInstallRoleTill": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallRoleRoll": "Receipt roll",
+  "@boardInstallRoleRoll": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallRoleTag": "Price tag",
+  "@boardInstallRoleTag": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallRoleSeat": "Seat display",
+  "@boardInstallRoleSeat": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallRoleKiosk": "Kiosk",
+  "@boardInstallRoleKiosk": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallRoleAuto": "Chosen later in Devices",
+  "@boardInstallRoleAuto": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallLanguage": "Language of its screen",
+  "@boardInstallLanguage": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallNetworks": "Wi-Fi networks, in the order the board tries them",
+  "@boardInstallNetworks": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallNetworkName": "Network {number}",
+  "@boardInstallNetworkName": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "boardInstallNetworkPassword": "Password of network {number}",
+  "@boardInstallNetworkPassword": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "boardInstallServer": "The board will reach {server}.",
+  "@boardInstallServer": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer",
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "boardInstallNoServer": "The address of your installation is not known yet: sign in to it first.",
+  "@boardInstallNoServer": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallStart": "Install",
+  "@boardInstallStart": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallStepConnecting": "Putting the board in its download mode…",
+  "@boardInstallStepConnecting": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallStepChecking": "Checking the package against the board…",
+  "@boardInstallStepChecking": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallStepWriting": "Writing: {percent}",
+  "@boardInstallStepWriting": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "boardInstallStepRestarting": "Restarting the board…",
+  "@boardInstallStepRestarting": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallStepDone": "Installed. The board restarts with its new firmware and settings.",
+  "@boardInstallStepDone": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallModelRequired": "Choose the board model.",
+  "@boardInstallModelRequired": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallPackageRequired": "Choose the package files.",
+  "@boardInstallPackageRequired": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallRefusedUnreadable": "These files are not a firmware package: install.json is missing or cannot be read.",
+  "@boardInstallRefusedUnreadable": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallRefusedOtherBoard": "This package is built for another board model. Nothing was written.",
+  "@boardInstallRefusedOtherBoard": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallRefusedOtherChip": "The board's chip is not the one this package is built for. Nothing was written.",
+  "@boardInstallRefusedOtherChip": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallRefusedImageChanged": "An image is not what the package says it is. Nothing was written: take the package again.",
+  "@boardInstallRefusedImageChanged": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallRefusedImageMissing": "The package names {file}, which was not chosen with it.",
+  "@boardInstallRefusedImageMissing": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "boardInstallNoNetwork": "Name at least one Wi-Fi network.",
+  "@boardInstallNoNetwork": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallNetworkNameBad": "A network name is 1 to 32 bytes, on one line.",
+  "@boardInstallNetworkNameBad": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallNetworkPasswordBad": "A Wi-Fi password is at most 64 bytes, on one line.",
+  "@boardInstallNetworkPasswordBad": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallServerBad": "A board reaches only a plain https address; this installation's address is not one.",
+  "@boardInstallServerBad": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallKeyBad": "This installation's public key does not fit on the board.",
+  "@boardInstallKeyBad": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallOverlap": "This package leaves no room for the board's settings. Nothing was written.",
+  "@boardInstallOverlap": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallNoAnswer": "The board did not answer. Check the cable; on some boards, hold BOOT while plugging it in.",
+  "@boardInstallNoAnswer": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallBoardRefused": "The board refused a step of the install. Unplug it, plug it in again and try again.",
+  "@boardInstallBoardRefused": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallVerifyFailed": "What was written did not read back, so the board was not restarted on it. Try again.",
+  "@boardInstallVerifyFailed": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  },
+  "boardInstallFailed": "The install stopped. Check the cable, close any other app that uses this port, and try again.",
+  "@boardInstallFailed": {
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
+  }
+}

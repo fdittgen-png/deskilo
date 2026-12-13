@@ -121,6 +121,7 @@ const helpAnchorIndex = <String>{
   HelpAnchor.workspacePaper,
   HelpAnchor.settingsUnits,
   HelpAnchor.settingsDevices,
+  HelpAnchor.settingsDevicesInstall,
   MoneyHelpAnchor.moneyBankAccounts,
   MoneyHelpAnchor.moneyExpenseCategories,
   MoneyHelpAnchor.moneySupplierContacts,
