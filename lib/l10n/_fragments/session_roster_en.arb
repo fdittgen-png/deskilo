@@ -116,6 +116,14 @@
       }
     }
   },
+  "sessionRosterViaMe": "Checked in from the app",
+  "@sessionRosterViaMe": {
+    "description": "#3635 the roster: the person checked themselves in from the app"
+  },
+  "sessionRosterViaDoor": "Checked in at the door",
+  "@sessionRosterViaDoor": {
+    "description": "#3635 the roster: the person was checked in at the door with their badge"
+  },
   "sessionRosterCheckIn": "Check in",
   "@sessionRosterCheckIn": {
     "description": "#3635 the roster: check a person in"
@@ -194,6 +202,10 @@
   "refusalSessionRosterNotFromMe": "Checking in from the app is not open for this session.",
   "@refusalSessionRosterNotFromMe": {
     "description": "#3635 refusal DKO14 not_from_me"
+  },
+  "refusalSessionRosterMarkedAbsent": "Staff marked you as not come to this session: ask them to check you in.",
+  "@refusalSessionRosterMarkedAbsent": {
+    "description": "#3635 refusal DKO14 marked_absent: the person checks in from the app over a place staff marked as not come"
   },
   "refusalSessionRosterBadgeUnknown": "This badge is not known.",
   "@refusalSessionRosterBadgeUnknown": {

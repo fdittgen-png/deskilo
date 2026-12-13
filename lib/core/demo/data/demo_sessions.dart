@@ -391,6 +391,41 @@ class DemoSessionBooking implements SessionBookingPort {
     );
   }
 
+  /// #3635 -- as `session_check_in_me_v1`: a booked or held place becomes attended from the self check-in window before
+  /// the start until the end; an attended one answers the same; anything else is refused with its reason.
+  @override
+  Future<SessionBookingAnswer> checkIn(
+    String workspaceId, {
+    required String requestId,
+    required String bookingId,
+  }) async {
+    if (_answers[requestId] case final a?) return _replay(a);
+    final i = _bookings.indexOfId(bookingId);
+    if (i < 0) throw _refused(DkCode.dko14, SessionRosterRefusal.unknown.wire);
+    final (:booking, :memberId) = _bookings[i];
+    final s = _of(booking.sessionId);
+    final now = _now();
+    if (now.isBefore(s.startsAt.subtract(const Duration(minutes: _selfCheckInMinutes)))) {
+      throw _refused(DkCode.dko14, SessionRosterRefusal.tooEarly.wire);
+    }
+    if (!now.isBefore(s.endsAt)) throw _refused(DkCode.dko14, SessionRosterRefusal.closed.wire);
+    if (booking.state != SessionBookingState.attended) {
+      if (booking.state != SessionBookingState.booked && booking.state != SessionBookingState.held) {
+        throw _refused(DkCode.dko14, SessionRosterRefusal.notBooked.wire);
+      }
+      _bookings[i] = (
+        memberId: memberId,
+        booking: MySessionBooking(
+          id: booking.id,
+          sessionId: booking.sessionId,
+          state: SessionBookingState.attended,
+          cancelDeadline: booking.cancelDeadline,
+        ),
+      );
+    }
+    return _answers[requestId] = SessionBookingAnswer(bookingId: bookingId, state: SessionBookingState.attended);
+  }
+
   static SessionBookingAnswer _replay(SessionBookingAnswer a) =>
       SessionBookingAnswer(
         bookingId: a.bookingId,

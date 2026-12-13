@@ -19390,6 +19390,7 @@
   "refusalSessionRoomTaken": "La sala ya está ocupada a esa hora.",
   "refusalSessionRosterBadgeUnknown": "Esta credencial no se reconoce.",
   "refusalSessionRosterClosed": "La asistencia de esta sesión está cerrada.",
+  "refusalSessionRosterMarkedAbsent": "El equipo le ha marcado como no presentado en esta sesión: pídale que registre su llegada.",
   "refusalSessionRosterNoBooking": "No hay ninguna plaza reservada en una sesión abierta ahora.",
   "refusalSessionRosterNotBooked": "Esta persona no tiene una plaza reservada en esta sesión.",
   "refusalSessionRosterNotFromMe": "El registro desde la app no está abierto para esta sesión.",
@@ -22396,6 +22397,8 @@
   "sessionRosterStateNoShow": "No vino",
   "sessionRosterTitle": "Lista de asistencia",
   "sessionRosterUndo": "Deshacer",
+  "sessionRosterViaDoor": "Registrado en la entrada",
+  "sessionRosterViaMe": "Registrado desde la app",
   "sessionSaveFailed": "No se pudo guardar.",
   "sessionSubscriptionCancelledFrom": "Cancelado desde el {date}",
   "@sessionSubscriptionCancelledFrom": {

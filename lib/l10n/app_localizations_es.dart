@@ -34817,6 +34817,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La asistencia de esta sesión está cerrada.';
 
   @override
+  String get refusalSessionRosterMarkedAbsent =>
+      'El equipo le ha marcado como no presentado en esta sesión: pídale que registre su llegada.';
+
+  @override
   String get refusalSessionRosterNoBooking =>
       'No hay ninguna plaza reservada en una sesión abierta ahora.';
 
@@ -39021,6 +39025,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionRosterUndo => 'Deshacer';
+
+  @override
+  String get sessionRosterViaDoor => 'Registrado en la entrada';
+
+  @override
+  String get sessionRosterViaMe => 'Registrado desde la app';
 
   @override
   String get sessionSaveFailed => 'No se pudo guardar.';

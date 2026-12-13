@@ -344,6 +344,7 @@ You want one place that shows who you are and every space you belong to. **Me** 
 - The pattern on the card's left edge is the space's own identity. If animations are switched off, the space simply opens.
 - A space that is still **Waiting for approval** shows that instead of your role.
 - A space that lives on another server shows **Open on** that server; opening it switches server and asks you to sign in there.
+- **Next up** shows a class you booked as well as a place. While the business opens its check-in, **Check in** checks you in to the class there; if the business refuses (too early, or staff marked you as not come), the message says why.
 
 **See also:** [Keep your spaces in order](#keep-your-spaces-in-order) · [Profiles: one account, several spaces](#profiles-one-account-several-spaces)
 
@@ -4956,6 +4957,7 @@ The people booked into a class, who came and who did not: check them in as they 
 
 - You need the rights **See the rosters of classes** to read a roster and **Check people in to classes** to check people in. Administrators have them by default; others receive them through Role management.
 - Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens (minutes before)**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in (minutes before)**, 0 turns it off), never over a place staff marked as not come.
+- Beside the time a person came, the roster says how when it was not staff: **Checked in from the app** for a person who checked themselves in, **Checked in at the door** for a badge at the door tablet.
 - The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
 - The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
 

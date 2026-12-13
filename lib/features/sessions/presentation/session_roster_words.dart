@@ -13,3 +13,11 @@ String rosterStateWords(AppLocalizations l10n, RosterPlaceState state) =>
       RosterPlaceState.noShow => l10n.sessionRosterStateNoShow,
       RosterPlaceState.unknown => '',
     };
+
+/// How a person who came was checked in, when it was not by staff from the roster: from the app or at the door; null
+/// otherwise.
+String? rosterViaWords(AppLocalizations l10n, RosterCheckInPath path) => switch (path) {
+  RosterCheckInPath.me => l10n.sessionRosterViaMe,
+  RosterCheckInPath.door => l10n.sessionRosterViaDoor,
+  RosterCheckInPath.roster || RosterCheckInPath.unknown => null,
+};
