@@ -6,6 +6,8 @@
 // arrived (all or in part, onto a place of the destination site) and taking
 // goods out for use or as a loss. What is not received stays on the way and
 // stays visible. The server decides who may; this screen asks the same.
+import 'dart:async';
+
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,7 +19,12 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/kit/kit_card.dart';
+import '../../../core/ui/kit/master_list_page.dart';
+import '../../../core/ui/kit/page_more_menu.dart';
+import '../../../core/ui/kit/records_table.dart';
 import '../../../core/ui/kit/status_chip.dart';
+import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
@@ -29,9 +36,9 @@ import '../providers/stock_providers.dart';
 import 'stock_config_text.dart';
 import 'stock_day.dart';
 import 'stock_move_sheets.dart';
-import 'stock_page_shell.dart';
 import 'stock_place_text.dart';
 import 'stock_quantity_field.dart';
+import 'stock_read_failed.dart';
 import 'stock_sheet_opener.dart';
 
 class StockTransfersScreen extends ConsumerWidget {
@@ -42,39 +49,35 @@ class StockTransfersScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final mayManage = ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageStock);
     final takeOutOn = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockTakeOut);
-    return StockPageShell(
+    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+    // #4795 slice 4 -- a Records page: the loads on their way in a table at the desk, cards on a phone; "Move goods"
+    // worded in the bar, taking goods out under More
+    return MasterListPage(
       title: l10n.stockTransfersTitle,
-      reloadKey: const ValueKey('stock-transfers-reload'),
-      reloads: (workspaceId) => [openTransfersProvider(workspaceId)],
-      body: (context, ref, workspaceId) => ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        children: [
-          if (mayManage)
-            Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.sm,
-              children: [
-                FilledButton.icon(
-                  key: const ValueKey('stock-move-open'),
-                  icon: const Icon(Icons.swap_horiz),
-                  label: Text(l10n.stockMoveOpen),
-                  onPressed: () => _move(context, ref, workspaceId, takeOut: false),
-                ),
-                if (takeOutOn)
-                  OutlinedButton.icon(
-                    key: const ValueKey('stock-takeout-open'),
-                    icon: const Icon(Icons.outbox_outlined),
-                    label: Text(l10n.stockTakeOutOpen),
-                    onPressed: () => _move(context, ref, workspaceId, takeOut: true),
-                  ),
-              ],
-            ),
-          const SizedBox(height: AppSpacing.md),
-          Text(l10n.stockTransfersOnTheWay, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: AppSpacing.sm),
-          _OnTheWay(workspaceId: workspaceId, mayManage: mayManage),
-        ],
-      ),
+      intro: l10n.stockTransfersOnTheWay,
+      create: mayManage
+          ? ListNew(
+              key: const ValueKey('stock-move-open'),
+              label: l10n.stockMoveOpen,
+              onPressed: workspaceId == null ? null : () => _move(context, ref, workspaceId, takeOut: false),
+            )
+          : null,
+      actions: [
+        if (mayManage && takeOutOn && workspaceId != null)
+          PageMoreMenu(
+            key: const ValueKey('stock-transfers-more'),
+            entries: [
+              PageMoreEntry(
+                key: const ValueKey('stock-takeout-open'),
+                label: l10n.stockTakeOutOpen,
+                onSelected: () => _move(context, ref, workspaceId, takeOut: true),
+              ),
+            ],
+          ),
+        if (workspaceId != null)
+          StockReload(key: const ValueKey('stock-transfers-reload'), reads: [openTransfersProvider(workspaceId)]),
+      ],
+      table: workspaceId == null ? const LoadingView() : _OnTheWay(workspaceId: workspaceId, mayManage: mayManage),
     );
   }
 
@@ -104,84 +107,57 @@ class _OnTheWay extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final transfers = ref.watch(openTransfersProvider(workspaceId));
+    final addresses = ref.watch(stockAddressesProvider(workspaceId));
+    final dates = appFormatOf(context).dates(DateShape.numeric);
+    String route(StockTransfer t) => l10n.stockTransferRoute(addresses[t.fromLocationId] ?? t.fromCode, addresses[t.toLocationId] ?? t.toCode);
+    Future<void> receive(StockTransfer t) => _receive(context, ref, workspaceId, t);
     return StockRead<List<StockTransfer>>(
       keyName: 'stock-transfers',
+      fills: true,
       value: transfers,
       onRetry: () => ref.invalidate(openTransfersProvider(workspaceId)),
       isEmpty: (list) => list.isEmpty,
       empty: l10n.stockTransfersEmpty,
       emptyIcon: Icons.local_shipping_outlined,
-      data: (list) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [for (final t in list) _TransferCard(transfer: t, workspaceId: workspaceId, mayManage: mayManage)],
-      ),
-    );
-  }
-}
-
-class _TransferCard extends ConsumerWidget {
-  const _TransferCard({required this.transfer, required this.workspaceId, required this.mayManage});
-
-  final StockTransfer transfer;
-  final String workspaceId;
-  final bool mayManage;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final day = appFormatOf(context).dates(DateShape.numeric).format(stockDayOf(ref, transfer.loadedAt));
-    final addresses = ref.watch(stockAddressesProvider(workspaceId));
-    final partly = transfer.partlyReceived;
-    return Card(
-      key: ValueKey('stock-transfer-${transfer.id}'),
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.stockTransferRoute(
-                      addresses[transfer.fromLocationId] ?? transfer.fromCode,
-                      addresses[transfer.toLocationId] ?? transfer.toCode,
-                    ),
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                ),
-                StatusChip(
-                  key: ValueKey('stock-transfer-status-${transfer.id}'),
-                  // part of the load arrived: something to finish; the rest is on its way
-                  label: partly ? l10n.stockTransferStatusPartly : l10n.stockTransfersOnTheWay,
-                  tone: partly ? StatusTone.warn : StatusTone.info,
-                ),
-              ],
-            ),
-            Text(l10n.stockTransferLoadedOn(day), style: Theme.of(context).textTheme.bodySmall),
-            const SizedBox(height: AppSpacing.sm),
-            for (final line in transfer.lines)
-              if (!line.inTransit.isZero)
-                Text(
-                  key: ValueKey('stock-transfer-line-${line.id}'),
-                  l10n.stockTransferLine(line.itemName, line.inTransit.text, line.unit, line.loaded.text),
-                ),
-            if (mayManage)
-              Align(
-                alignment: Alignment.centerRight,
-                child: FilledButton(
-                  key: ValueKey('stock-transfer-receive-${transfer.id}'),
-                  onPressed: () => _receive(context, ref),
-                  child: Text(l10n.stockTransferReceive),
-                ),
-              ),
-          ],
+      data: (list) => RecordsTable<StockTransfer>(
+        tableId: 'stock-transfers',
+        rows: list,
+        keyOf: (t) => t.id,
+        searchText: (t) => [route(t), for (final l in t.lines) l.itemName].join(' '),
+        onOpen: (t) {
+          if (mayManage) unawaited(receive(t));
+        },
+        empty: const SizedBox.shrink(),
+        columns: [
+          RecordColumn(
+            id: 'route',
+            label: l10n.stockColRoute,
+            flex: 2,
+            cell: (context, t) => Text(route(t), key: ValueKey('stock-transfer-${t.id}')),
+            sortKey: route,
+          ),
+          RecordColumn(
+            id: 'loaded',
+            label: l10n.stockColLoaded,
+            cell: (context, t) => Text(dates.format(stockDayOf(ref, t.loadedAt))),
+            sortKey: (t) => t.loadedAt,
+          ),
+          RecordColumn(id: 'goods', label: l10n.stockColGoods, flex: 3, cell: (context, t) => _TransferLines(transfer: t)),
+          RecordColumn(id: 'state', label: l10n.stockColState, cell: (context, t) => _TransferState(transfer: t)),
+          if (mayManage)
+            RecordColumn(id: 'receive', label: l10n.stockTransferReceive, cell: (context, t) => _ReceiveButton(transfer: t, onReceive: () => receive(t))),
+        ],
+        cardBuilder: (context, t) => _TransferCard(
+          transfer: t,
+          route: route(t),
+          day: dates.format(stockDayOf(ref, t.loadedAt)),
+          onReceive: mayManage ? () => receive(t) : null,
         ),
       ),
     );
   }
 
-  Future<void> _receive(BuildContext context, WidgetRef ref) => StockSheetOpener(ref).open(
+  Future<void> _receive(BuildContext context, WidgetRef ref, String workspaceId, StockTransfer transfer) => StockSheetOpener(ref).open(
     context,
     workspaceId,
     what: 'receive',
@@ -195,6 +171,95 @@ class _TransferCard extends ConsumerWidget {
     ),
     reads: [openTransfersProvider(workspaceId), ...stockLedgerReads],
   );
+}
+
+/// What a load still holds: one line per item on its way.
+class _TransferLines extends StatelessWidget {
+  const _TransferLines({required this.transfer});
+
+  final StockTransfer transfer;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      for (final line in transfer.lines)
+        if (!line.inTransit.isZero)
+          Text(
+            key: ValueKey('stock-transfer-line-${line.id}'),
+            context.l10n.stockTransferLine(line.itemName, line.inTransit.text, line.unit, line.loaded.text),
+          ),
+    ],
+  );
+}
+
+/// Part of the load arrived: something to finish; the rest is on its way.
+class _TransferState extends StatelessWidget {
+  const _TransferState({required this.transfer});
+
+  final StockTransfer transfer;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final partly = transfer.partlyReceived;
+    return StatusChip(
+      key: ValueKey('stock-transfer-status-${transfer.id}'),
+      label: partly ? l10n.stockTransferStatusPartly : l10n.stockTransfersOnTheWay,
+      tone: partly ? StatusTone.warn : StatusTone.info,
+    );
+  }
+}
+
+class _ReceiveButton extends StatelessWidget {
+  const _ReceiveButton({required this.transfer, required this.onReceive});
+
+  final StockTransfer transfer;
+  final VoidCallback onReceive;
+
+  @override
+  // outlined: the page's one filled action is "Move goods" in its bar
+  Widget build(BuildContext context) => OutlinedButton(
+    key: ValueKey('stock-transfer-receive-${transfer.id}'),
+    onPressed: onReceive,
+    child: Text(context.l10n.stockTransferReceive),
+  );
+}
+
+/// A load on its way as a card on a phone: the same facts and the same receive.
+class _TransferCard extends StatelessWidget {
+  const _TransferCard({required this.transfer, required this.route, required this.day, required this.onReceive});
+
+  final StockTransfer transfer;
+  final String route;
+  final String day;
+  final VoidCallback? onReceive;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final onReceive = this.onReceive;
+    return KitCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(route, key: ValueKey('stock-transfer-${transfer.id}'), style: Theme.of(context).textTheme.titleSmall),
+              ),
+              _TransferState(transfer: transfer),
+            ],
+          ),
+          Text(l10n.stockTransferLoadedOn(day), style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: AppSpacing.sm),
+          _TransferLines(transfer: transfer),
+          if (onReceive != null)
+            Align(alignment: AlignmentDirectional.centerEnd, child: _ReceiveButton(transfer: transfer, onReceive: onReceive)),
+        ],
+      ),
+    );
+  }
 }
 
 /// Receives what arrived of [transfer], all or in part; true when done.
