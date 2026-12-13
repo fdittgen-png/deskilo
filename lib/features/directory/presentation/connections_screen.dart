@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/backend/connected_installation_providers.dart';
 import '../../../core/backend/connected_installations.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/kit/page_bar.dart';
@@ -21,21 +20,23 @@ class ConnectionsScreen extends ConsumerWidget {
     final l = context.l10n;
     final sources = ref.watch(connectedSourcesProvider);
     return Scaffold(
-      appBar: pageBar(context, title: l.portalConnections),
-      floatingActionButton: FloatingActionButton(
-        key: const ValueKey('connections-portal-connect'),
-        onPressed: () => showAppDialog<bool>(
-          context: context,
-          builder: (_) => const ConnectionDialog(),
-        ),
-        tooltip: l.portalConnect,
-        // #4113 — the button's name: a tooltip alone reaches no screen
-        // reader through the floating button.
-        child: Icon(Icons.add, semanticLabel: l.portalConnect),
+      // #4795 slice 9 -- the page's one action, worded in its bar
+      appBar: pageBar(
+        context,
+        title: l.portalConnections,
+        actions: [
+          pageBarAction(
+            key: const ValueKey('connections-portal-connect'),
+            label: l.portalConnect,
+            onPressed: () => showAppDialog<bool>(
+              context: context,
+              builder: (_) => const ConnectionDialog(),
+            ),
+          ),
+        ],
       ),
       body: switch (sources) {
         AsyncData(value: final rows) => ListView(
-          padding: const EdgeInsets.only(bottom: kFabSafeBottom),
           children: [
             ListTile(
               title: Text(

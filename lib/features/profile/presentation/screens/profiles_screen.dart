@@ -15,7 +15,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/status_colors.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../directory/presentation/account_portal_entry.dart';
 import '../../../workspace/domain/member.dart';
@@ -191,33 +191,26 @@ class ProfilesScreen extends ConsumerWidget {
     final defaultId = ref.watch(defaultWorkspaceIdProvider).value;
 
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.profilesTitle),
+      // #4795 slice 9 -- the page's bar, its worded "Add a profile" beside the entries
+      appBar: pageBar(context, leading: PageBackButton.fallback(context),
+        title: l10n.profilesTitle,
         actions: [
           const ApplicationRequestsEntry(), const AccountPortalEntry(),
-          IconButton(key: const ValueKey('profiles-account-activity-title'), tooltip: l10n.accountActivityTitle,
-            onPressed: () => context.push(Routes.accountActivity),
-            icon: const Icon(Icons.receipt_long_outlined)),
+          // the portal's menu reaches the account's activity too: no second door beside it
           // #763 — one dot for the whole switcher, in the app bar.
           HelpDot(l10n.helpTopicSettings,
             anchor: HelpAnchor.profileProfiles,
           ),
+          if (!unavailable)
+            pageBarAction(
+              key: const ValueKey('profiles-add'),
+              label: l10n.profilesAdd,
+              onPressed: () => context.push(Routes.onboarding),
+            ),
         ],
       ),
-      floatingActionButton: unavailable
-          ? null
-          : FloatingActionButton.extended(
-              key: const ValueKey('profiles-add'),
-              onPressed: () => context.push(Routes.onboarding),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.profilesAdd),
-            ),
       body: ListView(
-        // #1181 — "Add a profile" floats over the list; the last row has
-        // to be reachable clear of it.
-        padding: AppSpacing.lgAll.add(
-          const EdgeInsets.only(bottom: kFabSafeBottom),
-        ),
+        padding: AppSpacing.lgAll,
         children: [
           if (failure != null)
             ReadFailureBanner(
