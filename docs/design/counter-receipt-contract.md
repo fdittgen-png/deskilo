@@ -141,7 +141,7 @@ A sale already received (same `request_id`, same content) answers its first resu
 
 DKL16: a request id, or a sequence number of the same device, already holds another sale. DKL12: the session is closed (the whole call). DKL02: a sale's cash is out of its bounds. DKG01 when `counterOfflineCash` is off.
 
-## 8. A payment of an invoice at the till (#4970, 1167)
+## 8. A payment of an invoice at the till (#4970, 1171)
 
 `counter_invoice_payment_v1(p_workspace_id, p_request_id, p_till_session_id, p_invoice_id, p_amount_minor, p_tenders)` makes a
 finalized receipt of kind `payment`: `source_kind = 'invoice'`, `source_ref` = the invoice, no lines, no stock, `total_minor`

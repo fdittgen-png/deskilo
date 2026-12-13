@@ -289,4 +289,4 @@ as $function$
 $function$;
 revoke execute on function public.counter_session_cash(uuid) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1167);
+select public.set_deskilo_schema_version(1171);

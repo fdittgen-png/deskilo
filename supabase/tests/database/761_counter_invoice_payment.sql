@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4970 (1167): a payment at the till settles an invoice. Two partial payments are two receipts of kind payment, each with
+-- #4970 (1171): a payment at the till settles an invoice. Two partial payments are two receipts of kind payment, each with
 -- its own number, and the invoice is paid once they reach what is due; the same request again is a replay that credits
 -- nothing twice. Each refusal before a number is drawn: nothing due, an amount above what is due, an invoice of another
 -- business, a cancelled one, another currency, a closed till, tenders that do not add up, a country with a fiscal chain, a
@@ -7,7 +7,7 @@
 -- operation unavailable, as it states its receipts. The payments add nothing to the day's revenue and the drawer counts
 -- them. Rolled back.
 begin;
-select plan(27);
+select plan(28);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -147,8 +147,12 @@ select is(pg_temp.seq(), current_setting('t.seq'), 'and no receipt number was dr
 
 -- ── revenue and the drawer ──
 select is(pg_temp.sexp(current_setting('t.s')::uuid), '20500', 'the drawer counts the payments: 100.00 float + 105.00 paid in cash');
-select is((select count(*)::int from public.counter_journal_entries where workspace_id = pg_temp.u(108)), 0,
+-- the fixture's own setting is journalled as a parameter change (counter_journal_on_setting): only receipts count here
+select is((select count(*)::int from public.counter_journal_entries
+            where workspace_id = pg_temp.u(108) and kind in ('receipt', 'correction')), 0,
           'the journal holds nothing of the refused payment');
+select is((select count(*)::int from public.counter_receipts where workspace_id = pg_temp.u(108)), 0,
+          'and no receipt was written for it');
 
 -- ── no revenue: the session closes on the counted cash, and the day close counts no sale ──
 select is(pg_temp.f(pg_temp.run_as(pg_temp.u(1), format('select public.counter_session_close_v1(%L, %L, %L, %s, null::jsonb, null, 0)::text',

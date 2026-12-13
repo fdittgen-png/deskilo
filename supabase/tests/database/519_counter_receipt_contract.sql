@@ -59,7 +59,7 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
   (pg_temp.u(214), pg_temp.u(104), pg_temp.u(4), true, true, 'active');
 
 -- ── the registry ──
--- #4970 (1167): settle_invoice adds a row per country and case
+-- #4970 (1171): settle_invoice adds a row per country and case
 select is((select count(*)::int from public.counter_country_operations), 40, 'the registry has 10 rows for each of the four countries');
 select is((select string_agg(country_code, ',' order by country_code) from (select distinct country_code from public.counter_country_operations where outcome = 'supported') s), 'DE,ES,FR',
   'only FR, DE and ES have a supported operation: Italy has none');
