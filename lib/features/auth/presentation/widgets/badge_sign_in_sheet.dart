@@ -9,6 +9,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/nfc/nfc_uid_reader.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/badge_sign_in.dart';
 import '../../providers/auth_providers.dart';
@@ -259,11 +260,7 @@ class _BadgeSignInSheetState extends ConsumerState<_BadgeSignInSheet> {
           key: const ValueKey('badge-signin-submit'),
           onPressed: _busy ? null : _submit,
           child: _busy
-              ? const SizedBox(
-                  height: 20,
-                  width: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
+              ? const ProgressMark()
               : Text(l10n.badgeSignInButton),
         ),
       ];

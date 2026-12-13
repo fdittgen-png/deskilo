@@ -21,6 +21,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/service_item.dart';
@@ -78,20 +79,18 @@ class UseCatalogueScreen extends ConsumerWidget {
         leading: PageBackButton.fallback(context),
         title: PageTitle(title),
         actions: [
+          if (workspaceId != null && inPlace != null)
+            pageBarAction(
+              key: const ValueKey('use-catalogue-add'),
+              label: inPlace.addLabel(l10n),
+              onPressed: () => open(null),
+            ),
           HelpDot(
             title,
             anchor: sessionsOnly ? HelpAnchor.sessionProducts : MoneyHelpAnchor.moneyUseCatalogue,
           ),
         ],
       ),
-      floatingActionButton: workspaceId == null || inPlace == null
-          ? null
-          : FloatingActionButton.extended(
-              key: const ValueKey('use-catalogue-add'),
-              onPressed: () => open(null),
-              icon: const Icon(Icons.add),
-              label: Text(inPlace.addLabel(l10n)),
-            ),
       body: workspaceId == null
           ? const SizedBox.shrink()
           : SingleChildScrollView(
