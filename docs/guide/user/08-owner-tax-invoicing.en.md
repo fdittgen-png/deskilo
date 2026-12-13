@@ -1043,6 +1043,8 @@ You file a customer project under one of your service categories, so projects an
 - The list is your own: open **Settings**, then **Master data**, then **Service categories** to add or rename one. A rename shows on every project grouped under it.
 - A retired category is not offered for a new project.
 - A project created before categories were picked keeps the words it was given. When those words are the name of one of your categories, the project is grouped under it; otherwise the project shows its words followed by "not a category".
+- To change a project, open it and tap **Edit project**: the form it was created with opens, filled with its name, customer, category, dates and limits. Words that are not a category show under the picker followed by "not a category" until you pick one; saved without a pick, the project keeps its words.
+- If the change is refused, for example because a new period would leave recorded work outside it, the form stays open with what you typed and says so.
 - If the categories cannot be read, the picker says so and the project cannot be saved until they are read.
 
 **See also:** [Issue an invoice](help:user.invoicing.new-invoice)

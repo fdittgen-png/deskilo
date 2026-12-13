@@ -12,8 +12,9 @@ import 'project_words.dart';
 
 export 'project_contacts.dart';
 
-/// One open [project]: its customer and period, its figures against its
-/// limits, the kinds of entry [onAdd] adds, and its [entries].
+/// One open [project]: its customer and period, which [onEdit] changes on
+/// the form it was created with, its figures against its limits, the kinds
+/// of entry [onAdd] adds, and its [entries].
 class ProjectDetail extends StatelessWidget {
   const ProjectDetail({
     super.key,
@@ -21,6 +22,7 @@ class ProjectDetail extends StatelessWidget {
     required this.entries,
     required this.contacts,
     required this.onAdd,
+    required this.onEdit,
     required this.actions,
   });
 
@@ -28,6 +30,7 @@ class ProjectDetail extends StatelessWidget {
   final List<ProjectEntry> entries;
   final ProjectContacts contacts;
   final ValueChanged<ProjectKind> onAdd;
+  final VoidCallback onEdit;
   final ProjectEntryActions actions;
 
   @override
@@ -47,6 +50,12 @@ class ProjectDetail extends StatelessWidget {
             project.starts,
             parts.ends,
           ),
+        ),
+        TextButton.icon(
+          key: const ValueKey('project-edit'),
+          onPressed: onEdit,
+          icon: const Icon(Icons.edit_outlined),
+          label: Text(l10n.projectsEditProject),
         ),
         SizedBox(
           width: double.infinity,

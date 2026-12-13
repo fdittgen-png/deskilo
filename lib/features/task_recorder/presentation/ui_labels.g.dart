@@ -4384,6 +4384,7 @@ Map<String, _Getter> _part8() => {
   'privacySpaceNoticeUnread': (l) => l.privacySpaceNoticeUnread,
   'profilePhotoTitle': (l) => l.profilePhotoTitle,
   'profilesAllWorkspaces': (l) => l.profilesAllWorkspaces,
+  'projectsEditProject': (l) => l.projectsEditProject,
   'purchaseBillOrderHint': (l) => l.purchaseBillOrderHint,
   'purchaseBillSectionDescription': (l) => l.purchaseBillSectionDescription,
   'purchaseEntryMe': (l) => l.purchaseEntryMe,

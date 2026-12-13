@@ -27,6 +27,19 @@ begin
   insert into public.freelance_projects(id,workspace_id,customer,title,category,starts,ends,hours,budget,category_id) values(key_id,w,(data->>'customer')::uuid,data->>'title',data->>'category',
    (data->>'starts')::date,(data->>'ends')::date,(data->>'hours')::numeric,(data->>'budget')::numeric,nullif(data->>'category_id','')::uuid);
   return '{}';
+ elsif op='update' then
+  perform public.command_actor(w,'issueInvoices','standaloneInvoicing');
+  perform public.standalone_invoice_subject(w,(data->>'customer')::uuid);
+  update public.freelance_projects set customer=(data->>'customer')::uuid,title=data->>'title',category=data->>'category',
+   category_id=nullif(data->>'category_id','')::uuid,starts=(data->>'starts')::date,ends=(data->>'ends')::date,
+   hours=(data->>'hours')::numeric,budget=(data->>'budget')::numeric
+   where workspace_id=w and id=key_id returning * into p;
+  if p.id is null then perform public.refuse('DKG11', '{"field": "project", "reason": "unknown"}'::jsonb, 'unknown project'); end if;
+  perform public.refuse('DKG11', jsonb_build_object('field','day','reason','outside_project','entries',o.n),
+   'entries lie outside the project dates')
+   from (select count(*) n from public.project_entries x where x.workspace_id=w and x.project=p.id
+    and (x.day<p.starts or x.day>p.ends)) o where o.n>0;
+  return '{}';
  end if;
  select * into strict p from public.freelance_projects where workspace_id=w and id=(data->>'project')::uuid for update;
  if op in ('add','convert') then

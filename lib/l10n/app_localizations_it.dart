@@ -31982,8 +31982,22 @@ class AppLocalizationsIt extends AppLocalizations {
       'Bozza non disponibile. Controlla le fatture emesse.';
 
   @override
+  String get projectsEditProject => 'Modifica progetto';
+
+  @override
   String get projectsEndHelper =>
       'Facoltativa: una durata indicata ha la precedenza.';
+
+  @override
+  String projectsEntriesOutside(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count voci cadono fuori dalle nuove date',
+      one: '1 voce cade fuori dalle nuove date',
+    );
+    return '$_temp0: spostale prima.';
+  }
 
   @override
   String projectsEntryLine(
