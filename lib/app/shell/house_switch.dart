@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4006 — inside a house of an organisation, the other houses one tap away:
-// the chip's sheet on a phone, the rail on the desk. Only the houses of the
+// the chip's menu, the sidebar's head and the rail (#4795 slice 7: a menu
+// anchored to its control at the desk, a sheet on a phone). Only the houses of the
 // same organisation the person is a member of are listed; every other
 // business is reached from Me, as before.
 import 'package:flutter/material.dart';
@@ -10,7 +11,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/i18n/country_names.dart';
 import '../../core/l10n/context_l10n.dart';
-import '../../core/ui/app_sheet.dart';
+import '../../core/ui/kit/choice_menu.dart';
 import '../../features/profile/presentation/widgets/personal_avatar.dart';
 import '../../features/workspace/domain/organisation.dart';
 import '../../features/workspace/domain/workspace.dart';
@@ -55,57 +56,69 @@ String houseLabel(AppLocalizations l10n, Workspace space) {
   return where.isEmpty ? space.name : l10n.titleDashDetail(space.name, where);
 }
 
-/// The chip's sheet: the other houses, then the way back to Me.
-class HouseSheet extends StatelessWidget {
-  const HouseSheet({super.key, required this.houses});
+/// Where the houses are opened from, which names their lines' keys: the
+/// keys their tests and the recorder press.
+enum HouseMenuKeys {
+  /// The phone bar's chip.
+  chip,
 
-  final List<Workspace> houses;
+  /// The sidebar's head.
+  sidebar;
 
-  /// Opens the sheet of [houses] over [context]; the house picked, if any.
-  static Future<Workspace?> open(
-    BuildContext context,
-    List<Workspace> houses,
-  ) => showAppSheet<Workspace>(
-    context: context,
-    showDragHandle: true,
-    builder: (_) => HouseSheet(houses: houses),
-  );
+  /// The line of the house [id].
+  ValueKey<String> line(String id) => switch (this) {
+    chip => ValueKey('house-$id'),
+    sidebar => ValueKey('drawer-house-$id'),
+  };
 
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return SafeArea(
-      child: ListView(
-        key: const ValueKey('house-sheet'),
-        shrinkWrap: true,
-        children: [
-          for (final space in houses)
-            ListTile(
-              key: ValueKey('house-${space.id}'),
-              leading: WorkspaceAvatar(workspace: space),
-              title: Text(space.name),
-              subtitle: Text(
-                countryAndCurrency(
-                  context.l10n,
-                  countryCode: space.countryCode,
-                  currencyCode: space.currencyCode,
-                ),
-              ),
-              onTap: () => Navigator.of(context).pop(space),
-            ),
-          const Divider(),
-          ListTile(
-            key: const ValueKey('house-sheet-back-to-me'),
-            leading: const PersonalAvatar(),
-            title: Text(l10n.spaceBackToMe),
-            onTap: () {
-              final router = GoRouter.of(context);
-              Navigator.of(context).pop();
-              router.go(kMeHome);
+  /// The way back to Me.
+  ValueKey<String> get back => switch (this) {
+    chip => const ValueKey('house-sheet-back-to-me'),
+    sidebar => const ValueKey('drawer-house-back-to-me'),
+  };
+}
+
+/// #4795 slice 7 — the houses as one short choice: the current house first,
+/// checked, then the other houses, each as `Name — Country · CUR`, then the
+/// way back to Me. A menu under [context]'s control at the desk, a sheet on a phone
+/// (choice_menu.dart). The house picked, if it is another one; null when
+/// the person stays, or goes back to Me ([onBackToMe], or Me's home).
+///
+/// The lines are keyed as [keys] says.
+Future<Workspace?> openHouses(
+  BuildContext context, {
+  required Workspace? current,
+  required List<Workspace> houses,
+  HouseMenuKeys keys = HouseMenuKeys.chip,
+  VoidCallback? onBackToMe,
+}) async {
+  final l10n = context.l10n;
+  MenuChoice<Workspace> line(Workspace space, {bool checked = false}) =>
+      MenuChoice<Workspace>(
+        key: keys.line(space.id),
+        label: houseLabel(l10n, space),
+        value: space,
+        leading: WorkspaceAvatar(workspace: space, radius: 12),
+        checked: checked,
+      );
+  final picked = await showChoiceMenu<Workspace>(
+    context,
+    [
+      if (current != null) line(current, checked: true),
+      for (final space in houses) line(space),
+      MenuChoice<Workspace>(
+        key: keys.back,
+        label: l10n.spaceBackToMe,
+        leading: const PersonalAvatar(),
+        dividerBefore: true,
+        onChosen:
+            onBackToMe ??
+            () {
+              if (context.mounted) GoRouter.of(context).go(kMeHome);
             },
-          ),
-        ],
       ),
-    );
-  }
+    ],
+    sheetKey: const ValueKey('house-sheet'),
+  );
+  return picked == null || picked.id == current?.id ? null : picked;
 }
