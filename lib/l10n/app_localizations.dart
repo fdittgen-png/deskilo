@@ -50497,6 +50497,12 @@ abstract class AppLocalizations {
     String ends,
   );
 
+  /// Button of a project that puts its open recorded time and sales into one invoice draft and opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice time and sales'**
+  String get projectsInvoice;
+
   /// Kind of project entry: a scheduled event.
   ///
   /// In en, this message translates to:

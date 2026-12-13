@@ -17853,6 +17853,7 @@
   "projectsFieldWorkType": "Tipo de trabajo",
   "projectsGone": "Este proyecto ya no existe.",
   "projectsHeaderLine": "{customer} · {category} · {starts} → {ends}",
+  "projectsInvoice": "Facturar tiempo y ventas",
   "projectsKindEvent": "Evento",
   "projectsKindPartner": "Socio",
   "projectsKindProject": "Proyecto",

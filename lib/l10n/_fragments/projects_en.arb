@@ -203,6 +203,10 @@
   "@projectsCreateDraft": {
     "description": "Button that makes the draft document of a project entry."
   },
+  "projectsInvoice": "Invoice time and sales",
+  "@projectsInvoice": {
+    "description": "Button of a project that puts its open recorded time and sales into one invoice draft and opens it."
+  },
   "projectsRemoveEntry": "Remove entry",
   "@projectsRemoveEntry": {
     "description": "Tooltip of the button that removes a project entry."

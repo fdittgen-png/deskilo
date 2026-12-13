@@ -24,6 +24,7 @@ class ProjectDetail extends StatelessWidget {
     required this.onAdd,
     required this.onEdit,
     required this.actions,
+    this.onInvoice,
   });
 
   final Project project;
@@ -32,6 +33,9 @@ class ProjectDetail extends StatelessWidget {
   final ValueChanged<ProjectKind> onAdd;
   final VoidCallback onEdit;
   final ProjectEntryActions actions;
+
+  /// Puts the open time and sales into one invoice draft; offered while there are some.
+  final VoidCallback? onInvoice;
 
   @override
   Widget build(BuildContext context) {
@@ -73,6 +77,16 @@ class ProjectDetail extends StatelessWidget {
             ),
           ),
         ),
+        if (onInvoice != null && projectInvoiceable(entries).isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+            child: FilledButton.tonalIcon(
+              key: const ValueKey('project-invoice'),
+              onPressed: onInvoice,
+              icon: const Icon(Icons.receipt_long_outlined),
+              label: Text(l10n.projectsInvoice),
+            ),
+          ),
         Wrap(
           spacing: AppSpacing.xs,
           children: [

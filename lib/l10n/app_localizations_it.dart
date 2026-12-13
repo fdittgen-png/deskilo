@@ -32072,6 +32072,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get projectsInvoice => 'Fatturare tempo e vendite';
+
+  @override
   String get projectsKindEvent => 'Evento';
 
   @override

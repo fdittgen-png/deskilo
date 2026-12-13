@@ -30,6 +30,7 @@
   "projectsLogTime": "Saisir comme temps facturable",
   "projectsCreateBothDrafts": "Créer les deux brouillons",
   "projectsCreateDraft": "Créer le brouillon",
+  "projectsInvoice": "Facturer le temps et les ventes",
   "projectsRemoveEntry": "Retirer l’entrée",
   "projectsRemoveEntryTitle": "Retirer cette entrée ?",
   "projectsRemove": "Retirer",

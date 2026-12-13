@@ -127,6 +127,20 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
     }
   });
 
+  /// #5012 (S3) -- puts the open time and sales of [project] into one sales draft and opens it in the invoice editor;
+  /// a refusal is said and nothing opens.
+  Future<void> _invoice(String w, Project project) => _busyWith(w, () async {
+    final repo = ref.read(projectActionsProvider);
+    ProjectDraftOpening? draft;
+    if (!await _guarded('invoice', () async => draft = await repo.invoice(w, project.id))) return;
+    final opening = draft;
+    if (opening == null || !mounted) return;
+    ref.invalidate(purchasesProvider(w));
+    _reread(w);
+    if (_space != w) return;
+    await projectDraftPage.open<void>(context, opening.draft);
+  });
+
   /// Opens the editor of [kind] on [project]; [event] is the scheduled event
   /// that becomes time; [change] changes the project on the form it was
   /// created with.
@@ -206,6 +220,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
             entries: book.entriesOf(project.id),
             contacts: contacts,
             onAdd: edit,
+            onInvoice: () => _invoice(w, project),
             onEdit: () => _edit(w, ProjectKind.project, ProjectEditorScope(book: book, contacts: contacts, active: project.id), project, change: true),
             actions: ProjectEntryActions(
               logTime: (e) => edit(ProjectKind.time, event: e),

@@ -52,6 +52,11 @@ demoProjects(
       _file(book, project, data, converting: op == 'convert');
       return {};
     }
+    if (op == 'invoice') {
+      final commands = sales();
+      if (commands is! DemoStandaloneInvoiceCommands) throw StateError('Unknown action');
+      return _invoice(commands, purchases(), w, book, project);
+    }
     final e = book.entries.singleWhere((r) => r['id'] == data['id']);
     if (op == 'remove' && e['invoice'] == null && e['bill'] == null) {
       book.entries.remove(e);
@@ -134,6 +139,59 @@ _Row _draft(DemoStandaloneInvoiceCommands commands, _Row e) {
     'revision': d.revision,
     'lines': d.draft.linesWire(),
   };
+}
+
+/// One sales draft of the open time and sales of [project], as the server makes it: the time first, then the sales,
+/// each in the order it was done and named after the project; a partner's time also makes its supplier bill. Nothing
+/// open is refused.
+Future<_Row> _invoice(
+  DemoStandaloneInvoiceCommands sales,
+  PurchaseRepository purchases,
+  String w,
+  _Book book,
+  _Row project,
+) async {
+  final open = [
+    for (final e in book.entries)
+      if (e['project'] == project['id'] && (e['kind'] == 'Time' || e['kind'] == 'Sale') &&
+          e['invoice'] == null && e['bill'] == null)
+        e,
+  ]..sort((a, b) {
+      final kind = (b['kind'] as String).compareTo(a['kind'] as String);
+      return kind != 0 ? kind : (a['day'] as String).compareTo(b['day'] as String);
+    });
+  if (open.isEmpty) {
+    throw Refusal(
+      code: DkCode.dkg11,
+      message: 'nothing open to invoice',
+      details: jsonEncode({'field': 'entries', 'reason': 'none_open'}),
+    );
+  }
+  final last = open.map((e) => e['day'] as String).reduce((a, b) => a.compareTo(b) >= 0 ? a : b);
+  final saved = await sales.saveDraft(
+    workspaceId: w,
+    draft: StandaloneDraft(
+      subjectMemberId: project['customer'] as String,
+      serviceDate: DateTime.parse(last),
+      dueOn: DateTime.parse(last),
+      lines: [
+        for (final e in open)
+          StandaloneLine(
+            description: '${project["title"]} · ${e["label"]}',
+            quantity: e['kind'] == 'Time' ? _hours(e['minutes'] as int) : '1',
+            unitCode: e['kind'] == 'Time' ? 'hour' : 'piece',
+            unitLabel: e['kind'] == 'Time' ? 'h' : 'pc',
+            unEceCode: e['kind'] == 'Time' ? 'HUR' : 'C62',
+            unitPrice: '${e['sell']}',
+          ),
+      ],
+    ),
+  );
+  for (final e in open) {
+    e['invoice'] = saved.draftId;
+    await _bill(sales, purchases, w, project, e);
+  }
+  return _draft(sales, open.first);
 }
 
 /// Makes the sales draft and, with a supplier, the supplier bill of [e].

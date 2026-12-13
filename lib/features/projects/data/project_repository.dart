@@ -89,6 +89,13 @@ class ProjectRepository {
     );
   }
 
+  /// Makes one sales draft of the open time and sales of [project] (each a line, named after the project) and
+  /// answers it, for the invoice editor.
+  Future<ProjectDraftOpening> invoice(String workspace, String project) async {
+    final row = await _run(workspace, 'invoice', {'project': project});
+    return (issued: JsonReader.of(row, context: _context).stringOrNull('issued'), draft: row);
+  }
+
   static ProjectRow _key(ProjectEntry e) => {'id': e.id, 'project': e.project};
 
   static Project _project(JsonReader r) => Project(

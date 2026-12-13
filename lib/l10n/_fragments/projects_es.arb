@@ -30,6 +30,7 @@
   "projectsLogTime": "Registrar como tiempo facturable",
   "projectsCreateBothDrafts": "Crear ambos borradores",
   "projectsCreateDraft": "Crear borrador",
+  "projectsInvoice": "Facturar tiempo y ventas",
   "projectsRemoveEntry": "Quitar entrada",
   "projectsRemoveEntryTitle": "¿Quitar esta entrada?",
   "projectsRemove": "Quitar",

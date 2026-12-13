@@ -41763,6 +41763,10 @@
       }
     }
   },
+  "projectsInvoice": "Invoice time and sales",
+  "@projectsInvoice": {
+    "description": "Button of a project that puts its open recorded time and sales into one invoice draft and opens it."
+  },
   "projectsKindEvent": "Event",
   "@projectsKindEvent": {
     "description": "Kind of project entry: a scheduled event."
