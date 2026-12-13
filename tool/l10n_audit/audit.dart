@@ -353,7 +353,9 @@ List<Finding> auditSource(String path, String source) {
   final lines = source.split('\n');
   final positions = RegExp(
     '(${uiPositions.keys.join('|')}):\\s*|'
-    '(${textWidgets.join('|')})\\(\\s*',
+    // The widget's own name, never the tail of another identifier: a helper
+    // named `_codeOrText(` takes a field key, not the words of a Text.
+    '(?<![\\w\$])(${textWidgets.join('|')})\\(\\s*',
   );
   for (var i = 0; i < lines.length; i++) {
     final line = lines[i];
