@@ -127,49 +127,55 @@ class _Filters extends ConsumerWidget {
     final l10n = context.l10n;
     final places = ref.watch(stockPlaceConfigsProvider(workspaceId)).value ?? const []; // empty-ok: a place is a choice, not a need
     final groups = ref.watch(itemGroupListProvider(workspaceId)).value ?? const []; // empty-ok: a group is a choice, not a need
-    Widget field(Widget child) => SizedBox(width: kFilterFieldMaxWidth, child: child);
-    return Wrap(
-      spacing: AppSpacing.md,
-      runSpacing: AppSpacing.sm,
-      children: [
-        field(AppDateField(
-          key: const ValueKey('stock-expiry-date'),
-          label: l10n.stockExpiryDate,
-          value: query.on,
-          onChanged: (d) => set(on: d.date),
-        )),
-        field(AppDropdownField<ExpiryScope>(
-          key: const ValueKey('stock-expiry-scope'),
-          label: l10n.stockExpiryScope,
-          value: query.scope,
-          items: [for (final s in ExpiryScope.values) (s, _scopeText(l10n, s))],
-          onChanged: (v) => set(scope: v),
-        )),
-        field(AppTextField(
-          key: const ValueKey('stock-expiry-horizon'),
-          controller: horizon,
-          label: l10n.stockExpiryHorizon,
-          helper: l10n.stockExpiryHorizonHint,
-          keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          onChanged: (v) => set(horizon: () => int.tryParse(v.trim())),
-        )),
-        field(AppDropdownField<String?>(
-          key: const ValueKey('stock-expiry-place'),
-          label: l10n.stockExpiryPlace,
-          value: query.locationId,
-          items: [(null, l10n.stockExpiryAny), for (final p in places) (p.id, p.code)],
-          onChanged: (v) => set(place: () => v),
-        )),
-        if (groups.isNotEmpty)
-          field(AppDropdownField<String?>(
-            key: const ValueKey('stock-expiry-group'),
-            label: l10n.stockExpiryGroup,
-            value: query.groupId,
-            items: [(null, l10n.stockExpiryAny), for (final g in groups) (g.id, g.name)],
-            onChanged: (v) => set(group: () => v),
-          )),
-      ],
+    // two filters to a line where a line holds fewer than two of their full width (a phone)
+    return LayoutBuilder(
+      builder: (context, box) {
+        final width = box.maxWidth < 2 * kFilterFieldMaxWidth + AppSpacing.md ? (box.maxWidth - AppSpacing.md) / 2 : kFilterFieldMaxWidth;
+        Widget field(Widget child) => SizedBox(width: width, child: child);
+        return Wrap(
+          spacing: AppSpacing.md,
+          runSpacing: AppSpacing.sm,
+          children: [
+            field(AppDateField(
+              key: const ValueKey('stock-expiry-date'),
+              label: l10n.stockExpiryDate,
+              value: query.on,
+              onChanged: (d) => set(on: d.date),
+            )),
+            field(AppDropdownField<ExpiryScope>(
+              key: const ValueKey('stock-expiry-scope'),
+              label: l10n.stockExpiryScope,
+              value: query.scope,
+              items: [for (final s in ExpiryScope.values) (s, _scopeText(l10n, s))],
+              onChanged: (v) => set(scope: v),
+            )),
+            field(AppTextField(
+              key: const ValueKey('stock-expiry-horizon'),
+              controller: horizon,
+              label: l10n.stockExpiryHorizon,
+              helper: l10n.stockExpiryHorizonHint,
+              keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              onChanged: (v) => set(horizon: () => int.tryParse(v.trim())),
+            )),
+            field(AppDropdownField<String?>(
+              key: const ValueKey('stock-expiry-place'),
+              label: l10n.stockExpiryPlace,
+              value: query.locationId,
+              items: [(null, l10n.stockExpiryAny), for (final p in places) (p.id, p.code)],
+              onChanged: (v) => set(place: () => v),
+            )),
+            if (groups.isNotEmpty)
+              field(AppDropdownField<String?>(
+                key: const ValueKey('stock-expiry-group'),
+                label: l10n.stockExpiryGroup,
+                value: query.groupId,
+                items: [(null, l10n.stockExpiryAny), for (final g in groups) (g.id, g.name)],
+                onChanged: (v) => set(group: () => v),
+              )),
+          ],
+        );
+      },
     );
   }
 }
