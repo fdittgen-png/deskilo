@@ -10478,7 +10478,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicePairingScanToConnect =>
-      'To connect this board, scan its QR code.';
+      'The typed code only tells which board this is. To connect it, scan the QR code on the board\'s screen with the camera above: hold the board\'s BOOT button for 3 seconds to show it.';
 
   @override
   String get devicePairingSeatNoPlace => 'Seat display: no place chosen';
@@ -10522,7 +10522,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'This board connects over USB, through the app on the computer it is plugged into. That connection is being built: no connection code is given until then, since the board could not use one.';
+      'This board has no Wi-Fi: it can only reach your business through a computer, over its USB cable. Connecting a board that way is not available yet, so this board cannot be added for now.';
 
   @override
   String get devicePairingWithdraw => 'Withdraw the code';

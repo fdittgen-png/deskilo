@@ -16536,7 +16536,7 @@ abstract class AppLocalizations {
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
   ///
   /// In en, this message translates to:
-  /// **'To connect this board, scan its QR code.'**
+  /// **'The typed code only tells which board this is. To connect it, scan the QR code on the board\'s screen with the camera above: hold the board\'s BOOT button for 3 seconds to show it.'**
   String get devicePairingScanToConnect;
 
   /// #4473 Settings › Devices: a board is the seat display of one place
@@ -16608,7 +16608,7 @@ abstract class AppLocalizations {
   /// #4906 Settings › Devices: a scanned board that connects over USB through the app on its computer (being built); no code is given
   ///
   /// In en, this message translates to:
-  /// **'This board connects over USB, through the app on the computer it is plugged into. That connection is being built: no connection code is given until then, since the board could not use one.'**
+  /// **'This board has no Wi-Fi: it can only reach your business through a computer, over its USB cable. Connecting a board that way is not available yet, so this board cannot be added for now.'**
   String get devicePairingUsbHost;
 
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
