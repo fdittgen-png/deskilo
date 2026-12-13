@@ -17,6 +17,7 @@ import '../features/money/domain/line_unit.dart';
 import '../features/money/domain/line_variant.dart';
 import '../features/money/domain/supplier_item_terms.dart';
 import '../features/money/presentation/expense_category_names.dart';
+import '../features/money/presentation/note_money_records_of_money.dart';
 import '../features/money/presentation/purchase_order_stock_seam.dart';
 import '../features/money/presentation/screens/tax_reference_screen.dart';
 import '../features/money/providers/book_profile_providers.dart' show holdRetentionPoliciesProvider;
@@ -46,6 +47,7 @@ import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/presentation/widgets/installation_features_sheet.dart';
 import '../features/workspace/providers/allocation_categories_provider.dart';
 import '../features/workspace/providers/business_kind_providers.dart' show placesInUseProvider;
+import '../features/workspace/providers/note_money_records.dart';
 import '../features/workspace/providers/setting_places_provider.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import 'billing_place_tariffs.dart';
@@ -62,6 +64,8 @@ final List<Override> featureSheetsFromApp = [
     FeatureSheet.installationFeatures: (context, ref) => showInstallationFeaturesSheet(context),
   }),
   memberProfileOpenerProvider.overrideWithValue(openMemberProfile),
+  // #4766 -- the invoices and payments a message references, from money (the workspace never imports it).
+  noteMoneyRecordsProvider.overrideWithValue(const MoneyNoteRecords()),
   // #4619 — the business's floors, read from the plan for the kind sheet (the workspace never imports it).
   placesInUseProvider.overrideWith((ref) async => (await ref.watch(levelsProvider.future)).length),
   // #4171 — what the stock adds to the order pane (money never imports it).
