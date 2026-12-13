@@ -95,6 +95,76 @@ jobs:
             echo "The tree \`$tree\` was proved green by that pull-request run; the suite is not repeated." >> "$GITHUB_STEP_SUMMARY"
           fi
 
+  # The run's scope: `full`, or the shards (and `database`) a queue run's
+  # change touches. Computed HERE, never taken from the dispatcher: only a
+  # dispatch on train/* or check/* is scoped, against the merge base with the
+  # newest int/v3-r* branch, by the calculator and map of THAT base
+  # (tool/quality_scope.dart run in a worktree of the merge base, --root on
+  # the head), so the head under test supplies the diff but not the code that
+  # judges it. A change to the CI machinery (tool/quality_*,
+  # scripts/test_shard_run.sh, scripts/quality_report.sh, .github/**) is full
+  # here before the calculator runs, whatever the base's map says. Every
+  # other run, every doubt (no int, no merge base, a failed fetch, diff or
+  # calculator, an answer that is not a list of known ids) and a job that
+  # died are `full`: every consumer reads `needs.scope.outputs.scope || 'full'`.
+  scope:
+    name: scope of the run
+    runs-on: ubuntu-latest
+    needs: [tested]
+    if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
+    timeout-minutes: 10
+    outputs:
+      scope: ${{ steps.compute.outputs.scope }}
+    env:
+      QUEUE_RUN: ${{ github.event_name == 'workflow_dispatch' && (startsWith(github.ref, 'refs/heads/train/') || startsWith(github.ref, 'refs/heads/check/')) }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.QUEUE_RUN == 'true'
+        with:
+          fetch-depth: 0
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
+        if: env.QUEUE_RUN == 'true'
+        with:
+          sdk: "3.13.4" # the Dart of Flutter 3.47.5 (#3473; pinned by workflow_pins_test)
+      - name: Compute the scope
+        id: compute
+        run: |
+          set -uo pipefail
+          emit() {
+            echo "scope=$1" >> "$GITHUB_OUTPUT"
+            echo "quality scope: $1 ($2)"
+            printf '### Run scope: `%s`\n\n%s\n' "$1" "$2" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          }
+          [ "$QUEUE_RUN" = "true" ] || emit full "not a dispatch on train/* or check/*"
+          git fetch --no-tags origin '+refs/heads/int/v3-r*:refs/remotes/origin/int/v3-r*' \
+            || emit full "the int branches could not be fetched"
+          int=$(git for-each-ref --format='%(refname:lstrip=4)' 'refs/remotes/origin/int/' \
+            | sed -n 's/^v3-r\([0-9][0-9]*\)$/\1 v3-r\1/p' | sort -n | tail -n 1 | cut -d' ' -f2)
+          [ -n "$int" ] || emit full "no int/v3-r* branch"
+          mb=$(git merge-base HEAD "refs/remotes/origin/int/$int") \
+            || emit full "no merge base with int/$int"
+          changed=$(git diff --name-only --no-renames "$mb" "$GITHUB_SHA") \
+            || emit full "git diff $mb $GITHUB_SHA failed"
+          # The CI machinery is never scoped (tool/quality_rows/scope_map.dart
+          # ciMachinery says the same; this line holds even for an older base).
+          if grep -qE '^(tool/quality_|scripts/test_shard_run\.sh$|scripts/quality_report\.sh$|\.github/)' <<<"$changed"; then
+            emit full "the change touches the CI machinery"
+          fi
+          base="$RUNNER_TEMP/scope-base"
+          git worktree add --detach "$base" "$mb" >/dev/null 2>&1 \
+            || emit full "the merge base $mb could not be checked out"
+          [ -f "$base/tool/quality_scope.dart" ] \
+            || emit full "the base (int/$int at $mb) has no scope calculator"
+          out=$(cd "$base" && dart tool/quality_scope.dart \
+            --base "$mb" --head "$GITHUB_SHA" --root "$GITHUB_WORKSPACE" | tail -n 1) \
+            || emit full "the calculator of the base failed"
+          ids='gate|gate2|money|reservations|money2|workspace|rest|core|database'
+          if [ "$out" = "full" ] || ! grep -qxE "($ids)(,($ids))*" <<<"$out"; then
+            emit full "the calculator answered '$out'"
+          fi
+          emit "$out" "int/$int, merge base $mb, calculator of the base"
+
   # #1446 C2 — which work this change REQUIRES, decided by the checked-in
   # classifier from the complete diff (full git data, NUL-delimited names,
   # renames counted twice) through .github/actions/classify-change — the
@@ -112,12 +182,14 @@ jobs:
   classify:
     name: classify the change
     runs-on: ubuntu-latest
-    needs: [tested]
+    needs: [tested, scope]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     timeout-minutes: 5
     outputs:
       database: ${{ steps.verdict.outputs.database }}
       web: ${{ steps.verdict.outputs.web }}
+    env:
+      QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -425,9 +497,11 @@ jobs:
   gate2:
     name: quality · test · UX
     runs-on: ubuntu-latest
-    needs: [tested]
+    needs: [tested, scope]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     timeout-minutes: 30
+    env:
+      QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -447,11 +521,21 @@ jobs:
           restore-keys: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-
       - run: flutter pub get
 
+      # A queue run scoped to other shards runs none of this shard's tests;
+      # the envelope below then records `skippedByScope`.
+      - name: Is this shard in the run's scope
+        id: scope
+        run: |
+          out=$(dart run tool/quality_shard.dart in-scope --shard gate2 --scope "$QUALITY_SCOPE")
+          echo "$out" | grep -E '^run=(true|false)$' >> "$GITHUB_OUTPUT"
+
       - name: Select the files of this shard
+        if: steps.scope.outputs.run == 'true'
         run: dart run tool/quality_shard.dart select --shard gate2 --out shard/files.txt
 
       - name: Tests with coverage (UX)
         id: tests
+        if: steps.scope.outputs.run == 'true'
         continue-on-error: true
         run: bash scripts/test_shard_run.sh gate2
 
@@ -461,6 +545,7 @@ jobs:
         run: |
           mkdir -p shard
           dart run tool/quality_shard.dart envelope --shard gate2 \
+            --scope "$QUALITY_SCOPE" \
             --exit-code "$(cat shard/tests-exit.txt 2>/dev/null || echo 1)" \
             --stream shard/tests.jsonl --lcov shard/lcov.info \
             --candidate "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
@@ -487,7 +572,8 @@ jobs:
         if: always()
         run: |
           bash scripts/job_gate.sh \
-            "Tests=${{ steps.tests.outcome }}" \
+            "Scope=${{ steps.scope.outcome }}" \
+            "Tests=${{ steps.scope.outputs.run == 'false' && 'success' || steps.tests.outcome }}" \
             "Shard envelope=${{ steps.envelope.outcome }}"
 
   # #2600 — the features, in shards of similar cost. The split is a
@@ -496,12 +582,14 @@ jobs:
   money:
     name: quality · test · money a-m
     runs-on: ubuntu-latest
-    needs: [tested]
+    needs: [tested, scope]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     # #3166 — before the four-way split: 22.8 min (money and workspace)
     # and 22.7 min (other); after it 809-1157 s per job over three green
     # runs (largest 19.3 min). 30 minutes leaves 55 % headroom.
     timeout-minutes: 30
+    env:
+      QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -525,11 +613,21 @@ jobs:
       # verdict and written beside the stream; the envelope records it with
       # hashes of what this run produced, and nothing in between may
       # replace it.
+      # A queue run scoped to other shards runs none of this shard's tests;
+      # the envelope below then records `skippedByScope`.
+      - name: Is this shard in the run's scope
+        id: scope
+        run: |
+          out=$(dart run tool/quality_shard.dart in-scope --shard money --scope "$QUALITY_SCOPE")
+          echo "$out" | grep -E '^run=(true|false)$' >> "$GITHUB_OUTPUT"
+
       - name: Select the files of this shard
+        if: steps.scope.outputs.run == 'true'
         run: dart run tool/quality_shard.dart select --shard money --out shard/files.txt
 
       - name: Tests with coverage (money a-m)
         id: tests
+        if: steps.scope.outputs.run == 'true'
         continue-on-error: true
         run: bash scripts/test_shard_run.sh money
 
@@ -539,6 +637,7 @@ jobs:
         run: |
           mkdir -p shard
           dart run tool/quality_shard.dart envelope --shard money \
+            --scope "$QUALITY_SCOPE" \
             --exit-code "$(cat shard/tests-exit.txt 2>/dev/null || echo 1)" \
             --stream shard/tests.jsonl --lcov shard/lcov.info \
             --candidate "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
@@ -565,17 +664,20 @@ jobs:
         if: always()
         run: |
           bash scripts/job_gate.sh \
-            "Tests=${{ steps.tests.outcome }}" \
+            "Scope=${{ steps.scope.outcome }}" \
+            "Tests=${{ steps.scope.outputs.run == 'false' && 'success' || steps.tests.outcome }}" \
             "Shard envelope=${{ steps.envelope.outcome }}"
 
   reservations:
     name: quality · test · reservations
     runs-on: ubuntu-latest
-    needs: [tested]
+    needs: [tested, scope]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     # #4746 — split off "money a-m and reservations", which hit its 30-minute cap three times on 9 Dec
     # 2026 (batches 51 and 62, and a lane run), right after its last test passed.
     timeout-minutes: 30
+    env:
+      QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -599,11 +701,21 @@ jobs:
       # verdict and written beside the stream; the envelope records it with
       # hashes of what this run produced, and nothing in between may
       # replace it.
+      # A queue run scoped to other shards runs none of this shard's tests;
+      # the envelope below then records `skippedByScope`.
+      - name: Is this shard in the run's scope
+        id: scope
+        run: |
+          out=$(dart run tool/quality_shard.dart in-scope --shard reservations --scope "$QUALITY_SCOPE")
+          echo "$out" | grep -E '^run=(true|false)$' >> "$GITHUB_OUTPUT"
+
       - name: Select the files of this shard
+        if: steps.scope.outputs.run == 'true'
         run: dart run tool/quality_shard.dart select --shard reservations --out shard/files.txt
 
       - name: Tests with coverage (reservations)
         id: tests
+        if: steps.scope.outputs.run == 'true'
         continue-on-error: true
         run: bash scripts/test_shard_run.sh reservations
 
@@ -613,6 +725,7 @@ jobs:
         run: |
           mkdir -p shard
           dart run tool/quality_shard.dart envelope --shard reservations \
+            --scope "$QUALITY_SCOPE" \
             --exit-code "$(cat shard/tests-exit.txt 2>/dev/null || echo 1)" \
             --stream shard/tests.jsonl --lcov shard/lcov.info \
             --candidate "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
@@ -639,19 +752,22 @@ jobs:
         if: always()
         run: |
           bash scripts/job_gate.sh \
-            "Tests=${{ steps.tests.outcome }}" \
+            "Scope=${{ steps.scope.outcome }}" \
+            "Tests=${{ steps.scope.outputs.run == 'false' && 'success' || steps.tests.outcome }}" \
             "Shard envelope=${{ steps.envelope.outcome }}"
 
   workspace:
     name: quality · test · workspace
     runs-on: ubuntu-latest
-    needs: [tested]
+    needs: [tested, scope]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     # #3166 — before the four-way split: 22.8 min (money and workspace)
     # and 22.7 min (other); after it 809-1157 s per job over three green
     # runs (largest 19.3 min). 30 minutes leaves 55 % headroom.
     # #4746 — run 48358988855 (9 Dec 2026): 28:08 of 30 min. 40 stops the cuts at no runner cost; past 35, split it.
     timeout-minutes: 40
+    env:
+      QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
       - uses: actions/checkout@v4
       # subosito/flutter-action v2.23.0, pinned to its commit.
@@ -676,11 +792,21 @@ jobs:
       # verdict and written beside the stream; the envelope records it with
       # hashes of what this run produced, and nothing in between may
       # replace it.
+      # A queue run scoped to other shards runs none of this shard's tests;
+      # the envelope below then records `skippedByScope`.
+      - name: Is this shard in the run's scope
+        id: scope
+        run: |
+          out=$(dart run tool/quality_shard.dart in-scope --shard workspace --scope "$QUALITY_SCOPE")
+          echo "$out" | grep -E '^run=(true|false)$' >> "$GITHUB_OUTPUT"
+
       - name: Select the files of this shard
+        if: steps.scope.outputs.run == 'true'
         run: dart run tool/quality_shard.dart select --shard workspace --out shard/files.txt
 
       - name: Tests with coverage (workspace)
         id: tests
+        if: steps.scope.outputs.run == 'true'
         continue-on-error: true
         run: bash scripts/test_shard_run.sh workspace
 
@@ -690,6 +816,7 @@ jobs:
         run: |
           mkdir -p shard
           dart run tool/quality_shard.dart envelope --shard workspace \
+            --scope "$QUALITY_SCOPE" \
             --exit-code "$(cat shard/tests-exit.txt 2>/dev/null || echo 1)" \
             --stream shard/tests.jsonl --lcov shard/lcov.info \
             --candidate "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
@@ -716,19 +843,22 @@ jobs:
         if: always()
         run: |
           bash scripts/job_gate.sh \
-            "Tests=${{ steps.tests.outcome }}" \
+            "Scope=${{ steps.scope.outcome }}" \
+            "Tests=${{ steps.scope.outputs.run == 'false' && 'success' || steps.tests.outcome }}" \
             "Shard envelope=${{ steps.envelope.outcome }}"
 
   rest:
     name: quality · test · other features
     runs-on: ubuntu-latest
-    needs: [tested]
+    needs: [tested, scope]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     # #3166 — before the four-way split: 22.8 min (money and workspace)
     # and 22.7 min (other); after it 809-1157 s per job over three green
     # runs (largest 19.3 min). 30 minutes leaves 55 % headroom.
     # #4746 — run 48358988855 (9 Dec 2026): 27:03 of 30 min. 40 stops the cuts at no runner cost; past 35, split it.
     timeout-minutes: 40
+    env:
+      QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -752,11 +882,21 @@ jobs:
       # verdict and written beside the stream; the envelope records it with
       # hashes of what this run produced, and nothing in between may
       # replace it.
+      # A queue run scoped to other shards runs none of this shard's tests;
+      # the envelope below then records `skippedByScope`.
+      - name: Is this shard in the run's scope
+        id: scope
+        run: |
+          out=$(dart run tool/quality_shard.dart in-scope --shard rest --scope "$QUALITY_SCOPE")
+          echo "$out" | grep -E '^run=(true|false)$' >> "$GITHUB_OUTPUT"
+
       - name: Select the files of this shard
+        if: steps.scope.outputs.run == 'true'
         run: dart run tool/quality_shard.dart select --shard rest --out shard/files.txt
 
       - name: Tests with coverage (other features)
         id: tests
+        if: steps.scope.outputs.run == 'true'
         continue-on-error: true
         run: bash scripts/test_shard_run.sh rest
 
@@ -766,6 +906,7 @@ jobs:
         run: |
           mkdir -p shard
           dart run tool/quality_shard.dart envelope --shard rest \
+            --scope "$QUALITY_SCOPE" \
             --exit-code "$(cat shard/tests-exit.txt 2>/dev/null || echo 1)" \
             --stream shard/tests.jsonl --lcov shard/lcov.info \
             --candidate "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
@@ -792,7 +933,8 @@ jobs:
         if: always()
         run: |
           bash scripts/job_gate.sh \
-            "Tests=${{ steps.tests.outcome }}" \
+            "Scope=${{ steps.scope.outcome }}" \
+            "Tests=${{ steps.scope.outputs.run == 'false' && 'success' || steps.tests.outcome }}" \
             "Shard envelope=${{ steps.envelope.outcome }}"
 
   # #3166 — six shards: the measured work (about 10,300 file-seconds over
@@ -802,13 +944,15 @@ jobs:
   money2:
     name: quality · test · money n-z, me and auth
     runs-on: ubuntu-latest
-    needs: [tested]
+    needs: [tested, scope]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     # #3166 — before the four-way split: 22.8 min (money and workspace)
     # and 22.7 min (other); after it 809-1157 s per job over three green
     # runs (largest 19.3 min). 30 minutes leaves 55 % headroom.
     # #4746 — run 48358988855 (9 Dec 2026): 27:00 of 30 min. 40 stops the cuts at no runner cost; past 35, split it.
     timeout-minutes: 40
+    env:
+      QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -832,11 +976,21 @@ jobs:
       # verdict and written beside the stream; the envelope records it with
       # hashes of what this run produced, and nothing in between may
       # replace it.
+      # A queue run scoped to other shards runs none of this shard's tests;
+      # the envelope below then records `skippedByScope`.
+      - name: Is this shard in the run's scope
+        id: scope
+        run: |
+          out=$(dart run tool/quality_shard.dart in-scope --shard money2 --scope "$QUALITY_SCOPE")
+          echo "$out" | grep -E '^run=(true|false)$' >> "$GITHUB_OUTPUT"
+
       - name: Select the files of this shard
+        if: steps.scope.outputs.run == 'true'
         run: dart run tool/quality_shard.dart select --shard money2 --out shard/files.txt
 
       - name: Tests with coverage (money n-z, me, auth)
         id: tests
+        if: steps.scope.outputs.run == 'true'
         continue-on-error: true
         run: bash scripts/test_shard_run.sh money2
 
@@ -846,6 +1000,7 @@ jobs:
         run: |
           mkdir -p shard
           dart run tool/quality_shard.dart envelope --shard money2 \
+            --scope "$QUALITY_SCOPE" \
             --exit-code "$(cat shard/tests-exit.txt 2>/dev/null || echo 1)" \
             --stream shard/tests.jsonl --lcov shard/lcov.info \
             --candidate "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
@@ -872,19 +1027,22 @@ jobs:
         if: always()
         run: |
           bash scripts/job_gate.sh \
-            "Tests=${{ steps.tests.outcome }}" \
+            "Scope=${{ steps.scope.outcome }}" \
+            "Tests=${{ steps.scope.outputs.run == 'false' && 'success' || steps.tests.outcome }}" \
             "Shard envelope=${{ steps.envelope.outcome }}"
 
   core:
     name: quality · test · core, app, profile and a11y
     runs-on: ubuntu-latest
-    needs: [tested]
+    needs: [tested, scope]
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     # #3166 — before the four-way split: 22.8 min (money and workspace)
     # and 22.7 min (other); after it 809-1157 s per job over three green
     # runs (largest 19.3 min). 30 minutes leaves 55 % headroom.
     # #4746 — run 48358988855 (9 Dec 2026): 28:09 of 30 min. 40 stops the cuts at no runner cost; past 35, split it.
     timeout-minutes: 40
+    env:
+      QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -908,11 +1066,21 @@ jobs:
       # verdict and written beside the stream; the envelope records it with
       # hashes of what this run produced, and nothing in between may
       # replace it.
+      # A queue run scoped to other shards runs none of this shard's tests;
+      # the envelope below then records `skippedByScope`.
+      - name: Is this shard in the run's scope
+        id: scope
+        run: |
+          out=$(dart run tool/quality_shard.dart in-scope --shard core --scope "$QUALITY_SCOPE")
+          echo "$out" | grep -E '^run=(true|false)$' >> "$GITHUB_OUTPUT"
+
       - name: Select the files of this shard
+        if: steps.scope.outputs.run == 'true'
         run: dart run tool/quality_shard.dart select --shard core --out shard/files.txt
 
       - name: Tests with coverage (core, app, profile, a11y)
         id: tests
+        if: steps.scope.outputs.run == 'true'
         continue-on-error: true
         run: bash scripts/test_shard_run.sh core
 
@@ -922,6 +1090,7 @@ jobs:
         run: |
           mkdir -p shard
           dart run tool/quality_shard.dart envelope --shard core \
+            --scope "$QUALITY_SCOPE" \
             --exit-code "$(cat shard/tests-exit.txt 2>/dev/null || echo 1)" \
             --stream shard/tests.jsonl --lcov shard/lcov.info \
             --candidate "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
@@ -948,7 +1117,8 @@ jobs:
         if: always()
         run: |
           bash scripts/job_gate.sh \
-            "Tests=${{ steps.tests.outcome }}" \
+            "Scope=${{ steps.scope.outcome }}" \
+            "Tests=${{ steps.scope.outputs.run == 'false' && 'success' || steps.tests.outcome }}" \
             "Shard envelope=${{ steps.envelope.outcome }}"
 
   code:
@@ -969,8 +1139,10 @@ jobs:
     name: analyze · l10n gate · test · coverage
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    needs: [tested, gate, gate2, static, money, reservations, money2, workspace, rest, core]
+    needs: [tested, scope, gate, gate2, static, money, reservations, money2, workspace, rest, core]
     if: always() && needs.tested.outputs.skip != 'true'
+    env:
+      QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
       # #3516 -- two commits: the candidate and its first parent, which is the
       # base the suite ran against (the merge commit of a pull request, the
@@ -1089,6 +1261,7 @@ jobs:
         run: |
           mkdir -p report
           dart run tool/quality_shard.dart plan --coverage "$TEST_COVERAGE" \
+            --scope "$QUALITY_SCOPE" \
             --candidate "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
             --run-attempt "$GITHUB_RUN_ATTEMPT" --out report/plan.json
 
@@ -1253,6 +1426,7 @@ jobs:
           path: |
             report/*.psv
             report/shard-attempts.txt
+            report/plan.json
 
       # #1446 — the required context carries the WHOLE result of this job.
       # #2600 — and of every job it waited for: the outcome of a needed job
@@ -1924,8 +2098,10 @@ jobs:
   report:
     name: quality · report
     runs-on: ubuntu-latest
-    needs: [tested, classify, gate, gate2, static, money, reservations, money2, workspace, rest, core, code, database, database_lifecycle]
+    needs: [tested, scope, classify, gate, gate2, static, money, reservations, money2, workspace, rest, core, code, database, database_lifecycle]
     if: always() && needs.tested.outputs.skip != 'true'
+    env:
+      QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
       - uses: actions/checkout@v4
       # #2639 — this attempt's four row inputs by exact name, into the

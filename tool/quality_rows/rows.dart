@@ -252,7 +252,17 @@ class Row {
 /// directory would otherwise report a green row over nothing. A load
 /// error in any of its files is a failure. A contract violation makes
 /// every row a failure — a row cannot vouch for a stream it cannot read.
-List<Row> deriveRows(List<Discipline> manifest, RunResult run, {required String job}) {
+/// [notInScope]: the files of shards the run's scope excluded
+/// (tool/quality_rows/scope.dart). A discipline none of whose tests ran
+/// because every one of them sits in such a shard says `not_in_scope`, which
+/// the report accepts on a scoped run only; with an empty set (every full
+/// run) a discipline that ran nothing is red as before.
+List<Row> deriveRows(
+  List<Discipline> manifest,
+  RunResult run, {
+  required String job,
+  Set<String> notInScope = const {},
+}) {
   final rows = <Row>[];
   for (final d in manifest) {
     if (d.job != job || d.kind != 'tests') continue;
@@ -264,6 +274,11 @@ List<Row> deriveRows(List<Discipline> manifest, RunResult run, {required String 
     final String outcome;
     if (run.violations.isNotEmpty) {
       outcome = 'failure';
+    } else if (ran == 0 && suites.isEmpty && notInScope.any(d.covers)) {
+      rows.add(
+        Row(d.name, 'not_in_scope', '${d.evidence} — its tests are outside this queue run\'s scope'),
+      );
+      continue;
     } else if (ran == 0) {
       outcome = 'failure';
     } else if (failed > 0 || loadErrors > 0) {

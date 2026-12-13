@@ -37,9 +37,16 @@
 // cannot follow, a file it cannot read -- selects the full run with the doubt
 // as the reason. The path rules above it are unchanged and still win.
 
+// v7 -- a dispatched queue run (train/* or check/*) scoped to the shards its
+// change touches (tool/quality_scope.dart, the workflow's QUALITY_SCOPE) stands
+// the database down when its scope leaves `database` out. That scope was
+// computed from the queue item's diff by [classify] itself, read as a pull
+// request; every other run, and a scope that cannot be read, keeps `required`.
+
+import '../quality_rows/scope.dart';
 import 'closure.dart';
 
-const String classifierVersion = '6';
+const String classifierVersion = '7';
 
 /// Where a pull request's change came from, as the classifier sees it.
 class ChangeSet {
@@ -298,6 +305,37 @@ List<Verdict> classify(ChangeSet change) {
       )
     else
       Verdict('web', true, 'browser-relevant: ${webTouching.first}'),
+  ];
+}
+
+/// [verdicts] under the run's [scope] (QUALITY_SCOPE: `full` on every run
+/// but a dispatched train/* or check/* run). Only `database` follows it, and
+/// only from `required` to `not_applicable` on a `workflow_dispatch`; an
+/// unreadable scope changes nothing.
+List<Verdict> applyScope(
+  List<Verdict> verdicts, {
+  required String event,
+  required String? scope,
+}) {
+  if (event != 'workflow_dispatch') return verdicts;
+  final QualityScope parsed;
+  try {
+    parsed = QualityScope.parse(scope);
+  } on FormatException {
+    return verdicts;
+  }
+  if (parsed.includes(databaseScope)) return verdicts;
+  return [
+    for (final v in verdicts)
+      if (v.discipline == 'database' && v.required)
+        Verdict(
+          'database',
+          false,
+          'the queue run is scoped to ${parsed.text}: its change does not '
+          'reach the database (tool/quality_scope.dart)',
+        )
+      else
+        v,
   ];
 }
 

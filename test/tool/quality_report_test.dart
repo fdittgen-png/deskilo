@@ -31,19 +31,25 @@ late Directory _dir;
   String rows, {
   String? classification,
   String coverage = 'on',
+  String scope = '',
+  String manifestText = _manifest,
+  String? plan,
 }) {
   final reportDir = Directory('${_dir.path}/report')..createSync();
   File('${reportDir.path}/a.psv').writeAsStringSync(rows);
+  if (plan != null) {
+    File('${reportDir.path}/plan.json').writeAsStringSync(plan);
+  }
   final classificationFile = File('${reportDir.path}/classification.txt');
   if (classification != null) {
     classificationFile.writeAsStringSync(classification);
   }
   final manifest = File('${_dir.path}/manifest.psv')
-    ..writeAsStringSync(_manifest);
+    ..writeAsStringSync(manifestText);
   final r = Process.runSync(
     'bash',
     ['scripts/quality_report.sh', reportDir.path, manifest.path],
-    environment: {'TEST_COVERAGE': coverage},
+    environment: {'TEST_COVERAGE': coverage, 'QUALITY_SCOPE': scope},
   );
   reportDir.deleteSync(recursive: true);
   return (code: r.exitCode, out: '${r.stdout}${r.stderr}');
@@ -208,6 +214,120 @@ void main() {
       coverage: 'off',
     );
     expect(notACoverageRow.code, 1, reason: notACoverageRow.out);
+  });
+
+  group('not_in_scope', () {
+    const manifest =
+        '$_manifest'
+        'Accessibility|code|tests||test/a11y/,test/lint/contrast_test.dart|screens\n';
+    const rows =
+        'Tests|success|1 234 tests\n'
+        'Coverage|success|62%\n'
+        'Tenant isolation|success|41 tables\n'
+        'Accessibility|not_in_scope|outside the scope\n';
+    // The plan as tool/quality_shard.dart writes it: the shards the computed
+    // scope leaves out say skippedByScope.
+    String plan({
+      String scope = 'gate,money',
+      bool reservationsSkipped = true,
+      String contrastShard = 'gate',
+    }) {
+      String shard(String id, List<String> files, {bool skipped = false}) =>
+          '{"id":"$id","files":[${files.map((f) => '"$f"').join(',')}],'
+          '"skippedByScope":$skipped}';
+      return '{"schema":2,"scope":"$scope","shards":['
+          '${shard('gate', [if (contrastShard == 'gate') 'test/lint/contrast_test.dart', 'test/lint/x_test.dart'])},'
+          '${shard('money', ['test/features/money/a_test.dart'])},'
+          '${shard('reservations', ['test/a11y/a_test.dart', if (contrastShard == 'reservations') 'test/lint/contrast_test.dart'], skipped: reservationsSkipped)}'
+          ']}';
+    }
+
+    test('passes only when every shard its tests live in sits outside the '
+        'computed scope and the plan skipped it', () {
+      // contrast_test sits in reservations here: every covered file skipped.
+      final ok = run(
+        rows,
+        scope: 'gate,money',
+        manifestText: manifest,
+        plan: plan(contrastShard: 'reservations'),
+      );
+      expect(ok.code, 0, reason: ok.out);
+      expect(ok.out, contains('NOT IN SCOPE'));
+    });
+
+    test('one covered file in a shard that ran (the gate) keeps it red', () {
+      final r = run(
+        rows,
+        scope: 'gate,money',
+        manifestText: manifest,
+        plan: plan(),
+      );
+      expect(r.code, 1, reason: r.out);
+      expect(r.out, contains('do not leave out every shard'));
+    });
+
+    test('a shard the computed scope includes keeps it red, whatever the '
+        'plan claims', () {
+      final r = run(
+        rows,
+        scope: 'gate,money,reservations',
+        manifestText: manifest,
+        plan: plan(contrastShard: 'reservations'),
+      );
+      expect(r.code, 1, reason: r.out);
+    });
+
+    test('a plan that did not skip the shard keeps it red', () {
+      final r = run(
+        rows,
+        scope: 'gate,money',
+        manifestText: manifest,
+        plan: plan(contrastShard: 'reservations', reservationsSkipped: false),
+      );
+      expect(r.code, 1, reason: r.out);
+    });
+
+    test(
+      'a full run, a missing plan or a plan for the full run keeps it red',
+      () {
+        for (final scope in const ['', 'full']) {
+          final full = run(
+            rows,
+            scope: scope,
+            manifestText: manifest,
+            plan: plan(contrastShard: 'reservations'),
+          );
+          expect(full.code, 1, reason: full.out);
+        }
+        final noPlan = run(rows, scope: 'gate,money', manifestText: manifest);
+        expect(noPlan.code, 1, reason: noPlan.out);
+        final fullPlan = run(
+          rows,
+          scope: 'gate,money',
+          manifestText: manifest,
+          plan: plan(scope: 'full', contrastShard: 'reservations'),
+        );
+        expect(fullPlan.code, 1, reason: fullPlan.out);
+      },
+    );
+
+    test('a step row can never be out of scope', () {
+      final stepRow = run(
+        'Tests|not_in_scope|x\nCoverage|success|62%\n'
+        'Tenant isolation|success|41 tables\n'
+        'Accessibility|success|8 screens\n',
+        scope: 'gate,money',
+        manifestText: manifest,
+        plan: plan(contrastShard: 'reservations'),
+      );
+      expect(stepRow.code, 1, reason: stepRow.out);
+    });
+  });
+
+  test('every artifact lost is red, not an empty green table', () {
+    final r = run('');
+    expect(r.code, 1);
+    expect(r.out, contains('no discipline reported a row'));
   });
 
   test('every artifact lost is red, not an empty green table', () {
