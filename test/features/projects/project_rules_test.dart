@@ -1,4 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// A project's period includes its first and last day (a month that lacks
+// the start's day ends on its own last day), and a resource's reservations
+// include those of the places inside it, never a sibling's.
 import 'package:deskilo/features/projects/domain/project.dart';
 import 'package:deskilo/features/projects/domain/project_dates.dart';
 import 'package:deskilo/features/reservations/presentation/place_relationship.dart';

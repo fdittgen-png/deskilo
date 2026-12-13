@@ -3,14 +3,17 @@
 // The rules of the projects editor and of a project's figures, without
 // widgets: what a typed value must be, which day an editor opens on and
 // what a project adds up to.
+import '../../../core/format/decimal_input.dart';
 import 'project.dart';
 import 'project_dates.dart';
 
 /// What is wrong with one typed value.
 enum ProjectFieldProblem { required, wholeNumber, amount }
 
-/// [raw] with a decimal comma read as a point, trimmed.
-String projectNumberText(String raw) => raw.trim().replaceAll(',', '.');
+/// The number typed in [raw] as point-decimal text (`1,5` is `1.5`), or
+/// [raw] trimmed when it is no number.
+String projectNumberText(String raw) =>
+    decimalTextFromInput(raw, grouping: false) ?? raw.trim();
 
 final _amount = RegExp(r'^\d+([.]\d{1,2})?$');
 

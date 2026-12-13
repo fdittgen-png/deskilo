@@ -25,7 +25,6 @@ import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
-import '../../../projects/presentation/project_button.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/standalone_invoice.dart' show StandaloneLine;
 import '../../providers/billing_customer_providers.dart';
@@ -35,7 +34,10 @@ import 'customer_quote_screen.dart';
 import 'money_view_data.dart';
 
 class CustomerQuotesScreen extends ConsumerWidget {
-  const CustomerQuotesScreen({super.key});
+  const CustomerQuotesScreen({super.key, this.projects});
+
+  /// The way to the projects, given by the route: money does not import them.
+  final Widget? projects;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -48,7 +50,7 @@ class CustomerQuotesScreen extends ConsumerWidget {
         context,
         title: l10n.quotesTitle,
         actions: [
-          if (canIssue && workspace != null) const ProjectButton(),
+          if (canIssue && workspace != null) ?projects,
           if (workspace != null && gates.canRentOut)
             IconButton(
               key: const ValueKey('quotes-rental'),

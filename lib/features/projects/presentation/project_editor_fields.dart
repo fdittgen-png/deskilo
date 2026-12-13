@@ -29,7 +29,7 @@ List<Widget> projectEditorFields(
   final l10n = context.l10n;
   final kind = editor.kind;
   return [
-    _text(editor, 'label', switch (kind) {
+    _text(editor, ProjectField.label, switch (kind) {
       ProjectKind.time => l10n.projectsFieldWorkType,
       ProjectKind.partner => l10n.projectsFieldRole,
       _ => l10n.projectsFieldName,
@@ -45,7 +45,7 @@ List<Widget> projectEditorFields(
     if (editor.sold)
       _text(
         editor,
-        'sell',
+        ProjectField.sell,
         kind == ProjectKind.time
             ? l10n.projectsFieldSellHourly
             : l10n.projectsFieldSell,
@@ -78,8 +78,8 @@ Widget _rates(AppLocalizations l10n, ProjectEditorState editor) => Wrap(
         key: ValueKey('project-rate-${e.id}'),
         label: Text(l10n.projectsRate(e.label, '${e.sell}')),
         onPressed: () {
-          editor.fields['label'].text = e.label;
-          editor.fields['sell'].text = '${e.sell}';
+          editor.fields[ProjectField.label].text = e.label;
+          editor.fields[ProjectField.sell].text = '${e.sell}';
         },
       ),
   ],
@@ -90,10 +90,10 @@ List<Widget> _projectFields(
   ProjectEditorState editor,
   VoidCallback refresh,
 ) => [
-  _text(editor, 'category', l10n.projectsFieldCategory),
+  _text(editor, ProjectField.category, l10n.projectsFieldCategory),
   AppDropdownField<String>(
     key: const ValueKey('project-field-customer'),
-    fieldKey: 'customer',
+    fieldKey: ProjectField.customer,
     label: l10n.projectsFieldCustomer,
     value: editor.customer,
     items: [
@@ -105,7 +105,12 @@ List<Widget> _projectFields(
       refresh();
     },
   ),
-  _text(editor, 'budget', l10n.projectsFieldBudget, keyboard: _numbers),
+  _text(
+    editor,
+    ProjectField.budget,
+    l10n.projectsFieldBudget,
+    keyboard: _numbers,
+  ),
   AppDropdownField<ProjectDurationUnit>(
     key: const ValueKey('project-field-unit'),
     label: l10n.projectsFieldDurationUnit,
@@ -118,7 +123,12 @@ List<Widget> _projectFields(
       refresh();
     },
   ),
-  _text(editor, 'duration', l10n.projectsFieldDuration, keyboard: _numbers),
+  _text(
+    editor,
+    ProjectField.duration,
+    l10n.projectsFieldDuration,
+    keyboard: _numbers,
+  ),
 ];
 
 Widget _projectPicker(
@@ -127,7 +137,7 @@ Widget _projectPicker(
   VoidCallback refresh,
 ) => AppDropdownField<String>(
   key: const ValueKey('project-field-project'),
-  fieldKey: 'project',
+  fieldKey: ProjectField.project,
   label: l10n.projectsFieldProject,
   value: editor.project,
   items: [for (final p in editor.request.scope.book.projects) (p.id, p.title)],
@@ -183,7 +193,12 @@ List<Widget> _timeFields(
 ) {
   final l10n = context.l10n;
   return [
-    _text(editor, 'minutes', l10n.projectsFieldMinutes, keyboard: _numbers),
+    _text(
+      editor,
+      ProjectField.minutes,
+      l10n.projectsFieldMinutes,
+      keyboard: _numbers,
+    ),
     Builder(
       builder: (context) => TextButton(
         key: const ValueKey('project-field-at'),
@@ -220,7 +235,7 @@ List<Widget> _supplierFields(
   return [
     AppDropdownField<String>(
       key: const ValueKey('project-field-supplier'),
-      fieldKey: 'supplier',
+      fieldKey: ProjectField.supplier,
       label: l10n.projectsFieldSupplier,
       value: editor.supplier,
       items: [
@@ -236,7 +251,7 @@ List<Widget> _supplierFields(
     if (editor.costed)
       _text(
         editor,
-        'cost',
+        ProjectField.cost,
         hourly ? l10n.projectsFieldCostHourly : l10n.projectsFieldCost,
         keyboard: _numbers,
       ),
@@ -249,7 +264,7 @@ class _TimeProblem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final problem = FormErrorsScope.maybeOf(context)?.errors['at'];
+    final problem = FormErrorsScope.maybeOf(context)?.errors[ProjectField.at];
     if (problem == null) return const SizedBox.shrink();
     return Text(
       problem,

@@ -11,7 +11,6 @@ import '../../../core/cache/read_failure.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
-import '../../../core/time/workspace_time.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/async_read_body.dart';
@@ -27,11 +26,13 @@ import '../../money/providers/purchase_providers.dart';
 import '../../money/providers/supplier_providers.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/project.dart';
+import '../domain/project_draft.dart';
 import '../domain/project_rules.dart';
 import '../providers/project_providers.dart';
 import 'project_detail.dart';
 import 'project_editor.dart';
 import 'project_list.dart';
+import 'project_words.dart';
 import 'projects_pages.dart';
 
 /// The projects of [workspaceId], opened from the projects button; under a
@@ -80,7 +81,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
   void _reread() => ref.invalidate(projectBookProvider(_w));
 
   Future<void> _bill(ProjectEntry entry) => _busyWith(() async {
-    final repo = ref.read(projectRepositoryProvider);
+    final repo = ref.read(projectActionsProvider);
     if (!await _guarded('bill', () => repo.bill(_w, entry))) return;
     if (!mounted) return;
     ref.invalidate(purchasesProvider(_w));
@@ -104,7 +105,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
     );
     if (sure != true || !mounted) return;
     await _busyWith(() async {
-      final repo = ref.read(projectRepositoryProvider);
+      final repo = ref.read(projectActionsProvider);
       if (!await _guarded('remove', () => repo.remove(_w, entry))) return;
       if (mounted) _reread();
     });
@@ -113,8 +114,8 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
   /// Opens the sales draft of [entry]: the issued invoice once there is one,
   /// else the invoice editor over the draft.
   Future<void> _openDraft(ProjectEntry entry) => _busyWith(() async {
-    final repo = ref.read(projectRepositoryProvider);
-    ProjectRow? draft;
+    final repo = ref.read(projectActionsProvider);
+    ProjectDraftOpening? draft;
     final done = await runGuarded(
       context,
       domain: 'projects',
@@ -122,13 +123,12 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
       errorText: context.l10n.projectsDraftUnavailable,
       action: () async => draft = await repo.draft(_w, entry),
     );
-    final row = draft;
-    if (!done || row == null || !mounted || !_current) return;
-    final issued = row['issued'];
-    if (issued != null) {
+    final opening = draft;
+    if (!done || opening == null || !mounted || !_current) return;
+    if (opening.issued case final issued?) {
       await context.push<void>('$invoicesPath/$issued');
     } else {
-      await projectDraftPage.open<void>(context, row);
+      await projectDraftPage.open<void>(context, opening.draft);
     }
   });
 
@@ -141,7 +141,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
     ProjectEntry? event,
   }) async {
     if (_busy || !_current) return;
-    final today = WorkspaceTime.dateOf(ref.read(clockProvider).now());
+    final today = projectToday(ref.read(clockProvider).now());
     final request = ProjectEditorRequest(
       workspaceId: _w,
       kind: kind,
@@ -163,7 +163,9 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
   Widget build(BuildContext context) {
     final space = ref.watch(currentWorkspaceProvider).value;
     if (space?.id != _w) {
-      return const Scaffold(body: Center(child: BackButton()));
+      return const Scaffold(
+        body: Center(child: BackButton(key: ValueKey('projects-back'))),
+      );
     }
     final l10n = context.l10n;
     final customers = ref.watch(billingCustomersProvider(_w));
@@ -177,6 +179,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
         for (final s in [...?vendors.value])
           if (s.isActive) s.id: s.name,
       },
+      // #4414 kept: names are optional on this page; it says some are missing
       partial: customers.hasError || vendors.hasError,
     );
     return Scaffold(

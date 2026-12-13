@@ -69,10 +69,18 @@ class ProjectRepository {
   Future<void> remove(String workspace, ProjectEntry entry) =>
       _run(workspace, 'remove', _key(entry));
 
-  /// The sales draft made from [entry]: its `issued` invoice id once it was
-  /// issued, else the draft itself for the invoice editor.
-  Future<ProjectRow> draft(String workspace, ProjectEntry entry) =>
-      _run(workspace, 'draft', _key(entry));
+  /// The sales draft made from [entry]: the invoice it was issued as, or
+  /// the draft itself for the invoice editor.
+  Future<ProjectDraftOpening> draft(
+    String workspace,
+    ProjectEntry entry,
+  ) async {
+    final row = await _run(workspace, 'draft', _key(entry));
+    return (
+      issued: JsonReader.of(row, context: _context).stringOrNull('issued'),
+      draft: row,
+    );
+  }
 
   static ProjectRow _key(ProjectEntry e) => {'id': e.id, 'project': e.project};
 

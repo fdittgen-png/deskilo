@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
 
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../domain/project.dart';
@@ -34,6 +35,7 @@ class ProjectDetail extends StatelessWidget {
     final l10n = context.l10n;
     final parts = projectLineParts(l10n, project, contacts.customers);
     final minutes = projectMinutes(entries);
+    final format = appFormatOf(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -53,9 +55,9 @@ class ProjectDetail extends StatelessWidget {
               padding: AppSpacing.mdAll,
               child: Text(
                 l10n.projectsProgress(
-                  (minutes / 60).toStringAsFixed(2),
+                  format.number(minutes / 60, decimals: 2),
                   project.hours?.toString() ?? l10n.projectsUnlimited,
-                  projectNetSales(entries).toStringAsFixed(2),
+                  format.number(projectNetSales(entries), decimals: 2),
                   project.budget?.toString() ?? l10n.projectsUnlimited,
                 ),
               ),

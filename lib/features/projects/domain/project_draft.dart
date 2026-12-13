@@ -49,3 +49,7 @@ class ProjectEntryDraft {
   final DateTime? atTime;
   final String? supplier, sell, cost;
 }
+
+/// The sales draft of an entry: [issued] is its invoice once it was issued;
+/// [draft] is the draft as the invoice editor opens it otherwise.
+typedef ProjectDraftOpening = ({String? issued, Map<String, dynamic> draft});

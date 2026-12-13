@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/time/workspace_time.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
@@ -20,6 +19,14 @@ import '../providers/project_providers.dart';
 import 'project_contacts.dart';
 import 'project_editor_fields.dart';
 import 'project_words.dart';
+
+/// The keys of the editor's fields, under which each one's problem is said.
+abstract final class ProjectField {
+  static const label = 'label', category = 'category', customer = 'customer';
+  static const budget = 'budget', duration = 'duration', project = 'project';
+  static const minutes = 'minutes', at = 'at', sell = 'sell';
+  static const supplier = 'supplier', cost = 'cost';
+}
 
 /// What the editor works on: the book it adds to, the names it offers and
 /// the project open on the page (null on the list).
@@ -62,11 +69,12 @@ Future<bool> openProjectEditor(
   ProjectEditorRequest request,
 ) {
   final title = projectKindName(context.l10n, request.kind);
+  final save = context.l10n.commonSave;
   return showScopedFormSheet(context, (ref) {
     final editor = ProjectEditorState(request);
     return AppFormSheet(
       title: title,
-      submitLabel: context.l10n.commonSave,
+      submitLabel: save,
       submitKey: const ValueKey('project-editor-save'),
       onDispose: editor.fields.dispose,
       validate: () => editor.problems(ref.context.l10n),
@@ -83,7 +91,7 @@ Future<String?> _file(WidgetRef ref, ProjectEditorState editor) async {
   if (ref.read(currentWorkspaceProvider).value?.id != r.workspaceId) {
     return l10n.projectsChangeRefused;
   }
-  final repo = ref.read(projectRepositoryProvider);
+  final repo = ref.read(projectActionsProvider);
   final problem = await guardSave(
     domain: 'projects',
     message: 'project ${r.kind.wire} save failed',
@@ -109,9 +117,9 @@ class ProjectEditorState {
     if (event == null) return;
     day = DateTime.parse(event.day);
     final at = event.atTime;
-    if (at != null) this.at = TimeOfDay.fromDateTime(WorkspaceTime.wall(at));
-    fields['minutes'].text = '${event.minutes}';
-    fields['label'].text = event.label;
+    if (at != null) this.at = TimeOfDay.fromDateTime(projectWall(at));
+    fields[ProjectField.minutes].text = '${event.minutes}';
+    fields[ProjectField.label].text = event.label;
   }
 
   final ProjectEditorRequest request;
@@ -138,13 +146,7 @@ class ProjectEditorState {
 
   /// The start the chosen day and time make in the workspace's zone.
   DateTime? get start => switch (at) {
-    final t? => WorkspaceTime.at(
-      day.year,
-      day.month,
-      day.day,
-      t.hour,
-      t.minute,
-    ),
+    final t? => projectAt(day, t.hour, t.minute),
     null => null,
   };
 
@@ -153,7 +155,7 @@ class ProjectEditorState {
     final s = start;
     if (s == null) return kind != ProjectKind.event;
     final t = at!;
-    return WorkspaceTime.wall(s) ==
+    return projectWall(s) ==
         DateTime(day.year, day.month, day.day, t.hour, t.minute);
   }
 
@@ -175,23 +177,25 @@ class ProjectEditorState {
       if (problem != null) errors[key] = projectProblemText(l10n, problem);
     }
 
-    check('label');
+    check(ProjectField.label);
     if (kind == ProjectKind.project) {
-      check('category');
-      if (customer == null) errors['customer'] = l10n.projectsChooseCustomer;
-      check('budget', optional: true, money: true);
-      check('duration', optional: true, whole: true);
+      check(ProjectField.category);
+      if (customer == null) {
+        errors[ProjectField.customer] = l10n.projectsChooseCustomer;
+      }
+      check(ProjectField.budget, optional: true, money: true);
+      check(ProjectField.duration, optional: true, whole: true);
     }
     if (kind == ProjectKind.event && project == null) {
-      errors['project'] = l10n.projectsChooseProject;
+      errors[ProjectField.project] = l10n.projectsChooseProject;
     }
-    if (timed) check('minutes', whole: true);
-    if (sold) check('sell', money: true);
+    if (timed) check(ProjectField.minutes, whole: true);
+    if (sold) check(ProjectField.sell, money: true);
     if (supplied && !sold && supplier == null) {
-      errors['supplier'] = l10n.projectsChooseSupplier;
+      errors[ProjectField.supplier] = l10n.projectsChooseSupplier;
     }
-    if (supplied && costed) check('cost', money: true);
-    if (!timeValid) errors['at'] = l10n.projectsTimeInvalid;
+    if (supplied && costed) check(ProjectField.cost, money: true);
+    if (!timeValid) errors[ProjectField.at] = l10n.projectsTimeInvalid;
     return errors;
   }
 
@@ -202,16 +206,16 @@ class ProjectEditorState {
 
   /// The project the fields describe.
   ProjectDraft projectDraft() {
-    final n = int.tryParse(fields.text('duration'));
+    final n = int.tryParse(fields.text(ProjectField.duration));
     return ProjectDraft(
       id: request.id,
-      title: fields.text('label'),
-      category: fields.text('category'),
+      title: fields.text(ProjectField.label),
+      category: fields.text(ProjectField.category),
       customer: customer,
       starts: day,
       ends: projectUntil(day, n, unit, end),
       hours: unit == ProjectDurationUnit.hours ? n : null,
-      budget: _amount('budget'),
+      budget: _amount(ProjectField.budget),
     );
   }
 
@@ -220,12 +224,12 @@ class ProjectEditorState {
     id: request.id,
     kind: kind,
     project: project,
-    label: fields.text('label'),
+    label: fields.text(ProjectField.label),
     day: day,
     atTime: start,
-    minutes: timed ? int.parse(fields.text('minutes')) : 1,
+    minutes: timed ? int.parse(fields.text(ProjectField.minutes)) : 1,
     supplier: supplier,
-    sell: _amount('sell'),
-    cost: supplier == null ? null : _amount('cost'),
+    sell: _amount(ProjectField.sell),
+    cost: supplier == null ? null : _amount(ProjectField.cost),
   );
 }

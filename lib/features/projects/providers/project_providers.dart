@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../workspace/providers/operation_context_providers.dart';
+import '../application/project_actions.dart';
 import '../data/project_command.dart';
 import '../data/project_repository.dart';
 import '../domain/project.dart';
@@ -27,3 +28,8 @@ final projectBookProvider = FutureProvider.autoDispose
     .family<ProjectBook, String>(
       (ref, workspace) => ref.watch(projectRepositoryProvider).book(workspace),
     );
+
+/// What a person does with the projects.
+final projectActionsProvider = Provider<ProjectActions>(
+  (ref) => ProjectActions(ref.watch(projectRepositoryProvider)),
+);
