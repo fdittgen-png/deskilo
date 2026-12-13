@@ -31,7 +31,6 @@ The direction is the dependency: `a -> b` means files in `a` import `b`. A pair 
 - `calendar -> events`
 - `calendar -> money`
 - `calendar -> plan`
-- `calendar -> projects`
 - `calendar -> reservations`
 - `calendar -> task_recorder`
 - `calendar -> workspace`
@@ -96,7 +95,6 @@ The direction is the dependency: `a -> b` means files in `a` import `b`. A pair 
 - `reservations -> workspace`
 - `search -> workspace`
 - `sessions -> money`
-- `sessions -> reservations`
 - `sessions -> workspace`
 - `stock -> money`
 - `stock -> workspace`
@@ -123,7 +121,6 @@ Reciprocal:
 - `plan <-> workspace`
 - `profile <-> reservations`
 - `profile <-> workspace`
-- `reservations <-> sessions`
 - `reservations <-> workspace`
 - `task_recorder <-> workspace`
 
@@ -131,7 +128,7 @@ Reciprocal:
 
 Mutual pairs are only the shortest cycles; a component is a set of features that can all reach each other through imports. The architecture is acyclic only when this list is empty.
 
-- `calendar`, `directory`, `events`, `mcp`, `money`, `plan`, `profile`, `projects`, `reservations`, `sessions`, `task_recorder`, `workspace` — e.g. `calendar -> reservations -> calendar`
+- `calendar`, `directory`, `events`, `mcp`, `money`, `plan`, `profile`, `reservations`, `sessions`, `task_recorder`, `workspace` — e.g. `calendar -> reservations -> calendar`
 
 ## Hand-written files over 600 lines
 
