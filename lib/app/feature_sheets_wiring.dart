@@ -26,6 +26,7 @@ import '../features/money/providers/item_variants_provider.dart';
 import '../features/money/providers/lease_site_names_provider.dart';
 import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/pickable_units_provider.dart';
+import '../features/money/providers/purchase_order_providers.dart' show purchaseUnitStepProvider;
 import '../features/money/providers/service_sale_unit_provider.dart';
 import '../features/money/providers/supplier_item_terms_provider.dart';
 import '../features/plan/providers/floor_plan_providers.dart' show levelsProvider;
@@ -67,6 +68,11 @@ final List<Override> featureSheetsFromApp = [
   purchaseOrderStockSeamProvider.overrideWithValue(const StockPurchaseOrderSeam()),
   // #4916 — the places' own prices /billing lists, read from the plan (money never imports it).
   billingPlaceTariffsFromPlan,
+  // #4964 — a bill's quantity read in its order line's unit by the business's general conversions (one step).
+  purchaseUnitStepProvider.overrideWith((ref, workspaceId) async {
+    final general = await ref.watch(stock_units.unitConversionListProvider(workspaceId).future);
+    return (String from, String to) => unitFactor(from: from, to: to, general: general);
+  }),
   // #4350 — a new item is made as a service, by the money feature's command (the stock never imports it).
   stockServiceCreatorProvider.overrideWith(MoneyStockServiceCreator.new),
   // #4431 — the expiry report is printed by the report engine (the stock never imports it).

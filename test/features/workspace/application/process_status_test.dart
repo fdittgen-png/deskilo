@@ -5,8 +5,10 @@
 // live registry, a partial process answers both the Active and the
 // Available filter, and a card's dependency warning names only the
 // prerequisites another process owns that are not already on.
+import 'package:deskilo/features/workspace/application/process_activation.dart';
 import 'package:deskilo/features/workspace/application/process_status.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_process.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 ProcessStatus _status(Map<String, dynamic> flags, String key) =>
@@ -111,5 +113,54 @@ void main() {
         );
       }
     }
+  });
+
+  group('#4875 -- another country\'s feature', () {
+    final raw = resolveEnabledFeatures({
+      ...platformFeaturesOnByDefault,
+      for (final f in WorkspaceFeature.values) f.dbKey: true,
+    })..removeAll({WorkspaceFeature.counterTseDe, WorkspaceFeature.mtdSubmission});
+    final hidden = notSelectableIn('FR', raw);
+
+    test('does not lower a French process\'s state, nor its subprocess count', () {
+      final statuses = processStatuses(raw, internal: hidden);
+      for (final key in ['membershipCommerce', 'billingPayments']) {
+        final status = statuses.singleWhere((s) => s.process.key == key);
+        final offNames = [for (final s in status.subprocesses) ...s.off];
+        expect(offNames, isNot(contains(WorkspaceFeature.counterTseDe)), reason: key);
+        expect(offNames, isNot(contains(WorkspaceFeature.mtdSubmission)), reason: key);
+      }
+      final till = statuses.singleWhere((s) => s.process.key == 'membershipCommerce');
+      final pricing = till.subprocesses.singleWhere((s) => s.subprocess.key == 'pricing');
+      expect(pricing.off, isEmpty);
+      expect(till.activeSubprocessCount, greaterThan(0));
+    });
+
+    test('is not in the process\'s switch-on preview', () {
+      final plan = planProcessChange(
+        raw: raw.difference({WorkspaceFeature.tillCategories}),
+        subprocessKeys: const ['pricing'],
+        activate: true,
+        internal: hidden,
+      );
+      expect(plan.written, isNot(contains(WorkspaceFeature.counterTseDe)));
+    });
+
+    test('the switches and the processes count the same features', () {
+      final switches = {
+        for (final e in featureManifest.values)
+          if (!hidden.containsKey(e.feature)) e.feature,
+      };
+      final counted = {
+        for (final status in processStatuses(raw, internal: hidden))
+          for (final sub in status.subprocesses) ...[...sub.enabled, ...sub.off, for (final h in sub.heldBack) h.feature],
+      };
+      expect(counted, switches);
+    });
+
+    test('one stored on stays listed, so it can be switched off', () {
+      expect(notSelectableIn('FR', {...raw, WorkspaceFeature.counterTseDe}), isNot(contains(WorkspaceFeature.counterTseDe)));
+      expect(notSelectableIn('DE', raw), isNot(contains(WorkspaceFeature.counterTseDe)));
+    });
   });
 }

@@ -17,6 +17,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../domain/counter_till.dart';
 import '../domain/till_offline.dart';
 import '../domain/till_offline_queue.dart';
+import '../domain/till_quantity.dart' show tillAmountSum;
 import 'till_offline_mode.dart';
 import 'till_state.dart';
 
@@ -113,7 +114,11 @@ class TillOfflineController {
       _host.show(_host.current.copyWith(draft: () => null, problem: () => const TillOfflineNoPrice()));
       return;
     }
-    final gross = priced.fold<int>(0, (a, l) => a + l.amountMinor);
+    final gross = tillAmountSum(priced.map((l) => l.amountMinor));
+    if (gross == null) {
+      _host.show(_host.current.copyWith(draft: () => null, problem: () => const OfflineRecordRefused(OfflineRefusal.tooLarge)));
+      return;
+    }
     final draft = TillDraft(
       receiptId: 'offline',
       revision: 0,

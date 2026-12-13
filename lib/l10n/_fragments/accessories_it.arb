@@ -9,5 +9,6 @@
   "accessoriesPerHalfDay": "{amount} / mezza giornata",
   "accessoriesNoSupplement": "Nessun supplemento",
   "accessoriesInactive": "Inattivo",
-  "accessoriesActive": "Attivo"
+  "accessoriesActive": "Attivo",
+  "accessoriesNameRequired": "Dare un nome all’accessorio."
 }

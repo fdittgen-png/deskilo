@@ -230,7 +230,7 @@ Usted quiere echar un vistazo antes de comprometerse a nada. La demo es un espac
 - La franja lleva la marca **Demo** y permanece encima de todas las pantallas, de modo que no se puede confundir con un espacio real.
 - Ver la misma pantalla como propietario, como administrador y como miembro es la forma más rápida de aprender lo que puede hacer cada rol.
 - La demo se queda en este dispositivo. Salir de ella no crea ninguna cuenta.
-- **Descubrir** en Yo muestra el espacio de demostración y dos vecinos inventados, Le Quai Numérique y La Fabrique des Halles. Lea una página y sus **Planes y precios**, pida unirse o use **Escribir a los anfitriones**: responde la demo y nadie real recibe nada. Como propietario o administrador, **Mensajes** contiene la solicitud de visita de una desconocida para contestar.
+- **Descubrir** en Yo muestra el espacio de demostración, sus dos vecinos inventados Le Quai Numérique y La Fabrique des Halles, y los demás lugares de la demo. Lea una página y sus **Planes y precios**, pida unirse o escriba a los anfitriones con **Enviar un mensaje**: responde la demo y nadie real recibe nada. Como propietario o administrador, **Mensajes** contiene la solicitud de visita de una desconocida para contestar.
 
 **Véase también:** [Qué es DesKilo y quién hace qué](#qué-es-deskilo-y-quién-hace-qué) · [Crear una cuenta o iniciar sesión](#crear-una-cuenta-o-iniciar-sesión)
 

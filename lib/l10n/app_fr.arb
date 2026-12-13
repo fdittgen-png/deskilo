@@ -119,6 +119,7 @@
   "accessoriesEmpty": "Aucun accessoire pour l’instant.",
   "accessoriesInactive": "Inactif",
   "accessoriesName": "Nom",
+  "accessoriesNameRequired": "Donnez un nom à l’accessoire.",
   "accessoriesNew": "Nouvel accessoire",
   "accessoriesNoSupplement": "Sans supplément",
   "accessoriesPerHalfDay": "{amount} / demi-journée",
@@ -9034,6 +9035,8 @@
   "featureSurfaceReportsHint": "Factures, relevés et courriers, et leur allure sur le papier.",
   "featureSurfaceReserveHint": "Réserver une place, le plan, l'arrivée.",
   "featureSurfaceSettingsHint": "La configuration de l'espace lui-même.",
+  "featureSwitchOffTitle": "Désactiver {feature} ?",
+  "featureSwitchOffWaits": "Ces fonctionnalités restent activées mais attendent son retour : {features}.",
   "featureTaskRecorderDesc": "Permet d'enregistrer les étapes d'une tâche sur les écrans de cet espace, sur son propre appareil, de les relire et d'exporter un fichier sans aucune valeur saisie. Rien n'est envoyé. Désactivé : personne n'enregistre ici.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"
@@ -18005,6 +18008,26 @@
   "purchaseLinkInboxEmpty": "Aucune facture reçue à lier.",
   "purchaseLinkInboxFailed": "La facture n'a pas été liée. Le document a peut-être changé entre-temps : rouvrez-le et réessayez.",
   "purchaseLinkInboxTitle": "Factures reçues",
+  "purchaseMatchBillApproved": "Facture approuvée {reference}",
+  "purchaseMatchBillPending": "Facture en attente d'approbation {reference}",
+  "purchaseMatchChanged": "Une autre facture a été approuvée entre-temps pour les mêmes marchandises. Revoyez la comparaison avant d'approuver.",
+  "purchaseMatchDelivery": "Livraison du {date}",
+  "purchaseMatchExposure": "Exposition HT de cette facture : {amount}",
+  "purchaseMatchLine": "Commandé {ordered} · accepté {accepted} · déjà facturé {billed} · cette facture {proposed}",
+  "purchaseMatchNotCompared": "{line} n'est pas comparé : {reason}.",
+  "purchaseMatchOk": "Chaque ligne est couverte par les marchandises acceptées, aux prix commandés.",
+  "purchaseMatchOrder": "Commande {reference}",
+  "purchaseMatchPending": "D'autres factures en attente d'approbation facturent aussi {quantity}",
+  "purchaseMatchPrice": "Le prix diffère de la commande de {amount} HT",
+  "purchaseMatchReadFailed": "La comparaison avec la commande n'a pas pu être lue.",
+  "purchaseMatchSkipAdvance": "c'est un acompte ou un dépôt",
+  "purchaseMatchSkipNoOrder": "elle ne porte sur aucune commande",
+  "purchaseMatchSkipNotOnOrder": "la commande n'a pas cette ligne (un service, du fret ou un autre frais)",
+  "purchaseMatchSkipOtherCurrency": "elle est dans une autre devise que la commande, ce qui n'est pas encore pris en charge",
+  "purchaseMatchSkipUnit": "son unité n'a pas de conversion exacte vers celle de la ligne de commande",
+  "purchaseMatchTitle": "Comparaison avec la commande",
+  "purchaseMatchUnmatched": "{quantity} non couvert par des marchandises acceptées · {amount} HT d'exposition",
+  "purchaseMatchWhole": "Cette facture n'est comparée à aucune commande : {reason}.",
   "purchaseNeedsReview": "À revoir",
   "purchaseOrderAddLine": "Ajouter une ligne",
   "purchaseOrderBadEmail": "Une adresse e-mail, ou laissez vide pour imprimer",
@@ -28661,6 +28684,7 @@
       }
     }
   },
+  "tillOfflineTooLarge": "Ce total est trop grand pour une seule vente : répartissez-le sur plusieurs.",
   "tillOfflineUnreadable": "Les données hors ligne de cet appareil sont illisibles. Rien ne se vend hors ligne tant qu'un responsable n'a pas décidé.",
   "@tillOfflineUnreadable": {
     "description": "#4373 the offline data of the device cannot be read"

@@ -14,6 +14,7 @@ import 'purchase_match.dart';
 import 'purchase_order_mail_settings.dart';
 import 'purchase_order_receipt.dart';
 
+export 'purchase_match.dart' show MatchBill, OrderBills;
 export 'purchase_order_mail_settings.dart' show PurchaseOrderMailDraft, PurchaseOrderMailSettings;
 
 /// Where an order stands. Only a draft is edited; received and cancelled
@@ -464,4 +465,10 @@ abstract interface class PurchaseOrderRepository {
   /// Names [orderId] as the order a draft supplier bill charges; null
   /// unlinks it.
   Future<void> linkBill(String workspaceId, String purchaseId, String? orderId);
+
+  /// #4964 -- the order the supplier bill [purchaseId] charges; null when it charges none (or the reader may not see it).
+  Future<String?> billOrderId(String workspaceId, String purchaseId);
+
+  /// #4964 -- [orderId] with its deliveries and every bill and credit note charging it, with their lines.
+  Future<OrderBills?> fetchOrderBills(String workspaceId, String orderId);
 }

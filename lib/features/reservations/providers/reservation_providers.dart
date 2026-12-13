@@ -396,3 +396,11 @@ final placeClassSpansProvider = FutureProvider.autoDispose.family<List<PlaceClas
   (ref, w) => ref.watch(placeClassSpansReaderProvider).spans(w.workspaceId, from: w.from, to: w.to),
   retry: (_, _) => null,
 );
+
+/// #4795 slice 6 -- the seats, rooms and parking slots of every level of the business, by id: what kind of place a
+/// booking of the period's list books.
+final periodPlaceSeatsProvider = FutureProvider.autoDispose((ref) async {
+  final levels = await ref.watch(levelsProvider.future);
+  final plans = [for (final level in levels) await ref.watch(floorPlanProvider(level.id).future)];
+  return {for (final plan in plans) for (final seat in plan.seats) seat.id: seat};
+});

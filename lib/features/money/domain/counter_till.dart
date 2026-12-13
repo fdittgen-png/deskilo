@@ -214,11 +214,20 @@ class TillTotals {
 
 /// A priced line of the draft, as the server froze it.
 class TillPricedLine {
-  const TillPricedLine({required this.label, required this.grossMinor, required this.quantity});
+  const TillPricedLine({required this.label, required this.grossMinor, required this.quantity, this.lineId, this.hasAmount = true, this.returned});
 
   final String label;
   final int grossMinor;
   final String quantity;
+
+  /// #4955 -- the id the till sent the line under, as the server answers it; null from an answer that names none.
+  final String? lineId;
+
+  /// #4955 -- whether the answer gave the line's amount (an answer without one is not a price).
+  final bool hasAmount;
+
+  /// #4955 -- whether the server priced it as brought back; null when the answer does not say.
+  final bool? returned;
 }
 
 /// The priced basket: nothing numbered, nothing taken.
@@ -241,7 +250,18 @@ class TillDraft {
     final lines = <TillPricedLine>[];
     for (final l in r.listOrAbsent('lines')) {
       final x = JsonReader.of(l, context: 'counter_receipt_draft.lines');
-      lines.add(TillPricedLine(label: x.stringOr('label'), grossMinor: x.intOrNull('amount_cents') ?? 0, quantity: x.objectOrAbsent('commercial').stringOr('quantity')));
+      final commercial = x.objectOrAbsent('commercial');
+      final amount = x.intOrNull('amount_cents');
+      lines.add(
+        TillPricedLine(
+          label: x.stringOr('label'),
+          grossMinor: amount ?? 0,
+          quantity: commercial.stringOr('quantity'),
+          lineId: commercial.stringOrNull('line_id'),
+          hasAmount: amount != null,
+          returned: x.boolOr('returned', fallback: false),
+        ),
+      );
     }
     return TillDraft(
       receiptId: r.string('receipt_id'),

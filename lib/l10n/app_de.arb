@@ -119,6 +119,7 @@
   "accessoriesEmpty": "Noch kein Zubehör.",
   "accessoriesInactive": "Inaktiv",
   "accessoriesName": "Name",
+  "accessoriesNameRequired": "Geben Sie dem Zubehör einen Namen.",
   "accessoriesNew": "Neues Zubehör",
   "accessoriesNoSupplement": "Kein Aufpreis",
   "accessoriesPerHalfDay": "{amount} / halber Tag",
@@ -9034,6 +9035,8 @@
   "featureSurfaceReportsHint": "Rechnungen, Abrechnungen und Briefe — und wie sie auf Papier aussehen.",
   "featureSurfaceReserveHint": "Platz buchen, der Grundriss, das Einchecken.",
   "featureSurfaceSettingsHint": "Wie der Raum selbst eingerichtet ist.",
+  "featureSwitchOffTitle": "{feature} ausschalten?",
+  "featureSwitchOffWaits": "Diese bleiben eingeschaltet, warten aber, bis sie wieder an ist: {features}.",
   "featureTaskRecorderDesc": "Erlaubt, die Schritte einer Aufgabe auf den Bildschirmen dieses Arbeitsbereichs auf dem eigenen Gerät aufzuzeichnen, sie zu prüfen und eine Datei ohne eingegebene Werte zu exportieren. Nichts wird hochgeladen. Aus: Hier zeichnet niemand auf.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"
@@ -18005,6 +18008,26 @@
   "purchaseLinkInboxEmpty": "Keine empfangene Rechnung zum Verknüpfen.",
   "purchaseLinkInboxFailed": "Die Rechnung wurde nicht verknüpft. Der Beleg hat sich vielleicht inzwischen geändert: öffnen Sie ihn erneut und versuchen Sie es noch einmal.",
   "purchaseLinkInboxTitle": "Empfangene Rechnungen",
+  "purchaseMatchBillApproved": "Freigegebene Rechnung {reference}",
+  "purchaseMatchBillPending": "Rechnung in Freigabe {reference}",
+  "purchaseMatchChanged": "Inzwischen wurde eine andere Rechnung für dieselbe Ware freigegeben. Prüfen Sie den Abgleich erneut, bevor Sie freigeben.",
+  "purchaseMatchDelivery": "Lieferung vom {date}",
+  "purchaseMatchExposure": "Netto-Risiko dieser Rechnung: {amount}",
+  "purchaseMatchLine": "Bestellt {ordered} · angenommen {accepted} · bereits berechnet {billed} · diese Rechnung {proposed}",
+  "purchaseMatchNotCompared": "{line} wird nicht abgeglichen: {reason}.",
+  "purchaseMatchOk": "Jede Zeile ist durch angenommene Ware zu den bestellten Preisen gedeckt.",
+  "purchaseMatchOrder": "Bestellung {reference}",
+  "purchaseMatchPending": "Andere Rechnungen in Freigabe berechnen ebenfalls {quantity}",
+  "purchaseMatchPrice": "Preis weicht um {amount} netto von der Bestellung ab",
+  "purchaseMatchReadFailed": "Der Abgleich mit der Bestellung konnte nicht gelesen werden.",
+  "purchaseMatchSkipAdvance": "es ist eine Anzahlung oder Kaution",
+  "purchaseMatchSkipNoOrder": "sie bezieht sich auf keine Bestellung",
+  "purchaseMatchSkipNotOnOrder": "die Bestellung hat keine solche Zeile (eine Leistung, Fracht oder andere Kosten)",
+  "purchaseMatchSkipOtherCurrency": "sie lautet auf eine andere Währung als die Bestellung, was noch nicht unterstützt wird",
+  "purchaseMatchSkipUnit": "ihre Einheit lässt sich nicht exakt in die der Bestellzeile umrechnen",
+  "purchaseMatchTitle": "Abgleich mit der Bestellung",
+  "purchaseMatchUnmatched": "{quantity} nicht durch angenommene Ware gedeckt · {amount} netto Risiko",
+  "purchaseMatchWhole": "Diese Rechnung wird mit keiner Bestellung abgeglichen: {reason}.",
   "purchaseNeedsReview": "Zu prüfen",
   "purchaseOrderAddLine": "Position hinzufügen",
   "purchaseOrderBadEmail": "Eine E-Mail-Adresse, oder leer lassen zum Drucken",
@@ -28661,6 +28684,7 @@
       }
     }
   },
+  "tillOfflineTooLarge": "Diese Summe ist für einen Verkauf zu groß: Teilen Sie sie auf mehrere auf.",
   "tillOfflineUnreadable": "Die Offline-Daten auf diesem Gerät sind nicht lesbar. Offline wird nichts verkauft, bis eine Leitung entscheidet.",
   "@tillOfflineUnreadable": {
     "description": "#4373 the offline data of the device cannot be read"

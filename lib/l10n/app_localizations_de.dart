@@ -143,6 +143,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get accessoriesName => 'Name';
 
   @override
+  String get accessoriesNameRequired => 'Geben Sie dem Zubehör einen Namen.';
+
+  @override
   String get accessoriesNew => 'Neues Zubehör';
 
   @override
@@ -15467,6 +15470,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get featureSurfaceSettingsHint =>
       'Wie der Raum selbst eingerichtet ist.';
+
+  @override
+  String featureSwitchOffTitle(String feature) {
+    return '$feature ausschalten?';
+  }
+
+  @override
+  String featureSwitchOffWaits(String features) {
+    return 'Diese bleiben eingeschaltet, warten aber, bis sie wieder an ist: $features.';
+  }
 
   @override
   String get featureTaskRecorderDesc =>
@@ -32493,6 +32506,100 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchaseLinkInboxTitle => 'Empfangene Rechnungen';
+
+  @override
+  String purchaseMatchBillApproved(String reference) {
+    return 'Freigegebene Rechnung $reference';
+  }
+
+  @override
+  String purchaseMatchBillPending(String reference) {
+    return 'Rechnung in Freigabe $reference';
+  }
+
+  @override
+  String get purchaseMatchChanged =>
+      'Inzwischen wurde eine andere Rechnung für dieselbe Ware freigegeben. Prüfen Sie den Abgleich erneut, bevor Sie freigeben.';
+
+  @override
+  String purchaseMatchDelivery(String date) {
+    return 'Lieferung vom $date';
+  }
+
+  @override
+  String purchaseMatchExposure(String amount) {
+    return 'Netto-Risiko dieser Rechnung: $amount';
+  }
+
+  @override
+  String purchaseMatchLine(
+    String ordered,
+    String accepted,
+    String billed,
+    String proposed,
+  ) {
+    return 'Bestellt $ordered · angenommen $accepted · bereits berechnet $billed · diese Rechnung $proposed';
+  }
+
+  @override
+  String purchaseMatchNotCompared(String line, String reason) {
+    return '$line wird nicht abgeglichen: $reason.';
+  }
+
+  @override
+  String get purchaseMatchOk =>
+      'Jede Zeile ist durch angenommene Ware zu den bestellten Preisen gedeckt.';
+
+  @override
+  String purchaseMatchOrder(String reference) {
+    return 'Bestellung $reference';
+  }
+
+  @override
+  String purchaseMatchPending(String quantity) {
+    return 'Andere Rechnungen in Freigabe berechnen ebenfalls $quantity';
+  }
+
+  @override
+  String purchaseMatchPrice(String amount) {
+    return 'Preis weicht um $amount netto von der Bestellung ab';
+  }
+
+  @override
+  String get purchaseMatchReadFailed =>
+      'Der Abgleich mit der Bestellung konnte nicht gelesen werden.';
+
+  @override
+  String get purchaseMatchSkipAdvance => 'es ist eine Anzahlung oder Kaution';
+
+  @override
+  String get purchaseMatchSkipNoOrder =>
+      'sie bezieht sich auf keine Bestellung';
+
+  @override
+  String get purchaseMatchSkipNotOnOrder =>
+      'die Bestellung hat keine solche Zeile (eine Leistung, Fracht oder andere Kosten)';
+
+  @override
+  String get purchaseMatchSkipOtherCurrency =>
+      'sie lautet auf eine andere Währung als die Bestellung, was noch nicht unterstützt wird';
+
+  @override
+  String get purchaseMatchSkipUnit =>
+      'ihre Einheit lässt sich nicht exakt in die der Bestellzeile umrechnen';
+
+  @override
+  String get purchaseMatchTitle => 'Abgleich mit der Bestellung';
+
+  @override
+  String purchaseMatchUnmatched(String quantity, String amount) {
+    return '$quantity nicht durch angenommene Ware gedeckt · $amount netto Risiko';
+  }
+
+  @override
+  String purchaseMatchWhole(String reason) {
+    return 'Diese Rechnung wird mit keiner Bestellung abgeglichen: $reason.';
+  }
 
   @override
   String get purchaseNeedsReview => 'Zu prüfen';
@@ -50313,6 +50420,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String tillOfflineTaxAt(String rate) {
     return 'davon Steuer zu $rate';
   }
+
+  @override
+  String get tillOfflineTooLarge =>
+      'Diese Summe ist für einen Verkauf zu groß: Teilen Sie sie auf mehrere auf.';
 
   @override
   String get tillOfflineUnreadable =>

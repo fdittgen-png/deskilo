@@ -18,6 +18,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/ui/app_tab_bar.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -52,7 +53,9 @@ class StockCycleCountsScreen extends ConsumerWidget {
         anchor: MoneyHelpAnchor.moneyStockCycleCounts,
         helpTopic: l10n.permModuleStock,
         // a counter who only counts has one page: no tabs to choose between
-        bottom: tabs.length < 2 ? null : TabBar(tabs: [for (final t in tabs) Tab(key: ValueKey('stock-cycle-tab-${t.$2}'), text: t.$1)]),
+        bottom: tabs.length < 2
+            ? null
+            : AppTabBar.bottom(context, tabs: [for (final t in tabs) AppTab(t.$1, key: ValueKey('stock-cycle-tab-${t.$2}'))]),
         body: (context, ref, workspaceId) => TabBarView(children: [for (final t in tabs) t.$3(workspaceId: workspaceId)]),
       ),
     );

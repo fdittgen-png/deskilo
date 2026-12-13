@@ -152,6 +152,7 @@
   "tillOfflineReadAgain": "Volver a leer",
   "tillOfflineRepair": "Reparar los datos sin conexión",
   "tillOfflineManagerDecides": "Un responsable decide qué se hace con ellos.",
+  "tillOfflineTooLarge": "Este total es demasiado grande para una sola venta: divídalo en varias.",
   "tillNeedsConnectionLine": "«{line}» no se puede vender sin conexión tal como está: se vende cuando vuelva la conexión. La cesta se conserva.",
   "tillNeedsConnectionSale": "Una venta a un cliente o con una nota no se hace sin conexión: se hace cuando vuelva la conexión. La cesta se conserva.",
   "tillOfflineReportSession": "Sesión sin conexión desde {since}"

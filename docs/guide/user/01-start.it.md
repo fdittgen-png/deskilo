@@ -169,7 +169,7 @@ Vuole dare un'occhiata prima di impegnarsi. La demo è uno spazio inventato, Ate
 - La barra è contrassegnata da **Demo** e resta sopra ogni schermata, così non può scambiarla per uno spazio reale.
 - Vedere la stessa schermata come proprietario, amministratore e membro è il modo più rapido per capire che cosa può fare ciascun ruolo.
 - La demo resta su questo dispositivo. Uscirne non crea un account.
-- **Scopri** in Io elenca lo spazio dimostrativo e due vicini inventati, Le Quai Numérique e La Fabrique des Halles. Legga una pagina e i suoi **Piani e prezzi**, chieda di aderire o usi **Scrivi ai gestori**: risponde la demo e nessuna persona reale riceve nulla. Come proprietario o amministratore, in **Messaggi** trova la richiesta di visita di una sconosciuta a cui rispondere.
+- **Scopri** in Io elenca lo spazio dimostrativo, i suoi due vicini inventati Le Quai Numérique e La Fabrique des Halles, e gli altri luoghi della demo. Legga una pagina e i suoi **Piani e prezzi**, chieda di aderire o scriva ai gestori con **Invia un messaggio**: risponde la demo e nessuna persona reale riceve nulla. Come proprietario o amministratore, in **Messaggi** trova la richiesta di visita di una sconosciuta a cui rispondere.
 
 **Vedi anche:** [Che cos'è DesKilo e chi fa cosa](help:user.start.what-is) · [Creare un account o accedere](help:user.start.account)
 

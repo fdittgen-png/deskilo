@@ -3,14 +3,18 @@
 // #2494 — where the booking sheet's end opens, as a table on
 // ReserveWindowRules.sheetEnd: a reservation keeps the tapped window, a
 // walk-up its own end, and the next booking on the seat caps either; the
-// walk-up the sheet may switch to is capped the same way.
+// walk-up the sheet may switch to is capped the same way. No workspace time
+// zone is installed (#4974): another file sharing the isolate may leave one.
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/reservations/presentation/screens/reserve_window_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-DateTime _at(int h, [int m = 0]) => WorkspaceTime.at(2026, 5, 13, h, m);
+DateTime _at(int h, [int m = 0]) => DateTime(2026, 5, 13, h, m);
 
 void main() {
+  setUp(WorkspaceTime.reset);
+  tearDown(WorkspaceTime.reset);
+
   final booked = (start: _at(9), end: _at(12));
   final walkUpEnd = _at(13);
 

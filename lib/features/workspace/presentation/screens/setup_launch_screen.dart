@@ -14,8 +14,10 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -65,7 +67,7 @@ class _LaunchBody extends ConsumerWidget {
         open,
       ),
       AsyncError(:final error) => Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: AppSpacing.mdAll,
         child: ReadFailureBanner(
           error: error,
           onRetry: () =>
@@ -86,52 +88,69 @@ class _LaunchBody extends ConsumerWidget {
     final public = status.steps.any(
       (s) => SetupStepId.fromWire(s.step) == SetupStepId.publicPage && s.state == SetupStepState.ready,
     );
-    return ListView(
+    // #4795 slice 6 -- a settings page: going live on top, then the milestones and each group of answers as a
+    // section, its name beside its rows at the desk.
+    return KeyedSubtree(
       key: const ValueKey('setup-launch-list'),
-      padding: const EdgeInsets.all(AppSpacing.md),
-      children: [
-        if (!review.canGoLive && status.goal != null)
-          _GoalBecause(goal: status.goal!, open: open),
-        _GoLive(workspace: workspace, review: review, open: open),
-        const SizedBox(height: AppSpacing.md),
-        _Heading(l10n.setupLaunchMilestones),
-        for (final m in review.milestones) _MilestoneTile(milestone: m),
-        if (review.operatorTasks.isNotEmpty) _OperatorTasks(review: review),
-        const SizedBox(height: AppSpacing.md),
-        Text(
-          public ? l10n.setupLaunchPublicOn : l10n.setupLaunchPublicOff,
-          key: const ValueKey('setup-launch-public'),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _Heading(l10n.setupLaunchAnswers),
-        for (final g in review.groups) ...[
-          Semantics(
-            header: true,
-            child: Text(
-              l10n.setupLaunchGroup(g.group.name),
-              key: ValueKey('setup-launch-group-${g.group.name}'),
-              style: Theme.of(context).textTheme.titleSmall,
+      child: SectionedPage(
+        id: 'setup-launch',
+        header: [
+          if (!review.canGoLive && status.goal != null)
+            _GoalBecause(goal: status.goal!, open: open),
+          _GoLive(workspace: workspace, review: review, open: open),
+          const FormGap(),
+          Text(
+            public ? l10n.setupLaunchPublicOn : l10n.setupLaunchPublicOff,
+            key: const ValueKey('setup-launch-public'),
+          ),
+          const FormGap(),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton.icon(
+              key: const ValueKey('setup-launch-report'),
+              icon: const Icon(Icons.copy),
+              label: Text(l10n.setupLaunchReport),
+              onPressed: () => _copy(context, launchReportText(l10n, review)),
             ),
           ),
-          for (final s in g.steps)
-            _AnswerTile(
-              step: s,
-              actionLabel: l10n.setupLaunchChange,
-              keyPrefix: 'setup-launch-change',
-              open: open,
-            ),
         ],
-        const SizedBox(height: AppSpacing.md),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: OutlinedButton.icon(
-            key: const ValueKey('setup-launch-report'),
-            icon: const Icon(Icons.copy),
-            label: Text(l10n.setupLaunchReport),
-            onPressed: () => _copy(context, launchReportText(l10n, review)),
+        sections: [
+          PageSection(
+            id: 'milestones',
+            title: l10n.setupLaunchMilestones,
+            children: [
+              for (final m in review.milestones) _MilestoneTile(milestone: m),
+              if (review.operatorTasks.isNotEmpty) _OperatorTasks(review: review),
+            ],
           ),
-        ),
-      ],
+          PageSection(
+            id: 'answers',
+            title: l10n.setupLaunchAnswers,
+            children: [
+              for (final g in review.groups) ...[
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(AppSpacing.md, AppSpacing.md, AppSpacing.md, 0),
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.setupLaunchGroup(g.group.name),
+                      key: ValueKey('setup-launch-group-${g.group.name}'),
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                  ),
+                ),
+                for (final s in g.steps)
+                  _AnswerTile(
+                    step: s,
+                    actionLabel: l10n.setupLaunchChange,
+                    keyPrefix: 'setup-launch-change',
+                    open: open,
+                  ),
+              ],
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -141,20 +160,6 @@ Future<void> _copy(BuildContext context, String text) async {
   final copied = context.l10n.setupLaunchCopied;
   await Clipboard.setData(ClipboardData(text: text));
   messenger.showSnackBar(SnackBar(content: Text(copied)));
-}
-
-class _Heading extends StatelessWidget {
-  const _Heading(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    header: true,
-    child: Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Text(text, style: Theme.of(context).textTheme.titleMedium),
-    ),
-  );
 }
 
 /// #3076 — which goal decides what stops opening, and the way to change it.
@@ -301,7 +306,6 @@ class _MilestoneTile extends StatelessWidget {
     final m = milestone.status;
     return ListTile(
       key: ValueKey('setup-launch-milestone-${m.milestone}'),
-      contentPadding: EdgeInsets.zero,
       leading: Icon(m.reached ? Icons.check_circle : Icons.pending_outlined),
       title: Text(
         l10n.titleDashDetail(
@@ -343,7 +347,6 @@ class _AnswerTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return ListTile(
-      contentPadding: EdgeInsets.zero,
       title: Text(l10n.setupStepTitle(step.step)),
       subtitle: Text(setupStepWord(l10n, step)),
       trailing: TextButton(
@@ -363,21 +366,20 @@ class _OperatorTasks extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final text = launchOperatorText(l10n, review);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SelectableText(text, key: const ValueKey('setup-launch-operator')),
-            TextButton.icon(
-              key: const ValueKey('setup-launch-copy-operator'),
-              icon: const Icon(Icons.copy),
-              label: Text(l10n.setupLaunchCopyOperator),
-              onPressed: () => _copy(context, text),
-            ),
-          ],
-        ),
+    // In the milestones' card: what only the operator can do, to forward.
+    return Padding(
+      padding: AppSpacing.mdAll,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SelectableText(text, key: const ValueKey('setup-launch-operator')),
+          TextButton.icon(
+            key: const ValueKey('setup-launch-copy-operator'),
+            icon: const Icon(Icons.copy),
+            label: Text(l10n.setupLaunchCopyOperator),
+            onPressed: () => _copy(context, text),
+          ),
+        ],
       ),
     );
   }

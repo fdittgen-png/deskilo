@@ -226,12 +226,15 @@ abstract final class SessionResourceLimits {
 }
 
 /// The port the screens use. A refusal is the server's (DKO01, DKN01, 42501).
+/// #4719 -- what a room is saved with: its name, kind, capacity and place (one value, so the save stays within its
+/// parameters as the room grows).
+typedef RoomDraft = ({String name, String kind, int capacity, RoomPlace? place});
+
 abstract interface class SessionResourceRepository {
   Future<List<SessionRoom>> rooms(String workspaceId);
 
   /// #4801 -- a change of [id] is saved over [expectedRevision] only; another one is refused as changed (DKO05).
-  Future<SessionRoom> saveRoom(String workspaceId,
-      {String? id, required String name, String kind = '', int capacity = 1, RoomPlace? place, int? expectedRevision});
+  Future<SessionRoom> saveRoom(String workspaceId, RoomDraft room, {String? id, int? expectedRevision});
 
   /// #4719 -- the bookings in the room's place that meet its planned classes (1117), in the order they happen.
   Future<List<RoomPlaceClash>> roomPlaceClashes(String workspaceId, String roomId);

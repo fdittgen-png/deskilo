@@ -256,4 +256,4 @@ final class BusinessFormatProvider
   }
 }
 
-String _$businessFormatHash() => r'05f8ea701b7e694c0079b5917984787ba23e4bd7';
+String _$businessFormatHash() => r'ec88ad99e65dd9d100bdee879ee8131e6c0ba6c0';

@@ -3,17 +3,17 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/format/cents.dart';
+import '../../../../core/format/amount_input.dart' show readAmountInput;
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_sheet.dart';
-import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/empty_state.dart';
-import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/loading_view.dart';
+import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/form_choice_controls.dart';
+import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/master_list_page.dart';
+import '../../../../core/ui/kit/records_table.dart';
+import '../../../../core/ui/kit/status_chip.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../money/presentation/vat_price_label.dart';
 import '../../../money/presentation/widgets/vat_rate_field.dart';
 import '../../../money/providers/money_providers.dart';
@@ -25,285 +25,224 @@ import '../../providers/accessory_providers.dart';
 /// per-half-day supplement are configurable; accessories are deactivated,
 /// never deleted (seat assignments and future bill lines reference them).
 /// Mirrors the services catalog editor (#123).
+///
+/// #4795 slice 6 -- a Records page: the catalogue as a table at the desk and cards on a phone, "New accessory" in
+/// the bar, and an accessory's editor on the kit's task surface (a sheet on a phone, the side panel at the desk).
 class AccessoriesScreen extends ConsumerWidget {
   const AccessoriesScreen({super.key});
-
-  Future<void> _editSheet(
-    BuildContext context,
-    WidgetRef ref, {
-    Accessory? accessory,
-  }) async {
-    final workspace = ref.read(currentWorkspaceProvider).value;
-    if (workspace == null) return;
-    final l10n = context.l10n;
-
-    final result = await showAppSheet<_AccessoryDraft>(
-      context: context,
-      isScrollControlled: true,
-      builder: (context) => _AccessorySheet(
-        accessory: accessory,
-        rates: ref.read(vatRatesProvider).value ?? const [],
-      ),
-    );
-    if (result == null || !context.mounted) return;
-
-    if (!await runGuarded(
-      context,
-      domain: 'plan',
-      message: 'accessory save failed',
-      errorText: l10n.workspaceGenericError,
-      action: () async {
-        final repo = ref.read(accessoryRepositoryProvider);
-        if (accessory == null) {
-          // New accessories append to the end of the catalog order.
-          final existing = ref
-                  .read(accessoriesProvider(includeInactive: true))
-                  .value ??
-              const <Accessory>[];
-          final nextSortOrder = existing.fold<int>(
-                -1,
-                (max, a) => a.sortOrder > max ? a.sortOrder : max,
-              ) +
-              1;
-          await repo.createAccessory(
-            workspace.id,
-            name: result.name,
-            supplementCents: result.supplementCents,
-            sortOrder: nextSortOrder,
-            vatRateId: result.vatRateId,
-          );
-        } else {
-          await repo.updateAccessory(
-            accessory.id,
-            name: result.name,
-            supplementCents: result.supplementCents,
-            active: result.active,
-            vatRateId: result.vatRateId,
-          );
-        }
-      },
-    )) {
-      return;
-    }
-    ref.invalidate(accessoriesProvider);
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final accessoriesAsync =
-        ref.watch(accessoriesProvider(includeInactive: true));
-    final currency = appFormatOf(context).moneyIn(ref.watch(currentWorkspaceProvider).value?.currencyCode);
-    final inactiveColor = Theme.of(context).disabledColor;
-
-    // #537/#542 — each row names the rate ITS supplement carries: the
-    // accessory's own rate, or the workspace default when it has none.
+    final read = ref.watch(accessoriesProvider(includeInactive: true));
+    final workspace = ref.watch(currentWorkspaceProvider).value;
+    final currency = appFormatOf(context).moneyIn(workspace?.currencyCode);
+    // #537/#542 — each row names the rate ITS supplement carries: the accessory's own rate, or the workspace default
+    // when it has none.
     final chargesVat =
-        ref.watch(currentWorkspaceProvider).value?.vatRegime ==
+        workspace?.vatRegime ==
             'vat_registered';
-    final vatRates = ref.watch(vatRatesProvider).value ?? const <VatRate>[];
+    final vatRates = ref.watch(vatRatesProvider).value ?? const <VatRate>[]; // empty-ok: no rate named, the amount still shows
 
-    String supplementLabel(Accessory accessory) {
-      if (accessory.supplementCents == 0) {
-        return l10n.accessoriesNoSupplement;
-      }
-      final amount = currency.formatMinor(accessory.supplementCents);
-      final base =
-          l10n.accessoriesPerHalfDay(amount);
-      final vatRate = vatRateSuffix(
+    String supplement(Accessory a) {
+      if (a.supplementCents == 0) return l10n.accessoriesNoSupplement;
+      final base = l10n.accessoriesPerHalfDay(currency.formatMinor(a.supplementCents));
+      final rate = vatRateSuffix(
         chargesVat: chargesVat,
         rates: vatRates,
-        vatRateId: accessory.vatRateId,
+        vatRateId: a.vatRateId,
         format: appFormatOf(context),
       );
-      if (vatRate == null) return base;
-      return '$base · ${l10n.priceVatIncluded(vatRate)}';
+      return rate == null ? base : '$base · ${l10n.priceVatIncluded(rate)}';
     }
 
-    return Scaffold(
-      appBar: pageBar(context,
-        title: l10n.accessoriesTitle,
-      ),
-      floatingActionButton: FloatingActionButton(
+    return MasterListPage(
+      title: l10n.accessoriesTitle,
+      create: ListNew(
         key: const ValueKey('accessories-new'),
-        tooltip: l10n.accessoriesNew,
-        onPressed: () => _editSheet(context, ref),
-        // #3947 — the button's name: a tooltip alone reaches no screen
-        // reader through the floating button.
-        child: Icon(Icons.add, semanticLabel: l10n.accessoriesNew),
+        label: l10n.accessoriesNew,
+        onPressed: workspace == null ? null : () => _AccessoryEditor.open(context, workspace.id, null),
       ),
-      body: switch (accessoriesAsync) {
-        AsyncData(value: final accessories) when accessories.isEmpty =>
-          EmptyState(
-            icon: Icons.chair_alt_outlined,
-            title: l10n.accessoriesEmpty,
+      table: RecordsTable<Accessory>(
+        tableId: 'accessories',
+        rows: read.recordRows,
+        state: read.recordsState,
+        error: read.error,
+        onRetry: () => ref.invalidate(accessoriesProvider(includeInactive: true)),
+        keyOf: (a) => a.id,
+        searchText: (a) => a.name,
+        onOpen: (a) => workspace == null ? null : _AccessoryEditor.open(context, workspace.id, a),
+        empty: Text(l10n.accessoriesEmpty, key: const ValueKey('accessories-empty')),
+        chips: [
+          RecordChip(id: 'active', label: l10n.accessoriesActive, keeps: (a) => a.active),
+          RecordChip(id: 'inactive', label: l10n.accessoriesInactive, keeps: (a) => !a.active),
+        ],
+        columns: [
+          RecordColumn(
+            id: 'name',
+            label: l10n.accessoriesName,
+            flex: 3,
+            sortKey: (a) => a.name.toLowerCase(),
+            cell: (context, a) => Text(a.name, key: ValueKey('accessories-row-${a.id}')),
           ),
-        AsyncData(value: final accessories) => ListView(
-            // #1181 — the add button overlays this list; it ends above it.
-            padding: const EdgeInsets.only(bottom: kFabSafeBottom),
-            children: [
-              for (final accessory in accessories)
-                ListTile(
-                  key: ValueKey('accessories-inactive-${accessory.id}'),
-                  leading: Icon(
-                    accessory.active
-                        ? Icons.devices_other_outlined
-                        : Icons.do_not_disturb_on_outlined,
-                    color: accessory.active ? null : inactiveColor,
-                  ),
-                  title: Text(
-                    accessory.name,
-                    style: accessory.active
-                        ? null
-                        : TextStyle(color: inactiveColor),
-                  ),
-                  subtitle: Text(supplementLabel(accessory)),
-                  trailing: accessory.active
-                      ? null
-                      : Text(l10n.accessoriesInactive),
-                  onTap: () =>
-                      _editSheet(context, ref, accessory: accessory),
-                ),
-            ],
+          RecordColumn(
+            id: 'supplement',
+            label: l10n.accessoriesSupplement,
+            flex: 3,
+            sortKey: (a) => a.supplementCents,
+            cell: (context, a) => Text(supplement(a)),
           ),
-        AsyncError(:final error) => ReadFailureBanner(
-          error: error,
-          onRetry: () => ref.invalidate(accessoriesProvider(includeInactive: true)),
+          RecordColumn(
+            id: 'state',
+            label: l10n.accessoriesActive,
+            flex: 2,
+            sortKey: (a) => a.active ? 0 : 1,
+            cell: (context, a) => _state(l10n, a),
+          ),
+        ],
+        cardBuilder: (context, a) => RecordCard<Accessory>(
+          key: ValueKey('accessories-row-${a.id}'),
+          row: a,
+          title: a.name,
+          subtitle: a.active ? supplement(a) : '${supplement(a)}\n${l10n.accessoriesInactive}',
         ),
-        _ => const LoadingView(),
-      },
-    );
-  }
-}
-
-class _AccessoryDraft {
-  const _AccessoryDraft({
-    required this.name,
-    required this.supplementCents,
-    required this.active,
-    required this.vatRateId,
-  });
-
-  final String name;
-  final int supplementCents;
-  final bool active;
-  final String vatRateId;
-}
-
-class _AccessorySheet extends StatefulWidget {
-  const _AccessorySheet({this.accessory, this.rates = const []});
-
-  final Accessory? accessory;
-  final List<VatRate> rates;
-
-  @override
-  State<_AccessorySheet> createState() => _AccessorySheetState();
-}
-
-class _AccessorySheetState extends State<_AccessorySheet> {
-  late final TextEditingController _name;
-  late final TextEditingController _supplement;
-  late bool _active;
-  late String _vatRateId;
-
-  @override
-  void initState() {
-    super.initState();
-    final accessory = widget.accessory;
-    _name = TextEditingController(text: accessory?.name ?? '');
-    _supplement = TextEditingController(
-      text: accessory == null ? '' : centsToMajor(accessory.supplementCents),
-    );
-    _active = accessory?.active ?? true;
-    _vatRateId = accessory?.vatRateId ?? '';
-  }
-
-  @override
-  void dispose() {
-    _name.dispose();
-    _supplement.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    final name = _name.text.trim();
-    final supplement = appFormatOf(context).parseMinor(_supplement.text);
-    if (name.isEmpty || supplement == null) return;
-    Navigator.of(context).pop(
-      _AccessoryDraft(
-        name: name,
-        supplementCents: supplement,
-        active: _active,
-        vatRateId: _vatRateId,
       ),
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
+  /// Whether an accessory is offered, in a word: an inactive one stays listed, never deleted.
+  static Widget _state(AppLocalizations l10n, Accessory a) => Align(
+    alignment: AlignmentDirectional.centerStart,
+    child: StatusChip(
+      label: a.active ? l10n.accessoriesActive : l10n.accessoriesInactive,
+      tone: a.active ? StatusTone.ok : StatusTone.neutral,
+    ),
+  );
+}
+
+/// The task of an accessory: its name, its supplement per half-day (gross), its VAT rate, and whether it is offered.
+abstract final class _AccessoryEditor {
+  static Future<void> open(BuildContext context, String workspaceId, Accessory? accessory) async {
     final l10n = context.l10n;
-    return Padding(
-      // #210: sheet gutter unified onto the xl token like every other
-      // modal edit sheet (was 16).
-      padding: EdgeInsets.only(
-        left: AppSpacing.xl,
-        right: AppSpacing.xl,
-        top: AppSpacing.xl,
-        bottom: MediaQuery.of(context).viewInsets.bottom + AppSpacing.xl,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            widget.accessory == null
-                ? (l10n.accessoriesNew)
-                : (l10n.accessoriesEdit),
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          TextField(
-            controller: _name,
-            autofocus: widget.accessory == null,
+    final format = appFormatOf(context);
+    await showScopedFormSheet(context, (ref) {
+      final workspace = ref.read(currentWorkspaceProvider).value;
+      final currency = workspace?.currencyCode ?? format.currencyCode;
+      final fields = FormControllers({
+        'accessoryName': accessory?.name ?? '',
+        'accessorySupplement': accessory == null
+            ? ''
+            : amountInputText(accessory.supplementCents, currency: currency, locale: format.locale),
+      });
+      var active = accessory?.active ?? true;
+      var vatRateId = accessory?.vatRateId ?? '';
+      AmountRead supplement() => readAmountInput(
+        fields.text('accessorySupplement'),
+        locale: format.locale,
+        currency: currency,
+        allowNegative: false,
+      );
+      return AppFormSheet(
+        title: accessory == null ? l10n.accessoriesNew : l10n.accessoriesEdit,
+        submitLabel: l10n.commonSave,
+        submitKey: const ValueKey('accessories-save'),
+        onDispose: fields.dispose,
+        validate: () => {
+          if (fields.text('accessoryName').trim().isEmpty) 'accessoryName': l10n.accessoriesNameRequired,
+          if (supplement() case (minor: null, :final problem))
+            'accessorySupplement': problem == null
+                ? l10n.amountFieldRequired
+                : amountInputProblemText(l10n, problem, currency: currency),
+        },
+        onSubmit: () async {
+          try {
+            await _save(ref, workspaceId, accessory, (
+              name: fields.text('accessoryName').trim(),
+              supplementCents: supplement().minor!,
+              active: active,
+              vatRateId: vatRateId,
+            ));
+          } on Object catch (e, st) {
+            TraceLogger.instance.error('plan', 'accessory save failed', error: e, stackTrace: st);
+            return l10n.workspaceGenericError;
+          }
+          ref.invalidate(accessoriesProvider);
+          return null;
+        },
+        builder: (context, refresh) => [
+          AppTextField(
+            key: const ValueKey('accessories-name'),
+            controller: fields['accessoryName'],
+            fieldKey: 'accessoryName',
+            label: l10n.accessoriesName,
             maxLength: TextLimits.accessoryName,
-            decoration: InputDecoration(
-              labelText: l10n.accessoriesName,
-            ),
+            autofocus: accessory == null,
           ),
-          TextField(
-            controller: _supplement,
-            keyboardType:
-                const TextInputType.numberWithOptions(decimal: true),
-            decoration: InputDecoration(
-              labelText:
-                  l10n.accessoriesSupplement,
-              // #537 — gross, like every DesKilo price.
-              helperText: l10n.priceGrossHint,
-            ),
+          const FormGap(),
+          AppAmountField(
+            key: const ValueKey('accessories-supplement'),
+            controller: fields['accessorySupplement'],
+            fieldKey: 'accessorySupplement',
+            label: l10n.accessoriesSupplement,
+            // #537 — gross, like every DesKilo price.
+            helper: l10n.priceGrossHint,
+            currency: currency,
+            allowNegative: false,
+            isRequired: true,
           ),
+          const FormGap(),
           // #542 — per-accessory rate, defaulted to the workspace default.
           VatRateField(
             key: const ValueKey('accessories-vat-rate-field'),
-            rates: widget.rates,
-            value: _vatRateId,
-            onChanged: (id) => setState(() => _vatRateId = id),
+            rates: ref.read(vatRatesProvider).value ?? const [], // empty-ok: the field offers the workspace default
+            value: vatRateId,
+            onChanged: (id) {
+              vatRateId = id;
+              refresh();
+            },
           ),
-          if (widget.accessory != null)
-            SwitchListTile(
+          if (accessory != null)
+            AppSwitchRow(
               key: const ValueKey('accessories-active'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.accessoriesActive),
-              value: _active,
-              onChanged: (v) => setState(() => _active = v),
+              title: l10n.accessoriesActive,
+              value: active,
+              onChanged: (v) {
+                active = v;
+                refresh();
+              },
             ),
-          const SizedBox(height: AppSpacing.sm),
-          FilledButton(
-            key: const ValueKey('accessories-save'),
-            onPressed: _submit,
-            child: Text(l10n.commonSave),
-          ),
         ],
-      ),
+      );
+    });
+  }
+
+  /// Creates [accessory] at the end of the catalogue's order, or changes it.
+  static Future<void> _save(
+    WidgetRef ref,
+    String workspaceId,
+    Accessory? accessory,
+    ({String name, int supplementCents, bool active, String vatRateId}) draft,
+  ) async {
+    final repo = ref.read(accessoryRepositoryProvider);
+    if (accessory != null) {
+      await repo.updateAccessory(
+        accessory.id,
+        name: draft.name,
+        supplementCents: draft.supplementCents,
+        active: draft.active,
+        vatRateId: draft.vatRateId,
+      );
+      return;
+    }
+    // New accessories append to the end of the catalog order, read fresh rather than from a list that may be unread.
+    final existing = await ref.read(accessoriesProvider(includeInactive: true).future);
+    final next = existing.fold<int>(-1, (max, a) => a.sortOrder > max ? a.sortOrder : max) + 1;
+    await repo.createAccessory(
+      workspaceId,
+      name: draft.name,
+      supplementCents: draft.supplementCents,
+      sortOrder: next,
+      vatRateId: draft.vatRateId,
     );
   }
 }

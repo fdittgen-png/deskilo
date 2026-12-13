@@ -338,6 +338,12 @@ abstract class AppLocalizations {
   /// **'Name'**
   String get accessoriesName;
 
+  /// #4795 the accessory editor: the name was left empty
+  ///
+  /// In en, this message translates to:
+  /// **'Give the accessory a name.'**
+  String get accessoriesNameRequired;
+
   /// FAB tooltip and sheet title when creating an accessory
   ///
   /// In en, this message translates to:
@@ -24668,6 +24674,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How the space itself is set up.'**
   String get featureSurfaceSettingsHint;
+
+  /// #4876: title of the question before switching off a feature others need
+  ///
+  /// In en, this message translates to:
+  /// **'Switch off {feature}?'**
+  String featureSwitchOffTitle(String feature);
+
+  /// #4876: the switched-on features that need the one being switched off, comma-separated
+  ///
+  /// In en, this message translates to:
+  /// **'These stay switched on but wait until it is back on: {features}.'**
+  String featureSwitchOffWaits(String features);
 
   /// #1865 task recorder: the feature's description
   ///
@@ -51094,6 +51112,131 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Received invoices'**
   String get purchaseLinkInboxTitle;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Approved bill {reference}'**
+  String purchaseMatchBillApproved(String reference);
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Bill awaiting approval {reference}'**
+  String purchaseMatchBillPending(String reference);
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Another bill was approved against the same goods meanwhile. Review the comparison again before approving.'**
+  String get purchaseMatchChanged;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery of {date}'**
+  String purchaseMatchDelivery(String date);
+
+  /// #4964 bill line comparison: the money not yet covered by received goods; the amount arrives already formatted in the bill's currency
+  ///
+  /// In en, this message translates to:
+  /// **'Net exposure of this bill: {amount}'**
+  String purchaseMatchExposure(String amount);
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered {ordered} · accepted {accepted} · billed before {billed} · this bill {proposed}'**
+  String purchaseMatchLine(
+    String ordered,
+    String accepted,
+    String billed,
+    String proposed,
+  );
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'{line} is not compared: {reason}.'**
+  String purchaseMatchNotCompared(String line, String reason);
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Every line is covered by the goods accepted, at the ordered prices.'**
+  String get purchaseMatchOk;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Order {reference}'**
+  String purchaseMatchOrder(String reference);
+
+  /// #4964 bill line comparison: the quantity on other bills still waiting for approval; the quantity arrives already formatted with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'Other bills awaiting approval also charge {quantity}'**
+  String purchaseMatchPending(String quantity);
+
+  /// #4964 bill line comparison: the unit price of the order line; the amount arrives already formatted in the bill's currency
+  ///
+  /// In en, this message translates to:
+  /// **'Price differs from the order by {amount} net'**
+  String purchaseMatchPrice(String amount);
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'The comparison with the order could not be read.'**
+  String get purchaseMatchReadFailed;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'it is an advance or a deposit'**
+  String get purchaseMatchSkipAdvance;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'it charges no order'**
+  String get purchaseMatchSkipNoOrder;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'the order has no such line (a service, freight or another charge)'**
+  String get purchaseMatchSkipNotOnOrder;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'it is in another currency than the order, which is not supported yet'**
+  String get purchaseMatchSkipOtherCurrency;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'its unit has no exact conversion to the order line\'s'**
+  String get purchaseMatchSkipUnit;
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Compared with the order'**
+  String get purchaseMatchTitle;
+
+  /// #4964 bill line comparison: what the bill asks beyond what was received; the quantity arrives formatted with its unit and the amount already formatted in the bill's currency
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} not covered by accepted goods · {amount} net exposure'**
+  String purchaseMatchUnmatched(String quantity, String amount);
+
+  /// #4964 bill line comparison
+  ///
+  /// In en, this message translates to:
+  /// **'This bill is not compared with an order: {reason}.'**
+  String purchaseMatchWhole(String reason);
 
   /// #2577 the three status chips of a purchase document
   ///
@@ -79375,6 +79518,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'of which tax at {rate}'**
   String tillOfflineTaxAt(String rate);
+
+  /// #4942 an offline sale whose total is above what a sale holds exactly
+  ///
+  /// In en, this message translates to:
+  /// **'This total is too large for one sale: split it into several.'**
+  String get tillOfflineTooLarge;
 
   /// #4373 the offline data of the device cannot be read
   ///

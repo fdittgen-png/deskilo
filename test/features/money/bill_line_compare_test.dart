@@ -1,0 +1,248 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4964 -- a supplier bill compared with each order line's ordered, accepted, previously billed and proposed
+// quantities and prices (purchase_line_match.dart), on the partial-delivery fixture #4963 and #4968 share. An order
+// of 10 at EUR 5 net received 6 and billed 8 shows 2 unmatched and EUR 10 net exposure; a bill for 6 matches; once
+// those 6 are billed, a second bill cannot silently reuse the same receipt, and of two bills awaiting approval
+// against the same 6 the second is stopped when the first is approved. A further delivery, a return and a supplier
+// credit reconcile. A bill to no order, in another currency, an advance, freight and a unit with no conversion are
+// not compared, each with its reason; only whoever captures or decides purchases sees the comparison.
+import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
+import 'package:deskilo/core/features/enabled_feature_keys.dart';
+import 'package:deskilo/features/money/application/purchase_bill_match.dart';
+import 'package:deskilo/features/money/domain/purchase.dart';
+import 'package:deskilo/features/money/domain/purchase_order.dart';
+import 'package:deskilo/features/money/presentation/widgets/purchase_line_match_section.dart';
+import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'fixtures/partial_delivery.dart';
+
+ExactQuantity _q(String text) => ExactQuantity.parse(text);
+
+/// The order of the acceptance: 10 pieces at EUR 5 net.
+Future<PartialDelivery> _tenAtFive() => sentDemoOrder(10, unit: 'pcs', unitPriceCents: 500);
+
+Future<void> _bill(PartialDelivery f, String id, double quantity, int net, {PurchaseState state = PurchaseState.pending}) =>
+    billOrder(f, id, quantity: quantity, netCents: net, state: state, line: (kind: PurchaseKind.bill, item: 'demo-item-beans', unit: 'pcs'));
+
+Future<BillComparison> _compare(PartialDelivery f, String id) async =>
+    (await readBillMatch(f.orders, workspaceId: 'ws-1', billId: id, currency: 'EUR')).comparison;
+
+Future<void> _approve(PartialDelivery f, String id) =>
+    f.bills.decideBill('ws-1', id, 1, approve: true, reason: '', requestId: 'approve-$id');
+
+MatchBillLine _line(double quantity, int net, {String? item = 'demo-item-beans', String unit = 'pcs', String text = 'Goods'}) =>
+    MatchBillLine(serviceId: item, description: text, quantity: orderQuantityOf(quantity), unit: unit, netCents: net);
+
+void main() {
+  group('order 10 at EUR 5 net, receive 6', () {
+    test('a bill for 8 shows 2 unmatched and EUR 10 net exposure', () async {
+      final f = await _tenAtFive();
+      await deliver(f, '6');
+      await _bill(f, 'b8', 8, 4000);
+      final c = await _compare(f, 'b8');
+      final l = c.lines.single;
+      expect([l.ordered, l.accepted, l.billedBefore, l.proposed], [_q('10'), _q('6'), ExactQuantity.zero, _q('8')]);
+      expect(l.unmatched, _q('2'));
+      expect(l.exposureCents, 1000);
+      expect(l.priceDifferenceCents, 0);
+      expect(c.exposureCents, 1000);
+      expect(c.matches, isFalse);
+    });
+
+    test('a bill for 6 matches', () async {
+      final f = await _tenAtFive();
+      await deliver(f, '6');
+      await _bill(f, 'b6', 6, 3000);
+      final c = await _compare(f, 'b6');
+      expect(c.lines.single.unmatched, ExactQuantity.zero);
+      expect(c.exposureCents, 0);
+      expect(c.matches, isTrue);
+    });
+
+    test('a price above the order is exposure though the quantity matches', () async {
+      final f = await _tenAtFive();
+      await deliver(f, '6');
+      await _bill(f, 'b6', 6, 3300);
+      final l = (await _compare(f, 'b6')).lines.single;
+      expect(l.unmatched, ExactQuantity.zero);
+      expect(l.priceDifferenceCents, 300);
+      expect(l.exposureCents, 300);
+    });
+
+    test('after billing those 6, a second bill cannot silently reuse the same receipt', () async {
+      final f = await _tenAtFive();
+      await deliver(f, '6');
+      await _bill(f, 'b1', 6, 3000);
+      await _approve(f, 'b1');
+      await _bill(f, 'b2', 6, 3000);
+      final view = await readBillMatch(f.orders, workspaceId: 'ws-1', billId: 'b2', currency: 'EUR');
+      final l = view.comparison.lines.single;
+      expect(l.billedBefore, _q('6'));
+      expect(l.available, ExactQuantity.zero);
+      expect(l.unmatched, _q('6'));
+      expect(l.exposureCents, 3000);
+      expect(view.comparison.matches, isFalse);
+      expect([for (final b in view.earlier) (b.id, b.approved)], [('b1', true)]);
+      // #4968's variance, by the same rule the server holds with, holds it too: nothing is left to charge
+      final order = await theOrder(f);
+      expect(
+        varianceHeld(
+          billedNetCents: 3000,
+          expectedCents: expectedPayableCents(acceptedCents: order.acceptedCents, billedBeforeCents: 3000),
+          tolerancePercent: 0,
+        ),
+        isTrue,
+      );
+    });
+
+    test('two bills awaiting approval against the same 6: each sees the other; approving one stops the other', () async {
+      final f = await _tenAtFive();
+      await deliver(f, '6');
+      await _bill(f, 'b1', 6, 3000);
+      await _bill(f, 'b2', 6, 3000);
+      final seen1 = await _compare(f, 'b1');
+      final seen2 = await _compare(f, 'b2');
+      for (final seen in [seen1, seen2]) {
+        expect(seen.matches, isTrue);
+        expect(seen.lines.single.pendingElsewhere, _q('6'));
+      }
+      await _approve(f, 'b1');
+      final fresh2 = await _compare(f, 'b2');
+      expect(fresh2.lines.single.unmatched, _q('6'));
+      expect(billMatchWorsened(seen2, fresh2), isTrue, reason: 'the second approval is stopped and shown again');
+      expect(billMatchWorsened(fresh2, fresh2), isFalse);
+      expect(billMatchWorsened(seen1, await _compare(f, 'b1')), isFalse, reason: 'the approved bill itself is unchanged');
+    });
+  });
+
+  group('deliver 4 more, return 1, apply a supplier credit', () {
+    test('the evidence and the balances reconcile, with no second stock movement', () async {
+      final f = await _tenAtFive();
+      await deliver(f, '6');
+      await _bill(f, 'a', 6, 3000, state: PurchaseState.approved);
+      await deliver(f, '4', requestId: 'delivery-2');
+      await deliver(f, '4', requestId: 'delivery-2'); // a retry answers once
+      await _bill(f, 'b', 4, 2000, state: PurchaseState.approved);
+      await billOrder(f, 'credit', quantity: 1, netCents: 500, state: PurchaseState.approved,
+          line: (kind: PurchaseKind.creditNote, item: 'demo-item-beans', unit: 'pcs'));
+      final order = await theOrder(f);
+      final of = (await f.orders.fetchOrderBills('ws-1', order.id))!;
+      final returned = {1: _q('1')};
+      final c = compareBill(of: of, billCurrency: 'EUR', proposed: [_line(1, 500)], billId: 'next', returned: returned);
+      final l = c.lines.single;
+      expect(l.accepted, _q('9'), reason: '6 + 4 received, 1 returned');
+      expect(l.billedBefore, _q('9'), reason: '6 + 4 billed, 1 credited');
+      // what the kept goods come to equals what stands billed: 9 at EUR 5 against 30 + 20 - 5
+      expect(acceptedGoodsCents([(accepted: l.accepted, unitPriceCents: 500)]), 3000 + 2000 - 500);
+      expect(l.unmatched, _q('1'), reason: 'nothing is left to charge');
+      expect(l.exposureCents, 500);
+      // two deliveries, one stock receipt each: the bills and the credit moved no goods
+      expect(of.receipts, hasLength(2));
+      expect(order.lines.single.receivedQuantity, _q('10'));
+      expect(order.state, PurchaseOrderState.received);
+    });
+  });
+
+  group('what is not compared says why', () {
+    test('a bill to no order is not compared and is still approved', () async {
+      final f = await _tenAtFive();
+      await billOrder(f, 'n', quantity: 1, netCents: 1200);
+      f.orders.billOrders.remove('n');
+      final view = await readBillMatch(f.orders, workspaceId: 'ws-1', billId: 'n', currency: 'EUR');
+      expect(view.comparison.whole, LineMatchSkip.noOrder);
+      expect(view.comparison.matches, isFalse);
+      await _approve(f, 'n');
+      expect((await f.bills.fetchDetail('ws-1', 'n')).summary.state, PurchaseState.approved);
+    });
+
+    test('another currency than the order is not supported yet', () async {
+      final f = await _tenAtFive();
+      await deliver(f, '6');
+      final of = await f.orders.fetchOrderBills('ws-1', (await theOrder(f)).id);
+      expect(compareBill(of: of, billCurrency: 'USD', proposed: [_line(6, 3000)]).whole, LineMatchSkip.otherCurrency);
+    });
+
+    test('freight, an advance and a unit with no conversion are not compared; a box converts exactly', () async {
+      final f = await _tenAtFive();
+      await deliver(f, '6');
+      final of = await f.orders.fetchOrderBills('ws-1', (await theOrder(f)).id);
+      final advance = MatchBillLine(serviceId: 'demo-item-beans', quantity: _q('1'), netCents: 100, advance: true);
+      final c = compareBill(
+        of: of,
+        billCurrency: 'EUR',
+        proposed: [_line(1, 900, item: null, text: 'Freight'), advance, _line(1, 6000, unit: 'box')],
+      );
+      expect(c.lines, isEmpty);
+      expect([for (final s in c.notCompared) s.why], [LineMatchSkip.notOnOrder, LineMatchSkip.advance, LineMatchSkip.unit]);
+      ({int num, int den})? box(String from, String to) => from == 'box' && to == 'pcs' ? (num: 12, den: 1) : null;
+      final boxed = compareBill(of: of, billCurrency: 'EUR', proposed: [_line(0.5, 3000, unit: 'box')], unitStep: box);
+      expect(boxed.lines.single.proposed, _q('6'));
+      expect(boxed.matches, isTrue);
+    });
+  });
+
+  testWidgets('only whoever captures or decides purchases sees the comparison, at entry and at approval', (tester) async {
+    final f = await _tenAtFive();
+    await deliver(f, '6');
+    await _bill(f, 'b8', 8, 4000);
+    final orders = _CountingOrders(f.orders);
+    Future<void> pump(Widget child) => tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          purchaseOrderRepositoryProvider.overrideWithValue(orders),
+          enabledFeatureKeysProvider.overrideWithValue({purchaseOrdersKey}),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: SingleChildScrollView(child: child)),
+        ),
+      ),
+    );
+    const b8 = PurchaseSummary(id: 'b8', kind: PurchaseKind.bill, state: PurchaseState.pending, category: 'goods', reference: 'INV-b8', currency: 'EUR');
+    await pump(const PurchaseLineMatchSection(workspaceId: 'ws-1', bill: b8, canCapture: false, canDecide: false));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('purchase-line-match')), findsNothing);
+    expect(orders.reads, 0, reason: 'nothing of the order is read for a customer-facing user');
+
+    await pump(const PurchaseLineMatchSection(workspaceId: 'ws-1', bill: b8, canCapture: false, canDecide: true));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('purchase-match-unmatched-1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('purchase-match-exposure')), findsOneWidget);
+    expect(find.byKey(const ValueKey('purchase-match-order')), findsOneWidget);
+    expect(orders.reads, greaterThan(0));
+
+    final orderId = (await theOrder(f)).id;
+    await pump(PurchaseBillEntryMatch(workspaceId: 'ws-1', orderId: orderId, currency: 'EUR', proposed: _line(6, 3000)));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('purchase-match-ok')), findsOneWidget);
+    expect(find.byKey(const ValueKey('purchase-match-bill-b8')), findsOneWidget, reason: 'the bill awaiting approval is linked');
+  });
+}
+
+class _CountingOrders extends FakePurchaseOrderRepository {
+  _CountingOrders(FakePurchaseOrderRepository of)
+    : _of = of,
+      super(suppliers: of.suppliers, services: of.services, now: of.now);
+
+  final FakePurchaseOrderRepository _of;
+  int reads = 0;
+
+  @override
+  Future<String?> billOrderId(String workspaceId, String purchaseId) {
+    reads++;
+    return _of.billOrderId(workspaceId, purchaseId);
+  }
+
+  @override
+  Future<OrderBills?> fetchOrderBills(String workspaceId, String orderId) {
+    reads++;
+    return _of.fetchOrderBills(workspaceId, orderId);
+  }
+}

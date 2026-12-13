@@ -152,6 +152,7 @@
   "tillOfflineReadAgain": "Relire",
   "tillOfflineRepair": "Réparer les données hors ligne",
   "tillOfflineManagerDecides": "Un responsable décide de ce qu'il en advient.",
+  "tillOfflineTooLarge": "Ce total est trop grand pour une seule vente : répartissez-le sur plusieurs.",
   "tillNeedsConnectionLine": "« {line} » ne peut pas être vendu hors ligne tel quel : il se vend dès que la connexion revient. Le panier est conservé.",
   "tillNeedsConnectionSale": "Une vente à un client ou avec une note ne se fait pas hors ligne : elle se fait dès que la connexion revient. Le panier est conservé.",
   "tillOfflineReportSession": "Session hors ligne depuis {since}"

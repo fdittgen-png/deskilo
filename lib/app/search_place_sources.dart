@@ -27,7 +27,6 @@ import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import '../l10n/app_localizations.dart';
-import 'desk_calendar/desk_filter_row.dart' show deskKindWords;
 
 typedef _F = WorkspaceFeature;
 typedef _P = WorkspacePermission;

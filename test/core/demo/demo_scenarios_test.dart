@@ -1674,14 +1674,14 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     (w) async {
       const yoga = ServiceSessionFacts(offeredAs: ServiceOffer.klass, usualCapacity: 12, delivery: ServiceDelivery.onSite);
       final repo = InMemorySessionResources(offered: (ws, id) async => id == 'demo-yoga' && yoga.offered);
-      final room = await repo.saveRoom(demoFirstSpaceId, name: 'Studio 1', kind: 'yoga', capacity: 12);
+      final room = await repo.saveRoom(demoFirstSpaceId, (name: 'Studio 1', kind: 'yoga', capacity: 12, place: null));
       final ana = await repo.savePractitioner(
         demoFirstSpaceId,
         const PractitionerDraft(displayName: 'Ana', serviceIds: {'demo-yoga'}, hours: [(weekday: 1, startMinute: 540, endMinute: 780)]),
       );
       var roomTaken = false;
       try {
-        await repo.saveRoom(demoFirstSpaceId, name: 'studio 1');
+        await repo.saveRoom(demoFirstSpaceId, (name: 'studio 1', kind: '', capacity: 1, place: null));
       } on PostgrestException catch (e) {
         roomTaken = e.details == 'name_taken';
       }

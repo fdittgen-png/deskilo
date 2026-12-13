@@ -173,6 +173,10 @@
   "@tillOfflineManagerDecides": {
     "description": "#4962 shown to a cashier without the till manager permission"
   },
+  "tillOfflineTooLarge": "This total is too large for one sale: split it into several.",
+  "@tillOfflineTooLarge": {
+    "description": "#4942 an offline sale whose total is above what a sale holds exactly"
+  },
   "tillNeedsConnectionLine": "“{line}” cannot be sold offline as it is: it is sold once the connection is back. The basket is kept.",
   "tillNeedsConnectionSale": "A sale to a customer or with a note is not made offline: it is made once the connection is back. The basket is kept.",
   "@tillNeedsConnectionLine": {

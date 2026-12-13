@@ -119,6 +119,7 @@
   "accessoriesEmpty": "Aún no hay accesorios.",
   "accessoriesInactive": "Inactivo",
   "accessoriesName": "Nombre",
+  "accessoriesNameRequired": "Dé un nombre al accesorio.",
   "accessoriesNew": "Nuevo accesorio",
   "accessoriesNoSupplement": "Sin suplemento",
   "accessoriesPerHalfDay": "{amount} / media jornada",
@@ -9034,6 +9035,8 @@
   "featureSurfaceReportsHint": "Facturas, extractos y cartas, y su aspecto en papel.",
   "featureSurfaceReserveHint": "Reservar un puesto, el plano, la llegada.",
   "featureSurfaceSettingsHint": "Cómo está configurado el espacio.",
+  "featureSwitchOffTitle": "¿Desactivar {feature}?",
+  "featureSwitchOffWaits": "Estas siguen activadas pero esperan a que vuelva a activarse: {features}.",
   "featureTaskRecorderDesc": "Permite grabar los pasos de una tarea en las pantallas de este espacio, en el propio dispositivo, revisarlos y exportar un archivo sin ningún valor escrito. No se envía nada. Desactivado: nadie graba aquí.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"
@@ -18005,6 +18008,26 @@
   "purchaseLinkInboxEmpty": "Ninguna factura recibida para vincular.",
   "purchaseLinkInboxFailed": "La factura no se vinculó. Puede que el documento haya cambiado entretanto: vuelva a abrirlo e inténtelo de nuevo.",
   "purchaseLinkInboxTitle": "Facturas recibidas",
+  "purchaseMatchBillApproved": "Factura aprobada {reference}",
+  "purchaseMatchBillPending": "Factura pendiente de aprobación {reference}",
+  "purchaseMatchChanged": "Mientras tanto se aprobó otra factura por la misma mercancía. Revise de nuevo la comparación antes de aprobar.",
+  "purchaseMatchDelivery": "Entrega del {date}",
+  "purchaseMatchExposure": "Exposición neta de esta factura: {amount}",
+  "purchaseMatchLine": "Pedido {ordered} · aceptado {accepted} · ya facturado {billed} · esta factura {proposed}",
+  "purchaseMatchNotCompared": "{line} no se compara: {reason}.",
+  "purchaseMatchOk": "Cada línea está cubierta por la mercancía aceptada, a los precios del pedido.",
+  "purchaseMatchOrder": "Pedido {reference}",
+  "purchaseMatchPending": "Otras facturas pendientes de aprobación también cargan {quantity}",
+  "purchaseMatchPrice": "El precio difiere del pedido en {amount} netos",
+  "purchaseMatchReadFailed": "No se pudo leer la comparación con el pedido.",
+  "purchaseMatchSkipAdvance": "es un anticipo o un depósito",
+  "purchaseMatchSkipNoOrder": "no corresponde a ningún pedido",
+  "purchaseMatchSkipNotOnOrder": "el pedido no tiene esa línea (un servicio, un flete u otro cargo)",
+  "purchaseMatchSkipOtherCurrency": "está en otra moneda que el pedido, lo que aún no se admite",
+  "purchaseMatchSkipUnit": "su unidad no tiene una conversión exacta a la de la línea del pedido",
+  "purchaseMatchTitle": "Comparación con el pedido",
+  "purchaseMatchUnmatched": "{quantity} sin mercancía aceptada · {amount} netos de exposición",
+  "purchaseMatchWhole": "Esta factura no se compara con un pedido: {reason}.",
   "purchaseNeedsReview": "Por revisar",
   "purchaseOrderAddLine": "Añadir una línea",
   "purchaseOrderBadEmail": "Una dirección de correo, o déjelo vacío para imprimir",
@@ -28661,6 +28684,7 @@
       }
     }
   },
+  "tillOfflineTooLarge": "Este total es demasiado grande para una sola venta: divídalo en varias.",
   "tillOfflineUnreadable": "Los datos sin conexión de este dispositivo no se pueden leer. No se venderá nada sin conexión hasta que un responsable decida.",
   "@tillOfflineUnreadable": {
     "description": "#4373 the offline data of the device cannot be read"

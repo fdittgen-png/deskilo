@@ -54,7 +54,7 @@ const _clean = <String>[
 ];
 
 /// RATCHET: files reading the calendar statics. Only falls.
-const _calendarBudget = 47;
+const _calendarBudget = 46; // #4795 slice 6: the period's bookings sort by when they start
 
 /// RATCHET: files reading the tax reference static. Only falls.
 /// 2026-10-26 (#2363): 21 -> 22, `money/domain/stamp_duty.dart`: the Italian

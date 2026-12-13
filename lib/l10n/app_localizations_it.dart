@@ -143,6 +143,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accessoriesName => 'Nome';
 
   @override
+  String get accessoriesNameRequired => 'Dare un nome all’accessorio.';
+
+  @override
   String get accessoriesNew => 'Nuovo accessorio';
 
   @override
@@ -15440,6 +15443,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get featureSurfaceSettingsHint =>
       'Come è configurato lo spazio stesso.';
+
+  @override
+  String featureSwitchOffTitle(String feature) {
+    return 'Disattivare $feature?';
+  }
+
+  @override
+  String featureSwitchOffWaits(String features) {
+    return 'Queste restano attive ma attendono che torni attiva: $features.';
+  }
 
   @override
   String get featureTaskRecorderDesc =>
@@ -32439,6 +32452,99 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchaseLinkInboxTitle => 'Fatture ricevute';
+
+  @override
+  String purchaseMatchBillApproved(String reference) {
+    return 'Fattura approvata $reference';
+  }
+
+  @override
+  String purchaseMatchBillPending(String reference) {
+    return 'Fattura in attesa di approvazione $reference';
+  }
+
+  @override
+  String get purchaseMatchChanged =>
+      'Nel frattempo è stata approvata un\'altra fattura per la stessa merce. Rivedi il confronto prima di approvare.';
+
+  @override
+  String purchaseMatchDelivery(String date) {
+    return 'Consegna del $date';
+  }
+
+  @override
+  String purchaseMatchExposure(String amount) {
+    return 'Esposizione netta di questa fattura: $amount';
+  }
+
+  @override
+  String purchaseMatchLine(
+    String ordered,
+    String accepted,
+    String billed,
+    String proposed,
+  ) {
+    return 'Ordinato $ordered · accettato $accepted · già fatturato $billed · questa fattura $proposed';
+  }
+
+  @override
+  String purchaseMatchNotCompared(String line, String reason) {
+    return '$line non è confrontato: $reason.';
+  }
+
+  @override
+  String get purchaseMatchOk =>
+      'Ogni riga è coperta dalla merce accettata, ai prezzi ordinati.';
+
+  @override
+  String purchaseMatchOrder(String reference) {
+    return 'Ordine $reference';
+  }
+
+  @override
+  String purchaseMatchPending(String quantity) {
+    return 'Altre fatture in attesa di approvazione addebitano anche $quantity';
+  }
+
+  @override
+  String purchaseMatchPrice(String amount) {
+    return 'Il prezzo differisce dall\'ordine di $amount netti';
+  }
+
+  @override
+  String get purchaseMatchReadFailed =>
+      'Non è stato possibile leggere il confronto con l\'ordine.';
+
+  @override
+  String get purchaseMatchSkipAdvance => 'è un anticipo o un deposito';
+
+  @override
+  String get purchaseMatchSkipNoOrder => 'non riguarda alcun ordine';
+
+  @override
+  String get purchaseMatchSkipNotOnOrder =>
+      'l\'ordine non ha questa riga (un servizio, il trasporto o un altro addebito)';
+
+  @override
+  String get purchaseMatchSkipOtherCurrency =>
+      'è in una valuta diversa dall\'ordine, il che non è ancora supportato';
+
+  @override
+  String get purchaseMatchSkipUnit =>
+      'la sua unità non ha una conversione esatta in quella della riga d\'ordine';
+
+  @override
+  String get purchaseMatchTitle => 'Confronto con l\'ordine';
+
+  @override
+  String purchaseMatchUnmatched(String quantity, String amount) {
+    return '$quantity non coperto da merce accettata · $amount netti di esposizione';
+  }
+
+  @override
+  String purchaseMatchWhole(String reason) {
+    return 'Questa fattura non è confrontata con un ordine: $reason.';
+  }
 
   @override
   String get purchaseNeedsReview => 'Da rivedere';
@@ -50207,6 +50313,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String tillOfflineTaxAt(String rate) {
     return 'di cui imposta al $rate';
   }
+
+  @override
+  String get tillOfflineTooLarge =>
+      'Questo totale è troppo grande per una sola vendita: dividetelo in più vendite.';
 
   @override
   String get tillOfflineUnreadable =>

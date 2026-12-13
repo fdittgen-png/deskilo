@@ -169,7 +169,7 @@ You want to look around before you commit to anything. The demo is a made-up spa
 - The strip is marked **Demo** and stays above every screen, so you cannot mistake it for a real space.
 - Seeing the same screen as the owner, an administrator and a member is the quickest way to learn what each role can do.
 - The demo stays on this device. Leaving it does not create an account.
-- **Discover** in Me lists the demo space and two invented neighbours, Le Quai Numérique and La Fabrique des Halles. Read a page and its **Plans and prices**, ask to join or **Write to the hosts**: the demo answers, and nobody real receives anything. As the owner or an administrator, **Messages** holds a stranger's visit request to answer.
+- **Discover** in Me lists the demo space, its two invented neighbours Le Quai Numérique and La Fabrique des Halles, and the demo's other places. Read a page and its **Plans and prices**, ask to join or **Send a message** to the hosts: the demo answers, and nobody real receives anything. As the owner or an administrator, **Messages** holds a stranger's visit request to answer.
 
 **See also:** [What DesKilo is and who does what](help:user.start.what-is) · [Create an account or sign in](help:user.start.account)
 

@@ -170,7 +170,6 @@ const _shopRoaster = Supplier(
   id: 'shop-roaster',
   number: '1',
   name: 'Torréfaction du Port (Demo)',
-  countryCode: 'FR',
 );
 
 /// The order of beans the shop awaits.

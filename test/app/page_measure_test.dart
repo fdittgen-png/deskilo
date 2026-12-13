@@ -27,9 +27,9 @@ const _framedByClass = {
   RouteClass.operator: _framedOperator,
   RouteClass.workspace: 0,
 };
-const _framedPublicEntry = 10;
-const _framedNativeAccount = 21; // #4795 slice 9: Me's 16 routes are on their own shell measure
-const _framedOperator = 1;
+const _framedPublicEntry = 6; // #4795 slice 9: /auth, /server, the schema update and /p/:id read
+const _framedNativeAccount = 18; // #4795 slice 9: Me's 16 routes are on their own shell measure; /consent, /onboarding and /scan-join read
+const _framedOperator = 0; // #4795 slice 9: a new instance's first start reads
 
 Future<Rect> _invoicesAt(WidgetTester tester, Size size) async {
   tester.view.physicalSize = size;

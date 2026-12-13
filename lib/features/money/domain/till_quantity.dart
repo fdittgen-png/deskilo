@@ -2,6 +2,10 @@
 //
 // #4366 -- a quantity at the till is an exact decimal: up to twelve whole digits and six decimals, above zero, kept as
 // TEXT so a weighed 0.350 kg is never a float. The server reads the same shape (`^[0-9]{1,12}(\.[0-9]{1,6})?$`).
+//
+// #4942 -- every step on quantities and amounts is exact: sums and products are taken as BigInt, so nothing wraps on a 64-bit
+// VM, and an amount is only turned back into an int when it is at most [tillAmountMax], the largest whole number the web holds
+// exactly. A sum that leaves the quantity range, or an amount above that, is refused (null), never rounded or wrapped.
 
 import 'dart:math' as math;
 
@@ -21,35 +25,53 @@ String? tillQuantityOf(String typed) {
   return read.text;
 }
 
+/// #4942 -- the largest amount (in minor units) a line or a total holds: 2^53 - 1, exact on the VM and on the web alike.
+const int tillAmountMax = 9007199254740991;
+final BigInt _amountMax = BigInt.from(tillAmountMax);
+
 /// Twelve whole digits, the most a quantity holds.
 final BigInt _ceiling = BigInt.from(10).pow(12) * BigInt.from(tillQuantityScale);
 
-/// [a] plus [b], both quantity texts, exactly; null when either is not a quantity.
+/// [a] plus [b], both quantity texts, exactly; null when either is not a quantity or the sum is not one (#4942: twelve whole
+/// digits at most, above zero), so a basket that cannot take it stays as it was.
 String? tillQuantitySum(String a, String b) {
   if (!_quantityShape.hasMatch(a) || !_quantityShape.hasMatch(b)) return null;
-  return _text(_units(a) + _units(b));
+  final sum = _units(a) + _units(b);
+  if (sum <= BigInt.zero || sum >= _ceiling) return null;
+  return _text(sum);
 }
 
 /// A quantity in millionths: whole and fraction read from the text, no floating point.
-int _units(String text) {
+BigInt _units(String text) {
   final parts = text.split('.');
   final fraction = parts.length == 2 ? parts[1].padRight(6, '0') : '000000';
-  return int.parse(parts[0]) * tillQuantityScale + int.parse(fraction);
+  return BigInt.parse(parts[0]) * _scale + BigInt.parse(fraction);
 }
 
+final BigInt _scale = BigInt.from(tillQuantityScale);
+
 /// The shortest exact text of [units]: `1`, `0.35`, `12.5`.
-String _text(int units) {
-  final whole = units ~/ tillQuantityScale;
-  final fraction = (units % tillQuantityScale).toString().padLeft(tillQuantityDecimals, '0').replaceFirst(RegExp(r'0+$'), '');
+String _text(BigInt units) {
+  final whole = units ~/ _scale;
+  final fraction = (units % _scale).toString().padLeft(tillQuantityDecimals, '0').replaceFirst(RegExp(r'0+$'), '');
   return fraction.isEmpty ? '$whole' : '$whole.$fraction';
 }
 
 /// What [unitMinor] (minor units of one unit) times [quantity] (an exact quantity text) comes to, rounded half up once;
-/// null when [quantity] is not a quantity. The server rounds a line the same way (`half_up_per_line`).
+/// null when [quantity] is not a quantity, or (#4942) when the line is above [tillAmountMax]. The server rounds a line the same
+/// way (`half_up_per_line`): a half goes away from zero.
 int? tillLineAmount(int unitMinor, String quantity) {
   if (!_quantityShape.hasMatch(quantity)) return null;
-  final scaled = unitMinor * _units(quantity);
-  return (scaled + tillQuantityScale ~/ 2) ~/ tillQuantityScale;
+  final scaled = BigInt.from(unitMinor) * _units(quantity);
+  final half = _scale ~/ BigInt.two;
+  final amount = scaled.isNegative ? -((-scaled + half) ~/ _scale) : (scaled + half) ~/ _scale;
+  return amount.abs() > _amountMax ? null : amount.toInt();
+}
+
+/// #4942 -- [amounts] added exactly; null when the total is above [tillAmountMax] (or below its negative).
+int? tillAmountSum(Iterable<int> amounts) {
+  final sum = amounts.fold(BigInt.zero, (a, x) => a + BigInt.from(x));
+  return sum.abs() > _amountMax ? null : sum.toInt();
 }
 
 /// #4574 -- the quantity [unitMinor] (minor units of one unit) sells at for [askedMinor], the amount a customer asks of a
@@ -71,7 +93,7 @@ String? tillQuantityForAmount(int unitMinor, int askedMinor) {
   if (q <= BigInt.zero) return null;
   final units = q * BigInt.from(tillQuantityScale) ~/ scale;
   if (units >= _ceiling) return null;
-  return _text(units.toInt());
+  return _text(units);
 }
 
 /// The cash a customer may hand over for [totalMinor], from the currency's own decimal structure and not a table of

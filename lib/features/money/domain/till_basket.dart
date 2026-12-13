@@ -181,18 +181,34 @@ int? tillOfflineBlockedLine(List<TillLine> lines) {
   return null;
 }
 
-/// Whether [draft] prices the basket on the screen: the same lines, the same quantities.
-bool tillDraftDescribes(TillDraft draft, List<TillLine> lines) {
+final RegExp _uuid = RegExp(r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$');
+
+/// #4955 -- the id each of [count] lines is priced under in the call [requestId]: the request's id with the line's position
+/// as its last group, so a retry of the same call sends the same ids and the answer names which line it priced. Null when
+/// [requestId] is not a UUID (no ids are sent; the answer is then checked by position).
+List<String>? tillLineIdsFor(String requestId, int count) {
+  if (!_uuid.hasMatch(requestId)) return null;
+  final head = requestId.substring(0, 24).toLowerCase();
+  return [for (var i = 0; i < count; i++) '$head${i.toRadixString(16).padLeft(12, '0')}'];
+}
+
+/// Whether [draft] prices the basket on the screen. #4955 -- every line is the line sent at its place (its id, when the till
+/// sent [lineIds] and the answer names them, so two items swapped or two lots of one item are told apart without reading a
+/// label), at the same exact quantity, with an amount, brought back or not as sent; the lines add up to the total, in
+/// [currency] when it is given. An answer that names no ids (an older server, the Demo) is checked by position.
+bool tillDraftDescribes(TillDraft draft, List<TillLine> lines, {List<String>? lineIds, String? currency}) {
   if (draft.lines.length != lines.length) return false;
+  if (currency != null && draft.totals.currency != currency) return false;
+  var sum = 0;
   for (var i = 0; i < lines.length; i++) {
-    final said = draft.lines[i].quantity;
-    if (said.isNotEmpty &&
-        (tillQuantityOf(said) ?? said) !=
-            (tillQuantityOf(lines[i].quantity) ?? lines[i].quantity)) {
-      return false;
-    }
+    final priced = draft.lines[i];
+    if (lineIds != null && priced.lineId != null && priced.lineId != lineIds[i]) return false;
+    if (!priced.hasAmount || priced.quantity.isEmpty) return false;
+    if ((tillQuantityOf(priced.quantity) ?? priced.quantity) != (tillQuantityOf(lines[i].quantity) ?? lines[i].quantity)) return false;
+    if (priced.returned != null && priced.returned != lines[i].returned) return false;
+    sum += priced.grossMinor;
   }
-  return true;
+  return sum == draft.totals.grossMinor;
 }
 
 /// What makes two pricings of [lines] the same call: every field the server prices from.

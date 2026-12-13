@@ -32,6 +32,22 @@ const internalCapabilities = <WorkspaceFeature, String>{
       'publish, so no process of one business owns it.',
 };
 
+/// #4875 -- what a business in [country] neither counts nor switches on: the
+/// internal capabilities, and a feature another country's law asks for that
+/// [raw] does not hold (one stored on stays, so it can still be switched off).
+/// The switches, the process cards and their switch-on preview all read it, so
+/// both views count the same features.
+Map<WorkspaceFeature, String> notSelectableIn(
+  String? country,
+  Set<WorkspaceFeature> raw,
+) => {
+  ...internalCapabilities,
+  for (final entry in featureManifest.values)
+    if (!raw.contains(entry.feature) &&
+        !featureAvailableIn(entry.availableIn, country))
+      entry.feature: 'Not offered in $country (#2454).',
+};
+
 const workspaceProcesses = <WorkspaceProcess>[
   WorkspaceProcess('workspaceAccess', [
     WorkspaceSubprocess('people', [
