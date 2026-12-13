@@ -130,10 +130,16 @@ class CounterBookTender {
     this.reconciliation,
     this.providerKey = '',
     this.providerRef = '',
+    this.cashGivenMinor,
+    this.changeMinor,
   });
 
   final String id;
   final int part;
+
+  /// #4971 -- for a cash tender, the cash handed over and the change given back; null where the till did not say.
+  final int? cashGivenMinor;
+  final int? changeMinor;
 
   /// `cash`, `card` or `other`.
   final String kind;
@@ -173,6 +179,8 @@ class CounterBookTender {
       reconciliation: r.stringOrNull('reconciliation'),
       providerKey: r.stringOr('provider_key'),
       providerRef: r.stringOr('provider_ref'),
+      cashGivenMinor: r.intOrNull('cash_given_minor'),
+      changeMinor: r.intOrNull('change_minor'),
     );
   }
 }

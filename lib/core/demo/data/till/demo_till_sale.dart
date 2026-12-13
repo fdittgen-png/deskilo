@@ -227,6 +227,8 @@ class DemoTillSale {
             kind: t.kind,
             amountMinor: t.amountMinor,
             state: 'accepted',
+            cashGivenMinor: t.cashGivenMinor,
+            changeMinor: t.cashGivenMinor == null ? null : t.cashGivenMinor! - t.amountMinor,
           ),
         );
       }
@@ -381,6 +383,7 @@ class DemoTillSale {
     return CounterReceiptDocument.decode(
       frozen,
       note: _s.book[receiptId]?.note ?? '',
+      paid: _s.book[receiptId]?.tenders ?? const [],
     );
   }
 
