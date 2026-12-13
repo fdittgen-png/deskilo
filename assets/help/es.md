@@ -80,7 +80,9 @@ En este capítulo:
 
 Usted quiere saber para qué sirve la app y qué puede hacer en ella. DesKilo responde a tres preguntas cotidianas de un espacio compartido: dónde puedo trabajar, qué debo y quién tiene que aprobar esto. Alrededor de los espacios está **Yo**, su propia cuenta, que le acompaña a cada espacio al que pertenece.
 
-![](assets/help/images/user-start-what-is.es.b8fa17aa9.jpg)
+[Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-overview) · Explora Willow Yoga. Selecciona a Sam para ver su calendario personal y después Willow Yoga para ver qué gestiona el estudio.
+
+![](assets/help/images/user-roles-matrix.es.b8fa17aa9.jpg)
 
 Dentro de un espacio, lo que puede hacer depende de su rol. Los roles se suman: todos son miembros y los demás roles se añaden encima.
 
@@ -362,6 +364,8 @@ Usted pertenece a varios espacios y quiere su propio orden. Los corazones, los g
 **Público:** Todos
 
 Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Siempre está ahí. Si no lo usa, ocúltelo para usted en **Yo** → **Preferencias**: en el mismo lugar se ocultan **Reuniones compartidas**, **Exportación y suscripción del calendario**, **Descubrir** y **Mensajes**. Una función oculta desaparece de su menú y sus páginas en todos sus dispositivos y vuelve tal como estaba cuando la muestra de nuevo. **Inicio**, sus espacios y **Mis datos**, donde están las facturas recibidas, siempre permanecen.
+
+[Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-calendar) · Sam reserva un escritorio a las 9:00 e imparte yoga a las 18:00. Compara su calendario con la reserva que ve North Desk.
 
 **Pasos**
 
@@ -714,6 +718,8 @@ Usted quiere saber qué días tienen sitio. La vista **Mes** cuenta las plazas l
 **Público:** Miembro · Administrador/a · Propietario
 
 Usted quiere una plaza para un día y una hora concretos. Desde el plano bastan unos toques: el día, la hora, la plaza y una confirmación.
+
+[Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-desk) · Consulta la reserva del escritorio 14 desde North Desk. El equipo ve la reserva de Sam, pero no la lista de alumnos de Willow Yoga.
 
 **Pasos**
 
@@ -3068,6 +3074,8 @@ Un perfil de pago dice cuándo vence una factura o una factura de proveedor: los
 
 Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto de compras preferido. También lleva lo acordado una vez: la moneda de sus pedidos, los días de vencimiento de sus facturas y los días de entrega de sus pedidos.
 
+[Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-order) · Willow Yoga encarga doce esterillas. Compara la compra del estudio con la venta del proveedor, que no necesita los datos del alumnado.
+
 **Pasos**
 
 1. Abra **Compras**, luego **Proveedores**, y pulse **Contactos** en un proveedor.
@@ -3147,6 +3155,8 @@ Cuando un cliente al que factura es una empresa que también usa la aplicación,
 **Público:** Administrador/a · Propietario
 
 Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un entregable acordado) y quiere facturarlo ya, sin reserva, suscripción ni mes detrás. Necesita el derecho de emitir facturas y la función **Facturas independientes**.
+
+[Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-invoice) · Sam factura una clase a Willow Yoga. Compara la factura de venta de Sam con la factura de proveedor registrada por el estudio.
 
 **Pasos**
 
@@ -4653,6 +4663,8 @@ Lleva lo que su negocio vende para pagar sus sesiones: un bono de varias sesione
 
 Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lista de espera de una clase completa y cancela.
 
+[Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-class) · Léa reserva una de las doce plazas. Compara su confirmación personal con las once plazas que aún puede ofrecer el estudio.
+
 **Pasos**
 
 1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Un profesional solo se nombra si aceptó mostrarse.
@@ -5099,6 +5111,8 @@ Seleccione **Equipamiento** y **Accesibilidad** solo para datos que pueda confir
 **Público:** Propietario · Copropietario
 
 Usted quiere decidir qué permisos tiene cada rol. **Roles** muestra una tarjeta por rol con una marca por cada permiso que tiene.
+
+[Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-access) · Sam puede dar clase sin acceder a las cuentas del estudio. Compara ese rol con el espacio de trabajo de su propio negocio.
 
 ![](assets/help/images/user-roles-matrix.es.b8fa17aa9.jpg)
 

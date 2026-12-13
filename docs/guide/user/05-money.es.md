@@ -744,6 +744,8 @@ Un perfil de pago dice cuándo vence una factura o una factura de proveedor: los
 
 Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto de compras preferido. También lleva lo acordado una vez: la moneda de sus pedidos, los días de vencimiento de sus facturas y los días de entrega de sus pedidos.
 
+[Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-order) · Willow Yoga encarga doce esterillas. Compara la compra del estudio con la venta del proveedor, que no necesita los datos del alumnado.
+
 **Pasos**
 
 1. Abra **Compras**, luego **Proveedores**, y pulse **Contactos** en un proveedor.
@@ -828,6 +830,8 @@ Cuando un cliente al que factura es una empresa que también usa la aplicación,
 **Público:** Administrador/a · Propietario
 
 Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un entregable acordado) y quiere facturarlo ya, sin reserva, suscripción ni mes detrás. Necesita el derecho de emitir facturas y la función **Facturas independientes**.
+
+[Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-invoice) · Sam factura una clase a Willow Yoga. Compara la factura de venta de Sam con la factura de proveedor registrada por el estudio.
 
 **Pasos**
 

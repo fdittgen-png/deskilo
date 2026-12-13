@@ -286,7 +286,7 @@ class _BillRows {
   /// The month's balance by [monthBalanceCents]; once a payment or a credit
   /// moved the invoice that covers it, what was credited and paid above it.
   List<ReportBlock> balance() {
-    final owed = bill.settlement?.balance;
+    final owed = switch (bill.settlement) { final s? => monthBalanceOf(s), null => null }; // #4957 every document
     final cents = monthBalanceCents(statement.balanceCents, bill.settlement);
     final moved = owed != null && owed.moved;
     return [

@@ -744,6 +744,8 @@ Ein Zahlungsprofil sagt, wann eine Rechnung oder Eingangsrechnung fällig ist: d
 
 Ein Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter Einkaufskontakt. Außerdem trägt er, was einmal vereinbart wurde: die Währung seiner Bestellungen, die Tage bis zur Fälligkeit seiner Rechnungen und die Tage bis zur Lieferung seiner Bestellungen.
 
+[Interaktives Beispiel auf Englisch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=de-order) · Willow Yoga bestellt zwölf Matten. Vergleichen Sie den Einkauf des Studios mit dem Verkauf des Lieferanten. Dieser benötigt keine Teilnehmerdaten.
+
 **Schritte**
 
 1. Öffnen Sie **Einkäufe**, dann **Lieferanten**, und tippen Sie bei einem Lieferanten auf **Kontakte**.
@@ -828,6 +830,8 @@ Wenn ein Kunde, dem Sie Rechnungen stellen, ein Unternehmen ist, das die App ebe
 **Zielgruppe:** Administrator:in · Inhaber
 
 Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratung, eine Stunde, ein vereinbartes Ergebnis) und wollen sie jetzt abrechnen, ohne Buchung, Abonnement oder Monat dahinter. Sie brauchen das Recht, Rechnungen auszustellen, und die Funktion **Einzelrechnungen**.
+
+[Interaktives Beispiel auf Englisch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=de-invoice) · Sam stellt Willow Yoga eine Unterrichtsstunde in Rechnung. Vergleichen Sie Sams Ausgangsrechnung mit der Eingangsrechnung des Studios.
 
 **Schritte**
 

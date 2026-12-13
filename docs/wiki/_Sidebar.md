@@ -1,19 +1,20 @@
 **[Home](Home)**
 
 *How it fits together*
+- [Interactive studio tour](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/)
 - [Me space and organisations](Me-Space-and-Organisations)
 
 *User documentation* — on the guide site
-- [User guide](https://fdittgen-png.github.io/deskilo/guide/en.html) 🇬🇧
-- [Guide utilisateur](https://fdittgen-png.github.io/deskilo/guide/fr.html) 🇫🇷
-- [Benutzerhandbuch](https://fdittgen-png.github.io/deskilo/guide/de.html) 🇩🇪
-- [Guía de usuario](https://fdittgen-png.github.io/deskilo/guide/es.html) 🇪🇸
-- [Guida utente](https://fdittgen-png.github.io/deskilo/guide/it.html) 🇮🇹
-- [Setup guide](https://fdittgen-png.github.io/deskilo/guide/setup-en.html) 🇬🇧
-- [Guide de démarrage](https://fdittgen-png.github.io/deskilo/guide/setup-fr.html) 🇫🇷
-- [Einrichtungsanleitung](https://fdittgen-png.github.io/deskilo/guide/setup-de.html) 🇩🇪
-- [Guía de puesta en marcha](https://fdittgen-png.github.io/deskilo/guide/setup-es.html) 🇪🇸
-- [Guida di avvio](https://fdittgen-png.github.io/deskilo/guide/setup-it.html) 🇮🇹
+- [User guide](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/en.html) 🇬🇧
+- [Guide utilisateur](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/fr.html) 🇫🇷
+- [Benutzerhandbuch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/de.html) 🇩🇪
+- [Guía de usuario](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/es.html) 🇪🇸
+- [Guida utente](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/it.html) 🇮🇹
+- [Setup guide](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-en.html) 🇬🇧
+- [Guide de démarrage](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-fr.html) 🇫🇷
+- [Einrichtungsanleitung](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-de.html) 🇩🇪
+- [Guía de puesta en marcha](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-es.html) 🇪🇸
+- [Guida di avvio](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/guide/setup-it.html) 🇮🇹
 
 *Developers — project organization and implementation*
 

@@ -8352,6 +8352,18 @@ abstract class AppLocalizations {
   /// **'Invoice total'**
   String get billInvoiceTotal;
 
+  /// Bill invoice card title when several documents charge the month (#4957)
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'s documents'**
+  String get billMonthDocuments;
+
+  /// Bill invoice card: what every document of the month still owes in all (#4957)
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay for the month'**
+  String get billMonthRemaining;
+
   /// Bill section header for pending money events that are not on the bill yet
   ///
   /// In en, this message translates to:
