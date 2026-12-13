@@ -106,6 +106,10 @@
   "@refusalCounterInvoiceCurrency": {
     "description": "#4970 refusal of a payment of an invoice at the till"
   },
+  "refusalCounterPaymentNotReversible": "This payment cannot be reversed here: it is not a payment of an invoice, is already reversed, awaits its validation, is followed by a later payment of the invoice, or is dated inside a closed period of the books. Nothing was paid back.",
+  "@refusalCounterPaymentNotReversible": {
+    "description": "#5031 refusal of a reversal of a payment of an invoice at the till"
+  },
   "tillOpSettleInvoice": "taking the payment of an invoice",
   "@tillOpSettleInvoice": {
     "description": "#4970 the counter operation of a country registry: taking the payment of an invoice at the till"
