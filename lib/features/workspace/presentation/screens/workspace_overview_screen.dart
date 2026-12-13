@@ -46,6 +46,7 @@ import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_permission.dart';
 import '../../providers/attention_providers.dart';
 import '../../providers/bi_providers.dart';
+import '../../providers/overview_today_cards.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/bi_module_section.dart';
 import '../widgets/business_entries_card.dart';
@@ -175,9 +176,25 @@ class _WorkspaceOverviewScreenState
               ],
             ],
           ),
+          // #4935 -- what is happening in the house today, for a business with places and a reader of everyone's
+          // reservations.
+          if (workspace != null &&
+              features.contains(WorkspaceFeature.placeBooking) &&
+              rights.contains(WorkspacePermission.manageReservations))
+            ..._today(workspace.id, heading),
         ],
       ),
     );
+  }
+
+  /// #4935 -- the Today cards the app gives (overviewTodayCardsProvider), under their heading; nothing without any.
+  List<Widget> _today(String workspaceId, Widget Function(String text, String key) heading) {
+    final cards = ref.watch(overviewTodayCardsProvider);
+    if (cards.isEmpty) return const [];
+    return [
+      heading(context.l10n.overviewToday, 'overview-today'),
+      for (final card in cards) card(workspaceId),
+    ];
   }
 
   /// #4935 -- from the large window class the figures and what needs the person stand side by side, what needs the

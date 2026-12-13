@@ -19,5 +19,10 @@
   "overviewCurrentState": "Cifra di oggi: per un periodo passato non ne è conservata la storia.",
   "overviewPendingActions": "In attesa di una decisione",
   "overviewPendingActionsDefinition": "Le richieste che i validatori dello spazio non hanno ancora deciso e le persone che chiedono di entrare, oggi.",
-  "overviewPendingInSpace": "{count, plural, =0{Nulla attende una decisione nello spazio.} one{1 richiesta attende una decisione nello spazio.} other{{count} richieste attendono una decisione nello spazio.}}"
+  "overviewPendingInSpace": "{count, plural, =0{Nulla attende una decisione nello spazio.} one{1 richiesta attende una decisione nello spazio.} other{{count} richieste attendono una decisione nello spazio.}}",
+  "overviewToday": "Oggi",
+  "overviewTodayBookings": "Prenotazioni di oggi",
+  "overviewTodayAll": "Tutte",
+  "overviewTodayNoBookings": "Nessun'altra prenotazione oggi.",
+  "overviewTodaySomeone": "Un membro"
 }

@@ -2,7 +2,8 @@
 //
 // #3634 PR 3b -- the booking port of one host the person's account names: every call goes through THAT host's own
 // verified client (never the selected workspace's), its lease released after, so a place waited for in Me is taken or
-// given back where it was read, whatever business is open. The calls are the booking page's own (1078, 1093).
+// given back where it was read, whatever business is open. The calls are the booking page's own (1078, 1093), and the
+// person's check-in to their own class (1097).
 import '../../../core/backend/context_clients.dart' show ResolvedWorkspaceHost;
 import '../../../core/data/host_read.dart';
 import '../../../core/data/host_read_rpc.dart';
@@ -46,4 +47,8 @@ class HostSessionBooking implements SessionBookingPort {
   @override
   Future<SessionBookingAnswer> cancel(String workspaceId, {required String requestId, required String bookingId}) =>
       _on((port) => port.cancel(workspaceId, requestId: requestId, bookingId: bookingId));
+
+  @override
+  Future<SessionBookingAnswer> checkIn(String workspaceId, {required String requestId, required String bookingId}) =>
+      _on((port) => port.checkIn(workspaceId, requestId: requestId, bookingId: bookingId));
 }

@@ -26,6 +26,7 @@ import '../data/demo_till_saturday.dart';
 import '../data/purchase_repository.dart';
 import 'demo_lease_seed.dart';
 import 'demo_room_seed.dart';
+import 'purchasing/demo_purchase_documents.dart' show demoSupplierDateOf;
 import 'purchasing/demo_purchasing_domain.dart'; // #4404 the purchases through the Demo's door
 
 /// The month the Demo's equipment came into use: the last March not after
@@ -73,7 +74,7 @@ void _paidBill(
     category: lines.first.description,
     reference: reference,
     currency: 'EUR',
-    grossCents: gross,
+    grossCents: gross, originalDate: demoSupplierDateOf(received), // #4819 its supplier's date: the billing lag
     receivedOn: received,
   );
   purchases

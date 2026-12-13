@@ -16406,6 +16406,11 @@
     }
   },
   "overviewTitle": "Panoramica",
+  "overviewToday": "Oggi",
+  "overviewTodayAll": "Tutte",
+  "overviewTodayBookings": "Prenotazioni di oggi",
+  "overviewTodayNoBookings": "Nessun'altra prenotazione oggi.",
+  "overviewTodaySomeone": "Un membro",
   "overviewUnavailable": "Non disponibile",
   "overviewUnpinTile": "Sblocchi {title}",
   "@overviewUnpinTile": {
@@ -19395,6 +19400,7 @@
   "refusalSessionRoomTaken": "La sala è già occupata a quell'ora.",
   "refusalSessionRosterBadgeUnknown": "Questo badge non è riconosciuto.",
   "refusalSessionRosterClosed": "La presenza di questa sessione è chiusa.",
+  "refusalSessionRosterMarkedAbsent": "Lo staff L'ha segnata come assente a questa sessione: chieda di registrarLa.",
   "refusalSessionRosterNoBooking": "Nessun posto è prenotato in una sessione aperta adesso.",
   "refusalSessionRosterNotBooked": "Questa persona non ha un posto prenotato in questa sessione.",
   "refusalSessionRosterNotFromMe": "La registrazione dall'app non è aperta per questa sessione.",
@@ -22401,6 +22407,8 @@
   "sessionRosterStateNoShow": "Non è venuto",
   "sessionRosterTitle": "Elenco presenze",
   "sessionRosterUndo": "Annulla",
+  "sessionRosterViaDoor": "Registrato all'ingresso",
+  "sessionRosterViaMe": "Registrato dall'app",
   "sessionSaveFailed": "Non è stato possibile salvare.",
   "sessionSubscriptionCancelledFrom": "Disdetto dal {date}",
   "@sessionSubscriptionCancelledFrom": {

@@ -5,6 +5,7 @@
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
+import '../../../time/calendar_days.dart';
 import '../../data/purchase_exchange_rates.dart';
 import 'demo_purchasing_domain.dart';
 
@@ -28,6 +29,17 @@ PurchaseLine demoBought(
     recoverableTaxCents: split?.vatCents,
     recognitionKind: kind,
   );
+}
+
+/// #4819 -- how many days a supplier's bill takes to reach the Demo business.
+const _billInTransitDays = 3;
+
+/// #4819 -- the date a supplier put on a bill that arrived on [received]: three days before, never in an earlier month
+/// (a bill keeps the month its spend is counted in).
+DateTime demoSupplierDateOf(DateTime received) {
+  final dated = addCalendarDays(received, -_billInTransitDays);
+  final firstOfMonth = DateTime(received.year, received.month);
+  return dated.isBefore(firstOfMonth) ? firstOfMonth : dated;
 }
 
 /// Who and when around a document: its reference, the day it arrived, the supplier and the due date when it has them.

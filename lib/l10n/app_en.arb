@@ -38136,6 +38136,26 @@
   "@overviewTitle": {
     "description": "#2583 the workspace overview"
   },
+  "overviewToday": "Today",
+  "@overviewToday": {
+    "description": "#4935 the Overview's heading over what is happening in the house today"
+  },
+  "overviewTodayAll": "All",
+  "@overviewTodayAll": {
+    "description": "#4935 the link in the Today's bookings card that opens the calendar on today"
+  },
+  "overviewTodayBookings": "Today's bookings",
+  "@overviewTodayBookings": {
+    "description": "#4935 the Overview card listing the rest of today's reservations"
+  },
+  "overviewTodayNoBookings": "No more bookings today.",
+  "@overviewTodayNoBookings": {
+    "description": "#4935 the Today's bookings card when no booking is left today"
+  },
+  "overviewTodaySomeone": "A member",
+  "@overviewTodaySomeone": {
+    "description": "#4935 a booking whose member's name is not known to the reader"
+  },
   "overviewUnavailable": "Not available",
   "@overviewUnavailable": {
     "description": "#2583 the workspace overview"
@@ -45392,6 +45412,10 @@
   "@refusalSessionRosterClosed": {
     "description": "#3635 refusal DKO14 closed"
   },
+  "refusalSessionRosterMarkedAbsent": "Staff marked you as not come to this session: ask them to check you in.",
+  "@refusalSessionRosterMarkedAbsent": {
+    "description": "#3635 refusal DKO14 marked_absent: the person checks in from the app over a place staff marked as not come"
+  },
   "refusalSessionRosterNoBooking": "No place is booked in a session that is open now.",
   "@refusalSessionRosterNoBooking": {
     "description": "#3635 refusal DKO14 no_booking"
@@ -50580,6 +50604,14 @@
   "sessionRosterUndo": "Undo",
   "@sessionRosterUndo": {
     "description": "#3635 the roster: bring a no-show back to booked"
+  },
+  "sessionRosterViaDoor": "Checked in at the door",
+  "@sessionRosterViaDoor": {
+    "description": "#3635 the roster: the person was checked in at the door with their badge"
+  },
+  "sessionRosterViaMe": "Checked in from the app",
+  "@sessionRosterViaMe": {
+    "description": "#3635 the roster: the person checked themselves in from the app"
   },
   "sessionSaveFailed": "It could not be saved.",
   "@sessionSaveFailed": {

@@ -16406,6 +16406,11 @@
     }
   },
   "overviewTitle": "Vue d'ensemble",
+  "overviewToday": "Aujourd'hui",
+  "overviewTodayAll": "Toutes",
+  "overviewTodayBookings": "Réservations du jour",
+  "overviewTodayNoBookings": "Plus de réservations aujourd'hui.",
+  "overviewTodaySomeone": "Un membre",
   "overviewUnavailable": "Non disponible",
   "overviewUnpinTile": "Désépingler {title}",
   "@overviewUnpinTile": {
@@ -19395,6 +19400,7 @@
   "refusalSessionRoomTaken": "La salle est déjà prise à ce moment-là.",
   "refusalSessionRosterBadgeUnknown": "Ce badge n'est pas reconnu.",
   "refusalSessionRosterClosed": "Les présences de cette séance sont closes.",
+  "refusalSessionRosterMarkedAbsent": "L'équipe vous a noté absent à cette séance : demandez-lui de vous pointer.",
   "refusalSessionRosterNoBooking": "Aucune place n'est réservée dans une séance ouverte en ce moment.",
   "refusalSessionRosterNotBooked": "Cette personne n'a pas de place réservée dans cette séance.",
   "refusalSessionRosterNotFromMe": "Le pointage depuis l'app n'est pas ouvert pour cette séance.",
@@ -22401,6 +22407,8 @@
   "sessionRosterStateNoShow": "N'est pas venu",
   "sessionRosterTitle": "Liste d'appel",
   "sessionRosterUndo": "Annuler",
+  "sessionRosterViaDoor": "Pointé à l'accueil",
+  "sessionRosterViaMe": "Pointé depuis l'app",
   "sessionSaveFailed": "L'enregistrement a échoué.",
   "sessionSubscriptionCancelledFrom": "Résilié à partir du {date}",
   "@sessionSubscriptionCancelledFrom": {

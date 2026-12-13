@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3632 -- recovery after a lost answer: the same intent is sent again with the same request id, and the server's first
-// answer comes back (never a second booking); an answer or a refusal ends the intent.
+// answer comes back (never a second booking); an answer or a refusal ends the intent. #3635 -- the person's own check-in
+// keeps the same recovery, and opens only in the window before the start.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/features/sessions/application/session_booking_commands.dart';
@@ -40,6 +41,17 @@ class _Dropping implements SessionBookingPort {
   }
 
   @override
+  Future<SessionBookingAnswer> checkIn(String w, {required String requestId, required String bookingId}) async {
+    requestIds.add(requestId);
+    final answer = await inner.checkIn(w, requestId: requestId, bookingId: bookingId);
+    if (drops > 0) {
+      drops--;
+      throw const _Lost();
+    }
+    return answer;
+  }
+
+  @override
   Future<List<MySessionBooking>> bookingsOf(String w, String m) => inner.bookingsOf(w, m);
 
   @override
@@ -55,13 +67,14 @@ class _Lost implements Exception {
 }
 
 void main() {
-  final now = DateTime(2026, 12, 4, 10);
+  var now = DateTime(2026, 12, 4, 10);
   late DemoSessionBooking demo;
   late _Dropping port;
   late SessionBookingCommands commands;
   var n = 0;
 
   setUp(() {
+    now = DateTime(2026, 12, 4, 10);
     demo = DemoSessionBooking(() => now);
     port = _Dropping(demo);
     commands = SessionBookingCommands(port, newId: () => 'req-${++n}', isLost: (e) => e is _Lost);
@@ -98,5 +111,49 @@ void main() {
     final again = (await commands.cancel('ws-1', bookingId: booked.id)) as SessionCommandDone;
     expect(again.answer.state, SessionBookingState.cancelled);
     expect(again.answer.replayed, isTrue);
+  });
+
+  group('#3635 the person checks in to their own class', () {
+    Future<(MySessionBooking, BookableSession)> bookedYoga() async {
+      final booked = (await demo.bookingsOf('ws-1', 'm-1')).firstWhere((b) => b.sessionId == 'demo-session-yoga-2');
+      final session = (await demo.upcoming('ws-1', from: now, to: now.add(const Duration(days: 15))))
+          .firstWhere((s) => s.id == booked.sessionId);
+      return (booked, session);
+    }
+
+    test('before the window opens it is refused as too early, and nothing changes', () async {
+      final (booked, _) = await bookedYoga();
+      final outcome = await commands.checkIn('ws-1', bookingId: booked.id);
+      final error = (outcome as SessionCommandRefused).error as PostgrestException;
+      expect(error.code, DkCode.dko14);
+      expect(error.details, contains('too_early'));
+      final after = (await demo.bookingsOf('ws-1', 'm-1')).firstWhere((b) => b.id == booked.id);
+      expect(after.state, SessionBookingState.booked);
+    });
+
+    test('inside the window a lost answer is sent again with the same request and the place is attended once', () async {
+      final (booked, session) = await bookedYoga();
+      now = session.startsAt.subtract(const Duration(minutes: 10));
+      port.drops = 1;
+      expect(await commands.checkIn('ws-1', bookingId: booked.id), isA<SessionCommandLost>());
+      expect(commands.awaitsAnswer('in:${booked.id}'), isTrue);
+      final again = (await commands.checkIn('ws-1', bookingId: booked.id)) as SessionCommandDone;
+      expect(again.answer.state, SessionBookingState.attended);
+      expect(again.answer.replayed, isTrue);
+      expect(port.requestIds.toSet(), hasLength(1));
+      final after = (await demo.bookingsOf('ws-1', 'm-1')).firstWhere((b) => b.id == booked.id);
+      expect(after.state, SessionBookingState.attended);
+      // checked in already: a new tap answers the same, it changes nothing
+      final repeat = (await commands.checkIn('ws-1', bookingId: booked.id)) as SessionCommandDone;
+      expect(repeat.answer.state, SessionBookingState.attended);
+      expect(repeat.answer.replayed, isFalse);
+    });
+
+    test('once the class is over the check-in is refused as closed', () async {
+      final (booked, session) = await bookedYoga();
+      now = session.endsAt;
+      final outcome = await commands.checkIn('ws-1', bookingId: booked.id);
+      expect(((outcome as SessionCommandRefused).error as PostgrestException).details, contains('closed'));
+    });
   });
 }

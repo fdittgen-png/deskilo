@@ -29289,6 +29289,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get overviewTitle => 'Vue d\'ensemble';
 
   @override
+  String get overviewToday => 'Aujourd\'hui';
+
+  @override
+  String get overviewTodayAll => 'Toutes';
+
+  @override
+  String get overviewTodayBookings => 'Réservations du jour';
+
+  @override
+  String get overviewTodayNoBookings => 'Plus de réservations aujourd\'hui.';
+
+  @override
+  String get overviewTodaySomeone => 'Un membre';
+
+  @override
   String get overviewUnavailable => 'Non disponible';
 
   @override
@@ -34985,6 +35000,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les présences de cette séance sont closes.';
 
   @override
+  String get refusalSessionRosterMarkedAbsent =>
+      'L\'équipe vous a noté absent à cette séance : demandez-lui de vous pointer.';
+
+  @override
   String get refusalSessionRosterNoBooking =>
       'Aucune place n\'est réservée dans une séance ouverte en ce moment.';
 
@@ -39213,6 +39232,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionRosterUndo => 'Annuler';
+
+  @override
+  String get sessionRosterViaDoor => 'Pointé à l\'accueil';
+
+  @override
+  String get sessionRosterViaMe => 'Pointé depuis l\'app';
 
   @override
   String get sessionSaveFailed => 'L\'enregistrement a échoué.';
