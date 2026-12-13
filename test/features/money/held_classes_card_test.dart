@@ -62,6 +62,9 @@ Future<void> _pump(WidgetTester tester, FakePartyLinkRepository links, Widget ch
 
 Finder _key(String k) => find.byKey(ValueKey(k));
 
+/// The switch inside the kit's committing row.
+final _shareSwitch = find.descendant(of: _key('party-link-share-hours'), matching: find.byType(SwitchListTile));
+
 void main() {
   final l10n = lookupAppLocalizations(const Locale('en'));
 
@@ -76,14 +79,14 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text(l10n.partyLinkShareHours('Inès Yoga')), findsOneWidget);
-    expect(tester.widget<SwitchListTile>(_key('party-link-share-hours')).value, isFalse);
+    expect(tester.widget<SwitchListTile>(_shareSwitch).value, isFalse);
 
     await tester.tap(_key('party-link-share-hours'));
     await tester.pump();
     await tester.pump();
 
     expect(links.calls.last, 'shareHours');
-    expect(tester.widget<SwitchListTile>(_key('party-link-share-hours')).value, isTrue);
+    expect(tester.widget<SwitchListTile>(_shareSwitch).value, isTrue);
   });
 
   testWidgets('the teacher''s business reads the classes held beside its customer, with the hours in all',

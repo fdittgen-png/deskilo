@@ -20,6 +20,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_surface.dart' show TaskSession;
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/kit/kit_action_button.dart';
@@ -351,15 +352,13 @@ class _AssignPaymentBodyState extends ConsumerState<_AssignPaymentBody> {
             children: [
               SizedBox.square(
                 dimension: KitMetrics.minTarget,
-                child: Semantics(
-                  label: l10n.assignPaymentTickLabel(r.number),
-                  child: Checkbox(
-                    key: ValueKey('assign-payment-tick-${r.invoiceId}'),
-                    value: _ticked.contains(r.invoiceId),
-                    onChanged: _busy
-                        ? null
-                        : (on) => _tick(r, on ?? false, rows, plan.leftCents),
-                  ),
+                child: AppCheckbox(
+                  key: ValueKey('assign-payment-tick-${r.invoiceId}'),
+                  semanticLabel: l10n.assignPaymentTickLabel(r.number),
+                  value: _ticked.contains(r.invoiceId),
+                  onChanged: _busy
+                      ? null
+                      : (on) => _tick(r, on, rows, plan.leftCents),
                 ),
               ),
               Expanded(

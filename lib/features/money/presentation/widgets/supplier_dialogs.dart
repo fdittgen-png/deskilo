@@ -17,6 +17,7 @@ import '../../../../core/text/text_limits.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/address_region_field.dart';
 import '../../../../core/ui/country_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/supplier_prefill.dart';
@@ -300,12 +301,6 @@ class _SupplierDialogState extends State<_SupplierDialog> {
     _regionError = error;
   });
 
-  /// A choice of the form (not a typed text) was changed: leaving asks first.
-  void _chosen(VoidCallback change) {
-    TaskSession.maybeOf(context)?.markChanged();
-    setState(change);
-  }
-
   /// Closes the task with [result]; what was typed is not asked about, the person chose this way out.
   void _done(SupplierDialogResult result) {
     TaskSession.maybeOf(context)?.completed();
@@ -390,13 +385,11 @@ class _SupplierDialogState extends State<_SupplierDialog> {
               helper: l10n.suppliersFieldTaxIdHelp,
               maxLength: TextLimits.supplierTaxIdEntered,
             ),
-            CheckboxListTile(
+            AppCheckbox(
               key: const ValueKey('supplier-group'),
-              contentPadding: EdgeInsets.zero,
-              controlAffinity: ListTileControlAffinity.leading,
               value: _group,
-              title: Text(l10n.suppliersFieldGroup),
-              onChanged: (v) => _chosen(() => _group = v ?? false),
+              title: l10n.suppliersFieldGroup,
+              onChanged: (v) => setState(() => _group = v),
             ),
           ],
         ),

@@ -11,9 +11,10 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/feature_sheets.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -255,10 +256,9 @@ Future<void> showPriceNegotiationSheet(
               ? ''
               : centsToMajor(current.active!.itemPrice('packages', p.id)!)),
   };
-  final ok = await showAppSheet<bool>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
+  final ok = await showTask<bool>(
+    context,
+    size: TaskSize.standard,
     builder: (sheetContext) => StatefulBuilder(
       builder: (sheetContext, setSheetState) => SingleChildScrollView(
       padding: EdgeInsets.only(
@@ -287,22 +287,14 @@ Future<void> showPriceNegotiationSheet(
             ),
           ],
           const SizedBox(height: AppSpacing.md),
-          DropdownButtonFormField<int?>(
+          AppDropdownField<int?>(
             key: const ValueKey('negotiation-occupation'),
-            initialValue: pct,
-            decoration: InputDecoration(
-              labelText: l10n.negotiationOccupation,
-              helperText: l10n.negotiationOccupationHint,
-              helperMaxLines: 2,
-            ),
+            value: pct,
+            label: l10n.negotiationOccupation,
+            helper: l10n.negotiationOccupationHint,
             items: [
-              DropdownMenuItem<int?>(
-                child: Text(l10n.negotiationKeepCurrent),
-              ),
-              for (final v in options)
-                DropdownMenuItem<int?>(
-                    value: v,
-                    child: Text(appFormatOf(context).ratePercent(v))),
+              (null, l10n.negotiationKeepCurrent),
+              for (final v in options) (v, appFormatOf(context).ratePercent(v)),
             ],
             onChanged: readOnly ? null : (v) => setSheetState(() => pct = v),
           ),

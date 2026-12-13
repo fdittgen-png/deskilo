@@ -17,6 +17,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/currency_field.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -283,21 +284,14 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
                   : null,
             ),
             const FormGap.small(),
-            RadioGroup<BookAuthority>(
+            AppChoiceChips<BookAuthority>(
               key: const ValueKey('book-profile-sheet-radio-group'),
-              groupValue: _authority,
-              onChanged: (v) => setState(() => _authority = v!),
-              child: Column(
-                children: [
-                  for (final a in BookAuthority.values)
-                    RadioListTile<BookAuthority>(
-                      key: ValueKey('book-authority-${a.wire}'),
-                      contentPadding: EdgeInsets.zero,
-                      value: a,
-                      title: Text(_bookAuthorityLabel(l10n, a)),
-                    ),
-                ],
-              ),
+              choices: [
+                for (final a in BookAuthority.values)
+                  AppChoice(value: a, label: _bookAuthorityLabel(l10n, a), key: ValueKey('book-authority-${a.wire}')),
+              ],
+              selected: _authority,
+              onSelected: (v) => setState(() => _authority = v),
             ),
             if (_authority == BookAuthority.externalBook)
               ..._softwareFields(l10n, workspace.countryCode),
@@ -319,20 +313,18 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
                 _day = start.$2;
               }),
             ),
-            SegmentedButton<AccountingBasis>(
+            AppChoiceChips<AccountingBasis>(
               key: const ValueKey('book-basis'),
-              segments: [
-                ButtonSegment(
+              choices: [
+                AppChoice(
                   value: AccountingBasis.accrual,
-                  label: Text(l10n.bookBasisAccrual),
+                  label: l10n.bookBasisAccrual,
+                  key: const ValueKey('book-basis-accrual'),
                 ),
-                ButtonSegment(
-                  value: AccountingBasis.cash,
-                  label: Text(l10n.bookBasisCash),
-                ),
+                AppChoice(value: AccountingBasis.cash, label: l10n.bookBasisCash, key: const ValueKey('book-basis-cash')),
               ],
-              selected: {_basis},
-              onSelectionChanged: (v) => setState(() => _basis = v.first),
+              selected: _basis,
+              onSelected: (v) => setState(() => _basis = v),
             ),
             AppDateField(
               key: const ValueKey('book-from'),

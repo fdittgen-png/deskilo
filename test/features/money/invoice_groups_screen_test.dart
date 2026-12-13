@@ -8,6 +8,7 @@
 // removed. A group is renamed and deleted; a name is used once.
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
 import 'package:deskilo/core/demo/data/invoice_group_repository.dart';
+import 'package:deskilo/core/ui/form_choice_controls.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/invoice_groups.dart';
 import 'package:deskilo/features/money/presentation/screens/my_finances_screen.dart';
@@ -89,7 +90,7 @@ void main() {
     await tester.pumpAndSettle();
     final toggle = find.byKey(const ValueKey('invoice-group-toggle-group-1'));
     expect(
-      tester.widget<CheckboxListTile>(toggle).value,
+      tester.widget<AppCheckbox>(toggle).value,
       isTrue,
       reason: 'created and filed in one step',
     );

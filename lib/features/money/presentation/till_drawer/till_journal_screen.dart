@@ -16,13 +16,16 @@ import '../../../../core/i18n/app_format.dart' show DateShape;
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/async_read_body.dart' show ReadFailureBanner;
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/kit_card.dart';
+import '../../../../core/ui/kit/master_list_page.dart';
+import '../../../../core/ui/kit/page_more_menu.dart';
+import '../../../../core/ui/kit/records_table.dart';
+import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/till_journal_archive.dart';
@@ -150,7 +153,6 @@ class _TillJournalScreenState extends ConsumerState<TillJournalScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final workspaceId = widget.workspaceId;
     if (workspaceId == null) return const LoadingView();
     final today = ref.watch(businessDayProvider);
@@ -158,110 +160,130 @@ class _TillJournalScreenState extends ConsumerState<TillJournalScreen> {
     final lastYear = TillPeriodKind.year.periodBefore(today);
     final closes = ref.watch(tillPeriodClosesProvider(workspaceId));
     final closed = {for (final c in closes.value ?? const <TillPeriodClose>[]) c.period}; // empty-ok: until read, both are offered and the server refuses a second close
-    return Scaffold(
-      appBar: pageBar(
-        context,
-        title: l10n.featureCounterIscaFrTitle,
-        actions: [
-          HelpDot(
-            l10n.featureCounterIscaFrTitle,
-            anchor: MoneyHelpAnchor.moneyTillJournal,
-          ),
-        ],
-      ),
+    // #4795 slice 8 -- a Records page: the closed periods in a table at the desk, cards on a phone; closing last month
+    // worded in the bar, closing last year and verifying a kept archive under More
+    return FileDropZone(
       // a kept archive dropped onto the page is verified as a picked one is
-      body: FileDropZone(
-        typeGroup: _archiveTypes(l10n),
-        onFile: (file) => _run(() => _verifyFile(file)),
-        child: ListView(
-          padding: AppSpacing.lgAll,
-          children: [
-            Text(
-              l10n.tillReadinessNotCertified,
-              key: const ValueKey('journal-not-certified'),
-            ),
-            const FormGap(),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                FilledButton(
-                  key: const ValueKey('journal-close-month'),
-                  // #4820 -- a period already closed is not offered again
-                  onPressed: _busy || closed.contains(lastMonth)
-                      ? null
-                      : () => _close(
-                          workspaceId,
-                          TillPeriodKind.month,
-                          lastMonth,
-                        ),
-                  child: Text(l10n.tillJournalCloseMonth(_periodName(context, lastMonth))),
-                ),
-                OutlinedButton(
+      typeGroup: _archiveTypes(l10n),
+      onFile: (file) => _run(() => _verifyFile(file)),
+      child: MasterListPage(
+        title: l10n.featureCounterIscaFrTitle,
+        intro: l10n.tillReadinessNotCertified,
+        introKey: const ValueKey('journal-not-certified'),
+        create: ListNew(
+          key: const ValueKey('journal-close-month'),
+          label: l10n.tillJournalCloseMonth(_periodName(context, lastMonth)),
+          // #4820 -- a period already closed is not offered again
+          onPressed: _busy || closed.contains(lastMonth) ? null : () => _close(workspaceId, TillPeriodKind.month, lastMonth),
+        ),
+        actions: [
+          PageMoreMenu(
+            key: const ValueKey('journal-more'),
+            enabled: !_busy,
+            entries: [
+              if (!closed.contains(lastYear))
+                PageMoreEntry(
                   key: const ValueKey('journal-close-year'),
-                  onPressed: _busy || closed.contains(lastYear)
-                      ? null
-                      : () =>
-                            _close(workspaceId, TillPeriodKind.year, lastYear),
-                  child: Text(l10n.tillJournalCloseMonth(_periodName(context, lastYear))),
+                  label: l10n.tillJournalCloseMonth(_periodName(context, lastYear)),
+                  onSelected: () => _close(workspaceId, TillPeriodKind.year, lastYear),
                 ),
-                OutlinedButton.icon(
-                  key: const ValueKey('journal-verify'),
-                  icon: const Icon(Icons.verified_outlined),
-                  onPressed: _busy ? null : _verify,
-                  label: Text(l10n.tillJournalVerify),
-                ),
-              ],
-            ),
-            if (_verified case final said?) ...[
-              const FormGap.small(),
-              Text(said, key: const ValueKey('journal-verified')),
+              PageMoreEntry(key: const ValueKey('journal-verify'), label: l10n.tillJournalVerify, onSelected: _verify),
             ],
-            const FormGap(),
-            Text(
-              l10n.tillJournalClosesTitle,
-              style: theme.textTheme.titleMedium,
-            ),
-            ...closes.when(
-              loading: () => const [LinearProgressIndicator()],
-              error: (e, _) => [
-                ReadFailureBanner(
-                  error: e,
-                  refusal: knownRefusalText(l10n, e),
-                  onRetry: () =>
-                      ref.invalidate(tillPeriodClosesProvider(workspaceId)),
-                ),
-              ],
-              data: (rows) => rows.isEmpty
-                  ? [
-                      Text(
-                        l10n.tillJournalNoClose,
-                        key: const ValueKey('journal-no-close'),
-                      ),
-                    ]
-                  : [
-                      for (final c in rows)
-                        ListTile(
-                          key: ValueKey('journal-close-${c.period}'),
-                          contentPadding: EdgeInsets.zero,
-                          title: Text(_periodName(context, c.period)),
-                          subtitle: Text(
-                            c.signed
-                                ? l10n.tillJournalSigned
-                                : l10n.tillJournalWaitsSignature,
-                          ),
-                          trailing: TextButton(
-                            key: ValueKey('journal-save-${c.period}'),
-                            onPressed: _busy
-                                ? null
-                                : () => _save(workspaceId, c),
-                            child: Text(l10n.tillJournalSaveArchive),
-                          ),
-                        ),
-                    ],
+          ),
+          HelpDot(l10n.featureCounterIscaFrTitle, anchor: MoneyHelpAnchor.moneyTillJournal),
+        ],
+        table: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (_verified case final said?) ...[
+              Text(said, key: const ValueKey('journal-verified')),
+              const FormGap.small(),
+            ],
+            Expanded(
+              child: AsyncReadBody<List<TillPeriodClose>>(
+                value: closes,
+                refusal: (e) => knownRefusalText(l10n, e),
+                onRetry: () => ref.invalidate(tillPeriodClosesProvider(workspaceId)),
+                isEmpty: (rows) => rows.isEmpty,
+                data: (rows) => _Closes(rows: rows, busy: _busy, onSave: (c) => _save(workspaceId, c)),
+              ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The closed periods: the period, whether it is signed, and its archive to save.
+class _Closes extends StatelessWidget {
+  const _Closes({required this.rows, required this.busy, required this.onSave});
+
+  final List<TillPeriodClose> rows;
+  final bool busy;
+  final void Function(TillPeriodClose close) onSave;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    Widget save(TillPeriodClose c) => TextButton(
+      key: ValueKey('journal-save-${c.period}'),
+      onPressed: busy ? null : () => onSave(c),
+      child: Text(l10n.tillJournalSaveArchive),
+    );
+    return RecordsTable<TillPeriodClose>(
+      tableId: 'till-journal-closes',
+      rows: rows,
+      keyOf: (c) => c.period,
+      searchText: (c) => '${c.period} ${_periodName(context, c.period)}',
+      onOpen: (_) {},
+      empty: Text(l10n.tillJournalNoClose, key: const ValueKey('journal-no-close')),
+      columns: [
+        RecordColumn(
+          id: 'period',
+          label: l10n.invoiceRegisterPeriodColumn,
+          flex: 2,
+          cell: (context, c) => Text(_periodName(context, c.period), key: ValueKey('journal-close-${c.period}')),
+          sortKey: (c) => c.period,
+        ),
+        RecordColumn(id: 'state', label: l10n.invoiceRegisterStatus, flex: 2, cell: (context, c) => _Signed(close: c)),
+        RecordColumn(id: 'archive', label: l10n.myReservationsColumnActions, flex: 2, cell: (context, c) => save(c)),
+      ],
+      cardBuilder: (context, c) => KitCard(
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(_periodName(context, c.period), key: ValueKey('journal-close-${c.period}'), style: Theme.of(context).textTheme.titleSmall),
+                  const FormGap.small(),
+                  _Signed(close: c),
+                ],
+              ),
+            ),
+            save(c),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Whether a closed period is signed, as a worded chip.
+class _Signed extends StatelessWidget {
+  const _Signed({required this.close});
+
+  final TillPeriodClose close;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: StatusChip(
+        label: close.signed ? l10n.tillJournalSigned : l10n.tillJournalWaitsSignature,
+        tone: close.signed ? StatusTone.ok : StatusTone.warn,
       ),
     );
   }
