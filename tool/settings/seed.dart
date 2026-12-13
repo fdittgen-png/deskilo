@@ -2873,6 +2873,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
       note: 'A supplier bill charged against a purchase order is held when its net amount differs from the goods accepted at the ordered prices by more than this percentage. Nothing is paid on a held bill until a person who approves expenses releases it with a reason. 0 holds every difference.',
     ),
   ),
+  (
+    since: 'session_notices',
+    row: (
+      key: 'sessions.reminder_lead_minutes',
+      type: 'int',
+      defaultValue: 1440,
+      min: 0,
+      max: 10080,
+      unit: 'minutes',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'session notices (#3639)',
+      note: 'How many minutes before a session a person who booked it is reminded, in their account and by push. 0 sends no reminder. A reminder keeps the lead time it was queued under.',
+    ),
+  ),
 ];
 
 /// #4514 -- a setting a later migration removed: its row stays above for the block of the migration that created it,

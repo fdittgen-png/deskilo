@@ -348,6 +348,15 @@ const Map<WorkspaceFeature, FeatureManifestEntry> midFeatureManifest = {
     defaultOn: false,
     since: 1073,
   ),
+  // #3639 — a person who booked a session is told in their account and by push: booked, a reminder before the start, a
+  // place held from the waiting list, a session called off. Each person chooses the optional ones. Off: nothing is sent.
+  WorkspaceFeature.sessionNotices: FeatureManifestEntry(
+    feature: WorkspaceFeature.sessionNotices,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.sessions,
+    defaultOn: false,
+  ),
   // #873 — the month-end consumption report, from the usage records.
   WorkspaceFeature.usageReport: FeatureManifestEntry(
     feature: WorkspaceFeature.usageReport,
