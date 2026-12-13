@@ -19305,6 +19305,7 @@
   "@refusalCounterOfflineConflict": {
     "description": "#4373 refusal"
   },
+  "refusalCounterPaymentNotReversible": "Questo pagamento non può essere stornato qui: non è il pagamento di una fattura, è già stornato, attende la sua convalida, è seguito da un pagamento successivo della fattura, oppure è datato in un periodo contabile chiuso. Non è stato restituito nulla.",
   "refusalCounterTenderState": "Questa autorizzazione della carta è ancora aperta, sconosciuta o già conclusa: chieda al fornitore invece di richiederla di nuovo.",
   "refusalCounterTenders": "I pagamenti non saldano esattamente questa vendita, oppure uno di essi non è accettato qui.",
   "refusalCounterTill": "La cassa non è pronta per questo: la apra prima, oppure è già aperta o chiusa.",

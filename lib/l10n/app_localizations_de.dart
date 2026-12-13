@@ -34792,6 +34792,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein von der Kasse unter dieser Nummer gesendeter Verkauf wurde bereits mit anderem Inhalt empfangen. Es wurde nichts erneut erfasst; sehen Sie in der Liste der Offline-Verkäufe nach.';
 
   @override
+  String get refusalCounterPaymentNotReversible =>
+      'Diese Zahlung kann hier nicht zurückgebucht werden: Sie ist keine Zahlung einer Rechnung, ist bereits zurückgebucht, wartet auf ihre Freigabe, ihr folgt eine spätere Zahlung der Rechnung, oder sie liegt in einem abgeschlossenen Buchungszeitraum. Nichts wurde ausgezahlt.';
+
+  @override
   String get refusalCounterTenderState =>
       'Diese Kartenfreigabe ist noch offen, unbekannt oder schon abgeschlossen: Fragen Sie beim Anbieter nach, statt erneut anzufragen.';
 

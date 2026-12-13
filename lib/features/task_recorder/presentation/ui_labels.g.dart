@@ -9080,6 +9080,7 @@ Map<String, _Getter> _part17() => {
   'refusalBankFileRefused': (l) => l.refusalBankFileRefused,
   'refusalBankMatchSeveralPayments': (l) => l.refusalBankMatchSeveralPayments,
   'refusalCounterInvoiceNothingDue': (l) => l.refusalCounterInvoiceNothingDue,
+  'refusalCounterPaymentNotReversible': (l) => l.refusalCounterPaymentNotReversible,
   'refusalPersonalHomeHostsNoWorkspace': (l) => l.refusalPersonalHomeHostsNoWorkspace,
   'refusalSessionBookingFull': (l) => l.refusalSessionBookingFull,
   'refusalSessionBookingNotOpen': (l) => l.refusalSessionBookingNotOpen,

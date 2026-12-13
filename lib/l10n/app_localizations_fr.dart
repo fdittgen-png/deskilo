@@ -34838,6 +34838,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une vente envoyée par la caisse sous ce numéro a déjà été reçue avec un autre contenu. Rien n\'a été enregistré de nouveau ; consultez la liste des ventes hors ligne.';
 
   @override
+  String get refusalCounterPaymentNotReversible =>
+      'Ce paiement ne peut pas être annulé ici : ce n\'est pas le paiement d\'une facture, il est déjà annulé, il attend sa validation, un paiement plus récent de la facture le suit, ou il est daté dans une période comptable clôturée. Rien n\'a été remboursé.';
+
+  @override
   String get refusalCounterTenderState =>
       'Cette autorisation par carte est encore ouverte, inconnue ou déjà réglée : interrogez le prestataire au lieu de redemander.';
 

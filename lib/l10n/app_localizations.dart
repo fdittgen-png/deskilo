@@ -54816,6 +54816,12 @@ abstract class AppLocalizations {
   /// **'A sale sent from the till under this number was already received with other content. Nothing was recorded again; look at the list of offline sales.'**
   String get refusalCounterOfflineConflict;
 
+  /// #5031 refusal of a reversal of a payment of an invoice at the till
+  ///
+  /// In en, this message translates to:
+  /// **'This payment cannot be reversed here: it is not a payment of an invoice, is already reversed, awaits its validation, is followed by a later payment of the invoice, or is dated inside a closed period of the books. Nothing was paid back.'**
+  String get refusalCounterPaymentNotReversible;
+
   /// #4185 refusal
   ///
   /// In en, this message translates to:

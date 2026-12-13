@@ -34435,6 +34435,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A sale sent from the till under this number was already received with other content. Nothing was recorded again; look at the list of offline sales.';
 
   @override
+  String get refusalCounterPaymentNotReversible =>
+      'This payment cannot be reversed here: it is not a payment of an invoice, is already reversed, awaits its validation, is followed by a later payment of the invoice, or is dated inside a closed period of the books. Nothing was paid back.';
+
+  @override
   String get refusalCounterTenderState =>
       'This card authorization is still open, unknown or already settled: ask the provider about it instead of asking again.';
 

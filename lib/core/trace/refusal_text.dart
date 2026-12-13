@@ -89,6 +89,10 @@ enum KnownRefusal {
   counterInvoiceClosed,
   counterInvoiceCurrency,
 
+  /// #5031 (1173) -- DKL23: a payment of an invoice taken at the till cannot be reversed there (not a payment, already
+  /// reversed, awaiting its validation, later payments first, or inside a closed period of the books).
+  counterPaymentNotReversible,
+
   /// #4008 (0782) — DKM01: a member who left comes back as a new member,
   /// never by changing their old row (for instance to paused).
   memberReturnsAsNew,
@@ -161,6 +165,7 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dkl20: KnownRefusal.counterInvoiceOther,
   DkCode.dkl21: KnownRefusal.counterInvoiceClosed,
   DkCode.dkl22: KnownRefusal.counterInvoiceCurrency,
+  DkCode.dkl23: KnownRefusal.counterPaymentNotReversible,
   // #4008 — a member who left (0782).
   DkCode.dkm01: KnownRefusal.memberReturnsAsNew,
   // #4498 — a choice that has been made (0986).
@@ -247,6 +252,7 @@ String? _counterRefusalText(AppLocalizations l10n, KnownRefusal refusal) => swit
       KnownRefusal.counterInvoiceOther => l10n.refusalCounterInvoiceOther,
       KnownRefusal.counterInvoiceClosed => l10n.refusalCounterInvoiceClosed,
       KnownRefusal.counterInvoiceCurrency => l10n.refusalCounterInvoiceCurrency,
+      KnownRefusal.counterPaymentNotReversible => l10n.refusalCounterPaymentNotReversible,
       KnownRefusal.memberReturnsAsNew => l10n.refusalMemberReturnsAsNew,
       KnownRefusal.choiceInUse => l10n.refusalChoiceInUse,
       KnownRefusal.calendarRange => l10n.refusalCalendarRange,
