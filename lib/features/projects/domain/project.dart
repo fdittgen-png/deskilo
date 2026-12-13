@@ -42,12 +42,16 @@ class Project {
     required this.category,
     required this.customer,
     required this.starts,
+    this.categoryId,
     this.ends,
     this.hours,
     this.budget,
   });
 
   final String id, title, category, starts;
+
+  /// The service category the project is grouped under; null for a text kept from before that names none of them.
+  final String? categoryId;
 
   /// The billing customer's subject id.
   final String? customer;

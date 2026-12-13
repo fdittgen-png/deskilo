@@ -41,9 +41,8 @@
   "projectsUnitWeeks": "Settimane",
   "projectsUnitMonths": "Mesi",
   "projectsFieldDuration": "Durata (facoltativa)",
-  "projectsDate": "Data · {date}",
-  "projectsEnd": "Fine · {date}",
-  "projectsEndOptional": "Fine · facoltativa (la durata ha la precedenza)",
+  "projectsFieldEnd": "Fine",
+  "projectsEndHelper": "Facoltativa: una durata indicata ha la precedenza.",
   "projectsFieldMinutes": "Minuti",
   "projectsShowOnCalendar": "Mostra nel calendario (facoltativo)",
   "projectsChooseStart": "Scegli l’ora di inizio",
@@ -60,5 +59,7 @@
   "projectsAmount": "Usa un importo positivo con al massimo due decimali",
   "projectsChooseCustomer": "Seleziona un cliente",
   "projectsChooseProject": "Seleziona un progetto",
-  "projectsChooseSupplier": "Seleziona un fornitore"
+  "projectsChooseSupplier": "Seleziona un fornitore",
+  "projectsChooseCategory": "Seleziona una categoria",
+  "projectsCategoryNotListed": "{category} · non è una categoria"
 }

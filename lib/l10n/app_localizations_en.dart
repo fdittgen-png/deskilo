@@ -31671,8 +31671,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsButton => 'Projects';
 
   @override
+  String projectsCategoryNotListed(String category) {
+    return '$category · not a category';
+  }
+
+  @override
   String get projectsChangeRefused =>
       'Could not confirm changes. Check dates, permissions and rates, then refresh.';
+
+  @override
+  String get projectsChooseCategory => 'Select a category';
 
   @override
   String get projectsChooseCustomer => 'Select a customer';
@@ -31696,21 +31704,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsCreateDraft => 'Create draft';
 
   @override
-  String projectsDate(String date) {
-    return 'Date · $date';
-  }
-
-  @override
   String get projectsDraftUnavailable =>
       'Draft unavailable. Check issued invoices.';
 
   @override
-  String projectsEnd(String date) {
-    return 'End · $date';
-  }
-
-  @override
-  String get projectsEndOptional => 'End · optional (duration takes priority)';
+  String get projectsEndHelper =>
+      'Optional: a duration, when given, takes priority.';
 
   @override
   String projectsEntryLine(
@@ -31743,6 +31742,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsFieldDurationUnit => 'Duration unit';
+
+  @override
+  String get projectsFieldEnd => 'End';
 
   @override
   String get projectsFieldMinutes => 'Minutes';
@@ -36160,6 +36162,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reserveLegendTooltip => 'Colour legend';
 
   @override
+  String get reserveLocateFailed =>
+      'The plan could not be loaded to show this place. Try again.';
+
+  @override
+  String get reserveLocateNotOnPlan =>
+      'This place is no longer on the plan, so it cannot be shown.';
+
+  @override
   String get reserveMeetingRoom => 'Meeting room';
 
   @override
@@ -36218,6 +36228,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reserveWeekView => 'Week';
+
+  @override
+  String get resourceAgendaAll => 'All resources';
+
+  @override
+  String get resourceAgendaOpen => 'Resource reservations';
+
+  @override
+  String get resourceAgendaOpenWide => 'Reservations & classes';
+
+  @override
+  String get resourceAgendaPartial =>
+      'Some resources could not be loaded. Availability is incomplete.';
+
+  @override
+  String get resourceAgendaResource => 'Place or class room';
+
+  @override
+  String resourceAgendaTitle(String day) {
+    return 'Resource agenda · $day';
+  }
 
   @override
   String get retentionClassBooks => 'Books';
@@ -37340,6 +37371,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get serviceCategoriesEmpty => 'No category yet.';
+
+  @override
+  String get serviceCategoriesReadFailed =>
+      'The service categories could not be read.';
 
   @override
   String get serviceCategoriesSubtitle =>

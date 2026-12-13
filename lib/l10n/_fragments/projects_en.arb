@@ -247,27 +247,13 @@
   "@projectsFieldDuration": {
     "description": "Label of a project's optional length field, in the chosen unit."
   },
-  "projectsDate": "Date · {date}",
-  "@projectsDate": {
-    "description": "Button showing and changing the day of a project or an entry.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
+  "projectsFieldEnd": "End",
+  "@projectsFieldEnd": {
+    "description": "Label of a project's last-day field."
   },
-  "projectsEnd": "End · {date}",
-  "@projectsEnd": {
-    "description": "Button showing and changing the last day of a project.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "projectsEndOptional": "End · optional (duration takes priority)",
-  "@projectsEndOptional": {
-    "description": "Button choosing a project's last day while none is chosen."
+  "projectsEndHelper": "Optional: a duration, when given, takes priority.",
+  "@projectsEndHelper": {
+    "description": "Line under a project's last-day field: the field is optional and a duration wins over it."
   },
   "projectsFieldMinutes": "Minutes",
   "@projectsFieldMinutes": {
@@ -344,5 +330,18 @@
   "projectsChooseSupplier": "Select a supplier",
   "@projectsChooseSupplier": {
     "description": "Shown under the supplier picker of a purchase or partner when none is chosen."
+  },
+  "projectsChooseCategory": "Select a category",
+  "@projectsChooseCategory": {
+    "description": "Shown under the category picker of a project when none is chosen."
+  },
+  "projectsCategoryNotListed": "{category} · not a category",
+  "@projectsCategoryNotListed": {
+    "description": "A project whose category text, kept from before, names none of the service categories.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
   }
 }

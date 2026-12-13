@@ -8,13 +8,13 @@ import 'money/standalone/demo_standalone_domain.dart';
 import 'purchases/demo_purchases_domain.dart';
 
 /// One JSON object of the projects door.
-typedef _Row = Map<String, dynamic>;
+typedef _Row = Map<String, Object?>;
 
 typedef _Book = ({List<_Row> projects, List<_Row> entries});
 
 /// The Demo's projects door, in memory for this demo scope; its drafts go
 /// through Money's own [sales] and [purchases], as the server's do.
-Future<Map<String, dynamic>> Function(String, String, Map<String, dynamic>)
+Future<Map<String, Object?>> Function(String, String, Map<String, Object?>)
 demoProjects(
   StandaloneInvoiceCommands Function() sales,
   PurchaseRepository Function() purchases,
