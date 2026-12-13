@@ -6,9 +6,9 @@
   "sessionPlannerBookedMove": "Moverla con las personas inscritas",
   "sessionPlannerBookedCancel": "Cancelarla para las personas inscritas",
   "sessionPlannerBookedTitle": "Las clases reservadas",
-  "sessionPlannerBookedMovedBody": "Movidas con las personas inscritas, avisadas una vez cada una:",
-  "sessionPlannerBookedCalledOffBody": "Canceladas para las personas inscritas, avisadas una vez y reembolsadas de lo que costó su plaza:",
+  "sessionPlannerBookedMovedBody": "Movidas con las personas inscritas, que conservan su plaza:",
+  "sessionPlannerBookedCalledOffBody": "Canceladas para las personas inscritas, reembolsadas de lo que costó su plaza:",
   "refusalSessionBookedMoveRemoved": "Una clase retirada del horario no puede moverse con las personas inscritas: manténgala o cancélela para ellas.",
-  "refusalSessionBookedNoticesOff": "Mover o cancelar una clase reservada avisa a las personas inscritas: active antes los avisos de sesión.",
-  "refusalSessionBookedUnknown": "Una clase reservada se mantiene, se mueve o se cancela: elija una de las tres respuestas."
+  "refusalSessionBookedUnknown": "Una clase reservada se mantiene, se mueve o se cancela: elija una de las tres respuestas.",
+  "sessionPlannerBookedNotNotified": "Los miembros no reciben aviso: los avisos están desactivados."
 }

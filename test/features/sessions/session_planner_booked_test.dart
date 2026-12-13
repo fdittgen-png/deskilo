@@ -269,10 +269,6 @@ void main() {
     registerSessionRefusals();
     final en = AppLocalizationsEn();
     expect(
-      FeatureRefusals.wordsFor(en, DkCode.dko06, 'notices_off'),
-      en.refusalSessionBookedNoticesOff,
-    );
-    expect(
       FeatureRefusals.wordsFor(en, DkCode.dko06, 'booked_move_removed'),
       en.refusalSessionBookedMoveRemoved,
     );
@@ -284,5 +280,17 @@ void main() {
       FeatureRefusals.wordsFor(en, DkCode.dko01, 'booked_unknown'),
       en.refusalSessionBookedUnknown,
     );
+  });
+
+  test('with the notices off, a cancel is applied all the same and the answer says nobody was notified', () async {
+    final timetable = _timetable();
+    final sets = InMemorySessionChangeSets(timetable, notifies: (_) => false);
+    final draft = await sets.save(_ws, [_date(const DateCancelled(), booked: BookedAnswer.cancel)]);
+    final published = await sets.publish(_ws, id: draft.id, revision: draft.revision, requestId: 'r1');
+    expect(published.calledOff.single.sessionId, '$_thursday@2026-12-17');
+    expect(published.notified, isFalse);
+    expect(timetable.booked[_thursday], isEmpty, reason: 'the people are let go all the same');
+    expect(PlanPublished.fromJson(const {'applied': <Object?>[], 'notified': false}).notified, isFalse);
+    expect(PlanPublished.fromJson(const {'applied': <Object?>[]}).notified, isTrue, reason: 'a server before 1168 told');
   });
 }

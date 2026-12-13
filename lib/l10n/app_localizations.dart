@@ -54546,12 +54546,6 @@ abstract class AppLocalizations {
   /// **'A class taken off the timetable cannot move with the people booked: keep it or cancel it for them.'**
   String get refusalSessionBookedMoveRemoved;
 
-  /// #3636 a refusal of the planner: moving or cancelling a booked class needs the session notices
-  ///
-  /// In en, this message translates to:
-  /// **'Moving or cancelling a booked class tells the people booked: turn on the session notices first.'**
-  String get refusalSessionBookedNoticesOff;
-
   /// #3636 a refusal of the planner: an answer for a booked class this server does not know
   ///
   /// In en, this message translates to:
@@ -60507,7 +60501,7 @@ abstract class AppLocalizations {
   /// #3636 the planner: after Publish, the booked dates cancelled for their people
   ///
   /// In en, this message translates to:
-  /// **'Cancelled for the people booked, each told once and paid back what their place cost:'**
+  /// **'Cancelled for the people booked, each paid back what their place cost:'**
   String get sessionPlannerBookedCalledOffBody;
 
   /// #3636 the planner: the booked class is cancelled for its people, who are paid back and told
@@ -60531,8 +60525,14 @@ abstract class AppLocalizations {
   /// #3636 the planner: after Publish, the booked dates moved with their people
   ///
   /// In en, this message translates to:
-  /// **'Moved with the people booked, each told once:'**
+  /// **'Moved with the people booked, who keep their place:'**
   String get sessionPlannerBookedMovedBody;
+
+  /// #3636 the planner: after Publish, with the session notices off, the people moved or called off were not told
+  ///
+  /// In en, this message translates to:
+  /// **'Members are not notified: notices are off.'**
+  String get sessionPlannerBookedNotNotified;
 
   /// #3636 the planner: the question a change to a booked class asks
   ///

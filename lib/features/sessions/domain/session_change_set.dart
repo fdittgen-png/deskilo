@@ -204,7 +204,13 @@ typedef KeptSession = ({String sessionId, DateTime startsAt, String serviceId});
 /// people and called off for them (1168), each in the order they start.
 @immutable
 class PlanPublished {
-  const PlanPublished({required this.applied, this.kept = const [], this.moved = const [], this.calledOff = const []});
+  const PlanPublished({
+    required this.applied,
+    this.kept = const [],
+    this.moved = const [],
+    this.calledOff = const [],
+    this.notified = true,
+  });
 
   /// session_change_set_publish's answer; a server before 1168 names no moved or called-off session.
   factory PlanPublished.fromJson(Object? json) {
@@ -218,6 +224,7 @@ class PlanPublished {
       kept: listed('kept'),
       moved: listed('moved'),
       calledOff: listed('called_off'),
+      notified: r.boolOr('notified', fallback: true),
     );
   }
 
@@ -225,6 +232,9 @@ class PlanPublished {
   final List<KeptSession> kept;
   final List<KeptSession> moved;
   final List<KeptSession> calledOff;
+
+  /// #3636 -- whether the people moved or called off were told: not while the session notices are off (13 Dec).
+  final bool notified;
 }
 
 /// Where a business's drafts are kept and published.

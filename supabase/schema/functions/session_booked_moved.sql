@@ -10,6 +10,9 @@ declare
   v_b public.session_bookings;
   v_count int := 0;
 begin
+  if not public.feature_effective(p_s.workspace_id, 'sessionNotices') then
+    return 0;
+  end if;
   for v_b in select * from public.session_bookings b
               where b.workspace_id = p_s.workspace_id and b.session_id = p_s.id and b.state <> 'cancelled'
               order by b.id

@@ -34521,10 +34521,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una clase retirada del horario no puede moverse con las personas inscritas: manténgala o cancélela para ellas.';
 
   @override
-  String get refusalSessionBookedNoticesOff =>
-      'Mover o cancelar una clase reservada avisa a las personas inscritas: active antes los avisos de sesión.';
-
-  @override
   String get refusalSessionBookedUnknown =>
       'Una clase reservada se mantiene, se mueve o se cancela: elija una de las tres respuestas.';
 
@@ -38300,7 +38296,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionPlannerBookedCalledOffBody =>
-      'Canceladas para las personas inscritas, avisadas una vez y reembolsadas de lo que costó su plaza:';
+      'Canceladas para las personas inscritas, reembolsadas de lo que costó su plaza:';
 
   @override
   String get sessionPlannerBookedCancel =>
@@ -38314,7 +38310,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionPlannerBookedMovedBody =>
-      'Movidas con las personas inscritas, avisadas una vez cada una:';
+      'Movidas con las personas inscritas, que conservan su plaza:';
+
+  @override
+  String get sessionPlannerBookedNotNotified =>
+      'Los miembros no reciben aviso: los avisos están desactivados.';
 
   @override
   String get sessionPlannerBookedQuestion =>

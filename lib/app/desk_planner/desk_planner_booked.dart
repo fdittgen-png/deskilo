@@ -4,8 +4,8 @@
 // booked carries what becomes of them: kept as it was, moved with the change (the people keep their place and are told),
 // or cancelled (the people are let go, paid back and told). The answer is kept on that change in the draft and sent at
 // Publish, all or none. A change that takes the class off the timetable is kept or cancelled, never moved. Moving and
-// cancelling tell the people booked, so they are offered only while the session notices are on; otherwise the class is
-// kept, and the publication lists it.
+// cancelling always work (decision of 13 Dec); with the session notices off nobody is told, and the list after Publish
+// says the members are not notified.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,9 +15,6 @@ import '../../core/ui/form_choice_controls.dart';
 import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
-import '../../features/workspace/domain/workspace_feature.dart';
-import '../../features/workspace/providers/workspace_providers.dart'
-    show enabledFeaturesSyncProvider;
 import '../../l10n/app_localizations.dart';
 import 'desk_planner_edits.dart' show PlannerEdits;
 
@@ -36,11 +33,6 @@ bool plannerTouchesBooked(PlanChange change, List<PlannedSession> sessions) =>
       ),
       EntryPlanned() => false,
     };
-
-/// Whether the people booked may be moved or cancelled: they are told, so only with the session notices on.
-bool plannerMayTellBooked(WidgetRef ref) => ref
-    .watch(enabledFeaturesSyncProvider)
-    .contains(WorkspaceFeature.sessionNotices);
 
 /// The words of [answer].
 String bookedAnswerWords(AppLocalizations l10n, BookedAnswer answer) =>

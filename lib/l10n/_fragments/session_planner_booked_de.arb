@@ -6,9 +6,9 @@
   "sessionPlannerBookedMove": "Mit den Gebuchten verlegen",
   "sessionPlannerBookedCancel": "Für die Gebuchten absagen",
   "sessionPlannerBookedTitle": "Die gebuchten Kurse",
-  "sessionPlannerBookedMovedBody": "Mit den Gebuchten verlegt, jede Person einmal benachrichtigt:",
-  "sessionPlannerBookedCalledOffBody": "Für die Gebuchten abgesagt, jede Person einmal benachrichtigt und mit dem erstattet, was ihr Platz gekostet hat:",
+  "sessionPlannerBookedMovedBody": "Mit den Gebuchten verlegt, die ihren Platz behalten:",
+  "sessionPlannerBookedCalledOffBody": "Für die Gebuchten abgesagt, jede Person mit dem erstattet, was ihr Platz gekostet hat:",
   "refusalSessionBookedMoveRemoved": "Ein aus dem Stundenplan genommener Kurs kann nicht mit den Gebuchten verlegt werden: Lassen Sie ihn bestehen oder sagen Sie ihn für sie ab.",
-  "refusalSessionBookedNoticesOff": "Wer einen gebuchten Kurs verlegt oder absagt, benachrichtigt die Gebuchten: Schalten Sie zuerst die Hinweise zu Einheiten ein.",
-  "refusalSessionBookedUnknown": "Ein gebuchter Kurs wird beibehalten, verlegt oder abgesagt: Wählen Sie eine der drei Antworten."
+  "refusalSessionBookedUnknown": "Ein gebuchter Kurs wird beibehalten, verlegt oder abgesagt: Wählen Sie eine der drei Antworten.",
+  "sessionPlannerBookedNotNotified": "Die Mitglieder werden nicht benachrichtigt: Die Hinweise sind ausgeschaltet."
 }

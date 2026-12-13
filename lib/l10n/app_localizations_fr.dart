@@ -34668,10 +34668,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un cours retiré du planning ne peut pas être déplacé avec les personnes inscrites : gardez-le ou annulez-le pour elles.';
 
   @override
-  String get refusalSessionBookedNoticesOff =>
-      'Déplacer ou annuler un cours réservé prévient les personnes inscrites : activez d’abord les avis de séance.';
-
-  @override
   String get refusalSessionBookedUnknown =>
       'Un cours réservé est gardé, déplacé ou annulé : choisissez l’une des trois réponses.';
 
@@ -38466,7 +38462,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionPlannerBookedCalledOffBody =>
-      'Annulés pour les personnes inscrites, chacune prévenue une fois et remboursée de ce que sa place a coûté :';
+      'Annulés pour les personnes inscrites, chacune remboursée de ce que sa place a coûté :';
 
   @override
   String get sessionPlannerBookedCancel =>
@@ -38481,7 +38477,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionPlannerBookedMovedBody =>
-      'Déplacés avec les personnes inscrites, chacune prévenue une fois :';
+      'Déplacés avec les personnes inscrites, qui gardent leur place :';
+
+  @override
+  String get sessionPlannerBookedNotNotified =>
+      'Les membres ne sont pas prévenus : les avis sont désactivés.';
 
   @override
   String get sessionPlannerBookedQuestion =>

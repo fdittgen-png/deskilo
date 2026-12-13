@@ -34562,10 +34562,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una lezione tolta dall’orario non può essere spostata con le persone iscritte: lasciatela o annullatela per loro.';
 
   @override
-  String get refusalSessionBookedNoticesOff =>
-      'Spostare o annullare una lezione prenotata avvisa le persone iscritte: attivate prima gli avvisi di sessione.';
-
-  @override
   String get refusalSessionBookedUnknown =>
       'Una lezione prenotata si lascia, si sposta o si annulla: scegliete una delle tre risposte.';
 
@@ -38348,7 +38344,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionPlannerBookedCalledOffBody =>
-      'Annullate per le persone iscritte, ciascuna avvisata una volta e rimborsata di quanto le è costato il posto:';
+      'Annullate per le persone iscritte, ciascuna rimborsata di quanto le è costato il posto:';
 
   @override
   String get sessionPlannerBookedCancel => 'Annullarla per le persone iscritte';
@@ -38361,7 +38357,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionPlannerBookedMovedBody =>
-      'Spostate con le persone iscritte, ciascuna avvisata una volta:';
+      'Spostate con le persone iscritte, che mantengono il loro posto:';
+
+  @override
+  String get sessionPlannerBookedNotNotified =>
+      'I membri non vengono avvisati: gli avvisi sono disattivati.';
 
   @override
   String get sessionPlannerBookedQuestion =>

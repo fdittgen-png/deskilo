@@ -22,6 +22,7 @@ Future<void> showKeptSessions(
   required PlanChangeWords words,
   List<KeptSession> moved = const [],
   List<KeptSession> calledOff = const [],
+  bool notified = true,
 }) async {
   if (kept.isEmpty && moved.isEmpty && calledOff.isEmpty) return;
   Iterable<Widget> listed(List<KeptSession> sessions, String prefix, IconData icon) => [
@@ -44,6 +45,13 @@ Future<void> showKeptSessions(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // #3636 -- with the session notices off, nobody was told
+          if (!notified)
+            Text(
+              l10n.sessionPlannerBookedNotNotified,
+              key: const ValueKey('planner-not-notified'),
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
           if (kept.isNotEmpty) ...[
             Text(l10n.sessionPlannerKeptBody),
             ...listed(kept, 'planner-kept', Icons.event_busy_outlined),

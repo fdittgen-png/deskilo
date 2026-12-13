@@ -81,7 +81,9 @@ begin
     -- a session a later change called off or moved is named there, not as kept
     'kept', public.session_publish_list(array(select unnest(v_kept) except select unnest(v_moved || v_called_off))),
     'moved', public.session_publish_list(array(select unnest(v_moved) except select unnest(v_called_off))),
-    'called_off', public.session_publish_list(v_called_off));
+    'called_off', public.session_publish_list(v_called_off),
+    -- whether the people moved or called off were told: not while the session notices are off
+    'notified', public.feature_effective(p_workspace_id, 'sessionNotices'));
   update public.session_change_sets
      set state = 'published', published_at = now(), published_request_id = p_request_id, publish_outcome = v_outcome,
          revision = revision + 1

@@ -13,9 +13,13 @@ import '../domain/session_timetable.dart';
 import 'in_memory_session_timetable.dart';
 
 class InMemorySessionChangeSets implements SessionChangeSetPort {
-  InMemorySessionChangeSets(this._timetable);
+  InMemorySessionChangeSets(this._timetable, {bool Function(String workspaceId)? notifies})
+    : _notifies = notifies ?? ((_) => true);
 
   final InMemorySessionTimetable _timetable;
+
+  /// #3636 -- whether a business tells the people it moves or calls off (its session notices on).
+  final bool Function(String workspaceId) _notifies;
   final Map<String, SessionChangeSet> _drafts = {};
 
   /// The answer to each request already answered.
@@ -97,6 +101,7 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
       kept: ordered(kept.values.where((k) => !moved.containsKey(k.sessionId) && !calledOff.containsKey(k.sessionId))),
       moved: ordered(moved.values.where((k) => !calledOff.containsKey(k.sessionId))),
       calledOff: ordered(calledOff.values),
+      notified: _notifies(workspaceId),
     );
   }
 

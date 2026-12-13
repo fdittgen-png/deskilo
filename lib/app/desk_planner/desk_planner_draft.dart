@@ -100,7 +100,6 @@ class PlannerDraftPanel extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final changes = draft?.changes ?? const <PlanChange>[];
-    final mayTell = plannerMayTellBooked(ref);
     final copyButton = OutlinedButton.icon(
       key: const ValueKey('planner-copy-week'),
       icon: const Icon(Icons.copy_all_outlined),
@@ -173,7 +172,7 @@ class PlannerDraftPanel extends ConsumerWidget {
                       },
                     ),
                   ),
-                  if (mayTell && plannerTouchesBooked(change, sessions))
+                  if (plannerTouchesBooked(change, sessions))
                     PlannerBookedQuestion(workspaceId: workspaceId, position: i, change: change),
                 ],
               ],

@@ -17,10 +17,11 @@
 --     session_entitlement_give_back, which gives a use back only while it is used), and each person is told once
 --     (`session_called_off`, its occasion the session). The session itself follows the change: off the timetable, or at
 --     its new time without them.
---   Move and cancel are refused while the session notices are off (DKO06 notices_off): nobody booked is moved or
---   cancelled without being told. A replayed publication answers the first one and writes nothing more; a refused one
---   applies nothing, so nobody is told and nothing comes back.
--- Refusals: DKO01 booked_unknown an answer other than keep, move or cancel; DKO06 notices_off, booked_move_removed.
+--   Move and cancel always work (decision of 13 Dec): with the session notices off they are applied all the same (the
+--   places kept, or the bookings cancelled and paid back once) and no notice is queued; the publication's answer says
+--   so (`notified` false), and the planner says the members are not notified. A replayed publication answers the first
+--   one and writes nothing more; a refused one applies nothing, so nobody is told and nothing comes back.
+-- Refusals: DKO01 booked_unknown an answer other than keep, move or cancel; DKO06 booked_move_removed.
 
 -- ── 1. the notice kind and its event type ───────────────────────────────────────────────────────────────────────────
 -- audience: the person told, and whoever manages the services (as session_notices since 1078)
@@ -94,12 +95,14 @@ create unique index events_session_notice_once on public.events ((payload ->> 'n
 
 -- ── 2. what is told to the people booked ────────────────────────────────────────────────────────────────────────────
 -- [p_s] called off for the people holding a place in it: each booking cancelled, what paid for it given back (once: a
--- use comes back only while it is used), each person told once. The caller holds the session's entry lock.
+-- use comes back only while it is used), each person told once while the session notices are on. The caller holds the
+-- session's entry lock.
 create or replace function public.session_booked_call_off(p_s public.sessions)
 returns int language plpgsql volatile security definer set search_path = public as $fn$
 declare
   v_b public.session_bookings;
   v_count int := 0;
+  v_tell boolean := public.feature_effective(p_s.workspace_id, 'sessionNotices');
 begin
   for v_b in select * from public.session_bookings b
               where b.workspace_id = p_s.workspace_id and b.session_id = p_s.id and b.state <> 'cancelled'
@@ -110,8 +113,10 @@ begin
            cancelled_at = now(), cancelled_late = false
      where id = v_b.id;
     perform public.session_entitlement_give_back(p_s.workspace_id, v_b.id);
-    -- the booking as it was: the notice says whether what paid for it comes back
-    perform public.session_notice(v_b, 'session_called_off', p_s.id::text);
+    -- the booking as it was: the notice says whether what paid for it comes back; none with the notices off
+    if v_tell then
+      perform public.session_notice(v_b, 'session_called_off', p_s.id::text);
+    end if;
     v_count := v_count + 1;
   end loop;
   return v_count;
@@ -119,13 +124,17 @@ end;
 $fn$;
 revoke execute on function public.session_booked_call_off(public.sessions) from public, anon, authenticated;
 
--- [p_s] moved (as it now stands): each person holding a place in it keeps it and is told once for this revision.
+-- [p_s] moved (as it now stands): each person holding a place in it keeps it and is told once for this revision, while
+-- the session notices are on.
 create or replace function public.session_booked_moved(p_s public.sessions)
 returns int language plpgsql volatile security definer set search_path = public as $fn$
 declare
   v_b public.session_bookings;
   v_count int := 0;
 begin
+  if not public.feature_effective(p_s.workspace_id, 'sessionNotices') then
+    return 0;
+  end if;
   for v_b in select * from public.session_bookings b
               where b.workspace_id = p_s.workspace_id and b.session_id = p_s.id and b.state <> 'cancelled'
               order by b.id
@@ -324,14 +333,10 @@ begin
                               'public.session_exception_save(uuid,uuid,integer,date,jsonb,text)'] loop
     v := pg_temp.anchor_replace(pg_get_functiondef(v_fn::regprocedure),
       E'  if coalesce(p_booked, ''keep'') <> ''keep'' then\n    raise exception ''moving or cancelling booked sessions comes with their notices'' using errcode = ''DKO06'';\n  end if;',
-      E'  -- #3636 what becomes of the booked sessions the change touches: keep, move with it, or cancel; the people booked\n'
-      || E'  -- are told of a move or a cancel, so neither is done while the session notices are off\n'
+      E'  -- #3636 what becomes of the booked sessions the change touches: keep, move with it, or cancel (the people booked\n'
+      || E'  -- are told while the session notices are on)\n'
       || E'  if coalesce(p_booked, ''keep'') not in (''keep'', ''move'', ''cancel'') then\n'
       || E'    raise exception ''a booked session is kept, moved or cancelled'' using errcode = ''DKO01'', detail = ''booked_unknown'';\n'
-      || E'  end if;\n'
-      || E'  if coalesce(p_booked, ''keep'') <> ''keep'' and not public.feature_effective(p_workspace_id, ''sessionNotices'') then\n'
-      || E'    raise exception ''moving or cancelling booked sessions comes with their notices'' using errcode = ''DKO06'',\n'
-      || E'          detail = ''notices_off'';\n'
       || E'  end if;');
     if v is null then
       raise exception '% refuses p_booked elsewhere than expected', v_fn using errcode = 'P0001';
@@ -372,7 +377,7 @@ revoke execute on function public.session_change_item_check(jsonb, int) from pub
 -- The draft applied whole or not at all, once per request; each change sends what becomes of the booked sessions it
 -- touches. The answer names the changes applied, the booked sessions kept as they were, those moved with their people
 -- and those called off for them, each once, in the order they start; a replay answers the same.
--- restates 1131: 14 of 86 lines change
+-- restates 1131: 16 of 88 lines change
 create or replace function public.session_change_set_publish(
   p_workspace_id uuid, p_set_id uuid, p_expected_revision int, p_request_id uuid)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
@@ -451,7 +456,9 @@ begin
     -- a session a later change called off or moved is named there, not as kept
     'kept', public.session_publish_list(array(select unnest(v_kept) except select unnest(v_moved || v_called_off))),
     'moved', public.session_publish_list(array(select unnest(v_moved) except select unnest(v_called_off))),
-    'called_off', public.session_publish_list(v_called_off));
+    'called_off', public.session_publish_list(v_called_off),
+    -- whether the people moved or called off were told: not while the session notices are off
+    'notified', public.feature_effective(p_workspace_id, 'sessionNotices'));
   update public.session_change_sets
      set state = 'published', published_at = now(), published_request_id = p_request_id, publish_outcome = v_outcome,
          revision = revision + 1

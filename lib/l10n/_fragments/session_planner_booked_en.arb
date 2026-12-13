@@ -27,11 +27,11 @@
   "@sessionPlannerBookedTitle": {
     "description": "#3636 the planner: after Publish, the title of what became of the booked classes"
   },
-  "sessionPlannerBookedMovedBody": "Moved with the people booked, each told once:",
+  "sessionPlannerBookedMovedBody": "Moved with the people booked, who keep their place:",
   "@sessionPlannerBookedMovedBody": {
     "description": "#3636 the planner: after Publish, the booked dates moved with their people"
   },
-  "sessionPlannerBookedCalledOffBody": "Cancelled for the people booked, each told once and paid back what their place cost:",
+  "sessionPlannerBookedCalledOffBody": "Cancelled for the people booked, each paid back what their place cost:",
   "@sessionPlannerBookedCalledOffBody": {
     "description": "#3636 the planner: after Publish, the booked dates cancelled for their people"
   },
@@ -39,12 +39,12 @@
   "@refusalSessionBookedMoveRemoved": {
     "description": "#3636 a refusal of the planner: a class taken off the timetable cannot move with its people"
   },
-  "refusalSessionBookedNoticesOff": "Moving or cancelling a booked class tells the people booked: turn on the session notices first.",
-  "@refusalSessionBookedNoticesOff": {
-    "description": "#3636 a refusal of the planner: moving or cancelling a booked class needs the session notices"
-  },
   "refusalSessionBookedUnknown": "A booked class is kept, moved or cancelled: choose one of the three.",
   "@refusalSessionBookedUnknown": {
     "description": "#3636 a refusal of the planner: an answer for a booked class this server does not know"
+  },
+  "sessionPlannerBookedNotNotified": "Members are not notified: notices are off.",
+  "@sessionPlannerBookedNotNotified": {
+    "description": "#3636 the planner: after Publish, with the session notices off, the people moved or called off were not told"
   }
 }

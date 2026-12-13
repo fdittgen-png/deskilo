@@ -1,14 +1,15 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #3636 (1168, studio S7): what a published change does to a class somebody booked. Each change of the draft carries its
--- answer (`booked`): keep, move with the change, or cancel. Move and cancel are refused while the session notices are off,
--- and an answer other than the three is refused when the draft is saved. A publication refused at a later change applies
+-- answer (`booked`): keep, move with the change, or cancel. Move and cancel always work: with the session notices off a
+-- cancelled date lets its people go all the same, queues no notice and says nobody was notified; an answer other than
+-- the three is refused when the draft is saved. A publication refused at a later change applies
 -- nothing: nobody is cancelled, told or paid back. Published: a cancelled date lets every person booked go, gives back
 -- what paid for each booking once and tells each person once; a moved date keeps its people and tells each once. The
 -- same request again answers the same publication and writes nothing more (a retry after a lost answer); giving back a
 -- second time gives nothing. The job sends each notice as one account entry, once. A class taken off the timetable
 -- cannot move with its people; a change without an answer keeps the booked class as it was. Rolled back.
 begin;
-select plan(26);
+select plan(30);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003637' || lpad(n::text, 4, '0'))::uuid;
@@ -66,7 +67,7 @@ $setup$;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'planner3636-' || n || '@example.test',
-       '', now(), now(), now() from generate_series(1, 5) n;
+       '', now(), now(), now() from generate_series(1, 6) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags) values
   (pg_temp.u(101), 'Studio booked', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
    '{"services": true, "sessions": true, "sessionNotices": false}');
@@ -75,7 +76,8 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
   (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active', '2026-01-01'),
   (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), false, false, 'active', '2026-01-01'),
   (pg_temp.u(204), pg_temp.u(101), pg_temp.u(4), false, false, 'active', '2026-01-01'),
-  (pg_temp.u(205), pg_temp.u(101), pg_temp.u(5), false, false, 'active', '2026-01-01');
+  (pg_temp.u(205), pg_temp.u(101), pg_temp.u(5), false, false, 'active', '2026-01-01'),
+  (pg_temp.u(206), pg_temp.u(101), pg_temp.u(6), false, false, 'active', '2026-01-01');
 insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery) values
   (pg_temp.u(301), pg_temp.u(101), 'Yoga', 1500, 60, 'class', 12, 'on_site');
 insert into public.session_rooms (id, workspace_id, name, kind, capacity) values
@@ -89,12 +91,13 @@ insert into public.session_timetable_entries (id, workspace_id, service_id, prac
 select pg_temp.u(701), pg_temp.u(101), pg_temp.u(301), pg_temp.u(501), pg_temp.u(401), extract(isodow from pg_temp.d())::int,
        '10:00', 60, 12, pg_temp.d(), pg_temp.d() + 21;
 do $gen$ begin perform public.session_generate(pg_temp.u(701), public.session_horizon(pg_temp.u(101))); end $gen$;
--- 202 and 203 booked the first date (202 with a pass of five), 204 the second, 205 the third
+-- 202 and 203 booked the first date (202 with a pass of five), 204 the second, 205 the third, 206 the fourth
 insert into public.session_bookings (id, workspace_id, session_id, member_id, state) values
   (pg_temp.u(602), pg_temp.u(101), pg_temp.session_on(pg_temp.d()), pg_temp.u(202), 'booked'),
   (pg_temp.u(603), pg_temp.u(101), pg_temp.session_on(pg_temp.d()), pg_temp.u(203), 'booked'),
   (pg_temp.u(604), pg_temp.u(101), pg_temp.session_on(pg_temp.d() + 7), pg_temp.u(204), 'booked'),
-  (pg_temp.u(605), pg_temp.u(101), pg_temp.session_on(pg_temp.d() + 14), pg_temp.u(205), 'booked');
+  (pg_temp.u(605), pg_temp.u(101), pg_temp.session_on(pg_temp.d() + 14), pg_temp.u(205), 'booked'),
+  (pg_temp.u(606), pg_temp.u(101), pg_temp.session_on(pg_temp.d() + 21), pg_temp.u(206), 'booked');
 insert into public.session_entitlement_products (id, workspace_id, kind, name, sessions, validity_days, price_minor, currency)
 values (pg_temp.u(801), pg_temp.u(101), 'session_pass', 'Five classes', 5, 90, 6000, 'EUR');
 insert into public.session_entitlements (id, workspace_id, member_id, product_id, product, sessions_left, valid_from, state,
@@ -105,9 +108,15 @@ insert into public.session_entitlement_uses (id, workspace_id, entitlement_id, b
 values (pg_temp.u(803), pg_temp.u(101), pg_temp.u(802), pg_temp.u(602), pg_temp.d());
 update public.session_bookings set paid_kind = 'session_entitlement', paid_ref = pg_temp.u(803) where id = pg_temp.u(602);
 
--- ── nobody booked is moved or cancelled without being told ─────────────────────────────────────────────────────────
-select is(pg_temp.publish(jsonb_build_array(pg_temp.dated(pg_temp.d(), '{"kind": "cancelled"}', 'cancel')), 901),
-          'ERR DKO06 notices_off @item:1', 'with the notices off, a cancel of a booked class is refused');
+-- ── with the notices off, a cancel is applied and nobody is told ───────────────────────────────────────────────────
+create temp table quiet as
+select pg_temp.publish(jsonb_build_array(pg_temp.dated(pg_temp.d() + 21, '{"kind": "cancelled"}', 'cancel')), 901)::jsonb r;
+grant select on quiet to authenticated;
+select is((select r -> 'called_off' -> 0 ->> 'session_id' from quiet), pg_temp.session_on(pg_temp.d() + 21)::text,
+          'with the notices off, the booked date is cancelled all the same');
+select is(pg_temp.booking(206), 'cancelled', 'its person is let go');
+select is(pg_temp.notices(206, 'session_called_off'), 'none', 'and no notice is queued');
+select is((select r ->> 'notified' from quiet), 'false', 'the publication says nobody was notified');
 update public.workspaces set feature_flags = feature_flags || '{"sessionNotices": true}' where id = pg_temp.u(101);
 select is(pg_temp.run_as(1, format($s$select public.session_change_set_save(pg_temp.u(101), null, null, 'x', %L::jsonb)::text$s$,
             jsonb_build_array(pg_temp.dated(pg_temp.d(), '{"kind": "cancelled"}', 'drop')))),
@@ -135,6 +144,7 @@ select is((select r -> 'called_off' -> 0 ->> 'session_id' from published), pg_te
 select is((select r -> 'moved' -> 0 ->> 'session_id' from published), pg_temp.session_on(pg_temp.d() + 7)::text,
           'and the class it moved with its people');
 select is((select r -> 'kept' from published), '[]'::jsonb, 'and keeps none as it was');
+select is((select r ->> 'notified' from published), 'true', 'with the notices on, the people were notified');
 select is(pg_temp.booking(202) || '/' || pg_temp.booking(203) || '/' || pg_temp.booking(204), 'cancelled/cancelled/booked',
           'the people of the cancelled date are let go; the moved date keeps its person');
 select is((select state from public.sessions where id = pg_temp.session_on(pg_temp.d())), 'cancelled', 'the date is off');

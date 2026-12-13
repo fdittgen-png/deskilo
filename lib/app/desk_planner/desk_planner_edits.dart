@@ -170,7 +170,7 @@ abstract final class PlannerEdits {
       // #3636 -- the booked dates it kept as they were, named
       if (ref.read(readyWorkspaceContextProvider)?.calendar case final calendar?) {
         await showKeptSessions(context, kept: published.kept, moved: published.moved, calledOff: published.calledOff,
-            calendar: calendar, words: words);
+            notified: published.notified, calendar: calendar, words: words);
       }
       return;
     }
@@ -280,8 +280,8 @@ class PlannerEditor {
     final l10n = context.l10n;
     final place = week.rooms.where((r) => r.id == session.roomId).firstOrNull?.place;
     final canReserve = ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.placeBooking);
-    // #3636 -- a booked date asks what becomes of its people, while they can be told
-    final asksBooked = session.booked > 0 && ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionNotices);
+    // #3636 -- a booked date asks what becomes of its people
+    final asksBooked = session.booked > 0;
     final router = GoRouter.of(context);
     final form = _DateForm.of(session, week);
     final day = businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(form.day);

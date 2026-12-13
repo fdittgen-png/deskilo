@@ -34266,10 +34266,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'A class taken off the timetable cannot move with the people booked: keep it or cancel it for them.';
 
   @override
-  String get refusalSessionBookedNoticesOff =>
-      'Moving or cancelling a booked class tells the people booked: turn on the session notices first.';
-
-  @override
   String get refusalSessionBookedUnknown =>
       'A booked class is kept, moved or cancelled: choose one of the three.';
 
@@ -38011,7 +38007,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionPlannerBookedCalledOffBody =>
-      'Cancelled for the people booked, each told once and paid back what their place cost:';
+      'Cancelled for the people booked, each paid back what their place cost:';
 
   @override
   String get sessionPlannerBookedCancel => 'Cancel it for the people booked';
@@ -38024,7 +38020,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionPlannerBookedMovedBody =>
-      'Moved with the people booked, each told once:';
+      'Moved with the people booked, who keep their place:';
+
+  @override
+  String get sessionPlannerBookedNotNotified =>
+      'Members are not notified: notices are off.';
 
   @override
   String get sessionPlannerBookedQuestion =>

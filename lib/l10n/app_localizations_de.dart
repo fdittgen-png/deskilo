@@ -34623,10 +34623,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein aus dem Stundenplan genommener Kurs kann nicht mit den Gebuchten verlegt werden: Lassen Sie ihn bestehen oder sagen Sie ihn für sie ab.';
 
   @override
-  String get refusalSessionBookedNoticesOff =>
-      'Wer einen gebuchten Kurs verlegt oder absagt, benachrichtigt die Gebuchten: Schalten Sie zuerst die Hinweise zu Einheiten ein.';
-
-  @override
   String get refusalSessionBookedUnknown =>
       'Ein gebuchter Kurs wird beibehalten, verlegt oder abgesagt: Wählen Sie eine der drei Antworten.';
 
@@ -38414,7 +38410,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionPlannerBookedCalledOffBody =>
-      'Für die Gebuchten abgesagt, jede Person einmal benachrichtigt und mit dem erstattet, was ihr Platz gekostet hat:';
+      'Für die Gebuchten abgesagt, jede Person mit dem erstattet, was ihr Platz gekostet hat:';
 
   @override
   String get sessionPlannerBookedCancel => 'Für die Gebuchten absagen';
@@ -38427,7 +38423,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionPlannerBookedMovedBody =>
-      'Mit den Gebuchten verlegt, jede Person einmal benachrichtigt:';
+      'Mit den Gebuchten verlegt, die ihren Platz behalten:';
+
+  @override
+  String get sessionPlannerBookedNotNotified =>
+      'Die Mitglieder werden nicht benachrichtigt: Die Hinweise sind ausgeschaltet.';
 
   @override
   String get sessionPlannerBookedQuestion =>

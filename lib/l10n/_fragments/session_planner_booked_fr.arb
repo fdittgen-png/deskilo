@@ -6,9 +6,9 @@
   "sessionPlannerBookedMove": "Le déplacer avec les personnes inscrites",
   "sessionPlannerBookedCancel": "L’annuler pour les personnes inscrites",
   "sessionPlannerBookedTitle": "Les cours réservés",
-  "sessionPlannerBookedMovedBody": "Déplacés avec les personnes inscrites, chacune prévenue une fois :",
-  "sessionPlannerBookedCalledOffBody": "Annulés pour les personnes inscrites, chacune prévenue une fois et remboursée de ce que sa place a coûté :",
+  "sessionPlannerBookedMovedBody": "Déplacés avec les personnes inscrites, qui gardent leur place :",
+  "sessionPlannerBookedCalledOffBody": "Annulés pour les personnes inscrites, chacune remboursée de ce que sa place a coûté :",
   "refusalSessionBookedMoveRemoved": "Un cours retiré du planning ne peut pas être déplacé avec les personnes inscrites : gardez-le ou annulez-le pour elles.",
-  "refusalSessionBookedNoticesOff": "Déplacer ou annuler un cours réservé prévient les personnes inscrites : activez d’abord les avis de séance.",
-  "refusalSessionBookedUnknown": "Un cours réservé est gardé, déplacé ou annulé : choisissez l’une des trois réponses."
+  "refusalSessionBookedUnknown": "Un cours réservé est gardé, déplacé ou annulé : choisissez l’une des trois réponses.",
+  "sessionPlannerBookedNotNotified": "Les membres ne sont pas prévenus : les avis sont désactivés."
 }
