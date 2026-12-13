@@ -59,7 +59,7 @@ class DemoTillSeed {
               kind: 'card',
               amountMinor: gross,
               state: 'accepted',
-              providerKey: 'dk-$tender',
+              providerKey: demoCardKey(_s.tenderSeq),
               providerRef: 'journal-$tender',
             )
           : CounterBookTender(
@@ -145,7 +145,7 @@ class DemoTillSeed {
       kind: 'card',
       amountMinor: beans,
       state: 'unknown',
-      providerKey: 'dk-demo-terminal-0001',
+      providerKey: 'TRMNL2',
     );
     waiting.tenders.add(card);
     _s.offered[card.id] = waiting.revision;
