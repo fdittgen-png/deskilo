@@ -20,7 +20,6 @@ import 'lint_sources.dart';
 const _notGuardedYet = <String, String>{
   '/money/catalogue': '#4718 a read-only list by kind: use_catalogue_test renders it at phone and desk widths; joins the guards with P2b',
   '/businesses': '#4621 a card per business: businesses_summary_page_test renders it at phone and desk widths',
-  '/till/layout/:tillId': '#4448 the layout editor: its widget tests measure it at phone, tablet and desk widths; joins the guards with the till guard',
   '/app-update': '#3726 a notice with one way out, shown only when the installation refuses this app: test/app/app_floor_gate_test.dart draws it; it needs an installation floor above the app to open in a desk guard',
   '/stock/where/:itemId': '#4434 the places of an item, the road, the documents and the pieces: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
   '/stock/counts': '#4172 a list of cards: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
@@ -41,12 +40,6 @@ const _notGuardedYet = <String, String>{
   '/stock/groups': '#4361 a list of groups and a sheet: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
   '/stock/cycle-counts': '#4295 tabs of lists and a plan sheet: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
   '/stock/cycle-counts/:taskId': '#4295 a list of lines and two sheets: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
-  '/till': '#4366 a basket beside its keys and two dialogs: its widget tests measure it at phone, tablet and desk widths; joins the guards when the till has a Demo business to walk',
-  '/till/reasons': '#4514 a list of reasons and its sheet: its widget tests render it at phone and desk widths; joins the guards with the till',
-  '/till/categories': '#4530 a list of till categories and its sheet: its widget tests render it at phone and desk widths',
-  '/till/journal': '#4371 the closes of the French till journal and their archives: its widget tests render it at phone and desk widths',
-  '/till/day': '#4367 a list of closed days and a full-screen report: its widget tests measure it at phone and desk widths; joins the guards with the till',
-  '/till/receipts': '#4185 a list of receipts with its sheets: its widget tests measure it at phone and desk widths; joins the guards with the till',
   '/stock/transfers': '#4170 a list of cards: its widget tests measure it at phone and desk widths; joins the guards with the stock guard',
   // A record at its address under a guarded list.
   // The purchase orders: guarded by their own leaf.

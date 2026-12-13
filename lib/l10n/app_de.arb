@@ -28138,6 +28138,7 @@
   "tillDayDifferences": "Gesamtdifferenz der Schubladen: {amount}",
   "tillDayHelp": "Fasst die geschlossenen Sitzungen der Kassen in einem nummerierten Bericht zusammen. Zuerst muss jede Kasse geschlossen sein.",
   "tillDayItem": "{number} · {date}",
+  "tillDayLastClose": "Zuletzt abgeschlossener Tag",
   "tillDayNone": "Es wurde noch kein Tag abgeschlossen.",
   "tillDayOpen": "Tag abschließen",
   "tillDayPaidIn": "Bargeld eingelegt: {amount}",

@@ -46,6 +46,7 @@ class MasterListPage extends StatelessWidget {
     required this.title,
     required this.table,
     this.intro,
+    this.introKey,
     this.create,
     this.actions = const [],
     super.key,
@@ -56,6 +57,9 @@ class MasterListPage extends StatelessWidget {
   /// The list: a `RecordsTable`, or what stands in for it while the business is not known yet.
   final Widget table;
   final String? intro;
+
+  /// The sentence's own key, where a test or the recorder reads it.
+  final Key? introKey;
   final ListNew? create;
   final List<Widget> actions;
 
@@ -79,7 +83,7 @@ class MasterListPage extends StatelessWidget {
               alignment: AlignmentDirectional.centerStart,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: MasterListMetrics.introMaxWidth),
-                child: Text(words),
+                child: Text(words, key: introKey),
               ),
             ),
             const FormGap(),

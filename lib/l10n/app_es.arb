@@ -28138,6 +28138,7 @@
   "tillDayDifferences": "Diferencia total de los cajones: {amount}",
   "tillDayHelp": "Reúne las sesiones cerradas de las cajas en un informe numerado. Antes debe cerrarse cada caja.",
   "tillDayItem": "{number} · {date}",
+  "tillDayLastClose": "Último día cerrado",
   "tillDayNone": "Todavía no se ha cerrado ningún día.",
   "tillDayOpen": "Cerrar el día",
   "tillDayPaidIn": "Efectivo entrado: {amount}",

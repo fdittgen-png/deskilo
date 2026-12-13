@@ -78075,6 +78075,12 @@ abstract class AppLocalizations {
   /// **'{number} · {date}'**
   String tillDayItem(String number, String date);
 
+  /// #4795 slice 8: a figure tile of the day close page: the business day closed most recently, its report number below it
+  ///
+  /// In en, this message translates to:
+  /// **'Last closed day'**
+  String get tillDayLastClose;
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:

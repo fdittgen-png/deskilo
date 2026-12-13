@@ -28138,6 +28138,7 @@
   "tillDayDifferences": "Differenza totale dei cassetti: {amount}",
   "tillDayHelp": "Riunisce le sessioni chiuse delle casse in un rapporto numerato. Prima ogni cassa deve essere chiusa.",
   "tillDayItem": "{number} · {date}",
+  "tillDayLastClose": "Ultima giornata chiusa",
   "tillDayNone": "Nessuna giornata è ancora stata chiusa.",
   "tillDayOpen": "Chiudere la giornata",
   "tillDayPaidIn": "Contanti versati: {amount}",
