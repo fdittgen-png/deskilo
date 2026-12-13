@@ -21530,6 +21530,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoicingActionRemind => 'Sollecita';
 
   @override
+  String invoicingAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count fatture in attesa di verifica: quanto resta da pagare non è compreso in questi importi.',
+      one:
+          '$count fattura in attesa di verifica: quanto resta da pagare non è compreso in questi importi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingCaughtUp => 'È tutto in ordine.';
 
   @override

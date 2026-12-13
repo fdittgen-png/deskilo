@@ -21611,6 +21611,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get invoicingActionRemind => 'Relancer';
 
   @override
+  String invoicingAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count factures en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ces montants.',
+      one:
+          '$count facture en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ces montants.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingCaughtUp => 'Tout est à jour.';
 
   @override

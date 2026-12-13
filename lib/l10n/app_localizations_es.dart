@@ -21508,6 +21508,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoicingActionRemind => 'Recordar';
 
   @override
+  String invoicingAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count facturas pendientes de verificación: lo que queda por pagar no está incluido en estos importes.',
+      one:
+          '$count factura pendiente de verificación: lo que queda por pagar no está incluido en estos importes.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingCaughtUp => 'Todo está al día.';
 
   @override

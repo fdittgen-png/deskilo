@@ -21576,6 +21576,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoicingActionRemind => 'Mahnen';
 
   @override
+  String invoicingAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Rechnungen warten auf Prüfung: Was darauf noch offen ist, ist in diesen Beträgen nicht enthalten.',
+      one:
+          '$count Rechnung wartet auf Prüfung: Was darauf noch offen ist, ist in diesen Beträgen nicht enthalten.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingCaughtUp => 'Alles ist erledigt.';
 
   @override

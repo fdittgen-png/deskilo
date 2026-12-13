@@ -27986,6 +27986,15 @@
   "@invoicingActionRemind": {
     "description": "#3587 a customer line's action: share a reminder"
   },
+  "invoicingAwaitingVerification": "{count, plural, one{{count} invoice awaits verification: what it still owes is not in these amounts.} other{{count} invoices await verification: what they still owe is not in these amounts.}}",
+  "@invoicingAwaitingVerification": {
+    "description": "Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invoicingCaughtUp": "You are all caught up.",
   "@invoicingCaughtUp": {
     "description": "#3587 To do without entries"

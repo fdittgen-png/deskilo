@@ -112,7 +112,7 @@ class _DeskTable extends StatelessWidget {
           ),
       ],
       // What is open, per currency: the footer's total is the open rows.
-      amountOf: (r) => (currency: r.currency, minor: r.openMinor),
+      amountOf: (r) => r.amountUnknown ? null : (currency: r.currency, minor: r.openMinor),
       formatAmount: (c, m) => format.moneyIn(c).formatMinor(m),
       columns: [
         RecordColumn(
@@ -154,8 +154,10 @@ class _DeskTable extends StatelessWidget {
           numeric: true,
           flex: 3,
           sortKey: (r) => r.openMinor,
-          cell: (_, r) =>
-              Text(format.moneyIn(r.currency).formatMinor(r.openMinor)),
+          // #4959 -- an amount not known is said, never shown as 0.
+          cell: (_, r) => Text(r.amountUnknown
+              ? l.invoiceStatusUnverified
+              : format.moneyIn(r.currency).formatMinor(r.openMinor)),
         ),
       ],
       rowActions: (r) => [
@@ -185,7 +187,9 @@ class _DeskTable extends StatelessWidget {
       cardBuilder: (context, r) => ListTile(
         title: Text(r.customerName, overflow: TextOverflow.ellipsis),
         subtitle: Text(r.number),
-        trailing: Text(format.moneyIn(r.currency).formatMinor(r.openMinor)),
+        trailing: Text(r.amountUnknown
+            ? l.invoiceStatusUnverified
+            : format.moneyIn(r.currency).formatMinor(r.openMinor)),
       ),
     );
   }

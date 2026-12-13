@@ -33852,6 +33852,12 @@ abstract class AppLocalizations {
   /// **'Remind'**
   String get invoicingActionRemind;
 
+  /// Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice awaits verification: what it still owes is not in these amounts.} other{{count} invoices await verification: what they still owe is not in these amounts.}}'**
+  String invoicingAwaitingVerification(int count);
+
   /// #3587 To do without entries
   ///
   /// In en, this message translates to:
