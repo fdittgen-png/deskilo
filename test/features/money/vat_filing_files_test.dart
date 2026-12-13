@@ -58,6 +58,7 @@ VatDeclaration _declaration(
   DateTime end,
   List<VatDeclarationLine> lines, {
   String number = '',
+  String currency = 'EUR',
 }) => VatDeclaration(
   id: 'd1',
   workspaceId: 'ws-1',
@@ -67,7 +68,7 @@ VatDeclaration _declaration(
   lines: lines,
   totalNetCents: 0,
   totalVatCents: 0,
-  currency: 'EUR',
+  currency: currency,
   invoiceCount: 1,
   createdAt: DateTime.utc(2026, 10, 2),
   number: number,
@@ -458,7 +459,7 @@ void main() {
     );
     final money = DemoMoney()
       ..vatDeclarations.add(
-        _declaration(DateTime(2026, 9), DateTime(2026, 9, 30), _british),
+        _declaration(DateTime(2026, 9), DateTime(2026, 9, 30), _british, currency: 'GBP'),
       );
     final saved = <String, List<int>>{};
     await tester.binding.setSurfaceSize(const Size(900, 1600));

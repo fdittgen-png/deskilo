@@ -65,6 +65,10 @@ abstract class VatFilingContribution {
   /// What the host loads before calling [validate].
   Set<FilingSource> get requiredSources;
 
+  /// #4938 -- the currency the return is filed in (EUR, GBP, CHF, CAD): the host refuses a declaration in any other,
+  /// never converting it.
+  String get returnCurrency;
+
   /// The id of the label of this filing's button on the declarations screen
   /// (`elster`, `ediTva`, `mtdCsv`, `mwstXml`, `gstQstCsv`, `aeat303`,
   /// `lipeXml`); the host maps it to its words. '' says the filing has none.

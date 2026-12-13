@@ -15,4 +15,4 @@ ca_bad_business_number_refused | VatFilingFileException | businessNumber
 gb_bad_vrn_refused | VatFilingFileException | vatNumber
 zz_unsupported_refused | UnsupportedError | no filing file for ZZ
 
-problems: period,taxNumber,vatNumber,uid,businessNumber,fiscalCode,declarant,unmappedBox,negativeAmount,annualVolume,exoneratedBySii
+problems: period,taxNumber,vatNumber,uid,businessNumber,fiscalCode,declarant,unmappedBox,negativeAmount,annualVolume,exoneratedBySii,currency

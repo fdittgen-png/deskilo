@@ -35,6 +35,9 @@ class ChVatFilingContribution extends VatFilingContribution {
   Set<String> get legalIdentityFields => const {'swissLetting'};
 
   @override
+  String get returnCurrency => 'CHF'; // #4938
+
+  @override
   Set<FilingSource> get requiredSources => const {
     FilingSource.declaration,
     FilingSource.party,

@@ -92,16 +92,16 @@ String quoteLineText(AppLocalizations l10n, AppFormat format, StandaloneLine lin
           lineUnitJob => l10n.standaloneUnitJobsCount(count),
           _ => '${format.quantity(ExactQuantity.parse(line.quantity))} ${line.unitLabel}'.trim(),
         };
-  final price = line.unitPriceMinor;
+  final price = line.unitPriceMinorIn(currency);
   return l10n.quoteLineReading(quantity, price == null ? line.unitPrice : format.money(price, currency: currency));
 }
 
 
 /// #4817 -- what [line] comes to before VAT, in minor units, as entered: its quantity times its unit price (a price
 /// given with VAT included counts as entered); null while either is not a number yet.
-int? quoteLineNetMinor(StandaloneLine line) {
+int? quoteLineNetMinor(StandaloneLine line, String currency) {
   final quantity = line.quantityValue;
-  final price = line.unitPriceMinor;
+  final price = line.unitPriceMinorIn(currency);
   if (quantity == null || price == null) return null;
   return (quantity * price).round();
 }

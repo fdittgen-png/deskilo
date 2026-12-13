@@ -184,4 +184,5 @@ VatFilingFileProblem _problem(RegisterRefusal e) => switch (e.problem) {
   RegisterProblem.unmappedAmount => VatFilingFileProblem.unmappedBox,
   RegisterProblem.exoneratedByImmediateSupply =>
     VatFilingFileProblem.exoneratedBySii,
+  RegisterProblem.currency => VatFilingFileProblem.currency,
 };

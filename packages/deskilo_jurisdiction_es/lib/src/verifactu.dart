@@ -225,9 +225,10 @@ String verifactuTimestamp(DateTime d) {
       '$sign${_two(minutes ~/ 60)}:${_two(minutes % 60)}';
 }
 
-/// Minor units as the AEAT writes an amount: two decimals, '.', a leading
-/// '-' when negative.
-String _verifactuAmount(int cents) {
+/// Euro cents as the AEAT writes an amount: two decimals, '.', a leading '-' when negative (a record is in EUR only,
+/// [RegisterProblem.currency]).
+String _verifactuAmount(int cents, [String currency = 'EUR']) {
+  if (currency.trim().toUpperCase() != 'EUR') throw const RegisterRefusal(RegisterProblem.currency);
   final sign = cents < 0 ? '-' : '';
   final abs = cents.abs();
   return '$sign${abs ~/ 100}.${_two(abs % 100)}';
@@ -238,7 +239,7 @@ String _nif(String id) {
   return trimmed.startsWith('ES') ? trimmed.substring(2) : trimmed;
 }
 
-/// The record for [invoice], chained to [previousHuella].
+/// The record for [invoice], chained to [previousHuella]; EUR only (#4938, [RegisterProblem.currency]).
 ///
 /// A credit note or a replacement is an R1 rectification stated "por
 /// diferencias": its amounts carry the sign of what it changes, so a
@@ -270,8 +271,8 @@ VerifactuRecord verifactuRecordFor({
     seller.vatId.isNotEmpty ? seller.vatId : seller.legalId,
   );
   final issueDate = _verifactuDate(invoice.issuedAt);
-  final taxTotal = _verifactuAmount(tax);
-  final grandTotal = _verifactuAmount(sign * gross);
+  final taxTotal = _verifactuAmount(tax, invoice.currency);
+  final grandTotal = _verifactuAmount(sign * gross, invoice.currency);
   final stamp = verifactuTimestamp(generatedAt);
   final spanishBuyer =
       buyer.country.toUpperCase() == 'ES' && buyerId.isNotEmpty;
