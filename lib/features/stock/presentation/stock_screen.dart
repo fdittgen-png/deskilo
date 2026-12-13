@@ -17,6 +17,8 @@ import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/empty_state.dart';
+import '../../../core/ui/kit/master_list_page.dart';
+import '../../../core/ui/kit/records_table.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -27,7 +29,6 @@ import '../providers/stock_providers.dart';
 import 'stock_day.dart';
 import 'stock_first_run.dart';
 import 'stock_loss_text.dart';
-import 'stock_page_shell.dart';
 import 'stock_place_text.dart';
 import 'stock_read_failed.dart';
 import 'stock_track_find_sheet.dart';
@@ -44,61 +45,56 @@ class StockScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final view = ref.watch(stockViewProvider);
     final readsStock = _readsStock(ref.watch(myPermissionsProvider));
-    return StockPageShell(
+    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+    // #4795 slice 4 -- a Records page: what is on hand, or the movements, in a table at the desk and cards on a phone
+    return MasterListPage(
       title: tab == StockTab.onHand ? l10n.permModuleStock : l10n.stockTabMovements,
-      actions: (context, workspaceId) => [
-        // #4436 -- what carries a track ID, for whom the server lets read the stock
-        if (readsStock)
-          IconButton(
-            key: const ValueKey('stock-track-find-open'),
-            icon: const Icon(Icons.qr_code_2),
-            tooltip: l10n.stockTrackFindTitle,
-            onPressed: () => showStockTrackFindSheet(context, workspaceId: workspaceId),
+      actions: [
+        if (workspaceId != null) ...[
+          // #4436 -- what carries a track ID, for whom the server lets read the stock
+          if (readsStock)
+            IconButton(
+              key: const ValueKey('stock-track-find-open'),
+              icon: const Icon(Icons.qr_code_2),
+              tooltip: l10n.stockTrackFindTitle,
+              onPressed: () => showStockTrackFindSheet(context, workspaceId: workspaceId),
+            ),
+          StockReload(
+            key: const ValueKey('stock-reload'),
+            reads: [
+              stockOnHandWalkProvider(_filtersOf(workspaceId, view)),
+              stockMovementsWalkProvider(_filtersOf(workspaceId, view)),
+              stockItemsProvider(workspaceId),
+              stockPlacesProvider(workspaceId),
+            ],
           ),
+        ],
       ],
-      reloadKey: const ValueKey('stock-reload'),
-      reloads: (workspaceId) {
-        final filters = _filtersOf(workspaceId, view);
-        return [
-          stockOnHandWalkProvider(filters),
-          stockMovementsWalkProvider(filters),
-          stockItemsProvider(workspaceId),
-          stockPlacesProvider(workspaceId),
-        ];
-      },
-      body: (context, ref, workspaceId) => Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SegmentedButton<StockTab>(
-              key: const ValueKey('stock-tabs'),
-              showSelectedIcon: false,
-              segments: [
-                ButtonSegment(
-                  value: StockTab.onHand,
-                  label: Text(l10n.stockTabOnHand),
+      table: workspaceId == null
+          ? const LoadingView()
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SegmentedButton<StockTab>(
+                  key: const ValueKey('stock-tabs'),
+                  showSelectedIcon: false,
+                  segments: [
+                    ButtonSegment(value: StockTab.onHand, label: Text(l10n.stockTabOnHand)),
+                    ButtonSegment(value: StockTab.movements, label: Text(l10n.stockTabMovements)),
+                  ],
+                  selected: {tab},
+                  onSelectionChanged: (s) => context.go(s.first == StockTab.movements ? '/stock/movements' : '/stock'),
                 ),
-                ButtonSegment(
-                  value: StockTab.movements,
-                  label: Text(l10n.stockTabMovements),
+                const SizedBox(height: AppSpacing.md),
+                _Filters(workspaceId: workspaceId, view: view),
+                const SizedBox(height: AppSpacing.md),
+                Expanded(
+                  child: tab == StockTab.onHand
+                      ? _OnHandList(workspaceId: workspaceId, view: view)
+                      : _MovementsList(workspaceId: workspaceId, view: view),
                 ),
               ],
-              selected: {tab},
-              onSelectionChanged: (s) =>
-                  context.go(s.first == StockTab.movements ? '/stock/movements' : '/stock'),
             ),
-            const SizedBox(height: AppSpacing.md),
-            _Filters(workspaceId: workspaceId, view: view),
-            const SizedBox(height: AppSpacing.md),
-            Expanded(
-              child: tab == StockTab.onHand
-                  ? _OnHandList(workspaceId: workspaceId, view: view)
-                  : _MovementsList(workspaceId: workspaceId, view: view),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -186,25 +182,39 @@ class _OnHandList extends ConsumerWidget {
     final provider = stockOnHandWalkProvider(_filtersOf(workspaceId, view));
     final addresses = stockPlaceWords(ref, l10n, workspaceId);
     final walk = ref.watch(provider);
+    final fmt = appFormatOf(context);
+    String where(StockOnHandRow row) =>
+        '${addresses[row.locationId] ?? row.locationLabel} · '
+        '${row.lotCode == null ? l10n.stockNoLot : l10n.stockLotLabel(row.lotCode!)}';
+    String quantity(StockOnHandRow row) => l10n.stockQuantityWithUnit(fmt.quantity(row.quantity), stockUnitWord(l10n, row.unit));
+    String key(StockOnHandRow row) => 'stock-onhand-${row.itemId}-${row.locationId}-${row.lotId}';
+    final strong = Theme.of(context).textTheme.titleMedium;
     return _Walk<StockOnHandRow>(
       walk: walk,
       emptyText: view.filtered ? l10n.stockEmptyFiltered : l10n.stockEmpty,
       empty: view.filtered ? null : StockFirstRun(workspaceId: workspaceId),
       onRetry: () => ref.read(provider.notifier).loadMore(first: walk.rows.isEmpty),
       onMore: () => ref.read(provider.notifier).loadMore(),
-      tile: (row) => ListTile(
-        key: ValueKey('stock-onhand-${row.itemId}-${row.locationId}-${row.lotId}'),
-        title: Text(row.itemLabel),
-        subtitle: Text(
-          '${addresses[row.locationId] ?? row.locationLabel} · '
-          '${row.lotCode == null ? l10n.stockNoLot : l10n.stockLotLabel(row.lotCode!)}',
-        ),
-        trailing: Text(
-          l10n.stockQuantityWithUnit(appFormatOf(context).quantity(row.quantity), stockUnitWord(l10n, row.unit)),
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
+      table: (rows, {required complete}) => RecordsTable<StockOnHandRow>(
+        tableId: 'stock-on-hand',
+        rows: rows,
+        complete: complete,
+        keyOf: key,
+        searchText: (row) => '${row.itemLabel} ${where(row)}',
         // #4434 -- where else the item is, and where it was on a past day
-        onTap: () => context.push(Routes.stockWhere(row.itemId, lotId: row.lotId)),
+        onOpen: (row) => context.push(Routes.stockWhere(row.itemId, lotId: row.lotId)),
+        empty: const SizedBox.shrink(),
+        columns: [
+          RecordColumn(id: 'item', label: l10n.stockColItem, flex: 3, cell: (context, row) => Text(row.itemLabel, key: ValueKey(key(row))), sortKey: (row) => row.itemLabel),
+          RecordColumn(id: 'where', label: l10n.stockColWhere, flex: 3, cell: (context, row) => Text(where(row)), sortKey: where),
+          RecordColumn(id: 'quantity', label: l10n.stockColQuantity, numeric: true, cell: (context, row) => Text(quantity(row))),
+        ],
+        cardBuilder: (context, row) => ListTile(
+          key: ValueKey(key(row)),
+          title: Text(row.itemLabel),
+          subtitle: Text(where(row)),
+          trailing: Text(quantity(row), style: strong),
+        ),
       ),
     );
   }
@@ -222,38 +232,52 @@ class _MovementsList extends ConsumerWidget {
     final provider = stockMovementsWalkProvider(_filtersOf(workspaceId, view));
     final addresses = stockPlaceWords(ref, l10n, workspaceId);
     final walk = ref.watch(provider);
-    final day = appFormatOf(context).dates(DateShape.numeric);
+    final fmt = appFormatOf(context);
+    final day = fmt.dates(DateShape.numeric);
+    String route(StockMovementRow m) =>
+        '${addresses[m.fromLocationId] ?? m.fromLocationCode} → ${addresses[m.toLocationId] ?? m.toLocationCode}';
+    String when(StockMovementRow m) => day.format(stockDayOf(ref, m.occurredAt));
+    // a loss says why it was one
+    String cause(StockMovementRow m) => m.lossCause == null ? '' : stockLossCauseText(l10n, m.lossCause!);
+    String quantity(StockMovementRow m) => l10n.stockQuantityWithUnit(fmt.quantity(m.quantity), stockUnitWord(l10n, m.unit));
+    final strong = Theme.of(context).textTheme.titleMedium;
     return _Walk<StockMovementRow>(
       walk: walk,
       emptyText: view.filtered ? l10n.stockEmptyFiltered : l10n.stockMovementsEmpty,
       onRetry: () => ref.read(provider.notifier).loadMore(first: walk.rows.isEmpty),
       onMore: () => ref.read(provider.notifier).loadMore(),
-      tile: (m) => ListTile(
-        key: ValueKey('stock-movement-${m.id}'),
-        title: Text(m.itemLabel),
-        subtitle: Text(
-          '${addresses[m.fromLocationId] ?? m.fromLocationCode} → ${addresses[m.toLocationId] ?? m.toLocationCode} · '
-          '${day.format(stockDayOf(ref, m.occurredAt))}'
-          // a loss says why it was one
-          '${m.lossCause == null ? '' : ' · ${stockLossCauseText(l10n, m.lossCause!)}'}',
+      table: (rows, {required complete}) => RecordsTable<StockMovementRow>(
+        tableId: 'stock-movements',
+        rows: rows,
+        complete: complete,
+        keyOf: (m) => m.id,
+        searchText: (m) => '${m.itemLabel} ${route(m)} ${cause(m)}',
+        onOpen: (m) => context.push(Routes.stockMovement(m.id)),
+        empty: const SizedBox.shrink(),
+        columns: [
+          RecordColumn(id: 'item', label: l10n.stockColItem, flex: 3, cell: (context, m) => Text(m.itemLabel, key: ValueKey('stock-movement-${m.id}')), sortKey: (m) => m.itemLabel),
+          RecordColumn(id: 'route', label: l10n.stockColRoute, flex: 3, cell: (context, m) => Text(route(m)), sortKey: route),
+          RecordColumn(id: 'day', label: l10n.stockColDay, flex: 2, cell: (context, m) => Text(when(m)), sortKey: (m) => m.occurredAt),
+          RecordColumn(id: 'cause', label: l10n.stockColCause, flex: 2, cell: (context, m) => Text(cause(m))),
+          RecordColumn(id: 'quantity', label: l10n.stockColQuantity, numeric: true, cell: (context, m) => Text(quantity(m))),
+        ],
+        cardBuilder: (context, m) => ListTile(
+          key: ValueKey('stock-movement-${m.id}'),
+          title: Text(m.itemLabel),
+          subtitle: Text('${route(m)} · ${when(m)}${m.lossCause == null ? '' : ' · ${cause(m)}'}'),
+          trailing: Text(quantity(m), style: strong),
         ),
-        trailing: Text(
-          l10n.stockQuantityWithUnit(appFormatOf(context).quantity(m.quantity), stockUnitWord(l10n, m.unit)),
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        onTap: () => context.push(Routes.stockMovement(m.id)),
       ),
     );
   }
 }
 
-/// A walk's rows with its states: loading, failed, empty, rows, and the next
-/// page when one follows.
+/// A walk's rows with its states: loading, failed, empty, the rows' table, and the next page when one follows.
 class _Walk<T> extends StatelessWidget {
   const _Walk({
     required this.walk,
     required this.emptyText,
-    required this.tile,
+    required this.table,
     this.empty,
     required this.onRetry,
     required this.onMore,
@@ -264,7 +288,9 @@ class _Walk<T> extends StatelessWidget {
 
   /// #4350 -- what an empty list shows instead of [emptyText] (the first-run page).
   final Widget? empty;
-  final Widget Function(T row) tile;
+
+  /// The table of the rows read so far; [complete] when no page follows.
+  final Widget Function(List<T> rows, {required bool complete}) table;
   final VoidCallback onRetry;
   final VoidCallback onMore;
 
@@ -278,24 +304,28 @@ class _Walk<T> extends StatelessWidget {
     if (walk.rows.isEmpty && walk.complete) {
       return empty ?? EmptyState(key: const ValueKey('stock-empty'), icon: Icons.inventory_2_outlined, title: emptyText);
     }
-    return ListView(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final row in walk.rows) tile(row),
+        Expanded(child: table(walk.rows, complete: walk.complete)),
         if (walk.error != null)
           Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
             child: StockReadFailed(keyName: 'stock-more', error: walk.error!, onRetry: onRetry),
           )
         else if (walk.loading)
           const Padding(
-            padding: EdgeInsets.all(AppSpacing.md),
+            padding: EdgeInsets.only(top: AppSpacing.sm),
             child: LoadingView(),
           )
         else if (walk.canLoadMore)
-          TextButton(
-            key: const ValueKey('stock-more'),
-            onPressed: onMore,
-            child: Text(l10n.portalDirectoryShowMore),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              key: const ValueKey('stock-more'),
+              onPressed: onMore,
+              child: Text(l10n.portalDirectoryShowMore),
+            ),
           ),
       ],
     );

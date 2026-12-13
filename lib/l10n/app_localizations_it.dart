@@ -43806,6 +43806,66 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockChainUnavailable => 'Un documento che non è consultabile';
 
   @override
+  String get stockColAccuracy => 'Accuratezza';
+
+  @override
+  String get stockColCause => 'Perdita';
+
+  @override
+  String get stockColCode => 'Codice';
+
+  @override
+  String get stockColCount => 'Conteggio';
+
+  @override
+  String get stockColDay => 'Data';
+
+  @override
+  String get stockColDecision => 'Decisione';
+
+  @override
+  String get stockColExpires => 'Scadenza';
+
+  @override
+  String get stockColGoods => 'Merci';
+
+  @override
+  String get stockColItem => 'Articolo';
+
+  @override
+  String get stockColLabel => 'Etichetta';
+
+  @override
+  String get stockColLastCounted => 'Ultimo conteggio';
+
+  @override
+  String get stockColLoaded => 'Caricato';
+
+  @override
+  String get stockColLot => 'Lotto o pezzo';
+
+  @override
+  String get stockColPlan => 'Cosa e quando';
+
+  @override
+  String get stockColQuantity => 'Quantità';
+
+  @override
+  String get stockColRoute => 'Tragitto';
+
+  @override
+  String get stockColSettings => 'Impostazioni';
+
+  @override
+  String get stockColState => 'Stato';
+
+  @override
+  String get stockColValue => 'Valore';
+
+  @override
+  String get stockColWhere => 'Posto e lotto';
+
+  @override
   String get stockCostLabel => 'Costo per unità';
 
   @override

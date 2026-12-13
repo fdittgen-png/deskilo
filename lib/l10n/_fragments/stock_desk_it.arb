@@ -1,0 +1,22 @@
+{
+  "stockColAccuracy": "Accuratezza",
+  "stockColCause": "Perdita",
+  "stockColCode": "Codice",
+  "stockColCount": "Conteggio",
+  "stockColDay": "Data",
+  "stockColDecision": "Decisione",
+  "stockColExpires": "Scadenza",
+  "stockColGoods": "Merci",
+  "stockColItem": "Articolo",
+  "stockColLabel": "Etichetta",
+  "stockColLastCounted": "Ultimo conteggio",
+  "stockColLoaded": "Caricato",
+  "stockColLot": "Lotto o pezzo",
+  "stockColPlan": "Cosa e quando",
+  "stockColQuantity": "Quantità",
+  "stockColRoute": "Tragitto",
+  "stockColSettings": "Impostazioni",
+  "stockColState": "Stato",
+  "stockColValue": "Valore",
+  "stockColWhere": "Posto e lotto"
+}
