@@ -17,6 +17,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/receivables.dart';
 import '../application/till_invoice_payment_plan.dart';
@@ -85,6 +86,7 @@ class _PayForm {
 }
 
 /// Opens the payment of an invoice at the till; says the receipt made once it is taken.
+@visibleForTesting
 Future<void> showTillInvoicePayment(
   BuildContext context, {
   required String workspaceId,
@@ -95,10 +97,11 @@ Future<void> showTillInvoicePayment(
 }) async {
   final form = _PayForm();
   String? said;
+  // read before the sheet opens: the sheet never acts through the page's context
+  final l10n = context.l10n;
+  final format = appFormatOf(context);
+  final money = format.moneyIn(currency);
   final done = await showScopedFormSheet(context, (ref) {
-    final l10n = context.l10n;
-    final format = appFormatOf(context);
-    final money = format.moneyIn(currency);
     return AppFormSheet(
       title: l10n.tillPayInvoiceOpen,
       submitLabel: l10n.tillPayInvoiceStart,
@@ -133,7 +136,7 @@ Future<void> showTillInvoicePayment(
       },
       builder: (context, refresh) {
         final all = ref.watch(invoicingReceivablesProvider);
-        if (all == null) return const [Center(child: CircularProgressIndicator())];
+        if (all == null) return const [LoadingView()];
         final payable = tillPayableInvoices(all, currency: currency, customerId: customerId);
         if (payable.isEmpty) return [Text(l10n.tillPayInvoiceNone, key: const ValueKey('till-pay-invoice-none'))];
         return [
@@ -154,13 +157,14 @@ Future<void> showTillInvoicePayment(
             },
           ),
           const FormGap(),
-          AppTextField(
+          AppAmountField(
             key: const ValueKey('till-pay-invoice-amount'),
             fieldKey: 'amount',
             controller: form.amount,
             label: l10n.moneyAmountLabel,
             helper: l10n.tillPayInvoiceAmountHelper,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            currency: currency,
+            allowNegative: false,
           ),
           const FormGap(),
           AppDropdownField<TillInvoiceTender>(

@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.counter_invoice_part_confirm(p_event_id uuid)
+CREATE OR REPLACE FUNCTION public.counter_invoice_part_confirm(p_event_id uuid, p_member_id uuid)
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -11,6 +11,7 @@ declare
 begin
   select * into v_event from public.events e where e.id = p_event_id for update;
   if v_event.status <> 'pending' then return; end if;
+  insert into public.event_decisions (event_id, member_id, decision) values (p_event_id, p_member_id, 'accept');
   update public.events set status = 'confirmed', decided_at = now() where id = p_event_id;
   update public.invoice_matches set status = 'confirmed' where event_id = p_event_id;
   if coalesce(v_event.payload ->> 'additional', 'false') = 'true' then

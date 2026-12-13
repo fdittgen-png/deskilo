@@ -14,7 +14,7 @@
   },
   "tillPayInvoiceRow": "{number} · {customer} · {due} due",
   "@tillPayInvoiceRow": {
-    "description": "#4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money",
+    "description": "#4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money. {number} is a reference: the receipt or invoice number as issued",
     "placeholders": {
       "number": {
         "type": "String"
@@ -41,7 +41,7 @@
   },
   "tillPayInvoiceDone": "Receipt {number}. Still due: {due}.",
   "@tillPayInvoiceDone": {
-    "description": "#4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money",
+    "description": "#4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money. {number} is a reference: the receipt or invoice number as issued",
     "placeholders": {
       "number": {
         "type": "String"
@@ -53,7 +53,7 @@
   },
   "tillPayInvoicePaid": "Receipt {number}. The invoice is paid.",
   "@tillPayInvoicePaid": {
-    "description": "#4970 the till: a customer pays an invoice already issued",
+    "description": "#4970 the till: a customer pays an invoice already issued. {number} is a reference: the receipt or invoice number as issued",
     "placeholders": {
       "number": {
         "type": "String"
@@ -62,7 +62,7 @@
   },
   "tillPayInvoiceWaits": "Receipt {number}. The payment waits for its validation.",
   "@tillPayInvoiceWaits": {
-    "description": "#4970 the till: a customer pays an invoice already issued",
+    "description": "#4970 the till: a customer pays an invoice already issued. {number} is a reference: the receipt or invoice number as issued",
     "placeholders": {
       "number": {
         "type": "String"

@@ -45,7 +45,6 @@ class _Port implements TillInvoicePaymentPort {
     required String invoiceId,
     required int amountMinor,
     required TillInvoiceTender tender,
-    int? cashGivenMinor,
   }) async {
     calls.add({'ws': workspaceId, 'req': requestId, 'session': sessionId, 'invoice': invoiceId, 'amount': amountMinor, 'tender': tender});
     if (error case final e?) throw e;

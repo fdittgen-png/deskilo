@@ -80023,7 +80023,7 @@ abstract class AppLocalizations {
   /// **'Choose the invoice.'**
   String get tillPayInvoiceChoose;
 
-  /// #4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money
+  /// #4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money. {number} is a reference: the receipt or invoice number as issued
   ///
   /// In en, this message translates to:
   /// **'Receipt {number}. Still due: {due}.'**
@@ -80047,13 +80047,13 @@ abstract class AppLocalizations {
   /// **'Pay an invoice'**
   String get tillPayInvoiceOpen;
 
-  /// #4970 the till: a customer pays an invoice already issued
+  /// #4970 the till: a customer pays an invoice already issued. {number} is a reference: the receipt or invoice number as issued
   ///
   /// In en, this message translates to:
   /// **'Receipt {number}. The invoice is paid.'**
   String tillPayInvoicePaid(String number);
 
-  /// #4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money
+  /// #4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money. {number} is a reference: the receipt or invoice number as issued
   ///
   /// In en, this message translates to:
   /// **'{number} · {customer} · {due} due'**
@@ -80071,7 +80071,7 @@ abstract class AppLocalizations {
   /// **'Paid by'**
   String get tillPayInvoiceTender;
 
-  /// #4970 the till: a customer pays an invoice already issued
+  /// #4970 the till: a customer pays an invoice already issued. {number} is a reference: the receipt or invoice number as issued
   ///
   /// In en, this message translates to:
   /// **'Receipt {number}. The payment waits for its validation.'**

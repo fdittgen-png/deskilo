@@ -6,7 +6,7 @@
 -- journalled till. The payments add nothing to the day's revenue and the drawer counts them; a reversal (with the right
 -- to pay money out, in an open session) reopens what is due and pays the cash back out. Rolled back.
 begin;
-select plan(28);
+select plan(30);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -96,7 +96,8 @@ insert into public.invoices (id, workspace_id, member_id, issuer_member_id, numb
   (pg_temp.u(306), pg_temp.u(106), pg_temp.u(206), pg_temp.u(206), 'FR-1', 'FR', '[]', 3000, 'EUR', 'O', 'FR', 'O', 'sig', null),
   (pg_temp.u(307), pg_temp.u(107), pg_temp.u(207), pg_temp.u(207), 'DE-1', 'DE', '[]', 3000, 'EUR', 'O', 'DE', 'O', 'sig', null),
   (pg_temp.u(308), pg_temp.u(108), pg_temp.u(208), pg_temp.u(208), 'J-1', 'J', '[]', 3000, 'EUR', 'O', 'J', 'O', 'sig', null),
-  (pg_temp.u(309), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-5', 'Course', '[]', 2000, 'EUR', 'C', 'Till IT', 'O', 'sig', null);
+  (pg_temp.u(309), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-5', 'Course', '[]', 2000, 'EUR', 'C', 'Till IT', 'O', 'sig', null),
+  (pg_temp.u(310), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-6', 'Course', '[]', 2000, 'EUR', 'C', 'Till IT', 'O', 'sig', null);
 -- a validation policy for invoice payments: a till payment is confirmed at once all the same
 insert into public.validation_policies (workspace_id, event_type, required_count) values (pg_temp.u(101), 'invoice_payment', 1);
 select set_config('t.till', pg_temp.till(9001, 'Till 1'), false);
@@ -109,6 +110,9 @@ select is((select kind || '/' || source_kind || '/' || source_ref || '/' || tota
             where id = pg_temp.f(current_setting('t.p1'), 'receipt_id')::uuid),
           'payment/invoice/' || pg_temp.u(301) || '/4000', 'it is a receipt of kind payment whose source is the invoice');
 select is((select status from public.invoice_matches where invoice_id = pg_temp.u(301)), 'confirmed', 'confirmed at once, a validation policy notwithstanding');
+select is((select count(*)::int from public.event_decisions d join public.invoice_match_payments jr on jr.event_id = d.event_id
+            where jr.invoice_id = pg_temp.u(301) and d.member_id = pg_temp.u(201) and d.decision = 'accept'), 1,
+          'recorded as the cashier''s decision');
 select is(pg_temp.f(pg_temp.pay(1, 101, 9101, current_setting('t.s')::uuid, pg_temp.u(301), 4000), 'replayed'), 'true', 'the same request again is a replay');
 select is((select count(*)::int from public.ledger_entries where member_id = pg_temp.u(203) and kind = 'credit'), 1, 'and credits nothing twice');
 select set_config('t.p2', pg_temp.pay(1, 101, 9102, current_setting('t.s')::uuid, pg_temp.u(301), 6000), false);
@@ -120,6 +124,9 @@ select is((select e.status from public.events e join public.invoice_match_paymen
             join public.counter_receipts r on (r.frozen #>> '{settles,ledger_id}')::uuid = jr.payment_ledger_id
            where r.id = pg_temp.f(current_setting('t.p4'), 'receipt_id')::uuid), 'pending',
           'a payment in another tender waits for the business''s validation');
+select set_config('t.p5', pg_temp.pay(3, 101, 9104, current_setting('t.s')::uuid, pg_temp.u(310), 500), false);
+select is((select status from public.invoice_matches where invoice_id = pg_temp.u(310)), 'pending',
+          'a cashier paying their own invoice waits for the business''s validation, even in cash');
 
 -- ── refusals, before a number is drawn ──
 select set_config('t.seq', pg_temp.seq(), false);
@@ -138,7 +145,7 @@ select is(pg_temp.pay(1, 108, 9210, null, pg_temp.u(308), 1000), 'ERR DKL01 {"re
 select is(pg_temp.seq(), current_setting('t.seq'), 'and no receipt number was drawn');
 
 -- ── revenue and the drawer ──
-select is(pg_temp.sexp(current_setting('t.s')::uuid), '20000', 'the drawer counts the payments: 100.00 float + 100.00 paid in cash');
+select is(pg_temp.sexp(current_setting('t.s')::uuid), '20500', 'the drawer counts the payments: 100.00 float + 105.00 paid in cash');
 select is((select count(*)::int from public.counter_journal_entries where workspace_id = pg_temp.u(108)), 0,
           'the journal holds nothing of the refused payment');
 
@@ -148,13 +155,13 @@ select is(left(pg_temp.reverse(2, 9302, current_setting('t.s')::uuid, pg_temp.f(
           'a member without the right to pay money out cannot reverse a payment');
 select is(pg_temp.f(pg_temp.reverse(1, 9303, current_setting('t.s')::uuid, pg_temp.f(current_setting('t.p3'), 'receipt_id')::uuid), 'due_after_minor'), '3000',
           'a reversal reopens what is due');
-select is(pg_temp.sexp(current_setting('t.s')::uuid), '20000', 'and pays its cash back out of the drawer');
+select is(pg_temp.sexp(current_setting('t.s')::uuid), '20500', 'and pays its cash back out of the drawer');
 select is(left(pg_temp.reverse(1, 9304, current_setting('t.s')::uuid, pg_temp.f(current_setting('t.p3'), 'receipt_id')::uuid), 9), 'ERR DKL04',
           'a payment is reversed once');
 
 -- ── no revenue: the session closes on the counted cash, and the day close counts no sale ──
 select is(pg_temp.f(pg_temp.run_as(pg_temp.u(1), format('select public.counter_session_close_v1(%L, %L, %L, %s, null::jsonb, null, 0)::text',
-  pg_temp.u(101), pg_temp.u(9401), current_setting('t.s'), 20000)), 'difference_minor'), '0', 'the session closes on the cash counted, with no difference');
+  pg_temp.u(101), pg_temp.u(9401), current_setting('t.s'), 20500)), 'difference_minor'), '0', 'the session closes on the cash counted, with no difference');
 select is(pg_temp.f(pg_temp.run_as(pg_temp.u(1), format('select public.counter_day_close_v1(%L, %L, null, %L)::text',
   pg_temp.u(101), pg_temp.u(9402), public.workspace_today(pg_temp.u(101)))), 'sales_total_minor'), '0',
   'and the day close counts no revenue from the payments');

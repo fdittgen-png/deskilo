@@ -37,7 +37,7 @@ class TillInvoicePaid {
 
 abstract interface class TillInvoicePaymentPort {
   /// Pays [amountMinor] of [invoiceId] at the till session [sessionId] (null where the business runs no till sessions),
-  /// in one [tender]; [cashGivenMinor] is the cash handed over, at least the amount.
+  /// in one [tender].
   Future<TillInvoicePaid> pay(
     String workspaceId, {
     required String requestId,
@@ -45,6 +45,5 @@ abstract interface class TillInvoicePaymentPort {
     required String invoiceId,
     required int amountMinor,
     required TillInvoiceTender tender,
-    int? cashGivenMinor,
   });
 }

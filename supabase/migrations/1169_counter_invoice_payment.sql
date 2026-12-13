@@ -8,8 +8,9 @@
 -- no lines and moves no stock, and every revenue reader (the day close, the French journal's sales totals, the period
 -- close, the German TSE amounts) counts sales only, so it adds no revenue: the invoice carries it. The drawer counts it,
 -- because the cash is in the drawer. Each partial payment is its own receipt (owner, 11 Dec: one receipt per payment),
--- and the request id stops a replay. A payment in cash is confirmed at once: the cash is taken, so the invoice shows it
--- paid; one in any other tender waits for the business's validation, as every payment does.
+-- and the request id stops a replay. A payment in cash into the drawer of an open session is confirmed at once, as the
+-- cashier's decision: the cash is taken, so the invoice shows it paid. Any other tender, a till without sessions, or a
+-- cashier paying their own invoice waits for the business's validation, as every payment does.
 --
 -- A country with a fiscal chain refuses it until its signing is built: Germany (a TSE-signed payment without a VAT split,
 -- #5016) and France (a journal entry of type payment outside the sales totals, #5017). A receipt is never left unsigned.
@@ -53,14 +54,15 @@ select o.country_code, 'settle_invoice', o.regime, o.specification, o.specificat
 
 -- ── 3. confirming a payment part at once ─────────────────────────────────
 -- What respond_to_event does when an invoice_payment event is accepted, for the part a till payment just made: the cash
--- is in the drawer, so no validation waits for it.
-create or replace function public.counter_invoice_part_confirm(p_event_id uuid)
+-- is in the drawer, so no validation waits for it. The cashier's acceptance is recorded as the decision.
+create or replace function public.counter_invoice_part_confirm(p_event_id uuid, p_member_id uuid)
 returns void language plpgsql security definer set search_path = public as $fn$
 declare
   v_event public.events;
 begin
   select * into v_event from public.events e where e.id = p_event_id for update;
   if v_event.status <> 'pending' then return; end if;
+  insert into public.event_decisions (event_id, member_id, decision) values (p_event_id, p_member_id, 'accept');
   update public.events set status = 'confirmed', decided_at = now() where id = p_event_id;
   update public.invoice_matches set status = 'confirmed' where event_id = p_event_id;
   if coalesce(v_event.payload ->> 'additional', 'false') = 'true' then
@@ -73,7 +75,7 @@ begin
   end if;
 end
 $fn$;
-revoke execute on function public.counter_invoice_part_confirm(uuid) from public, anon, authenticated;
+revoke execute on function public.counter_invoice_part_confirm(uuid, uuid) from public, anon, authenticated;
 
 -- the tenders of a till payment: cash or other, each with its amount, adding up to [p_amount] exactly
 create or replace function public.counter_payment_tenders(p_tenders jsonb, p_amount bigint)
@@ -207,9 +209,11 @@ begin
   perform public.match_invoice_part(v_actor, p_invoice_id, v_ledger,
     case when p_amount_minor = v_due then 'exact' else 'under_accepted' end, 'Till payment ' || v_number, p_amount_minor::int);
   select jr.event_id into v_event from public.invoice_match_payments jr where jr.payment_ledger_id = v_ledger;
-  -- cash is in the drawer: confirmed at once; any other tender waits for the business's validation like any payment
-  if not exists (select 1 from jsonb_array_elements(p_tenders) t where t ->> 'kind' <> 'cash') then
-    perform public.counter_invoice_part_confirm(v_event);
+  -- cash in the drawer of an open session (counted at its close) is confirmed at once, as the cashier's decision; any
+  -- other tender, a till without sessions, or a cashier paying their own invoice waits for the business's validation
+  if v_sess.id is not null and v_inv.member_id <> v_me
+     and not exists (select 1 from jsonb_array_elements(p_tenders) t where t ->> 'kind' <> 'cash') then
+    perform public.counter_invoice_part_confirm(v_event, v_me);
   end if;
   v_left := public.invoice_still_due_cents(p_invoice_id);
 
@@ -349,7 +353,7 @@ returns bigint language sql stable security definer set search_path = public as 
 $fn$;
 revoke execute on function public.counter_session_invoice_cash(uuid) from public, anon, authenticated;
 
--- written whole again (its body as 0937 left it) with the payments of invoices in the drawer
+-- restates 0937: the payments of invoices in the drawer (two lines added)
 create or replace function public.counter_session_cash(p_session_id uuid)
  returns jsonb
  language sql
@@ -381,5 +385,6 @@ as $function$
               - coalesce((select sum(e.amount_minor) from public.counter_cash_entries e where e.session_id = s.id and e.kind = 'paid_out'), 0))
     from public.counter_till_sessions s where s.id = p_session_id
 $function$;
+revoke execute on function public.counter_session_cash(uuid) from public, anon, authenticated;
 
 select public.set_deskilo_schema_version(1169);

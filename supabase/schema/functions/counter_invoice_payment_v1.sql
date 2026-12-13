@@ -83,9 +83,11 @@ begin
   perform public.match_invoice_part(v_actor, p_invoice_id, v_ledger,
     case when p_amount_minor = v_due then 'exact' else 'under_accepted' end, 'Till payment ' || v_number, p_amount_minor::int);
   select jr.event_id into v_event from public.invoice_match_payments jr where jr.payment_ledger_id = v_ledger;
-  -- cash is in the drawer: confirmed at once; any other tender waits for the business's validation like any payment
-  if not exists (select 1 from jsonb_array_elements(p_tenders) t where t ->> 'kind' <> 'cash') then
-    perform public.counter_invoice_part_confirm(v_event);
+  -- cash in the drawer of an open session (counted at its close) is confirmed at once, as the cashier's decision; any
+  -- other tender, a till without sessions, or a cashier paying their own invoice waits for the business's validation
+  if v_sess.id is not null and v_inv.member_id <> v_me
+     and not exists (select 1 from jsonb_array_elements(p_tenders) t where t ->> 'kind' <> 'cash') then
+    perform public.counter_invoice_part_confirm(v_event, v_me);
   end if;
   v_left := public.invoice_still_due_cents(p_invoice_id);
 
