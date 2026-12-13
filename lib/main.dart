@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/app.dart';
 import 'app/app_initializer.dart';
+import 'app/board_install_wiring.dart';
 import 'app/bootstrap.dart';
 import 'app/business_day_wiring.dart';
 import 'app/feature_sheets_wiring.dart';
@@ -164,7 +165,7 @@ Future<void> main() async {
         tillCustomersFromApp, counterCustomerRequiredFromApp, // #4583
         counterSettingsEditorFromApp, // #4184
         counterBookPortFromApp, // #4185
-        tillLayoutPortFromApp, tillBoardPortFromApp, deviceScopeFromApp, tillLayoutsOnFromApp, mayLayOutTillsFromApp, tillPrinterOnFromApp, tillBusinessFromApp, usbLinkHostFromApp, // #4448, #4368, #4906
+        tillLayoutPortFromApp, tillBoardPortFromApp, deviceScopeFromApp, tillLayoutsOnFromApp, mayLayOutTillsFromApp, tillPrinterOnFromApp, tillBusinessFromApp, usbLinkHostFromApp, boardInstallTargetFromApp, boardInstallerFromApp, // #4448, #4368, #4906, #4466
         businessDayFromApp, // #4426
         privateValuesFromAccount, // #2552
         eventSourceOpenersFromMoney, // #2573
