@@ -3,119 +3,40 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 import 'package:go_router/go_router.dart';
 
-import '../../../core/navigation/routes.dart';
-import '../../../core/places/place_class_span.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/time/workspace_calendar.dart';
-import '../../../core/ui/app_sheet.dart';
-import '../../../core/ui/loading_view.dart';
-import '../../plan/domain/floor_plan.dart';
-import '../../plan/domain/level.dart';
-import '../../plan/providers/floor_plan_providers.dart';
-import '../../plan/providers/plan_focus_controller.dart';
-import '../../sessions/domain/session_plan.dart';
-import '../../sessions/providers/session_providers.dart';
-import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/domain/workspace_permission.dart';
-import '../../workspace/providers/workspace_providers.dart';
-import '../domain/reservation.dart';
-import '../providers/reservation_providers.dart';
-import 'place_relationship.dart';
+import '../../core/i18n/format_controller.dart';
+import '../../core/l10n/context_l10n.dart';
+import '../../core/navigation/routes.dart';
+import '../../core/places/place_class_span.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/time/workspace_calendar.dart';
+import '../../core/ui/async_read_body.dart';
+import '../../core/ui/dropdown_field.dart';
+import '../../core/ui/loading_view.dart';
+import '../../features/plan/domain/level.dart';
+import '../../features/plan/providers/floor_plan_providers.dart';
+import '../../features/plan/providers/plan_focus_controller.dart';
+import '../../features/reservations/domain/reservation.dart';
+import '../../features/reservations/providers/reservation_providers.dart';
+import '../../features/sessions/domain/session_plan.dart';
+import '../../features/sessions/providers/session_providers.dart';
+import '../../features/workspace/domain/workspace_feature.dart';
+import '../../features/workspace/domain/workspace_permission.dart';
+import '../../features/workspace/providers/workspace_providers.dart';
+import 'resource_agenda_places.dart';
 
-class ResourceAgenda extends ConsumerWidget {
-  const ResourceAgenda(this.day, {super.key, this.compact = false, this.resource});
-  final DateTime day;
-  final bool compact;
-  final String? resource;
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final enabled = ref.watch(enabledFeaturesSyncProvider);
-    if (!enabled.contains(WorkspaceFeature.placeBooking)) {
-      return const SizedBox.shrink();
-    }
-    void open() => unawaited(showAppSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) =>
-          FractionallySizedBox(heightFactor: .82, child: _Panel(day, resource)),
-    ));
-    if (compact) {
-      return IconButton(
-        key: const ValueKey('resource-agenda-open'),
-        tooltip: 'Resource reservations',
-        onPressed: open,
-        icon: const Icon(Icons.meeting_room_outlined),
-      );
-    }
-    return TextButton.icon(
-      key: const ValueKey('resource-agenda-open-wide'),
-      onPressed: open,
-      icon: const Icon(Icons.meeting_room_outlined),
-      label: const Text('Reservations & classes'),
-    );
-  }
-}
-
-class _Panel extends ConsumerStatefulWidget {
-  const _Panel(this.day, this.resource);
+/// The sheet the agenda button opens: the day's bookings, classes and class spans of one resource or all.
+class ResourceAgendaPanel extends ConsumerStatefulWidget {
+  const ResourceAgendaPanel(this.day, this.resource, {super.key});
   final String? resource;
   final DateTime day;
   @override
-  ConsumerState<_Panel> createState() => _PanelState();
+  ConsumerState<ResourceAgendaPanel> createState() => _PanelState();
 }
 
-/// The places and rooms of the day by id: their names, the place each sits in, and where the plan opens on it.
-class _Places {
-  final parent = <String, String>{};
-  final names = <String, String>{};
-  final focus = <String, PlanFocus>{};
-
-  void addLevel(Level level, FloorPlan? floor, DateTime at) {
-    names[level.id] = level.name;
-    focus[level.id] = PlanFocus(levelId: level.id, wholeLevel: true, at: at);
-    if (floor == null) return;
-    for (final o in floor.offices) {
-      names[o.id] = o.name;
-      parent[o.id] = level.id;
-      focus[o.id] = PlanFocus(levelId: level.id, officeId: o.id, at: at);
-    }
-    for (final d in floor.desks) {
-      names[d.id] = d.name;
-      parent[d.id] = d.officeId;
-      focus[d.id] = PlanFocus(levelId: level.id, deskId: d.id, at: at);
-    }
-    for (final s in floor.seats) {
-      names[s.id] = s.name;
-      parent[s.id] = s.deskId;
-      focus[s.id] = PlanFocus(levelId: level.id, seatId: s.id, at: at);
-    }
-  }
-
-  void addRoom(SessionRoom room) {
-    names[room.id] = room.name;
-    final place = room.place?.id;
-    if (place != null) parent[room.id] = place;
-  }
-
-  /// Where the plan opens for [id]: its own place, or the place its room sits in.
-  PlanFocus? target(String? id) => focus[id] ?? focus[parent[id]];
-
-  /// The place the hub reserves for [id]: itself when the plan holds it, else the place its room sits in.
-  String? reserved(String id) => focus.containsKey(id) ? id : parent[id];
-
-  /// Whether [place] is the chosen [id], inside it or around it (a room counts as the place it sits in).
-  bool matches(String? id, String? place) =>
-      relatedPlace(parent, id, place) ||
-      relatedPlace(parent, id != null && !focus.containsKey(id) && parent.containsKey(id) ? parent[id] : id, place);
-
-  /// [id]'s name after the name of the place it sits in.
-  String label(String id) => [if (names[parent[id]] != null) names[parent[id]], names[id]].join(' / ');
-}
-
-class _PanelState extends ConsumerState<_Panel> {
+class _PanelState extends ConsumerState<ResourceAgendaPanel> {
   late String? id = widget.resource;
   /// The business's calendar, from its context (#4795: not the process-wide static); the device's until it is read.
   WorkspaceCalendar? get _calendar => ref.read(readyWorkspaceContextProvider)?.calendar;
@@ -129,7 +50,7 @@ class _PanelState extends ConsumerState<_Panel> {
     unawaited(router.push<void>(path));
   }
 
-  void _reserve(_Places places, String date) {
+  void _reserve(ResourceAgendaPlaces places, String date) {
     final router = GoRouter.of(context);
     final target = places.target(id);
     if (target != null) {
@@ -159,11 +80,19 @@ class _PanelState extends ConsumerState<_Panel> {
     final plan = sessions && staff ? ref.watch(sessionPlanWeekProvider(key)) : null;
     final spans = sessions ? ref.watch(placeClassSpansProvider(key)) : null;
     final reads = <AsyncValue<Object?>?>[levels, bookings, rooms, plan, spans];
-    final places = _Places();
+    final sources = <ProviderOrFamily>[
+      levelsProvider,
+      reservationsForDayProvider(dayKeyOf(day)),
+      if (rooms != null) sessionRoomsProvider(w.id),
+      if (plan != null) sessionPlanWeekProvider(key),
+      if (spans != null) placeClassSpansProvider(key),
+    ];
+    final places = ResourceAgendaPlaces();
     final at = _at(day, 9);
     for (final level in levels.value ?? const <Level>[]) { // empty-ok: a failed read shows the "could not be loaded" line
       final read = ref.watch(floorPlanProvider(level.id));
       reads.add(read);
+      sources.add(floorPlanProvider(level.id));
       places.addLevel(level, read.value, at);
     }
     for (final room in rooms?.value ?? const <SessionRoom>[]) { // empty-ok: a failed read shows the "could not be loaded" line
@@ -175,8 +104,7 @@ class _PanelState extends ConsumerState<_Panel> {
       children: [
         ..._choice(places, day, date, sessions: sessions, timetable: perms.contains(WorkspacePermission.manageServices)),
         if (reads.any((r) => r?.isLoading ?? false)) const LinearProgressIndicator(),
-        if (reads.any((r) => r?.hasError ?? false))
-          const Text('Some resources could not be loaded. Availability is incomplete.'),
+        ?_failure(reads, sources),
         ..._bookingTiles(places, bookings.value ?? const []), // empty-ok: a failed read shows the "could not be loaded" line
         ..._sessionTiles(places, plan?.value ?? const [], roster: perms.contains(WorkspacePermission.viewRoster)), // empty-ok: a failed read shows the "could not be loaded" line
         ..._spanTiles(places, spans?.value ?? const [], plan?.value ?? const [], date), // empty-ok: a failed read shows the "could not be loaded" line
@@ -184,17 +112,27 @@ class _PanelState extends ConsumerState<_Panel> {
     );
   }
 
+  /// The first failed read without a value, said as the agenda being incomplete, with Try again repeating every read.
+  Widget? _failure(List<AsyncValue<Object?>?> reads, List<ProviderOrFamily> sources) {
+    final failed = reads.firstWhere((r) => r != null && r.hasError && !r.hasValue, orElse: () => null);
+    if (failed == null) return null;
+    return ReadFailureBanner(
+      error: failed.error!,
+      refusal: context.l10n.resourceAgendaPartial,
+      onRetry: () => sources.forEach(ref.invalidate),
+    );
+  }
+
   /// The heading, the place chosen and the ways out: reserve it, its classes, the timetable.
-  List<Widget> _choice(_Places places, DateTime day, String date, {required bool sessions, required bool timetable}) => [
-    ListTile(title: Text('Resource agenda · ${dayKeyOf(day)}'), trailing: const CloseButton()),
-    DropdownButtonFormField<String>(
+  List<Widget> _choice(ResourceAgendaPlaces places, DateTime day, String date, {required bool sessions, required bool timetable}) => [
+    ListTile(title: Text(context.l10n.resourceAgendaTitle(appFormatOf(context).calendarDay(day))), trailing: const CloseButton()),
+    AppDropdownField<String>(
       key: const ValueKey('resource-agenda-resource'),
-      isExpanded: true,
-      initialValue: places.names.containsKey(id) ? id : '',
-      decoration: const InputDecoration(labelText: 'Place or class room'),
+      label: context.l10n.resourceAgendaResource,
+      value: places.names.containsKey(id) ? id : '',
       items: [
-        const DropdownMenuItem(value: '', child: Text('All resources')),
-        for (final n in places.names.keys) DropdownMenuItem(value: n, child: Text(places.label(n))),
+        ('', context.l10n.resourceAgendaAll),
+        for (final n in places.names.keys) (n, places.label(n)),
       ],
       onChanged: (v) => setState(() => id = v == '' ? null : v),
     ),
@@ -204,25 +142,25 @@ class _PanelState extends ConsumerState<_Panel> {
         FilledButton(
           key: const ValueKey('resource-agenda-go'),
           onPressed: id != null && places.target(id) == null ? null : () => _reserve(places, date),
-          child: const Text('Reserve'),
+          child: Text(context.l10n.planReserveButton),
         ),
         if (sessions)
           TextButton(
             key: const ValueKey('resource-agenda-classes'),
             onPressed: () => _jump('${Routes.sessionBooking}?day=$date'),
-            child: const Text('Classes'),
+            child: Text(context.l10n.sessionBookingTitle),
           ),
         if (sessions && timetable)
           TextButton(
             key: const ValueKey('resource-agenda-timetable'),
             onPressed: () => _jump(Routes.sessionTimetable),
-            child: const Text('Timetable'),
+            child: Text(context.l10n.sessionTimetableTitle),
           ),
       ],
     ),
   ];
 
-  Iterable<Widget> _bookingTiles(_Places places, List<Reservation> bookings) sync* {
+  Iterable<Widget> _bookingTiles(ResourceAgendaPlaces places, List<Reservation> bookings) sync* {
     for (final b in bookings) {
       final place = b.seatId ?? b.deskId ?? b.officeId ?? b.levelId;
       if (!b.held || !places.matches(id, place)) continue;
@@ -236,7 +174,7 @@ class _PanelState extends ConsumerState<_Panel> {
     }
   }
 
-  Iterable<Widget> _sessionTiles(_Places places, List<PlannedSession> plan, {required bool roster}) sync* {
+  Iterable<Widget> _sessionTiles(ResourceAgendaPlaces places, List<PlannedSession> plan, {required bool roster}) sync* {
     for (final s in plan) {
       if (s.state.isOff || !places.matches(id, s.roomId == null ? null : places.parent[s.roomId] ?? s.roomId)) {
         continue;
@@ -251,7 +189,7 @@ class _PanelState extends ConsumerState<_Panel> {
     }
   }
 
-  Iterable<Widget> _spanTiles(_Places places, List<PlaceClassSpan> spans, List<PlannedSession> plan, String date) sync* {
+  Iterable<Widget> _spanTiles(ResourceAgendaPlaces places, List<PlaceClassSpan> spans, List<PlannedSession> plan, String date) sync* {
     for (final span in spans) {
       final planned = plan.any(
         (s) => places.parent[s.roomId] == span.placeId && s.serviceName == span.title && span.overlaps(s.startsAt, s.endsAt),

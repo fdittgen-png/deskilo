@@ -57,7 +57,7 @@ class SessionTimetableScreen extends ConsumerWidget {
                 key: const ValueKey('session-timetable-calendar'),
                 icon: const Icon(Icons.calendar_month),
                 tooltip: l10n.sessionTimetableTitle,
-                onPressed: () => context.go('/calendar?board=sessions'),
+                onPressed: () => context.go(Routes.calendarSessions),
               ),
               if (agenda case final agenda?) agenda(_today(ref)),
               if (workspace != null) ClassDirectoryButton(workspace: workspace.id),

@@ -7,7 +7,6 @@
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
-import '../../features/reservations/presentation/resource_agenda.dart';
 import '../../features/sessions/presentation/session_holdings_screen.dart';
 import '../../features/sessions/presentation/session_practitioners_screen.dart';
 import '../../features/sessions/presentation/session_rooms_screen.dart';
@@ -18,6 +17,7 @@ import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../catalogue_editors.dart';
 import '../desk_planner/desk_planner.dart';
+import '../resource_agenda/resource_agenda.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 
@@ -48,7 +48,7 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
     redirect: env.guard(
       const RouteAccess(permission: WorkspacePermission.manageServices, features: [WorkspaceFeature.sessions]),
     ),
-    builder: (context, state) => SessionTimetableScreen(agenda: (day) => ResourceAgenda(day, compact: true)),
+    builder: (context, state) => const SessionTimetableScreen(agenda: compactResourceAgendaFor),
   ),
   // #3633 -- the passes and memberships the business sells
   GoRoute(

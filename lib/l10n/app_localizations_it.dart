@@ -31978,22 +31978,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get projectsCreateDraft => 'Crea bozza';
 
   @override
-  String projectsDate(String date) {
-    return 'Data · $date';
-  }
-
-  @override
   String get projectsDraftUnavailable =>
       'Bozza non disponibile. Controlla le fatture emesse.';
 
   @override
-  String projectsEnd(String date) {
-    return 'Fine · $date';
-  }
-
-  @override
-  String get projectsEndOptional =>
-      'Fine · facoltativa (la durata ha la precedenza)';
+  String get projectsEndHelper =>
+      'Facoltativa: una durata indicata ha la precedenza.';
 
   @override
   String projectsEntryLine(
@@ -32026,6 +32016,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get projectsFieldDurationUnit => 'Unità di durata';
+
+  @override
+  String get projectsFieldEnd => 'Fine';
 
   @override
   String get projectsFieldMinutes => 'Minuti';
@@ -36484,6 +36477,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reserveLegendTooltip => 'Legenda dei colori';
 
   @override
+  String get reserveLocateFailed =>
+      'Non è stato possibile caricare la pianta per mostrare questo posto. Riprovi.';
+
+  @override
+  String get reserveLocateNotOnPlan =>
+      'Questo posto non è più sulla pianta, quindi non può essere mostrato.';
+
+  @override
   String get reserveMeetingRoom => 'Sala riunioni';
 
   @override
@@ -36542,6 +36543,27 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reserveWeekView => 'Settimana';
+
+  @override
+  String get resourceAgendaAll => 'Tutte le risorse';
+
+  @override
+  String get resourceAgendaOpen => 'Prenotazioni delle risorse';
+
+  @override
+  String get resourceAgendaOpenWide => 'Prenotazioni e corsi';
+
+  @override
+  String get resourceAgendaPartial =>
+      'Non è stato possibile caricare alcune risorse. La disponibilità è incompleta.';
+
+  @override
+  String get resourceAgendaResource => 'Posto o aula del corso';
+
+  @override
+  String resourceAgendaTitle(String day) {
+    return 'Agenda delle risorse · $day';
+  }
 
   @override
   String get retentionClassBooks => 'Libri contabili';

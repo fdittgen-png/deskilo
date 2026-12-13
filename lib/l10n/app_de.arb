@@ -17831,10 +17831,8 @@
   "projectsContactsPartial": "Einige Kontakte konnten nicht geladen werden.",
   "projectsCreateBothDrafts": "Beide Entwürfe erstellen",
   "projectsCreateDraft": "Entwurf erstellen",
-  "projectsDate": "Datum · {date}",
   "projectsDraftUnavailable": "Entwurf nicht verfügbar. Prüfen Sie die ausgestellten Rechnungen.",
-  "projectsEnd": "Ende · {date}",
-  "projectsEndOptional": "Ende · optional (die Dauer hat Vorrang)",
+  "projectsEndHelper": "Optional: eine angegebene Dauer hat Vorrang.",
   "projectsEntryLine": "{day} {clock} · {minutes} Min.  {supplier}\nNettoverkauf {sale} · Bruttokosten {cost}",
   "projectsEntryTitle": "{kind} · {label}",
   "projectsFieldBudget": "Nettoumsatzbudget (optional)",
@@ -17842,6 +17840,7 @@
   "projectsFieldCostHourly": "Lieferant brutto / h",
   "projectsFieldDuration": "Dauer (optional)",
   "projectsFieldDurationUnit": "Einheit der Dauer",
+  "projectsFieldEnd": "Ende",
   "projectsFieldMinutes": "Minuten",
   "projectsFieldName": "Bezeichnung",
   "projectsFieldRole": "Rolle",
@@ -20849,6 +20848,8 @@
   "reserveFullDayChip": "Ganzer Tag",
   "reserveLegendSheetTitle": "Was die Farben bedeuten",
   "reserveLegendTooltip": "Farblegende",
+  "reserveLocateFailed": "Der Plan konnte nicht geladen werden, um diesen Platz zu zeigen. Erneut versuchen.",
+  "reserveLocateNotOnPlan": "Dieser Platz ist nicht mehr im Plan und kann daher nicht angezeigt werden.",
   "reserveMeetingRoom": "Besprechungsraum",
   "@reserveMeetingRoom": {
     "description": "#2631 resource_reserve: reserveMeetingRoom"
@@ -20897,6 +20898,12 @@
   "reserveStaleRetry": "Erneut versuchen",
   "reserveViewMenu": "Ansicht",
   "reserveWeekView": "Woche",
+  "resourceAgendaAll": "Alle Ressourcen",
+  "resourceAgendaOpen": "Ressourcen-Reservierungen",
+  "resourceAgendaOpenWide": "Reservierungen & Kurse",
+  "resourceAgendaPartial": "Einige Ressourcen konnten nicht geladen werden. Die Verfügbarkeit ist unvollständig.",
+  "resourceAgendaResource": "Platz oder Kursraum",
+  "resourceAgendaTitle": "Ressourcen-Agenda · {day}",
   "retentionClassBooks": "Bücher",
   "@retentionClassBooks": {
     "description": "#2571 retention clocks"

@@ -31935,22 +31935,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsCreateDraft => 'Crear borrador';
 
   @override
-  String projectsDate(String date) {
-    return 'Fecha · $date';
-  }
-
-  @override
   String get projectsDraftUnavailable =>
       'Borrador no disponible. Compruebe las facturas emitidas.';
 
   @override
-  String projectsEnd(String date) {
-    return 'Fin · $date';
-  }
-
-  @override
-  String get projectsEndOptional =>
-      'Fin · opcional (la duración tiene prioridad)';
+  String get projectsEndHelper =>
+      'Opcional: una duración indicada tiene prioridad.';
 
   @override
   String projectsEntryLine(
@@ -31983,6 +31973,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectsFieldDurationUnit => 'Unidad de duración';
+
+  @override
+  String get projectsFieldEnd => 'Fin';
 
   @override
   String get projectsFieldMinutes => 'Minutos';
@@ -36441,6 +36434,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reserveLegendTooltip => 'Leyenda de colores';
 
   @override
+  String get reserveLocateFailed =>
+      'No se pudo cargar el plano para mostrar este puesto. Reintente.';
+
+  @override
+  String get reserveLocateNotOnPlan =>
+      'Este puesto ya no está en el plano, así que no se puede mostrar.';
+
+  @override
   String get reserveMeetingRoom => 'Sala de reuniones';
 
   @override
@@ -36500,6 +36501,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reserveWeekView => 'Semana';
+
+  @override
+  String get resourceAgendaAll => 'Todos los recursos';
+
+  @override
+  String get resourceAgendaOpen => 'Reservas de recursos';
+
+  @override
+  String get resourceAgendaOpenWide => 'Reservas y clases';
+
+  @override
+  String get resourceAgendaPartial =>
+      'No se pudieron cargar algunos recursos. La disponibilidad está incompleta.';
+
+  @override
+  String get resourceAgendaResource => 'Puesto o sala de clase';
+
+  @override
+  String resourceAgendaTitle(String day) {
+    return 'Agenda de recursos · $day';
+  }
 
   @override
   String get retentionClassBooks => 'Libros contables';

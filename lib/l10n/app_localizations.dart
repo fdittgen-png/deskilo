@@ -50353,29 +50353,17 @@ abstract class AppLocalizations {
   /// **'Create draft'**
   String get projectsCreateDraft;
 
-  /// Button showing and changing the day of a project or an entry.
-  ///
-  /// In en, this message translates to:
-  /// **'Date · {date}'**
-  String projectsDate(String date);
-
   /// Shown when the draft of a project entry could not be opened.
   ///
   /// In en, this message translates to:
   /// **'Draft unavailable. Check issued invoices.'**
   String get projectsDraftUnavailable;
 
-  /// Button showing and changing the last day of a project.
+  /// Line under a project's last-day field: the field is optional and a duration wins over it.
   ///
   /// In en, this message translates to:
-  /// **'End · {date}'**
-  String projectsEnd(String date);
-
-  /// Button choosing a project's last day while none is chosen.
-  ///
-  /// In en, this message translates to:
-  /// **'End · optional (duration takes priority)'**
-  String get projectsEndOptional;
+  /// **'Optional: a duration, when given, takes priority.'**
+  String get projectsEndHelper;
 
   /// Details of a project entry: day, time, minutes and supplier, then its net sale and gross cost on a second line.
   ///
@@ -50425,6 +50413,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Duration unit'**
   String get projectsFieldDurationUnit;
+
+  /// Label of a project's last-day field.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get projectsFieldEnd;
 
   /// Label of the minutes field of time or an event.
   ///
@@ -57720,6 +57714,18 @@ abstract class AppLocalizations {
   /// **'Colour legend'**
   String get reserveLegendTooltip;
 
+  /// Shown when the plan could not be read to show the place a "show on plan" jump names.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan could not be loaded to show this place. Try again.'**
+  String get reserveLocateFailed;
+
+  /// Shown when a "show on plan" jump names a place the plan no longer holds.
+  ///
+  /// In en, this message translates to:
+  /// **'This place is no longer on the plan, so it cannot be shown.'**
+  String get reserveLocateNotOnPlan;
+
   /// #2631 resource_reserve: reserveMeetingRoom
   ///
   /// In en, this message translates to:
@@ -57803,6 +57809,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Week'**
   String get reserveWeekView;
+
+  /// Dropdown entry of the resource agenda that shows every place and room.
+  ///
+  /// In en, this message translates to:
+  /// **'All resources'**
+  String get resourceAgendaAll;
+
+  /// Tooltip of the icon button that opens the day's resource agenda (reservations and classes of every place and room).
+  ///
+  /// In en, this message translates to:
+  /// **'Resource reservations'**
+  String get resourceAgendaOpen;
+
+  /// Label of the button that opens the day's resource agenda.
+  ///
+  /// In en, this message translates to:
+  /// **'Reservations & classes'**
+  String get resourceAgendaOpenWide;
+
+  /// Shown in the resource agenda when one of its reads failed, so what it lists is incomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Some resources could not be loaded. Availability is incomplete.'**
+  String get resourceAgendaPartial;
+
+  /// Label of the dropdown choosing the place or class room the resource agenda shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Place or class room'**
+  String get resourceAgendaResource;
+
+  /// Heading of the resource agenda sheet; {day} is the day, already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Resource agenda · {day}'**
+  String resourceAgendaTitle(String day);
 
   /// #2571 retention clocks
   ///
