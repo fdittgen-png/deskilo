@@ -10639,7 +10639,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'Ce terminal n\'a pas de Wi-Fi : il ne peut joindre votre entreprise que par un ordinateur, via son câble USB. Relier un terminal de cette façon n\'est pas encore possible : ce terminal ne peut donc pas être ajouté pour l\'instant.';
+      'Ce terminal n\'a pas de Wi-Fi : il joint votre entreprise par un ordinateur. Branchez-le sur un ordinateur où DesKilo est ouvert et, sur cet ordinateur, touchez Connecter par cet ordinateur sous Terminaux sur cet ordinateur dans Appareils. Reliez-le ensuite ici comme tout terminal.';
 
   @override
   String get devicePairingWithdraw => 'Retirer le code';

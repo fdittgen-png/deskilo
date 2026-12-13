@@ -22,6 +22,7 @@
 #include "freertos/task.h"
 #include "lvgl.h"
 #include "net.h"
+#include "usb_link_net.h"
 #include "ui.h"
 #include "readable_code.h"
 #include "device.h"
@@ -484,10 +485,22 @@ static void net_task(void *arg) {
     char why[96] = "", seen_receipt[40] = "x";   // "x": the first answer is always traced
     int seen_revision = -1;
     trace("start: role %s, firmware %s", g_cfg.role, esp_app_get_description()->version);
+#if CONFIG_DESKILO_NET_USB_LINK
+    // #4906 -- no Wi-Fi: the board reaches its installation over its USB cable, through the app on the computer
+    set_status(T(S_ST_USB));
+    {
+        device_t me;
+        if (device_identity(&me) != ESP_OK || !usb_link_start(g_cfg.url, me.id, esp_app_get_description()->version)) {
+            trace("USB link failed"); set_status(T(S_ST_USB)); vTaskDelete(NULL);
+        }
+    }
+    trace("USB link up");
+#else
     set_status(T(S_ST_WIFI));
     if (net_connect(g_cfg.nets, g_cfg.n_nets) != ESP_OK) { trace("Wi-Fi or time failed"); set_status("Wi-Fi or time failed: check Settings"); vTaskDelete(NULL); }
     trace("Wi-Fi up");
     ota_start(ota_guard);   // #4460: a build with a trusted key looks for updates; any other never does
+#endif
     set_link(LINK_ENROLL);
     link_until_selling();
     xSemaphoreTake(s_lock, portMAX_DELAY); S.online = true; xSemaphoreGive(s_lock);

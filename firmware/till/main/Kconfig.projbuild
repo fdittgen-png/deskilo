@@ -15,4 +15,13 @@ menu "DesKilo board"
             bool "Elecrow CrowPanel Advance 10.1 in (ESP32-P4, V1.2/V1.3): EK79007 1024x600 MIPI-DSI, GT911 touch, C6 Wi-Fi"
             depends on IDF_TARGET_ESP32P4
     endchoice
+
+    config DESKILO_NET_USB_LINK
+        bool "Reach the installation over the USB cable, through the app (no Wi-Fi)"
+        default y if DESKILO_BOARD_CROWPANEL_P4
+        help
+            #4906 -- the board talks to its installation over its native USB port (USB-Serial-JTAG), through the app on
+            the computer it is plugged into, instead of Wi-Fi. The app carries ciphertext only: the board opens each
+            stream to its own configured host on 443, runs TLS itself and checks the server. Updates over the air are
+            not looked for on this link.
 endmenu

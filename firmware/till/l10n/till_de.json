@@ -3,6 +3,7 @@
   "title_roll": "Beleg",
   "st_wifi": "WLAN ...",
   "st_wifi_failed": "WLAN oder Uhrzeit fehlgeschlagen: Einstellungen prüfen",
+  "st_usb": "Per USB: DesKilo auf dem angeschlossenen Computer öffnen",
   "st_choose": "Produkt wählen",
   "st_no_products": "In diesem Unternehmen wird kein Produkt verkauft",
   "st_waiting": "Warten auf einen Beleg ...",

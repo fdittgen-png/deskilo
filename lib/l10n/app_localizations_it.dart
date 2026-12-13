@@ -10590,7 +10590,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'Questo terminale non ha Wi-Fi: può raggiungere la sua attività solo tramite un computer, con il cavo USB. Collegare un terminale in questo modo non è ancora possibile, quindi per ora questo terminale non può essere aggiunto.';
+      'Questo terminale non ha Wi-Fi: raggiunge la sua attività tramite un computer. Lo colleghi a un computer con DesKilo aperto e, su quel computer, tocchi Collega tramite questo computer in Terminali su questo computer, in Dispositivi. Poi lo colleghi qui come ogni terminale.';
 
   @override
   String get devicePairingWithdraw => 'Ritirare il codice';

@@ -10522,7 +10522,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'This board has no Wi-Fi: it can only reach your business through a computer, over its USB cable. Connecting a board that way is not available yet, so this board cannot be added for now.';
+      'This board has no Wi-Fi: it reaches your business through a computer. Plug it into a computer where DesKilo is open and, on that computer, press Connect through this computer under Boards on this computer in Devices. Then connect it here as any board.';
 
   @override
   String get devicePairingWithdraw => 'Withdraw the code';

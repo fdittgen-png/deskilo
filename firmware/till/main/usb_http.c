@@ -79,6 +79,8 @@ static uhp_result_t take_line(uhp_t *p) {
                 if (has_word(v, "chunked")) p->chunked = true;
             } else if (same_word(l, "Connection")) {
                 if (has_word(v, "close")) p->keep_alive = false;
+            } else if (same_word(l, "Date")) {
+                p->date = uhp_http_date(v);
             }
         }
         return UHP_MORE;
@@ -144,4 +146,51 @@ size_t uhr_write(char *out, size_t cap, const char *method, const char *host, co
                      "Content-Type: application/json\r\nContent-Length: %zu\r\nConnection: keep-alive\r\n\r\n",
                      method, path, host, anon, anon, body_len);
     return n < 0 || (size_t)n >= cap ? 0 : (size_t)n;
+}
+
+// days since 1970-01-01 of a civil date (H. Hinnant's algorithm)
+static long long days_from_civil(long long y, unsigned m, unsigned d) {
+    y -= m <= 2;
+    const long long era = (y >= 0 ? y : y - 399) / 400;
+    const unsigned yoe = (unsigned)(y - era * 400);
+    const unsigned doy = (153 * (m + (m > 2 ? -3 : 9)) + 2) / 5 + d - 1;
+    const unsigned doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    return era * 146097 + (long long)doe - 719468;
+}
+
+long long uhp_http_date(const char *s) {
+    static const char *months = "JanFebMarAprMayJunJulAugSepOctNovDec";
+    char wd[4], mon[4], zone[4];
+    int d, y, hh, mm, ss;
+    if (!s || strlen(s) < 29 || s[3] != ',') return 0;
+    if (sscanf(s, "%3s, %d %3s %d %d:%d:%d %3s", wd, &d, mon, &y, &hh, &mm, &ss, zone) != 8) return 0;
+    if (strlen(wd) != 3 || strcmp(zone, "GMT") != 0) return 0;
+    const char *at = strstr(months, mon);
+    if (!at || strlen(mon) != 3 || (at - months) % 3) return 0;
+    const unsigned m = (unsigned)((at - months) / 3 + 1);
+    if (d < 1 || d > 31 || y < 1970 || hh < 0 || hh > 23 || mm < 0 || mm > 59 || ss < 0 || ss > 60) return 0;
+    return days_from_civil(y, m, (unsigned)d) * 86400LL + hh * 3600LL + mm * 60LL + ss;
+}
+
+bool uh_split_url(const char *url, char *host, size_t hcap, char *path, size_t pcap) {
+    static const char *scheme = "https://";
+    if (!url || strncmp(url, scheme, strlen(scheme)) != 0 || hcap == 0 || pcap == 0) return false;
+    const char *h = url + strlen(scheme);
+    size_t hn = strcspn(h, ":/");
+    if (hn == 0 || hn >= hcap) return false;
+    memcpy(host, h, hn);
+    host[hn] = 0;
+    const char *rest = h + hn;
+    if (*rest == ':') {
+        char *end;
+        long port = strtol(rest + 1, &end, 10);
+        if (port != 443 || end == rest + 1) return false;
+        rest = end;
+    }
+    size_t pn = strlen(rest);
+    while (pn > 0 && rest[pn - 1] == '/') pn--;
+    if (pn >= pcap) return false;
+    memcpy(path, rest, pn);
+    path[pn] = 0;
+    return true;
 }
