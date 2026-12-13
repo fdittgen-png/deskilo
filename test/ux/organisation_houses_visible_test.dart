@@ -76,7 +76,7 @@ void main() {
     await tester.pumpAndSettle();
     final items = find.byWidgetPredicate(
       (w) =>
-          w is PopupMenuItem &&
+          w is MenuItemButton &&
           (w.key as ValueKey?)?.value.toString().startsWith('drawer-house-') ==
               true,
     );

@@ -8,6 +8,8 @@
 // `showTask` is for tasks). Escape closes the menu and the focus goes back
 // to the control. Every choice keeps its own key in both, so a test and
 // the recorder press what a person presses at any width.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../adaptive/window_class.dart';
@@ -53,70 +55,157 @@ class MenuChoice<T> {
 /// [context] itself when null) at the desk, or as a bottom sheet keyed
 /// [sheetKey] on a phone. Answers the chosen line's value, after running
 /// its [MenuChoice.onChosen]; null when nothing was chosen.
+///
+/// The desk's menu opens on the nearest overlay, so a control of the desk's
+/// own frame (the sidebar, drawn around the navigator) opens it too.
 Future<T?> showChoiceMenu<T>(
   BuildContext context,
   List<MenuChoice<T>> choices, {
   BuildContext? anchor,
   Key? sheetKey,
 }) async {
-  final box = (anchor ?? context).findRenderObject();
-  final overlay = Navigator.of(context).overlay?.context.findRenderObject();
-  final MenuChoice<T>? chosen;
-  if (WindowClass.of(context) == WindowClass.compact ||
-      box is! RenderBox ||
-      overlay is! RenderBox) {
-    chosen = await showAppSheet<MenuChoice<T>>(
-      context: context,
-      showDragHandle: true,
-      builder: (sheet) => _ChoiceSheet<T>(key: sheetKey, choices: choices),
-    );
-  } else {
-    // Under the control, as wide as the menu needs: a zero-high rect at
-    // the control's bottom edge.
-    final origin = box.localToGlobal(Offset.zero, ancestor: overlay);
-    final under = Rect.fromLTWH(
-      origin.dx,
-      origin.dy + box.size.height,
-      box.size.width,
-      0,
-    );
-    chosen = await openModal<MenuChoice<T>>(
-      context,
-      kind: ModalKind.sheet,
-      () => showMenu<MenuChoice<T>>(
-        context: context,
-        position: RelativeRect.fromRect(under, Offset.zero & overlay.size),
-        items: [
-          for (final c in choices) ...[
-            if (c.dividerBefore) const PopupMenuDivider(),
-            PopupMenuItem<MenuChoice<T>>(
-              key: c.key,
-              value: c,
-              child: _ChoiceLine<T>(choice: c, dense: true),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
+  final phone =
+      WindowClass.of(context) == WindowClass.compact &&
+      Navigator.maybeOf(context) != null;
+  final chosen = phone
+      ? await showAppSheet<MenuChoice<T>>(
+          context: context,
+          showDragHandle: true,
+          builder: (sheet) => _ChoiceSheet<T>(key: sheetKey, choices: choices),
+        )
+      : await openModal<MenuChoice<T>>(
+          context,
+          kind: ModalKind.sheet,
+          () => _menuUnder<T>(anchor ?? context, choices),
+        );
   chosen?.onChosen?.call();
   return chosen?.value;
 }
 
-/// A line's face: its mark, its words and, for the current one, a check.
+/// The menu of [choices] under [anchor], on the nearest overlay; the line
+/// chosen, null when it closes on nothing. The focus goes back where it was.
+Future<MenuChoice<T>?> _menuUnder<T>(
+  BuildContext anchor,
+  List<MenuChoice<T>> choices,
+) {
+  final overlay = Overlay.of(anchor);
+  final box = anchor.findRenderObject()! as RenderBox;
+  final space = overlay.context.findRenderObject()! as RenderBox;
+  final rect = box.localToGlobal(Offset.zero, ancestor: space) & box.size;
+  final back = FocusManager.instance.primaryFocus;
+  final done = Completer<MenuChoice<T>?>();
+  late final OverlayEntry entry;
+  entry = OverlayEntry(
+    builder: (_) => Positioned.fromRect(
+      rect: rect,
+      child: _OpenMenu<T>(
+        choices: choices,
+        onClosed: (chosen) {
+          if (done.isCompleted) return;
+          done.complete(chosen);
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            entry.remove();
+            if (back != null && back.context != null) back.requestFocus();
+          });
+        },
+      ),
+    ),
+  );
+  overlay.insert(entry);
+  return done.future;
+}
+
+/// A menu that opens as soon as it is laid out, under the box it fills,
+/// with the focus on its first line (Escape and the arrows work at once).
+class _OpenMenu<T> extends StatefulWidget {
+  const _OpenMenu({required this.choices, required this.onClosed});
+
+  final List<MenuChoice<T>> choices;
+  final ValueChanged<MenuChoice<T>?> onClosed;
+
+  @override
+  State<_OpenMenu<T>> createState() => _OpenMenuState<T>();
+}
+
+class _OpenMenuState<T> extends State<_OpenMenu<T>> {
+  final _controller = MenuController();
+  final _first = FocusNode(debugLabel: 'choice-menu-first');
+  MenuChoice<T>? _chosen;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _controller.open();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _first.requestFocus();
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _first.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => MenuAnchor(
+    controller: _controller,
+    onClose: () => widget.onClosed(_chosen),
+    menuChildren: [
+      for (final (i, c) in widget.choices.indexed) ...[
+        if (c.dividerBefore) const Divider(),
+        MenuItemButton(
+          key: c.key,
+          focusNode: i == 0 ? _first : null,
+          // The line is recorded before the menu closes, so the close
+          // answers it.
+          closeOnActivate: false,
+          leadingIcon: c.leading,
+          trailingIcon: c.checked ? const Icon(Icons.check) : null,
+          onPressed: () {
+            _chosen = c;
+            _controller.close();
+          },
+          child: Semantics(
+            selected: c.checked,
+            child: _menuWords(context, c),
+          ),
+        ),
+      ],
+    ],
+    child: const SizedBox.expand(),
+  );
+}
+
+/// A menu line's words: its label, and under it its subtitle.
+Widget _menuWords<T>(BuildContext context, MenuChoice<T> c) {
+  final subtitle = c.subtitle;
+  if (subtitle == null || subtitle.isEmpty) return Text(c.label);
+  return Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(c.label),
+      Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
+    ],
+  );
+}
+
+/// A sheet line: its mark, its words and, for the current one, a check.
 class _ChoiceLine<T> extends StatelessWidget {
-  const _ChoiceLine({required this.choice, this.dense = false, this.onTap});
+  const _ChoiceLine({required this.choice, required this.onTap});
 
   final MenuChoice<T> choice;
-  final bool dense;
-  final VoidCallback? onTap;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final subtitle = choice.subtitle;
     return ListTile(
-      key: onTap == null ? null : choice.key,
-      contentPadding: dense ? EdgeInsets.zero : null,
+      key: choice.key,
       leading: choice.leading,
       title: Text(choice.label),
       subtitle: subtitle == null || subtitle.isEmpty ? null : Text(subtitle),

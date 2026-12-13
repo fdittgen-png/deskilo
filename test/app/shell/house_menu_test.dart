@@ -78,7 +78,7 @@ void main() {
     expect(find.byType(BottomSheet), findsNothing);
     expect(find.byKey(const ValueKey('house-sheet')), findsNothing);
     expect(_scrim, findsNothing);
-    final lines = find.byWidgetPredicate((w) => w is PopupMenuItem);
+    final lines = find.byWidgetPredicate((w) => w is MenuItemButton);
     // London (checked), the head, Zürich, then the way back to Me.
     expect(lines, findsNWidgets(4));
     final current = find.byKey(const ValueKey('house-ldn'));
@@ -127,7 +127,7 @@ void main() {
 
     expect(find.byType(BottomSheet), findsOneWidget);
     expect(find.byKey(const ValueKey('house-sheet')), findsOneWidget);
-    expect(find.byWidgetPredicate((w) => w is PopupMenuItem), findsNothing);
+    expect(find.byWidgetPredicate((w) => w is MenuItemButton), findsNothing);
     for (final id in ['ldn', 'head', 'zh']) {
       expect(find.byKey(ValueKey('house-$id')), findsOneWidget, reason: id);
     }
