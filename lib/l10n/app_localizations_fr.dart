@@ -6224,9 +6224,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get boardInstallRoleAuto => 'Choisi plus tard dans Appareils';
 
   @override
-  String get boardInstallRoleKiosk => 'Borne';
-
-  @override
   String get boardInstallRoleRoll => 'Rouleau de tickets';
 
   @override
@@ -6234,9 +6231,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get boardInstallRoleTag => 'Étiquette de prix';
-
-  @override
-  String get boardInstallRoleTill => 'Caisse';
 
   @override
   String boardInstallServer(String server) {

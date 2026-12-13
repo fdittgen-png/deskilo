@@ -8,8 +8,11 @@ import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart' show openFiles;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
 
+import '../../../core/devices/data/firmware_package_files.dart';
 import '../../../core/devices/esp_rom/board_install.dart';
+import '../../../core/devices/esp_rom/firmware_package.dart';
 
 /// Where an installed board reaches its business: the server's address and its public key.
 typedef BoardInstallTarget = ({String server, String publicKey});
@@ -28,8 +31,20 @@ typedef BoardInstaller =
 final boardInstallerProvider = Provider<BoardInstaller?>((ref) => null);
 
 /// The files the person picks as a package, each one's bytes by its name; empty when nothing is picked.
+@visibleForTesting
 typedef BoardPackagePicker = Future<Map<String, Uint8List>> Function();
 
+@visibleForTesting
 final boardPackagePickerProvider = Provider<BoardPackagePicker>(
   (ref) => () async => {for (final f in await openFiles()) f.name: await f.readAsBytes()},
 );
+
+/// The package the person picks, read and checked; null when nothing is picked. Throws [FirmwarePackageRefused] when the
+/// files are not a package, or lack an image it names.
+final boardPackageProvider = Provider<Future<FirmwarePackageFiles?> Function()>((ref) {
+  final pick = ref.watch(boardPackagePickerProvider);
+  return () async {
+    final picked = await pick();
+    return picked.isEmpty ? null : readFirmwarePackageFiles(picked);
+  };
+});

@@ -4,6 +4,7 @@
 // signed in to, with that installation's public key, and is written over this computer's serial ports.
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../core/backend/data/installation_public_key.dart';
 import '../core/devices/esp_rom/board_install.dart';
 import '../core/devices/esp_rom/usb_esp_serial.dart';
 import '../core/devices/usb_serial.dart';
@@ -11,11 +12,9 @@ import '../features/money/providers/board_install_providers.dart';
 import '../features/workspace/providers/operation_context_providers.dart';
 
 /// The installation the app is signed in to, as a board reaches it; none while its public key is not known.
-final Override boardInstallTargetFromApp = boardInstallTargetProvider.overrideWith((ref) {
-  final rest = ref.watch(selectedWorkspaceClientProvider).rest;
-  final key = rest.headers['apikey'];
-  return key == null || key.isEmpty ? null : (server: Uri.parse(rest.url).origin, publicKey: key);
-});
+final Override boardInstallTargetFromApp = boardInstallTargetProvider.overrideWith(
+  (ref) => installationPublicEndpoint(ref.watch(selectedWorkspaceClientProvider)),
+);
 
 /// This computer's serial ports as the installer writes a board on them; none where it has none (the web) or where a
 /// port cannot set its control lines yet.

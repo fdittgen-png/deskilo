@@ -9605,7 +9605,7 @@ abstract class AppLocalizations {
   /// **'Choose the board model.'**
   String get boardInstallModelRequired;
 
-  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer. {number} arrives formatted: the network's place in the order, 1 to 3
   ///
   /// In en, this message translates to:
   /// **'Network {number}'**
@@ -9617,7 +9617,7 @@ abstract class AppLocalizations {
   /// **'A network name is 1 to 32 bytes, on one line.'**
   String get boardInstallNetworkNameBad;
 
-  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
+  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer. {number} arrives formatted: the network's place in the order, 1 to 3
   ///
   /// In en, this message translates to:
   /// **'Password of network {number}'**
@@ -9734,12 +9734,6 @@ abstract class AppLocalizations {
   /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
   ///
   /// In en, this message translates to:
-  /// **'Kiosk'**
-  String get boardInstallRoleKiosk;
-
-  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
-  ///
-  /// In en, this message translates to:
   /// **'Receipt roll'**
   String get boardInstallRoleRoll;
 
@@ -9754,12 +9748,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Price tag'**
   String get boardInstallRoleTag;
-
-  /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
-  ///
-  /// In en, this message translates to:
-  /// **'Till'**
-  String get boardInstallRoleTill;
 
   /// #4466 Settings › Devices: installing the firmware and settings on a board from this computer
   ///

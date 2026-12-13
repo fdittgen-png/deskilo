@@ -39,6 +39,9 @@ class FirmwarePackageRefused implements TypedRefusal {
   String toString() => 'FirmwarePackageRefused: ${problem.name} $detail';
 }
 
+/// #4466 -- a package as picked: the package and its images by file name, ready for an install.
+typedef FirmwarePackageFiles = ({FirmwarePackage package, Map<String, Uint8List> files});
+
 /// One image the package names.
 typedef FirmwarePackageImage = ({int offset, String file, int size, String sha256});
 

@@ -8,9 +8,6 @@ import 'dart:typed_data';
 import '../esp_rom/firmware_package.dart';
 import 'firmware_package_json.dart';
 
-/// The package and its images by file name, ready for an install.
-typedef FirmwarePackageFiles = ({FirmwarePackage package, Map<String, Uint8List> files});
-
 /// The name of the file that describes a package.
 const _index = 'install.json';
 

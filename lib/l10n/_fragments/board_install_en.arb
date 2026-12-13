@@ -45,10 +45,6 @@
   "@boardInstallRole": {
     "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
   },
-  "boardInstallRoleTill": "Till",
-  "@boardInstallRoleTill": {
-    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
-  },
   "boardInstallRoleRoll": "Receipt roll",
   "@boardInstallRoleRoll": {
     "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
@@ -59,10 +55,6 @@
   },
   "boardInstallRoleSeat": "Seat display",
   "@boardInstallRoleSeat": {
-    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
-  },
-  "boardInstallRoleKiosk": "Kiosk",
-  "@boardInstallRoleKiosk": {
     "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer"
   },
   "boardInstallRoleAuto": "Chosen later in Devices",
@@ -79,7 +71,7 @@
   },
   "boardInstallNetworkName": "Network {number}",
   "@boardInstallNetworkName": {
-    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer",
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer. {number} arrives formatted: the network's place in the order, 1 to 3",
     "placeholders": {
       "number": {
         "type": "String"
@@ -88,7 +80,7 @@
   },
   "boardInstallNetworkPassword": "Password of network {number}",
   "@boardInstallNetworkPassword": {
-    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer",
+    "description": "#4466 Settings › Devices: installing the firmware and settings on a board from this computer. {number} arrives formatted: the network's place in the order, 1 to 3",
     "placeholders": {
       "number": {
         "type": "String"

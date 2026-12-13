@@ -6197,9 +6197,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get boardInstallRoleAuto => 'Scelto più tardi in Dispositivi';
 
   @override
-  String get boardInstallRoleKiosk => 'Chiosco';
-
-  @override
   String get boardInstallRoleRoll => 'Rotolo degli scontrini';
 
   @override
@@ -6207,9 +6204,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get boardInstallRoleTag => 'Cartellino del prezzo';
-
-  @override
-  String get boardInstallRoleTill => 'Cassa';
 
   @override
   String boardInstallServer(String server) {
