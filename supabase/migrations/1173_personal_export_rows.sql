@@ -219,4 +219,4 @@ grant execute on function public.export_my_data(uuid) to authenticated;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(9999);
+select public.set_deskilo_schema_version(1173);

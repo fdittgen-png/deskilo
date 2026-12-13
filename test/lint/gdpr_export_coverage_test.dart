@@ -23,7 +23,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'lint_sources.dart';
 
 /// The migration that makes the personal export rows: from it on, nothing restates or patches the function.
-const _rowsFrom = '9999';
+const _rowsFrom = '1173';
 
 const _rowsBegin = '-- BEGIN PERSONAL EXPORT ROWS';
 const _rowsEnd = '-- END PERSONAL EXPORT ROWS';
