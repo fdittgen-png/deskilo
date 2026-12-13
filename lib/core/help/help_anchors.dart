@@ -297,6 +297,7 @@ abstract final class HelpAnchor {
   static const sessionBooking = 'user.sessions.booking'; // #3632
   static const businessesSummary = 'user.businesses.summary'; // #4621
   static const sessionPractitionerHours = 'user.sessions.practitioners.hours';
+  static const sessionPractitionerEngagements = 'user.sessions.practitioners.engagements'; // #4352
   static const sessionProducts = 'user.sessions.products'; // #3633
   static const sessionHoldings = 'user.sessions.held'; // #3633
   static const sessionNotices = 'user.sessions.notices'; // #3639

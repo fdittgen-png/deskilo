@@ -34,10 +34,18 @@ List<Override> demoSessionOverrides(
   DemoMoney Function(Ref ref) money,
   String? Function(Ref ref) zone,
 ) => [
+  // #4352 -- how the practitioners work for the business; the practitioner's save keeps its changes there
+  practitionerEngagementReaderProvider.overrideWith(
+    (ref) => InMemoryPractitionerEngagements(engagements: demoPractitionerEngagements),
+  ),
   sessionResourceRepositoryProvider.overrideWith(
     (ref) => InMemorySessionResources(
       rooms: demoSessionRooms,
       practitioners: demoSessionPractitioners,
+      engagements: switch (ref.watch(practitionerEngagementReaderProvider)) {
+        final InMemoryPractitionerEngagements e => e,
+        _ => null,
+      },
       offered: (ws, id) async =>
           (await money(ref).commercialTerms.fetchServices(
             ws,

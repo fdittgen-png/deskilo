@@ -6,7 +6,8 @@
 // DKO07 a sale or a grant of a session product refused. (1079): DKO11 a subscription changed since it was read.
 // #3631 (1074) -- the timetable's: DKO05 the entry changed since it was read, DKO06 moving or cancelling booked
 // sessions waits for their messages. #3636 (1095) -- DKO01 already_copied: a session copied twice into one date.
-// #4690 -- DKO15: the room's place is booked then.
+// #4690 -- DKO15: the room's place is booked then. #4352 (1172) -- DKO01 a practitioner's engagement: a member or a supplier
+// of another business, two of one kind at once, one without its link, one ending before it starts.
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
@@ -86,6 +87,11 @@ String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {
   _notARecurrence => l10n.refusalSessionNotARecurrence,
   _closedDay => l10n.refusalSessionClosedDay,
   _alreadyCopied => l10n.refusalSessionAlreadyCopied,
+  _memberNotEmployee => l10n.refusalSessionNotAnEmployee,
+  _supplierElsewhere => l10n.refusalSessionSupplierElsewhere,
+  _engagementOverlap => l10n.refusalSessionEngagementOverlap,
+  _engagementLink => l10n.refusalSessionEngagementLink,
+  _engagementDates => l10n.refusalSessionEngagementDates,
   _ => l10n.refusalSessionRule,
 };
 
@@ -118,3 +124,9 @@ const _notARecurrence = 'not_a_recurrence';
 const _closedDay = 'closed_day';
 // #3636 -- and 1095: a session copied into a date it was already copied into
 const _alreadyCopied = 'already_copied';
+// #4352 -- and 1172: a practitioner's engagement refused, the detail naming why
+const _memberNotEmployee = 'member_not_employee';
+const _supplierElsewhere = 'supplier_elsewhere';
+const _engagementOverlap = 'engagement_overlap';
+const _engagementLink = 'engagement_link';
+const _engagementDates = 'engagement_dates';

@@ -34902,6 +34902,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un cycle se met à l\'emploi du temps avec sa série.';
 
   @override
+  String get refusalSessionEngagementDates =>
+      'Un engagement se termine après son début';
+
+  @override
+  String get refusalSessionEngagementLink =>
+      'Un salarié est lié à un membre, un indépendant ou une personne mise à disposition à un fournisseur';
+
+  @override
+  String get refusalSessionEngagementOverlap =>
+      'Cette personne a déjà un engagement de ce type à ces dates';
+
+  @override
   String get refusalSessionEntryChanged =>
       'Cette ligne de l\'emploi du temps a été modifiée entre-temps : rouvrez-la pour voir ce qu\'elle contient.';
 
@@ -34924,6 +34936,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionNotARecurrence =>
       'Cette ligne n\'a pas de séance ce jour-là.';
+
+  @override
+  String get refusalSessionNotAnEmployee =>
+      'Cette personne n’est pas salariée de cette entreprise';
 
   @override
   String get refusalSessionNothingToTake =>
@@ -35031,6 +35047,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionSubscriptionMoved =>
       'Cet abonnement a changé depuis que vous l\'avez ouvert : rechargez-le et réessayez.';
+
+  @override
+  String get refusalSessionSupplierElsewhere =>
+      'Ce fournisseur appartient à une autre entreprise';
 
   @override
   String get refusalStockConfig =>
@@ -38495,6 +38515,82 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionBookingYouAreIn => 'Vous avez une place';
+
+  @override
+  String get sessionEngagementAdd => 'Ajouter un engagement';
+
+  @override
+  String get sessionEngagementAlsoEmployee => 'Aussi salarié';
+
+  @override
+  String get sessionEngagementAlsoSupplier => 'Aussi fournisseur';
+
+  @override
+  String get sessionEngagementEnd => 'Terminer';
+
+  @override
+  String sessionEngagementEnds(String until) {
+    return 'se termine le $until';
+  }
+
+  @override
+  String get sessionEngagementFrom => 'À partir du';
+
+  @override
+  String sessionEngagementFromTo(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
+  String get sessionEngagementKind => 'Comment la personne travaille ici';
+
+  @override
+  String get sessionEngagementKindContractor => 'Indépendant';
+
+  @override
+  String get sessionEngagementKindEmployee => 'Salarié';
+
+  @override
+  String get sessionEngagementKindOwner => 'Propriétaire';
+
+  @override
+  String get sessionEngagementKindSupplied =>
+      'Mis à disposition par une autre entreprise';
+
+  @override
+  String get sessionEngagementLinkMissing => 'Choisissez à qui il est lié';
+
+  @override
+  String get sessionEngagementMember => 'Membre';
+
+  @override
+  String get sessionEngagementNeedsPurchases =>
+      'Nécessite les Achats, désactivés dans cette entreprise';
+
+  @override
+  String get sessionEngagementNew => 'Nouvel engagement';
+
+  @override
+  String get sessionEngagementNotStated => 'Non indiqué';
+
+  @override
+  String get sessionEngagementOverlap =>
+      'Il chevauche un autre engagement du même type';
+
+  @override
+  String sessionEngagementSince(String from) {
+    return 'depuis le $from';
+  }
+
+  @override
+  String get sessionEngagementSupplier => 'Fournisseur';
+
+  @override
+  String get sessionEngagementsHint =>
+      'Comment cette personne travaille pour l’entreprise. Plusieurs peuvent courir en même temps, chacun avec ses dates.';
+
+  @override
+  String get sessionEngagementsTitle => 'Engagements';
 
   @override
   String sessionHeldEnded(String date) {

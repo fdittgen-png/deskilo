@@ -57,6 +57,7 @@ import 'seed/demo_practice_seed.dart' show demoPracticeCountry;
 import 'seed/demo_purchase_order_seed.dart';
 import 'seed/demo_purchase_seed.dart';
 import 'seed/demo_room_seed.dart';
+import 'seed/demo_session_seed.dart' show demoStudioEmilSupplier;
 import 'seed/demo_trade_city_seed.dart';
 import 'seed/demo_valuation_seed.dart';
 
@@ -131,7 +132,7 @@ DemoSpaceStores buildDemoSpaceStores(DemoFixture fixture, DemoSpaceKey key) =>
       DemoSpaceKey.house => _house(fixture),
       DemoSpaceKey.freelancer => _freelancer(fixture),
       DemoSpaceKey.shop => _shop(fixture), // #4954
-      DemoSpaceKey.studio => _withPurchases(fixture, key),
+      DemoSpaceKey.studio => _studio(fixture),
       DemoSpaceKey.twin => _twin(fixture),
     };
 
@@ -207,6 +208,13 @@ DemoSpaceStores _withPurchases(DemoFixture fixture, DemoSpaceKey key, {void Func
   seed?.call(buying.purchases);
   final money = fixture.space(key).money;
   return _empty(fixture, key, buying, _emptyBooks(fixture, FakeBookProfileRepository(money: money, purchases: buying.purchases)), money);
+}
+
+/// #4352 -- the studio's stores: the supplier Emil's own studio is, whom his engagement names.
+DemoSpaceStores _studio(DemoFixture fixture) {
+  final stores = _withPurchases(fixture, DemoSpaceKey.studio);
+  stores.buying.suppliers.suppliers.add(demoStudioEmilSupplier);
+  return stores;
 }
 
 /// #4954 -- the shop's stores: its roaster and one order of beans awaited, for its one purchase-to-sale cycle.
