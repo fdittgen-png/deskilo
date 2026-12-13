@@ -19,6 +19,10 @@ mixin FakeConversations implements ConversationRepository {
   /// The signed-in member the rules are applied to (the host's field).
   Member get myMember;
 
+  /// #4838 -- the instant a message or a new thread is stamped with: the
+  /// Demo sets its own day; the suite keeps the date its tests were written on.
+  DateTime Function() conversationClock = () => DateTime.utc(2026, 8, 27, 12);
+
   /// Sent member notes (#456), newest last; myNotes returns them
   /// newest-first like the real query.
   final List<MemberNote> memberNotes = [];
@@ -144,7 +148,7 @@ mixin FakeConversations implements ConversationRepository {
       id: 'conv-direct-$otherMemberId',
       kind: ConversationKind.direct,
       otherMemberId: otherMemberId,
-      lastAt: DateTime.utc(2026, 8, 27),
+      lastAt: conversationClock(),
     );
     conversations.add(created);
     // #3293 — a direct thread has its two participants, as on the server.
@@ -180,7 +184,7 @@ mixin FakeConversations implements ConversationRepository {
       id: nextGroupId,
       kind: ConversationKind.group,
       title: title,
-      lastAt: DateTime.utc(2026, 8, 27),
+      lastAt: conversationClock(),
       participantCount: memberIds.length + 1,
     ));
     participants[nextGroupId] = [
@@ -220,7 +224,7 @@ mixin FakeConversations implements ConversationRepository {
           ConversationParticipant(
             memberId: p.memberId,
             isAdmin: p.isAdmin,
-            leftAt: DateTime.utc(2026, 8, 27),
+            leftAt: conversationClock(),
           )
         else
           p,
@@ -275,7 +279,8 @@ mixin FakeConversations implements ConversationRepository {
           : people?.firstWhere((id) => id != me, orElse: () => me) ??
               direct.otherMemberId,
       body: body,
-      createdAt: DateTime.utc(2026, 8, 27, 12, sentMessages.length),
+      // A second apart, so the thread keeps the order they were sent in.
+      createdAt: conversationClock().add(Duration(seconds: sentMessages.length)),
       conversationId: conversationId,
     );
     memberNotes.add(note);
