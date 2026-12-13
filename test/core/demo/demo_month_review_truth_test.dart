@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4956 -- in every Demo business, what the month's overview proposes to
+// invoice is what the previews say, customer by customer: the same customers,
+// each named, at the preview's total of what is still to invoice, the month's
+// invoices in the business's currency; no customer is left unread (an
+// unavailable read is not a customer with nothing to bill); and a month no
+// seed reaches proposes no charge and is read in full (zero, not unknown).
+// Every read goes through the app's own providers, as the hub reads it.
+import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/demo_persona.dart';
+import 'package:deskilo/core/demo/demo_scope.dart';
+import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
+import 'package:deskilo/features/money/providers/invoice_book_providers.dart';
+import 'package:deskilo/features/money/providers/invoicing_overview_providers.dart';
+import 'package:deskilo/features/money/providers/money_queries_providers.dart';
+import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Who issues the business's invoices in the Demo: its owner, or the member
+/// who owns the businesses without places (#4944).
+DemoPersona _issuer(DemoSpaceKey key) => switch (key) {
+  DemoSpaceKey.shop || DemoSpaceKey.freelancer => DemoPersona.member,
+  _ => DemoPersona.owner,
+};
+
+Future<ProviderContainer> _open(DemoSpaceKey key) async {
+  final fixture = DemoFixture.build()..becomePersona(_issuer(key));
+  // the studio stays out of every list until its link opens it (#3631); the house abroad until it is added (#4005)
+  if (key == DemoSpaceKey.studio) fixture.revealStudio();
+  if (key == DemoSpaceKey.house) fixture.revealHouse();
+  final container = ProviderContainer(overrides: demoOverrides(fixture))
+    ..listen(currentWorkspaceProvider, (_, _) {});
+  addTearDown(container.dispose);
+  await container.read(currentWorkspaceProvider.future);
+  container.read(activeWorkspaceIdProvider.notifier).activate(key.id);
+  expect((await container.read(currentWorkspaceProvider.future))?.id, key.id);
+  return container;
+}
+
+/// What of [period] is still to invoice for each active customer of the business, by the previews: the total the
+/// overview must propose.
+Future<Map<String, int>> _expected(ProviderContainer container, String workspaceId, String period) async {
+  final members = await container.read(workspaceMembersProvider.future);
+  final invoices = await container.read(invoicesProvider.future);
+  final queries = container.read(invoiceQueriesProvider);
+  final out = <String, int>{};
+  for (final m in members.where((m) => m.status == MemberStatus.active && !m.isKiosk)) {
+    final kind = remainingKindOf(invoices, m.id, period);
+    if (kind == null) continue;
+    final preview = await queries.previewInvoice(workspaceId: workspaceId, memberId: m.id, period: period);
+    final lines = [for (final l in preview.lines) if (lineBelongsTo(l, kind)) l];
+    if (lines.isEmpty) continue;
+    out[m.id] = kind == InvoiceKind.full
+        ? preview.totalCents
+        : lines.fold<int>(0, (s, l) => s + l.amountCents + l.taxCents);
+  }
+  return out;
+}
+
+void main() {
+  for (final key in DemoSpaceKey.values) {
+    test('${key.label}: the month proposed is the previews\' own, customer by customer, read in full', () async {
+      final container = await _open(key);
+      final overview = await container.read(invoicingOverviewProvider.future);
+      expect(overview.unchecked, isEmpty, reason: 'every customer was read: none is unknown');
+      expect(
+        {for (final e in overview.toInvoice) e.memberId: e.totalCents},
+        await _expected(container, key.id, overview.period),
+      );
+      for (final e in overview.toInvoice) {
+        expect(e.name.trim(), isNotEmpty, reason: '${key.label}: ${e.memberId} is named (#4945)');
+      }
+      final invoices = await container.read(invoicesProvider.future);
+      for (final i in invoices.where((i) => i.period == overview.period && !i.isVoided)) {
+        expect(i.currency, key.currency, reason: '${key.label}: ${i.number} is in the business\'s currency');
+      }
+    });
+  }
+
+  test('a month no seed reaches proposes no charge, and is read in full', () async {
+    final container = await _open(DemoSpaceKey.home);
+    final now = (await container.read(invoicingOverviewProvider.future)).period;
+    final year = int.parse(now.substring(0, 4)) + 2;
+    final period = '$year${now.substring(4)}';
+    final members = await container.read(workspaceMembersProvider.future);
+    final queries = container.read(invoiceQueriesProvider);
+    for (final m in members) {
+      final preview = await queries.previewInvoice(workspaceId: DemoSpaceKey.home.id, memberId: m.id, period: period);
+      expect(preview.lines.where((l) => l.kind != 'subscription'), isEmpty, reason: '${m.id}: no charge that far ahead');
+    }
+  });
+}
