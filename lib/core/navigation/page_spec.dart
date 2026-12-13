@@ -33,9 +33,12 @@ class PageSpec<T> {
 
   /// The route the router registers for this page. [guard], when given,
   /// is asked after the argument check: a page a feature owns redirects
-  /// while the feature is off, like every other route it owns.
-  GoRoute route({GoRouterRedirect? guard}) => GoRoute(
-    path: path,
+  /// while the feature is off, like every other route it owns. [under], when
+  /// given, is the parent route's path the page is nested in (a page drawn
+  /// inside a shell's branch, #4795 slice 9c): the route takes the rest of
+  /// [path], and the page keeps its whole address.
+  GoRoute route({GoRouterRedirect? guard, String? under}) => GoRoute(
+    path: under == null ? path : _below(under),
     redirect: (context, state) => state.extra is T
         ? guard?.call(context, state)
         : fallback,
@@ -45,6 +48,11 @@ class PageSpec<T> {
       child: build(state.extra as T),
     ),
   );
+
+  String _below(String parent) {
+    assert(path.startsWith('$parent/'), '$path is not below $parent');
+    return path.substring(parent.length + 1);
+  }
 
   /// The app's router, when it carries this page; null in a host
   /// without one or with a router of its own (a test harness).

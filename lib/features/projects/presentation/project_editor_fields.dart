@@ -99,6 +99,11 @@ List<Widget> _projectFields(
     fieldKey: ProjectField.category,
     workspaceId: editor.request.workspaceId,
     value: editor.category?.id,
+    held: editor.request.project?.categoryId,
+    helper: switch ((editor.category, editor.unlinked)) {
+      (null, final text?) => l10n.projectsCategoryNotListed(text),
+      _ => null,
+    },
     onChanged: (c) {
       editor.category = c == null ? null : (id: c.id, label: c.label);
       refresh();

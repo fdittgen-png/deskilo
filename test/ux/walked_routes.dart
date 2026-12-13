@@ -259,8 +259,6 @@ const List<DeskWalkPage> deskWalkMorePages = [
   ('/linked-accounts', PageKind.task, 'account', 'linked-accounts'),
   ('/mcp/confirm/c1', PageKind.task, 'account', 'mcp-confirm'),
   ('/me/formats', PageKind.task, 'account', 'formats'),
-  ('/me/messages/new-group', PageKind.task, 'account', 'new-group'),
-  ('/me/messages/starred', PageKind.task, 'account', 'starred'),
   ('/oauth/consent', PageKind.task, 'account', 'oauth-consent'),
   ('/p/profile-1', PageKind.task, 'account', 'public-profile'),
   ('/privacy', PageKind.task, 'account', 'privacy'),

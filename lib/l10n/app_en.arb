@@ -41676,9 +41676,22 @@
   "@projectsDraftUnavailable": {
     "description": "Shown when the draft of a project entry could not be opened."
   },
+  "projectsEditProject": "Edit project",
+  "@projectsEditProject": {
+    "description": "The action on an open project, and the title of its form, that changes the project on the form it was created with."
+  },
   "projectsEndHelper": "Optional: a duration, when given, takes priority.",
   "@projectsEndHelper": {
     "description": "Line under a project's last-day field: the field is optional and a duration wins over it."
+  },
+  "projectsEntriesOutside": "{count, plural, one{1 entry falls outside the new dates} other{{count} entries fall outside the new dates}}: move them first.",
+  "@projectsEntriesOutside": {
+    "description": "A project's change of dates refused because entries of it would fall outside the new dates; count is how many. Shown above the form's buttons.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nNet sale {sale} · Gross cost {cost}",
   "@projectsEntryLine": {

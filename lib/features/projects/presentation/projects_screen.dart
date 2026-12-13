@@ -134,25 +134,29 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
   });
 
   /// Opens the editor of [kind]; [event] is the scheduled event that becomes
-  /// time.
+  /// time; [project] the project changed on the form it was created with.
   Future<void> _edit(
     ProjectKind kind,
     ProjectBook book,
     ProjectContacts contacts, {
     ProjectEntry? event,
+    Project? project,
   }) async {
     if (_busy || !_current) return;
     final today = projectToday(ref.read(businessCalendarProvider), ref.read(clockProvider).now());
     final request = ProjectEditorRequest(
       workspaceId: _w,
       kind: kind,
-      day: projectEditorDay(kind, widget.day ?? today, book.project(_active)),
+      day: project == null
+          ? projectEditorDay(kind, widget.day ?? today, book.project(_active))
+          : DateTime.parse(project.starts),
       scope: ProjectEditorScope(
         book: book,
         contacts: contacts,
         active: _active,
       ),
       event: event,
+      project: project,
     );
     final filed = await openProjectEditor(context, request);
     if (!filed || !mounted) return;
@@ -263,6 +267,12 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
               entries: book.entriesOf(project.id),
               contacts: contacts,
               onAdd: edit,
+              onEdit: () => _edit(
+                ProjectKind.project,
+                book,
+                contacts,
+                project: project,
+              ),
               actions: ProjectEntryActions(
                 logTime: (e) => edit(ProjectKind.time, event: e),
                 bill: _bill,
