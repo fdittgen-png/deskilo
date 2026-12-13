@@ -5,14 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/calendar/calendar_item.dart';
 import '../../../../core/calendar/calendar_projects.dart';
 import '../../../../core/help/help_hint.dart';
-import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/week_start.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/workspace_time.dart';
 import '../../../../core/ui/app_date_picker.dart';
-import '../../../../core/ui/app_frame.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/calendar/calendar_kind_chips.dart';
 import '../../../../core/ui/calendar/calendar_month_grid.dart' show CalendarLegend;
@@ -35,12 +33,15 @@ import '../../providers/calendar_providers.dart';
 import '../../providers/calendar_view_request.dart';
 import '../widgets/calendar_feed.dart';
 import 'calendar_hub/calendar_day_picker.dart';
+import 'calendar_hub/calendar_hub_body.dart';
 import 'calendar_hub/calendar_hub_projects.dart';
 import 'calendar_hub/calendar_hub_rules.dart';
 import 'calendar_hub/calendar_item_open.dart';
 import 'calendar_hub/calendar_member_picker.dart';
 import 'calendar_hub/calendar_plain_selector.dart';
 import 'calendar_hub/calendar_step_bar.dart';
+import 'calendar_hub/calendar_step_label.dart';
+import 'calendar_hub/calendar_view_feed.dart';
 
 /// THE CALENDAR HUB (#718): the dated view of everything.
 ///
@@ -318,7 +319,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
     );
     final feed = switch (page) {
       AsyncData(:final value) => viewsOn
-          ? _viewFeed(context, value, names, projects.items)
+          ? CalendarViewFeed(selection: _selection, page: value, names: names, projects: projects.items, today: _today, onOpen: _open)
           : CalendarFeed(
               page: value,
               projects: projects.items,
@@ -365,39 +366,13 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
       );
     }
     return Scaffold(
-      body: LayoutBuilder(builder: (context, constraints) {
-        // #1183 — the split used to be for the views that carry a picker. Sideways, the AGENDA
-        // needed it most: the view bar, the step bar and the filter chips are fixed rows, and on a
-        // 360 dp-tall screen they left the feed four pixels less than it needed — a `RenderFlex
-        // overflowed by 4.0 pixels` that nothing on screen explained. In the side panel those rows
-        // scroll on their own and the feed gets the whole height.
-        final landscape = phoneLandscape(constraints);
-        if (landscape) {
-          return Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            SizedBox(
-              width: (constraints.maxWidth * 0.42).clamp(300.0, 460.0),
-              child: SingleChildScrollView(
-                child: Column(children: [
-                  const HelpHint(HelpHintId.calendar),
-          _decisions(alertsOffered), // #1306, #4055
-                  ?projectsFailed,
-                  selector,
-                  chips,
-                ]),
-              ),
-            ),
-            const VerticalDivider(key: ValueKey('split-divider'), width: 1),
-            Expanded(child: feed),
-          ]);
-        }
-        return ControlsFeedBody(feed: feed, controls: [
-          const HelpHint(HelpHintId.calendar),
-          _decisions(alertsOffered), // #1306, #4055
-          ?projectsFailed,
-          selector,
-          chips,
-        ]);
-      }),
+      body: CalendarHubBody(feed: feed, controls: [
+        const HelpHint(HelpHintId.calendar),
+        _decisions(alertsOffered), // #1306, #4055
+        ?projectsFailed,
+        selector,
+        chips,
+      ]),
     );
   }
 
@@ -417,22 +392,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
         },
       );
 
-  /// The step bar's label of what is on screen: "Next 30 days · 2 Sep", "1 – 7 Sep", "September 2026".
-  String _stepLabel(AppLocalizations l10n) {
-    final format = ref.watch(appFormatProvider);
-    final s = _selection;
-    return switch (s.view) {
-      CalendarView.agenda =>
-        '${l10n.calendarAgendaRange(calendarAgendaDays)}'
-            ' · ${format.shortDate(WorkspaceTime.at(s.anchor.year, s.anchor.month, s.anchor.day, 12))}',
-      CalendarView.week => () {
-          final end = DateTime(s.weekStart.year, s.weekStart.month, s.weekStart.day + 6);
-          return '${format.shortDate(WorkspaceTime.at(s.weekStart.year, s.weekStart.month, s.weekStart.day, 12))}'
-              ' – ${format.shortDate(WorkspaceTime.at(end.year, end.month, end.day, 12))}';
-        }(),
-      CalendarView.month => format.dates(DateShape.monthYear).format(s.anchor),
-    };
-  }
+  String _stepLabel(AppLocalizations l10n) => calendarStepLabel(l10n, ref.watch(appFormatProvider), _selection);
 
   /// The step bar's arrows: one view back or forward.
   void _step(int by) {
@@ -456,35 +416,6 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
   void _selectDay(DateTime day) {
     setState(() => _selection = _selection.withAnchor(day));
     _recordDay(day);
-  }
-
-  /// The feed the view serves: the whole agenda or week, or the one
-  /// selected day of the month (from the month's page).
-  Widget _viewFeed(BuildContext context, CalendarPage page, Map<String, String> names, List<CalendarItem> projects) {
-    final l10n = context.l10n;
-    final s = _selection;
-    final empty = switch (s.view) {
-      CalendarView.agenda => l10n.calendarAgendaEmpty(calendarAgendaDays),
-      CalendarView.week => l10n.calendarWeekEmpty,
-      CalendarView.month => l10n.calendarDayEmpty,
-    };
-    // The agenda and the week list only the days that carry something (or are closed); the month's
-    // single day always shows its header.
-    return CalendarFeed(
-      page: calendarFeedPage(s, page, WorkspaceTime.dateOf),
-      projects: calendarFeedPage(s, withCalendarProjects(CalendarPage.empty, projects), WorkspaceTime.dateOf).items,
-      names: names,
-      onOpen: _open,
-      onRefresh: () async => ref.invalidate(calendarItemsProvider),
-      view: s.view,
-      today: _today,
-      days: calendarFeedDays(s),
-      closures: ref.watch(closureDaysProvider).value ?? const [],
-      openWeekdays: ref.watch(openWeekdaysProvider).value,
-      relative: true,
-      coloured: true,
-      emptyTitle: empty,
-    );
   }
 
   // ── the filters ────────────────────────────────────────────────────
