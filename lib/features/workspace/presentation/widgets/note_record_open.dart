@@ -8,20 +8,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/cache/read_failure.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/note_money_records.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../events/presentation/widgets/event_validation_trail.dart';
-import '../../../money/domain/money_face.dart';
-import '../../../money/presentation/widgets/invoice_detail_sheet.dart';
-import '../../../money/providers/money_face_controller.dart';
-import '../../../money/providers/money_focus_controller.dart';
-import '../../../money/providers/money_providers.dart';
 import '../../domain/member_note_refs.dart';
-import '../../providers/workspace_providers.dart';
-import '../../providers/workspace_tax_reference.dart' show workspaceIsEu;
 import '../screens/inbox_screen.dart';
 
 /// The icon a reference of [kind] wears, in the body and in the picker.
@@ -47,40 +43,36 @@ Future<void> openRecordById(
     case NoteRecordKind.validation:
       await showValidationTrailSheet(context, eventId: id);
     case NoteRecordKind.payment:
-      // #720 — a payment lands on the Payments face of its own month,
-      // which is why the reference carries the period as its id: there
-      // is no per-payment page to open, and the month is where the
-      // conversation about a payment actually happens.
-      ref.read(moneyFaceControllerProvider.notifier).show(MoneyFace.payments);
-      ref.read(moneyFocusControllerProvider.notifier).setPeriod(id);
-      context.go(Routes.money);
+      // #720 -- the reference carries the payment's month as its id: that
+      // month is where the conversation about a payment happens.
+      ref.read(noteMoneyRecordsProvider).openPaymentMonth(context, ref, id);
     case NoteRecordKind.invoice:
     case NoteRecordKind.refund:
       // A refund IS a credit note, so it opens as the document it is.
-      final invoices = await ref.read(invoicesProvider.future);
-      final invoice = invoices.where((i) => i.id == id).firstOrNull;
-      if (!context.mounted) return;
-      if (invoice == null) {
-        AppSnack.error(
-          context,
-          context.l10n.noteRefGone,
-        );
-        return;
+      try {
+        await ref.read(noteMoneyRecordsProvider).openInvoice(context, ref, id);
+      } on Object catch (e, st) {
+        TraceLogger.instance.error('workspace', 'open referenced invoice failed', error: e, stackTrace: st);
+        if (context.mounted) {
+          showRecordReadFailed(context, e, () => openRecordById(context, ref, kind: kind, id: id));
+        }
       }
-      final matches = ref.read(invoiceMatchesProvider).value ?? const {};
-      final country =
-          ref.read(currentWorkspaceProvider).value?.countryCode ?? '';
-      await showInvoiceDetailSheet(
-        context,
-        ref: ref,
-        view: InvoiceDetailView(
-          invoice: invoice,
-          match: matches[invoice.id],
-          canIssue: mayIssueInvoices(ref),
-          isEu: workspaceIsEu(ref, country),
-        ),
-      );
   }
+}
+
+/// #3680 -- a record a reference needs could not be read: the reason, as the
+/// read-failure banner words it, with Try again; never an empty answer.
+void showRecordReadFailed(BuildContext context, Object error, VoidCallback retry) {
+  final l10n = context.l10n;
+  AppSnack.error(
+    context,
+    switch (classifyReadFailure(error)) {
+      ReadFailure.transient => l10n.readStateOffline,
+      ReadFailure.denied => l10n.readStateDenied,
+      ReadFailure.other => l10n.readStateFailed,
+    },
+    action: SnackBarAction(label: l10n.commonRetry, onPressed: retry),
+  );
 }
 
 /// The decision trail of one event, on its own, because that is what the
