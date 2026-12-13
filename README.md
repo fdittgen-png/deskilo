@@ -1,145 +1,68 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.svg">
-  <img src="docs/readme/hero-light.svg" alt="DesKilo — independent businesses, connected people. One app for coworking, studios, practices, shops and associations, organisations with houses abroad in their own currencies, and Me: a person's place across all of them. Free software under AGPL-3.0, self-hostable, in five languages." width="100%">
-</picture>
+<img src="web/icons/Icon-192.png" width="64" alt="">
 
-<br>
+<h1>DesKilo</h1>
 
-**[Discover DesKilo](https://fdittgen-png.github.io/deskilo/welcome/)** &nbsp;·&nbsp; **[Try the demo](https://fdittgen-png.github.io/deskilo/)** &nbsp;·&nbsp; **[User guide](https://fdittgen-png.github.io/deskilo/guide/en.html)** &nbsp;·&nbsp; **[Build your own space](https://fdittgen-png.github.io/deskilo/guide/setup-en.html)** &nbsp;·&nbsp; [Releases](https://github.com/fdittgen-png/deskilo/releases) &nbsp;·&nbsp; [Roadmap](https://github.com/fdittgen-png/deskilo/issues?q=is%3Aissue+is%3Aopen+label%3Aepic)
+<strong>Independent businesses. Connected people.</strong>
 
-[![Quality checks](https://img.shields.io/github/actions/workflow/status/fdittgen-png/deskilo/quality.yml?branch=master&label=quality&style=flat-square)](https://github.com/fdittgen-png/deskilo/actions/workflows/quality.yml) [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0--or--later-0f766e?style=flat-square)](LICENSE) [![Flutter](https://img.shields.io/badge/Flutter-3.47.5-2e3d5c?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev) [![Dart](https://img.shields.io/badge/Dart-3.12.2-2e3d5c?style=flat-square&logo=dart&logoColor=white)](https://dart.dev) ![Languages](https://img.shields.io/badge/EN_·_FR_·_DE_·_ES_·_IT-d32f2f?style=flat-square) ![Status](https://img.shields.io/badge/status-beta-e0902c?style=flat-square)
+<p>Open-source ERP for freelancers, shops, studios and multi-site organizations.<br>
+Run your business in a workspace. Bring your bookings, memberships and messages together in Me Space.</p>
 
-<a href="https://fdittgen-png.github.io/deskilo/welcome/"><img alt="Discover DesKilo — the project's home page" src="https://img.shields.io/badge/Home%20page-0f766e?style=for-the-badge&logo=googlechrome&logoColor=white"></a> <a href="https://fdittgen-png.github.io/deskilo/"><img alt="Open the web app" src="https://img.shields.io/badge/Web%20app-1b2236?style=for-the-badge&logo=googlechrome&logoColor=white"></a> <a href="https://play.google.com/apps/testing/de.deskilo.app"><img alt="Join the Android closed test" src="https://img.shields.io/badge/Android%20closed%20test-1b2236?style=for-the-badge&logo=googleplay&logoColor=white"></a> <a href="https://testflight.apple.com/join/RgFX9zBe"><img alt="Join the iPhone beta on TestFlight" src="https://img.shields.io/badge/TestFlight%20beta-1b2236?style=for-the-badge&logo=apple&logoColor=white"></a>
+<p><a href="https://fdittgen-png.github.io/deskilo/"><img src="https://img.shields.io/badge/Try_the_live_demo-D32F2F?style=for-the-badge" alt="Try the live demo"></a></p>
+
+<p><a href="https://fdittgen-png.github.io/deskilo/welcome/">Product tour</a> &nbsp; · &nbsp; <a href="#get-started">Get started</a> &nbsp; · &nbsp; <a href="#documentation">Guides</a> &nbsp; · &nbsp; <a href="#development">Developers</a></p>
+
+<a href="https://fdittgen-png.github.io/deskilo/"><img src="docs/readme/screens.jpg" width="100%" alt="Four screens from Atelier du Marché showing personal workspaces, desk availability, approvals and a monthly statement"></a>
+
+<sub>Atelier du Marché &nbsp; / &nbsp; Sample workspace with fictional data &nbsp; · &nbsp; Public beta</sub>
 
 </div>
 
-<br>
+## One day with DesKilo
 
-> **Independent businesses, connected people.** DesKilo is an open-source, configurable ERP for freelancers, grocery stores, shops, studios, language schools, coworking, rentals, parking and multi-site organizations. Businesses choose their processes and retain control of their data; Me Space connects a person's activities across businesses without merging their permissions. Self-host or use the shared deployment.
+**Morning · Book a desk**<br>
+A freelance teacher finds a free desk on a coworking floor plan. The booking appears in Me Space alongside the afternoon’s classes.
 
-<br>
+**Afternoon · Teach a class**<br>
+The studio manages the room, schedule and memberships in its workspace. The teacher can see the session without needing access to the studio’s finances.
 
-## Three questions, answered
+**Evening · Invoice a client**<br>
+The teacher switches to their own business to invoice a client. The studio, coworking space and freelancer each keep their own records.
 
-<table>
-<tr>
-<td width="33%" valign="top" align="center">
-<img src="docs/readme/icon-plan.svg" width="56" alt=""><br>
-<h3>Where can I work, trade or participate?</h3>
-Book desks, rooms and parking resources; organize service sessions such as yoga or language classes. A workspace is a business, with optional sites and resources.
-</td>
-<td width="33%" valign="top" align="center">
-<img src="docs/readme/icon-wallet.svg" width="56" alt=""><br>
-<h3>What do I owe or receive?</h3>
-Me Space connects personal memberships, bookings and financial relationships. A freelancer can run a business, teach for a studio and rent a coworking desk while keeping business records separate. How it works, with a map of the Demo's businesses: [Me space and organisations](docs/wiki/Me-Space-and-Organisations.md).
-</td>
-<td width="33%" valign="top" align="center">
-<img src="docs/readme/icon-roles.svg" width="56" alt=""><br>
-<h3>Who needs to approve this?</h3>
-Roles, invitations and confirmations by the people the community named, with a history of every decision.
-</td>
-</tr>
-</table>
+[Explore the businesses in the demo →](docs/wiki/Me-Space-and-Organisations.md)
 
-<p align="center">
-  <img src="docs/readme/screens.jpg" alt="The DesKilo demo workspace: a member's home, the day view of the floor plan, decisions waiting for confirmation and a monthly statement." width="100%">
-  <br>
-  <sub>The demo workspace <em>Atelier du Marché</em> — every person and every figure is invented.</sub>
-</p>
+## Inside a workspace
 
-## Everything a business needs
+| Business | Everyday work |
+| --- | --- |
+| **Freelancers** | Organize projects, schedule client work and issue invoices. |
+| **Studios, schools and practices** | Schedule classes and appointments, assign rooms and manage memberships. |
+| **Coworking and rentals** | Manage desks, rooms and parking with floor plans, recurring bookings and check-in. |
+| **Shops and grocery stores** | Receive stock, track lots and expiry dates, run a till and print receipts. |
+| **Associations** | Manage subscriptions, assign approval roles and review past decisions. |
+| **Multi-site organizations** | Configure sites in different countries with local resources, opening hours and currencies. |
 
-<table>
-<tr>
-<td width="33%" valign="top">
-<img src="docs/readme/icon-plan.svg" width="44" alt=""><br>
-<b>Find and book a place</b><br>
-Visual floor plans, occupancy, recurring bookings, check-in, opening hours, rooms and parking resources; classes, appointments and courses where configured.
-</td>
-<td width="33%" valign="top">
-<img src="docs/readme/icon-wallet.svg" width="44" alt=""><br>
-<b>Commerce and membership</b><br>
-Plans, allowances, subscriptions, sales orders, promotions, till sessions, receipts and recorded or online payments.
-</td>
-<td width="33%" valign="top">
-<img src="docs/readme/icon-documents.svg" width="44" alt=""><br>
-<b>Documents that look right</b><br>
-Purchases, supplier bills, invoices, credit notes, VAT, accounting exports, analytics and configurable document layouts.
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<img src="docs/readme/icon-tune.svg" width="44" alt=""><br>
-<b>Run it your way</b><br>
-Business kinds, feature dependencies, roles, reference data, sites and resources, small organizations with sites in different countries and configuration import/export.
-</td>
-<td width="33%" valign="top">
-<img src="docs/readme/icon-network.svg" width="44" alt=""><br>
-<b>Be found, find others</b><br>
-A shared directory and map where a space publishes a page on purpose; one personal account (<em>Me</em>) across all your spaces, on this server and on servers you connect.
-</td>
-<td width="33%" valign="top">
-<img src="docs/readme/icon-chat.svg" width="44" alt=""><br>
-<b>Talk, privately</b><br>
-A messenger in <em>Me</em>: conversations, groups, references to bookings and invoices, message requests, a block list and a visibility matrix you control.
-</td>
-</tr>
-</table>
+<details>
+<summary><strong>Business processes, integrations and hardware</strong></summary>
 
-Also: grocery and retail inventory, purchase orders, receiving, transfers, lots, expiry, stock counts, replenishment, barcode/NFC/RFID tracking, till layouts, offline cash sales, network receipt printers and device pairing. ESP32 firmware and Wi-Fi price-tag integration require device-specific validation. MCP/WebMCP assistants, kiosks, analytics and notifications extend the configured workflows. See the [process catalogue](docs/design/process-catalogue.md) and [capability evidence](docs/product/CAPABILITIES.md). Availability depends on the workspace's configuration, device capabilities and connected services.
+- **Sales and finance** — Manage orders, promotions, payments, supplier bills, VAT, credit notes and accounting exports. Customize document layouts.
+- **Stock and checkout** — Handle purchase orders, transfers, stock counts and replenishment. Use barcode, NFC or RFID tracking, offline cash sales and network receipt printers.
+- **Configuration** — Choose processes, maintain reference data, configure permissions and import or export settings.
+- **Connected devices** — Pair equipment and configure kiosks. Validate ESP32 firmware and Wi-Fi price tags on the target hardware.
+- **Automation** — Connect MCP or WebMCP assistants and configure notifications and analytics.
 
-## From idea to first business workflow
+Availability depends on workspace settings, hardware and connected services. See the [process catalogue](docs/design/process-catalogue.md) and [capability evidence](docs/product/CAPABILITIES.md).
 
-<table>
-<tr>
-<td width="33%" valign="top">
-<h3>1 · Look around</h3>
-Open the <a href="https://fdittgen-png.github.io/deskilo/">web app</a> and choose <em>Explore the demo workspace</em>: a fictional community, as owner, administrator or member. Nothing you do there reaches a server.
-</td>
-<td width="33%" valign="top">
-<h3>2 · Build your space</h3>
-Follow the <a href="https://fdittgen-png.github.io/deskilo/guide/setup-en.html">Setup Guide</a>: choose a business kind, configure relevant processes and roles, and add sites or resources when needed.
-</td>
-<td width="33%" valign="top">
-<h3>3 · Invite people</h3>
-Share the workspace ID or a QR code. Invite the relevant people and test the first booking, class, purchase or sale. The <a href="https://fdittgen-png.github.io/deskilo/guide/en.html">User Guide</a> covers every screen, by audience.
-</td>
-</tr>
-</table>
+</details>
 
-The in-app setup guide helps owners configure their business, choose relevant processes and complete readiness tasks. Use the [Setup Guide](https://fdittgen-png.github.io/deskilo/guide/setup-en.html) as a companion.
+## Privacy and ownership
 
-## Where it runs
+**Businesses choose where their data lives.** Use the shared server operated by Florian DITTGEN or connect your own Supabase instance under **Settings → Advanced → Server**. Owners decide whether to list their business in the shared directory and can withdraw it at any time.
 
-| Platform | Status |
-|---|---|
-| **Web** | Available in the browser. It is the live application: it needs a sign-in and workspace access. *Demo* is a separate, self-contained workspace with no backend behind it. |
-| **Android** | [Closed test](https://play.google.com/apps/testing/de.deskilo.app) on Google Play; access depends on tester enrollment. |
-| **iPhone / iPad** | [Public beta through TestFlight](https://testflight.apple.com/join/RgFX9zBe). |
-| **macOS · Windows** | Build and release workflows are included; installers are attached to [releases](https://github.com/fdittgen-png/deskilo/releases). |
+**People choose what they share.** Me Space brings connected workspaces together while keeping their permissions separate. By default, people who share a workspace can see your name and photo and start a conversation. Your contact details, bio, profession and online presence stay hidden until you share them.
 
-## Your data, your instance — or the shared one
-
-DesKilo's schema, access policies, server functions and client code are in this repository. There are two ways to run it, and they can be combined:
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<img src="docs/readme/icon-server.svg" width="44" alt=""><br>
-<b>Self-hosted</b><br>
-A community uses its own hosted Supabase project, or operates Supabase itself, and points the app at that backend through <b>Settings → Advanced → Server</b>. Its workspaces, members and conversations live on that instance only.
-</td>
-<td width="50%" valign="top">
-<img src="docs/readme/icon-globe.svg" width="44" alt=""><br>
-<b>The reference deployment</b><br>
-The app's default backend is operated by Florian DITTGEN. Spaces created there can optionally publish a page in the <b>shared directory</b> hosted on it, so people looking for a space can find yours; publishing is an explicit owner action and can be withdrawn. A person who belongs to spaces on several servers can connect them and see them in one <em>Me</em>.
-</td>
-</tr>
-</table>
-
-On either, each profile field has its own default audience, which the person can narrow or widen: name and photo are shown to people who share a space with them, who may start a conversation with them defaults to the same people, and profession and bio, WhatsApp and e-mail, and presence are shown to nobody until the person chooses. In the application, a conversation is readable only by its participants: a business owner or admin role alone opens no one else's conversation. Messages are **not end-to-end encrypted**: whoever operates the server a conversation lives on can technically reach its database. See the [privacy policy](PRIVACY.md) for these roles, and for what an external assistant you connect can receive.
+**Conversations are private to participants in the app.** Workspace administrators have no special access to messages. Messages are not end-to-end encrypted, so server operators can access stored content. Read the [privacy policy](PRIVACY.md) for details.
 
 <details>
 <summary><b>Privacy, push notifications and costs</b></summary>
@@ -154,70 +77,49 @@ The software is free and stays free: there is no software license fee. Hosting b
 
 </details>
 
-## Honest about maturity
+## Get started
 
-DesKilo has substantial implemented functionality and is being refined through dogfooding. It is best suited today to businesses and communities **willing to run a pilot**, verify their own workflows and contribute feedback. Public store releases, integration validation, usability and operational hardening remain active work.
+1. **[Open the web app](https://fdittgen-png.github.io/deskilo/)** and choose **Explore the demo workspace**. Try a booking with fictional data before signing in.
+2. **[Set up your business](https://fdittgen-png.github.io/deskilo/guide/setup-en.html)** in the live app. Choose a business type and configure your first site, resources and roles.
+3. **Invite a colleague** by QR code or workspace ID. Walk through a booking or sale together and check what each role can see.
+
+| Platform | Status |
+|---|---|
+| **Web** | [Open DesKilo](https://fdittgen-png.github.io/deskilo/) · Local demo or signed-in workspace |
+| **Android** | [Closed test](https://play.google.com/apps/testing/de.deskilo.app) on Google Play; access depends on tester enrollment. |
+| **iPhone / iPad** | [Public beta through TestFlight](https://testflight.apple.com/join/RgFX9zBe). |
+| **macOS · Windows** | Build and release workflows are included; installers are attached to [releases](https://github.com/fdittgen-png/deskilo/releases). |
+
+**DesKilo is in beta.** Pilot your workflows before relying on them in production.
 
 <details>
-<summary><b>What needs particular care when planning a pilot</b></summary>
+<summary><strong>Planning a pilot</strong></summary>
 
-<br>
-
-| Area | Current scope |
-|---|---|
-| **Membership and financial records** | The code includes billing rules, member ledgers, reconciliation, invoice history and database invariants. This is configurable business management software; accounting acceptance needs validation for the operator's own use. |
-| **Online payments** | Provider integration code exists for Stripe, PayPal, Mollie and Wero, including hosted checkout and webhook handling. CI runs the real order handler against a local provider stub; live provider reliability is still being validated. Confirm the complete payment and reconciliation flow with your provider before relying on it; recorded payments support pilots in the meantime. |
-| **Electronic invoicing and accounting exports** | Structured invoice generation and export code is present. Real provider transmission and acceptance by accounting systems need validation for each intended setup; the project makes no certification claim. |
-| **Deployment and recovery** | Instance tooling, migration checks and backup/restore procedures are provided. Running a community instance still requires someone responsible for configuration, upgrades and recovery. |
+| Area | What to verify |
+| --- | --- |
+| Billing | Check membership rules, balances, invoices and reconciliation against your records. |
+| Payments | Test checkout and reconciliation with your provider. Automated tests use a local provider simulation. |
+| Accounting | Confirm that your provider accepts electronic invoices and your accounting system imports the exports. DesKilo makes no certification claim. |
+| Operations | Assign responsibility for updates, backups and recovery. Test a restore. |
 
 </details>
 
-Follow the [open issues](https://github.com/fdittgen-png/deskilo/issues?q=is%3Aissue+is%3Aopen) and the [latest quality-check runs](https://github.com/fdittgen-png/deskilo/actions/workflows/quality.yml) for the current state of work and validation.
-
 ## Documentation
 
-<table>
-<tr>
-<td width="33%" valign="top">
-<img src="docs/readme/icon-documents.svg" width="44" alt=""><br>
-<b><a href="https://fdittgen-png.github.io/deskilo/guide/en.html">User guide</a></b><br>
-Every screen, by audience — member, administrator, owner, operator — with screenshots from the demo workspace.<br><sub><a href="https://fdittgen-png.github.io/deskilo/guide/en.html">English</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/fr.html">Français</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/de.html">Deutsch</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/es.html">Español</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/it.html">Italiano</a></sub>
-</td>
-<td width="33%" valign="top">
-<img src="docs/readme/icon-rocket.svg" width="44" alt=""><br>
-<b><a href="https://fdittgen-png.github.io/deskilo/guide/setup-en.html">Setup guide</a></b><br>
-For a future owner: what is possible, what is necessary and in which order, from the first configured workflow to invoicing.<br><sub><a href="https://fdittgen-png.github.io/deskilo/guide/setup-en.html">English</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/setup-fr.html">Français</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/setup-de.html">Deutsch</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/setup-es.html">Español</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/setup-it.html">Italiano</a></sub>
-</td>
-<td width="33%" valign="top">
-<img src="docs/readme/icon-server.svg" width="44" alt=""><br>
-<b><a href="docs/guides/OPERATIONS.md">Operations</a></b><br>
-Instance health, backup, restore, upgrades and recovery for whoever runs a server.<br><sub><a href="docs/guides/RELEASING.md">Releasing</a> · <a href="docs/guides/fdroid.md">F-Droid</a></sub>
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-<img src="docs/readme/icon-network.svg" width="44" alt=""><br>
-<b><a href="docs/wiki/Architecture.md">Architecture</a></b><br>
-Client structure, the Supabase data model, security and platform choices.
-</td>
-<td width="33%" valign="top">
-<img src="docs/readme/icon-tune.svg" width="44" alt=""><br>
-<b><a href="docs/wiki/Implementation.md">Implementation</a></b><br>
-Repository layout, code generation, migrations, testing and how to build on every platform.
-</td>
-<td width="33%" valign="top">
-<img src="docs/readme/icon-globe.svg" width="44" alt=""><br>
-<b><a href="docs/wiki/Technical-Reference.md">Technical reference</a></b><br>
-Versions, dependencies, quality gates, release trains, standards implemented and the decision records.
-</td>
-</tr>
-</table>
+**User guide** · [English](https://fdittgen-png.github.io/deskilo/guide/en.html) · [Français](https://fdittgen-png.github.io/deskilo/guide/fr.html) · [Deutsch](https://fdittgen-png.github.io/deskilo/guide/de.html) · [Español](https://fdittgen-png.github.io/deskilo/guide/es.html) · [Italiano](https://fdittgen-png.github.io/deskilo/guide/it.html)
 
-<p align="center">
-<a href="docs/product/CAPABILITIES.md">Capabilities and evidence</a> &nbsp;·&nbsp; <a href="docs/SPECIFICATION.md">Product specification</a> &nbsp;·&nbsp; <a href="docs/decisions/">Decision records</a> &nbsp;·&nbsp; <a href="https://github.com/fdittgen-png/deskilo/wiki">Project wiki</a>
-</p>
+**Setup guide** · [English](https://fdittgen-png.github.io/deskilo/guide/setup-en.html) · [Français](https://fdittgen-png.github.io/deskilo/guide/setup-fr.html) · [Deutsch](https://fdittgen-png.github.io/deskilo/guide/setup-de.html) · [Español](https://fdittgen-png.github.io/deskilo/guide/setup-es.html) · [Italiano](https://fdittgen-png.github.io/deskilo/guide/setup-it.html)
 
-## Run or develop your own deployment
+| Audience | Guides |
+| --- | --- |
+| Business owners | [Product specification](docs/SPECIFICATION.md) · [Capabilities and evidence](docs/product/CAPABILITIES.md) |
+| Operators | [Operations and recovery](docs/guides/OPERATIONS.md) · [Releasing](docs/guides/RELEASING.md) · [F-Droid](docs/guides/fdroid.md) |
+| Developers | [Implementation](docs/wiki/Implementation.md) · [Technical reference](docs/wiki/Technical-Reference.md) |
+| Architects | [Architecture](docs/wiki/Architecture.md) · [Decision records](docs/decisions/) |
+
+[Browse the project wiki](https://github.com/fdittgen-png/deskilo/wiki)
+
+## Development
 
 A working deployment needs the **full Supabase backend**: PostgreSQL and migrations, Auth, Storage, Realtime and the required Edge Functions. Authentication redirects, service credentials and backups also need configuration.
 
@@ -248,26 +150,13 @@ The test inventory (`dart run tool/test_inventory.dart`, published with every CI
 
 </details>
 
-## Join the project
+## Contribute
 
-<table>
-<tr>
-<td width="72" valign="top"><img src="docs/readme/icon-heart.svg" width="56" alt=""></td>
-<td valign="top">
+Test a workflow, translate a guide or [report an issue](https://github.com/fdittgen-png/deskilo/issues). Include the platform, app version, steps and expected result, with personal data removed.
 
-DesKilo is built in the open and there is room for you. **Run a pilot** with your community and tell us what got in the way. **Translate** or improve the guides. **Test** a build on your device. **Write code**: it is issue-first, with focused pull requests, conventional commits and appropriate tests.
+Before opening a pull request, read the [contribution guide](CONTRIBUTING.md) and [project rules](docs/AGENT_RULES.md).
 
-Useful bug reports include the app version, platform, relevant workspace rules, reproduction steps and expected behavior, with personal information removed. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [project rules](docs/AGENT_RULES.md) before starting work.
-
-</td>
-</tr>
-</table>
-
-<p align="center">
-<a href="https://github.com/fdittgen-png/deskilo/issues?q=is%3Aissue+is%3Aopen"><img alt="Browse the open issues" src="https://img.shields.io/badge/Browse%20open%20issues-0f766e?style=for-the-badge&logo=github&logoColor=white"></a> <a href="CONTRIBUTING.md"><img alt="Read the contributing guide" src="https://img.shields.io/badge/Contributing%20guide-1b2236?style=for-the-badge"></a> <a href="https://fdittgen-png.github.io/deskilo/guide/setup-en.html"><img alt="Start your own space" src="https://img.shields.io/badge/Start%20your%20own%20space-d32f2f?style=for-the-badge"></a>
-</p>
-
-DesKilo is a sibling project of [Sparkilo](https://github.com/fdittgen-png/tankstellen).
+[Roadmap](https://github.com/fdittgen-png/deskilo/issues?q=is%3Aissue+is%3Aopen+label%3Aepic) · [Quality checks](https://github.com/fdittgen-png/deskilo/actions/workflows/quality.yml) · [Release history](https://github.com/fdittgen-png/deskilo/releases) · [Sibling project · Sparkilo](https://github.com/fdittgen-png/tankstellen)
 
 ## License
 
