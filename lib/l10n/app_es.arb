@@ -25336,10 +25336,12 @@
   "@stockPlaceCode": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlaceCustomer": "Cliente",
   "stockPlaceEditTitle": "Ubicación",
   "@stockPlaceEditTitle": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlaceInTransit": "En tránsito",
   "stockPlaceKind": "Tipo de ubicación",
   "@stockPlaceKind": {
     "description": "#4169 the stock editors: a label or message"
@@ -25363,6 +25365,7 @@
   "@stockPlaceKindZone": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlaceLoss": "Pérdida",
   "stockPlaceName": "Nombre",
   "@stockPlaceName": {
     "description": "#4169 the stock editors: a label or message"
@@ -25383,6 +25386,7 @@
   "stockPlaceRoleNone": "Sin indicar",
   "stockPlaceRolePicking": "Picking (zona de venta)",
   "stockPlaceRoleReserve": "Reserva (excedente)",
+  "stockPlaceSupplier": "Proveedor",
   "stockPlaceVirtual": "Llevada por el sistema",
   "@stockPlaceVirtual": {
     "description": "#4169 the stock editors: a label or message"

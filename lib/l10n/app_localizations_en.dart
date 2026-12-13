@@ -43899,7 +43899,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockPlaceCode => 'Place code';
 
   @override
+  String get stockPlaceCustomer => 'Customer';
+
+  @override
   String get stockPlaceEditTitle => 'Place';
+
+  @override
+  String get stockPlaceInTransit => 'In transit';
 
   @override
   String get stockPlaceKind => 'Kind of place';
@@ -43924,6 +43930,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockPlaceKindZone => 'Zone';
+
+  @override
+  String get stockPlaceLoss => 'Loss';
 
   @override
   String get stockPlaceName => 'Name';
@@ -43958,6 +43967,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockPlaceRoleReserve => 'Reserve (overstock)';
+
+  @override
+  String get stockPlaceSupplier => 'Supplier';
 
   @override
   String get stockPlaceVirtual => 'Kept by the system';

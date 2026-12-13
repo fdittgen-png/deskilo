@@ -44301,7 +44301,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockPlaceCode => 'Codice dell’ubicazione';
 
   @override
+  String get stockPlaceCustomer => 'Cliente';
+
+  @override
   String get stockPlaceEditTitle => 'Ubicazione';
+
+  @override
+  String get stockPlaceInTransit => 'In transito';
 
   @override
   String get stockPlaceKind => 'Tipo di ubicazione';
@@ -44326,6 +44332,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockPlaceKindZone => 'Zona';
+
+  @override
+  String get stockPlaceLoss => 'Perdita';
 
   @override
   String get stockPlaceName => 'Nome';
@@ -44360,6 +44369,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockPlaceRoleReserve => 'Riserva (scorta)';
+
+  @override
+  String get stockPlaceSupplier => 'Fornitore';
 
   @override
   String get stockPlaceVirtual => 'Gestita dal sistema';

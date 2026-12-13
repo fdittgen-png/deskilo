@@ -4272,7 +4272,7 @@ routine public.counter_till_save_v2(p_workspace_id uuid, p_request_id uuid, p_ti
 routine public.counter_till_save_v3(p_workspace_id uuid, p_request_id uuid, p_till_id uuid, p_name text, p_site_id uuid, p_active boolean, p_selling_place_id uuid, p_settings jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d61fbd6c7297
 routine public.counter_till_sessions_counted_in_till() -> trigger | function | definer | volatile | exec:service_role | body:620eb58c9a98
 routine public.counter_till_sessions_difference_reason() -> trigger | function | definer | volatile | exec:service_role | body:60e63a4fd66d
-routine public.counter_till_stock_v1(p_workspace_id uuid, p_till_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ae51967d48b5
+routine public.counter_till_stock_v1(p_workspace_id uuid, p_till_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0fe10ee5214d
 routine public.counter_tse_amount(p_minor bigint) -> text | function | invoker | immutable | exec:service_role | body:c4e84f5f0154
 routine public.counter_tse_begin_v1(p_workspace_id uuid, p_receipt_id uuid, p_expected_revision integer, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e90bcb46c1ce
 routine public.counter_tse_block(p_tx counter_tse_transactions) -> jsonb | function | invoker | stable | exec:service_role | body:5f4d5a340f64

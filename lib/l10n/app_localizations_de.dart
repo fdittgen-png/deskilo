@@ -44382,7 +44382,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockPlaceCode => 'Code des Lagerorts';
 
   @override
+  String get stockPlaceCustomer => 'Kunde';
+
+  @override
   String get stockPlaceEditTitle => 'Lagerort';
+
+  @override
+  String get stockPlaceInTransit => 'Unterwegs';
 
   @override
   String get stockPlaceKind => 'Art des Lagerorts';
@@ -44407,6 +44413,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockPlaceKindZone => 'Zone';
+
+  @override
+  String get stockPlaceLoss => 'Verlust';
 
   @override
   String get stockPlaceName => 'Name';
@@ -44441,6 +44450,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockPlaceRoleReserve => 'Reserve (Lagerbestand)';
+
+  @override
+  String get stockPlaceSupplier => 'Lieferant';
 
   @override
   String get stockPlaceVirtual => 'Vom System geführt';
