@@ -12,19 +12,18 @@ import '../../../core/ids/request_id.dart';
 import '../../../core/net/net_timeouts.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
-import '../domain/counter_book.dart' show TenderKind, TenderState;
+import '../domain/counter_book.dart' show TenderKind;
 import '../domain/counter_till.dart';
 import '../domain/till_attempt.dart';
 import '../domain/till_basket.dart';
 import '../domain/till_keypad.dart';
 import '../domain/till_quantity.dart';
+import 'till_card_flow.dart';
 import 'till_offline_controller.dart';
 import 'till_offline_mode.dart';
 import 'till_state.dart';
 
 export 'till_state.dart';
-
-part 'till_session_card.dart';
 
 class TillSession {
   TillSession({required this.port, required this.workspaceId, String Function()? requestIds, this.callTimeout = NetTimeouts.request})
@@ -55,7 +54,9 @@ class TillSession {
   final ValueNotifier<TillCustomer?> customer = ValueNotifier(null);
 
   /// #4373 -- selling offline: what the till shows of it, and what it needs to do it (no kit: the business sells online only).
-  late final TillOfflineController _offlineMode = TillOfflineController(_Host(this));
+  late final _host = _Host(this);
+  late final TillOfflineController _offlineMode = TillOfflineController(_host);
+  late final TillCardFlow _card = TillCardFlow(_host);
   ValueNotifier<TillOfflineStatus> get offline => _offlineMode.status;
   void configureOffline(TillOfflineKit? kit, {String? sessionId}) => _offlineMode.configure(kit, sessionId: sessionId);
   Future<void> cacheOfflinePrices(List<TillKey> keys) => _offlineMode.cachePrices(keys);
@@ -73,8 +74,6 @@ class TillSession {
 
   TillAttempt? _draftAttempt;
   TillAttempt? _finalAttempt;
-  TillAttempt? _cardAttempt;
-  TillAttempt? _answerAttempt;
   List<TillTender>? _tenders;
   int _givenMinor = 0;
 
@@ -323,6 +322,12 @@ class TillSession {
     await _finalize(draft, [TillTender(kind: 'cash', amountMinor: total)]);
   });
 
+  /// #4185 -- asks the terminal for the total by card ([TillCardFlow.ask]).
+  Future<void> payCard() => _serial(_card.ask);
+
+  /// #4185 -- the terminal's answer to the card asked ([TillCardFlow.answer]).
+  Future<void> cardAnswer(String outcome, {String providerRef = ''}) => _serial(() => _card.answer(outcome, providerRef: providerRef));
+
   /// Sends the sale again, under the request id it has: what a sale whose answer was lost does. The server answers with
   /// the sale it made, or makes it once.
   Future<void> confirmSale() => _serial(() async {
@@ -391,8 +396,7 @@ class TillSession {
     if (_queued > 0 || _now.unconfirmed || (_now.card != null && !_now.cardUnknown && _now.sold == null)) return;
     _draftAttempt = null;
     _finalAttempt = null;
-    _cardAttempt = null;
-    _answerAttempt = null;
+    _card.clear();
     _tenders = null;
     _last = null;
     _offlineMode.clearSale();
@@ -418,5 +422,46 @@ class TillSession {
     note.dispose();
     customer.dispose();
     state.dispose();
+  }
+}
+
+/// The session as its offline selling and its card payment see it: what the till shows, how an act is run in order, how the
+/// basket is priced again and a sale made.
+class _Host implements TillOfflineHost, TillCardHost {
+  _Host(this._session);
+
+  final TillSession _session;
+
+  @override
+  TillState get current => _session._now;
+
+  @override
+  void show(TillState next) => _session._set(next);
+
+  @override
+  Future<void> serial(Future<void> Function() work) => _session._serial(work);
+
+  @override
+  Future<void> priceAgain() => _session._price(_session._now.lines);
+
+  @override
+  TillPort get port => _session.port;
+
+  @override
+  String get workspaceId => _session.workspaceId;
+
+  @override
+  Duration get callTimeout => _session.callTimeout;
+
+  @override
+  bool get open => _session._open;
+
+  @override
+  String requestId() => _session._requestIds();
+
+  @override
+  Future<void> sellBy(TillDraft draft, TillTender tender) {
+    _session._givenMinor = draft.totals.grossMinor;
+    return _session._finalize(draft, [tender]);
   }
 }
