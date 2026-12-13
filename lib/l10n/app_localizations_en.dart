@@ -173,11 +173,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountCardTitle => 'Your account';
 
   @override
+  String get accountCardTitleTheirs => 'Their account';
+
+  @override
   String get accountCredit => 'Credit on account';
 
   @override
   String get accountImputationHint =>
       'Your credit can settle open invoices — the workspace applies it when matching payments.';
+
+  @override
+  String get accountImputationHintTheirs =>
+      'Their credit can settle open invoices — the workspace applies it when matching payments.';
 
   @override
   String get accountInvoiceIssued => 'Invoice issued';
@@ -26134,6 +26141,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memberEInvoiceAddressNone => 'Not stated';
 
   @override
+  String get memberFinancesHeading => 'Finances';
+
+  @override
   String get memberHomeSiteDefault => 'Workspace address';
 
   @override
@@ -26283,8 +26293,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'All bookings ($count)',
-      one: 'All bookings ($count)',
+      other: 'All bookings ($count upcoming)',
+      one: 'All bookings ($count upcoming)',
     );
     return '$_temp0';
   }
@@ -36206,6 +36216,17 @@ class AppLocalizationsEn extends AppLocalizations {
       zero: 'Nobody',
     );
     return '$_temp0';
+  }
+
+  @override
+  String rolesPeopleWithPaused(String people, int paused) {
+    String _temp0 = intl.Intl.pluralLogic(
+      paused,
+      locale: localeName,
+      other: '$paused paused',
+      one: '$paused paused',
+    );
+    return '$people · $_temp0';
   }
 
   @override
