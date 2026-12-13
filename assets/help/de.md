@@ -6996,7 +6996,7 @@ Sie ordnen ein Kundenprojekt einer Ihrer Leistungskategorien zu, damit Projekte 
 
 **Schritte**
 
-1. Öffnen Sie [Projekte](app:/projects) und tippen Sie auf **Neues Projekt**.
+1. Öffnen Sie unter **Verkauf & Zahlungseingang** die [Projekte](app:/money/projects) und tippen Sie auf **Neues Projekt**.
 2. Wählen Sie die **Kategorie** unter Ihren Leistungskategorien, dann den Kunden und die Daten.
 3. Tippen Sie auf **Speichern**.
 

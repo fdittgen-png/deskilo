@@ -31662,13 +31662,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get projectsAll => 'All projects';
-
-  @override
   String get projectsAmount => 'Use a positive amount with up to two decimals';
-
-  @override
-  String get projectsButton => 'Projects';
 
   @override
   String projectsCategoryNotListed(String category) {
@@ -31695,6 +31689,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsChooseSupplier => 'Select a supplier';
 
   @override
+  String get projectsColCategory => 'Category';
+
+  @override
+  String get projectsColPeriod => 'Period';
+
+  @override
   String get projectsContactsPartial => 'Some contacts could not be loaded.';
 
   @override
@@ -31709,6 +31709,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsEditProject => 'Edit project';
+
+  @override
+  String get projectsEmpty => 'No projects yet.';
 
   @override
   String get projectsEndHelper =>
@@ -31782,6 +31785,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsFieldWorkType => 'Work type';
 
   @override
+  String get projectsGone => 'This project no longer exists.';
+
+  @override
   String projectsHeaderLine(
     String customer,
     String category,
@@ -31821,6 +31827,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsLogTime => 'Log as billable time';
+
+  @override
+  String get projectsMenu => 'Projects';
 
   @override
   String get projectsNew => 'New project';

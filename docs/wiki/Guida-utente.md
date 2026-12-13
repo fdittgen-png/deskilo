@@ -7378,7 +7378,7 @@ Classificate un progetto cliente in una delle vostre categorie di servizi, così
 
 **Passaggi**
 
-1. Aprire [Progetti](https://fdittgen-png.github.io/deskilo/#/projects) e toccare **Nuovo progetto**.
+1. In **Vendite e incassi**, aprire [Progetti](https://fdittgen-png.github.io/deskilo/#/money/projects) e toccare **Nuovo progetto**.
 2. Scegliere la **Categoria** tra le vostre categorie di servizi, poi il cliente e le date.
 3. Toccare **Salva**.
 

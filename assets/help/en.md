@@ -6996,7 +6996,7 @@ You file a customer project under one of your service categories, so projects an
 
 **Steps**
 
-1. Open [Projects](app:/projects) and tap **New project**.
+1. In **Sales & collections**, open [Projects](app:/money/projects) and tap **New project**.
 2. Pick the **Category** among your service categories, then the customer and the dates.
 3. Tap **Save**.
 

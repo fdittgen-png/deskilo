@@ -6996,7 +6996,7 @@ Classificate un progetto cliente in una delle vostre categorie di servizi, così
 
 **Passaggi**
 
-1. Aprire [Progetti](app:/projects) e toccare **Nuovo progetto**.
+1. In **Vendite e incassi**, aprire [Progetti](app:/money/projects) e toccare **Nuovo progetto**.
 2. Scegliere la **Categoria** tra le vostre categorie di servizi, poi il cliente e le date.
 3. Toccare **Salva**.
 

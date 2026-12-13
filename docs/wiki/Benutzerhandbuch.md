@@ -7378,7 +7378,7 @@ Sie ordnen ein Kundenprojekt einer Ihrer Leistungskategorien zu, damit Projekte 
 
 **Schritte**
 
-1. Öffnen Sie [Projekte](https://fdittgen-png.github.io/deskilo/#/projects) und tippen Sie auf **Neues Projekt**.
+1. Öffnen Sie unter **Verkauf & Zahlungseingang** die [Projekte](https://fdittgen-png.github.io/deskilo/#/money/projects) und tippen Sie auf **Neues Projekt**.
 2. Wählen Sie die **Kategorie** unter Ihren Leistungskategorien, dann den Kunden und die Daten.
 3. Tippen Sie auf **Speichern**.
 

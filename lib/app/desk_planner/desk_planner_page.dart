@@ -27,7 +27,6 @@ import '../../core/ui/calendar/period_button.dart';
 import '../../core/ui/loading_view.dart';
 import '../../features/money/domain/service_item.dart';
 import '../../features/money/providers/money_providers.dart' show allServicesProvider;
-import '../../features/projects/presentation/project_button.dart';
 import '../../features/sessions/domain/room_booked_span.dart';
 import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_plan.dart';
@@ -113,7 +112,6 @@ class _Header extends ConsumerWidget {
         children: [
           ?boardSwitch,
           ResourceAgenda(address.day, compact: true),
-          ProjectButton(day: address.day),
           IconButton(
             key: const ValueKey('planner-prev'),
             tooltip: l10n.calendarPrevious,

@@ -28,7 +28,6 @@ import '../../features/calendar/presentation/screens/calendar_hub_screen.dart';
 import '../../features/calendar/providers/calendar_view_request.dart';
 import '../../features/events/presentation/widgets/calendar_decisions.dart'
     show pendingAlertCount;
-import '../../features/projects/presentation/project_button.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../resource_agenda/resource_agenda.dart';
@@ -97,7 +96,6 @@ class DeskCalendarPage extends ConsumerWidget {
                       deskDay: address.day,
                       onDeskDay: (day) => go(address.copyWith(day: day)),
                       deskAlerts: address.mode == DeskMode.alerts,
-                      projectsFor: projectButtonFor,
                       agendaFor: resourceAgendaFor,
                     )
                   : DeskCalendarBody(address: address, calendar: calendar),
@@ -153,7 +151,7 @@ class _Header extends ConsumerWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           ?boardSwitch,
-          if(!agenda)...[ResourceAgenda(address.day,compact:true),ProjectButton(day:address.day)],
+          if(!agenda)ResourceAgenda(address.day,compact:true),
           if (!agenda) ...[
             IconButton(
               key: const ValueKey('calendar-prev'),

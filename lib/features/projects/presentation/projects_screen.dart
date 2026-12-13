@@ -1,289 +1,232 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The projects of one workspace: the list, or one open project with its
-// entries. Each change is the server's: the page reads the book again after
-// it, and a refusal is said, never shown as done.
+// #5012 (S1) -- the projects of the business in Sales (`/money/projects`),
+// beside the quotes and the orders and drawn like them: a records table
+// (project, customer, category, period; cards on a phone) with its filter, and
+// a project opened at its address, beside the table on a large window, a page
+// of its own below it. A list that could not be read says so, with Try again:
+// it is never shown as "no projects". New project and Schedule event open the
+// project editor; each change is the server's.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../core/cache/read_failure.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/list_detail_route.dart';
+import '../../../core/navigation/routes.dart';
+import '../../../core/storage/pane_width_store.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/business_calendar.dart';
 import '../../../core/time/clock.dart';
-import '../../../core/trace/guarded.dart';
-import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/async_read_body.dart';
-import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/empty_state.dart';
+import '../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../core/ui/kit/page_bar.dart';
-import '../../../core/ui/open_modal.dart';
-import '../../money/presentation/invoicing/invoicing_customer_actions.dart'
-    show invoicesPath;
-import '../../money/presentation/screens/purchases_desk.dart'
-    show purchaseDocPath;
-import '../../money/providers/billing_customer_providers.dart';
-import '../../money/providers/purchase_providers.dart';
-import '../../money/providers/supplier_providers.dart';
+import '../../../core/ui/kit/records_table.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/project.dart';
-import '../domain/project_draft.dart';
 import '../domain/project_rules.dart';
 import '../providers/project_providers.dart';
-import 'project_detail.dart';
+import 'project_contacts.dart';
 import 'project_editor.dart';
-import 'project_list.dart';
+import 'project_record_screen.dart';
 import 'project_words.dart';
-import 'projects_pages.dart';
 
-/// The projects of [workspaceId], opened from the projects button; under a
-/// calendar [day], new records start on that day and its scheduled entries
-/// are listed.
-class ProjectsScreen extends ConsumerStatefulWidget {
-  const ProjectsScreen({super.key, required this.workspaceId, this.day});
+/// The projects of the current workspace, in Sales.
+class ProjectsScreen extends ConsumerWidget {
+  const ProjectsScreen({super.key});
 
-  final String workspaceId;
-  final DateTime? day;
-
-  @override
-  ConsumerState<ProjectsScreen> createState() => _ProjectsScreenState();
-}
-
-class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
-  String? _active;
-  bool _busy = false;
-
-  String get _w => widget.workspaceId;
-
-  /// The page still shows the workspace it was opened for.
-  bool get _current => ref.read(currentWorkspaceProvider).value?.id == _w;
-
-  /// Runs [action] once at a time while the page's workspace is current;
-  /// [action] answers whether it succeeded.
-  Future<void> _busyWith(Future<void> Function() action) async {
-    if (_busy || !_current) return;
-    setState(() => _busy = true);
-    try {
-      await action();
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  Future<bool> _guarded(String what, Future<void> Function() action) =>
-      runGuarded(
-        context,
-        domain: 'projects',
-        message: 'project $what failed',
-        errorText: context.l10n.projectsChangeRefused,
-        action: action,
-      );
-
-  void _reread() => ref.invalidate(projectBookProvider(_w));
-
-  Future<void> _bill(ProjectEntry entry) => _busyWith(() async {
-    final repo = ref.read(projectActionsProvider);
-    if (!await _guarded('bill', () => repo.bill(_w, entry))) return;
-    if (!mounted) return;
-    ref.invalidate(purchasesProvider(_w));
-    _reread();
-  });
-
-  Future<void> _remove(ProjectEntry entry) async {
-    final l10n = context.l10n;
-    final sure = await showAppDialog<bool>(
-      context: context,
-      builder: (c) => AlertDialog(
-        title: Text(l10n.projectsRemoveEntryTitle),
-        actions: [
-          TextButton(
-            key: const ValueKey('project-remove-confirm'),
-            onPressed: () => Navigator.pop(c, true),
-            child: Text(l10n.projectsRemove),
-          ),
-        ],
-      ),
-    );
-    if (sure != true || !mounted) return;
-    await _busyWith(() async {
-      final repo = ref.read(projectActionsProvider);
-      if (!await _guarded('remove', () => repo.remove(_w, entry))) return;
-      if (mounted) _reread();
-    });
-  }
-
-  /// Opens the sales draft of [entry]: the issued invoice once there is one,
-  /// else the invoice editor over the draft.
-  Future<void> _openDraft(ProjectEntry entry) => _busyWith(() async {
-    final repo = ref.read(projectActionsProvider);
-    ProjectDraftOpening? draft;
-    final done = await runGuarded(
-      context,
-      domain: 'projects',
-      message: 'project draft failed',
-      errorText: context.l10n.projectsDraftUnavailable,
-      action: () async => draft = await repo.draft(_w, entry),
-    );
-    final opening = draft;
-    if (!done || opening == null || !mounted || !_current) return;
-    if (opening.issued case final issued?) {
-      await context.push<void>('$invoicesPath/$issued');
-    } else {
-      await projectDraftPage.open<void>(context, opening.draft);
-    }
-  });
-
-  /// Opens the editor of [kind]; [event] is the scheduled event that becomes
-  /// time; [project] the project changed on the form it was created with.
-  Future<void> _edit(
+  /// Opens the editor of a new [kind] over [book]; a new project filed opens
+  /// at its address.
+  static Future<void> _create(
+    BuildContext context,
+    WidgetRef ref,
+    String workspaceId,
     ProjectKind kind,
     ProjectBook book,
-    ProjectContacts contacts, {
-    ProjectEntry? event,
-    Project? project,
-  }) async {
-    if (_busy || !_current) return;
+    ProjectContacts contacts,
+  ) async {
     final today = projectToday(ref.read(businessCalendarProvider), ref.read(clockProvider).now());
     final request = ProjectEditorRequest(
-      workspaceId: _w,
+      workspaceId: workspaceId,
       kind: kind,
-      day: project == null
-          ? projectEditorDay(kind, widget.day ?? today, book.project(_active))
-          : DateTime.parse(project.starts),
-      scope: ProjectEditorScope(
-        book: book,
-        contacts: contacts,
-        active: _active,
-      ),
-      event: event,
-      project: project,
+      day: projectEditorDay(kind, today, null),
+      scope: ProjectEditorScope(book: book, contacts: contacts),
     );
     final filed = await openProjectEditor(context, request);
-    if (!filed || !mounted) return;
-    final id = request.id;
-    if (kind == ProjectKind.project) setState(() => _active = id);
+    if (!filed || !context.mounted || kind != ProjectKind.project) return;
+    openRecord(context, Routes.moneyProjects, request.id);
   }
 
   @override
-  Widget build(BuildContext context) {
-    final space = ref.watch(currentWorkspaceProvider).value;
-    if (space?.id != _w) {
-      return const Scaffold(
-        body: Center(child: BackButton(key: ValueKey('projects-back'))),
-      );
-    }
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final customers = ref.watch(billingCustomersProvider(_w));
-    final vendors = ref.watch(suppliersProvider(_w));
-    final contacts = ProjectContacts(
-      customers: {
-        for (final c in [...?customers.value])
-          if (!c.archived) c.subjectId: c.displayName,
-      },
-      suppliers: {
-        for (final s in [...?vendors.value])
-          if (s.isActive) s.id: s.name,
-      },
-      // #4414 kept: names are optional on this page; it says some are missing
-      partial: customers.hasError || vendors.hasError,
-    );
+    final space = ref.watch(currentWorkspaceProvider).value;
+    final w = space?.id;
+    // the doors open on a book that was read: a new record is checked against it
+    final book = w == null ? null : ref.watch(projectBookProvider(w)).value;
+    final contacts = w == null ? null : watchProjectContacts(ref, w);
+    void create(ProjectKind kind) => _create(context, ref, w!, kind, book!, contacts!);
     return Scaffold(
       appBar: pageBar(
         context,
-        title: l10n.projectsTitle(space!.currencyCode),
+        title: space == null ? l10n.projectsMenu : l10n.projectsTitle(space.currencyCode),
         actions: [
-          IconButton(
-            key: const ValueKey('projects-refresh'),
-            tooltip: l10n.projectsRefresh,
-            onPressed: _reread,
-            icon: const Icon(Icons.refresh),
-          ),
-        ],
-      ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
-          child: AsyncReadBody<ProjectBook>(
-            value: ref.watch(projectBookProvider(_w)),
-            onRetry: _reread,
-            retryKey: const ValueKey('projects-retry'),
-            refusal: (error) =>
-                classifyReadFailure(error) == ReadFailure.transient
-                ? null
-                : l10n.projectsUnavailable,
-            data: (book) => _content(book, contacts),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _content(ProjectBook book, ProjectContacts contacts) {
-    final l10n = context.l10n;
-    final project = book.project(_active);
-    final day = widget.day;
-    void edit(ProjectKind kind, {ProjectEntry? event}) =>
-        _edit(kind, book, contacts, event: event);
-    return AbsorbPointer(
-      absorbing: _busy,
-      child: ListView(
-        padding: AppSpacing.mdAll,
-        children: [
-          if (_busy) const LinearProgressIndicator(),
-          if (contacts.partial) Text(l10n.projectsContactsPartial),
-          Wrap(
-            spacing: AppSpacing.sm,
-            children: [
-              FilledButton.icon(
-                key: const ValueKey('projects-new'),
-                onPressed: () => edit(ProjectKind.project),
-                icon: const Icon(Icons.add),
-                label: Text(l10n.projectsNew),
-              ),
-              OutlinedButton(
-                key: const ValueKey('projects-schedule-event'),
-                onPressed: () => edit(ProjectKind.event),
-                child: Text(l10n.projectsScheduleEvent),
-              ),
-              if (project != null)
-                TextButton(
-                  key: const ValueKey('projects-all'),
-                  onPressed: () => setState(() => _active = null),
-                  child: Text(l10n.projectsAll),
-                ),
-            ],
-          ),
-          if (project == null)
-            ProjectList(
-              book: book,
-              customers: contacts.customers,
-              day: day,
-              onOpen: (id) => setState(() => _active = id),
-            )
-          else ...[
-            const FormGap.large(),
-            ProjectDetail(
-              project: project,
-              entries: book.entriesOf(project.id),
-              contacts: contacts,
-              onAdd: edit,
-              onEdit: () => _edit(
-                ProjectKind.project,
-                book,
-                contacts,
-                project: project,
-              ),
-              actions: ProjectEntryActions(
-                logTime: (e) => edit(ProjectKind.time, event: e),
-                bill: _bill,
-                remove: _remove,
-                openDraft: _openDraft,
-                openBill: (e) => context.push('$purchaseDocPath/${e.bill}'),
-              ),
+          if (w != null) ...[
+            IconButton(
+              key: const ValueKey('projects-refresh'),
+              tooltip: l10n.projectsRefresh,
+              onPressed: () => ref.invalidate(projectBookProvider(w)),
+              icon: const Icon(Icons.refresh),
+            ),
+            IconButton(
+              key: const ValueKey('projects-schedule-event'),
+              tooltip: l10n.projectsScheduleEvent,
+              onPressed: book == null ? null : () => create(ProjectKind.event),
+              icon: const Icon(Icons.event_outlined),
+            ),
+            pageBarAction(
+              key: const ValueKey('projects-new'),
+              label: l10n.projectsNew,
+              onPressed: book == null ? null : () => create(ProjectKind.project),
             ),
           ],
         ],
       ),
+      body: w == null || contacts == null
+          ? const SizedBox.shrink()
+          : OpenRecord(
+              listPath: Routes.moneyProjects,
+              builder: (context, id) => ListDetailScaffold(
+                id: 'projects',
+                paneStore: ref.watch(paneWidthStoreProvider),
+                list: _Body(workspaceId: w, contacts: contacts),
+                selected: recordBesideList(context) ? id : null,
+                onClose: () => closeRecord(context, Routes.moneyProjects),
+                onMove: (id) => moveToRecord(context, Routes.moneyProjects, id),
+                detail: (context, id) => ProjectRecordScreen(
+                  key: ValueKey('project-record-$id'),
+                  projectId: id,
+                  onClose: () => closeRecord(context, Routes.moneyProjects),
+                ),
+              ),
+            ),
     );
+  }
+}
+
+class _Body extends ConsumerWidget {
+  const _Body({required this.workspaceId, required this.contacts});
+
+  final String workspaceId;
+  final ProjectContacts contacts;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final read = ref.watch(projectBookProvider(workspaceId));
+    final error = read.error;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (contacts.partial)
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Text(l10n.projectsContactsPartial),
+          ),
+        Expanded(
+          child: read.hasError && !read.hasValue && error != null
+              ? Padding(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  child: ReadFailureBanner(
+                    error: error,
+                    refusal: classifyReadFailure(error) == ReadFailure.transient ? null : l10n.projectsUnavailable,
+                    retryKey: const ValueKey('projects-retry'),
+                    onRetry: () => ref.invalidate(projectBookProvider(workspaceId)),
+                  ),
+                )
+              : _ProjectsTable(
+                  // empty-ok: the table shows loading while the book is not read
+                  projects: read.value?.projects ?? const <Project>[],
+                  state: read.hasValue ? RecordsState.ready : RecordsState.loading,
+                  customers: contacts.customers,
+                ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ProjectsTable extends StatelessWidget {
+  const _ProjectsTable({required this.projects, required this.state, required this.customers});
+
+  final List<Project> projects;
+  final RecordsState state;
+
+  /// Customer name by subject id.
+  final Map<String, String> customers;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    String customer(Project p) => projectLineParts(l10n, p, customers).customer;
+    String period(Project p) => '${p.starts} → ${projectLineParts(l10n, p, customers).ends}';
+    return RecordsTable<Project>(
+      tableId: 'projects',
+      rows: projects,
+      state: state,
+      keyOf: (p) => p.id,
+      searchText: (p) => '${p.title} ${customer(p)} ${projectCategoryText(l10n, p)}',
+      onOpen: (p) => openRecord(context, Routes.moneyProjects, p.id),
+      empty: EmptyState(
+        key: const ValueKey('projects-empty'),
+        icon: Icons.work_outline,
+        title: l10n.projectsEmpty,
+      ),
+      columns: [
+        RecordColumn(
+          id: 'project',
+          label: l10n.projectsKindProject,
+          flex: 4,
+          hideable: false,
+          sortKey: (p) => p.title.toLowerCase(),
+          cell: (_, p) => Text(p.title, overflow: TextOverflow.ellipsis),
+        ),
+        RecordColumn(
+          id: 'customer',
+          label: l10n.invoicingColCustomer,
+          flex: 4,
+          sortKey: (p) => customer(p).toLowerCase(),
+          cell: (_, p) => Text(customer(p), overflow: TextOverflow.ellipsis),
+        ),
+        RecordColumn(
+          id: 'category',
+          label: l10n.projectsColCategory,
+          flex: 3,
+          sortKey: (p) => projectCategoryText(l10n, p).toLowerCase(),
+          cell: (_, p) => Text(projectCategoryText(l10n, p), overflow: TextOverflow.ellipsis),
+        ),
+        RecordColumn(
+          id: 'period',
+          label: l10n.projectsColPeriod,
+          staysBeside: false,
+          flex: 3,
+          sortKey: (p) => p.starts,
+          cell: (_, p) => Text(period(p)),
+        ),
+      ],
+      cardBuilder: (context, p) => ListTile(
+        key: ValueKey('project-${p.id}'),
+        leading: const Icon(Icons.folder_outlined),
+        title: Text(p.title),
+        subtitle: Text(_line(l10n, p)),
+      ),
+    );
+  }
+
+  String _line(AppLocalizations l10n, Project p) {
+    final parts = projectLineParts(l10n, p, customers);
+    return l10n.projectsListLine(projectCategoryText(l10n, p), parts.customer, p.starts, parts.ends);
   }
 }

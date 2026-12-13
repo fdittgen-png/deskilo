@@ -1034,7 +1034,7 @@ Vous classez un projet client dans l'une de vos catégories de services, pour qu
 
 **Étapes**
 
-1. Ouvrez [Projets](app:/projects) et touchez **Nouveau projet**.
+1. Dans **Ventes et encaissements**, ouvrez [Projets](app:/money/projects) et touchez **Nouveau projet**.
 2. Choisissez la **Catégorie** parmi vos catégories de services, puis le client et les dates.
 3. Touchez **Enregistrer**.
 

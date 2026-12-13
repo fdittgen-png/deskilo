@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3614 — the sales hub's links, as entries of the Sales group: the guest
-// passes and the register, each asking what its page asks.
+// passes and the register, each asking what its page asks. #5012: the projects.
 import 'package:flutter/material.dart';
 
+import '../../core/navigation/routes.dart';
 import '../../features/workspace/domain/business_entries.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
@@ -76,6 +77,16 @@ extension SalesEntries on DrawerEntries {
           l10n.ordersTitle,
           () => go('/money/orders'),
           route: '/money/orders',
+        ),
+      // #5012 — the projects, beside the quotes and the orders: who issues invoices, where standalone invoicing is on
+      // (the drafts a project's entries make).
+      if (sales && features.contains(WorkspaceFeature.standaloneInvoicing) && may(WorkspacePermission.issueInvoices))
+        DrawerEntry(
+          'drawer-projects',
+          Icons.work_outline,
+          l10n.projectsMenu,
+          () => go(Routes.moneyProjects),
+          route: Routes.moneyProjects,
         ),
       // #4178 — the services ordered, followed ordered, started, done.
       if (own.contains(BusinessEntry.engagements))

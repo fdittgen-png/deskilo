@@ -1034,7 +1034,7 @@ Clasifica un proyecto de cliente en una de sus categorías de servicios, para qu
 
 **Pasos**
 
-1. Abra [Proyectos](app:/projects) y toque **Nuevo proyecto**.
+1. En **Ventas y cobros**, abra [Proyectos](app:/money/projects) y toque **Nuevo proyecto**.
 2. Elija la **Categoría** entre sus categorías de servicios, luego el cliente y las fechas.
 3. Toque **Guardar**.
 

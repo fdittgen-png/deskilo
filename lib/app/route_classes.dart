@@ -328,6 +328,9 @@ const List<RouteRule> routeRules = [
   RouteRule('/money/orders', RouteClass.workspace, namesRole: true, place: 'drawer-orders', measure: PageMeasure.work), // #4623: a records table
   RouteRule('/money/orders/:id', RouteClass.workspace, namesRole: true, place: 'drawer-orders', measure: PageMeasure.work), // #4623, #4795: beside its table
   RouteRule('/money/orders/:id/edit', RouteClass.workspace, namesRole: true, place: 'drawer-orders', measure: PageMeasure.work), // #4623, #4795: a long task
+  RouteRule('/money/projects', RouteClass.workspace, namesRole: true, place: 'drawer-projects', measure: PageMeasure.work), // #5012: a records table in Sales
+  RouteRule('/money/projects/:id', RouteClass.workspace, namesRole: true, place: 'drawer-projects', measure: PageMeasure.work), // #5012: beside its table
+  RouteRule('/projects', RouteClass.workspace, place: 'drawer-projects', measure: PageMeasure.work), // #5012: the address the guide named before, to the list
   RouteRule('/money/engagements', RouteClass.workspace, namesRole: true, place: 'drawer-engagements', measure: PageMeasure.work), // #4178, #4625: a records table
   RouteRule('/money/engagements/:id', RouteClass.workspace, namesRole: true, place: 'drawer-engagements', measure: PageMeasure.work), // #4178, #4625: beside its table
   RouteRule('/money/customers', RouteClass.workspace, namesRole: true, place: 'drawer-billing-customers', measure: PageMeasure.work), // #4164, #4625: a records table

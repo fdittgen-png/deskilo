@@ -54,13 +54,10 @@ import 'calendar_hub/calendar_step_bar.dart';
 /// exactly what the server allows for THAT member; a kind the server declines comes back LOCKED and is shown as
 /// such (#719).
 class CalendarHubScreen extends ConsumerStatefulWidget {
-  const CalendarHubScreen({super.key, this.deskAlerts, this.deskDay, this.onDeskDay, this.projectsFor, this.agendaFor});
+  const CalendarHubScreen({super.key, this.deskAlerts, this.deskDay, this.onDeskDay, this.agendaFor});
 
   /// The day's resource agenda, given by the app: the calendar does not import it.
   final Widget Function(DateTime day)? agendaFor;
-
-  /// The way to the projects under a day, given by the app: the calendar does not import them.
-  final Widget Function(DateTime day)? projectsFor;
 
   final DateTime? deskDay;
   final ValueChanged<DateTime>? onDeskDay;
@@ -329,7 +326,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
         body: ControlsFeedBody(feed: feed, controls: [
           const HelpHint(HelpHintId.calendar),
           _decisions(alertsOffered), // #1306, #4055
-          Wrap(children: [?widget.agendaFor?.call(_from), ?widget.projectsFor?.call(_from)]),
+          Wrap(children: [?widget.agendaFor?.call(_from)]),
           _plainSelector(),
           chips,
         ]),
@@ -339,11 +336,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
     final alerts = widget.deskAlerts ?? _alerts;
     final selector = Column(mainAxisSize: MainAxisSize.min, children: [
       ?viewBar,
-      Wrap(children: [
-        ?widget.agendaFor?.call(_selection.anchor),
-        // the button gates itself: the right to issue invoices where standalone invoicing is on
-        ?widget.projectsFor?.call(_selection.anchor),
-      ]),
+      Wrap(children: [?widget.agendaFor?.call(_selection.anchor)]),
       CalendarStepBar(label: _stepLabel(l10n), onStep: _step, onJump: _jump),
       if (_selection.view != CalendarView.agenda) ...[
         CalendarDayPicker(selection: _selection, page: page.value, today: _today, isDayOpen: _isDayOpen, onSelect: _selectDay, dayOf: WorkspaceTime.dateOf),

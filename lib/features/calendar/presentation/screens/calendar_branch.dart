@@ -12,19 +12,16 @@ import 'calendar_screen.dart';
 /// per build, so flipping the feature swaps the screen in place — the
 /// shell keeps the branch alive and a const screen could not follow.
 class CalendarBranch extends ConsumerWidget {
-  const CalendarBranch({super.key, this.projectsFor, this.agendaFor});
+  const CalendarBranch({super.key, this.agendaFor});
 
   /// The day's resource agenda, handed to the hub ([CalendarHubScreen.agendaFor]).
   final Widget Function(DateTime day)? agendaFor;
-
-  /// The way to the projects under a day, handed to the hub ([CalendarHubScreen.projectsFor]).
-  final Widget Function(DateTime day)? projectsFor;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final hub = ref
         .watch(enabledFeaturesSyncProvider)
         .contains(WorkspaceFeature.calendarHub);
-    return hub ? CalendarHubScreen(projectsFor: projectsFor, agendaFor: agendaFor) : const CalendarScreen();
+    return hub ? CalendarHubScreen(agendaFor: agendaFor) : const CalendarScreen();
   }
 }
