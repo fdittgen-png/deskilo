@@ -1,0 +1,16 @@
+{
+  "stockColAccuracy": "Exactitud",
+  "stockColCause": "Pérdida",
+  "stockColCount": "Recuento",
+  "stockColExpires": "Caducidad",
+  "stockColGoods": "Mercancías",
+  "stockColLabel": "Etiqueta",
+  "stockColLastCounted": "Último recuento",
+  "stockColLoaded": "Cargado",
+  "stockColLot": "Lote o pieza",
+  "stockColPlan": "Qué y cuándo",
+  "stockColRoute": "Trayecto",
+  "stockColSettings": "Ajustes",
+  "stockColState": "Estado",
+  "stockColWhere": "Lugar y lote"
+}

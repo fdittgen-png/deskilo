@@ -1,0 +1,16 @@
+{
+  "stockColAccuracy": "Exactitude",
+  "stockColCause": "Perte",
+  "stockColCount": "Comptage",
+  "stockColExpires": "Péremption",
+  "stockColGoods": "Marchandises",
+  "stockColLabel": "Étiquette",
+  "stockColLastCounted": "Dernier comptage",
+  "stockColLoaded": "Chargé le",
+  "stockColLot": "Lot ou pièce",
+  "stockColPlan": "Quoi et quand",
+  "stockColRoute": "Trajet",
+  "stockColSettings": "Réglages",
+  "stockColState": "État",
+  "stockColWhere": "Emplacement et lot"
+}
