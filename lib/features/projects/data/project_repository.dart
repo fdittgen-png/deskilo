@@ -121,6 +121,7 @@ class ProjectRepository {
       cost: r.numOrNull('cost'),
       invoice: r.stringOrNull('invoice'),
       bill: r.stringOrNull('bill'),
+      recordedBy: r.stringOrNull('created_by_user'),
     );
   }
 }

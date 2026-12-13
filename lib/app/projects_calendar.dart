@@ -3,7 +3,8 @@
 // #5012 (S2) -- the projects' dated work on the calendar, composed where the app is assembled: the calendar does not
 // import the projects, so the app reads the project book and hands the hub its dated entries as calendar items. Only
 // the work that carries a date and an hour shows (a recorded time, a task with its hour), each in the projects'
-// own section of its day, opening its project; undated work and the project itself stay off the calendar. Who may
+// own section of its day, opening its project; undated work and the project itself stay off the calendar. On another
+// member's calendar, the work that member recorded (the entry carries the account that filed it). Who may
 // see the projects sees it: Sales with standalone invoicing, to who issues invoices (the Projects menu entry's rule).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -25,18 +26,31 @@ bool _offered(WidgetRef ref) {
       ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices);
 }
 
-AsyncValue<List<CalendarItem>> _items(WidgetRef ref, DateTime from, DateTime to) {
+/// All the dated work, or with [memberId] (another member's calendar) the work that member recorded: the entry
+/// carries the account that filed it, and the member names theirs.
+AsyncValue<List<CalendarItem>> _items(WidgetRef ref, DateTime from, DateTime to, {String? memberId}) {
   final workspace = ref.watch(currentWorkspaceProvider).value?.id;
   if (workspace == null) return const AsyncData([]);
-  return ref.watch(projectBookProvider(workspace)).whenData((book) => projectCalendarItems(book, from, to));
+  final book = ref.watch(projectBookProvider(workspace));
+  if (memberId == null) return book.whenData((book) => projectCalendarItems(book, from, to));
+  final members = ref.watch(workspaceMembersProvider);
+  if (members.hasError && !members.hasValue) return AsyncError(members.error!, members.stackTrace ?? StackTrace.empty);
+  final account = members.value?.where((m) => m.id == memberId).firstOrNull?.userId;
+  if (members.value == null) return const AsyncLoading();
+  // a member the list does not hold recorded nothing the person may see
+  if (account == null) return book.whenData((_) => const []);
+  return book.whenData((book) => projectCalendarItems(book, from, to, recordedBy: account));
 }
 
-void _retry(WidgetRef ref) => ref.invalidate(projectBookProvider);
+void _retry(WidgetRef ref) => ref
+  ..invalidate(projectBookProvider)
+  ..invalidate(workspaceMembersProvider);
 
-/// The entries of [book] dated in `[from, to)`, as calendar items of the projects' kind: the entry's label (else
-/// its project's title), its project beside it, its time span, and its project's record to open.
-List<CalendarItem> projectCalendarItems(ProjectBook book, DateTime from, DateTime to) => [
-  for (final entry in book.timedBetween(from, to))
+/// The entries of [book] dated in `[from, to)` (with [recordedBy], those that account recorded), as calendar items of
+/// the projects' kind: the entry's label (else its project's title), its project beside it, its time span, and its
+/// project's record to open.
+List<CalendarItem> projectCalendarItems(ProjectBook book, DateTime from, DateTime to, {String? recordedBy}) => [
+  for (final entry in book.timedBetween(from, to, recordedBy: recordedBy))
     if (entry.atTime case final at?)
       CalendarItem(
         kind: CalendarKind.project,

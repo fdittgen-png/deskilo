@@ -3,7 +3,8 @@
 // #5012 (S2) -- the projects' dated work on the calendar: a recorded time or a task with its hour shows in the
 // Projects section of its day, apart from the classes, as the same row a class is, and opens its project's record.
 // Undated work and the project itself stay off. The calendar's filters choose it like any kind, it is offered to who
-// may see the projects only, on the person's own calendar, and a failed read says so without hiding the rest.
+// may see the projects only; on another member's calendar it shows the work that member recorded, and a failed read
+// says so without hiding the rest.
 import 'package:deskilo/app/projects_calendar.dart';
 import 'package:deskilo/core/calendar/calendar_item.dart';
 import 'package:deskilo/core/demo/data/calendar_repository.dart';
@@ -12,6 +13,7 @@ import 'package:deskilo/features/calendar/presentation/screens/calendar_hub_scre
 import 'package:deskilo/features/calendar/presentation/widgets/calendar_item_row.dart';
 import 'package:deskilo/features/projects/data/project_repository.dart';
 import 'package:deskilo/features/projects/providers/project_providers.dart';
+import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -64,6 +66,7 @@ Future<FakeCalendarRepository> _pump(
   FakeProjectDoor door, {
   Size size = _phone,
   Set<WorkspacePermission> permissions = const {WorkspacePermission.issueInvoices},
+  FakeWorkspaceRepository? workspace,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -80,7 +83,7 @@ Future<FakeCalendarRepository> _pump(
     ProviderScope(
       retry: (_, _) => null,
       overrides: [
-        ...standardTestOverrides(calendar: calendar),
+        ...standardTestOverrides(calendar: calendar, workspace: workspace),
         projectCommandProvider.overrideWithValue(door.call),
         myPermissionsProvider.overrideWithValue(permissions),
         enabledFeaturesSyncProvider.overrideWithValue({
@@ -171,6 +174,36 @@ void main() {
     final chips = find.descendant(of: find.byKey(const ValueKey('calendar-filters-sheet')), matching: find.byType(FilterChip));
     final keys = [for (final chip in tester.widgetList<FilterChip>(chips)) (chip.key! as ValueKey<String>).value];
     expect(keys[keys.indexOf('calendar-kind-session') + 1], 'calendar-kind-project');
+  });
+
+  testWidgets('on another member\'s calendar the section shows the work that member recorded, planned or spent, and '
+      'none of anybody else\'s', (tester) async {
+    final door = FakeProjectDoor(
+      entries: [
+        {...entry('t-1', 'Time', label: 'Draft', atTime: _today(14)), 'day': _today(14).substring(0, 10), 'created_by_user': 'user-1'},
+        {...entry('e-2', 'Event', label: 'Kick-off', atTime: _today(11), sell: null), 'day': _today(11).substring(0, 10), 'created_by_user': 'user-2'},
+        {...entry('t-3', 'Time', label: 'Fixes', atTime: _today(16)), 'day': _today(16).substring(0, 10), 'created_by_user': 'user-2'},
+      ],
+    );
+    final workspace = FakeWorkspaceRepository.withWorkspace()
+      ..memberNames = {'member-1': 'Flo', 'member-2': 'Ana'}
+      ..otherMembers.add(
+        const Member(id: 'member-2', workspaceId: 'ws-1', userId: 'user-2', isAdmin: false, isOwner: false, status: MemberStatus.active),
+      );
+    await _pump(tester, door,
+        workspace: workspace, permissions: const {WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances});
+    expect(find.byKey(_projectRow), findsOneWidget, reason: 'the own calendar shows all the dated work');
+
+    await tester.ensureVisible(find.byKey(const ValueKey('calendar-member-chip')));
+    await tester.tap(find.byKey(const ValueKey('calendar-member-chip')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('calendar-member-member-2')));
+    await settle(tester);
+
+    expect(_projectsHeading, findsOneWidget);
+    expect(find.byKey(const ValueKey('calendar-item-project-entry-e-2')), findsOneWidget, reason: 'her planned work');
+    expect(find.byKey(const ValueKey('calendar-item-project-entry-t-3')), findsOneWidget, reason: 'her recorded time');
+    expect(find.byKey(_projectRow), findsNothing, reason: 'recorded by somebody else');
   });
 
   testWidgets('who may not see the projects has neither the section nor its filter', (tester) async {

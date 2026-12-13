@@ -13,8 +13,9 @@ class CalendarProjects {
   /// Whether the person may see the projects; the kind's chip and the section follow it.
   final bool Function(WidgetRef ref) offered;
 
-  /// The dated work in the half-open UTC range `[from, to)`, as calendar items of [CalendarKind.project].
-  final AsyncValue<List<CalendarItem>> Function(WidgetRef ref, DateTime from, DateTime to) items;
+  /// The dated work in the half-open UTC range `[from, to)`, as calendar items of [CalendarKind.project]: all of it,
+  /// or with a [memberId] the work that member recorded.
+  final AsyncValue<List<CalendarItem>> Function(WidgetRef ref, DateTime from, DateTime to, {String? memberId}) items;
 
   /// Reads the work again after a failed read.
   final void Function(WidgetRef ref) retry;

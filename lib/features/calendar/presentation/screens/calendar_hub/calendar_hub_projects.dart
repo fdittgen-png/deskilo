@@ -7,9 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/calendar/calendar_item.dart';
 import '../../../../../core/calendar/calendar_projects.dart';
 
-/// The projects' work the hub shows for [query], and the failure to say when it could not be read. None when the
-/// app gave no reading, the person may not see the projects, the [kinds] chosen leave them out, or the calendar is
-/// another member's ([memberId]): the projects are the business's, not that member's.
+/// The projects' work the hub shows for [query], and the failure to say when it could not be read: on the person's own
+/// calendar all of it; on another member's ([memberId]) the work that member recorded, planned or spent. None when
+/// the app gave no reading, the person may not see the projects, or the [kinds] chosen leave them out.
 ({List<CalendarItem> items, Object? error}) hubProjects(
   WidgetRef ref,
   CalendarProjects? projects,
@@ -18,8 +18,8 @@ import '../../../../../core/calendar/calendar_projects.dart';
   required String? memberId,
 }) {
   const none = (items: <CalendarItem>[], error: null);
-  if (projects == null || memberId != null || !projects.offered(ref)) return none;
+  if (projects == null || !projects.offered(ref)) return none;
   if (kinds != null && !kinds.contains(CalendarKind.project)) return none;
-  final read = projects.items(ref, query.from, query.to);
+  final read = projects.items(ref, query.from, query.to, memberId: memberId);
   return (items: read.value ?? const [], error: read.hasError && !read.hasValue ? read.error : null);
 }
