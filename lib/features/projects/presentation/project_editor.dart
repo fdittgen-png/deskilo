@@ -15,6 +15,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../application/project_period_refusal.dart';
 import '../domain/project.dart';
 import '../domain/project_draft.dart';
 import '../domain/project_rules.dart';
@@ -106,7 +107,10 @@ Future<String?> _file(WidgetRef ref, ProjectEditorState editor) async {
   final problem = await guardSave(
     domain: 'projects',
     message: 'project ${r.kind.wire} save failed',
-    problem: (_) => l10n.projectsChangeRefused,
+    problem: (e) => switch (entriesOutsideProject(e)) {
+      final n? => l10n.projectsEntriesOutside(n),
+      null => l10n.projectsChangeRefused,
+    },
     action: () => r.kind != ProjectKind.project
         ? repo.add(
             r.workspaceId,

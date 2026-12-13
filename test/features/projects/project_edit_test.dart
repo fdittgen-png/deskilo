@@ -3,9 +3,11 @@
 // A project is changed on the form it was created with: Edit project opens
 // that form filled with the project's values, and saving files the change
 // under the project's id. A refusal of the server keeps the sheet open with
-// what was typed. A category text kept from before that names no service
+// what was typed; dates that leave entries outside say how many. A category text kept from before that names no service
 // category is said as not a category until one is picked, and is filed
 // again as it was when none is. On a desk and on a phone.
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/projects/presentation/projects_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -76,6 +78,27 @@ void main() {
       expect(find.byKey(const ValueKey('project-editor-save')), findsNothing);
     });
   }
+
+  testWidgets('dates that leave entries outside are refused with how many, '
+      'and the sheet stays open', (tester) async {
+    final door = FakeProjectDoor()
+      ..failures['update'] = const Refusal(
+        code: DkCode.dkg11,
+        message: 'entries lie outside the project dates',
+        details: '{"field": "day", "reason": "outside_project", "entries": 3}',
+      );
+    await _openEdit(tester, door);
+
+    await _tap(tester, 'project-editor-save');
+    expect(find.byKey(const ValueKey('form-sheet-error')), findsOneWidget);
+    expect(find.text(en.projectsEntriesOutside(3)), findsOneWidget);
+    expect(
+      find.text('3 entries fall outside the new dates: move them first.'),
+      findsOneWidget,
+    );
+    expect(find.text(en.projectsChangeRefused), findsNothing);
+    expect(find.byKey(const ValueKey('project-editor-save')), findsOneWidget);
+  });
 
   testWidgets('a kept text that names no category is said as not a category '
       'and filed again as it was when none is picked', (tester) async {

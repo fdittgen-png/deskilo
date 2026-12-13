@@ -2,9 +2,12 @@
 //
 // The Demo's projects door changes a project as the server does: the values
 // are filed under the project's id (an amount becomes a number), and a
-// change is refused for an unknown project or a period that would leave an
-// entry outside it, leaving the project as it was.
+// change is refused for an unknown project or a period that would leave
+// entries outside it (DKG11, naming how many), leaving the project as it was.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_projects.dart';
+import 'package:deskilo/core/failure/app_failure.dart';
+import 'package:deskilo/features/projects/application/project_period_refusal.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Map<String, Object?> _project({String starts = '2026-11-01', String? ends}) => {
@@ -57,7 +60,11 @@ void main() {
     );
     await expectLater(
       door('w', 'update', _project(starts: '2026-11-15')),
-      throwsStateError,
+      throwsA(
+        isA<Refusal>()
+            .having((r) => r.code, 'code', DkCode.dkg11)
+            .having(entriesOutsideProject, 'entries outside', 1),
+      ),
     );
     final after = await door('w', 'list', {});
     final kept = (after['projects']! as List).single as Map<String, Object?>;

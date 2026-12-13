@@ -35,9 +35,10 @@ begin
    hours=(data->>'hours')::numeric,budget=(data->>'budget')::numeric
    where workspace_id=w and id=key_id returning * into p;
   if p.id is null then perform public.refuse('DKG11', '{"field": "project", "reason": "unknown"}'::jsonb, 'unknown project'); end if;
-  if exists(select from public.project_entries x where x.workspace_id=w and x.project=p.id and (x.day<p.starts or x.day>p.ends)) then
-   perform public.refuse('DKG11', '{"field": "day", "reason": "outside_project"}'::jsonb, 'an entry lies outside the project dates');
-  end if;
+  perform public.refuse('DKG11', jsonb_build_object('field','day','reason','outside_project','entries',o.n),
+   'entries lie outside the project dates')
+   from (select count(*) n from public.project_entries x where x.workspace_id=w and x.project=p.id
+    and (x.day<p.starts or x.day>p.ends)) o where o.n>0;
   return '{}';
  end if;
  select * into strict p from public.freelance_projects where workspace_id=w and id=(data->>'project')::uuid for update;

@@ -17834,6 +17834,7 @@
   "projectsDraftUnavailable": "Bozza non disponibile. Controlla le fatture emesse.",
   "projectsEditProject": "Modifica progetto",
   "projectsEndHelper": "Facoltativa: una durata indicata ha la precedenza.",
+  "projectsEntriesOutside": "{count, plural, one{1 voce cade fuori dalle nuove date} other{{count} voci cadono fuori dalle nuove date}}: spostale prima.",
   "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nVendita netta {sale} · Costo lordo {cost}",
   "projectsEntryTitle": "{kind} · {label}",
   "projectsFieldBudget": "Budget vendite nette (facoltativo)",

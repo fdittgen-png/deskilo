@@ -62,5 +62,6 @@
   "projectsChooseSupplier": "Seleziona un fornitore",
   "projectsChooseCategory": "Seleziona una categoria",
   "projectsCategoryNotListed": "{category} · non è una categoria",
-  "projectsEditProject": "Modifica progetto"
+  "projectsEditProject": "Modifica progetto",
+  "projectsEntriesOutside": "{count, plural, one{1 voce cade fuori dalle nuove date} other{{count} voci cadono fuori dalle nuove date}}: spostale prima."
 }

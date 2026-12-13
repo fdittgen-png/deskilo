@@ -29,6 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #5011: 1165 restates project_work_v1 from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed
+  // schema through 1164), which carries 1162's minor digits, 1163's category_id and 1164's search_path; against that body
+  // the change is the 'update' action. pgTAP 758 runs, rolled back on dev over 1156..1165.
+  'project_work_v1@1165',
   // #4971: 1156 restates counter_offline_sync_v1 from its snapshot (supabase/schema/functions, pg_get_functiondef of the
   // replayed schema), which carries 0957's per-device source and 0965's line prices; against that body the one line that
   // changes is the cash tender naming the cash given (`'cash_given_minor', v_given`). pgTAP 754 asserts it.

@@ -50371,6 +50371,12 @@ abstract class AppLocalizations {
   /// **'Optional: a duration, when given, takes priority.'**
   String get projectsEndHelper;
 
+  /// A project's change of dates refused because entries of it would fall outside the new dates; count is how many. Shown above the form's buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 entry falls outside the new dates} other{{count} entries fall outside the new dates}}: move them first.'**
+  String projectsEntriesOutside(int count);
+
   /// Details of a project entry: day, time, minutes and supplier, then its net sale and gross cost on a second line.
   ///
   /// In en, this message translates to:

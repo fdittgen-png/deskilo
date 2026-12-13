@@ -347,5 +347,14 @@
   "projectsEditProject": "Edit project",
   "@projectsEditProject": {
     "description": "The action on an open project, and the title of its form, that changes the project on the form it was created with."
+  },
+  "projectsEntriesOutside": "{count, plural, one{1 entry falls outside the new dates} other{{count} entries fall outside the new dates}}: move them first.",
+  "@projectsEntriesOutside": {
+    "description": "A project's change of dates refused because entries of it would fall outside the new dates; count is how many. Shown above the form's buttons.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

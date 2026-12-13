@@ -31946,6 +31946,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'Opcional: una duración indicada tiene prioridad.';
 
   @override
+  String projectsEntriesOutside(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entradas quedan fuera de las nuevas fechas',
+      one: '1 entrada queda fuera de las nuevas fechas',
+    );
+    return '$_temp0: muévalas primero.';
+  }
+
+  @override
   String projectsEntryLine(
     String day,
     String clock,
