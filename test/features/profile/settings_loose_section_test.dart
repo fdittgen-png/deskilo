@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4844 -- at the desk, Help & about was drawn above whichever settings
-// section was chosen, pushing it below the fold. It is now one of the
-// listed sections: the chosen one is on top. On a phone its rows stay loose
-// at the end of the page, as before.
+// section was chosen, pushing it below the fold. It is one of the sections:
+// #4795 -- at the desk each section is a card of the page, in columns, with
+// its name and the line on its state. On a phone its rows stay loose at the
+// end of the page, under their heading.
 import 'package:deskilo/features/profile/presentation/widgets/settings_task_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,7 +17,7 @@ Future<void> _pump(WidgetTester tester, Size size) async {
     home: Scaffold(
       body: SettingsTaskPane(pane: 'personal', children: [
         ListTile(key: ValueKey('back'), title: Text('Back to Me')),
-        SettingsTaskSection(id: 'membership', title: 'My membership', children: [
+        SettingsTaskSection(id: 'membership', title: 'My membership', summary: 'Owner', children: [
           ListTile(key: ValueKey('membership-row'), title: Text('Status')),
         ]),
         SettingsLooseSection(id: 'about', title: 'Help & about', children: [
@@ -29,24 +30,33 @@ Future<void> _pump(WidgetTester tester, Size size) async {
 }
 
 void main() {
-  testWidgets('at the desk the chosen section is on top and Help & about is '
-      'a section of its own', (tester) async {
+  testWidgets('at the desk every section is a card, side by side, Help & '
+      'about one of them', (tester) async {
     await _pump(tester, const Size(1440, 900));
-    expect(find.byKey(const ValueKey('settings-personal-section-about')), findsOneWidget);
-    expect(find.byKey(const ValueKey('about-row')).hitTestable(), findsNothing);
-    final shown = tester.getRect(find.byKey(const ValueKey('settings-personal-shown')));
-    final row = tester.getRect(find.byKey(const ValueKey('membership-row')));
-    expect(row.top - shown.top, lessThan(200));
-
-    await tester.tap(find.byKey(const ValueKey('settings-personal-section-about')));
-    await tester.pumpAndSettle();
+    final membership = find.byKey(const ValueKey('settings-personal-section-membership'));
+    final about = find.byKey(const ValueKey('settings-personal-section-about'));
+    expect(find.byKey(const ValueKey('membership-row')).hitTestable(), findsOneWidget);
     expect(find.byKey(const ValueKey('about-row')).hitTestable(), findsOneWidget);
-    expect(find.byKey(const ValueKey('membership-row')).hitTestable(), findsNothing);
+    // Two cards on one row, read from the start.
+    expect(tester.getTopLeft(about).dy, tester.getTopLeft(membership).dy);
+    expect(tester.getTopLeft(about).dx, greaterThan(tester.getTopRight(membership).dx));
+    // Each card names its section; the membership card says where the reader stands.
+    expect(find.descendant(of: membership, matching: find.text('My membership')), findsOneWidget);
+    expect(find.descendant(of: membership, matching: find.text('Owner')), findsOneWidget);
+    expect(find.descendant(of: about, matching: find.text('Help & about')), findsOneWidget);
+    // The phone's index is not drawn.
+    expect(find.byKey(const ValueKey('settings-link-membership')), findsNothing);
+  });
+
+  testWidgets('at a phone width the summary is not drawn', (tester) async {
+    await _pump(tester, const Size(400, 900));
+    expect(find.text('Owner'), findsNothing);
   });
 
   testWidgets('on a phone its rows stay loose at the end, outside the index', (tester) async {
     await _pump(tester, const Size(400, 900));
     expect(find.byKey(const ValueKey('settings-link-about')), findsNothing);
+    expect(find.text('Help & about'), findsOneWidget);
     expect(find.byKey(const ValueKey('settings-link-membership')), findsOneWidget);
     expect(find.byKey(const ValueKey('about-row')), findsOneWidget);
     expect(

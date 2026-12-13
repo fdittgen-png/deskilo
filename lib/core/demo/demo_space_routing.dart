@@ -175,17 +175,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
             .contains(WorkspacePermission.issueInvoices));
     }), bankAccountRepositoryProvider.overrideWith((ref) => demoBankAccountsOf(demoPickSpace<FakeBankStatementRepository>(ref, banks))), // #4496
     // #3060 F5 — the register a plain member reads is their own invoices, as on the server.
-    invoiceQueriesProvider.overrideWith((ref) {
-      return money(ref).invoiceQueries..ownOnlyFor = () {
-        final rights = ref.read(myPermissionsProvider);
-        if (rights.contains(WorkspacePermission.viewFinances) ||
-            rights.contains(WorkspacePermission.issueInvoices)) {
-          return null;
-        }
-        // Unknown yet reads nothing rather than everything.
-        return ref.read(myMemberProvider).value?.id ?? '';
-      };
-    }),
+    invoiceQueriesProvider.overrideWith((ref) => money(ref).invoiceQueries..ownOnlyFor = () => _ownInvoicesOf(ref)),
     // #4105 — the Demo's dry run: the essentials, and the parties an issue
     // would store where the space knows them (Milan).
     invoiceIssueDraftsProvider.overrideWith(
@@ -229,4 +219,17 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     ...demoTillOverrides(tills, stocks),
     ...demoStockTraceOverrides(stocks, tills),
   ];
+}
+
+/// #3060 F5 -- whose invoices alone the reader sees: nobody's limit (null) with finances or invoicing rights, else
+/// their own. #4956 -- the reader is known first: a read asked before the member and the space answered waits for them
+/// instead of reading nothing; still unknown, it reads nothing rather than everything.
+Future<String?> _ownInvoicesOf(Ref ref) async {
+  await ref.read(myMemberProvider.future);
+  await ref.read(currentWorkspaceProvider.future);
+  final rights = ref.read(myPermissionsProvider);
+  if (rights.contains(WorkspacePermission.viewFinances) || rights.contains(WorkspacePermission.issueInvoices)) {
+    return null;
+  }
+  return ref.read(myMemberProvider).value?.id ?? '';
 }

@@ -74,6 +74,7 @@ void main() {
       );
       for (final e in overview.toInvoice) {
         expect(e.name.trim(), isNotEmpty, reason: '${key.label}: ${e.memberId} is named (#4945)');
+        expect(e.totalCents, isNot(0), reason: '${key.label}: ${e.memberId}: a month of nothing proposes nothing (#4956)');
       }
       final invoices = await container.read(invoicesProvider.future);
       for (final i in invoices.where((i) => i.period == overview.period && !i.isVoided)) {
@@ -81,6 +82,26 @@ void main() {
       }
     });
   }
+
+  // #4956 -- a month below zero is proposed for its credit note, never as an invoice: Pézenas member-7's April is the
+  // credit note the month review issues and the Demo pays out (task walk 2, the invoicing journey).
+  test('a month below zero is proposed for its credit note', () async {
+    final container = await _open(DemoSpaceKey.home);
+    final overview = await container.read(invoicingOverviewProvider.future);
+    expect([for (final e in overview.toInvoice) if (e.totalCents < 0) (e.memberId, e.totalCents)], [('member-7', -4000)]);
+  });
+
+  // #4956 -- a read of the register asked before the reader is known waits for them, never answers empty.
+  test('the register read straight after opening another business is the whole register', () async {
+    final fixture = DemoFixture.build()..becomePersona(DemoPersona.owner);
+    final container = ProviderContainer(overrides: demoOverrides(fixture))..listen(currentWorkspaceProvider, (_, _) {});
+    addTearDown(container.dispose);
+    await container.read(currentWorkspaceProvider.future);
+    container.read(activeWorkspaceIdProvider.notifier).activate(DemoSpaceKey.london.id);
+    await container.read(currentWorkspaceProvider.future);
+    final invoices = await container.read(invoicesProvider.future);
+    expect(invoices, hasLength(fixture.space(DemoSpaceKey.london).money.invoices.length));
+  });
 
   test('a month no seed reaches proposes no charge, and is read in full', () async {
     final container = await _open(DemoSpaceKey.home);

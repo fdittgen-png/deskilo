@@ -200,7 +200,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             onTap: () => context.go(Routes.me),
           ),
           SettingsTaskSection(id: 'account', title: labels.settingsSectionAccount,
-            children: spaceAccountTiles(context, ref)),
+            summary: myProfile?.fullName, children: spaceAccountTiles(context, ref)),
           ..._membershipTiles(context, ref, l10n: l10n, myProfile: myProfile, myMember: myMember, features: features),
           ...advancedSettingsTiles(context, ref, l10n: l10n, devMode: devMode),
           SettingsLooseSection(id: 'about', title: l10n.settingsSectionHelpAbout,
@@ -233,7 +233,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     required Set<WorkspaceFeature> features,
   }) =>
       [
-          SettingsTaskSection(id: 'membership', title: l10n.settingsSectionMembership, children: [
+          SettingsTaskSection(id: 'membership', title: l10n.settingsSectionMembership, summary: _roleWord(l10n, myMember), children: [
           // #2085 — what my roles give me here, every member included.
           if (features.contains(WorkspaceFeature.roleAssignment) &&
               myMember != null &&
@@ -389,6 +389,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 }
 
 
+
+/// #4795 -- the membership card's line at the desk: the reader's role here.
+String? _roleWord(AppLocalizations l10n, Member? me) => switch (me) {
+  null => null,
+  Member(isOwner: true) => l10n.memberRoleOwner,
+  Member(canAdminister: true) => l10n.memberRoleAdmin,
+  _ => l10n.memberRoleMember,
+};
 
 /// Editor for the self-set status line on my profile (#231). The raw
 /// input is trimmed + hard-capped by [normalizeStatusText] on save (the

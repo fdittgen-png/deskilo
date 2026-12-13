@@ -319,7 +319,10 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
           onFocusChange: (on) => setState(() {
             if (focusedRow() case final r? when on) _rows.bringIn(widget.keyOf(r));
           }),
-          child: Column(
+          // #4795 -- squeezed below its header and a row, the table scrolls as a whole rather than overflow.
+          child: _atLeast(
+            kMinInteractiveDimension + 1 + rowHeight,
+            Column(
             children: [
               // The header stays while the rows scroll under it.
               RecordsHeader<T>(
@@ -369,6 +372,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
                 ),
               ),
             ],
+          ),
           ),
         ),
       ),
@@ -446,3 +450,10 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
     );
   }
 }
+
+/// [child], laid out at least [height] tall: a box shorter than that scrolls it.
+Widget _atLeast(double height, Widget child) => LayoutBuilder(
+  builder: (context, box) => box.maxHeight >= height
+      ? child
+      : SingleChildScrollView(child: SizedBox(height: height, child: child)),
+);

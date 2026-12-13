@@ -1675,7 +1675,7 @@ Vuole sapere dove si trova un'impostazione prima di mettersi a cercarla.
 
 1. Apra [Impostazioni](app:/settings). Se il suo spazio di lavoro la chiama **Il mio account**, è la stessa schermata.
 2. Resti su **Le mie impostazioni** per tutto ciò che la riguarda. I proprietari e gli amministratori vedono anche **Gestisci spazio**, che contiene la configurazione dello spazio di lavoro; i membri che non amministrano nulla non vedono una seconda scheda.
-3. Usi le tre scorciatoie sotto le schede per spostarsi: **Il mio account**, **La mia iscrizione**, **Avanzate**.
+3. Su un telefono, usi le tre scorciatoie sotto le schede per spostarsi: **Il mio account**, **La mia iscrizione**, **Avanzate**. Su un computer ogni sezione è una scheda della pagina, una accanto all'altra: il suo nome, una riga sulla sua situazione (il suo nome, il suo ruolo) e le sue voci.
 4. Apra **Torna a Io** per tornare alla sua pagina Io.
 
 **Da sapere**
