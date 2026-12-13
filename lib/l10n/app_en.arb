@@ -15557,6 +15557,10 @@
   "@editorOpenTooltip": {
     "description": "Tooltip of the app-bar icon opening the editor (owners only)"
   },
+  "editorOrientationDown": "Facing down on the plan",
+  "@editorOrientationDown": {
+    "description": "#4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan"
+  },
   "editorOrientationHint": "Which way the chair faces on the plan.",
   "@editorOrientationHint": {
     "description": "#1216 what the four sitting-direction arrows are relative to"
@@ -15564,6 +15568,18 @@
   "editorOrientationLabel": "Sitting direction",
   "@editorOrientationLabel": {
     "description": "Label above the seat orientation arrows (n/e/s/w)"
+  },
+  "editorOrientationLeft": "Facing left on the plan",
+  "@editorOrientationLeft": {
+    "description": "#4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan"
+  },
+  "editorOrientationRight": "Facing right on the plan",
+  "@editorOrientationRight": {
+    "description": "#4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan"
+  },
+  "editorOrientationUp": "Facing up on the plan",
+  "@editorOrientationUp": {
+    "description": "#4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan"
   },
   "editorParkingAccessible": "Accessible",
   "@editorParkingAccessible": {

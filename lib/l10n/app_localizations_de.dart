@@ -11932,10 +11932,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get editorOpenTooltip => 'Workspace bearbeiten';
 
   @override
+  String get editorOrientationDown => 'Auf dem Plan nach unten';
+
+  @override
   String get editorOrientationHint => 'Wohin der Stuhl auf dem Plan schaut.';
 
   @override
   String get editorOrientationLabel => 'Sitzrichtung';
+
+  @override
+  String get editorOrientationLeft => 'Auf dem Plan nach links';
+
+  @override
+  String get editorOrientationRight => 'Auf dem Plan nach rechts';
+
+  @override
+  String get editorOrientationUp => 'Auf dem Plan nach oben';
 
   @override
   String get editorParkingAccessible => 'Barrierefrei';

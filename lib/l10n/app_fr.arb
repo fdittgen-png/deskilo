@@ -6792,8 +6792,12 @@
   "editorOfficeNameNumbered": "Bureau {number}",
   "editorOfficeProperties": "Bureau",
   "editorOpenTooltip": "Modifier l'espace",
+  "editorOrientationDown": "Tournée vers le bas du plan",
   "editorOrientationHint": "Le sens dans lequel la chaise est tournée sur le plan.",
   "editorOrientationLabel": "Sens d'assise",
+  "editorOrientationLeft": "Tournée vers la gauche du plan",
+  "editorOrientationRight": "Tournée vers la droite du plan",
+  "editorOrientationUp": "Tournée vers le haut du plan",
   "editorParkingAccessible": "Accessible",
   "@editorParkingAccessible": {
     "description": "#2631 resource_editor: editorParkingAccessible"

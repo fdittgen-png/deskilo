@@ -11956,11 +11956,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get editorOpenTooltip => 'Modifier l\'espace';
 
   @override
+  String get editorOrientationDown => 'Tournée vers le bas du plan';
+
+  @override
   String get editorOrientationHint =>
       'Le sens dans lequel la chaise est tournée sur le plan.';
 
   @override
   String get editorOrientationLabel => 'Sens d\'assise';
+
+  @override
+  String get editorOrientationLeft => 'Tournée vers la gauche du plan';
+
+  @override
+  String get editorOrientationRight => 'Tournée vers la droite du plan';
+
+  @override
+  String get editorOrientationUp => 'Tournée vers le haut du plan';
 
   @override
   String get editorParkingAccessible => 'Accessible';

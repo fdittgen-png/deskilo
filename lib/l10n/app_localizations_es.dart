@@ -11896,10 +11896,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get editorOpenTooltip => 'Editar espacio';
 
   @override
+  String get editorOrientationDown => 'Hacia abajo en el plano';
+
+  @override
   String get editorOrientationHint => 'Hacia dónde mira la silla en el plano.';
 
   @override
   String get editorOrientationLabel => 'Dirección de asiento';
+
+  @override
+  String get editorOrientationLeft => 'Hacia la izquierda en el plano';
+
+  @override
+  String get editorOrientationRight => 'Hacia la derecha en el plano';
+
+  @override
+  String get editorOrientationUp => 'Hacia arriba en el plano';
 
   @override
   String get editorParkingAccessible => 'Accesible';

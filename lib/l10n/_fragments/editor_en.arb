@@ -211,6 +211,22 @@
   "@editorOrientationLabel": {
     "description": "Label above the seat orientation arrows (n/e/s/w)"
   },
+  "editorOrientationUp": "Facing up on the plan",
+  "@editorOrientationUp": {
+    "description": "#4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan"
+  },
+  "editorOrientationRight": "Facing right on the plan",
+  "@editorOrientationRight": {
+    "description": "#4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan"
+  },
+  "editorOrientationDown": "Facing down on the plan",
+  "@editorOrientationDown": {
+    "description": "#4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan"
+  },
+  "editorOrientationLeft": "Facing left on the plan",
+  "@editorOrientationLeft": {
+    "description": "#4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan"
+  },
   "editorChairLabel": "Chair type",
   "@editorChairLabel": {
     "description": "Label of the free-text chair-type input"

@@ -18686,6 +18686,12 @@ abstract class AppLocalizations {
   /// **'Edit workspace'**
   String get editorOpenTooltip;
 
+  /// #4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Facing down on the plan'**
+  String get editorOrientationDown;
+
   /// #1216 what the four sitting-direction arrows are relative to
   ///
   /// In en, this message translates to:
@@ -18697,6 +18703,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sitting direction'**
   String get editorOrientationLabel;
+
+  /// #4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Facing left on the plan'**
+  String get editorOrientationLeft;
+
+  /// #4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Facing right on the plan'**
+  String get editorOrientationRight;
+
+  /// #4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Facing up on the plan'**
+  String get editorOrientationUp;
 
   /// #2631 resource_editor: editorParkingAccessible
   ///

@@ -21,6 +21,9 @@ import 'package:flutter/material.dart';
 import '../../../../core/format/decimal_input.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/workspace_field.dart';
 import 'question_choice_tile.dart';
@@ -264,11 +267,11 @@ class _QuestionEditorSheetState extends State<QuestionEditorSheet> {
         onMoveUp: i == 0 ? null : () => _move(i, i - 1),
         onMoveDown: i == _existing.length - 1 ? null : () => _move(i, i + 1),
       ),
-    TextField(
+    AppTextField(
       key: QuestionEditorSheet.choicesKey,
       controller: _choices,
       maxLines: 4,
-      decoration: InputDecoration(labelText: l10n.questionEditorChoices),
+      label: l10n.questionEditorChoices,
       onChanged: (_) => _refresh(),
     ),
   ];
@@ -325,18 +328,13 @@ class _QuestionEditorSheetState extends State<QuestionEditorSheet> {
                   onChanged: (_) => setState(() {}),
                 ),
               const SizedBox(height: AppSpacing.md),
-              DropdownButtonFormField<WorkspaceFieldType>(
+              AppDropdownField<WorkspaceFieldType>(
                 key: QuestionEditorSheet.typeKey,
-                initialValue: _type,
-                decoration: InputDecoration(
-                  labelText: l10n.questionEditorType,
-                ),
+                value: _type,
+                label: l10n.questionEditorType,
                 items: [
                   for (final type in WorkspaceFieldType.values)
-                    DropdownMenuItem(
-                      value: type,
-                      child: Text(questionTypeLabel(l10n, type)),
-                    ),
+                    (type, questionTypeLabel(l10n, type)),
                 ],
                 onChanged: widget.saving
                     ? null
@@ -346,64 +344,55 @@ class _QuestionEditorSheetState extends State<QuestionEditorSheet> {
               for (final locale in _locales)
                 Padding(
                   padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                  child: TextField(
+                  child: AppTextField(
                     key: QuestionEditorSheet.labelKeyFor(locale),
-                    controller: _labels[locale],
-                    decoration: InputDecoration(
-                      labelText:
-                          l10n.questionEditorLabelFor(locale),
-                    ),
+                    controller: _labels[locale]!,
+                    label: l10n.questionEditorLabelFor(locale),
                     onChanged: (_) => setState(() {}),
                   ),
                 ),
               if (_type.isChoice) ..._choiceFields(l10n),
               if (_isTextual || _isNumeric)
-                TextField(
+                AppTextField(
                   key: const ValueKey('question-editor-sheet-editor-max-length'),
                   controller: _rule,
                   keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    labelText: _isTextual
-                        ? (l10n.questionEditorMaxLength)
-                        : (l10n.questionEditorMax),
-                  ),
+                  label: _isTextual
+                      ? l10n.questionEditorMaxLength
+                      : l10n.questionEditorMax,
                   onChanged: (_) => setState(() {}),
                 ),
-              SwitchListTile(
+              AppSwitchRow(
                 key: const ValueKey('question-editor-sheet-editor-required'),
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.questionEditorRequired),
+                title: l10n.questionEditorRequired,
                 value: _required,
                 onChanged: widget.saving
                     ? null
                     : (on) => setState(() => _required = on),
               ),
-              SwitchListTile(
+              AppSwitchRow(
                 key: QuestionEditorSheet.personalSwitchKey,
-                contentPadding: EdgeInsets.zero,
-                title:
-                    Text(l10n.questionEditorPersonal),
-                // #1912 — the switch no longer exempts an answer from
-                // export or erasure: an answer is stored against a member,
-                // so it is personal whatever the switch says, and the
-                // subtitle says so in both positions.
-                subtitle: Text(
-                  _personal
-                      ? (l10n.questionEditorPersonalHelp)
-                      : (l10n.questionEditorNotPersonalWarning),
-                  key: _personal
-                      ? null
-                      : QuestionEditorSheet.notPersonalWarningKey,
-                ),
+                title: l10n.questionEditorPersonal,
                 value: _personal,
                 onChanged: widget.saving
                     ? null
                     : (on) => setState(() => _personal = on),
               ),
-              SwitchListTile(
+              // An answer is stored against a member, so it is personal
+              // whatever the switch says: the line under it says so in both
+              // positions.
+              Text(
+                _personal
+                    ? l10n.questionEditorPersonalHelp
+                    : l10n.questionEditorNotPersonalWarning,
+                key: _personal
+                    ? null
+                    : QuestionEditorSheet.notPersonalWarningKey,
+                style: theme.textTheme.bodySmall,
+              ),
+              AppSwitchRow(
                 key: const ValueKey('question-editor-sheet-editor-active'),
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.questionEditorActive),
+                title: l10n.questionEditorActive,
                 value: _active,
                 onChanged:
                     widget.saving ? null : (on) => setState(() => _active = on),
@@ -413,44 +402,38 @@ class _QuestionEditorSheetState extends State<QuestionEditorSheet> {
                 l10n.questionEditorVisibility,
                 style: theme.textTheme.labelLarge,
               ),
-              for (final visibility in WorkspaceFieldVisibility.values)
-                RadioListTile<WorkspaceFieldVisibility>(
-                  key: ValueKey('question-editor-sheet-radio-list-tile-${visibility.name}'),
-                  contentPadding: EdgeInsets.zero,
-                  value: visibility,
-                  // ignore: deprecated_member_use
-                  groupValue: _visibility,
-                  title: Text(_visibilityLabel(l10n, visibility)),
-                  // ignore: deprecated_member_use
-                  onChanged: widget.saving
-                      ? null
-                      : (v) => setState(() => _visibility = v ?? _visibility),
-                ),
+              AppChoiceChips<WorkspaceFieldVisibility>(
+                choices: [
+                  for (final visibility in WorkspaceFieldVisibility.values)
+                    AppChoice(
+                      value: visibility,
+                      key: ValueKey('question-editor-sheet-radio-list-tile-${visibility.name}'),
+                      label: _visibilityLabel(l10n, visibility),
+                      enabled: !widget.saving,
+                    ),
+                ],
+                selected: _visibility,
+                onSelected: (v) => setState(() => _visibility = v),
+              ),
               const SizedBox(height: AppSpacing.sm),
               Text(
                 l10n.questionEditorContexts,
                 style: theme.textTheme.labelLarge,
               ),
-              // Wrap, not Row: three contexts do not fit one 360 dp line.
-              Wrap(
-                spacing: AppSpacing.sm,
-                children: [
+              AppFilterChips<WorkspaceFieldContext>(
+                choices: [
                   for (final context in WorkspaceFieldContext.values)
-                    FilterChip(
+                    AppChoice(
+                      value: context,
                       key: ValueKey('question-editor-context-${context.name}'),
-                      label: Text(_contextLabel(l10n, context)),
-                      selected: _contexts.contains(context),
-                      onSelected: widget.saving
-                          ? null
-                          : (on) => setState(() {
-                                if (on) {
-                                  _contexts.add(context);
-                                } else {
-                                  _contexts.remove(context);
-                                }
-                              }),
+                      label: _contextLabel(l10n, context),
+                      enabled: !widget.saving,
                     ),
                 ],
+                selected: _contexts,
+                onToggled: (context) => setState(() {
+                  if (!_contexts.remove(context)) _contexts.add(context);
+                }),
               ),
               const SizedBox(height: AppSpacing.lg),
               Text(

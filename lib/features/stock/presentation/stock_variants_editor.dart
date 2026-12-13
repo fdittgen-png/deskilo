@@ -17,8 +17,10 @@ import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
-import '../../../core/ui/app_sheet.dart';
+import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/dropdown_field.dart';
+import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
@@ -189,15 +191,13 @@ class _VariantsDraft {
     final r = rows[i];
     return [
       for (final d in _active)
-        DropdownButtonFormField<String?>(
+        AppDropdownField<String?>(
           key: ValueKey('stock-variant-$i-${d.id}'),
-          initialValue: d.values.any((v) => v.id == r.values[d.id]) ? r.values[d.id] : null,
-          isExpanded: true,
-          decoration: InputDecoration(labelText: d.name),
+          value: d.values.any((v) => v.id == r.values[d.id]) ? r.values[d.id] : null,
+          label: d.name,
           items: [
-            const DropdownMenuItem<String?>(child: Text('')),
-            for (final v in d.values.where((v) => v.active || v.id == r.values[d.id]))
-              DropdownMenuItem<String?>(value: v.id, child: Text(v.label)),
+            (null, ''),
+            for (final v in d.values.where((v) => v.active || v.id == r.values[d.id])) (v.id, v.label),
           ],
           onChanged: (value) {
             if (value == null) {
@@ -242,10 +242,9 @@ class _VariantsDraft {
           ),
         ],
       ),
-      SwitchListTile(
+      AppSwitchRow(
         key: ValueKey('stock-variant-$i-active'),
-        contentPadding: EdgeInsets.zero,
-        title: Text(l10n.stockPlaceActive),
+        title: l10n.stockPlaceActive,
         value: r.active,
         onChanged: (v) {
           r.active = v;
@@ -263,9 +262,9 @@ Future<void> _showStockDimensions(
   BuildContext context,
   StockConfigCommands commands, {
   required String workspaceId,
-}) => showAppSheet<void>(
-  context: context,
-  isScrollControlled: true,
+}) => showTask<void>(
+  context,
+  size: TaskSize.standard,
   builder: (_) => _DimensionsSheet(commands: commands, workspaceId: workspaceId),
 );
 
@@ -474,10 +473,9 @@ class _DimensionDraft {
           refresh();
         },
       ),
-      SwitchListTile(
+      AppSwitchRow(
         key: const ValueKey('stock-dimension-active'),
-        contentPadding: EdgeInsets.zero,
-        title: Text(l10n.stockPlaceActive),
+        title: l10n.stockPlaceActive,
         value: active,
         onChanged: (v) {
           active = v;

@@ -11815,10 +11815,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editorOpenTooltip => 'Edit workspace';
 
   @override
+  String get editorOrientationDown => 'Facing down on the plan';
+
+  @override
   String get editorOrientationHint => 'Which way the chair faces on the plan.';
 
   @override
   String get editorOrientationLabel => 'Sitting direction';
+
+  @override
+  String get editorOrientationLeft => 'Facing left on the plan';
+
+  @override
+  String get editorOrientationRight => 'Facing right on the plan';
+
+  @override
+  String get editorOrientationUp => 'Facing up on the plan';
 
   @override
   String get editorParkingAccessible => 'Accessible';
