@@ -161,4 +161,19 @@ void main() {
     expect(report.allIssued, isTrue);
     expect(kinds, {'anna': InvoiceKind.usage, 'ben': InvoiceKind.full}, reason: 'each as its own kind');
   });
+
+  test('#4947 -- a refused usage line is retried as its usage, never as the whole month', () async {
+    // Anna's usage was invoiced already: the server refuses her usage line, whose retry must ask for the same part.
+    await issueMonth(issuance: issuance, workspaceId: 'ws-1', period: '2026-10', members: {'anna': InvoiceKind.usage}, requestId: id);
+    final report = await issueMonth(
+      issuance: issuance,
+      workspaceId: 'ws-1',
+      period: '2026-10',
+      members: {'anna': InvoiceKind.usage},
+      requestId: id,
+    );
+    expect(report.refused, ['anna']);
+    final retried = await retryNotDone(issuance: issuance, report: report, requestId: id);
+    expect(retried.lines['anna']?.attempt.kind, InvoiceKind.usage);
+  });
 }

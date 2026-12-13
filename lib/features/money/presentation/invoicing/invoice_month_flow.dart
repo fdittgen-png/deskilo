@@ -23,10 +23,12 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/cache/read_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/kit_action_button.dart';
@@ -38,6 +40,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/issue_invoice.dart';
 import '../../application/issue_month.dart';
 import '../../application/issue_month_readiness.dart';
+import '../../domain/invoicing_wizard.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/money_workspace_seam.dart' show memberNamesProvider;
 import '../invoice_original_document.dart';
@@ -183,6 +186,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
 
   Future<void> _issue() async {
     if (_state.selected.isEmpty || _state.busy) return;
+    if (!await _stillAsReviewed()) return;
     _state.started();
     final report = await issueMonth(
       issuance: _issuance,
@@ -197,6 +201,43 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
       onProgress: _progress,
     );
     _finish(report);
+  }
+
+  /// #4949 -- the month is issued as it was reviewed, or not at all: the month to close is read again, and when it
+  /// moved, or a ticked customer's amount or remaining part changed, nothing is issued and the person is told to read
+  /// the month again. A read that fails issues nothing either, and says so with Try again.
+  Future<bool> _stillAsReviewed() async {
+    final l10n = context.l10n;
+    final InvoicingOverview now;
+    try {
+      now = await ref.refresh(invoicingOverviewProvider.future);
+    } on Object catch (e, st) {
+      TraceLogger.instance.error('money', 'month review read failed', error: e, stackTrace: st);
+      if (mounted) {
+        AppSnack.error(
+          context,
+          switch (classifyReadFailure(e)) {
+            ReadFailure.transient => l10n.readStateOffline,
+            ReadFailure.denied => l10n.readStateDenied,
+            ReadFailure.other => l10n.readStateFailed,
+          },
+          action: SnackBarAction(key: const ValueKey('invoice-month-review-retry'), label: l10n.commonRetry, onPressed: _issue),
+        );
+      }
+      return false;
+    }
+    if (!mounted) return false;
+    MonthLine line(ToInvoiceEntry e) => (totalCents: e.totalCents, kind: e.kind);
+    final change = monthReviewChange(
+      reviewedPeriod: widget.period,
+      reviewed: {for (final e in widget.entries) e.memberId: line(e)},
+      currentPeriod: now.period,
+      current: {for (final e in now.toInvoice) e.memberId: line(e)},
+      ticked: [for (final e in widget.entries) if (_state.isSelected(e.memberId)) e.memberId],
+    );
+    if (!change.periodMoved && change.changed.isEmpty) return true;
+    AppSnack.error(context, l10n.invoiceMonthChangedSinceReview);
+    return false;
   }
 
   Future<void> _retry() async {

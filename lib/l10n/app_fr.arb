@@ -11627,6 +11627,7 @@
   "invoiceMissingVies": "Une vérification VIES valide du numéro de TVA du client (requise pour l'autoliquidation ; si VIES n'a pas répondu, réessayez plus tard)",
   "invoiceMonthAll": "Tous",
   "invoiceMonthBusinessFix": "Les informations de votre entreprise sont incomplètes : {missing}",
+  "invoiceMonthChangedSinceReview": "Ce mois a changé depuis son ouverture. Rien n'a été émis : fermez-le et rouvrez-le pour voir ce qui reste à facturer.",
   "invoiceMonthCheckAgain": "Vérifier à nouveau",
   "invoiceMonthChecking": "Vérification…",
   "invoiceMonthDone": "Terminé",

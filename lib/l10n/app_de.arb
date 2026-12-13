@@ -11627,6 +11627,7 @@
   "invoiceMissingVies": "Eine gültige VIES-Prüfung der USt-IdNr. des Kunden (für die Steuerschuldnerschaft des Empfängers nötig; hat VIES nicht geantwortet, versuchen Sie es später erneut)",
   "invoiceMonthAll": "Alle",
   "invoiceMonthBusinessFix": "Die Angaben Ihres Betriebs sind unvollständig: {missing}",
+  "invoiceMonthChangedSinceReview": "Dieser Monat hat sich geändert, seit Sie ihn geöffnet haben. Es wurde nichts ausgestellt: Schließen Sie ihn und öffnen Sie ihn erneut, um zu sehen, was jetzt abzurechnen ist.",
   "invoiceMonthCheckAgain": "Erneut prüfen",
   "invoiceMonthChecking": "Wird geprüft…",
   "invoiceMonthDone": "Fertig",
