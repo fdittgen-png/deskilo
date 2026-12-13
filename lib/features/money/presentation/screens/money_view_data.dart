@@ -73,6 +73,7 @@ class MoneyViewData {
         member?.id ?? '',
         invoices.value ?? const [], // empty-ok: shown only when `reads` answered
         matches.value ?? const {}, // empty-ok: shown only when `reads` answered
+        currency: ref.watch(currentWorkspaceProvider).value?.currencyCode,
       ),
       ledger: ledger.value ?? const <LedgerEntry>[], // empty-ok: shown only when `reads` answered
       pendingEvents: events.value ?? const [], // empty-ok: shown only when `reads` answered
