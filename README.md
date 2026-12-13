@@ -32,11 +32,38 @@ The teacher switches to their own business to invoice a client. The studio, cowo
 
 [Explore the businesses in the demo →](docs/wiki/Me-Space-and-Organisations.md)
 
-## Start with a template
+## Configure your ERP in the app
 
-Choose a template and DesKilo automatically configures your entire workspace. You can then adjust the settings to fit your business.
+**Start with a template**
+
+Choose a template and DesKilo automatically configures your workspace. You can then adjust the settings to fit your business.
 
 Save your own configuration as a reusable template. Keep it private or share it with the community so others can start with a setup that already works for a business like theirs.
+
+**Let the configurator guide you**
+
+Use short explanations to decide which features fit your business. Open the relevant documentation for details or jump to the same step in a demo workspace to see how it works before changing your own setup.
+
+**Choose when to enable new features**
+
+New optional features arrive unchecked. Review each feature’s maturity (**Unreviewed**, **Alpha**, **Beta** or **Stable**) before enabling it. When adoption figures are available, check how many active production workspaces have enabled the feature. That count measures adoption, while the maturity label reflects validation.
+
+## Test changes before going live
+
+DesKilo pairs your production workspace (**PROD**) with a test workspace (**DEV**). You can try changes at any time, entirely in the app. No separate development tools or local installation are required.
+
+1. **Prepare DEV.** Open **Settings → Governance → Deployment** in DEV. Select configuration, master data or reports and choose **Pull from PROD**. Preview the changes and confirm.
+2. **Validate the workflow.** For example, change a booking rule in DEV and make a test reservation to check what a member sees.
+3. **Deploy from PROD.** Open Deployment in PROD, choose **Pull from DEV** and review the proposed changes. Confirm to apply them. The deployment journal lets you roll back the latest deployment.
+
+<details>
+<summary><strong>Permissions and data boundaries</strong></summary>
+
+Deployment requires paired workspaces, the Deployments feature and the appropriate permissions. Owners can grant separate permissions for DEV and PROD. Deployments exclude members, bookings, invoices, payments, events, badge tags and credentials.
+
+[Read the deployment guide](https://fdittgen-png.github.io/deskilo/guide/en.html#user.advanced.deploy)
+
+</details>
 
 ## Inside a workspace
 
@@ -86,7 +113,7 @@ The software is free and stays free: there is no software license fee. Hosting b
 ## Get started
 
 1. **[Open the web app](https://fdittgen-png.github.io/deskilo/)** and choose **Explore the demo workspace**. Try a booking with fictional data before signing in.
-2. **[Set up your business](https://fdittgen-png.github.io/deskilo/guide/setup-en.html)** in the live app. Apply a template or configure your sites, resources and roles manually.
+2. **[Set up your business](https://fdittgen-png.github.io/deskilo/guide/setup-en.html)** in the live app. Use the [configurator](#configure-your-erp-in-the-app) to choose a template or set up your sites, resources and roles manually.
 3. **Invite a colleague** by QR code or workspace ID. Walk through a booking or sale together and check what each role can see.
 
 | Platform | Status |
