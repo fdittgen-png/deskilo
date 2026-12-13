@@ -7669,7 +7669,7 @@ Todas las facturas en una sola lista ordenable.
 
 1. Abra [Registro de facturas](https://fdittgen-png.github.io/deskilo/#/invoice-register).
 2. Elija el **Año** o **Todos los años**.
-3. Ordene por **Fecha**, **Nombre** o **Importe**; el total está al final.
+3. Ordene por **Número**, **Fecha**, **Nombre** o **Importe**; el total está al final.
 
 **Conviene saber**
 
