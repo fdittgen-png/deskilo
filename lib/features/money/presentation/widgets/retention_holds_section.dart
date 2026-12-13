@@ -158,29 +158,24 @@ class RetentionHoldsSection extends ConsumerWidget {
           }
         },
         builder: (context, refresh) => [
-          DropdownButtonFormField<String?>(
+          AppDropdownField<String?>(
             key: const ValueKey('retention-hold-class'),
-            initialValue: docClass,
-            decoration: InputDecoration(labelText: l10n.retentionHoldClass),
+            value: docClass,
+            label: l10n.retentionHoldClass,
             items: [
-              DropdownMenuItem(child: Text(l10n.retentionHoldEveryClass)),
-              for (final c in retentionClasses)
-                DropdownMenuItem(
-                  value: c,
-                  child: Text(retentionClassName(l10n, c)),
-                ),
+              (null, l10n.retentionHoldEveryClass),
+              for (final c in retentionClasses) (c, retentionClassName(l10n, c)),
             ],
             onChanged: (v) => docClass = v,
           ),
           const FormGap(),
-          DropdownButtonFormField<String?>(
+          AppDropdownField<String?>(
             key: const ValueKey('retention-hold-issuer'),
-            initialValue: issuer,
-            decoration: InputDecoration(labelText: l10n.retentionHoldIssuer),
+            value: issuer,
+            label: l10n.retentionHoldIssuer,
             items: [
-              DropdownMenuItem(child: Text(l10n.retentionHoldEveryIssuer)),
-              for (final s in sites.entries)
-                DropdownMenuItem(value: s.key, child: Text(s.value)),
+              (null, l10n.retentionHoldEveryIssuer),
+              for (final s in sites.entries) (s.key, s.value),
             ],
             onChanged: (v) => issuer = v,
           ),

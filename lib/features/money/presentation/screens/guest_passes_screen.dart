@@ -21,6 +21,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
@@ -321,21 +322,23 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
             label: l10n.guestPassName,
           ),
           const FormGap(),
-          SegmentedButton<GuestPassUnit>(
+          AppChoiceChips<GuestPassUnit>(
             key: const ValueKey('guest-pass-unit'),
-            segments: [
-              ButtonSegment(
+            choices: [
+              AppChoice(
                 value: GuestPassUnit.day,
-                label: Text(l10n.guestPassUnitDay),
+                label: l10n.guestPassUnitDay,
+                key: const ValueKey('guest-pass-unit-day'),
               ),
-              ButtonSegment(
+              AppChoice(
                 value: GuestPassUnit.hour,
-                label: Text(l10n.guestPassUnitHour),
+                label: l10n.guestPassUnitHour,
+                key: const ValueKey('guest-pass-unit-hour'),
               ),
             ],
-            selected: {unit},
-            onSelectionChanged: (s) {
-              unit = s.first;
+            selected: unit,
+            onSelected: (u) {
+              unit = u;
               refresh();
             },
           ),
@@ -347,10 +350,9 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
             suffixText: workspace.currencyCode,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
           ),
-          SwitchListTile(
+          AppSwitchRow(
             key: const ValueKey('guest-pass-active'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.guestPassActive),
+            title: l10n.guestPassActive,
             value: active,
             onChanged: (v) {
               active = v;
