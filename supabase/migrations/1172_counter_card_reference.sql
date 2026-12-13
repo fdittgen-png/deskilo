@@ -47,10 +47,10 @@ begin
   v_new := replace(v_def, $o$'requested', 'dk-' || p_request_id::text, p_request_id$o$,
                           $n$'requested', public.counter_tender_key(p_workspace_id), p_request_id$n$);
   if v_new = v_def then
-    raise exception '1174: counter_tender_request_v1 reference anchor not found' using errcode = 'P0001';
+    raise exception '1172: counter_tender_request_v1 reference anchor not found' using errcode = 'P0001';
   end if;
   execute v_new;
 end
 $patch$;
 
-select public.set_deskilo_schema_version(1174);
+select public.set_deskilo_schema_version(1172);
