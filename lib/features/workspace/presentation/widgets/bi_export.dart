@@ -25,9 +25,7 @@ import '../../../../core/time/workspace_time.dart';
 import '../../../../core/trace/timings/timing_hooks.dart' show traceTask;
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../money/domain/invoice_pdf_template.dart';
-import '../../../money/presentation/invoice_documents.dart';
-import '../../../money/presentation/report_layout_actions.dart';
+import '../../../money/presentation/money_letters.dart'; // #4766 money's printing door
 import '../../domain/bi_modules.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_report_pdf.dart';
