@@ -17,6 +17,8 @@
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_session.dart';
 import 'package:deskilo/core/demo/presentation/demo_workspace.dart';
+import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/core/motion/motion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -228,5 +230,36 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('#4832 -- the bar says its one day in the person\'s own format, whatever the business\'s', (tester) async {
+    await initializeDateFormatting('de');
+    final container = ProviderContainer(overrides: [
+      personalFormatProvider.overrideWithValue(const AppFormat(locale: 'en_US', currencyCode: 'EUR')),
+      appFormatProvider.overrideWithValue(const AppFormat(locale: 'de_DE', currencyCode: 'EUR')),
+    ]);
+    addTearDown(container.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(container: container, child: appShapedLikeTheRealOne()));
+    await tester.pump(const Duration(milliseconds: 300));
+    final date = tester.widget<Text>(find.byKey(const ValueKey('demo-bar-date'))).data!;
+    expect(date, contains('May'), reason: 'the person\'s format');
+    expect(date, isNot(contains('Mai')), reason: 'never the business\'s spelling of the same day');
+  });
+
+  testWidgets('#4832 -- on a wide window the reset notice is no wider than it needs to be', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(container: container, child: appShapedLikeTheRealOne()));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.byKey(DemoControls.resetKey));
+    await tester.pump();
+    await tester.tap(find.byKey(DemoControls.resetConfirmKey));
+    await tester.pump();
+    final snack = tester.widget<SnackBar>(find.byType(SnackBar));
+    expect(snack.behavior, SnackBarBehavior.floating);
+    expect(snack.width, lessThan(1440));
   });
 }

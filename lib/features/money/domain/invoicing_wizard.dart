@@ -118,6 +118,26 @@ typedef MonthLine = ({int totalCents, InvoiceKind kind});
   },
 );
 
+/// #4945 -- the name each customer of [ids] is shown with, identifiable: a name two of them share (the case and the
+/// spaces aside) carries what tells them apart -- their e-mail when it is known ([details]), else their place among
+/// those sharing it -- so no two selectable rows read the same, on screen or to a screen reader. A blank name stays
+/// blank: the row says it needs a name.
+Map<String, String> identifiableNames(List<String> ids, String Function(String id) nameOf, Map<String, String> details) {
+  String keyOf(String id) => nameOf(id).trim().toLowerCase();
+  final sharing = <String, List<String>>{};
+  for (final id in ids) {
+    if (keyOf(id).isNotEmpty) (sharing[keyOf(id)] ??= []).add(id);
+  }
+  return {
+    for (final id in ids)
+      id: switch (sharing[keyOf(id)]) {
+        final same? when same.length > 1 =>
+          '${nameOf(id).trim()} · ${(details[id] ?? '').trim().isNotEmpty ? details[id]!.trim() : same.indexOf(id) + 1}',
+        _ => nameOf(id).trim(),
+      },
+  };
+}
+
 /// One member on the issue step: what would be issued, or what already
 /// was.
 class WizardIssueItem {

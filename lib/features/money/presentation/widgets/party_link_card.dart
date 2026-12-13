@@ -17,6 +17,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_commit_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -171,8 +172,13 @@ class _PartyLinkTaskState extends ConsumerState<_PartyLinkTask> {
   }
 
   /// #4690 step 4 -- the host shares (or withdraws) a teacher's classes held with the teacher's business.
-  Future<void> _shareHours(PartyLink link, {required bool share}) =>
-      _busyWith<void>(() => ref.read(partyLinkCommandProvider).shareHours(link.id, share: share));
+  /// #4795 -- saved the moment the switch changes: null when saved, else the sentence shown under the switch.
+  Future<String?> _shareHours(PartyLink link, {required bool share}) async {
+    final l10n = context.l10n;
+    final outcome = await ref.read(partyLinkCommandProvider).shareHours(link.id, share: share);
+    ref.invalidate(partyLinksProvider(_key));
+    return billingPartyLinkProblemText<void>(l10n, outcome);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -215,12 +221,11 @@ class _PartyLinkTaskState extends ConsumerState<_PartyLinkTask> {
                   ),
                   // #4690 step 4 -- a teacher's classes held, read by their business only when the host says so
                   if (live.kind == PartyLinkKind.teacher && live.state == BillingPartyLinkState.confirmed)
-                    SwitchListTile(
+                    AppCommitSwitchRow(
                       key: const ValueKey('party-link-share-hours'),
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(l10n.partyLinkShareHours(live.business)),
+                      title: l10n.partyLinkShareHours(live.business),
                       value: live.hoursShared,
-                      onChanged: _busy ? null : (share) => _shareHours(live, share: share),
+                      onCommit: _busy ? null : (share) => _shareHours(live, share: share),
                     ),
                   ])
                 : Column(

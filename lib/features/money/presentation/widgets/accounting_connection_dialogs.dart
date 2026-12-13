@@ -8,8 +8,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
@@ -31,9 +32,9 @@ Future<void> showMappingsSheet(
   required String workspaceId,
   required AccountingConnection connection,
   required bool manage,
-}) => showAppSheet<void>(
-  context: context,
-  isScrollControlled: true,
+}) => showTask<void>(
+  context,
+  size: TaskSize.standard,
   builder: (_) => _MappingsView(
     workspaceId: workspaceId,
     connectionId: connection.id,
@@ -276,21 +277,15 @@ class _MapDialogState extends ConsumerState<_MapDialog> {
     if (ok && mounted) navigator.pop(true);
   }
 
-  List<DropdownMenuItem<String>> _items(AppLocalizations l10n, AccountingMapChoices choices) {
-    final items = <DropdownMenuItem<String>>[];
+  /// The records to pick, under a heading per group; a heading is a choice that cannot be chosen (its value starts
+  /// with `#`).
+  List<(String, String)> _items(AppLocalizations l10n, AccountingMapChoices choices) {
+    final items = <(String, String)>[];
     void group(String? heading, List<AccountingMapChoice> list) {
       if (list.isEmpty) return;
-      if (heading != null) {
-        items.add(
-          DropdownMenuItem(
-            enabled: false,
-            value: '#$heading',
-            child: Text(heading, style: Theme.of(context).textTheme.labelLarge),
-          ),
-        );
-      }
+      if (heading != null) items.add(('#$heading', heading));
       for (final c in list) {
-        items.add(DropdownMenuItem(value: c.localId, child: Text(_choiceText(l10n, c))));
+        items.add((c.localId, _choiceText(l10n, c)));
       }
     }
 
@@ -332,15 +327,11 @@ class _MapDialogState extends ConsumerState<_MapDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            DropdownButtonFormField<AccountingMapKind>(
+            AppDropdownField<AccountingMapKind>(
               key: const ValueKey('acct-map-kind'),
-              isExpanded: true,
-              initialValue: _kind,
-              decoration: InputDecoration(labelText: l10n.acctMapKind),
-              items: [
-                for (final k in AccountingMapKind.values)
-                  DropdownMenuItem(value: k, child: Text(_mapKindLabel(context, k))),
-              ],
+              value: _kind,
+              label: l10n.acctMapKind,
+              items: [for (final k in AccountingMapKind.values) (k, _mapKindLabel(context, k))],
               onChanged: editing
                   ? null
                   : (k) => setState(() {
@@ -350,16 +341,14 @@ class _MapDialogState extends ConsumerState<_MapDialog> {
                     }),
             ),
             const FormGap(),
-            DropdownButtonFormField<String>(
+            AppDropdownField<String>(
               key: ValueKey('acct-map-record-${_kind.wire}'),
-              isExpanded: true,
-              initialValue: picked,
-              decoration: InputDecoration(
-                labelText: _recordLabel(l10n),
-                helperText: flag,
-                errorText: _problem == MapDraftProblem.local ? l10n.acctMapPickMissing : null,
-              ),
+              value: picked,
+              label: _recordLabel(l10n),
+              helper: flag,
+              error: _problem == MapDraftProblem.local ? l10n.acctMapPickMissing : null,
               items: _items(l10n, choices),
+              isEnabled: (id) => !id.startsWith('#'),
               onChanged: _recordFixed
                   ? null
                   : (id) => setState(() {

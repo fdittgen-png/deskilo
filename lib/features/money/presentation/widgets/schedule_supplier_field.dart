@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../providers/expense_schedule_providers.dart';
 import '../../providers/supplier_providers.dart';
@@ -36,18 +37,13 @@ class ScheduleSupplierField extends ConsumerWidget {
     final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.md),
-      child: DropdownButtonFormField<String?>(
+      child: AppDropdownField<String?>(
         key: const ValueKey('schedule-supplier'),
-        initialValue: active.any((s) => s.id == value) ? value : null,
-        isExpanded: true,
-        decoration: InputDecoration(labelText: l10n.scheduleSupplierLabel),
+        value: active.any((s) => s.id == value) ? value : null,
+        label: l10n.scheduleSupplierLabel,
         items: [
-          DropdownMenuItem<String?>(child: Text(l10n.scheduleNoSupplier)),
-          for (final s in active)
-            DropdownMenuItem<String?>(
-              value: s.id,
-              child: Text('${s.number} · ${s.name}'),
-            ),
+          (null, l10n.scheduleNoSupplier),
+          for (final s in active) (s.id, '${s.number} · ${s.name}'),
         ],
         onChanged: onChanged,
       ),
