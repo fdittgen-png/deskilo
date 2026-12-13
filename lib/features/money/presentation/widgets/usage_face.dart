@@ -25,6 +25,7 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/records_table.dart';
+import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -85,7 +86,7 @@ class UsageFace extends ConsumerWidget {
         ),
       _ => const Padding(
           padding: EdgeInsets.all(AppSpacing.md),
-          child: Center(child: CircularProgressIndicator()),
+          child: LoadingView(),
         ),
     };
   }

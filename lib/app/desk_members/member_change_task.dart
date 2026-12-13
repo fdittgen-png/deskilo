@@ -24,6 +24,7 @@ import '../../core/time/clock.dart';
 import '../../core/ui/adaptive/task_choice.dart';
 import '../../core/ui/adaptive/task_surface.dart';
 import '../../core/ui/date_field.dart';
+import '../../core/ui/form_choice_controls.dart';
 import '../../features/money/providers/money_providers.dart';
 import '../../features/workspace/domain/member.dart';
 import '../../features/workspace/domain/member_term_answer.dart';
@@ -242,41 +243,39 @@ class _MemberChangeTaskState extends ConsumerState<_MemberChangeTask> {
     final month = _draft.month;
     final material = MaterialLocalizations.of(context);
     return [
-      Wrap(
-        spacing: AppSpacing.sm,
-        runSpacing: AppSpacing.xs,
-        children: [
+      AppChoiceChips<int>(
+        choices: [
           for (final pct in [0, ...offered])
-            ChoiceChip(
+            AppChoice(
+              value: pct,
               key: ValueKey('member-change-share-$pct'),
-              label: Text(
-                pct == 0 ? l.memberNoSubscription : format.ratePercent(pct),
-              ),
-              selected: _draft.share == pct,
-              onSelected: (_) => _edit((d) => d.share = pct),
+              label: pct == 0 ? l.memberNoSubscription : format.ratePercent(pct),
             ),
         ],
+        selected: _draft.share,
+        onSelected: (pct) => _edit((d) => d.share = pct),
       ),
       const SizedBox(height: AppSpacing.md),
       Text(l.membersChangeWhen, style: Theme.of(context).textTheme.titleSmall),
-      Wrap(
-        spacing: AppSpacing.sm,
-        children: [
-          ChoiceChip(
+      AppChoiceChips<bool>(
+        choices: [
+          AppChoice(
+            value: false,
             key: const ValueKey('member-change-soonest'),
-            label: Text(l.membersChangeSoonest),
-            selected: month == null,
-            onSelected: (_) => _edit((d) => d.month = null),
+            label: l.membersChangeSoonest,
           ),
-          ChoiceChip(
+          AppChoice(
+            value: true,
             key: const ValueKey('member-change-from-month'),
-            label: Text(l.membersChangeFromMonth),
-            selected: month != null,
-            onSelected: (_) => _edit(
-              (d) => d.month = DateTime(earliest.year, earliest.month + 1),
-            ),
+            label: l.membersChangeFromMonth,
           ),
         ],
+        selected: month != null,
+        onSelected: (fromMonth) => _edit(
+          (d) => d.month = fromMonth
+              ? DateTime(earliest.year, earliest.month + 1)
+              : null,
+        ),
       ),
       if (month != null)
         Row(

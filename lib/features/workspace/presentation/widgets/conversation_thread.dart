@@ -13,6 +13,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../directory/domain/group_details.dart';
 import '../../../directory/domain/message_marks.dart';
 import '../../../directory/domain/messenger.dart';
@@ -309,10 +310,7 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
 
   Widget _earlierRow(List<MemberNote> newest) => Center(
         child: _loadingEarlier
-            ? const Padding(
-                padding: EdgeInsets.all(AppSpacing.sm),
-                child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
-              )
+            ? const Padding(padding: EdgeInsets.all(AppSpacing.sm), child: ProgressMark())
             : TextButton.icon(
                 key: const ValueKey('conversation-load-earlier'),
                 onPressed: () => _loadEarlier(newest),

@@ -7,6 +7,7 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/composer_send_keys.dart';
+import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/member_note.dart';
 import '../../domain/member_note_refs.dart';
@@ -108,11 +109,7 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
   Widget _sendControl(AppLocalizations l10n) => _sending
       ? const Padding(
           padding: EdgeInsets.all(AppSpacing.sm),
-          child: SizedBox(
-            width: 24,
-            height: 24,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          ),
+          child: ProgressMark(),
         )
       : IconButton.filled(
           key: const ValueKey('member-note-send'),

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/loading_view.dart';
 import '../../providers/money_providers.dart';
 import '../widgets/invoice_template_sheet.dart';
 
@@ -32,7 +33,7 @@ class ReportEditorScreen extends ConsumerWidget {
         ),
       _ => Scaffold(
           appBar: AppBar(leading: PageBackButton.fallback(context),),
-          body: const Center(child: CircularProgressIndicator()),
+          body: const LoadingView(),
         ),
     };
   }

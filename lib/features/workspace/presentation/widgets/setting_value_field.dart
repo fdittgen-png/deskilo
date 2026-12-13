@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/settings/settings.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../settings_labels.dart';
@@ -19,10 +20,9 @@ Widget settingValueField(AppLocalizations l10n, SettingDefinition definition, Fo
   final d = definition;
   final text = fields.text(_valueField);
   return switch (d.type) {
-    SettingType.boolean => SwitchListTile(
+    SettingType.boolean => AppSwitchRow(
       key: const ValueKey('setting-value'),
-      contentPadding: EdgeInsets.zero,
-      title: Text(l10n.biPrintColValue),
+      title: l10n.biPrintColValue,
       value: bool.tryParse(text.trim()) ?? false,
       onChanged: (on) {
         fields[_valueField].text = '$on';

@@ -51,7 +51,7 @@ class DemoTillTenders {
       kind: 'card',
       amountMinor: amountMinor,
       state: 'requested',
-      providerKey: 'dk-$requestId',
+      providerKey: demoCardKey(_s.tenderSeq), // #4896: six symbols to key in, as the server makes them
     );
     rec.tenders.add(tender);
     _s.offered[tender.id] = rec.revision;

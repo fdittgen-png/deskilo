@@ -89,7 +89,7 @@ enum KnownRefusal {
   counterInvoiceClosed,
   counterInvoiceCurrency,
 
-  /// #5031 (1173) -- DKL23: a payment of an invoice taken at the till cannot be reversed there (not a payment, already
+  /// #5031 (1175) -- DKL23: a payment of an invoice taken at the till cannot be reversed there (not a payment, already
   /// reversed, awaiting its validation, later payments first, or inside a closed period of the books).
   counterPaymentNotReversible,
 

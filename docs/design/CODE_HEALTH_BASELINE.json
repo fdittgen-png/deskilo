@@ -535,31 +535,6 @@
       "lib/features/workspace/presentation/widgets/member_note_body.dart": 1
     },
     "rawSpinner": {
-      "lib/features/auth/presentation/screens/auth_screen.dart": 1,
-
-      "lib/features/auth/presentation/widgets/badge_sign_in_sheet.dart": 1,
-
-      "lib/features/money/presentation/screens/report_editor_screen.dart": 1,
-
-      "lib/features/money/presentation/widgets/usage_face.dart": 1,
-
-      "lib/features/profile/presentation/screens/developer_screen.dart": 1,
-
-      "lib/features/profile/presentation/screens/personal_info_screen.dart": 1,
-
-      "lib/features/profile/presentation/widgets/backend_candidate_form.dart": 1,
-
-      "lib/features/profile/presentation/widgets/workspace_owners_sheet.dart": 1,
-
-      "lib/features/workspace/presentation/screens/workspace_code_screen.dart": 1,
-
-      "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 1,
-
-      "lib/features/workspace/presentation/widgets/conversation_thread.dart": 1,
-
-      "lib/features/workspace/presentation/widgets/member_note_composer.dart": 1,
-
-      "lib/features/workspace/presentation/widgets/public_holidays_sheet.dart": 1
     },
     "helpCards": {
       "lib/features/calendar/presentation/screens/calendar_hub_screen.dart": 2,

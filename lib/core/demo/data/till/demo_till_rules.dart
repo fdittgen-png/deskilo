@@ -157,3 +157,15 @@ const demoTillGiftBasketTags = [
   'E2801160600002054AF3E001',
   'E2801160600002054AF3E002',
 ];
+
+/// #4896 -- a card tender's reference as the server makes it: six symbols without 0, O, 1, I or L, one per tender [n].
+String demoCardKey(int n) {
+  const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  var v = 7919 * n + 104729;
+  final key = StringBuffer();
+  for (var i = 0; i < 6; i++) {
+    key.write(alphabet[v % alphabet.length]);
+    v ~/= alphabet.length;
+  }
+  return key.toString();
+}
