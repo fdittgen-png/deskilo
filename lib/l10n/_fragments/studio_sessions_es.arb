@@ -377,7 +377,7 @@
   "sessionPlannerConflictNothing": "No se aplicó nada del borrador; se conserva tal cual.",
   "sessionPlannerRemoveChange": "Quitar este cambio",
   "sessionPlannerBackToDraft": "Volver al borrador",
-  "sessionPlannerDraftEmpty": "Nada planificado todavía. Haga clic en un hueco libre, arrastre una clase o pulse N.",
+  "sessionPlannerDraftEmpty": "Ningún cambio en el borrador. Haga clic en un hueco libre, arrastre una clase o pulse N.",
   "sessionPlannerChangeNew": "Nuevo: {service}, {day} {time}",
   "sessionPlannerChangeEntry": "Cambiado: {service}, {day} {time}",
   "sessionPlannerChangeMoved": "{service} del {date}: al {day} {time}",
@@ -454,5 +454,7 @@
   "sessionTimetableAddShort": "Añadir",
   "sessionTimetableAddOn": "Añadir una clase el {day}",
   "sessionPlannerKeptTitle": "Fechas reservadas sin cambios",
-  "sessionPlannerKeptBody": "Alguien reservó estas fechas, así que conservan su hora, su sala y su profesional anteriores. Cámbielas una a una si también deben cambiar."
+  "sessionPlannerKeptBody": "Alguien reservó estas fechas, así que conservan su hora, su sala y su profesional anteriores. Cámbielas una a una si también deben cambiar.",
+  "sessionPlannerPublishedCount": "{count, plural, =0{Ninguna clase publicada en estos días} one{1 clase publicada en estos días} other{{count} clases publicadas en estos días}}",
+  "sessionPlannerAllColumns": "Todos"
 }

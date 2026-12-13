@@ -37719,6 +37719,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionPlannerAddToDraft => 'Añadir al borrador';
 
   @override
+  String get sessionPlannerAllColumns => 'Todos';
+
+  @override
   String get sessionPlannerBackToDraft => 'Volver al borrador';
 
   @override
@@ -37812,7 +37815,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionPlannerDraftEmpty =>
-      'Nada planificado todavía. Haga clic en un hueco libre, arrastre una clase o pulse N.';
+      'Ningún cambio en el borrador. Haga clic en un hueco libre, arrastre una clase o pulse N.';
 
   @override
   String get sessionPlannerEmpty =>
@@ -37849,6 +37852,18 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: '$count cambios publicados',
       one: '$count cambio publicado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionPlannerPublishedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clases publicadas en estos días',
+      one: '1 clase publicada en estos días',
+      zero: 'Ninguna clase publicada en estos días',
     );
     return '$_temp0';
   }

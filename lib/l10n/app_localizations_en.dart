@@ -37436,6 +37436,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionPlannerAddToDraft => 'Add to the draft';
 
   @override
+  String get sessionPlannerAllColumns => 'All';
+
+  @override
   String get sessionPlannerBackToDraft => 'Back to the draft';
 
   @override
@@ -37529,7 +37532,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionPlannerDraftEmpty =>
-      'Nothing planned yet. Click a free time, drag a class or press N.';
+      'No change in the draft. Click a free time, drag a class or press N.';
 
   @override
   String get sessionPlannerEmpty =>
@@ -37566,6 +37569,18 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$count changes published',
       one: '$count change published',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionPlannerPublishedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes published on these days',
+      one: '1 class published on these days',
+      zero: 'No class published on these days',
     );
     return '$_temp0';
   }

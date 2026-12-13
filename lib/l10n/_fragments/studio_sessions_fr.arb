@@ -377,7 +377,7 @@
   "sessionPlannerConflictNothing": "Rien du brouillon n'a été appliqué ; il est conservé tel quel.",
   "sessionPlannerRemoveChange": "Retirer cette modification",
   "sessionPlannerBackToDraft": "Retour au brouillon",
-  "sessionPlannerDraftEmpty": "Rien de prévu pour l’instant. Cliquez sur un créneau libre, déplacez un cours ou appuyez sur N.",
+  "sessionPlannerDraftEmpty": "Aucune modification dans le brouillon. Cliquez sur un créneau libre, déplacez un cours ou appuyez sur N.",
   "sessionPlannerChangeNew": "Nouveau : {service}, {day} {time}",
   "sessionPlannerChangeEntry": "Modifié : {service}, {day} {time}",
   "sessionPlannerChangeMoved": "{service} du {date} : au {day} {time}",
@@ -454,5 +454,7 @@
   "sessionTimetableAddShort": "Ajouter",
   "sessionTimetableAddOn": "Ajouter un cours le {day}",
   "sessionPlannerKeptTitle": "Dates réservées gardées telles quelles",
-  "sessionPlannerKeptBody": "Quelqu'un a réservé ces dates : elles gardent leur ancienne heure, leur salle et leur intervenant. Modifiez-les une à une si elles doivent changer aussi."
+  "sessionPlannerKeptBody": "Quelqu'un a réservé ces dates : elles gardent leur ancienne heure, leur salle et leur intervenant. Modifiez-les une à une si elles doivent changer aussi.",
+  "sessionPlannerPublishedCount": "{count, plural, =0{Aucun cours publié ces jours-là} one{1 cours publié ces jours-là} other{{count} cours publiés ces jours-là}}",
+  "sessionPlannerAllColumns": "Tous"
 }

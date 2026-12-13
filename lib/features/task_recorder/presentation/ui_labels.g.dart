@@ -11943,6 +11943,7 @@ Map<String, _Getter> _part23() => {
   'schemaUpdateOperator': (l) => l.schemaUpdateOperator,
   'serviceOfferEligibility': (l) => l.serviceOfferEligibility,
   'sessionHoldingsSubtitle': (l) => l.sessionHoldingsSubtitle,
+  'sessionPlannerAllColumns': (l) => l.sessionPlannerAllColumns,
   'sessionPlannerCancelDate': (l) => l.sessionPlannerCancelDate,
   'sessionRosterChooseOne': (l) => l.sessionRosterChooseOne,
   'sessionTimetableEmpty': (l) => l.sessionTimetableEmpty,

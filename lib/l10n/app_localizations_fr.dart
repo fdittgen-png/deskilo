@@ -37882,6 +37882,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionPlannerAddToDraft => 'Ajouter au brouillon';
 
   @override
+  String get sessionPlannerAllColumns => 'Tous';
+
+  @override
   String get sessionPlannerBackToDraft => 'Retour au brouillon';
 
   @override
@@ -37975,7 +37978,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionPlannerDraftEmpty =>
-      'Rien de prévu pour l’instant. Cliquez sur un créneau libre, déplacez un cours ou appuyez sur N.';
+      'Aucune modification dans le brouillon. Cliquez sur un créneau libre, déplacez un cours ou appuyez sur N.';
 
   @override
   String get sessionPlannerEmpty =>
@@ -38013,6 +38016,18 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count modifications publiées',
       one: '$count modification publiée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionPlannerPublishedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours publiés ces jours-là',
+      one: '1 cours publié ces jours-là',
+      zero: 'Aucun cours publié ces jours-là',
     );
     return '$_temp0';
   }
