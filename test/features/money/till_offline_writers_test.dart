@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:deskilo/core/backend/auth_secret_store.dart';
+import 'package:deskilo/core/browser/cross_tab_lock.dart';
 import 'package:deskilo/features/money/data/secure_offline_store.dart';
 import 'package:deskilo/features/money/domain/till_offline.dart';
 import 'package:deskilo/features/money/domain/till_offline_queue.dart';
@@ -70,7 +71,11 @@ class _Secrets implements AuthSecretStore {
   final values = <String, String>{};
 
   @override
-  Future<String?> read(String key) async => values[key];
+  Future<String?> read(String key) async {
+    // a storage that answers later, as the browser's does: another tab can act in between
+    await Future<void>.delayed(Duration.zero);
+    return values[key];
+  }
 
   @override
   Future<void> write(String key, String value) async => values[key] = value;
@@ -294,6 +299,64 @@ void main() {
         b.writeIf(null, 'b'),
       ]);
       expect(landed.where((l) => l), hasLength(1));
+    });
+
+    // #4960 -- two browser tabs are two apps over one storage: each keeps its own steps one at a time, and only the browser's
+    // lock keeps one tab from landing between the other's read and write
+    group('two tabs of the app', () {
+      final held = <String, Future<void>>{};
+      Future<T> browserLock<T>(String name, Future<T> Function() step) {
+        final before = held[name] ?? Future<void>.value();
+        final done = Completer<void>();
+        held[name] = done.future;
+        return before.then((_) => step()).whenComplete(done.complete);
+      }
+
+      Future<T> noLock<T>(String name, Future<T> Function() step) => step();
+
+      List<SecureOfflineStore> tabs(_Secrets secrets, CrossTabLock lock) => [
+        for (var i = 0; i < 2; i++)
+          SecureOfflineStore(
+            secrets,
+            workspaceId: 'w',
+            installation: 'one.example',
+            tillId: 't1',
+            lock: lock,
+            turns: {},
+          ),
+      ];
+
+      test('of two tabs that read the same state, one lands and the other is told', () async {
+        final [a, b] = tabs(_Secrets(), browserLock);
+        final landed = await Future.wait([a.writeIf(null, 'a'), b.writeIf(null, 'b')]);
+        expect(landed.where((l) => l), hasLength(1));
+      });
+
+      test('without the lock, a tab lands between the other\'s read and write: what the lock is for', () async {
+        final [a, b] = tabs(_Secrets(), noLock);
+        final landed = await Future.wait([a.writeIf(null, 'a'), b.writeIf(null, 'b')]);
+        expect(landed.where((l) => l), hasLength(2));
+      });
+
+      test('two tabs selling at once keep both sales, each under its own number', () async {
+        final secrets = _Secrets();
+        final [a, b] = tabs(secrets, browserLock);
+        var n = 0;
+        TillOfflineQueue queue(SecureOfflineStore s) => TillOfflineQueue(store: s, newRequestId: () => 'tab-${++n}');
+        final one = queue(a);
+        await one.cachePrices(const [_bread, _flour]);
+        await one.goOffline(sessionId: 's1', now: _t0);
+        final two = queue(b);
+        await two.goOffline(sessionId: 's1', now: _t0);
+        final sold = await Future.wait([
+          one.record(basket: const [OfflineBasketLine(itemId: 'bread', quantity: '1')], cashGivenMinor: 500, now: _t0),
+          two.record(basket: const [OfflineBasketLine(itemId: 'flour', quantity: '1')], cashGivenMinor: 500, now: _t0),
+        ]);
+        expect(sold.map((s) => s.seq).toSet(), hasLength(2));
+        final after = queue(a);
+        await after.goOffline(sessionId: 's1', now: _t0);
+        expect(after.pending.map((s) => s.requestId).toSet(), sold.map((s) => s.requestId).toSet());
+      });
     });
   });
 }

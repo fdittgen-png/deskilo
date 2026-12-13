@@ -238,6 +238,7 @@
   "user.workspace.settings.privacy-records": "Privacy records",
   "user.workspace.settings.units": "Units of measure",
   "user.workspace.settings.devices": "Devices",
+  "user.workspace.settings.devices-install": "Install on a board",
   "user.workspace.settings.organisation": "Organisation",
   "user.businesses.summary": "My businesses",
   "user.workspace.settings.address": "Letterhead address",

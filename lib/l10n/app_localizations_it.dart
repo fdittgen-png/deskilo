@@ -6085,6 +6085,163 @@ class AppLocalizationsIt extends AppLocalizations {
   String get boardCashierTitle => 'Terminali di cassa';
 
   @override
+  String get boardInstallBoardRefused =>
+      'Il terminale ha rifiutato un passo dell\'installazione. Lo scolleghi, lo ricolleghi e riprovi.';
+
+  @override
+  String get boardInstallFailed =>
+      'L\'installazione si è interrotta. Controlli il cavo, chiuda le altre app che usano questa porta e riprovi.';
+
+  @override
+  String boardInstallIntro(String port) {
+    return 'Scrive il firmware e le impostazioni sul terminale collegato a $port. Ciò che il terminale conteneva viene sostituito.';
+  }
+
+  @override
+  String get boardInstallKeyBad =>
+      'La chiave pubblica di questa installazione non entra nel terminale.';
+
+  @override
+  String get boardInstallLanguage => 'Lingua del suo schermo';
+
+  @override
+  String get boardInstallModel => 'Modello di terminale';
+
+  @override
+  String get boardInstallModelHelper =>
+      'Come stampato sul terminale. Un pacchetto per un altro modello viene rifiutato.';
+
+  @override
+  String get boardInstallModelRequired => 'Scelga il modello di terminale.';
+
+  @override
+  String boardInstallNetworkName(String number) {
+    return 'Rete $number';
+  }
+
+  @override
+  String get boardInstallNetworkNameBad =>
+      'Un nome di rete è di 1-32 byte, su una riga.';
+
+  @override
+  String boardInstallNetworkPassword(String number) {
+    return 'Password della rete $number';
+  }
+
+  @override
+  String get boardInstallNetworkPasswordBad =>
+      'Una password Wi-Fi è al massimo di 64 byte, su una riga.';
+
+  @override
+  String get boardInstallNetworks =>
+      'Reti Wi-Fi, nell\'ordine in cui il terminale le prova';
+
+  @override
+  String get boardInstallNoAnswer =>
+      'Il terminale non ha risposto. Controlli il cavo; su alcuni terminali tenga premuto BOOT mentre lo collega.';
+
+  @override
+  String get boardInstallNoNetwork => 'Indichi almeno una rete Wi-Fi.';
+
+  @override
+  String get boardInstallNoServer =>
+      'L\'indirizzo della sua installazione non è ancora noto: acceda prima.';
+
+  @override
+  String get boardInstallOpen => 'Installa su un terminale';
+
+  @override
+  String get boardInstallOverlap =>
+      'Questo pacchetto non lascia spazio alle impostazioni del terminale. Non è stato scritto nulla.';
+
+  @override
+  String boardInstallPackage(String version, String model) {
+    return 'Firmware $version per $model';
+  }
+
+  @override
+  String get boardInstallPackageRequired => 'Scelga i file del pacchetto.';
+
+  @override
+  String get boardInstallPick => 'Scegli i file del pacchetto';
+
+  @override
+  String get boardInstallPickHelper =>
+      'install.json e le immagini che nomina, come le impacchetta la compilazione del firmware.';
+
+  @override
+  String get boardInstallRefusedImageChanged =>
+      'Un\'immagine non è ciò che il pacchetto dichiara. Non è stato scritto nulla: riprenda il pacchetto.';
+
+  @override
+  String boardInstallRefusedImageMissing(String file) {
+    return 'Il pacchetto nomina $file, che non è stato scelto insieme.';
+  }
+
+  @override
+  String get boardInstallRefusedOtherBoard =>
+      'Questo pacchetto è costruito per un altro modello di terminale. Non è stato scritto nulla.';
+
+  @override
+  String get boardInstallRefusedOtherChip =>
+      'Il chip del terminale non è quello per cui è costruito questo pacchetto. Non è stato scritto nulla.';
+
+  @override
+  String get boardInstallRefusedUnreadable =>
+      'Questi file non sono un pacchetto firmware: install.json manca o non è leggibile.';
+
+  @override
+  String get boardInstallRole => 'Uso';
+
+  @override
+  String get boardInstallRoleAuto => 'Scelto più tardi in Dispositivi';
+
+  @override
+  String get boardInstallRoleRoll => 'Rotolo degli scontrini';
+
+  @override
+  String get boardInstallRoleSeat => 'Display del posto';
+
+  @override
+  String get boardInstallRoleTag => 'Cartellino del prezzo';
+
+  @override
+  String boardInstallServer(String server) {
+    return 'Il terminale raggiungerà $server.';
+  }
+
+  @override
+  String get boardInstallServerBad =>
+      'Un terminale raggiunge solo un indirizzo https semplice; quello di questa installazione non lo è.';
+
+  @override
+  String get boardInstallStart => 'Installa';
+
+  @override
+  String get boardInstallStepChecking =>
+      'Verifica del pacchetto rispetto al terminale…';
+
+  @override
+  String get boardInstallStepConnecting =>
+      'Messa del terminale in modalità download…';
+
+  @override
+  String get boardInstallStepDone =>
+      'Installato. Il terminale si riavvia con il nuovo firmware e le sue impostazioni.';
+
+  @override
+  String get boardInstallStepRestarting => 'Riavvio del terminale…';
+
+  @override
+  String boardInstallStepWriting(String percent) {
+    return 'Scrittura: $percent';
+  }
+
+  @override
+  String get boardInstallVerifyFailed =>
+      'Ciò che è stato scritto non si rilegge uguale, quindi il terminale non è stato riavviato. Riprovi.';
+
+  @override
   String get bookAccountAdd => 'Aggiungi un conto';
 
   @override

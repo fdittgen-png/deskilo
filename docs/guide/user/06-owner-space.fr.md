@@ -936,6 +936,29 @@ Un terminal de caisse est le petit écran du comptoir qui encaisse. Vous le reli
 - La fiche de chaque terminal indique son micrologiciel et **Dernier contact** avec la date et l'heure où le serveur l'a entendu pour la dernière fois, ou **Aucun contact pour l'instant**. C'est une heure, pas le signe que le terminal est allumé : lisez-la en regardant l'horloge.
 - Un code ne contient jamais 0, O, 1, I ni L. Un caractère faux, ou deux inversés, est refusé aussitôt, en clair sous le champ ; majuscules, espaces et tirets ne comptent pas.
 
+<!-- anchor: user.workspace.settings.devices-install -->
+### Installer sur un terminal
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Un nouveau terminal, ou un terminal à remettre à zéro, s'installe depuis l'ordinateur sur lequel il est branché : l'application écrit le micrologiciel et les réglages du terminal par le câble USB, sans autre programme.
+
+**Étapes**
+
+1. Branchez le terminal sur cet ordinateur avec un câble USB qui transmet les données. Il apparaît sous **Terminaux sur cet ordinateur** dans [Appareils](app:/settings/devices).
+2. Touchez **Installer sur un terminal** à côté de son port.
+3. Touchez **Choisir les fichiers du paquet** et choisissez install.json et les images qu'il nomme, tels que la compilation du micrologiciel les emballe pour votre terminal.
+4. Vérifiez le **Modèle de terminal**, tel qu'imprimé sur le terminal. Choisissez son **Usage** et la **Langue de son écran**.
+5. Saisissez jusqu'à trois réseaux Wi-Fi et leurs mots de passe, dans l'ordre où le terminal les essaie.
+6. Touchez **Installer**. L'application montre chaque étape : le terminal en mode téléchargement, le paquet vérifié, l'écriture, le redémarrage.
+
+**Bon à savoir**
+
+- Le terminal joindra l'installation à laquelle cette application est connectée, avec sa clé publique : rien d'autre n'est à saisir.
+- Un paquet construit pour un autre modèle de terminal ou une autre puce est refusé avant toute écriture. De même pour une image qui ne correspond pas à ce qu'annonce le paquet.
+- Chaque image est relue par le terminal après son écriture. Si l'une ne se relit pas à l'identique, le terminal n'est pas redémarré dessus : réessayez.
+- Ce que le terminal contenait est remplacé, y compris ses réseaux Wi-Fi. Connectez-le ensuite avec son code QR, comme ci-dessus.
+
 <!-- anchor: user.workspace.settings.organisation -->
 ### Organisation
 

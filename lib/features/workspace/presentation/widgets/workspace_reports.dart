@@ -4,10 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/feature_sheets.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_tab_bar.dart';
-import '../../../money/presentation/widgets/invoice_template_sheet.dart';
 import '../../domain/bi_modules.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_permission.dart';
@@ -80,7 +80,7 @@ class WorkspaceReports extends ConsumerWidget {
     final templateTile = ListTile(key: const ValueKey('reports-templates'), leading: const Icon(Icons.edit_note_outlined),
       title: Text(features.contains(WorkspaceFeature.reportDesigner) ? l.reportEditorTitle : l.invoiceTemplateTitle),
       subtitle: Text(l.invoiceTemplateHint), trailing: const Icon(Icons.chevron_right),
-      onTap: () => showInvoiceTemplateSheet(context, ref));
+      onTap: () => openFeatureSheet(context, ref, FeatureSheet.invoiceTemplate));
     final tools = [...documents, if (templates) templateTile];
     // #3617 — at the desk the reports are one records table.
     if (WindowClass.of(context).index >= WindowClass.expanded.index) {

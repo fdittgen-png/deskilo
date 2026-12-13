@@ -4,7 +4,8 @@
 // composed here where every feature is visible: money, profile and the
 // workspace's messenger open them without importing the calendar, money
 // or members feature.
-import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
+import 'package:flutter/widgets.dart' show BuildContext;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref, WidgetRef;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../core/ids/request_id.dart';
@@ -20,6 +21,8 @@ import '../features/money/domain/supplier_item_terms.dart';
 import '../features/money/presentation/expense_category_names.dart';
 import '../features/money/presentation/purchase_order_stock_seam.dart';
 import '../features/money/presentation/screens/tax_reference_screen.dart';
+import '../features/money/presentation/widgets/invoice_template_sheet.dart';
+import '../features/money/presentation/widgets/money_settings_rows.dart';
 import '../features/money/providers/book_profile_providers.dart' show holdRetentionPoliciesProvider;
 import '../features/money/providers/expense_category_providers.dart';
 import '../features/money/providers/item_rates_provider.dart';
@@ -61,6 +64,11 @@ final List<Override> featureSheetsFromApp = [
     FeatureSheet.taxReferenceEditor: (context, ref) =>
         showTaxReferenceScreen(context, canEdit: true),
     FeatureSheet.installationFeatures: (context, ref) => showInstallationFeaturesSheet(context),
+    // #4766 -- money's settings sheets, opened from the workspace's settings (the workspace never imports money).
+    FeatureSheet.invoiceTemplate: showInvoiceTemplateSheet,
+    FeatureSheet.reminderRules: MoneySettingsRows.openReminderRules,
+    FeatureSheet.billingRules: MoneySettingsRows.openBillingRules,
+    FeatureSheet.mailSender: _openMailSender,
   }),
   memberProfileOpenerProvider.overrideWithValue(openMemberProfile),
   // #4795 -- the business's calendar for any feature, from its captured context (they never import the workspace).
@@ -227,4 +235,10 @@ final List<Override> featureSheetsFromApp = [
 Future<GroupUnitDefaults> _groupUnits(Ref ref, String workspaceId, String itemId) async {
   if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockItemGroups)) return GroupUnitDefaults.none;
   return GroupUnitDefaults.of(await ref.watch(itemGroupsProvider).effective(workspaceId, itemId));
+}
+
+/// #3673 -- the open business's e-mail sender; nothing while no business is open.
+Future<void> _openMailSender(BuildContext context, WidgetRef ref) async {
+  final workspaceId = ref.read(currentWorkspaceProvider).value?.id;
+  if (workspaceId != null) await MoneySettingsRows.openMailSender(context, ref, workspaceId);
 }
