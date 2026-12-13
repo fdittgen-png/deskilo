@@ -32046,8 +32046,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsButton => 'Projets';
 
   @override
+  String projectsCategoryNotListed(String category) {
+    return '$category · pas une catégorie';
+  }
+
+  @override
   String get projectsChangeRefused =>
       'Impossible de confirmer les modifications. Vérifiez les dates, les droits et les tarifs, puis actualisez.';
+
+  @override
+  String get projectsChooseCategory => 'Sélectionnez une catégorie';
 
   @override
   String get projectsChooseCustomer => 'Sélectionnez un client';
@@ -32072,22 +32080,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsCreateDraft => 'Créer le brouillon';
 
   @override
-  String projectsDate(String date) {
-    return 'Jour · $date';
-  }
-
-  @override
   String get projectsDraftUnavailable =>
       'Brouillon indisponible. Vérifiez les factures émises.';
 
   @override
-  String projectsEnd(String date) {
-    return 'Fin · $date';
-  }
-
-  @override
-  String get projectsEndOptional =>
-      'Fin · facultatif (la durée est prioritaire)';
+  String get projectsEndHelper =>
+      'Facultatif : une durée indiquée est prioritaire.';
 
   @override
   String projectsEntryLine(
@@ -32120,6 +32118,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsFieldDurationUnit => 'Unité de durée';
+
+  @override
+  String get projectsFieldEnd => 'Fin';
 
   @override
   String get projectsFieldMinutes => 'Nombre de minutes';
@@ -36588,6 +36589,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reserveLegendTooltip => 'Légende des couleurs';
 
   @override
+  String get reserveLocateFailed =>
+      'Le plan n\'a pas pu être chargé pour afficher cette place. Réessayez.';
+
+  @override
+  String get reserveLocateNotOnPlan =>
+      'Cette place ne figure plus sur le plan : elle ne peut pas être affichée.';
+
+  @override
   String get reserveMeetingRoom => 'Salle de réunion';
 
   @override
@@ -36647,6 +36656,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reserveWeekView => 'Semaine';
+
+  @override
+  String get resourceAgendaAll => 'Toutes les ressources';
+
+  @override
+  String get resourceAgendaOpen => 'Réservations des ressources';
+
+  @override
+  String get resourceAgendaOpenWide => 'Réservations et cours';
+
+  @override
+  String get resourceAgendaPartial =>
+      'Certaines ressources n\'ont pas pu être chargées. La disponibilité est incomplète.';
+
+  @override
+  String get resourceAgendaResource => 'Place ou salle de cours';
+
+  @override
+  String resourceAgendaTitle(String day) {
+    return 'Agenda des ressources · $day';
+  }
 
   @override
   String get retentionClassBooks => 'Livres comptables';
@@ -37789,6 +37819,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get serviceCategoriesEmpty => 'Aucune catégorie pour l’instant.';
+
+  @override
+  String get serviceCategoriesReadFailed =>
+      'Les catégories de services n’ont pas pu être lues.';
 
   @override
   String get serviceCategoriesSubtitle =>

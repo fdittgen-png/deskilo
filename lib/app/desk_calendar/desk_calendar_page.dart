@@ -29,9 +29,9 @@ import '../../features/calendar/providers/calendar_view_request.dart';
 import '../../features/events/presentation/widgets/calendar_decisions.dart'
     show pendingAlertCount;
 import '../../features/projects/presentation/project_button.dart';
-import '../../features/reservations/presentation/resource_agenda.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
+import '../resource_agenda/resource_agenda.dart';
 import 'desk_calendar.dart';
 import 'desk_calendar_body.dart';
 
@@ -98,6 +98,7 @@ class DeskCalendarPage extends ConsumerWidget {
                       onDeskDay: (day) => go(address.copyWith(day: day)),
                       deskAlerts: address.mode == DeskMode.alerts,
                       projectsFor: projectButtonFor,
+                      agendaFor: resourceAgendaFor,
                     )
                   : DeskCalendarBody(address: address, calendar: calendar),
             ),

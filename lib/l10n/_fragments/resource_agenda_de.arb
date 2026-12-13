@@ -1,0 +1,9 @@
+{
+  "@@locale": "de",
+  "resourceAgendaOpen": "Ressourcen-Reservierungen",
+  "resourceAgendaOpenWide": "Reservierungen & Kurse",
+  "resourceAgendaTitle": "Ressourcen-Agenda · {day}",
+  "resourceAgendaResource": "Platz oder Kursraum",
+  "resourceAgendaAll": "Alle Ressourcen",
+  "resourceAgendaPartial": "Einige Ressourcen konnten nicht geladen werden. Die Verfügbarkeit ist unvollständig."
+}

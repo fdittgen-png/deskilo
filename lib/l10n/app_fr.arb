@@ -17821,7 +17821,9 @@
   "projectsAll": "Tous les projets",
   "projectsAmount": "Utilisez un montant positif avec au plus deux décimales",
   "projectsButton": "Projets",
+  "projectsCategoryNotListed": "{category} · pas une catégorie",
   "projectsChangeRefused": "Impossible de confirmer les modifications. Vérifiez les dates, les droits et les tarifs, puis actualisez.",
+  "projectsChooseCategory": "Sélectionnez une catégorie",
   "projectsChooseCustomer": "Sélectionnez un client",
   "projectsChooseProject": "Sélectionnez un projet",
   "projectsChooseStart": "Choisir l’heure de début",
@@ -17829,10 +17831,8 @@
   "projectsContactsPartial": "Certains contacts n’ont pas pu être chargés.",
   "projectsCreateBothDrafts": "Créer les deux brouillons",
   "projectsCreateDraft": "Créer le brouillon",
-  "projectsDate": "Jour · {date}",
   "projectsDraftUnavailable": "Brouillon indisponible. Vérifiez les factures émises.",
-  "projectsEnd": "Fin · {date}",
-  "projectsEndOptional": "Fin · facultatif (la durée est prioritaire)",
+  "projectsEndHelper": "Facultatif : une durée indiquée est prioritaire.",
   "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nVente nette {sale} · Coût brut {cost}",
   "projectsEntryTitle": "{kind} · {label}",
   "projectsFieldBudget": "Budget de ventes nettes (facultatif)",
@@ -17840,6 +17840,7 @@
   "projectsFieldCostHourly": "Brut fournisseur / h",
   "projectsFieldDuration": "Durée (facultatif)",
   "projectsFieldDurationUnit": "Unité de durée",
+  "projectsFieldEnd": "Fin",
   "projectsFieldMinutes": "Nombre de minutes",
   "projectsFieldName": "Nom",
   "projectsFieldRole": "Rôle",
@@ -20847,6 +20848,8 @@
   "reserveFullDayChip": "Journée entière",
   "reserveLegendSheetTitle": "Ce que signifient les couleurs",
   "reserveLegendTooltip": "Légende des couleurs",
+  "reserveLocateFailed": "Le plan n'a pas pu être chargé pour afficher cette place. Réessayez.",
+  "reserveLocateNotOnPlan": "Cette place ne figure plus sur le plan : elle ne peut pas être affichée.",
   "reserveMeetingRoom": "Salle de réunion",
   "@reserveMeetingRoom": {
     "description": "#2631 resource_reserve: reserveMeetingRoom"
@@ -20895,6 +20898,12 @@
   "reserveStaleRetry": "Réessayer",
   "reserveViewMenu": "Vue",
   "reserveWeekView": "Semaine",
+  "resourceAgendaAll": "Toutes les ressources",
+  "resourceAgendaOpen": "Réservations des ressources",
+  "resourceAgendaOpenWide": "Réservations et cours",
+  "resourceAgendaPartial": "Certaines ressources n'ont pas pu être chargées. La disponibilité est incomplète.",
+  "resourceAgendaResource": "Place ou salle de cours",
+  "resourceAgendaTitle": "Agenda des ressources · {day}",
   "retentionClassBooks": "Livres comptables",
   "@retentionClassBooks": {
     "description": "#2571 retention clocks"
@@ -21748,6 +21757,10 @@
   "serviceCategoriesEmpty": "Aucune catégorie pour l’instant.",
   "@serviceCategoriesEmpty": {
     "description": "#4529 service categories: serviceCategoriesEmpty"
+  },
+  "serviceCategoriesReadFailed": "Les catégories de services n’ont pas pu être lues.",
+  "@serviceCategoriesReadFailed": {
+    "description": "service categories: shown under a category picker when the categories could not be read"
   },
   "serviceCategoriesSubtitle": "Les catégories sous lesquelles les services sont présentés",
   "@serviceCategoriesSubtitle": {

@@ -5,20 +5,19 @@
 // start; time and sales the customer's price; everything but a project and
 // an event its supplier and, once one is chosen, the supplier's price.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/ui/app_date_picker.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../money/presentation/widgets/service_category_picker.dart';
 import '../domain/project.dart';
-import '../domain/project_dates.dart';
 import '../domain/project_rules.dart';
 import 'project_editor.dart';
 import 'project_words.dart';
 
-const _numbers = TextInputType.numberWithOptions(decimal: true);
 
 /// The fields of [editor]; [refresh] redraws them after a choice.
 List<Widget> projectEditorFields(
@@ -43,30 +42,35 @@ List<Widget> projectEditorFields(
       _dayButton(context, editor, refresh, last: true),
     if (editor.timed) ..._timeFields(context, editor, refresh),
     if (editor.sold)
-      _text(
+      _number(
         editor,
         ProjectField.sell,
         kind == ProjectKind.time
             ? l10n.projectsFieldSellHourly
             : l10n.projectsFieldSell,
-        keyboard: _numbers,
       ),
     if (editor.supplied) ..._supplierFields(l10n, editor, refresh),
   ];
 }
 
-Widget _text(
-  ProjectEditorState editor,
-  String key,
-  String label, {
-  TextInputType? keyboard,
-}) => AppTextField(
-  key: ValueKey('project-field-$key'),
-  controller: editor.fields[key],
-  fieldKey: key,
-  label: label,
-  keyboardType: keyboard ?? TextInputType.text,
-);
+Widget _text(ProjectEditorState editor, String key, String label) =>
+    AppTextField(
+      key: ValueKey('project-field-$key'),
+      controller: editor.fields[key],
+      fieldKey: key,
+      label: label,
+    );
+
+/// A number field: digits and a decimal separator only.
+Widget _number(ProjectEditorState editor, String key, String label) =>
+    AppTextField(
+      key: ValueKey('project-field-$key'),
+      controller: editor.fields[key],
+      fieldKey: key,
+      label: label,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))],
+    );
 
 /// The rates used on the project, one tap filling the work type and price.
 Widget _rates(AppLocalizations l10n, ProjectEditorState editor) => Wrap(
@@ -90,7 +94,16 @@ List<Widget> _projectFields(
   ProjectEditorState editor,
   VoidCallback refresh,
 ) => [
-  _text(editor, 'category', l10n.servicesCategory),
+  ServiceCategoryPicker(
+    key: const ValueKey('project-field-category'),
+    fieldKey: ProjectField.category,
+    workspaceId: editor.request.workspaceId,
+    value: editor.category?.id,
+    onChanged: (c) {
+      editor.category = c == null ? null : (id: c.id, label: c.label);
+      refresh();
+    },
+  ),
   AppDropdownField<String>(
     key: const ValueKey('project-field-customer'),
     fieldKey: ProjectField.customer,
@@ -105,11 +118,10 @@ List<Widget> _projectFields(
       refresh();
     },
   ),
-  _text(
+  _number(
     editor,
     ProjectField.budget,
     l10n.projectsFieldBudget,
-    keyboard: _numbers,
   ),
   AppDropdownField<ProjectDurationUnit>(
     key: const ValueKey('project-field-unit'),
@@ -123,11 +135,10 @@ List<Widget> _projectFields(
       refresh();
     },
   ),
-  _text(
+  _number(
     editor,
     ProjectField.duration,
     l10n.projectsFieldDuration,
-    keyboard: _numbers,
   ),
 ];
 
@@ -156,33 +167,27 @@ Widget _dayButton(
   required bool last,
 }) {
   final l10n = context.l10n;
-  final end = editor.end;
-  return TextButton(
+  return AppDateField(
     key: ValueKey(last ? 'project-field-end' : 'project-field-day'),
-    onPressed: () async {
-      final d = await showAppDatePicker(
-        context: context,
-        initialDate: last ? end ?? editor.day : editor.day,
-        firstDate: last ? editor.day : DateTime(1900),
-        lastDate: DateTime(2200),
-      );
-      if (d == null || !context.mounted) return;
+    label: last ? l10n.projectsFieldEnd : l10n.sessionHoursExceptionDate,
+    helper: last ? l10n.projectsEndHelper : null,
+    value: last ? editor.end : editor.day,
+    first: last ? editor.day : DateTime(1900),
+    last: DateTime(2200),
+    isRequired: !last,
+    onChanged: (read) {
+      final d = read.date;
       if (last) {
         editor.end = d;
-      } else {
+      } else if (d != null && d != editor.day) {
         editor
           ..day = d
           ..end = null;
+      } else {
+        return;
       }
       refresh();
     },
-    child: Text(
-      !last
-          ? l10n.projectsDate(projectDay(editor.day))
-          : end == null
-          ? l10n.projectsEndOptional
-          : l10n.projectsEnd(projectDay(end)),
-    ),
   );
 }
 
@@ -193,11 +198,10 @@ List<Widget> _timeFields(
 ) {
   final l10n = context.l10n;
   return [
-    _text(
+    _number(
       editor,
       ProjectField.minutes,
       l10n.projectsFieldMinutes,
-      keyboard: _numbers,
     ),
     Builder(
       builder: (context) => TextButton(
@@ -249,11 +253,10 @@ List<Widget> _supplierFields(
       },
     ),
     if (editor.costed)
-      _text(
+      _number(
         editor,
         ProjectField.cost,
         hourly ? l10n.projectsFieldCostHourly : l10n.projectsFieldCost,
-        keyboard: _numbers,
       ),
   ];
 }

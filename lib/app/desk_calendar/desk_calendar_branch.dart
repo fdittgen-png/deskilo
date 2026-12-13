@@ -20,6 +20,7 @@ import '../../features/workspace/providers/workspace_providers.dart';
 import '../desk_planner/desk_planner.dart';
 import '../desk_planner/desk_planner_page.dart';
 import '../desk_planner/planner_day_page.dart';
+import '../resource_agenda/resource_agenda.dart';
 import 'desk_calendar_page.dart';
 
 class DeskCalendarBranch extends ConsumerWidget {
@@ -46,7 +47,7 @@ class DeskCalendarBranch extends ConsumerWidget {
     if (!desk && boards.contains(CalendarBoard.sessions) && CalendarBoard.named(query) == CalendarBoard.sessions) {
       return PlannerDayPage(query: query);
     }
-    if (!desk || boards.isEmpty) return const CalendarBranch(projectsFor: projectButtonFor);
+    if (!desk || boards.isEmpty) return const CalendarBranch(projectsFor: projectButtonFor, agendaFor: resourceAgendaFor);
     final board = CalendarBoard.of(query, boards);
     final boardSwitch = boards.length > 1 ? CalendarBoardSwitch(board: board, query: query) : null;
     return switch (board) {
