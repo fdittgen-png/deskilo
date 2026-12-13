@@ -247,15 +247,20 @@ String? _counterRefusalText(AppLocalizations l10n, KnownRefusal refusal) => swit
       KnownRefusal.counterDayClose => l10n.refusalCounterDayClose,
       KnownRefusal.counterDayOpen => l10n.refusalCounterDayOpen,
       KnownRefusal.counterOfflineConflict => l10n.refusalCounterOfflineConflict,
+      KnownRefusal.memberReturnsAsNew => l10n.refusalMemberReturnsAsNew,
+      KnownRefusal.choiceInUse => l10n.refusalChoiceInUse,
+      KnownRefusal.calendarRange => l10n.refusalCalendarRange,
+      _ => _tillInvoiceRefusalText(l10n, refusal),
+    };
+
+/// #4970, #5031 -- the refusals of an invoice paid at the till, and of its reversal.
+String? _tillInvoiceRefusalText(AppLocalizations l10n, KnownRefusal refusal) => switch (refusal) {
       KnownRefusal.counterInvoiceNothingDue => l10n.refusalCounterInvoiceNothingDue,
       KnownRefusal.counterInvoiceAboveDue => l10n.refusalCounterInvoiceAboveDue,
       KnownRefusal.counterInvoiceOther => l10n.refusalCounterInvoiceOther,
       KnownRefusal.counterInvoiceClosed => l10n.refusalCounterInvoiceClosed,
       KnownRefusal.counterInvoiceCurrency => l10n.refusalCounterInvoiceCurrency,
       KnownRefusal.counterPaymentNotReversible => l10n.refusalCounterPaymentNotReversible,
-      KnownRefusal.memberReturnsAsNew => l10n.refusalMemberReturnsAsNew,
-      KnownRefusal.choiceInUse => l10n.refusalChoiceInUse,
-      KnownRefusal.calendarRange => l10n.refusalCalendarRange,
       _ => null,
     };
 

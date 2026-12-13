@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (one new table, one new function, two small functions restated, one anchored patch; no row changes)
+-- (one new table, one new function, one small function restated, two anchored patches; no row changes)
 --
 -- #5031 -- a payment of an invoice taken at the till (counter_invoice_payment_v1, 1171) is reversed at the till. The
 -- ledger is append-only (0212): the payment's credit is never deleted. Decision of 13 Dec 2026 on #5031:
@@ -67,16 +67,13 @@ create table if not exists public.counter_payment_reversals (
 select public.ensure_system_columns('counter_payment_reversals');
 create index if not exists counter_payment_reversals_reversal on public.counter_payment_reversals (ledger_reversal_id);
 
-alter table public.counter_payment_reversals enable row level security;
-revoke all on public.counter_payment_reversals from public, anon, authenticated;
-grant select on public.counter_payment_reversals to authenticated;
-drop policy if exists counter_payment_reversals_select on public.counter_payment_reversals;
-create policy counter_payment_reversals_select on public.counter_payment_reversals for select to authenticated
-  using (workspace_id in (select public.workspaces_permitting(array['issueInvoices', 'viewFinances']))
-         and public.feature_effective(workspace_id, 'counterReceipts'));
-drop policy if exists mcp_delegated_deny on public.counter_payment_reversals;
-create policy mcp_delegated_deny on public.counter_payment_reversals as restrictive for all to authenticated
-  using (not public.mcp_is_delegated()) with check (not public.mcp_is_delegated());
+-- read as the receipts are read; written only by counter_invoice_payment_reverse_v1 below
+select public.ensure_table_guards('public.counter_payment_reversals', array['issueInvoices', 'viewFinances'], null);
+
+-- BEGIN EXPORT TABLE ROWS (one row per table the export writes whole; a new table is appended)
+insert into public.export_tables (table_name, required_permission) values
+('counter_payment_reversals', null);
+-- END EXPORT TABLE ROWS
 
 -- ── 2. a reversed credit is used whole ──────────────────────────────────
 -- restates 0717's payment_used_cents (its snapshot): what the invoices took of a credit, or all of it once the till reversed it
@@ -93,30 +90,22 @@ as $function$
                    from public.invoice_match_payments where payment_ledger_id = p_ledger)
          end;
 $function$;
+revoke execute on function public.payment_used_cents(uuid) from public, anon;
 
--- restates 0690's refuse_match_of_moved_credit (its snapshot): a credit reversed at the till pays no invoice either
-create or replace function public.refuse_match_of_moved_credit()
- returns trigger
- language plpgsql
- security definer
- set search_path to 'public'
-as $function$
+-- a credit reversed at the till pays no invoice either, as a moved one does not (0690)
+do $patch$
+declare v_def text; v_new text;
 begin
-  perform 1 from public.ledger_entries
-   where id in (new.payment_ledger_id, new.credit_ledger_id)
-   order by id for update;
-  if exists (select 1 from public.ledger_credit_moves m
-              where m.from_credit_id in (new.payment_ledger_id, new.credit_ledger_id)
-                 or m.reversal_ledger_id in (new.payment_ledger_id, new.credit_ledger_id)) then
-    raise exception 'this credit was moved: it cannot pay an invoice' using errcode = '22023';
+  v_def := pg_get_functiondef('public.refuse_match_of_moved_credit()'::regprocedure);
+  v_new := pg_temp.anchor_replace(v_def,
+    E'  end if;\n  return new;',
+    E'  end if;\n  if exists (select 1 from public.counter_payment_reversals r\n              where r.payment_ledger_id in (new.payment_ledger_id, new.credit_ledger_id)) then\n    raise exception ''this payment was reversed: it cannot pay an invoice'' using errcode = ''DKL23'', detail = ''reversed'';\n  end if;\n  return new;');
+  if v_new is null then
+    raise exception '1173: refuse_match_of_moved_credit anchor not found' using errcode = 'P0001';
   end if;
-  if exists (select 1 from public.counter_payment_reversals r
-              where r.payment_ledger_id in (new.payment_ledger_id, new.credit_ledger_id)) then
-    raise exception 'this payment was reversed: it cannot pay an invoice' using errcode = '22023';
-  end if;
-  return new;
-end;
-$function$;
+  execute v_new;
+end
+$patch$;
 
 -- the customer's statement leaves a reversed credit out from its reversal on, as it does a moved one
 do $patch$

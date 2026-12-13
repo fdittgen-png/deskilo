@@ -17,7 +17,7 @@ begin
   end if;
   if exists (select 1 from public.counter_payment_reversals r
               where r.payment_ledger_id in (new.payment_ledger_id, new.credit_ledger_id)) then
-    raise exception 'this payment was reversed: it cannot pay an invoice' using errcode = '22023';
+    raise exception 'this payment was reversed: it cannot pay an invoice' using errcode = 'DKL23', detail = 'reversed';
   end if;
   return new;
 end;

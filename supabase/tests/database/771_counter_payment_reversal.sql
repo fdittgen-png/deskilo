@@ -72,6 +72,8 @@ insert into public.invoices (id, workspace_id, member_id, issuer_member_id, numb
                              workspace_name, issuer_name, signature) values
   (pg_temp.u(301), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-1', 'Course', '[]', 10000, 'EUR', 'C', 'Till ES', 'O', 'sig'),
   (pg_temp.u(304), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-4', 'Course', '[]', 3000, 'EUR', 'C', 'Till ES', 'O', 'sig');
+-- a validation policy for invoice payments: cash at the till is confirmed at once, another tender waits
+insert into public.validation_policies (workspace_id, event_type, required_count) values (pg_temp.u(101), 'invoice_payment', 1);
 select set_config('t.till', pg_temp.f(pg_temp.run_as(pg_temp.u(1), format('select public.counter_till_save_v1(%L, %L, null, %L, null, true)::text',
   pg_temp.u(101), pg_temp.u(9001), 'Till 1')), 'till_id'), false);
 select set_config('t.s', pg_temp.f(pg_temp.run_as(pg_temp.u(1), format('select public.counter_session_open_v1(%L, %L, %L, %s, null::jsonb)::text',
@@ -119,9 +121,12 @@ select is(public.payment_used_cents(pg_temp.credit(pg_temp.receipt(current_setti
 select is((select count(*)::int from public.customer_statement_items(pg_temp.u(101), pg_temp.u(203), now() + interval '1 second')
             where item_id = pg_temp.credit(pg_temp.receipt(current_setting('t.p2')))), 0,
           'and is no credit on the customer''s statement');
+-- the month's lines are read as the owner (member_statement checks who may see a member's finances)
+select set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(1), 'role', 'authenticated')::text, true);
 select ok(not jsonb_path_exists(public.invoice_lines_for(pg_temp.u(203), to_char(public.workspace_today(pg_temp.u(101)), 'YYYY-MM'), 'full'),
             '$[*] ? (@.kind == "refund" || @.kind == "payment")'),
           'monthly invoicing bills neither the credit nor its reversal');
+select set_config('request.jwt.claims', '', true);
 select is(pg_temp.f(pg_temp.rev(1, 101, 9301, current_setting('t.s')::uuid, pg_temp.receipt(current_setting('t.p2'))), 'replayed'), 'true',
           'the same request again is a replay');
 select is(pg_temp.rev(1, 101, 9302, current_setting('t.s')::uuid, pg_temp.receipt(current_setting('t.p2'))), 'ERR DKL23 reversed',

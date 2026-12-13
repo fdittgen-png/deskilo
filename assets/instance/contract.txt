@@ -595,6 +595,21 @@ constraint counter_offline_sales.counter_offline_sales_workspace_id_synced_by_me
 constraint counter_offline_sales.counter_offline_sales_workspace_id_till_session_id_fkey FOREIGN KEY (workspace_id, till_session_id) REFERENCES counter_till_sessions(workspace_id, id)
 constraint counter_offline_sales.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint counter_offline_sales.system_company_present CHECK ((company_id IS NOT NULL))
+constraint counter_payment_reversals.counter_payment_reversals_amount_minor_check CHECK ((amount_minor > 0))
+constraint counter_payment_reversals.counter_payment_reversals_credit_once UNIQUE (payment_ledger_id)
+constraint counter_payment_reversals.counter_payment_reversals_invoice_id_fkey FOREIGN KEY (invoice_id) REFERENCES invoices(id)
+constraint counter_payment_reversals.counter_payment_reversals_once UNIQUE (payment_receipt_id)
+constraint counter_payment_reversals.counter_payment_reversals_payment_receipt_id_fkey FOREIGN KEY (payment_receipt_id) REFERENCES counter_receipts(id)
+constraint counter_payment_reversals.counter_payment_reversals_pkey PRIMARY KEY (id)
+constraint counter_payment_reversals.counter_payment_reversals_request UNIQUE (workspace_id, request_id)
+constraint counter_payment_reversals.counter_payment_reversals_reversal_event_id_fkey FOREIGN KEY (reversal_event_id) REFERENCES events(id)
+constraint counter_payment_reversals.counter_payment_reversals_reversal_receipt_id_fkey FOREIGN KEY (reversal_receipt_id) REFERENCES counter_receipts(id)
+constraint counter_payment_reversals.counter_payment_reversals_workspace_id_actor_member_id_fkey FOREIGN KEY (workspace_id, actor_member_id) REFERENCES members(workspace_id, id)
+constraint counter_payment_reversals.counter_payment_reversals_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint counter_payment_reversals.counter_payment_reversals_workspace_id_ledger_reversal_id_fkey FOREIGN KEY (workspace_id, ledger_reversal_id) REFERENCES ledger_entries(workspace_id, id)
+constraint counter_payment_reversals.counter_payment_reversals_workspace_id_payment_ledger_id_fkey FOREIGN KEY (workspace_id, payment_ledger_id) REFERENCES ledger_entries(workspace_id, id)
+constraint counter_payment_reversals.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint counter_payment_reversals.system_company_present CHECK ((company_id IS NOT NULL))
 constraint counter_receipt_copies.counter_receipt_copies_copy_no_check CHECK ((copy_no >= 1))
 constraint counter_receipt_copies.counter_receipt_copies_pkey PRIMARY KEY (id)
 constraint counter_receipt_copies.counter_receipt_copies_workspace_id_actor_member_id_fkey FOREIGN KEY (workspace_id, actor_member_id) REFERENCES members(workspace_id, id)
@@ -5422,7 +5437,7 @@ routine public.refresh_public_person_card(p_user uuid) -> void | function | defi
 routine public.refresh_public_profile_cards() -> trigger | function | definer | volatile | exec:service_role | body:7f06cc08be01
 routine public.refresh_public_workspace_card(p_workspace uuid) -> void | function | definer | volatile | exec:service_role | body:892cbaf73476
 routine public.refuse(p_code text, p_detail jsonb, p_message text) -> void | function | invoker | immutable | exec:service_role | body:de85b1ee3ba6
-routine public.refuse_match_of_moved_credit() -> trigger | function | definer | volatile | exec:service_role | body:0be625d84353
+routine public.refuse_match_of_moved_credit() -> trigger | function | definer | volatile | exec:service_role | body:843f9b86fb7e
 routine public.register_asset_candidate_v1(p_workspace_id uuid, p_purchase_id uuid, p_line_no integer, p_description text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b5137c57cdf6
 routine public.register_asset_candidate_v1(p_workspace_id uuid, p_purchase_line_id uuid, p_description text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c55d031a8ede
 routine public.register_my_nfc_badge(p_workspace_id uuid, p_uid text, p_label text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:741684565a6f
@@ -6410,6 +6425,7 @@ trigger counter_journal_keys.zz_system_columns_stamp CREATE TRIGGER zz_system_co
 trigger counter_offline_sales.counter_offline_sales_frozen CREATE TRIGGER counter_offline_sales_frozen BEFORE DELETE OR UPDATE ON public.counter_offline_sales FOR EACH ROW EXECUTE FUNCTION counter_offline_frozen_guard()
 trigger counter_offline_sales.posted_rows_no_truncate CREATE TRIGGER posted_rows_no_truncate BEFORE TRUNCATE ON public.counter_offline_sales FOR EACH STATEMENT EXECUTE FUNCTION posted_rows_no_truncate()
 trigger counter_offline_sales.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.counter_offline_sales FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger counter_payment_reversals.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.counter_payment_reversals FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger counter_receipt_copies.counter_journal_on_copy CREATE TRIGGER counter_journal_on_copy AFTER INSERT ON public.counter_receipt_copies FOR EACH ROW EXECUTE FUNCTION counter_journal_on_event()
 trigger counter_receipt_copies.counter_journal_required CREATE TRIGGER counter_journal_required BEFORE INSERT ON public.counter_receipt_copies FOR EACH ROW EXECUTE FUNCTION counter_journal_required()
 trigger counter_receipt_copies.counter_receipt_copies_frozen CREATE TRIGGER counter_receipt_copies_frozen BEFORE DELETE OR UPDATE ON public.counter_receipt_copies FOR EACH ROW EXECUTE FUNCTION counter_receipt_copies_frozen()
