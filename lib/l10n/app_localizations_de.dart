@@ -49788,6 +49788,15 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String tillNeedsConnectionLine(String line) {
+    return '„$line“ kann offline nicht so verkauft werden: Es wird verkauft, sobald die Verbindung zurück ist. Der Warenkorb bleibt.';
+  }
+
+  @override
+  String get tillNeedsConnectionSale =>
+      'Ein Verkauf an eine Kundin oder einen Kunden oder mit einer Notiz wird nicht offline gemacht: Er erfolgt, sobald die Verbindung zurück ist. Der Warenkorb bleibt.';
+
+  @override
   String get tillNextCustomer => 'Nächster Kunde';
 
   @override

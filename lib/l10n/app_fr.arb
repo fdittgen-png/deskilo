@@ -28358,6 +28358,8 @@
   "tillLotLine": "Lot {code}",
   "tillLotNone": "{item} n'a pas de lot à choisir : il est vendu tel quel.",
   "tillLotOnHand": "{quantity} {unit} en stock",
+  "tillNeedsConnectionLine": "« {line} » ne peut pas être vendu hors ligne tel quel : il se vend dès que la connexion revient. Le panier est conservé.",
+  "tillNeedsConnectionSale": "Une vente à un client ou avec une note ne se fait pas hors ligne : elle se fait dès que la connexion revient. Le panier est conservé.",
   "tillNextCustomer": "Client suivant",
   "tillNotForCounter": "Cet article n'est pas en vente au comptoir.",
   "@tillNotForCounter": {

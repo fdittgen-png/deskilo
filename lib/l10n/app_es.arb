@@ -28358,6 +28358,8 @@
   "tillLotLine": "Lote {code}",
   "tillLotNone": "{item} no tiene lote que elegir: se vende tal cual.",
   "tillLotOnHand": "{quantity} {unit} en existencia",
+  "tillNeedsConnectionLine": "«{line}» no se puede vender sin conexión tal como está: se vende cuando vuelva la conexión. La cesta se conserva.",
+  "tillNeedsConnectionSale": "Una venta a un cliente o con una nota no se hace sin conexión: se hace cuando vuelva la conexión. La cesta se conserva.",
   "tillNextCustomer": "Siguiente cliente",
   "tillNotForCounter": "Este artículo no está a la venta en el mostrador.",
   "@tillNotForCounter": {

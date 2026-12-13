@@ -28358,6 +28358,8 @@
   "tillLotLine": "Lotto {code}",
   "tillLotNone": "{item} non ha un lotto da scegliere: si vende così com'è.",
   "tillLotOnHand": "{quantity} {unit} disponibili",
+  "tillNeedsConnectionLine": "«{line}» non si può vendere offline così com'è: si vende quando torna la connessione. Il carrello resta.",
+  "tillNeedsConnectionSale": "Una vendita a un cliente o con una nota non si fa offline: si fa quando torna la connessione. Il carrello resta.",
   "tillNextCustomer": "Cliente successivo",
   "tillNotForCounter": "Questo articolo non è in vendita al banco.",
   "@tillNotForCounter": {

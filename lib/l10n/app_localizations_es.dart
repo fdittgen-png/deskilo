@@ -49622,6 +49622,15 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String tillNeedsConnectionLine(String line) {
+    return '«$line» no se puede vender sin conexión tal como está: se vende cuando vuelva la conexión. La cesta se conserva.';
+  }
+
+  @override
+  String get tillNeedsConnectionSale =>
+      'Una venta a un cliente o con una nota no se hace sin conexión: se hace cuando vuelva la conexión. La cesta se conserva.';
+
+  @override
   String get tillNextCustomer => 'Siguiente cliente';
 
   @override

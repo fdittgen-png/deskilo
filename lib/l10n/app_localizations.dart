@@ -78544,6 +78544,18 @@ abstract class AppLocalizations {
   /// **'{quantity} {unit} on hand'**
   String tillLotOnHand(String quantity, String unit);
 
+  /// #4939 a line an offline sale cannot carry as it is
+  ///
+  /// In en, this message translates to:
+  /// **'“{line}” cannot be sold offline as it is: it is sold once the connection is back. The basket is kept.'**
+  String tillNeedsConnectionLine(String line);
+
+  /// #4939 a sale with a customer or a note is not made offline
+  ///
+  /// In en, this message translates to:
+  /// **'A sale to a customer or with a note is not made offline: it is made once the connection is back. The basket is kept.'**
+  String get tillNeedsConnectionSale;
+
   /// #4366 the till
   ///
   /// In en, this message translates to:

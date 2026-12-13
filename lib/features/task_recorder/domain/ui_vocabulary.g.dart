@@ -19615,6 +19615,7 @@ const Set<String> uiLabelKeys = {
   'tillLeaveTitle',
   'tillLotChoose',
   'tillLotFirstToExpire',
+  'tillNeedsConnectionSale',
   'tillNextCustomer',
   'tillNotForCounter',
   'tillNotPrinted',
