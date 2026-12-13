@@ -24,7 +24,8 @@ DateTime demoSaturdayBefore(DateTime now) {
 const String kDemoSaturdayMilkBill = 'demo-bill-milk-saturday';
 
 /// A coffee to go, sold at the counter as a service.
-const int _coffeeToGoMinor = 235;
+// #4873 -- the business's own coffee (service-coffee), at its promotion price: an item the till and Items both know
+const int _coffeeMinor = 120;
 
 /// #4576 -- the supervisor asked for the discounts above the limit, and the percent asked.
 const String _supervisor = 'demo-member';
@@ -80,14 +81,14 @@ DemoTill seedDemoSaturday(DemoTill till) {
     final milk = price('demo-item-milk');
     final approved = (milk * (100 - int.parse(_discountPercent)) / 100).round();
     add('Oat milk', '${basket.milk}', 'l', twist == _Twist.approved ? approved : milk);
-    add('Mug', '${basket.mugs}', 'unit', price('demo-item-mugs'));
-    add('Coffee to go', '${basket.coffees}', 'unit', _coffeeToGoMinor, goods: false);
+    add('Mugs', '${basket.mugs}', 'piece', price('demo-item-mugs'));
+    add('Coffee', '${basket.coffees}', 'unit', _coffeeMinor, goods: false);
     till.seedSale(id, front, saturday.add(Duration(minutes: 30 * i)), lines, card: twist == _Twist.card);
   }
   drawer.seedClosedDay(
     session,
     paidOut: (minor: 1240, purchaseId: kDemoSaturdayMilkBill),
-    countedMinor: 95214,
+    countedMinor: 92224,
     reason: (code: 'coin_dropped', name: 'Coin dropped'),
     businessDate: saturday.toIso8601String().substring(0, 10),
   );
