@@ -209,6 +209,12 @@ for (const lang of langs) {
     }
   }
   async function shoot(file, clip) {
+    // A redirect failure also settles to a stable frame. Reject it before
+    // writing the guide asset so the existing retry can start a fresh page.
+    const failed = await page.evaluate(() => [...document.querySelectorAll('flt-semantics')]
+      .some(e => e.getClientRects().length && [e.textContent, e.getAttribute('aria-label')]
+        .some(value => /GoException:|Cannot use the Ref of routerProvider|^Page Not Found$/i.test(value?.trim() ?? ''))));
+    if (failed) throw new Error('Router error screen during guide capture');
     const top = await topOfApp();
     const c = clip ? [clip[0], clip[1] + top, clip[2], clip[3]] : [0, top, w, h - top];
     await page.screenshot({ path: file, type: 'jpeg', quality, clip: { x: c[0], y: c[1], width: c[2], height: c[3] } });

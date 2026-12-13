@@ -88,7 +88,7 @@ You want to know what the app is for and what you may do in it. A workspace repr
 
 [Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-overview) · Explore Willow Yoga. Select Sam to see a personal calendar, then Willow Yoga to see the studio’s responsibilities.
 
-<p><img src="images/user-start-what-is.en.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-roles-matrix.en.b8fa17aa9.jpg" width="280"></p>
 
 Inside a space, what you may do depends on your role. Roles add up: everyone is a member, and the others come on top.
 
