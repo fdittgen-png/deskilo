@@ -12,6 +12,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../events/providers/event_providers.dart';
@@ -156,19 +157,12 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  DropdownButtonFormField<String>(
+                  AppDropdownField<String>(
                     key: const ValueKey('register-payment-member'),
-                    initialValue: _memberId,
-                    decoration: InputDecoration(
-                        labelText: l10n.registerPaymentMember),
-                    items: [
-                      for (final m in members)
-                        DropdownMenuItem(
-                          key: ValueKey('register-payment-member-${m.id}'),
-                          value: m.id,
-                          child: Text(names[m.id] ?? m.id),
-                        ),
-                    ],
+                    value: _memberId,
+                    label: l10n.registerPaymentMember,
+                    items: [for (final m in members) (m.id, names[m.id] ?? m.id)],
+                    itemKey: (id) => ValueKey('register-payment-member-$id'),
                     onChanged: (v) => setState(() => _memberId = v),
                   ),
                   const SizedBox(height: AppSpacing.sm),
@@ -181,15 +175,11 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                     onChanged: (_) => setState(() {}),
                   ),
                   const SizedBox(height: AppSpacing.sm),
-                  DropdownButtonFormField<PaymentMethod>(
+                  AppDropdownField<PaymentMethod>(
                     key: const ValueKey('register-payment-method'),
-                    initialValue: _method,
-                    decoration: InputDecoration(
-                        labelText: l10n.registerPaymentMethod),
-                    items: [
-                      for (final m in PaymentMethod.values)
-                        DropdownMenuItem(value: m, child: Text(m.name)),
-                    ],
+                    value: _method,
+                    label: l10n.registerPaymentMethod,
+                    items: [for (final m in PaymentMethod.values) (m, m.name)],
                     onChanged: (v) =>
                         setState(() => _method = v ?? PaymentMethod.other),
                   ),

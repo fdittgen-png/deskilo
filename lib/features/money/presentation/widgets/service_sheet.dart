@@ -19,6 +19,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../application/save_service.dart';
 import '../../domain/service_item.dart';
@@ -331,10 +332,9 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
                 priceProblem: _problems.contains(ServiceProblem.promotionPrice),
                 datesProblem: _problems.contains(ServiceProblem.promotionDates),
               ),
-            SwitchListTile(
+            AppSwitchRow(
               key: const ValueKey('services-public'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.servicesPublic),
+              title: l10n.servicesPublic,
               value: _public,
               onChanged: (v) => setState(() => _public = v),
             ),
@@ -355,10 +355,9 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
               onChanged: (supply) => setState(() => _supplyClass = supply),
             ),
             if (widget.service != null)
-              SwitchListTile(
+              AppSwitchRow(
                 key: const ValueKey('services-active'),
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.servicesActive),
+                title: l10n.servicesActive,
                 value: _active,
                 onChanged: (v) => setState(() => _active = v),
               ),

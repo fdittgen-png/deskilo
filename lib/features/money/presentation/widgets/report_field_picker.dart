@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/invoice_pdf_template.dart';
 import '../../domain/report_placeholder.dart';
@@ -19,9 +19,9 @@ Future<String?> showReportFieldPicker(
   /// #880 — the owner's text keys, offered as `text.<key>`.
   List<String> textKeys = const [],
 }) =>
-    showAppSheet<String>(
-      context: context,
-      isScrollControlled: true,
+    showTask<String>(
+      context,
+      size: TaskSize.standard,
       builder: (_) => _FieldPickerSheet(textKeys: textKeys),
     );
 
