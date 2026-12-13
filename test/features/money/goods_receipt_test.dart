@@ -221,7 +221,7 @@ void main() {
   });
 
   test('the Demo seeds what arrived: one order in two deliveries, one '
-      'partly received', () async {
+      'partly received, one of this month in full (#4819)', () async {
     final suppliers = FakeSupplierRepository();
     await suppliers.save('ws', const SupplierDraft(name: 'Alpha'));
     await suppliers.save('ws', const SupplierDraft(name: 'Beta'));
@@ -231,7 +231,7 @@ void main() {
       now: () => _today,
     );
     seedDemoPurchaseOrders(repo, _today);
-    expect(repo.receipts, hasLength(3));
+    expect(repo.receipts, hasLength(4));
     for (final o in repo.orders) {
       final arrived = <int, ExactQuantity>{};
       for (final r in repo.receipts.where((r) => r.orderId == o.id)) {
