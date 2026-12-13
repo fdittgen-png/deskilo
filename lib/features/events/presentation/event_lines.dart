@@ -311,7 +311,7 @@ String _otherLine(
   EventType.sessionBooked => l10n.eventSessionBooked,
   EventType.sessionReminder => l10n.eventSessionReminder,
   EventType.sessionPlaceOffered => l10n.eventSessionPlaceOffered,
-  EventType.sessionCalledOff => event.payload['paid_back'] == true
+  EventType.sessionCalledOff => event.noticePaidBack
       ? '${l10n.eventSessionCalledOff} · ${l10n.eventSessionPaidBack}'
       : l10n.eventSessionCalledOff,
   _ => _noticeOrFallbackLine(l10n, event, actor),

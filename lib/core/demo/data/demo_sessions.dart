@@ -13,7 +13,6 @@
 // booking. Whoever reads their bookings the first time finds each state once: booked, waiting, a place given to them
 // from the list, cancelled in time and cancelled late.
 
-import 'package:deskilo/features/sessions/providers/session_notice_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;

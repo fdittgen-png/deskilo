@@ -154,6 +154,13 @@ begin
     'session_notices', (select coalesce(jsonb_agg(to_jsonb(n)), '[]'::jsonb)
                           from public.session_notices n
                          where n.workspace_id = p_workspace_id and n.member_id = v_me.id),
+    -- #3639 -- which notices they chose, and how each notice reached them
+    'session_notice_choices', (select coalesce(jsonb_agg(to_jsonb(c)), '[]'::jsonb)
+                                 from public.session_notice_choices c
+                                where c.workspace_id = p_workspace_id and c.member_id = v_me.id),
+    'session_notice_deliveries', (select coalesce(jsonb_agg(to_jsonb(d)), '[]'::jsonb)
+                                    from public.session_notice_deliveries d
+                                   where d.workspace_id = p_workspace_id and d.member_id = v_me.id),
     -- #3633 -- what they hold: their passes and memberships, what each paid for, the dates frozen, and their monthly
     -- subscriptions with the months billed and the changes dated on them.
     'session_entitlements', (select coalesce(jsonb_agg(to_jsonb(e)), '[]'::jsonb)

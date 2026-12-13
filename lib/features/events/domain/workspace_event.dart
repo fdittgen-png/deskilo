@@ -317,6 +317,15 @@ sealed class WorkspaceEvent with _$WorkspaceEvent implements SystemStamped {
 
   DateTime? get payloadStart => _payloadTime('starts_at');
 
+  /// #3639 -- the session a session notice speaks about, or null.
+  String? get noticeSessionId => switch (payload['session_id']) {
+    final String id when id.isNotEmpty => id,
+    _ => null,
+  };
+
+  /// #3639 -- a called-off session's notice says what paid for it comes back.
+  bool get noticePaidBack => payload['paid_back'] == true;
+
   DateTime? get payloadEnd => _payloadTime('ends_at');
 
   DateTime? _payloadTime(String key) {

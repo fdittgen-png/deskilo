@@ -1,0 +1,96 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.session_notices_dispatch(p_limit integer DEFAULT 200)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_n public.session_notices;
+  v_d public.session_notice_deliveries;
+  v_b public.session_bookings;
+  v_s public.sessions;
+  v_reason text;
+  v_event uuid;
+  v_answered int;
+  v_retried int := 0;
+  v_reminders int := 0;
+  v_sent int := 0;
+  v_dropped int := 0;
+begin
+  v_answered := public.session_notice_reconcile();
+
+  for v_d in select * from public.session_notice_deliveries d
+              where d.state = 'retry' and d.next_attempt_at <= now()
+              order by d.next_attempt_at limit p_limit for update skip locked
+  loop
+    select * into v_n from public.session_notices n where n.id = v_d.notice_id;
+    if public.session_notice_drop_reason(v_n) is not null then
+      update public.session_notice_deliveries set state = 'dropped', next_attempt_at = null where id = v_d.id;
+    else
+      perform public.session_notice_push(v_d.id);
+      v_retried := v_retried + 1;
+    end if;
+  end loop;
+
+  -- a reminder the queue lacks: a moved session's next one, or a booking older than the queue
+  for v_b in
+    select b.* from public.session_bookings b
+      join public.sessions s on s.workspace_id = b.workspace_id and s.id = b.session_id
+     cross join lateral (select (public.setting_value(b.workspace_id, 'sessions.reminder_lead_minutes') #>> '{}')::int as lead) l
+     where b.state = 'booked' and s.state = 'scheduled'
+       and s.starts_at > now() and s.starts_at <= now() + interval '7 days'
+       and l.lead > 0 and s.starts_at - make_interval(mins => l.lead) <= now()
+       and b.created_datetime < s.starts_at - make_interval(mins => l.lead)
+       and not exists (select 1 from public.session_notices n
+                        where n.workspace_id = b.workspace_id and n.booking_id = b.id and n.kind = 'session_reminder'
+                          and n.occasion = public.session_reminder_occasion(s))
+       and public.feature_effective(b.workspace_id, 'sessionNotices')
+     order by s.starts_at limit p_limit
+  loop
+    perform public.session_reminder_enqueue(v_b);
+    v_reminders := v_reminders + 1;
+  end loop;
+
+  for v_n in select * from public.session_notices q
+              where q.state = 'queued' and q.due_at <= now()
+              order by q.due_at limit p_limit for update skip locked
+  loop
+    v_reason := public.session_notice_drop_reason(v_n);
+    if v_reason is not null then
+      update public.session_notices set state = 'dropped', dropped_reason = v_reason, decided_at = now() where id = v_n.id;
+      v_dropped := v_dropped + 1;
+      continue;
+    end if;
+    select * into v_s from public.sessions s where s.workspace_id = v_n.workspace_id and s.id = v_n.session_id;
+    select * into v_b from public.session_bookings b where b.workspace_id = v_n.workspace_id and b.id = v_n.booking_id;
+    insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
+    values (v_n.workspace_id, v_n.kind, 'created', v_n.member_id, v_n.member_id,
+            jsonb_strip_nulls(jsonb_build_object(
+              'notice_id', v_n.id, 'session_id', v_n.session_id, 'booking_id', v_n.booking_id,
+              'service_id', v_s.service_id, 'starts_at', v_s.starts_at, 'ends_at', v_s.ends_at, 'revision', v_n.revision,
+              'offered_until', case when v_n.kind = 'session_place_offered' then v_b.offered_until end,
+              'reason', case when v_n.kind = 'session_called_off' then v_s.state_reason end,
+              'paid_back', case when v_n.kind = 'session_called_off' then v_n.facts ? 'paid_kind' end)),
+            'applied')
+    on conflict ((payload ->> 'notice_id'))
+      where type in ('session_booked', 'session_reminder', 'session_place_offered', 'session_called_off')
+      do nothing
+    returning id into v_event;
+    insert into public.session_notice_deliveries (workspace_id, notice_id, member_id, kind, channel, revision, state, event_id)
+    values (v_n.workspace_id, v_n.id, v_n.member_id, v_n.kind, 'feed', v_n.revision, 'delivered', v_event),
+           (v_n.workspace_id, v_n.id, v_n.member_id, v_n.kind, 'push', v_n.revision, 'pending', v_event)
+    on conflict (workspace_id, notice_id, member_id, kind, channel) do nothing;
+    update public.session_notices set state = 'sent', event_id = v_event, delivered_at = now(), decided_at = now()
+     where id = v_n.id;
+    select * into v_d from public.session_notice_deliveries d
+     where d.workspace_id = v_n.workspace_id and d.notice_id = v_n.id and d.channel = 'push';
+    perform public.session_notice_push(v_d.id);
+    v_sent := v_sent + 1;
+  end loop;
+
+  return jsonb_build_object('answered', v_answered, 'retried', v_retried, 'reminders_queued', v_reminders,
+                            'sent', v_sent, 'dropped', v_dropped);
+end;
+$function$

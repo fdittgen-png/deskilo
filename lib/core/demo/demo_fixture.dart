@@ -81,7 +81,6 @@ import 'seed/demo_reachable_seed.dart';
 import 'seed/demo_resource_seed.dart';
 import 'seed/demo_room_seed.dart';
 import 'seed/demo_second_space_seed.dart';
-import 'seed/demo_session_notice_seed.dart';
 import 'seed/demo_space_seed.dart';
 import 'seed/demo_stock_low_seed.dart';
 import 'seed/demo_trade_city_seed.dart';

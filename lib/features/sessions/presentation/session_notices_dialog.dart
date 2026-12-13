@@ -123,6 +123,7 @@ class _SessionNoticesDialogState extends ConsumerState<SessionNoticesDialog> {
       ),
       actions: [
         TextButton(
+          key: const ValueKey('session-notices-close'),
           onPressed: () => Navigator.of(context).pop(),
           child: Text(MaterialLocalizations.of(context).closeButtonLabel),
         ),
