@@ -3051,6 +3051,14 @@
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
   },
+  "billMonthDocuments": "Los documentos del mes",
+  "@billMonthDocuments": {
+    "description": "Bill invoice card title when several documents charge the month (#4957)"
+  },
+  "billMonthRemaining": "Pendiente de pago del mes",
+  "@billMonthRemaining": {
+    "description": "Bill invoice card: what every document of the month still owes in all (#4957)"
+  },
   "billOpenPositions": "Partidas pendientes",
   "billOutstanding": "Pendiente",
   "billOverage": "{extra, plural, one{{extra} media jornada extra} other{{extra} medias jornadas extra}}",
@@ -11638,6 +11646,7 @@
   "invoiceMissingVies": "Una comprobación VIES válida del número de IVA del cliente (necesaria para la inversión del sujeto pasivo; si VIES no respondió, inténtelo más tarde)",
   "invoiceMonthAll": "Todos",
   "invoiceMonthBusinessFix": "Los datos de su negocio están incompletos: {missing}",
+  "invoiceMonthChangedSinceReview": "Este mes ha cambiado desde que lo abrió. No se ha emitido nada: ciérrelo y vuelva a abrirlo para ver lo que hay que facturar ahora.",
   "invoiceMonthCheckAgain": "Comprobar de nuevo",
   "invoiceMonthChecking": "Comprobando…",
   "invoiceMonthDone": "Hecho",

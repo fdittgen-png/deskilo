@@ -5344,6 +5344,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billInvoiceTotal => 'Total de la factura';
 
   @override
+  String get billMonthDocuments => 'Los documentos del mes';
+
+  @override
+  String get billMonthRemaining => 'Pendiente de pago del mes';
+
+  @override
   String get billOpenPositions => 'Partidas pendientes';
 
   @override
@@ -20555,6 +20561,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String invoiceMonthBusinessFix(String missing) {
     return 'Los datos de su negocio están incompletos: $missing';
   }
+
+  @override
+  String get invoiceMonthChangedSinceReview =>
+      'Este mes ha cambiado desde que lo abrió. No se ha emitido nada: ciérrelo y vuelva a abrirlo para ver lo que hay que facturar ahora.';
 
   @override
   String get invoiceMonthCheckAgain => 'Comprobar de nuevo';

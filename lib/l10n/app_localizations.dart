@@ -8352,6 +8352,18 @@ abstract class AppLocalizations {
   /// **'Invoice total'**
   String get billInvoiceTotal;
 
+  /// Bill invoice card title when several documents charge the month (#4957)
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'s documents'**
+  String get billMonthDocuments;
+
+  /// Bill invoice card: what every document of the month still owes in all (#4957)
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay for the month'**
+  String get billMonthRemaining;
+
   /// Bill section header for pending money events that are not on the bill yet
   ///
   /// In en, this message translates to:
@@ -32429,6 +32441,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your business details are incomplete: {missing}'**
   String invoiceMonthBusinessFix(String missing);
+
+  /// #4949 the month flow refuses to issue: the month to close or a ticked customer's amount changed since the flow was opened
+  ///
+  /// In en, this message translates to:
+  /// **'This month changed since you opened it. Nothing was issued: close it and open it again to see what is to invoice now.'**
+  String get invoiceMonthChangedSinceReview;
 
   /// #3587 R1-e: look again for the customers whose answer was lost
   ///

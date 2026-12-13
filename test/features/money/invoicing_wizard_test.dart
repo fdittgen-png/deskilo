@@ -509,4 +509,41 @@ void main() {
       expect(left([_invoice('x', member: 'member-2'), _invoice('y', period: '2026-07')]), InvoiceKind.full);
     });
   });
+
+  group('#4949 -- monthReviewChange', () {
+    const anna = (totalCents: 12000, kind: InvoiceKind.full);
+    const ben = (totalCents: 4550, kind: InvoiceKind.full);
+    test('the same month reads unchanged', () {
+      final c = monthReviewChange(
+        reviewedPeriod: '2026-10',
+        reviewed: {'anna': anna, 'ben': ben},
+        currentPeriod: '2026-10',
+        current: {'anna': anna, 'ben': ben},
+        ticked: ['anna', 'ben'],
+      );
+      expect(c.periodMoved, isFalse);
+      expect(c.changed, isEmpty);
+    });
+    test('an amount, a remaining part, or a customer no longer listed is a change of that customer', () {
+      final c = monthReviewChange(
+        reviewedPeriod: '2026-10',
+        reviewed: {'anna': anna, 'ben': ben, 'cleo': anna},
+        currentPeriod: '2026-10',
+        current: {'anna': (totalCents: 13000, kind: InvoiceKind.full), 'ben': (totalCents: 4550, kind: InvoiceKind.usage)},
+        ticked: ['anna', 'ben', 'cleo'],
+      );
+      expect(c.changed, {'anna', 'ben', 'cleo'});
+    });
+    test('an unticked customer\'s change is not the review\'s, and a new month to close is', () {
+      final c = monthReviewChange(
+        reviewedPeriod: '2026-10',
+        reviewed: {'anna': anna, 'ben': ben},
+        currentPeriod: '2026-11',
+        current: {'anna': anna, 'ben': (totalCents: 1, kind: InvoiceKind.full)},
+        ticked: ['anna'],
+      );
+      expect(c.changed, isEmpty);
+      expect(c.periodMoved, isTrue);
+    });
+  });
 }

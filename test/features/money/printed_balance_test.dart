@@ -198,6 +198,7 @@ void main() {
         lifecycle: InvoiceLifecycle.partiallyPaid,
         balance: balance,
         monthRemainingCents: balance.remainingCents,
+        documents: const <PeriodDocument>[],
       );
 
       test('a $name month prints the remainder as its balance (bands)', () {

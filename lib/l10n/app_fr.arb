@@ -3051,6 +3051,14 @@
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
   },
+  "billMonthDocuments": "Les documents du mois",
+  "@billMonthDocuments": {
+    "description": "Bill invoice card title when several documents charge the month (#4957)"
+  },
+  "billMonthRemaining": "Reste à payer pour le mois",
+  "@billMonthRemaining": {
+    "description": "Bill invoice card: what every document of the month still owes in all (#4957)"
+  },
   "billOpenPositions": "Postes en attente",
   "billOutstanding": "À régler",
   "billOverage": "{extra, plural, one{{extra} demi-journée supplémentaire} other{{extra} demi-journées supplémentaires}}",
@@ -11638,6 +11646,7 @@
   "invoiceMissingVies": "Une vérification VIES valide du numéro de TVA du client (requise pour l'autoliquidation ; si VIES n'a pas répondu, réessayez plus tard)",
   "invoiceMonthAll": "Tous",
   "invoiceMonthBusinessFix": "Les informations de votre entreprise sont incomplètes : {missing}",
+  "invoiceMonthChangedSinceReview": "Ce mois a changé depuis son ouverture. Rien n'a été émis : fermez-le et rouvrez-le pour voir ce qui reste à facturer.",
   "invoiceMonthCheckAgain": "Vérifier à nouveau",
   "invoiceMonthChecking": "Vérification…",
   "invoiceMonthDone": "Terminé",
