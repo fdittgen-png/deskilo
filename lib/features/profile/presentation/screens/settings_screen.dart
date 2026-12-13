@@ -233,13 +233,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     required Set<WorkspaceFeature> features,
   }) =>
       [
-          SettingsTaskSection(id: 'membership', title: l10n.settingsSectionMembership,
-            summary: switch (myMember) {
-              null => null,
-              final me when me.isOwner => l10n.memberRoleOwner,
-              final me when me.canAdminister => l10n.memberRoleAdmin,
-              _ => l10n.memberRoleMember,
-            }, children: [
+          SettingsTaskSection(id: 'membership', title: l10n.settingsSectionMembership, summary: _roleWord(l10n, myMember), children: [
           // #2085 — what my roles give me here, every member included.
           if (features.contains(WorkspaceFeature.roleAssignment) &&
               myMember != null &&
@@ -395,6 +389,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 }
 
 
+
+/// #4795 -- the membership card's line at the desk: the reader's role here.
+String? _roleWord(AppLocalizations l10n, Member? me) => switch (me) {
+  null => null,
+  Member(isOwner: true) => l10n.memberRoleOwner,
+  Member(canAdminister: true) => l10n.memberRoleAdmin,
+  _ => l10n.memberRoleMember,
+};
 
 /// Editor for the self-set status line on my profile (#231). The raw
 /// input is trimmed + hard-capped by [normalizeStatusText] on save (the

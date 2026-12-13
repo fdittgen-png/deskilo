@@ -103,6 +103,36 @@ class _SettingsTaskPaneState extends State<SettingsTaskPane> {
     }
     _jumping = false;
   }
+  /// #4844 -- a section named in the address (`?section=`) is brought to the top once.
+  void _addressOnce(List<SettingsTaskSection> sections) {
+    if (_addressed) return;
+    _addressed = true;
+    // The router's top page, not this route's state: Settings is also shown
+    // in a route pushed beside the router's own pages, which has none.
+    final router = GoRouter.maybeOf(context);
+    final asked = router == null || router.routerDelegate.currentConfiguration.isEmpty
+        ? null : router.state.uri.queryParameters[_sectionParam];
+    if (sections.any((s) => s.id == asked)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) unawaited(_jump(asked!)); });
+    }
+  }
+
+  /// #4795 -- the desk's page: each section a card, in as many columns as the
+  /// room holds, with its name, a line on its state and its entries.
+  Widget _cards() => SectionedPage(
+    id: 'settings-${widget.pane}',
+    layout: SectionLayout.cards,
+    header: [for (final c in widget.children) if (c is! SettingsTaskSection && c is! SettingsLooseSection) c],
+    sections: [for (final c in widget.children) ?switch (c) {
+      // The first child is the mark the address scrolls to.
+      final SettingsTaskSection s => PageSection(id: s.id, title: s.title,
+        description: s.summary?.isEmpty ?? true ? null : s.summary,
+        children: [SizedBox.shrink(key: _targets[s.id]), ...s.children]),
+      final SettingsLooseSection s => PageSection(id: s.id, title: s.title, children: s.children),
+      _ => null,
+    }],
+  );
+
   @override
   Widget build(BuildContext context) {
     final sections = widget.children.whereType<SettingsTaskSection>().toList();
@@ -111,36 +141,9 @@ class _SettingsTaskPaneState extends State<SettingsTaskPane> {
       _targets.putIfAbsent(section.id, GlobalKey.new);
       _focus.putIfAbsent(section.id, () => FocusNode(skipTraversal: true));
     }
-    final desk = WindowClass.of(context).index >= WindowClass.expanded.index;
-    // #4844 -- a section named in the address (`?section=`) is brought to the top once.
-    if (!_addressed) {
-      _addressed = true;
-      // The router's top page, not this route's state: Settings is also shown
-      // in a route pushed beside the router's own pages, which has none.
-      final router = GoRouter.maybeOf(context);
-      final asked = router == null || router.routerDelegate.currentConfiguration.isEmpty
-          ? null : router.state.uri.queryParameters[_sectionParam];
-      if (sections.any((s) => s.id == asked)) {
-        WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) unawaited(_jump(asked!)); });
-      }
-    }
-    // #4795 -- at the desk every section is a card of the page, in as many
-    // columns as the room holds: its name, a line on its state, its entries.
-    if (desk) {
-      return SectionedPage(
-        id: 'settings-${widget.pane}',
-        layout: SectionLayout.cards,
-        header: [for (final c in widget.children) if (c is! SettingsTaskSection && c is! SettingsLooseSection) c],
-        sections: [for (final c in widget.children) ?switch (c) {
-          // The mark the address scrolls to.
-          final SettingsTaskSection s => PageSection(id: s.id, title: s.title,
-            description: s.summary?.isEmpty ?? true ? null : s.summary,
-            children: [SizedBox.shrink(key: _targets[s.id]), ...s.children]),
-          final SettingsLooseSection s => PageSection(id: s.id, title: s.title, children: s.children),
-          _ => null,
-        }],
-      );
-    }
+    _addressOnce(sections);
+    // #4795 -- at the desk every section is a card of the page.
+    if (WindowClass.of(context).index >= WindowClass.expanded.index) return _cards();
     return Column(children: [
       // #2313 — the shared section bar: one row, never wrapped.
       SectionJumpBar(
