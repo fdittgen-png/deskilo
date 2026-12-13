@@ -6,12 +6,12 @@
 
 <strong>Independent businesses. Connected people.</strong>
 
-<p>Open-source ERP for freelancers, shops, studios and multi-site organizations.<br>
-Run your business in a workspace. Bring your bookings, memberships and messages together in Me Space.</p>
+<p>DesKilo is an open-source ERP for freelancers, shops, studios and multi-site organizations.</p>
+<p>Manage bookings, sales and invoicing in your business workspace.<br>Keep your own calendar, memberships and conversations together in <strong>Me Space</strong>.</p>
 
-<p><a href="https://fdittgen-png.github.io/deskilo/"><img src="https://img.shields.io/badge/Try_the_live_demo-D32F2F?style=for-the-badge" alt="Try the live demo"></a></p>
+<p><a href="https://fdittgen-png.github.io/deskilo/"><img src="https://img.shields.io/badge/Explore_the_demo-D32F2F?style=for-the-badge" alt="Try the live demo"></a></p>
 
-<p><a href="https://fdittgen-png.github.io/deskilo/welcome/">Product tour</a> &nbsp; · &nbsp; <a href="#get-started">Get started</a> &nbsp; · &nbsp; <a href="#documentation">Guides</a> &nbsp; · &nbsp; <a href="#development">Developers</a></p>
+<p><a href="https://fdittgen-png.github.io/deskilo/welcome/">Product tour</a> &nbsp; · &nbsp; <a href="#the-studio-network">Explore the network</a> &nbsp; · &nbsp; <a href="#documentation">Guides</a> &nbsp; · &nbsp; <a href="#development">Developers</a></p>
 
 <a href="https://fdittgen-png.github.io/deskilo/"><img src="docs/readme/screens.jpg" width="100%" alt="Four screens from Atelier du Marché showing personal workspaces, desk availability, approvals and a monthly statement"></a>
 
@@ -19,42 +19,77 @@ Run your business in a workspace. Bring your bookings, memberships and messages 
 
 </div>
 
-## One day with DesKilo
+## The studio network
 
-**Morning · Book a desk**<br>
-A freelance teacher finds a free desk on a coworking floor plan. The booking appears in Me Space alongside the afternoon’s classes.
+A customer books a class. A teacher reserves a room. A vendor supplies the equipment. **Who sees what when all three work with the same studio?**
 
-**Afternoon · Teach a class**<br>
-The studio manages the room, schedule and memberships in its workspace. The teacher can see the session without needing access to the studio’s finances.
+[![An example network showing how a studio connects with teachers, customers, freelancers, vendors, shops and coworking spaces](docs/readme/network.svg)](docs/readme/network.html?raw=true)
 
-**Evening · Invoice a client**<br>
-The teacher switches to their own business to invoice a client. The studio, coworking space and freelancer each keep their own records.
+<img src="docs/readme/icon-network.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**[Download the interactive 3D network](docs/readme/network.html?raw=true)** · Open the HTML file in a browser, drag to rotate and select a role to trace its connections. The example uses fictional data and works offline.
 
-[Explore the businesses in the demo →](docs/wiki/Me-Space-and-Organisations.md)
+<img src="docs/readme/icon-plan.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp; **One calendar for the teacher**<br>
+A freelance teacher books a coworking desk in the morning and teaches a studio class in the afternoon. Both appear in Me Space.
+
+<img src="docs/readme/icon-roles.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp; **Separate access for each business**<br>
+The studio manages class bookings and memberships. The teacher can see the assigned session without access to the studio’s finances.
+
+<img src="docs/readme/icon-wallet.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp; **An invoice between businesses**<br>
+After class, the teacher invoices the studio from their freelance workspace. Each business keeps its own records.
+
+[Meet the demo businesses →](docs/wiki/Me-Space-and-Organisations.md)
+
+## DesKilo by industry
+
+| Business | Everyday work |
+| --- | --- |
+| <img src="docs/readme/icon-documents.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Freelancers** | Organize projects, schedule client work and issue invoices. |
+| <img src="docs/readme/icon-roles.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Studios, schools and practices** | Schedule classes and appointments, assign rooms and manage memberships. |
+| <img src="docs/readme/icon-plan.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Coworking and rentals** | Manage desks, rooms and parking with floor plans, recurring bookings and check-in. |
+| <img src="docs/readme/icon-kiosk.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Shops and grocery stores** | Receive stock, track lots and expiry dates, run a till and print receipts. |
+| <img src="docs/readme/icon-heart.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Associations** | Manage subscriptions, assign approval roles and review past decisions. |
+| <img src="docs/readme/icon-globe.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Multi-site organizations** | Configure sites in different countries with local resources, opening hours and currencies. |
+
+<details>
+<summary><strong>Business processes, integrations and hardware</strong></summary>
+
+<img src="docs/readme/icon-wallet.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Sales and finance** — Manage orders, promotions, payments, supplier bills, VAT, credit notes and accounting exports. Customize document layouts.
+
+<img src="docs/readme/icon-kiosk.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Stock and checkout** — Handle purchase orders, transfers, stock counts and replenishment. Use barcode, NFC or RFID tracking, offline cash sales and network receipt printers.
+
+<img src="docs/readme/icon-tune.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Configuration** — Choose processes, maintain reference data, configure permissions and import or export settings.
+
+<img src="docs/readme/icon-network.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Connected devices** — Pair equipment and configure kiosks. Validate ESP32 firmware and Wi-Fi price tags on the target hardware.
+
+<img src="docs/readme/icon-rocket.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Automation** — Connect MCP or WebMCP assistants and configure notifications and analytics.
+
+
+Availability depends on workspace settings, hardware and connected services. See the [process catalogue](docs/design/process-catalogue.md) and [capability evidence](docs/product/CAPABILITIES.md).
+
+</details>
 
 ## Configure your ERP in the app
 
-**Start with a template**
+<img src="docs/readme/icon-documents.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Start with a template**
 
 Choose a template and DesKilo automatically configures your workspace. You can then adjust the settings to fit your business.
 
 Save your own configuration as a reusable template. Keep it private or share it with the community so others can start with a setup that already works for a business like theirs.
 
-**Let the configurator guide you**
+<img src="docs/readme/icon-tune.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Let the configurator guide you**
 
 Use short explanations to decide which features fit your business. Open the relevant documentation for details or jump to the same step in a demo workspace to see how it works before changing your own setup.
 
-**Choose when to enable new features**
+<img src="docs/readme/icon-roles.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Choose when to enable new features**
 
-New optional features arrive unchecked. Review each feature’s maturity (**Unreviewed**, **Alpha**, **Beta** or **Stable**) before enabling it. When adoption figures are available, check how many active production workspaces have enabled the feature. That count measures adoption, while the maturity label reflects validation.
+New optional features arrive unchecked. Review their maturity (**Unreviewed**, **Alpha**, **Beta** or **Stable**) before enabling them. Where available, the number of active production workspaces using a feature gives you a separate measure of adoption.
 
 ## Test changes before going live
 
-DesKilo pairs your production workspace (**PROD**) with a test workspace (**DEV**). You can try changes at any time, entirely in the app. No separate development tools or local installation are required.
+Test a change against your production settings and master data in a paired development workspace. The entire process runs in DesKilo, with no separate development tools to install.
 
-1. **Prepare DEV.** Open **Settings → Governance → Deployment** in DEV. Select configuration, master data or reports and choose **Pull from PROD**. Preview the changes and confirm.
+1. **Prepare the test workspace (DEV).** Open **Settings → Governance → Deployment** in DEV. Select configuration, master data or reports and choose **Pull from PROD**. Preview the changes and confirm.
 2. **Validate the workflow.** For example, change a booking rule in DEV and make a test reservation to check what a member sees.
-3. **Deploy from PROD.** Open Deployment in PROD, choose **Pull from DEV** and review the proposed changes. Confirm to apply them. The deployment journal lets you roll back the latest deployment.
+3. **Apply the change in production (PROD).** Open Deployment in PROD, choose **Pull from DEV** and review the proposed changes. Confirm to apply them. The deployment journal lets you roll back the latest deployment.
 
 <details>
 <summary><strong>Permissions and data boundaries</strong></summary>
@@ -65,37 +100,13 @@ Deployment requires paired workspaces, the Deployments feature and the appropria
 
 </details>
 
-## Inside a workspace
-
-| Business | Everyday work |
-| --- | --- |
-| **Freelancers** | Organize projects, schedule client work and issue invoices. |
-| **Studios, schools and practices** | Schedule classes and appointments, assign rooms and manage memberships. |
-| **Coworking and rentals** | Manage desks, rooms and parking with floor plans, recurring bookings and check-in. |
-| **Shops and grocery stores** | Receive stock, track lots and expiry dates, run a till and print receipts. |
-| **Associations** | Manage subscriptions, assign approval roles and review past decisions. |
-| **Multi-site organizations** | Configure sites in different countries with local resources, opening hours and currencies. |
-
-<details>
-<summary><strong>Business processes, integrations and hardware</strong></summary>
-
-- **Sales and finance** — Manage orders, promotions, payments, supplier bills, VAT, credit notes and accounting exports. Customize document layouts.
-- **Stock and checkout** — Handle purchase orders, transfers, stock counts and replenishment. Use barcode, NFC or RFID tracking, offline cash sales and network receipt printers.
-- **Configuration** — Choose processes, maintain reference data, configure permissions and import or export settings.
-- **Connected devices** — Pair equipment and configure kiosks. Validate ESP32 firmware and Wi-Fi price tags on the target hardware.
-- **Automation** — Connect MCP or WebMCP assistants and configure notifications and analytics.
-
-Availability depends on workspace settings, hardware and connected services. See the [process catalogue](docs/design/process-catalogue.md) and [capability evidence](docs/product/CAPABILITIES.md).
-
-</details>
-
 ## Privacy and ownership
 
-**Businesses choose where their data lives.** Use the shared server operated by Florian DITTGEN or connect your own Supabase instance under **Settings → Advanced → Server**. Owners decide whether to list their business in the shared directory and can withdraw it at any time.
+<img src="docs/readme/icon-server.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Businesses choose where their data lives.** Use the shared server operated by Florian DITTGEN or connect your own Supabase instance under **Settings → Advanced → Server**. Owners decide whether to list their business in the shared directory and can withdraw it at any time.
 
-**People choose what they share.** Me Space brings connected workspaces together while keeping their permissions separate. By default, people who share a workspace can see your name and photo and start a conversation. Your contact details, bio, profession and online presence stay hidden until you share them.
+<img src="docs/readme/icon-globe.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**People choose what they share.** Me Space brings connected workspaces together while keeping their permissions separate. By default, people who share a workspace can see your name and photo and start a conversation. Your contact details, bio, profession and online presence stay hidden until you share them.
 
-**Conversations are private to participants in the app.** Workspace administrators have no special access to messages. Messages are not end-to-end encrypted, so server operators can access stored content. Read the [privacy policy](PRIVACY.md) for details.
+<img src="docs/readme/icon-chat.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Conversations are private to participants in the app.** Workspace administrators have no special access to messages. Messages are not end-to-end encrypted, so server operators can access stored content. Read the [privacy policy](PRIVACY.md) for details.
 
 <details>
 <summary><b>Privacy, push notifications and costs</b></summary>
@@ -139,9 +150,9 @@ The software is free and stays free: there is no software license fee. Hosting b
 
 ## Documentation
 
-**User guide** · [English](https://fdittgen-png.github.io/deskilo/guide/en.html) · [Français](https://fdittgen-png.github.io/deskilo/guide/fr.html) · [Deutsch](https://fdittgen-png.github.io/deskilo/guide/de.html) · [Español](https://fdittgen-png.github.io/deskilo/guide/es.html) · [Italiano](https://fdittgen-png.github.io/deskilo/guide/it.html)
+<img src="docs/readme/icon-plan.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**User guide** · [English](https://fdittgen-png.github.io/deskilo/guide/en.html) · [Français](https://fdittgen-png.github.io/deskilo/guide/fr.html) · [Deutsch](https://fdittgen-png.github.io/deskilo/guide/de.html) · [Español](https://fdittgen-png.github.io/deskilo/guide/es.html) · [Italiano](https://fdittgen-png.github.io/deskilo/guide/it.html)
 
-**Setup guide** · [English](https://fdittgen-png.github.io/deskilo/guide/setup-en.html) · [Français](https://fdittgen-png.github.io/deskilo/guide/setup-fr.html) · [Deutsch](https://fdittgen-png.github.io/deskilo/guide/setup-de.html) · [Español](https://fdittgen-png.github.io/deskilo/guide/setup-es.html) · [Italiano](https://fdittgen-png.github.io/deskilo/guide/setup-it.html)
+<img src="docs/readme/icon-tune.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Setup guide** · [English](https://fdittgen-png.github.io/deskilo/guide/setup-en.html) · [Français](https://fdittgen-png.github.io/deskilo/guide/setup-fr.html) · [Deutsch](https://fdittgen-png.github.io/deskilo/guide/setup-de.html) · [Español](https://fdittgen-png.github.io/deskilo/guide/setup-es.html) · [Italiano](https://fdittgen-png.github.io/deskilo/guide/setup-it.html)
 
 | Audience | Guides |
 | --- | --- |
@@ -185,7 +196,7 @@ The test inventory (`dart run tool/test_inventory.dart`, published with every CI
 
 ## Contribute
 
-**Share a workspace template.** Help others find the right setup by describing who your template is for and which workflows it supports.
+<img src="docs/readme/icon-heart.svg" width="21" height="21" align="absmiddle" alt=""> &nbsp;**Share a workspace template.** Help others find the right setup by describing who your template is for and which workflows it supports.
 
 Test a workflow, translate a guide or [report an issue](https://github.com/fdittgen-png/deskilo/issues). Include the platform, app version, steps and expected result, with personal data removed.
 
