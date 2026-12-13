@@ -28746,6 +28746,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get organisationOverviewTotals => 'Totaux par devise';
 
   @override
+  String get organisationOverviewUnknown => 'inconnu';
+
+  @override
   String get organisationRefusedAlreadyInOne =>
       'Cette entreprise est déjà dans une organisation.';
 
