@@ -27,7 +27,7 @@
 
 [![Willow Yoga runs a class. Léa books it, Sam teaches it and invoices the studio, and a vendor supplies mats.](docs/readme/network.svg)](https://deskilo-studio-network.lively-yak-9409.chatgpt.site)
 
-<img src="docs/readme/icon-network.svg" width="21" alt=""> &nbsp;**[Download the interactive 3D tour](https://deskilo-studio-network.lively-yak-9409.chatgpt.site)** · Open the file in a browser and select **Play tour**. Tap **Sam · Teacher** to see the network rebuild around Sam’s day. Then tap **Willow Yoga** to see the same class from the studio’s side. Works offline.
+<img src="docs/readme/icon-network.svg" width="21" alt=""> &nbsp;**[Explore the live network →](https://deskilo-studio-network.lively-yak-9409.chatgpt.site)** · Choose **Sam · Teacher** to follow a day across two businesses. Select **Willow Yoga** to see the same class from the studio’s side, or choose **Play the story** for the guided tour.
 
 <img src="docs/readme/icon-plan.svg" width="21" alt=""> &nbsp; **One booking, two views**<br>
 Léa sees **Evening yoga · 18:00 · Confirmed** in Me Space. Willow sees **1 booked · 11 places left** in its workspace.
