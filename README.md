@@ -32,6 +32,12 @@ The teacher switches to their own business to invoice a client. The studio, cowo
 
 [Explore the businesses in the demo →](docs/wiki/Me-Space-and-Organisations.md)
 
+## Start with a template
+
+Choose a template and DesKilo automatically configures your entire workspace. You can then adjust the settings to fit your business.
+
+Save your own configuration as a reusable template. Keep it private or share it with the community so others can start with a setup that already works for a business like theirs.
+
 ## Inside a workspace
 
 | Business | Everyday work |
@@ -80,7 +86,7 @@ The software is free and stays free: there is no software license fee. Hosting b
 ## Get started
 
 1. **[Open the web app](https://fdittgen-png.github.io/deskilo/)** and choose **Explore the demo workspace**. Try a booking with fictional data before signing in.
-2. **[Set up your business](https://fdittgen-png.github.io/deskilo/guide/setup-en.html)** in the live app. Choose a business type and configure your first site, resources and roles.
+2. **[Set up your business](https://fdittgen-png.github.io/deskilo/guide/setup-en.html)** in the live app. Apply a template or configure your sites, resources and roles manually.
 3. **Invite a colleague** by QR code or workspace ID. Walk through a booking or sale together and check what each role can see.
 
 | Platform | Status |
@@ -151,6 +157,8 @@ The test inventory (`dart run tool/test_inventory.dart`, published with every CI
 </details>
 
 ## Contribute
+
+**Share a workspace template.** Help others find the right setup by describing who your template is for and which workflows it supports.
 
 Test a workflow, translate a guide or [report an issue](https://github.com/fdittgen-png/deskilo/issues). Include the platform, app version, steps and expected result, with personal data removed.
 
