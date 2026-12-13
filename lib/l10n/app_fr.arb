@@ -3051,6 +3051,14 @@
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
   },
+  "billMonthDocuments": "Les documents du mois",
+  "@billMonthDocuments": {
+    "description": "Bill invoice card title when several documents charge the month (#4957)"
+  },
+  "billMonthRemaining": "Reste à payer pour le mois",
+  "@billMonthRemaining": {
+    "description": "Bill invoice card: what every document of the month still owes in all (#4957)"
+  },
   "billOpenPositions": "Postes en attente",
   "billOutstanding": "À régler",
   "billOverage": "{extra, plural, one{{extra} demi-journée supplémentaire} other{{extra} demi-journées supplémentaires}}",
