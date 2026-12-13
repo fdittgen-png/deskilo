@@ -10,6 +10,8 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../../features/projects/project_store.dart';
+import 'data/demo_projects.dart';
 import 'data/company_lookup_repository.dart';
 import 'data/purchase_approval_reads.dart';
 import 'data/supplier_balance_repository.dart';
@@ -33,6 +35,7 @@ List<Override> demoPurchasingOverrides(
 }) {
   final DemoSpaces<DemoPurchasing> all = spaces ?? DemoSpaces((_) => purchasing);
   return [
+    projectCommandProvider.overrideWith(demoProjects),
     // #4512 -- the business's expense categories, kept in memory
     expenseCategoryRepositoryProvider.overrideWith((ref) => InMemoryExpenseCategories()),
     // #4529 -- the business's service categories, kept in memory
@@ -53,9 +56,15 @@ List<Override> demoPurchasingOverrides(
       FakeCompanyLookupRepository(),
     ),
     purchaseRepositoryProvider.overrideWith((ref) {
+      // #4857 -- watched, so the repository and the lists read through it follow the viewer and their rights
+      final seesAll = ref.watch(maySeeAllPurchasesProvider);
+      final me = ref.watch(myMemberProvider).value?.id;
       final purchases = demoPickSpace(ref, all).purchases
-        ..mayDecide = (workspaceId) =>
-            ref.read(purchaseApprovalAccessProvider(workspaceId));
+        ..mayDecide = ((workspaceId) =>
+            ref.read(purchaseApprovalAccessProvider(workspaceId)))
+        // #4857 -- as the server's policy: all of them for finances or purchases rights, else the viewer's own (all
+        // until the viewer is known; the repository is built again once they are)
+        ..ownOnlyFor = () => seesAll || me == null ? null : me;
       return purchases;
     }),
     purchaseApprovalReadsProvider.overrideWith(

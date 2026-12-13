@@ -48,6 +48,9 @@ abstract final class _Metrics {
 }
 
 class DeskPlannerGrid extends StatelessWidget {
+  /// #4837 -- whether [days] of [columns] each fit [width] at a readable column width.
+  static bool fits(double width, int days, int columns) => _Metrics.ruler + days * (columns < 1 ? 1 : columns) * _Metrics.minColumn <= width;
+
   const DeskPlannerGrid({
     required this.days,
     required this.axes,
@@ -56,12 +59,17 @@ class DeskPlannerGrid extends StatelessWidget {
     required this.sessions,
     required this.dayOf,
     required this.otherName,
+    this.focusDay,
+    this.onDay,
     this.actions,
     this.roomBooked = const [],
     super.key,
   });
 
-  /// The seven days, first column first (date-only), and the axis of each.
+  final DateTime? focusDay;
+  final ValueChanged<DateTime>? onDay;
+
+  /// The visible days, first column first (date-only), and the axis of each.
   final List<DateTime> days;
   final List<DayAxis> axes;
   final List<PlanColumn> columns;
@@ -95,7 +103,7 @@ class DeskPlannerGrid extends StatelessWidget {
             width: _Metrics.ruler + dayWidth * days.length,
             child: Column(
               children: [
-                _Headers(days: days, axes: axes, columns: columns, dayWidth: dayWidth, column: column),
+                _Headers(focusDay: focusDay, onDay: onDay, days: days, axes: axes, columns: columns, dayWidth: dayWidth, column: column),
                 Expanded(
                   child: SingleChildScrollView(
                     child: SizedBox(
@@ -136,6 +144,8 @@ class DeskPlannerGrid extends StatelessWidget {
 
 class _Headers extends StatelessWidget {
   const _Headers({
+    required this.focusDay,
+    required this.onDay,
     required this.days,
     required this.axes,
     required this.columns,
@@ -143,6 +153,8 @@ class _Headers extends StatelessWidget {
     required this.column,
   });
 
+  final DateTime? focusDay;
+  final ValueChanged<DateTime>? onDay;
   final List<DateTime> days;
   final List<DayAxis> axes;
   final List<PlanColumn> columns;
@@ -165,19 +177,33 @@ class _Headers extends StatelessWidget {
                 SizedBox(
                   key: _dayKey(day),
                   height: _Metrics.dayHeader,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(format.dates(DateShape.weekdayMonthDay).format(day), style: theme.textTheme.titleSmall),
-                      if (axes[i].hasClockChange)
-                        Padding(
-                          padding: const EdgeInsets.only(left: AppSpacing.xs),
-                          child: Tooltip(
-                            message: l10n.sessionTimetableClockChange,
-                            child: Icon(Icons.schedule, size: 16, color: theme.colorScheme.error),
+                  child: Material(
+                    color: day == focusDay ? theme.colorScheme.primaryContainer : theme.colorScheme.surfaceContainerLow,
+                    borderRadius: AppRadius.mdAll,
+                    child: InkWell(
+                      onTap: onDay == null ? null : () => onDay!(day),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              format.dates(DateShape.weekdayMonthDay).format(day),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleSmall,
+                            ),
                           ),
-                        ),
-                    ],
+                          if (axes[i].hasClockChange)
+                            Padding(
+                              padding: const EdgeInsets.only(left: AppSpacing.xs),
+                              child: Tooltip(
+                                message: l10n.sessionTimetableClockChange,
+                                child: Icon(Icons.schedule, size: 16, color: theme.colorScheme.error),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
                 SizedBox(
@@ -305,6 +331,8 @@ class _Day extends StatelessWidget {
       decoration: BoxDecoration(border: Border(left: BorderSide(color: line))),
       child: Stack(
         children: [
+          for (var i = 1; i < columns.length; i++)
+            Positioned(left: column * i, top: 0, bottom: 0, width: 1, child: ColoredBox(color: line)),
           for (final t in axis.ticks)
             Positioned(
               top: axis.offsetOf(t.instant) * _Metrics.pixelsPerMinute,
@@ -396,29 +424,45 @@ class _Block extends StatelessWidget {
       color: off ? theme.colorScheme.onSurfaceVariant : theme.colorScheme.onPrimaryContainer,
       decoration: off ? TextDecoration.lineThrough : null,
     );
+    final label = [
+      session.serviceName,
+      hours,
+      if (other.isNotEmpty) other,
+      if (off) l10n.sessionPlannerCancelled,
+    ].join(', ');
     return Semantics(
       key: _sessionKey(session.id),
-      label: [
-        session.serviceName,
-        hours,
-        if (other.isNotEmpty) other,
-        if (off) l10n.sessionPlannerCancelled,
-      ].join(', '),
+      label: label,
       excludeSemantics: true,
-      child: Container(
-        padding: const EdgeInsets.all(AppSpacing.xs),
-        decoration: BoxDecoration(
-          color: off ? theme.colorScheme.surfaceContainerHighest : theme.colorScheme.primaryContainer,
-          borderRadius: AppRadius.smAll,
-        ),
-        child: ClipRect(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(session.serviceName, maxLines: 1, overflow: TextOverflow.ellipsis, style: style?.emphasised),
-              Text(hours, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
-              if (other.isNotEmpty) Text(other, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
-            ],
+      child: Tooltip(
+        message: label,
+        excludeFromSemantics: true,
+        child: Container(
+          padding: const EdgeInsets.all(AppSpacing.xs),
+          decoration: BoxDecoration(
+            color: off ? theme.colorScheme.surfaceContainerHighest : theme.colorScheme.primaryContainer,
+            borderRadius: AppRadius.mdAll,
+            border: BorderDirectional(
+              start: BorderSide(
+                color: off ? theme.colorScheme.outline : theme.colorScheme.primary,
+                width: AppSpacing.xs,
+              ),
+            ),
+          ),
+          child: ClipRect(
+            child: OverflowBox(
+              alignment: AlignmentDirectional.topStart,
+              maxHeight: double.infinity,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(session.serviceName, maxLines: 1, overflow: TextOverflow.ellipsis, style: style?.emphasised),
+                  Text(hours, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
+                  if (other.isNotEmpty) Text(other, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
+                ],
+              ),
+            ),
           ),
         ),
       ),

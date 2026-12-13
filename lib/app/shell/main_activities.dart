@@ -3,8 +3,10 @@
 // #4620 -- the person's main activities, the section that opens the menu: what they do every day, first, in the order
 // their role works in. An activity shows when its feature is on and the person holds what its page asks, never because
 // of the kind of business, so a change of kind or of an unrelated flag neither hides nor moves it.
+import '../../core/navigation/routes.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
+import '../route_access.dart' show landingFor, mayOpen;
 
 /// One main activity.
 enum MainActivity {
@@ -142,3 +144,26 @@ List<MainActivity> mainActivitiesFor(
 /// Whether the classes activity opens the staff's timetable rather than the member's booking of a class.
 bool classesOpenTimetable(Set<WorkspacePermission> permissions) =>
     permissions.contains(WorkspacePermission.manageServices);
+
+/// The page [activity] opens for someone holding [permissions].
+String _activityRoute(MainActivity activity, Set<WorkspacePermission> permissions) => switch (activity) {
+  MainActivity.overview => Routes.workspaceOverview,
+  MainActivity.reserve => Routes.reserve,
+  MainActivity.calendar => '/calendar',
+  MainActivity.classes => classesOpenTimetable(permissions) ? Routes.sessionTimetable : Routes.sessionBooking,
+  MainActivity.till => '/till',
+};
+
+/// #4866 — the person's own start page: the page of their first main activity, the one their menu and their bar lead
+/// with; with none, the first everyday page they hold ([landingFor]). A page closed to them lands here.
+String startPageFor(
+  Set<WorkspaceFeature> features,
+  Set<WorkspacePermission> permissions, {
+  MainActivityLead lead = MainActivityLead.none,
+}) {
+  for (final a in mainActivitiesFor(features, permissions, lead: lead)) {
+    final route = _activityRoute(a, permissions);
+    if (mayOpen(route, permissions)) return route;
+  }
+  return landingFor(permissions);
+}

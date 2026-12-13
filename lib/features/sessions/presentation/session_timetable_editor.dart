@@ -101,24 +101,24 @@ abstract final class TimetableEditor {
   ) async {
     final l10n = context.l10n;
     final fields = FormControllers({'weeksAhead': '$weeks'});
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.sessionTimetableWeeksLabel,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('session-timetable-weeks-save'),
         onDispose: fields.dispose,
         validate: () => {
           if (int.tryParse(fields.text('weeksAhead')) case final n
-              when n == null || n < 1 || n > 52)
-            'weeksAhead': l10n.sessionTimetableWeeksRange,
+              when n == null || n < TimetableLimits.minWeeksAhead || n > TimetableLimits.maxWeeksAhead)
+            'weeksAhead': l10n.sessionTimetableWeeksRange('${TimetableLimits.minWeeksAhead}', '${TimetableLimits.maxWeeksAhead}'),
         },
         onSubmit: () async {
           final ok = await ref
               .read(sessionTimetableCommandsProvider)
               .setWeeksAhead(workspaceId, int.parse(fields.text('weeksAhead')));
           ref.invalidate(sessionWeeksAheadProvider(workspaceId));
-          return ok || !context.mounted ? null : context.l10n.sessionSaveFailed;
+          return ok ? null : l10n.sessionSaveFailed;
         },
         builder: (context, refresh) => [
           AppTextField(
@@ -145,7 +145,7 @@ abstract final class TimetableEditor {
   }) async {
     final l10n = context.l10n;
     final today = ref.read(businessDayProvider);
-    final draft = TimetableSheetDraft.of(held, today);
+    final draft = TimetableSheetDraft.of(held, today, dayStartMinute: timetableDayStart(ref));
     if (held == null && at != null) {
       draft
         ..weekday = at.weekday
@@ -162,13 +162,13 @@ abstract final class TimetableEditor {
         (weekday: (first - 1 + i) % 7 + 1, name: h.full),
     ];
     TimetableSaved? done;
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: held == null
             ? l10n.sessionTimetableNew
             : l10n.sessionTimetableEdit,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('session-timetable-save'),
         onDispose: fields.dispose,
         validate: () => draft.problems(fields, l10n),
@@ -181,12 +181,11 @@ abstract final class TimetableEditor {
                 id: held?.id,
                 revision: held?.revision,
               );
-          if (!context.mounted) return null;
           if (outcome.saved case final saved?) {
             done = saved;
             return null;
           }
-          return _refusalWords(context.l10n, outcome.refusal);
+          return _refusalWords(l10n, outcome.refusal);
         },
         builder: (context, refresh) => [
           if (held != null) TimetableBookedNote(workspaceId: workspaceId, entryId: held.id),

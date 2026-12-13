@@ -7,6 +7,8 @@
 // refusal names the change it came from, and the person takes that change out or goes back to the draft.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
@@ -24,6 +26,8 @@ import '../../features/sessions/presentation/session_timetable_fields.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
 import '../../features/workspace/providers/operation_context_providers.dart';
+import '../../features/workspace/domain/workspace_feature.dart';
+import '../../features/workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider;
 import '../../l10n/app_localizations.dart';
 import 'desk_planner_grid.dart' show PlannerActions;
 import 'desk_planner_kept.dart';
@@ -91,8 +95,7 @@ class PlanChangeWords {
 abstract final class PlannerEdits {
   /// The words of a refusal: the server's, with the day a clash falls on.
   static String refusalWords(AppLocalizations l10n, PublishRefusal? refusal) {
-    final words =
-        FeatureRefusals.wordsFor(l10n, refusal?.code ?? '', refusal?.details) ?? l10n.sessionSaveFailed;
+    final words = FeatureRefusals.wordsFor(l10n, refusal?.code ?? '', refusal?.details) ?? l10n.sessionSaveFailed;
     return switch (refusal?.day) {
       final day? when day.isNotEmpty => l10n.sessionTimetableRefusedOn(words, day),
       _ => words,
@@ -117,7 +120,7 @@ abstract final class PlannerEdits {
   /// A new weekly class (N, or a click on a free time: its day, its hour and its column taken as given in [at]).
   static Future<void> newEntry(BuildContext context, WidgetRef ref, String workspaceId, [NewClassAt? at]) async {
     final l10n = context.l10n;
-    final draft = TimetableSheetDraft.of(null, at?.day ?? ref.read(businessDayProvider));
+    final draft = TimetableSheetDraft.of(null, at?.day ?? ref.read(businessDayProvider), dayStartMinute: timetableDayStart(ref));
     if (at?.minute case final minute?) draft.startMinute = minute;
     if (at?.roomId case final roomId?) draft.roomId = roomId;
     if (at?.practitionerId case final practitionerId?) draft.practitionerId = practitionerId;
@@ -127,9 +130,9 @@ abstract final class PlannerEdits {
     final days = [
       for (final (i, h) in weekdayHeaders(format).indexed) (weekday: (first - 1 + i) % 7 + 1, name: h.full),
     ];
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.sessionPlannerNew,
         submitLabel: l10n.sessionPlannerAddToDraft,
         submitKey: const ValueKey('planner-entry-add'),
@@ -137,7 +140,7 @@ abstract final class PlannerEdits {
         validate: () => draft.problems(fields, l10n),
         onSubmit: () async {
           final refused = await plan(ref, workspaceId, EntryPlanned(draft.build(fields))) != null;
-          return refused && context.mounted ? context.l10n.sessionSaveFailed : null;
+          return refused ? l10n.sessionSaveFailed : null;
         },
         builder: (context, refresh) => [
           TimetableEntryFields(workspaceId: workspaceId, draft: draft, fields: fields, days: days, refresh: refresh),
@@ -246,12 +249,13 @@ class PlannerEditor {
 
   PlannerActions get actions => PlannerActions(onFreeTap: _newAt, onSessionTap: _open, onDrop: _drop);
 
-  Future<void> _newAt(DateTime day, PlanColumn column, DateTime at) => PlannerEdits.newEntry(context, ref, workspaceId, (
-    day: day,
-    minute: week.minuteOf(at),
-    roomId: week.source == PlanColumnSource.rooms ? column.id : null,
-    practitionerId: week.source == PlanColumnSource.practitioners ? column.id : null,
-  ));
+  Future<void> _newAt(DateTime day, PlanColumn column, DateTime at) =>
+      PlannerEdits.newEntry(context, ref, workspaceId, (
+        day: day,
+        minute: week.minuteOf(at),
+        roomId: week.source == PlanColumnSource.rooms ? column.id : null,
+        practitionerId: week.source == PlanColumnSource.practitioners ? column.id : null,
+      ));
 
   /// [session] dropped on [day] at [at] in [column]: its date moved (or only restaffed when it keeps its time).
   Future<void> _drop(PlannedSession session, DateTime day, PlanColumn column, DateTime at) async {
@@ -272,23 +276,35 @@ class PlannerEditor {
     final entry = entries[session.entryId];
     if (entry == null) return;
     final l10n = context.l10n;
+    final place = week.rooms.where((r) => r.id == session.roomId).firstOrNull?.place;
+    final canReserve = ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.placeBooking);
+    final router = GoRouter.of(context);
     final form = _DateForm.of(session, week);
-    await showAppFormSheet(
+    final day = businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(form.day);
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
-        title: l10n.sessionPlannerSessionTitle(
-          session.serviceName,
-          businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(form.day),
-        ),
+      (ref) => AppFormSheet(
+        title: l10n.sessionPlannerSessionTitle(session.serviceName, day),
         submitLabel: l10n.sessionPlannerAddToDraft,
         submitKey: const ValueKey('planner-session-add'),
         onSubmit: () async {
           final change = form.change(session);
           if (change == null) return null;
           final refused = await PlannerEdits.plan(ref, workspaceId, form.planned(session, entry, change));
-          return refused != null && context.mounted ? context.l10n.sessionSaveFailed : null;
+          return refused != null ? l10n.sessionSaveFailed : null;
         },
-        builder: (context, refresh) => [_DateFields(form: form, session: session, week: week, refresh: refresh)],
+        builder: (context, refresh) => [
+          if (place != null && canReserve)
+            OutlinedButton.icon(
+              icon: const Icon(Icons.event_seat_outlined),
+              label: Text(l10n.directoryReservationsHeading),
+              onPressed: () {
+                Navigator.pop(context);
+                router.go('/reserve?day=${isoDay(form.sessionDay)}&resource=${place.id}');
+              },
+            ),
+          _DateFields(form: form, session: session, week: week, refresh: refresh),
+        ],
       ),
     );
   }
@@ -359,6 +375,12 @@ class _DateFields extends StatelessWidget {
         ),
         if (!form.cancel) ...[
           const FormGap(),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.event_outlined),
+            title: Text(businessClockFormatOf(context).dates(DateShape.weekdayDate).format(form.day)),
+            subtitle: Text(l10n.sessionTimetablePlaces(session.capacity)),
+          ),
           Text(l10n.sessionTimetableWeekday, style: title),
           _days(context),
           const FormGap(),
@@ -403,7 +425,11 @@ class _DateFields extends StatelessWidget {
       child: TextButton.icon(
         key: const ValueKey('planner-session-starts'),
         icon: const Icon(Icons.schedule_outlined),
-        label: Text(context.l10n.sessionTimetableStarts(MaterialLocalizations.of(context).formatTimeOfDay(at))),
+        label: Text(
+          context.l10n.sessionTimetableStarts(
+            businessClockFormatOf(context).wallTime(DateTime(2000, 1, 1, at.hour, at.minute)),
+          ),
+        ),
         onPressed: () async {
           final picked = await showAppTimePicker(context: context, initialTime: at);
           if (picked == null) return;

@@ -226,29 +226,7 @@ void seedDemoMoneyStory(
 
   // France's rates (the cast lives in Pézenas): standard, two reduced,
   // and the exempt line.
-  money.vatRates = const [
-    VatRate(id: 'demo-vat-20', label: 'Standard', percent: 20, isDefault: true),
-    VatRate(
-      id: 'demo-vat-10',
-      label: 'Intermediate',
-      percent: 10,
-      groupKey: 'reduced',
-    ),
-    VatRate(
-      id: 'demo-vat-55',
-      label: 'Reduced',
-      percent: 5.5,
-      groupKey: 'reduced',
-    ),
-    VatRate(
-      id: 'demo-vat-0',
-      label: 'Exempt',
-      percent: 0,
-      category: 'E',
-      groupKey: 'exempt',
-      exemptionReason: 'Article 261 CGI',
-    ),
-  ];
+  money.vatRates = List.of(demoFrenchVatRates);
 
   // A recurring expense Chiara advances every month, and this month's
   // occurrence waiting for her confirmation.
@@ -329,3 +307,29 @@ String _firstCreditNote(DemoMoney money, DateTime at) {
   money.numberSequences[series.journal] = series;
   return series.format(1, at);
 }
+
+/// France's rates (the cast lives in Pézenas): standard, two reduced, and the exempt line; #4833 every French
+/// Demo business registered for VAT charges them.
+const demoFrenchVatRates = [
+  VatRate(id: 'demo-vat-20', label: 'Standard', percent: 20, isDefault: true),
+  VatRate(
+    id: 'demo-vat-10',
+    label: 'Intermediate',
+    percent: 10,
+    groupKey: 'reduced',
+  ),
+  VatRate(
+    id: 'demo-vat-55',
+    label: 'Reduced',
+    percent: 5.5,
+    groupKey: 'reduced',
+  ),
+  VatRate(
+    id: 'demo-vat-0',
+    label: 'Exempt',
+    percent: 0,
+    category: 'E',
+    groupKey: 'exempt',
+    exemptionReason: 'Article 261 CGI',
+  ),
+];

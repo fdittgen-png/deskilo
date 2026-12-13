@@ -45,7 +45,8 @@ import 'standalone_line_form.dart';
 import 'standalone_missing_text.dart';
 
 class StandaloneInvoiceScreen extends ConsumerStatefulWidget {
-  const StandaloneInvoiceScreen({super.key, this.engagementId});
+  const StandaloneInvoiceScreen({super.key, this.engagementId, this.projectDraft});
+  final Map<String,dynamic>? projectDraft;
 
   /// #4636 -- the direct engagement this invoice bills: its customer and its line are written in, and the issued line is
   /// linked to it.
@@ -59,6 +60,7 @@ class StandaloneInvoiceScreen extends ConsumerStatefulWidget {
 }
 
 class _State extends ConsumerState<StandaloneInvoiceScreen> {
+  StandaloneSaved? _projectBasis;
   final _doc = CommercialDocumentDraft();
 
   /// The one issue attempt: the checked invoice, what is missing, the request, an answer that did not come.
@@ -80,6 +82,19 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
   @override
   void initState() {
     super.initState();
+    final project = widget.projectDraft;
+    if (project != null) {
+      final saved = StandaloneSaved.fromJson(project);
+      _projectBasis = saved;
+      _doc
+        ..subject = project['customer'] as String
+        ..startDate = DateTime.parse(project['day'] as String)
+        ..endDate = DateTime.tryParse(project['due']?.toString() ?? '')
+        ..replaceLines(saved.lines);
+      _doc.reference.text = project['reference'] as String;
+      _doc.order.text = project['order'] as String;
+      return;
+    }
     final id = widget.engagementId;
     if (id == null) return;
     _waiting = true;
@@ -152,10 +167,11 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
   }
 
   Future<void> _check(String workspaceId) async {
-    final draft = _draft(ref.read(businessDayProvider), _attempt.basis);
+    final draft = _draft(ref.read(businessDayProvider), _attempt.basis ?? _projectBasis);
     if (draft == null) return;
     await _attempt.check(() => ref.read(standaloneIssuanceProvider).check(workspaceId: workspaceId, draft: draft));
     // the identities the server kept for the lines, so the next save keeps them
+    if (widget.projectDraft != null) _projectBasis = _attempt.basis ?? _projectBasis;
     if (mounted) _doc.takeLineIds(_attempt.basis?.lines ?? const <StandaloneLine>[]);
   }
 

@@ -17,8 +17,8 @@ Sie möchten das fertige Produkt sehen, bevor Sie Entscheidungen treffen. Der De
 **Schritte**
 
 1. Tippen Sie auf dem Anmeldebildschirm auf **Den Demobereich erkunden** und dann auf **Loslegen**. Sind Sie bereits angemeldet, tippen Sie stattdessen bei einem Einrichtungsschritt auf **In der Demo ausprobieren**: Sie bleiben angemeldet, und die Demo öffnet sich bei diesem Schritt. Siehe [Der Demo-Workspace](help:user.advanced.demo).
-2. Wechseln Sie mit **Ansicht als** zwischen **Inhaber**, **Administrator:in** und **Mitglied**. Machen Sie unten die drei Übungen jeder Person.
-3. Tippen Sie auf **Demo zurücksetzen**, wenn Sie den Anfangszustand wiederhaben möchten.
+2. Wechseln Sie mit **Ansicht als** zwischen **Inhaber**, **Administrator:in** und **Mitglied**, und schauen Sie einmal durch **Das Kiosk-Tablet**, das Wandtablet, an dem Mitglieder einchecken. Machen Sie unten die drei Übungen jeder Person.
+3. Tippen Sie auf **Demo zurücksetzen** und bestätigen Sie, wenn Sie den Anfangszustand wiederhaben möchten: Was Sie dort getan haben, geht verloren.
 4. Haben Sie die Demo aus Ihrem Bereich geöffnet, tippen Sie am Ende auf **Zurück zu meinem Bereich**: Sie kehren zum selben Einrichtungsbildschirm zurück, mit den noch nicht angewendeten Auswahlen. Änderungen in der Demo erreichen nie Ihren Bereich.
 
 *Als Mitglied*
@@ -34,7 +34,7 @@ Sie möchten das fertige Produkt sehen, bevor Sie Entscheidungen treffen. Der De
 | Übung | Erwartetes Ergebnis |
 |---|---|
 | Öffnen Sie die Mitgliederliste und lesen Sie die Seite eines Mitglieds. | Sie sehen Tarif, Status und Konto. |
-| Beantworten Sie einen offenen Ausgabenantrag (zum Beispiel das Druckerpapier). Siehe [Validierungsregeln](help:user.validation.overview). | Der Antrag verschwindet aus Ihrer Liste, und sein Status ändert sich für die antragstellende Person. Andere Anträge brauchen vielleicht auch den Inhaber und bleiben offen. |
+| Beantworten Sie den offenen Antrag eines anderen Mitglieds (zum Beispiel Brunos zusätzliche Halbtage). Siehe [Validierungsregeln](help:user.validation.overview). | Der Antrag verschwindet aus Ihrer Liste, und sein Status ändert sich für die antragstellende Person. Ein Antrag, den Sie selbst gestellt haben, wie das Druckerpapier, wartet auf den Inhaber; andere brauchen vielleicht auch den Inhaber und bleiben offen. |
 | Öffnen Sie das [Rechnungsregister](app:/invoice-register) und lesen Sie eine Rechnung. | Sie sehen die Zeilen, den Status und ein Integritätszeichen. |
 
 *Als Inhaber*
@@ -43,7 +43,8 @@ Sie möchten das fertige Produkt sehen, bevor Sie Entscheidungen treffen. Der De
 |---|---|
 | Öffnen Sie [Funktionen](app:/features) und lesen Sie die Karten zweier Prozesse. Siehe [Funktionen und Prozesse](help:user.features.processes). | Sie sehen, welche Fähigkeiten an sind und welche auf eine Voraussetzung warten, und warum. |
 | Öffnen Sie [Rollen](app:/roles) und vergleichen Sie **Administrator** mit **Inhaber**. | Der Inhaber hält jede Berechtigung, der Administrator einen Teil davon. |
-| Öffnen Sie den Berichtseditor und sehen Sie sich die **Vorschau** einer Rechnung an. Siehe [Der Berichtseditor](help:user.money.reports.editor). | Sie sehen eine Rechnung so, wie ein Mitglied sie erhalten würde. |
+| Beantworten Sie den Ausgabenantrag der Administratorin für das Druckerpapier. Siehe [Validierungsregeln](help:user.validation.overview). | Der Antrag verschwindet aus Ihrer Liste, und die Administratorin sieht ihn von Ihnen bestätigt. |
+| Öffnen Sie den Berichtseditor und öffnen Sie die **Schnellvorschau** einer Rechnung. Siehe [Der Berichtseditor](help:user.money.reports.editor). | Sie sehen eine Rechnung, gesetzt mit der Vorlage, die Sie bearbeiten. |
 
 *Sie sind fertig, wenn*
 
@@ -218,7 +219,7 @@ Sie stecken bei einem Feld oder einer Entscheidung fest.
 **Schritte**
 
 1. Tippen Sie auf das **?** neben einem Feld. Die Anleitung öffnet sich an diesem Feld.
-2. Öffnen Sie die [Hilfe](app:/help) und springen Sie über **Inhalt**. Tipps auf Bildschirmen lassen sich mit **Nächster Tipp** durchblättern.
+2. Öffnen Sie die [Hilfe](app:/help) und suchen Sie darin, oder springen Sie über **Inhalt**. Tipps auf Bildschirmen lassen sich mit **Nächster Tipp** durchblättern.
 3. Wenn die App selbst versagt, öffnen Sie **Supportdetails** und senden Sie die Vorschau. Siehe [Supportdetails](help:user.advanced.support).
 4. Bei einer Entscheidung zu Recht oder Steuern fragen Sie Ihren Steuerberater. Bei Ihrer Installation fragen Sie deren Betreiber. Wie andere Inhaber es gemacht haben, fragen Sie Ihre Community.
 

@@ -3,6 +3,9 @@
 // #3633 (studio S4, PR 4) -- the sheet of a session product: what it is, what it gives (its sessions and days, or a
 // membership's quota), its price, the service categories it covers and the till item it is sold as. It checks the table's
 // rules before it saves (SessionProductRules); the server checks them again.
+//
+// #4803 -- a new product starts from the business's own catalogue: the sessions and days of its first active pass by name, the
+// quota of its first active membership that has one. A business with none yet starts with the fields empty: the sheet asks.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,15 +16,16 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/kit/field_pair.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/service_category.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../money/providers/service_category_providers.dart' show serviceCategoriesProvider;
-import '../application/session_product_commands.dart';
 import '../domain/session_products.dart';
 import '../providers/session_product_providers.dart';
 import 'session_product_words.dart';
+import 'session_refused_text.dart';
 
 /// The sheet of a product.
 abstract final class SessionProductSheet {
@@ -35,12 +39,17 @@ abstract final class SessionProductSheet {
   ) async {
     final l10n = context.l10n;
     final commands = ref.read(sessionProductCommandsProvider);
-    final form = _ProductForm(product, currency: product?.currency ?? currency, locale: appFormatOf(context).locale);
-    await showAppFormSheet(
+    final form = _ProductForm(
+      product,
+      currency: product?.currency ?? currency,
+      locale: appFormatOf(context).locale,
+      like: sessionProductLike(ref.read(sessionProductsProvider(workspaceId)).value ?? const []),
+    );
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: product == null ? l10n.sessionProductNew : l10n.sessionProductEdit,
-        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitLabel: MaterialLocalizations.of(ref.context).saveButtonLabel,
         submitKey: const ValueKey('session-product-save'),
         onDispose: form.fields.dispose,
         validate: () => form.problems(l10n),
@@ -55,18 +64,29 @@ abstract final class SessionProductSheet {
   }
 }
 
+/// #4803 -- what a new product starts from: the business's own products, or nothing.
+typedef SessionProductLike = ({int? sessions, int? validityDays, int? quota});
+
+/// #4803 -- the sessions and days of the first active pass of [catalogue] (read by name), and the quota of its first active
+/// membership that has one.
+SessionProductLike sessionProductLike(List<SessionProduct> catalogue) {
+  final pass = catalogue.where((p) => p.active && p.kind == SessionProductKind.sessionPass).firstOrNull;
+  final membership = catalogue.where((p) => p.active && p.kind == SessionProductKind.membership && p.quota != null).firstOrNull;
+  return (sessions: pass?.sessions, validityDays: pass?.validityDays, quota: membership?.quota);
+}
+
 /// What the sheet holds while it is open.
 class _ProductForm {
-  _ProductForm(SessionProduct? product, {required this.currency, required this.locale})
+  _ProductForm(SessionProduct? product, {required this.currency, required this.locale, required SessionProductLike like})
     : kind = product?.kind ?? SessionProductKind.sessionPass,
       period = product?.quotaPeriod,
       categories = {...?product?.categoryIds},
       item = product?.catalogueItemId,
       fields = FormControllers({
         'productName': product?.name ?? '',
-        'productSessions': '${product?.sessions ?? 10}',
-        'productValidity': '${product?.validityDays ?? 180}',
-        'productQuota': '${product?.quota ?? 2}',
+        'productSessions': '${product?.sessions ?? like.sessions ?? ''}',
+        'productValidity': '${product?.validityDays ?? like.validityDays ?? ''}',
+        'productQuota': '${product?.quota ?? like.quota ?? ''}',
         'productPrice': product == null ? '' : amountInputText(product.priceMinor, currency: product.currency, locale: locale),
       });
 
@@ -121,8 +141,13 @@ class _ProductForm {
         maxLength: SessionProductLimits.nameMaxLength,
       ),
       if (kind == SessionProductKind.sessionPass || kind == SessionProductKind.trial)
-        _numberField('productSessions', l10n.sessionProductSessions),
-      if (kind.counted) _numberField('productValidity', l10n.sessionProductValidity),
+        FieldPair(
+          labels: (l10n.sessionProductSessions, l10n.sessionProductValidity),
+          first: _numberField('productSessions', l10n.sessionProductSessions),
+          second: _numberField('productValidity', l10n.sessionProductValidity),
+        )
+      else if (kind.counted)
+        _numberField('productValidity', l10n.sessionProductValidity),
       if (kind == SessionProductKind.membership) ..._quota(context, refresh),
       AppAmountField(
         key: const ValueKey('session-product-price'),
@@ -232,10 +257,3 @@ class _ProductForm {
     ),
   );
 }
-
-/// What a refusal says.
-String sessionProductRefusalText(AppLocalizations l10n, SessionProductRefusal refusal) => switch (refusal) {
-  SessionProductRefusal.itemTaken => l10n.sessionProductItemTaken,
-  SessionProductRefusal.moved => l10n.sessionProductMoved,
-  SessionProductRefusal.failed => l10n.sessionSaveFailed,
-};

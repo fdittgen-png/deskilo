@@ -20,7 +20,9 @@ begin
           from public.stock_balances x
           join public.stock_locations l on l.id = x.location_id
           join public.stock_location_kinds k on k.key = l.kind
-         where x.workspace_id = s.workspace_id and x.item_id = s.id and not k.virtual) b on true
+         where x.workspace_id = s.workspace_id and x.item_id = s.id and not k.virtual
+           -- #4812: goods on the road between sites are on no shelf to sell
+           and l.kind <> 'in_transit') b on true
      where s.workspace_id = p_workspace_id and s.active and s.stockable and public.item_till_shows_stock(s)), '[]'::jsonb);
 end;
 $function$

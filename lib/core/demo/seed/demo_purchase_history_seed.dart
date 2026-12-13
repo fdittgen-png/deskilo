@@ -21,12 +21,12 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import '../../../features/money/domain/purchase.dart';
 import '../../time/calendar_days.dart';
 import '../data/demo_till_saturday.dart';
 import '../data/purchase_repository.dart';
 import 'demo_lease_seed.dart';
 import 'demo_room_seed.dart';
+import 'purchasing/demo_purchasing_domain.dart'; // #4404 the purchases through the Demo's door
 
 /// The month the Demo's equipment came into use: the last March not after
 /// [now] (#3292 — never a date ahead of the Demo).

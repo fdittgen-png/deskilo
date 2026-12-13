@@ -57,11 +57,13 @@ Future<bool> showMeMeetingForm(
     guests: [for (final g in guests) g.id],
   );
   bool kept() => meeting != null && when.start == start && when.end == end;
-  return showAppFormSheet(
+  // #4943 -- the sheet saves and speaks through its own scope: the page under it may be built again while it is open
+  final save = MaterialLocalizations.of(context).saveButtonLabel;
+  return showScopedFormSheet(
     context,
-    AppFormSheet(
+    (ref) => AppFormSheet(
       title: meeting == null ? l10n.meMeetingNew : l10n.meMeetingChange,
-      submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+      submitLabel: save,
       submitKey: const ValueKey('me-meeting-save'),
       onDispose: fields.dispose,
       validate: () => {
@@ -70,8 +72,9 @@ Future<bool> showMeMeetingForm(
       },
       onSubmit: () async {
         final saved = await commands.save(draft(), now: now(), keptTimes: kept());
-        if (!context.mounted) return null;
-        return _afterSave(context, saved, guests);
+        final at = ref.context;
+        if (!at.mounted) return null;
+        return _afterSave(at, saved, guests);
       },
       builder: (context, refresh) => [
         AppTextField(

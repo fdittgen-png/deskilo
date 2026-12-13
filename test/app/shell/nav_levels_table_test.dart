@@ -217,6 +217,13 @@ List<String> _brokenRules(_Menu menu) {
   return problems;
 }
 
+// The page shown, as the menu marks it (#4836): its one owning entry.
+const NavActive _reserve = (entry: 'drawer-reserve', place: 'drawer-reserve');
+const NavActive _paymentMethods = (
+  entry: 'drawer-payment-methods',
+  place: 'drawer-payment-methods',
+);
+
 void main() {
   testWidgets('with every feature and every right the desk shows the target '
       'tree', (tester) async {
@@ -267,15 +274,15 @@ void main() {
     final sales = menu.groups.firstWhere((g) => g.id == 'sales');
     expect(sales.sub.map((s) => s.title), ['Operations', 'Reports', 'Setup']);
     expect(sales.sub.map((s) => s.open), [true, false, false]);
-    expect(sales.opensAt('/reserve'), isFalse);
+    expect(sales.opensAt(_reserve), isFalse);
     final operations = sales.sub.first;
     final setup = sales.sub.last;
-    expect(operations.opensAt('/reserve'), isTrue);
-    expect(setup.opensAt('/reserve'), isFalse);
+    expect(operations.opensAt(_reserve), isTrue);
+    expect(setup.opensAt(_reserve), isFalse);
     // The page a person is on opens its group and its level.
-    expect(sales.opensAt('/payment-methods'), isTrue);
-    expect(setup.opensAt('/payment-methods'), isTrue);
-    expect(sales.sub[1].opensAt('/payment-methods'), isFalse);
+    expect(sales.opensAt(_paymentMethods), isTrue);
+    expect(setup.opensAt(_paymentMethods), isTrue);
+    expect(sales.sub[1].opensAt(_paymentMethods), isFalse);
   });
 
   group('a level that holds nothing for a person is absent, and a group '

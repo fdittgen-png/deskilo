@@ -50,6 +50,8 @@ class DemoTillStock implements TillStockPort {
     String? tillId,
   }) async {
     final out = <String, String>{};
+    // #4812 -- what can be sold here: goods on the road are on no shelf yet, as the server counts them (1158)
+    final places = await _ledger.placeConfigs();
     for (final item in _ledger.itemList) {
       if (!item.active) continue;
       final shown =
@@ -62,6 +64,8 @@ class DemoTillStock implements TillStockPort {
       if (!shown) continue;
       var total = ExactQuantity.zero;
       for (final row in await _ledger.onHand(itemId: item.id)) {
+        final place = places[row.locationId];
+        if (place != null && (place.virtual || place.inTransit)) continue;
         total = total + row.quantity;
       }
       out[item.id] = total.text;

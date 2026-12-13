@@ -1,14 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3636 (studio S7) -- the planner on a phone: one day as a list, at the planner's own address
-// (`/calendar?board=sessions&day=…`). It reads that day's sessions only, never a whole week or more. A tap on a class
+// #3636 (studio S7) -- the planner on a phone: opens on one day at the planner's address
+// (`/calendar?board=sessions&day=…`). It reads the visible period only. A tap on a class
 // opens the same form as at the desk (another hour, room or practitioner, another day of its week, or the date
 // cancelled), which adds one change to the business's draft; the draft's count and Publish stand below the list. New
 // classes, drags and copies stay at the desk.
+import '../../features/reservations/presentation/resource_agenda.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/calendar/calendar_item.dart';
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/i18n/week_start.dart';
@@ -17,6 +19,10 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock.dart';
 import '../../core/time/workspace_calendar.dart';
 import '../../core/ui/async_read_body.dart';
+import '../../core/ui/calendar/calendar_month_grid.dart';
+import '../../core/ui/calendar/calendar_week_strip.dart';
+import '../../core/ui/calendar/period_button.dart';
+import '../../core/ui/edge_fade_scroll.dart';
 import '../../core/ui/loading_view.dart';
 import '../../features/money/domain/service_item.dart';
 import '../../features/money/providers/money_providers.dart' show allServicesProvider;
@@ -24,10 +30,15 @@ import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
-import '../desk_calendar/desk_calendar.dart' show DeskView, deskSpanOf;
+import '../desk_calendar/desk_calendar.dart' show DeskView, deskSpanOf, shiftDeskAnchor;
 import 'desk_planner.dart';
 import 'desk_planner_draft.dart' show deskPlannerPublishKey;
 import 'desk_planner_edits.dart';
+import 'planner_overview.dart';
+import 'planner_view_control.dart';
+
+/// The address' view parameter: absent, the phone opens on one day.
+const _viewParam = 'view';
 
 class PlannerDayPage extends ConsumerWidget {
   const PlannerDayPage({required this.query, super.key});
@@ -42,36 +53,52 @@ class PlannerDayPage extends ConsumerWidget {
     if (calendar == null || workspaceId == null) return const LoadingView();
     final today = calendar.dateOf(ref.watch(clockProvider).now());
     final address = DeskPlannerAddress.parse(query, today: today);
-    void go(DateTime day) => context.go(address.copyWith(day: day).location);
+    final view = query[_viewParam] == null ? PlannerView.day : address.view;
+    final period = plannerPeriod(view);
+    void go(DateTime day) => context.go(address.copyWith(day: day, view: view).location);
+    final format = businessClockFormatOf(context);
     final day = address.day;
     final l10n = context.l10n;
     return Scaffold(
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          EdgeFadeScroll(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+            child: PlannerViewControl(
+              view: view,
+              onSelect: (next) => context.go(address.copyWith(view: next).location),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
             child: Row(
               children: [
+                ResourceAgenda(day, compact: true),
                 IconButton(
                   key: const ValueKey('planner-day-prev'),
                   tooltip: l10n.calendarPrevious,
                   icon: const Icon(Icons.chevron_left),
-                  onPressed: () => go(DateTime(day.year, day.month, day.day - 1)),
+                  onPressed: () => go(shiftDeskAnchor(period, day, -1)),
                 ),
                 Expanded(
-                  child: Text(
-                    businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(day),
-                    key: const ValueKey('planner-day-label'),
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.titleMedium,
+                  child: PeriodButton(
+                    day: day,
+                    onPick: go,
+                    child: Text(
+                      format.dates(period == DeskView.month ? DateShape.monthYear : DateShape.weekdayMonthDay).format(day),
+                      key: const ValueKey('planner-day-label'),
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ),
                 IconButton(
                   key: const ValueKey('planner-day-next'),
                   tooltip: l10n.calendarNext,
                   icon: const Icon(Icons.chevron_right),
-                  onPressed: () => go(DateTime(day.year, day.month, day.day + 1)),
+                  onPressed: () => go(shiftDeskAnchor(period, day, 1)),
                 ),
                 TextButton(
                   key: const ValueKey('planner-day-today'),
@@ -82,7 +109,7 @@ class PlannerDayPage extends ConsumerWidget {
             ),
           ),
           Expanded(
-            child: _Day(address: address, calendar: calendar, workspaceId: workspaceId),
+            child: _Day(address: address.copyWith(view: view), calendar: calendar, workspaceId: workspaceId),
           ),
         ],
       ),
@@ -100,10 +127,12 @@ class _Day extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final day = address.day;
+    final period = plannerPeriod(address.view);
+    final span = deskSpanOf(period, day, weekStartOf(appFormatOf(context)));
     final key = (
       workspaceId: workspaceId,
-      from: calendar.at(day.year, day.month, day.day),
-      to: calendar.at(day.year, day.month, day.day + 1),
+      from: calendar.at(span.from.year, span.from.month, span.from.day),
+      to: calendar.at(span.to.year, span.to.month, span.to.day),
     );
     final sessions = ref.watch(sessionPlanWeekProvider(key));
     final rooms = ref.watch(sessionRoomsProvider(workspaceId));
@@ -159,6 +188,12 @@ class _Day extends ConsumerWidget {
     );
     final roomNames = {for (final r in rooms) r.id: r.name};
     final practitionerNames = {for (final p in practitioners) p.id: p.displayName};
+    if (address.view != PlannerView.day) {
+      return _overview(context, ref, sessions, week.from, (s) => [
+            if (s.roomId == null) l10n.sessionPlannerOnline else ?roomNames[s.roomId],
+            ?practitionerNames[s.practitionerId],
+          ].join(' · '));
+    }
     final ordered = [...sessions]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
     final changes = draft?.changes.length ?? 0;
     return Column(
@@ -181,33 +216,93 @@ class _Day extends ConsumerWidget {
                 ),
         ),
         if (draft case final d? when changes > 0)
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(l10n.sessionPlannerDraftCount(changes), key: const ValueKey('planner-draft-count')),
-                ),
-                FilledButton(
-                  key: deskPlannerPublishKey,
-                  onPressed: () => PlannerEdits.publish(
-                    context,
-                    ref,
-                    workspaceId,
-                    d,
-                    PlanChangeWords(
-                      l10n: l10n,
-                      format: format,
-                      services: {for (final s in services) s.id: s.name},
-                      entries: byId,
-                    ),
-                  ),
-                  child: Text(l10n.sessionPlannerPublish),
-                ),
-              ],
+          _publishBar(
+            context,
+            changes,
+            () => PlannerEdits.publish(
+              context,
+              ref,
+              workspaceId,
+              d,
+              PlanChangeWords(
+                l10n: l10n,
+                format: format,
+                services: {for (final s in services) s.id: s.name},
+                entries: byId,
+              ),
             ),
           ),
       ],
+    );
+  }
+
+  /// The week and month views: the days with classes marked, a tap opens that day.
+  Widget _overview(
+    BuildContext context,
+    WidgetRef ref,
+    List<PlannedSession> sessions,
+    DateTime weekStart,
+    String Function(PlannedSession) details,
+  ) {
+    final today = calendar.dateOf(ref.watch(clockProvider).now());
+    void open(DateTime day) => context.go(address.copyWith(view: PlannerView.day, day: day).location);
+    final counts = <DateTime, int>{};
+    for (final s in sessions.where((s) => !s.state.isOff)) {
+      counts.update(calendar.dateOf(s.startsAt), (n) => n + 1, ifAbsent: () => 1);
+    }
+    final markers = {for (final day in counts.keys) day: {CalendarKind.session.group}};
+    if (address.view == PlannerView.month) {
+      return SingleChildScrollView(
+        child: CalendarMonthGrid(
+          month: address.day,
+          selectedDay: address.day,
+          today: today,
+          groupsByDay: markers,
+          onSelect: open,
+        ),
+      );
+    }
+    return Column(children: [
+      if (address.view == PlannerView.week)
+        CalendarWeekStrip(
+          weekStart: weekStart,
+          selectedDay: address.day,
+          today: today,
+          groupsByDay: markers,
+          countsByDay: counts,
+          onSelect: open,
+        ),
+      Expanded(
+        child: PlannerOverview(
+          month: false,
+          anchor: address.day,
+          today: today,
+          sessions: sessions,
+          dayOf: calendar.dateOf,
+          open: open,
+          details: details,
+        ),
+      ),
+    ]);
+  }
+
+  /// The draft's count of changes and its Publish, below the day's list.
+  Widget _publishBar(BuildContext context, int changes, VoidCallback onPublish) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(l10n.sessionPlannerDraftCount(changes), key: const ValueKey('planner-draft-count')),
+          ),
+          FilledButton(
+            key: deskPlannerPublishKey,
+            onPressed: onPublish,
+            child: Text(l10n.sessionPlannerPublish),
+          ),
+        ],
+      ),
     );
   }
 

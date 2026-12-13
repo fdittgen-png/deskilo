@@ -108,6 +108,15 @@ jobs:
               --sdkconfig "$dir/config/sdkconfig.h" --policy-seq 0 --out "$dir/update" | tee "$dir/update-size.txt"
           done
           rm -f "$key"
+      # #4466 -- each board's first install as the app flashes it: every image with its offset and SHA-256 in install.json
+      - name: Package each image for the app's own flasher
+        run: |
+          set -euo pipefail
+          cd firmware/till
+          for pair in build:lcdwiki_e32r40t_v1 build-ideaspark:ideaspark_st7789_v1 build-e32r28t:lcdwiki_e32r28t_v1; do
+            python3 tools/package_install.py --build "${pair%%:*}" --version "$(cat version.txt)" --commit "$GITHUB_SHA" \
+              --out "install/${pair##*:}"
+          done
       - name: Host tests of the screens in five languages
         run: IDF_PATH="$RUNNER_TEMP/esp-idf" bash firmware/till/test/host/run_ui.sh
       # #4761 -- each build's sdkconfig.h travels with its image: tools/till_flash.py reads the profile and the chip from it,
@@ -152,6 +161,7 @@ jobs:
             firmware/till/build-e32r28t/update/
             firmware/till/build-e32r28t/update-size.txt
             firmware/till/build-e32r28t/config/sdkconfig.h
+            firmware/till/install/
             firmware/till/third_party/
 
   # #4675 -- the Elecrow CrowPanel Advance 10.1 in (ESP32-P4): its image on the P4's own pinned ESP-IDF. Its components are
@@ -199,6 +209,8 @@ jobs:
             --commit "$GITHUB_SHA" --url-base https://updates.invalid/till --key "$key" --key-id deskilo-dev-ci \
             --sdkconfig build-crowpanel-p4/config/sdkconfig.h --policy-seq 0 --out build-crowpanel-p4/update | tee build-crowpanel-p4/update-size.txt
           rm -f "$key"
+          python3 tools/package_install.py --build build-crowpanel-p4 --version "$(cat version.txt)" --commit "$GITHUB_SHA" \
+            --out install/elecrow_p4_101_v1
       - name: Keep the image
         uses: actions/upload-artifact@v4
         with:
@@ -218,3 +230,4 @@ jobs:
             firmware/till/build-crowpanel-p4/update-size.txt
             firmware/till/build-crowpanel-p4/config/sdkconfig.h
             firmware/till/build-crowpanel-p4/dependencies.lock.esp32p4
+            firmware/till/install/

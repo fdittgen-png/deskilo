@@ -185,7 +185,7 @@ String demoInvoiceNumber(DateTime issued, int memberIndex) =>
     'F-${yearMonth(issued.year, issued.month)}${twoDigits(memberIndex)}';
 
 /// A monthly bill per member for every month of the history before last
-/// month (which the story issues), each paid a few days after issue.
+/// month (which the story issues), one still awaiting its second instalment.
 void seedDemoHistoryMoney(DemoMoney money, DateTime now) {
   final lastMonth = DateTime(now.year, now.month - 1);
   for (final (index, regular) in _regulars(now, '').indexed) {
@@ -231,8 +231,11 @@ void seedDemoHistoryMoney(DemoMoney money, DateTime now) {
           createdAt: issued,
         ),
       );
-      // Bruno pays late now and then; everybody pays in the end.
-      final late = regular.memberId == 'member-2' && month.month.isEven;
+      // Keep last month's unmatched transfer separate. The previous bill
+      // already has a confirmed instalment and is overdue on any demo date.
+      final partial = regular.memberId == 'member-2' && month == DateTime(now.year, now.month - 2);
+      final received = partial ? cents ~/ 2 : cents;
+      final late = !partial && regular.memberId == 'member-2' && month.month.isEven;
       final paidOn = issued.add(Duration(days: late ? 19 : 4));
       final ledgerId = 'demo-h-pay-${regular.memberId}-$period';
       money.ledger.add(
@@ -241,18 +244,18 @@ void seedDemoHistoryMoney(DemoMoney money, DateTime now) {
           memberId: regular.memberId,
           kind: LedgerKind.credit,
           category: LedgerCategory.payment,
-          amountCents: cents,
+          amountCents: received,
           description: 'Bank transfer',
           period: period,
           createdAt: paidOn,
           occurredOn: paidOn,
         ),
       );
-      money.usePayment(ledgerId, cents);
+      money.usePayment(ledgerId, received);
       money.invoiceMatchesStore[id] = InvoiceMatch(
         invoiceId: id,
-        paidCents: cents,
-        resolution: 'exact',
+        paidCents: received,
+        resolution: (partial ? MatchResolution.underAccepted : MatchResolution.exact).wire,
         paymentLedgerId: ledgerId,
         matchedAt: paidOn,
         byName: 'Ada Lindqvist',

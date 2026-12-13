@@ -7,8 +7,10 @@
 // the server reads quantities and prices exactly and works the amounts out when
 // the order is confirmed, so the editor shows none. Save draft and Confirm stand
 // in the bottom bar with what the last one answered above them; a stale save,
-// an incomplete order and a lost answer are each said, never swallowed. At the
-// desk the form keeps the reading width, centred.
+// an incomplete order and a lost answer are each said, never swallowed.
+// #4795 -- a long task (LongTaskPage), as the quote's editor: the form in its
+// column and, at the desk, what the lines come to beside it; on a phone that
+// summary follows the fields.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -18,19 +20,22 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/settings/active_settings.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
+import '../../../../core/ui/adaptive/long_task_page.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
-import '../../../../core/ui/kit/page_title.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_order.dart';
+import '../../domain/line_numbering.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/customer_order_providers.dart';
 import '../../providers/payment_term_profile_providers.dart' show paymentTermProfilesOnProvider;
 import '../orders/order_text.dart';
+import '../quotes/draft_lines_summary.dart';
 import '../standalone/document_composer.dart';
+import '../standalone/numbered_lines.dart';
 import 'money_view_data.dart';
 
 class CustomerOrderEditorScreen extends ConsumerStatefulWidget {
@@ -74,6 +79,8 @@ class _OrderForm extends ChangeNotifier {
     version = draft.draftVersion;
     revision = draft.revision;
     doc.replaceLines(draft.lines);
+    // #4996 -- the lines read in the order of their numbers; a line without one is numbered
+    if (doc.numberStep case final step?) doc.startNumbering(step);
   }
 
   /// The draft as the server takes it, or null before a customer is chosen; [namesTerms] while the business keeps
@@ -117,6 +124,12 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
 
   /// Saves the draft; true when the server kept it. Its line identities are read back so the next save keeps them.
   Future<bool> _save(String workspaceId) async {
+    // #4996 -- a refused line number is said under its field; nothing is sent while one stands
+    if (_form.doc.hasNumberProblem) {
+      _form.said = context.l10n.lineNumberFix;
+      return false;
+    }
+    _form.doc.sortByNumber();
     final input = _form.input(context, namesTerms: ref.read(paymentTermProfilesOnProvider));
     if (input == null) return false;
     final commands = ref.read(customerOrderCommandProvider);
@@ -136,6 +149,8 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           ..revision = value.revision;
         final read = await commands.read(workspaceId, value.orderId);
         _form.doc.takeLineIds(read?.draft?.lines ?? const <StandaloneLine>[]);
+        // the page's close now leads to the order it made
+        if (mounted) setState(() {});
         ref.invalidate(customerOrdersProvider(workspaceId));
         return true;
       case CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)):
@@ -183,6 +198,8 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // #4996 -- the lines are numbered by the business's step from the first frame
+    if (_form.doc.numberStep == null) _form.doc.startNumbering(lineNumberStep(ref.read(activeSettingsProvider)));
     final l10n = context.l10n;
     final id = MoneyViewData.gates(ref).workspace?.id;
     final read = id == null || _isNew || _form.loaded
@@ -205,20 +222,33 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     } else {
       body = _body(context, id, null);
     }
-    return Scaffold(
-      appBar: AppBar(
-        title: PageTitle(_isNew ? l10n.ordersNew : l10n.orderEditTitle),
-        leading: CloseButton(
-          key: const ValueKey('order-editor-close'),
-          onPressed: () => context.go(_form.orderId == null ? Routes.moneyOrders : Routes.moneyOrder(_form.orderId!)),
-        ),
+    // #4795 -- a long task: the form in its column, what the lines come to beside it at the desk
+    return LongTaskPage(
+      wideForm: true,
+      title: _isNew ? l10n.ordersNew : l10n.orderEditTitle,
+      closeKey: const ValueKey('order-editor-close'),
+      fallbackAddress: switch (_form.orderId) {
+        final orderId? => Routes.moneyOrder(orderId),
+        null => Routes.moneyOrders,
+      },
+      summary: ListenableBuilder(listenable: _form, builder: (context, _) => _summary()),
+      form: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: body),
+          if (id != null) ListenableBuilder(listenable: _form, builder: (context, _) => _actions(context, id)),
+        ],
       ),
-      bottomNavigationBar: id == null
-          ? null
-          : ListenableBuilder(listenable: _form, builder: (context, _) => _actions(context, id)),
-      body: body,
     );
   }
+
+  /// What the lines come to as entered, before VAT.
+  Widget _summary() => DraftLinesSummary(
+    draft: _form.doc,
+    keyPrefix: 'order',
+    note: context.l10n.orderAmountsOnConfirm,
+    noteKey: const ValueKey('order-amounts-on-confirm'),
+  );
 
   /// Save draft and Confirm, the main one last, under what the last action
   /// answered. Neither is offered before the order has a customer.
@@ -235,7 +265,6 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
             child: Text(said, key: const ValueKey('order-said')),
           ),
         BottomActionBar(
-          maxWidth: kReadingColumnWidth,
           actions: [
             OutlinedButton(
               key: const ValueKey('order-save-draft'),
@@ -264,42 +293,37 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     final customers = ref.watch(billingCustomersProvider(workspaceId)).value ?? const <BillingParty>[]; // empty-ok: no customer list means nothing to choose
     final today = ref.watch(businessDayProvider);
     final doc = _form.doc;
-    // At the desk the form keeps the reading width, centred; on a phone it fills the page.
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
-        child: ListView(
-          padding: AppSpacing.mdAll,
-          children: [
-            DocumentComposer(
-              key: const ValueKey('order-composer'),
-              workspaceId: workspaceId,
-              draft: doc,
-              words: DocumentComposerWords(
-                keyPrefix: 'order',
-                customerHint: l10n.quoteChooseCustomer,
-                startLabel: l10n.orderFieldOrderedOn,
-                startKey: 'order-ordered-on',
-                endLabel: l10n.orderFieldRequestedOn,
-                endKey: 'order-wanted-by',
-                referenceLabel: l10n.quoteFieldReference,
-                notesLabel: l10n.quoteFieldNotes,
-                noCustomers: l10n.orderNoCustomers,
-              ),
-              // #4642 -- an archived customer is offered for nothing new; the order's own stays named
-              customers: [
-                for (final c in customers)
-                  if (!c.archived || c.subjectId == doc.subject) (id: c.subjectId, name: c.displayName),
-              ],
-              startShown: doc.startOn(today),
-              endShown: doc.endDate,
-              locked: _form.busy,
-              onChanged: _form.changed,
-            ),
-            Text(l10n.orderAmountsOnConfirm, key: const ValueKey('order-amounts-on-confirm')),
+    // The long task's column holds the form; at the desk the summary stands beside it, below that after the fields.
+    return ListView(
+      padding: AppSpacing.mdAll,
+      children: [
+        DocumentComposer(
+          key: const ValueKey('order-composer'),
+          workspaceId: workspaceId,
+          draft: doc,
+          words: DocumentComposerWords(
+            keyPrefix: 'order',
+            customerHint: l10n.quoteChooseCustomer,
+            startLabel: l10n.orderFieldOrderedOn,
+            startKey: 'order-ordered-on',
+            endLabel: l10n.orderFieldRequestedOn,
+            endKey: 'order-wanted-by',
+            referenceLabel: l10n.quoteFieldReference,
+            notesLabel: l10n.quoteFieldNotes,
+            noCustomers: l10n.orderNoCustomers,
+          ),
+          // #4642 -- an archived customer is offered for nothing new; the order's own stays named
+          customers: [
+            for (final c in customers)
+              if (!c.archived || c.subjectId == doc.subject) (id: c.subjectId, name: c.displayName),
           ],
+          startShown: doc.startOn(today),
+          endShown: doc.endDate,
+          locked: _form.busy,
+          onChanged: _form.changed,
         ),
-      ),
+        if (!(LongTaskLayout.maybeOf(context)?.summaryBeside ?? false)) _summary(),
+      ],
     );
   }
 }

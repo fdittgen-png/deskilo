@@ -23,6 +23,7 @@ import '../../../features/reservations/domain/reservation.dart';
 import '../../../features/workspace/domain/member.dart';
 import '../data/demo_money.dart';
 import '../data/floor_plan_repository.dart';
+import '../data/money/demo_issuing.dart';
 import '../data/reservation_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_clock.dart';
@@ -223,31 +224,19 @@ void _money(
     ),
   ]);
   // The buyer each issued invoice names: the member's name and, for a
-  // customer the business manages, the address on its identity.
+  // customer the business manages, the address on its identity (#4833: the
+  // one definition every Demo space uses).
   money.invoiceQueries.buyers
-    ..of = (memberId) {
-      final m = _memberIn(workspaces, memberId);
-      final who = m != null && m.isManaged ? m.managedIdentity : null;
-      final address = who == null
-          ? ''
-          : [
-              who.street.trim(),
-              '${who.postalCode.trim()} ${who.city.trim()}'.trim(),
-            ].where((p) => p.isNotEmpty).join(', ');
-      return (name: workspaces.memberNames[memberId] ?? '', address: address);
-    }
+    ..of = demoMemberBuyer(workspaces)
     // As the server reads the buyer (invoice essentials): a business customer
     // needs a postal address.
     ..missing = (memberId) {
-      final m = _memberIn(workspaces, memberId);
+      final m = workspaces.memberOf(memberId);
       if (m == null || m.customerCapacity != 'business') return const [];
       final who = m.isManaged ? m.managedIdentity : PersonalInfo.empty;
       final noAddress = who.street.trim().isEmpty && who.city.trim().isEmpty;
       return noAddress ? const ['buyer_address'] : const [];
     };
+  // #4833 -- and what every document it issues comes from: its own row and the persona acting.
+  wireDemoParties(money, workspaces);
 }
-
-Member? _memberIn(FakeWorkspaceRepository workspaces, String memberId) => [
-  workspaces.myMember,
-  ...workspaces.otherMembers,
-].where((m) => m.id == memberId).firstOrNull;

@@ -12,6 +12,7 @@
   "@purchaseApprovalsEmpty": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"
   },
+  "purchaseApprovalsOwnWaiting": "{count, plural, one{{count} von Ihnen eingereichte Lieferantenrechnung wartet auf eine andere Genehmigung.} other{{count} von Ihnen eingereichte Lieferantenrechnungen warten auf eine andere Genehmigung.}}",
   "purchaseApprovalsRefused": "Die zu genehmigenden Lieferantenrechnungen konnten nicht gelesen werden.",
   "@purchaseApprovalsRefused": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"

@@ -28,6 +28,9 @@ class DeInvoiceMentions extends InvoiceMentionsContribution {
   String get legalFormsSource => 'Handelsgesetzbuch (e.K., OHG, KG), GmbH-Gesetz (GmbH, UG (haftungsbeschränkt)), Aktiengesetz (AG), Bürgerliches Gesetzbuch (GbR, e.V.)';
 
   @override
+  String get registrationExample => 'Amtsgericht Charlottenburg, HRB 123456';
+
+  @override
   List<LegalFormEntry> get legalForms => const [
     LegalFormEntry(code: 'ek', abbreviation: 'e.K.', name: 'Eingetragener Kaufmann'),
     LegalFormEntry(code: 'gmbh', abbreviation: 'GmbH', name: 'Gesellschaft mit beschränkter Haftung', takesCapital: true),

@@ -53,6 +53,8 @@
   "masterDataSessionRoomsDesc": "Las salas de las sesiones.",
   "masterDataSessionPractitionersDesc": "Quién imparte las sesiones.",
   "sessionRoomNameTaken": "Otra sala en uso ya tiene este nombre.",
+  "sessionPractitionerNameTaken": "Otro profesional en activo ya tiene este nombre.",
+  "sessionPractitionerMemberTaken": "Este miembro ya es profesional del estudio.",
   "sessionHoursWeekly": "Horario semanal",
   "sessionHoursNone": "Aún no hay horario semanal.",
   "sessionHoursAdd": "Añadir horario",
@@ -142,7 +144,7 @@
   "sessionTimetableSaved": "{count, plural, =0{Guardado: ninguna sesión en las próximas semanas.} one{Guardado: 1 sesión para las próximas semanas.} other{Guardado: {count} sesiones para las próximas semanas.}}",
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Las sesiones se crean con 1 semana de antelación} other{Las sesiones se crean con {weeks} semanas de antelación}}",
   "sessionTimetableWeeksLabel": "Semanas de antelación",
-  "sessionTimetableWeeksRange": "De 1 a 52 semanas.",
+  "sessionTimetableWeeksRange": "De {min} a {max} semanas.",
   "sessionTimetableChooseService": "Elija una clase.",
   "sessionTimetableChoosePractitioner": "Elija un profesional.",
   "sessionTimetableChooseRoom": "Elija una sala.",
@@ -256,6 +258,8 @@
     "description": "#3632 the booking page"
   },
   "sessionBookingWaitingAt": "{position, plural, one{En la lista de espera, número {position}} other{En la lista de espera, número {position}}}",
+  "sessionBookingWaitingUnnumbered": "En la lista de espera",
+  "sessionBookingJoinedUnnumbered": "Está en la lista de espera. Se le avisará si se libera una plaza.",
   "@sessionBookingWaitingAt": {
     "description": "#3632 the booking page",
     "placeholders": {
@@ -373,7 +377,7 @@
   "sessionPlannerConflictNothing": "No se aplicó nada del borrador; se conserva tal cual.",
   "sessionPlannerRemoveChange": "Quitar este cambio",
   "sessionPlannerBackToDraft": "Volver al borrador",
-  "sessionPlannerDraftEmpty": "Nada planificado todavía. Haga clic en un hueco libre, arrastre una clase o pulse N.",
+  "sessionPlannerDraftEmpty": "Ningún cambio en el borrador. Haga clic en un hueco libre, arrastre una clase o pulse N.",
   "sessionPlannerChangeNew": "Nuevo: {service}, {day} {time}",
   "sessionPlannerChangeEntry": "Cambiado: {service}, {day} {time}",
   "sessionPlannerChangeMoved": "{service} del {date}: al {day} {time}",
@@ -450,5 +454,8 @@
   "sessionTimetableAddShort": "Añadir",
   "sessionTimetableAddOn": "Añadir una clase el {day}",
   "sessionPlannerKeptTitle": "Fechas reservadas sin cambios",
-  "sessionPlannerKeptBody": "Alguien reservó estas fechas, así que conservan su hora, su sala y su profesional anteriores. Cámbielas una a una si también deben cambiar."
+  "sessionPlannerKeptBody": "Alguien reservó estas fechas, así que conservan su hora, su sala y su profesional anteriores. Cámbielas una a una si también deben cambiar.",
+  "sessionPlannerPublishedCount": "{count, plural, =0{Ninguna clase publicada en estos días} one{1 clase publicada en estos días} other{{count} clases publicadas en estos días}}",
+  "sessionPlannerAllColumns": "Todos",
+  "sessionResourceChanged": "Otra persona lo cambió mientras tanto; no se guardó nada. Ciérrelo y vuelva a abrirlo para ver lo que contiene ahora."
 }

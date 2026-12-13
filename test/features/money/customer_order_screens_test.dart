@@ -145,7 +145,11 @@ Future<void> _more(WidgetTester tester, String key) async {
 }
 
 /// [key] among the buttons of the page's bottom bar.
-Finder _inBar(String key) => find.descendant(of: find.byType(BottomActionBar), matching: find.byKey(ValueKey(key)));
+/// [key] among the page's actions: the bottom bar's on a phone, the page bar's main action at the desk (#4795).
+Finder _inBar(String key) => find.descendant(
+  of: find.byWidgetPredicate((w) => w is BottomActionBar || w is AppBar),
+  matching: find.byKey(ValueKey(key)),
+);
 
 void main() {
   testWidgets('the list shows each order with its number, state and the amount its confirmed revision froze', (
@@ -161,13 +165,13 @@ void main() {
     expect(find.textContaining('345'), findsWidgets);
   });
 
-  testWidgets('on a phone an order is a card; a draft without a number is named by its customer', (tester) async {
+  testWidgets('on a phone an order is a card; a draft is named by its number and its customer', (tester) async {
     await _open(tester, const CustomerOrdersScreen(), size: const Size(390, 844));
     final confirmed = find.byKey(const ValueKey('order-row-order-1'));
     final draft = find.byKey(const ValueKey('order-row-order-2'));
     expect(find.descendant(of: confirmed, matching: find.textContaining('ORD-2026-0001')), findsOneWidget);
     expect(find.descendant(of: confirmed, matching: find.textContaining('345')), findsOneWidget);
-    expect(find.descendant(of: draft, matching: find.text('Atelier Lumi')), findsOneWidget);
+    expect(find.descendant(of: draft, matching: find.textContaining(RegExp(r'^ORD-\S+ · Atelier Lumi$'))), findsOneWidget);
   });
 
   testWidgets('a row opens its order', (tester) async {
@@ -242,15 +246,17 @@ void main() {
     expect(find.byKey(const ValueKey('order-cancel-reason')), findsOneWidget);
   });
 
-  testWidgets('a draft is confirmed from its page and takes the next order number', (tester) async {
+  testWidgets('a draft is confirmed from its page and keeps the number it was created with (#4996)', (tester) async {
     final setup = await _open(tester, const CustomerOrderScreen(orderId: 'order-2'));
-    expect(find.text(_en.orderDocName), findsOneWidget);
+    final before = await setup.orders.orderById(setup.workspaceId, 'order-2');
+    expect(before.reference, startsWith('ORD-'));
+    expect(find.text(_en.orderPageTitle(before.reference!)), findsOneWidget);
     expect(find.byKey(const ValueKey('order-amounts-on-confirm')), findsOneWidget);
     await tester.tap(_inBar('order-confirm'));
     await _settle(tester);
     final after = await setup.orders.orderById(setup.workspaceId, 'order-2');
     expect(after.status, OrderStatus.confirmed);
-    expect(after.reference, startsWith('ORD-'));
+    expect(after.reference, before.reference);
   });
 
   testWidgets('a refused confirmation is said and nothing changes', (tester) async {

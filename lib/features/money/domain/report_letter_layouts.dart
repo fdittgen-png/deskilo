@@ -60,6 +60,7 @@ class LetterStrings {
     this.paidSoFar = 'Paid so far',
     this.credited = 'Credited',
     this.remaining = 'Remaining to pay',
+    this.statusNet = 'Net',
   });
 
   final String invoice, proforma, statement, agreement, payments, usage, status,
@@ -71,7 +72,9 @@ class LetterStrings {
       // #4623 — the order confirmation
       order, orderedOn, wantedBy, fromQuote,
       // #4892 — what an invoice still owes once something was paid or credited
-      invoiceTotal, paidSoFar, credited, remaining;
+      invoiceTotal, paidSoFar, credited, remaining,
+      // the status report's net figure, never a balance due
+      statusNet;
 }
 
 /// The kinds a person receives — the ones the standard binds.
@@ -171,7 +174,7 @@ String defaultLetterLayoutXml(String kindId, LetterStrings s,
       <col w="18%" align="right"/>
       <row bold="true"><cell>$description</cell><cell>$colQty</cell><cell>$colUnit</cell><cell>$colTotal</cell></row>
       {% for line in lines %}
-      <row><cell>{{ line.label }}{% if line.track_ids != nil and line.track_ids != "" %} ({{ line.track_ids }}){% endif %}</cell><cell>{{ line.qty }}</cell><cell>{{ line.unit_price }}</cell><cell>{{ line.amount }}</cell></row>
+      <row><cell>{% if line.no != nil and line.no != "" %}{{ line.no }} {% endif %}{{ line.label }}{% if line.track_ids != nil and line.track_ids != "" %} ({{ line.track_ids }}){% endif %}</cell><cell>{{ line.qty }}</cell><cell>{{ line.unit_price }}</cell><cell>{{ line.amount }}</cell></row>
       {% endfor %}
     </table>''';
   const simpleLines = '''
@@ -269,7 +272,7 @@ $simpleLines
     <rule/>
     <table>
       <col w="70%"/><col w="30%" align="right"/>
-      <row bold="true"><cell>$balance</cell><cell>{{ status_net }}</cell></row>
+      <row bold="true"><cell>${_esc(s.statusNet)}</cell><cell>{{ status_net }}</cell></row>
     </table>
     <spacer size="4mm"/>
     <table>

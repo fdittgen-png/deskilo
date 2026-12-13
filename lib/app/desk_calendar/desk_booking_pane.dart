@@ -284,6 +284,8 @@ class _DeskBookingPaneState extends ConsumerState<DeskBookingPane> {
           runSpacing: AppSpacing.sm,
           children: row,
         ),
+        // #4814 -- a place is never moved by cancel + rebook (#4972): where the time is changed, the pane says so
+        if (offered.editable) const ReservationPlaceChangeNote(key: ValueKey('desk-pane-place-change-note')),
         const SizedBox(height: AppSpacing.md),
       ],
     ];

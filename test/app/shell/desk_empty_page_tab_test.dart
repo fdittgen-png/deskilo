@@ -59,7 +59,8 @@ Future<({List<String> stops, bool cycled})> _walk(
 
 void main() {
   // The first and the last entry of the navigation (a rail below the
-  // large window class) and a control of the top bar.
+  // large window class) and a control of the top bar (#4936: the inbox,
+  // which keeps one form; the search is a field where the bar holds it).
   const railStops = [
     'rail-back-to-me',
     'rail-drawer-settings',
@@ -68,7 +69,7 @@ void main() {
   const sidebarStops = [
     'drawer-back-to-me',
     'drawer-settings',
-    'shell-search-button',
+    'shell-events-bell',
   ];
 
   for (final width in const [1024.0, 1440.0, 1920.0]) {

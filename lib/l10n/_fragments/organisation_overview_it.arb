@@ -12,5 +12,6 @@
   "organisationOverviewIncomplete": "Incompleto: {houses} non conteggiate",
   "organisationOverviewOneHouse": "Lei è membro di una sola casa di questa organizzazione: non ce n’è un’altra da affiancare.",
   "organisationOverviewNone": "Nessuna casa di questa organizzazione da mostrare.",
-  "organisationOverviewCardLine": "{label}: {amount}"
+  "organisationOverviewCardLine": "{label}: {amount}",
+  "organisationOverviewUnknown": "sconosciuto"
 }

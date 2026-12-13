@@ -84,7 +84,7 @@ class DemoDrawerDay {
 
   /// #4867 -- the day's sales by tax rate, the highest rate first.
   List<DayRate> _rates(List<DemoDrawerSession> sessions) {
-    final by = <int, ({int gross, int tax})>{};
+    final by = <num, ({int gross, int tax})>{};
     for (final s in sessions) {
       for (final e in s.byRate.entries) {
         final r = by[e.key];
