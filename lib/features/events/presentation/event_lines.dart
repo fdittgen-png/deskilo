@@ -11,6 +11,7 @@ import '../domain/event_decision.dart';
 import '../domain/event_payload_from_json.dart';
 import '../domain/party_roles_from_json.dart';
 import '../domain/payment_terms_change_from_json.dart';
+import '../domain/session_notice_from_json.dart';
 import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
 import 'event_labels.dart';
@@ -311,7 +312,7 @@ String _otherLine(
   EventType.sessionBooked => l10n.eventSessionBooked,
   EventType.sessionReminder => l10n.eventSessionReminder,
   EventType.sessionPlaceOffered => l10n.eventSessionPlaceOffered,
-  EventType.sessionCalledOff => event.noticePaidBack
+  EventType.sessionCalledOff => noticePaidBackOf(event)
       ? '${l10n.eventSessionCalledOff} · ${l10n.eventSessionPaidBack}'
       : l10n.eventSessionCalledOff,
   _ => _noticeOrFallbackLine(l10n, event, actor),

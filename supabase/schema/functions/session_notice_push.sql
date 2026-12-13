@@ -35,7 +35,10 @@ begin
     values (v_d.workspace_id, v_d.id, v_attempt, 'queued', v_request);
     update public.session_notice_deliveries set state = 'queued', attempts = v_attempt, next_attempt_at = null
      where id = v_d.id;
-  exception when others then
+  -- the request could not be queued: pg_net missing or refusing it (any other failure fails the minute's run, which
+  -- leaves every notice as it was for the next one)
+  exception when undefined_function or invalid_schema_name or raise_exception or invalid_parameter_value
+                 or insufficient_privilege then
     insert into public.session_notice_attempts (workspace_id, delivery_id, attempt, outcome, detail)
     values (v_d.workspace_id, v_d.id, v_attempt, 'failed', 'the push request could not be queued');
     update public.session_notice_deliveries

@@ -23,7 +23,8 @@ begin
     select r.status_code, r.timed_out, r.content into v_resp from net._http_response r where r.id = v_a.net_request_id;
     v_json := null;
     if not found then
-      continue when v_a.at > now() - interval '1 hour';
+      -- pg_net keeps an answer for six hours; one not there after an hour will not come
+      continue when v_a.at > now() - make_interval(hours => 1);
       v_outcome := 'unknown';
       v_detail := 'the push queue gave no answer within an hour; not sent again';
     elsif coalesce(v_resp.timed_out, false) or v_resp.status_code is null then
@@ -32,7 +33,7 @@ begin
     elsif v_resp.status_code between 200 and 299 then
       begin
         v_json := v_resp.content::jsonb;
-      exception when others then
+      exception when invalid_text_representation then
         v_json := null;
       end;
       if coalesce((v_json ->> 'sent')::int, 0) > 0 then

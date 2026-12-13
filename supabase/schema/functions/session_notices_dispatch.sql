@@ -40,7 +40,7 @@ begin
       join public.sessions s on s.workspace_id = b.workspace_id and s.id = b.session_id
      cross join lateral (select (public.setting_value(b.workspace_id, 'sessions.reminder_lead_minutes') #>> '{}')::int as lead) l
      where b.state = 'booked' and s.state = 'scheduled'
-       and s.starts_at > now() and s.starts_at <= now() + interval '7 days'
+       and s.starts_at > now()
        and l.lead > 0 and s.starts_at - make_interval(mins => l.lead) <= now()
        and b.created_datetime < s.starts_at - make_interval(mins => l.lead)
        and not exists (select 1 from public.session_notices n
