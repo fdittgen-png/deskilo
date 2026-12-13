@@ -132,6 +132,9 @@ class ProjectEditorState {
   DateTime? end;
   TimeOfDay? at;
   String? project, supplier, customer;
+
+  /// A project's service category, picked: its id and its label.
+  ({String id, String label})? category;
   ProjectDurationUnit unit = ProjectDurationUnit.hours;
 
   ProjectKind get kind => request.kind;
@@ -183,7 +186,9 @@ class ProjectEditorState {
 
     check(ProjectField.label);
     if (kind == ProjectKind.project) {
-      check(ProjectField.category);
+      if (category == null) {
+        errors[ProjectField.category] = l10n.projectsChooseCategory;
+      }
       if (customer == null) {
         errors[ProjectField.customer] = l10n.projectsChooseCustomer;
       }
@@ -214,7 +219,8 @@ class ProjectEditorState {
     return ProjectDraft(
       id: request.id,
       title: fields.text(ProjectField.label),
-      category: fields.text(ProjectField.category),
+      category: category!.label,
+      categoryId: category!.id,
       customer: customer,
       starts: day,
       ends: projectUntil(day, n, unit, end),

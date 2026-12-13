@@ -29,6 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #4971: 1156 restates counter_offline_sync_v1 from its snapshot (supabase/schema/functions, pg_get_functiondef of the
+  // replayed schema), which carries 0957's per-device source and 0965's line prices; against that body the one line that
+  // changes is the cash tender naming the cash given (`'cash_given_minor', v_given`). pgTAP 754 asserts it.
+  'counter_offline_sync_v1@1156',
   // #4881: 1149 restates respond_to_event from pg_get_functiondef on the dev project (10 Dec), carrying every anchored
   // patch since 0101 (0742's codes, 0800, 0803's and 0804's reading rules, 0813); a line diff of the live body against
   // 1149's is the subject's say limited to another's act (v_subject_decides) and three refusals naming DKN01, nothing

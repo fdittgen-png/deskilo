@@ -41,9 +41,8 @@
   "projectsUnitWeeks": "Wochen",
   "projectsUnitMonths": "Monate",
   "projectsFieldDuration": "Dauer (optional)",
-  "projectsDate": "Datum · {date}",
-  "projectsEnd": "Ende · {date}",
-  "projectsEndOptional": "Ende · optional (die Dauer hat Vorrang)",
+  "projectsFieldEnd": "Ende",
+  "projectsEndHelper": "Optional: eine angegebene Dauer hat Vorrang.",
   "projectsFieldMinutes": "Minuten",
   "projectsShowOnCalendar": "Im Kalender zeigen (optional)",
   "projectsChooseStart": "Startzeit wählen",
@@ -60,5 +59,7 @@
   "projectsAmount": "Verwenden Sie einen positiven Betrag mit höchstens zwei Nachkommastellen",
   "projectsChooseCustomer": "Wählen Sie einen Kunden",
   "projectsChooseProject": "Wählen Sie ein Projekt",
-  "projectsChooseSupplier": "Wählen Sie einen Lieferanten"
+  "projectsChooseSupplier": "Wählen Sie einen Lieferanten",
+  "projectsChooseCategory": "Wählen Sie eine Kategorie",
+  "projectsCategoryNotListed": "{category} · keine Kategorie"
 }

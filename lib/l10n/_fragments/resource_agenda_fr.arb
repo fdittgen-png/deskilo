@@ -1,0 +1,9 @@
+{
+  "@@locale": "fr",
+  "resourceAgendaOpen": "Réservations des ressources",
+  "resourceAgendaOpenWide": "Réservations et cours",
+  "resourceAgendaTitle": "Agenda des ressources · {day}",
+  "resourceAgendaResource": "Place ou salle de cours",
+  "resourceAgendaAll": "Toutes les ressources",
+  "resourceAgendaPartial": "Certaines ressources n'ont pas pu être chargées. La disponibilité est incomplète."
+}

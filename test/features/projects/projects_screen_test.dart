@@ -6,6 +6,7 @@
 // drafts, remove it, open its invoice or bill — the server's decision, a
 // refusal said instead of shown as done. The projects button names a day's
 // scheduled entries and stays away from a person who does not issue invoices.
+// A category kept from before that names no service category is marked so.
 import 'package:deskilo/core/ui/async_read_body.dart';
 import 'package:deskilo/features/projects/presentation/project_button.dart';
 import 'package:deskilo/features/projects/presentation/projects_screen.dart';
@@ -53,6 +54,24 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('projects-all')));
     await settle(tester);
     expect(find.byKey(const ValueKey('project-p-1')), findsOneWidget);
+  });
+
+  testWidgets('a category kept from before that names no service category '
+      'shows as not a category', (tester) async {
+    final door = FakeProjectDoor(
+      projects: [project(category: 'Mentoring', categoryId: null)],
+    );
+    await pumpProjects(tester, _screen, door);
+    final shown = en.projectsCategoryNotListed('Mentoring');
+    expect(
+      find.text(en.projectsListLine(shown, 'Atelier Lumi', '2026-11-01', '…')),
+      findsOneWidget,
+    );
+    await _openProject(tester);
+    expect(
+      find.text(en.projectsHeaderLine('Atelier Lumi', shown, '2026-11-01', '…')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a failed read says so, and Try again reads again', (

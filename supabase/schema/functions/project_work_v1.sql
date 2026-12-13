@@ -4,7 +4,7 @@ CREATE OR REPLACE FUNCTION public.project_work_v1(w uuid, op text, data jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO 'public', 'pg_temp'
+ SET search_path TO 'public'
 AS $function$
 declare
  p public.freelance_projects;
@@ -24,8 +24,8 @@ begin
       else to_jsonb(b)-'bill'-'cost'-'supplier' end order by day desc,at_time),'[]') from public.project_entries b where workspace_id=w and (b.supplier is null or public.has_permission(w,'managePurchases'))));
  elsif op='create' then
   perform public.standalone_invoice_subject(w,(data->>'customer')::uuid);
-  insert into public.freelance_projects values(key_id,w,(data->>'customer')::uuid,data->>'title',data->>'category',
-   (data->>'starts')::date,(data->>'ends')::date,(data->>'hours')::numeric,(data->>'budget')::numeric);
+  insert into public.freelance_projects(id,workspace_id,customer,title,category,starts,ends,hours,budget,category_id) values(key_id,w,(data->>'customer')::uuid,data->>'title',data->>'category',
+   (data->>'starts')::date,(data->>'ends')::date,(data->>'hours')::numeric,(data->>'budget')::numeric,nullif(data->>'category_id','')::uuid);
   return '{}';
  end if;
  select * into strict p from public.freelance_projects where workspace_id=w and id=(data->>'project')::uuid for update;

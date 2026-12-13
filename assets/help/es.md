@@ -6988,6 +6988,27 @@ Factura un mes a un miembro.
 
 **Véase también:** [Asistente de cierre mensual](help:user.invoicing.wizard)
 
+### Agrupar un proyecto en una categoría de servicios
+
+**Público:** Propietario · Administrador/a de facturación
+
+Clasifica un proyecto de cliente en una de sus categorías de servicios, para que proyectos y servicios se agrupen igual.
+
+**Pasos**
+
+1. Abra [Proyectos](app:/projects) y toque **Nuevo proyecto**.
+2. Elija la **Categoría** entre sus categorías de servicios, luego el cliente y las fechas.
+3. Toque **Guardar**.
+
+**Conviene saber**
+
+- La lista es la suya: abra **Ajustes**, luego **Datos maestros**, luego **Categorías de servicios** para añadir o renombrar una. Un nuevo nombre aparece en todos los proyectos agrupados en ella.
+- Una categoría retirada no se ofrece para un proyecto nuevo.
+- Un proyecto creado antes de elegir categorías conserva las palabras que se le dieron. Cuando esas palabras son el nombre de una de sus categorías, el proyecto se agrupa en ella; si no, muestra sus palabras seguidas de «no es una categoría».
+- Si las categorías no se pueden leer, el selector lo indica y el proyecto no se puede guardar hasta que se lean.
+
+**Véase también:** [Emitir una factura](help:user.invoicing.new-invoice)
+
 ### Seguir una factura
 
 **Público:** Propietario · Administrador/a de facturación

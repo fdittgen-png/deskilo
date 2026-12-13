@@ -41583,9 +41583,22 @@
   "@projectsButton": {
     "description": "Projects button on the calendar and the quotes list; opens the freelance projects."
   },
+  "projectsCategoryNotListed": "{category} · not a category",
+  "@projectsCategoryNotListed": {
+    "description": "A project whose category text, kept from before, names none of the service categories.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "projectsChangeRefused": "Could not confirm changes. Check dates, permissions and rates, then refresh.",
   "@projectsChangeRefused": {
     "description": "Shown when a project change was not confirmed by the server."
+  },
+  "projectsChooseCategory": "Select a category",
+  "@projectsChooseCategory": {
+    "description": "Shown under the category picker of a project when none is chosen."
   },
   "projectsChooseCustomer": "Select a customer",
   "@projectsChooseCustomer": {
@@ -41615,31 +41628,13 @@
   "@projectsCreateDraft": {
     "description": "Button that makes the draft document of a project entry."
   },
-  "projectsDate": "Date · {date}",
-  "@projectsDate": {
-    "description": "Button showing and changing the day of a project or an entry.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "projectsDraftUnavailable": "Draft unavailable. Check issued invoices.",
   "@projectsDraftUnavailable": {
     "description": "Shown when the draft of a project entry could not be opened."
   },
-  "projectsEnd": "End · {date}",
-  "@projectsEnd": {
-    "description": "Button showing and changing the last day of a project.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "projectsEndOptional": "End · optional (duration takes priority)",
-  "@projectsEndOptional": {
-    "description": "Button choosing a project's last day while none is chosen."
+  "projectsEndHelper": "Optional: a duration, when given, takes priority.",
+  "@projectsEndHelper": {
+    "description": "Line under a project's last-day field: the field is optional and a duration wins over it."
   },
   "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nNet sale {sale} · Gross cost {cost}",
   "@projectsEntryLine": {
@@ -41696,6 +41691,10 @@
   "projectsFieldDurationUnit": "Duration unit",
   "@projectsFieldDurationUnit": {
     "description": "Label of the picker of the unit a project's length is given in."
+  },
+  "projectsFieldEnd": "End",
+  "@projectsFieldEnd": {
+    "description": "Label of a project's last-day field."
   },
   "projectsFieldMinutes": "Minutes",
   "@projectsFieldMinutes": {
@@ -47317,6 +47316,14 @@
   "@reserveLegendTooltip": {
     "description": "#3068 Reserve hub: the button in the view controls that opens the seat legend"
   },
+  "reserveLocateFailed": "The plan could not be loaded to show this place. Try again.",
+  "@reserveLocateFailed": {
+    "description": "Shown when the plan could not be read to show the place a \"show on plan\" jump names."
+  },
+  "reserveLocateNotOnPlan": "This place is no longer on the plan, so it cannot be shown.",
+  "@reserveLocateNotOnPlan": {
+    "description": "Shown when a \"show on plan\" jump names a place the plan no longer holds."
+  },
   "reserveMeetingRoom": "Meeting room",
   "@reserveMeetingRoom": {
     "description": "#2631 resource_reserve: reserveMeetingRoom"
@@ -47387,6 +47394,35 @@
   "reserveWeekView": "Week",
   "@reserveWeekView": {
     "description": "Reserve hub view segment paging one day timeline per day, synced with the date strip (#208)"
+  },
+  "resourceAgendaAll": "All resources",
+  "@resourceAgendaAll": {
+    "description": "Dropdown entry of the resource agenda that shows every place and room."
+  },
+  "resourceAgendaOpen": "Resource reservations",
+  "@resourceAgendaOpen": {
+    "description": "Tooltip of the icon button that opens the day's resource agenda (reservations and classes of every place and room)."
+  },
+  "resourceAgendaOpenWide": "Reservations & classes",
+  "@resourceAgendaOpenWide": {
+    "description": "Label of the button that opens the day's resource agenda."
+  },
+  "resourceAgendaPartial": "Some resources could not be loaded. Availability is incomplete.",
+  "@resourceAgendaPartial": {
+    "description": "Shown in the resource agenda when one of its reads failed, so what it lists is incomplete."
+  },
+  "resourceAgendaResource": "Place or class room",
+  "@resourceAgendaResource": {
+    "description": "Label of the dropdown choosing the place or class room the resource agenda shows."
+  },
+  "resourceAgendaTitle": "Resource agenda · {day}",
+  "@resourceAgendaTitle": {
+    "description": "Heading of the resource agenda sheet; {day} is the day, already formatted.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "retentionClassBooks": "Books",
   "@retentionClassBooks": {
@@ -48802,6 +48838,10 @@
   "serviceCategoriesEmpty": "No category yet.",
   "@serviceCategoriesEmpty": {
     "description": "#4529 service categories: serviceCategoriesEmpty"
+  },
+  "serviceCategoriesReadFailed": "The service categories could not be read.",
+  "@serviceCategoriesReadFailed": {
+    "description": "service categories: shown under a category picker when the categories could not be read"
   },
   "serviceCategoriesSubtitle": "The categories the services are listed under",
   "@serviceCategoriesSubtitle": {

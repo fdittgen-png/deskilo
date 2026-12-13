@@ -2325,8 +2325,12 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       final config = DemoStockConfigCommands(ws);
       final ledger = DemoStockLedger(ws, config);
       final stock = await DemoTillStock(ledger, DemoItemGroups(ws, config, () => DateTime(2026, 11, 28))).stockOnKeys(ws);
+      // #4812: over the places that hold stock -- the mugs on the road to the branch are on no shelf yet
+      final places = await ledger.placeConfigs();
       var mugs = ExactQuantity.zero;
       for (final row in await ledger.onHand(itemId: 'demo-item-mugs')) {
+        final place = places[row.locationId];
+        if (place != null && (place.virtual || place.inTransit)) continue;
         mugs = mugs + row.quantity;
       }
       return stock.keys.single == 'demo-item-mugs' && stock['demo-item-mugs'] == mugs.text;

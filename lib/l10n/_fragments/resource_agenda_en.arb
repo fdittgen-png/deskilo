@@ -1,0 +1,32 @@
+{
+  "@@locale": "en",
+  "resourceAgendaOpen": "Resource reservations",
+  "@resourceAgendaOpen": {
+    "description": "Tooltip of the icon button that opens the day's resource agenda (reservations and classes of every place and room)."
+  },
+  "resourceAgendaOpenWide": "Reservations & classes",
+  "@resourceAgendaOpenWide": {
+    "description": "Label of the button that opens the day's resource agenda."
+  },
+  "resourceAgendaTitle": "Resource agenda · {day}",
+  "@resourceAgendaTitle": {
+    "description": "Heading of the resource agenda sheet; {day} is the day, already formatted.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "resourceAgendaResource": "Place or class room",
+  "@resourceAgendaResource": {
+    "description": "Label of the dropdown choosing the place or class room the resource agenda shows."
+  },
+  "resourceAgendaAll": "All resources",
+  "@resourceAgendaAll": {
+    "description": "Dropdown entry of the resource agenda that shows every place and room."
+  },
+  "resourceAgendaPartial": "Some resources could not be loaded. Availability is incomplete.",
+  "@resourceAgendaPartial": {
+    "description": "Shown in the resource agenda when one of its reads failed, so what it lists is incomplete."
+  }
+}

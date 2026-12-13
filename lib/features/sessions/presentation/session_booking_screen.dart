@@ -16,6 +16,7 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
@@ -55,7 +56,7 @@ class SessionBookingScreen extends ConsumerWidget {
             key: const ValueKey('session-booking-calendar'),
             icon: const Icon(Icons.calendar_today_outlined),
             tooltip: l10n.sessionBookingTitle,
-            onPressed: () => context.go('/calendar'),
+            onPressed: () => context.go(Routes.calendar),
           ),
           const SessionHoldingsButton(),
           HelpDot(l10n.sessionBookingTitle, anchor: HelpAnchor.sessionBooking),
@@ -186,7 +187,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
               ?teachers[s.practitionerId],
             ].join(' '),
             // a class has no page of its own: its act is in its row
-            onOpen: (s) => context.go('/calendar?day=${dateOf(s).toIso8601String().split('T').first}&board=sessions'),
+            onOpen: (s) => context.go(Routes.calendarSessionsOn(dateOf(s))),
             empty: Text(l10n.sessionBookingNone, key: const ValueKey('session-booking-none')),
             cardBuilder: (context, s) => _SessionTile(
               session: s,

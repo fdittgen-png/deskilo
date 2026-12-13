@@ -58,11 +58,10 @@ insert into public.stock_balances (workspace_id, item_id, location_id, quantity)
   (pg_temp.u(101), pg_temp.u(901), (select id from public.stock_locations where workspace_id = pg_temp.u(101) and kind = 'loss'), 3),
   (pg_temp.u(101), pg_temp.u(902), pg_temp.u(401), 9);
 
-insert into public.stock_locations (id, workspace_id, kind, code, name) values
-  (pg_temp.u(403), pg_temp.u(101), 'in_transit', 'TRANSIT-4812', 'In transit');
+-- the business's own in-transit place (one per business: found, or made the first time)
 insert into public.stock_balances (workspace_id, item_id, location_id, quantity) values
-  (pg_temp.u(101), pg_temp.u(901), pg_temp.u(403), 6),
-  (pg_temp.u(101), pg_temp.u(903), pg_temp.u(403), 4);
+  (pg_temp.u(101), pg_temp.u(901), public.stock_transit_place(pg_temp.u(101)), 6),
+  (pg_temp.u(101), pg_temp.u(903), public.stock_transit_place(pg_temp.u(101)), 4);
 
 select is(pg_temp.qty(pg_temp.stock(2, 101), 901)::numeric, 12::numeric,
           'the shelves count (7 + 5), the road (6) and the loss (3) do not');

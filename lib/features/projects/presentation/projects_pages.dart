@@ -17,7 +17,7 @@ const projectsPage = PageSpec<ProjectsScreen>(
 );
 
 /// The invoice editor over the sales draft a project entry made.
-final projectDraftPage = PageSpec<Map<String, dynamic>>(
+final projectDraftPage = PageSpec<Map<String, Object?>>(
   '/projects/draft',
   (draft) => StandaloneInvoiceScreen(projectDraft: draft),
   fallback: '/',

@@ -6988,6 +6988,27 @@ You invoice a member for a month.
 
 **See also:** [Month-close wizard](help:user.invoicing.wizard)
 
+### Group a project under a service category
+
+**Audience:** Owner · Billing administrator
+
+You file a customer project under one of your service categories, so projects and services are grouped the same way.
+
+**Steps**
+
+1. Open [Projects](app:/projects) and tap **New project**.
+2. Pick the **Category** among your service categories, then the customer and the dates.
+3. Tap **Save**.
+
+**Good to know**
+
+- The list is your own: open **Settings**, then **Master data**, then **Service categories** to add or rename one. A rename shows on every project grouped under it.
+- A retired category is not offered for a new project.
+- A project created before categories were picked keeps the words it was given. When those words are the name of one of your categories, the project is grouped under it; otherwise the project shows its words followed by "not a category".
+- If the categories cannot be read, the picker says so and the project cannot be saved until they are read.
+
+**See also:** [Issue an invoice](help:user.invoicing.new-invoice)
+
 ### Follow one invoice
 
 **Audience:** Owner · Billing administrator

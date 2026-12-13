@@ -4,7 +4,10 @@
 // project with its customer and limits (then open), an entry on the open
 // project, and a scheduled event turned into time under the event's id. A
 // field that breaks a rule says so under itself and nothing is sent; a
-// refusal of the server keeps the sheet open with what was typed.
+// refusal of the server keeps the sheet open with what was typed. The category
+// is picked from the business's service categories; a failed read says so.
+import 'package:deskilo/features/money/domain/service_category.dart';
+import 'package:deskilo/features/money/providers/service_category_providers.dart';
 import 'package:deskilo/features/projects/presentation/projects_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -41,12 +44,13 @@ void main() {
     await _tap(tester, 'projects-new');
 
     await _tap(tester, 'project-editor-save');
-    expect(find.text(en.projectsRequired), findsNWidgets(2));
+    expect(find.text(en.projectsRequired), findsOneWidget);
+    expect(find.text(en.projectsChooseCategory), findsOneWidget);
     expect(find.text(en.projectsChooseCustomer), findsOneWidget);
     expect(door.callsOf('create'), isEmpty);
 
     await _type(tester, 'label', 'Website');
-    await _type(tester, 'category', 'Design');
+    await _pick(tester, 'category', 'Design');
     await _pick(tester, 'customer', 'Atelier Lumi');
     await _type(tester, 'budget', '12,5');
     await _type(tester, 'duration', '40');
@@ -60,11 +64,39 @@ void main() {
     await _tap(tester, 'project-editor-save');
     final filed = door.callsOf('create').last.$2;
     expect(filed['title'], 'Website');
+    expect(filed['category_id'], designCategory);
+    expect(filed['category'], 'Design');
     expect(filed['customer'], 'c-1');
     expect(filed['budget'], '12.5');
     expect(filed['hours'], 40);
     expect(filed['ends'], isNull);
     expect(find.byKey(const ValueKey('project-editor-save')), findsNothing);
+  });
+
+  testWidgets('the category picker lists the service categories', (
+    tester,
+  ) async {
+    await pumpProjects(tester, _screen, FakeProjectDoor(projects: []));
+    await _tap(tester, 'projects-new');
+    await _tap(tester, 'project-field-category');
+    expect(find.text('Design'), findsWidgets);
+    expect(find.text('Review'), findsWidgets);
+    await tester.tap(find.text('Review').last);
+    await settle(tester);
+    expect(find.text(en.serviceCategoriesReadFailed), findsNothing);
+  });
+
+  testWidgets('a failed read of the service categories shows its failure', (
+    tester,
+  ) async {
+    await pumpProjects(
+      tester,
+      _screen,
+      FakeProjectDoor(projects: []),
+      serviceCategories: _FailingCategories(),
+    );
+    await _tap(tester, 'projects-new');
+    expect(find.text(en.serviceCategoriesReadFailed), findsOneWidget);
   });
 
   testWidgets('a length in weeks gives the project its last day', (
@@ -78,7 +110,7 @@ void main() {
     );
     await _tap(tester, 'projects-new');
     await _type(tester, 'label', 'Audit');
-    await _type(tester, 'category', 'Review');
+    await _pick(tester, 'category', 'Review');
     await _pick(tester, 'customer', 'Atelier Lumi');
     await _pick(tester, 'unit', en.projectsUnitWeeks);
     await _type(tester, 'duration', '2');
@@ -196,4 +228,11 @@ void main() {
     expect(filed['at_time'], isNotNull);
     expect(door.callsOf('add'), isEmpty);
   });
+}
+
+/// Service categories whose read fails.
+class _FailingCategories extends InMemoryServiceCategories {
+  @override
+  Future<List<ServiceCategory>> categories(String workspaceId) async =>
+      throw StateError('categories unread');
 }

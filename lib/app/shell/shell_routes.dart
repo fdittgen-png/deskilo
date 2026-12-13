@@ -15,6 +15,7 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/screens/inbox_screen.dart';
 import '../../features/workspace/presentation/screens/workspace_overview_screen.dart';
 import '../desk_calendar/desk_calendar_branch.dart';
+import '../resource_agenda/resource_agenda.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 import 'shell_destinations.dart';
@@ -117,6 +118,7 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
             key: ValueKey(state.uri.query),
             resource: state.uri.queryParameters[_resourceParam],
             initialDay: DateTime.tryParse(state.uri.queryParameters[_dayParam] ?? ''),
+            agenda: resourceAgendaOn,
           ),
         ),
       ],

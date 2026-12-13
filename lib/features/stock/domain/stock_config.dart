@@ -189,6 +189,10 @@ class StockItemConfig {
   };
 }
 
+/// #4812 -- what a place is, as the lists name it: the server's own places by their part, every other place of the
+/// business ([unknown] for a kind this app does not know yet, shown by its title as a place of the business is).
+enum StockPlacePart { supplier, customer, loss, opening, inTransit, unknown }
+
 /// A place of the business, as read and as saved.
 class StockPlaceConfig {
   const StockPlaceConfig({
@@ -220,6 +224,16 @@ class StockPlaceConfig {
 
   /// The place goods on their way between sites are in: a real place, but no address of a shelf.
   bool get inTransit => kind == 'in_transit';
+
+  /// [kind] read as what the place is (#4812).
+  StockPlacePart get placePart => switch (kind) {
+    'supplier' => StockPlacePart.supplier,
+    'customer' => StockPlacePart.customer,
+    'loss' => StockPlacePart.loss,
+    'opening' => StockPlacePart.opening,
+    'in_transit' => StockPlacePart.inTransit,
+    _ => StockPlacePart.unknown,
+  };
 
   /// A place a person can put goods at and find them again: not the server's, not the road.
   bool get isAddressable => !virtual && !inTransit;

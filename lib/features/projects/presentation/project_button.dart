@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/ui/adaptive/window_class.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -15,7 +16,9 @@ import 'projects_screen.dart';
 
 /// The way to the projects, for a person who issues invoices where
 /// standalone invoicing is on. Under a calendar [day] it names that day's
-/// scheduled entries instead of "Projects".
+/// scheduled entries instead of "Projects". In a page's bar on a phone (no
+/// [day], the compact window class) it is the icon alone with its words as the
+/// tooltip, so the bar's worded main action keeps its room.
 class ProjectButton extends ConsumerWidget {
   const ProjectButton({super.key, this.day});
 
@@ -33,6 +36,15 @@ class ProjectButton extends ConsumerWidget {
             .contains(WorkspaceFeature.standaloneInvoicing);
     if (w == null || !allowed) return const SizedBox.shrink();
     final on = day;
+    void open() => projectsPage.open<void>(context, ProjectsScreen(workspaceId: w.id, day: day));
+    if (on == null && WindowClass.of(context) == WindowClass.compact) {
+      return IconButton(
+        key: const ValueKey('projects-button'),
+        tooltip: context.l10n.projectsButton,
+        icon: const Icon(Icons.work_outline),
+        onPressed: open,
+      );
+    }
     final book = on == null ? null : ref.watch(projectBookProvider(w.id)).value;
     final events = book == null || on == null
         ? const <ProjectEntry>[]
@@ -48,10 +60,7 @@ class ProjectButton extends ConsumerWidget {
                   .join(' · '),
         overflow: TextOverflow.ellipsis,
       ),
-      onPressed: () => projectsPage.open<void>(
-        context,
-        ProjectsScreen(workspaceId: w.id, day: day),
-      ),
+      onPressed: open,
     );
   }
 }

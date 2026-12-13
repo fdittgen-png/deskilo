@@ -18,8 +18,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'lint_sources.dart';
 
 /// Measured 2026-11-11 on the branch that introduced `showTask` (21); re-measured by #5000 once private widgets and
-/// widget functions are followed too (the 23 more are the forms whose body is a private class of the calling file).
-const int _formSheetCeiling = 44;
+/// widget functions are followed too (the 23 more are the forms whose body is a private class of the calling file);
+/// 43 once the resource agenda's sheet is a public panel of the app (#3542).
+const int _formSheetCeiling = 43;
 
 final _call = RegExp(r'\bshowAppSheet\s*(<[^(]*>)?\s*\(');
 final _field = RegExp(
