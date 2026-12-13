@@ -11488,6 +11488,7 @@ Map<String, _Getter> _part22() => {
   'privacyEraseOwner': (l) => l.privacyEraseOwner,
   'projectsColPeriod': (l) => l.projectsColPeriod,
   'projectsFieldEnd': (l) => l.projectsFieldEnd,
+  'projectsInvoice': (l) => l.projectsInvoice,
   'projectsKindProject': (l) => l.projectsKindProject,
   'projectsKindSale': (l) => l.projectsKindSale,
   'projectsReviewInvoice': (l) => l.projectsReviewInvoice,

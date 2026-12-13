@@ -525,7 +525,7 @@ Usted quiere todo lo que tiene fecha en un solo lugar: sus reservas, registros d
 
 - Las reservas aparecen para todos en el espacio, porque el plano muestra la ocupación a todos. Los mensajes y el dinero permanecen privados para usted y para las personas que las reglas del espacio permitan.
 - Un miembro con el permiso de finanzas o de miembros puede cambiar la lista a otro miembro con el chip **Yo**. Lo que el servidor no permite aparece bloqueado, no como un día vacío.
-- Si usted emite facturas desde Ventas, cada día termina con una sección **Proyectos**: el trabajo de proyecto que lleva fecha y hora, como el tiempo registrado. Se ve como la fila de una clase y abre su proyecto. El trabajo sin hora, y el propio proyecto, quedan fuera del Calendario, y la sección aparece solo en su propio Calendario. Elija **Proyectos** en los filtros para mostrarla u ocultarla.
+- Si usted emite facturas desde Ventas, cada día termina con una sección **Proyectos**: el trabajo de proyecto que lleva fecha y hora, como el tiempo registrado. Se ve como la fila de una clase y abre su proyecto. El trabajo sin hora, y el propio proyecto, quedan fuera del Calendario, En el Calendario de otro miembro, la sección muestra el trabajo que ese miembro registró, previsto o realizado. Elija **Proyectos** en los filtros, junto a **Clases**, para mostrarla u ocultarla.
 - Si su espacio mantiene el calendario más simple, usted elige un día o un intervalo de días en lugar de las tres vistas.
 
 **Véase también:** [Agenda, Semana y Mes en el Calendario](help:user.reserve.calendar-views) · [Guardar una reserva en su propio calendario](help:user.reserve.calendar-file)

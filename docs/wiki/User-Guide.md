@@ -1062,7 +1062,7 @@ You want everything dated in one place: your bookings, check-ins, alerts, messag
 
 - Bookings appear for everyone in the space, because the plan shows occupancy to everyone. Messages and money stay private to you and to the people the space's rules allow.
 - A member with the finance or member permission can switch the list to another member with the **Me** chip. What the server does not allow shows as locked, not as an empty day.
-- If you issue invoices from Sales, each day ends with a **Projects** section: the project work that carries a date and an hour, such as recorded time. It looks like a class row and opens its project. Work without an hour, and the project itself, stay off the Calendar, and the section is on your own Calendar only. Choose **Projects** in the filters to show or hide it.
+- If you issue invoices from Sales, each day ends with a **Projects** section: the project work that carries a date and an hour, such as recorded time. It looks like a class row and opens its project. Work without an hour, and the project itself, stay off the Calendar, On another member's Calendar the section shows the work that member recorded, planned or spent. Choose **Projects** in the filters, next to **Classes**, to show or hide it.
 - If your space keeps the simpler calendar, you pick one day or a range of days instead of the three views.
 
 **See also:** [Agenda, Week and Month in the Calendar](#agenda-week-and-month-in-the-calendar) · [Save a booking to your own calendar](#save-a-booking-to-your-own-calendar)
@@ -4835,6 +4835,7 @@ You put your classes on the week once; their sessions are made for the coming we
 - **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
 - On a wide screen, **Week planner** in **Classes and appointments** shows the week's sessions with the **Session rooms** or the **Practitioners** as columns and the hours down; the arrows and **Today** move the week. A business that also books places switches between the two with **Places** and **Classes** at the top of the **Calendar**.
+- In the **Week planner**, **Projects** beside **Practitioners** shows the projects' dated work instead of the classes, one column a day, each piece of work as a class row; a tap opens its project. It is offered to who issues invoices from Sales.
 - In the **Week planner**, a click on a free time (or N) adds a new class, a class dragged to another day, hour or column moves that date, and a tap on a class moves it, gives it another room or practitioner, or cancels that date. Each change goes into the **Draft** beside the week, where it can be taken out; nothing reaches the timetable or the people who book until **Publish**, which applies every change or none. When one change can no longer be applied (the class changed meanwhile, a room or a practitioner is taken), the draft stays as it was and the planner names that change, so you can take it out or go back to the draft.
 - After **Publish**, a date somebody had booked keeps its old time, room and practitioner, so nobody's booking moves under them. The planner then lists those dates under **Booked dates kept as they were**, each with its class, its day and its time; change them one by one if they should move too.
 - On a phone, the **Week planner** shows one day as a list; the arrows go to the day before or after. A tap on a class opens the same choices (another hour, room or practitioner, another day of its week, or that date cancelled), which go into the draft; **Publish** stands below the list. New classes and copying a week are done at the desk.
@@ -7391,6 +7392,8 @@ You file a customer project under one of your service categories, so projects an
 - To change a project, open it and tap **Edit project**: the form it was created with opens, filled with its name, customer, category, dates and limits. Words that are not a category show under the picker followed by "not a category" until you pick one; saved without a pick, the project keeps its words.
 - If the change is refused, for example because a new period would leave recorded work outside it, the form stays open with what you typed and says so.
 - If the categories cannot be read, the picker says so and the project cannot be saved until they are read.
+- Projects stand in **Sales & collections**, beside the quotes and the orders. On a wide screen a project opens beside the list.
+- To invoice a project, open it and tap **Invoice time and sales**. Its recorded time (the hours at the hourly rate) and its sales (one each at their price) go into one invoice draft, each line named after the project, the time first. The draft opens to be checked and issued like any invoice. Each entry then names that draft, so nothing is invoiced twice; a scheduled event is not invoiced. The button shows while the project has time or sales not yet invoiced.
 
 **See also:** [Issue an invoice](#issue-an-invoice)
 

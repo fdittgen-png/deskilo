@@ -1046,6 +1046,8 @@ You file a customer project under one of your service categories, so projects an
 - To change a project, open it and tap **Edit project**: the form it was created with opens, filled with its name, customer, category, dates and limits. Words that are not a category show under the picker followed by "not a category" until you pick one; saved without a pick, the project keeps its words.
 - If the change is refused, for example because a new period would leave recorded work outside it, the form stays open with what you typed and says so.
 - If the categories cannot be read, the picker says so and the project cannot be saved until they are read.
+- Projects stand in **Sales & collections**, beside the quotes and the orders. On a wide screen a project opens beside the list.
+- To invoice a project, open it and tap **Invoice time and sales**. Its recorded time (the hours at the hourly rate) and its sales (one each at their price) go into one invoice draft, each line named after the project, the time first. The draft opens to be checked and issued like any invoice. Each entry then names that draft, so nothing is invoiced twice; a scheduled event is not invoiced. The button shows while the project has time or sales not yet invoiced.
 
 **See also:** [Issue an invoice](help:user.invoicing.new-invoice)
 

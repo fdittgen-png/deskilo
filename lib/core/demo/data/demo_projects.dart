@@ -5,8 +5,12 @@
 // names no projects type.
 import 'dart:convert';
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
+
 import '../../codes/dk_code.dart';
 import '../../failure/app_failure.dart';
+import '../demo_clock.dart';
+import '../demo_space_ids.dart';
 import 'money/demo_standalone_invoice_commands.dart';
 import 'money/standalone/demo_standalone_domain.dart';
 import 'purchases/demo_purchases_domain.dart';
@@ -27,7 +31,7 @@ demoProjects(
   return (w, op, data) async {
     final book = books.putIfAbsent(
       w,
-      () => (projects: <_Row>[], entries: <_Row>[]),
+      () => w == demoFreelancerSpaceId ? _kesslerBook() : (projects: <_Row>[], entries: <_Row>[]),
     );
     if (op == 'list') {
       return {'projects': book.projects, 'entries': book.entries};
@@ -70,6 +74,39 @@ demoProjects(
     await _bill(commands, purchases(), w, project, e);
     return {};
   };
+}
+
+/// #5012 -- Kessler Conseil's project, for the freelancer's walk: the Domaine des Aires' website, two hours of design
+/// recorded two days ago at 10:00, a hosting sold yesterday, and a review planned tomorrow at 09:00 (on the calendar,
+/// not invoiced).
+_Book _kesslerBook() {
+  final today = demoDateOf(demoSeedNow);
+  String day(int offset) => isoDay(DateTime(today.year, today.month, today.day + offset));
+  String at(int offset, int hour) =>
+      demoAt(today.year, today.month, today.day + offset, hour).toIso8601String();
+  return (
+    projects: <_Row>[
+      {
+        'id': 'kessler-project-website',
+        'title': 'Vineyard website',
+        'category': 'Consulting',
+        'category_id': null,
+        'customer': 'kessler-customer-aires',
+        'starts': day(-14),
+        'ends': null,
+        'hours': 20,
+        'budget': 2000,
+      },
+    ],
+    entries: <_Row>[
+      {'id': 'kessler-entry-review', 'project': 'kessler-project-website', 'kind': 'Event', 'label': 'Review',
+        'day': day(1), 'at_time': at(1, 9), 'minutes': 60},
+      {'id': 'kessler-entry-hosting', 'project': 'kessler-project-website', 'kind': 'Sale', 'label': 'Hosting',
+        'day': day(-1), 'minutes': 1, 'sell': 120},
+      {'id': 'kessler-entry-design', 'project': 'kessler-project-website', 'kind': 'Time', 'label': 'Design',
+        'day': day(-2), 'at_time': at(-2, 10), 'minutes': 120, 'sell': 90},
+    ],
+  );
 }
 
 /// Changes the project with the id of [data] to its values, as the server
