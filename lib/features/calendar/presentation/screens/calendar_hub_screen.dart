@@ -339,8 +339,8 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
       ?viewBar,
       Wrap(children: [
         ResourceAgenda(_selection.anchor),
-        if (permissions.contains(WorkspacePermission.issueInvoices) && _on(WorkspaceFeature.standaloneInvoicing))
-          ?widget.projectsFor?.call(_selection.anchor),
+        // the button gates itself: the right to issue invoices where standalone invoicing is on
+        ?widget.projectsFor?.call(_selection.anchor),
       ]),
       CalendarStepBar(label: _stepLabel(l10n), onStep: _step, onJump: _jump),
       if (_selection.view != CalendarView.agenda) ...[
