@@ -17,10 +17,6 @@ import '../domain/project_rules.dart';
 import 'project_editor.dart';
 import 'project_words.dart';
 
-const _numbers = TextInputType.numberWithOptions(decimal: true);
-
-/// What a number field takes: digits and a decimal separator.
-final _numberChars = [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))];
 
 /// The fields of [editor]; [refresh] redraws them after a choice.
 List<Widget> projectEditorFields(
@@ -45,31 +41,35 @@ List<Widget> projectEditorFields(
       _dayButton(context, editor, refresh, last: true),
     if (editor.timed) ..._timeFields(context, editor, refresh),
     if (editor.sold)
-      _text(
+      _number(
         editor,
         ProjectField.sell,
         kind == ProjectKind.time
             ? l10n.projectsFieldSellHourly
             : l10n.projectsFieldSell,
-        keyboard: _numbers,
       ),
     if (editor.supplied) ..._supplierFields(l10n, editor, refresh),
   ];
 }
 
-Widget _text(
-  ProjectEditorState editor,
-  String key,
-  String label, {
-  TextInputType? keyboard,
-}) => AppTextField(
-  key: ValueKey('project-field-$key'),
-  controller: editor.fields[key],
-  fieldKey: key,
-  label: label,
-  keyboardType: keyboard ?? TextInputType.text,
-  inputFormatters: keyboard == _numbers ? _numberChars : null,
-);
+Widget _text(ProjectEditorState editor, String key, String label) =>
+    AppTextField(
+      key: ValueKey('project-field-$key'),
+      controller: editor.fields[key],
+      fieldKey: key,
+      label: label,
+    );
+
+/// A number field: digits and a decimal separator only.
+Widget _number(ProjectEditorState editor, String key, String label) =>
+    AppTextField(
+      key: ValueKey('project-field-$key'),
+      controller: editor.fields[key],
+      fieldKey: key,
+      label: label,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))],
+    );
 
 /// The rates used on the project, one tap filling the work type and price.
 Widget _rates(AppLocalizations l10n, ProjectEditorState editor) => Wrap(
@@ -108,11 +108,10 @@ List<Widget> _projectFields(
       refresh();
     },
   ),
-  _text(
+  _number(
     editor,
     ProjectField.budget,
     l10n.projectsFieldBudget,
-    keyboard: _numbers,
   ),
   AppDropdownField<ProjectDurationUnit>(
     key: const ValueKey('project-field-unit'),
@@ -126,11 +125,10 @@ List<Widget> _projectFields(
       refresh();
     },
   ),
-  _text(
+  _number(
     editor,
     ProjectField.duration,
     l10n.projectsFieldDuration,
-    keyboard: _numbers,
   ),
 ];
 
@@ -190,11 +188,10 @@ List<Widget> _timeFields(
 ) {
   final l10n = context.l10n;
   return [
-    _text(
+    _number(
       editor,
       ProjectField.minutes,
       l10n.projectsFieldMinutes,
-      keyboard: _numbers,
     ),
     Builder(
       builder: (context) => TextButton(
@@ -246,11 +243,10 @@ List<Widget> _supplierFields(
       },
     ),
     if (editor.costed)
-      _text(
+      _number(
         editor,
         ProjectField.cost,
         hourly ? l10n.projectsFieldCostHourly : l10n.projectsFieldCost,
-        keyboard: _numbers,
       ),
   ];
 }
