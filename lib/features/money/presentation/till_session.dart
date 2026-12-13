@@ -319,7 +319,7 @@ class TillSession {
       return;
     }
     _givenMinor = givenMinor;
-    await _finalize(draft, [TillTender(kind: 'cash', amountMinor: total)]);
+    await _finalize(draft, [TillTender(kind: 'cash', amountMinor: total, cashGivenMinor: givenMinor)]);
   });
 
   /// #4185 -- asks the terminal for the total by card ([TillCardFlow.ask]).
