@@ -5,7 +5,8 @@ import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 
 /// What the properties sheet hands back when saved.
 typedef SpaceProperties = ({String name, bool bookable, int priceCents});
@@ -33,9 +34,9 @@ Future<SpaceProperties?> showSpacePropertiesSheet(
   final price = TextEditingController(
     text: priceCents == 0 ? '' : centsToMajor(priceCents),
   );
-  final saved = await showAppSheet<bool>(
-    context: context,
-    isScrollControlled: true,
+  final saved = await showTask<bool>(
+    context,
+    size: TaskSize.standard,
     builder: (context) => Padding(
       padding: EdgeInsets.only(
         left: AppSpacing.xl,
@@ -55,18 +56,13 @@ Future<SpaceProperties?> showSpacePropertiesSheet(
               controller: nameField,
               decoration: InputDecoration(labelText: nameLabel),
             ),
-            SwitchListTile(
+            AppSwitchRow(
               key: ValueKey('$keyPrefix-bookable-switch'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(
-                l10n.editorBookableAsWhole,
-              ),
+              title: l10n.editorBookableAsWhole,
               // #1216 — say what the switch DOES. "Bookable as a whole"
               // is the app's word for it; whether somebody can take the
               // room and everything in it is the question being asked.
-              subtitle: Text(
-                l10n.editorBookableAsWholeHint,
-              ),
+              subtitle: l10n.editorBookableAsWholeHint,
               value: isBookable,
               onChanged: (v) => setSheetState(() => isBookable = v),
             ),
