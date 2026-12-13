@@ -91,9 +91,11 @@ class MoneyFormat {
   /// exports leave this off: their bytes are pinned.
   final bool spaceAlphabetic;
 
-  /// The stored minor-unit amount, spelled for the reader.
+  /// The stored minor-unit amount, spelled for the reader. #4843 -- a zero is
+  /// spelled without a sign: on the web an int is a double, and a negated
+  /// zero (`-e.creditsCents` of 0) is -0.0, which printed "-€0.00".
   String formatMinor(int minor) => _unavailable ?? _spaced(
-        _format.format(Currencies.toMajor(minor, code)),
+        _format.format(Currencies.toMajor(minor == 0 ? 0 : minor, code)),
         _format.currencySymbol,
         spaceAlphabetic: spaceAlphabetic,
       );

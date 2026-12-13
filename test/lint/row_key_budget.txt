@@ -1,11 +1,11 @@
 # #4423 -- literal row-key subscripts per file outside data/ and domain/*from_json*.
 # Only falls: test/lint/row_key_budget_test.dart explains and records.
-# total 1500 in 245 files
-6 lib/app/desk_calendar/desk_calendar.dart
+# total 1491 in 244 files
+2 lib/app/desk_calendar/desk_calendar.dart
 8 lib/app/entry_intents.dart
 1 lib/app/resume_places.dart
 3 lib/app/route_policy.dart
-2 lib/app/routes/customer_quote_routes.dart
+1 lib/app/routes/customer_quote_routes.dart
 3 lib/app/routes/directory_routes.dart
 2 lib/app/routes/help_routes.dart
 2 lib/app/routes/mcp_routes.dart
@@ -77,7 +77,6 @@
 12 lib/core/storage/space_prefs_store.dart
 1 lib/core/webmcp/webmcp_registry.dart
 5 lib/features/calendar/domain/calendar_repository.dart
-2 lib/features/calendar/providers/calendar_view_request.dart
 3 lib/features/directory/application/directory_actions.dart
 1 lib/features/directory/domain/inbox_sources.dart
 53 lib/features/directory/domain/messenger.dart
@@ -86,7 +85,7 @@
 2 lib/features/directory/presentation/public_page_editor.dart
 1 lib/features/directory/presentation/setup_public_page_step.dart
 1 lib/features/events/domain/notification_feed.dart
-6 lib/features/events/domain/workspace_event.dart
+3 lib/features/events/domain/workspace_event.dart
 1 lib/features/events/presentation/event_destination.dart
 72 lib/features/events/presentation/event_lines.dart
 4 lib/features/events/presentation/event_stock_low_line.dart

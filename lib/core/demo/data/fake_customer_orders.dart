@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4623 (SO1b) -- the in-memory sales orders the Demo and the widget tests read,
-// with the server's own rules (1115): a draft has no amounts and no number, a
-// confirmation freezes the revision and takes the next reference, an amendment
+// with the server's own rules (1115): a draft has no amounts but its number
+// (#4996: taken when it is created), a confirmation freezes the revision, an amendment
 // is another revision, a stale version is refused, a confirmed order is
 // cancelled with its reason and never deleted. #4166 -- a line of a Demo quote
 // or order is frozen here as the issuer freezes it (demoFrozenLine), and
@@ -103,7 +103,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     required List<StandaloneLine> lines,
     required DateTime orderedOn,
   }) {
-    final o = _Order('order-${_next++}', subjectId)..revisions.add(_Rev(1, orderedOn, _withIds(lines)));
+    final o = _Order('order-${_next++}', subjectId)
+      ..reference = _newReference(orderedOn)
+      ..revisions.add(_Rev(1, orderedOn, _withIds(lines)));
     _of(workspaceId).add(o);
   }
 
@@ -161,6 +163,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ),
     );
     seedDraft(workspaceId, subjectId: 'demo-customer-weiss', lines: const [workshop], orderedOn: today);
+    seedConfirmed(workspaceId, subjectId: 'demo-customer-lumi', lines: const [workshop], orderedOn: monday);
+    _cancel(_of(workspaceId).last, 'Customer cancelled before delivery');
   }
 
   String _newReference(DateTime on) => 'ORD-${on.year}-${(_reference++).toString().padLeft(4, '0')}';
@@ -168,8 +172,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   void _freeze(_Rev rev) {
     rev
       ..confirmed = true
-      ..frozen = [for (final l in rev.lines) demoFrozenLine(l, vatPercent: vatPercent, currency: currency)];
-    rev.totalCents = demoFrozenTotal(rev.frozen);
+      ..frozen = [for (final l in rev.lines) demoFrozenLine(l, vatPercent: vatPercent, currency: currency)]
+      ..totalCents = demoFrozenTotal(rev.frozen);
   }
 
   static String _day(DateTime d) => d.toIso8601String().substring(0, 10);
@@ -240,7 +244,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['requested_on']);
     }
     final o = orderId == null
-        ? (_Order('order-${_next++}', input.subjectId)..revisions.add(_Rev(1, on, const [])))
+        ? (_Order('order-${_next++}', input.subjectId)
+            ..reference = _newReference(on)
+            ..revisions.add(_Rev(1, on, const [])))
         : _find(workspaceId, orderId);
     if (o.subjectId != input.subjectId) throw const OrderRefusal(OrderRefusalKind.state);
     final rev = o.revisions.last;
@@ -313,6 +319,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   Future<void> cancel(String workspaceId, String orderId, {required String reason}) async {
     _check('cancel', write: true);
     final o = _find(workspaceId, orderId);
+    _cancel(o, reason);
+  }
+
+  void _cancel(_Order o, String reason) {
     if (o.status != OrderStatus.confirmed) throw const OrderRefusal(OrderRefusalKind.state);
     o
       ..revisions.removeWhere((r) => !r.confirmed)
@@ -347,6 +357,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     final o = _Order('order-${_next++}', quote.subjectId)
       ..quoteId = quoteId
       ..quoteReference = quote.reference
+      ..reference = _newReference(on) // #4996 numbered when it is created
       ..revisions.add(rev);
     _of(workspaceId).add(o);
     return o;
@@ -431,9 +442,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   void seedConfirmedFromQuote(String workspaceId, String quoteId, {required DateTime on}) {
     final o = _makeFromQuote(workspaceId, quoteId, on);
     _freeze(o.revisions.single);
-    o
-      ..reference = _newReference(on)
-      ..status = OrderStatus.confirmed;
+    o.status = OrderStatus.confirmed;
   }
 }
 

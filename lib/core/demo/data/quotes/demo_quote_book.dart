@@ -86,9 +86,9 @@ class DemoQuoteBook {
       of(workspaceId).byId(id) ??
       (throw const QuoteRefusal(QuoteRefusalKind.state));
 
-  /// A new quote for [subjectId], not yet kept.
+  /// A new quote for [subjectId], not yet kept, with its number (#4996: taken when it is created).
   DemoQuote newQuote(String subjectId) =>
-      DemoQuote('quote-${_next++}', subjectId);
+      DemoQuote('quote-${_next++}', subjectId)..reference = newReference();
 
   String newReference() => 'QUO-${(_reference++).toString().padLeft(4, '0')}';
 

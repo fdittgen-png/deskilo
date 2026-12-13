@@ -59,5 +59,6 @@
   "vatDeclFilingAnnualVolume": "Ein Space im SII gibt auf der letzten Erklärung das Jahresvolumen an, eine Seite, die diese Datei nicht schreibt; geben Sie den letzten Zeitraum direkt im Formular ab.",
   "@vatDeclFilingAnnualVolume": {
     "description": "#2363 VAT filing files (ES, IT): vatDeclFilingAnnualVolume"
-  }
+  },
+  "vatDeclFilingCurrency": "Die Erklärung wird in der Landeswährung abgegeben, diese Beträge sind in einer anderen; DesKilo rechnet sie nicht um."
 }

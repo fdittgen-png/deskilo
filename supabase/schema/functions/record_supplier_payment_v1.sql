@@ -37,9 +37,14 @@ begin
   if o.creditor_kind <> 'supplier' then
     raise exception 'a member is reimbursed through the claim';
   end if;
+  -- #4968: nothing is paid on a payable held for a variance until it is released
+  if o.state = 'held' then
+    perform public.refuse('DKX10', jsonb_build_object('obligation_id', o.id, 'hold_reason', o.hold_reason),
+      'this payable is held until a person who approves expenses releases it');
+  end if;
   if o.state <> 'open' then raise exception 'this payable is not open'; end if;
   if coalesce((public.setting_value(p_workspace_id, 'purchase.payment_checker_from_units') #>> '{}')::bigint, 0) > 0
-     and o.amount_cents >= (public.setting_value(p_workspace_id, 'purchase.payment_checker_from_units') #>> '{}')::bigint * 100
+     and o.amount_cents >= (public.setting_value(p_workspace_id, 'purchase.payment_checker_from_units') #>> '{}')::bigint * power(10, public.currency_minor_digits((select w.currency_code from public.workspaces w where w.id = p_workspace_id)))::bigint
      and exists (select 1 from public.purchase_documents pd
                   where pd.id = o.purchase_id and pd.decided_by_member_id = v_me) then
     raise exception 'another person than the approver records the payments of a payable this size';

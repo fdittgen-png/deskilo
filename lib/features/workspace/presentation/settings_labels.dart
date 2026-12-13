@@ -8,6 +8,7 @@
 import '../../../core/settings/setting_group.dart';
 import '../../../core/settings/settings.dart';
 import '../../../l10n/app_localizations.dart';
+import 'quote_setting_words.dart';
 
 String settingLabel(AppLocalizations l10n, String key) => switch (key) {
       'messaging.edit_window_minutes' => l10n.settingLabelMessagingEditWindowMinutes,
@@ -43,7 +44,7 @@ String _rangeSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'assets.valuation_max_rows' => l10n.settingLabelAssetsValuationMaxRows,
       'bi.batch_max_requests' => l10n.settingLabelBiBatchMaxRequests,
       'purchase.single_approval_below_units' => l10n.settingLabelPurchaseSingleApproval,
-      'purchase.payment_checker_from_units' => l10n.settingLabelPurchasePaymentChecker,
+      'purchase.payment_checker_from_units' => l10n.settingLabelPurchasePaymentChecker, 'purchase.variance_tolerance_percent' => l10n.settingLabelPurchaseVarianceTolerance, // #4968
       'purchase.supplier_lookup_timeout_seconds' => l10n.settingLabelPurchaseSupplierLookupTimeoutSeconds,
       'purchase.supplier_lookup_per_minute' => l10n.settingLabelPurchaseSupplierLookupPerMinute,
       'mcp.read_range_days' => l10n.settingLabelMcpReadRangeDays,
@@ -123,14 +124,7 @@ String _bankSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'bank.import_max_bytes' => l10n.settingLabelBankImportMaxBytes,
       'bank.import_max_lines' => l10n.settingLabelBankImportMaxLines,
       'bank.match_window_days' => l10n.settingLabelBankMatchWindowDays,
-      _ => _quoteSettingLabel(l10n, key),
-    };
-
-/// #4291 -- how long a quote stays valid.
-String _quoteSettingLabel(AppLocalizations l10n, String key) => switch (key) {
-      'quotes.default_validity_days' => l10n.settingLabelQuoteDefaultValidity,
-      'quotes.max_validity_days' => l10n.settingLabelQuoteMaxValidity,
-      _ => _recordsSettingLabel(l10n, key),
+      _ => quoteSettingLabel(l10n, key, _recordsSettingLabel),
     };
 
 /// #2378 -- where the records are kept: the operator's declaration and the
@@ -232,7 +226,7 @@ String? _rangeSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'assets.valuation_max_rows' => l10n.settingHintAssetsValuationMaxRows,
       'bi.batch_max_requests' => l10n.settingHintBiBatchMaxRequests,
       'purchase.single_approval_below_units' => l10n.settingHintPurchaseSingleApproval,
-      'purchase.payment_checker_from_units' => l10n.settingHintPurchasePaymentChecker,
+      'purchase.payment_checker_from_units' => l10n.settingHintPurchasePaymentChecker, 'purchase.variance_tolerance_percent' => l10n.settingHintPurchaseVarianceTolerance, // #4968
       'purchase.supplier_lookup_timeout_seconds' => l10n.settingHintPurchaseSupplierLookupTimeoutSeconds,
       'purchase.supplier_lookup_per_minute' => l10n.settingHintPurchaseSupplierLookupPerMinute,
       'mcp.read_range_days' => l10n.settingHintMcpReadRangeDays,
@@ -311,8 +305,6 @@ String? _bankSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'bank.import_max_bytes' => l10n.settingHintBankImportMaxBytes,
       'bank.import_max_lines' => l10n.settingHintBankImportMaxLines,
       'bank.match_window_days' => l10n.settingHintBankMatchWindowDays,
-      'quotes.default_validity_days' => l10n.settingHintQuoteDefaultValidity,
-      'quotes.max_validity_days' => l10n.settingHintQuoteMaxValidity,
       'records.hosting_country' => l10n.settingHintRecordsHostingCountry,
       'records.invoice_originals_sweep' => l10n.settingHintRecordsInvoiceOriginalsSweep,
       'business.kind' => l10n.settingHintBusinessKind,
@@ -330,7 +322,7 @@ String? _bankSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'security.badge_identify_per_source_limit' => l10n.settingHintSecurityBadgeIdentifyPerSourceLimit,
       'privacy.member_self_service' => l10n.settingHintPrivacyMemberSelfService,
       'purchase.item_cost_method' => l10n.settingHintPurchaseItemCostMethod,
-      _ => _shopSettingHint(l10n, key),
+      _ => quoteSettingHint(l10n, key, _shopSettingHint),
     };
 
 /// #2488 -- the map's tile server and the directory's geocoder.
@@ -421,7 +413,7 @@ final Map<String, String Function(AppLocalizations)> _unitLabels = {
   'cards': (l) => l.settingUnitCards,
   'tags': (l) => l.settingUnitTags,
   'cells': (l) => l.settingUnitCells, 'spans': (l) => l.settingUnitSpans, // #4731 trace.timings_batch_max
-  'bytes': (l) => l.settingUnitBytes,
+  'bytes': (l) => l.settingUnitBytes, 'percent': (l) => l.settingUnitPercent, // #4968
   'url': (l) => l.settingUnitUrl,
   'url template': (l) => l.settingUnitUrlTemplate,
 };

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:xml/xml.dart';
 
 /// #2358 — a supplier's e-invoice as it arrives: UBL 2.1 (Peppol BIS,
@@ -22,6 +23,12 @@ enum InboundEInvoiceProblem {
 
   /// A field the inbox cannot do without is missing or unreadable.
   missingField,
+
+  /// #4938 -- the document's currency (BT-5) is not one the app knows, so its amounts cannot be read.
+  unknownCurrency,
+
+  /// #4938 -- an amount carries more decimals than its currency has (a JPY 1500.5, a EUR 1.234): refused, never rounded.
+  tooManyDecimals,
 }
 
 class InboundEInvoiceException implements Exception {
@@ -163,17 +170,29 @@ String _date(String raw, String field) {
   return '${m[1]}-${m[2]}-${m[3]}';
 }
 
-/// A decimal text to minor units without going through a double:
-/// `120.5` is 12050; more than two decimals is refused.
-int _cents(String raw, String field) {
-  final m = RegExp(r'^(-?)(\d+)(?:\.(\d{1,2})0*)?$').firstMatch(raw.trim());
+/// #4938 -- the document's currency, read before its amounts: one the app knows, or a named refusal.
+String _currency(String raw) {
+  final code = _required(raw, 'BT-5');
+  if (!Currencies.isKnown(code)) {
+    throw const InboundEInvoiceException(InboundEInvoiceProblem.unknownCurrency, 'BT-5');
+  }
+  return code;
+}
+
+/// A decimal text to [currency]'s minor units without going through a double: `120.5` EUR is 12050, `1500` JPY is
+/// 1500, `1.250` BHD is 1250. Trailing zeros add no precision (`120.500` EUR is 12050); a decimal beyond the currency's
+/// own is refused, never rounded (#4938).
+int _cents(String raw, String field, String currency) {
+  final m = RegExp(r'^(-?\d+)(?:\.(\d*?)0*)?$').firstMatch(raw.trim());
   if (m == null) {
     throw InboundEInvoiceException(InboundEInvoiceProblem.missingField, field);
   }
-  final whole = int.parse(m[2]!);
-  final frac = int.parse((m[3] ?? '').padRight(2, '0'));
-  final v = whole * 100 + frac;
-  return m[1] == '-' ? -v : v;
+  final fraction = m[2] ?? '';
+  final minor = textToMinor(fraction.isEmpty ? m[1]! : '${m[1]}.$fraction', currency);
+  if (minor == null) {
+    throw InboundEInvoiceException(InboundEInvoiceProblem.tooManyDecimals, field);
+  }
+  return minor;
 }
 
 // ── UBL ─────────────────────────────────────────────────────────────────
@@ -186,8 +205,9 @@ InboundEInvoice _ubl(XmlElement root) {
       ? name
       : _text(_path(party, ['PartyName', 'Name']));
   final totals = _child(root, 'LegalMonetaryTotal');
-  final net = _cents(_text(_child(totals, 'TaxExclusiveAmount')), 'BT-109');
-  final gross = _cents(_text(_child(totals, 'TaxInclusiveAmount')), 'BT-112');
+  final currency = _currency(_text(_child(root, 'DocumentCurrencyCode')));
+  final net = _cents(_text(_child(totals, 'TaxExclusiveAmount')), 'BT-109', currency);
+  final gross = _cents(_text(_child(totals, 'TaxInclusiveAmount')), 'BT-112', currency);
   final taxText = _text(_path(root, ['TaxTotal', 'TaxAmount']));
   final due = _text(_child(root, 'DueDate'));
   final type = _text(
@@ -199,12 +219,12 @@ InboundEInvoice _ubl(XmlElement root) {
     issueDate: _date(_text(_child(root, 'IssueDate')), 'BT-2'),
     dueDate: due.isEmpty ? null : _date(due, 'BT-9'),
     documentType: type.isEmpty ? (isCredit ? '381' : '380') : type,
-    currency: _required(_text(_child(root, 'DocumentCurrencyCode')), 'BT-5'),
+    currency: currency,
     supplierName: _required(supplier, 'BT-27'),
     supplierVatId: _text(_path(party, ['PartyTaxScheme', 'CompanyID'])),
     supplierEndpoint: _text(_child(party, 'EndpointID')),
     netCents: net,
-    taxCents: taxText.isEmpty ? gross - net : _cents(taxText, 'BT-110'),
+    taxCents: taxText.isEmpty ? gross - net : _cents(taxText, 'BT-110', currency),
     grossCents: gross,
   );
 }
@@ -223,8 +243,9 @@ InboundEInvoice _cii(XmlElement root) {
     settlement,
     'SpecifiedTradeSettlementHeaderMonetarySummation',
   );
-  final net = _cents(_text(_child(sums, 'TaxBasisTotalAmount')), 'BT-109');
-  final gross = _cents(_text(_child(sums, 'GrandTotalAmount')), 'BT-112');
+  final currency = _currency(_text(_child(settlement, 'InvoiceCurrencyCode')));
+  final net = _cents(_text(_child(sums, 'TaxBasisTotalAmount')), 'BT-109', currency);
+  final gross = _cents(_text(_child(sums, 'GrandTotalAmount')), 'BT-112', currency);
   final taxText = _text(_child(sums, 'TaxTotalAmount'));
   final due = _text(
     _path(settlement, [
@@ -252,17 +273,14 @@ InboundEInvoice _cii(XmlElement root) {
     documentType: _text(_child(doc, 'TypeCode')).isEmpty
         ? '380'
         : _text(_child(doc, 'TypeCode')),
-    currency: _required(
-      _text(_child(settlement, 'InvoiceCurrencyCode')),
-      'BT-5',
-    ),
+    currency: currency,
     supplierName: _required(_text(_child(seller, 'Name')), 'BT-27'),
     supplierVatId: vat,
     supplierEndpoint: _text(
       _path(seller, ['URIUniversalCommunication', 'URIID']),
     ),
     netCents: net,
-    taxCents: taxText.isEmpty ? gross - net : _cents(taxText, 'BT-110'),
+    taxCents: taxText.isEmpty ? gross - net : _cents(taxText, 'BT-110', currency),
     grossCents: gross,
   );
 }

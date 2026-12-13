@@ -60,6 +60,28 @@ class WorkspaceStatus {
   int get netCents =>
       invoicedCents - creditNotesCents - reimbursedCents - creditsGrantedCents;
 
+  /// Whether a member row came without a name.
+  bool get hasUnnamedMember => members.any((m) => m.name.trim().isEmpty);
+
+  /// #4864 -- the same status with each unnamed member named from [names] (member id -> name), as every
+  /// other list names them; a row that has a name keeps it.
+  WorkspaceStatus namedFrom(Map<String, String> names) => WorkspaceStatus(
+    from: from,
+    to: to,
+    currency: currency,
+    invoicedCents: invoicedCents,
+    creditNotesCents: creditNotesCents,
+    byKind: byKind,
+    repartitionChargesCents: repartitionChargesCents,
+    paymentsMatchedCents: paymentsMatchedCents,
+    paymentsReceivedCents: paymentsReceivedCents,
+    reimbursedCents: reimbursedCents,
+    repartitionedCents: repartitionedCents,
+    awaitingCents: awaitingCents,
+    creditsGrantedCents: creditsGrantedCents,
+    members: [for (final m in members) if (m.name.trim().isEmpty) m.named(names[m.memberId] ?? '') else m],
+  );
+
   factory WorkspaceStatus.fromJson(Map<String, dynamic> j) {
     final r = JsonReader(j, context: 'workspace_status');
     JsonReader section(String key) =>
@@ -127,6 +149,19 @@ class StatusMemberRow {
   final int reimbursedCents;
   final int creditsCents;
   final int chargedCents;
+
+  /// This row under [name].
+  StatusMemberRow named(String name) => StatusMemberRow(
+    memberId: memberId,
+    name: name,
+    memberNumber: memberNumber,
+    subscriptionPct: subscriptionPct,
+    invoicedCents: invoicedCents,
+    paidCents: paidCents,
+    reimbursedCents: reimbursedCents,
+    creditsCents: creditsCents,
+    chargedCents: chargedCents,
+  );
 
   factory StatusMemberRow.fromJson(Map<String, dynamic> j) {
     final r = JsonReader(j, context: 'workspace_status.members');

@@ -131,6 +131,7 @@
   "@accountCardTitle": {
     "description": "Money tab: title of the cross-month account position card (#512)"
   },
+  "accountCardTitleTheirs": "Konto des Mitglieds",
   "accountCredit": "Guthaben auf dem Konto",
   "@accountCredit": {
     "description": "Account card: unconsumed credit spendable on open invoices"
@@ -139,6 +140,7 @@
   "@accountImputationHint": {
     "description": "Account card hint shown when credit and open invoices coexist (#512)"
   },
+  "accountImputationHintTheirs": "Das Guthaben des Mitglieds kann offene Rechnungen begleichen — der Space rechnet es beim Zuordnen der Zahlungen an.",
   "accountInvoiceIssued": "Rechnung ausgestellt",
   "accountInvoiceRegrouped": "In einer Sammelrechnung enthalten",
   "accountInvoiceVoided": "Rechnung storniert",
@@ -3245,6 +3247,11 @@
   "billingPackages": "Tagespakete",
   "billingPackagesHint": "Mitglieder im Paket-Tarif kaufen diese, wenn ihre Tage aufgebraucht sind.",
   "billingPackagesNone": "Noch kein Tagespaket.",
+  "billingPlaceChangeOnPlan": "Im Plan ändern",
+  "billingPlaceHalfDay": "{place}, halber Tag",
+  "billingPlacePrices": "Eigene Preise der Plätze",
+  "billingPlacePricesHint": "Ein als Ganzes gebuchter Platz wird zum Preis aus seinem Plan berechnet, je halben Tag. Hier zum Prüfen einer Rechnung; geändert wird er im Plan.",
+  "billingPlacePricesNone": "Kein als Ganzes buchbarer Platz hat einen eigenen Preis.",
   "billingPricesVatHint": "Preise sind brutto — die USt {rate} (Standardsatz des Space) ist enthalten.",
   "@billingPricesVatHint": {
     "description": "Hint under the billing fee-band section under a VAT-charging regime (#537)",
@@ -3575,6 +3582,7 @@
   },
   "bookingMembershipPaused": "Ihre Mitgliedschaft ist pausiert — ein Admin reaktiviert sie unter Mitglieder.",
   "bookingModeCheckInNow": "Jetzt einchecken",
+  "bookingModeReserveAhead": "Zeit reservieren",
   "bookingMoreOptions": "Weitere Optionen",
   "bookingNoLongerCheckedIn": "Diese Reservierung ist nicht mehr eingecheckt — sie wurde inzwischen ausgecheckt oder abgeschlossen.",
   "bookingNoLongerReserved": "Diese Buchung ist nicht mehr reserviert; ein Check-in ist nicht möglich.",
@@ -4080,6 +4088,7 @@
   "calendarDeskModeTable": "Alle Buchungen",
   "calendarDeskMore": "{count, plural, one{{count} weitere} other{{count} weitere}}",
   "calendarDeskNew": "Neue Buchung",
+  "calendarDeskNoLevel": "Ohne Ebene",
   "calendarDeskRangeLabel": "Zeitraum",
   "calendarDeskRepeatedHour": "{time}, zum zweiten Mal: die Uhren wurden zurückgestellt",
   "calendarDeskViewLabel": "Ansicht",
@@ -4377,7 +4386,7 @@
   "captureRecordingHidden": "Ausgeblendet, solange Ihr Bildschirm aufgezeichnet oder gespiegelt wird.",
   "captureWebNotice": "Ihr Browser kann Bildschirmfotos dieser Unterhaltung nicht verhindern.",
   "carnetAdd": "Mehrfachkarte hinzufügen",
-  "carnetBalance": "{count, plural, =0{Keine Halbtage übrig} one{1 Halbtag übrig} other{{count} Halbtage übrig}}",
+  "carnetBalance": "{count, plural, =0{Keine Halbtage der Mehrfachkarte übrig} one{1 Halbtag der Mehrfachkarte übrig} other{{count} Halbtage der Mehrfachkarte übrig}}",
   "carnetEdit": "Carnet korrigieren",
   "@carnetEdit": {
     "description": "Title of the sheet, and the tooltip of the button, that corrects a carnet."
@@ -4468,6 +4477,18 @@
   "claimRefusedRequestChanged": "Diese Zahlung wurde bereits anders gemeldet. Prüfen Sie die gemeldeten Zahlungen und versuchen Sie es erneut.",
   "claimRefusedStandaloneInMonthly": "Eine Rechnung ohne Monat wird für sich bezahlt, getrennt von Monatsrechnungen. Es wurde nichts belastet.",
   "claimRefusedWithdrawn": "Sie haben diese Zahlung zurückgezogen. Wählen Sie die Rechnungen erneut aus, um sie zu bezahlen.",
+  "classAudienceLabel": "Sichtbar für",
+  "classAudienceMembers": "Nur Mitglieder",
+  "classAudienceOff": "Verborgen",
+  "classAudienceRegistered": "Alle Deskilo-Konten",
+  "classDirectoryEmpty": "Keine bevorstehenden Kurse.",
+  "classNeedsConsent": "Öffentlich nur mit Freigabe des Betriebs und der Lehrkraft unter Mein Bereich → Entdecken → Kurse.",
+  "classPublishInMe": "In Mein Bereich veröffentlichen",
+  "classRequiresPass": "Gültiger Pass erforderlich",
+  "classTeacherConsent": "Meine Kurse für alle Deskilo-Konten freigeben",
+  "classWorkspacePublic": "Öffentliche Kurse für registrierte Nutzer erlauben",
+  "closedPageNotOpen": "Diese Seite ist für Sie nicht geöffnet.",
+  "closedPageSwitchedOff": "Diese Funktion ist in diesem Betrieb ausgeschaltet.",
   "coOwnerAction": "Mit-Inhaberschaft",
   "coOwnerActivate": "Jetzt zum Inhaber machen",
   "coOwnerActive": "Aktiver Mitinhaber — Inhaber-Rechte sofort, automatische Nachfolge",
@@ -5068,6 +5089,9 @@
   "@customerCapacitySaveError": {
     "description": "#1916 invoice clauses: customerCapacitySaveError"
   },
+  "customerLinksColumnAsked": "Angefragt am",
+  "customerLinksColumnCode": "Verknüpfungscode",
+  "customerLinksColumnRequest": "Anfrage",
   "customerPageBalance": "Saldo: {amount}",
   "customerPageCredit": "Guthaben: {amount}",
   "customerPageCreditHint": "Zahlungen, die noch keine Rechnung beglichen haben.",
@@ -5432,6 +5456,19 @@
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
+  "demoExampleConsultancy": "Die Arbeit einer Beratung verfolgen",
+  "demoExampleConsultancyWho": "Als Mitglied einer Beratung",
+  "demoExampleCoworking": "Einen Schreibtisch für morgen buchen",
+  "demoExampleCoworkingWho": "Als Mitglied eines Coworking-Space",
+  "demoExamplePersonal": "Ihre eigenen Buchungen und Rechnungen, in jedem Bereich",
+  "demoExamplePersonalWho": "Als Mitglied mehrerer Betriebe",
+  "demoExamplePractice": "Die Termine des Tages sehen",
+  "demoExamplePracticeWho": "Als Inhaber einer Praxis",
+  "demoExampleShop": "Den Bestand finden und zählen",
+  "demoExampleShopWho": "Als Mitglied eines Lebensmittelladens",
+  "demoExampleStudio": "Die Kurse der Woche planen",
+  "demoExampleStudioWho": "Als Inhaber eines Studios",
+  "demoExamplesTitle": "Oder mit einem Beispiel beginnen",
   "demoNewVersion": "Seit dem Öffnen dieser Seite wurde eine neue Version von DesKilo veröffentlicht. Laden Sie die Seite neu, um die Demo zu öffnen.",
   "demoOrganisationBody": "Diese Demo ist eine Organisation: {organisation}, mit Häusern in {countries, plural, one{{countries} Land} other{{countries} Ländern}} und {currencies, plural, one{{currencies} Währung} other{{currencies} Währungen}}. Jedes Haus behält die Regeln seines Landes und seine eigene Währung; nichts wird über sie hinweg addiert.",
   "@demoOrganisationBody": {
@@ -5499,6 +5536,7 @@
   "@demoSessionReset": {
     "description": "#1375 demo session: demoSessionReset"
   },
+  "demoSessionResetAsk": "Die Demo auf den Anfang zurücksetzen? Was Sie hier getan haben, geht verloren.",
   "demoSessionResetDone": "Die Demo ist wieder im Ausgangszustand.",
   "@demoSessionResetDone": {
     "description": "#1375 demo session: demoSessionResetDone"
@@ -5900,6 +5938,14 @@
   "devicesColBoard": "Platine",
   "devicesColContact": "Letzter Kontakt",
   "devicesColStatus": "Zustand",
+  "devicesUsbBoard": "Terminal {id}, Firmware {firmware}: über diesen Computer verbunden",
+  "devicesUsbConnect": "Über diesen Computer verbinden",
+  "devicesUsbFailed": "Dieser Anschluss konnte nicht geöffnet werden. Prüfen Sie das Kabel oder schließen Sie eine andere App, die ihn nutzt.",
+  "devicesUsbHint": "Ein Terminal ohne WLAN erreicht Ihr Unternehmen über den Computer, an den es angeschlossen ist, solange diese App dort geöffnet bleibt.",
+  "devicesUsbNone": "An diesem Computer ist kein Terminal angeschlossen.",
+  "devicesUsbStop": "Beenden",
+  "devicesUsbTitle": "Terminals an diesem Computer",
+  "devicesUsbWaiting": "Über diesen Computer verbunden. Es wird gewartet, bis das Terminal sagt, welches es ist.",
   "diagnosticsErrorsTab": "Fehler",
   "diagnosticsFormLine": "{opened} · meist {p50} · langsam {p95}",
   "diagnosticsForms": "Formulare, die langsamsten zuerst",
@@ -6359,6 +6405,8 @@
   "@eInvoiceInboxTitle": {
     "description": "#2358 supplier e-invoice inbox"
   },
+  "eInvoiceInboxTooManyDecimals": "Ein Betrag ({field}) hat mehr Nachkommastellen, als seine Währung zulässt; er wurde nicht gerundet.",
+  "eInvoiceInboxUnknownCurrency": "Die Währung der Rechnung kennt DesKilo nicht, ihre Beträge können nicht gelesen werden.",
   "eInvoiceInboxUnreadable": "Diese Datei ist keine UBL- oder CII-Rechnung, die der Eingang lesen kann.",
   "@eInvoiceInboxUnreadable": {
     "description": "#2358 supplier e-invoice inbox"
@@ -7519,6 +7567,7 @@
   "eventServiceChargeTitle": "{name} ×{quantity} — {amount}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{Der Anbieter hat die Kosten nach der Erfassung geändert} amount_changed{Der Anbieter hat den Betrag nach der Erfassung geändert} currency_mismatch{Ein Kostenposten ist in einer anderen Währung als die Abrechnung} other{Die Meldung weicht vom Erfassten ab}}. Nichts davon wurde gebucht; sie wartet auf Prüfung.",
   "eventSourceNotFound": "Zu dieser Anfrage wurde kein Einkaufsbeleg abgelegt, oder Sie dürfen ihn nicht sehen.",
+  "eventSpaceReservationRequested": "{actor} möchte {place} ganz buchen",
   "eventStockCountOverdue": "Die Inventur „{plan}“ ist nach ihrem Fälligkeitstag noch offen.",
   "eventStockCountOverdueEnded": "Erledigt",
   "eventStockLow": "{item} ist knapp bei {site}: {onHand} vorrätig, Meldebestand {point}",
@@ -10059,6 +10108,12 @@
   "helpHintValidationTopic": "Bestätigungen",
   "helpHintWorkspace": "Land, Währung, Sprache und Rechnungsdaten — Dokumente und Steuern folgen diesen Einstellungen.",
   "helpHintWorkspaceTopic": "Workspace-Einstellungen",
+  "helpSearchClear": "Suche leeren",
+  "helpSearchHint": "Ein Wort oder eine Überschrift",
+  "helpSearchLabel": "Im Handbuch suchen",
+  "helpSearchNext": "Nächster Treffer",
+  "helpSearchNothing": "Nichts im Handbuch passt zu „{query}“.",
+  "helpSearchPosition": "{current} von {total}",
   "helpTitle": "Hilfe",
   "helpTopicAccounting": "Buchhaltungsexporte",
   "helpTopicBilling": "Abrechnung",
@@ -10363,6 +10418,12 @@
   "instanceBlock": "Sperren",
   "instanceBlockerNoAdmin": "ein Datenbankadministrator",
   "instanceBlockersList": "Es fehlt noch: {blockers}",
+  "instanceCallerHeaderCloudflare": "Hinter Cloudflare",
+  "instanceCallerHeaderExplain": "Welcher Anfrage-Header die Adresse eines Besuchers nennt, für das Limit pro Besucher der Verfügbarkeitssuche. Wählen Sie den, den Ihr Hosting setzt und überschreibt; mit Keiner gilt nur die Obergrenze jedes Unternehmens.",
+  "instanceCallerHeaderNone": "Keiner",
+  "instanceCallerHeaderOwnProxy": "Eigener Proxy",
+  "instanceCallerHeaderTitle": "Adresse des Aufrufers",
+  "instanceCallerHeaderUnknown": "Dieser Server gibt ihn noch nicht an.",
   "instanceCheckToken": "Token prüfen",
   "@instanceCheckToken": {
     "description": "#977 instance wizard: instanceCheckToken"
@@ -11359,14 +11420,21 @@
   "@invoiceLegalRegistrationField": {
     "description": "Legal invoice mentions (#480)"
   },
-  "invoiceLegalRegistrationHint": "z. B. RCS Saint-Brieuc 680 357 910",
+  "invoiceLegalRegistrationHint": "z. B. {example}",
   "@invoiceLegalRegistrationHint": {
-    "description": "Legal invoice mentions (#480)"
+    "description": "#4833 the trade register example of the business's country, as its add-on gives it",
+    "placeholders": {
+      "example": {
+        "type": "String",
+        "example": "Amtsgericht Charlottenburg, HRB 123456"
+      }
+    }
   },
   "invoiceLegalRegistrationHintAssociation": "z. B. RNA W123456789 · SIRET falls vergeben",
   "@invoiceLegalRegistrationHintAssociation": {
     "description": "Association invoicing + VAT regime gate (#484)"
   },
+  "invoiceLegalRegistrationHintOther": "z. B. das Register und die Nummer, unter der das Unternehmen eingetragen ist",
   "invoiceLegalSection": "Rechnungsangaben",
   "@invoiceLegalSection": {
     "description": "Legal invoice mentions (#480)"
@@ -11518,6 +11586,7 @@
   "invoiceMonthAll": "Alle",
   "invoiceMonthBusinessFix": "Die Angaben Ihres Betriebs sind unvollständig: {missing}",
   "invoiceMonthCheckAgain": "Erneut prüfen",
+  "invoiceMonthChecking": "Wird geprüft…",
   "invoiceMonthDone": "Fertig",
   "invoiceMonthEInvoiceGapsLine": "Die E-Rechnung braucht noch: {what}",
   "@invoiceMonthEInvoiceGapsLine": {
@@ -11538,6 +11607,7 @@
   "invoiceMonthNeedsFix": "Muss ergänzt werden",
   "invoiceMonthNeedsFixCount": "{count, plural, one{1 muss ergänzt werden} other{{count} müssen ergänzt werden}}",
   "invoiceMonthNeedsFixLine": "Muss ergänzt werden: {missing}",
+  "invoiceMonthNotChecked": "Konnte nicht geprüft werden und bleibt außen vor, bis es geprüft ist.",
   "invoiceMonthNotDone": "Nicht erledigt",
   "invoiceMonthNotIssued": "Konnte nicht ausgestellt werden. Bitte erneut versuchen.",
   "invoiceMonthNote": "Eine ausgestellte Rechnung kann nicht mehr geändert werden; ein Fehler wird mit einer Ersatzrechnung korrigiert.",
@@ -11551,6 +11621,7 @@
   "invoiceMonthSelected": "{count, plural, one{1 von {total} ausgewählt · {amount}} other{{count} von {total} ausgewählt · {amount}}}",
   "invoiceMonthStays": "Was nicht erledigt wurde, bleibt unter „Zu erledigen“.",
   "invoiceMonthTitle": "{month} abrechnen",
+  "invoiceMonthUncheckedCount": "{count, plural, one{1 noch nicht geprüft: bleibt bei diesem Lauf außen vor} other{{count} noch nicht geprüft: bleiben bei diesem Lauf außen vor}}",
   "invoiceMonthUnknown": "Nicht bestätigt: Sie könnte existieren. Erneut prüfen.",
   "invoiceNoOpen": "Keine offenen Rechnungen.",
   "invoiceNothingToInvoice": "Für diesen Monat wurde nichts erfasst — nichts zu berechnen.",
@@ -12087,6 +12158,7 @@
   "@invoiceStatusRemainderCancelled": {
     "description": "Partial payments stay open until a validated write-off (#504)"
   },
+  "invoiceStatusUnverified": "Wartet auf Prüfung",
   "invoiceSummaryOpen": "{count, plural, one{1 offen} other{{count} offen}} · {amount} ausstehend",
   "@invoiceSummaryOpen": {
     "placeholders": {
@@ -13141,6 +13213,9 @@
   "kioskDeviceRevokeDone": "„{name}“ ist widerrufen.",
   "kioskDeviceRevokeFailed": "Das Gerät konnte nicht widerrufen werden. Versuchen Sie es erneut.",
   "kioskDeviceRevokedOn": "Widerrufen am {date}",
+  "kioskDevicesColumnDevice": "Gerät",
+  "kioskDevicesColumnEnrolled": "Angemeldet",
+  "kioskDevicesColumnUsed": "Zuletzt genutzt",
   "kioskDevicesEmpty": "Noch ist kein Gerät registriert.",
   "kioskDevicesEntryHint": "Dieses Gerät registrieren, die Kioske des Unternehmens sehen und widerrufen",
   "kioskDevicesIntro": "Die Geräte, die dieses Unternehmen als Kiosk nutzt. Die Anmeldung per Ausweis begrüßt dort jede Person mit Namen und lässt sich auf sie beschränken.",
@@ -13201,6 +13276,9 @@
   "kioskSigninWhereSwitch": "Umstellen",
   "kioskTapHint": "Tippen Sie auf einen Platz zum Einchecken",
   "kitActionBusy": "Läuft …",
+  "kitCommitFailed": "Nicht gespeichert. Bitte erneut versuchen.",
+  "kitCommitSaved": "Gespeichert",
+  "kitCommitUndo": "Rückgängig",
   "kitCopied": "In die Zwischenablage kopiert",
   "kitCopy": "Kopieren",
   "kitCopyValue": "{value} kopieren",
@@ -14037,6 +14115,57 @@
   "libraryVisibilityPublic": "Alle (die Bibliothek)",
   "libraryVisibilityShared": "Von mir eingeladene Personen",
   "libraryYours": "Ihre Vorlagen",
+  "lineNumberFix": "Zuerst die Positionsnummern korrigieren",
+  "@lineNumberFix": {
+    "description": "#4996 a save refused while a line number is refused"
+  },
+  "lineNumberLabel": "Positionsnr.",
+  "@lineNumberLabel": {
+    "description": "#4996 label of a quotation or order line's number field"
+  },
+  "lineNumberMoveDown": "Position {number} nach unten",
+  "@lineNumberMoveDown": {
+    "description": "#4996 tooltip of the move-down control of a line",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "lineNumberMoveUp": "Position {number} nach oben",
+  "@lineNumberMoveUp": {
+    "description": "#4996 tooltip of the move-up control of a line",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "lineNumberNotDigits": "Nur Ziffern",
+  "@lineNumberNotDigits": {
+    "description": "#4996 refusal: a typed line number holds something other than digits"
+  },
+  "lineNumberOutOfRange": "Eine Zahl von 1 bis 9999, höchstens vier Ziffern",
+  "@lineNumberOutOfRange": {
+    "description": "#4996 refusal: a line number is not 1 to 9999"
+  },
+  "lineNumberRenumber": "Positionen neu nummerieren",
+  "@lineNumberRenumber": {
+    "description": "#4996 the action that sets every line number back to the series"
+  },
+  "lineNumberRenumbered": "Neu nummeriert, um Platz zu schaffen: {lines}",
+  "@lineNumberRenumbered": {
+    "description": "#4996 the note naming the lines an insert or move renumbered (from → to, joined)",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "lineNumberTaken": "Eine andere Position dieses Dokuments hat diese Nummer",
+  "@lineNumberTaken": {
+    "description": "#4996 refusal: another line holds the same number by value"
+  },
   "lineUnitAddConversion": "Umrechnung hinzufügen…",
   "@lineUnitAddConversion": {
     "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"
@@ -14208,6 +14337,7 @@
   "@masterDataNoVat": {
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataNoVat"
   },
+  "masterDataNumberSequencesDesc": "Wie jedes Journal seine Belege nummeriert: Präfix, Datum, Stellen und Neustart",
   "masterDataPaymentTermProfilesDesc": "Wann Rechnungen fällig sind: Ihre Profile, eines davon der Standard.",
   "@masterDataPaymentTermProfilesDesc": {
     "description": "#4522 payment-term profiles: masterDataPaymentTermProfilesDesc"
@@ -14242,6 +14372,9 @@
     "description": "#4471 a unit or a VAT rate is picked from the master data: masterDataUnlisted"
   },
   "masterDataVatDesc": "Die Sätze, die Ihre Belege berechnen",
+  "masterListInUse": "In Gebrauch",
+  "masterListPlace": "Platz",
+  "masterListState": "Status",
   "mcpApiReference": "API-Referenz",
   "mcpApiReferenceHint": "Was ein Assistent aufrufen kann und wie es autorisiert wird",
   "mcpAssistantsTitle": "Assistenten",
@@ -14542,6 +14675,7 @@
   "meAccountInMe": "Mein Konto ist unter Ich",
   "meAccountInMeBody": "Foto, Sprache, Design und Anmeldungen gehören Ihnen – in jedem Space.",
   "meAddressSaveFailed": "Ihre Adresse konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+  "meAvatarMenu": "Ihr Konto",
   "meBusinessSeesAdmins": "Seine Administratoren, die Ihnen Rechnungen stellen oder das Mitgliederverzeichnis führen: Ihren Namen, Ihre Firma, Adresse, Telefonnummer, E-Mail, USt-IdNr., rechtliche Kennung und bevorzugte Sprache, die sie zum Abrechnen brauchen, und Ihren Geburtstag, wenn Sie ihn angegeben haben, für die, die das Mitgliederverzeichnis führen.",
   "@meBusinessSeesAdmins": {
     "description": "#3594 what the administrators who invoice or keep the member records see"
@@ -14579,6 +14713,7 @@
   "meCalendarFeedAskRemoveTitle": "Adresse entfernen?",
   "meCalendarFeedAskRenewBody": "Kalender, die mit der alten Adresse abonniert sind, erhalten Ihre Termine erst wieder, wenn sie die neue abonnieren.",
   "meCalendarFeedAskRenewTitle": "Neue Adresse erstellen?",
+  "meCalendarFeedBusyShown": "Ihr anderer Kalender nennt diese Zeiten „{word}“, in der Sprache, die Sie hier verwenden.",
   "meCalendarFeedBusyWord": "Belegt",
   "meCalendarFeedCopied": "Adresse kopiert",
   "meCalendarFeedCopy": "Adresse kopieren",
@@ -14636,6 +14771,7 @@
     "description": "#4735 an item's kind"
   },
   "meCalendarMore": "{count, plural, one{{count} weiterer} other{{count} weitere}}",
+  "meCalendarNewOn": "Neuer Termin am {day}",
   "meCalendarOpenBusiness": "{business} öffnen",
   "meCalendarOpenReceived": "Wie erhalten öffnen",
   "meCalendarSubscribe": "Aus einem anderen Kalender abonnieren",
@@ -14643,6 +14779,11 @@
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"
   },
+  "meCalendarUndo": "Rückgängig",
+  "meCommandHint": "Orte, Personen, ein Tag, eine Aktion",
+  "meCommandNewMessage": "Neue Nachricht",
+  "meCommandNone": "Nichts passt zu „{query}“",
+  "meCommandOpenDay": "Der Kalender am {date}",
   "meCommitmentBooked": "Gebucht",
   "meCommitmentCancelBy": "Kostenlose Stornierung bis {time}",
   "meCommitmentKindSession": "Kurs",
@@ -14669,6 +14810,8 @@
   "meDataWorkspacesScope": "Jeder Betrieb exportiert, was er über Sie hält – Mitgliedschaft, Buchungen, Konto und Rechnungen – von seinem eigenen Server, eine Datei je Betrieb. Der Teil Ihres persönlichen Kontos ist die Karte oben.",
   "meDataWorkspacesTitle": "Ihre Daten in jedem Betrieb",
   "meDemoSessionBadgeHint": "Sie erkunden einen Demonstrationsbetrieb. Nichts davon verlässt dieses Gerät.",
+  "meDockHello": "Hey {name}",
+  "meDockHelloNoName": "Hey!",
   "meFinanceGlanceOwed": "Zu zahlen:",
   "@meFinanceGlanceOwed": {
     "description": "The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)"
@@ -14705,6 +14848,8 @@
   "meInvitationBody": "Treten Sie dem Ort bei, der Sie eingeladen hat",
   "meInvitationTitle": "Ich habe einen Einladungscode",
   "meJoinSpace": "Mit Code beitreten",
+  "meKeysSwitch": "Einzeltasten-Kürzel",
+  "meKeysSwitchDetail": "Auf diesem Gerät. Aus: Nur Tasten mit Strg (⌘ auf dem Mac) reagieren, etwa Strg+K.",
   "meLeaveAction": "Diesen Ort verlassen",
   "meLeaveBody": "Sie sind dann kein Mitglied mehr. Ihre Buchungen, Rechnungen und Nachrichten bleiben beim Betrieb. Um auch Ihre Daten zu löschen, nutzen Sie Datenschutz.",
   "meLeaveDone": "Sie haben {name} verlassen.",
@@ -14750,6 +14895,8 @@
   "meMeetingLink": "Link zum Teilnehmen",
   "meMeetingLinkHelp": "Eine Adresse, die mit https:// beginnt, oder nichts",
   "meMeetingLinkHttps": "Der Link beginnt mit https://.",
+  "meMeetingMoveNotYours": "Nur die organisierende Person kann diesen Termin verschieben",
+  "meMeetingMoved": "Verschoben auf {day}",
   "meMeetingNew": "Neue Besprechung",
   "meMeetingNoOneToInvite": "Niemand einzuladen: Nur Personen, mit denen Sie ein Unternehmen teilen und die es erlauben, können eingeladen werden.",
   "meMeetingNote": "Notiz",
@@ -14765,7 +14912,17 @@
   "meMeetingTooMany": "Sie haben so viele kommende Treffen, wie möglich sind. Entfernen Sie eines, bevor Sie ein weiteres hinzufügen.",
   "meMeetingTooManyGuests": "Höchstens 50 Gäste.",
   "meMeetingYouOrganise": "Sie organisieren sie",
+  "meMoneyHideAll": "Beträge verbergen",
+  "meMoneyNothingDue": "Nichts fällig",
+  "meMoneyOpen": "Meine Finanzen",
+  "meMoneyShowAll": "Beträge zeigen",
+  "meMoneyTitle": "Geld",
+  "meMoneyToReceive": "Zu erhalten",
+  "meMoneyUnavailable": "Nicht verfügbar: {names}",
   "meMySpaces": "Meine Orte",
+  "meNeedsVerbPay": "Bezahlen",
+  "meNeedsVerbReply": "Antworten",
+  "meNeedsVerbView": "Ansehen",
   "meNextBook": "Buchen",
   "meNextNothingWeek": "Diese Woche ist nichts gebucht.",
   "meNoSpaceBody": "Finden Sie einen in Ihrer Nähe, treten Sie mit einem Einladungscode bei oder gründen Sie Ihren eigenen.",
@@ -14808,6 +14965,9 @@
   "meRunASpace": "Sie führen selbst ein Geschäft?",
   "meRunASpaceAction": "Einrichten",
   "meSectionMine": "Mein Verlauf und meine Daten",
+  "meSnoozeTomorrow": "Morgen erinnern",
+  "meSnoozeUndo": "Rückgängig",
+  "meSnoozed": "Auf morgen verschoben",
   "meSortAlphabet": "A–Z",
   "meSortHand": "Meine Reihenfolge",
   "meSortRating": "Am besten bewertet",
@@ -14834,8 +14994,11 @@
   "meTabHome": "Start",
   "meTabMe": "Ich",
   "meTabSpacesShort": "Orte",
+  "meTabToday": "Heute",
   "meTestBusiness": "Testbetrieb",
   "meTestBusinessHint": "Testbetrieb: Buchungen und Rechnungen zum Ausprobieren",
+  "meThreadShared": "Gemeinsam",
+  "meUpNextIn": "{count, plural, =0{jetzt} one{in {count} Min.} other{in {count} Min.}}",
   "meUtilityAccount": "Privatsphäre und Konto",
   "meUtilityHelp": "Hilfe und Assistent",
   "meWaitingGiveUp": "Verzichten",
@@ -15012,6 +15175,7 @@
   "@memberEInvoiceAddressNone": {
     "description": "#2358 member page: no address stated"
   },
+  "memberFinancesHeading": "Finanzen",
   "memberHomeSiteDefault": "Adresse des Arbeitsbereichs",
   "@memberHomeSiteDefault": {
     "description": "#945 sites: memberHomeSiteDefault"
@@ -15102,7 +15266,7 @@
   "memberOveragePolicyLabel": "Wenn die Tage aufgebraucht sind",
   "memberOveragePolicyTooltip": "Mehrverbrauch",
   "memberPageAddService": "Leistung hinzufügen",
-  "memberPageAllBookings": "{count, plural, one{Alle Buchungen ({count})} other{Alle Buchungen ({count})}}",
+  "memberPageAllBookings": "{count, plural, one{Alle Buchungen ({count} anstehend)} other{Alle Buchungen ({count} anstehend)}}",
   "memberPageCheckedIn": "Eingecheckt · {seat} · seit {time}",
   "@memberPageCheckedIn": {
     "placeholders": {
@@ -15823,6 +15987,14 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalOrder": "Kundenaufträge",
+  "@numberSequenceJournalOrder": {
+    "description": "#4996 number sequences: the series of sales orders"
+  },
+  "numberSequenceJournalQuote": "Angebote",
+  "@numberSequenceJournalQuote": {
+    "description": "#4996 number sequences: the series of quotations"
+  },
   "numberSequenceJournalUnknown": "Ein anderer Nummernkreis",
   "numberSequenceJournalVatDeclaration": "USt-Voranmeldungen",
   "@numberSequenceJournalVatDeclaration": {
@@ -15831,6 +16003,10 @@
   "numberSequenceNext": "Nächste Nummer",
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
+  },
+  "numberSequenceNextOnceSaved": "Nächste Nummer nach dem Speichern",
+  "@numberSequenceNextOnceSaved": {
+    "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
   },
   "numberSequencePrefix": "Präfix",
   "@numberSequencePrefix": {
@@ -15862,7 +16038,7 @@
   "@numberSequenceSuffix": {
     "description": "#925 number sequences: numberSequenceSuffix"
   },
-  "numberSequencesIntro": "Ein Kreis je Journal, lückenlos: Die Nummer wird in der Datenbank genommen, sobald der Beleg ausgestellt wird, und ein Beleg, der scheitert, verbraucht nichts. Eine Formatänderung berührt nie einen bereits ausgestellten Beleg.",
+  "numberSequencesIntro": "Ein Kreis je Journal, lückenlos: Die Nummer wird in der Datenbank genommen, sobald der Beleg ausgestellt wird, und ein Beleg, der scheitert, verbraucht nichts. Eine Formatänderung berührt nie einen bereits ausgestellten Beleg. Angebote und Kundenaufträge erhalten ihre Nummer schon beim Anlegen.",
   "@numberSequencesIntro": {
     "description": "#925 number sequences: numberSequencesIntro"
   },
@@ -16015,6 +16191,7 @@
   "organisationOverviewTitle": "Übersicht",
   "organisationOverviewTotalLine": "{currency}: fakturiert {invoiced} · eingenommen {collected} · überfällig {overdue}",
   "organisationOverviewTotals": "Summen je Währung",
+  "organisationOverviewUnknown": "unbekannt",
   "organisationRefusedAlreadyInOne": "Dieses Unternehmen gehört bereits zu einer Organisation.",
   "organisationRefusedDemoOneHouse": "Die Demo fügt ein Haus im Ausland hinzu: in Polen, in Złoty. Wählen Sie Polen, um es hinzuzufügen.",
   "organisationRefusedFeatureOff": "Die Organisation ist in diesem Unternehmen aus: Schalten Sie sie zuerst in seinen Funktionen ein.",
@@ -16860,6 +17037,7 @@
   "@placeFeedbackNoRating": {
     "description": "#2185 place feedback"
   },
+  "placeFeedbackRate": "Diesen Platz bewerten",
   "placeFeedbackStars": "{n, plural, one{1 Stern} other{{n} Sterne}}",
   "@placeFeedbackStars": {
     "description": "#2185 place feedback",
@@ -17736,6 +17914,7 @@
   "@purchaseApprovalsEmpty": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"
   },
+  "purchaseApprovalsOwnWaiting": "{count, plural, one{{count} von Ihnen eingereichte Lieferantenrechnung wartet auf eine andere Genehmigung.} other{{count} von Ihnen eingereichte Lieferantenrechnungen warten auf eine andere Genehmigung.}}",
   "purchaseApprovalsRefused": "Die zu genehmigenden Lieferantenrechnungen konnten nicht gelesen werden.",
   "@purchaseApprovalsRefused": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"
@@ -17780,6 +17959,7 @@
   "purchaseOrderItem": "Katalogartikel",
   "purchaseOrderLine": "Position {n}",
   "purchaseOrderLineReceived": "{description}: {received} von {ordered} erhalten",
+  "purchaseOrderLineRejected": "{rejected} abgelehnt",
   "purchaseOrderMailInvalid": "Eine Absenderadresse, ein Name ohne < > oder Anführungszeichen und beim ersten Speichern der API-Schlüssel",
   "purchaseOrderMailKey": "Resend-API-Schlüssel",
   "purchaseOrderMailKeyKept": "Ein Schlüssel ist gespeichert. Leer lassen, um ihn zu behalten; er wird nie wieder angezeigt.",
@@ -17827,6 +18007,9 @@
   "purchaseOrderReceiveLine": "{description} (noch {left} offen)",
   "purchaseOrderReceiveNote": "Notiz (optional)",
   "purchaseOrderReceiveNothing": "Geben Sie an, was von mindestens einer Position angekommen ist",
+  "purchaseOrderReceiveRejected": "{description}: abgelehnt",
+  "purchaseOrderReceiveRejectionReason": "Grund der Ablehnung",
+  "purchaseOrderReceiveRejectionReasonNeeded": "Geben Sie an, warum diese Ware abgelehnt wird",
   "purchaseOrderReceiveTitle": "Lieferung zu {reference}",
   "purchaseOrderReceiveTooMany": "Mehr als von dieser Position noch aussteht",
   "purchaseOrderReceivedOn": "Angekommen am",
@@ -17917,6 +18100,7 @@
   "@purchasesClaimHeld": {
     "description": "#2574 purchase payables"
   },
+  "purchasesClaimHeldVariance": "Gesperrt: weicht von der angenommenen Ware ab ({expected} netto)",
   "purchasesClaimOpen": "Offen · {amount} verbleibend",
   "@purchasesClaimOpen": {
     "description": "#2574 purchase payables",
@@ -18237,6 +18421,13 @@
   "@purchasesRejectedDone": {
     "description": "#2574 supplier bills"
   },
+  "purchasesReleaseAction": "Freigeben",
+  "purchasesReleaseReason": "Warum sie bezahlt werden darf",
+  "purchasesReleaseReasonNeeded": "Geben Sie an, warum die Rechnung freigegeben wird",
+  "purchasesReleaseRefused": "Die Rechnung wurde nicht freigegeben",
+  "purchasesReleaseSaved": "Freigegeben: die Rechnung kann bezahlt werden",
+  "purchasesReleaseTitle": "Gesperrte Rechnung freigeben",
+  "purchasesReleasedBecause": "Freigegeben: {reason}",
   "purchasesReversalLine": "Stornierung · {amount}",
   "@purchasesReversalLine": {
     "description": "#2574 purchase payments",
@@ -18559,6 +18750,7 @@
   "@questionsAdd": {
     "description": "#1288 the question editor: questionsAdd"
   },
+  "questionsColumn": "Frage",
   "questionsEmpty": "Noch keine Fragen.",
   "@questionsEmpty": {
     "description": "#1288 the question editor: questionsEmpty"
@@ -18938,6 +19130,9 @@
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"
   },
+  "refusalPayableHeld": "Diese Rechnung ist gesperrt: sie weicht von der angenommenen Ware ab. Eine Person, die Ausgaben genehmigt, gibt sie vor der Zahlung frei.",
+  "refusalPayableRelease": "Die gesperrte Rechnung wurde nicht freigegeben: geben Sie an, warum sie bezahlt werden darf.",
+  "refusalPayableReleaseSelf": "Eine andere Person gibt eine gesperrte Rechnung frei, die Sie erfasst oder zur Genehmigung gesendet haben.",
   "refusalPaymentTermProfile": "Dieses Zahlungsprofil kann nicht verwendet werden: wählen Sie ein aktives Profil des Unternehmens.",
   "@refusalPaymentTermProfile": {
     "description": "#4522 payment-term profiles: refusalPaymentTermProfile"
@@ -18951,6 +19146,8 @@
   "@refusalPrivacyRecord": {
     "description": "#4534 privacy records: refusalPrivacyRecord"
   },
+  "refusalReceiptQuantities": "Zeile {line}: angenommen und abgelehnt zusammen übersteigen nicht, was noch aussteht, und etwas muss ankommen.",
+  "refusalReceiptRejectionReason": "Geben Sie an, warum die Ware der Zeile {line} abgelehnt wird.",
   "refusalRetentionHold": "Diese Sperre wurde nicht gesetzt: Ihr Aussteller, ihre Belegart oder ihr Grund wurde abgelehnt.",
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
@@ -19110,6 +19307,7 @@
   "@refusalSupplierContact": {
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
+  "refusalSupplierReferenceTaken": "Diese Rechnungsnummer ist für diesen Lieferanten bereits erfasst, auch wenn jene Rechnung storniert oder gutgeschrieben wurde.",
   "refusalVatRateVersioned": "Dieser Satz steht bereits auf ausgestellten Rechnungen, sein Prozentsatz bleibt daher unverändert. Nutzen Sie „Änderung per Gesetz“, um den neuen Wert ab einem Datum festzulegen. Es wurde nichts gespeichert.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
@@ -20554,6 +20752,7 @@
   },
   "reservationNoteOverNotCheckedIn": "Dieser Zeitraum ist ohne Check-in vorbei.",
   "reservationNoteRecordedAfterEnd": "Nach dem Ende dieses Zeitraums erfasst, daher als vergangener Besuch erhalten.",
+  "reservationPlaceChangeNote": "Der Platz einer Buchung lässt sich nicht ändern. Für einen anderen Platz buchen Sie diesen und stornieren dann diese Buchung.",
   "reservationRecurring": "Wiederkehrende Reservierung",
   "reservationUnreadable": "Diese Buchung gibt es, aber diese Version der App kann sie nicht anzeigen. Aktualisiere die App, um sie zu sehen.",
   "reservationUpdatedSnack": "Reservierung aktualisiert.",
@@ -21027,6 +21226,7 @@
   "@rolesOfSpaceAdd": {
     "description": "#1528 the roles of a space: rolesOfSpaceAdd"
   },
+  "rolesOfSpaceColumnMay": "Was sie darf",
   "rolesOfSpaceEmpty": "Noch keine Rollen.",
   "@rolesOfSpaceEmpty": {
     "description": "#1528 the roles of a space: rolesOfSpaceEmpty"
@@ -21049,6 +21249,7 @@
     "description": "#2085 giving roles: rolesOwnRolesLink"
   },
   "rolesPeopleCount": "{count, plural, =0{Niemand} one{1 Person} other{{count} Personen}}",
+  "rolesPeopleWithPaused": "{people} · {paused, plural, one{{paused} pausiert} other{{paused} pausiert}}",
   "rolesTitle": "Rollen",
   "@rolesTitle": {
     "description": "Roles screen title (#513)"
@@ -21398,8 +21599,11 @@
   "schemaUpdateTitle": "Dieser Server muss aktualisiert werden",
   "searchActionInvite": "Mitglied einladen",
   "searchActionNewPurchase": "Neuer Einkauf",
+  "searchFieldName": "Suchen ({shortcut})",
   "searchHint": "Eine Seite, eine Aktion, ein Mitglied, eine Rechnung…",
   "searchKindAction": "Aktion",
+  "searchKindBookingToday": "Buchung heute",
+  "searchKindGuide": "Handbuch",
   "searchKindMember": "Mitglied",
   "searchKindPage": "Seite",
   "searchNothing": "Nichts gefunden für „{query}“.",
@@ -21705,6 +21909,7 @@
       }
     }
   },
+  "sessionBookingJoinedUnnumbered": "Sie stehen auf der Warteliste. Sie werden benachrichtigt, wenn ein Platz frei wird.",
   "sessionBookingKeep": "Platz behalten",
   "@sessionBookingKeep": {
     "description": "#3632 the booking page"
@@ -21763,6 +21968,7 @@
       }
     }
   },
+  "sessionBookingWaitingUnnumbered": "Auf der Warteliste",
   "sessionBookingYouAreIn": "Sie haben einen Platz",
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
@@ -21877,6 +22083,7 @@
   "sessionHoursWeekly": "Wochenzeiten",
   "sessionNameRequired": "Geben Sie einen Namen ein.",
   "sessionPlannerAddToDraft": "Zum Entwurf hinzufügen",
+  "sessionPlannerAllColumns": "Alle",
   "sessionPlannerBackToDraft": "Zurück zum Entwurf",
   "sessionPlannerCancelDate": "Diesen Termin absagen",
   "sessionPlannerCancelled": "Abgesagt",
@@ -21895,7 +22102,7 @@
   "sessionPlannerDayEmpty": "An diesem Tag kein Kurs.",
   "sessionPlannerDiscard": "Entwurf verwerfen",
   "sessionPlannerDraftCount": "{count, plural, one{{count} Änderung zu veröffentlichen} other{{count} Änderungen zu veröffentlichen}}",
-  "sessionPlannerDraftEmpty": "Noch nichts geplant. Klicken Sie auf eine freie Zeit, ziehen Sie einen Kurs oder drücken Sie N.",
+  "sessionPlannerDraftEmpty": "Keine Änderung im Entwurf. Klicken Sie auf eine freie Zeit, ziehen Sie einen Kurs oder drücken Sie N.",
   "sessionPlannerEmpty": "Noch keine Räume oder Fachkräfte zum Planen.",
   "sessionPlannerKeptBody": "Jemand hat diese Termine gebucht, daher behalten sie ihre alte Uhrzeit, ihren Raum und ihre Fachkraft. Ändern Sie sie einzeln, wenn sie sich auch ändern sollen.",
   "sessionPlannerKeptTitle": "Gebuchte Termine unverändert",
@@ -21905,6 +22112,7 @@
   "sessionPlannerPublish": "Veröffentlichen",
   "sessionPlannerPublishLost": "Es kam keine Antwort. Veröffentlichen Sie erneut: Nichts wird doppelt angewendet.",
   "sessionPlannerPublished": "{count, plural, one{{count} Änderung veröffentlicht} other{{count} Änderungen veröffentlicht}}",
+  "sessionPlannerPublishedCount": "{count, plural, =0{Kein Kurs an diesen Tagen veröffentlicht} one{1 Kurs an diesen Tagen veröffentlicht} other{{count} Kurse an diesen Tagen veröffentlicht}}",
   "sessionPlannerRemoveChange": "Diese Änderung entfernen",
   "sessionPlannerRoomBooked": "Raum gebucht",
   "sessionPlannerSessionTitle": "{service} am {date}",
@@ -21953,6 +22161,7 @@
   "sessionProductsEmpty": "Noch keine Karte und keine Mitgliedschaft.",
   "sessionProductsSubtitle": "Was das Unternehmen verkauft, um seine Termine zu bezahlen. Eine Änderung gilt ab dem nächsten Verkauf; was jemand bereits besitzt, behält die Bedingungen, zu denen es verkauft wurde.",
   "sessionProductsTitle": "Karten und Mitgliedschaften",
+  "sessionResourceChanged": "Jemand anderes hat dies inzwischen geändert; nichts wurde gespeichert. Schließen Sie es und öffnen Sie es erneut, um den aktuellen Stand zu sehen.",
   "sessionRestore": "Zurückholen",
   "sessionRetire": "Ausmustern",
   "sessionRetiredSection": "Ausgemustert",
@@ -22121,7 +22330,7 @@
   "sessionTimetableWeekday": "Tag",
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Sitzungen werden 1 Woche im Voraus angelegt} other{Sitzungen werden {weeks} Wochen im Voraus angelegt}}",
   "sessionTimetableWeeksLabel": "Wochen im Voraus",
-  "sessionTimetableWeeksRange": "Von 1 bis 52 Wochen.",
+  "sessionTimetableWeeksRange": "Von {min} bis {max} Wochen.",
   "settingCouldNotSave": "Die Einstellung konnte nicht gespeichert werden",
   "@settingCouldNotSave": {
     "description": "#2484 settings: Snackbar."
@@ -22415,9 +22624,14 @@
   },
   "settingHintPurchaseSupplierLookupPerMinute": "Wie viele Lieferantensuchen eine Person auf diesem Server höchstens pro Minute stellen darf. Darüber wird nichts an das Register gesendet und die Suche als ausgelastet beantwortet.",
   "settingHintPurchaseSupplierLookupTimeoutSeconds": "Wie lange der Server auf das Unternehmensregister (VIES) wartet, bevor eine Lieferantensuche als abgelaufen gilt. Die Eingaben bleiben erhalten; Sie können es erneut versuchen oder von Hand weitermachen.",
+  "settingHintPurchaseVarianceTolerance": "Eine Lieferantenrechnung zu einer Bestellung wird gesperrt, wenn ihr Nettobetrag um mehr als diesen Prozentsatz von der angenommenen Ware zu den bestellten Preisen abweicht. Nichts wird bezahlt, bis eine Person, die Ausgaben genehmigt, sie mit einer Begründung freigibt. 0 sperrt jede Abweichung.",
   "settingHintQuoteDefaultValidity": "Wie viele Tage ein neues Angebot gültig bleibt, wenn der Ersteller kein Enddatum angibt. Nie länger als die längste Gültigkeit.",
   "@settingHintQuoteDefaultValidity": {
     "description": "#4291 hint of the setting quotes.default_validity_days"
+  },
+  "settingHintQuoteLineNumberStep": "Der Abstand zwischen zwei Positionsnummern eines Angebots oder Auftrags: Ein neues Dokument nummeriert seine Positionen in diesem Schritt, dem Doppelten und so weiter (0010, 0020 bei 10). Neu nummerieren setzt jede Position auf diese Reihe zurück.",
+  "@settingHintQuoteLineNumberStep": {
+    "description": "#4996 hint of the setting quotes.line_number_step"
   },
   "settingHintQuoteMaxValidity": "Die längste Zeit, die ein Angebot gültig bleiben darf, gerechnet ab seinem Angebotsdatum. Eine längere Gültigkeit wird beim Speichern des Angebots abgelehnt.",
   "@settingHintQuoteMaxValidity": {
@@ -22740,9 +22954,14 @@
   },
   "settingLabelPurchaseSupplierLookupPerMinute": "Lieferantensuchen pro Person und Minute",
   "settingLabelPurchaseSupplierLookupTimeoutSeconds": "Wartezeit der Lieferantensuche (Sekunden)",
+  "settingLabelPurchaseVarianceTolerance": "Toleranz für Rechnungsabweichungen",
   "settingLabelQuoteDefaultValidity": "Standardgültigkeit eines Angebots",
   "@settingLabelQuoteDefaultValidity": {
     "description": "#4291 label of the setting quotes.default_validity_days"
+  },
+  "settingLabelQuoteLineNumberStep": "Schrittweite der Positionsnummern von Angeboten und Aufträgen",
+  "@settingLabelQuoteLineNumberStep": {
+    "description": "#4996 label of the setting quotes.line_number_step"
   },
   "settingLabelQuoteMaxValidity": "Längste Gültigkeit eines Angebots",
   "@settingLabelQuoteMaxValidity": {
@@ -23028,6 +23247,7 @@
   "@settingUnitPerHour": {
     "description": "#2485 settings: Unit."
   },
+  "settingUnitPercent": "Prozent",
   "settingUnitPlaceCode": "Lagerortcode",
   "settingUnitQuarters": "Quartale",
   "settingUnitRequests": "Anfragen",
@@ -23793,18 +24013,28 @@
   "shopTypeFlorist": "Blumenladen",
   "shopTypeGrocery": "Lebensmittelgeschäft",
   "shortcutClose": "Schließen",
+  "shortcutDeclineItem": "Einladung ablehnen",
+  "shortcutDoItem": "Tun, worum der Eintrag bittet",
   "shortcutFilter": "Diese Liste filtern",
+  "shortcutGoCalendar": "Zum Kalender wechseln",
+  "shortcutGoDiscover": "Zu Entdecken wechseln",
+  "shortcutGoMessages": "Zu den Nachrichten wechseln",
+  "shortcutGoPlaces": "Zu meinen Orten wechseln",
+  "shortcutGoToday": "Zu Heute wechseln",
   "shortcutKeys": "Die Tasten dieser Seite",
   "shortcutKeysTitle": "Tastaturtasten",
   "shortcutNew": "Neu",
+  "shortcutNextItem": "Nächster Eintrag",
   "shortcutNextPeriod": "Nächster Tag, nächste Woche oder nächster Monat",
   "shortcutOpenCalendar": "Kalender eines Datumsfelds öffnen",
+  "shortcutPreviousItem": "Vorheriger Eintrag",
   "shortcutPreviousPeriod": "Voriger Tag, vorige Woche oder voriger Monat",
   "shortcutPreviousStep": "Zum vorherigen Schritt zurück",
   "shortcutPrint": "Das Dokument dieser Seite",
   "shortcutRedo": "Wiederholen",
   "shortcutSave": "Speichern",
   "shortcutSearch": "Seite, Aktion oder Eintrag finden",
+  "shortcutSnoozeItem": "Morgen erinnern",
   "shortcutSubmit": "Speichern oder senden",
   "shortcutToday": "Zu heute springen",
   "shortcutUndo": "Rückgängig",
@@ -23867,6 +24097,7 @@
   "@sitesDefault": {
     "description": "#945 sites: sitesDefault"
   },
+  "sitesEmpty": "Noch kein Standort: die Adresse des Arbeitsbereichs ist die einzige.",
   "sitesIntro": "Jede Ebene gehört zu einem Standort; der Standard-Standort trägt die Adresse des Arbeitsbereichs. Ein Mitglied hat einen Heimatstandort: das ist die Adresse auf seinen Belegen.",
   "@sitesIntro": {
     "description": "#945 sites: sitesIntro"
@@ -24002,6 +24233,7 @@
   "spaceRentalNoFee": "Dieser Raum hat keinen Mietpreis für diese Dauer. Legen Sie zuerst seine Mietpreise fest.",
   "spaceRentalOff": "Die Vermietung von Räumen ist in diesem Unternehmen ausgeschaltet.",
   "spaceRentalPerHalfDay": "Pro Halbtag",
+  "spaceRentalPlaceToRent": "Mietobjekt",
   "spaceRentalPrices": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit: {prices}",
   "spaceRentalPricesHint": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit.",
   "spaceRentalRateCardHint": "Jede Zeile bepreist eine Anzahl ihrer Einheit, von der ersten bis zur letzten (leer: ohne Ende). Eine Vermietung für eine gewählte Dauer wird in dieser Einheit berechnet, eine wie gewählt zum niedrigsten Gesamtpreis.",
@@ -24016,6 +24248,7 @@
   "spaceRentalUnitWeek": "Woche",
   "spaceRentalUnitYear": "Jahr",
   "spaceRentalUsesParent": "Übernimmt die Preise von {parent}",
+  "spaceRentalWholeSite": "Ganzer Standort",
   "spaceRunByAssociation": "Betrieben von einem Verein",
   "spaceRunByCompany": "Betrieben von einem Unternehmen",
   "spaceRunByPerson": "Betrieben von einer Privatperson",
@@ -25106,10 +25339,12 @@
   "@stockPlaceCode": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlaceCustomer": "Kunde",
   "stockPlaceEditTitle": "Lagerort",
   "@stockPlaceEditTitle": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlaceInTransit": "Unterwegs",
   "stockPlaceKind": "Art des Lagerorts",
   "@stockPlaceKind": {
     "description": "#4169 the stock editors: a label or message"
@@ -25133,6 +25368,7 @@
   "@stockPlaceKindZone": {
     "description": "#4169 the stock editors: a label or message"
   },
+  "stockPlaceLoss": "Verlust",
   "stockPlaceName": "Name",
   "@stockPlaceName": {
     "description": "#4169 the stock editors: a label or message"
@@ -25153,6 +25389,7 @@
   "stockPlaceRoleNone": "Nicht angegeben",
   "stockPlaceRolePicking": "Kommissionierung (Verkaufsfläche)",
   "stockPlaceRoleReserve": "Reserve (Lagerbestand)",
+  "stockPlaceSupplier": "Lieferant",
   "stockPlaceVirtual": "Vom System geführt",
   "@stockPlaceVirtual": {
     "description": "#4169 the stock editors: a label or message"
@@ -27297,6 +27534,8 @@
   "@taxRefChargeCents": {
     "description": "#2363 tax reference editor: taxRefChargeCents"
   },
+  "taxRefColumnKey": "Schlüssel",
+  "taxRefColumnValue": "Wert",
   "taxRefComponents": "Jurisdiktionen, eine je Zeile: Ebene, Name, Prozent (Ebene: state, county, city oder district)",
   "@taxRefComponents": {
     "description": "#2362 sales tax: taxRefComponents"
@@ -27807,6 +28046,7 @@
   "tillDrawerCashAction": "Einlage oder Entnahme",
   "tillDrawerChoose": "An welcher Kasse verkaufen?",
   "tillDrawerCloseAction": "Zählen und schließen",
+  "tillDrawerCloseAnyway": "Trotzdem schließen: Die Verkäufe bleiben für eine Leitung auf diesem Gerät",
   "tillDrawerCloseSubmit": "Kasse schließen",
   "tillDrawerCloseTitle": "{till} zählen und schließen",
   "tillDrawerClosedBanked": "Zur Bank gebracht: {amount}.",
@@ -27893,6 +28133,7 @@
   "tillDrawerSellingPlaceBusiness": "Der Verkaufsort des Betriebs ({code})",
   "tillDrawerSellingPlaceNote": "Ein Verkauf an dieser Kasse nimmt die Ware von diesem Ort und von allen Orten darunter, das früheste Datum zuerst. Von einem Ort daneben, etwa einem Lager, wird nicht verkauft.",
   "tillDrawerSellingPlaceStored": "Ein Ort, der nicht mehr genutzt wird",
+  "tillDrawerSendUnsent": "Jetzt senden",
   "tillDrawerStateClosed": "Geschlossen",
   "tillDrawerStateOff": "Abgeschaltet",
   "tillDrawerStateOpen": "Offen · Wechselgeld {float}",
@@ -27962,6 +28203,11 @@
   "@tillDrawerTse": {
     "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
   },
+  "tillDrawerUnsent": "{count, plural, one{1 Verkauf} other{{count} Verkäufe}} dieser Sitzung, {amount} in bar, offline auf diesem Gerät verkauft und noch nicht gesendet: Der erwartete Bargeldbestand zählt sie nicht.",
+  "tillDrawerUnsentExplains": "Von der Differenz sind {amount} Bargeld, das auf diesem Gerät verkauft und noch nicht gesendet wurde.",
+  "tillDrawerUnsentFirst": "Senden Sie zuerst die Verkäufe auf diesem Gerät; solange sie warten, schließt nur eine Leitung.",
+  "tillDrawerUnsentStill": "Nicht jeder Verkauf ging durch: Der Rest bleibt auf diesem Gerät.",
+  "tillDrawerUnsentUnknown": "Die Offline-Verkäufe auf diesem Gerät können nicht gelesen werden: Offline verkauftes Bargeld kann im erwarteten Bestand fehlen.",
   "tillFailed": "Die Kasse konnte das nicht ausführen. Versuchen Sie es erneut.",
   "tillJournalArchiveBroken": "{count, plural, one{Dieses Archiv ist nicht vollständig: ein Eintrag wurde entfernt, geändert oder verschoben, oder seine Signatur gilt nicht.} other{Dieses Archiv ist nicht vollständig: {count} Einträge wurden entfernt, geändert oder verschoben, oder ihre Signaturen gelten nicht.}}",
   "@tillJournalArchiveBroken": {
@@ -28200,6 +28446,8 @@
   "tillLotLine": "Charge {code}",
   "tillLotNone": "{item} hat keine Charge zur Auswahl: Es wird so verkauft.",
   "tillLotOnHand": "{quantity} {unit} vorrätig",
+  "tillNeedsConnectionLine": "„{line}“ kann offline nicht so verkauft werden: Es wird verkauft, sobald die Verbindung zurück ist. Der Warenkorb bleibt.",
+  "tillNeedsConnectionSale": "Ein Verkauf an eine Kundin oder einen Kunden oder mit einer Notiz wird nicht offline gemacht: Er erfolgt, sobald die Verbindung zurück ist. Der Warenkorb bleibt.",
   "tillNextCustomer": "Nächster Kunde",
   "tillNotForCounter": "Dieser Artikel ist an der Kasse nicht verkäuflich.",
   "@tillNotForCounter": {
@@ -28228,7 +28476,7 @@
   "@tillOfflineDiscard": {
     "description": "#4373 drop the unreadable offline data: the action"
   },
-  "tillOfflineDiscardBody": "Noch nicht gesendete Verkäufe gehen endgültig verloren. Verwerfen Sie die Daten erst, nachdem eine Leitung sie geprüft hat.",
+  "tillOfflineDiscardBody": "Noch nicht gesendete Verkäufe werden nicht mehr gesendet. Eine Kopie bleibt zur Prüfung auf diesem Gerät. Verwerfen Sie die Daten erst, nachdem eine Leitung sie geprüft hat.",
   "@tillOfflineDiscardBody": {
     "description": "#4373 drop the unreadable offline data: the warning"
   },
@@ -28254,6 +28502,7 @@
       }
     }
   },
+  "tillOfflineManagerDecides": "Was damit geschieht, entscheidet eine Leitung.",
   "tillOfflineNoPrice": "Dieser Artikel hat auf diesem Gerät keinen Preis und kann offline nicht verkauft werden.",
   "@tillOfflineNoPrice": {
     "description": "#4373 a line the device holds no price for"
@@ -28262,6 +28511,7 @@
   "@tillOfflineNotSigned": {
     "description": "#4373 the receipt of a sale made offline: not signed yet"
   },
+  "tillOfflineReadAgain": "Erneut lesen",
   "tillOfflineReasonBeforeSession": "Vor dem Öffnen dieser Kasse erfasst.",
   "@tillOfflineReasonBeforeSession": {
     "description": "#4373 why the server refused an offline sale: BeforeSession"
@@ -28303,6 +28553,7 @@
       }
     }
   },
+  "tillOfflineRepair": "Offline-Daten reparieren",
   "tillOfflineReportAccepted": "{count, plural, one{1 Verkauf wurde erfasst.} other{{count} Verkäufe wurden erfasst.}}",
   "@tillOfflineReportAccepted": {
     "description": "#4373 the answer of the send: how many sales were recorded",
@@ -28324,6 +28575,7 @@
       }
     }
   },
+  "tillOfflineReportSession": "Sitzung offline seit {since}",
   "tillOfflineReportTitle": "Offline-Verkäufe gesendet",
   "@tillOfflineReportTitle": {
     "description": "#4373 the answer of the send: title"
@@ -28353,6 +28605,9 @@
   "@tillOfflineUnreadable": {
     "description": "#4373 the offline data of the device cannot be read"
   },
+  "tillOfflineUnreadableInconsistent": "Die Offline-Daten auf diesem Gerät sind lesbar, aber nicht stimmig. Eine Leitung repariert sie: Jeder unterscheidbare Verkauf bleibt einmal erhalten und wird gesendet.",
+  "tillOfflineUnreadableNewer": "Die Offline-Daten auf diesem Gerät stammen von einer neueren Version der App. Aktualisieren Sie die App: Nichts geht verloren, und bis dahin wird offline nichts verkauft.",
+  "tillOfflineUnreadableUnavailable": "Der Speicher dieses Geräts hat nicht geantwortet. Offline wird nichts verkauft, bis die Offline-Daten wieder gelesen sind.",
   "tillOfflineWaiting": "{count, plural, =0{Kein Verkauf wartet auf diesem Gerät} one{1 Verkauf wartet auf diesem Gerät} other{{count} Verkäufe warten auf diesem Gerät}}",
   "@tillOfflineWaiting": {
     "description": "#4373 the till sells offline: how many sales wait on the device",
@@ -28362,6 +28617,7 @@
       }
     }
   },
+  "tillOfflineWriteFailed": "Der Verkauf konnte auf diesem Gerät nicht gespeichert werden. Erneut versuchen: Er wird nur einmal gespeichert.",
   "tillOpCorrectReceipt": "Beleg korrigieren",
   "tillOpExportFiscal": "Fiskaldaten exportieren",
   "tillOpIssueReceipt": "Beleg ausstellen",
@@ -28955,6 +29211,7 @@
     }
   },
   "uxBookingAllowanceLeft": "{count, plural, =0{Kein halber Tag mehr in Ihrem Kontingent diesen Monat} one{1 halber Tag übrig in Ihrem Kontingent diesen Monat} other{{count} halbe Tage übrig in Ihrem Kontingent diesen Monat}}",
+  "uxBookingAllowanceLeftOfMember": "{count, plural, =0{Kein halber Tag mehr im Kontingent diesen Monat} one{1 halber Tag übrig im Kontingent diesen Monat} other{{count} halbe Tage übrig im Kontingent diesen Monat}}",
   "uxBookingChargePending": "Gebühr und Kontingentverbrauch hängen vom Tarif des Mitglieds ab und werden auf der Abrechnung ausgewiesen.",
   "uxBookingCheckInHelp": "Bei Bestätigung dieser Reservierung auch meine Anwesenheit melden.",
   "uxBookingFor": "Buchung für",
@@ -29430,6 +29687,7 @@
   "valueInParens": "{value} ({note})",
   "vatAccountField": "Steuerkonto",
   "vatAccountHint": "Konto, auf das der Buchhaltungsexport die vereinnahmte Steuer bucht. Leer = 445710.",
+  "vatAccountHintOther": "Konto, auf das der Buchhaltungsexport die vereinnahmte Steuer bucht.",
   "vatAddRate": "Satz hinzufügen",
   "vatAnnualSummaryBase": "Bemessungsgrundlage",
   "@vatAnnualSummaryBase": {
@@ -29539,6 +29797,7 @@
   "@vatDeclFilingBn": {
     "description": "#2361 VAT filing files: vatDeclFilingBn"
   },
+  "vatDeclFilingCurrency": "Die Erklärung wird in der Landeswährung abgegeben, diese Beträge sind in einer anderen; DesKilo rechnet sie nicht um.",
   "vatDeclFilingDeclarant": "Der Erklärende braucht einen gültigen codice fiscale und einen codice carica von 1 bis 9 oder 11 bis 15.",
   "@vatDeclFilingDeclarant": {
     "description": "#2363 VAT filing files (ES, IT): vatDeclFilingDeclarant"

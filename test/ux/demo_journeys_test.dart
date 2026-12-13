@@ -35,20 +35,18 @@ import '../helpers/screens/reserve_hub.dart' show seatCenter;
 /// active — the ring a visitor cycles, and the only way in the product
 /// to change who is acting.
 Future<void> becomePersona(WidgetTester tester, DemoPersona persona) async {
-  for (var taps = 0; taps < DemoPersona.values.length; taps++) {
-    if (find.byKey(DemoControls.viewAsKey).evaluate().isEmpty) {
-      fail('the demonstration bar is not on screen — the journey is not '
-          'running in the real Demo composition');
-    }
-    await tester.tap(find.byKey(DemoControls.viewAsKey));
-    await tester.pumpAndSettle();
-    if (find.text(DemoControls.personaLabel(englishL10n, persona))
-        .evaluate()
-        .isNotEmpty) {
-      return;
-    }
+  if (find.byKey(DemoControls.viewAsKey).evaluate().isEmpty) {
+    fail('the demonstration bar is not on screen — the journey is not '
+        'running in the real Demo composition');
   }
-  fail('the persona control never reached $persona');
+  if (find.text('${englishL10n.demoSessionViewAs}: ${DemoControls.personaLabel(englishL10n, persona)}').evaluate().isNotEmpty) {
+    return;
+  }
+  // #4832 -- the viewpoints unfold in the bar; the one asked for is picked.
+  await tester.tap(find.byKey(DemoControls.viewAsKey));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(DemoControls.viewAsOption(persona)));
+  await tester.pumpAndSettle();
 }
 
 void main() {

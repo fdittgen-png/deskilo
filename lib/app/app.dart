@@ -11,6 +11,7 @@ import '../core/demo/presentation/demo_environment.dart';
 import '../core/l10n/context_l10n.dart';
 import '../core/motion/motion.dart';
 import '../core/privacy/recording_banner.dart';
+import '../core/shortcuts/bare_keys_switch.dart';
 import '../core/shortcuts/shortcut_scope.dart';
 import '../core/ui/app_scroll_behavior.dart';
 import '../core/ui/kit/form_scroll.dart';
@@ -25,9 +26,11 @@ import '../features/workspace/providers/workspace_providers.dart';
 import '../l10n/app_localizations.dart';
 import 'active_tax_reference.dart';
 import 'boot_splash.dart';
+import 'closed_page_notice.dart';
 import 'notification_tap_routing.dart';
 import 'page_frame.dart';
 import 'route_classes.dart';
+import 'route_ownership.dart' show currentRouteOf;
 import 'routed_builder.dart';
 import 'router.dart';
 import 'search_wiring.dart';
@@ -138,11 +141,11 @@ class DeskiloApp extends ConsumerWidget {
             child: LayerChrome(
               router: router,
               animations: animations,
-              child: BootSplash(child: SystemInsetsGuard(child: RoutedBuilder(
+              child: ClosedPageNoticeHost(router: router, child: BootSplash(child: SystemInsetsGuard(child: RoutedBuilder(
                 router: router,
                 builder: (context) => Consumer(
                   builder: (context, ref, _) {
-                    final path = router.routeInformationProvider.value.uri.path;
+                    final path = currentRouteOf(router).path; // #4821: after every redirect
                     // #3603 — on the desk the window is the desk's, drawn
                     // around the navigator; its page area takes the column
                     // (desk_frame.dart).
@@ -172,18 +175,12 @@ class DeskiloApp extends ConsumerWidget {
                     // and the window title.
                     return ShortcutHost(
                       enabled: keys,
+                      bareKeys: bareKeysOn(ref), // #4921 — this device's switch
                       dialogContext: navigator,
                       onSearch: () {
                         final at = navigator();
                         if (at == null) return;
-                        unawaited(
-                          openSearch(
-                            at,
-                            router,
-                            later: navigator,
-                            appRef: ref,
-                          ),
-                        );
+                        unawaited(openSearch(at, router, later: navigator, appRef: ref));
                       },
                       child: PageNameScope(
                       path: path,
@@ -199,7 +196,7 @@ class DeskiloApp extends ConsumerWidget {
                     );
                   },
                 ),
-              ))),
+              )))),
             ),
             ),
           ),

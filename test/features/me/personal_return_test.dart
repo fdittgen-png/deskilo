@@ -9,6 +9,7 @@
 import 'package:deskilo/app/shell/shell_screen.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/me/domain/personal_workspace_refs.dart';
+import 'package:deskilo/features/me/presentation/kit/me_dock.dart';
 import 'package:deskilo/features/me/presentation/me_shell.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -103,6 +104,9 @@ Future<double> _leaveForSpace(WidgetTester tester, GoRouter router) async {
 
   await _tap(tester, _key(MeTab.spaces.destinationKey));
   expect(router.state.uri.path, MeTab.spaces.path);
+  // #4921 S4 -- the places sit in their groups below the empty Favorites: scrolled to, as a person would
+  await tester.ensureVisible(_key('my-space-open-$_home:$_two'));
+  await tester.pump();
   await _tap(tester, _key('my-space-open-$_home:$_two'));
   expect(router.state.uri.path, '/reserve');
   final container = ProviderScope.containerOf(
@@ -129,8 +133,8 @@ void main() {
       reason: 'the destination the space was entered from',
     );
     expect(
-      tester.widget<NavigationBar>(_key('me-bar')).selectedIndex,
-      MeTab.destinations.indexOf(MeTab.spaces),
+      tester.widget<MeBar>(_key('me-bar')).selectedIndex,
+      MeTab.navigation.indexOf(MeTab.spaces),
     );
 
     await _tap(tester, _key(MeTab.messages.destinationKey));

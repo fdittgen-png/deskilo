@@ -4,6 +4,7 @@
 // columns and the hours down, read from the sessions the timetable made. The week and the columns are the address
 // (`/calendar?board=sessions&day=…&cols=…`); the keys T and ← → come from the registry the place calendar uses, N plans a
 // new class. The week is edited into the business's draft (desk_planner_edits.dart) and published from the panel beside it.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,6 +13,7 @@ import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/i18n/week_start.dart';
 import '../../core/l10n/context_l10n.dart';
+import '../../core/navigation/routes.dart';
 import '../../core/shortcuts/app_shortcuts.dart';
 import '../../core/shortcuts/shortcut_scope.dart';
 import '../../core/theme/app_spacing.dart';
@@ -20,6 +22,7 @@ import '../../core/time/day_axis.dart';
 import '../../core/time/work_hours.dart';
 import '../../core/time/workspace_calendar.dart';
 import '../../core/ui/async_read_body.dart';
+import '../../core/ui/calendar/period_button.dart';
 import '../../core/ui/loading_view.dart';
 import '../../features/money/domain/service_item.dart';
 import '../../features/money/providers/money_providers.dart' show allServicesProvider;
@@ -28,12 +31,16 @@ import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
+import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../desk_calendar/desk_calendar.dart' show DeskSpan, DeskView, deskSpanOf, shiftDeskAnchor;
 import 'desk_planner.dart';
 import 'desk_planner_draft.dart';
 import 'desk_planner_edits.dart';
 import 'desk_planner_grid.dart';
+import 'planner_column_pick.dart';
+import 'planner_overview.dart';
+import 'planner_view_control.dart';
 
 /// The key of the column source choice (rooms, practitioners).
 @visibleForTesting
@@ -56,12 +63,15 @@ class DeskPlannerPage extends ConsumerWidget {
     final today = calendar.dateOf(ref.watch(clockProvider).now());
     final address = DeskPlannerAddress.parse(query, today: today);
     void go(DeskPlannerAddress next) => context.go(next.location);
-    DateTime shift(int steps) => shiftDeskAnchor(DeskView.week, address.day, steps);
+    DateTime shift(int steps) => shiftDeskAnchor(plannerPeriod(address.view), address.day, steps);
     return ShortcutScope(
       handlers: {
         AppShortcutId.today: () => go(address.copyWith(day: today)),
         AppShortcutId.previousPeriod: () => go(address.copyWith(day: shift(-1))),
         AppShortcutId.nextPeriod: () => go(address.copyWith(day: shift(1))),
+        AppShortcutId.viewDay: () => go(address.copyWith(view: PlannerView.day)),
+        AppShortcutId.viewWeek: () => go(address.copyWith(view: PlannerView.week)),
+        AppShortcutId.viewMonth: () => go(address.copyWith(view: PlannerView.month)),
         AppShortcutId.newRecord: () => PlannerEdits.newEntry(context, ref, workspaceId),
       },
       child: Scaffold(
@@ -90,7 +100,7 @@ class _Header extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = ref.watch(appFormatProvider);
-    final span = deskSpanOf(DeskView.week, address.day, weekStartOf(format));
+    final span = deskSpanOf(plannerPeriod(address.view), address.day, weekStartOf(format));
     final last = DateTime(span.to.year, span.to.month, span.to.day - 1);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.sm),
@@ -104,42 +114,69 @@ class _Header extends ConsumerWidget {
             key: const ValueKey('planner-prev'),
             tooltip: l10n.calendarPrevious,
             icon: const Icon(Icons.chevron_left),
-            onPressed: () => go(address.copyWith(day: shiftDeskAnchor(DeskView.week, address.day, -1))),
+            onPressed: () => go(address.copyWith(day: shiftDeskAnchor(plannerPeriod(address.view), address.day, -1))),
           ),
-          Text(
-            '${format.dates(DateShape.monthDay).format(span.from)} – ${format.dates(DateShape.monthDay).format(last)}',
-            key: const ValueKey('planner-period-label'),
-            style: Theme.of(context).textTheme.titleMedium,
+          PeriodButton(
+            day: address.day,
+            onPick: (day) => go(address.copyWith(day: day)),
+            child: Text(
+              switch (plannerPeriod(address.view)) {
+                DeskView.day => format.dates(DateShape.weekdayMonthDay).format(address.day),
+                DeskView.month => format.dates(DateShape.monthYear).format(address.day),
+                DeskView.week =>
+                  '${format.dates(DateShape.monthDay).format(span.from)} – ${format.dates(DateShape.monthDay).format(last)}',
+              },
+              key: const ValueKey('planner-period-label'),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
           ),
           IconButton(
             key: const ValueKey('planner-next'),
             tooltip: l10n.calendarNext,
             icon: const Icon(Icons.chevron_right),
-            onPressed: () => go(address.copyWith(day: shiftDeskAnchor(DeskView.week, address.day, 1))),
+            onPressed: () => go(address.copyWith(day: shiftDeskAnchor(plannerPeriod(address.view), address.day, 1))),
           ),
           TextButton(
             key: const ValueKey('planner-today'),
             onPressed: () => go(address.copyWith(day: today)),
             child: Text(l10n.calendarToday),
           ),
-          SegmentedButton<PlanColumnSource>(
-            key: deskPlannerColumnsKey,
-            showSelectedIcon: false,
-            segments: [
-              ButtonSegment(
-                value: PlanColumnSource.rooms,
-                icon: const Icon(Icons.meeting_room_outlined),
-                label: Text(l10n.sessionRoomsTitle),
-              ),
-              ButtonSegment(
-                value: PlanColumnSource.practitioners,
-                icon: const Icon(Icons.badge_outlined),
-                label: Text(l10n.sessionPractitionersTitle),
-              ),
-            ],
-            selected: {address.columns},
-            onSelectionChanged: (s) => go(address.copyWith(columns: s.first)),
+          PlannerViewControl(
+            view: address.view,
+            onSelect: (view) => go(address.copyWith(view: view)),
           ),
+          if (address.view == PlannerView.day || address.view == PlannerView.week)
+            SegmentedButton<PlanColumnSource>(
+              key: deskPlannerColumnsKey,
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(
+                  value: PlanColumnSource.rooms,
+                  icon: const Icon(Icons.meeting_room_outlined),
+                  label: Text(l10n.sessionRoomsTitle),
+                ),
+                ButtonSegment(
+                  value: PlanColumnSource.practitioners,
+                  icon: const Icon(Icons.badge_outlined),
+                  label: Text(l10n.sessionPractitionersTitle),
+                ),
+              ],
+              selected: {address.columns},
+              onSelectionChanged: (s) => go(address.copyWith(columns: s.first)),
+            ),
+          IconButton(
+            key: const ValueKey('planner-timetable'),
+            tooltip: l10n.sessionTimetableTitle,
+            icon: const Icon(Icons.view_week_outlined),
+            onPressed: () => context.push(Routes.sessionTimetable),
+          ),
+          if (ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewRoster))
+            IconButton(
+              key: const ValueKey('planner-roster'),
+              tooltip: '${l10n.sessionRosterTitle} · ${format.calendarDay(address.day)}',
+              icon: const Icon(Icons.fact_check_outlined),
+              onPressed: () => context.push(_rosterOf(address.day)),
+            ),
         ],
       ),
     );
@@ -156,7 +193,7 @@ class _Week extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final format = ref.watch(appFormatProvider);
-    final span = deskSpanOf(DeskView.week, address.day, weekStartOf(format));
+    final span = deskSpanOf(address.view == PlannerView.month ? DeskView.month : DeskView.week, address.day, weekStartOf(format));
     DateTime at(DateTime day) => calendar.at(day.year, day.month, day.day);
     final key = (workspaceId: workspaceId, from: at(span.from), to: at(span.to));
     final week = ref.watch(sessionPlanWeekProvider(key));
@@ -178,7 +215,7 @@ class _Week extends ConsumerWidget {
             rooms: rooms,
             practitioners: practitioners,
             // #4690: no booked room until read, and none for whoever may not read them
-            booked: ref.watch(roomBookedSpansProvider(key)).value ?? const [], // empty-ok: shown once read
+            booked: address.view == PlannerView.month || address.view == PlannerView.agenda ? const [] : ref.watch(roomBookedSpansProvider(key)).value ?? const [], // empty-ok: shown once read
           ),
           hours,
           (
@@ -216,10 +253,29 @@ class _Week extends ConsumerWidget {
     final roomNames = {for (final r in read.rooms) r.id: r.name};
     final practitionerNames = {for (final p in read.practitioners) p.id: p.displayName};
     final online = context.l10n.sessionPlannerOnline;
-    final grid = DeskPlannerGrid(
-      days: days,
-      axes: _axes(days, read.sessions, hours),
-      columns: columns,
+    void openDay(DateTime day) => context.go(address.copyWith(view: PlannerView.day, day: day).location);
+    if (address.view == PlannerView.month || address.view == PlannerView.agenda) {
+      return PlannerOverview(
+        month: address.view == PlannerView.month,
+        anchor: address.day,
+        today: calendar.dateOf(ref.watch(clockProvider).now()),
+        sessions: read.sessions,
+        dayOf: calendar.dateOf,
+        open: openDay,
+        details: (s) => [
+          if (s.roomId == null) online else ?roomNames[s.roomId],
+          ?practitionerNames[s.practitionerId],
+        ].join(' · '),
+      );
+    }
+    // Focus one day without narrowing the week available to the move and copy commands.
+    final visible = address.view == PlannerView.day ? [address.day] : days;
+    Widget gridOf(List<PlanColumn> shown) => DeskPlannerGrid(
+      days: visible,
+      onDay: openDay,
+      focusDay: address.day,
+      axes: _axes(visible, read.sessions, hours),
+      columns: shown,
       source: source,
       sessions: read.sessions,
       roomBooked: read.booked,
@@ -245,6 +301,15 @@ class _Week extends ConsumerWidget {
               entries: editing.entries,
             ).actions,
     );
+    // #4837 -- a week of every column that does not fit shows one at a time, picked above the grid
+    final grid = PlannerColumnsBoard(
+      columns: columns,
+      focus: address.focus,
+      days: visible.length,
+      load: plannerColumnLoad(read.sessions.where((s) => visible.contains(calendar.dateOf(s.startsAt))), source),
+      grid: gridOf,
+      onPick: (f) => context.go(address.copyWith(focus: () => f).location),
+    );
     if (!editing.ready) return grid;
     final words = PlanChangeWords(
       l10n: context.l10n,
@@ -252,22 +317,24 @@ class _Week extends ConsumerWidget {
       services: editing.services,
       entries: editing.entries,
     );
+    final panel = PlannerDraftPanel(
+      workspaceId: workspaceId,
+      draft: editing.draft,
+      words: words,
+      published: plannerPublishedOn(read.sessions, visible, calendar.dateOf),
+      copy: (
+        from: calendar.at(span.from.year, span.from.month, span.from.day - DateTime.daysPerWeek),
+        to: calendar.at(span.from.year, span.from.month, span.from.day),
+        entries: editing.entries.values.toList(),
+        wall: (dateOf: calendar.dateOf, minuteOf: _minuteOf),
+      ),
+    );
+    if (editing.draft?.changes.isEmpty ?? true) {
+      return Column(children: [Expanded(child: grid), panel]);
+    }
     return Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(child: grid),
-        PlannerDraftPanel(
-          workspaceId: workspaceId,
-          draft: editing.draft,
-          words: words,
-          copy: (
-            from: calendar.at(span.from.year, span.from.month, span.from.day - DateTime.daysPerWeek),
-            to: calendar.at(span.from.year, span.from.month, span.from.day),
-            entries: editing.entries.values.toList(),
-            wall: (dateOf: calendar.dateOf, minuteOf: _minuteOf),
-          ),
-        ),
-      ],
+      children: [Expanded(child: grid), panel],
     );
   }
 
@@ -321,9 +388,10 @@ typedef _Editing = ({
 
 /// The places-or-sessions switch at the head of either board, when the business has both.
 class CalendarBoardSwitch extends StatelessWidget {
-  const CalendarBoardSwitch({required this.board, super.key});
+  const CalendarBoardSwitch({required this.board, this.query = const {}, super.key});
 
   final CalendarBoard board;
+  final Map<String, String> query;
 
   @override
   Widget build(BuildContext context) {
@@ -344,7 +412,10 @@ class CalendarBoardSwitch extends StatelessWidget {
         ),
       ],
       selected: {board},
-      onSelectionChanged: (s) => context.go(calendarBoardLocation(s.first)),
+      onSelectionChanged: (s) => context.go(calendarBoardLocation(s.first, query: query)),
     );
   }
 }
+
+/// The roster's address for one day.
+String _rosterOf(DateTime day) => Uri(path: Routes.sessionRoster, queryParameters: {'day': isoDay(day)}).toString();

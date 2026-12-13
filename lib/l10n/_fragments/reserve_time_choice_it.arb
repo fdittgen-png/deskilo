@@ -2,5 +2,6 @@
   "@@locale": "it",
   "reserveBackToNow": "Torna ad adesso",
   "bookingModeCheckInNow": "Check-in adesso",
-  "bookingOverlapsAnother": "Il posto è già prenotato per parte di questo orario."
+  "bookingOverlapsAnother": "Il posto è già prenotato per parte di questo orario.",
+  "bookingModeReserveAhead": "Prenota un orario"
 }

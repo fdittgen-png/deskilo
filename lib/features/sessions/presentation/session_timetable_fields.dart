@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/lexicon.dart';
 import '../../../core/text/collation.dart';
+import '../../../core/time/work_hours.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
@@ -18,6 +19,7 @@ import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
+import '../../workspace/providers/workspace_providers.dart' show readyWorkspaceContextProvider;
 import '../domain/session_timetable.dart';
 import '../providers/session_providers.dart';
 
@@ -352,15 +354,20 @@ class _ChoiceError extends StatelessWidget {
   }
 }
 
+/// #4803 -- when the business's working day starts, in minutes after midnight: where a new entry starts.
+int timetableDayStart(WidgetRef ref) =>
+    (ref.read(readyWorkspaceContextProvider)?.calendar.workHours ?? WorkHours.defaults).startMinutes;
+
 /// The entry as the timetable's sheet holds it while it is open.
 class TimetableSheetDraft {
-  TimetableSheetDraft.of(TimetableEntry? held, DateTime today)
+  /// #4803 -- a new entry starts on [today]'s weekday at [dayStartMinute], when the business's working day starts.
+  TimetableSheetDraft.of(TimetableEntry? held, DateTime today, {required int dayStartMinute})
     : serviceId = held?.serviceId ?? '',
       practitionerId = held?.practitionerId ?? '',
       roomId = held?.roomId,
       roomNeeded = held == null || held.roomId != null,
       weekday = held?.weekday ?? today.weekday,
-      startMinute = held?.startMinute ?? 9 * 60,
+      startMinute = held?.startMinute ?? dayStartMinute,
       validFrom = held?.validFrom ?? today,
       validUntil = held?.validUntil,
       dstPolicy = held?.dstPolicy ?? DstPolicy.earlier,

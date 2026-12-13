@@ -1329,7 +1329,7 @@ Alle Rechnungen in einer sortierbaren Liste.
 
 1. Öffnen Sie das [Rechnungsregister](app:/invoice-register).
 2. Wählen Sie das **Jahr** oder **Alle Jahre**.
-3. Sortieren Sie nach **Datum**, **Bezeichnung** oder **Betrag**; die Summe steht unten.
+3. Sortieren Sie nach **Nummer**, **Datum**, **Bezeichnung** oder **Betrag**; die Summe steht unten.
 
 **Gut zu wissen**
 

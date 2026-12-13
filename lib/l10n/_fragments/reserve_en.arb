@@ -54,6 +54,10 @@
   "@reservationEditTimes": {
     "description": "Detail-sheet action opening the granularity-aware window edit (0033)"
   },
+  "reservationPlaceChangeNote": "The place of a booking can't be changed. To use another place, book it, then cancel this booking.",
+  "@reservationPlaceChangeNote": {
+    "description": "Detail-sheet note beside Edit times on an upcoming booking: the place is not moved, a new booking is made and this one cancelled (#4814)"
+  },
   "reservationUpdatedSnack": "Reservation updated.",
   "@reservationUpdatedSnack": {
     "description": "Snackbar after an own reservation's window was edited (0033)"

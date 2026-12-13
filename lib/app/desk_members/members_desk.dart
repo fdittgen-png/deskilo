@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3618 (desk M5) — the members at the desk: a records table (#3606) of
-// name, e-mail, plan and share, plan fee, status, open amount per currency
-// and last visit, with Pending, Paused and With an open amount as chips; a
+// the person (avatar, name and state as a word, #4795), e-mail, plan and
+// share, plan fee, open amount per currency and last visit, with Pending, Paused and With an open amount as chips; a
 // member opens beside it at `/members/<id>` (#3607). A column the person
 // may not see is not there at all, never an empty one: the e-mail is the
 // administrators' (as the server answers it), the plan fee and the open
@@ -33,8 +33,8 @@ import '../../features/workspace/domain/member_term_change.dart';
 import '../../features/workspace/domain/role_assignment.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/domain/workspace_role.dart';
-import '../../features/workspace/presentation/member_labels.dart';
 import '../../features/workspace/presentation/subscription_text.dart';
+import '../../features/workspace/presentation/widgets/member_identity.dart';
 import '../../features/workspace/presentation/widgets/member_roles_card.dart';
 import '../../features/workspace/providers/member_term_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
@@ -179,8 +179,9 @@ class _MembersTable extends ConsumerWidget {
       rowActions: rights.changes || rights.givesRoles ? view.rowActions : null,
       bulkActions: view.bulkActions(),
       cardBuilder: (context, m) => ListTile(
+        leading: MemberIdentityAvatar(member: m, name: view.names[m.id] ?? '', radius: 20),
         title: Text(view.names[m.id] ?? '', overflow: TextOverflow.ellipsis),
-        subtitle: Text(memberStatusLabel(context.l10n, m.status)),
+        trailing: memberStatusChip(context.l10n, m),
       ),
     );
     // #3884 — the last visits are read from bookings; some this version
@@ -322,10 +323,12 @@ class _MembersView {
     RecordColumn(
       id: 'name',
       label: _l.membersColName,
-      flex: 3,
+      // the person and their state, the status column's room with it
+      flex: 5,
       hideable: false,
       sortKey: (m) => (names[m.id] ?? '').toLowerCase(),
-      cell: (_, m) => Text(names[m.id] ?? '', overflow: TextOverflow.ellipsis),
+      // #4795 -- the person: the account's avatar, the name and the state as a word, in one cell
+      cell: (_, m) => MemberIdentityRow(member: m, name: names[m.id] ?? '', l10n: _l),
     ),
     if (rights.seesEmail)
       RecordColumn(
@@ -358,13 +361,6 @@ class _MembersView {
         numeric: true,
         cell: (_, m) => Text(m.isKiosk ? '' : _fee(m)),
       ),
-    RecordColumn(
-      id: 'status',
-      label: _l.membersColStatus,
-      flex: 3,
-      sortKey: (m) => m.status.index,
-      cell: (_, m) => Text(memberStatusLabel(_l, m.status)),
-    ),
     // #3858 — the lowest priority: drawn only where a desktop table has the
     // room, and never beside an open member.
     RecordColumn(

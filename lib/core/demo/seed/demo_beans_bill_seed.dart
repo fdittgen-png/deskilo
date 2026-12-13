@@ -7,10 +7,10 @@
 // provider's acceptance or a bank reconciliation.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
-import '../../../features/money/domain/purchase.dart';
 import '../../time/calendar_days.dart';
 import '../data/purchase_order_repository.dart';
 import '../data/purchase_repository.dart';
+import 'purchasing/demo_purchasing_domain.dart'; // #4404 the purchases through the Demo's door
 
 const _demoBeansBillId = 'demo-bill-beans';
 

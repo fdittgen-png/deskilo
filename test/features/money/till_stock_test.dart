@@ -104,11 +104,18 @@ void main() {
       ledger,
       DemoItemGroups(ws, config, () => DateTime(2026, 11, 28)),
     ).stockOnKeys(ws);
+    // #4812 -- what can be sold: the shelves, not the road between sites nor a place of the server's
+    final places = await ledger.placeConfigs();
     var mugs = ExactQuantity.zero;
+    var onTheRoad = ExactQuantity.zero;
     for (final row in await ledger.onHand(itemId: 'demo-item-mugs')) {
+      final place = places[row.locationId]!;
+      if (place.inTransit) onTheRoad = onTheRoad + row.quantity;
+      if (place.virtual || place.inTransit) continue;
       mugs = mugs + row.quantity;
     }
     expect(stock, {'demo-item-mugs': mugs.text});
+    expect(onTheRoad.isZero, isFalse, reason: 'the Demo has mugs on the road, which the key does not count');
   });
 
   test('the server\'s answer is read by item, every digit kept', () {
