@@ -389,6 +389,7 @@ class _InviteSheetState extends ConsumerState<_InviteSheet> {
         ),
         const SizedBox(height: AppSpacing.xs),
         AppChoiceChips<String>(
+          key: const ValueKey('invite-language'),
           choices: [
             for (final entry in inviteLanguages.entries)
               AppChoice(

@@ -160,6 +160,7 @@ class _Choice extends StatelessWidget {
       Text(label, style: Theme.of(context).textTheme.labelLarge),
       const FormGap.small(),
       AppChoiceChips<String>(
+        key: ValueKey('$keyPrefix-choices'),
         choices: [
           for (final o in options.entries)
             AppChoice(
