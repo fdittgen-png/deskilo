@@ -28,8 +28,6 @@ insert into listed (sig, reason) values
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on (records the sample batch)'),
   ('counter_invoice_part_confirm(uuid,uuid)',
    'callable by the service role only'),
-  ('counter_invoice_payment_reverse_v1(uuid,uuid,uuid,uuid,text)',
-   'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on (reads the status of the reversed payment''s own event)'),
   ('decide_workspace_application(uuid,boolean,text,uuid)',
    'hands the decision to respond_to_event, which applies its own checks; returns nothing'),
   ('distribute_expense(uuid,text,integer,text,text,jsonb,uuid)',
@@ -153,7 +151,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 44, 'the list holds 44 reasoned exceptions');
+select ok((select count(*) from listed) = 43, 'the list holds 43 reasoned exceptions');
 
 select * from finish();
 rollback;

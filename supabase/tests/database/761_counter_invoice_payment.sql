@@ -4,10 +4,10 @@
 -- nothing twice. Each refusal before a number is drawn: nothing due, an amount above what is due, an invoice of another
 -- business, a cancelled one, another currency, a closed till, tenders that do not add up, a country with a fiscal chain, a
 -- journalled till. The success cases run in Spain, where a receipt is issued without a fiscal chain; Italy states the
--- operation unavailable, as it states its receipts. The payments add nothing to the day's revenue and the drawer counts them; a reversal (with the right
--- to pay money out, in an open session) reopens what is due and pays the cash back out. Rolled back.
+-- operation unavailable, as it states its receipts. The payments add nothing to the day's revenue and the drawer counts
+-- them. Rolled back.
 begin;
-select plan(31);
+select plan(27);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -37,10 +37,6 @@ returns text language sql as $f$
   select pg_temp.run_as(pg_temp.u(p_user), format('select public.counter_invoice_payment_v1(%L, %L, %L, %L, %s, %L::jsonb)::text',
     pg_temp.u(p_ws), pg_temp.u(p_req), p_session, p_invoice, p_amount,
     coalesce(p_tenders, format('[{"kind": "cash", "amount_minor": %s}]', p_amount))))
-$f$;
-create or replace function pg_temp.reverse(p_user int, p_req int, p_session uuid, p_receipt uuid) returns text language sql as $f$
-  select pg_temp.run_as(pg_temp.u(p_user), format('select public.counter_invoice_payment_reverse_v1(%L, %L, %L, %L, %L)::text',
-    pg_temp.u(101), pg_temp.u(p_req), p_session, p_receipt, 'paid on the wrong invoice'))
 $f$;
 create or replace function pg_temp.till(p_req int, p_name text) returns text language sql as $f$
   select pg_temp.f(pg_temp.run_as(pg_temp.u(1), format('select public.counter_till_save_v1(%L, %L, null, %L, null, true)::text',
@@ -151,16 +147,6 @@ select is(pg_temp.seq(), current_setting('t.seq'), 'and no receipt number was dr
 select is(pg_temp.sexp(current_setting('t.s')::uuid), '20500', 'the drawer counts the payments: 100.00 float + 105.00 paid in cash');
 select is((select count(*)::int from public.counter_journal_entries where workspace_id = pg_temp.u(108)), 0,
           'the journal holds nothing of the refused payment');
-
--- ── a reversal ──
-select set_config('t.p3', pg_temp.pay(1, 101, 9301, current_setting('t.s')::uuid, pg_temp.u(304), 1000), false);
-select is(left(pg_temp.reverse(2, 9302, current_setting('t.s')::uuid, pg_temp.f(current_setting('t.p3'), 'receipt_id')::uuid), 9), 'ERR DKN01',
-          'a member without the right to pay money out cannot reverse a payment');
-select is(pg_temp.f(pg_temp.reverse(1, 9303, current_setting('t.s')::uuid, pg_temp.f(current_setting('t.p3'), 'receipt_id')::uuid), 'due_after_minor'), '3000',
-          'a reversal reopens what is due');
-select is(pg_temp.sexp(current_setting('t.s')::uuid), '20500', 'and pays its cash back out of the drawer');
-select is(left(pg_temp.reverse(1, 9304, current_setting('t.s')::uuid, pg_temp.f(current_setting('t.p3'), 'receipt_id')::uuid), 9), 'ERR DKL04',
-          'a payment is reversed once');
 
 -- ── no revenue: the session closes on the counted cash, and the day close counts no sale ──
 select is(pg_temp.f(pg_temp.run_as(pg_temp.u(1), format('select public.counter_session_close_v1(%L, %L, %L, %s, null::jsonb, null, 0)::text',

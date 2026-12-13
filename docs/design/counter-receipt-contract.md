@@ -162,9 +162,5 @@ tenders are all cash is confirmed at once; any other tender waits for the busine
 - **Frozen document**: `kind: "payment"`, `settles: {invoice_id, invoice_number, due_before_minor, paid_minor, due_after_minor,
   ledger_id, event_id}`, `totals: {total_minor, tax_minor}`.
 
-`counter_invoice_payment_reverse_v1(p_workspace_id, p_request_id, p_till_session_id, p_receipt_id, p_reason)` reverses one
-payment, once: it needs `recordOutgoingPayments` and an open session (the current one: a closed day is never changed), removes
-the invoice's part (what is due reopens), drops the credit, and writes a receipt of kind `payment` that corrects it, with the
-same tenders paid back out of the drawer. It adds no revenue. Refusals: DKN01, DKL02, DKL04 (not a payment, or reversed
-already), DKL12, DKL01.
-
+A reversal of a payment is its own item: it will post its own ledger entry (the credit is never deleted) and a receipt of
+kind `payment` that corrects the payment.
