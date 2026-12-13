@@ -129,7 +129,7 @@ class _OpenMenu<T> extends StatefulWidget {
 
 class _OpenMenuState<T> extends State<_OpenMenu<T>> {
   final _controller = MenuController();
-  final _first = FocusNode(debugLabel: 'choice-menu-first');
+  final _first = FocusNode();
   MenuChoice<T>? _chosen;
 
   @override

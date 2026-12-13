@@ -56,33 +56,46 @@ String houseLabel(AppLocalizations l10n, Workspace space) {
   return where.isEmpty ? space.name : l10n.titleDashDetail(space.name, where);
 }
 
-/// The chip's line of the house [id].
-ValueKey<String> chipHouseKey(String id) => ValueKey('house-$id');
+/// Where the houses are opened from, which names their lines' keys: the
+/// keys their tests and the recorder press.
+enum HouseMenuKeys {
+  /// The phone bar's chip.
+  chip,
 
-/// The sidebar head's line of the house [id].
-ValueKey<String> drawerHouseKey(String id) => ValueKey('drawer-house-$id');
+  /// The sidebar's head.
+  sidebar;
+
+  /// The line of the house [id].
+  ValueKey<String> line(String id) => switch (this) {
+    chip => ValueKey('house-$id'),
+    sidebar => ValueKey('drawer-house-$id'),
+  };
+
+  /// The way back to Me.
+  ValueKey<String> get back => switch (this) {
+    chip => const ValueKey('house-sheet-back-to-me'),
+    sidebar => const ValueKey('drawer-house-back-to-me'),
+  };
+}
 
 /// #4795 slice 7 — the houses as one short choice: the current house first,
 /// checked, then the other houses, each as `Name — Country · CUR`, then the
-/// way back to Me. A menu under [anchor] at the desk, a sheet on a phone
+/// way back to Me. A menu under [context]'s control at the desk, a sheet on a phone
 /// (choice_menu.dart). The house picked, if it is another one; null when
 /// the person stays, or goes back to Me ([onBackToMe], or Me's home).
 ///
-/// The lines are keyed by [lineKey] and [backKey], so the chip and the
-/// sidebar keep the keys their tests and the recorder press.
+/// The lines are keyed as [keys] says.
 Future<Workspace?> openHouses(
   BuildContext context, {
   required Workspace? current,
   required List<Workspace> houses,
-  BuildContext? anchor,
-  ValueKey<String> Function(String id) lineKey = chipHouseKey,
-  ValueKey<String> backKey = const ValueKey('house-sheet-back-to-me'),
+  HouseMenuKeys keys = HouseMenuKeys.chip,
   VoidCallback? onBackToMe,
 }) async {
   final l10n = context.l10n;
   MenuChoice<Workspace> line(Workspace space, {bool checked = false}) =>
       MenuChoice<Workspace>(
-        key: lineKey(space.id),
+        key: keys.line(space.id),
         label: houseLabel(l10n, space),
         value: space,
         leading: WorkspaceAvatar(workspace: space, radius: 12),
@@ -94,7 +107,7 @@ Future<Workspace?> openHouses(
       if (current != null) line(current, checked: true),
       for (final space in houses) line(space),
       MenuChoice<Workspace>(
-        key: backKey,
+        key: keys.back,
         label: l10n.spaceBackToMe,
         leading: const PersonalAvatar(),
         dividerBefore: true,
@@ -105,7 +118,6 @@ Future<Workspace?> openHouses(
             },
       ),
     ],
-    anchor: anchor,
     sheetKey: const ValueKey('house-sheet'),
   );
   return picked == null || picked.id == current?.id ? null : picked;

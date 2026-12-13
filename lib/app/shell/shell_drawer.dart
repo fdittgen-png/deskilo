@@ -398,8 +398,7 @@ Widget _drawerHeading(
                     button,
                     current: current,
                     houses: houses,
-                    lineKey: drawerHouseKey,
-                    backKey: const ValueKey('drawer-house-back-to-me'),
+                    keys: HouseMenuKeys.sidebar,
                     onBackToMe: onBackToMe,
                   );
                   if (picked != null) onHouse(picked);
