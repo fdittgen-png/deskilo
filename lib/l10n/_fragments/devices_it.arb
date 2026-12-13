@@ -30,7 +30,7 @@
   "devicePairingScanToConnect": "Il codice inserito indica solo di quale terminale si tratta. Per collegarlo, scansioni il codice QR sullo schermo del terminale con la fotocamera qui sopra: tenga premuto il tasto BOOT del terminale per 3 secondi per mostrarlo.",
   "devicePairingNeedsFirmware": "Questo dispositivo ha bisogno del nuovo firmware prima di poter essere collegato.",
   "devicePairingNetworkByUsb": "Questo terminale riceve la sua rete Wi-Fi solo tramite il cavo USB: se non è ancora sulla Sua rete, lo colleghi a un computer via USB ed esegua prima lo strumento di configurazione della cassa. Il codice di connessione funziona una volta che il terminale è online.",
-  "devicePairingUsbHost": "Questo terminale non ha Wi-Fi: può raggiungere la sua attività solo tramite un computer, con il cavo USB. Collegare un terminale in questo modo non è ancora possibile, quindi per ora questo terminale non può essere aggiunto.",
+  "devicePairingUsbHost": "Questo terminale non ha Wi-Fi: raggiunge la sua attività tramite un computer. Lo colleghi a un computer con DesKilo aperto e, su quel computer, tocchi Collega tramite questo computer in Terminali su questo computer, in Dispositivi. Poi lo colleghi qui come ogni terminale.",
   "devicePairingNotOwner": "Solo il titolare dell'attività collega, approva o rimuove un dispositivo.",
   "devicePairingTillInactive": "Questa cassa non è attiva: ne scelga un'altra.",
   "devicePairingWrongFingerprint": "L'impronta non corrisponde a questo dispositivo.",

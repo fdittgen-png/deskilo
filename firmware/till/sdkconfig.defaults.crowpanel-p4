@@ -35,3 +35,10 @@ CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D1_4BIT_BUS_SLOT_1=16
 CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D2_4BIT_BUS_SLOT_1=15
 CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D3_4BIT_BUS_SLOT_1=14
 CONFIG_ESP_HOSTED_SDIO_GPIO_RESET_SLAVE=54
+
+# ---- #4906: the board reaches its installation over its native USB port, through the app: its logs stay on the UART,
+# never on that port (the link's frames would mix with them) ----
+CONFIG_DESKILO_NET_USB_LINK=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+# the server's certificate is kept after the handshake: the board reads its validity before it takes a time from it
+CONFIG_MBEDTLS_SSL_KEEP_PEER_CERTIFICATE=y

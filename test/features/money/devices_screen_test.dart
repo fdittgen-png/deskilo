@@ -664,25 +664,24 @@ void main() {
         expect(find.byKey(const ValueKey('device-pairing-get-code')), findsNothing);
       });
 
-      testWidgets('#4906 a board that connects over USB through the app is named, the reason said, and gets no code', (tester) async {
+      testWidgets('#4906 a board that connects over USB through the app is named, says how, and is given its code', (tester) async {
         late ValueChanged<String> emit;
         await _pump(tester, size, camera: true, onCamera: (e) => emit = e, connect: true);
         emit(_qr.replaceFirst('board=ideaspark_st7789_v1', 'board=elecrow_p4_101_v1'));
         await _frames(tester);
         expect(find.byKey(const ValueKey('device-pairing-found')), findsOneWidget, reason: 'the board is named');
         expect(find.text(_l10n.devicePairingUsbHost), findsOneWidget);
-        expect(find.byKey(const ValueKey('device-pairing-till')), findsNothing, reason: 'no till is asked for');
-        expect(find.byKey(const ValueKey('device-pairing-get-code')), findsNothing, reason: 'no code it could not use');
+        expect(find.byKey(const ValueKey('device-pairing-till')), findsOneWidget, reason: 'its till is chosen as for any board');
       });
 
-      testWidgets('#4906 a typed code of a board without Wi-Fi says why it cannot be added, not to scan its QR', (tester) async {
+      testWidgets('#4906 a typed code of a board without Wi-Fi says how it reaches the business, and to scan its QR', (tester) async {
         await _pump(tester, size, camera: true, connect: true);
         await tester.enterText(find.byKey(const ValueKey('device-pairing-code')), 'F64EW-ENKJF');
         await tester.tap(find.byKey(const ValueKey('device-pairing-check')));
         await _frames(tester);
         expect(find.byKey(const ValueKey('device-pairing-found')), findsOneWidget, reason: 'the board is named');
         expect(find.byKey(const ValueKey('device-pairing-usb-host')), findsOneWidget);
-        expect(find.byKey(const ValueKey('device-pairing-scan-to-connect')), findsNothing, reason: 'a QR could not connect it either');
+        expect(find.byKey(const ValueKey('device-pairing-scan-to-connect')), findsOneWidget, reason: 'its QR connects it');
       });
 
       testWidgets('#4906 a board set up from the app says nothing about USB, and gets its code', (tester) async {

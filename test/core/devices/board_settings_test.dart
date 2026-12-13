@@ -48,6 +48,20 @@ void main() {
     expect(() => _settings(language: 'nl').image(), throwsStateError);
   });
 
+  test('#4906 a board without Wi-Fi is written without a network: it reaches its installation over its cable', () {
+    const usb = BoardSettings(
+      role: BoardRole.till,
+      language: 'en',
+      networks: [],
+      server: 'https://example.invalid',
+      publicKey: 'public-test-key',
+      needsNetwork: false,
+    );
+    expect(usb.problem, isNull);
+    expect(usb.values.map((v) => v.$1), ['lang', 'role', 'url', 'anon']);
+    expect(usb.image().bytes, isNotEmpty);
+  });
+
   test('the server is a plain https address, as the board checks it', () {
     for (final ok in ['https://example.invalid', 'https://a.b.example:8443/rest', 'https://localhost']) {
       expect(boardServerOk(ok), isTrue, reason: ok);
