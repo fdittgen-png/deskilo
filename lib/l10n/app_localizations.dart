@@ -59520,12 +59520,6 @@ abstract class AppLocalizations {
   /// **'No category yet.'**
   String get serviceCategoriesEmpty;
 
-  /// service categories: shown under a category picker when the categories could not be read
-  ///
-  /// In en, this message translates to:
-  /// **'The service categories could not be read.'**
-  String get serviceCategoriesReadFailed;
-
   /// #4529 service categories: serviceCategoriesSubtitle
   ///
   /// In en, this message translates to:

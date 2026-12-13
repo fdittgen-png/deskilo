@@ -9030,7 +9030,6 @@ Map<String, _Getter> _part17() => {
   'salesTaxWorksheetEmpty': (l) => l.salesTaxWorksheetEmpty,
   'scheduleMonthly': (l) => l.scheduleMonthly,
   'scheduleUnitDays': (l) => l.scheduleUnitDays,
-  'serviceCategoriesReadFailed': (l) => l.serviceCategoriesReadFailed,
   'serviceCategoryMoveDown': (l) => l.serviceCategoryMoveDown,
   'servicesOfferedAppointment': (l) => l.servicesOfferedAppointment,
   'servicesOfferedNeedsDuration': (l) => l.servicesOfferedNeedsDuration,
