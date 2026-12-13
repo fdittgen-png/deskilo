@@ -190,7 +190,8 @@ const List<DeskWalkPage> deskWalkPages = [
   ('/money?face=usage', PageKind.records, 'money', 'money-usage'),
   ('/vat-declarations/d1', PageKind.task, 'money', 'vat-return'),
   // #3619 — settings and setup at the desk.
-  ('/settings', PageKind.task, 'settings', 'account'),
+  // #4795 — the settings hub: its sections as cards, in columns at the desk.
+  ('/settings', PageKind.dashboard, 'settings', 'account'),
   ('/workspace-settings', PageKind.task, 'settings', 'workspace'),
   ('/features', PageKind.records, 'settings', 'features'),
   ('/setup/step/basics', PageKind.task, 'settings', 'setup-step'),

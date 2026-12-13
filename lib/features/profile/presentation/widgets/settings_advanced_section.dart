@@ -30,7 +30,8 @@ List<Widget> advancedSettingsTiles(
     required bool devMode,
   }) =>
       [
-          SettingsTaskSection(id: 'advanced', title: l10n.settingsSectionAdvanced, initiallyExpanded: false, children: [
+          SettingsTaskSection(id: 'advanced', title: l10n.settingsSectionAdvanced, initiallyExpanded: false,
+            summary: devMode ? l10n.developerMode : null, children: [
           // #780 — which Supabase instance this device talks to: the
           // app's own by default, a community's own project if they
           // run one. Device-level, so it sits above the push state.

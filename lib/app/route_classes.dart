@@ -178,7 +178,7 @@ const List<RouteRule> routeRules = [
     RouteClass.nativeAccount, namesRole: true,
     chrome: RouteChrome.desk,
     place: 'drawer-settings',
-    // #3619 — its sections beside the one shown at the desk.
+    // #4795 — its sections as cards, in columns at the desk.
     measure: PageMeasure.work,
   ),
   RouteRule(

@@ -167,6 +167,64 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('add-a')));
     expect(tester.takeException(), isNull);
   });
+
+  cardsMain();
+}
+
+Widget _cards() => MaterialApp(
+  home: Scaffold(
+    body: SectionedPage(
+      id: 'c',
+      layout: SectionLayout.cards,
+      sections: [
+        for (final id in const ['a', 'b', 'c', 'd'])
+          PageSection(
+            id: id,
+            title: 'Card $id',
+            description: 'State of $id',
+            children: [ListTile(key: ValueKey('row-$id'), title: Text('Row $id'))],
+          ),
+      ],
+    ),
+  ),
+);
+
+void cardsMain() {
+  testWidgets('#4795 cards: the columns the room holds, each card with its '
+      'name, its state line and its entries', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_cards());
+    final a = _rect(tester, 'c-section-a');
+    // Three columns at 1440: a, b, c on the first row, d under a.
+    expect(_rect(tester, 'c-section-b').top, a.top);
+    expect(_rect(tester, 'c-section-c').top, a.top);
+    expect(_rect(tester, 'c-section-d').left, a.left);
+    expect(_rect(tester, 'c-section-d').top, greaterThan(a.bottom));
+    final card = find.byKey(const ValueKey('c-section-a'));
+    for (final text in ['Card a', 'State of a', 'Row a']) {
+      expect(find.descendant(of: card, matching: find.text(text)), findsOneWidget);
+    }
+    expect(
+      tester.getRect(find.text('Card a')).bottom,
+      lessThanOrEqualTo(_rect(tester, 'c-card-a').top),
+    );
+    // One column on a phone, the cards in their order.
+    tester.view.physicalSize = const Size(390, 844);
+    await tester.pumpAndSettle();
+    expect(_rect(tester, 'c-section-b').left, _rect(tester, 'c-section-a').left);
+    expect(_rect(tester, 'c-section-b').top, greaterThan(_rect(tester, 'c-section-a').bottom));
+    expect(_rect(tester, 'c-section-a').width, 390 - 2 * AppSpacingProbe.gutter);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('the columns follow the width, never more than the most', () {
+    expect(SectionedPageMetrics.columns(358), 1);
+    expect(SectionedPageMetrics.columns(700), 2);
+    expect(SectionedPageMetrics.columns(1104), 3);
+    expect(SectionedPageMetrics.columns(1700), SectionedPageMetrics.maxColumns);
+  });
 }
 
 /// The page's gutter in a narrow room.

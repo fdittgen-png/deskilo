@@ -200,7 +200,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             onTap: () => context.go(Routes.me),
           ),
           SettingsTaskSection(id: 'account', title: labels.settingsSectionAccount,
-            children: spaceAccountTiles(context, ref)),
+            summary: myProfile?.fullName, children: spaceAccountTiles(context, ref)),
           ..._membershipTiles(context, ref, l10n: l10n, myProfile: myProfile, myMember: myMember, features: features),
           ...advancedSettingsTiles(context, ref, l10n: l10n, devMode: devMode),
           SettingsLooseSection(id: 'about', title: l10n.settingsSectionHelpAbout,
@@ -233,7 +233,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     required Set<WorkspaceFeature> features,
   }) =>
       [
-          SettingsTaskSection(id: 'membership', title: l10n.settingsSectionMembership, children: [
+          SettingsTaskSection(id: 'membership', title: l10n.settingsSectionMembership,
+            summary: switch (myMember) {
+              null => null,
+              final me when me.isOwner => l10n.memberRoleOwner,
+              final me when me.canAdminister => l10n.memberRoleAdmin,
+              _ => l10n.memberRoleMember,
+            }, children: [
           // #2085 — what my roles give me here, every member included.
           if (features.contains(WorkspaceFeature.roleAssignment) &&
               myMember != null &&

@@ -8,13 +8,16 @@ import '../../../../core/motion/motion.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_tab_bar.dart';
-import '../../../../core/ui/kit/sections_beside.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/section_in_view.dart';
+import 'settings_section_header.dart';
 
 class SettingsTaskSection extends StatelessWidget {
   const SettingsTaskSection({required this.id, required this.title,
-    required this.children, this.initiallyExpanded = true, this.controller, super.key});
+    required this.children, this.initiallyExpanded = true, this.controller, this.summary, super.key});
   final String id, title;
+  /// #4795 -- a line on the section's current state, on its card at the desk.
+  final String? summary;
   final List<Widget> children;
   final bool initiallyExpanded;
   final ExpansibleController? controller;
@@ -38,19 +41,18 @@ class SettingsTaskSection extends StatelessWidget {
   );
 }
 
-/// #4844 -- a block of tiles that reads as loose rows on a phone (Help & about,
-/// Sign out) but is one of the listed sections at the desk, never a header
-/// drawn above whichever section is chosen.
 /// #4844 -- the address word that names the section to bring to the top.
 const _sectionParam = 'section';
 
+/// #4844 -- a block of tiles that reads as loose rows under its heading on a
+/// phone (Help & about, Sign out) but is one of the section cards at the desk.
 class SettingsLooseSection extends StatelessWidget {
   const SettingsLooseSection({required this.id, required this.title, required this.children, super.key});
   final String id, title;
   final List<Widget> children;
   @override
-  Widget build(BuildContext context) =>
-      Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
+  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [const Divider(), SettingsSectionHeader(title), ...children]);
 }
 
 class SettingsTaskPane extends StatefulWidget {
@@ -85,10 +87,13 @@ class _SettingsTaskPaneState extends State<SettingsTaskPane> {
   }
   Future<void> _jump(String id) async {
     setState(() { _jumping = true; _inView = id; });
-    final duration = motionDuration(context, kThemeAnimationDuration);
-    _controllers[id]!.expand();
-    _focus[id]!.requestFocus();
-    if (duration != Duration.zero) { await Future<void>.delayed(duration); }
+    // At the desk the section is a card, always open: it is only brought up.
+    if (WindowClass.of(context).index < WindowClass.expanded.index) {
+      final duration = motionDuration(context, kThemeAnimationDuration);
+      _controllers[id]!.expand();
+      _focus[id]!.requestFocus();
+      if (duration != Duration.zero) { await Future<void>.delayed(duration); }
+    }
     await WidgetsBinding.instance.endOfFrame;
     if (!mounted) return;
     final target = _targets[id]?.currentContext;
@@ -106,24 +111,7 @@ class _SettingsTaskPaneState extends State<SettingsTaskPane> {
       _targets.putIfAbsent(section.id, GlobalKey.new);
       _focus.putIfAbsent(section.id, () => FocusNode(skipTraversal: true));
     }
-    // #3619 — at the desk the sections are listed beside the one shown.
-    if (WindowClass.of(context).index >= WindowClass.expanded.index) {
-      return AddressedSections(
-        id: 'settings-${widget.pane}',
-        header: [for (final c in widget.children) if (c is! SettingsTaskSection && c is! SettingsLooseSection) c],
-        sections: [for (final c in widget.children) ?switch (c) {
-          final SettingsTaskSection s => BesideSection(id: s.id, title: s.title,
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text(s.title, style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(height: AppSpacing.md),
-              ...s.children,
-            ])),
-          // Its tiles carry their own heading.
-          final SettingsLooseSection s => BesideSection(id: s.id, title: s.title, child: s),
-          _ => null,
-        }],
-      );
-    }
+    final desk = WindowClass.of(context).index >= WindowClass.expanded.index;
     // #4844 -- a section named in the address (`?section=`) is brought to the top once.
     if (!_addressed) {
       _addressed = true;
@@ -135,6 +123,23 @@ class _SettingsTaskPaneState extends State<SettingsTaskPane> {
       if (sections.any((s) => s.id == asked)) {
         WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) unawaited(_jump(asked!)); });
       }
+    }
+    // #4795 -- at the desk every section is a card of the page, in as many
+    // columns as the room holds: its name, a line on its state, its entries.
+    if (desk) {
+      return SectionedPage(
+        id: 'settings-${widget.pane}',
+        layout: SectionLayout.cards,
+        header: [for (final c in widget.children) if (c is! SettingsTaskSection && c is! SettingsLooseSection) c],
+        sections: [for (final c in widget.children) ?switch (c) {
+          // The mark the address scrolls to.
+          final SettingsTaskSection s => PageSection(id: s.id, title: s.title,
+            description: s.summary?.isEmpty ?? true ? null : s.summary,
+            children: [SizedBox.shrink(key: _targets[s.id]), ...s.children]),
+          final SettingsLooseSection s => PageSection(id: s.id, title: s.title, children: s.children),
+          _ => null,
+        }],
+      );
     }
     return Column(children: [
       // #2313 — the shared section bar: one row, never wrapped.
