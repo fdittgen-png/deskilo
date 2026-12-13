@@ -46,7 +46,7 @@ import 'standalone_missing_text.dart';
 
 class StandaloneInvoiceScreen extends ConsumerStatefulWidget {
   const StandaloneInvoiceScreen({super.key, this.engagementId, this.projectDraft});
-  final Map<String,dynamic>? projectDraft;
+  final Map<String, Object?>? projectDraft;
 
   /// #4636 -- the direct engagement this invoice bills: its customer and its line are written in, and the issued line is
   /// linked to it.
