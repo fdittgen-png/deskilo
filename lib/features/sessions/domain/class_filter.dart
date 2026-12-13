@@ -5,6 +5,8 @@
 // with no value for a chosen filter is left out. The choices are what the classes on hand carry, never a list typed here.
 import 'package:meta/meta.dart';
 
+import '../../../core/text/collation.dart';
+
 /// The filters chosen; null leaves that filter open.
 @immutable
 final class ClassFilter {
@@ -50,5 +52,5 @@ List<ClassFilterChoice> classFilterChoices<T>(Iterable<T> rows, ClassFilterChoic
     if (of(row) case (:final key, :final label) when key.isNotEmpty && label.isNotEmpty) byKey.putIfAbsent(key, () => label);
   }
   return [for (final e in byKey.entries) (key: e.key, label: e.value)]
-    ..sort((a, b) => a.label.toLowerCase().compareTo(b.label.toLowerCase()));
+    ..sort((a, b) => compareNames(a.label, b.label));
 }

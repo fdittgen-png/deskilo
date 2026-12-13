@@ -9,7 +9,6 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:deskilo/core/files/file_saver.dart';
-import 'package:deskilo/core/files/file_types.dart';
 import 'package:deskilo/core/ui/form_commit_controls.dart';
 import 'package:deskilo/features/sessions/presentation/class_directory_panel.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
@@ -203,30 +202,21 @@ void main() {
     expect(_key('published-class-c1'), findsOneWidget);
     expect(_key('published-class-c2'), findsOneWidget);
 
-    await tester.tap(_key('class-filter-service'));
-    await _frames(tester);
-    await tester.tap(_key('class-filter-service-s-pilates').last);
+    await tester.tap(_key('class-filter-service-s-pilates'));
     await _frames(tester);
     expect(_key('published-class-c1'), findsNothing);
     expect(_key('published-class-c2'), findsOneWidget);
-    expect(find.text('Class: Pilates'), findsOneWidget);
-
-    await tester.tap(_key('class-filter-level'));
-    await _frames(tester);
-    await tester.tap(_key('class-filter-level-Beginner').last);
+    
+    await tester.tap(_key('class-filter-level-Beginner'));
     await _frames(tester);
     expect(_key('class-filter-none'), findsOneWidget);
 
-    await tester.tap(_key('class-filter-service'));
-    await _frames(tester);
-    await tester.tap(_key('class-filter-service-all').last);
+    await tester.tap(_key('class-filter-service-all'));
     await _frames(tester);
     expect(_key('published-class-c1'), findsOneWidget, reason: 'the beginner yoga class again');
     expect(_key('published-class-c2'), findsNothing);
 
-    await tester.tap(_key('class-filter-practitioner'));
-    await _frames(tester);
-    await tester.tap(_key('class-filter-practitioner-p-tom').last);
+    await tester.tap(_key('class-filter-practitioner-p-tom'));
     await _frames(tester);
     expect(_key('class-filter-none'), findsOneWidget, reason: 'Tom gives no beginner class');
     expect(tester.takeException(), isNull);

@@ -11,15 +11,17 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/workspace_calendar.dart' show WorkspaceCalendarUnavailable, workspaceLocationOf;
+import '../../../core/trace/trace_logger.dart';
 import '../domain/class_feed.dart';
 
 /// [instant] on the wall clock of the IANA [zone]; null when no zone is named or it is not one this app knows.
-DateTime? classZoneWall(DateTime instant, String? zone) {
+DateTime? _zoneWall(DateTime instant, String? zone) {
   if (zone == null || zone.trim().isEmpty) return null;
   try {
     return tz.TZDateTime.from(instant, workspaceLocationOf(zone));
-  } on WorkspaceCalendarUnavailable {
-    // trace-exempt: an unknown zone is said in the reader's own clock, without a zone name
+  } on WorkspaceCalendarUnavailable catch (e, st) {
+    // an unknown zone is said in the reader's own clock, without a zone name
+    TraceLogger.instance.log(TraceLevel.debug, 'sessions', 'a class names a zone this app does not know', error: e, stackTrace: st);
     return null;
   }
 }
@@ -27,8 +29,8 @@ DateTime? classZoneWall(DateTime instant, String? zone) {
 /// The day and time of [row], and its free cancellation, in the business's time zone when it names one.
 ({String when, String? zone, String? cancelBy}) classBookedWords(BuildContext context, AppFormat format, ClassListing row) {
   final l = context.l10n;
-  final start = classZoneWall(row.start, row.timeZone);
-  final end = classZoneWall(row.end, row.timeZone);
+  final start = _zoneWall(row.start, row.timeZone);
+  final end = _zoneWall(row.end, row.timeZone);
   final deadline = row.deadline;
   if (start == null || end == null) {
     return (
@@ -37,7 +39,7 @@ DateTime? classZoneWall(DateTime instant, String? zone) {
       cancelBy: deadline == null ? null : l.meCommitmentCancelBy(format.datesAndTime(DateShape.weekdayMonthDay, deadline)),
     );
   }
-  final cancel = deadline == null ? null : classZoneWall(deadline, row.timeZone);
+  final cancel = deadline == null ? null : _zoneWall(deadline, row.timeZone);
   return (
     when: '${format.dates(DateShape.weekdayDate).format(start)} ${format.wallTime(start)} – ${format.wallTime(end)}',
     zone: l.classBookedZone(row.timeZone!.trim()),

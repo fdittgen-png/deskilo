@@ -40,10 +40,8 @@ void main() {
           reason: 'a waiting place is not a booked class: it has no calendar entry');
 
       // the level narrows the classes: Barre is the beginner class
-      await _show(tester, _key('class-filter-level'), up: true);
-      await tester.tap(_key('class-filter-level'));
-      await tester.pumpAndSettle();
-      await tester.tap(_key('class-filter-level-Beginner').last);
+      await _show(tester, _key('class-filter-level-Beginner'), up: true);
+      await tester.tap(_key('class-filter-level-Beginner'));
       await tester.pumpAndSettle();
       expect(_key('published-class-demo-session-yoga-2'), findsNothing);
       expect(_key('published-class-demo-session-pilates-1'), findsNothing);

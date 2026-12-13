@@ -9,7 +9,7 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 
-import '../../reservations/domain/reservation_calendar_file.dart';
+import '../../../core/calendar/calendar_file_format.dart';
 import 'class_feed.dart';
 import 'session_booking.dart';
 

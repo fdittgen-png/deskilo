@@ -882,6 +882,7 @@ const Set<String> uiKeys = {
   'class-directory-retry',
   'class-filter-none',
   'class-filters',
+  'class-filters-row',
   'claude-open',
   'client-1',
   'code-command',

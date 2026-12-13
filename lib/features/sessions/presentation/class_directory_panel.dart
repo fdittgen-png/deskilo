@@ -26,7 +26,7 @@ import '../providers/class_directory_provider.dart';
 import '../providers/my_sessions_providers.dart';
 import '../providers/session_booking_providers.dart';
 import 'class_booked_dialog.dart';
-import 'class_filter_bar.dart';
+import 'class_filter_rows.dart';
 
 class ClassDirectoryButton extends StatelessWidget {
   const ClassDirectoryButton({this.workspace, this.onClosed, super.key});
@@ -235,8 +235,7 @@ class _DirectoryState extends ConsumerState<_Directory> {
             value: t.enabled,
             onCommit: (v) => publish(t.workspace, 'teacher', t.id, v ? 'on' : 'off'),
           ),
-        if (ClassFilterBar.offers(choices, filter))
-          ClassFilterBar(choices: choices, filter: filter, onChanged: (f) => setState(() => filter = f)),
+        ClassFilterRows(key: const ValueKey('class-filters-row'), choices: choices, filter: filter, onChanged: (f) => setState(() => filter = f)),
         if (data.items.isEmpty) Text(l.classDirectoryEmpty)
         else if (shown.isEmpty) Text(l.classFilterNone, key: const ValueKey('class-filter-none')),
         for (final row in shown) item(row),

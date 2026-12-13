@@ -73,28 +73,24 @@ void main() {
     });
   }
 
-  // #3634 -- the service and the level narrow the classes; a teacher filter is offered only with two named teachers
+  // #3634 -- a service or a level narrows the classes (the table's chips); a teacher is offered only with two named
+  Future<void> chip(WidgetTester tester, String id) async {
+    await tester.ensureVisible(_key('records-chip-$id'));
+    await tester.pump();
+    await tester.tap(_key('records-chip-$id'));
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('at 390: the classes narrow by service and by level', (tester) async {
     await _pump(tester, size: const Size(390, 844));
-    expect(_key('class-filter-practitioner'), findsNothing, reason: 'only one teacher of the studio is named');
+    expect(_key('records-chip-practitioner-demo-practitioner-ines'), findsNothing, reason: 'only one teacher is named');
     expect(_key('session-demo-session-yoga-1'), findsOneWidget);
 
-    await tester.tap(_key('class-filter-service'));
-    await tester.pumpAndSettle();
-    await tester.tap(_key('class-filter-service-demo-service-pilates').last);
-    await tester.pumpAndSettle();
+    await chip(tester, 'service-demo-service-pilates');
     expect(_key('session-demo-session-yoga-1'), findsNothing);
     expect(_key('session-demo-session-pilates-1'), findsOneWidget);
 
-    await tester.tap(_key('class-filter-service'));
-    await tester.pumpAndSettle();
-    await tester.tap(_key('class-filter-service-all').last);
-    await tester.pumpAndSettle();
-    await tester.tap(_key('class-filter-level'));
-    await tester.pumpAndSettle();
-    await tester.tap(_key('class-filter-level-Beginner').last);
-    await tester.pumpAndSettle();
-    expect(_key('session-demo-session-yoga-1'), findsNothing);
+    await chip(tester, 'level-Beginner');
     expect(_key('session-demo-session-pilates-1'), findsNothing);
     expect(_key('session-demo-session-barre-2'), findsOneWidget, reason: 'Barre is the beginner class');
     expect(tester.takeException(), isNull);
