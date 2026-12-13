@@ -7,6 +7,7 @@
 // can run; each step it does not hold is a skipped test that names what is missing, so the gap is a line of the run and
 // not a sentence in a report. The invariant: the parts named here stay present, and a filled gap loses its skip.
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
@@ -145,7 +146,7 @@ void main() {
     expect(resolveEnabledFeatures(c.read(currentWorkspaceProvider).value!.featureFlags), containsAll(_flow));
   });
 
-  testWidgets('the shop is entered by its owner and keeps goods, with no order of its own', (tester) async {
+  testWidgets('the shop is entered by its owner, keeps goods, receives its order and sells it at its till (#4954)', (tester) async {
     final (c, listed) = await _open(tester, DemoPersona.member);
     expect(listed, containsAll([demoFirstSpaceId, demoShopSpaceId]), reason: 'the member owns the shop and belongs to the reference business');
     expect(DemoSpaceKey.listedAtStart, isNot(contains(DemoSpaceKey.shop)));
@@ -160,20 +161,42 @@ void main() {
     expect(on, containsAll([WorkspaceFeature.purchaseOrders, WorkspaceFeature.stockManagement, WorkspaceFeature.stockLots, WorkspaceFeature.stockReceiving, WorkspaceFeature.stockTakeOut]));
     expect((await c.read(stockQueriesProvider).onHandPage(ws)).rows, isNotEmpty, reason: 'its ledger mirrors the reference business');
     expect((await c.read(stockTraceReaderProvider).valuation(ws)).knownTotalMinor, greaterThan(0));
-    expect(await c.read(purchaseOrderRepositoryProvider).fetchOrders(ws), isEmpty, reason: 'while this holds, step 1 is not in the shop');
-    expect((await c.read(counterBookPortProvider).book(ws)).receipts, isEmpty, reason: 'while this holds, step 8 is not in the shop');
+
+    // #4954 -- the shop's one purchase-to-sale cycle, on its beans: the order awaited is received and put away, and the
+    // till sells from the same stock
+    Future<ExactQuantity> onHand() async => [
+      for (final r in (await c.read(stockQueriesProvider).onHandPage(ws, itemId: _beans)).rows) r.quantity,
+    ].fold<ExactQuantity>(ExactQuantity.zero, (s, q) => s + q);
+    final order = (await c.read(purchaseOrderRepositoryProvider).fetchOrders(ws)).single;
+    expect((order.state, order.lines.single.serviceId), (PurchaseOrderState.sent, _beans));
+    final main = {for (final p in await c.read(stockConfigCommandsProvider).places(ws)) p.code: p.id}['MAIN']!;
+    final start = await onHand();
+    final put = await c.read(stockReceivingCommandsProvider).recordAndPutAway(
+      ws,
+      DeliveryDraft(orderId: order.id, orderRevision: order.revision, receivedOn: '2026-05-13', lines: const [(lineNo: 1, quantity: '6')]),
+      [PutAwayAllocation(lineNo: 1, quantity: '6', locationId: main, cost: const PutAwayCost.known(totalMinor: 9900))],
+      'shop-cycle-receive',
+    );
+    expect(put.allocations.single.itemId, _beans);
+    expect(await onHand(), start + _q('6'), reason: 'the delivery is on the shelf');
+    final till = c.read(tillPortProvider) as DemoTill;
+    await till.sellForCash(ws, 'shop-cycle-sale-1', itemId: _beans, name: 'Coffee beans');
+    await till.sellForCash(ws, 'shop-cycle-sale-2', itemId: _beans, name: 'Coffee beans');
+    expect(await onHand(), start + _q('6') - _q('2'), reason: 'what the till sold left the same stock');
+    expect((await c.read(counterBookPortProvider).book(ws)).receipts, hasLength(2), reason: 'each sale is a receipt of the shop');
+    expect((await c.read(stockQueriesProvider).movementsPage(ws, limit: 5)).rows.first.reason, 'sale');
   });
 
-  test('the switches of the shop are those of its kind: stock and orders, without the till, the expiry report and the handling units', () {
+  test('the switches of the shop are those of its kind: stock, orders and the till (#4954), without the expiry report and the handling units', () {
     expect(_flow.toSet().difference(resolveEnabledFeatures(demoShopSpace().featureFlags)),
-        {WorkspaceFeature.stockHandlingUnits, WorkspaceFeature.stockExpiryReport, WorkspaceFeature.counterReceipts},
-        reason: 'the shop kind proposes none of the three (0890): the next skipped line asks for them');
+        {WorkspaceFeature.stockHandlingUnits, WorkspaceFeature.stockExpiryReport},
+        reason: 'the shop kind proposes neither (0890): the next skipped line asks for them');
   });
 
   // ── what the Demo does not hold ──────────────────────────────────────────────────────────────────────────────────────
-  test('GAP shop: the grocery has the till, the expiry report and the handling units switched on', () {
+  test('GAP shop: the grocery has the expiry report and the handling units switched on', () {
     expect(resolveEnabledFeatures(demoShopSpace().featureFlags), containsAll(_flow));
-  }, skip: 'the shop kind (0890, demoShopProfile) proposes stock and orders only: an owner decision, the till has a fiscal side');
+  }, skip: 'the shop kind (0890, demoShopProfile) proposes stock, orders and the till (#4954), not the expiry report or the handling units');
 
   test('GAP step 1-2: a product with a best-before date is on an open order, so its lot and date are captured at the put-away', () {},
       skip: 'the ordered Demo items (mugs, beans) are tracked by nothing: the put-away sheet shows no lot and no date field');

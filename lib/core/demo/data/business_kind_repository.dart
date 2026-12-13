@@ -34,6 +34,10 @@ const demoShopProfile = {
   'stockReorder': true,
   'stockItemGroups': true,
   'stockScanning': true,
+  // #4954 -- the shop sells at its till: the receipts and the till sessions, over the standalone invoicing they need
+  'standaloneInvoicing': true,
+  'counterReceipts': true,
+  'counterTillSessions': true,
 };
 
 /// #3631 — the Demo studio's profile: no places, and the sessions given of its services. The studio kind's

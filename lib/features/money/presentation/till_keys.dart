@@ -15,6 +15,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/loading_view.dart';
 import '../domain/counter_till.dart';
+import 'standalone/line_unit_text.dart' show lineUnitName;
 import 'till_text.dart';
 
 /// A colour typed `#rrggbb` as the settings keep it, or null when it is not one.
@@ -139,7 +140,7 @@ Widget tillKeyLabel(BuildContext context, TillKey item) {
       name,
       if (priced)
         Text(
-          item.weighed ? l10n.tillKeyPrice(amount, item.unit) : amount,
+          item.weighed ? l10n.tillKeyPrice(amount, lineUnitName(l10n, code: item.unit)) : amount,
           key: ValueKey('till-key-price-${item.id}'),
           style: small,
           maxLines: 1,
@@ -150,7 +151,7 @@ Widget tillKeyLabel(BuildContext context, TillKey item) {
         Text(l10n.tillWeighByWeight, key: ValueKey('till-key-weighed-${item.id}'), style: small, textAlign: TextAlign.center),
       if (parsed != null)
       Text(
-        context.l10n.tillKeyInStock(appFormatOf(context).quantity(parsed, unit: item.unit)),
+        context.l10n.tillKeyInStock(appFormatOf(context).quantity(parsed, unit: lineUnitName(l10n, code: item.unit))),
         key: ValueKey('till-key-stock-${item.id}'),
         style: Theme.of(context).textTheme.labelSmall,
         textAlign: TextAlign.center,

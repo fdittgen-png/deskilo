@@ -61,6 +61,7 @@ Map<String, List<int>> _package() {
   return buildGobdPackage(
     GobdRequest(
       supplierName: 'Cowork',
+      currency: 'EUR',
     dayOf: WorkspaceTime.dateOf,
       supplierLocation: 'Leopoldstraße 1, 80802 München',
       from: _from,
@@ -342,5 +343,41 @@ void main() {
     expect(doc, contains('Abgabenordnung'));
     final en = _procedure(lookupAppLocalizations(const Locale('en')));
     expect(en, contains('Database schema version of this installation: 591'));
+  });
+
+  group('#4938 -- an amount is written, and its column declared, at the books\' currency\'s grain', () {
+    const table = GobdTable(
+      url: 't.csv',
+      name: 't',
+      description: 't',
+      columns: [GobdColumn('betrag', 'Betrag', GobdType.amount)],
+      rows: [
+        [1234],
+        [-5],
+      ],
+    );
+    String csv(String currency) => gobdTableCsv(table, (d) => d, currency: currency);
+    test('two decimals, as before, for the euro', () {
+      expect(csv('EUR'), '12,34\r\n-0,05\r\n');
+    });
+    test('none for the yen, three for the dinar', () {
+      expect(csv('JPY'), '1234\r\n-5\r\n');
+      expect(csv('BHD'), '1,234\r\n-0,005\r\n');
+    });
+    test('the index declares that grain', () {
+      String index(String currency) => utf8.decode(buildGobdPackage(GobdRequest(
+            supplierName: 'Cowork',
+            dayOf: (d) => d,
+            supplierLocation: 'München',
+            from: _from,
+            to: _to,
+            invoices: const [],
+            matches: const {},
+            currency: currency,
+          ))['index.xml']!);
+      expect(index('JPY'), contains('<Accuracy>0</Accuracy>'));
+      expect(index('BHD'), contains('<Accuracy>3</Accuracy>'));
+      expect(index('EUR'), isNot(contains('<Accuracy>0</Accuracy>')));
+    });
   });
 }

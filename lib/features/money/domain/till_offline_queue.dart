@@ -464,6 +464,13 @@ class TillOfflineQueue {
     ];
   }
 
+  /// #4961 -- what this device sold offline in [sessionId] and has not sent: how many sales and their cash. Only this device's:
+  /// another device of the session keeps its own.
+  ({int count, int minor}) waitingIn(String sessionId) {
+    final waiting = _lanes[sessionId]?.pending ?? const <OfflineSale>[];
+    return (count: waiting.length, minor: waiting.fold(0, (a, s) => a + s.totalMinor));
+  }
+
   /// #4941 -- what the server answered and has not been read yet, session by session (it survives closing the app).
   List<OfflineSessionSync> get unread => [for (final lane in _lanes.values) if (lane.unread) lane.report()];
 

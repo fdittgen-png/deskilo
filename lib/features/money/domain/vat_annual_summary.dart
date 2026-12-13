@@ -73,8 +73,8 @@ List<XlsxSheet> vatAnnualSummarySheets({
           [
             b.code,
             b.label,
-            if (b.hasBase) XlsxAmount(b.netCents / perMajor) else null,
-            if (b.hasTax) XlsxAmount(b.vatCents / perMajor) else null,
+            if (b.hasBase) XlsxAmount(b.netCents / perMajor, digits: Currencies.minorDigits(currency)) else null,
+            if (b.hasTax) XlsxAmount(b.vatCents / perMajor, digits: Currencies.minorDigits(currency)) else null,
           ],
       ],
     ),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../motion/motion.dart';
 import '../theme/app_spacing.dart';
 import '../theme/status_colors.dart';
+import 'app_durations.dart';
 import 'kit/bottom_action_bar.dart' show BottomActionBarInset;
 
 /// Semantic snackbars (#209): every `showSnackBar` call site goes through
@@ -102,8 +103,15 @@ abstract final class AppSnack {
       style: look == null ? null : TextStyle(color: look.foreground),
     );
     final leading = look?.leading;
+    // #4849 -- a SnackBar with an action persists by default, and with
+    // assistive technology on it never timed out: every notice closes by
+    // itself; with a screen reader it stays longer and shows a close.
+    final assisted = action != null && MediaQuery.accessibleNavigationOf(context);
     messenger.showSnackBar(
       SnackBar(
+        persist: false,
+        duration: assisted ? AppDurations.assistedNotice : AppDurations.notice,
+        showCloseIcon: assisted,
         behavior: SnackBarBehavior.floating,
         // #4646 -- above a page's action bar, never over the buttons it reports on
         margin: switch (BottomActionBarInset.height.value) {

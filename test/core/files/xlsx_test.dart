@@ -147,4 +147,29 @@ void main() {
     );
     expect(_part(archive, 'xl/workbook.xml'), contains('fullCalcOnLoad="1"'));
   });
+
+  group('#4938 -- an amount shows its currency\'s decimals', () {
+    Archive book(List<Object?> amounts) => _unzip(buildXlsx([
+          XlsxSheet(name: 'S', totals: 'Total', rows: [
+            ['what', 'amount'],
+            for (final a in amounts) ['x', a],
+          ]),
+        ]));
+    test('a workbook of two-decimal amounts is as it always was', () {
+      final styles = _part(book([const XlsxAmount(12.5)]), 'xl/styles.xml');
+      expect(styles, contains('<cellXfs count="7">'));
+      expect(styles, isNot(contains('#,##0.000')));
+    });
+    test('a yen amount has no decimals, a dinar amount three, their totals alike', () {
+      final yen = book([const XlsxAmount(1500, digits: 0)]);
+      expect(_part(yen, 'xl/worksheets/sheet1.xml'), contains('<c r="B2" s="7"><v>1500</v></c>'));
+      expect(_part(yen, 'xl/worksheets/sheet1.xml'), contains('s="8"><f>SUBTOTAL'));
+      final dinar = book([const XlsxAmount(1.25, digits: 3)]);
+      expect(_part(dinar, 'xl/worksheets/sheet1.xml'), contains('<c r="B2" s="9"><v>1.25</v></c>'));
+      expect(_part(dinar, 'xl/worksheets/sheet1.xml'), contains('s="10"><f>SUBTOTAL'));
+      final styles = _part(dinar, 'xl/styles.xml');
+      expect(styles, contains('<cellXfs count="11">'));
+      expect(styles, contains('formatCode="#,##0.000"'));
+    });
+  });
 }

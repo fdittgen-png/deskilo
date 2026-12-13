@@ -37,7 +37,7 @@ class DraftLinesSummary extends StatelessWidget {
       for (final line in draft.toLines(context))
         if (line.description.trim().isNotEmpty || line.quantity.isNotEmpty) line,
     ];
-    final nets = [for (final line in lines) quoteLineNetMinor(line)];
+    final nets = [for (final line in lines) quoteLineNetMinor(line, currency)]; // #4938 the currency's own decimals
     final theme = Theme.of(context);
     return Card.outlined(
       margin: EdgeInsets.zero,

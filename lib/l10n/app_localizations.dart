@@ -392,6 +392,12 @@ abstract class AppLocalizations {
   /// **'Your account'**
   String get accountCardTitle;
 
+  /// #4846: the account card on another member's page
+  ///
+  /// In en, this message translates to:
+  /// **'Their account'**
+  String get accountCardTitleTheirs;
+
   /// Account card: unconsumed credit spendable on open invoices
   ///
   /// In en, this message translates to:
@@ -403,6 +409,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your credit can settle open invoices — the workspace applies it when matching payments.'**
   String get accountImputationHint;
+
+  /// #4846: the credit hint on the account card of another member's page
+  ///
+  /// In en, this message translates to:
+  /// **'Their credit can settle open invoices — the workspace applies it when matching payments.'**
+  String get accountImputationHintTheirs;
 
   /// Shown as a text in account activity screen (money).
   ///
@@ -9233,6 +9245,36 @@ abstract class AppLocalizations {
   /// **'No day package yet.'**
   String get billingPackagesNone;
 
+  /// #4916 /billing: link from a place's price to the plan editor where it is changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Change on the plan'**
+  String get billingPlaceChangeOnPlan;
+
+  /// #4916 /billing: the tariff a half day of a place is charged at, as an invoice line names it. {place} is the place's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{place}, half day'**
+  String billingPlaceHalfDay(String place);
+
+  /// #4916 /billing: title of the read-only section listing each place's own price from the floor plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Places\' own prices'**
+  String get billingPlacePrices;
+
+  /// #4916 /billing: line under the places' prices title: where the price comes from and where it is changed.
+  ///
+  /// In en, this message translates to:
+  /// **'A place booked as a whole is charged at the price set on its plan, per half day. Read here to check an invoice; changed on the plan.'**
+  String get billingPlacePricesHint;
+
+  /// #4916 /billing: said when no place booked as a whole has a price.
+  ///
+  /// In en, this message translates to:
+  /// **'No place booked as a whole has a price of its own.'**
+  String get billingPlacePricesNone;
+
   /// Hint under the billing fee-band section under a VAT-charging regime (#537)
   ///
   /// In en, this message translates to:
@@ -10312,6 +10354,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check in now'**
   String get bookingModeCheckInNow;
+
+  /// #4849 Booking sheet mode choice beside Check in now; distinct from the Reserve action button
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve a time'**
+  String get bookingModeReserveAhead;
 
   /// Booking sheet: the collapsed line holding the repeat picker and, for operators, taking the seat out of service (#1301)
   ///
@@ -11475,6 +11523,12 @@ abstract class AppLocalizations {
   /// **'New booking'**
   String get calendarDeskNew;
 
+  /// #4847 The desk calendar's heading over the places whose level is not known (a booking of a place on no level)
+  ///
+  /// In en, this message translates to:
+  /// **'Without a level'**
+  String get calendarDeskNoLevel;
+
   /// #4056 — the desk calendar's choice of range (day, week, month): calendarDeskRangeLabel.
   ///
   /// In en, this message translates to:
@@ -12102,7 +12156,7 @@ abstract class AppLocalizations {
   /// #1279 carnets: carnetBalance
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{No half-days left} one{1 half-day left} other{{count} half-days left}}'**
+  /// **'{count, plural, =0{No carnet half-days left} one{1 carnet half-day left} other{{count} carnet half-days left}}'**
   String carnetBalance(int count);
 
   /// Title of the sheet, and the tooltip of the button, that corrects a carnet.
@@ -12447,6 +12501,12 @@ abstract class AppLocalizations {
   /// **'You withdrew this payment. Select the invoices again to pay them.'**
   String get claimRefusedWithdrawn;
 
+  /// #5000 Label of the row of choices that sets who sees a published class (hidden, members only, all accounts).
+  ///
+  /// In en, this message translates to:
+  /// **'Shown to'**
+  String get classAudienceLabel;
+
   /// #4993 a class audience: shown to the business members only.
   ///
   /// In en, this message translates to:
@@ -12500,6 +12560,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allow public classes for registered users'**
   String get classWorkspacePublic;
+
+  /// #4866 the notice on a person's start page after they asked for a page their role does not open
+  ///
+  /// In en, this message translates to:
+  /// **'This page isn\'t open to you.'**
+  String get closedPageNotOpen;
+
+  /// #4866 the notice on a person's start page after they asked for a page whose function the business switched off
+  ///
+  /// In en, this message translates to:
+  /// **'This function is switched off in this business.'**
+  String get closedPageSwitchedOff;
 
   /// Member-sheet action opening the co-owner dialog (0058)
   ///
@@ -14307,6 +14379,24 @@ abstract class AppLocalizations {
   /// **'The customer capacity was not saved.'**
   String get customerCapacitySaveError;
 
+  /// #4795 the customer links table: the day it was asked
+  ///
+  /// In en, this message translates to:
+  /// **'Asked on'**
+  String get customerLinksColumnAsked;
+
+  /// #4795 the link codes table: the code, named by the day it was made
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get customerLinksColumnCode;
+
+  /// #4795 the customer links table: who asks for which customer
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get customerLinksColumnRequest;
+
   /// #3840: the customer page, one currency's balance = still due minus not yet applied (the statement's)
   ///
   /// In en, this message translates to:
@@ -15336,6 +15426,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reset the demo'**
   String get demoSessionReset;
+
+  /// #4832 the Demo bar asks once before Reset throws away what the visitor did
+  ///
+  /// In en, this message translates to:
+  /// **'Put the demo back as it started? What you did here is lost.'**
+  String get demoSessionResetAsk;
 
   /// #1375 demo session: demoSessionResetDone
   ///
@@ -17575,6 +17671,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Supplier invoices'**
   String get eInvoiceInboxTitle;
+
+  /// #4938 supplier e-invoice inbox: an amount finer than its currency's grain, refused
+  ///
+  /// In en, this message translates to:
+  /// **'An amount ({field}) has more decimals than its currency allows; it was not rounded.'**
+  String eInvoiceInboxTooManyDecimals(String field);
+
+  /// #4938 supplier e-invoice inbox: the document currency (BT-5) is unknown
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice\'s currency is not one DesKilo knows, so its amounts cannot be read.'**
+  String get eInvoiceInboxUnknownCurrency;
 
   /// #2358 supplier e-invoice inbox
   ///
@@ -27673,6 +27781,42 @@ abstract class AppLocalizations {
   /// **'Workspace settings'**
   String get helpHintWorkspaceTopic;
 
+  /// #4834 the help screen: empties the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get helpSearchClear;
+
+  /// #4834 the help screen: the search field's hint
+  ///
+  /// In en, this message translates to:
+  /// **'A word or a heading'**
+  String get helpSearchHint;
+
+  /// #4834 the help screen: the search field's label
+  ///
+  /// In en, this message translates to:
+  /// **'Search the guide'**
+  String get helpSearchLabel;
+
+  /// #4834 the help screen: moves to the next match (also Enter)
+  ///
+  /// In en, this message translates to:
+  /// **'Next match'**
+  String get helpSearchNext;
+
+  /// #4834 the help screen: no heading or text of the guide matches the query
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in the guide matches “{query}”.'**
+  String helpSearchNothing(String query);
+
+  /// #4834 the help screen: which match is shown, of how many [not a count: current, total]
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {total}'**
+  String helpSearchPosition(int current, int total);
+
   /// Shown as a tooltip in settings screen (profile), and 3 other places.
   ///
   /// In en, this message translates to:
@@ -33138,6 +33282,12 @@ abstract class AppLocalizations {
   /// **'Partially paid · remainder cancelled'**
   String get invoiceStatusRemainderCancelled;
 
+  /// #4959: an invoice matched under a settlement this app does not know: neither paid nor an amount owed
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting verification'**
+  String get invoiceStatusUnverified;
+
   /// Summary strip: open count + outstanding amount
   ///
   /// In en, this message translates to:
@@ -35350,6 +35500,24 @@ abstract class AppLocalizations {
   /// **'Revoked on {date}'**
   String kioskDeviceRevokedOn(String date);
 
+  /// #4795 the kiosk devices table: the column naming each device
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get kioskDevicesColumnDevice;
+
+  /// #4795 the kiosk devices table: who enrolled the device and when
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled'**
+  String get kioskDevicesColumnEnrolled;
+
+  /// #4795 the kiosk devices table: its last use, or when it was revoked
+  ///
+  /// In en, this message translates to:
+  /// **'Last use'**
+  String get kioskDevicesColumnUsed;
+
   /// #3675 — the kiosk devices screen.
   ///
   /// In en, this message translates to:
@@ -35619,6 +35787,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Working…'**
   String get kitActionBusy;
+
+  /// #5000 Shown under a choice that saves on change when saving it failed without a reason; the choice shows its previous value again.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved. Try again.'**
+  String get kitCommitFailed;
+
+  /// #5000 Confirmation shown the moment a choice that saves on change (a switch, a choice chip) was saved; it offers Undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get kitCommitSaved;
+
+  /// #5000 Action on the confirmation of a choice that was saved on change: puts back the value it had before.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get kitCommitUndo;
 
   /// Confirmation shown after a value was copied to the clipboard.
   ///
@@ -37214,6 +37400,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your templates'**
   String get libraryYours;
+
+  /// #4996 a save refused while a line number is refused
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the line numbers first'**
+  String get lineNumberFix;
+
+  /// #4996 label of a quotation or order line's number field
+  ///
+  /// In en, this message translates to:
+  /// **'Line no.'**
+  String get lineNumberLabel;
+
+  /// #4996 tooltip of the move-down control of a line
+  ///
+  /// In en, this message translates to:
+  /// **'Move line {number} down'**
+  String lineNumberMoveDown(String number);
+
+  /// #4996 tooltip of the move-up control of a line
+  ///
+  /// In en, this message translates to:
+  /// **'Move line {number} up'**
+  String lineNumberMoveUp(String number);
+
+  /// #4996 refusal: a typed line number holds something other than digits
+  ///
+  /// In en, this message translates to:
+  /// **'Digits only'**
+  String get lineNumberNotDigits;
+
+  /// #4996 refusal: a line number is not 1 to 9999
+  ///
+  /// In en, this message translates to:
+  /// **'A number from 1 to 9999, four digits at most'**
+  String get lineNumberOutOfRange;
+
+  /// #4996 the action that sets every line number back to the series
+  ///
+  /// In en, this message translates to:
+  /// **'Renumber lines'**
+  String get lineNumberRenumber;
+
+  /// #4996 the note naming the lines an insert or move renumbered (from → to, joined)
+  ///
+  /// In en, this message translates to:
+  /// **'Renumbered to make room: {lines}'**
+  String lineNumberRenumbered(String lines);
+
+  /// #4996 refusal: another line holds the same number by value
+  ///
+  /// In en, this message translates to:
+  /// **'Another line of this document has this number'**
+  String get lineNumberTaken;
 
   /// #4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet
   ///
@@ -41421,6 +41661,12 @@ abstract class AppLocalizations {
   /// **'Not stated'**
   String get memberEInvoiceAddressNone;
 
+  /// #4846: heading of the money section on a member's page read by someone else
+  ///
+  /// In en, this message translates to:
+  /// **'Finances'**
+  String get memberFinancesHeading;
+
   /// #945 sites: memberHomeSiteDefault
   ///
   /// In en, this message translates to:
@@ -41670,7 +41916,7 @@ abstract class AppLocalizations {
   /// #4069 — under a member's next bookings: opens the calendar filtered to them, with how many they have.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{All bookings ({count})} other{All bookings ({count})}}'**
+  /// **'{count, plural, one{All bookings ({count} upcoming)} other{All bookings ({count} upcoming)}}'**
   String memberPageAllBookings(int count);
 
   /// Shown as a text in member header cards (members). Placeholders: {seat} (String), {time} (String).
@@ -44331,6 +44577,18 @@ abstract class AppLocalizations {
   /// **'Members'**
   String get numberSequenceJournalMember;
 
+  /// #4996 number sequences: the series of sales orders
+  ///
+  /// In en, this message translates to:
+  /// **'Sales orders'**
+  String get numberSequenceJournalOrder;
+
+  /// #4996 number sequences: the series of quotations
+  ///
+  /// In en, this message translates to:
+  /// **'Quotations'**
+  String get numberSequenceJournalQuote;
+
   /// The name of a number series a newer server keeps and this app does not know
   ///
   /// In en, this message translates to:
@@ -44348,6 +44606,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next number'**
   String get numberSequenceNext;
+
+  /// #4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is
+  ///
+  /// In en, this message translates to:
+  /// **'Next number once saved'**
+  String get numberSequenceNextOnceSaved;
 
   /// #925 number sequences: numberSequencePrefix
   ///
@@ -44406,7 +44670,7 @@ abstract class AppLocalizations {
   /// #925 number sequences: numberSequencesIntro
   ///
   /// In en, this message translates to:
-  /// **'One series per journal, gapless: the number is taken in the database the moment the document is issued, and a document that fails takes nothing. Changing the format never touches a document already issued.'**
+  /// **'One series per journal, gapless: the number is taken in the database the moment the document is issued, and a document that fails takes nothing. Changing the format never touches a document already issued. Quotations and sales orders take theirs when they are created.'**
   String get numberSequencesIntro;
 
   /// #925 number sequences: numberSequencesSubtitle
@@ -45049,6 +45313,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Totals per currency'**
   String get organisationOverviewTotals;
+
+  /// #4938: an amount of a currency total the server did not give, in place of the figure
+  ///
+  /// In en, this message translates to:
+  /// **'unknown'**
+  String get organisationOverviewUnknown;
 
   /// #4006 — the organisation page: organisationRefusedAlreadyInOne.
   ///
@@ -47377,6 +47647,12 @@ abstract class AppLocalizations {
   /// **'No rating yet'**
   String get placeFeedbackNoRating;
 
+  /// #4849 Screen-reader name of the compact rating button on a list row (it shows only the average or a dash)
+  ///
+  /// In en, this message translates to:
+  /// **'Rate this place'**
+  String get placeFeedbackRate;
+
   /// #2185 place feedback
   ///
   /// In en, this message translates to:
@@ -48670,7 +48946,7 @@ abstract class AppLocalizations {
   /// #4718: a number of uses counted in half days.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} half day} other{{count} half days}}'**
+  /// **'{count, plural, one{{count} half-day} other{{count} half-days}}'**
   String priceUnitHalfDays(int count);
 
   /// #4718: a number of uses counted in hours.
@@ -50274,6 +50550,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No supplier bills await your approval.'**
   String get purchaseApprovalsEmpty;
+
+  /// #4866 the approvals page: pending supplier bills the person submitted, which another approver must decide (maker/checker)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} supplier bill you submitted waits for another approver.} other{{count} supplier bills you submitted wait for another approver.}}'**
+  String purchaseApprovalsOwnWaiting(int count);
 
   /// #3070 purchases and suppliers navigation group and approvals queue
   ///
@@ -56817,6 +57099,12 @@ abstract class AppLocalizations {
   /// **'Recorded after this period had ended, so it is kept as a past visit.'**
   String get reservationNoteRecordedAfterEnd;
 
+  /// Detail-sheet note beside Edit times on an upcoming booking: the place is not moved, a new booking is made and this one cancelled (#4814)
+  ///
+  /// In en, this message translates to:
+  /// **'The place of a booking can\'t be changed. To use another place, book it, then cancel this booking.'**
+  String get reservationPlaceChangeNote;
+
   /// Generic repetition label for series bookings whose pattern predates 0034
   ///
   /// In en, this message translates to:
@@ -57627,6 +57915,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{Nobody} one{1 person} other{{count} people}}'**
   String rolesPeopleCount(int count);
 
+  /// #4846: a role's active holders, then how many paused members hold it too (left out of the count)
+  ///
+  /// In en, this message translates to:
+  /// **'{people} · {paused, plural, one{{paused} paused} other{{paused} paused}}'**
+  String rolesPeopleWithPaused(String people, int paused);
+
   /// Roles screen title (#513)
   ///
   /// In en, this message translates to:
@@ -58430,6 +58724,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booking today'**
   String get searchKindBookingToday;
+
+  /// #4834 search (Ctrl/Cmd+K): a section of the guide
+  ///
+  /// In en, this message translates to:
+  /// **'Guide'**
+  String get searchKindGuide;
 
   /// #3610 search (Ctrl/Cmd+K): searchKindMember
   ///
@@ -59469,6 +59769,12 @@ abstract class AppLocalizations {
   /// **'Add to the draft'**
   String get sessionPlannerAddToDraft;
 
+  /// #4837 the week planner: the chip that shows every room or practitioner
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get sessionPlannerAllColumns;
+
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
@@ -59585,7 +59891,7 @@ abstract class AppLocalizations {
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
-  /// **'Nothing planned yet. Click a free time, drag a class or press N.'**
+  /// **'No change in the draft. Click a free time, drag a class or press N.'**
   String get sessionPlannerDraftEmpty;
 
   /// #3636 the week planner at the desk
@@ -59641,6 +59947,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} change published} other{{count} changes published}}'**
   String sessionPlannerPublished(int count);
+
+  /// #4837 the week planner at the desk: classes published on the days shown, apart from the draft
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No class published on these days} one{1 class published on these days} other{{count} classes published on these days}}'**
+  String sessionPlannerPublishedCount(int count);
 
   /// #3636 the week planner at the desk: its draft and its publication
   ///
@@ -60479,8 +60791,8 @@ abstract class AppLocalizations {
   /// #3631 the timetable: sessionTimetableWeeksRange
   ///
   /// In en, this message translates to:
-  /// **'From 1 to 52 weeks.'**
-  String get sessionTimetableWeeksRange;
+  /// **'From {min} to {max} weeks.'**
+  String sessionTimetableWeeksRange(String min, String max);
 
   /// #2484 settings: Snackbar.
   ///
@@ -61171,6 +61483,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How many days a new quote stays valid when its author states no end date. Never more than the longest validity.'**
   String get settingHintQuoteDefaultValidity;
+
+  /// #4996 hint of the setting quotes.line_number_step
+  ///
+  /// In en, this message translates to:
+  /// **'The gap between two line numbers of a quotation or a sales order: a new document numbers its lines this step, twice it and so on (0010, 0020 with 10). Renumber sets every line back to that series.'**
+  String get settingHintQuoteLineNumberStep;
 
   /// #4291 hint of the setting quotes.max_validity_days
   ///
@@ -62065,6 +62383,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Default validity of a quote'**
   String get settingLabelQuoteDefaultValidity;
+
+  /// #4996 label of the setting quotes.line_number_step
+  ///
+  /// In en, this message translates to:
+  /// **'Line number step of quotes and orders'**
+  String get settingLabelQuoteLineNumberStep;
 
   /// #4291 label of the setting quotes.max_validity_days
   ///
@@ -66367,6 +66691,12 @@ abstract class AppLocalizations {
   /// **'Default site'**
   String get sitesDefault;
 
+  /// #4795 the sites table when it holds no site
+  ///
+  /// In en, this message translates to:
+  /// **'No site yet: the workspace’s own address is the only one.'**
+  String get sitesEmpty;
+
   /// #945 sites: sitesIntro
   ///
   /// In en, this message translates to:
@@ -69397,11 +69727,23 @@ abstract class AppLocalizations {
   /// **'Place code'**
   String get stockPlaceCode;
 
+  /// #4812 a place of the server or the road, as the stock lists name it
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get stockPlaceCustomer;
+
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Place'**
   String get stockPlaceEditTitle;
+
+  /// #4812 a place of the server or the road, as the stock lists name it
+  ///
+  /// In en, this message translates to:
+  /// **'In transit'**
+  String get stockPlaceInTransit;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -69450,6 +69792,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Zone'**
   String get stockPlaceKindZone;
+
+  /// #4812 a place of the server or the road, as the stock lists name it
+  ///
+  /// In en, this message translates to:
+  /// **'Loss'**
+  String get stockPlaceLoss;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -69516,6 +69864,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reserve (overstock)'**
   String get stockPlaceRoleReserve;
+
+  /// #4812 a place of the server or the road, as the stock lists name it
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier'**
+  String get stockPlaceSupplier;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -75636,6 +75990,18 @@ abstract class AppLocalizations {
   /// **'Charged once passed (minor units, stamp duty)'**
   String get taxRefChargeCents;
 
+  /// #4795 the tax reference table: the value's key
+  ///
+  /// In en, this message translates to:
+  /// **'Key'**
+  String get taxRefColumnKey;
+
+  /// #4795 the tax reference table: the value in force
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get taxRefColumnValue;
+
   /// #2362 sales tax: taxRefComponents
   ///
   /// In en, this message translates to:
@@ -77074,6 +77440,12 @@ abstract class AppLocalizations {
   /// **'Count and close'**
   String get tillDrawerCloseAction;
 
+  /// #4961 the close sheet: a manager closes while offline sales wait
+  ///
+  /// In en, this message translates to:
+  /// **'Close anyway: the sales stay on this device for a manager'**
+  String get tillDrawerCloseAnyway;
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
@@ -77518,6 +77890,12 @@ abstract class AppLocalizations {
   /// **'A place no longer in use'**
   String get tillDrawerSellingPlaceStored;
 
+  /// #4961 the close sheet: button sending the unsent offline sales
+  ///
+  /// In en, this message translates to:
+  /// **'Send them now'**
+  String get tillDrawerSendUnsent;
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
@@ -77661,6 +78039,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Signature unit'**
   String get tillDrawerTse;
+
+  /// #4961 the close sheet: sales of the session this device sold offline and has not sent
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 sale} other{{count} sales}} of this session, {amount} in cash, sold offline on this device and not sent yet: the expected cash does not count them.'**
+  String tillDrawerUnsent(int count, String amount);
+
+  /// #4961 the close sheet: the part of the difference that is unsent offline cash
+  ///
+  /// In en, this message translates to:
+  /// **'Of the difference, {amount} is cash sold on this device and not sent yet.'**
+  String tillDrawerUnsentExplains(String amount);
+
+  /// #4961 the close sheet: why the close is refused while offline sales wait
+  ///
+  /// In en, this message translates to:
+  /// **'Send the sales on this device first; only a manager closes while they wait.'**
+  String get tillDrawerUnsentFirst;
+
+  /// #4961 the close sheet: after a send, some sales still wait
+  ///
+  /// In en, this message translates to:
+  /// **'Not every sale went through: the rest stays on this device.'**
+  String get tillDrawerUnsentStill;
+
+  /// #4961 the close sheet: the device offline state cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'The offline sales on this device cannot be read: cash sold offline may be missing from the expected cash.'**
+  String get tillDrawerUnsentUnknown;
 
   /// #4366 the till
   ///
@@ -78321,6 +78729,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{quantity} {unit} on hand'**
   String tillLotOnHand(String quantity, String unit);
+
+  /// #4939 a line an offline sale cannot carry as it is
+  ///
+  /// In en, this message translates to:
+  /// **'“{line}” cannot be sold offline as it is: it is sold once the connection is back. The basket is kept.'**
+  String tillNeedsConnectionLine(String line);
+
+  /// #4939 a sale with a customer or a note is not made offline
+  ///
+  /// In en, this message translates to:
+  /// **'A sale to a customer or with a note is not made offline: it is made once the connection is back. The basket is kept.'**
+  String get tillNeedsConnectionSale;
 
   /// #4366 the till
   ///
@@ -80455,6 +80875,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No half-days left in your allowance this month} one{1 half-day left in your allowance this month} other{{count} half-days left in your allowance this month}}'**
   String uxBookingAllowanceLeft(int count);
 
+  /// #4843 on a member's billing tab, for the admin: half-days left in the member's monthly allowance, the figure the booking sheet shows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No half-days left in the allowance this month} one{1 half-day left in the allowance this month} other{{count} half-days left in the allowance this month}}'**
+  String uxBookingAllowanceLeftOfMember(int count);
+
   /// Shown as the text in booking review summary (reservations).
   ///
   /// In en, this message translates to:
@@ -81594,6 +82020,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the GST/HST business number of the workspace with its RT account (123456789 RT0001): the file names it.'**
   String get vatDeclFilingBn;
+
+  /// #4938: a VAT return or register refused because its figures are not in the country's currency
+  ///
+  /// In en, this message translates to:
+  /// **'The return is filed in the country\'s own currency, and these figures are in another; DesKilo does not convert them.'**
+  String get vatDeclFilingCurrency;
 
   /// #2363 VAT filing files (ES, IT): vatDeclFilingDeclarant
   ///

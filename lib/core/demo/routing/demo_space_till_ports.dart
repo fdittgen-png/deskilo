@@ -69,6 +69,11 @@ DemoSpaces<DemoTill> demoTills(
     tse: signer,
     // #4718 P4 -- the passes a sale writes
     passes: () => fixture.space(key).money.useCatalogue,
+    // #4819 -- food at the business's own reduced rate
+    reducedRates: () => [
+      for (final r in fixture.space(key).money.vatRates)
+        if (r.groupKey == 'reduced' && r.percent > 0) r.percent,
+    ],
   );
   return switch (key) {
     DemoSpaceKey.home => seedDemoSaturday(

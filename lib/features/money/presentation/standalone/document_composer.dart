@@ -22,6 +22,7 @@ import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
 import 'document_terms_field.dart';
+import 'numbered_lines.dart';
 import 'standalone_line_form.dart';
 
 /// What a commercial document holds while it is composed. The dates are what the person set: null until they do, so a screen
@@ -42,6 +43,12 @@ class CommercialDocumentDraft {
   /// #4712 -- the payment-term profile the document names; null: the customer's.
   String? termsProfileId;
 
+  /// #4996 -- the step of the line numbers of a quotation or an order (`numbered_lines.dart`); null: the lines carry none.
+  int? numberStep;
+
+  /// #4996 -- the lines the last insert or move renumbered to make room: each one's number before and after.
+  List<({String from, String to})> renumbered = const [];
+
   /// The first date as shown: the one set, else [today].
   DateTime startOn(DateTime today) => startDate ?? today;
 
@@ -54,7 +61,11 @@ class CommercialDocumentDraft {
   String get notesText => notes.text.trim();
 
   /// Gives the lines the identities the server kept for them, so the next save keeps them.
-  void takeLineIds(List<StandaloneLine> saved) => attachLineIds(lines, saved);
+  void takeLineIds(List<StandaloneLine> saved) {
+    // #4996 -- numbered lines come back in the order of their numbers: matched by number, not by position
+    if (numberStep != null && takeLineIdsByNumber(lines, saved)) return;
+    attachLineIds(lines, saved);
+  }
 
   /// Replaces the lines with [from] (one empty line when there are none).
   void replaceLines(List<StandaloneLine> from) {
@@ -251,7 +262,9 @@ class DocumentComposer extends ConsumerWidget {
         const FormGap.large(),
         section(Icons.format_list_numbered, l.standaloneInvoiceLines),
         const FormGap.small(),
-        for (final (i, line) in draft.lines.indexed)
+        for (final (i, line) in draft.lines.indexed) ...[
+          // #4996 -- a quotation's or an order's line shows its number and moves up and down
+          if (draft.numberStep != null) LineNumberBar(key: ValueKey('$p-line-number-$i'), keyPrefix: p, draft: draft, index: i, enabled: !locked, onChanged: onChanged),
           StandaloneLineEditor(
             key: ValueKey('$p-line-editor-$i'),
             index: i,
@@ -271,18 +284,20 @@ class DocumentComposer extends ConsumerWidget {
                   }
                 : null,
           ),
+        ],
         const FormGap.small(),
         OutlinedButton.icon(
           key: ValueKey('$p-add-line'),
           onPressed: locked
               ? null
               : () {
-                  draft.lines.add(StandaloneLineForm());
+                  draft.addLine();
                   onChanged();
                 },
           icon: const Icon(Icons.add),
           label: Text(l.standaloneInvoiceAddLine),
         ),
+        if (draft.numberStep != null) NumberedLinesFooter(key: ValueKey('$p-line-numbers'), keyPrefix: p, draft: draft, enabled: !locked, onChanged: onChanged),
       ],
     );
   }

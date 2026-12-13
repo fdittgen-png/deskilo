@@ -18,9 +18,8 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/master_list_page.dart';
+import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/kiosk_device.dart';
@@ -93,84 +92,65 @@ class _KioskDevicesScreenState extends ConsumerState<KioskDevicesScreen> {
     final l10n = context.l10n;
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final mayConfigure = ref.watch(
-      myPermissionsProvider.select(
-        (p) => p.contains(WorkspacePermission.workspaceSettings),
-      ),
+      myPermissionsProvider.select((p) => p.contains(WorkspacePermission.workspaceSettings)),
     );
-    return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.kioskDevicesTitle),
-        actions: [
-          HelpDot(l10n.helpHintBadgesTopic, anchor: HelpAnchor.badgesNfc),
-        ],
-      ),
-      body: workspace == null
+    // #4795 slice 3 -- a Records page: this device and where badge sign-in works above, the enrolled devices in a
+    // table; a device is enrolled from its own card, so the bar has no "New"
+    return MasterListPage(
+      title: l10n.kioskDevicesTitle,
+      intro: l10n.kioskDevicesIntro,
+      actions: [HelpDot(l10n.helpHintBadgesTopic, anchor: HelpAnchor.badgesNfc)],
+      table: workspace == null
           ? const LoadingView()
           : FutureBuilder<KioskCredential?>(
               future: _held,
               builder: (context, held) {
                 final devices = ref.watch(kioskDevicesProvider(workspace.id));
-                final settings = mayConfigure
-                    ? ref.watch(settingsSetProvider(workspace.id)).value
-                    : null;
-                final enrolled = (devices.value ?? const <KioskDevice>[])
-                    .where((d) => !d.revoked)
-                    .length;
-                return ListView(
-                  padding: AppSpacing.gutterAll,
+                final settings = mayConfigure ? ref.watch(settingsSetProvider(workspace.id)).value : null;
+                final enrolled = devices.recordRows.where((d) => !d.revoked).length;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      l10n.kioskDevicesIntro,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    KioskThisDeviceCard(
-                      key: const ValueKey('kiosk-this-device'),
-                      workspaceId: workspace.id,
-                      held: held.data,
-                      onChanged: _heldChanged,
-                    ),
-                    if (settings != null && devices.hasValue) ...[
-                      const SizedBox(height: AppSpacing.sm),
-                      KioskSigninWhereCard(
-                        workspaceId: workspace.id,
-                        settings: settings,
-                        enrolledDevices: enrolled,
+                    Flexible(
+                      child: SingleChildScrollView(
+                        // the two cards are paragraphs and a form: they keep the intro's line length
+                        child: Align(
+                          alignment: AlignmentDirectional.topStart,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: MasterListMetrics.introMaxWidth),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                KioskThisDeviceCard(
+                                  key: const ValueKey('kiosk-this-device'),
+                                  workspaceId: workspace.id,
+                                  held: held.data,
+                                  onChanged: _heldChanged,
+                                ),
+                                if (settings != null && devices.hasValue) ...[
+                                  const SizedBox(height: AppSpacing.sm),
+                                  KioskSigninWhereCard(
+                                    workspaceId: workspace.id,
+                                    settings: settings,
+                                    enrolledDevices: enrolled,
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
-                    ],
-                    const SizedBox(height: AppSpacing.md),
-                    Text(
-                      l10n.kioskDevicesListTitle,
-                      style: Theme.of(context).textTheme.titleMedium,
                     ),
-                    ...switch (devices) {
-                      AsyncData(:final value) when value.isEmpty => [
-                        ListTile(
-                          key: const ValueKey('kiosk-devices-empty'),
-                          title: Text(l10n.kioskDevicesEmpty),
-                        ),
-                      ],
-                      AsyncData(:final value) => [
-                        for (final d in value)
-                          _DeviceTile(
-                            key: ValueKey('kiosk-device-row-${d.id}'),
-                            device: d,
-                            thisOne: held.data?.deviceId == d.id,
-                            onRevoke: () => unawaited(_revoke(workspace.id, d)),
-                          ),
-                      ],
-                      AsyncError(:final error) => [
-                        ReadFailureBanner(
-                          key: const ValueKey('kiosk-devices-failed'),
-                          error: error,
-                          retryKey: const ValueKey('kiosk-devices-retry'),
-                          onRetry: () => ref.invalidate(
-                            kioskDevicesProvider(workspace.id),
-                          ),
-                        ),
-                      ],
-                      _ => [const LoadingView()],
-                    },
+                    const SizedBox(height: AppSpacing.md),
+                    Text(l10n.kioskDevicesListTitle, style: Theme.of(context).textTheme.titleMedium),
+                    Expanded(
+                      child: _Devices(
+                        read: devices,
+                        thisOne: held.data?.deviceId,
+                        onRetry: () => ref.invalidate(kioskDevicesProvider(workspace.id)),
+                        onRevoke: (d) => unawaited(_revoke(workspace.id, d)),
+                      ),
+                    ),
                   ],
                 );
               },
@@ -179,50 +159,74 @@ class _KioskDevicesScreenState extends ConsumerState<KioskDevicesScreen> {
   }
 }
 
-class _DeviceTile extends ConsumerWidget {
-  const _DeviceTile({
-    super.key,
-    required this.device,
-    required this.thisOne,
-    required this.onRevoke,
-  });
+/// The enrolled devices as a records table: the device (this one marked), who enrolled it and when, and its last
+/// use or its revocation; a device still enrolled is revoked from its row.
+class _Devices extends ConsumerWidget {
+  const _Devices({required this.read, required this.thisOne, required this.onRetry, required this.onRevoke});
 
-  final KioskDevice device;
-  final bool thisOne;
-  final VoidCallback onRevoke;
+  final AsyncValue<List<KioskDevice>> read;
+
+  /// The device in hand, when it is enrolled.
+  final String? thisOne;
+  final VoidCallback onRetry;
+  final void Function(KioskDevice device) onRevoke;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = ref.watch(appFormatProvider);
-    final enrolled = device.enrolledBy.isEmpty
-        ? l10n.kioskDeviceEnrolledOn(format.date(device.enrolledAt))
-        : l10n.kioskDeviceEnrolledBy(
-            device.enrolledBy,
-            format.date(device.enrolledAt),
-          );
-    final used = switch ((device.revokedAt, device.lastUsedAt)) {
+    String name(KioskDevice d) => thisOne == d.id ? '${d.name} · ${l10n.nfcConfigDeviceStatus}' : d.name;
+    String enrolled(KioskDevice d) => d.enrolledBy.isEmpty
+        ? l10n.kioskDeviceEnrolledOn(format.date(d.enrolledAt))
+        : l10n.kioskDeviceEnrolledBy(d.enrolledBy, format.date(d.enrolledAt));
+    String used(KioskDevice d) => switch ((d.revokedAt, d.lastUsedAt)) {
       (final DateTime at, _) => l10n.kioskDeviceRevokedOn(format.date(at)),
       (null, final DateTime at) => l10n.kioskDeviceLastUsed(format.date(at)),
       (null, null) => l10n.kioskDeviceNeverUsed,
     };
-    return ListTile(
-      key: ValueKey('kiosk-device-${device.id}'),
-      enabled: !device.revoked,
-      leading: Icon(
-        device.revoked ? Icons.tablet_outlined : Icons.tablet_android_outlined,
+    List<RecordAction<KioskDevice>> actions(KioskDevice d) => [
+      if (!d.revoked) RecordAction(id: 'revoke', label: l10n.badgeRevoke, icon: Icons.block_outlined, onRun: onRevoke),
+    ];
+    return RecordsTable<KioskDevice>(
+      tableId: 'kiosk-devices',
+      rows: read.recordRows,
+      state: read.recordsState,
+      error: read.error,
+      onRetry: onRetry,
+      keyOf: (d) => d.id,
+      searchText: (d) => '${d.name} ${d.enrolledBy}',
+      onOpen: (_) {},
+      empty: Center(child: Text(l10n.kioskDevicesEmpty, key: const ValueKey('kiosk-devices-empty'))),
+      columns: [
+        RecordColumn(
+          id: 'device',
+          label: l10n.kioskDevicesColumnDevice,
+          flex: 3,
+          hideable: false,
+          sortKey: (d) => d.name.toLowerCase(),
+          cell: (_, d) => KeyedSubtree(
+            key: ValueKey('kiosk-device-${d.id}'),
+            child: Text(name(d), overflow: TextOverflow.ellipsis),
+          ),
+        ),
+        RecordColumn(id: 'enrolled', label: l10n.kioskDevicesColumnEnrolled, flex: 3, cell: (_, d) => Text(enrolled(d))),
+        RecordColumn(
+          id: 'used',
+          label: l10n.kioskDevicesColumnUsed,
+          flex: 2,
+          sortKey: (d) => d.revokedAt ?? d.lastUsedAt ?? DateTime(0),
+          cell: (_, d) => Text(used(d)),
+        ),
+      ],
+      rowActions: actions,
+      cardBuilder: (context, d) => RecordCard<KioskDevice>(
+        key: ValueKey('kiosk-device-${d.id}'),
+        row: d,
+        title: name(d),
+        subtitle: '${enrolled(d)} · ${used(d)}',
+        actions: actions(d),
+        keyOf: (a) => ValueKey('kiosk-device-${a.id}-${d.id}'),
       ),
-      title: Text(
-        thisOne ? '${device.name} · ${l10n.nfcConfigDeviceStatus}' : device.name,
-      ),
-      subtitle: Text('$enrolled · $used'),
-      trailing: device.revoked
-          ? null
-          : TextButton(
-              key: ValueKey('kiosk-device-revoke-${device.id}'),
-              onPressed: onRevoke,
-              child: Text(l10n.badgeRevoke),
-            ),
     );
   }
 }

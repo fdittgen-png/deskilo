@@ -5,7 +5,8 @@
 // sidebar and the drawer show, so a page the person may not open is never
 // offered), three actions, and one record source per kind (members,
 // invoices by number, customers, suppliers; #4936 places and today's
-// bookings, search_place_sources.dart) on the repositories that exist.
+// bookings, search_place_sources.dart; #4834 the guide,
+// search_guide_source.dart) on the repositories that exist.
 // Each is asked whether the person may use it every time the search window
 // builds; a record is opened at its address, through the route's own guard
 // and the page's own read.
@@ -30,6 +31,7 @@ import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/presentation/widgets/invite_sheet.dart';
 import '../features/workspace/presentation/widgets/report_pages.dart';
 import '../features/workspace/providers/workspace_providers.dart';
+import 'search_guide_source.dart';
 import 'search_place_sources.dart';
 import 'shell/desk_frame.dart';
 import 'shell/shell_drawer_entries.dart';
@@ -243,6 +245,8 @@ List<SearchSource> _sources(BuildContext context, WidgetRef ref) {
         perms.any({_P.viewFinances, _P.managePurchases}.contains))
       _SupplierSource(ref, wsId, l10n.purchasesSupplier),
     ...placeSearchSources(context, ref),
+    // #4834 — the guide, for everyone, as the help is.
+    guideSearchSource(context, ref),
   ];
 }
 

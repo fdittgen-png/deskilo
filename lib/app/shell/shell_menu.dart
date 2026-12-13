@@ -17,6 +17,7 @@ import '../../features/workspace/presentation/widgets/setup_resume_banner.dart'
 import '../../features/workspace/presentation/widgets/workspace_reports.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_classes.dart' show placeOf;
+import '../route_ownership.dart' show currentRouteOf;
 import 'main_activity_lead.dart';
 import 'shell_destinations.dart';
 import 'shell_drawer_entries.dart';
@@ -66,14 +67,18 @@ class ShellMenu {
   }) {
     final (:tabTitles, :visibleBranches, :navs, :currentIndex, :onBranch) =
         tabs;
-    final uri = GoRouter.of(context).routeInformationProvider.value.uri;
+    // #4821 — the page shown now, after every redirect and pop.
+    final uri = currentRouteOf(GoRouter.of(context));
     final path = uri.path;
     final features = ref.watch(enabledFeaturesSyncProvider);
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final perms = ref.watch(myPermissionsProvider);
     void go(String route, {bool push = true}) {
       if (!permanent) Navigator.of(context).pop();
-      if (push) {
+      // #4821 — beside the page the menu is always there: what it opens is a
+      // navigation root, in place of the page before, with no back arrow. A
+      // phone's drawer belongs to the tabs: its page is pushed over them.
+      if (push && !permanent) {
         unawaited(context.push(route));
       } else {
         context.go(route);
@@ -153,9 +158,23 @@ class ShellMenu {
   /// Empty when the place is not offered to this person (its feature is
   /// off): nothing is named, nothing selected. An entry's crumb opens its
   /// page, the way back from a page opened on it.
-  List<DeskCrumb> crumbsOf(String path) {
+  ///
+  /// #4836 — an entry that opens a view of a page by its [query] (the week
+  /// planner: `/calendar?board=sessions`) owns that view, not the page's own
+  /// place: an entry leads to itself.
+  List<DeskCrumb> crumbsOf(
+    String path, {
+    Map<String, String> query = const {},
+  }) {
+    final view = [
+      ...navigation,
+      ...account,
+      for (final g in groups) ...g.everyEntry,
+    ].where((e) => _opensView(e, path, query)).firstOrNull;
+    bool current(DrawerEntry e) =>
+        view == null ? entryIsCurrent(e, path) : e.key == view.key;
     for (final e in [...navigation, ...account]) {
-      if (entryIsCurrent(e, path)) return [(label: e.label, entry: e)];
+      if (current(e)) return [(label: e.label, entry: e)];
     }
     final place = placeOf(path);
     List<DeskCrumb>? inGroup(NavGroup g) {
@@ -164,7 +183,7 @@ class ShellMenu {
         if (found != null) return [(label: g.title, entry: null), ...found];
       }
       for (final e in g.entries) {
-        if (entryIsCurrent(e, path)) {
+        if (current(e)) {
           // #4066 — a group and its entry of the same name are one level:
           // named once ("Accounting & VAT › Exports").
           return [
@@ -184,4 +203,14 @@ class ShellMenu {
     }
     return const [];
   }
+}
+
+/// Whether [e] opens a view of [path] by a query that [query] carries: its
+/// route names the same path and each of its parameters with the same value.
+bool _opensView(DrawerEntry e, String path, Map<String, String> query) {
+  final route = e.route;
+  if (route == null || !route.contains('?')) return false;
+  final uri = Uri.parse(route);
+  return uri.path == path &&
+      uri.queryParameters.entries.every((p) => query[p.key] == p.value);
 }

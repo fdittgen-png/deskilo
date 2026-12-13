@@ -11,6 +11,10 @@ enum NumberJournal {
   member('member'),
   payment('payment'),
 
+  /// #4996 — a quotation and a sales order: numbered when they are created.
+  quote('quote'),
+  order('order'),
+
   /// A series a newer server keeps and this app does not know: it is named
   /// neutrally, never as one of the series above.
   unknown('');

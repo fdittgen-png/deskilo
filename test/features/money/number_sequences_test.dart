@@ -81,6 +81,8 @@ void main() {
         'vat_declaration',
         'member',
         'payment',
+        'quote',
+        'order',
       ]);
     });
   });
@@ -225,6 +227,28 @@ void main() {
               .removesDateFrom(fresh),
           isFalse,
           reason: 'nothing issued, nothing to repeat');
+    });
+  });
+
+  group('#4996 — quotations and sales orders number from their own series', () {
+    test('their defaults mirror number_sequence_defaults', () {
+      expect(NumberSequence.defaultsFor('quote').prefix, 'QUO-');
+      expect(NumberSequence.defaultsFor('order').prefix, 'ORD-');
+      final sql = File('supabase/schema/functions/number_sequence_defaults.sql').readAsStringSync();
+      expect(sql, contains("when 'quote' then 'QUO-'"));
+      expect(sql, contains("when 'order' then 'ORD-'"));
+      expect(NumberJournal.fromWire('quote'), NumberJournal.quote);
+      expect(NumberJournal.fromWire('order'), NumberJournal.order);
+    });
+
+    test('1160 draws the number when the row is inserted and numbers the '
+        'old drafts in creation order', () {
+      final sql = File('supabase/migrations/1160_quote_order_numbers_at_creation.sql').readAsStringSync();
+      expect(sql, contains('before insert on public.customer_quotes'));
+      expect(sql, contains('before insert on public.customer_orders'));
+      expect(sql, contains('public.next_document_number(new.workspace_id, tg_argv[0])'));
+      expect(sql, contains('order by q.workspace_id, q.created_datetime, q.id'));
+      expect(sql, contains('order by o.workspace_id, o.created_datetime, o.id'));
     });
   });
 }

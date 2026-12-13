@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
+import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -200,10 +201,10 @@ class _Line extends StatelessWidget {
   final VoidCallback? onLot;
 
   /// The quantity and unit, what the line was confirmed for (age) and what it is (a deposit), and the track IDs once sold.
-  Widget _subtitle(AppLocalizations l10n) {
+  Widget _subtitle(AppLocalizations l10n, AppFormat format) {
     final text = Text(
       [
-        '${line.quantity} ${line.unit}'.trim(),
+        format.quantityText(line.quantity, unit: line.unit), // #4818 the locale's decimal separator, never a raw point
         if (line.askedMinor case final asked?) l10n.tillAskedLine(money.formatMinor(asked)),
         if (line.askedMinor case final asked? when priced != null && priced!.grossMinor != asked) l10n.tillAskedRounded(money.formatMinor(priced!.grossMinor)),
         if (line.ageConfirmed != null) l10n.tillAgeConfirmedLine('${line.ageConfirmed}'),
@@ -229,7 +230,7 @@ class _Line extends StatelessWidget {
       key: ValueKey('till-line-${line.itemId}'),
       selected: selected,
       title: Text(line.name, maxLines: 2, overflow: TextOverflow.ellipsis),
-      subtitle: _subtitle(l10n),
+      subtitle: _subtitle(l10n, appFormatOf(context)),
       onTap: onQuantity,
       trailing: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: box.maxWidth * 0.45),
