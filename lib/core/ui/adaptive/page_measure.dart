@@ -48,17 +48,6 @@ class _Measure extends StatelessWidget {
   );
 }
 
-/// A column to read, [kReadingColumnWidth] at most.
-class ReadingColumn extends StatelessWidget {
-  const ReadingColumn({required this.child, super.key});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) =>
-      _Measure(maxWidth: kReadingColumnWidth, child: child);
-}
-
 /// A column to fill in, [kFormColumnWidth] at most.
 class FormColumn extends StatelessWidget {
   const FormColumn({required this.child, super.key});
