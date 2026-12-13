@@ -14,6 +14,7 @@ import '../../core/time/clock.dart';
 import '../../core/trace/trace_logger.dart';
 import '../../core/ui/adaptive/task_surface.dart';
 import '../../core/ui/app_snack.dart';
+import '../../core/ui/dropdown_field.dart';
 import '../../features/events/providers/event_providers.dart';
 import '../../features/reservations/application/book_seat.dart';
 import '../../features/reservations/application/booking_recovery.dart';
@@ -123,15 +124,11 @@ class _DeskNewBookingPanelState extends State<_DeskNewBookingPanel> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            DropdownButtonFormField<String>(
+            AppDropdownField<String>(
               key: _deskNewBookingPlaceKey,
-              initialValue: _place.id,
-              isExpanded: true,
-              decoration: InputDecoration(labelText: l10n.calendarDeskColumnPlace),
-              items: [
-                for (final s in widget.seats)
-                  DropdownMenuItem(value: s.id, child: Text(s.name)),
-              ],
+              value: _place.id,
+              label: l10n.calendarDeskColumnPlace,
+              items: [for (final s in widget.seats) (s.id, s.name)],
               onChanged: (id) => setState(
                 () => widget.chosen.value = widget.seats.firstWhere(
                   (s) => s.id == id,

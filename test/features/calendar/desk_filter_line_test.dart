@@ -88,6 +88,7 @@ void main() {
         .descendant(
           of: find.byKey(ValueKey('desk-filter-member-$who')).last,
           matching: find.byType(Text),
+          matchRoot: true,
         )
         .first;
     await tester.ensureVisible(item);

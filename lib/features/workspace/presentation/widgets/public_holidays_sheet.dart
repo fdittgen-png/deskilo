@@ -19,6 +19,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/generate_public_holidays.dart';
 import '../../domain/public_holidays.dart';
@@ -201,7 +202,7 @@ class _PublicHolidaysSheetState extends ConsumerState<_PublicHolidaysSheet> {
               ),
             Flexible(
               child: switch (preview) {
-                null => const Center(child: CircularProgressIndicator()),
+                null => const LoadingView(),
                 final p when p.days.isEmpty => Text(
                     l10n.publicHolidaysPreviewNone,
                   ),

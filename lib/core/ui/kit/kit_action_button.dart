@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/context_l10n.dart';
 import 'kit_metrics.dart';
+import 'progress_mark.dart';
 
 class KitActionButton extends StatefulWidget {
   const KitActionButton({
@@ -66,10 +67,7 @@ class _KitActionButtonState extends State<KitActionButton> {
             mainAxisSize: MainAxisSize.min,
             spacing: KitMetrics.buttonGap,
             children: [
-              const SizedBox.square(
-                dimension: KitMetrics.progressMark,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
+              const ProgressMark(),
               Flexible(child: Text(widget.label)),
             ],
           )

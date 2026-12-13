@@ -12,6 +12,7 @@ import '../../../../core/nfc/nfc_uid_reader.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/member_badge.dart';
@@ -364,7 +365,7 @@ class _BadgeManagerDialogState
             : badges == null
                 ? const Padding(
                     padding: EdgeInsets.all(AppSpacing.xl),
-                    child: Center(child: CircularProgressIndicator()),
+                    child: LoadingView(),
                   )
                 : Column(
                     mainAxisSize: MainAxisSize.min,
