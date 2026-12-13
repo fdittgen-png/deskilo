@@ -398,6 +398,8 @@ On a wide screen (a tablet on its side or a computer), the businesses and the gr
 
 **Meetings.** To meet people outside any business, tap **New meeting** (the people icon at the top): say **What**, the **Day**, when it **Starts** and **Ends**, **Where** or a **Link to join** (an address starting with https://), a **Note**, and **Invite people**. You can invite the people you share a business with who allow it. The meeting enters each guest's calendar, who opens it to **Accept** or **Decline** it; a declined meeting leaves their calendar. Open a meeting you organise to see each guest's answer, to **Change the meeting** (a new time asks every guest again) or to **Call it off**: it stays in every guest's calendar, marked **Called off**, until the guest declines it. A guest sees the other guests whose name they may see, and only the number of the others. Your subscription address carries the meetings you organise or accepted. A meeting past midnight or over several days ends on the day you choose in **Ends on**, a week at most.
 
+**Classes.** In Me › **Discover**, **Classes** lists the classes you may book. Narrow them with **Class**, **Practitioner** and **Level** (a filter appears when there is a choice). **Book** books your place at once; the confirmation names the business, the time in that business's time zone and until when cancelling is free, and **Add to my calendar** saves the class as a calendar file. A booked class keeps **Add to my calendar** in the list; a place on a waiting list has none. **Cancel booking** first says which class, in which business and when.
+
 **Good to know**
 
 - An invoice you received shows its number and its amount. Nothing else of that business is shown.
