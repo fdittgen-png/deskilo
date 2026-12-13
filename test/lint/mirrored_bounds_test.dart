@@ -189,6 +189,14 @@ const _mirrors = <Mirror>[
       r"public_lines text not null default '' check \(char_length\(public_lines\) <= (\d+)\)", migration: '1065'),
   Mirror('SessionResourceLimits.maxCapacity (1065)', _sessions, 'maxCapacity',
       r'capacity int not null default 1 check \(capacity between 1 and (\d+)\)', migration: '1065'),
+  // #4803 -- the smallest room, the lower bound of the same check
+  Mirror('SessionResourceLimits.minCapacity (1065)', _sessions, 'minCapacity',
+      r'capacity int not null default 1 check \(capacity between (\d+) and \d+\)', migration: '1065'),
+  // #4803 -- how many weeks ahead the sessions are made (1074)
+  Mirror('TimetableLimits.minWeeksAhead (1074)', _timetable, 'minWeeksAhead',
+      r'generate_weeks_ahead int not null check \(generate_weeks_ahead between (\d+) and \d+\)', migration: '1074'),
+  Mirror('TimetableLimits.maxWeeksAhead (1074)', _timetable, 'maxWeeksAhead',
+      r'generate_weeks_ahead int not null check \(generate_weeks_ahead between \d+ and (\d+)\)', migration: '1074'),
   // #3631 -- a timetable entry's bounds, the checks of 1074
   Mirror('TimetableLimits.maxCapacity (1074)', _timetable, 'maxCapacity',
       r'capacity int not null check \(capacity between 1 and (\d+)\)', migration: '1074'),

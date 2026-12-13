@@ -8,9 +8,9 @@
 //
 // A finding is named by the feature and the first segment under it (`task_recorder/guide`, `kiosk/device_pin.dart`):
 // one entry covers a whole off-shape folder. Generated files (`*.g.dart`, `*.freezed.dart`) follow their source.
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
+
+import 'lint_sources.dart';
 
 /// The folders of the shape.
 const _shape = {'domain', 'data', 'application', 'providers', 'presentation'};
@@ -37,19 +37,12 @@ const Map<String, String> _offShape = {
       'arrived flat with #5004; split into the layers by #5008',
 };
 
-bool _generated(String path) =>
-    path.endsWith('.g.dart') || path.endsWith('.freezed.dart');
-
 /// Every off-shape place of every feature: `<feature>/<first segment>`.
 Set<String> _findings() {
   final out = <String>{};
-  for (final feature in Directory(
-    'lib/features',
-  ).listSync().whereType<Directory>()) {
-    final name = feature.uri.pathSegments.where((s) => s.isNotEmpty).last;
-    for (final file in feature.listSync(recursive: true).whereType<File>()) {
+  for (final name in directoryNames('lib/features')) {
+    for (final file in handWrittenDartFiles('lib/features/$name')) {
       final path = file.path.replaceAll('\\', '/');
-      if (!path.endsWith('.dart') || _generated(path)) continue;
       final rest = path.substring(
         path.indexOf('lib/features/$name/') + 'lib/features/$name/'.length,
       );
@@ -82,7 +75,7 @@ void main() {
     final stale = [
       for (final key in _offShape.keys)
         // a feature that has not reached this branch yet (projects, until #5004 is merged in) keeps its entry
-        if (Directory('lib/features/${key.split('/').first}').existsSync() &&
+        if (directoryAt('lib/features/${key.split('/').first}').existsSync() &&
             !findings.contains(key))
           key,
     ]..sort();
@@ -98,9 +91,9 @@ void main() {
     'a finding names the feature and its first segment, generated files aside',
     () {
       expect(
-        _generated('a/b.g.dart') &&
-            _generated('a/b.freezed.dart') &&
-            !_generated('a/b.dart'),
+        isGenerated('a/b.g.dart') &&
+            isGenerated('a/b.freezed.dart') &&
+            !isGenerated('a/b.dart'),
         isTrue,
       );
       expect(findings.every((f) => f.split('/').length == 2), isTrue);

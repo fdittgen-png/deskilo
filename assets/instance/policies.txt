@@ -238,6 +238,8 @@ public.fee_bands.fee_bands_select
 public.fee_bands.fee_bands_write
 public.fee_bands.mcp_delegated_deny
 public.financial_command_receipts.mcp_delegated_deny
+public.freelance_projects.freelance_projects_select
+public.freelance_projects.mcp_delegated_deny
 public.goods_deliveries.goods_deliveries_select
 public.goods_deliveries.mcp_delegated_deny
 public.goods_delivery_lines.goods_delivery_lines_select
@@ -506,6 +508,8 @@ public.profiles.mcp_delegated_deny
 public.profiles.personal_native_session
 public.profiles.profiles_select
 public.profiles.profiles_update
+public.project_entries.mcp_delegated_deny
+public.project_entries.project_entries_select
 public.provenance_envelopes.mcp_delegated_deny
 public.provenance_envelopes.provenance_envelopes_select
 public.provider_payouts.mcp_delegated_deny

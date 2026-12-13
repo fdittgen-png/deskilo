@@ -98,7 +98,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(DemoControls.resetKey));
-    await tester.pumpAndSettle();
+    await tester.pump(); // the bar unfolds in place: one frame
     await tester.tap(find.byKey(DemoControls.resetConfirmKey)); // #4832 reset asks once
     await tester.pumpAndSettle();
 
@@ -129,7 +129,7 @@ void main() {
 
     // #4832 -- the viewpoints unfold in the bar; the member is picked.
     await tester.tap(find.byKey(DemoControls.viewAsKey));
-    await tester.pumpAndSettle();
+    await tester.pump(); // the bar unfolds in place: one frame
     await tester.tap(find.byKey(DemoControls.viewAsOption(DemoPersona.member))); // #4832 the viewpoints unfold
     await tester.pumpAndSettle();
 
