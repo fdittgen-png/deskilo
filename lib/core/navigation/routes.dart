@@ -73,6 +73,7 @@ abstract final class Routes {
   static const moneyCustomers = '/money/customers';
   static const moneyOrders = '/money/orders';
   static const moneyOrderNew = '/money/orders/$newOrderId/edit';
+  static const moneyProjects = '/money/projects'; // #5012
   static const moneyPurchases = '/money/purchases';
   static const moneyQuotes = '/money/quotes';
   static const moneyQuoteNew = '/money/quotes/$newQuoteId/edit';
@@ -189,6 +190,7 @@ abstract final class Routes {
   static String moneyEngagement(String id) => '/money/engagements/$id';
   static String moneyOrder(String id) => '/money/orders/$id';
   static String moneyOrderEdit(String id) => '/money/orders/$id/edit';
+  static String moneyProject(String id) => '/money/projects/$id';
   static String moneyQuote(String id) => '/money/quotes/$id';
   static String moneyQuoteEdit(String id) => '/money/quotes/$id/edit';
   /// #3636 -- the calendar's sessions board on [day].

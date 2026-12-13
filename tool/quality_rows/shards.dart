@@ -24,8 +24,10 @@ import 'package:crypto/crypto.dart';
 
 import 'rows.dart';
 
-/// Version of the envelope and plan JSON.
-const shardSchema = 1;
+/// Version of the envelope and plan JSON. 2: a shard may be
+/// `skippedByScope` (a queue run scoped to the shards its change touches,
+/// tool/quality_rows/scope.dart), only where the plan's scope excludes it.
+const shardSchema = 2;
 
 String sha256Hex(String text) => sha256.convert(utf8.encode(text)).toString();
 
@@ -43,6 +45,7 @@ class ShardSpec {
     required List<String> files,
     this.emptyAllowed = false,
     this.coverage = true,
+    this.skippedByScope = false,
   }) : files = List.unmodifiable([...files]..sort());
 
   final String id;
@@ -57,6 +60,11 @@ class ShardSpec {
   /// The shard must deliver an LCOV file.
   final bool coverage;
 
+  /// The run's scope excludes this shard: its job leaves an envelope that
+  /// says so and runs nothing. Its [files] stay the promised selection, so
+  /// the plan still covers every required file exactly once.
+  final bool skippedByScope;
+
   String get digest => selectionDigest(files);
 
   Map<String, Object?> toJson() => {
@@ -65,6 +73,7 @@ class ShardSpec {
     'digest': digest,
     'emptyAllowed': emptyAllowed,
     'coverage': coverage,
+    'skippedByScope': skippedByScope,
   };
 
   factory ShardSpec.fromJson(Map<String, dynamic> j) {
@@ -73,6 +82,7 @@ class ShardSpec {
       files: _strings(j, 'files'),
       emptyAllowed: j['emptyAllowed'] == true,
       coverage: j['coverage'] != false,
+      skippedByScope: j['skippedByScope'] == true,
     );
     if (j['digest'] != spec.digest) {
       throw FormatException(
@@ -90,6 +100,7 @@ class ShardPlan {
     required this.runId,
     required this.runAttempt,
     required this.shards,
+    this.scope = 'full',
   });
 
   final String candidate;
@@ -97,11 +108,15 @@ class ShardPlan {
   final String runAttempt;
   final List<ShardSpec> shards;
 
+  /// The run's scope in its canonical spelling: `full` or a comma list.
+  final String scope;
+
   Map<String, Object?> toJson() => {
     'schema': shardSchema,
     'candidate': candidate,
     'runId': runId,
     'runAttempt': runAttempt,
+    'scope': scope,
     'shards': [for (final s in shards) s.toJson()],
   };
 
@@ -115,6 +130,7 @@ class ShardPlan {
       candidate: _str(j, 'candidate'),
       runId: _str(j, 'runId'),
       runAttempt: _str(j, 'runAttempt'),
+      scope: j['scope'] is String ? j['scope'] as String : 'full',
       shards: [
         for (final s in shards)
           ShardSpec.fromJson(
@@ -136,6 +152,9 @@ class ShardPlan {
     final ids = <String>{};
     for (final s in shards) {
       if (!ids.add(s.id)) out.add('shard ${s.id} is declared twice');
+      if (s.skippedByScope && scope == 'full') {
+        out.add('shard ${s.id} is skipped by scope in a full run');
+      }
       if (s.files.isEmpty && !s.emptyAllowed) {
         out.add(
           'shard ${s.id} has an empty selection that the plan did not declare',
@@ -185,6 +204,7 @@ class ShardEnvelope {
     required this.emptySelection,
     required this.streamSha256,
     required this.lcovSha256,
+    this.skippedByScope = false,
   });
 
   final int schema;
@@ -208,6 +228,10 @@ class ShardEnvelope {
   final String? streamSha256;
   final String? lcovSha256;
 
+  /// The shard ran nothing because the run's scope excludes it. Valid only
+  /// against a plan that marks the shard [ShardSpec.skippedByScope].
+  final bool skippedByScope;
+
   Map<String, Object?> toJson() => {
     'schema': schema,
     'candidate': candidate,
@@ -223,6 +247,7 @@ class ShardEnvelope {
     'emptySelection': emptySelection,
     'streamSha256': streamSha256,
     'lcovSha256': lcovSha256,
+    'skippedByScope': skippedByScope,
   };
 
   factory ShardEnvelope.fromJson(Map<String, dynamic> j) {
@@ -247,6 +272,7 @@ class ShardEnvelope {
       emptySelection: j['emptySelection'] == true,
       streamSha256: j['streamSha256'] as String?,
       lcovSha256: j['lcovSha256'] as String?,
+      skippedByScope: j['skippedByScope'] == true,
     );
   }
 }
@@ -273,9 +299,13 @@ class ShardResult {
     required this.exitCode,
     required this.violations,
     required this.lcovOk,
+    this.skippedByScope = false,
   });
 
   final String shard;
+
+  /// A valid record that the run's scope excluded this shard.
+  final bool skippedByScope;
 
   /// The shard's own run; null when there was no readable envelope.
   final RunResult? run;
@@ -307,12 +337,18 @@ ShardResult readShard({
   required String? lcov,
 }) {
   final v = <String>[];
-  ShardResult done(RunResult? run, int? exit, {required bool lcovOk}) => ShardResult(
+  ShardResult done(
+    RunResult? run,
+    int? exit, {
+    required bool lcovOk,
+    bool skipped = false,
+  }) => ShardResult(
     shard: expected.id,
     run: run,
     exitCode: exit,
     violations: v,
     lcovOk: lcovOk,
+    skippedByScope: skipped,
   );
 
   if (envelope == null) {
@@ -356,6 +392,40 @@ ShardResult readShard({
   if (!envelope.completed) {
     v.add(
       'the envelope never completed: the shard job died before it finished',
+    );
+  }
+
+  // Skipped by scope: valid only where the plan's scope excludes the shard,
+  // and then nothing may have run. Either side claiming it alone is a
+  // violation, so a scope can never hide a shard the run promised.
+  if (expected.skippedByScope || envelope.skippedByScope) {
+    if (!expected.skippedByScope) {
+      v.add(
+        'the envelope says skipped by scope, but the run\'s scope '
+        '(${plan.scope}) includes this shard',
+      );
+    } else if (!envelope.skippedByScope) {
+      v.add(
+        'the run\'s scope (${plan.scope}) excludes this shard, but its '
+        'envelope claims a run',
+      );
+    }
+    if (stream != null && stream.trim().isNotEmpty) {
+      v.add('a shard skipped by scope produced a test stream');
+    }
+    if (envelope.exitCode != 0) {
+      v.add('a shard skipped by scope recorded exit ${envelope.exitCode}');
+    }
+    return done(
+      RunResult(
+        suites: {},
+        completed: true,
+        success: true,
+        violations: const [],
+      ),
+      envelope.exitCode,
+      lcovOk: true,
+      skipped: true,
     );
   }
 
@@ -442,6 +512,7 @@ class ShardDiagnostic {
     required this.tests,
     required this.failed,
     required this.violations,
+    this.skippedByScope = false,
   });
 
   final String shard;
@@ -451,9 +522,11 @@ class ShardDiagnostic {
   final int tests;
   final int failed;
   final int violations;
+  final bool skippedByScope;
 
-  String get line =>
-      '$shard: ${ok ? 'ok' : 'FAILED'}, $tests tests in $files files'
+  String get line => skippedByScope && ok
+      ? '$shard: skipped by scope'
+      : '$shard: ${ok ? 'ok' : 'FAILED'}, $tests tests in $files files'
       '${failed > 0 ? ', $failed failed' : ''}'
       '${exitCode == null
           ? ', no exit code'
@@ -552,6 +625,7 @@ MergedRun mergeValidatedShards(
         tests: run?.testsRun ?? 0,
         failed: run?.testsFailed ?? 0,
         violations: r.violations.length,
+        skippedByScope: r.skippedByScope,
       ),
     );
   }

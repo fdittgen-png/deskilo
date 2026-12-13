@@ -8,6 +8,9 @@
 //   dart run tool/ci_classify.dart --event pull_request \
 //       --changes changes.nul [--repo .] --out report/classification.txt
 //
+// `--scope <scope>` (the quality workflow's QUALITY_SCOPE) may stand the
+// database down on a scoped queue run only (applyScope).
+//
 // Pass `--no-base` when the base commit could not be resolved, and
 // `--diff-problem "<why>"` when git could not write the change list: the
 // classifier then selects everything, which is the only honest answer.
@@ -55,7 +58,8 @@ int run(List<String> args) {
     }
   }
   final repo = option('repo') ?? '.';
-  final verdicts = classify(
+  final verdicts = applyScope(
+    classify(
     ChangeSet(
       paths: paths,
       baseKnown: baseKnown,
@@ -64,6 +68,9 @@ int run(List<String> args) {
       // #3475 -- computed lazily, from the tree being validated
       closure: () => databaseClosure(repo),
     ),
+    ),
+    event: event,
+    scope: option('scope'),
   );
   File(out)
     ..parent.createSync(recursive: true)

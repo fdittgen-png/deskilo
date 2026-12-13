@@ -50,10 +50,16 @@ class BookableSession {
     this.courseSeriesId,
     this.roomName = '',
     this.practitionerId = '',
+    this.serviceId = '',
+    this.level = '',
   });
 
   final String id;
   final String serviceName;
+
+  /// #3634 -- the service it is a session of and the service's level ('' when it names none): Classes filters by them.
+  final String serviceId;
+  final String level;
   final DateTime startsAt;
   final DateTime endsAt;
   final int capacity;
@@ -87,6 +93,8 @@ class BookableSession {
     courseSeriesId: courseSeriesId,
     roomName: roomName,
     practitionerId: practitionerId,
+    serviceId: serviceId,
+    level: level,
   );
 }
 
@@ -182,4 +190,8 @@ abstract interface class SessionBookingPort {
 
   /// Cancels [bookingId]; a place it frees goes to the first person waiting.
   Future<SessionBookingAnswer> cancel(String workspaceId, {required String requestId, required String bookingId});
+
+  /// #3635 -- the person checks themselves in to their own [bookingId], inside the window the business opens for it
+  /// (`session_check_in_me_v1`, 1097); the answer's state is attended.
+  Future<SessionBookingAnswer> checkIn(String workspaceId, {required String requestId, required String bookingId});
 }

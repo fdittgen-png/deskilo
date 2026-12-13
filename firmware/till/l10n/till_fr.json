@@ -3,6 +3,7 @@
   "title_roll": "Ticket",
   "st_wifi": "Wi-Fi ...",
   "st_wifi_failed": "Wi-Fi ou heure en échec : vérifiez les réglages",
+  "st_usb": "Par USB : ouvrez DesKilo sur l'ordinateur où il est branché",
   "st_choose": "Choisissez un produit",
   "st_no_products": "Aucun produit n'est en vente dans cette entreprise",
   "st_waiting": "En attente d'un ticket ...",

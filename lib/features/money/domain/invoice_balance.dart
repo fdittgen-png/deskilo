@@ -170,12 +170,16 @@ typedef PeriodDocument = ({Invoice invoice, InvoiceLifecycle lifecycle, InvoiceB
 /// is INVOICED the debt lives on the document — the payment that
 /// settles it is usually recorded in a LATER month, so the month's own
 /// ledger arithmetic can never read settled (#510).
+///
+/// #4957 -- with [currency], a document in another currency is not of this month's bill: amounts in two currencies are
+/// never added.
 PeriodSettlement? settlementOfPeriod(
   String period,
   String memberId,
   List<Invoice> invoices,
-  Map<String, InvoiceMatch> matches,
-) {
+  Map<String, InvoiceMatch> matches, {
+  String? currency,
+}) {
   final replaced = {for (final i in invoices) ?i.replacesInvoiceId};
   Invoice? covering;
   var remaining = 0;
@@ -187,7 +191,8 @@ PeriodSettlement? settlementOfPeriod(
     if (invoice.isVoided ||
         replaced.contains(invoice.id) ||
         invoice.memberId != memberId ||
-        invoice.period != period) {
+        invoice.period != period ||
+        (currency != null && invoice.currency != currency)) {
       continue;
     }
     if (covering == null || invoice.issuedAt.isAfter(covering.issuedAt)) {
@@ -209,5 +214,34 @@ PeriodSettlement? settlementOfPeriod(
     balance: invoiceBalanceOf(covering, match, all: invoices),
     monthRemainingCents: remaining,
     documents: documents..sort((a, b) => a.invoice.issuedAt.compareTo(b.invoice.issuedAt)),
+  );
+}
+
+/// #4959 -- a document of the month awaits verification: what it still owes is not in the month's balance, and every
+/// surface that states that balance says so.
+bool monthCoverageIncomplete(PeriodSettlement? settlement) =>
+    settlement != null && monthBalanceOf(settlement).remainingUnknown;
+
+/// #4957 -- the month's balance as one [InvoiceBalance]: every document of [settlement] added up (what they total, what
+/// was paid and credited on them, what they still owe), so a printed statement states paid and credited for the same
+/// documents its balance counts. A settlement without its documents reads its covering invoice's balance.
+InvoiceBalance monthBalanceOf(PeriodSettlement settlement) {
+  final documents = settlement.documents;
+  if (documents.isEmpty) return settlement.balance;
+  var total = 0, paid = 0, credited = 0, remaining = 0;
+  var unknown = false;
+  for (final d in documents) {
+    total += d.balance.totalCents;
+    paid += d.balance.paidCents;
+    credited += d.balance.creditedCents;
+    remaining += d.balance.remainingCents;
+    unknown = unknown || d.balance.remainingUnknown;
+  }
+  return InvoiceBalance(
+    totalCents: total,
+    paidCents: paid,
+    creditedCents: credited,
+    remainingCents: remaining,
+    remainingUnknown: unknown,
   );
 }

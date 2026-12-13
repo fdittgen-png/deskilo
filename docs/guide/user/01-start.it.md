@@ -27,7 +27,7 @@ Vuole sapere a cosa serve l'app e che cosa può farci. DesKilo risponde a tre do
 
 [Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-overview) · Esplora Willow Yoga. Seleziona Sam per vedere il calendario personale e poi Willow Yoga per scoprire cosa gestisce il centro.
 
-<p><img src="images/user-start-what-is.it.jpg" width="280"></p>
+<p><img src="images/user-roles-matrix.it.jpg" width="280"></p>
 
 All'interno di uno spazio, ciò che può fare dipende dal suo ruolo. I ruoli si sommano: tutti sono membri, gli altri ruoli si aggiungono a questo.
 
@@ -283,6 +283,7 @@ Vuole un solo posto che mostri chi è e tutti gli spazi a cui appartiene. **Io**
 - Il motivo sul bordo sinistro della scheda è l'identità propria dello spazio. Se le animazioni sono disattivate, lo spazio si apre semplicemente.
 - Uno spazio ancora **In attesa di approvazione** mostra questa indicazione al posto del suo ruolo.
 - Uno spazio che si trova su un altro server mostra **Apri su** e il nome di quel server; aprirlo cambia server e Le chiede di accedere lì.
+- **In arrivo** mostra anche una lezione prenotata, non solo un posto. Finché l'attività apre le presenze, **Check-in** La registra alla lezione; se rifiuta (troppo presto, o il personale L'ha segnata come assente), il messaggio dice perché.
 
 **Vedi anche:** [Tenere in ordine i propri spazi](help:user.me.organise) · [Profili: un account, più spazi](help:user.profile.profiles)
 
@@ -336,6 +337,8 @@ Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i 
 **Il Suo calendario altrove.** Il pulsante di download in alto salva le date sullo schermo come file di calendario (.ics) che Outlook, Calendario Apple o Google Calendar importano, ogni data per intero. Per tenere aggiornato un altro calendario, tocchi **Si abboni da un altro calendario** e **Crea il mio indirizzo**: mostra **Solo orari occupati** (quando è impegnato, con la parola «Occupato», e nient'altro), a meno che non scelga **Ogni data per intero**. L'indirizzo viene mostrato una sola volta: **Copia l'indirizzo** e lo aggiunga come abbonamento nell'altro calendario. Segue ciò che cambia qui. **Nuovo indirizzo** lo sostituisce (quello attuale smette di funzionare) e **Rimuovi l'indirizzo** lo chiude. Passare un indirizzo in uso a tutti i dettagli, crearne uno nuovo o rimuoverlo chiede prima conferma, dicendo cosa cambia.
 
 **Riunioni.** Per incontrare persone al di fuori di qualsiasi attività, tocchi **Nuova riunione** (l'icona delle persone in alto): indichi **Che cosa**, il **Giorno**, l'**Inizio** e la **Fine**, **Dove** o un **Link per partecipare** (un indirizzo che inizia con https://), una **Nota**, e **Inviti persone**. Può invitare le persone con cui condivide un'attività e che lo consentono. La riunione entra nel calendario di ogni ospite, che la apre e sceglie **Accetti** o **Rifiuti**; una riunione rifiutata lascia il suo calendario. Apra una riunione che organizza per vedere la risposta di ogni ospite, poi **Modifichi la riunione** (un nuovo orario chiede di nuovo a ogni ospite) o **La annulli**: resta nel calendario di ogni ospite, segnata **Annullata**, finché l'ospite non la rifiuta. Un ospite vede gli altri ospiti di cui può vedere il nome, e solo il numero degli altri. Il Suo indirizzo di abbonamento porta le riunioni che organizza o che ha accettato. Una riunione oltre la mezzanotte o di più giorni termina il giorno scelto in **Termina il**, al massimo una settimana dopo.
+
+**Lezioni.** In Io › **Scopri**, **Lezioni** elenca i corsi che può prenotare. Li restringa con **Corso**, **Professionista** e **Livello** (un filtro compare quando c’è una scelta). **Prenotare** prenota subito il suo posto; la conferma nomina l’attività, l’orario nel fuso orario di quell’attività e fino a quando la cancellazione è gratuita, e **Aggiungi al mio calendario** salva il corso come file di calendario. Un corso prenotato mantiene **Aggiungi al mio calendario** nell’elenco; un posto in lista d’attesa non lo ha. **Annullare la prenotazione** dice prima quale corso, in quale attività e quando.
 
 **Buono a sapersi**
 

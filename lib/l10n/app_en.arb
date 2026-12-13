@@ -4806,10 +4806,6 @@
   "@biEditorChangeFigure": {
     "description": "#2580 BI report editor"
   },
-  "biEditorChooseFigure": "Choose a figure",
-  "@biEditorChooseFigure": {
-    "description": "#2580 BI report editor"
-  },
   "biEditorClose": "Close the editor",
   "@biEditorClose": {
     "description": "#2580 BI report editor"
@@ -6882,6 +6878,10 @@
   "billAccessorySupplements": "Accessory supplements",
   "@billAccessorySupplements": {
     "description": "Bill line for priced seat accessories charged per booked half-day (#170), shown only when the amount is non-zero; the amount renders trailing"
+  },
+  "billBalanceIncomplete": "One document of this month awaits verification: what it still owes is not in this balance.",
+  "@billBalanceIncomplete": {
+    "description": "Bill balance: a document of the month was matched under a resolution the app does not know, so the balance leaves out what it owes (#4959)"
   },
   "billCreditNoteCard": "Credit note {number}",
   "@billCreditNoteCard": {
@@ -9229,6 +9229,10 @@
   "@businessKindDescStudio": {
     "description": "#3550 the one-line description of the business kind 'studio'"
   },
+  "businessKindFlagsMoved": "Nothing was saved: the features changed since you opened this. Look at the choice again and confirm it.",
+  "@businessKindFlagsMoved": {
+    "description": "#3713 the kind confirmation was refused whole: the features moved meanwhile, nothing saved"
+  },
   "businessKindHidesNeverDeletes": "Switching a feature off hides it; nothing is deleted, and switching it back on shows it as it was.",
   "@businessKindHidesNeverDeletes": {
     "description": "#4619 the kind sheet: switching off hides, never deletes"
@@ -10678,6 +10682,10 @@
   "@claimRefusedWithdrawn": {
     "description": "#3556 Refusal: retrying a payment whose invoices were withdrawn"
   },
+  "classAddToCalendar": "Add to my calendar",
+  "@classAddToCalendar": {
+    "description": "#3634 the action saving a booked class as a calendar file for the person's own calendar."
+  },
   "classAudienceLabel": "Shown to",
   "@classAudienceLabel": {
     "description": "#5000 Label of the row of choices that sets who sees a published class (hidden, members only, all accounts)."
@@ -10694,9 +10702,38 @@
   "@classAudienceRegistered": {
     "description": "#4993 a class audience: shown to every DesKilo account."
   },
+  "classBookedTitle": "You are booked",
+  "@classBookedTitle": {
+    "description": "#3634 the title of the confirmation once a class is booked."
+  },
+  "classBookedZone": "Times in the business's time zone ({zone})",
+  "@classBookedZone": {
+    "description": "#3634 under a booked class's time: the times are in the business's time zone, named (an IANA name such as Europe/Paris).",
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
   "classDirectoryEmpty": "No upcoming classes here.",
   "@classDirectoryEmpty": {
     "description": "#4993 the class directory when no class is coming."
+  },
+  "classFilterChosen": "{filter}: {value}",
+  "@classFilterChosen": {
+    "description": "#3634 a class filter chip once a value is chosen: the filter's name and the chosen value.",
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "classFilterNone": "No class matches these filters.",
+  "@classFilterNone": {
+    "description": "#3634 the class list when no class matches the chosen filters."
   },
   "classNeedsConsent": "Public access needs workspace approval and teacher opt-in in Me → Discover → Classes.",
   "@classNeedsConsent": {
@@ -13840,7 +13877,7 @@
   "@devicePairingScanHint": {
     "description": "#4466 Settings › Devices: connecting a till board by its QR code or its typed code"
   },
-  "devicePairingScanToConnect": "To connect this board, scan its QR code.",
+  "devicePairingScanToConnect": "The typed code only tells which board this is. To connect it, scan the QR code on the board's screen with the camera above: hold the board's BOOT button for 3 seconds to show it.",
   "@devicePairingScanToConnect": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
   },
@@ -13898,7 +13935,7 @@
   "@devicePairingTypeHelper": {
     "description": "#4466 Settings › Devices: connecting a till board by its QR code or its typed code"
   },
-  "devicePairingUsbHost": "This board connects over USB, through the app on the computer it is plugged into. That connection is being built: no connection code is given until then, since the board could not use one.",
+  "devicePairingUsbHost": "This board has no Wi-Fi: it reaches your business through a computer. Plug it into a computer where DesKilo is open and, on that computer, press Connect through this computer under Boards on this computer in Devices. Then connect it here as any board.",
   "@devicePairingUsbHost": {
     "description": "#4906 Settings › Devices: a scanned board that connects over USB through the app on its computer (being built); no code is given"
   },
@@ -17086,6 +17123,10 @@
   "@eventSessionCalledOff": {
     "description": "#3639 the account entry: a session the person booked was called off"
   },
+  "eventSessionMoved": "A session you booked has moved: your place stays yours",
+  "@eventSessionMoved": {
+    "description": "#3636 the account entry: a session the person booked moved with its people (its new time follows)"
+  },
   "eventSessionPaidBack": "what paid for it comes back to you",
   "@eventSessionPaidBack": {
     "description": "#3639 after a called-off session: what paid for it comes back"
@@ -17330,6 +17371,10 @@
   "eventTypeSessionCalledOff": "Session called off",
   "@eventTypeSessionCalledOff": {
     "description": "#3639 the type of an account entry"
+  },
+  "eventTypeSessionMoved": "Session moved",
+  "@eventTypeSessionMoved": {
+    "description": "#3636 the type of an account entry: a booked session moved"
   },
   "eventTypeSessionPlaceOffered": "Place from the waiting list",
   "@eventTypeSessionPlaceOffered": {
@@ -27982,6 +28027,15 @@
   "@invoicingActionRemind": {
     "description": "#3587 a customer line's action: share a reminder"
   },
+  "invoicingAwaitingVerification": "{count, plural, one{{count} invoice awaits verification: what it still owes is not in these amounts.} other{{count} invoices await verification: what they still owe is not in these amounts.}}",
+  "@invoicingAwaitingVerification": {
+    "description": "Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invoicingCaughtUp": "You are all caught up.",
   "@invoicingCaughtUp": {
     "description": "#3587 To do without entries"
@@ -36117,6 +36171,15 @@
   "@moneyAmountLabel": {
     "description": "Label of the payment amount input"
   },
+  "moneyAwaitingVerification": "{count, plural, one{{count} invoice awaits verification: what it still owes is not in the amount due.} other{{count} invoices await verification: what they still owe is not in the amount due.}}",
+  "@moneyAwaitingVerification": {
+    "description": "Member's open-invoices summary: invoices whose payment was matched under a resolution the app does not know (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "moneyBaseFee": "Base subscription",
   "@moneyBaseFee": {
     "description": "Statement line for the plan's monthly fee"
@@ -38113,6 +38176,26 @@
   "overviewTitle": "Overview",
   "@overviewTitle": {
     "description": "#2583 the workspace overview"
+  },
+  "overviewToday": "Today",
+  "@overviewToday": {
+    "description": "#4935 the Overview's heading over what is happening in the house today"
+  },
+  "overviewTodayAll": "All",
+  "@overviewTodayAll": {
+    "description": "#4935 the link in the Today's bookings card that opens the calendar on today"
+  },
+  "overviewTodayBookings": "Today's bookings",
+  "@overviewTodayBookings": {
+    "description": "#4935 the Overview card listing the rest of today's reservations"
+  },
+  "overviewTodayNoBookings": "No more bookings today.",
+  "@overviewTodayNoBookings": {
+    "description": "#4935 the Today's bookings card when no booking is left today"
+  },
+  "overviewTodaySomeone": "A member",
+  "@overviewTodaySomeone": {
+    "description": "#4935 a booking whose member's name is not known to the reader"
   },
   "overviewUnavailable": "Not available",
   "@overviewUnavailable": {
@@ -41829,17 +41912,9 @@
       }
     }
   },
-  "projectsAll": "All projects",
-  "@projectsAll": {
-    "description": "Button that leaves the open project and shows the list of all projects."
-  },
   "projectsAmount": "Use a positive amount with up to two decimals",
   "@projectsAmount": {
     "description": "Shown under a project amount field whose value is not a positive amount with up to two decimals."
-  },
-  "projectsButton": "Projects",
-  "@projectsButton": {
-    "description": "Projects button on the calendar and the quotes list; opens the freelance projects."
   },
   "projectsCategoryNotListed": "{category} · not a category",
   "@projectsCategoryNotListed": {
@@ -41874,6 +41949,10 @@
   "@projectsChooseSupplier": {
     "description": "Shown under the supplier picker of a purchase or partner when none is chosen."
   },
+  "projectsColPeriod": "Period",
+  "@projectsColPeriod": {
+    "description": "Column of the projects table: the project's start and end."
+  },
   "projectsContactsPartial": "Some contacts could not be loaded.",
   "@projectsContactsPartial": {
     "description": "Shown above the projects when the customers or suppliers could not be read."
@@ -41893,6 +41972,10 @@
   "projectsEditProject": "Edit project",
   "@projectsEditProject": {
     "description": "The action on an open project, and the title of its form, that changes the project on the form it was created with."
+  },
+  "projectsEmpty": "No projects yet.",
+  "@projectsEmpty": {
+    "description": "Shown in the projects table when the business has no project."
   },
   "projectsEndHelper": "Optional: a duration, when given, takes priority.",
   "@projectsEndHelper": {
@@ -41995,6 +42078,10 @@
   "@projectsFieldWorkType": {
     "description": "Label of the field naming the kind of work of billable time."
   },
+  "projectsGone": "This project no longer exists.",
+  "@projectsGone": {
+    "description": "Shown on a project's page when the project it names is not among the business's projects."
+  },
   "projectsHeaderLine": "{customer} · {category} · {starts} → {ends}",
   "@projectsHeaderLine": {
     "description": "Line under an open project's title: its customer, category and period.",
@@ -42012,6 +42099,10 @@
         "type": "String"
       }
     }
+  },
+  "projectsInvoice": "Invoice time and sales",
+  "@projectsInvoice": {
+    "description": "Button of a project that puts its open recorded time and sales into one invoice draft and opens it."
   },
   "projectsKindEvent": "Event",
   "@projectsKindEvent": {
@@ -42058,6 +42149,10 @@
   "projectsLogTime": "Log as billable time",
   "@projectsLogTime": {
     "description": "Button that turns a scheduled event into billable time."
+  },
+  "projectsMenu": "Projects",
+  "@projectsMenu": {
+    "description": "Entry of the Sales menu that opens the freelance projects."
   },
   "projectsNew": "New project",
   "@projectsNew": {
@@ -45092,6 +45187,26 @@
   "@refusalCounterGoods": {
     "description": "#4185 refusal"
   },
+  "refusalCounterInvoiceAboveDue": "The amount is more than what is still due on this invoice. Nothing was taken.",
+  "@refusalCounterInvoiceAboveDue": {
+    "description": "#4970 refusal of a payment of an invoice at the till"
+  },
+  "refusalCounterInvoiceClosed": "This invoice is cancelled, or settled by another invoice. Nothing was taken.",
+  "@refusalCounterInvoiceClosed": {
+    "description": "#4970 refusal of a payment of an invoice at the till"
+  },
+  "refusalCounterInvoiceCurrency": "This invoice is in another currency than the till's. Nothing was taken.",
+  "@refusalCounterInvoiceCurrency": {
+    "description": "#4970 refusal of a payment of an invoice at the till"
+  },
+  "refusalCounterInvoiceNothingDue": "Nothing is due on this invoice any more. Nothing was taken.",
+  "@refusalCounterInvoiceNothingDue": {
+    "description": "#4970 refusal of a payment of an invoice at the till"
+  },
+  "refusalCounterInvoiceOther": "This invoice is not one of this business. Nothing was taken.",
+  "@refusalCounterInvoiceOther": {
+    "description": "#4970 refusal of a payment of an invoice at the till"
+  },
   "refusalCounterNotOpen": "This receipt is no longer an open draft, or a receipt was already issued for the same sale.",
   "@refusalCounterNotOpen": {
     "description": "#4185 refusal"
@@ -45238,6 +45353,14 @@
   "@refusalSessionBookedChangeWaits": {
     "description": "#3631 a refusal of the timetable: refusalSessionBookedChangeWaits"
   },
+  "refusalSessionBookedMoveRemoved": "A class taken off the timetable cannot move with the people booked: keep it or cancel it for them.",
+  "@refusalSessionBookedMoveRemoved": {
+    "description": "#3636 a refusal of the planner: a class taken off the timetable cannot move with its people"
+  },
+  "refusalSessionBookedUnknown": "A booked class is kept, moved or cancelled: choose one of the three.",
+  "@refusalSessionBookedUnknown": {
+    "description": "#3636 a refusal of the planner: an answer for a booked class this server does not know"
+  },
   "refusalSessionBookingClash": "This person is booked in another session at that time.",
   "@refusalSessionBookingClash": {
     "description": "#3632 a session booking refused"
@@ -45349,6 +45472,10 @@
   "refusalSessionRosterClosed": "The attendance of this session is closed.",
   "@refusalSessionRosterClosed": {
     "description": "#3635 refusal DKO14 closed"
+  },
+  "refusalSessionRosterMarkedAbsent": "Staff marked you as not come to this session: ask them to check you in.",
+  "@refusalSessionRosterMarkedAbsent": {
+    "description": "#3635 refusal DKO14 marked_absent: the person checks in from the app over a place staff marked as not come"
   },
   "refusalSessionRosterNoBooking": "No place is booked in a session that is open now.",
   "@refusalSessionRosterNoBooking": {
@@ -49828,6 +49955,38 @@
   "@sessionPlannerBackToDraft": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
+  "sessionPlannerBookedCalledOffBody": "Cancelled for the people booked, each paid back what their place cost:",
+  "@sessionPlannerBookedCalledOffBody": {
+    "description": "#3636 the planner: after Publish, the booked dates cancelled for their people"
+  },
+  "sessionPlannerBookedCancel": "Cancel it for the people booked",
+  "@sessionPlannerBookedCancel": {
+    "description": "#3636 the planner: the booked class is cancelled for its people, who are paid back and told"
+  },
+  "sessionPlannerBookedKeep": "Keep the class as it was",
+  "@sessionPlannerBookedKeep": {
+    "description": "#3636 the planner: the booked class stays as it was"
+  },
+  "sessionPlannerBookedMove": "Move it with the people booked",
+  "@sessionPlannerBookedMove": {
+    "description": "#3636 the planner: the booked class follows the change, its people keep their place and are told"
+  },
+  "sessionPlannerBookedMovedBody": "Moved with the people booked, who keep their place:",
+  "@sessionPlannerBookedMovedBody": {
+    "description": "#3636 the planner: after Publish, the booked dates moved with their people"
+  },
+  "sessionPlannerBookedNotNotified": "Members are not notified: notices are off.",
+  "@sessionPlannerBookedNotNotified": {
+    "description": "#3636 the planner: after Publish, with the session notices off, the people moved or called off were not told"
+  },
+  "sessionPlannerBookedQuestion": "Somebody booked this class. What becomes of them?",
+  "@sessionPlannerBookedQuestion": {
+    "description": "#3636 the planner: the question a change to a booked class asks"
+  },
+  "sessionPlannerBookedTitle": "The booked classes",
+  "@sessionPlannerBookedTitle": {
+    "description": "#3636 the planner: after Publish, the title of what became of the booked classes"
+  },
   "sessionPlannerCancelDate": "Cancel this date",
   "@sessionPlannerCancelDate": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
@@ -50538,6 +50697,14 @@
   "sessionRosterUndo": "Undo",
   "@sessionRosterUndo": {
     "description": "#3635 the roster: bring a no-show back to booked"
+  },
+  "sessionRosterViaDoor": "Checked in at the door",
+  "@sessionRosterViaDoor": {
+    "description": "#3635 the roster: the person was checked in at the door with their badge"
+  },
+  "sessionRosterViaMe": "Checked in from the app",
+  "@sessionRosterViaMe": {
+    "description": "#3635 the roster: the person checked themselves in from the app"
   },
   "sessionSaveFailed": "It could not be saved.",
   "@sessionSaveFailed": {
@@ -56633,6 +56800,62 @@
   "stockChainUnavailable": "A document you may not see",
   "@stockChainUnavailable": {
     "description": "#4432 G18 trace chain"
+  },
+  "stockColAccuracy": "Accuracy",
+  "@stockColAccuracy": {
+    "description": "#4795 slice 4: a column of the cycle count history: how exact the counts were"
+  },
+  "stockColCause": "Loss",
+  "@stockColCause": {
+    "description": "#4795 slice 4: a column of the movements table: why a movement was a loss, empty for other movements"
+  },
+  "stockColCount": "Count",
+  "@stockColCount": {
+    "description": "#4795 slice 4: a column of the counts table: what was counted against what the ledger held (a noun)"
+  },
+  "stockColExpires": "Expiry",
+  "@stockColExpires": {
+    "description": "#4795 slice 4: a column of the expiry table: how many days until or since the goods expire"
+  },
+  "stockColGoods": "Goods",
+  "@stockColGoods": {
+    "description": "#4795 slice 4: a column of a stock table: the goods a load or a line holds"
+  },
+  "stockColLabel": "Label",
+  "@stockColLabel": {
+    "description": "#4795 slice 4: a column of the handling units table: the code of the label on the unit"
+  },
+  "stockColLastCounted": "Last counted",
+  "@stockColLastCounted": {
+    "description": "#4795 slice 4: a column of the cycle count history: when an item at a place was last counted"
+  },
+  "stockColLoaded": "Loaded",
+  "@stockColLoaded": {
+    "description": "#4795 slice 4: a column of the transfers table: the day the goods were loaded"
+  },
+  "stockColLot": "Lot or piece",
+  "@stockColLot": {
+    "description": "#4795 slice 4: a column of the expiry table: the lot code or the tag of a piece"
+  },
+  "stockColPlan": "What and when",
+  "@stockColPlan": {
+    "description": "#4795 slice 4: a column of the cycle count plans table: what a plan counts, how often and when next"
+  },
+  "stockColRoute": "Route",
+  "@stockColRoute": {
+    "description": "#4795 slice 4: a column of the transfers table: from which place to which place the goods go"
+  },
+  "stockColSettings": "Settings",
+  "@stockColSettings": {
+    "description": "#4795 slice 4: a column of the item groups table: the settings a group carries"
+  },
+  "stockColState": "State",
+  "@stockColState": {
+    "description": "#4795 slice 4: a column of a stock table: the state of a load, a count or a task"
+  },
+  "stockColWhere": "Place and lot",
+  "@stockColWhere": {
+    "description": "#4795 slice 4: a column of the stock on hand table: the place that holds the goods and their lot"
   },
   "stockCostLabel": "Cost per unit",
   "@stockCostLabel": {
@@ -63600,6 +63823,10 @@
       }
     }
   },
+  "tillDayLastClose": "Last closed day",
+  "@tillDayLastClose": {
+    "description": "#4795 slice 8: a figure tile of the day close page: the business day closed most recently, its report number below it"
+  },
   "tillDayNone": "No day has been closed yet.",
   "@tillDayNone": {
     "description": "#4367 till sessions: the cash drawer"
@@ -65236,6 +65463,10 @@
   "@tillOpReconcileTender": {
     "description": "#4366 the till"
   },
+  "tillOpSettleInvoice": "taking the payment of an invoice",
+  "@tillOpSettleInvoice": {
+    "description": "#4970 the counter operation of a country registry: taking the payment of an invoice at the till"
+  },
   "tillOpSignFiscal": "signing a fiscal receipt",
   "@tillOpSignFiscal": {
     "description": "#4366 the till"
@@ -65243,6 +65474,92 @@
   "tillPayCash": "Take cash",
   "@tillPayCash": {
     "description": "#4366 the till"
+  },
+  "tillPayInvoiceAboveDue": "That is more than what is still due ({due}).",
+  "@tillPayInvoiceAboveDue": {
+    "description": "#4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money",
+    "placeholders": {
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPayInvoiceAmountBad": "Type the amount paid.",
+  "@tillPayInvoiceAmountBad": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceAmountHelper": "At most what is still due; the rest stays due.",
+  "@tillPayInvoiceAmountHelper": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceChoose": "Choose the invoice.",
+  "@tillPayInvoiceChoose": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceDone": "Receipt {number}. Still due: {due}.",
+  "@tillPayInvoiceDone": {
+    "description": "#4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money. {number} is a reference: the receipt or invoice number as issued",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPayInvoiceIntro": "The customer pays an invoice already issued. It is no new sale: the invoice is settled by what is paid, the rest stays due.",
+  "@tillPayInvoiceIntro": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceNone": "No invoice is still due.",
+  "@tillPayInvoiceNone": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceOpen": "Pay an invoice",
+  "@tillPayInvoiceOpen": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoicePaid": "Receipt {number}. The invoice is paid.",
+  "@tillPayInvoicePaid": {
+    "description": "#4970 the till: a customer pays an invoice already issued. {number} is a reference: the receipt or invoice number as issued",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPayInvoiceRow": "{number} · {customer} · {due} due",
+  "@tillPayInvoiceRow": {
+    "description": "#4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money. {number} is a reference: the receipt or invoice number as issued",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "customer": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "tillPayInvoiceStart": "Take the payment",
+  "@tillPayInvoiceStart": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceTender": "Paid by",
+  "@tillPayInvoiceTender": {
+    "description": "#4970 the till: a customer pays an invoice already issued"
+  },
+  "tillPayInvoiceWaits": "Receipt {number}. The payment waits for its validation.",
+  "@tillPayInvoiceWaits": {
+    "description": "#4970 the till: a customer pays an invoice already issued. {number} is a reference: the receipt or invoice number as issued",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   },
   "tillPieceTwice": "Piece {code} is already in the basket.",
   "@tillPieceTwice": {

@@ -27,7 +27,6 @@ import '../../core/ui/calendar/period_button.dart';
 import '../../core/ui/loading_view.dart';
 import '../../features/money/domain/service_item.dart';
 import '../../features/money/providers/money_providers.dart' show allServicesProvider;
-import '../../features/projects/presentation/project_button.dart';
 import '../../features/sessions/domain/room_booked_span.dart';
 import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_plan.dart';
@@ -36,12 +35,14 @@ import '../../features/sessions/providers/session_providers.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../desk_calendar/desk_calendar.dart' show DeskSpan, DeskView, deskSpanOf, shiftDeskAnchor;
+import '../projects_calendar.dart';
 import 'desk_planner.dart';
 import 'desk_planner_draft.dart';
 import 'desk_planner_edits.dart';
 import 'desk_planner_grid.dart';
 import 'planner_column_pick.dart';
 import 'planner_overview.dart';
+import 'planner_projects_board.dart';
 import 'planner_view_control.dart';
 
 /// The key of the column source choice (rooms, practitioners).
@@ -81,7 +82,9 @@ class DeskPlannerPage extends ConsumerWidget {
           children: [
             _Header(address: address, today: today, go: go, boardSwitch: boardSwitch),
             Expanded(
-              child: _Week(address: address, calendar: calendar, workspaceId: workspaceId),
+              child: plannerProjectsShown(ref, address)
+                  ? PlannerProjectsBoard(days: plannerShownDays(address, weekStartOf(ref.watch(appFormatProvider))), calendar: calendar)
+                  : _Week(address: address, calendar: calendar, workspaceId: workspaceId),
             ),
           ],
         ),
@@ -113,7 +116,6 @@ class _Header extends ConsumerWidget {
         children: [
           ?boardSwitch,
           ResourceAgenda(address.day, compact: true),
-          ProjectButton(day: address.day),
           IconButton(
             key: const ValueKey('planner-prev'),
             tooltip: l10n.calendarPrevious,
@@ -150,23 +152,32 @@ class _Header extends ConsumerWidget {
             onSelect: (view) => go(address.copyWith(view: view)),
           ),
           if (address.view == PlannerView.day || address.view == PlannerView.week)
-            SegmentedButton<PlanColumnSource>(
+            SegmentedButton<String>(
               key: deskPlannerColumnsKey,
               showSelectedIcon: false,
               segments: [
                 ButtonSegment(
-                  value: PlanColumnSource.rooms,
+                  value: PlanColumnSource.rooms.wire,
                   icon: const Icon(Icons.meeting_room_outlined),
                   label: Text(l10n.sessionRoomsTitle),
                 ),
                 ButtonSegment(
-                  value: PlanColumnSource.practitioners,
+                  value: PlanColumnSource.practitioners.wire,
                   icon: const Icon(Icons.badge_outlined),
                   label: Text(l10n.sessionPractitionersTitle),
                 ),
+                // #5012 -- the projects' dated work as its own column, beside the practitioners
+                if (projectsOnCalendar.offered(ref))
+                  ButtonSegment(
+                    value: plannerProjectsColumns,
+                    icon: const Icon(Icons.work_outline),
+                    label: Text(l10n.projectsMenu),
+                  ),
               ],
-              selected: {address.columns},
-              onSelectionChanged: (s) => go(address.copyWith(columns: s.first)),
+              selected: {if (plannerProjectsShown(ref, address)) plannerProjectsColumns else address.columns.wire},
+              onSelectionChanged: (s) => go(s.first == plannerProjectsColumns
+                  ? address.copyWith(projects: true)
+                  : address.copyWith(columns: PlanColumnSource.of(s.first), projects: false)),
             ),
           IconButton(
             key: const ValueKey('planner-timetable'),
@@ -326,6 +337,7 @@ class _Week extends ConsumerWidget {
       draft: editing.draft,
       words: words,
       published: plannerPublishedOn(read.sessions, visible, calendar.dateOf),
+      sessions: read.sessions,
       copy: (
         from: calendar.at(span.from.year, span.from.month, span.from.day - DateTime.daysPerWeek),
         to: calendar.at(span.from.year, span.from.month, span.from.day),

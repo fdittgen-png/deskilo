@@ -1,44 +1,37 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The projects page as a person who issues invoices uses it: the list and an
-// open project read from the projects door, a failed read said with Try
-// again (never shown as no projects), and each action on an entry — make its
-// drafts, remove it, open its invoice or bill — the server's decision, a
-// refusal said instead of shown as done. The projects button names a day's
-// scheduled entries and stays away from a person who does not issue invoices.
-// A category kept from before that names no service category is marked so.
+// The projects in Sales as a person who issues invoices uses them: the table
+// and an open project read from the projects door (beside the table on a large
+// window, a page of its own below it), a failed read said with Try again
+// (never shown as no projects), and each action on an entry — make its drafts,
+// remove it, open its invoice or bill — the server's decision, a refusal said
+// instead of shown as done. A category kept from before that names no service
+// category is marked so.
 import 'package:deskilo/core/ui/async_read_body.dart';
-import 'package:deskilo/features/projects/presentation/project_button.dart';
-import 'package:deskilo/features/projects/presentation/projects_screen.dart';
-import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/projects/presentation/project_record_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'projects_fixture.dart';
 
-const _screen = ProjectsScreen(workspaceId: ws);
-
 Future<void> _openProject(WidgetTester tester) async {
-  await tester.tap(find.byKey(const ValueKey('project-p-1')));
+  await tester.tap(find.text('Website'));
   await settle(tester);
 }
 
 void main() {
-  testWidgets('the list reads the projects; an open one shows its figures '
-      'and entries', (tester) async {
+  testWidgets('the table reads the projects; an open one shows its figures '
+      'and entries, and Back returns to the table', (tester) async {
     final door = FakeProjectDoor(
       entries: [entry('t-1', 'Time'), entry('s-1', 'Sale', sell: 50)],
     );
-    await pumpProjects(tester, _screen, door);
+    await pumpProjects(tester, door);
 
     expect(find.text(en.projectsTitle('EUR')), findsOneWidget);
     expect(find.text('Website'), findsOneWidget);
-    expect(
-      find.text(
-        en.projectsListLine('Design', 'Atelier Lumi', '2026-11-01', '…'),
-      ),
-      findsOneWidget,
-    );
+    expect(find.text('Atelier Lumi'), findsOneWidget);
+    expect(find.text('Design'), findsOneWidget);
+    expect(find.text('2026-11-01 → …'), findsOneWidget);
 
     await _openProject(tester);
     expect(
@@ -51,9 +44,43 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.byKey(const ValueKey('projects-all')));
+    await tester.tap(find.byType(BackButton));
     await settle(tester);
-    expect(find.byKey(const ValueKey('project-p-1')), findsOneWidget);
+    expect(find.byType(ProjectRecordScreen), findsNothing);
+    expect(find.text('Website'), findsOneWidget);
+  });
+
+  testWidgets('on a phone each project is a card with its line', (tester) async {
+    await pumpProjects(tester, FakeProjectDoor(), size: const Size(390, 844));
+    expect(
+      find.text(en.projectsListLine('Design', 'Atelier Lumi', '2026-11-01', '…')),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(const ValueKey('project-p-1')));
+    await settle(tester);
+    expect(find.byType(ProjectRecordScreen), findsOneWidget);
+  });
+
+  testWidgets('on a large window the project opens beside the table and '
+      'closes back to it', (tester) async {
+    await pumpProjects(tester, FakeProjectDoor(), size: const Size(1400, 900));
+    await _openProject(tester);
+    expect(find.byType(ProjectRecordScreen), findsOneWidget);
+    expect(find.byKey(const ValueKey('records-row-p-1')), findsOneWidget, reason: 'the table stays');
+
+    await tester.tap(find.byKey(const ValueKey('record-pane-close')));
+    await settle(tester);
+    expect(find.byType(ProjectRecordScreen), findsNothing);
+  });
+
+  testWidgets('an address naming no project says so', (tester) async {
+    await pumpProjects(tester, FakeProjectDoor(), at: '/money/projects/p-9');
+    expect(find.byKey(const ValueKey('project-gone')), findsOneWidget);
+  });
+
+  testWidgets('no project yet is said', (tester) async {
+    await pumpProjects(tester, FakeProjectDoor(projects: []));
+    expect(find.text(en.projectsEmpty), findsOneWidget);
   });
 
   testWidgets('a category kept from before that names no service category '
@@ -61,12 +88,9 @@ void main() {
     final door = FakeProjectDoor(
       projects: [project(category: 'Mentoring', categoryId: null)],
     );
-    await pumpProjects(tester, _screen, door);
+    await pumpProjects(tester, door);
     final shown = en.projectsCategoryNotListed('Mentoring');
-    expect(
-      find.text(en.projectsListLine(shown, 'Atelier Lumi', '2026-11-01', '…')),
-      findsOneWidget,
-    );
+    expect(find.text(shown), findsOneWidget);
     await _openProject(tester);
     expect(
       find.text(en.projectsHeaderLine('Atelier Lumi', shown, '2026-11-01', '…')),
@@ -78,7 +102,7 @@ void main() {
     tester,
   ) async {
     final door = FakeProjectDoor()..refused.add('list');
-    await pumpProjects(tester, _screen, door);
+    await pumpProjects(tester, door);
 
     expect(find.byType(ReadFailureBanner), findsOneWidget);
     expect(find.text(en.projectsUnavailable), findsOneWidget);
@@ -95,7 +119,7 @@ void main() {
     tester,
   ) async {
     final door = FakeProjectDoor(entries: [entry('t-1', 'Time')]);
-    await pumpProjects(tester, _screen, door);
+    await pumpProjects(tester, door);
     await _openProject(tester);
 
     final draft = find.byKey(const ValueKey('project-entry-draft-t-1'));
@@ -115,7 +139,7 @@ void main() {
     final door = FakeProjectDoor(
       entries: [entry('t-1', 'Time', supplier: 's-1')],
     );
-    await pumpProjects(tester, _screen, door);
+    await pumpProjects(tester, door);
     await _openProject(tester);
     expect(find.text(en.projectsCreateBothDrafts), findsOneWidget);
   });
@@ -124,7 +148,7 @@ void main() {
     tester,
   ) async {
     final door = FakeProjectDoor(entries: [entry('t-1', 'Time')]);
-    await pumpProjects(tester, _screen, door);
+    await pumpProjects(tester, door);
     await _openProject(tester);
 
     final remove = find.byKey(const ValueKey('project-entry-remove-t-1'));
@@ -151,7 +175,7 @@ void main() {
         entry('t-1', 'Time', supplier: 's-1', invoice: 'd-1', bill: 'b-1'),
       ],
     )..answers['draft'] = {'issued': 'inv-1'};
-    await pumpProjects(tester, _screen, door);
+    await pumpProjects(tester, door);
     await _openProject(tester);
     expect(
       find.byKey(const ValueKey('project-entry-remove-t-1')),
@@ -173,42 +197,10 @@ void main() {
     final door = FakeProjectDoor(
       entries: [entry('t-1', 'Time', supplier: 's-1', bill: 'b-1')],
     );
-    await pumpProjects(tester, _screen, door);
+    await pumpProjects(tester, door);
     await _openProject(tester);
     await tester.tap(find.byKey(const ValueKey('project-entry-bill-t-1')));
     await settle(tester);
     expect(find.text('bill-b-1'), findsOneWidget);
-  });
-
-  testWidgets('the projects button names the day\'s scheduled entries and '
-      'opens the projects', (tester) async {
-    final door = FakeProjectDoor(
-      entries: [
-        entry('e-1', 'Event', label: 'Kickoff', atTime: '2026-12-12T09:00:00Z'),
-      ],
-    );
-    await pumpProjects(
-      tester,
-      Scaffold(body: ProjectButton(day: DateTime(2026, 12, 12))),
-      door,
-    );
-    expect(find.textContaining('Kickoff'), findsOneWidget);
-
-    await tester.tap(find.byKey(const ValueKey('projects-button')));
-    await settle(tester);
-    expect(find.byType(ProjectsScreen), findsOneWidget);
-    expect(find.byKey(const ValueKey('project-event-e-1')), findsOneWidget);
-  });
-
-  testWidgets('without the right to issue invoices there is no button', (
-    tester,
-  ) async {
-    await pumpProjects(
-      tester,
-      const Scaffold(body: ProjectButton()),
-      FakeProjectDoor(),
-      permissions: const {WorkspacePermission.viewFinances},
-    );
-    expect(find.byKey(const ValueKey('projects-button')), findsNothing);
   });
 }

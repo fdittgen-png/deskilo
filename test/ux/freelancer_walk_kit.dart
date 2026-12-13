@@ -5,8 +5,11 @@
 // from My spaces, finds the entries of a business with no places on its
 // overview (never the booking hub), and each one reaches its page with that
 // business's own records: the quote his customer accepted, the three
-// customers with no account, and the invoices he issued.
+// customers with no account, and the invoices he issued. #5012 -- his project
+// stands in Sales, its dated work on his calendar, and its recorded time and
+// the hosting it sold become one invoice draft, named after the project.
 import 'package:deskilo/core/demo/demo_persona.dart';
+import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -95,4 +98,30 @@ Future<void> walkKessler(WidgetTester tester, Size size) async {
   expect(_text('Chiara Bernard'), isTrue);
   expect(_text('€60.00'), isTrue);
   expect(_text('€108.00'), isTrue);
+
+  // #5012 -- the project in Sales; its dated work on the calendar, in its own section; Invoice puts the recorded time and
+  // the hosting sold into one draft, the invoice editor open over it
+  router.go('/money/projects');
+  await _settle(tester);
+  expect(_text('Vineyard website'), isTrue, reason: 'the project stands in Sales');
+  router.go('/calendar');
+  await _settle(tester);
+  expect(
+    find.byKey(const ValueKey('calendar-item-project-entry-kessler-entry-review'), skipOffstage: false),
+    findsOneWidget,
+    reason: 'the review planned tomorrow at 09:00 is on the calendar',
+  );
+  expect(find.byKey(const ValueKey('calendar-item-project-entry-kessler-entry-hosting'), skipOffstage: false), findsNothing,
+      reason: 'a sale with no hour stays off');
+  router.go('/money/projects/kessler-project-website');
+  await _settle(tester);
+  final invoice = find.byKey(const ValueKey('project-invoice'));
+  await tester.ensureVisible(invoice);
+  await tester.tap(invoice);
+  await _settle(tester);
+  await _settle(tester);
+  expect(find.byType(StandaloneInvoiceScreen), findsOneWidget, reason: 'the invoice editor opens over the draft');
+  expect(_text('Vineyard website · Design'), isTrue, reason: 'the two hours recorded');
+  expect(_text('Vineyard website · Hosting'), isTrue, reason: 'the hosting sold');
+  expect(_text('Vineyard website · Review'), isFalse, reason: 'a planned review is not invoiced');
 }

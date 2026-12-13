@@ -3754,9 +3754,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get biEditorChangeFigure => 'Changer';
 
   @override
-  String get biEditorChooseFigure => 'Choisir un indicateur';
-
-  @override
   String get biEditorClose => 'Fermer l’éditeur';
 
   @override
@@ -5320,6 +5317,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get billAccessorySupplements => 'Suppléments d\'accessoires';
+
+  @override
+  String get billBalanceIncomplete =>
+      'Un document du mois est en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ce solde.';
 
   @override
   String billCreditNoteCard(String number) {
@@ -7113,6 +7114,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cours et ateliers : yoga, danse, musique, art.';
 
   @override
+  String get businessKindFlagsMoved =>
+      'Rien n’a été enregistré : les fonctions ont changé depuis que vous avez ouvert ceci. Revoyez le choix et confirmez-le.';
+
+  @override
   String get businessKindHidesNeverDeletes =>
       'Désactiver une fonction la masque ; rien n\'est supprimé, et la réactiver la montre telle qu\'elle était.';
 
@@ -8262,6 +8267,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous avez retiré ce paiement. Sélectionnez à nouveau les factures pour les payer.';
 
   @override
+  String get classAddToCalendar => 'Ajouter à mon agenda';
+
+  @override
   String get classAudienceLabel => 'Visible pour';
 
   @override
@@ -8274,7 +8282,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classAudienceRegistered => 'Tous les comptes Deskilo';
 
   @override
+  String get classBookedTitle => 'Votre place est réservée';
+
+  @override
+  String classBookedZone(String zone) {
+    return 'Heures dans le fuseau horaire de l’établissement ($zone)';
+  }
+
+  @override
   String get classDirectoryEmpty => 'Aucun cours à venir.';
+
+  @override
+  String classFilterChosen(String filter, String value) {
+    return '$filter : $value';
+  }
+
+  @override
+  String get classFilterNone => 'Aucun cours ne correspond à ces filtres.';
 
   @override
   String get classNeedsConsent =>
@@ -10590,7 +10614,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get devicePairingScanToConnect =>
-      'Pour relier cet appareil, scannez son code QR.';
+      'Le code saisi indique seulement de quel terminal il s\'agit. Pour le relier, scannez le code QR affiché sur l\'écran du terminal avec la caméra ci-dessus : maintenez le bouton BOOT du terminal 3 secondes pour l\'afficher.';
 
   @override
   String get devicePairingSeatNoPlace =>
@@ -10635,7 +10659,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'Ce terminal se connecte en USB, par l\'application de l\'ordinateur auquel il est branché. Cette connexion est en préparation : aucun code de connexion n\'est donné d\'ici là, puisque le terminal ne pourrait pas l\'utiliser.';
+      'Ce terminal n\'a pas de Wi-Fi : il joint votre entreprise par un ordinateur. Branchez-le sur un ordinateur où DesKilo est ouvert et, sur cet ordinateur, touchez Connecter par cet ordinateur sous Terminaux sur cet ordinateur dans Appareils. Reliez-le ensuite ici comme tout terminal.';
 
   @override
   String get devicePairingWithdraw => 'Retirer le code';
@@ -13028,6 +13052,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une séance que vous avez réservée est annulée';
 
   @override
+  String get eventSessionMoved =>
+      'Une séance que vous avez réservée a été déplacée : votre place reste la vôtre';
+
+  @override
   String get eventSessionPaidBack => 'ce qui l’a payée vous est rendu';
 
   @override
@@ -13209,6 +13237,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Séance annulée';
+
+  @override
+  String get eventTypeSessionMoved => 'Séance déplacée';
 
   @override
   String get eventTypeSessionPlaceOffered => 'Place depuis la liste d’attente';
@@ -21607,6 +21638,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get invoicingActionRemind => 'Relancer';
 
   @override
+  String invoicingAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count factures en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ces montants.',
+      one:
+          '$count facture en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ces montants.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingCaughtUp => 'Tout est à jour.';
 
   @override
@@ -27698,6 +27742,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get moneyAmountLabel => 'Montant';
 
   @override
+  String moneyAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count factures en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans le montant dû.',
+      one:
+          '$count facture en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans le montant dû.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get moneyBaseFee => 'Abonnement de base';
 
   @override
@@ -29257,6 +29314,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get overviewTitle => 'Vue d\'ensemble';
+
+  @override
+  String get overviewToday => 'Aujourd\'hui';
+
+  @override
+  String get overviewTodayAll => 'Toutes';
+
+  @override
+  String get overviewTodayBookings => 'Réservations du jour';
+
+  @override
+  String get overviewTodayNoBookings => 'Plus de réservations aujourd\'hui.';
+
+  @override
+  String get overviewTodaySomeone => 'Un membre';
 
   @override
   String get overviewUnavailable => 'Non disponible';
@@ -32241,14 +32313,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get projectsAll => 'Tous les projets';
-
-  @override
   String get projectsAmount =>
       'Utilisez un montant positif avec au plus deux décimales';
-
-  @override
-  String get projectsButton => 'Projets';
 
   @override
   String projectsCategoryNotListed(String category) {
@@ -32275,6 +32341,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsChooseSupplier => 'Sélectionnez un fournisseur';
 
   @override
+  String get projectsColPeriod => 'Période';
+
+  @override
   String get projectsContactsPartial =>
       'Certains contacts n’ont pas pu être chargés.';
 
@@ -32290,6 +32359,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsEditProject => 'Modifier le projet';
+
+  @override
+  String get projectsEmpty => 'Aucun projet pour l’instant.';
 
   @override
   String get projectsEndHelper =>
@@ -32363,6 +32435,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsFieldWorkType => 'Type de travail';
 
   @override
+  String get projectsGone => 'Ce projet n’existe plus.';
+
+  @override
   String projectsHeaderLine(
     String customer,
     String category,
@@ -32371,6 +32446,9 @@ class AppLocalizationsFr extends AppLocalizations {
   ) {
     return '$customer · $category · $starts → $ends';
   }
+
+  @override
+  String get projectsInvoice => 'Facturer le temps et les ventes';
 
   @override
   String get projectsKindEvent => 'Événement';
@@ -32402,6 +32480,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsLogTime => 'Saisir comme temps facturable';
+
+  @override
+  String get projectsMenu => 'Projets';
 
   @override
   String get projectsNew => 'Nouveau projet';
@@ -34702,6 +34783,26 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les marchandises ne peuvent pas être vendues ou reprises ici : le registre des marchandises est désactivé, ou il n\'y a pas de lieu d\'où les prendre ou où les remettre.';
 
   @override
+  String get refusalCounterInvoiceAboveDue =>
+      'Le montant dépasse ce qui reste dû sur cette facture. Rien n\'a été encaissé.';
+
+  @override
+  String get refusalCounterInvoiceClosed =>
+      'Cette facture est annulée ou réglée par une autre facture. Rien n\'a été encaissé.';
+
+  @override
+  String get refusalCounterInvoiceCurrency =>
+      'Cette facture est dans une autre devise que celle de la caisse. Rien n\'a été encaissé.';
+
+  @override
+  String get refusalCounterInvoiceNothingDue =>
+      'Plus rien n\'est dû sur cette facture. Rien n\'a été encaissé.';
+
+  @override
+  String get refusalCounterInvoiceOther =>
+      'Cette facture n\'est pas de cette entreprise. Rien n\'a été encaissé.';
+
+  @override
   String get refusalCounterNotOpen =>
       'Ce ticket n\'est plus un brouillon ouvert, ou un ticket a déjà été émis pour la même vente.';
 
@@ -34825,6 +34926,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les séances réservées restent telles quelles pour l\'instant : les déplacer ou les annuler viendra avec les messages aux personnes inscrites.';
 
   @override
+  String get refusalSessionBookedMoveRemoved =>
+      'Un cours retiré du planning ne peut pas être déplacé avec les personnes inscrites : gardez-le ou annulez-le pour elles.';
+
+  @override
+  String get refusalSessionBookedUnknown =>
+      'Un cours réservé est gardé, déplacé ou annulé : choisissez l’une des trois réponses.';
+
+  @override
   String get refusalSessionBookingClash =>
       'Cette personne est réservée dans une autre séance à cette heure.';
 
@@ -34933,6 +35042,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionRosterClosed =>
       'Les présences de cette séance sont closes.';
+
+  @override
+  String get refusalSessionRosterMarkedAbsent =>
+      'L\'équipe vous a noté absent à cette séance : demandez-lui de vous pointer.';
 
   @override
   String get refusalSessionRosterNoBooking =>
@@ -38614,6 +38727,36 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionPlannerBackToDraft => 'Retour au brouillon';
 
   @override
+  String get sessionPlannerBookedCalledOffBody =>
+      'Annulés pour les personnes inscrites, chacune remboursée de ce que sa place a coûté :';
+
+  @override
+  String get sessionPlannerBookedCancel =>
+      'L’annuler pour les personnes inscrites';
+
+  @override
+  String get sessionPlannerBookedKeep => 'Garder le cours tel quel';
+
+  @override
+  String get sessionPlannerBookedMove =>
+      'Le déplacer avec les personnes inscrites';
+
+  @override
+  String get sessionPlannerBookedMovedBody =>
+      'Déplacés avec les personnes inscrites, qui gardent leur place :';
+
+  @override
+  String get sessionPlannerBookedNotNotified =>
+      'Les membres ne sont pas prévenus : les avis sont désactivés.';
+
+  @override
+  String get sessionPlannerBookedQuestion =>
+      'Quelqu’un a réservé ce cours. Que devient sa réservation ?';
+
+  @override
+  String get sessionPlannerBookedTitle => 'Les cours réservés';
+
+  @override
   String get sessionPlannerCancelDate => 'Annuler cette date';
 
   @override
@@ -39163,6 +39306,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionRosterUndo => 'Annuler';
+
+  @override
+  String get sessionRosterViaDoor => 'Pointé à l\'accueil';
+
+  @override
+  String get sessionRosterViaMe => 'Pointé depuis l\'app';
 
   @override
   String get sessionSaveFailed => 'L\'enregistrement a échoué.';
@@ -44194,6 +44343,48 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stockChainUnavailable =>
       'Un document que vous ne pouvez pas consulter';
+
+  @override
+  String get stockColAccuracy => 'Exactitude';
+
+  @override
+  String get stockColCause => 'Perte';
+
+  @override
+  String get stockColCount => 'Comptage';
+
+  @override
+  String get stockColExpires => 'Péremption';
+
+  @override
+  String get stockColGoods => 'Marchandises';
+
+  @override
+  String get stockColLabel => 'Étiquette';
+
+  @override
+  String get stockColLastCounted => 'Dernier comptage';
+
+  @override
+  String get stockColLoaded => 'Chargé le';
+
+  @override
+  String get stockColLot => 'Lot ou pièce';
+
+  @override
+  String get stockColPlan => 'Quoi et quand';
+
+  @override
+  String get stockColRoute => 'Trajet';
+
+  @override
+  String get stockColSettings => 'Réglages';
+
+  @override
+  String get stockColState => 'État';
+
+  @override
+  String get stockColWhere => 'Emplacement et lot';
 
   @override
   String get stockCostLabel => 'Coût par unité';
@@ -49537,6 +49728,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get tillDayLastClose => 'Dernière journée clôturée';
+
+  @override
   String get tillDayNone => 'Aucune journée n\'est encore clôturée.';
 
   @override
@@ -50787,10 +50981,64 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillOpReconcileTender => 'rapprochement d\'un paiement par carte';
 
   @override
+  String get tillOpSettleInvoice => 'encaissement d\'une facture';
+
+  @override
   String get tillOpSignFiscal => 'signature d\'un ticket fiscal';
 
   @override
   String get tillPayCash => 'Encaisser en espèces';
+
+  @override
+  String tillPayInvoiceAboveDue(String due) {
+    return 'C\'est plus que ce qui reste dû ($due).';
+  }
+
+  @override
+  String get tillPayInvoiceAmountBad => 'Saisissez le montant payé.';
+
+  @override
+  String get tillPayInvoiceAmountHelper =>
+      'Au plus ce qui reste dû ; le reste reste dû.';
+
+  @override
+  String get tillPayInvoiceChoose => 'Choisissez la facture.';
+
+  @override
+  String tillPayInvoiceDone(String number, String due) {
+    return 'Ticket $number. Reste dû : $due.';
+  }
+
+  @override
+  String get tillPayInvoiceIntro =>
+      'Le client paie une facture déjà émise. Ce n\'est pas une nouvelle vente : la facture est réglée de ce qui est payé, le reste reste dû.';
+
+  @override
+  String get tillPayInvoiceNone => 'Aucune facture n\'est encore due.';
+
+  @override
+  String get tillPayInvoiceOpen => 'Payer une facture';
+
+  @override
+  String tillPayInvoicePaid(String number) {
+    return 'Ticket $number. La facture est payée.';
+  }
+
+  @override
+  String tillPayInvoiceRow(String number, String customer, String due) {
+    return '$number · $customer · $due dû';
+  }
+
+  @override
+  String get tillPayInvoiceStart => 'Encaisser';
+
+  @override
+  String get tillPayInvoiceTender => 'Payé par';
+
+  @override
+  String tillPayInvoiceWaits(String number) {
+    return 'Ticket $number. Le paiement attend sa validation.';
+  }
 
   @override
   String tillPieceTwice(String code) {

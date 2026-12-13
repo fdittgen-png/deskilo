@@ -60,6 +60,7 @@ const Map<String, SafeField> safeFields = {
     'decision',
     'payment',
     'invoice',
+    'project',
   }),
   'decision': SafeField('decision', {'accept', 'decline'}),
   // #1884 B — the built-in role a permission was switched for, and what

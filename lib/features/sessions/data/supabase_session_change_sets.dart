@@ -103,6 +103,7 @@ PlanChange _changeOf(JsonReader item) {
       ),
       entryId: item.stringOrNull('entry_id'),
       expectedRevision: item.intOrNull('expected_revision'),
+      booked: BookedAnswer.of(item.stringOrNull('booked')),
     );
   }
   final c = item.objectOrNull('change');
@@ -110,6 +111,7 @@ PlanChange _changeOf(JsonReader item) {
     entryId: item.string('entry_id'),
     expectedRevision: item.integer('expected_revision'),
     recurrenceDate: DateTime.parse(item.string('recurrence_date')),
+    booked: BookedAnswer.of(item.stringOrNull('booked')),
     change: switch (c?.stringOrNull('kind')) {
       null => null,
       'cancelled' => const DateCancelled(),

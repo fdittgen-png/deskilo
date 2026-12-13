@@ -40,7 +40,13 @@ esp_err_t cfg_load(void) {
 
 bool cfg_complete(void) {
     // #4474: a server address the board would not send to (server_url.h) leaves the board unset, never half-working
-    return g_cfg.n_nets > 0 && server_url_ok(g_cfg.url, sizeof g_cfg.url) && g_cfg.anon[0] &&
+    // #4906: a board on a USB link has no Wi-Fi network to know
+#if CONFIG_DESKILO_NET_USB_LINK
+    const bool reachable = true;
+#else
+    const bool reachable = g_cfg.n_nets > 0;
+#endif
+    return reachable && server_url_ok(g_cfg.url, sizeof g_cfg.url) && g_cfg.anon[0] &&
            (strcmp(g_cfg.role, "till") == 0 || strcmp(g_cfg.role, "roll") == 0 || strcmp(g_cfg.role, "tag") == 0 ||
             strcmp(g_cfg.role, "seat") == 0 || strcmp(g_cfg.role, "auto") == 0);
 }

@@ -82,7 +82,7 @@ Vous voulez savoir à quoi sert l'application et ce que vous pouvez y faire. Des
 
 [Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-overview) · Explorez le studio Willow Yoga. Sélectionnez Sam pour voir son agenda personnel, puis Willow Yoga pour découvrir ce que gère le studio.
 
-![](assets/help/images/user-start-what-is.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-roles-matrix.fr.b8fa17aa9.jpg)
 
 Dans un espace, ce que vous pouvez faire dépend de votre rôle. Les rôles s'additionnent : tout le monde est membre, et les autres viennent en plus.
 
@@ -329,6 +329,7 @@ Vous voulez un endroit unique qui montre qui vous êtes et tous les espaces dont
 - Le motif sur le bord gauche de la carte est l'identité propre de l'espace. Si les animations sont désactivées, l'espace s'ouvre simplement.
 - Un espace encore **En attente d'approbation** affiche cette mention à la place de votre rôle.
 - Un espace hébergé sur un autre serveur affiche **Ouvrir sur** ce serveur ; l'ouvrir change de serveur et vous demande de vous y connecter.
+- **À venir** montre aussi un cours réservé, pas seulement une place. Tant que l'établissement ouvre le pointage, **S'installer** vous pointe à ce cours ; s'il le refuse (trop tôt, ou l'équipe vous a noté absent), le message dit pourquoi.
 
 **Voir aussi:** [Mettre de l'ordre dans vos espaces](help:user.me.organise) · [Profils : un compte, plusieurs espaces](help:user.profile.profiles)
 
@@ -380,6 +381,8 @@ Sur un grand écran (une tablette à l'horizontale ou un ordinateur), les entrep
 **Votre agenda ailleurs.** Le bouton de téléchargement en haut enregistre les dates affichées dans un fichier d'agenda (.ics) qu'Outlook, Calendrier Apple ou Google Agenda importent, chaque date en entier. Pour tenir un autre agenda à jour, touchez **S'abonner depuis un autre agenda** puis **Créer mon adresse** : elle montre les **Heures occupées seulement** (quand vous êtes pris, sous le mot « Occupé », et rien d'autre), sauf si vous choisissez **Chaque date en entier**. L'adresse n'est montrée qu'une fois : **Copier l'adresse**, puis ajoutez-la comme abonnement dans votre autre agenda. Elle suit ce qui change ici. **Nouvelle adresse** la remplace (l'actuelle cesse de fonctionner), et **Supprimer l'adresse** y met fin. Passer une adresse en service à tous les détails, créer une nouvelle adresse ou la supprimer demande d’abord confirmation, en disant ce qui change.
 
 **Réunions.** Pour rencontrer des personnes hors de toute entreprise, touchez **Nouvelle réunion** (l'icône de personnes en haut) : indiquez **Quoi**, le **Jour**, le **Début** et la **Fin**, **Où** ou un **Lien pour rejoindre** (une adresse commençant par https://), une **Remarque**, puis **Inviter des personnes**. Vous pouvez inviter les personnes avec qui vous partagez une entreprise et qui l'acceptent. La réunion entre dans l'agenda de chaque invité, qui l'ouvre pour l'**Accepter** ou la **Refuser** ; une réunion refusée quitte son agenda. Ouvrez une réunion que vous organisez pour voir la réponse de chaque invité, pour **Modifier la réunion** (un nouvel horaire redemande à chaque invité) ou pour l'**Annuler** : elle reste dans l'agenda de chaque invité, marquée **Annulée**, jusqu'à ce que l'invité la refuse. Un invité voit les autres invités dont il peut voir le nom, et seulement le nombre des autres. Votre adresse d'abonnement porte les réunions que vous organisez ou avez acceptées. Une réunion qui passe minuit ou dure plusieurs jours se termine le jour choisi dans **Se termine le**, une semaine au plus.
+
+**Cours.** Dans Moi › **Découvrir**, **Cours** liste les cours que vous pouvez réserver. Affinez-les avec **Cours**, **Intervenant** et **Niveau** (un filtre apparaît quand il y a un choix). **Réserver** réserve votre place aussitôt ; la confirmation nomme l’établissement, l’heure dans le fuseau horaire de cet établissement et jusqu’à quand l’annulation est sans frais, et **Ajouter à mon agenda** enregistre le cours comme fichier d’agenda. Un cours réservé garde **Ajouter à mon agenda** dans la liste ; une place sur liste d’attente n’en a pas. **Annuler la réservation** dit d’abord quel cours, dans quel établissement et quand.
 
 **Bon à savoir**
 
@@ -1025,6 +1028,7 @@ Vous voulez tout ce qui est daté au même endroit : vos réservations, vos chec
 
 - Les réservations apparaissent pour tout le monde dans l'espace, car le plan montre l'occupation à tous. Les messages et l'argent restent privés pour vous et pour les personnes que les règles de l'espace autorisent.
 - Un membre qui détient la permission sur les finances ou sur les membres peut basculer la liste sur un autre membre avec la pastille **Moi**. Ce que le serveur n'autorise pas s'affiche verrouillé, et non comme un jour vide.
+- Si vous émettez des factures depuis les Ventes, chaque jour se termine par une section **Projets** : le travail de projet qui porte une date et une heure, comme le temps saisi. Il se présente comme la ligne d'un cours et ouvre son projet. Le travail sans heure, et le projet lui-même, restent hors du Calendrier, Dans le Calendrier d'un autre membre, la section montre le travail que ce membre a saisi, prévu ou effectué. Choisissez **Projets** dans les filtres, à côté de **Cours**, pour l'afficher ou la masquer.
 - Si votre espace garde le calendrier simplifié, vous choisissez un jour ou une plage de jours au lieu des trois vues.
 
 **Voir aussi:** [Agenda, Semaine et Mois dans le Calendrier](help:user.reserve.calendar-views) · [Enregistrer une réservation dans votre propre calendrier](help:user.reserve.calendar-file)
@@ -3499,6 +3503,26 @@ Pour le vendre **Au prix**, touchez ce choix et tapez le **Montant demandé**, p
 
 **Encaisser en espèces** demande les **Espèces remises** ; les billets proposés sont calculés à partir de la devise, et **Compte juste** prend le total. Un montant inférieur au total est refusé avant tout envoi. La caisse indique ensuite la monnaie à rendre, et **Client suivant** ouvre un panier vide. Quand le paiement par carte est configuré, **Encaisser par carte** règle le même panier par carte.
 
+### Payer une facture
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un client paie à la caisse une facture déjà émise. Ce n'est pas une nouvelle vente : la facture est réglée de ce qui est payé.
+
+**Étapes**
+
+1. Dans **Caisse**, touchez **Payer une facture**.
+2. Choisissez la **Facture** : la caisse liste celles encore dues, du client de la vente s'il est nommé.
+3. Saisissez le **Montant** payé, au plus ce qui reste dû, et choisissez **Payé par**.
+4. Touchez **Encaisser** : la caisse indique le ticket et ce qui reste dû.
+
+**Bon à savoir**
+
+- Un paiement est un ticket à part et n'ajoute pas de chiffre d'affaires : la clôture du jour le compte dans le tiroir, pas dans les ventes.
+- Chaque paiement partiel a son propre ticket ; la facture est payée quand ils atteignent ce qui était dû.
+- Un paiement en espèces est confirmé aussitôt ; un paiement autrement attend sa validation, comme tout paiement.
+- Pas encore en France ni en Allemagne : la caisse le dit et rien n'est encaissé.
+
 ### Imprimer le ticket et ouvrir le tiroir
 
 **Public:** Administrateur·rice · Propriétaire
@@ -4606,8 +4630,10 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 - **Quand l'heure change ce jour-là** décide d'une heure que le changement d'heure saute ou répète : **Heure d'avant le changement** ou **Heure d'après le changement**.
 - Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle.
 - Sur un grand écran, **Planning de la semaine** dans **Cours et rendez-vous** montre les séances de la semaine avec les **Salles des séances** ou les **Intervenants** en colonnes et les heures vers le bas ; les flèches et **Aujourd'hui** changent de semaine. Une entreprise qui réserve aussi des places passe de l'un à l'autre avec **Emplacements** et **Cours** en haut du **Calendrier**.
+- Dans le **Planning de la semaine**, **Projets** à côté de **Intervenants** montre le travail de projet daté à la place des cours, une colonne par jour, chaque travail comme la ligne d'un cours ; un toucher ouvre son projet. Il est proposé à qui émet des factures depuis les Ventes.
 - Dans le **Planning de la semaine**, un clic sur un créneau libre (ou N) ajoute un nouveau cours, un cours déplacé vers un autre jour, une autre heure ou une autre colonne déplace cette date, et un appui sur un cours le déplace, lui donne une autre salle ou un autre intervenant, ou annule cette date. Chaque modification va dans le **Brouillon** à côté de la semaine, où elle peut être retirée ; rien n'atteint le planning ni les personnes qui réservent avant **Publier**, qui applique toutes les modifications ou aucune. Quand une modification ne peut plus être appliquée (le cours a changé entre-temps, une salle ou un intervenant est pris), le brouillon reste tel quel et le planning nomme cette modification, pour que vous puissiez la retirer ou revenir au brouillon.
 - Après **Publier**, une date que quelqu'un avait réservée garde son ancienne heure, sa salle et son intervenant, pour qu'aucune réservation ne bouge sous les pieds de personne. Le planning liste alors ces dates sous **Dates réservées gardées telles quelles**, chacune avec son cours, son jour et son heure ; modifiez-les une à une si elles doivent changer aussi.
+- Quand un changement du brouillon touche un cours que quelqu'un a réservé, il pose la question sous sa ligne dans le **Brouillon** (et dans le formulaire de cette date) : **Garder le cours tel quel**, **Le déplacer avec les personnes inscrites** ou **L’annuler pour les personnes inscrites**. La réponse est gardée avec le changement et appliquée à **Publier**, avec le reste ou pas du tout. Déplacer garde la place de chacun et le prévient une fois, dans son compte et par notification ; annuler libère les personnes, rend ce qui a payé leur place (le cours revient sur leur carnet) et prévient chacune une fois. Un **Publier** relancé ne prévient personne deux fois et ne rembourse personne deux fois. Une date retirée du planning est gardée ou annulée, jamais déplacée. Les deux réponses fonctionnent toujours. Avec les **Avis de séance** désactivés, le déplacement ou l’annulation est appliqué quand même et personne n’est prévenu : la liste après **Publier**, qui nomme les cours gardés, déplacés et annulés, indique alors **Les membres ne sont pas prévenus : les avis sont désactivés.**
 - Sur un téléphone, le **Planning de la semaine** montre un jour sous forme de liste ; les flèches mènent au jour précédent ou suivant. Un appui sur un cours ouvre les mêmes choix (une autre heure, salle ou un autre intervenant, un autre jour de sa semaine, ou cette date annulée), qui vont dans le brouillon ; **Publier** se trouve sous la liste. Les nouveaux cours et la copie d'une semaine se font au bureau.
 - **Copier la semaine dernière** ajoute au brouillon chaque cours de la semaine précédente que le planning ne ramène pas de lui-même (un cours donné à une seule date), à l'heure et dans la salle où il a eu lieu ; chaque copie nomme le cours dont elle vient, et un cours déjà copié sur ce jour ne l'est pas une seconde fois. Les cours hebdomadaires sont laissés de côté : ils reviennent d'eux-mêmes.
 
@@ -4713,6 +4739,7 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 
 - Il faut les droits **Voir les listes de présence des cours** pour lire une liste et **Pointer les présences aux cours** pour pointer. Les administrateurs les ont par défaut ; les autres les reçoivent par la gestion des rôles.
 - L'équipe pointe à partir de 30 minutes avant le début par défaut (réglage **Cours : ouverture du pointage (minutes avant)**) ; une personne se pointe depuis l'app à partir de 15 minutes avant et jusqu'à la fin (**Cours : pointage par la personne (minutes avant)**, 0 le désactive), jamais sur une place que l'équipe a marquée comme absente.
+- À côté de l'heure d'arrivée, la feuille de présence dit comment la personne a été pointée quand ce n'est pas par l'équipe : **Pointé depuis l'app** pour une personne qui s'est pointée elle-même, **Pointé à l'accueil** pour un badge présenté à la tablette de l'entrée.
 - Les présences closent 30 minutes après la fin par défaut (réglage **Cours : clôture des présences (minutes après)**) : plus personne n'est pointé ni marqué ensuite, et qui n'est pas venu compte alors comme absent selon la règle d'absence de l'entreprise.
 - Le mot pour les personnes suit le type d'entreprise (participants, ou clients pour un cabinet ou un salon) et peut être renommé dans **Vocabulaire**.
 
@@ -4779,7 +4806,7 @@ Un terminal de caisse est le petit écran du comptoir qui encaisse. Vous le reli
 - Seul le propriétaire de l'entreprise obtient un code, approuve ou retire un terminal. Quiconque peut ouvrir les paramètres voit la liste.
 - **Retirer** met fin à la liaison d'un terminal avec l'entreprise. Pour l'utiliser à nouveau, reliez-le avec un nouveau code.
 - Saisir le code à côté du QR (là où il n'y a pas de caméra) indique de quel terminal il s'agit ; pour le relier, scannez son code QR. Un terminal dont le code QR n'est pas accepté pour la liaison a d'abord besoin du nouveau micrologiciel.
-- Un terminal qui se connecte en USB, par l'application de l'ordinateur auquel il est branché (pour l'instant l'Elecrow CrowPanel Advance 10.1), est nommé quand on le scanne et ne reçoit pas de code de connexion : cette connexion est en préparation, et le terminal ne pourrait pas utiliser de code d'ici là.
+- Un terminal sans Wi-Fi (pour l'instant l'Elecrow CrowPanel Advance 10.1) joint l'entreprise par un ordinateur. Branchez-le sur un ordinateur où DesKilo est ouvert et, sur cet ordinateur, touchez **Connecter par cet ordinateur** sous **Terminaux sur cet ordinateur** ; reliez-le ensuite avec son code QR comme tout terminal, tant que cet ordinateur reste allumé.
 - Un code présenté trop souvent par un mauvais terminal est épuisé (5 fois par défaut). Les deux nombres se trouvent dans les paramètres de l'entreprise : **Code de connexion d'un appareil : minutes** et **Code de connexion d'un appareil : essais**.
 - Un terminal ne vend que pour un caissier qui l'a autorisé, depuis sa propre connexion. **Caissier d'un appareil : minutes** (30 par défaut) fixe la durée d'une autorisation, jamais plus longue que la connexion du caissier ; se déconnecter y met fin.
 - **Vendre sur un terminal de caisse.** Dans **Caisses et tiroirs**, **Terminaux de caisse** liste les terminaux reliés pour toute personne qui peut vendre. Un terminal qui **Demande un caissier** propose **Vendre sur ce terminal en mon nom** : il vend dès lors à votre nom, jusqu'à l'heure indiquée (**Vous vendez dessus jusqu'à** …). **Terminer** l'arrête ; le terminal garde son panier et demande de nouveau un caissier. Dans **Appareils**, chaque terminal indique qui vend dessus et jusqu'à quand, et le propriétaire peut le **Terminer**.
@@ -7052,7 +7079,7 @@ Vous classez un projet client dans l'une de vos catégories de services, pour qu
 
 **Étapes**
 
-1. Ouvrez [Projets](app:/projects) et touchez **Nouveau projet**.
+1. Dans **Ventes et encaissements**, ouvrez [Projets](app:/money/projects) et touchez **Nouveau projet**.
 2. Choisissez la **Catégorie** parmi vos catégories de services, puis le client et les dates.
 3. Touchez **Enregistrer**.
 
@@ -7064,6 +7091,8 @@ Vous classez un projet client dans l'une de vos catégories de services, pour qu
 - Pour modifier un projet, ouvrez-le et touchez **Modifier le projet** : le formulaire de sa création s'ouvre, rempli avec son nom, son client, sa catégorie, ses dates et ses limites. Des mots qui ne sont pas une catégorie s'affichent sous le sélecteur suivis de « pas une catégorie » jusqu'à ce que vous en choisissiez une ; enregistré sans choix, le projet garde ses mots.
 - Si la modification est refusée, par exemple parce qu'une nouvelle période laisserait du travail enregistré en dehors, le formulaire reste ouvert avec ce que vous avez saisi et le dit.
 - Si les catégories ne peuvent pas être lues, le sélecteur le dit et le projet ne peut pas être enregistré tant qu'elles ne sont pas lues.
+- Les projets se trouvent dans **Ventes et encaissements**, à côté des devis et des commandes. Sur un grand écran, un projet s'ouvre à côté de la liste.
+- Pour facturer un projet, ouvrez-le et touchez **Facturer le temps et les ventes**. Son temps saisi (les heures au taux horaire) et ses ventes (une unité chacune à son prix) vont dans un brouillon de facture, chaque ligne nommée d'après le projet, le temps d'abord. Le brouillon s'ouvre pour être vérifié et émis comme toute facture. Chaque entrée nomme ensuite ce brouillon, si bien que rien n'est facturé deux fois ; un événement planifié n'est pas facturé. Le bouton s'affiche tant que le projet a du temps ou des ventes non encore facturés.
 
 **Voir aussi:** [Émettre une facture](help:user.invoicing.new-invoice)
 

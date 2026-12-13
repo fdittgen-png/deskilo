@@ -88,7 +88,7 @@ Usted quiere saber para qué sirve la app y qué puede hacer en ella. DesKilo re
 
 [Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-overview) · Explora Willow Yoga. Selecciona a Sam para ver su calendario personal y después Willow Yoga para ver qué gestiona el estudio.
 
-<p><img src="images/user-start-what-is.es.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-roles-matrix.es.b8fa17aa9.jpg" width="280"></p>
 
 Dentro de un espacio, lo que puede hacer depende de su rol. Los roles se suman: todos son miembros y los demás roles se añaden encima.
 
@@ -344,6 +344,7 @@ Usted quiere un único lugar que muestre quién es y todos los espacios a los qu
 - El motivo del borde izquierdo de la tarjeta es la identidad propia del espacio. Si las animaciones están desactivadas, el espacio simplemente se abre.
 - Un espacio que sigue **Pendiente de aprobación** muestra eso en lugar de su rol.
 - Un espacio que vive en otro servidor muestra **Abrir en** ese servidor; al abrirlo se cambia de servidor y se le pide iniciar sesión allí.
+- **A continuación** muestra también una clase reservada, no solo una plaza. Mientras el negocio abre el registro, **Registrarse** registra su llegada a la clase; si lo rechaza (demasiado pronto, o el equipo le marcó como no presentado), el mensaje dice por qué.
 
 **Véase también:** [Mantener sus espacios en orden](#mantener-sus-espacios-en-orden) · [Perfiles: una cuenta, varios espacios](#perfiles-una-cuenta-varios-espacios)
 
@@ -397,6 +398,8 @@ En una pantalla ancha (una tableta en horizontal o un ordenador), las empresas y
 **Su calendario en otro lugar.** El botón de descarga de arriba guarda las fechas en pantalla como un archivo de calendario (.ics) que Outlook, Calendario de Apple o Google Calendar importan, cada fecha completa. Para mantener otro calendario al día, toque **Suscribirse desde otro calendario** y **Crear mi dirección**: muestra **Solo horas ocupadas** (cuándo está ocupado, con la palabra «Ocupado», y nada más), salvo que elija **Cada fecha completa**. La dirección se muestra una sola vez: **Copiar la dirección** y añádala como suscripción en su otro calendario. Sigue lo que cambia aquí. **Nueva dirección** la sustituye (la actual deja de funcionar) y **Eliminar la dirección** la termina. Pasar una dirección en uso a todos los detalles, crear una dirección nueva o eliminarla pide confirmación antes, diciendo qué cambia.
 
 **Reuniones.** Para reunirse con personas fuera de cualquier negocio, toque **Nueva reunión** (el icono de personas arriba): indique **Qué**, el **Día**, cuándo **Empieza** y **Termina**, **Dónde** o un **Enlace para unirse** (una dirección que empieza por https://), una **Nota**, e **Invitar a personas**. Puede invitar a las personas con quienes comparte un negocio y que lo permiten. La reunión entra en el calendario de cada invitado, que la abre para **Aceptar** o **Rechazar**; una reunión rechazada sale de su calendario. Abra una reunión que organiza para ver la respuesta de cada invitado, para **Cambiar la reunión** (una nueva hora pregunta de nuevo a cada invitado) o para **Cancelarla**: sigue en el calendario de cada invitado, marcada **Cancelada**, hasta que el invitado la rechace. Un invitado ve a los demás invitados cuyo nombre puede ver, y solo el número de los demás. Su dirección de suscripción lleva las reuniones que organiza o ha aceptado. Una reunión que pasa de medianoche o dura varios días termina el día elegido en **Termina el**, una semana como máximo.
+
+**Clases.** En Yo › **Descubrir**, **Clases** muestra las clases que puede reservar. Acótelas con **Clase**, **Profesional** y **Nivel** (un filtro aparece cuando hay donde elegir). **Reservar** reserva su plaza al instante; la confirmación nombra el negocio, la hora en la zona horaria de ese negocio y hasta cuándo la cancelación es gratuita, y **Añadir a mi calendario** guarda la clase como archivo de calendario. Una clase reservada conserva **Añadir a mi calendario** en la lista; una plaza en lista de espera no lo tiene. **Cancelar la reserva** dice primero qué clase, en qué negocio y cuándo.
 
 **Conviene saber**
 
@@ -1068,6 +1071,7 @@ Usted quiere todo lo que tiene fecha en un solo lugar: sus reservas, registros d
 
 - Las reservas aparecen para todos en el espacio, porque el plano muestra la ocupación a todos. Los mensajes y el dinero permanecen privados para usted y para las personas que las reglas del espacio permitan.
 - Un miembro con el permiso de finanzas o de miembros puede cambiar la lista a otro miembro con el chip **Yo**. Lo que el servidor no permite aparece bloqueado, no como un día vacío.
+- Si usted emite facturas desde Ventas, cada día termina con una sección **Proyectos**: el trabajo de proyecto que lleva fecha y hora, como el tiempo registrado. Se ve como la fila de una clase y abre su proyecto. El trabajo sin hora, y el propio proyecto, quedan fuera del Calendario, En el Calendario de otro miembro, la sección muestra el trabajo que ese miembro registró, previsto o realizado. Elija **Proyectos** en los filtros, junto a **Clases**, para mostrarla u ocultarla.
 - Si su espacio mantiene el calendario más simple, usted elige un día o un intervalo de días en lugar de las tres vistas.
 
 **Véase también:** [Agenda, Semana y Mes en el Calendario](#agenda-semana-y-mes-en-el-calendario) · [Guardar una reserva en su propio calendario](#guardar-una-reserva-en-su-propio-calendario)
@@ -3664,6 +3668,27 @@ Para venderlo **Por precio**, pulse esa opción y escriba el **Importe pedido**,
 
 **Cobrar en efectivo** pide el **Efectivo entregado**; los billetes propuestos se calculan a partir de la moneda, e **Importe exacto** toma el total. Un importe menor que el total se rechaza antes de enviar nada. La caja indica entonces el cambio a devolver, y **Siguiente cliente** abre una cesta vacía. Cuando el pago con tarjeta está configurado, **Cobrar con tarjeta** paga la misma cesta con tarjeta.
 
+<!-- anchor: user.money.till.invoice -->
+### Pagar una factura
+
+**Público:** Administrador/a · Propietario
+
+Un cliente paga en la caja una factura ya emitida. No es una venta nueva: la factura se salda por lo pagado.
+
+**Pasos**
+
+1. En **Caja**, toque **Pagar una factura**.
+2. Elija la **Factura**: la caja lista las pendientes, del cliente de la venta si se ha indicado.
+3. Escriba el **Importe** pagado, como máximo lo pendiente, y elija **Pagado con**.
+4. Toque **Cobrar**: la caja indica el recibo y lo que sigue pendiente.
+
+**Conviene saber**
+
+- Un pago es un recibo propio y no suma ventas: el cierre del día lo cuenta en el cajón, no en las ventas.
+- Cada pago parcial tiene su propio recibo; la factura queda pagada cuando alcanzan lo debido.
+- Un pago en efectivo se confirma en el acto; uno de otro modo espera su validación, como cualquier pago.
+- Todavía no en Francia ni en Alemania: la caja lo indica y no se cobra nada.
+
 <!-- anchor: user.money.till-printer -->
 ### Imprimir el tique y abrir el cajón
 
@@ -4844,8 +4869,10 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 - **Cuando cambia la hora ese día** decide una hora que el cambio de hora salta o repite: **Hora de antes del cambio** o **Hora de después del cambio**.
 - Retirar una entrada quita sus sesiones sin reservas; una sesión reservada se queda como está.
 - En una pantalla ancha, **Planificador semanal** en **Clases y citas** muestra las sesiones de la semana con las **Salas de sesiones** o los **Profesionales** como columnas y las horas hacia abajo; las flechas y **Hoy** cambian de semana. Un negocio que también reserva plazas pasa de uno a otro con **Plazas** y **Clases** arriba del **Calendario**.
+- En el **Planificador semanal**, **Proyectos** junto a **Profesionales** muestra el trabajo de proyecto con fecha en lugar de las clases, una columna por día, cada trabajo como la fila de una clase; un toque abre su proyecto. Se ofrece a quien emite facturas desde Ventas.
 - En el **Planificador semanal**, un clic en un hueco libre (o N) añade una clase nueva, una clase arrastrada a otro día, otra hora u otra columna mueve esa fecha, y un toque en una clase la mueve, le da otra sala u otro profesional, o cancela esa fecha. Cada cambio va al **Borrador** junto a la semana, donde puede quitarse; nada llega al horario ni a quienes reservan antes de **Publicar**, que aplica todos los cambios o ninguno. Cuando un cambio ya no puede aplicarse (la clase cambió entretanto, una sala o un profesional está ocupado), el borrador queda como estaba y el planificador nombra ese cambio, para que pueda quitarlo o volver al borrador.
 - Después de **Publicar**, una fecha que alguien había reservado conserva su hora, su sala y su profesional anteriores, para que ninguna reserva cambie sin aviso. El planificador lista entonces esas fechas en **Fechas reservadas sin cambios**, cada una con su clase, su día y su hora; cámbielas una a una si también deben cambiar.
+- Cuando un cambio del borrador toca una clase que alguien reservó, pregunta bajo su línea en el **Borrador** (y en el formulario de esa fecha): **Mantener la clase como estaba**, **Moverla con las personas inscritas** o **Cancelarla para las personas inscritas**. La respuesta se guarda con el cambio y se aplica al **Publicar**, con el resto o nada. Mover conserva la plaza de cada persona y la avisa una vez, en su cuenta y por notificación; cancelar libera a las personas, devuelve lo que pagó su plaza (la clase vuelve a su bono) y avisa a cada una una vez. Un **Publicar** repetido no avisa a nadie dos veces ni reembolsa a nadie dos veces. Una fecha retirada del horario se mantiene o se cancela, nunca se mueve. Las dos respuestas funcionan siempre. Con los **Avisos de sesión** desactivados, el cambio o la cancelación se aplica igualmente y nadie recibe aviso: la lista después de **Publicar**, que nombra las clases mantenidas, movidas y canceladas, indica entonces **Los miembros no reciben aviso: los avisos están desactivados.**
 - En un teléfono, el **Planificador semanal** muestra un día como lista; las flechas llevan al día anterior o al siguiente. Un toque en una clase abre las mismas opciones (otra hora, sala o profesional, otro día de su semana, o esa fecha cancelada), que van al borrador; **Publicar** está debajo de la lista. Las clases nuevas y la copia de una semana se hacen en el escritorio.
 - **Copiar la semana pasada** añade al borrador cada clase de la semana anterior que el horario no repite por sí mismo (una clase de una sola fecha), a la hora y en la sala en que tuvo lugar; cada copia nombra la clase de la que procede, y una clase ya copiada en ese día no se copia otra vez. Las clases semanales se dejan fuera: vuelven por sí mismas.
 
@@ -4956,6 +4983,7 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 
 - Necesita los derechos **Ver las listas de asistencia de las clases** para leer una lista y **Registrar la asistencia a las clases** para registrar llegadas. Los administradores los tienen por defecto; los demás los reciben mediante la gestión de roles.
 - El equipo registra llegadas desde 30 minutos antes del inicio por defecto (ajuste **Clases: apertura del registro (minutos antes)**); una persona se registra desde la app desde 15 minutos antes hasta el final (**Clases: registro propio (minutos antes)**, 0 lo desactiva), nunca sobre una plaza que el equipo marcó como ausente.
+- Junto a la hora de llegada, la lista dice cómo se registró cuando no fue el equipo: **Registrado desde la app** para una persona que se registró ella misma, **Registrado en la entrada** para una tarjeta en la tableta de la entrada.
 - La asistencia se cierra 30 minutos después del final por defecto (ajuste **Clases: cierre de la asistencia (minutos después)**): después ya no se registra ni se marca a nadie, y quien no ha venido cuenta entonces como ausente según la regla de ausencias del negocio.
 - La palabra para las personas sigue el tipo de negocio (participantes, o clientes para una consulta o un salón) y se puede renombrar en **Vocabulario**.
 
@@ -5025,7 +5053,7 @@ Un terminal de caja es la pequeña pantalla del mostrador que cobra. Lo conecta 
 - Solo el propietario de la empresa obtiene un código, aprueba un terminal o lo quita. Quien puede abrir la configuración ve la lista.
 - **Quitar** pone fin a la conexión de un terminal con la empresa. Para volver a usarlo, conéctelo con un código nuevo.
 - Escribir el código junto al QR (donde no hay cámara) muestra qué terminal es; para conectarlo, escanee su código QR. Un terminal cuyo código QR no se acepta para conectar necesita primero el nuevo firmware.
-- Un terminal que se conecta por USB, a través de la aplicación del ordenador al que está enchufado (por ahora el Elecrow CrowPanel Advance 10.1), se nombra al escanearlo y no recibe código de conexión: esa conexión se está preparando, y hasta entonces el terminal no podría usar un código.
+- Un terminal sin Wi-Fi (por ahora el Elecrow CrowPanel Advance 10.1) llega a la empresa a través de un ordenador. Conéctelo a un ordenador con DesKilo abierto y, en ese ordenador, toque **Conectar a través de este ordenador** en **Terminales en este ordenador**; después conéctelo con su código QR como cualquier terminal, mientras ese ordenador siga encendido.
 - Un código que un terminal equivocado presenta demasiadas veces se agota (5 veces por defecto). Ambos números están en la configuración de la empresa: **Código de conexión de un dispositivo: minutos** y **Código de conexión de un dispositivo: intentos**.
 - Un terminal solo vende para un cajero que lo autorizó desde su propia sesión. **Cajero de un dispositivo: minutos** (30 por defecto) fija cuánto dura una autorización, nunca más que la sesión del cajero; cerrar la sesión la termina.
 - **Vender en un terminal de caja.** En **Cajas y cajones**, **Terminales de caja** lista los terminales conectados para quien puede vender. Un terminal que **Pide un cajero** ofrece **Vender en este terminal a mi nombre**: desde entonces vende a su nombre hasta la hora indicada (**Usted vende en él hasta las** …). **Terminar** lo detiene; el terminal conserva su cesta y vuelve a pedir un cajero. En **Dispositivos**, cada terminal dice quién vende en él y hasta cuándo, y el propietario puede **Terminar**.
@@ -7436,7 +7464,7 @@ Clasifica un proyecto de cliente en una de sus categorías de servicios, para qu
 
 **Pasos**
 
-1. Abra [Proyectos](https://fdittgen-png.github.io/deskilo/#/projects) y toque **Nuevo proyecto**.
+1. En **Ventas y cobros**, abra [Proyectos](https://fdittgen-png.github.io/deskilo/#/money/projects) y toque **Nuevo proyecto**.
 2. Elija la **Categoría** entre sus categorías de servicios, luego el cliente y las fechas.
 3. Toque **Guardar**.
 
@@ -7448,6 +7476,8 @@ Clasifica un proyecto de cliente en una de sus categorías de servicios, para qu
 - Para cambiar un proyecto, ábralo y toque **Editar proyecto**: se abre el formulario con el que se creó, con su nombre, cliente, categoría, fechas y límites. Unas palabras que no son una categoría se muestran bajo el selector seguidas de «no es una categoría» hasta que elija una; guardado sin elegir, el proyecto conserva sus palabras.
 - Si el cambio se rechaza, por ejemplo porque un nuevo periodo dejaría trabajo registrado fuera, el formulario sigue abierto con lo que escribió y lo indica.
 - Si las categorías no se pueden leer, el selector lo indica y el proyecto no se puede guardar hasta que se lean.
+- Los proyectos están en **Ventas y cobros**, junto a los presupuestos y los pedidos. En una pantalla ancha, un proyecto se abre junto a la lista.
+- Para facturar un proyecto, ábralo y toque **Facturar tiempo y ventas**. Su tiempo registrado (las horas a la tarifa por hora) y sus ventas (una unidad cada una a su precio) van a un borrador de factura, cada línea con el nombre del proyecto, el tiempo primero. El borrador se abre para revisarlo y emitirlo como cualquier factura. Cada entrada nombra después ese borrador, así que nada se factura dos veces; un evento programado no se factura. El botón aparece mientras el proyecto tenga tiempo o ventas sin facturar.
 
 **Véase también:** [Emitir una factura](#emitir-una-factura)
 

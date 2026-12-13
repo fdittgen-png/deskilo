@@ -3,6 +3,7 @@
   "title_roll": "Receipt",
   "st_wifi": "Wi-Fi ...",
   "st_wifi_failed": "Wi-Fi or time failed: check Settings",
+  "st_usb": "Over USB: open DesKilo on the computer it is plugged into",
   "st_choose": "Choose a product",
   "st_no_products": "No product is for sale in this company",
   "st_waiting": "Waiting for a receipt ...",

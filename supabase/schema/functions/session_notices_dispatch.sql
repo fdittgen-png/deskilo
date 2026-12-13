@@ -75,7 +75,7 @@ begin
               'paid_back', case when v_n.kind = 'session_called_off' then v_n.facts ? 'paid_kind' end)),
             'applied')
     on conflict ((payload ->> 'notice_id'))
-      where type in ('session_booked', 'session_reminder', 'session_place_offered', 'session_called_off')
+      where type in ('session_booked', 'session_reminder', 'session_place_offered', 'session_called_off', 'session_moved')
       do nothing
     returning id into v_event;
     insert into public.session_notice_deliveries (workspace_id, notice_id, member_id, kind, channel, revision, state, event_id)

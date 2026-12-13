@@ -1,0 +1,22 @@
+{
+  "@@locale": "it",
+  "tillPayInvoiceOpen": "Pagare una fattura",
+  "tillPayInvoiceIntro": "Il cliente paga una fattura già emessa. Non è una nuova vendita: la fattura viene saldata per quanto pagato, il resto resta dovuto.",
+  "tillPayInvoiceNone": "Nessuna fattura è ancora dovuta.",
+  "tillPayInvoiceRow": "{number} · {customer} · {due} dovuto",
+  "tillPayInvoiceAmountHelper": "Al massimo quanto ancora dovuto; il resto resta dovuto.",
+  "tillPayInvoiceTender": "Pagato con",
+  "tillPayInvoiceStart": "Incassare",
+  "tillPayInvoiceDone": "Scontrino {number}. Ancora dovuto: {due}.",
+  "tillPayInvoicePaid": "Scontrino {number}. La fattura è pagata.",
+  "tillPayInvoiceWaits": "Scontrino {number}. Il pagamento attende la convalida.",
+  "tillPayInvoiceAmountBad": "Inserisca l'importo pagato.",
+  "tillPayInvoiceAboveDue": "È più di quanto ancora dovuto ({due}).",
+  "tillPayInvoiceChoose": "Scelga la fattura.",
+  "refusalCounterInvoiceNothingDue": "Su questa fattura non è più dovuto nulla. Non è stato incassato nulla.",
+  "refusalCounterInvoiceAboveDue": "L'importo supera quanto ancora dovuto su questa fattura. Non è stato incassato nulla.",
+  "refusalCounterInvoiceOther": "Questa fattura non è di questa attività. Non è stato incassato nulla.",
+  "refusalCounterInvoiceClosed": "Questa fattura è annullata o saldata da un'altra fattura. Non è stato incassato nulla.",
+  "refusalCounterInvoiceCurrency": "Questa fattura è in un'altra valuta rispetto alla cassa. Non è stato incassato nulla.",
+  "tillOpSettleInvoice": "incasso di una fattura"
+}

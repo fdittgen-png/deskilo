@@ -27,7 +27,7 @@ Usted quiere saber para qué sirve la app y qué puede hacer en ella. DesKilo re
 
 [Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-overview) · Explora Willow Yoga. Selecciona a Sam para ver su calendario personal y después Willow Yoga para ver qué gestiona el estudio.
 
-<p><img src="images/user-start-what-is.es.jpg" width="280"></p>
+<p><img src="images/user-roles-matrix.es.jpg" width="280"></p>
 
 Dentro de un espacio, lo que puede hacer depende de su rol. Los roles se suman: todos son miembros y los demás roles se añaden encima.
 
@@ -283,6 +283,7 @@ Usted quiere un único lugar que muestre quién es y todos los espacios a los qu
 - El motivo del borde izquierdo de la tarjeta es la identidad propia del espacio. Si las animaciones están desactivadas, el espacio simplemente se abre.
 - Un espacio que sigue **Pendiente de aprobación** muestra eso en lugar de su rol.
 - Un espacio que vive en otro servidor muestra **Abrir en** ese servidor; al abrirlo se cambia de servidor y se le pide iniciar sesión allí.
+- **A continuación** muestra también una clase reservada, no solo una plaza. Mientras el negocio abre el registro, **Registrarse** registra su llegada a la clase; si lo rechaza (demasiado pronto, o el equipo le marcó como no presentado), el mensaje dice por qué.
 
 **Véase también:** [Mantener sus espacios en orden](help:user.me.organise) · [Perfiles: una cuenta, varios espacios](help:user.profile.profiles)
 
@@ -336,6 +337,8 @@ En una pantalla ancha (una tableta en horizontal o un ordenador), las empresas y
 **Su calendario en otro lugar.** El botón de descarga de arriba guarda las fechas en pantalla como un archivo de calendario (.ics) que Outlook, Calendario de Apple o Google Calendar importan, cada fecha completa. Para mantener otro calendario al día, toque **Suscribirse desde otro calendario** y **Crear mi dirección**: muestra **Solo horas ocupadas** (cuándo está ocupado, con la palabra «Ocupado», y nada más), salvo que elija **Cada fecha completa**. La dirección se muestra una sola vez: **Copiar la dirección** y añádala como suscripción en su otro calendario. Sigue lo que cambia aquí. **Nueva dirección** la sustituye (la actual deja de funcionar) y **Eliminar la dirección** la termina. Pasar una dirección en uso a todos los detalles, crear una dirección nueva o eliminarla pide confirmación antes, diciendo qué cambia.
 
 **Reuniones.** Para reunirse con personas fuera de cualquier negocio, toque **Nueva reunión** (el icono de personas arriba): indique **Qué**, el **Día**, cuándo **Empieza** y **Termina**, **Dónde** o un **Enlace para unirse** (una dirección que empieza por https://), una **Nota**, e **Invitar a personas**. Puede invitar a las personas con quienes comparte un negocio y que lo permiten. La reunión entra en el calendario de cada invitado, que la abre para **Aceptar** o **Rechazar**; una reunión rechazada sale de su calendario. Abra una reunión que organiza para ver la respuesta de cada invitado, para **Cambiar la reunión** (una nueva hora pregunta de nuevo a cada invitado) o para **Cancelarla**: sigue en el calendario de cada invitado, marcada **Cancelada**, hasta que el invitado la rechace. Un invitado ve a los demás invitados cuyo nombre puede ver, y solo el número de los demás. Su dirección de suscripción lleva las reuniones que organiza o ha aceptado. Una reunión que pasa de medianoche o dura varios días termina el día elegido en **Termina el**, una semana como máximo.
+
+**Clases.** En Yo › **Descubrir**, **Clases** muestra las clases que puede reservar. Acótelas con **Clase**, **Profesional** y **Nivel** (un filtro aparece cuando hay donde elegir). **Reservar** reserva su plaza al instante; la confirmación nombra el negocio, la hora en la zona horaria de ese negocio y hasta cuándo la cancelación es gratuita, y **Añadir a mi calendario** guarda la clase como archivo de calendario. Una clase reservada conserva **Añadir a mi calendario** en la lista; una plaza en lista de espera no lo tiene. **Cancelar la reserva** dice primero qué clase, en qué negocio y cuándo.
 
 **Conviene saber**
 

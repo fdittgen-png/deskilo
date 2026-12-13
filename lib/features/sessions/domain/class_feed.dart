@@ -41,6 +41,10 @@ final class ClassListing {
     this.state = SessionBookingState.unknown,
     this.booking,
     this.deadline,
+    this.serviceId,
+    this.level,
+    this.practitioner,
+    this.timeZone,
   });
 
   final String id;
@@ -65,6 +69,13 @@ final class ClassListing {
   final SessionBookingState state;
   final String? booking;
   final DateTime? deadline;
+
+  /// #3634 -- the service it is a session of, the service's level, the practitioner (only where the teacher is named)
+  /// and the business's time zone; null from a server before them.
+  final String? serviceId;
+  final String? level;
+  final String? practitioner;
+  final String? timeZone;
 
   /// The audience shown as chosen: all accounts falls back to members while the class may not be public.
   ClassAudience get shownAudience =>

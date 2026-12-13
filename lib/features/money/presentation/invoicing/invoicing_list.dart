@@ -397,11 +397,13 @@ class InvoicingList extends StatelessWidget {
                 ? r.number
                 : '${r.number} · ${l.invoicingDueOn(format.dates(DateShape.monthDay).format(r.dueOn!))}',
           ),
-          amount: format
-              .moneyIn(r.currency)
-              .formatMinor(
-                r.stage == ReceivableStage.paid ? r.totalMinor : r.openMinor,
-              ),
+          amount: r.amountUnknown // #4959 -- said, never 0
+              ? l.invoiceStatusUnverified
+              : format
+                  .moneyIn(r.currency)
+                  .formatMinor(
+                    r.stage == ReceivableStage.paid ? r.totalMinor : r.openMinor,
+                  ),
           trailing: _chipOf(l, format, r),
           onTap: () => onOpenInvoice(r.invoiceId),
         ),

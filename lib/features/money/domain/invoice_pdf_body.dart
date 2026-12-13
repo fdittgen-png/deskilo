@@ -262,7 +262,11 @@ pw.Table(
                 mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                 children: [
                   pw.Text(strings.remaining, style: bold),
-                  pw.Text(money(balance.remainingCents), style: bold),
+                  pw.Text(
+                      balance.remainingUnknown && strings.awaitingVerification.isNotEmpty
+                          ? strings.awaitingVerification
+                          : money(balance.remainingCents),
+                      style: bold),
                 ]),
           ]),
         ),

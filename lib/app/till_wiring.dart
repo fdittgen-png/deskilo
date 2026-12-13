@@ -19,6 +19,7 @@ import '../features/money/data/supabase_counter_book.dart';
 import '../features/money/data/supabase_counter_offline.dart';
 import '../features/money/data/supabase_counter_till.dart';
 import '../features/money/data/supabase_till_drawer.dart';
+import '../features/money/data/supabase_till_invoice_payment.dart';
 import '../features/money/data/supabase_till_journal.dart';
 import '../features/money/data/supabase_till_layouts.dart';
 import '../features/money/data/supabase_tse_connection.dart';
@@ -27,6 +28,7 @@ import '../features/money/domain/till_drawer.dart';
 import '../features/money/providers/counter_book_providers.dart';
 import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/till_drawer_providers.dart';
+import '../features/money/providers/till_invoice_payment_providers.dart';
 import '../features/money/providers/till_journal_providers.dart';
 import '../features/money/providers/till_layout_providers.dart';
 import '../features/money/providers/till_printer_providers.dart';
@@ -247,6 +249,11 @@ final Override usbLinkHostFromApp = usbLinkHostProvider.overrideWith((ref) {
 
 /// #4448 -- the till layouts on the same server.
 final Override tillLayoutPortFromApp = tillLayoutPortProvider.overrideWith((ref) => SupabaseTillLayouts(ref.watch(selectedWorkspaceClientProvider)));
+
+/// #4970 -- the till takes the payment of an invoice on the same server.
+final Override tillInvoicePaymentFromApp = tillInvoicePaymentPortProvider.overrideWith(
+  (ref) => SupabaseTillInvoicePayment(ref.watch(selectedWorkspaceClientProvider)),
+);
 
 final Override counterBookPortFromApp = counterBookPortProvider.overrideWith(
   (ref) => SupabaseCounterBook(ref.watch(selectedWorkspaceClientProvider)),

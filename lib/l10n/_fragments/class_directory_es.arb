@@ -8,5 +8,10 @@
   "classNeedsConsent": "Se requiere permiso del espacio y del docente en Mi espacio → Descubrir → Clases.",
   "classDirectoryEmpty": "No hay próximas clases.",
   "classRequiresPass": "Se necesita un pase válido",
-  "classAudienceLabel": "Visible para"
+  "classAudienceLabel": "Visible para",
+  "classFilterChosen": "{filter}: {value}",
+  "classFilterNone": "Ninguna clase coincide con estos filtros.",
+  "classBookedTitle": "Su plaza está reservada",
+  "classBookedZone": "Horas en la zona horaria del negocio ({zone})",
+  "classAddToCalendar": "Añadir a mi calendario"
 }

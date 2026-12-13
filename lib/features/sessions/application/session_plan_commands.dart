@@ -45,6 +45,12 @@ class SessionPlanCommands {
   Future<PlanOutcome> withdraw(String workspaceId, int position) =>
       _edit(workspaceId, (changes) => [...changes]..removeAt(position));
 
+  /// #3636 -- the change at [position] answers [answer] for the booked classes it touches (sent at Publish).
+  Future<PlanOutcome> answer(String workspaceId, int position, BookedAnswer answer) => _edit(
+    workspaceId,
+    (changes) => [...changes]..[position] = changes[position].withBooked(answer),
+  );
+
   /// Every change taken out of the draft.
   Future<PlanOutcome> discard(String workspaceId) => _edit(workspaceId, (_) => const []);
 

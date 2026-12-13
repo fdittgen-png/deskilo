@@ -148,6 +148,12 @@ class _InvoicingSummaryStripState extends State<InvoicingSummaryStrip> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   cells,
+                  // #4959 -- what the amounts above leave out, said.
+                  if (owed.fold(0, (n, o) => n + o.unknown) case final unknown when unknown > 0) ...[
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(l.invoicingAwaitingVerification(unknown),
+                        key: const ValueKey('invoicing-summary-unverified')),
+                  ],
                   const SizedBox(height: AppSpacing.sm),
                   _MonthLine(figures: widget.monthFigures),
                 ],

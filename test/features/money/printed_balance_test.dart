@@ -38,14 +38,14 @@ final _strings = reportStringsOf(_en, formatLocale: 'en');
 String _money(int cents) =>
     documentMoneyFormat('EUR', locale: 'en').formatMinor(cents);
 
-Invoice _invoice(String id, int totalCents, {String? creditOf}) => Invoice(
+Invoice _invoice(String id, int totalCents, {String? creditOf, bool spansMonths = false}) => Invoice(
   id: id,
   workspaceId: 'ws-1',
   memberId: 'member-1',
   number: 'INV-$id',
   issuedAt: DateTime(2026, 7, 31),
   title: '2026-07',
-  period: creditOf == null ? '2026-07' : null,
+  period: creditOf == null && !spansMonths ? '2026-07' : null,
   lines: [InvoiceLine(kind: 'adjustment', label: 'Desk', amountCents: totalCents)],
   totalCents: totalCents,
   currency: 'EUR',
@@ -243,6 +243,169 @@ void main() {
     });
   });
 
+  // #4957 -- one set of documents, read by every surface: the phone and the desk (monthBalanceCents), the bill PDF the
+  // document list prints, and the exported statement. Each states the same balance, and paid and credited for the
+  // same documents that balance counts.
+  group('#4957 -- every surface reads the month from the same documents', () {
+    const statement = Statement(
+      period: '2026-07', subscriptionPct: 100, feeCents: 12000,
+      includedHalfDays: 18, openDays: 21, usedHalfDays: 9, extraHalfDays: 0,
+      overageCents: 0, creditsCents: 0, balanceCents: -12345,
+    );
+    final sub = _invoice('s', 10000).copyWith(kind: InvoiceKind.subscription);
+    final usage = _invoice('u', 2000).copyWith(kind: InvoiceKind.usage, issuedAt: DateTime(2026, 8));
+    final paidUsage = {'u': _match('u', 2000, 'exact')};
+    final cases = <String, (List<Invoice>, Map<String, InvoiceMatch>, int)>{
+      'an unpaid subscription beside a paid usage': ([sub, usage], paidUsage, -10000),
+      'the same, the usage issued first': ([sub.copyWith(issuedAt: DateTime(2026, 8, 2)), usage], paidUsage, -10000),
+      'the same, issued at one instant': ([sub, usage.copyWith(issuedAt: sub.issuedAt)], paidUsage, -10000),
+      'a partial payment and a linked credit': (
+        [sub, usage, _invoice('c', -1000, creditOf: 's')],
+        {...paidUsage, 's': _match('s', 3000, 'under_accepted')},
+        -6000,
+      ),
+      'a pending payment closes nothing': ([sub, usage], {...paidUsage, 's': _match('s', 10000, 'exact').copyWith(status: 'pending')}, -10000),
+      'a replaced subscription counts its replacement only': (
+        [sub, _invoice('r', 9000).copyWith(kind: InvoiceKind.subscription, replacesInvoiceId: 's'), usage],
+        paidUsage,
+        -9000,
+      ),
+      'a voided subscription owes nothing': ([sub.copyWith(voidedAt: DateTime(2026, 8, 3)), usage], const {}, -2000),
+      'a subscription folded into a settlement counts once, the settlement not at all': (
+        [
+          sub.copyWith(settledByInvoiceId: 'set'),
+          _invoice('set', 10000, spansMonths: true).copyWith(kind: InvoiceKind.settlement),
+          usage,
+        ],
+        paidUsage,
+        -10000,
+      ),
+      'another member\'s documents are not this bill\'s': (
+        [sub, usage, _invoice('o', 5000).copyWith(memberId: 'member-2')],
+        paidUsage,
+        -10000,
+      ),
+      'a document in another currency is never added': (
+        [sub, usage, _invoice('chf', 7000).copyWith(currency: 'CHF')],
+        paidUsage,
+        -10000,
+      ),
+      'no invoice: the ledger balance': (const [], const {}, -12345),
+    };
+
+    for (final MapEntry(key: name, value: (invoices, matches, expected)) in cases.entries) {
+      test(name, () {
+        final settlement = settlementOfPeriod('2026-07', 'member-1', invoices, matches, currency: 'EUR');
+        // The phone and the desk.
+        expect(monthBalanceCents(statement.balanceCents, settlement), expected, reason: 'phone and desk');
+        // The bill PDF of the document list.
+        final rows = _rows(buildBillReport(BillDocument(
+          statement: statement,
+          sections: buildBillSections(period: '2026-07', memberId: 'member-1',
+              ledger: const [], pendingEvents: const [], nowPeriod: '2026-08'),
+          currencyCode: 'EUR', workspaceName: 'Test Space',
+          memberName: 'Ana Martin', periodLabel: 'July 2026',
+          strings: _billStrings, locale: 'en', settlement: settlement,
+        )));
+        expect(rows, contains('= Balance | Outstanding | ${_money(expected)}'), reason: 'bill PDF');
+        // The exported statement.
+        final data = statementReportData(
+          _strings,
+          StatementFacts(statement: statement, workspaceName: 'Test Space',
+              memberName: 'Ana Martin', periodLabel: 'July 2026',
+              currencyCode: 'EUR', settlement: settlement),
+          reference: ActiveTaxReference.current,
+        );
+        expect(data['total'], _money(-expected), reason: 'exported statement');
+        // Paid and credited: the same documents on paper as in the balance.
+        if (settlement != null) {
+          final month = monthBalanceOf(settlement);
+          expect(month.remainingCents, -expected);
+          if (month.moved && month.paidCents != 0) {
+            expect(rows, contains('Paid so far | ${_money(month.paidCents)}'));
+            expect(data['paid_so_far'], _money(month.paidCents));
+          }
+          if (month.moved && month.creditedCents != 0) {
+            expect(rows, contains('Credited | ${_money(-month.creditedCents)}'));
+            expect(data['credited'], _money(-month.creditedCents));
+          }
+        }
+      });
+    }
+
+    test('the subscription\'s partial payment and credit print beside the usage that came later', () {
+      final settlement = settlementOfPeriod('2026-07', 'member-1', [sub, usage, _invoice('c', -1000, creditOf: 's')],
+          {...paidUsage, 's': _match('s', 3000, 'under_accepted')}, currency: 'EUR')!;
+      expect(settlement.invoice.id, 'u', reason: 'the latest document is the usage');
+      final month = monthBalanceOf(settlement);
+      expect((month.paidCents, month.creditedCents, month.remainingCents), (5000, 1000, 6000));
+    });
+  });
+
+  // #4959 -- a €100 subscription with €30 matched under a resolution this app does not know (a newer wire value), beside
+  // an unpaid €20 usage: no surface says paid, invents €70 due, or leaves the gap unsaid.
+  group('#4959 -- a document awaiting verification is said on every surface of the month', () {
+    const statement = Statement(
+      period: '2026-07', subscriptionPct: 100, feeCents: 12000,
+      includedHalfDays: 18, openDays: 21, usedHalfDays: 9, extraHalfDays: 0,
+      overageCents: 0, creditsCents: 0, balanceCents: -12345,
+    );
+    final sub = _invoice('s', 10000).copyWith(kind: InvoiceKind.subscription);
+    final usage = _invoice('u', 2000).copyWith(kind: InvoiceKind.usage, issuedAt: DateTime(2026, 8));
+    PeriodSettlement? month(String resolution) => settlementOfPeriod(
+        '2026-07', 'member-1', [sub, usage], {'s': _match('s', 3000, resolution)}, currency: 'EUR');
+    List<String> billRows(PeriodSettlement? settlement) => _rows(buildBillReport(BillDocument(
+      statement: statement,
+      sections: buildBillSections(period: '2026-07', memberId: 'member-1',
+          ledger: const [], pendingEvents: const [], nowPeriod: '2026-08'),
+      currencyCode: 'EUR', workspaceName: 'Test Space',
+      memberName: 'Ana Martin', periodLabel: 'July 2026',
+      strings: _billStrings, locale: 'en', settlement: settlement,
+    )));
+    Map<String, Object?> export(PeriodSettlement? settlement) => statementReportData(
+      _strings,
+      StatementFacts(statement: statement, workspaceName: 'Test Space',
+          memberName: 'Ana Martin', periodLabel: 'July 2026',
+          currencyCode: 'EUR', settlement: settlement),
+      reference: ActiveTaxReference.current,
+    );
+
+    test('a newer wire value: the balance holds what is known, and says what it leaves out', () {
+      final settlement = month('over_split_future');
+      expect(monthCoverageIncomplete(settlement), isTrue);
+      expect(monthBalanceCents(statement.balanceCents, settlement), -2000, reason: 'never -€90: no €70 is invented');
+      final rows = billRows(settlement);
+      expect(rows, contains('= Balance | Awaiting verification | ${_money(-2000)}'));
+      expect(rows, contains('Not in this balance: a document awaiting verification'));
+      expect(rows.where((r) => r.contains('Settled')), isEmpty);
+      expect(export(settlement)['remaining_to_pay'], _strings.awaitingVerification);
+    });
+
+    test('a missing resolution reads as unknown too', () {
+      final settlement = settlementOfPeriod('2026-07', 'member-1', [sub, usage],
+          {'s': _match('s', 3000, 'exact').copyWith(resolution: '')}, currency: 'EUR');
+      expect(monthCoverageIncomplete(settlement), isTrue);
+    });
+
+    test('read again under a known resolution, it recovers without counting anything twice', () {
+      final settlement = month('under_accepted');
+      expect(monthCoverageIncomplete(settlement), isFalse);
+      expect(monthBalanceCents(statement.balanceCents, settlement), -(7000 + 2000));
+      final rows = billRows(settlement);
+      expect(rows, contains('= Balance | Outstanding | ${_money(-9000)}'));
+      expect(rows, contains('Paid so far | ${_money(3000)}'));
+      expect(export(settlement)['remaining_to_pay'], _money(9000));
+    });
+
+    testWidgets('the printed invoice says awaiting verification, never a remainder of €70', (tester) async {
+      final invoice = _invoice('s', 10000);
+      final balance = invoiceBalanceOf(invoice, _match('s', 3000, 'over_split_future'));
+      final text = (await _print(tester, invoice, balance, positioned: false)).replaceAll(RegExp('[  ]'), ' ');
+      expect(text, contains(_en.invoiceStatusUnverified));
+      expect(text, isNot(contains(_money(7000))));
+    });
+  });
+
   group('the printed invoice PDF', () {
     for (final positioned in [false, true]) {
       final engine = positioned ? 'letter-standard layout' : 'built-in sheet';
@@ -284,6 +447,7 @@ const _billStrings = BillPdfStrings(
   adjustmentFallback: '', eventPayment: '', eventExpense: '',
   eventAdjustment: '', balance: 'Balance', settled: 'Settled',
   outstanding: 'Outstanding', paidSoFar: 'Paid so far', credited: 'Credited',
+  unverified: 'Awaiting verification', incomplete: 'Not in this balance: a document awaiting verification',
 );
 
 /// [invoice] printed through the app's own document path, as its text.

@@ -19,8 +19,9 @@ import 'lint_sources.dart';
 
 /// Measured 2026-11-11 on the branch that introduced `showTask` (21); re-measured by #5000 once private widgets and
 /// widget functions are followed too (the 23 more are the forms whose body is a private class of the calling file);
-/// 43 once the resource agenda's sheet is a public panel of the app (#3542).
-const int _formSheetCeiling = 43;
+/// 43 once the resource agenda's sheet is a public panel of the app (#3542); 28 once the money feature's fifteen form
+/// sheets open as tasks (#4795 slice 5).
+const int _formSheetCeiling = 28;
 
 final _call = RegExp(r'\bshowAppSheet\s*(<[^(]*>)?\s*\(');
 final _field = RegExp(
@@ -103,8 +104,9 @@ List<String> formSheetCalls() {
 /// `showTaskSurface`, `showAppFormSheet` and `showScopedFormSheet` (#4910) call outside lib/core/ui, and in
 /// the files that declare a widget such a call builds; each region once.
 /// #5000 -- 14 while only public classes were followed; re-measured once private widgets and widget functions are
-/// followed too (39, less the class directory's three moved to the kit's committing controls).
-const int _rawChoiceCeiling = 36;
+/// followed too (39, less the class directory's three moved to the kit's committing controls); 16 once the money
+/// feature's twenty are the kit's (#4795 slice 5).
+const int _rawChoiceCeiling = 16;
 
 final _taskCall = RegExp(
   r'\b(showTask|showTaskSurface|showAppFormSheet|showScopedFormSheet)\s*(<[^(]*>)?\s*\(',

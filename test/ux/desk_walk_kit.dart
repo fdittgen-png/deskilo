@@ -11,6 +11,7 @@ import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/app/space_rental/space_rental_screen.dart';
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
+import 'package:deskilo/core/demo/data/demo_projects.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_board.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
@@ -63,6 +64,8 @@ import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/vat_declaration_providers.dart';
 import 'package:deskilo/features/plan/domain/accessory.dart';
 import 'package:deskilo/features/profile/domain/rights_request.dart';
+import 'package:deskilo/features/projects/domain/project.dart';
+import 'package:deskilo/features/projects/providers/project_providers.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/screens/period_reservation_rows.dart' show PeriodRow;
 import 'package:deskilo/features/workspace/domain/bi_query.dart';
@@ -361,6 +364,19 @@ Future<void> openWalkPage(
       ),
     );
   }
+  // #5012 -- a project of the Demo's door, so the Sales projects table has a row and one to open.
+  final projects = demoProjects(() => throw StateError('the walk makes no drafts'), () => purchases);
+  await projects('ws-1', 'create', {
+    'id': 'demo-project-1',
+    'title': 'Shop lighting',
+    'category': 'Design',
+    'category_id': 'demo-category-design',
+    'customer': 'demo-customer-lumi',
+    'starts': '2026-11-01',
+    'ends': null,
+    'hours': 20,
+    'budget': '2000',
+  });
   // #3947 — a conversation with a message, for its page.
   final talk = path.startsWith('/conversation/');
   await pumpRoute(
@@ -369,6 +385,7 @@ Future<void> openWalkPage(
     size: size,
     overrides: [
       supplierRepositoryProvider.overrideWithValue(suppliers),
+      projectCommandProvider.overrideWithValue(projects),
       purchaseOrderRepositoryProvider.overrideWithValue(orders),
       purchaseRepositoryProvider.overrideWithValue(purchases),
       purchaseApprovalReadsProvider.overrideWithValue(
@@ -589,6 +606,8 @@ const List<Type> walkRowTypes = [
               RecordsHeader<CustomerQuote>,
               RecordRow<CustomerOrder>,
               RecordsHeader<CustomerOrder>,
+              RecordRow<Project>, // #5012
+              RecordsHeader<Project>,
               RecordRow<FeeBand>,
               RecordsHeader<FeeBand>,
               RecordRow<BookExport>,
@@ -637,6 +656,7 @@ const List<Type> walkTableTypes = [
               RecordsHeader<RentablePlace>, // #4690
               RecordsHeader<CustomerQuote>, // #4795
               RecordsHeader<CustomerOrder>,
+              RecordsHeader<Project>, // #5012
               RecordsHeader<Member>,
               RecordsHeader<FeeBand>,
               RecordsHeader<BookExport>,

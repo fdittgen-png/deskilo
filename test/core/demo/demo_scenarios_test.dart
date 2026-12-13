@@ -21,7 +21,6 @@ import 'package:deskilo/core/data/server_error.dart';
 import 'package:deskilo/core/demo/data/asset_valuation_repository.dart';
 import 'package:deskilo/core/demo/data/bank_statement_demo_seed.dart';
 import 'package:deskilo/core/demo/data/book_period_repository.dart';
-import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/demo/data/demo_availability.dart';
 import 'package:deskilo/core/demo/data/demo_item_groups.dart';
 import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
@@ -78,7 +77,6 @@ import 'package:deskilo/core/demo/seed/demo_purchase_order_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_room_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show demoSessionProducts;
-import 'package:deskilo/core/demo/seed/demo_setup_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_valuation_seed.dart';
 import 'package:deskilo/features/directory/application/availability_search.dart';
@@ -93,7 +91,6 @@ import 'package:deskilo/features/money/domain/asset_valuation.dart';
 import 'package:deskilo/features/money/domain/bank/bank_match.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
-import 'package:deskilo/features/money/domain/book_chart.dart';
 import 'package:deskilo/features/money/domain/counter_book.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
@@ -317,8 +314,8 @@ const _admin = DemoPersona.admin;
 const _member = DemoPersona.member;
 const _kiosk = DemoPersona.kiosk;
 
-_Scenario _state(DemoPersona p, String story, _Check check) =>
-    _Scenario(_Kind.state, p, story, check);
+_Scenario _state(DemoPersona p, String story, _Check check, {String business = demoFirstSpaceId}) =>
+    _Scenario(_Kind.state, p, story, check, business: business);
 _Scenario _action(
   DemoPersona p,
   String story,
@@ -346,6 +343,9 @@ const List<String> _organisation = [
 /// and why. The list only shrinks: an entry whose scenario is back in the head
 /// is removed. A scenario in a business outside the organisation fails.
 const Map<WorkspaceFeature, String> _elsewhere = {
+  WorkspaceFeature.foreignCurrencyPurchases:
+      'a bill in another currency than the business keeps its books in: Zurich (francs) holds a licence billed in '
+          'euros; the head is single-currency, so its analyses never mix currencies (#4819)',
   WorkspaceFeature.mtdSubmission:
       "the United Kingdom's tax submission: on in the London house (GB) only, "
           'off in the head and the other houses',
@@ -1062,13 +1062,14 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
   ),
   WorkspaceFeature.foreignCurrencyPurchases: _state(
     _owner,
-    'a licence billed in Swiss francs waits with its rate',
+    'a licence billed in euros waits in Zurich with its rate',
     (w) async =>
-        (await w.purchasing.purchases.fetchExchangeRate(
-          'ws-1',
-          'demo-bill-licence-chf',
+        (await w.house(DemoSpaceKey.zurich).stores.buying.purchases.fetchExchangeRate(
+          demoZurichSpaceId,
+          'ch-bill-abroad',
         ))?.currency ==
-        'CHF',
+        'EUR',
+    business: demoZurichSpaceId,
   ),
   // #3307 — the orders the space sent its suppliers, one received.
   WorkspaceFeature.purchaseOrders: _state(
@@ -2676,68 +2677,32 @@ void main() {
     }
   });
 
-  // #3031 — the demo's books read the licence billed in francs at its
-  // recorded rate once approved: 480.00 CHF × 1.0657 = 511.54 EUR.
-  test('the approved CHF licence posts in euros at its rate', () async {
+  // #3031, #4819 -- Zurich's books read its licence billed in euros at its
+  // recorded rate once approved: 480.00 EUR × 0.9383 = 450.38 CHF.
+  test('the approved euro licence posts in francs at its rate', () async {
     final f = DemoFixture.build();
-    final purchasing = seedDemoPurchasing(f.seededAt, money: f.money);
-    await purchasing.purchases.decideBill(
-      'ws-1',
-      'demo-bill-licence-chf',
+    final zurich = f.stores.at(DemoSpaceKey.zurich);
+    await zurich.buying.purchases.decideBill(
+      demoZurichSpaceId,
+      'ch-bill-abroad',
       1,
       approve: true,
       reason: '',
-      requestId: 'r-chf',
+      requestId: 'r-eur',
     );
-    final profile = demoBookProfile(f.seededAt);
-    final books = FakeBookProfileRepository(
-      money: f.money,
-      purchases: purchasing.purchases,
-    );
-    for (final (role, code, type) in [
-      (BookRole.expenses, '606', AccountType.expense),
-      (BookRole.suppliers, '401', AccountType.liability),
-    ]) {
-      books
-        ..accounts.add(
-          BookAccount(
-            id: 'acc-$code',
-            workspaceId: 'ws-1',
-            issuerSiteId: profile.issuerSiteId,
-            code: code,
-            name: code,
-            type: type,
-            isPosting: true,
-            origin: AccountOrigin.manual,
-            revision: 1,
-          ),
-        )
-        ..mappings.add(
-          BookMapping(
-            id: role.wire,
-            workspaceId: 'ws-1',
-            issuerSiteId: profile.issuerSiteId,
-            role: role,
-            accountId: 'acc-$code',
-            effectiveFrom: DateTime(2020),
-            revision: 1,
-          ),
-        );
-    }
-    final set = await books.fetchPostings(
-      'ws-1',
+    final profile = (await zurich.books.fetchBookProfiles(demoZurichSpaceId)).first;
+    final set = await zurich.books.fetchPostings(
+      demoZurichSpaceId,
       profile.issuerSiteId,
       f.seededAt.subtract(const Duration(days: 60)),
       f.seededAt,
     );
     final bill = set.postings.singleWhere(
-      (p) =>
-          p.documentId == 'demo-bill-licence-chf' &&
-          p.kind == PostingKind.supplierBill,
+      (p) => p.documentId == 'ch-bill-abroad' && p.kind == PostingKind.supplierBill,
     );
     expect(
       bill.lines.map((l) => (l.debit.currency, l.credit.minor)).toList(),
-      [('EUR', 0), ('EUR', 51154)],
+      [('CHF', 0), ('CHF', 45038)],
     );
   });
 }

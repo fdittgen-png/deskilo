@@ -54,6 +54,8 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_reminder: "A session you booked starts soon.",
     session_place_offered: "A place is being held for you.",
     session_called_off: "A session you booked was called off.",
+    // #3636 -- a booked session moved with its people by the planner.
+    session_moved: "A session you booked has moved.",
     update: "You have an update.",
   },
   fr: {
@@ -67,6 +69,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_reminder: "Une séance réservée commence bientôt.",
     session_place_offered: "Une place vous est réservée.",
     session_called_off: "Une séance que vous aviez réservée est annulée.",
+    session_moved: "Une séance que vous aviez réservée a été déplacée.",
     update: "Vous avez du nouveau.",
   },
   de: {
@@ -80,6 +83,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_reminder: "Eine gebuchte Einheit beginnt bald.",
     session_place_offered: "Ein Platz wird für Sie freigehalten.",
     session_called_off: "Eine gebuchte Einheit wurde abgesagt.",
+    session_moved: "Eine gebuchte Einheit wurde verlegt.",
     update: "Es gibt etwas Neues für Sie.",
   },
   es: {
@@ -93,6 +97,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_reminder: "Una sesión que reservó empieza pronto.",
     session_place_offered: "Le estamos guardando una plaza.",
     session_called_off: "Una sesión que reservó se ha cancelado.",
+    session_moved: "Una sesión que reservó ha cambiado de hora o de lugar.",
     update: "Tiene una novedad.",
   },
   it: {
@@ -106,6 +111,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     session_reminder: "Una sessione prenotata inizia a breve.",
     session_place_offered: "Le teniamo un posto.",
     session_called_off: "Una sessione prenotata è stata annullata.",
+    session_moved: "Una sessione prenotata è stata spostata.",
     update: "Ha una novità.",
   },
 };
@@ -123,6 +129,7 @@ export const SESSION_KINDS = new Set([
   "session_reminder",
   "session_place_offered",
   "session_called_off",
+  "session_moved",
 ]);
 
 /** What a session delivery's push reached, as the database reconciles it:

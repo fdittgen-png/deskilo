@@ -21,6 +21,8 @@ begin
     'items',coalesce((select jsonb_agg(item order by starts_at,id) from (
       select s.starts_at,s.id,jsonb_build_object('id',s.id,'workspace',s.workspace_id,'name',w.name,'service',v.name,
         'teacher',case when p_workspace is not null or p.public_consent then p.display_name end,
+        'service_id',v.id,'level',nullif(btrim(v.level),''),'time_zone',w.timezone,
+        'practitioner',case when p_workspace is not null or p.public_consent then p.id end,
         'start',s.starts_at,'end',s.ends_at,'capacity',s.capacity,'price',s.offered_price_minor,'currency',s.currency,
         'left',greatest(0,s.capacity-(select count(*) from public.session_bookings b where b.session_id=s.id and b.state in ('booked','held','offered'))),
         'booking',mine.id,'deadline',mine.cancel_deadline,'state',mine.state,

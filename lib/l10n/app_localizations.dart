@@ -5923,12 +5923,6 @@ abstract class AppLocalizations {
   /// #2580 BI report editor
   ///
   /// In en, this message translates to:
-  /// **'Choose a figure'**
-  String get biEditorChooseFigure;
-
-  /// #2580 BI report editor
-  ///
-  /// In en, this message translates to:
   /// **'Close the editor'**
   String get biEditorClose;
 
@@ -8297,6 +8291,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Accessory supplements'**
   String get billAccessorySupplements;
+
+  /// Bill balance: a document of the month was matched under a resolution the app does not know, so the balance leaves out what it owes (#4959)
+  ///
+  /// In en, this message translates to:
+  /// **'One document of this month awaits verification: what it still owes is not in this balance.'**
+  String get billBalanceIncomplete;
 
   /// Bill card title when the covering document is a credit note (#508)
   ///
@@ -11105,6 +11105,12 @@ abstract class AppLocalizations {
   /// **'Classes and courses: yoga, dance, music, art.'**
   String get businessKindDescStudio;
 
+  /// #3713 the kind confirmation was refused whole: the features moved meanwhile, nothing saved
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved: the features changed since you opened this. Look at the choice again and confirm it.'**
+  String get businessKindFlagsMoved;
+
   /// #4619 the kind sheet: switching off hides, never deletes
   ///
   /// In en, this message translates to:
@@ -12765,6 +12771,12 @@ abstract class AppLocalizations {
   /// **'You withdrew this payment. Select the invoices again to pay them.'**
   String get claimRefusedWithdrawn;
 
+  /// #3634 the action saving a booked class as a calendar file for the person's own calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my calendar'**
+  String get classAddToCalendar;
+
   /// #5000 Label of the row of choices that sets who sees a published class (hidden, members only, all accounts).
   ///
   /// In en, this message translates to:
@@ -12789,11 +12801,35 @@ abstract class AppLocalizations {
   /// **'All Deskilo accounts'**
   String get classAudienceRegistered;
 
+  /// #3634 the title of the confirmation once a class is booked.
+  ///
+  /// In en, this message translates to:
+  /// **'You are booked'**
+  String get classBookedTitle;
+
+  /// #3634 under a booked class's time: the times are in the business's time zone, named (an IANA name such as Europe/Paris).
+  ///
+  /// In en, this message translates to:
+  /// **'Times in the business\'s time zone ({zone})'**
+  String classBookedZone(String zone);
+
   /// #4993 the class directory when no class is coming.
   ///
   /// In en, this message translates to:
   /// **'No upcoming classes here.'**
   String get classDirectoryEmpty;
+
+  /// #3634 a class filter chip once a value is chosen: the filter's name and the chosen value.
+  ///
+  /// In en, this message translates to:
+  /// **'{filter}: {value}'**
+  String classFilterChosen(String filter, String value);
+
+  /// #3634 the class list when no class matches the chosen filters.
+  ///
+  /// In en, this message translates to:
+  /// **'No class matches these filters.'**
+  String get classFilterNone;
 
   /// #4993 the hint under the business switch: public access needs both consents, and where the teacher gives theirs.
   ///
@@ -16530,7 +16566,7 @@ abstract class AppLocalizations {
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
   ///
   /// In en, this message translates to:
-  /// **'To connect this board, scan its QR code.'**
+  /// **'The typed code only tells which board this is. To connect it, scan the QR code on the board\'s screen with the camera above: hold the board\'s BOOT button for 3 seconds to show it.'**
   String get devicePairingScanToConnect;
 
   /// #4473 Settings › Devices: a board is the seat display of one place
@@ -16602,7 +16638,7 @@ abstract class AppLocalizations {
   /// #4906 Settings › Devices: a scanned board that connects over USB through the app on its computer (being built); no code is given
   ///
   /// In en, this message translates to:
-  /// **'This board connects over USB, through the app on the computer it is plugged into. That connection is being built: no connection code is given until then, since the board could not use one.'**
+  /// **'This board has no Wi-Fi: it reaches your business through a computer. Plug it into a computer where DesKilo is open and, on that computer, press Connect through this computer under Boards on this computer in Devices. Then connect it here as any board.'**
   String get devicePairingUsbHost;
 
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
@@ -20325,6 +20361,12 @@ abstract class AppLocalizations {
   /// **'A session you booked was called off'**
   String get eventSessionCalledOff;
 
+  /// #3636 the account entry: a session the person booked moved with its people (its new time follows)
+  ///
+  /// In en, this message translates to:
+  /// **'A session you booked has moved: your place stays yours'**
+  String get eventSessionMoved;
+
   /// #3639 after a called-off session: what paid for it comes back
   ///
   /// In en, this message translates to:
@@ -20630,6 +20672,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Session called off'**
   String get eventTypeSessionCalledOff;
+
+  /// #3636 the type of an account entry: a booked session moved
+  ///
+  /// In en, this message translates to:
+  /// **'Session moved'**
+  String get eventTypeSessionMoved;
 
   /// #3639 the type of an account entry
   ///
@@ -33846,6 +33894,12 @@ abstract class AppLocalizations {
   /// **'Remind'**
   String get invoicingActionRemind;
 
+  /// Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice awaits verification: what it still owes is not in these amounts.} other{{count} invoices await verification: what they still owe is not in these amounts.}}'**
+  String invoicingAwaitingVerification(int count);
+
   /// #3587 To do without entries
   ///
   /// In en, this message translates to:
@@ -43473,6 +43527,12 @@ abstract class AppLocalizations {
   /// **'Amount'**
   String get moneyAmountLabel;
 
+  /// Member's open-invoices summary: invoices whose payment was matched under a resolution the app does not know (#4959)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice awaits verification: what it still owes is not in the amount due.} other{{count} invoices await verification: what they still owe is not in the amount due.}}'**
+  String moneyAwaitingVerification(int count);
+
   /// Statement line for the plan's monthly fee
   ///
   /// In en, this message translates to:
@@ -46021,6 +46081,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Overview'**
   String get overviewTitle;
+
+  /// #4935 the Overview's heading over what is happening in the house today
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get overviewToday;
+
+  /// #4935 the link in the Today's bookings card that opens the calendar on today
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get overviewTodayAll;
+
+  /// #4935 the Overview card listing the rest of today's reservations
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s bookings'**
+  String get overviewTodayBookings;
+
+  /// #4935 the Today's bookings card when no booking is left today
+  ///
+  /// In en, this message translates to:
+  /// **'No more bookings today.'**
+  String get overviewTodayNoBookings;
+
+  /// #4935 a booking whose member's name is not known to the reader
+  ///
+  /// In en, this message translates to:
+  /// **'A member'**
+  String get overviewTodaySomeone;
 
   /// #2583 the workspace overview
   ///
@@ -50605,23 +50695,11 @@ abstract class AppLocalizations {
   /// **'+ {kind}'**
   String projectsAddKind(String kind);
 
-  /// Button that leaves the open project and shows the list of all projects.
-  ///
-  /// In en, this message translates to:
-  /// **'All projects'**
-  String get projectsAll;
-
   /// Shown under a project amount field whose value is not a positive amount with up to two decimals.
   ///
   /// In en, this message translates to:
   /// **'Use a positive amount with up to two decimals'**
   String get projectsAmount;
-
-  /// Projects button on the calendar and the quotes list; opens the freelance projects.
-  ///
-  /// In en, this message translates to:
-  /// **'Projects'**
-  String get projectsButton;
 
   /// A project whose category text, kept from before, names none of the service categories.
   ///
@@ -50665,6 +50743,12 @@ abstract class AppLocalizations {
   /// **'Select a supplier'**
   String get projectsChooseSupplier;
 
+  /// Column of the projects table: the project's start and end.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get projectsColPeriod;
+
   /// Shown above the projects when the customers or suppliers could not be read.
   ///
   /// In en, this message translates to:
@@ -50694,6 +50778,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit project'**
   String get projectsEditProject;
+
+  /// Shown in the projects table when the business has no project.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects yet.'**
+  String get projectsEmpty;
 
   /// Line under a project's last-day field: the field is optional and a duration wins over it.
   ///
@@ -50804,6 +50894,12 @@ abstract class AppLocalizations {
   /// **'Work type'**
   String get projectsFieldWorkType;
 
+  /// Shown on a project's page when the project it names is not among the business's projects.
+  ///
+  /// In en, this message translates to:
+  /// **'This project no longer exists.'**
+  String get projectsGone;
+
   /// Line under an open project's title: its customer, category and period.
   ///
   /// In en, this message translates to:
@@ -50814,6 +50910,12 @@ abstract class AppLocalizations {
     String starts,
     String ends,
   );
+
+  /// Button of a project that puts its open recorded time and sales into one invoice draft and opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice time and sales'**
+  String get projectsInvoice;
 
   /// Kind of project entry: a scheduled event.
   ///
@@ -50867,6 +50969,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log as billable time'**
   String get projectsLogTime;
+
+  /// Entry of the Sales menu that opens the freelance projects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get projectsMenu;
 
   /// Button that opens the editor of a new project.
   ///
@@ -54612,6 +54720,36 @@ abstract class AppLocalizations {
   /// **'Goods cannot be sold or taken back here: the goods ledger is off, or there is no place to take them from or put them back.'**
   String get refusalCounterGoods;
 
+  /// #4970 refusal of a payment of an invoice at the till
+  ///
+  /// In en, this message translates to:
+  /// **'The amount is more than what is still due on this invoice. Nothing was taken.'**
+  String get refusalCounterInvoiceAboveDue;
+
+  /// #4970 refusal of a payment of an invoice at the till
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice is cancelled, or settled by another invoice. Nothing was taken.'**
+  String get refusalCounterInvoiceClosed;
+
+  /// #4970 refusal of a payment of an invoice at the till
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice is in another currency than the till\'s. Nothing was taken.'**
+  String get refusalCounterInvoiceCurrency;
+
+  /// #4970 refusal of a payment of an invoice at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is due on this invoice any more. Nothing was taken.'**
+  String get refusalCounterInvoiceNothingDue;
+
+  /// #4970 refusal of a payment of an invoice at the till
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice is not one of this business. Nothing was taken.'**
+  String get refusalCounterInvoiceOther;
+
   /// #4185 refusal
   ///
   /// In en, this message translates to:
@@ -54792,6 +54930,18 @@ abstract class AppLocalizations {
   /// **'Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.'**
   String get refusalSessionBookedChangeWaits;
 
+  /// #3636 a refusal of the planner: a class taken off the timetable cannot move with its people
+  ///
+  /// In en, this message translates to:
+  /// **'A class taken off the timetable cannot move with the people booked: keep it or cancel it for them.'**
+  String get refusalSessionBookedMoveRemoved;
+
+  /// #3636 a refusal of the planner: an answer for a booked class this server does not know
+  ///
+  /// In en, this message translates to:
+  /// **'A booked class is kept, moved or cancelled: choose one of the three.'**
+  String get refusalSessionBookedUnknown;
+
   /// #3632 a session booking refused
   ///
   /// In en, this message translates to:
@@ -54959,6 +55109,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The attendance of this session is closed.'**
   String get refusalSessionRosterClosed;
+
+  /// #3635 refusal DKO14 marked_absent: the person checks in from the app over a place staff marked as not come
+  ///
+  /// In en, this message translates to:
+  /// **'Staff marked you as not come to this session: ask them to check you in.'**
+  String get refusalSessionRosterMarkedAbsent;
 
   /// #3635 refusal DKO14 no_booking
   ///
@@ -60738,6 +60894,54 @@ abstract class AppLocalizations {
   /// **'Back to the draft'**
   String get sessionPlannerBackToDraft;
 
+  /// #3636 the planner: after Publish, the booked dates cancelled for their people
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled for the people booked, each paid back what their place cost:'**
+  String get sessionPlannerBookedCalledOffBody;
+
+  /// #3636 the planner: the booked class is cancelled for its people, who are paid back and told
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel it for the people booked'**
+  String get sessionPlannerBookedCancel;
+
+  /// #3636 the planner: the booked class stays as it was
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the class as it was'**
+  String get sessionPlannerBookedKeep;
+
+  /// #3636 the planner: the booked class follows the change, its people keep their place and are told
+  ///
+  /// In en, this message translates to:
+  /// **'Move it with the people booked'**
+  String get sessionPlannerBookedMove;
+
+  /// #3636 the planner: after Publish, the booked dates moved with their people
+  ///
+  /// In en, this message translates to:
+  /// **'Moved with the people booked, who keep their place:'**
+  String get sessionPlannerBookedMovedBody;
+
+  /// #3636 the planner: after Publish, with the session notices off, the people moved or called off were not told
+  ///
+  /// In en, this message translates to:
+  /// **'Members are not notified: notices are off.'**
+  String get sessionPlannerBookedNotNotified;
+
+  /// #3636 the planner: the question a change to a booked class asks
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody booked this class. What becomes of them?'**
+  String get sessionPlannerBookedQuestion;
+
+  /// #3636 the planner: after Publish, the title of what became of the booked classes
+  ///
+  /// In en, this message translates to:
+  /// **'The booked classes'**
+  String get sessionPlannerBookedTitle;
+
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
@@ -61486,6 +61690,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo'**
   String get sessionRosterUndo;
+
+  /// #3635 the roster: the person was checked in at the door with their badge
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in at the door'**
+  String get sessionRosterViaDoor;
+
+  /// #3635 the roster: the person checked themselves in from the app
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in from the app'**
+  String get sessionRosterViaMe;
 
   /// #3630 the rooms and practitioners editors: sessionSaveFailed
   ///
@@ -69189,6 +69405,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A document you may not see'**
   String get stockChainUnavailable;
+
+  /// #4795 slice 4: a column of the cycle count history: how exact the counts were
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get stockColAccuracy;
+
+  /// #4795 slice 4: a column of the movements table: why a movement was a loss, empty for other movements
+  ///
+  /// In en, this message translates to:
+  /// **'Loss'**
+  String get stockColCause;
+
+  /// #4795 slice 4: a column of the counts table: what was counted against what the ledger held (a noun)
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get stockColCount;
+
+  /// #4795 slice 4: a column of the expiry table: how many days until or since the goods expire
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry'**
+  String get stockColExpires;
+
+  /// #4795 slice 4: a column of a stock table: the goods a load or a line holds
+  ///
+  /// In en, this message translates to:
+  /// **'Goods'**
+  String get stockColGoods;
+
+  /// #4795 slice 4: a column of the handling units table: the code of the label on the unit
+  ///
+  /// In en, this message translates to:
+  /// **'Label'**
+  String get stockColLabel;
+
+  /// #4795 slice 4: a column of the cycle count history: when an item at a place was last counted
+  ///
+  /// In en, this message translates to:
+  /// **'Last counted'**
+  String get stockColLastCounted;
+
+  /// #4795 slice 4: a column of the transfers table: the day the goods were loaded
+  ///
+  /// In en, this message translates to:
+  /// **'Loaded'**
+  String get stockColLoaded;
+
+  /// #4795 slice 4: a column of the expiry table: the lot code or the tag of a piece
+  ///
+  /// In en, this message translates to:
+  /// **'Lot or piece'**
+  String get stockColLot;
+
+  /// #4795 slice 4: a column of the cycle count plans table: what a plan counts, how often and when next
+  ///
+  /// In en, this message translates to:
+  /// **'What and when'**
+  String get stockColPlan;
+
+  /// #4795 slice 4: a column of the transfers table: from which place to which place the goods go
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get stockColRoute;
+
+  /// #4795 slice 4: a column of the item groups table: the settings a group carries
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get stockColSettings;
+
+  /// #4795 slice 4: a column of a stock table: the state of a load, a count or a task
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get stockColState;
+
+  /// #4795 slice 4: a column of the stock on hand table: the place that holds the goods and their lot
+  ///
+  /// In en, this message translates to:
+  /// **'Place and lot'**
+  String get stockColWhere;
 
   /// #4161 the cost per unit of a movement
   ///
@@ -78075,6 +78375,12 @@ abstract class AppLocalizations {
   /// **'{number} · {date}'**
   String tillDayItem(String number, String date);
 
+  /// #4795 slice 8: a figure tile of the day close page: the business day closed most recently, its report number below it
+  ///
+  /// In en, this message translates to:
+  /// **'Last closed day'**
+  String get tillDayLastClose;
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
@@ -79999,6 +80305,12 @@ abstract class AppLocalizations {
   /// **'reconciling a card payment'**
   String get tillOpReconcileTender;
 
+  /// #4970 the counter operation of a country registry: taking the payment of an invoice at the till
+  ///
+  /// In en, this message translates to:
+  /// **'taking the payment of an invoice'**
+  String get tillOpSettleInvoice;
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -80010,6 +80322,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Take cash'**
   String get tillPayCash;
+
+  /// #4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money
+  ///
+  /// In en, this message translates to:
+  /// **'That is more than what is still due ({due}).'**
+  String tillPayInvoiceAboveDue(String due);
+
+  /// #4970 the till: a customer pays an invoice already issued
+  ///
+  /// In en, this message translates to:
+  /// **'Type the amount paid.'**
+  String get tillPayInvoiceAmountBad;
+
+  /// #4970 the till: a customer pays an invoice already issued
+  ///
+  /// In en, this message translates to:
+  /// **'At most what is still due; the rest stays due.'**
+  String get tillPayInvoiceAmountHelper;
+
+  /// #4970 the till: a customer pays an invoice already issued
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the invoice.'**
+  String get tillPayInvoiceChoose;
+
+  /// #4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money. {number} is a reference: the receipt or invoice number as issued
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {number}. Still due: {due}.'**
+  String tillPayInvoiceDone(String number, String due);
+
+  /// #4970 the till: a customer pays an invoice already issued
+  ///
+  /// In en, this message translates to:
+  /// **'The customer pays an invoice already issued. It is no new sale: the invoice is settled by what is paid, the rest stays due.'**
+  String get tillPayInvoiceIntro;
+
+  /// #4970 the till: a customer pays an invoice already issued
+  ///
+  /// In en, this message translates to:
+  /// **'No invoice is still due.'**
+  String get tillPayInvoiceNone;
+
+  /// #4970 the till: a customer pays an invoice already issued
+  ///
+  /// In en, this message translates to:
+  /// **'Pay an invoice'**
+  String get tillPayInvoiceOpen;
+
+  /// #4970 the till: a customer pays an invoice already issued. {number} is a reference: the receipt or invoice number as issued
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {number}. The invoice is paid.'**
+  String tillPayInvoicePaid(String number);
+
+  /// #4970 the till: a customer pays an invoice already issued. {due} arrives formatted as money. {number} is a reference: the receipt or invoice number as issued
+  ///
+  /// In en, this message translates to:
+  /// **'{number} · {customer} · {due} due'**
+  String tillPayInvoiceRow(String number, String customer, String due);
+
+  /// #4970 the till: a customer pays an invoice already issued
+  ///
+  /// In en, this message translates to:
+  /// **'Take the payment'**
+  String get tillPayInvoiceStart;
+
+  /// #4970 the till: a customer pays an invoice already issued
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get tillPayInvoiceTender;
+
+  /// #4970 the till: a customer pays an invoice already issued. {number} is a reference: the receipt or invoice number as issued
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {number}. The payment waits for its validation.'**
+  String tillPayInvoiceWaits(String number);
 
   /// #4436 the till: a piece scanned a second time into the same basket
   ///

@@ -49,7 +49,10 @@ if [ "$EVENT" = "pull_request" ]; then
   fi
 fi
 
+# QUALITY_SCOPE: the quality workflow's run scope (`full` unless a queue run
+# on train/* or check/* was scoped); unset in every other caller.
 dart run "$TOOL" --event "$EVENT" --changes "$OUT/changes.nul" --repo "$REPO" \
+  --scope "${QUALITY_SCOPE:-full}" \
   ${flags[@]+"${flags[@]}"} --out "$OUT/classification.txt"
 
 # The verdict file is what every consumer reads: one line per discipline,

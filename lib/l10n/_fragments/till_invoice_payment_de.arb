@@ -1,0 +1,22 @@
+{
+  "@@locale": "de",
+  "tillPayInvoiceOpen": "Rechnung bezahlen",
+  "tillPayInvoiceIntro": "Der Kunde bezahlt eine bereits ausgestellte Rechnung. Das ist kein neuer Verkauf: Die Rechnung wird um den gezahlten Betrag beglichen, der Rest bleibt offen.",
+  "tillPayInvoiceNone": "Keine Rechnung ist mehr offen.",
+  "tillPayInvoiceRow": "{number} · {customer} · {due} offen",
+  "tillPayInvoiceAmountHelper": "Höchstens der offene Betrag; der Rest bleibt offen.",
+  "tillPayInvoiceTender": "Bezahlt mit",
+  "tillPayInvoiceStart": "Zahlung annehmen",
+  "tillPayInvoiceDone": "Beleg {number}. Noch offen: {due}.",
+  "tillPayInvoicePaid": "Beleg {number}. Die Rechnung ist bezahlt.",
+  "tillPayInvoiceWaits": "Beleg {number}. Die Zahlung wartet auf ihre Freigabe.",
+  "tillPayInvoiceAmountBad": "Geben Sie den gezahlten Betrag ein.",
+  "tillPayInvoiceAboveDue": "Das ist mehr als der offene Betrag ({due}).",
+  "tillPayInvoiceChoose": "Wählen Sie die Rechnung.",
+  "refusalCounterInvoiceNothingDue": "Auf dieser Rechnung ist nichts mehr offen. Nichts wurde angenommen.",
+  "refusalCounterInvoiceAboveDue": "Der Betrag ist höher als der offene Betrag dieser Rechnung. Nichts wurde angenommen.",
+  "refusalCounterInvoiceOther": "Diese Rechnung gehört nicht zu diesem Unternehmen. Nichts wurde angenommen.",
+  "refusalCounterInvoiceClosed": "Diese Rechnung ist storniert oder durch eine andere beglichen. Nichts wurde angenommen.",
+  "refusalCounterInvoiceCurrency": "Diese Rechnung ist in einer anderen Währung als die Kasse. Nichts wurde angenommen.",
+  "tillOpSettleInvoice": "Zahlung einer Rechnung annehmen"
+}

@@ -21,7 +21,12 @@ begin
   select * into v_s from public.sessions s where s.workspace_id = p_n.workspace_id and s.id = p_n.session_id;
   select * into v_b from public.session_bookings b where b.workspace_id = p_n.workspace_id and b.id = p_n.booking_id;
   if p_n.kind = 'session_called_off' then
-    if v_s.state <> 'cancelled' then return 'superseded'; end if;
+    if v_s.state <> 'cancelled' and v_b.state <> 'cancelled' then return 'superseded'; end if;
+  elsif p_n.kind = 'session_moved' then
+    if v_b.state = 'cancelled' or v_s.state <> 'scheduled' or p_n.occasion <> 'r' || v_s.revision then
+      return 'superseded';
+    end if;
+    if v_s.starts_at <= now() then return 'lapsed'; end if;
   elsif p_n.kind = 'session_place_offered' then
     if v_b.state <> 'offered' or v_b.offered_until <= now() or v_s.state <> 'scheduled' then return 'superseded'; end if;
   elsif p_n.kind = 'session_booked' then

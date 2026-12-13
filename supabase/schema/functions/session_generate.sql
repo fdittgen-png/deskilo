@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.session_generate(p_entry_id uuid, p_until date)
+CREATE OR REPLACE FUNCTION public.session_generate(p_entry_id uuid, p_until date, p_booked text DEFAULT 'keep'::text)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -27,6 +27,8 @@ declare
   v_changed int := 0;
   v_cancelled int := 0;
   v_affected uuid[] := array[]::uuid[];
+  v_moved uuid[] := array[]::uuid[];
+  v_called_off uuid[] := array[]::uuid[];
   v_detail text;
   v_start date;
   v_skipped jsonb := '[]'::jsonb;
@@ -68,9 +70,17 @@ begin
 
         if v_closed or x.kind = 'cancelled' then
           if s.id is not null and s.state = 'scheduled' then
-            if v_booked then
+            if v_booked and p_booked = 'keep' then
               v_affected := v_affected || s.id;
+            elsif v_booked and p_booked = 'move' then
+              raise exception 'a class taken off the timetable cannot move with the people who booked it'
+                    using errcode = 'DKO06', detail = 'booked_move_removed', hint = v_day::text;
             else
+              -- #3636 cancel: the people booked are let go, paid back and told; the session goes as it would unbooked
+              if v_booked then
+                perform public.session_booked_call_off(s);
+                v_called_off := v_called_off || s.id;
+              end if;
               update public.sessions set state = 'cancelled',
                      state_reason = case when v_closed then 'closed' else 'exception' end
                where id = s.id;
@@ -100,16 +110,27 @@ begin
                  or s.service_id is distinct from e.service_id or s.capacity is distinct from e.capacity
                  or s.buffer_before_minutes is distinct from e.buffer_before_minutes
                  or s.buffer_after_minutes is distinct from e.buffer_after_minutes or s.state <> 'scheduled' then
-                if v_booked then
+                if v_booked and p_booked = 'keep' then
                   v_affected := v_affected || s.id;
                 else
+                  -- #3636 cancel: the people booked are let go first; the session then follows the change without them
+                  if v_booked and p_booked = 'cancel' then
+                    perform public.session_booked_call_off(s);
+                    v_called_off := v_called_off || s.id;
+                  end if;
                   update public.sessions
                      set service_id = e.service_id, practitioner_id = v_practitioner, room_id = v_room,
                          starts_at = w.instant, ends_at = w.instant + make_interval(mins => e.duration_minutes),
                          buffer_before_minutes = e.buffer_before_minutes, buffer_after_minutes = e.buffer_after_minutes,
                          capacity = e.capacity, state = 'scheduled', state_reason = null, entry_revision = e.revision,
                          wall_note = w.note, revision = revision + 1
-                   where id = s.id;
+                   where id = s.id
+                  returning * into s;
+                  -- #3636 move: the people booked keep their place and are told of the session as it now stands
+                  if v_booked and p_booked = 'move' then
+                    perform public.session_booked_moved(s);
+                    v_moved := v_moved || s.id;
+                  end if;
                   v_changed := v_changed + 1;
                 end if;
               end if;
@@ -135,14 +156,22 @@ begin
        and t.state = 'scheduled' and not (t.recurrence_date = any (v_seen))
   loop
     if exists (select 1 from public.session_bookings b where b.session_id = s.id and b.state <> 'cancelled') then
-      v_affected := v_affected || s.id;
-    else
-      update public.sessions set state = 'cancelled', state_reason = 'entry_changed' where id = s.id;
-      v_cancelled := v_cancelled + 1;
+      if p_booked = 'keep' then
+        v_affected := v_affected || s.id;
+        continue;
+      elsif p_booked = 'move' then
+        raise exception 'a class taken off the timetable cannot move with the people who booked it'
+              using errcode = 'DKO06', detail = 'booked_move_removed', hint = s.recurrence_date::text;
+      end if;
+      perform public.session_booked_call_off(s);
+      v_called_off := v_called_off || s.id;
     end if;
+    update public.sessions set state = 'cancelled', state_reason = 'entry_changed' where id = s.id;
+    v_cancelled := v_cancelled + 1;
   end loop;
 
   return jsonb_build_object('made', v_made, 'changed', v_changed, 'cancelled', v_cancelled,
-                            'affected', to_jsonb(v_affected), 'skipped', v_skipped);
+                            'affected', to_jsonb(v_affected), 'skipped', v_skipped,
+                            'moved', to_jsonb(v_moved), 'called_off', to_jsonb(v_called_off));
 end;
 $function$

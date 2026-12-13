@@ -1689,10 +1689,6 @@
   "@biEditorChangeFigure": {
     "description": "#2580 BI report editor"
   },
-  "biEditorChooseFigure": "Choisir un indicateur",
-  "@biEditorChooseFigure": {
-    "description": "#2580 BI report editor"
-  },
   "biEditorClose": "Fermer l’éditeur",
   "@biEditorClose": {
     "description": "#2580 BI report editor"
@@ -3008,6 +3004,10 @@
   "biViewsMine": "Mes vues",
   "biViewsTeam": "Vues de l’équipe",
   "billAccessorySupplements": "Suppléments d'accessoires",
+  "billBalanceIncomplete": "Un document du mois est en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ce solde.",
+  "@billBalanceIncomplete": {
+    "description": "Bill balance: a document of the month was matched under a resolution the app does not know, so the balance leaves out what it owes (#4959)"
+  },
   "billCreditNoteCard": "Avoir {number}",
   "@billCreditNoteCard": {
     "description": "Bill card title when the covering document is a credit note (#508)",
@@ -3871,6 +3871,10 @@
   "businessKindDescService": "Toute autre entreprise qui vend ses services.",
   "businessKindDescShop": "Des marchandises achetées, tenues en stock et vendues : une épicerie, une boulangerie, une boucherie, un fleuriste ou une supérette.",
   "businessKindDescStudio": "Cours et ateliers : yoga, danse, musique, art.",
+  "businessKindFlagsMoved": "Rien n’a été enregistré : les fonctions ont changé depuis que vous avez ouvert ceci. Revoyez le choix et confirmez-le.",
+  "@businessKindFlagsMoved": {
+    "description": "#3713 the kind confirmation was refused whole: the features moved meanwhile, nothing saved"
+  },
   "businessKindHidesNeverDeletes": "Désactiver une fonction la masque ; rien n'est supprimé, et la réactiver la montre telle qu'elle était.",
   "businessKindKeepPlaces": "{floors, plural, one{Garder la réservation de places : {floors} étage et ses réservations restent tels quels} other{Garder la réservation de places : les {floors} étages et leurs réservations restent tels quels}}",
   "businessKindMoreTitle": "C’est aussi… (facultatif)",
@@ -4527,11 +4531,16 @@
   "claimRefusedRequestChanged": "Ce paiement a déjà été envoyé sous une autre forme. Vérifiez les paiements déclarés, puis réessayez.",
   "claimRefusedStandaloneInMonthly": "Une facture sans mois se règle seule, séparément des factures mensuelles. Rien n'a été débité.",
   "claimRefusedWithdrawn": "Vous avez retiré ce paiement. Sélectionnez à nouveau les factures pour les payer.",
+  "classAddToCalendar": "Ajouter à mon agenda",
   "classAudienceLabel": "Visible pour",
   "classAudienceMembers": "Adhérents uniquement",
   "classAudienceOff": "Masqué",
   "classAudienceRegistered": "Tous les comptes Deskilo",
+  "classBookedTitle": "Votre place est réservée",
+  "classBookedZone": "Heures dans le fuseau horaire de l’établissement ({zone})",
   "classDirectoryEmpty": "Aucun cours à venir.",
+  "classFilterChosen": "{filter} : {value}",
+  "classFilterNone": "Aucun cours ne correspond à ces filtres.",
   "classNeedsConsent": "Accès public soumis à l’accord de l’espace et de l’enseignant dans Mon espace → Découvrir → Cours.",
   "classPublishInMe": "Publier dans Mon espace",
   "classRequiresPass": "Pass valide requis",
@@ -5970,7 +5979,7 @@
   "devicePairingRevokeBody": "Cet appareil ne sera plus relié à l'entreprise. Pour l'utiliser à nouveau, reliez-le avec un nouveau code.",
   "devicePairingRevokePendingBody": "Ce terminal garde un paiement non réglé : {amount}, ticket {receipt}, depuis {since}. Une fois retiré, il n'interroge plus Deskilo à ce sujet : vérifiez ce ticket à la caisse. Le retirer quand même ?",
   "devicePairingScanHint": "Présentez le code QR du terminal à la caméra. Pour l'afficher, maintenez le bouton BOOT du terminal 3 secondes.",
-  "devicePairingScanToConnect": "Pour relier cet appareil, scannez son code QR.",
+  "devicePairingScanToConnect": "Le code saisi indique seulement de quel terminal il s'agit. Pour le relier, scannez le code QR affiché sur l'écran du terminal avec la caméra ci-dessus : maintenez le bouton BOOT du terminal 3 secondes pour l'afficher.",
   "devicePairingSeatNoPlace": "Afficheur de place : aucune place choisie",
   "devicePairingSeatOf": "Afficheur de place : {place}",
   "devicePairingStatusPaired": "Connecté",
@@ -5982,7 +5991,7 @@
   "devicePairingTitle": "Appareils",
   "devicePairingType": "Saisir le code",
   "devicePairingTypeHelper": "Les 10 caractères à côté du code QR du terminal, par exemple 3DNGP-UN9CG.",
-  "devicePairingUsbHost": "Ce terminal se connecte en USB, par l'application de l'ordinateur auquel il est branché. Cette connexion est en préparation : aucun code de connexion n'est donné d'ici là, puisque le terminal ne pourrait pas l'utiliser.",
+  "devicePairingUsbHost": "Ce terminal n'a pas de Wi-Fi : il joint votre entreprise par un ordinateur. Branchez-le sur un ordinateur où DesKilo est ouvert et, sur cet ordinateur, touchez Connecter par cet ordinateur sous Terminaux sur cet ordinateur dans Appareils. Reliez-le ensuite ici comme tout terminal.",
   "devicePairingWithdraw": "Retirer le code",
   "devicePairingWrongFingerprint": "L'empreinte ne correspond pas à cet appareil.",
   "devicesColBoard": "Carte",
@@ -7617,6 +7626,7 @@
   "eventServiceChargeTitle": "{name} ×{quantity} — {amount}",
   "eventSessionBooked": "Votre place à cette séance est réservée",
   "eventSessionCalledOff": "Une séance que vous avez réservée est annulée",
+  "eventSessionMoved": "Une séance que vous avez réservée a été déplacée : votre place reste la vôtre",
   "eventSessionPaidBack": "ce qui l’a payée vous est rendu",
   "eventSessionPlaceOffered": "Une place de la liste d’attente vous est gardée : réservez-la pour la garder",
   "eventSessionReminder": "Une séance que vous avez réservée commence bientôt",
@@ -7698,6 +7708,7 @@
   "eventTypeServiceCharge": "Service",
   "eventTypeSessionBooked": "Séance réservée",
   "eventTypeSessionCalledOff": "Séance annulée",
+  "eventTypeSessionMoved": "Séance déplacée",
   "eventTypeSessionPlaceOffered": "Place depuis la liste d’attente",
   "eventTypeSessionReminder": "Rappel de séance",
   "eventTypeSettlementReview": "Versement à vérifier",
@@ -12312,6 +12323,15 @@
   "@invoicingActionRemind": {
     "description": "#3587 a customer line's action: share a reminder"
   },
+  "invoicingAwaitingVerification": "{count, plural, one{{count} facture en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ces montants.} other{{count} factures en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans ces montants.}}",
+  "@invoicingAwaitingVerification": {
+    "description": "Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invoicingCaughtUp": "Tout est à jour.",
   "@invoicingCaughtUp": {
     "description": "#3587 To do without entries"
@@ -15664,6 +15684,15 @@
   "mfaVerify": "Vérifier",
   "mfaWrong": "Ce code n'a pas été accepté. Essayez le code actuel.",
   "moneyAmountLabel": "Montant",
+  "moneyAwaitingVerification": "{count, plural, one{{count} facture en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans le montant dû.} other{{count} factures en attente de vérification : ce qu’il reste à payer dessus n’est pas compris dans le montant dû.}}",
+  "@moneyAwaitingVerification": {
+    "description": "Member's open-invoices summary: invoices whose payment was matched under a resolution the app does not know (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "moneyBaseFee": "Abonnement de base",
   "moneyCredits": "Paiements et crédits",
   "moneyCurrencyUnavailable": "Devise indisponible",
@@ -16384,6 +16413,11 @@
     }
   },
   "overviewTitle": "Vue d'ensemble",
+  "overviewToday": "Aujourd'hui",
+  "overviewTodayAll": "Toutes",
+  "overviewTodayBookings": "Réservations du jour",
+  "overviewTodayNoBookings": "Plus de réservations aujourd'hui.",
+  "overviewTodaySomeone": "Un membre",
   "overviewUnavailable": "Non disponible",
   "overviewUnpinTile": "Désépingler {title}",
   "@overviewUnpinTile": {
@@ -17879,9 +17913,7 @@
   },
   "profilesTitle": "Profils",
   "projectsAddKind": "+ {kind}",
-  "projectsAll": "Tous les projets",
   "projectsAmount": "Utilisez un montant positif avec au plus deux décimales",
-  "projectsButton": "Projets",
   "projectsCategoryNotListed": "{category} · pas une catégorie",
   "projectsChangeRefused": "Impossible de confirmer les modifications. Vérifiez les dates, les droits et les tarifs, puis actualisez.",
   "projectsChooseCategory": "Sélectionnez une catégorie",
@@ -17889,11 +17921,13 @@
   "projectsChooseProject": "Sélectionnez un projet",
   "projectsChooseStart": "Choisir l’heure de début",
   "projectsChooseSupplier": "Sélectionnez un fournisseur",
+  "projectsColPeriod": "Période",
   "projectsContactsPartial": "Certains contacts n’ont pas pu être chargés.",
   "projectsCreateBothDrafts": "Créer les deux brouillons",
   "projectsCreateDraft": "Créer le brouillon",
   "projectsDraftUnavailable": "Brouillon indisponible. Vérifiez les factures émises.",
   "projectsEditProject": "Modifier le projet",
+  "projectsEmpty": "Aucun projet pour l’instant.",
   "projectsEndHelper": "Facultatif : une durée indiquée est prioritaire.",
   "projectsEntriesOutside": "{count, plural, one{{count} entrée tombe en dehors des nouvelles dates} other{{count} entrées tombent en dehors des nouvelles dates}} : déplacez-les d’abord.",
   "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nVente nette {sale} · Coût brut {cost}",
@@ -17911,7 +17945,9 @@
   "projectsFieldSellHourly": "Net client / h",
   "projectsFieldSupplier": "Fournisseur · Deskilo ou externe",
   "projectsFieldWorkType": "Type de travail",
+  "projectsGone": "Ce projet n’existe plus.",
   "projectsHeaderLine": "{customer} · {category} · {starts} → {ends}",
+  "projectsInvoice": "Facturer le temps et les ventes",
   "projectsKindEvent": "Événement",
   "projectsKindPartner": "Partenaire",
   "projectsKindProject": "Projet",
@@ -17920,6 +17956,7 @@
   "projectsKindTime": "Temps",
   "projectsListLine": "{category} · {customer} · {starts} → {ends}",
   "projectsLogTime": "Saisir comme temps facturable",
+  "projectsMenu": "Projets",
   "projectsNew": "Nouveau projet",
   "projectsNoValue": "—",
   "projectsOpenEnd": "…",
@@ -19222,6 +19259,11 @@
   "refusalCounterDayOpen": "La journée de cette caisse est déjà clôturée : elle sera ouverte à nouveau demain.",
   "refusalCounterEssentials": "Il manque quelque chose à ce ticket ou ce n'est pas acceptable : rien n'a été numéroté et rien n'a été encaissé.",
   "refusalCounterGoods": "Les marchandises ne peuvent pas être vendues ou reprises ici : le registre des marchandises est désactivé, ou il n'y a pas de lieu d'où les prendre ou où les remettre.",
+  "refusalCounterInvoiceAboveDue": "Le montant dépasse ce qui reste dû sur cette facture. Rien n'a été encaissé.",
+  "refusalCounterInvoiceClosed": "Cette facture est annulée ou réglée par une autre facture. Rien n'a été encaissé.",
+  "refusalCounterInvoiceCurrency": "Cette facture est dans une autre devise que celle de la caisse. Rien n'a été encaissé.",
+  "refusalCounterInvoiceNothingDue": "Plus rien n'est dû sur cette facture. Rien n'a été encaissé.",
+  "refusalCounterInvoiceOther": "Cette facture n'est pas de cette entreprise. Rien n'a été encaissé.",
   "refusalCounterNotOpen": "Ce ticket n'est plus un brouillon ouvert, ou un ticket a déjà été émis pour la même vente.",
   "refusalCounterOfflineConflict": "Une vente envoyée par la caisse sous ce numéro a déjà été reçue avec un autre contenu. Rien n'a été enregistré de nouveau ; consultez la liste des ventes hors ligne.",
   "@refusalCounterOfflineConflict": {
@@ -19304,6 +19346,8 @@
   "refusalSessionAppointmentCapacity": "Un rendez-vous est pour une seule personne.",
   "refusalSessionAppointmentNotTimetabled": "Un rendez-vous ne se met pas à l'emploi du temps : il se prend dans le temps libre de l'intervenant.",
   "refusalSessionBookedChangeWaits": "Les séances réservées restent telles quelles pour l'instant : les déplacer ou les annuler viendra avec les messages aux personnes inscrites.",
+  "refusalSessionBookedMoveRemoved": "Un cours retiré du planning ne peut pas être déplacé avec les personnes inscrites : gardez-le ou annulez-le pour elles.",
+  "refusalSessionBookedUnknown": "Un cours réservé est gardé, déplacé ou annulé : choisissez l’une des trois réponses.",
   "refusalSessionBookingClash": "Cette personne est réservée dans une autre séance à cette heure.",
   "@refusalSessionBookingClash": {
     "description": "#3632 a session booking refused"
@@ -19368,6 +19412,7 @@
   "refusalSessionRoomTaken": "La salle est déjà prise à ce moment-là.",
   "refusalSessionRosterBadgeUnknown": "Ce badge n'est pas reconnu.",
   "refusalSessionRosterClosed": "Les présences de cette séance sont closes.",
+  "refusalSessionRosterMarkedAbsent": "L'équipe vous a noté absent à cette séance : demandez-lui de vous pointer.",
   "refusalSessionRosterNoBooking": "Aucune place n'est réservée dans une séance ouverte en ce moment.",
   "refusalSessionRosterNotBooked": "Cette personne n'a pas de place réservée dans cette séance.",
   "refusalSessionRosterNotFromMe": "Le pointage depuis l'app n'est pas ouvert pour cette séance.",
@@ -22241,6 +22286,14 @@
   "sessionPlannerAddToDraft": "Ajouter au brouillon",
   "sessionPlannerAllColumns": "Tous",
   "sessionPlannerBackToDraft": "Retour au brouillon",
+  "sessionPlannerBookedCalledOffBody": "Annulés pour les personnes inscrites, chacune remboursée de ce que sa place a coûté :",
+  "sessionPlannerBookedCancel": "L’annuler pour les personnes inscrites",
+  "sessionPlannerBookedKeep": "Garder le cours tel quel",
+  "sessionPlannerBookedMove": "Le déplacer avec les personnes inscrites",
+  "sessionPlannerBookedMovedBody": "Déplacés avec les personnes inscrites, qui gardent leur place :",
+  "sessionPlannerBookedNotNotified": "Les membres ne sont pas prévenus : les avis sont désactivés.",
+  "sessionPlannerBookedQuestion": "Quelqu’un a réservé ce cours. Que devient sa réservation ?",
+  "sessionPlannerBookedTitle": "Les cours réservés",
   "sessionPlannerCancelDate": "Annuler cette date",
   "sessionPlannerCancelled": "Annulée",
   "sessionPlannerChangeCancelled": "{service} du {date} : annulé",
@@ -22374,6 +22427,8 @@
   "sessionRosterStateNoShow": "N'est pas venu",
   "sessionRosterTitle": "Liste d'appel",
   "sessionRosterUndo": "Annuler",
+  "sessionRosterViaDoor": "Pointé à l'accueil",
+  "sessionRosterViaMe": "Pointé depuis l'app",
   "sessionSaveFailed": "L'enregistrement a échoué.",
   "sessionSubscriptionCancelledFrom": "Résilié à partir du {date}",
   "@sessionSubscriptionCancelledFrom": {
@@ -24927,6 +24982,20 @@
   "stockChainTookPiece": "Pièce {tag}",
   "stockChainTruncated": "Seuls les premiers mouvements sont affichés.",
   "stockChainUnavailable": "Un document que vous ne pouvez pas consulter",
+  "stockColAccuracy": "Exactitude",
+  "stockColCause": "Perte",
+  "stockColCount": "Comptage",
+  "stockColExpires": "Péremption",
+  "stockColGoods": "Marchandises",
+  "stockColLabel": "Étiquette",
+  "stockColLastCounted": "Dernier comptage",
+  "stockColLoaded": "Chargé le",
+  "stockColLot": "Lot ou pièce",
+  "stockColPlan": "Quoi et quand",
+  "stockColRoute": "Trajet",
+  "stockColSettings": "Réglages",
+  "stockColState": "État",
+  "stockColWhere": "Emplacement et lot",
   "stockCostLabel": "Coût par unité",
   "stockCostNotShown": "Coût non affiché",
   "stockCostUnknown": "Coût non enregistré",
@@ -28138,6 +28207,7 @@
   "tillDayDifferences": "Écart total des tiroirs : {amount}",
   "tillDayHelp": "Réunit les sessions fermées des caisses en un rapport numéroté. Chaque caisse doit d'abord être fermée.",
   "tillDayItem": "{number} · {date}",
+  "tillDayLastClose": "Dernière journée clôturée",
   "tillDayNone": "Aucune journée n'est encore clôturée.",
   "tillDayOpen": "Clôturer la journée",
   "tillDayPaidIn": "Espèces entrées : {amount}",
@@ -28778,8 +28848,22 @@
   "tillOpExportFiscal": "export des données fiscales",
   "tillOpIssueReceipt": "émission d'un ticket",
   "tillOpReconcileTender": "rapprochement d'un paiement par carte",
+  "tillOpSettleInvoice": "encaissement d'une facture",
   "tillOpSignFiscal": "signature d'un ticket fiscal",
   "tillPayCash": "Encaisser en espèces",
+  "tillPayInvoiceAboveDue": "C'est plus que ce qui reste dû ({due}).",
+  "tillPayInvoiceAmountBad": "Saisissez le montant payé.",
+  "tillPayInvoiceAmountHelper": "Au plus ce qui reste dû ; le reste reste dû.",
+  "tillPayInvoiceChoose": "Choisissez la facture.",
+  "tillPayInvoiceDone": "Ticket {number}. Reste dû : {due}.",
+  "tillPayInvoiceIntro": "Le client paie une facture déjà émise. Ce n'est pas une nouvelle vente : la facture est réglée de ce qui est payé, le reste reste dû.",
+  "tillPayInvoiceNone": "Aucune facture n'est encore due.",
+  "tillPayInvoiceOpen": "Payer une facture",
+  "tillPayInvoicePaid": "Ticket {number}. La facture est payée.",
+  "tillPayInvoiceRow": "{number} · {customer} · {due} dû",
+  "tillPayInvoiceStart": "Encaisser",
+  "tillPayInvoiceTender": "Payé par",
+  "tillPayInvoiceWaits": "Ticket {number}. Le paiement attend sa validation.",
   "tillPieceTwice": "La pièce {code} est déjà dans le panier.",
   "@tillPieceTwice": {
     "description": "#4436 the till: a piece scanned a second time into the same basket",

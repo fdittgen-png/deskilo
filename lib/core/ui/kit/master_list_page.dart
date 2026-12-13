@@ -46,16 +46,24 @@ class MasterListPage extends StatelessWidget {
     required this.title,
     required this.table,
     this.intro,
+    this.introKey,
     this.create,
     this.actions = const [],
+    this.bottom,
     super.key,
   });
 
   final String title;
 
+  /// Below the title: the tabs of a list that has several (`AppTabBar.bottom`).
+  final PreferredSizeWidget? bottom;
+
   /// The list: a `RecordsTable`, or what stands in for it while the business is not known yet.
   final Widget table;
   final String? intro;
+
+  /// The sentence's own key, where a test or the recorder reads it.
+  final Key? introKey;
   final ListNew? create;
   final List<Widget> actions;
 
@@ -68,6 +76,7 @@ class MasterListPage extends StatelessWidget {
         if (create case final c?) pageBarAction(key: c.key, label: c.label, onPressed: c.onPressed),
         ...actions,
       ],
+      bottom: bottom,
     ),
     body: Padding(
       padding: AppSpacing.gutterAll,
@@ -79,7 +88,7 @@ class MasterListPage extends StatelessWidget {
               alignment: AlignmentDirectional.centerStart,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: MasterListMetrics.introMaxWidth),
-                child: Text(words),
+                child: Text(words, key: introKey),
               ),
             ),
             const FormGap(),
