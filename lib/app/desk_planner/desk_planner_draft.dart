@@ -8,7 +8,7 @@
 // #4837 -- with no change in the draft, the panel says how many classes are published on the days shown, and apart from it
 // that the draft holds no change: a published week never reads as an empty one, and an empty draft never as a published one.
 //
-// #3636 (1167) -- a change that touches a class somebody booked asks, under its words, what becomes of the people booked.
+// #3636 (1168) -- a change that touches a class somebody booked asks, under its words, what becomes of the people booked.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

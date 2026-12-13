@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #3636 (1167, studio S7): what a published change does to a class somebody booked. Each change of the draft carries its
+-- #3636 (1168, studio S7): what a published change does to a class somebody booked. Each change of the draft carries its
 -- answer (`booked`): keep, move with the change, or cancel. Move and cancel are refused while the session notices are off,
 -- and an answer other than the three is refused when the draft is saved. A publication refused at a later change applies
 -- nothing: nobody is cancelled, told or paid back. Published: a cancelled date lets every person booked go, gives back

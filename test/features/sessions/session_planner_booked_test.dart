@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3636 (studio S7, 1167) -- the booked class's question. A change of the draft carries its answer for the booked classes
+// #3636 (studio S7, 1168) -- the booked class's question. A change of the draft carries its answer for the booked classes
 // it touches (keep, move, cancel) as the server's draft holds it and back; the publication's answer names the classes
 // moved and called off; the command keeps the answer on its change; the Demo's drafts move or cancel only what the
 // answer says, refuse a removed class that would move (applying nothing), and answer a retry after a lost answer with
@@ -116,7 +116,7 @@ void main() {
     expect(bookedAnswersFor(keep), BookedAnswer.values);
   });
 
-  test('the server\'s answer names the classes moved and called off; one before 1167 names none', () {
+  test('the server\'s answer names the classes moved and called off; one before 1168 names none', () {
     final published = PlanPublished.fromJson(const {
       'applied': [
         {'position': 1},

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3636 (studio S7, 1167) -- the booked class asks its question. A change of the draft that touches a class somebody
+// #3636 (studio S7, 1168) -- the booked class asks its question. A change of the draft that touches a class somebody
 // booked carries what becomes of them: kept as it was, moved with the change (the people keep their place and are told),
 // or cancelled (the people are let go, paid back and told). The answer is kept on that change in the draft and sent at
 // Publish, all or none. A change that takes the class off the timetable is kept or cancelled, never moved. Moving and

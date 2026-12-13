@@ -4,7 +4,7 @@
 // so they keep their old time, room and practitioner. Each is named by its service, its day and its time on the
 // business's clock, in the order they start; the owner changes them one by one if they should move too.
 //
-// #3636 (1167) -- and the booked dates it moved with their people, and those it cancelled for them: each person was told
+// #3636 (1168) -- and the booked dates it moved with their people, and those it cancelled for them: each person was told
 // once, and what paid for a cancelled place came back.
 import 'package:flutter/material.dart';
 

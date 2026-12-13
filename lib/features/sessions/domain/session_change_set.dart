@@ -56,7 +56,7 @@ final class DateRestaffed extends DateChange {
   Map<String, Object?> toPayload() => {'kind': 'restaffed', 'practitioner_id': practitionerId, 'room_id': roomId};
 }
 
-/// #3636 -- what becomes of the booked classes a change touches (1167): kept as they were, moved with the change (the
+/// #3636 -- what becomes of the booked classes a change touches (1168): kept as they were, moved with the change (the
 /// people keep their place and are told), or cancelled (the people are let go, paid back and told).
 enum BookedAnswer {
   keep('keep'),
@@ -201,12 +201,12 @@ class PublishRefusal {
 typedef KeptSession = ({String sessionId, DateTime startsAt, String serviceId});
 
 /// What a publication did: how many changes it applied, and the booked sessions it kept as they were, moved with their
-/// people and called off for them (1167), each in the order they start.
+/// people and called off for them (1168), each in the order they start.
 @immutable
 class PlanPublished {
   const PlanPublished({required this.applied, this.kept = const [], this.moved = const [], this.calledOff = const []});
 
-  /// session_change_set_publish's answer; a server before 1167 names no moved or called-off session.
+  /// session_change_set_publish's answer; a server before 1168 names no moved or called-off session.
   factory PlanPublished.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'session_change_set_publish');
     List<KeptSession> listed(String key) => [

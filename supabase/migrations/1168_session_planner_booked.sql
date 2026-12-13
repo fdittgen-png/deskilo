@@ -367,6 +367,7 @@ begin
   end if;
 end;
 $fn$;
+revoke execute on function public.session_change_item_check(jsonb, int) from public, anon, authenticated;
 
 -- The draft applied whole or not at all, once per request; each change sends what becomes of the booked sessions it
 -- touches. The answer names the changes applied, the booked sessions kept as they were, those moved with their people
@@ -458,6 +459,7 @@ begin
   return v_outcome;
 end;
 $fn$;
+revoke execute on function public.session_change_set_publish(uuid, uuid, int, uuid) from public, anon;
 
 -- The sessions [p_ids] named in a publication's answer: each once, with its start and its service, as they start.
 create or replace function public.session_publish_list(p_ids uuid[])
@@ -469,10 +471,10 @@ $fn$;
 revoke execute on function public.session_publish_list(uuid[]) from public, anon, authenticated;
 
 -- ── 6. the job judges and sends a move ──────────────────────────────────────────────────────────────────────────────
--- restates 1166
 -- Why [p_n] must not be sent now, or null to send it: read just before the send, from the state as it is. A booking
 -- called off for its person (the session off, or the session going on without them) is told; a move is told while the
 -- session still stands as that revision.
+-- restates 1166
 create or replace function public.session_notice_drop_reason(p_n public.session_notices)
 returns text language plpgsql stable security definer set search_path = public as $fn$
 declare
@@ -516,6 +518,7 @@ begin
   return null;
 end;
 $fn$;
+revoke execute on function public.session_notice_drop_reason(public.session_notices) from public, anon, authenticated;
 
 -- The minute's work: answers reconciled, retries judged again and sent, missing reminders queued, due notices judged
 -- again and sent (an account entry and a push delivery each). At most [p_limit] of each per run.
@@ -610,5 +613,6 @@ begin
                             'sent', v_sent, 'dropped', v_dropped);
 end;
 $fn$;
+revoke execute on function public.session_notices_dispatch(int) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1167);
+select public.set_deskilo_schema_version(1168);
