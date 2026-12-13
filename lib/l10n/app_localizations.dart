@@ -15615,6 +15615,60 @@ abstract class AppLocalizations {
   /// **'Or start with an example'**
   String get demoExamplesTitle;
 
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Bakery counter'**
+  String get demoNameBakeryCounter;
+
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Boardroom'**
+  String get demoNameBoardroom;
+
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'First floor'**
+  String get demoNameFirstFloor;
+
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Front counter'**
+  String get demoNameFrontCounter;
+
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Ground floor'**
+  String get demoNameGroundFloor;
+
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Main room'**
+  String get demoNameMainRoom;
+
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Market stall'**
+  String get demoNameMarketStall;
+
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Parking'**
+  String get demoNameParking;
+
+  /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Window desk'**
+  String get demoNameWindowDesk;
+
   /// #4831 the demo cannot load because a new build was published since the page was opened.
   ///
   /// In en, this message translates to:

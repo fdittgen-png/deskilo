@@ -9947,6 +9947,33 @@ class AppLocalizationsEs extends AppLocalizations {
   String get demoExamplesTitle => 'O empiece con un ejemplo';
 
   @override
+  String get demoNameBakeryCounter => 'Mostrador de panadería';
+
+  @override
+  String get demoNameBoardroom => 'Sala de juntas';
+
+  @override
+  String get demoNameFirstFloor => 'Primera planta';
+
+  @override
+  String get demoNameFrontCounter => 'Mostrador';
+
+  @override
+  String get demoNameGroundFloor => 'Planta baja';
+
+  @override
+  String get demoNameMainRoom => 'Sala principal';
+
+  @override
+  String get demoNameMarketStall => 'Puesto de mercado';
+
+  @override
+  String get demoNameParking => 'Aparcamiento';
+
+  @override
+  String get demoNameWindowDesk => 'Puesto junto a la ventana';
+
+  @override
   String get demoNewVersion =>
       'Se ha publicado una nueva versión de DesKilo desde que se abrió esta página. Recargue la página para abrir la demo.';
 

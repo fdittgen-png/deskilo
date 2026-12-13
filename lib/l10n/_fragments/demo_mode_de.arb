@@ -7,5 +7,41 @@
   "featureDemoModeDesc": "Ein erfundener Bereich, den jede Person vom Anmeldebildschirm aus öffnen kann, mit eigenen Personen, Buchungen und Rechnungen. Nichts davon erreicht einen echten Bereich oder verlässt das Gerät, und ein Konto ist nicht nötig. Aus: das Angebot erscheint nicht.",
   "@featureDemoModeDesc": {
     "description": "#1380 the demo workspace: featureDemoModeDesc"
+  },
+  "demoNameGroundFloor": "Erdgeschoss",
+  "@demoNameGroundFloor": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameFirstFloor": "Erster Stock",
+  "@demoNameFirstFloor": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameParking": "Parkplätze",
+  "@demoNameParking": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameWindowDesk": "Fensterplatz",
+  "@demoNameWindowDesk": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameMainRoom": "Hauptraum",
+  "@demoNameMainRoom": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameBoardroom": "Konferenzraum",
+  "@demoNameBoardroom": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameFrontCounter": "Ladentheke",
+  "@demoNameFrontCounter": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameMarketStall": "Marktstand",
+  "@demoNameMarketStall": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameBakeryCounter": "Bäckertheke",
+  "@demoNameBakeryCounter": {
+    "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
   }
 }

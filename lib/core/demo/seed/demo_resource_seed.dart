@@ -15,6 +15,7 @@ import '../data/floor_plan_repository.dart';
 import '../data/plan_resource_repository.dart';
 import '../data/reservation_repository.dart';
 import '../demo_clock.dart';
+import '../demo_names.dart';
 import 'demo_space_seed.dart';
 
 /// Ids the guides and the bookings below tell stories about.
@@ -44,24 +45,24 @@ void _seedResourceLayout(
 ) {
   const ws = 'ws-1';
   plan.levels.add(
-    const Level(
+    Level(
       id: DemoResources.parkingLevel,
       workspaceId: ws,
-      name: 'Parking',
+      name: DemoNames.of(DemoName.parking), // #4819
       sortOrder: 2,
     ),
   );
-  plan.offices.addAll(const [
+  plan.offices.addAll([
     Office(
       id: 'demo-office-boardroom',
       workspaceId: ws,
       levelId: DemoSpace.firstFloor,
-      name: 'Boardroom',
+      name: DemoNames.of(DemoName.boardroom), // #4819
       color: 5,
       bookableAsWhole: false,
-      rect: GridRect(x: 0, y: 12, w: 14, h: 10),
+      rect: const GridRect(x: 0, y: 12, w: 14, h: 10),
     ),
-    Office(
+    const Office(
       id: 'demo-office-garage',
       workspaceId: ws,
       levelId: DemoResources.parkingLevel,
@@ -88,12 +89,12 @@ void _seedResourceLayout(
       rect: GridRect(x: 2, y: 2, w: 3 * SeatFootprint.length, h: 4),
     ),
   ]);
-  plan.seats.addAll(const [
+  plan.seats.addAll([
     Seat(
       id: DemoResources.boardroom,
       workspaceId: ws,
       deskId: 'demo-desk-boardroom',
-      name: 'Boardroom',
+      name: DemoNames.of(DemoName.boardroom), // #4819
       x: 2,
       y: 14,
       orientation: SeatOrientation.n,
@@ -103,7 +104,7 @@ void _seedResourceLayout(
       capacity: 8,
       slotMinutes: 60,
     ),
-    Seat(
+    const Seat(
       id: DemoResources.slotStandard,
       workspaceId: ws,
       deskId: 'demo-desk-garage',
@@ -117,7 +118,7 @@ void _seedResourceLayout(
       parkingKind: ParkingKind.standard,
       slotMinutes: 1440,
     ),
-    Seat(
+    const Seat(
       id: DemoResources.slotEv,
       workspaceId: ws,
       deskId: 'demo-desk-garage',
@@ -131,7 +132,7 @@ void _seedResourceLayout(
       parkingKind: ParkingKind.ev,
       slotMinutes: 1440,
     ),
-    Seat(
+    const Seat(
       id: DemoResources.slotAccessible,
       workspaceId: ws,
       deskId: 'demo-desk-garage',

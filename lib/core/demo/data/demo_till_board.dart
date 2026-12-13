@@ -8,6 +8,7 @@ import 'package:meta/meta.dart' show visibleForTesting;
 import '../../devices/device_board.dart';
 import '../../devices/device_code.dart';
 import '../../settings/setting_defaults.g.dart';
+import '../demo_names.dart';
 import '../seed/demo_space_seed.dart' show DemoSpace;
 import 'demo_stock_registry.dart';
 
@@ -49,7 +50,7 @@ class DemoTillBoards implements TillBoardPort {
     _boards['demo-board-front'] = TillBoard(
       id: 'demo-board-front',
       tillId: 'demo-till-front',
-      tillName: 'Front counter',
+      tillName: DemoNames.of(DemoName.frontCounter), // #4819
       deviceId: scanned.code.id!,
       profile: scanned.code.profile,
       fingerprint: scanned.code.fingerprint!,
@@ -72,7 +73,7 @@ class DemoTillBoards implements TillBoardPort {
   void _seedTag() => _boards[_priceTagBoardId] = TillBoard(
     id: _priceTagBoardId,
     tillId: 'demo-till-front',
-    tillName: 'Front counter',
+    tillName: DemoNames.of(DemoName.frontCounter), // #4819
     deviceId: '22222222-2222-4222-8222-222222222222',
     profile: BoardProfile.ideaspark,
     fingerprint: 'EF56-AB78',
@@ -88,7 +89,7 @@ class DemoTillBoards implements TillBoardPort {
   void _seedSeat() => _boards[_seatBoardId] = TillBoard(
     id: _seatBoardId,
     tillId: 'demo-till-front',
-    tillName: 'Front counter',
+    tillName: DemoNames.of(DemoName.frontCounter), // #4819
     deviceId: '33333333-3333-4333-8333-333333333333',
     profile: BoardProfile.ideaspark,
     fingerprint: 'CD90-EF12',
