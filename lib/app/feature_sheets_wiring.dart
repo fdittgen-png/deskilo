@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../core/ids/request_id.dart';
 import '../core/navigation/feature_sheets.dart'
     show FeatureSheet, featureSheetsProvider, memberProfileOpenerProvider;
+import '../core/time/business_calendar.dart';
 import '../features/calendar/presentation/widgets/access_sheet.dart';
 import '../features/events/providers/event_providers.dart';
 import '../features/members/presentation/member_profile_link.dart';
@@ -62,6 +63,8 @@ final List<Override> featureSheetsFromApp = [
     FeatureSheet.installationFeatures: (context, ref) => showInstallationFeaturesSheet(context),
   }),
   memberProfileOpenerProvider.overrideWithValue(openMemberProfile),
+  // #4795 -- the business's calendar for any feature, from its captured context (they never import the workspace).
+  businessCalendarProvider.overrideWith((ref) => ref.watch(readyWorkspaceContextProvider)?.calendar),
   // #4619 — the business's floors, read from the plan for the kind sheet (the workspace never imports it).
   placesInUseProvider.overrideWith((ref) async => (await ref.watch(levelsProvider.future)).length),
   // #4171 — what the stock adds to the order pane (money never imports it).

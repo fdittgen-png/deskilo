@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/time/business_calendar.dart';
 import '../../../core/ui/adaptive/window_class.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
@@ -56,7 +57,7 @@ class ProjectButton extends ConsumerWidget {
         events.isEmpty
             ? context.l10n.projectsButton
             : events
-                  .map((e) => '${projectEntryClock(ref.watch(readyWorkspaceContextProvider)?.calendar, e)} ${e.label}')
+                  .map((e) => '${projectEntryClock(ref.watch(businessCalendarProvider), e)} ${e.label}')
                   .join(' · '),
         overflow: TextOverflow.ellipsis,
       ),

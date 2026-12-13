@@ -138,6 +138,14 @@ Future<void> _frames(WidgetTester tester) async {
   }
 }
 
+/// The consent's text is longer than the window: what a test reads at its
+/// end is scrolled to, as a person would.
+Future<void> _scrollTo(WidgetTester tester, Finder target) => tester.scrollUntilVisible(
+  target,
+  300,
+  scrollable: find.descendant(of: find.byKey(const ValueKey('consent-text')), matching: find.byType(Scrollable)),
+);
+
 void main() {
   testWidgets('the consent shows the operator\'s notice and acknowledges '
       'exactly the version the server publishes', (tester) async {
@@ -150,6 +158,7 @@ void main() {
       find.textContaining('Optional — you can use the app without it'),
       findsOneWidget,
     );
+    await _scrollTo(tester, find.textContaining('Version 2026-10-05'));
     expect(find.textContaining('Version 2026-10-05'), findsWidgets);
 
     await tester.tap(find.byKey(const ValueKey('consent-checkbox')));
@@ -164,6 +173,7 @@ void main() {
       'the rights stay reachable without accepting', (tester) async {
     await _pump(tester, accepted: '2026-09-20');
     expect(find.byKey(const ValueKey('consent-text')), findsOneWidget);
+    await _scrollTo(tester, find.byKey(const ValueKey('consent-rights')));
     await tester.tap(find.byKey(const ValueKey('consent-rights')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('privacy-who-can-see')), findsOneWidget);
