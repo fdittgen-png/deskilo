@@ -82,17 +82,17 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
   @override
   void initState() {
     super.initState();
-    final project = widget.projectDraft;
-    if (project != null) {
-      final saved = StandaloneSaved.fromJson(project);
-      _projectBasis = saved;
+    final raw = widget.projectDraft;
+    if (raw != null) {
+      final project = StandaloneProjectDraft.fromJson(raw);
+      _projectBasis = project.saved;
       _doc
-        ..subject = project['customer'] as String
-        ..startDate = DateTime.parse(project['day'] as String)
-        ..endDate = DateTime.tryParse(project['due']?.toString() ?? '')
-        ..replaceLines(saved.lines);
-      _doc.reference.text = project['reference'] as String;
-      _doc.order.text = project['order'] as String;
+        ..subject = project.customer
+        ..startDate = project.day
+        ..endDate = project.due
+        ..replaceLines(project.saved.lines);
+      _doc.reference.text = project.reference;
+      _doc.order.text = project.order;
       return;
     }
     final id = widget.engagementId;

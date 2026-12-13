@@ -317,6 +317,39 @@ class StandaloneSaved {
   final List<StandaloneLine> lines;
 }
 
+/// #5004 -- the draft a project's billing made: the saved draft and the terms it starts from.
+class StandaloneProjectDraft {
+  const StandaloneProjectDraft({
+    required this.saved,
+    required this.customer,
+    required this.day,
+    required this.due,
+    required this.reference,
+    required this.order,
+  });
+
+  factory StandaloneProjectDraft.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'project_work_v1.draft');
+    return StandaloneProjectDraft(
+      saved: StandaloneSaved.fromJson(json),
+      customer: r.string('customer'),
+      day: r.dateTime('day'),
+      due: DateTime.tryParse(r.raw('due')?.toString() ?? ''),
+      reference: r.string('reference'),
+      order: r.string('order'),
+    );
+  }
+
+  final StandaloneSaved saved;
+
+  /// The customer's subject id.
+  final String customer;
+  final DateTime day;
+  final DateTime? due;
+  final String reference;
+  final String order;
+}
+
 /// The invoice an issue made.
 class StandaloneIssued {
   const StandaloneIssued({

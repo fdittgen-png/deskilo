@@ -43,7 +43,7 @@ abstract final class SessionProductSheet {
       product,
       currency: product?.currency ?? currency,
       locale: appFormatOf(context).locale,
-      like: sessionProductLike(ref.read(sessionProductsProvider(workspaceId)).value ?? const []),
+      like: SessionProductRules.like(ref.read(sessionProductsProvider(workspaceId)).value ?? const []), // empty-ok: unread, the fields start empty and the sheet asks
     );
     await showScopedFormSheet(
       context,
@@ -62,17 +62,6 @@ abstract final class SessionProductSheet {
       ),
     );
   }
-}
-
-/// #4803 -- what a new product starts from: the business's own products, or nothing.
-typedef SessionProductLike = ({int? sessions, int? validityDays, int? quota});
-
-/// #4803 -- the sessions and days of the first active pass of [catalogue] (read by name), and the quota of its first active
-/// membership that has one.
-SessionProductLike sessionProductLike(List<SessionProduct> catalogue) {
-  final pass = catalogue.where((p) => p.active && p.kind == SessionProductKind.sessionPass).firstOrNull;
-  final membership = catalogue.where((p) => p.active && p.kind == SessionProductKind.membership && p.quota != null).firstOrNull;
-  return (sessions: pass?.sessions, validityDays: pass?.validityDays, quota: membership?.quota);
 }
 
 /// What the sheet holds while it is open.

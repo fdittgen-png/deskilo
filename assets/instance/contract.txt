@@ -1038,6 +1038,17 @@ constraint financial_command_receipts.financial_command_receipts_workspace_id_ac
 constraint financial_command_receipts.financial_command_receipts_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint financial_command_receipts.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint financial_command_receipts.system_company_present CHECK ((company_id IS NOT NULL))
+constraint freelance_projects.freelance_projects_budget_check CHECK ((budget > (0)::numeric))
+constraint freelance_projects.freelance_projects_category_check CHECK (((length(TRIM(BOTH FROM category)) >= 1) AND (length(TRIM(BOTH FROM category)) <= 60)))
+constraint freelance_projects.freelance_projects_check CHECK ((ends >= starts))
+constraint freelance_projects.freelance_projects_hours_check CHECK ((hours > (0)::numeric))
+constraint freelance_projects.freelance_projects_pkey PRIMARY KEY (id)
+constraint freelance_projects.freelance_projects_title_check CHECK (((length(TRIM(BOTH FROM title)) >= 1) AND (length(TRIM(BOTH FROM title)) <= 90)))
+constraint freelance_projects.freelance_projects_workspace_id_customer_fkey FOREIGN KEY (workspace_id, customer) REFERENCES members(workspace_id, id)
+constraint freelance_projects.freelance_projects_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id)
+constraint freelance_projects.freelance_projects_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint freelance_projects.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint freelance_projects.system_company_present CHECK ((company_id IS NOT NULL))
 constraint goods_deliveries.goods_deliveries_pkey PRIMARY KEY (id)
 constraint goods_deliveries.goods_deliveries_source_kind_check CHECK ((source_kind = ANY (ARRAY['invoice'::text, 'quote'::text, 'order'::text])))
 constraint goods_deliveries.goods_deliveries_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
@@ -2114,6 +2125,23 @@ constraint profiles.profiles_week_start_check CHECK ((week_start = ANY (ARRAY['l
 constraint profiles.profiles_whatsapp_check CHECK (((whatsapp = ''::text) OR (whatsapp ~ '^\+[0-9]{6,19}$'::text)))
 constraint profiles.profiles_whatsapp_typed_check CHECK ((char_length(whatsapp_typed) <= 40))
 constraint profiles.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint project_entries.project_entries_bill_fkey FOREIGN KEY (bill) REFERENCES purchase_documents(id)
+constraint project_entries.project_entries_check CHECK (((kind <> ALL (ARRAY['Partner'::text, 'Purchase'::text])) OR (supplier IS NOT NULL)))
+constraint project_entries.project_entries_check1 CHECK (((kind <> ALL (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NOT NULL)))
+constraint project_entries.project_entries_check2 CHECK (((kind <> ALL (ARRAY['Purchase'::text, 'Time'::text, 'Sale'::text])) OR ((supplier IS NULL) = (cost IS NULL))))
+constraint project_entries.project_entries_check3 CHECK (((kind <> 'Event'::text) OR ((at_time IS NOT NULL) AND (supplier IS NULL))))
+constraint project_entries.project_entries_check4 CHECK (((kind = ANY (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NULL)))
+constraint project_entries.project_entries_check5 CHECK (((kind <> ALL (ARRAY['Partner'::text, 'Event'::text])) OR (cost IS NULL)))
+constraint project_entries.project_entries_cost_check CHECK ((cost > (0)::numeric))
+constraint project_entries.project_entries_invoice_fkey FOREIGN KEY (invoice) REFERENCES standalone_invoice_drafts(id)
+constraint project_entries.project_entries_kind_check CHECK ((kind = ANY (ARRAY['Time'::text, 'Sale'::text, 'Purchase'::text, 'Event'::text, 'Partner'::text])))
+constraint project_entries.project_entries_label_check CHECK (((length(TRIM(BOTH FROM label)) >= 1) AND (length(TRIM(BOTH FROM label)) <= 180)))
+constraint project_entries.project_entries_minutes_check CHECK (((minutes >= 1) AND (minutes <= 525600)))
+constraint project_entries.project_entries_pkey PRIMARY KEY (id)
+constraint project_entries.project_entries_sell_check CHECK ((sell > (0)::numeric))
+constraint project_entries.project_entries_workspace_id_project_fkey FOREIGN KEY (workspace_id, project) REFERENCES freelance_projects(workspace_id, id)
+constraint project_entries.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint project_entries.system_company_present CHECK ((company_id IS NOT NULL))
 constraint provenance_envelopes.provenance_envelopes_pkey PRIMARY KEY (result_kind, result_id)
 constraint provenance_envelopes.provenance_envelopes_result_kind_check CHECK ((result_kind = ANY (ARRAY['invoice'::text, 'book_export'::text, 'file_delivery'::text, 'accounting_delivery'::text, 'transmission'::text, 'invoice_original'::text])))
 constraint provenance_envelopes.provenance_envelopes_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
@@ -5229,6 +5257,7 @@ routine public.profile_postal_block(p profiles, p_workspace_country text, p_lang
 routine public.profile_row_readable(p_subject uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:94cb2c4c6d95
 routine public.profiles_auth_locale() -> trigger | function | definer | volatile | exec:service_role | body:7875a9bd8362
 routine public.profiles_default_workspace_ref() -> trigger | function | definer | volatile | exec:service_role | body:8ca04a9d8556
+routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b5fc8be31f87
 routine public.propose_price_negotiation(p_member_id uuid, p_fee_cents integer, p_overage_fee_cents integer, p_discount_percent numeric, p_note text, p_valid_from date, p_subscription_pct integer, p_items jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:629fe93a2903
 routine public.protect_enrolled_installation() -> trigger | function | invoker | volatile | exec: | body:1bfa66ade934
 routine public.protect_federation_history() -> trigger | function | invoker | volatile | exec: | body:c94e1c8518c3
@@ -6448,6 +6477,7 @@ trigger fee_bands.fee_bands_use_catalogue CREATE TRIGGER fee_bands_use_catalogue
 trigger fee_bands.realtime_deletion_signal CREATE TRIGGER realtime_deletion_signal AFTER DELETE ON public.fee_bands REFERENCING OLD TABLE AS old_rows FOR EACH STATEMENT EXECUTE FUNCTION realtime_deletion_signal()
 trigger fee_bands.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.fee_bands FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger financial_command_receipts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.financial_command_receipts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger freelance_projects.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.freelance_projects FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger goods_deliveries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.goods_deliveries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger goods_delivery_lines.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.goods_delivery_lines FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger goods_delivery_movements.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.goods_delivery_movements FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -6697,6 +6727,7 @@ trigger profiles.profiles_person_preferences CREATE TRIGGER profiles_person_pref
 trigger profiles.public_person_card_on_name CREATE TRIGGER public_person_card_on_name AFTER UPDATE OF display_name ON public.profiles FOR EACH ROW EXECUTE FUNCTION public_person_card_sync()
 trigger profiles.refresh_public_profile CREATE TRIGGER refresh_public_profile AFTER UPDATE OF display_name ON public.profiles FOR EACH ROW EXECUTE FUNCTION refresh_public_profile_cards()
 trigger profiles.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger project_entries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.project_entries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger provenance_envelopes.provenance_envelopes_immutable CREATE TRIGGER provenance_envelopes_immutable BEFORE DELETE OR UPDATE ON public.provenance_envelopes FOR EACH ROW EXECUTE FUNCTION provenance_envelopes_immutable()
 trigger provenance_envelopes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.provenance_envelopes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger provider_payouts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.provider_payouts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
