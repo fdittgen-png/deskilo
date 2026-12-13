@@ -82,7 +82,7 @@ Vuole sapere a cosa serve l'app e che cosa può farci. DesKilo risponde a tre do
 
 [Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-overview) · Esplora Willow Yoga. Seleziona Sam per vedere il calendario personale e poi Willow Yoga per scoprire cosa gestisce il centro.
 
-![](assets/help/images/user-start-what-is.it.b8fa17aa9.jpg)
+![](assets/help/images/user-roles-matrix.it.b8fa17aa9.jpg)
 
 All'interno di uno spazio, ciò che può fare dipende dal suo ruolo. I ruoli si sommano: tutti sono membri, gli altri ruoli si aggiungono a questo.
 

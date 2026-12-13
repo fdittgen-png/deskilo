@@ -82,7 +82,7 @@ Vous voulez savoir à quoi sert l'application et ce que vous pouvez y faire. Des
 
 [Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-overview) · Explorez le studio Willow Yoga. Sélectionnez Sam pour voir son agenda personnel, puis Willow Yoga pour découvrir ce que gère le studio.
 
-![](assets/help/images/user-start-what-is.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-roles-matrix.fr.b8fa17aa9.jpg)
 
 Dans un espace, ce que vous pouvez faire dépend de votre rôle. Les rôles s'additionnent : tout le monde est membre, et les autres viennent en plus.
 
