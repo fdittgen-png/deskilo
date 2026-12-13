@@ -109,7 +109,9 @@ class _DeskFilters {
         (null, l10n.calendarDeskAll),
         for (final e in options.entries) (e.key, e.value),
       ],
-      itemKey: (v) => ValueKey('desk-filter-$name-${v ?? 'all'}'),
+      itemKey: (v) => v == null
+          ? ValueKey('desk-filter-$name-all')
+          : ValueKey('desk-filter-$name-$v'),
       onChanged: onPicked,
     ),
   );
