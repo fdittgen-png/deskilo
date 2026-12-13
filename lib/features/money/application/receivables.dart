@@ -75,6 +75,7 @@ class Receivable {
     this.reminderDueLevel,
     this.paidOn,
     this.regroupedInto = '',
+    this.amountUnknown = false,
   });
 
   /// This invoice with [open] as what is still due on it: the server's
@@ -103,6 +104,7 @@ class Receivable {
     reminderDueLevel: reminderDueLevel,
     paidOn: paidOn,
     regroupedInto: regroupedInto,
+    amountUnknown: amountUnknown,
     openMinor: open,
   );
 
@@ -153,6 +155,10 @@ class Receivable {
 
   /// A match or a write-off waits for its second approval (its quorum).
   final bool awaitingSecondApproval;
+
+  /// #4959 -- its payment was matched under a resolution this app does not know: what it still owes is not known, so
+  /// [openMinor] is held at 0 (nothing is collected or reminded) and every figure that counts it says so.
+  final bool amountUnknown;
 
   /// Reminders are suspended for it.
   final bool onHold;

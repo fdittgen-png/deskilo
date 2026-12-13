@@ -43,6 +43,7 @@ ReportStrings reportStringsOf(
     agreementExtraHalfDay: l10n.agreementExtraHalfDay,
     eventTypePayment: l10n.eventTypePayment,
     paymentsPendingTag: l10n.paymentsPendingTag,
+    awaitingVerification: l10n.invoiceStatusUnverified,
     overage: l10n.billOverage,
     participation: l10n.billParticipation,
     subscription: l10n.billSubscription,

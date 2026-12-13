@@ -76,6 +76,7 @@ InvoicePdfStrings invoicePdfStringsOf(
     paidSoFar: words.billInvoicePaid,
     credited: words.billInvoiceCredited,
     remaining: words.billInvoiceRemaining,
+    awaitingVerification: words.invoiceStatusUnverified,
     // The lines' amount column says the line's total, as the shipped bands do.
     lineAmount: words.reportColTotal,
   );

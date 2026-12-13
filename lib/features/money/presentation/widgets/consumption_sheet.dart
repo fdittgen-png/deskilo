@@ -9,8 +9,9 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/workspace_feature.dart';
@@ -67,9 +68,9 @@ Future<void> showConsumptionSheet(
   );
   var service = services.first;
   var quantity = 1;
-  final submitted = await showAppSheet<bool>(
-    context: context,
-    isScrollControlled: true,
+  final submitted = await showTask<bool>(
+    context,
+    size: TaskSize.standard,
     builder: (context) => Padding(
       padding: EdgeInsets.only(
         left: AppSpacing.xl,
@@ -89,26 +90,17 @@ Future<void> showConsumptionSheet(
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: AppSpacing.md),
-            DropdownButtonFormField<ServiceItem>(
+            AppDropdownField<ServiceItem>(
               // #731 — labels grew a stock suffix; never let them clip.
               key: ValueKey('consumption-sheet-service-$subjectMemberId'),
-              isExpanded: true,
-              initialValue: service,
-              decoration: InputDecoration(
-                labelText: l10n.eventTypeServiceCharge,
-              ),
+              value: service,
+              label: l10n.eventTypeServiceCharge,
               items: [
                 for (final item in services)
-                  DropdownMenuItem(
-                    value: item,
-                    // #731 — an empty shelf cannot be consumed.
-                    enabled: servesQuantity(item, 1),
-                    child: Text(
-                      _serviceLabel(l10n, item, currency.formatMinor(negotiated?.itemPrice('services', item.id) ?? item.priceCents)),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
+                  (item, _serviceLabel(l10n, item, currency.formatMinor(negotiated?.itemPrice('services', item.id) ?? item.priceCents))),
               ],
+              // #731 — an empty shelf cannot be consumed.
+              isEnabled: (item) => servesQuantity(item, 1),
               onChanged: (v) => setSheetState(() => service = v ?? service),
             ),
             const SizedBox(height: AppSpacing.md),

@@ -3008,6 +3008,10 @@
   "biViewsMine": "Mis vistas",
   "biViewsTeam": "Vistas del equipo",
   "billAccessorySupplements": "Suplementos de accesorios",
+  "billBalanceIncomplete": "Un documento de este mes está pendiente de verificación: lo que queda por pagar en él no está incluido en este saldo.",
+  "@billBalanceIncomplete": {
+    "description": "Bill balance: a document of the month was matched under a resolution the app does not know, so the balance leaves out what it owes (#4959)"
+  },
   "billCreditNoteCard": "Nota de crédito {number}",
   "@billCreditNoteCard": {
     "description": "Bill card title when the covering document is a credit note (#508)",
@@ -12312,6 +12316,15 @@
   "@invoicingActionRemind": {
     "description": "#3587 a customer line's action: share a reminder"
   },
+  "invoicingAwaitingVerification": "{count, plural, one{{count} factura pendiente de verificación: lo que queda por pagar no está incluido en estos importes.} other{{count} facturas pendientes de verificación: lo que queda por pagar no está incluido en estos importes.}}",
+  "@invoicingAwaitingVerification": {
+    "description": "Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invoicingCaughtUp": "Todo está al día.",
   "@invoicingCaughtUp": {
     "description": "#3587 To do without entries"
@@ -15664,6 +15677,15 @@
   "mfaVerify": "Verificar",
   "mfaWrong": "Ese código no fue aceptado. Pruebe el actual.",
   "moneyAmountLabel": "Importe",
+  "moneyAwaitingVerification": "{count, plural, one{{count} factura pendiente de verificación: lo que queda por pagar no está incluido en el importe debido.} other{{count} facturas pendientes de verificación: lo que queda por pagar no está incluido en el importe debido.}}",
+  "@moneyAwaitingVerification": {
+    "description": "Member's open-invoices summary: invoices whose payment was matched under a resolution the app does not know (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "moneyBaseFee": "Suscripción base",
   "moneyCredits": "Pagos y créditos",
   "moneyCurrencyUnavailable": "Moneda no disponible",
@@ -28157,6 +28179,7 @@
   "tillDayDifferences": "Diferencia total de los cajones: {amount}",
   "tillDayHelp": "Reúne las sesiones cerradas de las cajas en un informe numerado. Antes debe cerrarse cada caja.",
   "tillDayItem": "{number} · {date}",
+  "tillDayLastClose": "Último día cerrado",
   "tillDayNone": "Todavía no se ha cerrado ningún día.",
   "tillDayOpen": "Cerrar el día",
   "tillDayPaidIn": "Efectivo entrado: {amount}",

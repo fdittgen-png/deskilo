@@ -10,8 +10,9 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/finance_overview.dart';
@@ -37,10 +38,9 @@ Future<void> showInvoiceGroupSheet(
 Future<void> showInvoiceGroupSheetFor(
   BuildContext context,
   List<(FinanceInvoice, InvoiceRef)> items,
-) => showAppSheet<void>(
-  context: context,
-  isScrollControlled: true,
-  showDragHandle: true,
+) => showTask<void>(
+  context,
+  size: TaskSize.standard,
   builder: (_) => _InvoiceGroupSheet(items: items),
 );
 
@@ -95,6 +95,8 @@ class _InvoiceGroupSheetState extends ConsumerState<_InvoiceGroupSheet> {
       _error = refusal == null ? null : invoiceGroupRefusalText(l10n, refusal!);
       if (refusal == null) _name.clear();
     });
+    // #4795 -- written at once: nothing is left to lose when the task closes
+    if (refusal == null) TaskSession.maybeOf(context)?.completed();
   }
 
   /// Whether [g] holds all the invoices (true), some (null) or none.
@@ -160,11 +162,9 @@ class _InvoiceGroupSheetState extends ConsumerState<_InvoiceGroupSheet> {
                 onRetry: () => ref.invalidate(invoiceGroupsProvider),
               ),
             for (final g in groups ?? const <InvoiceGroup>[])
-              CheckboxListTile(
+              AppCheckbox(
                 key: ValueKey('invoice-group-toggle-${g.id}'),
-                contentPadding: EdgeInsets.zero,
-                title: Text(g.name),
-                tristate: true,
+                title: g.name,
                 value: _held(g),
                 onChanged: _busy
                     ? null

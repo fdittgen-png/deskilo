@@ -26,7 +26,11 @@ class AppDropdownField<T> extends StatelessWidget {
     this.details,
     this.itemKey,
     this.help,
+    this.isEnabled,
   });
+
+  /// #4795 -- whether a choice can be chosen now; one that cannot is offered greyed, not hidden.
+  final bool Function(T value)? isEnabled;
 
   /// #4662 -- a help symbol at the end of the field, for a choice the guide explains on its own.
   final Widget? help;
@@ -78,6 +82,7 @@ class AppDropdownField<T> extends StatelessWidget {
         for (final (v, text) in items)
           DropdownMenuItem<T>(
             value: v,
+            enabled: isEnabled?.call(v) ?? true,
             child: switch (describe?.call(v)) {
               final about? when about.isNotEmpty => Column(
                 key: itemKey?.call(v),

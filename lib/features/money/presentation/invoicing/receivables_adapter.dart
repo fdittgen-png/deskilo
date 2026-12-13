@@ -105,6 +105,7 @@ class ReceivablesReader {
       declaredEventId: declaration?.eventId,
       declaredOn: declaration == null ? null : dayOf(declaration.paidOn),
       awaitingCustomerConfirmation: move == InvoiceMove.memberConfirmsPayment,
+      amountUnknown: journey.lifecycle == InvoiceLifecycle.unverified,
       paymentToMatch: move == InvoiceMove.issuerMatchesPayment,
       awaitingSecondApproval:
           move == InvoiceMove.validatorsDecideMatch ||

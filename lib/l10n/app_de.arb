@@ -3008,6 +3008,10 @@
   "biViewsMine": "Meine Ansichten",
   "biViewsTeam": "Team-Ansichten",
   "billAccessorySupplements": "Zubehör-Aufpreise",
+  "billBalanceIncomplete": "Ein Beleg dieses Monats wartet auf Prüfung: Was darauf noch offen ist, ist in diesem Saldo nicht enthalten.",
+  "@billBalanceIncomplete": {
+    "description": "Bill balance: a document of the month was matched under a resolution the app does not know, so the balance leaves out what it owes (#4959)"
+  },
   "billCreditNoteCard": "Gutschrift {number}",
   "@billCreditNoteCard": {
     "description": "Bill card title when the covering document is a credit note (#508)",
@@ -12312,6 +12316,15 @@
   "@invoicingActionRemind": {
     "description": "#3587 a customer line's action: share a reminder"
   },
+  "invoicingAwaitingVerification": "{count, plural, one{{count} Rechnung wartet auf Prüfung: Was darauf noch offen ist, ist in diesen Beträgen nicht enthalten.} other{{count} Rechnungen warten auf Prüfung: Was darauf noch offen ist, ist in diesen Beträgen nicht enthalten.}}",
+  "@invoicingAwaitingVerification": {
+    "description": "Invoicing summary strip: invoices whose payment was matched under a resolution the app does not know; their remainder is not in the amounts (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invoicingCaughtUp": "Alles ist erledigt.",
   "@invoicingCaughtUp": {
     "description": "#3587 To do without entries"
@@ -15664,6 +15677,15 @@
   "mfaVerify": "Bestätigen",
   "mfaWrong": "Dieser Code wurde nicht akzeptiert. Versuchen Sie den aktuellen.",
   "moneyAmountLabel": "Betrag",
+  "moneyAwaitingVerification": "{count, plural, one{{count} Rechnung wartet auf Prüfung: Was darauf noch offen ist, ist im fälligen Betrag nicht enthalten.} other{{count} Rechnungen warten auf Prüfung: Was darauf noch offen ist, ist im fälligen Betrag nicht enthalten.}}",
+  "@moneyAwaitingVerification": {
+    "description": "Member's open-invoices summary: invoices whose payment was matched under a resolution the app does not know (#4959)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "moneyBaseFee": "Basis-Abo",
   "moneyCredits": "Zahlungen & Gutschriften",
   "moneyCurrencyUnavailable": "Währung nicht verfügbar",
@@ -28157,6 +28179,7 @@
   "tillDayDifferences": "Gesamtdifferenz der Schubladen: {amount}",
   "tillDayHelp": "Fasst die geschlossenen Sitzungen der Kassen in einem nummerierten Bericht zusammen. Zuerst muss jede Kasse geschlossen sein.",
   "tillDayItem": "{number} · {date}",
+  "tillDayLastClose": "Zuletzt abgeschlossener Tag",
   "tillDayNone": "Es wurde noch kein Tag abgeschlossen.",
   "tillDayOpen": "Tag abschließen",
   "tillDayPaidIn": "Bargeld eingelegt: {amount}",

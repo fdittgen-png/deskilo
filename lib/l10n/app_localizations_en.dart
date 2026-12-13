@@ -5259,6 +5259,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billAccessorySupplements => 'Accessory supplements';
 
   @override
+  String get billBalanceIncomplete =>
+      'One document of this month awaits verification: what it still owes is not in this balance.';
+
+  @override
   String billCreditNoteCard(String number) {
     return 'Credit note $number';
   }
@@ -21345,6 +21349,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicingActionRemind => 'Remind';
 
   @override
+  String invoicingAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count invoices await verification: what they still owe is not in these amounts.',
+      one:
+          '$count invoice awaits verification: what it still owes is not in these amounts.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingCaughtUp => 'You are all caught up.';
 
   @override
@@ -27364,6 +27381,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moneyAmountLabel => 'Amount';
+
+  @override
+  String moneyAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count invoices await verification: what they still owe is not in the amount due.',
+      one:
+          '$count invoice awaits verification: what it still owes is not in the amount due.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get moneyBaseFee => 'Base subscription';
@@ -48982,6 +49012,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String tillDayItem(String number, String date) {
     return '$number · $date';
   }
+
+  @override
+  String get tillDayLastClose => 'Last closed day';
 
   @override
   String get tillDayNone => 'No day has been closed yet.';

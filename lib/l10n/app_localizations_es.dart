@@ -5297,6 +5297,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billAccessorySupplements => 'Suplementos de accesorios';
 
   @override
+  String get billBalanceIncomplete =>
+      'Un documento de este mes está pendiente de verificación: lo que queda por pagar en él no está incluido en este saldo.';
+
+  @override
   String billCreditNoteCard(String number) {
     return 'Nota de crédito $number';
   }
@@ -21504,6 +21508,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoicingActionRemind => 'Recordar';
 
   @override
+  String invoicingAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count facturas pendientes de verificación: lo que queda por pagar no está incluido en estos importes.',
+      one:
+          '$count factura pendiente de verificación: lo que queda por pagar no está incluido en estos importes.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingCaughtUp => 'Todo está al día.';
 
   @override
@@ -27564,6 +27581,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get moneyAmountLabel => 'Importe';
+
+  @override
+  String moneyAwaitingVerification(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count facturas pendientes de verificación: lo que queda por pagar no está incluido en el importe debido.',
+      one:
+          '$count factura pendiente de verificación: lo que queda por pagar no está incluido en el importe debido.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get moneyBaseFee => 'Suscripción base';
@@ -49382,6 +49412,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String tillDayItem(String number, String date) {
     return '$number · $date';
   }
+
+  @override
+  String get tillDayLastClose => 'Último día cerrado';
 
   @override
   String get tillDayNone => 'Todavía no se ha cerrado ningún día.';
