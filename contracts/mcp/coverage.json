@@ -531,13 +531,13 @@
   },
   "book_appointment": {
    "positive": [
-    "supabase/tests/database/782_mcp_book_appointment.sql"
+    "supabase/tests/database/785_mcp_book_appointment.sql"
    ],
    "denial": [
-    "supabase/tests/database/782_mcp_book_appointment.sql"
+    "supabase/tests/database/785_mcp_book_appointment.sql"
    ],
    "state": [
-    "supabase/tests/database/782_mcp_book_appointment.sql"
+    "supabase/tests/database/785_mcp_book_appointment.sql"
    ]
   }
  }
