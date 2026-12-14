@@ -51899,6 +51899,12 @@ abstract class AppLocalizations {
   /// **'Changed meanwhile, not sent'**
   String get purchaseApprovalChanged;
 
+  /// #5002 Purchase opened for a decision: said to someone who may open the purchase itself, where its evidence is.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipts and the supplier\'s invoice of this purchase are on the purchases page.'**
+  String get purchaseApprovalEvidenceOnPurchasesPage;
+
   /// Shown as the text in purchases sheet (money).
   ///
   /// In en, this message translates to:
@@ -52722,6 +52728,12 @@ abstract class AppLocalizations {
   /// **'Nothing owed'**
   String get purchaseSettlementNothingOwed;
 
+  /// #5002 Purchases: the settlement chip of a draft or a document waiting for its decision.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed once approved'**
+  String get purchaseSettlementOnceApproved;
+
   /// #2577 the three status chips of a purchase document
   ///
   /// In en, this message translates to:
@@ -52817,6 +52829,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reimbursement'**
   String get purchasesClaimsTitle;
+
+  /// #5002 Purchases: the payments section of a document owed to a supplier and a member both (a member's claim stays "Reimbursement").
+  ///
+  /// In en, this message translates to:
+  /// **'What is owed'**
+  String get purchasesClaimsTitleMixed;
+
+  /// #5002 Purchases: the payments section of a supplier's bill (a member's claim stays "Reimbursement").
+  ///
+  /// In en, this message translates to:
+  /// **'Payments to the supplier'**
+  String get purchasesClaimsTitleSupplier;
 
   /// #2574 supplier credit notes
   ///

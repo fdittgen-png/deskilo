@@ -13,6 +13,8 @@ import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../workspace/domain/workspace_permission.dart';
+import '../../../workspace/providers/workspace_providers.dart' show myPermissionsProvider;
 import '../../domain/purchase.dart';
 import '../../domain/purchase_approval_reads.dart';
 import '../../providers/purchase_approval_provider.dart';
@@ -404,8 +406,11 @@ class _PurchaseDetailView extends ConsumerWidget {
           Text(l10n.purchasesDraftNote),
         if (s.legacy) Text(l10n.purchasesLegacyTag),
         if (approval case final scoped?) ...[
+          // #5002 -- someone who may open the purchase itself is told where its evidence is, not to ask for it
           Text(
-            l10n.purchaseApprovalEvidenceUnavailable,
+            ref.watch(myPermissionsProvider).contains(WorkspacePermission.managePurchases)
+                ? l10n.purchaseApprovalEvidenceOnPurchasesPage
+                : l10n.purchaseApprovalEvidenceUnavailable,
             key: const ValueKey('purchase-approval-evidence-unavailable'),
           ),
           ApprovalExchangeRateTile(fx: scoped.fx),

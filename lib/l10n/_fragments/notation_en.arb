@@ -53,5 +53,21 @@
         "type": "int"
       }
     }
+  },
+  "purchasesClaimsTitleSupplier": "Payments to the supplier",
+  "@purchasesClaimsTitleSupplier": {
+    "description": "#5002 Purchases: the payments section of a supplier's bill (a member's claim stays \"Reimbursement\")."
+  },
+  "purchasesClaimsTitleMixed": "What is owed",
+  "@purchasesClaimsTitleMixed": {
+    "description": "#5002 Purchases: the payments section of a document owed to a supplier and a member both (a member's claim stays \"Reimbursement\")."
+  },
+  "purchaseApprovalEvidenceOnPurchasesPage": "The receipts and the supplier's invoice of this purchase are on the purchases page.",
+  "@purchaseApprovalEvidenceOnPurchasesPage": {
+    "description": "#5002 Purchase opened for a decision: said to someone who may open the purchase itself, where its evidence is."
+  },
+  "purchaseSettlementOnceApproved": "Owed once approved",
+  "@purchaseSettlementOnceApproved": {
+    "description": "#5002 Purchases: the settlement chip of a draft or a document waiting for its decision."
   }
 }

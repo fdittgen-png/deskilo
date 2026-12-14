@@ -54,12 +54,17 @@ PurchaseObligation _owed(int remaining) => PurchaseObligation(
 );
 
 void main() {
-  test('a receipt waiting for a decision owes nothing yet', () {
+  test('#5002 a receipt waiting for a decision is owed once approved, never "nothing owed"; a rejected one owes nothing',
+      () {
     final s = purchaseStatusOf(
       _detail(state: PurchaseState.pending, owed: [_owed(120)]),
     );
     expect(s.approval, PurchaseApproval.waiting);
-    expect(s.settlement, PurchaseSettlement.nothingOwed);
+    expect(s.settlement, PurchaseSettlement.owedOnceApproved);
+    expect(
+      purchaseStatusOf(_detail(state: PurchaseState.rejected, owed: [_owed(120)])).settlement,
+      PurchaseSettlement.nothingOwed,
+    );
   });
 
   test('approved and owed: unpaid, then partly, then settled — never '

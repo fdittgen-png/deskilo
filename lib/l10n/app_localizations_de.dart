@@ -33040,6 +33040,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseApprovalChanged => 'Inzwischen geändert, nicht gesendet';
 
   @override
+  String get purchaseApprovalEvidenceOnPurchasesPage =>
+      'Die Belege und die Lieferantenrechnung dieses Einkaufs finden Sie auf der Seite Einkäufe.';
+
+  @override
   String get purchaseApprovalEvidenceUnavailable =>
       'Belege sind in dieser Ansicht nicht verfügbar. Bitten Sie eine Person mit Zugriff auf die Kaufdetails, diese zur Prüfung bereitzustellen.';
 
@@ -33577,6 +33581,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseSettlementNothingOwed => 'Nichts geschuldet';
 
   @override
+  String get purchaseSettlementOnceApproved => 'Fällig nach Freigabe';
+
+  @override
   String get purchaseSettlementPartly => 'Teilweise beglichen';
 
   @override
@@ -33632,6 +33639,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get purchasesClaimsTitle => 'Erstattung';
+
+  @override
+  String get purchasesClaimsTitleMixed => 'Was geschuldet wird';
+
+  @override
+  String get purchasesClaimsTitleSupplier => 'Zahlungen an den Lieferanten';
 
   @override
   String get purchasesCreditApplied =>

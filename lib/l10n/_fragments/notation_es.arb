@@ -5,5 +5,9 @@
   "biCountInvoices": "{count, plural, one{1 factura} other{{count} facturas}}",
   "biCountBookings": "{count, plural, one{1 reserva} other{{count} reservas}}",
   "biCountRooms": "{count, plural, one{1 sala} other{{count} salas}}",
-  "biCountCustomers": "{count, plural, one{1 cliente} other{{count} clientes}}"
+  "biCountCustomers": "{count, plural, one{1 cliente} other{{count} clientes}}",
+  "purchasesClaimsTitleSupplier": "Pagos al proveedor",
+  "purchasesClaimsTitleMixed": "Lo que se debe",
+  "purchaseApprovalEvidenceOnPurchasesPage": "Los justificantes y la factura del proveedor de esta compra están en la página de compras.",
+  "purchaseSettlementOnceApproved": "Se deberá una vez aprobado"
 }

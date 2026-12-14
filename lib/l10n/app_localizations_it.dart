@@ -32985,6 +32985,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseApprovalChanged => 'Modificato nel frattempo, non inviato';
 
   @override
+  String get purchaseApprovalEvidenceOnPurchasesPage =>
+      'Le ricevute e la fattura del fornitore di questo acquisto si trovano nella pagina degli acquisti.';
+
+  @override
   String get purchaseApprovalEvidenceUnavailable =>
       'I documenti giustificativi non sono disponibili in questa vista. Per esaminarli, contatti una persona autorizzata ad accedere ai dettagli dell’acquisto.';
 
@@ -33520,6 +33524,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseSettlementNothingOwed => 'Nulla di dovuto';
 
   @override
+  String get purchaseSettlementOnceApproved => 'Dovuto una volta approvato';
+
+  @override
   String get purchaseSettlementPartly => 'Saldato in parte';
 
   @override
@@ -33575,6 +33582,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchasesClaimsTitle => 'Rimborso';
+
+  @override
+  String get purchasesClaimsTitleMixed => 'Quanto è dovuto';
+
+  @override
+  String get purchasesClaimsTitleSupplier => 'Pagamenti al fornitore';
 
   @override
   String get purchasesCreditApplied =>

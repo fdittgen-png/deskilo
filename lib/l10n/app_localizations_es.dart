@@ -32936,6 +32936,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseApprovalChanged => 'Cambiado entretanto, no enviado';
 
   @override
+  String get purchaseApprovalEvidenceOnPurchasesPage =>
+      'Los justificantes y la factura del proveedor de esta compra están en la página de compras.';
+
+  @override
   String get purchaseApprovalEvidenceUnavailable =>
       'Los justificantes no están disponibles en esta vista. Para revisarlos, contacte con una persona autorizada a acceder a los detalles de la compra.';
 
@@ -33471,6 +33475,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseSettlementNothingOwed => 'Nada adeudado';
 
   @override
+  String get purchaseSettlementOnceApproved => 'Se deberá una vez aprobado';
+
+  @override
   String get purchaseSettlementPartly => 'Saldado en parte';
 
   @override
@@ -33526,6 +33533,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchasesClaimsTitle => 'Reembolso';
+
+  @override
+  String get purchasesClaimsTitleMixed => 'Lo que se debe';
+
+  @override
+  String get purchasesClaimsTitleSupplier => 'Pagos al proveedor';
 
   @override
   String get purchasesCreditApplied =>

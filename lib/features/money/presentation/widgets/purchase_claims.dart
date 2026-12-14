@@ -89,8 +89,13 @@ class PurchaseClaimsSection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: AppSpacing.lg),
+        // #5002 -- a supplier's bill is paid, a member's expense reimbursed
         Text(
-          l10n.purchasesClaimsTitle,
+          claims.every((c) => c.creditorKind == CreditorKind.member)
+              ? l10n.purchasesClaimsTitle
+              : claims.every((c) => c.creditorKind == CreditorKind.supplier)
+              ? l10n.purchasesClaimsTitleSupplier
+              : l10n.purchasesClaimsTitleMixed,
           style: Theme.of(context).textTheme.titleSmall,
         ),
         for (final o in claims) ...[

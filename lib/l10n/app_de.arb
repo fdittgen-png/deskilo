@@ -18203,6 +18203,7 @@
   "publicProfileTitle": "Öffentliches Profil",
   "purchaseApprovalApplied": "Freigegeben",
   "purchaseApprovalChanged": "Inzwischen geändert, nicht gesendet",
+  "purchaseApprovalEvidenceOnPurchasesPage": "Die Belege und die Lieferantenrechnung dieses Einkaufs finden Sie auf der Seite Einkäufe.",
   "purchaseApprovalEvidenceUnavailable": "Belege sind in dieser Ansicht nicht verfügbar. Bitten Sie eine Person mit Zugriff auf die Kaufdetails, diese zur Prüfung bereitzustellen.",
   "purchaseApprovalFxSame": "Die Rechnung lautet auf die Währung des Arbeitsbereichs.",
   "purchaseApprovalFxUnavailable": "Der Wechselkurs ist in dieser Ansicht nicht verfügbar.",
@@ -18383,6 +18384,7 @@
   "purchaseReceiptSubmit": "Beleg einreichen",
   "purchaseReceiptSubmitted": "Beleg eingereicht: Er wartet auf die Genehmigung.",
   "purchaseSettlementNothingOwed": "Nichts geschuldet",
+  "purchaseSettlementOnceApproved": "Fällig nach Freigabe",
   "purchaseSettlementPartly": "Teilweise beglichen",
   "purchaseSettlementSettled": "Beglichen",
   "purchaseSettlementUnpaid": "Unbezahlt",
@@ -18444,6 +18446,8 @@
   "@purchasesClaimsTitle": {
     "description": "#2574 purchase payables"
   },
+  "purchasesClaimsTitleMixed": "Was geschuldet wird",
+  "purchasesClaimsTitleSupplier": "Zahlungen an den Lieferanten",
   "purchasesCreditApplied": "Angewendet: die Verbindlichkeit sinkt um die Gutschrift",
   "@purchasesCreditApplied": {
     "description": "#2574 supplier credit notes"

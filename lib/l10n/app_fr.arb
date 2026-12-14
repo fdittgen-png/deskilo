@@ -18203,6 +18203,7 @@
   "publicProfileTitle": "Profil public",
   "purchaseApprovalApplied": "Approuvé",
   "purchaseApprovalChanged": "Modifié entre-temps, non envoyé",
+  "purchaseApprovalEvidenceOnPurchasesPage": "Les justificatifs et la facture du fournisseur de cet achat se trouvent sur la page des achats.",
   "purchaseApprovalEvidenceUnavailable": "Les justificatifs ne sont pas disponibles dans cette vue. Pour les examiner, contactez une personne autorisée à accéder aux détails de l’achat.",
   "purchaseApprovalFxSame": "La facture est dans la devise de l’espace.",
   "purchaseApprovalFxUnavailable": "Le taux de change est indisponible dans cette vue.",
@@ -18383,6 +18384,7 @@
   "purchaseReceiptSubmit": "Soumettre le justificatif",
   "purchaseReceiptSubmitted": "Justificatif soumis : il attend son approbation.",
   "purchaseSettlementNothingOwed": "Rien de dû",
+  "purchaseSettlementOnceApproved": "Dû une fois approuvé",
   "purchaseSettlementPartly": "Réglé en partie",
   "purchaseSettlementSettled": "Réglé",
   "purchaseSettlementUnpaid": "Non réglé",
@@ -18444,6 +18446,8 @@
   "@purchasesClaimsTitle": {
     "description": "#2574 purchase payables"
   },
+  "purchasesClaimsTitleMixed": "Ce qui est dû",
+  "purchasesClaimsTitleSupplier": "Paiements au fournisseur",
   "purchasesCreditApplied": "Appliqué : la dette est réduite de l'avoir",
   "@purchasesCreditApplied": {
     "description": "#2574 supplier credit notes"

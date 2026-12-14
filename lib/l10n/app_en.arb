@@ -42966,6 +42966,10 @@
   "@purchaseApprovalChanged": {
     "description": "#3615 outcome: the document changed since it was shown; nothing was sent"
   },
+  "purchaseApprovalEvidenceOnPurchasesPage": "The receipts and the supplier's invoice of this purchase are on the purchases page.",
+  "@purchaseApprovalEvidenceOnPurchasesPage": {
+    "description": "#5002 Purchase opened for a decision: said to someone who may open the purchase itself, where its evidence is."
+  },
   "purchaseApprovalEvidenceUnavailable": "Source evidence is unavailable in this approval view. To review it, ask someone authorized to access the purchase details.",
   "@purchaseApprovalEvidenceUnavailable": {
     "description": "Shown as the text in purchases sheet (money)."
@@ -43701,6 +43705,10 @@
   "@purchaseSettlementNothingOwed": {
     "description": "#2577 the three status chips of a purchase document"
   },
+  "purchaseSettlementOnceApproved": "Owed once approved",
+  "@purchaseSettlementOnceApproved": {
+    "description": "#5002 Purchases: the settlement chip of a draft or a document waiting for its decision."
+  },
   "purchaseSettlementPartly": "Partly settled",
   "@purchaseSettlementPartly": {
     "description": "#2577 the three status chips of a purchase document"
@@ -43784,6 +43792,14 @@
   "purchasesClaimsTitle": "Reimbursement",
   "@purchasesClaimsTitle": {
     "description": "#2574 purchase payables"
+  },
+  "purchasesClaimsTitleMixed": "What is owed",
+  "@purchasesClaimsTitleMixed": {
+    "description": "#5002 Purchases: the payments section of a document owed to a supplier and a member both (a member's claim stays \"Reimbursement\")."
+  },
+  "purchasesClaimsTitleSupplier": "Payments to the supplier",
+  "@purchasesClaimsTitleSupplier": {
+    "description": "#5002 Purchases: the payments section of a supplier's bill (a member's claim stays \"Reimbursement\")."
   },
   "purchasesCreditApplied": "Applied: the payable is lowered by the credit note",
   "@purchasesCreditApplied": {

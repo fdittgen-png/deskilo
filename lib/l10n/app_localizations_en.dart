@@ -32704,6 +32704,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseApprovalChanged => 'Changed meanwhile, not sent';
 
   @override
+  String get purchaseApprovalEvidenceOnPurchasesPage =>
+      'The receipts and the supplier\'s invoice of this purchase are on the purchases page.';
+
+  @override
   String get purchaseApprovalEvidenceUnavailable =>
       'Source evidence is unavailable in this approval view. To review it, ask someone authorized to access the purchase details.';
 
@@ -33234,6 +33238,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseSettlementNothingOwed => 'Nothing owed';
 
   @override
+  String get purchaseSettlementOnceApproved => 'Owed once approved';
+
+  @override
   String get purchaseSettlementPartly => 'Partly settled';
 
   @override
@@ -33289,6 +33296,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasesClaimsTitle => 'Reimbursement';
+
+  @override
+  String get purchasesClaimsTitleMixed => 'What is owed';
+
+  @override
+  String get purchasesClaimsTitleSupplier => 'Payments to the supplier';
 
   @override
   String get purchasesCreditApplied =>
