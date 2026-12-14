@@ -220,7 +220,7 @@ $f$;
 select is(pg_temp.try(format('update public.services set stock = 30 where id = %L', pg_temp.u(301))) || ' ' || pg_temp.on_hand(301, 'MAIN')::text,
   'DKG13 17.000000', 'an edited count is refused once the ledger exists, and changes no balance');
 
--- #4904 (1184): a member's consumption leaves the place the business sells from, as an invoice's goods do.
+-- #4904 (1183): a member's consumption leaves the place the business sells from, as an invoice's goods do.
 insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'stock.invoice_sale_place', '"SHELF-A"'::jsonb)
 on conflict do nothing;
 update public.setting_values set value = '"SHELF-A"'::jsonb where workspace_id = pg_temp.u(101) and key = 'stock.invoice_sale_place';

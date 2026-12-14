@@ -6,7 +6,7 @@
 typedef DemoConsumedGoods = ({String eventId, String itemId, int quantity});
 
 /// The goods a confirmed consumption put on a member's bill, in order: the business's stock kit books those it finds
-/// when it opens, then each new one through [onConsumedGoods], as the server's confirmation does (1184).
+/// when it opens, then each new one through [onConsumedGoods], as the server's confirmation does (1183).
 mixin DemoConsumedGoodsStore {
   final consumedGoods = <DemoConsumedGoods>[];
   void Function(DemoConsumedGoods goods)? onConsumedGoods;

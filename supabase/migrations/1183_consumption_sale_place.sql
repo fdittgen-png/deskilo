@@ -101,4 +101,4 @@ begin
 end;
 $function$;
 
-select public.set_deskilo_schema_version(1184);
+select public.set_deskilo_schema_version(1183);
