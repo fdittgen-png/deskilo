@@ -8,6 +8,9 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+import 'package:timezone/timezone.dart' as tz;
+
+import '../../../../core/time/workspace_calendar.dart' show workspaceLocationOf;
 
 import '../archive_bundle.dart' show zipBundle;
 import 'dsfinvk_period.dart';
@@ -21,8 +24,19 @@ typedef DsfinvkProviderExport = ({String name, List<int> bytes});
 /// The written archive: its bytes and fingerprint, the versions it holds, how many files.
 typedef DsfinvkArchive = ({Uint8List bytes, String sha256, List<DsfinvkVersion> versions, int files, int unclosed});
 
-/// The archive of [p]; [wall] reads an instant on the business's clock, [software] names the release that wrote it.
-DsfinvkArchive dsfinvkExport(DsfinvkPeriod p, {required DateTime Function(DateTime) wall, required String software, DsfinvkProviderExport? provider}) {
+/// An instant on the clock of [p]'s own time zone, as the server named it: the export reads no device and no app state,
+/// so the same period gives the same bytes on every device.
+DateTime Function(DateTime) _wallOf(DsfinvkPeriod p) {
+  final location = workspaceLocationOf(p.timeZone);
+  return (instant) {
+    final t = tz.TZDateTime.from(instant, location);
+    return DateTime(t.year, t.month, t.day, t.hour, t.minute, t.second);
+  };
+}
+
+/// The archive of [p], on its own time zone's clock; [software] names the release that wrote it.
+DsfinvkArchive dsfinvkExport(DsfinvkPeriod p, {required String software, DsfinvkProviderExport? provider}) {
+  final wall = _wallOf(p);
   final bons = dsfinvkBons(p, wall);
   final byVersion = <DsfinvkVersion, List<DsfinvkBon>>{};
   for (final b in bons) {

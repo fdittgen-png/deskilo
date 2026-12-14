@@ -3,10 +3,13 @@
 // #4370 -- what the DSFinV-K export and the registration sheet ask of the server: the period's records, the record of
 // an export, and the registration facts of § 146a(4) AO (the tills and the TSEs from what is stored). The server
 // decides who may: the export right, the German TSE flag, every till of the period closed.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, isoDay;
 
 import 'dsfinvk_period.dart';
 import 'dsfinvk_version.dart';
+
+export 'dsfinvk_period.dart' show DsfinvkPeriod;
+export 'dsfinvk_version.dart' show DsfinvkVersion;
 
 /// A till as the registration names it: in use from [start], until [end] (null while it is in use).
 typedef TseRegistrationTill = ({String id, String name, DateTime? start, DateTime? end});
@@ -73,4 +76,4 @@ abstract interface class DsfinvkPort {
 }
 
 /// A business day as the server reads it (`2026-12-07`).
-String dsfinvkDay(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+String dsfinvkDay(DateTime d) => isoDay(d);

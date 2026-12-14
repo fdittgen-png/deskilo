@@ -11401,9 +11401,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Close every till first: a till session of this period is still open.';
 
   @override
-  String get dsfinvkExport => 'Export';
-
-  @override
   String dsfinvkExported(String versions, String files, String sha) {
     return 'Exported in DSFinV-K $versions: $files files, fingerprint $sha';
   }
@@ -11461,8 +11458,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dsfinvkTo => 'To';
 
   @override
-  String dsfinvkUnclosed(String count) {
-    return 'Records of days without a day close: $count';
+  String dsfinvkUnclosed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records of days without a day close.',
+      one: 'One record of a day without a day close.',
+    );
+    return '$_temp0';
   }
 
   @override

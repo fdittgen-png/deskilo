@@ -89,8 +89,8 @@ void main() {
   });
 
   test('any other refusal is passed on as it came, and the TSE is not asked', () async {
-    final s = _server([(body: _refusal('DKL19', 'due'), status: 400)]);
-    await expectLater(_pay(s.port), throwsA(isA<PostgrestException>().having((e) => e.code, 'code', 'DKL19')));
+    final s = _server([(body: _refusal(DkCode.dkl19, 'due'), status: 400)]);
+    await expectLater(_pay(s.port), throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkl19)));
     expect(s.asked, isEmpty);
   });
 }

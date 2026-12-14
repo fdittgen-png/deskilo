@@ -32,10 +32,6 @@
       }
     }
   },
-  "dsfinvkExport": "Esporta",
-  "@dsfinvkExport": {
-    "description": "#4370 the DSFinV-K export sheet: the button that writes the export"
-  },
   "dsfinvkExported": "Esportato in DSFinV-K {versions}: {files} file, impronta {sha}",
   "@dsfinvkExported": {
     "description": "#4370 the DSFinV-K export sheet: what was written",
@@ -55,12 +51,12 @@
   "@dsfinvkRepeated": {
     "description": "#4370 the DSFinV-K export sheet: the export has the same bytes as an earlier one"
   },
-  "dsfinvkUnclosed": "Registrazioni di giorni senza chiusura giornaliera: {count}",
+  "dsfinvkUnclosed": "{count, plural, one{Una registrazione di un giorno senza chiusura giornaliera.} other{{count} registrazioni di giorni senza chiusura giornaliera.}}",
   "@dsfinvkUnclosed": {
-    "description": "#4370 the DSFinV-K export sheet: how many records belong to days without a day close",
+    "description": "#4370 the DSFinV-K export sheet: how many records belong to days without a day close; count is a whole number",
     "placeholders": {
       "count": {
-        "type": "String"
+        "type": "int"
       }
     }
   },

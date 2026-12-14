@@ -6340,10 +6340,6 @@
   "@dsfinvkCloseTills": {
     "description": "#4370 the DSFinV-K export sheet: refused while a till session of the period is open"
   },
-  "dsfinvkExport": "Exportar",
-  "@dsfinvkExport": {
-    "description": "#4370 the DSFinV-K export sheet: the button that writes the export"
-  },
   "dsfinvkExported": "Exportado en DSFinV-K {versions}: {files} archivos, huella {sha}",
   "@dsfinvkExported": {
     "description": "#4370 the DSFinV-K export sheet: what was written",
@@ -6445,12 +6441,12 @@
   "@dsfinvkTo": {
     "description": "#4370 the DSFinV-K export sheet: the last day of the period"
   },
-  "dsfinvkUnclosed": "Registros de días sin cierre diario: {count}",
+  "dsfinvkUnclosed": "{count, plural, one{Un registro de un día sin cierre diario.} other{{count} registros de días sin cierre diario.}}",
   "@dsfinvkUnclosed": {
-    "description": "#4370 the DSFinV-K export sheet: how many records belong to days without a day close",
+    "description": "#4370 the DSFinV-K export sheet: how many records belong to days without a day close; count is a whole number",
     "placeholders": {
       "count": {
-        "type": "String"
+        "type": "int"
       }
     }
   },

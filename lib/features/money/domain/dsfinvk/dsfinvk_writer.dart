@@ -5,6 +5,7 @@
 // offset) and the index.xml that describes them. The same rows give the same bytes: nothing here reads a clock.
 import 'dart:convert';
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show hhmmss, isoDay, twoDigits;
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../counter_receipt_tse.dart';
@@ -13,18 +14,15 @@ import 'dsfinvk_rows.dart';
 import 'dsfinvk_tables.dart';
 import 'dsfinvk_version.dart';
 
-String _two(int n) => n.toString().padLeft(2, '0');
-
 /// A local date-time as the export writes it (`2026-12-03T15:13:22`).
-String dsfinvkDateTime(DateTime wall) =>
-    '${wall.year.toString().padLeft(4, '0')}-${_two(wall.month)}-${_two(wall.day)}T${_two(wall.hour)}:${_two(wall.minute)}:${_two(wall.second)}';
+String dsfinvkDateTime(DateTime wall) => '${isoDay(wall)}T${hhmmss(wall)}';
 
 /// An amount of minor units with two decimals (`-12.50`).
 @visibleForTesting
 String dsfinvkAmount(int minor) {
   final sign = minor < 0 ? '-' : '';
   final a = minor.abs();
-  return '$sign${a ~/ 100}.${_two(a % 100)}';
+  return '$sign${a ~/ 100}.${twoDigits(a % 100)}';
 }
 
 String _cell(Object? value, DsfinvkKind kind) {

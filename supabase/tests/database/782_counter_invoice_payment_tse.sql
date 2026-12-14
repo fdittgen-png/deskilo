@@ -86,7 +86,7 @@ select is((select string_agg(regime || ':' || outcome || ':' || adapter, ',' ord
   'Germany states settle_invoice as it states issue_receipt: the TSE adapter under the register obligation');
 
 -- ── unsigned: refused before any number, with what to sign ──
-select set_config('t.u1', pg_temp.pay(9101, 301, 3000, '[{"kind": "cash", "amount_minor": 1000}, {"kind": "card", "amount_minor": 2000}]'), false);
+select set_config('t.u1', pg_temp.pay(9101, 301, 3000, '[{"kind": "cash", "amount_minor": 1000}, {"kind": "other", "amount_minor": 2000}]'), false);
 select is(left(current_setting('t.u1'), 9) || ' ' || (substr(current_setting('t.u1'), 10)::jsonb ->> 'reason'), 'ERR DKL01 tse_unsigned',
   'an unsigned payment of an invoice is refused: the TSE signs it first');
 select is(pg_temp.seq(), 'none', 'nothing is numbered before the TSE signed it');
@@ -99,12 +99,12 @@ select is((substr(current_setting('t.u1'), 10)::jsonb #>> '{signed_data,amounts_
   'with the amount per payment type: cash and the rest');
 
 -- ── the cashier asks the TSE; signed, the payment is written once with the TSE block ──
-select set_config('t.a1', pg_temp.ask(9101, 301, 3000, '[{"kind": "cash", "amount_minor": 1000}, {"kind": "card", "amount_minor": 2000}]'), false);
+select set_config('t.a1', pg_temp.ask(9101, 301, 3000, '[{"kind": "cash", "amount_minor": 1000}, {"kind": "other", "amount_minor": 2000}]'), false);
 select is(pg_temp.f(current_setting('t.a1'), 'kind') || ' ' || pg_temp.f(current_setting('t.a1'), 'state') || ' '
           || (current_setting('t.a1')::jsonb #>> '{schema,standard_v1,receipt,receipt_type}'),
   'invoice_payment requested RECEIPT', 'the cashier asks for the payment''s own transaction, a receipt to sign');
 select is(pg_temp.seq(), 'none', 'asking runs the payment only to read what it signs: nothing is numbered');
-select is(pg_temp.f(pg_temp.ask(9101, 301, 3000, '[{"kind": "cash", "amount_minor": 1000}, {"kind": "card", "amount_minor": 2000}]'), 'tx_id'),
+select is(pg_temp.f(pg_temp.ask(9101, 301, 3000, '[{"kind": "cash", "amount_minor": 1000}, {"kind": "other", "amount_minor": 2000}]'), 'tx_id'),
   pg_temp.f(current_setting('t.a1'), 'tx_id'), 'asked again, the same transaction');
 do $d$ begin
   perform pg_temp.record(pg_temp.f(current_setting('t.a1'), 'tx_id'), 'signed', jsonb_build_object('number', 77, 'time_start', 1764770000,
@@ -112,13 +112,13 @@ do $d$ begin
     'public_key', 'cHVibGlj'), 'tss_serial_number', 'tss-serial-1', 'client_serial_number', 'client-serial-1',
     'qr_code_data', 'V0;client-serial-1;Kassenbeleg-V1;Beleg^0.00_0.00_0.00_0.00_30.00^10.00:Bar_20.00:Unbar'));
 end $d$;
-select set_config('t.p1', pg_temp.pay(9101, 301, 3000, '[{"kind": "cash", "amount_minor": 1000}, {"kind": "card", "amount_minor": 2000}]'), false);
+select set_config('t.p1', pg_temp.pay(9101, 301, 3000, '[{"kind": "cash", "amount_minor": 1000}, {"kind": "other", "amount_minor": 2000}]'), false);
 select is(pg_temp.f(current_setting('t.p1'), 'due_after_minor'), '2000', 'signed, the payment is written: 20.00 stays due');
 select is((select (frozen #>> '{tse,state}') || ' ' || (frozen #>> '{tse,number}') || ' ' || (frozen #>> '{tse,qr_code_data}') || ' ' || kind || ' ' || tax_minor
              from public.counter_receipts where id = pg_temp.f(current_setting('t.p1'), 'receipt_id')::uuid),
   'signed 77 V0;client-serial-1;Kassenbeleg-V1;Beleg^0.00_0.00_0.00_0.00_30.00^10.00:Bar_20.00:Unbar payment 0',
   'its receipt carries what the TSE signed and its QR code, and no tax');
-select is(pg_temp.f(pg_temp.pay(9101, 301, 3000, '[{"kind": "cash", "amount_minor": 1000}, {"kind": "card", "amount_minor": 2000}]'), 'receipt_id'),
+select is(pg_temp.f(pg_temp.pay(9101, 301, 3000, '[{"kind": "cash", "amount_minor": 1000}, {"kind": "other", "amount_minor": 2000}]'), 'receipt_id'),
   pg_temp.f(current_setting('t.p1'), 'receipt_id'), 'the same request again is the same receipt, never a second one');
 
 -- ── what was signed is what is written: another amount under the same transaction is refused ──

@@ -10550,7 +10550,6 @@ Map<String, _Getter> _part20() => {
   'devicePairingPurposeLevelRequired': (l) => l.devicePairingPurposeLevelRequired,
   'directoryReservedNow': (l) => l.directoryReservedNow,
   'discoverySaved': (l) => l.discoverySaved,
-  'dsfinvkExport': (l) => l.dsfinvkExport,
   'eInvoiceReceiptFailed': (l) => l.eInvoiceReceiptFailed,
   'editorBackgroundReplace': (l) => l.editorBackgroundReplace,
   'editorChargerTitle': (l) => l.editorChargerTitle,

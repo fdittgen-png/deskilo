@@ -4,7 +4,6 @@
 // counter_tse_registration_v1). A refusal is thrown as the server sent it.
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../domain/dsfinvk/dsfinvk_period.dart';
 import '../domain/dsfinvk/dsfinvk_port.dart';
 
 class SupabaseDsfinvk implements DsfinvkPort {

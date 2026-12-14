@@ -7,9 +7,8 @@
 import 'dart:typed_data';
 
 import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/core/demo/data/demo_dsfinvk.dart';
+import 'package:deskilo/core/demo/data/demo_tse_connection.dart' show DemoDsfinvk;
 import 'package:deskilo/core/files/file_saver.dart';
-import 'package:deskilo/features/money/domain/dsfinvk/dsfinvk_period.dart';
 import 'package:deskilo/features/money/domain/dsfinvk/dsfinvk_port.dart';
 import 'package:deskilo/features/money/presentation/till_drawer/dsfinvk_export_sheet.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
@@ -70,7 +69,6 @@ Future<List<Uint8List>> _open(WidgetTester tester, _Port port, {Size size = cons
 Future<void> _tap(WidgetTester tester, String key) async {
   await tester.ensureVisible(find.byKey(ValueKey(key)));
   await tester.tap(find.byKey(ValueKey(key)));
-  await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
   await tester.pumpAndSettle();
 }
 

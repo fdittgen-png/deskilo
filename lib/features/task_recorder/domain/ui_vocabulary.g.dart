@@ -11244,7 +11244,6 @@ const Set<String> uiLabelKeys = {
   'documentsUrlLabel',
   'dsfinvkAttach',
   'dsfinvkCloseTills',
-  'dsfinvkExport',
   'dsfinvkFrom',
   'dsfinvkIntro',
   'dsfinvkNotExported',

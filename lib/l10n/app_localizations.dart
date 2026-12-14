@@ -17948,12 +17948,6 @@ abstract class AppLocalizations {
   /// **'Close every till first: a till session of this period is still open.'**
   String get dsfinvkCloseTills;
 
-  /// #4370 the DSFinV-K export sheet: the button that writes the export
-  ///
-  /// In en, this message translates to:
-  /// **'Export'**
-  String get dsfinvkExport;
-
   /// #4370 the DSFinV-K export sheet: what was written
   ///
   /// In en, this message translates to:
@@ -18044,11 +18038,11 @@ abstract class AppLocalizations {
   /// **'To'**
   String get dsfinvkTo;
 
-  /// #4370 the DSFinV-K export sheet: how many records belong to days without a day close
+  /// #4370 the DSFinV-K export sheet: how many records belong to days without a day close; count is a whole number
   ///
   /// In en, this message translates to:
-  /// **'Records of days without a day close: {count}'**
-  String dsfinvkUnclosed(String count);
+  /// **'{count, plural, one{One record of a day without a day close.} other{{count} records of days without a day close.}}'**
+  String dsfinvkUnclosed(int count);
 
   /// Shown as a title in dunning rules dialog (money).
   ///

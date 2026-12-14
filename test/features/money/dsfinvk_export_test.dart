@@ -23,7 +23,7 @@ import 'package:flutter_test/flutter_test.dart';
 const _write = bool.fromEnvironment('WRITE_GOLDEN');
 
 DsfinvkArchive _export(Map<String, Object?> json, {DsfinvkProviderExport? provider}) =>
-    dsfinvkExport(DsfinvkPeriod.fromJson(json), wall: WorkspaceTime.wall, software: '3.0.0', provider: provider);
+    dsfinvkExport(DsfinvkPeriod.fromJson(json), software: '3.0.0', provider: provider);
 
 Map<String, String> _files(DsfinvkArchive a) => {
   for (final f in ZipDecoder().decodeBytes(a.bytes).files)
@@ -63,8 +63,8 @@ void main() {
       expect(dsfinvkVersionFor(DateTime.utc(int.parse(day.substring(0, 4)), int.parse(day.substring(5, 7)), int.parse(day.substring(8)))).id,
           version, reason: day);
     }
-    expect(() => DsfinvkVersion.parse('9.9'), throwsA(isA<DsfinvkVersionUnknown>()));
-    expect(DsfinvkVersion.parse('3.0'), DsfinvkVersion.v30);
+    expect(DsfinvkVersion.of('9.9'), isNull, reason: 'no writer for an unknown version');
+    expect(DsfinvkVersion.of('3.0'), DsfinvkVersion.v30);
     for (final v in DsfinvkVersion.values) {
       expect(v.provenance.schemaCheck, startsWith('NOT RUN'), reason: 'what was not checked is said: ${v.id}');
     }

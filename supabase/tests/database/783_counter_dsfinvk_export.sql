@@ -52,11 +52,11 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
   from generate_series(1, 4) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags, role_permissions) values
   (pg_temp.u(101), 'Bäckerei Export', 'DE', 'EUR', 'Europe/Berlin', pg_temp.u(1), 'vat_registered',
-   '{"services": true, "counterReceipts": true, "counterTillSessions": true, "counterTseDe": true}', '{}'),
+   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true, "counterTseDe": true}', '{}'),
   (pg_temp.u(102), 'Andere Bäckerei', 'DE', 'EUR', 'Europe/Berlin', pg_temp.u(3), 'vat_registered',
-   '{"services": true, "counterReceipts": true, "counterTillSessions": true, "counterTseDe": true}', '{}'),
+   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true, "counterTseDe": true}', '{}'),
   (pg_temp.u(103), 'Ohne TSE', 'DE', 'EUR', 'Europe/Berlin', pg_temp.u(4), 'vat_registered',
-   '{"services": true, "counterReceipts": true, "counterTillSessions": true}', '{}');
+   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true}', '{}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'),
   (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active'),

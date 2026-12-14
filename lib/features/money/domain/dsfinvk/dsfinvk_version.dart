@@ -6,16 +6,6 @@
 // 31 December 2028; the historical writer (2.4) stays the one for every record made before, whenever it is exported.
 // The early, optional use of 3.0 for records of 2028 is not taken: 2.4 stays valid for them.
 
-/// A DSFinV-K version no writer of this app knows: refused, never guessed.
-class DsfinvkVersionUnknown implements Exception {
-  const DsfinvkVersionUnknown(this.version);
-
-  final String version;
-
-  @override
-  String toString() => 'DsfinvkVersionUnknown($version)';
-}
-
 /// Where a version's structure comes from, and what was checked against it.
 class DsfinvkProvenance {
   const DsfinvkProvenance({required this.publication, required this.published, required this.source, required this.schemaCheck});
@@ -65,8 +55,8 @@ enum DsfinvkVersion {
   final String id;
   final DsfinvkProvenance provenance;
 
-  /// The version named [id]; an unknown one is refused.
-  static DsfinvkVersion parse(String id) => values.firstWhere((v) => v.id == id, orElse: () => throw DsfinvkVersionUnknown(id));
+  /// The version named [id]; null for one no writer of this app knows (the server refuses it too).
+  static DsfinvkVersion? of(String id) => values.where((v) => v.id == id).firstOrNull;
 }
 
 /// The last day whose records the historical writer writes (BMF, 30 October 2026: 3.0 applies after it).

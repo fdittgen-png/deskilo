@@ -11507,9 +11507,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Schließen Sie zuerst jede Kasse: Eine Kassensitzung dieses Zeitraums ist noch offen.';
 
   @override
-  String get dsfinvkExport => 'Exportieren';
-
-  @override
   String dsfinvkExported(String versions, String files, String sha) {
     return 'Exportiert in DSFinV-K $versions: $files Dateien, Prüfsumme $sha';
   }
@@ -11567,8 +11564,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get dsfinvkTo => 'Bis';
 
   @override
-  String dsfinvkUnclosed(String count) {
-    return 'Datensätze von Tagen ohne Tagesabschluss: $count';
+  String dsfinvkUnclosed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Datensätze von Tagen ohne Tagesabschluss.',
+      one: 'Ein Datensatz eines Tages ohne Tagesabschluss.',
+    );
+    return '$_temp0';
   }
 
   @override
