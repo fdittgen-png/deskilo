@@ -17,7 +17,8 @@ import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/party_link.dart';
 import '../../domain/purchase.dart';
@@ -227,17 +228,10 @@ class SupplierRecord extends ConsumerWidget {
     final suppliers = ref.watch(suppliersProvider(workspaceId)).value;
     final supplier = suppliers?.where((s) => s.id == supplierId).firstOrNull;
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: Text(supplier?.name ?? ''),
-        automaticallyImplyLeading: onClose == null,
-        actions: [
-          if (onClose case final close?)
-            CloseButton(
-              key: const ValueKey('supplier-close'),
-              onPressed: close,
-            ),
-        ],
-      ),
+      appBar: switch (onClose) {
+        final close? => recordPaneBar(context, title: supplier?.name ?? context.l10n.bookRoleSuppliers, onClose: close, closeKey: const ValueKey('supplier-close')),
+        null => pageBar(context, title: supplier?.name ?? context.l10n.bookRoleSuppliers),
+      },
       // A supplier the reader cannot read, or none of that id, is said in
       // words; nothing is shown as if it were theirs.
       body: suppliers != null && supplier == null

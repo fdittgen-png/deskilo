@@ -20,9 +20,7 @@ import '../../../../core/ui/adaptive/page_measure.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/service_item.dart';
 import '../../providers/bank_statement_providers.dart'
@@ -75,9 +73,8 @@ class UseCatalogueScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        leading: PageBackButton.fallback(context),
-        title: PageTitle(title),
+      appBar: pageBar(context,
+        title: title,
         actions: [
           if (workspaceId != null && inPlace != null)
             pageBarAction(

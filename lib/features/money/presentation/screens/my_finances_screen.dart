@@ -18,8 +18,7 @@ import '../../../../core/theme/status_colors.dart';
 import '../../../../core/ui/app_tab_bar.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/account_activity.dart';
 import '../../domain/business_payables.dart';
@@ -93,7 +92,7 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> {
     );
     if (hasBusinesses && _face == FinancesFace.businesses) {
       return Scaffold(
-        appBar: AppBar(leading: PageBackButton.fallback(context),title: PageTitle(l10n.tabMoney)),
+        appBar: pageBar(context, title: l10n.tabMoney),
         body: Column(
           children: [
             faceSwitch(),
@@ -123,8 +122,8 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> {
       child: Scaffold(
         // #3556 — a selection's count, total, Pay and I have paid.
         bottomNavigationBar: const FinanceSelectionBar(),
-        appBar: AppBar(leading: PageBackButton.fallback(context),
-          title: PageTitle(l10n.tabMoney),
+        appBar: pageBar(context,
+          title: l10n.tabMoney,
           actions: [const InvoiceProcessHelpButton(), const SessionHoldingsButton(), // #3633
             if (overview.hasValue) OwnFinanceExportMenu(overview: all)], // #2557 C3
           bottom: AppTabBar.bottom(

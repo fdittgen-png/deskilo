@@ -18,8 +18,8 @@ import '../../../../core/theme/personal_theme.dart';
 import '../../../../core/time/calendar_days.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/kit_card.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/kit/split_bar.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../core/ui/kit/story.dart';
@@ -117,32 +117,28 @@ class CustomerPage extends StatelessWidget {
         : credit == null && row?.action == InvoiceAction.shareReminder
         ? null
         : row?.action;
+    final actions = <Widget>[
+      if (onStatement case final print?)
+        IconButton(
+          key: const ValueKey('customer-page-statement'),
+          tooltip: l.reportDocCustomerStatement,
+          icon: const Icon(Icons.receipt_long_outlined),
+          onPressed: print,
+        ),
+      if (onStatementPeriod case final period?)
+        IconButton(
+          key: const ValueKey('customer-page-statement-period'),
+          tooltip: l.reportDocCustomerStatementPeriod,
+          icon: const Icon(Icons.date_range_outlined),
+          onPressed: period,
+        ),
+    ];
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(name),
-        automaticallyImplyLeading: onClose == null,
-        actions: [
-          if (onStatement case final print?)
-            IconButton(
-              key: const ValueKey('customer-page-statement'),
-              tooltip: l.reportDocCustomerStatement,
-              icon: const Icon(Icons.receipt_long_outlined),
-              onPressed: print,
-            ),
-          if (onStatementPeriod case final period?)
-            IconButton(
-              key: const ValueKey('customer-page-statement-period'),
-              tooltip: l.reportDocCustomerStatementPeriod,
-              icon: const Icon(Icons.date_range_outlined),
-              onPressed: period,
-            ),
-          if (onClose case final close?)
-            CloseButton(
-              key: const ValueKey('customer-page-close'),
-              onPressed: close,
-            ),
-        ],
-      ),
+      appBar: switch (onClose) {
+        final close? =>
+          recordPaneBar(context, title: name, onClose: close, closeKey: const ValueKey('customer-page-close'), actions: actions),
+        null => pageBar(context, title: name, actions: actions),
+      },
       body: Column(
         children: [
           Expanded(
