@@ -4376,6 +4376,7 @@ routine public.client_record_create_v1(p_workspace_id uuid, p_request_id uuid, p
 routine public.client_record_customer(p_workspace_id uuid, p_member_id uuid) -> TABLE(id uuid, workspace_id uuid) | function | definer | stable | exec:service_role | body:22e8879992df
 routine public.client_record_hold_place_v1(p_workspace_id uuid, p_request_id uuid, p_record_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2e66efeee70f
 routine public.client_record_hold_release_v1(p_workspace_id uuid, p_request_id uuid, p_hold_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7286a60e760b
+routine public.client_record_holds_guard() -> trigger | function | invoker | volatile | exec:service_role | body:00f7f1e398e7
 routine public.client_record_note_write_v1(p_workspace_id uuid, p_request_id uuid, p_record_id uuid, p_note_id uuid, p_expected_revision integer, p_category text, p_body text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ee2beb35ad20
 routine public.client_record_policy(p_workspace_id uuid, p_policy_id uuid, p_category text) -> retention_policies | function | definer | stable | exec:service_role | body:b76cec427e9c
 routine public.client_record_read_v1(p_workspace_id uuid, p_record_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f0466a5f0306
@@ -7076,6 +7077,7 @@ trigger resource_favorites.customer_subject_refused CREATE TRIGGER customer_subj
 trigger resource_favorites.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.resource_favorites FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger resource_ratings.customer_subject_refused CREATE TRIGGER customer_subject_refused BEFORE INSERT OR UPDATE OF member_id ON public.resource_ratings FOR EACH ROW EXECUTE FUNCTION reject_customer_subject('member_id')
 trigger resource_ratings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.resource_ratings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger retention_holds.client_record_holds_guard CREATE TRIGGER client_record_holds_guard BEFORE INSERT OR DELETE OR UPDATE ON public.retention_holds FOR EACH ROW EXECUTE FUNCTION client_record_holds_guard()
 trigger retention_holds.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.retention_holds FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger retention_policies.retention_policies_rules CREATE TRIGGER retention_policies_rules BEFORE DELETE OR UPDATE ON public.retention_policies FOR EACH ROW EXECUTE FUNCTION privacy_records_guard()
 trigger retention_policies.retention_policies_version CREATE TRIGGER retention_policies_version BEFORE UPDATE ON public.retention_policies FOR EACH ROW EXECUTE FUNCTION retention_policies_version()
