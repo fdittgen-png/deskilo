@@ -44613,17 +44613,23 @@ abstract class AppLocalizations {
   /// **'My visits'**
   String get myVisitsTitle;
 
-  /// The first second-level heading inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): the documents and lists worked on every day
+  /// #4836 the menu row that opens the classes to book, named by its verb where the menu also shows the group Classes and appointments (owner, staff), so the two rows do not read the same
   ///
   /// In en, this message translates to:
-  /// **'Operations'**
-  String get navLevelOperations;
+  /// **'Book a class'**
+  String get navBookClass;
 
-  /// The last second-level heading inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): what is configured once and changed rarely
+  /// The second-level fold inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): what is configured once and changed rarely
   ///
   /// In en, this message translates to:
   /// **'Setup'**
   String get navLevelSetup;
+
+  /// #4836 the label over the last part of the business menu (drawer, sidebar): the task wizard, the document library, privacy and the settings, which belong to the space rather than to a module; not a control
+  ///
+  /// In en, this message translates to:
+  /// **'This space'**
+  String get navPartThisSpace;
 
   /// #3070 purchases and suppliers navigation group and approvals queue
   ///

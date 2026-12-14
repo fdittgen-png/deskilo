@@ -15945,8 +15945,9 @@
   "@myVisitsTitle": {
     "description": "#1835 Me › Home: the section listing the account's guest visits"
   },
-  "navLevelOperations": "Operazioni",
+  "navBookClass": "Prenota una lezione",
   "navLevelSetup": "Configurazione",
+  "navPartThisSpace": "Questo spazio",
   "navPurchasesGroup": "Acquisti e fornitori",
   "@navPurchasesGroup": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"

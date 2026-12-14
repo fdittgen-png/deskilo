@@ -199,7 +199,6 @@ class ShellDrawer extends ConsumerWidget {
               workspace.currencyCode, perms, permanent: permanent),
     );
     final navigation = menu.navigation;
-    final administration = menu.administration;
     final account = menu.account;
     final groups = menu.groups;
     // #4836 — the one entry that owns the page: one highlighted row.
@@ -246,6 +245,26 @@ class ShellDrawer extends ConsumerWidget {
         onHouse: (house) => unawaited(enterSpace(context, ref, house)),
       );
     }
+    // #4836 — a first-level row whose page its module also lists: highlighted
+    // only while that module is folded, else the module's row is.
+    Widget mainTile(
+      DrawerEntry e,
+      ModuleFold Function(NavGroup, {required bool keep}) folds,
+    ) {
+      final holder = e.key == active.entry
+          ? groups.where((g) => g.holds(active)).firstOrNull
+          : null;
+      if (holder == null) return tile(e);
+      return FoldWatch(
+        fold: folds(holder, keep: holder.opensAt(active)).controller,
+        builder: (context, {required open}) => DrawerTile(
+          entry: e,
+          selected: !open,
+          badge: badgeOf(e),
+        ),
+      );
+    }
+
     // A group, then its second levels: each open as the table says. A
     // module folds beside the others ([folds]): one open at a time.
     Widget group(NavGroup g, [ModuleFold Function(NavGroup, {required bool keep})? folds]) => DrawerGroup(
@@ -288,15 +307,16 @@ class ShellDrawer extends ConsumerWidget {
                     builder: (context, fold) => Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      for (final e in navigation) tile(e),
-                      if (!groups.first.isEmpty) ...[
-                        const Divider(),
-                        group(groups.first, fold),
-                      ],
-                      if (administration.isNotEmpty) const Divider(),
+                      // #4836 — three parts: the person's activities, the
+                      // modules (Manage), what belongs to the space (This
+                      // space); a part with no row is not drawn.
+                      for (final e in navigation) mainTile(e, fold),
+                      if (groups.any((g) => !g.isEmpty))
+                        MenuPartLabel(label: context.l10n.billingCustomerManage),
                       // Each group hides itself when empty (shell_nav_groups.dart).
-                      for (final g in groups.skip(1)) group(g, fold),
-                      const Divider(),
+                      for (final g in groups) group(g, fold),
+                      if (account.isNotEmpty)
+                        MenuPartLabel(label: context.l10n.navPartThisSpace),
                       for (final e in account) tile(e),
                     ],
                   ),

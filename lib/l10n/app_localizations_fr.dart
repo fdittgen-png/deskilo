@@ -28426,10 +28426,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get myVisitsTitle => 'Mes visites';
 
   @override
-  String get navLevelOperations => 'Opérations';
+  String get navBookClass => 'Réserver un cours';
 
   @override
   String get navLevelSetup => 'Paramétrage';
+
+  @override
+  String get navPartThisSpace => 'Cet espace';
 
   @override
   String get navPurchasesGroup => 'Achats et fournisseurs';

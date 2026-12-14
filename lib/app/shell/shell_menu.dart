@@ -139,7 +139,6 @@ class ShellMenu {
         entries,
         administration: administration,
         reporting: reporting,
-        shown: {for (final e in navigation) e.key},
       ),
     );
   }
@@ -173,9 +172,6 @@ class ShellMenu {
     ].where((e) => _opensView(e, path, query)).firstOrNull;
     bool current(DrawerEntry e) =>
         view == null ? entryIsCurrent(e, path) : e.key == view.key;
-    for (final e in [...navigation, ...account]) {
-      if (current(e)) return [(label: e.label, entry: e)];
-    }
     final place = placeOf(path);
     List<DeskCrumb>? inGroup(NavGroup g) {
       for (final s in g.sub) {
@@ -197,9 +193,15 @@ class ShellMenu {
           : null;
     }
 
+    // #4836 — a group is the whole map of its pages: a main activity is
+    // named in its group ("Sales & collections › Till"), as the rail's
+    // flyout and the open group show it.
     for (final g in groups) {
       final found = inGroup(g);
       if (found != null) return found;
+    }
+    for (final e in [...navigation, ...account]) {
+      if (current(e)) return [(label: e.label, entry: e)];
     }
     return const [];
   }
