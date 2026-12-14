@@ -52030,12 +52030,6 @@ abstract class AppLocalizations {
   /// **'What is ordered'**
   String get purchaseOrderDescription;
 
-  /// #5002 Purchases: what a purchase order shows where its number goes while it is a draft (it is numbered when sent).
-  ///
-  /// In en, this message translates to:
-  /// **'Draft'**
-  String get purchaseOrderDraftNumber;
-
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:

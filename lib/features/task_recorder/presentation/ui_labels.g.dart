@@ -6634,7 +6634,6 @@ Map<String, _Getter> _part12() => {
   'publicProfileChangeFailed': (l) => l.publicProfileChangeFailed,
   'publicProfileCopy': (l) => l.publicProfileCopy,
   'purchaseOrderDescription': (l) => l.purchaseOrderDescription,
-  'purchaseOrderDraftNumber': (l) => l.purchaseOrderDraftNumber,
   'purchaseOrderMailSettings': (l) => l.purchaseOrderMailSettings,
   'purchaseOrderUnit': (l) => l.purchaseOrderUnit,
   'purchasesApprovedDone': (l) => l.purchasesApprovedDone,

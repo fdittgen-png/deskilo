@@ -1,11 +1,7 @@
 {
   "@@locale": "en",
   "numberSequenceJournalPurchaseOrder": "Purchase orders",
-  "purchaseOrderDraftNumber": "Draft",
   "@numberSequenceJournalPurchaseOrder": {
     "description": "#5002 Number series: the series purchase orders are numbered by, when sent."
-  },
-  "@purchaseOrderDraftNumber": {
-    "description": "#5002 Purchases: what a purchase order shows where its number goes while it is a draft (it is numbered when sent)."
   }
 }

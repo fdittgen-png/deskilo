@@ -32762,9 +32762,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseOrderDescription => 'What is ordered';
 
   @override
-  String get purchaseOrderDraftNumber => 'Draft';
-
-  @override
   String get purchaseOrderEdit => 'Edit the order';
 
   @override

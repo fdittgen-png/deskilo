@@ -40,4 +40,4 @@ String purchasePurposeLabel(AppLocalizations l10n, PurchasePurpose purpose) =>
 
 /// #5002 -- the number a purchase order shows and prints: its series number once sent, "Draft" before.
 String purchaseOrderNumberText(AppLocalizations l10n, PurchaseOrder order) =>
-    order.shownNumber ?? l10n.purchaseOrderDraftNumber;
+    order.shownNumber ?? l10n.purchasesStateDraft;

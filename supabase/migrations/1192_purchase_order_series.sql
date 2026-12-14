@@ -13,6 +13,7 @@
 -- `reference` as its own identity (its receipts link by it). The assistant's set_number_sequence takes the series
 -- while the business makes purchase orders.
 
+-- audience: all row readers (the order's number, as its reference was)
 alter table public.purchase_orders
   add column document_number text check (document_number is null or char_length(document_number) between 1 and 64);
 

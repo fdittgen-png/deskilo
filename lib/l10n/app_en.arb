@@ -43027,10 +43027,6 @@
   "@purchaseOrderDescription": {
     "description": "#3307 purchase orders"
   },
-  "purchaseOrderDraftNumber": "Draft",
-  "@purchaseOrderDraftNumber": {
-    "description": "#5002 Purchases: what a purchase order shows where its number goes while it is a draft (it is numbered when sent)."
-  },
   "purchaseOrderEdit": "Edit the order",
   "@purchaseOrderEdit": {
     "description": "#3307 purchase orders"

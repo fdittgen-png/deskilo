@@ -1,5 +1,4 @@
 {
   "@@locale": "it",
-  "numberSequenceJournalPurchaseOrder": "Ordini di acquisto",
-  "purchaseOrderDraftNumber": "Bozza"
+  "numberSequenceJournalPurchaseOrder": "Ordini di acquisto"
 }

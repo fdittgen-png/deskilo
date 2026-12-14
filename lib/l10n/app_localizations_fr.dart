@@ -33148,9 +33148,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseOrderDescription => 'Ce qui est commandé';
 
   @override
-  String get purchaseOrderDraftNumber => 'Brouillon';
-
-  @override
   String get purchaseOrderEdit => 'Modifier la commande';
 
   @override

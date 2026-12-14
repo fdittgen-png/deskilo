@@ -33102,9 +33102,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseOrderDescription => 'Was bestellt wird';
 
   @override
-  String get purchaseOrderDraftNumber => 'Entwurf';
-
-  @override
   String get purchaseOrderEdit => 'Bestellung bearbeiten';
 
   @override
