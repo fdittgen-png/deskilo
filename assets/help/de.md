@@ -4829,7 +4829,7 @@ Ein Kassenterminal ist der kleine Bildschirm an der Theke, der Zahlungen annimmt
 - Nur der Inhaber des Unternehmens erhält einen Code, gibt ein Terminal frei oder entfernt es. Wer die Einstellungen öffnen darf, sieht die Liste.
 - **Entfernen** beendet die Verbindung eines Terminals mit dem Unternehmen. Um es wieder zu nutzen, verbinden Sie es mit einem neuen Code.
 - Den Code neben dem QR-Code einzutippen (wo es keine Kamera gibt) zeigt, welches Terminal es ist; zum Verbinden scannen Sie seinen QR-Code. Ein Terminal, dessen QR-Code zum Verbinden nicht angenommen wird, braucht zuerst die neue Firmware.
-- Ein Terminal ohne WLAN (vorerst das Elecrow CrowPanel Advance 10.1) erreicht das Unternehmen über einen Computer. Stecken Sie es an einen Computer, auf dem DesKilo geöffnet ist, und tippen Sie dort unter **Terminals an diesem Computer** auf **Über diesen Computer verbinden**; verbinden Sie es dann wie jedes Terminal mit seinem QR-Code, solange dieser Computer läuft.
+- Ein Terminal ohne WLAN (vorerst das Elecrow CrowPanel Advance 10.1) erreicht das Unternehmen über das Gerät, an dem es steckt. Stecken Sie es an einen Computer, ein Telefon oder ein Tablet, auf dem DesKilo geöffnet ist, und tippen Sie dort unter **Terminals an diesem Gerät** auf **Über dieses Gerät verbinden**; verbinden Sie es dann wie jedes Terminal mit seinem QR-Code, solange dieser Computer läuft.
 - Ein Code, den ein falsches Terminal zu oft vorlegt, ist verbraucht (standardmäßig 5-mal). Beide Zahlen stehen in den Einstellungen des Unternehmens: **Verbindungscode eines Geräts: Minuten** und **Verbindungscode eines Geräts: Versuche**.
 - Ein Terminal verkauft nur für einen Kassierer, der es in seiner eigenen Anmeldung freigegeben hat. **Kassierer eines Geräts: Minuten** (standardmäßig 30) legt fest, wie lange eine Freigabe gilt, nie länger als die Anmeldung des Kassierers; Abmelden beendet sie.
 - **Auf einem Kassenterminal verkaufen.** In **Kassen und Schubladen** listet **Kassenterminals** die verbundenen Terminals für alle, die verkaufen dürfen. Ein Terminal, das **Bittet um einen Kassierer**, bietet **Auf diesem Terminal in meinem Namen verkaufen** an: Von da an verkauft es in Ihrem Namen bis zur angezeigten Zeit (**Sie verkaufen darauf bis** …). **Beenden** hält es an; das Terminal behält seinen Warenkorb und bittet erneut um einen Kassierer. Unter **Geräte** sagt jedes Terminal, wer darauf verkauft und bis wann, und der Inhaber kann es **Beenden**.
@@ -4851,7 +4851,7 @@ Ein neues Terminal, oder eines, das neu beginnen soll, wird von dem Computer aus
 
 **Schritte**
 
-1. Stecken Sie das Terminal mit einem datenfähigen USB-Kabel an diesen Computer. Es erscheint unter **Terminals an diesem Computer** in [Geräte](app:/settings/devices).
+1. Stecken Sie das Terminal mit einem datenfähigen USB-Kabel an dieses Gerät. Es erscheint unter **Terminals an diesem Gerät** in [Geräte](app:/settings/devices).
 2. Tippen Sie neben seinem Anschluss auf **Auf ein Terminal installieren**.
 3. Tippen Sie auf **Paketdateien wählen** und wählen Sie install.json und die darin genannten Abbilder, so wie der Firmware-Build sie für Ihr Terminal packt.
 4. Prüfen Sie das **Terminalmodell**, wie auf dem Terminal aufgedruckt. Wählen Sie seine **Verwendung** und die **Sprache des Bildschirms**.

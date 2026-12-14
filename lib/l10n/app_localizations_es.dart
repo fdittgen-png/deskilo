@@ -10709,7 +10709,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'Este terminal no tiene Wi-Fi: llega a su empresa a través de un ordenador. Conéctelo a un ordenador con DesKilo abierto y, en ese ordenador, toque Conectar a través de este ordenador en Terminales en este ordenador, dentro de Dispositivos. Después conéctelo aquí como cualquier terminal.';
+      'Este terminal no tiene Wi-Fi: llega a su empresa a través del dispositivo al que está enchufado. Conéctelo a un ordenador, teléfono o tableta con DesKilo abierto y, en ese dispositivo, toque Conectar a través de este dispositivo en Terminales en este dispositivo, dentro de Dispositivos. Después conéctelo aquí como cualquier terminal.';
 
   @override
   String get devicePairingWithdraw => 'Retirar el código';
@@ -10729,11 +10729,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String devicesUsbBoard(String id, String firmware) {
-    return 'Terminal $id, firmware $firmware: conectado a través de este ordenador';
+    return 'Terminal $id, firmware $firmware: conectado a través de este dispositivo';
   }
 
   @override
-  String get devicesUsbConnect => 'Conectar a través de este ordenador';
+  String get devicesUsbConnect => 'Conectar a través de este dispositivo';
 
   @override
   String get devicesUsbFailed =>
@@ -10741,21 +10741,29 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get devicesUsbHint =>
-      'Un terminal sin wifi llega a su negocio a través del ordenador al que está enchufado, mientras esta aplicación siga abierta en él.';
+      'Un terminal sin wifi llega a su negocio a través del ordenador, teléfono o tableta al que está enchufado, mientras esta aplicación siga abierta en él.';
 
   @override
   String get devicesUsbNone =>
-      'No hay ningún terminal enchufado a este ordenador.';
+      'No hay ningún terminal enchufado a este dispositivo.';
+
+  @override
+  String get devicesUsbOutdated =>
+      'Este terminal responde sin el enlace USB: su firmware es anterior al enlace. Actualice el firmware del terminal y vuelva a conectarlo.';
+
+  @override
+  String get devicesUsbRefused =>
+      'Este dispositivo no recibió permiso para usar este puerto USB. Vuelva a conectar y permítalo cuando Android lo pregunte.';
 
   @override
   String get devicesUsbStop => 'Detener';
 
   @override
-  String get devicesUsbTitle => 'Terminales en este ordenador';
+  String get devicesUsbTitle => 'Terminales en este dispositivo';
 
   @override
   String get devicesUsbWaiting =>
-      'Conectado a través de este ordenador. Esperando a que el terminal diga cuál es.';
+      'Conectado a través de este dispositivo. Esperando a que el terminal diga cuál es.';
 
   @override
   String get diagnosticsErrorsTab => 'Errores';
