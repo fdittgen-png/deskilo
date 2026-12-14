@@ -6,9 +6,9 @@ CREATE OR REPLACE FUNCTION public.counter_tse_transactions_final_guard()
  SET search_path TO 'public'
 AS $function$
 begin
-  if old.state in ('signed', 'failed') then
+  if old.state in ('signed', 'failed', 'cancelled') then
     perform public.refuse('DKL03', jsonb_build_object('reason', 'tse_final', 'state', old.state),
-      'a signed or a failed TSE transaction is kept as it is');
+      'a signed, failed or cancelled TSE transaction is kept as it is');
   end if;
   return case when tg_op = 'DELETE' then old else new end;
 end;
