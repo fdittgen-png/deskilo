@@ -13162,6 +13162,14 @@
   "@demoNameSyrup": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
+  "demoNameTenClassCard": "10-class card",
+  "@demoNameTenClassCard": {
+    "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
+  },
+  "demoNameTrialClass": "Trial class",
+  "@demoNameTrialClass": {
+    "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
+  },
   "demoNameWindowDesk": "Window desk",
   "@demoNameWindowDesk": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"

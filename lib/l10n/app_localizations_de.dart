@@ -10034,6 +10034,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get demoNameSyrup => 'Sirup';
 
   @override
+  String get demoNameTenClassCard => '10er-Karte';
+
+  @override
+  String get demoNameTrialClass => 'Probestunde';
+
+  @override
   String get demoNameWindowDesk => 'Fensterplatz';
 
   @override
