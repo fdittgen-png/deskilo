@@ -3687,7 +3687,7 @@ Un cliente paga en la caja una factura ya emitida. No es una venta nueva: la fac
 - Un pago es un recibo propio y no suma ventas: el cierre del día lo cuenta en el cajón, no en las ventas.
 - Cada pago parcial tiene su propio recibo; la factura queda pagada cuando alcanzan lo debido.
 - Un pago en efectivo se confirma en el acto; uno de otro modo espera su validación, como cualquier pago.
-- Todavía no en Francia ni en Alemania: la caja lo indica y no se cobra nada.
+- En Francia el pago se registra en el diario como pago, fuera de los totales de ventas. En Alemania, con la obligación de caja registradora, la TSE lo firma primero como cobro de un crédito, con el importe por forma de pago y sin desglose de IVA (el IVA estaba en la factura); su recibo lleva los valores de la TSE y el código QR, o la avería. Una caja alemana aún no anula un pago así.
 - Para deshacer un pago, abra su recibo en **Tickets de caja** y toque **Anular este pago**: sus medios de pago se devuelven desde el cajón de la caja abierta y el importe vuelve a deberse en la factura. El pago más reciente de una factura se anula primero; no se borra nada de las cuentas.
 
 <!-- anchor: user.money.till-printer -->

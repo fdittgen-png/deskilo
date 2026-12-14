@@ -1212,7 +1212,7 @@ Un cliente paga alla cassa una fattura già emessa. Non è una nuova vendita: la
 - Un pagamento è uno scontrino a sé e non aggiunge incassi di vendita: la chiusura del giorno lo conta nel cassetto, non nelle vendite.
 - Ogni pagamento parziale ha il proprio scontrino; la fattura è pagata quando raggiungono il dovuto.
 - Un pagamento in contanti è confermato subito; uno pagato diversamente attende la convalida, come ogni pagamento.
-- Non ancora in Francia né in Germania: la cassa lo dice e non viene incassato nulla.
+- In Francia il pagamento è registrato nel giornale come pagamento, fuori dai totali delle vendite. In Germania, con l'obbligo di registratore di cassa, la TSE lo firma prima come incasso di un credito, con l'importo per tipo di pagamento e senza ripartizione IVA (l'IVA era sulla fattura); il suo scontrino riporta i valori della TSE e il codice QR, o il guasto. Una cassa tedesca non annulla ancora un tale pagamento.
 - Per annullare un pagamento, apra il suo scontrino in **Scontrini di cassa** e tocchi **Storna questo pagamento**: i suoi mezzi di pagamento vengono restituiti dal cassetto della cassa aperta e l'importo torna dovuto sulla fattura. Il pagamento più recente di una fattura si storna per primo; nulla viene cancellato dalla contabilità.
 
 <!-- anchor: user.money.till-printer -->

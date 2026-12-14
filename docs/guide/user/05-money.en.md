@@ -1212,7 +1212,7 @@ A customer pays an invoice you already issued, at the till. It is no new sale: t
 - A payment is a receipt of its own and adds no revenue: the day close counts it in the drawer, not in the sales.
 - Each partial payment has its own receipt; the invoice is paid once they reach what was due.
 - A payment in cash is confirmed at once; one paid otherwise waits for its validation, like any payment.
-- Not yet in France or Germany: the till says so and nothing is taken.
+- In France the payment is journalled as a payment, outside the sales totals. In Germany, under the register obligation, the TSE signs it first as a receivable settled, with the amount per payment type and no VAT split (the VAT was on the invoice); its receipt carries the TSE values and the QR code, or the outage. A German till does not reverse such a payment yet.
 - To undo a payment, open its receipt in **Counter receipts** and press **Reverse this payment**: its tenders are paid back out of the open till's drawer and the amount is due again on the invoice. The latest payment of an invoice is reversed first; nothing is deleted from the accounts.
 
 <!-- anchor: user.money.till-printer -->

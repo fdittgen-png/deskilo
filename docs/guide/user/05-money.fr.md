@@ -1212,7 +1212,7 @@ Un client paie à la caisse une facture déjà émise. Ce n'est pas une nouvelle
 - Un paiement est un ticket à part et n'ajoute pas de chiffre d'affaires : la clôture du jour le compte dans le tiroir, pas dans les ventes.
 - Chaque paiement partiel a son propre ticket ; la facture est payée quand ils atteignent ce qui était dû.
 - Un paiement en espèces est confirmé aussitôt ; un paiement autrement attend sa validation, comme tout paiement.
-- Pas encore en France ni en Allemagne : la caisse le dit et rien n'est encaissé.
+- En France le paiement est journalisé comme paiement, hors des totaux des ventes. En Allemagne, sous l'obligation de caisse enregistreuse, la TSE le signe d'abord comme encaissement d'une créance, avec le montant par moyen de paiement et sans ventilation de TVA (la TVA figurait sur la facture) ; son ticket porte les valeurs de la TSE et le code QR, ou la panne. Une caisse allemande n'annule pas encore un tel paiement.
 - Pour défaire un paiement, ouvrez son ticket dans **Tickets de caisse** et touchez **Annuler ce paiement** : ses moyens de paiement sont rendus depuis le tiroir de la caisse ouverte et le montant est de nouveau dû sur la facture. Le paiement le plus récent d'une facture s'annule en premier ; rien n'est supprimé des comptes.
 
 <!-- anchor: user.money.till-printer -->

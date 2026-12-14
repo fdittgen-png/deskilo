@@ -3687,7 +3687,7 @@ Ein Kunde bezahlt an der Kasse eine bereits ausgestellte Rechnung. Das ist kein 
 - Eine Zahlung ist ein eigener Beleg und erhöht den Umsatz nicht: Der Tagesabschluss zählt sie in der Kasse, nicht bei den Verkäufen.
 - Jede Teilzahlung hat ihren eigenen Beleg; die Rechnung ist bezahlt, sobald sie den offenen Betrag erreichen.
 - Eine Barzahlung ist sofort bestätigt; eine andere Zahlung wartet wie jede Zahlung auf ihre Freigabe.
-- Noch nicht in Frankreich und Deutschland: Die Kasse sagt es, und nichts wird angenommen.
+- In Frankreich wird die Zahlung im Journal als Zahlung erfasst, außerhalb der Umsatzsummen. In Deutschland signiert die TSE sie bei Kassenpflicht zuerst als Forderungsauflösung, mit dem Betrag je Zahlart und ohne Aufteilung nach Umsatzsteuer (die Steuer stand auf der Rechnung); der Beleg trägt die TSE-Werte und den QR-Code oder den Ausfall. Eine deutsche Kasse storniert eine solche Zahlung noch nicht.
 - Um eine Zahlung rückgängig zu machen, öffnen Sie ihren Beleg unter **Kassenbelege** und tippen Sie auf **Diese Zahlung zurückbuchen**: Ihre Zahlungsmittel werden aus der Lade der offenen Kasse ausgezahlt, und der Betrag ist auf der Rechnung wieder fällig. Die jüngste Zahlung einer Rechnung wird zuerst zurückgebucht; aus der Buchhaltung wird nichts gelöscht.
 
 <!-- anchor: user.money.till-printer -->
