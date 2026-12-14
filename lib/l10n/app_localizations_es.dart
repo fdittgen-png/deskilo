@@ -8909,6 +8909,19 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get counterPaymentReverse => 'Anular este pago';
+
+  @override
+  String counterPaymentReverseConfirm(String number) {
+    return '¿Anular el pago $number? Sus medios de pago se devuelven desde el cajón y el importe vuelve a deberse en la factura. No se puede deshacer.';
+  }
+
+  @override
+  String counterPaymentReversed(String number) {
+    return 'Pago anulado: ticket $number';
+  }
+
+  @override
   String get counterSaleAnswerRefHint =>
       'Tal como figura en el diario o el comprobante del terminal (opcional).';
 

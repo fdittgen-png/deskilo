@@ -1672,6 +1672,7 @@ Map<String, _Getter> _part3() => {
   'coOwnerActivate': (l) => l.coOwnerActivate,
   'compareExported': (l) => l.compareExported,
   'composerMention': (l) => l.composerMention,
+  'counterPaymentReverse': (l) => l.counterPaymentReverse,
   'counterSaleCorrectHint': (l) => l.counterSaleCorrectHint,
   'counterSaleShare': (l) => l.counterSaleShare,
   'countryNameMT': (l) => l.countryNameMT,

@@ -46,4 +46,14 @@ abstract interface class TillInvoicePaymentPort {
     required int amountMinor,
     required TillInvoiceTender tender,
   });
+
+  /// #5031 -- reverses the payment receipt [receiptId] at the till session [sessionId]: a receipt of kind payment that
+  /// corrects it, the same tenders paid back out of the drawer, and what it paid due again on its invoice. The answer is
+  /// the reversal's receipt and what is due after it.
+  Future<TillInvoicePaid> reverse(
+    String workspaceId, {
+    required String requestId,
+    required String? sessionId,
+    required String receiptId,
+  });
 }

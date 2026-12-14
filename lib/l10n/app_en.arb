@@ -11582,6 +11582,28 @@
       }
     }
   },
+  "counterPaymentReverse": "Reverse this payment",
+  "@counterPaymentReverse": {
+    "description": "#5031 the action on a payment receipt that reverses the payment of an invoice taken at the till"
+  },
+  "counterPaymentReverseConfirm": "Reverse payment {number}? Its tenders are paid back out of the drawer and the amount is due again on the invoice. This cannot be undone.",
+  "@counterPaymentReverseConfirm": {
+    "description": "#5031 the question before a payment is reversed; number is the payment receipt's reference, as printed (for instance T-0007)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "counterPaymentReversed": "Payment reversed: receipt {number}",
+  "@counterPaymentReversed": {
+    "description": "#5031 said once a payment was reversed; number is the reversal receipt's reference, as printed (for instance T-0009)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "counterSaleAnswerRefHint": "As printed on the terminal's journal or slip (optional).",
   "@counterSaleAnswerRefHint": {
     "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns"

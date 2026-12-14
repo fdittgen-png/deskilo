@@ -19,5 +19,8 @@
   "refusalCounterInvoiceClosed": "Questa fattura è annullata o saldata da un'altra fattura. Non è stato incassato nulla.",
   "refusalCounterInvoiceCurrency": "Questa fattura è in un'altra valuta rispetto alla cassa. Non è stato incassato nulla.",
   "refusalCounterPaymentNotReversible": "Questo pagamento non può essere stornato qui: non è il pagamento di una fattura, è già stornato, attende la sua convalida, è seguito da un pagamento successivo della fattura, oppure è datato in un periodo contabile chiuso. Non è stato restituito nulla.",
+  "counterPaymentReverse": "Storna questo pagamento",
+  "counterPaymentReverseConfirm": "Stornare il pagamento {number}? I suoi mezzi di pagamento vengono restituiti dal cassetto e l'importo torna dovuto sulla fattura. Non si può annullare.",
+  "counterPaymentReversed": "Pagamento stornato: scontrino {number}",
   "tillOpSettleInvoice": "incasso di una fattura"
 }
