@@ -267,7 +267,7 @@ class StockItemPlaces extends ConsumerWidget {
                 ? r.locationLabel
                 : '${r.locationLabel} · ${r.variantLabel}',
             subtitle: l10n.stockQuantityWithUnit(
-              format.quantity(r.quantity),
+              format.shownQuantity(r.quantity),
               r.unit,
             ),
           ),

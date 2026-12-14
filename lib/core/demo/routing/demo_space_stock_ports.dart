@@ -110,7 +110,7 @@ List<Override> demoStockTraceOverrides(
 ) => [
   // #4520 the stock from the ledger
   tillStockPortProvider.overrideWith(
-    (ref) => DemoTillStock(stocks.of(ref).ledger, stocks.of(ref).itemGroups),
+    (ref) => DemoTillStock(stocks.of(ref).ledger, stocks.of(ref).itemGroups, ready: stocks.of(ref).seeded),
   ),
   stockTraceChainReaderProvider.overrideWith(
     (ref) => DemoStockTraceChain(

@@ -62,8 +62,8 @@ class StockDocumentGoodsBlock extends ConsumerWidget {
               title: Text(
                 l10n.stockGoodsRow(
                   items[r.itemId]?.name ?? r.itemId,
-                  l10n.stockQuantityWithUnit(appFormatOf(context).quantity(r.enteredQuantity), r.enteredUnit),
-                  l10n.stockQuantityWithUnit(appFormatOf(context).quantity(r.quantity), items[r.itemId]?.unit ?? ''),
+                  l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(r.enteredQuantity), r.enteredUnit),
+                  l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(r.quantity), items[r.itemId]?.unit ?? ''),
                 ),
               ),
               trailing: const Icon(Icons.chevron_right),

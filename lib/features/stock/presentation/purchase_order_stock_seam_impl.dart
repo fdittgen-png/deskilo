@@ -195,7 +195,7 @@ class _DeliveryActions extends ConsumerWidget {
     return [
       for (final p in lines)
         Text(
-          l10n.stockPutAwayProgress(p.description, appFormatOf(context).quantity(p.putAway), appFormatOf(context).quantity(p.remaining)),
+          l10n.stockPutAwayProgress(p.description, appFormatOf(context).shownQuantity(p.putAway), appFormatOf(context).shownQuantity(p.remaining)),
           key: ValueKey('purchase-order-putaway-${order.reference}-${delivery.id}-${p.lineNo}'),
         ),
       if (lines.any((p) => p.remaining > ExactQuantity.zero))

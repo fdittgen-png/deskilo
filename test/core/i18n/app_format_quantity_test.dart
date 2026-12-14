@@ -47,4 +47,17 @@ void main() {
     expect(t('fr_FR', '2', ''), '2', reason: 'no unit, no trailing space');
     expect(t('de_DE', 'two', 'pc'), 'two pc', reason: 'a text that is not a quantity is shown as it is');
   });
+
+  // #4812 -- a page shows a quantity to at most three decimals, half away from zero; the stored one keeps every digit
+  test('a shown quantity is rounded to three decimals, and only the shown one', () {
+    String shown(String locale, String value, {String? unit}) =>
+        _plain(AppFormat(locale: locale, currencyCode: 'EUR').shownQuantity(ExactQuantity.parse(value), unit: unit));
+    expect(shown('de_DE', '0.999999', unit: 'l'), '1 l', reason: 'not 0,999999 l');
+    expect(shown('de_DE', '0.333333', unit: 'l'), '0,333 l');
+    expect(shown('en_US', '0.0005'), '0.001', reason: 'half away from zero');
+    expect(shown('en_US', '-0.0005'), '-0.001');
+    expect(shown('fr_FR', '1234.5'), '1 234,5', reason: 'fewer decimals stay as they are');
+    expect(shown('en_US', '12'), '12');
+    expect(q('de_DE', '0.333333', unit: 'l'), '0,333333 l', reason: 'a stored quantity is never rounded');
+  });
 }

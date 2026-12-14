@@ -153,7 +153,9 @@ insert into listed (sig, tables, reason) values
   ('workspace_readiness(uuid)', 'reservations,seats',
    'counts under the configuration right; no place'),
   ('room_booked_spans(uuid,timestamp with time zone,timestamp with time zone)', 'reservations',
-   'whoever manages the services: per placed class room, the times its place is booked; no member, no booking, no place (#4690)');
+   'whoever manages the services: per placed class room, the times its place is booked; no member, no booking, no place (#4690)'),
+  ('session_free_times_core(uuid,uuid,uuid,date)', 'reservations',
+   'service role only; returns free start times, never booking rows');
 
 -- a function that reads personal_export_tables (export_my_data, #4352) reads every table its rows name, by dynamic SQL
 -- the text scan cannot see: those tables count as read
@@ -199,7 +201,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 70, 'the list holds 70 reasoned exceptions');
+select ok((select count(*) from listed) = 71, 'the list holds 71 reasoned exceptions');
 
 select * from finish();
 rollback;
