@@ -29091,6 +29091,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overviewPinned => 'Your pinned tiles';
 
   @override
+  String get overviewPlacesInUse => 'Places in use now';
+
+  @override
+  String overviewPlacesLine(String kind, int used, int bookable) {
+    String _temp0 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used',
+      one: '1',
+      zero: 'none',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      bookable,
+      locale: localeName,
+      other: '$bookable in use',
+      one: '1 in use',
+    );
+    return '$kind: $_temp0 of $_temp1';
+  }
+
+  @override
+  String get overviewPlacesNone => 'The plan has no places to book.';
+
+  @override
+  String get overviewPlacesParking => 'Parking spaces';
+
+  @override
+  String get overviewPlacesPlan => 'Plan';
+
+  @override
+  String get overviewPlacesRooms => 'Meeting rooms';
+
+  @override
+  String get overviewPlacesSeats => 'Seats';
+
+  @override
   String get overviewThisMonth => 'This month';
 
   @override

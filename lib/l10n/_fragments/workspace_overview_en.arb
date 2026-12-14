@@ -118,5 +118,38 @@
   "overviewTodaySomeone": "A member",
   "@overviewTodaySomeone": {
     "description": "#4935 a booking whose member's name is not known to the reader"
+  },
+  "overviewPlacesInUse": "Places in use now",
+  "@overviewPlacesInUse": {
+    "description": "#4935 the Overview card counting the places reserved or checked in right now"
+  },
+  "overviewPlacesPlan": "Plan",
+  "@overviewPlacesPlan": {
+    "description": "#4935 the link in Places in use now that opens Reserve"
+  },
+  "overviewPlacesSeats": "Seats",
+  "@overviewPlacesSeats": {
+    "description": "#4935 Places in use now: the seats, counted"
+  },
+  "overviewPlacesRooms": "Meeting rooms",
+  "@overviewPlacesRooms": {
+    "description": "#4935 Places in use now: the meeting rooms, counted"
+  },
+  "overviewPlacesParking": "Parking spaces",
+  "@overviewPlacesParking": {
+    "description": "#4935 Places in use now: the parking spaces, counted"
+  },
+  "overviewPlacesLine": "{kind}: {used, plural, =0{none} one{1} other{{used}}} of {bookable, plural, one{1 in use} other{{bookable} in use}}",
+  "@overviewPlacesLine": {
+    "description": "#4935 Places in use now: one line per kind of place; kind is a counted kind word (Seats, Meeting rooms), used and bookable are counts",
+    "placeholders": {
+      "kind": {"type": "String"},
+      "used": {"type": "int"},
+      "bookable": {"type": "int"}
+    }
+  },
+  "overviewPlacesNone": "The plan has no places to book.",
+  "@overviewPlacesNone": {
+    "description": "#4935 Places in use now when the plan holds no bookable place"
   }
 }
