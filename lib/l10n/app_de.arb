@@ -5539,6 +5539,14 @@
   "@demoNameBoardroom": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
   },
+  "demoNameBottleDeposit": "Flaschenpfand",
+  "@demoNameBottleDeposit": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameCoffeeBeans": "Kaffeebohnen",
+  "@demoNameCoffeeBeans": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
   "demoNameFirstFloor": "Erster Stock",
   "@demoNameFirstFloor": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
@@ -5551,6 +5559,10 @@
   "@demoNameGroundFloor": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
   },
+  "demoNameInstallationCable": "Installationskabel",
+  "@demoNameInstallationCable": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
   "demoNameMainRoom": "Hauptraum",
   "@demoNameMainRoom": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
@@ -5559,9 +5571,21 @@
   "@demoNameMarketStall": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
   },
+  "demoNameMugs": "Tassen",
+  "@demoNameMugs": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameOatMilk": "Hafermilch",
+  "@demoNameOatMilk": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
   "demoNameParking": "Parkplätze",
   "@demoNameParking": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameSyrup": "Sirup",
+  "@demoNameSyrup": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   },
   "demoNameWindowDesk": "Fensterplatz",
   "@demoNameWindowDesk": {

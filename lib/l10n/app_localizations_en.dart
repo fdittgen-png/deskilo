@@ -9906,6 +9906,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoNameBoardroom => 'Boardroom';
 
   @override
+  String get demoNameBottleDeposit => 'Bottle deposit';
+
+  @override
+  String get demoNameCoffeeBeans => 'Coffee beans';
+
+  @override
   String get demoNameFirstFloor => 'First floor';
 
   @override
@@ -9915,13 +9921,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoNameGroundFloor => 'Ground floor';
 
   @override
+  String get demoNameInstallationCable => 'Installation cable';
+
+  @override
   String get demoNameMainRoom => 'Main room';
 
   @override
   String get demoNameMarketStall => 'Market stall';
 
   @override
+  String get demoNameMugs => 'Mugs';
+
+  @override
+  String get demoNameOatMilk => 'Oat milk';
+
+  @override
   String get demoNameParking => 'Parking';
+
+  @override
+  String get demoNameSyrup => 'Syrup';
 
   @override
   String get demoNameWindowDesk => 'Window desk';

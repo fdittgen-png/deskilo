@@ -20,7 +20,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'ref_picker_chips.dart';
 import 'ref_picker_filter.dart';
@@ -94,13 +94,9 @@ Future<String?> showRefPicker(
   required String keyPrefix,
   List<RefFacet> facets = const [],
   String Function(int cents)? formatAmount,
-}) => showAppSheet<String>(
-  context: context,
-  isScrollControlled: true,
-  showDragHandle: true,
-  constraints: BoxConstraints(
-    maxHeight: MediaQuery.sizeOf(context).height * 0.92,
-  ),
+}) => showTask<String>(
+  context,
+  size: TaskSize.standard,
   builder: (_) => _RefPickerSheet(
     title: title,
     candidates: candidates,

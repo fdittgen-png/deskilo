@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../domain/workspace_permission.dart';
 import '../../domain/workspace_role.dart';
 import '../screens/roles_screen_labels.dart';
@@ -155,10 +156,9 @@ class _RoleEditorSheetState extends State<RoleEditorSheet> {
                   ),
                 ),
               if (!_builtin) ...[
-              SwitchListTile(
+              AppSwitchRow(
                 key: const ValueKey('role-editor-sheet-editor-active'),
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.roleEditorActive),
+                title: l10n.roleEditorActive,
                 value: _active,
                 onChanged:
                     widget.saving ? null : (on) => setState(() => _active = on),
@@ -172,11 +172,9 @@ class _RoleEditorSheetState extends State<RoleEditorSheet> {
               // catalogue, and a list of switches cannot ask for a
               // permission the product does not have.
               for (final permission in WorkspacePermission.values)
-                SwitchListTile(
+                AppSwitchRow(
                   key: RoleEditorSheet.permissionKeyFor(permission),
-                  contentPadding: EdgeInsets.zero,
-                  dense: true,
-                  title: Text(permissionLabel(l10n, permission)),
+                  title: permissionLabel(l10n, permission),
                   value: _permissions.contains(permission),
                   onChanged: widget.saving
                       ? null

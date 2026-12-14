@@ -10020,6 +10020,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get demoNameBoardroom => 'Salle de réunion';
 
   @override
+  String get demoNameBottleDeposit => 'Consigne bouteille';
+
+  @override
+  String get demoNameCoffeeBeans => 'Café en grains';
+
+  @override
   String get demoNameFirstFloor => 'Premier étage';
 
   @override
@@ -10029,13 +10035,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get demoNameGroundFloor => 'Rez-de-chaussée';
 
   @override
+  String get demoNameInstallationCable => 'Câble d’installation';
+
+  @override
   String get demoNameMainRoom => 'Salle principale';
 
   @override
   String get demoNameMarketStall => 'Stand du marché';
 
   @override
+  String get demoNameMugs => 'Tasses';
+
+  @override
+  String get demoNameOatMilk => 'Lait d’avoine';
+
+  @override
   String get demoNameParking => 'Places de stationnement';
+
+  @override
+  String get demoNameSyrup => 'Sirop';
 
   @override
   String get demoNameWindowDesk => 'Bureau côté fenêtre';

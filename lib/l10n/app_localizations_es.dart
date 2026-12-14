@@ -9966,6 +9966,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get demoNameBoardroom => 'Sala de juntas';
 
   @override
+  String get demoNameBottleDeposit => 'Depósito de botella';
+
+  @override
+  String get demoNameCoffeeBeans => 'Café en grano';
+
+  @override
   String get demoNameFirstFloor => 'Primera planta';
 
   @override
@@ -9975,13 +9981,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get demoNameGroundFloor => 'Planta baja';
 
   @override
+  String get demoNameInstallationCable => 'Cable de instalación';
+
+  @override
   String get demoNameMainRoom => 'Sala principal';
 
   @override
   String get demoNameMarketStall => 'Puesto de mercado';
 
   @override
+  String get demoNameMugs => 'Tazas';
+
+  @override
+  String get demoNameOatMilk => 'Bebida de avena';
+
+  @override
   String get demoNameParking => 'Aparcamiento';
+
+  @override
+  String get demoNameSyrup => 'Jarabe';
 
   @override
   String get demoNameWindowDesk => 'Puesto junto a la ventana';

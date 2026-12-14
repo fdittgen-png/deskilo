@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4819 -- the names in the Demo's data (its levels, places and tills) in the
+// #4819 -- the names in the Demo's data (its levels, places, tills and goods) in the
 // language the visitor saw when the Demo was entered or reset, the way a
 // business names its own things in its own language. They are fixed for the
 // session: a later change of language renames nothing until the next Reset,
@@ -21,6 +21,12 @@ enum DemoName {
   frontCounter,
   marketStall,
   bakeryCounter,
+  coffeeBeans,
+  oatMilk,
+  mugs,
+  syrup,
+  bottleDeposit,
+  installationCable,
 }
 
 /// The language the Demo's names are written in, fixed when its data is built.
@@ -47,6 +53,12 @@ abstract final class DemoNames {
       DemoName.frontCounter => l.demoNameFrontCounter,
       DemoName.marketStall => l.demoNameMarketStall,
       DemoName.bakeryCounter => l.demoNameBakeryCounter,
+      DemoName.coffeeBeans => l.demoNameCoffeeBeans,
+      DemoName.oatMilk => l.demoNameOatMilk,
+      DemoName.mugs => l.demoNameMugs,
+      DemoName.syrup => l.demoNameSyrup,
+      DemoName.bottleDeposit => l.demoNameBottleDeposit,
+      DemoName.installationCable => l.demoNameInstallationCable,
     };
   }
 }

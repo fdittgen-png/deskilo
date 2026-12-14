@@ -15645,6 +15645,18 @@ abstract class AppLocalizations {
   /// **'Boardroom'**
   String get demoNameBoardroom;
 
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Bottle deposit'**
+  String get demoNameBottleDeposit;
+
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee beans'**
+  String get demoNameCoffeeBeans;
+
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
   /// In en, this message translates to:
@@ -15663,6 +15675,12 @@ abstract class AppLocalizations {
   /// **'Ground floor'**
   String get demoNameGroundFloor;
 
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Installation cable'**
+  String get demoNameInstallationCable;
+
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
   /// In en, this message translates to:
@@ -15675,11 +15693,29 @@ abstract class AppLocalizations {
   /// **'Market stall'**
   String get demoNameMarketStall;
 
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Mugs'**
+  String get demoNameMugs;
+
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Oat milk'**
+  String get demoNameOatMilk;
+
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
   /// In en, this message translates to:
   /// **'Parking'**
   String get demoNameParking;
+
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Syrup'**
+  String get demoNameSyrup;
 
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///

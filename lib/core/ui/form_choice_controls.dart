@@ -80,19 +80,26 @@ class AppSwitchRow extends StatelessWidget {
   /// #4795 -- a line under the title saying what the switch decides.
   final String? subtitle;
   final bool value;
-  final ValueChanged<bool> onChanged;
+
+  /// Null shows the switch disabled (for example while the form saves).
+  final ValueChanged<bool>? onChanged;
 
   @override
-  Widget build(BuildContext context) => SwitchListTile(
-    contentPadding: EdgeInsets.zero,
-    title: Text(title),
-    subtitle: subtitle == null ? null : Text(subtitle!),
-    value: value,
-    onChanged: (v) {
-      TaskSession.maybeOf(context)?.markChanged();
-      onChanged(v);
-    },
-  );
+  Widget build(BuildContext context) {
+    final change = onChanged;
+    return SwitchListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(title),
+      subtitle: subtitle == null ? null : Text(subtitle!),
+      value: value,
+      onChanged: change == null
+          ? null
+          : (v) {
+              TaskSession.maybeOf(context)?.markChanged();
+              change(v);
+            },
+    );
+  }
 }
 
 /// #4795 -- a box ticked or not inside a form: a change names the new value and tells the task it changed. With a

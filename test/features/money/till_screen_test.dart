@@ -65,6 +65,19 @@ class _LostAnswer extends DemoTill {
   }
 }
 
+/// #4971 -- a till that keeps the tenders each sale sends, as the server receives them.
+class _Recording extends DemoTill {
+  _Recording() : super(country: 'FR', currency: 'EUR', vatPercent: 20);
+
+  final sent = <Map<String, Object?>>[];
+
+  @override
+  Future<TillSold> finalize(String workspaceId, {required String requestId, required String receiptId, required int expectedRevision, required List<TillTender> tenders}) {
+    sent.addAll([for (final t in tenders) t.toJson()]);
+    return super.finalize(workspaceId, requestId: requestId, receiptId: receiptId, expectedRevision: expectedRevision, tenders: tenders);
+  }
+}
+
 /// A till whose readiness cannot be read the first time.
 class _FlakyReadiness extends DemoTill {
   _FlakyReadiness() : super(country: 'FR', currency: 'EUR', vatPercent: 20);
@@ -260,6 +273,19 @@ void main() {
         await _tap(tester, 'till-cash-note-500');
         expect(find.byKey(const ValueKey('till-change')), findsOneWidget);
         expect(find.textContaining('2.90'), findsOneWidget);
+      });
+
+      testWidgets('#4971 the server receives the cash given with the cash tender, and the drawer amount stays the total', (tester) async {
+        final till = _Recording();
+        await _open(tester, till, size);
+        await _tap(tester, 'till-key-demo-item-milk');
+        await _tap(tester, 'till-pay');
+        await tester.enterText(find.byKey(const ValueKey('till-cash-given')), '5');
+        await _tap(tester, 'till-cash-confirm');
+        // 5.00 given for 2.10: the tender is the total, the cash given is beside it
+        expect(till.sent, [
+          {'kind': 'cash', 'amount_minor': 210, 'cash_given_minor': 500},
+        ]);
       });
 
       testWidgets('a quantity that is not an exact quantity above zero is refused in words', (tester) async {
