@@ -20,8 +20,9 @@ import 'lint_sources.dart';
 /// Measured 2026-11-11 on the branch that introduced `showTask` (21); re-measured by #5000 once private widgets and
 /// widget functions are followed too (the 23 more are the forms whose body is a private class of the calling file);
 /// 43 once the resource agenda's sheet is a public panel of the app (#3542); 28 once the money feature's fifteen form
-/// sheets open as tasks (#4795 slice 5).
-const int _formSheetCeiling = 28;
+/// sheets open as tasks (#4795 slice 5); 6 once the sign-in, workspace, messenger, assistant, template and space sheets
+/// open as tasks (#4795 slice 10).
+const int _formSheetCeiling = 6;
 
 final _call = RegExp(r'\bshowAppSheet\s*(<[^(]*>)?\s*\(');
 final _field = RegExp(
@@ -149,8 +150,9 @@ Map<String, int> rawChoicesInTasks() {
 
 /// #4795 slice 10 -- every direct `showAppSheet` call outside lib/core/ui, with or without a field: at the desk a
 /// detail or a confirmation is a task (`showTask`), a short choice a menu at its control. Measured on 13 Dec 2026;
-/// only falls (the phone-first flows that keep their sheet on a phone open it through `showTask` too).
-const int _sheetCallCeiling = 126;
+/// only falls (the phone-first flows that keep their sheet on a phone open it through `showTask` too); 104 once
+/// twenty-two form sheets open as tasks (#4795 slice 10).
+const int _sheetCallCeiling = 104;
 
 /// #4795 slice 10 -- a `showAppDialog` whose body holds two fields or more is a form: it opens as a task
 /// (`showTask`), which is a dialog at the desk and a sheet on a phone, with the form kit's change tracking. Measured

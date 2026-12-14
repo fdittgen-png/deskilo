@@ -4,7 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/form_commit_controls.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../auth/providers/auth_providers.dart';
 import '../../domain/account_group.dart';
@@ -21,9 +22,9 @@ import 'refusal_text.dart';
 /// Answers `true` when the person left the group, so the thread behind the
 /// sheet can close with it.
 Future<bool?> showAccountGroupSheet(BuildContext context, String groupId) =>
-    showAppSheet<bool>(
-      context: context,
-      isScrollControlled: true,
+    showTask<bool>(
+      context,
+      size: TaskSize.standard,
       builder: (_) => _GroupSheet(groupId: groupId),
     );
 
@@ -31,14 +32,14 @@ class _GroupSheet extends ConsumerWidget {
   const _GroupSheet({required this.groupId});
   final String groupId;
 
-  Future<void> _run(
+  Future<bool> _run(
     BuildContext context,
     WidgetRef ref,
     String what,
     Future<void> Function() action,
   ) async {
     final l10n = context.l10n;
-    await runMessenger(
+    final ok = await runMessenger(
       context,
       message: what,
       errorText: l10n.portalActionFailed,
@@ -49,6 +50,25 @@ class _GroupSheet extends ConsumerWidget {
       ..invalidate(accountGroupMembersProvider(groupId))
       ..invalidate(groupSharedWorkspacesProvider(groupId))
       ..invalidate(messengerInboxProvider);
+    return ok;
+  }
+
+  /// #4795 -- saves the moment it changes: the task is not marked changed.
+  Widget _announceOnly(BuildContext context, WidgetRef ref, bool value) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: AppSpacing.lgH,
+      child: AppCommitSwitchRow(
+        key: const ValueKey('agroup-announce-only'),
+        title: l10n.groupAnnounceOnly,
+        subtitle: l10n.groupAnnounceOnlyHint,
+        value: value,
+        onCommit: (v) async => await _run(context, ref, 'group announce failed',
+                () => ref.read(messengerActionsProvider()).setGroupMeta(groupId, announceOnly: v))
+            ? null
+            : l10n.portalActionFailed,
+      ),
+    );
   }
 
   Future<String?> _ask(BuildContext context, String title, String initial,
@@ -83,9 +103,9 @@ class _GroupSheet extends ConsumerWidget {
   }
 
   Future<void> _addPeople(BuildContext context, WidgetRef ref) async {
-    final picked = await showAppSheet<String>(
-      context: context,
-      isScrollControlled: true,
+    final picked = await showTask<String>(
+      context,
+      size: TaskSize.standard,
       builder: (_) => const _PeoplePicker(),
     );
     if (picked == null || !context.mounted) return;
@@ -166,15 +186,7 @@ class _GroupSheet extends ConsumerWidget {
                     : null,
               ),
             if (admin)
-              SwitchListTile(
-                key: const ValueKey('agroup-announce-only'),
-                secondary: const Icon(Icons.campaign_outlined),
-                title: Text(l10n.groupAnnounceOnly),
-                subtitle: Text(l10n.groupAnnounceOnlyHint),
-                value: info?.announceOnly ?? false,
-                onChanged: (v) => _run(context, ref, 'group announce failed',
-                    () => actions.setGroupMeta(groupId, announceOnly: v)),
-              ),
+              _announceOnly(context, ref, info?.announceOnly ?? false),
             if (admin)
               ListTile(
                 key: const ValueKey('agroup-add-people'),
