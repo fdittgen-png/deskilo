@@ -46050,6 +46050,22 @@
   "@refusalSupplierReferenceTaken": {
     "description": "#4968 purchase controls"
   },
+  "refusalTillEnforceByCommand": "Only the owner turns the enforcement on, from the till's commissioning.",
+  "@refusalTillEnforceByCommand": {
+    "description": "#4932 till commissioning"
+  },
+  "refusalTillEnforceRefused": "The commissioning can be enforced only once the evidence of the business and of each till, or an exemption, is in place.",
+  "@refusalTillEnforceRefused": {
+    "description": "#4932 till commissioning"
+  },
+  "refusalTillNotCommissioned": "This till is not commissioned here: record its evidence, or the owner grants an exemption.",
+  "@refusalTillNotCommissioned": {
+    "description": "#4932 till commissioning"
+  },
+  "refusalTillOutageCutoff": "The TSE has not answered since before the cutoff: new sales wait for it, or for the owner's decision to reopen selling.",
+  "@refusalTillOutageCutoff": {
+    "description": "#4932 till commissioning"
+  },
   "refusalVatRateVersioned": "This rate is already on issued invoices, so its percentage stays as it is. Use “Change by law” to set the new value from a date. Nothing was saved.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
@@ -50070,6 +50086,18 @@
       }
     }
   },
+  "sessionActOn": "{action}: {target}",
+  "@sessionActOn": {
+    "description": "#4951 what a screen reader says for an act on a class or a timetable entry: the short word of its button and the class it acts on",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
   "sessionBookingBook": "Book",
   "@sessionBookingBook": {
     "description": "#3632 the booking page"
@@ -50081,6 +50109,19 @@
   "sessionBookingCancel": "Cancel booking",
   "@sessionBookingCancel": {
     "description": "#3632 the booking page"
+  },
+  "sessionBookingCancelBody": "{session}\n\nYour place is freed for someone else.",
+  "@sessionBookingCancelBody": {
+    "description": "#4816 the booking page: the class (name, day, time, room) and what cancelling does",
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBookingCancelTitle": "Cancel this booking?",
+  "@sessionBookingCancelTitle": {
+    "description": "#4816 the booking page: asked before a booking is cancelled in time"
   },
   "sessionBookingCancelled": "Cancelled in time.",
   "@sessionBookingCancelled": {
@@ -50157,9 +50198,22 @@
   "@sessionBookingLateTitle": {
     "description": "#3632 the booking page"
   },
+  "sessionBookingLeaveBody": "{session}\n\nYou give up your turn on the list.",
+  "@sessionBookingLeaveBody": {
+    "description": "#4816 the booking page: the class (name, day, time, room) and what leaving the list does",
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
   "sessionBookingLeaveList": "Leave the list",
   "@sessionBookingLeaveList": {
     "description": "#3632 the booking page"
+  },
+  "sessionBookingLeaveTitle": "Leave the waiting list?",
+  "@sessionBookingLeaveTitle": {
+    "description": "#4816 the booking page: asked before the person leaves a waiting list"
   },
   "sessionBookingLost": "The answer did not arrive. Sending it again is safe: nothing is booked twice.",
   "@sessionBookingLost": {
@@ -51580,6 +51634,14 @@
       }
     }
   },
+  "settingChoiceCounterCommissioningModeEnforce": "Enforce",
+  "@settingChoiceCounterCommissioningModeEnforce": {
+    "description": "#4932 till commissioning"
+  },
+  "settingChoiceCounterCommissioningModeWarn": "Warn only",
+  "@settingChoiceCounterCommissioningModeWarn": {
+    "description": "#4932 till commissioning"
+  },
   "settingChoiceStockRepeatedScanAddOne": "Add one more",
   "@settingChoiceStockRepeatedScanAddOne": {
     "description": "#5061 stock settings: the choice of a code scanned again that adds one more to the line."
@@ -51809,6 +51871,10 @@
   "@settingHintCounterBlindCount": {
     "description": "#4367 setting label/hint or refusal"
   },
+  "settingHintCounterCommissioningMode": "Warn: a till not commissioned keeps opening and selling, says so, and each session and receipt records it. Enforce: a till opens and sells only commissioned. Only the owner switches it, from the till's commissioning, once the evidence or an exemption is in place.",
+  "@settingHintCounterCommissioningMode": {
+    "description": "#4932 till commissioning"
+  },
   "settingHintCounterCountByDenomination": "The float and the counted drawer are given by denomination (how many of each note and coin) rather than as a total. The counts must add up to the amount.",
   "@settingHintCounterCountByDenomination": {
     "description": "#4367 setting label/hint or refusal"
@@ -51868,6 +51934,10 @@
   "settingHintCounterTerminalPairMinutes": "How long the code that connects a till board stays valid. A change applies to the next code, not to one already given.",
   "@settingHintCounterTerminalPairMinutes": {
     "description": "#4454 the setting counter.terminal_pair_minutes in the business settings"
+  },
+  "settingHintCounterTseOutageCutoffHours": "How long a till in Germany keeps selling while its TSE does not answer, counted from the start of the outage. After it, new sales wait for the TSE or for the owner's reasoned decision. 48 hours is a product default, not a legal threshold: have it confirmed by a tax adviser.",
+  "@settingHintCounterTseOutageCutoffHours": {
+    "description": "#4932 till commissioning"
   },
   "settingHintDirectoryGeocoderUrl": "The Photon-compatible service that places a published address on the discovery map: an https address on the public internet, without a user name, password, query or #. Leave it empty to use the address this app version was built with, else the public Photon service.",
   "@settingHintDirectoryGeocoderUrl": {
@@ -52437,6 +52507,10 @@
   "@settingLabelCounterBlindCount": {
     "description": "#4367 setting label/hint or refusal"
   },
+  "settingLabelCounterCommissioningMode": "Till commissioning",
+  "@settingLabelCounterCommissioningMode": {
+    "description": "#4932 till commissioning"
+  },
   "settingLabelCounterCountByDenomination": "Count by denomination",
   "@settingLabelCounterCountByDenomination": {
     "description": "#4367 setting label/hint or refusal"
@@ -52496,6 +52570,10 @@
   "settingLabelCounterTerminalPairMinutes": "Board connection code: minutes",
   "@settingLabelCounterTerminalPairMinutes": {
     "description": "#4454 the setting counter.terminal_pair_minutes in the business settings"
+  },
+  "settingLabelCounterTseOutageCutoffHours": "TSE outage cutoff (hours)",
+  "@settingLabelCounterTseOutageCutoffHours": {
+    "description": "#4932 till commissioning"
   },
   "settingLabelDirectoryGeocoderUrl": "Address lookup service",
   "@settingLabelDirectoryGeocoderUrl": {
@@ -64401,6 +64479,113 @@
       }
     }
   },
+  "tillCommissioningBasis": "Basis: {basis}",
+  "@tillCommissioningBasis": {
+    "description": "#4932 till commissioning",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "tillCommissioningCommissioned": "Commissioned: the evidence this country asks for is recorded.",
+  "@tillCommissioningCommissioned": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningExempt": "Exempt until {date}",
+  "@tillCommissioningExempt": {
+    "description": "#4932 till commissioning",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tillCommissioningGap": "{what}: {why}",
+  "@tillCommissioningGap": {
+    "description": "#4932 till commissioning",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "tillCommissioningKind": "Evidence",
+  "@tillCommissioningKind": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningKindMissing": "Choose the evidence.",
+  "@tillCommissioningKindMissing": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningLapsed": "The last exemption ran out on {date}.",
+  "@tillCommissioningLapsed": {
+    "description": "#4932 till commissioning",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tillCommissioningModeEnforce": "The commissioning is enforced: a till sells only commissioned.",
+  "@tillCommissioningModeEnforce": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningModeField": "Mode",
+  "@tillCommissioningModeField": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningModeSwitch": "Change the commissioning mode",
+  "@tillCommissioningModeSwitch": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningModeWarn": "The commissioning only warns: a till not commissioned keeps selling.",
+  "@tillCommissioningModeWarn": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningNotCommissioned": "Not commissioned: the tills do not sell until the evidence below is recorded or the owner grants an exemption.",
+  "@tillCommissioningNotCommissioned": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningNotRequired": "No commissioning evidence is required here.",
+  "@tillCommissioningNotRequired": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningRecord": "Record evidence",
+  "@tillCommissioningRecord": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningReference": "Reference",
+  "@tillCommissioningReference": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningReferenceMissing": "Enter the reference of the document.",
+  "@tillCommissioningReferenceMissing": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningRelease": "App release",
+  "@tillCommissioningRelease": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningReleaseMissing": "Enter the app release this evidence covers.",
+  "@tillCommissioningReleaseMissing": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningTillMissing": "Choose the till this evidence is for.",
+  "@tillCommissioningTillMissing": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningTitle": "Commissioning",
+  "@tillCommissioningTitle": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningValidUntil": "Valid until (optional)",
+  "@tillCommissioningValidUntil": {
+    "description": "#4932 till commissioning"
+  },
   "tillConfirmSale": "Confirm the sale",
   "@tillConfirmSale": {
     "description": "#4366 the till: the sale was sent and its answer was lost; send it again under the same request"
@@ -65331,9 +65516,93 @@
   "@tillDrawerUnsentUnknown": {
     "description": "#4961 the close sheet: the device offline state cannot be read"
   },
+  "tillEvidenceClientRegistration": "Client registration of the till at the TSE provider",
+  "@tillEvidenceClientRegistration": {
+    "description": "#4932 till commissioning"
+  },
+  "tillEvidenceInstallation": "Installation id of the till",
+  "@tillEvidenceInstallation": {
+    "description": "#4932 till commissioning"
+  },
+  "tillEvidenceOther": "Evidence",
+  "@tillEvidenceOther": {
+    "description": "#4932 till commissioning"
+  },
+  "tillEvidenceReleaseCertificate": "Certificate or attestation of the app release",
+  "@tillEvidenceReleaseCertificate": {
+    "description": "#4932 till commissioning"
+  },
+  "tillEvidenceTseCertification": "TSE certification",
+  "@tillEvidenceTseCertification": {
+    "description": "#4932 till commissioning"
+  },
+  "tillEvidenceTseClient": "TSE client of the till",
+  "@tillEvidenceTseClient": {
+    "description": "#4932 till commissioning"
+  },
+  "tillEvidenceTseConnection": "TSE connection",
+  "@tillEvidenceTseConnection": {
+    "description": "#4932 till commissioning"
+  },
+  "tillExemptionBasis": "Basis",
+  "@tillExemptionBasis": {
+    "description": "#4932 till commissioning"
+  },
+  "tillExemptionBasisMissing": "Say on what the exemption rests.",
+  "@tillExemptionBasisMissing": {
+    "description": "#4932 till commissioning"
+  },
+  "tillExemptionExpiry": "Expires on",
+  "@tillExemptionExpiry": {
+    "description": "#4932 till commissioning"
+  },
+  "tillExemptionExpiryMissing": "Choose a day still to come.",
+  "@tillExemptionExpiryMissing": {
+    "description": "#4932 till commissioning"
+  },
+  "tillExemptionGrant": "Grant an exemption",
+  "@tillExemptionGrant": {
+    "description": "#4932 till commissioning"
+  },
   "tillFailed": "The till could not do that. Try again.",
   "@tillFailed": {
     "description": "#4366 the till"
+  },
+  "tillGapExpired": "expired",
+  "@tillGapExpired": {
+    "description": "#4932 till commissioning"
+  },
+  "tillGapMissing": "missing",
+  "@tillGapMissing": {
+    "description": "#4932 till commissioning"
+  },
+  "tillGapReleaseChanged": "recorded for another app release",
+  "@tillGapReleaseChanged": {
+    "description": "#4932 till commissioning"
+  },
+  "tillGapSiteChanged": "recorded for another site",
+  "@tillGapSiteChanged": {
+    "description": "#4932 till commissioning"
+  },
+  "tillGapTseClientMissing": "not registered",
+  "@tillGapTseClientMissing": {
+    "description": "#4932 till commissioning"
+  },
+  "tillGapTseDisconnected": "not connected",
+  "@tillGapTseDisconnected": {
+    "description": "#4932 till commissioning"
+  },
+  "tillGapTseReplaced": "recorded for another TSS",
+  "@tillGapTseReplaced": {
+    "description": "#4932 till commissioning"
+  },
+  "tillGapTseTest": "a test TSS, not the live one",
+  "@tillGapTseTest": {
+    "description": "#4932 till commissioning"
+  },
+  "tillGapUnknown": "not accepted",
+  "@tillGapUnknown": {
+    "description": "#4932 till commissioning"
   },
   "tillJournalArchiveBroken": "{count, plural, one{This archive does not hold together: one entry was removed, changed or moved, or its signature does not hold.} other{This archive does not hold together: {count} entries were removed, changed or moved, or their signatures do not hold.}}",
   "@tillJournalArchiveBroken": {
@@ -65896,6 +66165,10 @@
   "@tillNextCustomer": {
     "description": "#4366 the till"
   },
+  "tillNotCommissioned": "This till is not commissioned here yet.",
+  "@tillNotCommissioned": {
+    "description": "#4932 till commissioning"
+  },
   "tillNotForCounter": "This item is not for sale at the counter.",
   "@tillNotForCounter": {
     "description": "#4366 the till"
@@ -66147,6 +66420,57 @@
   "tillOpSignFiscal": "signing a fiscal receipt",
   "@tillOpSignFiscal": {
     "description": "#4366 the till"
+  },
+  "tillOutageBlocked": "{till}: TSE out since {since}; new sales are stopped since {cutoff}.",
+  "@tillOutageBlocked": {
+    "description": "#4932 till commissioning",
+    "placeholders": {
+      "till": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      },
+      "cutoff": {
+        "type": "String"
+      }
+    }
+  },
+  "tillOutageOpen": "{till}: TSE out since {since}; new sales stop at {cutoff}.",
+  "@tillOutageOpen": {
+    "description": "#4932 till commissioning",
+    "placeholders": {
+      "till": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      },
+      "cutoff": {
+        "type": "String"
+      }
+    }
+  },
+  "tillOutageReopen": "Reopen selling",
+  "@tillOutageReopen": {
+    "description": "#4932 till commissioning"
+  },
+  "tillOutageReopenReason": "Reason",
+  "@tillOutageReopenReason": {
+    "description": "#4932 till commissioning"
+  },
+  "tillOutageReopenReasonMissing": "Say why selling goes on.",
+  "@tillOutageReopenReasonMissing": {
+    "description": "#4932 till commissioning"
+  },
+  "tillOutageReopened": "Selling reopened by the owner until {until}.",
+  "@tillOutageReopened": {
+    "description": "#4932 till commissioning",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
   },
   "tillPayCash": "Take cash",
   "@tillPayCash": {
@@ -66819,6 +67143,15 @@
   "@tillTseNotConnected": {
     "description": "#4369 the owner's TSE connection sheet"
   },
+  "tillTseOutageSince": "TSE outage since: {time}",
+  "@tillTseOutageSince": {
+    "description": "#4932 till commissioning",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "tillTseOwnerOnly": "Only the owner connects the TSE.",
   "@tillTseOwnerOnly": {
     "description": "#4369 the owner's TSE connection sheet"
@@ -66878,6 +67211,15 @@
   "tillTseTssInvalid": "The TSS ID is the id fiskaly shows for the TSS (a UUID).",
   "@tillTseTssInvalid": {
     "description": "#4369 the owner's TSE connection sheet"
+  },
+  "tillUncommissionedNotice": "This register is not commissioned ({missing}). It keeps selling while the commissioning only warns; each session and receipt records it.",
+  "@tillUncommissionedNotice": {
+    "description": "#4932 till commissioning",
+    "placeholders": {
+      "missing": {
+        "type": "String"
+      }
+    }
   },
   "tillWeighByPrice": "By price",
   "@tillWeighByPrice": {

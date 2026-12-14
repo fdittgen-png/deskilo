@@ -18,6 +18,7 @@ import '../domain/till_drawer.dart';
 import '../providers/till_drawer_providers.dart';
 import '../providers/till_providers.dart';
 import 'counter_readiness_panel.dart';
+import 'till_commissioning_panel.dart';
 import 'till_counter.dart';
 import 'till_text.dart';
 
@@ -48,17 +49,22 @@ class TillReadinessGate extends ConsumerWidget {
             text: tillProblemText(l10n, e),
             onRetry: () => ref.invalidate(tillReadinessProvider(workspaceId)),
           ),
-          data: (readiness) => readiness.ready
-              ? _SessionGate(
-                  workspaceId: workspaceId,
-                  keys: keys,
-                  scan: scan,
-                  currency: currency,
+          data: (readiness) => readiness.sells
+              ? TillUncommissionedNotice(
+                  readiness: readiness,
+                  child: _SessionGate(
+                    workspaceId: workspaceId,
+                    keys: keys,
+                    scan: scan,
+                    currency: currency,
+                  ),
                 )
               : _Notice(
                   key: const ValueKey('till-not-ready'),
                   text: readiness.unknownCountry
                       ? l10n.tillReadinessUnknownCountry(readiness.country)
+                      : readiness.blocking.isEmpty
+                      ? l10n.tillNotCommissioned
                       : l10n.tillNotReady(
                           [
                             for (final o in readiness.blocking)
@@ -68,7 +74,13 @@ class TillReadinessGate extends ConsumerWidget {
                   hint: l10n.tillNotReadyHint,
                   detail: readiness.unknownCountry
                       ? null
-                      : CounterReadinessPanel(readiness: readiness),
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            CounterReadinessPanel(readiness: readiness),
+                            TillCommissioningPanel(workspaceId: workspaceId, readiness: readiness),
+                          ],
+                        ),
                 ),
         );
   }

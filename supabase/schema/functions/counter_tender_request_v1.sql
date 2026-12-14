@@ -30,6 +30,8 @@ begin
     raise exception 'this receipt is not an open draft' using errcode = 'DKL04';
   end if;
   perform public.counter_require_operation(p_workspace_id, 'reconcile_tender');
+  perform public.counter_commissioning_require(p_workspace_id, s.till_id, s.app_release, 'reconcile_tender')
+     from public.counter_till_sessions s where s.workspace_id = p_workspace_id and s.id = v_rec.till_session_id;
   if exists (select 1 from public.counter_tenders t where t.receipt_id = v_rec.id and t.state = 'unknown') then
     raise exception 'an authorization of this sale is unknown: ask the provider about it, do not ask again' using errcode = 'DKL11';
   end if;

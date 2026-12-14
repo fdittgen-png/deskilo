@@ -7,6 +7,11 @@
 //
 // #4689 -- at the desk the classes are a table (day, time, class, room, teacher, places, the act), not a phone column
 // stretched wide; on a phone each is a card. A teacher is named only when they agreed to be shown (1103).
+//
+// #4816 -- the places column keeps the count once the person booked (their place is a line under it), and the act's
+// column is wide enough for its longest word on one line. The act itself: session_booking_act.dart.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -18,24 +23,19 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/time/clock.dart';
-import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/adaptive/window_class.dart';
-import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../../core/ui/kit/records_table.dart';
-import '../../../core/ui/open_modal.dart';
-import '../../../l10n/app_localizations.dart';
 import '../../money/presentation/widgets/session_holdings_button.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myMemberProvider;
-import '../application/session_booking_commands.dart';
 import '../domain/class_filter.dart';
 import '../domain/session_booking.dart';
 import '../providers/session_booking_providers.dart';
 import 'appointment_book_button.dart';
+import 'session_booking_act.dart';
 import 'session_notices_dialog.dart';
 
 /// The booking page's address: the day to show and the session to bring forward.
@@ -160,8 +160,13 @@ class _SessionsState extends ConsumerState<_Sessions> {
     }
     final days = counts.keys.toList()..sort();
     final selected = counts.containsKey(_day) ? _day : null;
-    _SessionAct act(BookableSession s) =>
-        _SessionAct(session: s, mine: mine[s.id], workspaceId: workspaceId, memberId: memberId);
+    SessionBookingAct act(BookableSession s) => SessionBookingAct(
+      session: s,
+      mine: mine[s.id],
+      workspaceId: workspaceId,
+      memberId: memberId,
+      teacher: teachers[s.practitionerId],
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -213,13 +218,11 @@ class _SessionsState extends ConsumerState<_Sessions> {
             // a class has no page of its own: its act is in its row
             onOpen: (s) => context.go(Routes.calendarSessionsOn(dateOf(s))),
             empty: Text(l10n.sessionBookingNone, key: const ValueKey('session-booking-none')),
-            cardBuilder: (context, s) => _SessionTile(
-              session: s,
-              mine: mine[s.id],
-              workspaceId: workspaceId,
-              memberId: memberId,
-              teacher: teachers[s.practitionerId],
-            ),
+            cardBuilder: (context, s) => _SessionTile(session: s, mine: mine[s.id], teacher: teachers[s.practitionerId]),
+            // #4951 -- the act outside the card's merged words: its own button, naming its class
+            cardAction: (_, s) => act(s),
+            // #4951 -- at the desk a row takes no focus of its own (#3891): the keyboard reaches its act in the row's menu
+            rowActions: (s) => [_rowAct(context, s, mine[s.id], teachers[s.practitionerId])],
             columns: [
               RecordColumn(
                 id: 'day',
@@ -247,7 +250,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
               RecordColumn(
                 id: 'room',
                 label: l10n.sessionTimetableRoom,
-                flex: 3,
+                flex: 2,
                 shownFrom: WindowClass.expanded,
                 sortKey: (s) => s.roomName.toLowerCase(),
                 cell: (_, s) => Text(s.roomName, overflow: TextOverflow.ellipsis),
@@ -255,7 +258,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
               RecordColumn(
                 id: 'teacher',
                 label: l10n.sessionTimetablePractitioner,
-                flex: 3,
+                flex: 2,
                 shownFrom: WindowClass.expanded,
                 cell: (_, s) => Text(
                   teachers[s.practitionerId] ?? '',
@@ -267,194 +270,81 @@ class _SessionsState extends ConsumerState<_Sessions> {
                 id: 'places',
                 label: l10n.sessionBookingColumnPlaces,
                 flex: 3,
-                cell: (_, s) => Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      act(s).status(context),
-                      key: ValueKey('session-places-${s.id}'),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    if (s.capacity > 0)
-                      LinearProgressIndicator(value: (s.taken / s.capacity).clamp(0.0, 1.0).toDouble()),
-                  ],
-                ),
+                cell: (context, s) => _placesCell(context, s, mine[s.id]),
               ),
-              RecordColumn(id: 'act', label: '', flex: 3, hideable: false, cell: (_, s) => act(s)),
+              RecordColumn(id: 'act', label: '', flex: 4, hideable: false, cell: (_, s) => act(s)),
             ],
           ),
         ),
       ],
     );
   }
+
+  /// #4816 -- the places a class has left, said whatever the person holds; their own place on the line under it.
+  static Widget _placesCell(BuildContext context, BookableSession s, MySessionBooking? mine) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        sessionPlacesText(context.l10n, s),
+        key: ValueKey('session-places-${s.id}'),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+      if (sessionMineText(context, s, mine) case final held?)
+        Text(
+          held,
+          key: ValueKey('session-mine-${s.id}'),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      if (s.capacity > 0) LinearProgressIndicator(value: (s.taken / s.capacity).clamp(0.0, 1.0).toDouble()),
+    ],
+  );
+
+  /// #4951 -- the act of a class in its row's menu at the desk: the same act as its button, run on that class.
+  RecordAction<BookableSession> _rowAct(BuildContext context, BookableSession s, MySessionBooking? mine, String? teacher) {
+    final kind = SessionActKind.of(s, mine);
+    final spoken = sessionSpokenName(businessClockFormatOf(context), s, teacher);
+    return RecordAction(
+      id: kind.keyPart,
+      label: kind.word(context.l10n),
+      icon: kind.givesUp ? Icons.event_busy_outlined : Icons.event_available_outlined,
+      destructive: kind.givesUp,
+      onRun: (s) => unawaited(
+        SessionActs(context, ref, workspaceId: workspaceId, memberId: memberId).run(kind, s, mine, spoken),
+      ),
+    );
+  }
 }
 
-/// A class as a card on a phone: what, when, where and with whom, where it stands for the person, and the act.
+/// A class as a card on a phone: what, when, where and with whom, and where it stands for the person. Its act follows the
+/// card (the table's cardAction): a wide one (leave the waiting list) never squeezes the words.
 class _SessionTile extends StatelessWidget {
-  const _SessionTile({
-    required this.session,
-    required this.mine,
-    required this.workspaceId,
-    required this.memberId,
-    this.teacher,
-  });
+  const _SessionTile({required this.session, required this.mine, this.teacher});
 
   final BookableSession session;
   final MySessionBooking? mine;
-  final String workspaceId;
-  final String memberId;
   final String? teacher;
 
   @override
   Widget build(BuildContext context) {
     final format = businessClockFormatOf(context);
-    final act = _SessionAct(session: session, mine: mine, workspaceId: workspaceId, memberId: memberId);
     final where = [session.roomName, ?teacher].where((p) => p.isNotEmpty).join(' · ');
-    // the act under the words: a wide one (leave the waiting list) never squeezes them
-    return Column(
+    return ListTile(
       key: ValueKey('session-${session.id}'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(session.serviceName),
-          subtitle: Text(
-            [
-              format.datesAndTime(DateShape.weekdayDate, session.startsAt),
-              if (where.isNotEmpty) where,
-              act.status(context),
-            ].join('\n'),
-          ),
-          isThreeLine: true,
-        ),
-        Align(alignment: AlignmentDirectional.centerEnd, child: act),
-      ],
+      contentPadding: EdgeInsets.zero,
+      title: Text(session.serviceName),
+      subtitle: Text(
+        [
+          format.datesAndTime(DateShape.weekdayDate, session.startsAt),
+          if (where.isNotEmpty) where,
+          sessionPlacesText(context.l10n, session),
+          ?sessionMineText(context, session, mine),
+        ].join('\n'),
+      ),
+      isThreeLine: true,
     );
   }
 }
-
-/// What the person may do with a class -- book it, join its list, take the place held for them, cancel or leave the
-/// list -- and the words for where it stands.
-class _SessionAct extends ConsumerWidget {
-  const _SessionAct({required this.session, required this.mine, required this.workspaceId, required this.memberId});
-
-  final BookableSession session;
-  final MySessionBooking? mine;
-  final String workspaceId;
-  final String memberId;
-
-  /// Where the class stands for the person: in, waiting, a place held, the places left, or full.
-  String status(BuildContext context) {
-    final l10n = context.l10n;
-    final booking = mine;
-    return switch (booking?.state) {
-      SessionBookingState.booked || SessionBookingState.held => l10n.sessionBookingYouAreIn,
-      SessionBookingState.waiting => sessionWaitingText(l10n, booking?.waitingPosition),
-      SessionBookingState.offered => l10n.sessionBookingHeldForYou(
-        businessClockFormatOf(context).time(booking?.offeredUntil ?? session.startsAt),
-      ),
-      _ =>
-        session.placesLeft > 0
-            ? l10n.sessionBookingPlacesLeft(session.placesLeft)
-            : l10n.sessionBookingFull(session.waiting),
-    };
-  }
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final booking = mine;
-    return switch (booking?.state) {
-      SessionBookingState.booked || SessionBookingState.held || SessionBookingState.waiting => TextButton(
-        key: ValueKey('session-cancel-${session.id}'),
-        onPressed: () => _cancel(context, ref, booking!),
-        child: Text(
-          booking?.state == SessionBookingState.waiting ? l10n.sessionBookingLeaveList : l10n.sessionBookingCancel,
-        ),
-      ),
-      SessionBookingState.offered => FilledButton(
-        key: ValueKey('session-take-${session.id}'),
-        onPressed: () => _book(context, ref),
-        child: Text(l10n.sessionBookingTakePlace),
-      ),
-      _ => FilledButton.tonal(
-        key: ValueKey('session-book-${session.id}'),
-        onPressed: () => _book(context, ref),
-        child: Text(session.placesLeft > 0 ? l10n.sessionBookingBook : l10n.sessionBookingJoinList),
-      ),
-    };
-  }
-
-  Future<void> _book(BuildContext context, WidgetRef ref) => _run(
-    context,
-    ref,
-    () => ref.read(sessionBookingCommandsProvider).book(workspaceId, sessionId: session.id, memberId: memberId),
-  );
-
-  Future<void> _cancel(BuildContext context, WidgetRef ref, MySessionBooking booking) async {
-    final l10n = context.l10n;
-    if (booking.lateAt(ref.read(clockProvider).now())) {
-      final go = await showAppDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(l10n.sessionBookingLateTitle),
-          content: Text(l10n.sessionBookingLateBody),
-          actions: [
-            TextButton(
-              key: const ValueKey('session-cancel-keep'),
-              onPressed: () => Navigator.of(context).pop(false),
-              child: Text(l10n.sessionBookingKeep),
-            ),
-            FilledButton(
-              key: const ValueKey('session-cancel-late'),
-              onPressed: () => Navigator.of(context).pop(true),
-              child: Text(l10n.sessionBookingCancel),
-            ),
-          ],
-        ),
-      );
-      if (go != true || !context.mounted) return;
-    }
-    await _run(context, ref, () => ref.read(sessionBookingCommandsProvider).cancel(workspaceId, bookingId: booking.id));
-  }
-
-  Future<void> _run(BuildContext context, WidgetRef ref, Future<SessionCommandOutcome> Function() send) async {
-    final l10n = context.l10n;
-    final outcome = await send();
-    if (!context.mounted) return;
-    switch (outcome) {
-      case SessionCommandDone(:final answer):
-        ref
-          ..invalidate(upcomingSessionsProvider(workspaceId))
-          ..invalidate(memberSessionBookingsProvider((workspaceId: workspaceId, memberId: memberId)));
-        AppSnack.success(context, switch (answer.state) {
-          SessionBookingState.waiting => sessionWaitingText(l10n, answer.waitingPosition, joined: true),
-          SessionBookingState.cancelled =>
-            answer.late ? l10n.sessionBookingCancelledLate : l10n.sessionBookingCancelled,
-          _ => l10n.sessionBookingBooked,
-        });
-      case SessionCommandRefused(:final error):
-        AppSnack.error(context, knownRefusalText(l10n, error) ?? l10n.sessionBookingFailed);
-      case SessionCommandLost():
-        AppSnack.error(
-          context,
-          l10n.sessionBookingLost,
-          action: SnackBarAction(
-            key: const ValueKey('session-send-again'),
-            label: l10n.sessionBookingSendAgain,
-            onPressed: () => _run(context, ref, send),
-          ),
-        );
-    }
-  }
-}
-
-/// #4804 -- where a person stands on a waiting list: their number when it is known, never "number 0"; [joined] the
-/// sentence said as they join it.
-@visibleForTesting
-String sessionWaitingText(AppLocalizations l10n, int? position, {bool joined = false}) => switch (position) {
-  final int at when at > 0 => joined ? l10n.sessionBookingJoined(at) : l10n.sessionBookingWaitingAt(at),
-  _ => joined ? l10n.sessionBookingJoinedUnnumbered : l10n.sessionBookingWaitingUnnumbered,
-};

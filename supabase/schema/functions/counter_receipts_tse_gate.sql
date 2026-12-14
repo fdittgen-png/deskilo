@@ -11,6 +11,7 @@ declare
   v_regime text;
   v_tx public.counter_tse_transactions;
   v_paid jsonb;
+  v_outage public.counter_tse_outages;
 begin
   if not (old.state = 'draft' and new.state = 'finalized') then return new; end if;
   select w.country_code into v_country from public.workspaces w where w.id = new.workspace_id;
@@ -32,7 +33,13 @@ begin
     perform public.refuse('DKL01', jsonb_build_object('reason', 'tse_unsigned', 'operation', 'sign_fiscal', 'country', v_country),
       'a German sale is final once the TSE signed it, or with its outage recorded');
   end if;
-  new.frozen := new.frozen || jsonb_build_object('tse', public.counter_tse_block(v_tx));
+  -- a failure is the outage procedure until its cutoff: the receipt carries the failure and when the outage started
+  if v_tx.state = 'failed' then
+    select * into v_outage from public.counter_tse_outages o where o.workspace_id = new.workspace_id and o.id = v_tx.outage_id;
+    perform public.counter_tse_outage_require(new.workspace_id, v_outage.till_id);
+  end if;
+  new.frozen := new.frozen || jsonb_build_object('tse', public.counter_tse_block(v_tx)
+    || case when v_outage.id is not null then jsonb_build_object('outage_started_at', v_outage.started_at) else '{}'::jsonb end);
   return new;
 end;
 $function$
