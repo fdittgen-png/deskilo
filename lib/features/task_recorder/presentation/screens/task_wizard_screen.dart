@@ -235,12 +235,14 @@ class _GuideTile extends ConsumerWidget {
               RowAction(
                 id: 'edit-${stored.id}',
                 label: l10n.taskWizardEdit,
+                // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
                 onSelected: () => _edit(context, ref),
               ),
               RowAction(
                 id: 'delete-${stored.id}',
                 label: l10n.taskWizardDeleteGuide,
                 destructive: true,
+                // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
                 onSelected: () => _delete(context, ref),
               ),
             ],

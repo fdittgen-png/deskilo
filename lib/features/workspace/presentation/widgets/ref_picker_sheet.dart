@@ -266,9 +266,7 @@ class _RefPickerSheetState extends State<_RefPickerSheet> {
                           for (final s in RefSort.values)
                             MenuChoice(
                               key: ValueKey('${widget.keyPrefix}-sort-${s.name}'),
-                              value: s,
-                              checked: s == _filter.sort,
-                              label: _sortLabel(l10n, s),
+                              value: s, checked: s == _filter.sort, label: _sortLabel(l10n, s),
                             ),
                         ],
                         child: Padding(

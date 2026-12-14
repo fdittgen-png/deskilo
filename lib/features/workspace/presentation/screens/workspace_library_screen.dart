@@ -93,6 +93,7 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
                             id: action.name,
                             label: label,
                             destructive: action == _LibraryAction.delete,
+                            // recorder-key-exempt: the RowMenu keys this entry <keyPrefix>-<id>
                             onSelected: () => _menu(context, ref, t, action),
                           ),
                       ],
