@@ -41,6 +41,7 @@ You want the app to match your business before you set anything up. The first st
 - **Coworking space** proposes nothing: the space keeps everything as it was.
 - A feature not yet reviewed as stable is switched on only if you tick it; otherwise switch it on later in **Features**.
 - Today a business without places gets its services with prices, invoices, online payment, messages and its public page.
+- A **Studio**, a **Practice** and a **Salon** also propose **Classes and appointments** and **Session passes**. A studio offers its services as classes first, a practice or a salon as appointments ([Offered as a session](help:user.money.services.session)).
 - With **Classes and appointments** on, members book the classes of the timetable ([Classes](help:user.sessions.booking)); booking a single appointment is not part of this version. With **Session passes** on, the till sells passes, trials and single sessions ([Passes and memberships](help:user.sessions.products)); selling them on an invoice or paying them online is not part of this version.
 
 **See also:** [What kind of business is it? (User Guide)](help:user.workspace.settings.business-kind) · [Switch features on and off](help:user.features.processes)
