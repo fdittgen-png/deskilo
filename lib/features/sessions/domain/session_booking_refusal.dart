@@ -16,6 +16,11 @@ enum SessionBookingRefusal {
   offerExpired('offer_expired'),
   // #3637 (1176) -- the appointment's time is not free (any more): the detail names the next free times
   taken('taken'),
+  // #3637 -- a deposit: not invoiced in this country (or the invoices it needs are off); its hold would outlast the free
+  // cancellation; the person holds as many unpaid deposits as the business allows (the detail names how many)
+  depositUnsupported('deposit_unsupported'),
+  depositTooLate('deposit_too_late'),
+  depositPending('deposit_pending'),
   notBookable('not_bookable');
 
   const SessionBookingRefusal(this.wire);

@@ -1342,6 +1342,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appointmentDay => 'Jour';
 
   @override
+  String appointmentHeldForDeposit(String amount, String time, String number) {
+    return 'Réservé jusqu’à $time : payez l’acompte de $amount (facture $number) pour le confirmer.';
+  }
+
+  @override
   String get appointmentNextTimes => 'Créneaux libres suivants';
 
   @override
@@ -1351,6 +1356,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get appointmentNoTimes =>
       'Aucun créneau libre ce jour-là. Essayez un autre jour ou n’importe qui.';
+
+  @override
+  String get appointmentPayDeposit => 'Payer';
 
   @override
   String get appointmentPractitioner => 'Avec qui';
@@ -23536,6 +23544,36 @@ class AppLocalizationsFr extends AppLocalizations {
   String get languageTitle => 'Langue';
 
   @override
+  String lateDepositAmounts(String late, String number, String deposit) {
+    return '$late reçus pour l’acompte $number de $deposit';
+  }
+
+  @override
+  String get lateDepositKeptAsCredit => 'Gardé en crédit';
+
+  @override
+  String lateDepositLine(String name, String service, String date) {
+    return '$name · $service · $date';
+  }
+
+  @override
+  String get lateDepositNotSettled => 'Impossible de l’enregistrer. Réessayez.';
+
+  @override
+  String get lateDepositRefunded => 'Remboursé';
+
+  @override
+  String get lateDepositSettled => 'Noté';
+
+  @override
+  String get lateDepositsIntro =>
+      'Ces rendez-vous n’ont pas été maintenus : l’argent reste un crédit du client jusqu’à ce que vous indiquiez s’il a été remboursé ou s’il est gardé en crédit.';
+
+  @override
+  String get lateDepositsTitle =>
+      'Acomptes payés après la fin de leur réservation';
+
+  @override
   String get leaseAdd => 'Ajouter un bail';
 
   @override
@@ -35259,6 +35297,25 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un cycle se met à l\'emploi du temps avec sa série.';
 
   @override
+  String refusalSessionDepositPending(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n rendez-vous',
+      one: '$n rendez-vous',
+    );
+    return 'Vous avez déjà $_temp0 dont l’acompte n’est pas payé. Payez un acompte, ou attendez la fin de sa réservation, pour en réserver un autre.';
+  }
+
+  @override
+  String get refusalSessionDepositTooLate =>
+      'Ce créneau est trop proche pour payer son acompte avant la fin de l’annulation gratuite. Choisissez un créneau plus tard.';
+
+  @override
+  String get refusalSessionDepositUnsupported =>
+      'Ce rendez-vous demande un acompte, et aucun acompte ne peut être facturé ici. Réservez une prestation sans acompte, ou contactez l’entreprise.';
+
+  @override
   String get refusalSessionEngagementDates =>
       'Un engagement se termine après son début';
 
@@ -38679,6 +38736,23 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get servicesDepositHelp =>
+      'Vide : le réglage de l’entreprise ; 0 n’en demande aucun';
+
+  @override
+  String get servicesDepositPercent => 'Acompte (% du prix)';
+
+  @override
+  String servicesDepositRange(String max) {
+    return 'Un acompte est d’au plus $max du prix';
+  }
+
+  @override
+  String servicesDepositUnavailable(String country) {
+    return 'Aucun acompte n’est encore facturé en $country : un rendez-vous n’en demande donc pas ici.';
+  }
+
+  @override
   String get servicesDescription => 'Description';
 
   @override
@@ -40548,6 +40622,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Combien de minutes un rendez-vous garde son praticien et sa salle libres avant de commencer, pour préparer. Une prestation peut fixer les siennes.';
 
   @override
+  String get settingHintSessionsAppointmentDepositPercent =>
+      'La part du prix d’un rendez-vous payée en acompte à la réservation ; 0 n’en demande aucun. Un acompte n’est demandé que là où le pays de l’entreprise le facture (aujourd’hui la France et le Royaume-Uni) ; ailleurs, une prestation qui en demande un ne peut pas être réservée. Une prestation peut fixer la sienne.';
+
+  @override
+  String get settingHintSessionsAppointmentHoldMinutes =>
+      'Le nombre de minutes pendant lesquelles un rendez-vous qui demande un acompte reste réservé le temps que la personne le paie. S’il n’est pas payé d’ici là, le créneau redevient libre et la facture d’acompte est annulée par un avoir. La réservation se termine avant la fin de l’annulation gratuite.';
+
+  @override
+  String get settingHintSessionsAppointmentMaxUnpaidDeposits =>
+      'Le nombre de rendez-vous dont l’acompte n’est pas encore payé qu’une même personne peut avoir en même temps. Un autre est refusé tant que l’un n’est pas payé ou que sa réservation n’est pas terminée.';
+
+  @override
   String get settingHintSessionsAppointmentStepMinutes =>
       'Les minutes entre deux créneaux proposés : 15 propose 9:00, 9:15, 9:30. Une prestation peut fixer le sien.';
 
@@ -41138,6 +41224,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelSessionsAppointmentBufferBeforeMinutes =>
       'Rendez-vous : temps gardé libre avant';
+
+  @override
+  String get settingLabelSessionsAppointmentDepositPercent =>
+      'Rendez-vous : acompte (% du prix)';
+
+  @override
+  String get settingLabelSessionsAppointmentHoldMinutes =>
+      'Rendez-vous : durée de réservation le temps de payer l’acompte';
+
+  @override
+  String get settingLabelSessionsAppointmentMaxUnpaidDeposits =>
+      'Rendez-vous : acomptes impayés qu’une personne peut avoir';
 
   @override
   String get settingLabelSessionsAppointmentStepMinutes =>

@@ -1338,6 +1338,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appointmentDay => 'Tag';
 
   @override
+  String appointmentHeldForDeposit(String amount, String time, String number) {
+    return 'Reserviert bis $time: Bezahlen Sie die Anzahlung von $amount (Rechnung $number), um ihn zu bestätigen.';
+  }
+
+  @override
   String get appointmentNextTimes => 'Nächste freie Zeiten';
 
   @override
@@ -1347,6 +1352,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get appointmentNoTimes =>
       'An diesem Tag keine freie Zeit. Versuchen Sie einen anderen Tag oder egal wer.';
+
+  @override
+  String get appointmentPayDeposit => 'Bezahlen';
 
   @override
   String get appointmentPractitioner => 'Mit wem';
@@ -23497,6 +23505,37 @@ class AppLocalizationsDe extends AppLocalizations {
   String get languageTitle => 'Sprache';
 
   @override
+  String lateDepositAmounts(String late, String number, String deposit) {
+    return '$late erhalten für die Anzahlung $number über $deposit';
+  }
+
+  @override
+  String get lateDepositKeptAsCredit => 'Als Guthaben behalten';
+
+  @override
+  String lateDepositLine(String name, String service, String date) {
+    return '$name · $service · $date';
+  }
+
+  @override
+  String get lateDepositNotSettled =>
+      'Das konnte nicht vermerkt werden. Versuchen Sie es erneut.';
+
+  @override
+  String get lateDepositRefunded => 'Erstattet';
+
+  @override
+  String get lateDepositSettled => 'Vermerkt';
+
+  @override
+  String get lateDepositsIntro =>
+      'Diese Termine wurden nicht gehalten: Das Geld bleibt ein Guthaben der Kundin oder des Kunden, bis Sie angeben, ob es erstattet wurde oder als Guthaben bleibt.';
+
+  @override
+  String get lateDepositsTitle =>
+      'Anzahlungen, die nach dem Ende ihrer Reservierung bezahlt wurden';
+
+  @override
   String get leaseAdd => 'Mietvertrag hinzufügen';
 
   @override
@@ -35215,6 +35254,25 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Kursreihe kommt mit ihrer Reihe in den Stundenplan.';
 
   @override
+  String refusalSessionDepositPending(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Termine',
+      one: '1 Termin',
+    );
+    return 'Sie halten bereits $_temp0 mit unbezahlter Anzahlung. Bezahlen Sie eine Anzahlung oder warten Sie, bis ihre Reservierung endet, um einen weiteren zu buchen.';
+  }
+
+  @override
+  String get refusalSessionDepositTooLate =>
+      'Diese Zeit ist zu nah, um die Anzahlung vor dem Ende der kostenlosen Stornierung zu bezahlen. Wählen Sie eine spätere Zeit.';
+
+  @override
+  String get refusalSessionDepositUnsupported =>
+      'Dieser Termin verlangt eine Anzahlung, und hier kann keine Anzahlung in Rechnung gestellt werden. Buchen Sie eine Leistung ohne Anzahlung oder wenden Sie sich an das Unternehmen.';
+
+  @override
   String get refusalSessionEngagementDates =>
       'Ein Tätigkeitsverhältnis endet nach seinem Beginn';
 
@@ -38626,6 +38684,23 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get servicesDepositHelp =>
+      'Leer: die Einstellung des Unternehmens; 0 verlangt keine';
+
+  @override
+  String get servicesDepositPercent => 'Anzahlung (% des Preises)';
+
+  @override
+  String servicesDepositRange(String max) {
+    return 'Eine Anzahlung beträgt höchstens $max des Preises';
+  }
+
+  @override
+  String servicesDepositUnavailable(String country) {
+    return 'In $country werden noch keine Anzahlungen in Rechnung gestellt: ein Termin verlangt hier keine.';
+  }
+
+  @override
   String get servicesDescription => 'Beschreibung';
 
   @override
@@ -40494,6 +40569,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie viele Minuten ein Termin die behandelnde Person und den Raum vor dem Beginn freihält, zur Vorbereitung. Eine Leistung kann einen eigenen Wert festlegen.';
 
   @override
+  String get settingHintSessionsAppointmentDepositPercent =>
+      'Der Anteil des Preises eines Termins, der bei der Buchung als Anzahlung bezahlt wird; 0 verlangt keine. Eine Anzahlung wird nur verlangt, wo das Land des Unternehmens sie in Rechnung stellt (derzeit Frankreich und das Vereinigte Königreich); anderswo kann eine Leistung, die eine verlangt, nicht gebucht werden. Eine Leistung kann ihren eigenen festlegen.';
+
+  @override
+  String get settingHintSessionsAppointmentHoldMinutes =>
+      'Wie viele Minuten ein Termin mit Anzahlung reserviert bleibt, während die Person sie bezahlt. Ist sie bis dahin nicht bezahlt, wird die Zeit wieder frei und die Anzahlungsrechnung gutgeschrieben. Die Reservierung endet vor dem Ende der kostenlosen Stornierung.';
+
+  @override
+  String get settingHintSessionsAppointmentMaxUnpaidDeposits =>
+      'Wie viele Termine mit unbezahlter Anzahlung eine Person gleichzeitig halten darf. Ein weiterer wird abgelehnt, bis einer bezahlt ist oder seine Reservierung endet.';
+
+  @override
   String get settingHintSessionsAppointmentStepMinutes =>
       'Die Minuten zwischen zwei angebotenen freien Zeiten: 15 bietet 9:00, 9:15, 9:30. Eine Leistung kann einen eigenen Wert festlegen.';
 
@@ -41073,6 +41160,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelSessionsAppointmentBufferBeforeMinutes =>
       'Termine: freigehaltene Zeit davor';
+
+  @override
+  String get settingLabelSessionsAppointmentDepositPercent =>
+      'Termine: Anzahlung (% des Preises)';
+
+  @override
+  String get settingLabelSessionsAppointmentHoldMinutes =>
+      'Termine: Reservierung, solange die Anzahlung bezahlt wird';
+
+  @override
+  String get settingLabelSessionsAppointmentMaxUnpaidDeposits =>
+      'Termine: unbezahlte Anzahlungen pro Person';
 
   @override
   String get settingLabelSessionsAppointmentStepMinutes =>

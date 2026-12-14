@@ -27,10 +27,13 @@ import '../../../../core/ui/loading_view.dart';
 import '../../application/credit_move_commands.dart';
 import '../../application/payment_candidates.dart';
 import '../../application/unassigned_money.dart';
+import '../../providers/bank_statement_providers.dart'
+    show WorkspaceFeature, currentWorkspaceProvider, enabledFeaturesSyncProvider, mayManageBillingProvider;
 import '../../providers/money_providers.dart';
 import '../invoice_followup_actions.dart' show matchInvoiceToPayment;
 import 'assign_payment_sheet.dart';
 import 'invoicing_reads.dart';
+import 'late_deposits_card.dart';
 
 class PaymentsToMatchScreen extends ConsumerStatefulWidget {
   const PaymentsToMatchScreen({
@@ -168,7 +171,7 @@ class _PaymentsToMatchScreenState extends ConsumerState<PaymentsToMatchScreen> {
     final receivables = ref.watch(invoicingReceivablesProvider);
     return Scaffold(
       appBar: pageBar(context, title: l10n.paymentMatchTitle),
-      body: money.hasError && !money.isLoading
+      body: _withLateDeposits(money.hasError && !money.isLoading
           ? Padding(
               padding: AppSpacing.mdAll,
               child: ReadFailureBanner(
@@ -187,7 +190,26 @@ class _PaymentsToMatchScreenState extends ConsumerState<PaymentsToMatchScreen> {
           : _list(
               context,
               known.toMatch(receivables, customerId: widget.customerId),
-            ),
+            )),
+    );
+  }
+
+  /// #3637 -- above the payments, the deposits money arrived for after their hold lapsed, while appointments are on.
+  Widget _withLateDeposits(Widget body) {
+    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+    if (workspaceId == null ||
+        !ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments)) {
+      return body;
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        LateDepositsCard(
+          workspaceId: workspaceId,
+          canSettle: ref.watch(mayManageBillingProvider),
+        ),
+        Expanded(child: body),
+      ],
     );
   }
 

@@ -2987,6 +2987,63 @@ final List<({SettingSeed row, String since})> settingSeeds = [
       note: 'Whether the commissioning of the tills only warns (warn: a till not commissioned keeps opening and selling, says so, and each session and receipt records it) or is enforced (enforce: it opens and sells only commissioned, and a German till stops new sales past the TSE outage cutoff). Only the owner switches it, with the evidence or an exemption in place at that moment.',
     ),
   ),
+  (
+    since: 'appointment_deposit',
+    row: (
+      key: 'sessions.appointment_hold_minutes',
+      type: 'int',
+      defaultValue: 30,
+      min: 5,
+      max: 1440,
+      unit: 'minutes',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'appointment deposit (#3637)',
+      note: 'How long an appointment that asks a deposit is held while the person pays it: unpaid by then, the time is free again and the deposit invoice is credited. At most until the appointment starts.',
+    ),
+  ),
+  (
+    since: 'appointment_deposit',
+    row: (
+      key: 'sessions.appointment_deposit_percent',
+      type: 'int',
+      defaultValue: 0,
+      min: 0,
+      max: 100,
+      unit: 'percent',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'appointment deposit (#3637)',
+      note: 'The share of an appointment\'s price paid as a deposit when it is booked; 0 asks none. Asked only where the country of the business supports a deposit invoice. A service may set its own.',
+    ),
+  ),
+  (
+    since: 'appointment_deposit',
+    row: (
+      key: 'sessions.appointment_max_unpaid_deposits',
+      type: 'int',
+      defaultValue: 1,
+      min: 1,
+      max: 20,
+      unit: '',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'appointment deposit (#3637)',
+      note: 'How many appointments with an unpaid deposit one person may hold at a time; another is refused until one is paid or its hold ends.',
+    ),
+  ),
 ];
 
 /// #4514 -- a setting a later migration removed: its row stays above for the block of the migration that created it,
@@ -3034,7 +3091,8 @@ const seedEnd = '-- END GENERATED SEED';
 /// [migration] with its seed block replaced by the rows [since] created.
 String withSettingSeed(String migration, String since) {
   final start = migration.indexOf(seedBegin);
-  final end = migration.indexOf(seedEnd);
+  // the end that closes this block: a migration may carry another tool's block too
+  final end = start < 0 ? -1 : migration.indexOf(seedEnd, start);
   if (start < 0 || end < start) {
     throw StateError('the migration has no seed block');
   }
@@ -3045,7 +3103,8 @@ String withSettingSeed(String migration, String since) {
 /// The seed block of [migration], as written.
 String? settingSeedBlockOf(String migration) {
   final start = migration.indexOf(seedBegin);
-  final end = migration.indexOf(seedEnd);
+  // the end that closes this block: a migration may carry another tool's block too
+  final end = start < 0 ? -1 : migration.indexOf(seedEnd, start);
   if (start < 0 || end < start) return null;
   return migration.substring(start + seedBegin.length + 1, end - 1);
 }

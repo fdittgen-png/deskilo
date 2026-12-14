@@ -1337,6 +1337,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appointmentDay => 'Día';
 
   @override
+  String appointmentHeldForDeposit(String amount, String time, String number) {
+    return 'Reservada hasta las $time: pague el anticipo de $amount (factura $number) para confirmarla.';
+  }
+
+  @override
   String get appointmentNextTimes => 'Siguientes horas libres';
 
   @override
@@ -1346,6 +1351,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get appointmentNoTimes =>
       'Ninguna hora libre ese día. Pruebe otro día o cualquiera.';
+
+  @override
+  String get appointmentPayDeposit => 'Pagar';
 
   @override
   String get appointmentPractitioner => 'Con quién';
@@ -23429,6 +23437,35 @@ class AppLocalizationsEs extends AppLocalizations {
   String get languageTitle => 'Idioma';
 
   @override
+  String lateDepositAmounts(String late, String number, String deposit) {
+    return '$late recibidos por el anticipo $number de $deposit';
+  }
+
+  @override
+  String get lateDepositKeptAsCredit => 'Mantenido como crédito';
+
+  @override
+  String lateDepositLine(String name, String service, String date) {
+    return '$name · $service · $date';
+  }
+
+  @override
+  String get lateDepositNotSettled => 'No se pudo anotar. Inténtelo de nuevo.';
+
+  @override
+  String get lateDepositRefunded => 'Reembolsado';
+
+  @override
+  String get lateDepositSettled => 'Anotado';
+
+  @override
+  String get lateDepositsIntro =>
+      'Estas citas no se mantuvieron: el dinero sigue siendo un crédito del cliente hasta que indique si se reembolsó o se mantiene como crédito.';
+
+  @override
+  String get lateDepositsTitle => 'Anticipos pagados tras terminar su reserva';
+
+  @override
   String get leaseAdd => 'Añadir un contrato';
 
   @override
@@ -35111,6 +35148,25 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un curso se pone en el horario con su serie.';
 
   @override
+  String refusalSessionDepositPending(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n citas',
+      one: '1 cita',
+    );
+    return 'Ya tiene $_temp0 con el anticipo sin pagar. Pague un anticipo, o espere a que termine su reserva, para reservar otra.';
+  }
+
+  @override
+  String get refusalSessionDepositTooLate =>
+      'Esta hora está demasiado cerca para pagar su anticipo antes de que termine la cancelación gratuita. Elija una hora más tarde.';
+
+  @override
+  String get refusalSessionDepositUnsupported =>
+      'Esta cita pide un anticipo y aquí no se puede facturar ninguno. Reserve un servicio sin anticipo o consulte a la empresa.';
+
+  @override
   String get refusalSessionEngagementDates =>
       'Un vínculo termina después de empezar';
 
@@ -38513,6 +38569,23 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get servicesDepositHelp =>
+      'Vacío: el ajuste de la empresa; 0 no pide ninguno';
+
+  @override
+  String get servicesDepositPercent => 'Anticipo (% del precio)';
+
+  @override
+  String servicesDepositRange(String max) {
+    return 'Un anticipo es como máximo el $max del precio';
+  }
+
+  @override
+  String servicesDepositUnavailable(String country) {
+    return 'En $country todavía no se factura ningún anticipo: aquí una cita no pide ninguno.';
+  }
+
+  @override
   String get servicesDescription => 'Descripción';
 
   @override
@@ -40372,6 +40445,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuántos minutos una cita deja libres a su profesional y su sala antes de empezar, para preparar. Un servicio puede fijar los suyos.';
 
   @override
+  String get settingHintSessionsAppointmentDepositPercent =>
+      'La parte del precio de una cita que se paga como anticipo al reservarla; 0 no pide ninguno. Solo se pide un anticipo donde el país de la empresa lo factura (hoy Francia y el Reino Unido); en otros lugares, un servicio que lo pide no se puede reservar. Un servicio puede fijar el suyo.';
+
+  @override
+  String get settingHintSessionsAppointmentHoldMinutes =>
+      'Cuántos minutos queda reservada una cita que pide un anticipo mientras la persona lo paga. Si no se ha pagado para entonces, la hora vuelve a quedar libre y la factura del anticipo se anula con una factura rectificativa. La reserva termina antes de que termine la cancelación gratuita.';
+
+  @override
+  String get settingHintSessionsAppointmentMaxUnpaidDeposits =>
+      'Cuántas citas con el anticipo sin pagar puede tener una persona a la vez. Otra se rechaza hasta que una se pague o termine su reserva.';
+
+  @override
   String get settingHintSessionsAppointmentStepMinutes =>
       'Los minutos entre dos horas libres ofrecidas: 15 ofrece 9:00, 9:15, 9:30. Un servicio puede fijar el suyo.';
 
@@ -40967,6 +41052,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSessionsAppointmentBufferBeforeMinutes =>
       'Citas: tiempo libre antes';
+
+  @override
+  String get settingLabelSessionsAppointmentDepositPercent =>
+      'Citas: anticipo (% del precio)';
+
+  @override
+  String get settingLabelSessionsAppointmentHoldMinutes =>
+      'Citas: tiempo reservado mientras se paga el anticipo';
+
+  @override
+  String get settingLabelSessionsAppointmentMaxUnpaidDeposits =>
+      'Citas: anticipos sin pagar por persona';
 
   @override
   String get settingLabelSessionsAppointmentStepMinutes =>
