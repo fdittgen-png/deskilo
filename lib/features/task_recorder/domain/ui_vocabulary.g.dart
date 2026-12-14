@@ -8602,6 +8602,7 @@ const Set<String> uiRoutes = {
   '/sessions/products',
   '/sessions/book',
   '/sessions/held',
+  '/sessions/appointment',
   '/sessions/roster',
   '/sessions/roster/:sessionId',
   '/money/payment-term-profiles',
