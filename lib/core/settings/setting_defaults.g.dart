@@ -238,6 +238,8 @@ abstract final class SettingDefaults {
   static const int sessionsAppointmentDepositPercent = 0;
   /// `sessions.appointment_hold_minutes`
   static const int sessionsAppointmentHoldMinutes = 30;
+  /// `sessions.appointment_max_unpaid_deposits`
+  static const int sessionsAppointmentMaxUnpaidDeposits = 1;
   /// `sessions.appointment_step_minutes`
   static const int sessionsAppointmentStepMinutes = 15;
   /// `sessions.attendance_close_minutes`

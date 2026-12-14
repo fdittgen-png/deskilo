@@ -1,13 +1,14 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (two settings; one nullable service column; a tax reference domain and its two rows; one table; the booking of an
+-- (three settings; one nullable service column; a tax reference domain and its two rows; one table; the booking of an
 --  appointment answers a held time with its deposit; triggers on the invoice matches and the payment intents; a job)
 --
 -- #3637 (v3, studio S8, third slice) -- an appointment that asks a deposit: the time is held while the person pays it.
 --   * The deposit's share of the price: a business default in the settings registry (sessions.appointment_deposit_percent,
 --     0 asks none), overridden per service (services.session_deposit_percent). How long the time is held while it is paid:
---     sessions.appointment_hold_minutes (30), at most until the appointment starts.
+--     sessions.appointment_hold_minutes (30). How many unpaid deposits a person may hold at once:
+--     sessions.appointment_max_unpaid_deposits (1).
 --   * Where a deposit is invoiced: a tax reference fact of the business's country (domain deposit_invoice, key
 --     appointment), seeded for France and the United Kingdom; another country is a row once its treatment is verified.
 --     Elsewhere, booking a service that asks a deposit is refused (DKO08 deposit_unsupported) before anything is written
@@ -16,8 +17,10 @@
 --   * book_appointment_once: the price of the service is frozen on the session (offered_price_minor, currency) for every
 --     appointment. With a deposit, the session is held for payment until its hold ends, the person's booking is held,
 --     and the deposit is invoiced at once as one standalone line of the service ("Deposit: <service>", in the business's
---     language) at the service's VAT rate, for the person, issued by whoever books when they issue invoices, else by the
---     business's owner. session_deposits keeps the deposit, its invoice and its state. The answer names the deposit and
+--     language) at the service's VAT rate, for the person, its issuer the member who booked (the action it comes from, as
+--     a pass sale's issuer is who sells). The hold ends before the free cancellation does (refused deposit_too_late
+--     otherwise), and a person holds at most sessions.appointment_max_unpaid_deposits (1) unpaid deposits at a time
+--     (deposit_pending, naming the limit). session_deposits keeps the deposit, its invoice and its state. The answer names the deposit and
 --     until when the time is held; the person pays the invoice from Me as any invoice without a month.
 --   * Confirmation: when the deposit invoice is settled -- its match confirmed and paying its total -- while the time is
 --     still held, the session is scheduled and the booking booked (a trigger on invoice_matches, the order of the payment
@@ -28,11 +31,13 @@
 --     lines negated, numbered and signed as issue_invoice_credit_note_v1 numbers and signs one), the session expires and
 --     the booking is cancelled, so the time is free again and nothing is owed.
 --   * Money after the hold lapsed never brings the booking back: a capture whose claim was withdrawn stays the person's
---     unapplied credit (as 0901 keeps it); a payment that settles the credited invoice is kept on it. Either opens the
+--     unapplied credit (as 0901 keeps it), the deposit's share of it counted late (a payment of several invoices is shared
+--     in the claim's order, each at most what it owes); a payment that settles the credited invoice is kept on it. Either opens the
 --     deposit's reconciliation for whoever manages the billing (late_minor, late_sources, reconcile_state open), which
 --     they close as refunded or kept as credit (session_deposit_reconcile_v1). Nothing is refunded automatically.
 --   * The remainder of the price and a deposit kept on a late cancellation are the next slice's.
--- Refusals: DKO08 a booking refused (reason deposit_unsupported, with what is missing: country or features); DKO08
+-- Refusals: DKO08 a booking refused (reason deposit_unsupported, with what is missing: country or features;
+-- deposit_too_late; deposit_pending); DKO08
 -- not_allowed for a reconciliation by someone who does not manage the billing, or of a deposit with no late money; DKN01
 -- the appointments are off.
 
@@ -43,7 +48,8 @@ insert into public.setting_definitions
    edit_permission, floor_value, editable, choices, source, note)
 values
 ('sessions.appointment_hold_minutes', 'int', '30'::jsonb, 5, 1440, 'minutes', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'appointment deposit (#3637)', 'How long an appointment that asks a deposit is held while the person pays it: unpaid by then, the time is free again and the deposit invoice is credited. At most until the appointment starts.'),
-('sessions.appointment_deposit_percent', 'int', '0'::jsonb, 0, 100, 'percent', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'appointment deposit (#3637)', 'The share of an appointment''s price paid as a deposit when it is booked; 0 asks none. Asked only where the country of the business supports a deposit invoice. A service may set its own.')
+('sessions.appointment_deposit_percent', 'int', '0'::jsonb, 0, 100, 'percent', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'appointment deposit (#3637)', 'The share of an appointment''s price paid as a deposit when it is booked; 0 asks none. Asked only where the country of the business supports a deposit invoice. A service may set its own.'),
+('sessions.appointment_max_unpaid_deposits', 'int', '1'::jsonb, 1, 20, '', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'appointment deposit (#3637)', 'How many appointments with an unpaid deposit one person may hold at a time; another is refused until one is paid or its hold ends.')
 on conflict (key) do nothing;
 -- END GENERATED SEED
 
@@ -580,7 +586,7 @@ revoke execute on function public.invoice_credit_note_whole_core(uuid, uuid, pub
 -- [member]'s appointment for [service] at [starts_at] with [practitioner] or, null, anyone: the session of capacity one and
 -- the booking in it, in one transaction, the price frozen; with a deposit, held until it is paid and its invoice issued;
 -- or a refusal with the next free times.
--- restates 1176: 51 of 117 lines change
+-- restates 1176: 69 of 135 lines change
 create or replace function public.book_appointment_once(p_workspace_id uuid, p_request_id uuid, p_service_id uuid,
                                                         p_practitioner_id uuid, p_starts_at timestamptz, p_member_id uuid)
 returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
@@ -593,6 +599,8 @@ declare
   v_price bigint;
   v_percent int;
   v_deposit bigint := 0;
+  v_hold_until timestamptz;
+  v_max int;
   v_actor public.members;
   v_s public.sessions;
   v_b public.session_bookings;
@@ -630,6 +638,29 @@ begin
     if not public.feature_effective(p_workspace_id, 'invoiceCreditNotes') then
       perform public.refuse('DKO08', '{"reason": "deposit_unsupported", "missing": "features"}'::jsonb,
                             'a deposit needs the invoices without a month and their credit notes');
+    end if;
+    -- the hold ends before the free cancellation does: a time held and let lapse costs what a late cancellation costs
+    v_hold_until := now() + make_interval(mins =>
+                      (public.setting_value(p_workspace_id, 'sessions.appointment_hold_minutes') #>> '{}')::int);
+    if v_hold_until > p_starts_at - make_interval(hours =>
+                        (public.session_booking_rules(p_workspace_id, p_service_id) ->> 'cancel_hours')::int) then
+      perform public.refuse('DKO08', '{"reason": "deposit_too_late"}'::jsonb,
+                            'a time that asks a deposit is held only until its free cancellation ends');
+    end if;
+    -- at most sessions.appointment_max_unpaid_deposits unpaid deposits per person, under the person's lock S3's core
+    -- takes too
+    perform pg_advisory_xact_lock(hashtextextended('session_member:' || p_member_id::text, 0));
+    v_max := (public.setting_value(p_workspace_id, 'sessions.appointment_max_unpaid_deposits') #>> '{}')::int;
+    if (select count(*) from public.session_deposits d join public.session_bookings b on b.id = d.booking_id
+         where d.workspace_id = p_workspace_id and b.member_id = p_member_id and d.state = 'held') >= v_max then
+      perform public.refuse('DKO08', jsonb_build_object('reason', 'deposit_pending', 'max', v_max),
+                            'this person holds as many unpaid deposits as the business allows');
+    end if;
+    -- the deposit invoice is issued on this person's action: its issuer is who books, as a sale's is who sells
+    select * into v_actor from public.members m
+     where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
+    if v_actor.id is null then
+      perform public.refuse('DKO08', '{"reason": "not_allowed"}'::jsonb, 'not allowed to book for this person');
     end if;
   end if;
   <<practitioners>>
@@ -673,18 +704,11 @@ begin
   update public.sessions
      set offered_price_minor = v_price, currency = case when v_price is not null then v_ws.currency_code end,
          state = case when v_deposit > 0 then 'held_for_payment' else state end,
-         hold_until = case when v_deposit > 0 then least(now() + make_interval(mins =>
-                        (public.setting_value(p_workspace_id, 'sessions.appointment_hold_minutes') #>> '{}')::int), starts_at) end
+         hold_until = case when v_deposit > 0 then v_hold_until end
    where id = v_s.id
   returning * into v_s;
   if v_deposit > 0 then
     update public.session_bookings set state = 'held', held_until = v_s.hold_until where id = v_b.id returning * into v_b;
-    select * into v_actor from public.members m
-     where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
-    if v_actor.id is null or not public.has_permission(p_workspace_id, 'issueInvoices') then
-      select * into v_actor from public.members m
-       where m.workspace_id = p_workspace_id and m.is_owner and m.status = 'active' order by m.id limit 1;
-    end if;
     v_d := public.session_deposit_issue(v_s, v_b, v_percent, v_deposit, v_actor);
   end if;
   return public.session_request_end(p_workspace_id, p_request_id, jsonb_strip_nulls(jsonb_build_object(
@@ -785,13 +809,21 @@ create trigger session_deposits_on_settlement after insert or update or delete o
 create or replace function public.session_deposits_on_capture()
 returns trigger language plpgsql security definer set search_path = public as $fn$
 declare
-  v_d public.session_deposits;
+  v_i record;
+  v_left bigint := new.amount_cents;
+  v_share bigint;
 begin
-  for v_d in select d.* from public.session_deposits d
-              where d.invoice_id = any (new.claimed_invoice_ids) and d.state = 'lapsed'
-              order by d.id for update
+  -- the payment is shared over the invoices it claimed in the order a claim applies them (apply_payment_claim), each
+  -- taking at most what it still owes: a lapsed deposit's late money is its own share, never the whole payment
+  for v_i in select i.id, public.invoice_still_due_cents(i.id) as due from public.invoices i
+              where i.id = any (new.claimed_invoice_ids) order by i.issued_at nulls last, i.number, i.id
   loop
-    perform public.session_deposit_late(v_d.id, 'payment', new.id, new.amount_cents, new.ledger_entry_id);
+    v_share := greatest(least(coalesce(v_i.due, 0), v_left), 0);
+    v_left := v_left - v_share;
+    if exists (select 1 from public.session_deposits d where d.invoice_id = v_i.id and d.state = 'lapsed') then
+      perform public.session_deposit_late((select d.id from public.session_deposits d where d.invoice_id = v_i.id for update),
+                                          'payment', new.id, v_share, new.ledger_entry_id);
+    end if;
   end loop;
   return null;
 end;

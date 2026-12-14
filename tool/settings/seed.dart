@@ -2987,6 +2987,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
       note: 'The share of an appointment\'s price paid as a deposit when it is booked; 0 asks none. Asked only where the country of the business supports a deposit invoice. A service may set its own.',
     ),
   ),
+  (
+    since: 'appointment_deposit',
+    row: (
+      key: 'sessions.appointment_max_unpaid_deposits',
+      type: 'int',
+      defaultValue: 1,
+      min: 1,
+      max: 20,
+      unit: '',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'appointment deposit (#3637)',
+      note: 'How many appointments with an unpaid deposit one person may hold at a time; another is refused until one is paid or its hold ends.',
+    ),
+  ),
 ];
 
 /// #4514 -- a setting a later migration removed: its row stays above for the block of the migration that created it,
