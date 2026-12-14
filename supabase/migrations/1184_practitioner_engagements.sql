@@ -357,4 +357,4 @@ insert into public.personal_export_tables (export_key, table_name, person_column
 ('session_practitioner_engagement_members', 'session_practitioner_engagement_members', 'member_id', 'account_members');
 -- END PERSONAL EXPORT ROWS
 
-select public.set_deskilo_schema_version(1186);
+select public.set_deskilo_schema_version(1184);

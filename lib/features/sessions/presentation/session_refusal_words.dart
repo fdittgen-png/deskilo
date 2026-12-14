@@ -138,7 +138,7 @@ const _alreadyCopied = 'already_copied';
 // #3636 -- and 1167: what becomes of a booked class
 const _bookedMoveRemoved = 'booked_move_removed';
 const _bookedUnknown = 'booked_unknown';
-// #4352 -- and 1186: a practitioner's engagement refused, the detail naming why
+// #4352 -- and 1184: a practitioner's engagement refused, the detail naming why
 const _memberNotEmployee = 'member_not_employee';
 const _supplierElsewhere = 'supplier_elsewhere';
 const _engagementOverlap = 'engagement_overlap';
