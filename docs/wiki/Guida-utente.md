@@ -3688,7 +3688,7 @@ Un cliente paga alla cassa una fattura già emessa. Non è una nuova vendita: la
 - Ogni pagamento parziale ha il proprio scontrino; la fattura è pagata quando raggiungono il dovuto.
 - Un pagamento in contanti è confermato subito; uno pagato diversamente attende la convalida, come ogni pagamento.
 - Non ancora in Francia né in Germania: la cassa lo dice e non viene incassato nulla.
-- Per annullare un pagamento, apra il suo scontrino in **Scontrini di cassa** e tocchi **Storna questo pagamento** (#5031): i suoi mezzi di pagamento vengono restituiti dal cassetto della cassa aperta e l'importo torna dovuto sulla fattura. Il pagamento più recente di una fattura si storna per primo; nulla viene cancellato dalla contabilità.
+- Per annullare un pagamento, apra il suo scontrino in **Scontrini di cassa** e tocchi **Storna questo pagamento**: i suoi mezzi di pagamento vengono restituiti dal cassetto della cassa aperta e l'importo torna dovuto sulla fattura. Il pagamento più recente di una fattura si storna per primo; nulla viene cancellato dalla contabilità.
 
 <!-- anchor: user.money.till-printer -->
 ### Stampare lo scontrino e aprire il cassetto

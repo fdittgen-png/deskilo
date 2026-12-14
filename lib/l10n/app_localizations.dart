@@ -13869,13 +13869,13 @@ abstract class AppLocalizations {
   /// **'Reverse this payment'**
   String get counterPaymentReverse;
 
-  /// #5031 the question before a payment is reversed
+  /// #5031 the question before a payment is reversed; number is the payment receipt's reference, as printed (for instance T-0007)
   ///
   /// In en, this message translates to:
   /// **'Reverse payment {number}? Its tenders are paid back out of the drawer and the amount is due again on the invoice. This cannot be undone.'**
   String counterPaymentReverseConfirm(String number);
 
-  /// #5031 said once a payment was reversed
+  /// #5031 said once a payment was reversed; number is the reversal receipt's reference, as printed (for instance T-0009)
   ///
   /// In en, this message translates to:
   /// **'Payment reversed: receipt {number}'**

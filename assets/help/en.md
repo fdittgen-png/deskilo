@@ -3522,7 +3522,7 @@ A customer pays an invoice you already issued, at the till. It is no new sale: t
 - Each partial payment has its own receipt; the invoice is paid once they reach what was due.
 - A payment in cash is confirmed at once; one paid otherwise waits for its validation, like any payment.
 - Not yet in France or Germany: the till says so and nothing is taken.
-- To undo a payment, open its receipt in **Counter receipts** and press **Reverse this payment** (#5031): its tenders are paid back out of the open till's drawer and the amount is due again on the invoice. The latest payment of an invoice is reversed first; nothing is deleted from the accounts.
+- To undo a payment, open its receipt in **Counter receipts** and press **Reverse this payment**: its tenders are paid back out of the open till's drawer and the amount is due again on the invoice. The latest payment of an invoice is reversed first; nothing is deleted from the accounts.
 
 ### Print the receipt and open the drawer
 

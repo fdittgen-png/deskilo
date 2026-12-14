@@ -3688,7 +3688,7 @@ Un cliente paga en la caja una factura ya emitida. No es una venta nueva: la fac
 - Cada pago parcial tiene su propio recibo; la factura queda pagada cuando alcanzan lo debido.
 - Un pago en efectivo se confirma en el acto; uno de otro modo espera su validación, como cualquier pago.
 - Todavía no en Francia ni en Alemania: la caja lo indica y no se cobra nada.
-- Para deshacer un pago, abra su recibo en **Tickets de caja** y toque **Anular este pago** (#5031): sus medios de pago se devuelven desde el cajón de la caja abierta y el importe vuelve a deberse en la factura. El pago más reciente de una factura se anula primero; no se borra nada de las cuentas.
+- Para deshacer un pago, abra su recibo en **Tickets de caja** y toque **Anular este pago**: sus medios de pago se devuelven desde el cajón de la caja abierta y el importe vuelve a deberse en la factura. El pago más reciente de una factura se anula primero; no se borra nada de las cuentas.
 
 <!-- anchor: user.money.till-printer -->
 ### Imprimir el tique y abrir el cajón
