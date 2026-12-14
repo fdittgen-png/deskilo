@@ -178,6 +178,7 @@ void main() {
       );
       expect(why('${main}matchesGoldenFile("a.png")'), contains('goldens'));
       expect(why('${main}tz.initializeTimeZones();'), contains('time-zone'));
+      expect(why('${main}setUpAll(loadRealFonts);'), contains('real fonts'));
       expect(why('void main() async {}\n'), contains('main'));
       expect(why('Future<void> main() async {}\n'), contains('main'));
       expect(
@@ -214,6 +215,10 @@ void main() {
     final source = bundleSource(_bundle, [_a, _b]);
     expect(source, contains("import '../../$_a' as t0;"));
     expect(source, contains('void main() {'));
+    // the state a file may leave behind is put back after it, and named as that file's
+    expect(source, contains('tearDownAll(() => _putBack(file));'));
+    expect(source, contains('WorkspaceTime.reset();'));
+    expect(source, contains('SharedPreferencesStorePlatform.instance = _prefsAtStart;'));
     final configured = bundleSource(_bundle, [
       _a,
     ], config: 'test/flutter_test_config.dart');
@@ -222,9 +227,9 @@ void main() {
       contains("import '../../test/flutter_test_config.dart' as config;"),
     );
     expect(configured, contains('main() => config.testExecutable(() {'));
-    expect(source, contains("group('$_a', () => _alone(t0.main));"));
+    expect(source, contains("group('$_a', () => _alone('$_a', t0.main));"));
     expect(source, contains('runWithHttpOverrides'));
-    expect(source, contains("group('$_b', () => _alone(t1.main));"));
+    expect(source, contains("group('$_b', () => _alone('$_b', t1.main));"));
   });
 
   group('unbundle', () {
