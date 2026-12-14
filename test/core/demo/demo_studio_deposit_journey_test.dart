@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3637 -- the Demo's massage asks a quarter of its price as a deposit, as 1183 keeps it: booked, the time is held and
+// #3637 -- the Demo's massage asks a quarter of its price as a deposit, as 1185 keeps it: booked, the time is held and
 // the deposit invoiced; paid in full while held, the appointment is booked; unpaid when the hold ends, the invoice is
 // credited in full, the booking cancelled and the time offered again; a second unpaid deposit is refused at the
 // business's limit, naming it.
