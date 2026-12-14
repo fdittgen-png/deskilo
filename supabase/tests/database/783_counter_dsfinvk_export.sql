@@ -6,7 +6,7 @@
 -- recorded (who, the period, the versions, the fingerprint), and a repeat of the same bytes says so. The registration
 -- sheet lists the tills and the TSEs from the stored facts. Rolled back.
 begin;
-select plan(13);
+select plan(15);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -94,15 +94,16 @@ select is(pg_temp.period(1, 101, current_setting('t.from'), current_setting('t.t
 select is(left(pg_temp.period(1, 101, current_setting('t.to'), current_setting('t.from')), 9), 'ERR DKL02',
   'a period that ends before it starts is refused');
 do $d$ begin
-  -- counted as expected (the float and the cash paid in), with a reason should the drawer read otherwise
-  perform pg_temp.run_as(pg_temp.u(1), format('select public.counter_session_close_v1(%L, %L, %L, %s, null::jsonb, %L, 0)::text',
+  -- counted as expected (the float and the cash paid in), so no reason is asked
+  perform set_config('t.c', pg_temp.run_as(pg_temp.u(1), format('select public.counter_session_close_v1(%L, %L, %L, %s, null::jsonb, null, 0)::text',
     pg_temp.u(101), pg_temp.u(7003), current_setting('t.s'),
-    coalesce(pg_temp.f(pg_temp.run_as(pg_temp.u(1), format('select public.counter_session_expected_v1(%L, %L)::text',
-      pg_temp.u(101), current_setting('t.s'))), 'expected_minor'), '12000'), 'Zählung'));
+    (public.counter_session_cash(current_setting('t.s')::uuid) ->> 'expected_minor'))), false);
 end $d$;
+select is(case when current_setting('t.c') like '{%' then '{' else current_setting('t.c') end, '{', 'the till session closes, counted as expected');
 
 -- ── the period as the export writes it ──
 select set_config('t.p', pg_temp.period(1, 101, current_setting('t.from'), current_setting('t.to')), false);
+select is(case when current_setting('t.p') like '{%' then '{' else left(current_setting('t.p'), 300) end, '{', 'with every till closed, the period is read');
 select is((current_setting('t.p')::jsonb #>> '{business,name}') || ' ' || (current_setting('t.p')::jsonb #>> '{period,time_zone}')
           || ' ' || jsonb_array_length(current_setting('t.p')::jsonb -> 'tills'),
   'Bäckerei Export Europe/Berlin 1', 'the master data: the business, its time zone, its tills');
