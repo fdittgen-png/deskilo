@@ -2874,6 +2874,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankLineDuplicate => 'Duplicate';
 
   @override
+  String get bankLineKindCard => 'Card payment';
+
+  @override
+  String get bankLineKindCashWithdrawal => 'Cash withdrawal';
+
+  @override
+  String get bankLineKindCheque => 'Cheque';
+
+  @override
+  String get bankLineKindDirectDebit => 'Direct debit';
+
+  @override
+  String get bankLineKindFee => 'Bank fee';
+
+  @override
+  String get bankLineKindInstantTransfer => 'Instant transfer';
+
+  @override
+  String get bankLineKindTransfer => 'Transfer';
+
+  @override
   String bankLineMatched(String number) {
     return 'Settles $number';
   }
@@ -2926,6 +2947,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankOutTitle => 'The payment recorded as made';
+
+  @override
+  String get bankPreviewAccount => 'Bank account';
+
+  @override
+  String bankPreviewAccountAddNew(String account) {
+    return 'Add $account as a new account';
+  }
+
+  @override
+  String get bankPreviewAccountFailed =>
+      'The bank account could not be saved. Nothing was imported.';
+
+  @override
+  String bankPreviewAccountUnknown(String account) {
+    return 'No bank account of this business is known as $account. Add it, or choose the account this file is of.';
+  }
+
+  @override
+  String get bankPreviewAlreadyImported => 'Already imported';
+
+  @override
+  String get bankPreviewClosing => 'Closing balance';
+
+  @override
+  String get bankPreviewFormat => 'Format';
+
+  @override
+  String bankPreviewImport(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count movements',
+      one: 'Import 1 movement',
+      zero: 'Import (nothing new)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankPreviewNoProposal => 'Nothing proposed';
+
+  @override
+  String get bankPreviewNotStated => 'Not in the file';
+
+  @override
+  String get bankPreviewOpening => 'Opening balance';
+
+  @override
+  String bankPreviewOpeningDerived(String amount) {
+    return '$amount, worked out from the closing balance';
+  }
+
+  @override
+  String get bankPreviewPeriod => 'Period';
+
+  @override
+  String bankPreviewPeriodValue(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String bankPreviewProposed(String number, String member) {
+    return 'Proposed: invoice $number, $member';
+  }
+
+  @override
+  String get bankPreviewTitle => 'Import a bank statement';
 
   @override
   String get bankReconAccount => 'Account';

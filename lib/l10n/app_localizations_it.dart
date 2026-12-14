@@ -2897,6 +2897,27 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankLineDuplicate => 'Duplicato';
 
   @override
+  String get bankLineKindCard => 'Pagamento con carta';
+
+  @override
+  String get bankLineKindCashWithdrawal => 'Prelievo di contanti';
+
+  @override
+  String get bankLineKindCheque => 'Assegno';
+
+  @override
+  String get bankLineKindDirectDebit => 'Addebito diretto';
+
+  @override
+  String get bankLineKindFee => 'Commissione bancaria';
+
+  @override
+  String get bankLineKindInstantTransfer => 'Bonifico istantaneo';
+
+  @override
+  String get bankLineKindTransfer => 'Bonifico';
+
+  @override
   String bankLineMatched(String number) {
     return 'Salda $number';
   }
@@ -2950,6 +2971,74 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankOutTitle => 'Il pagamento registrato come effettuato';
+
+  @override
+  String get bankPreviewAccount => 'Conto bancario';
+
+  @override
+  String bankPreviewAccountAddNew(String account) {
+    return 'Aggiunga $account come nuovo conto';
+  }
+
+  @override
+  String get bankPreviewAccountFailed =>
+      'Non è stato possibile salvare il conto bancario. Non è stato importato nulla.';
+
+  @override
+  String bankPreviewAccountUnknown(String account) {
+    return 'Nessun conto bancario di questa attività è noto come $account. Lo aggiunga, oppure scelga il conto a cui appartiene questo file.';
+  }
+
+  @override
+  String get bankPreviewAlreadyImported => 'Già importato';
+
+  @override
+  String get bankPreviewClosing => 'Saldo finale';
+
+  @override
+  String get bankPreviewFormat => 'Formato';
+
+  @override
+  String bankPreviewImport(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Importi $count movimenti',
+      one: 'Importi 1 movimento',
+      zero: 'Importi (nulla di nuovo)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankPreviewNoProposal => 'Nessuna proposta';
+
+  @override
+  String get bankPreviewNotStated => 'Non presente nel file';
+
+  @override
+  String get bankPreviewOpening => 'Saldo iniziale';
+
+  @override
+  String bankPreviewOpeningDerived(String amount) {
+    return '$amount, ricavato dal saldo finale';
+  }
+
+  @override
+  String get bankPreviewPeriod => 'Periodo';
+
+  @override
+  String bankPreviewPeriodValue(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String bankPreviewProposed(String number, String member) {
+    return 'Proposta: fattura $number, $member';
+  }
+
+  @override
+  String get bankPreviewTitle => 'Importi un estratto conto';
 
   @override
   String get bankReconAccount => 'Conto';

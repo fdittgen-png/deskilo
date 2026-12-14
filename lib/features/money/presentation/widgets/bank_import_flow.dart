@@ -25,6 +25,7 @@ import '../../providers/bank_statement_providers.dart';
 import '../bank_account_words.dart';
 import '../bank_labels.dart';
 import 'bank_csv_mapping_sheet.dart';
+import 'bank_import_preview_flow.dart';
 
 /// The file name endings the bank formats are delivered with.
 const List<String> _bankFileExtensions = [
@@ -64,11 +65,18 @@ class BankImportFlow {
     }
     final bytes = await file.readAsBytes();
     if (!context.mounted) return;
-    final format = await showAppDialog<BankFileFormat>(
-      context: context,
-      builder: (_) => _BankFormatDialog(detected: detectBankFormat(bytes)),
-    );
+    // #5067 -- a recognised file goes straight to its preview; a spreadsheet or an unknown one asks its format
+    final detected = detectBankFormat(bytes);
+    final format = detected ??
+        await showAppDialog<BankFileFormat>(
+          context: context,
+          builder: (_) => const _BankFormatDialog(detected: null),
+        );
     if (format == null || !context.mounted) return;
+    if (format != BankFileFormat.csv) {
+      await runBankImportPreview(context, _ref, workspaceId: workspaceId, bytes: bytes, fileName: file.name, format: format);
+      return;
+    }
     // #4496 -- every statement is imported into one of the business's bank accounts
     final account = await _pickAccount(context);
     if (account == null || !context.mounted) return;
