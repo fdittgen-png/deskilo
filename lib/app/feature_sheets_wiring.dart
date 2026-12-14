@@ -57,7 +57,6 @@ import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/presentation/widgets/installation_features_sheet.dart';
 import '../features/workspace/providers/allocation_categories_provider.dart';
 import '../features/workspace/providers/business_kind_providers.dart' show placesInUseProvider;
-import '../features/workspace/providers/operation_context_providers.dart';
 import '../features/workspace/providers/setting_places_provider.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import 'billing_place_tariffs.dart';
