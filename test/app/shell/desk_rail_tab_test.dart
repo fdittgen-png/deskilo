@@ -28,7 +28,7 @@ void main() {
         destinations: [entry('home')],
         groups: groups,
         account: [entry('account')],
-        active: (entry: 'home', place: null),
+        active: (entry: 'home', place: null, shortcut: false),
         badgeOf: (_) => 0,
         onBackToMe: () {},
       ),

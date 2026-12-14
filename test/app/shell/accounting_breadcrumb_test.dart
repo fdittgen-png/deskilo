@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4066 — the breadcrumb names each level once. "Accounting & VAT" is an
-// entry of Cash & accounting, under Operations: the accounting page reads
-// "Cash & accounting › Operations › Accounting & VAT", its exports page adds
+// #4066 — the breadcrumb names each level once. "Accounting & VAT" is a daily
+// page of Cash & accounting (#4836): the accounting page reads
+// "Cash & accounting › Accounting & VAT", its exports page adds
 // "Exports", never a name twice. A group that lists its entries directly and
 // has an entry of its own name (Workspace setup in Spanish) is named once.
 import 'package:deskilo/app/app.dart';
@@ -10,6 +10,7 @@ import 'package:deskilo/app/router.dart';
 import 'package:deskilo/app/shell/desk_breadcrumb.dart';
 import 'package:deskilo/core/demo/data/device_prefs.dart';
 import 'package:deskilo/core/locale/locale_controller.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo/l10n/app_localizations_es.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,20 +30,21 @@ void main() {
   testWidgets('the exports page names Accounting & VAT once', (tester) async {
     await pumpDemo(tester, openHub: false, size: const Size(1440, 900));
     await goTo(tester, '/money/accounting/exports');
-    const place = ['Cash & accounting', 'Operations', 'Accounting & VAT'];
+    const place = ['Cash & accounting', 'Accounting & VAT'];
     expect(_crumbs(tester), [...place, 'Exports']);
     await goTo(tester, '/money/accounting');
     expect(_crumbs(tester), place);
   });
 
-  testWidgets('a group, its level and an entry of another name keep all '
+  testWidgets('a group, its fold and an entry of another name keep all '
       'three', (tester) async {
     await pumpDemo(tester, openHub: false, size: const Size(1440, 900));
-    await goTo(tester, '/vat-declarations');
+    await goTo(tester, '/vat');
+    final en = AppLocalizationsEn();
     expect(_crumbs(tester).take(3), [
       'Cash & accounting',
-      'Operations',
-      'VAT declaration',
+      en.navLevelSetup,
+      en.vatTitle,
     ]);
   });
 

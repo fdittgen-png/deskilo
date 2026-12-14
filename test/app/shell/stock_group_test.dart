@@ -4,7 +4,7 @@
 // phone and on a desk: Items, Places and Stock settings (and the balances and
 // the movement log) are reached from the one group below Purchases, and each
 // lands on its own page. The balances, the movement log and the items are
-// there with the group's operations; the places and the stock settings wait
+// there with the group's daily pages; the places and the stock settings wait
 // under Setup.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart';
@@ -106,9 +106,9 @@ void main() {
       await _showGroup(tester, phone: phone);
 
       for (final (key, level) in [
-        ('drawer-stock', 'stock-operations'),
-        ('drawer-stock-movements', 'stock-operations'),
-        ('drawer-stock-items', 'stock-operations'),
+        ('drawer-stock', 'stock'),
+        ('drawer-stock-movements', 'stock'),
+        ('drawer-stock-items', 'stock'),
         ('drawer-stock-places', 'stock-setup'),
         ('drawer-stock-settings', 'stock-setup'),
       ]) {

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The business menu as a person opens it, in the drawer and in the sidebar:
-// a group, and inside it the second levels (operations, reports, setup). A
-// group opens on its operations; the other levels open when asked. A group
-// whose entries all sit under one level has no level to open.
+// a group, its daily pages directly under it, and its folds (reports, setup)
+// that open when asked (#4836). A group whose entries are all of one kind
+// has no fold to open.
 import 'package:deskilo/app/shell/shell_drawer_tiles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,7 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 Finder menuGroup(String id) =>
     find.byWidgetPredicate((w) => w is DrawerGroup && w.id == id);
 
-/// The ids of the second levels the group [id] shows, in menu order.
+/// The ids of the folds (Reports, Setup) the group [id] shows, in menu order.
 List<String> menuLevelsOf(WidgetTester tester, String id) => [
   for (final level in tester.widgetList<DrawerGroup>(
     find.descendant(of: menuGroup(id), matching: find.byType(DrawerGroup)),
@@ -40,16 +40,16 @@ List<String> menuEntriesOf(WidgetTester tester, String id) {
   ];
 }
 
-/// The id of the group or second level the entry [key] is drawn in; null
-/// while the entry is not built.
+/// The id of the group or fold the entry [key] is drawn in; null while the
+/// entry is not built in one (a main activity's row of the first level is in
+/// none, #4836).
 String? menuPlaceOf(WidgetTester tester, String key) {
-  final tile = find.byKey(ValueKey(key));
-  if (tile.evaluate().isEmpty) return null;
-  return tester
-      .widget<DrawerGroup>(
-        find.ancestor(of: tile, matching: find.byType(DrawerGroup)).first,
-      )
-      .id;
+  final holder = find.ancestor(
+    of: find.byKey(ValueKey(key)),
+    matching: find.byType(DrawerGroup),
+  );
+  if (holder.evaluate().isEmpty) return null;
+  return tester.widget<DrawerGroup>(holder.first).id;
 }
 
 /// Whether the group [id] shows anything: a group that holds no entry for
@@ -94,9 +94,11 @@ Future<void> openMenuGroupWhole(WidgetTester tester, String id) async {
 }
 
 /// The tree the menu shows who holds every right in a business with every
-/// feature: group by group, the second levels with their entries (keys
-/// without `drawer-`), a group that lists its entries directly as a list.
-/// At the [desk] the cash page's doors stand where a phone keeps the page.
+/// feature: group by group, a group that lists its entries directly as a
+/// list, one with folds as a map from its own id (its daily pages) and each
+/// fold's id to their entries (keys without `drawer-`). A main activity's page
+/// is in its group too (#4836). At the [desk] the cash page's doors stand
+/// where a phone keeps the page.
 Map<String, Object> menuTargetTree({required bool desk}) => {
   'reporting': [
     'reports-finance',
@@ -105,21 +107,21 @@ Map<String, Object> menuTargetTree({required bool desk}) => {
     'reports-templates',
   ],
   'people': {
-    'people-operations': ['members'],
+    'people': ['members'],
     'people-setup': ['roles', 'nfc-config'],
   },
-  // #4620 -- the timetable and the till are main activities of who may use them: they open the menu, not their group.
-  // #3636 -- the week planner opens the studio's operations; its setup holds the resources and the products.
+  // #3636 -- the week planner is a daily page of the studio; its setup holds the resources and the products.
   'studio': {
-    'studio-operations': ['session-roster', 'session-planner'],
+    'studio': ['session-roster', 'session-planner', 'session-timetable'],
     'studio-setup': ['session-rooms', 'session-practitioners', 'session-products'],
   },
   'sales': {
-    'sales-operations': [
+    'sales': [
       'quotes',
       'orders', // #4623
       'projects', // #5012
       'invoices',
+      'till',
       'till-drawer',
       'engagements',
       'guest-passes',
@@ -143,7 +145,7 @@ Map<String, Object> menuTargetTree({required bool desk}) => {
     'suppliers',
   ],
   'stock': {
-    'stock-operations': [
+    'stock': [
       'stock',
       'stock-movements',
       'stock-transfers',
@@ -161,7 +163,7 @@ Map<String, Object> menuTargetTree({required bool desk}) => {
     ],
   },
   'finance': {
-    'finance-operations': [
+    'finance': [
       if (desk) ...['cash-in-out', 'bank-statements'] else 'cash',
       'accounting',
       'vat-declarations',
@@ -175,7 +177,7 @@ Map<String, Object> menuTargetTree({required bool desk}) => {
 String _bare(String key) => key.replaceFirst('drawer-', '');
 
 /// The tree the drawer or the sidebar draws, read after opening every group
-/// and level: the same shape as [menuTargetTree].
+/// and fold: the same shape as [menuTargetTree].
 Future<Map<String, Object>> menuTreeDrawn(WidgetTester tester) async {
   final groups = [
     for (final g in tester.widgetList<DrawerGroup>(find.byType(DrawerGroup)))
@@ -185,9 +187,11 @@ Future<Map<String, Object>> menuTreeDrawn(WidgetTester tester) async {
   for (final id in groups) {
     await openMenuGroupWhole(tester, id);
     final levels = menuLevelsOf(tester, id);
+    final pages = menuEntriesOf(tester, id).map(_bare).toList();
     tree[id] = levels.isEmpty
-        ? menuEntriesOf(tester, id).map(_bare).toList()
+        ? pages
         : {
+            if (pages.isNotEmpty) id: pages,
             for (final level in levels)
               level: menuEntriesOf(tester, level).map(_bare).toList(),
           };

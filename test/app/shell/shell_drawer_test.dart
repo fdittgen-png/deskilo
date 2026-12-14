@@ -57,8 +57,8 @@ Future<void> _reveal(WidgetTester tester, String key) async {
     _ => null,
   };
   if (group != null && find.byKey(ValueKey(key)).evaluate().isEmpty) {
-    // The group opens on its operations; an entry that is read or
-    // configured waits under its own second level. The drawer has slid in
+    // The group opens on its daily pages; an entry that is read or
+    // configured waits under its own fold. The drawer has slid in
     // before its heading is tapped.
     await tester.pumpAndSettle();
     await openMenuGroup(tester, group);
@@ -185,7 +185,7 @@ void main() {
   });
 
   testWidgets('Accounting & VAT is an entry of Cash & accounting, there with '
-      'its operations, that opens the accounting page; the legal identity '
+      'its daily pages, that opens the accounting page; the legal identity '
       'waits under Setup', (tester) async {
     final workspace = FakeWorkspaceRepository.withWorkspace(
         featureFlags: const {'moneyTab': true, 'invoicing': true});
@@ -196,8 +196,8 @@ void main() {
         reason: 'closed with its group');
     await tester.pumpAndSettle();
     await openMenuGroup(tester, 'finance');
-    expect(menuPlaceOf(tester, 'drawer-cash'), 'finance-operations');
-    expect(menuPlaceOf(tester, 'drawer-accounting'), 'finance-operations');
+    expect(menuPlaceOf(tester, 'drawer-cash'), 'finance');
+    expect(menuPlaceOf(tester, 'drawer-accounting'), 'finance');
     expect(find.byKey(const ValueKey('drawer-legal-identity')), findsNothing,
         reason: 'closed until Setup is opened');
     await openMenuGroup(tester, 'finance-setup');
