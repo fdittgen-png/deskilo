@@ -3701,6 +3701,38 @@
   "@bankLineDuplicate": {
     "description": "#2380 Movement status: a duplicate, settles nothing."
   },
+  "bankLineKindCard": "Card payment",
+  "@bankLineKindCard": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
+  "bankLineKindCashWithdrawal": "Cash withdrawal",
+  "@bankLineKindCashWithdrawal": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
+  "bankLineKindCheque": "Cheque",
+  "@bankLineKindCheque": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
+  "bankLineKindDirectDebit": "Direct debit",
+  "@bankLineKindDirectDebit": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
+  "bankLineKindFee": "Bank fee",
+  "@bankLineKindFee": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
+  "bankLineKindInstantTransfer": "Instant transfer",
+  "@bankLineKindInstantTransfer": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
+  "bankLineKindReturnedDirectDebit": "Returned direct debit",
+  "@bankLineKindReturnedDirectDebit": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
+  "bankLineKindTransfer": "Transfer",
+  "@bankLineKindTransfer": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
   "bankLineMatched": "Settles {number}",
   "@bankLineMatched": {
     "description": "#2380 Movement status: matched to an invoice.",
@@ -3783,6 +3815,106 @@
   "bankOutTitle": "The payment recorded as made",
   "@bankOutTitle": {
     "description": "#2380 Reconcile dialog title for money out."
+  },
+  "bankPreviewAccount": "Bank account",
+  "@bankPreviewAccount": {
+    "description": "#5067 Bank import preview: the bank account the file lands on, a label."
+  },
+  "bankPreviewAccountAddNew": "Add {account} as a new account",
+  "@bankPreviewAccountAddNew": {
+    "description": "#5067 Bank import preview: a choice in the account list: add the file's account as a new bank account.",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "bankPreviewAccountFailed": "The bank account could not be saved. Nothing was imported.",
+  "@bankPreviewAccountFailed": {
+    "description": "#5067 Bank import preview: the new account could not be added or the file's account recorded on the chosen one."
+  },
+  "bankPreviewAccountUnknown": "No bank account of this business is known as {account}. Add it, or choose the account this file is of.",
+  "@bankPreviewAccountUnknown": {
+    "description": "#5067 Bank import preview: no account of the business is known by the file's account name or IBAN.",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "bankPreviewAlreadyImported": "Already imported",
+  "@bankPreviewAlreadyImported": {
+    "description": "#5067 Bank import preview: a movement an earlier statement already holds."
+  },
+  "bankPreviewClosing": "Closing balance",
+  "@bankPreviewClosing": {
+    "description": "#5067 Bank import preview: the balance after the movements, a label."
+  },
+  "bankPreviewFormat": "Format",
+  "@bankPreviewFormat": {
+    "description": "#5067 Bank import preview: the file's detected format, a label."
+  },
+  "bankPreviewImport": "{count, plural, =0{Import (nothing new)} one{Import 1 movement} other{Import {count} movements}}",
+  "@bankPreviewImport": {
+    "description": "#5067 Bank import preview: the import button with the number of movements it adds.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankPreviewNoProposal": "Nothing proposed",
+  "@bankPreviewNoProposal": {
+    "description": "#5067 Bank import preview: a movement nothing is proposed for."
+  },
+  "bankPreviewNotStated": "Not in the file",
+  "@bankPreviewNotStated": {
+    "description": "#5067 Bank import preview: a balance the file does not state."
+  },
+  "bankPreviewOpening": "Opening balance",
+  "@bankPreviewOpening": {
+    "description": "#5067 Bank import preview: the balance before the movements, a label."
+  },
+  "bankPreviewOpeningDerived": "{amount}, worked out from the closing balance",
+  "@bankPreviewOpeningDerived": {
+    "description": "#5067 Bank import preview: an opening balance the file does not state, worked out from its closing balance; {amount} arrives formatted in the statement's currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankPreviewPeriod": "Period",
+  "@bankPreviewPeriod": {
+    "description": "#5067 Bank import preview: the first and last day of the movements, a label."
+  },
+  "bankPreviewPeriodValue": "{from} – {to}",
+  "@bankPreviewPeriodValue": {
+    "description": "#5067 Bank import preview: the period: first – last day.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "bankPreviewProposed": "Proposed: invoice {number}, {member}",
+  "@bankPreviewProposed": {
+    "description": "#5067 Bank import preview: what a movement may settle; {number} is the invoice's reference as printed, {member} the member's name.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "member": {
+        "type": "String"
+      }
+    }
+  },
+  "bankPreviewTitle": "Import a bank statement",
+  "@bankPreviewTitle": {
+    "description": "#5067 Bank import preview: the import preview's title."
   },
   "bankReconAccount": "Account",
   "@bankReconAccount": {
