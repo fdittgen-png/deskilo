@@ -149,7 +149,7 @@ class TillReadiness {
   /// The reader sees the details (evidence references, the exemption's basis): the owner and who manages the sites.
   final bool details;
 
-  /// Every applicable mandatory operation is supported (null from a server before 1184: [ready] alone), and whether the
+  /// Every applicable mandatory operation is supported (null from a server before 1185: [ready] alone), and whether the
   /// commissioning only warns.
   final bool? operationsReady;
   final TillCommissioningMode mode;

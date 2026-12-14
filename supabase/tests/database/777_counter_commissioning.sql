@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4932 (1184): a till is commissioned before it sells, and checked again where it matters. Readiness requires every
+-- #4932 (1185): a till is commissioned before it sells, and checked again where it matters. Readiness requires every
 -- applicable mandatory operation (an unknown country, a missing registry row: not ready). The evidence that counts is
 -- rows per country: France the certificate of the app release and each till's installation id, Germany the TSE
 -- certification of the connected TSS and each till's client registration, and a live TSE. A changed release or a

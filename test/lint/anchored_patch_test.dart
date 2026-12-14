@@ -33,8 +33,8 @@ const _reviewed = {
   // (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry 1072's patch (the adapter switch,
   // counter_adapter_on); against those bodies the change is the mandatory operations and the commissioning (readiness) and
   // the commissioning check for issuing a receipt and settling an invoice (the gate). pgTAP 777 runs both.
-  'counter_readiness_v1@1184',
-  'counter_require_operation@1184',
+  'counter_readiness_v1@1185',
+  'counter_require_operation@1185',
   // #3636: 1167 restates session_generate from its snapshot (supabase/schema/functions, pg_get_functiondef of the
   // replayed schema), which carries 1105's patch (no shared-room refusal; a DKO15 occurrence skipped and reported as
   // `skipped`); against that body the change is p_booked (move / cancel of the booked sessions) and the `moved` and

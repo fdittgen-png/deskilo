@@ -557,7 +557,7 @@ $o$,
   perform public.counter_commissioning_require(p_workspace_id, v_sess.till_id, v_sess.app_release, 'issue_receipt');
   perform public.counter_tse_outage_require(p_workspace_id, v_sess.till_id);
 $n$);
-  if v_new is null then raise exception '1184: counter_receipt_finalize_v1 commissioning anchor not found' using errcode = 'P0001'; end if;
+  if v_new is null then raise exception '1185: counter_receipt_finalize_v1 commissioning anchor not found' using errcode = 'P0001'; end if;
   execute v_new;
 end
 $patch$;
@@ -805,9 +805,9 @@ $o$,
   perform public.counter_commissioning_require(p_workspace_id, s.till_id, s.app_release, 'reconcile_tender')
      from public.counter_till_sessions s where s.workspace_id = p_workspace_id and s.id = v_rec.till_session_id;
 $n$);
-  if v_new is null then raise exception '1184: counter_tender_request_v1 commissioning anchor not found' using errcode = 'P0001'; end if;
+  if v_new is null then raise exception '1185: counter_tender_request_v1 commissioning anchor not found' using errcode = 'P0001'; end if;
   execute v_new;
 end
 $patch$;
 
-select public.set_deskilo_schema_version(1184);
+select public.set_deskilo_schema_version(1185);
