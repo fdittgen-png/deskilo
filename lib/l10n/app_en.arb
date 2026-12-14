@@ -10945,6 +10945,166 @@
   "@classWorkspacePublic": {
     "description": "#4993 the business switch allowing its classes to be public for registered users."
   },
+  "clientConsentByStaff": "Recorded by staff for the customer: {evidence}",
+  "@clientConsentByStaff": {
+    "description": "#4182 the client records tab",
+    "placeholders": {
+      "evidence": {
+        "type": "String"
+      }
+    }
+  },
+  "clientConsentBySubject": "Recorded by the customer in their account",
+  "@clientConsentBySubject": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentDecision": "Decision",
+  "@clientConsentDecision": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentDocumentVersion": "Document version",
+  "@clientConsentDocumentVersion": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentEvidence": "Where it was given (paper form, e-mail)",
+  "@clientConsentEvidence": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentEvidenceRequired": "Say where the customer gave it.",
+  "@clientConsentEvidenceRequired": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentGiven": "Given",
+  "@clientConsentGiven": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentLine": "{purpose} ({document}): {decision}",
+  "@clientConsentLine": {
+    "description": "#4182 the client records tab",
+    "placeholders": {
+      "purpose": {
+        "type": "String"
+      },
+      "document": {
+        "type": "String"
+      },
+      "decision": {
+        "type": "String"
+      }
+    }
+  },
+  "clientConsentNothingToWithdraw": "Only a consent given can be withdrawn.",
+  "@clientConsentNothingToWithdraw": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentRecord": "Record a consent",
+  "@clientConsentRecord": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentRefused": "Refused",
+  "@clientConsentRefused": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentTermsRequired": "Name the purpose and the version of the document.",
+  "@clientConsentTermsRequired": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentUnknown": "Not known to this version of the app",
+  "@clientConsentUnknown": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentWithdrawn": "Withdrawn",
+  "@clientConsentWithdrawn": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentsNone": "No consent recorded.",
+  "@clientConsentsNone": {
+    "description": "#4182 the client records tab"
+  },
+  "clientConsentsTitle": "Consents",
+  "@clientConsentsTitle": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordArchived": "Archived",
+  "@clientRecordArchived": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordArchivedRefusal": "This record is archived and takes no new note.",
+  "@clientRecordArchivedRefusal": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordChanged": "Someone changed this since you opened it. Open it again to see their change.",
+  "@clientRecordChanged": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNotReached": "Not saved: the answer did not come. Save again: it is never recorded twice.",
+  "@clientRecordNotReached": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNoteAdd": "Add a note",
+  "@clientRecordNoteAdd": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNoteBody": "Note",
+  "@clientRecordNoteBody": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNoteEdit": "Correct the note",
+  "@clientRecordNoteEdit": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNoteRequired": "Write the note.",
+  "@clientRecordNoteRequired": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNoteSensitive": "Sensitive note",
+  "@clientRecordNoteSensitive": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordNotesNone": "No note yet.",
+  "@clientRecordNotesNone": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordPolicyRequired": "A sensitive note is kept in a sensitive record, under its retention policy.",
+  "@clientRecordPolicyRequired": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordPurpose": "Purpose",
+  "@clientRecordPurpose": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordPurposeRequired": "Say what it is for, in at most 200 characters.",
+  "@clientRecordPurposeRequired": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordReviewNeeded": "Kept under no policy: to review",
+  "@clientRecordReviewNeeded": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordSensitive": "Sensitive",
+  "@clientRecordSensitive": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordsClosed": "This page is closed to you.",
+  "@clientRecordsClosed": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordsEmpty": "No client record yet.",
+  "@clientRecordsEmpty": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordsNew": "New record",
+  "@clientRecordsNew": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordsOpen": "Open the client records",
+  "@clientRecordsOpen": {
+    "description": "#4182 the client records tab"
+  },
+  "clientRecordsTitle": "Client records",
+  "@clientRecordsTitle": {
+    "description": "#4182 the client records tab"
+  },
   "closedPageNotOpen": "This page isn't open to you.",
   "@closedPageNotOpen": {
     "description": "#4866 the notice on a person's start page after they asked for a page their role does not open"
@@ -36076,6 +36236,10 @@
   "membersTabBookings": "Bookings",
   "@membersTabBookings": {
     "description": "#3618 members at the desk: member tab"
+  },
+  "membersTabClientRecord": "Client record",
+  "@membersTabClientRecord": {
+    "description": "#4182 the client records tab"
   },
   "membersTabNotes": "Notes",
   "@membersTabNotes": {

@@ -8354,6 +8354,126 @@ class AppLocalizationsEn extends AppLocalizations {
       'Allow public classes for registered users';
 
   @override
+  String clientConsentByStaff(String evidence) {
+    return 'Recorded by staff for the customer: $evidence';
+  }
+
+  @override
+  String get clientConsentBySubject =>
+      'Recorded by the customer in their account';
+
+  @override
+  String get clientConsentDecision => 'Decision';
+
+  @override
+  String get clientConsentDocumentVersion => 'Document version';
+
+  @override
+  String get clientConsentEvidence => 'Where it was given (paper form, e-mail)';
+
+  @override
+  String get clientConsentEvidenceRequired => 'Say where the customer gave it.';
+
+  @override
+  String get clientConsentGiven => 'Given';
+
+  @override
+  String clientConsentLine(String purpose, String document, String decision) {
+    return '$purpose ($document): $decision';
+  }
+
+  @override
+  String get clientConsentNothingToWithdraw =>
+      'Only a consent given can be withdrawn.';
+
+  @override
+  String get clientConsentRecord => 'Record a consent';
+
+  @override
+  String get clientConsentRefused => 'Refused';
+
+  @override
+  String get clientConsentTermsRequired =>
+      'Name the purpose and the version of the document.';
+
+  @override
+  String get clientConsentUnknown => 'Not known to this version of the app';
+
+  @override
+  String get clientConsentWithdrawn => 'Withdrawn';
+
+  @override
+  String get clientConsentsNone => 'No consent recorded.';
+
+  @override
+  String get clientConsentsTitle => 'Consents';
+
+  @override
+  String get clientRecordArchived => 'Archived';
+
+  @override
+  String get clientRecordArchivedRefusal =>
+      'This record is archived and takes no new note.';
+
+  @override
+  String get clientRecordChanged =>
+      'Someone changed this since you opened it. Open it again to see their change.';
+
+  @override
+  String get clientRecordNotReached =>
+      'Not saved: the answer did not come. Save again: it is never recorded twice.';
+
+  @override
+  String get clientRecordNoteAdd => 'Add a note';
+
+  @override
+  String get clientRecordNoteBody => 'Note';
+
+  @override
+  String get clientRecordNoteEdit => 'Correct the note';
+
+  @override
+  String get clientRecordNoteRequired => 'Write the note.';
+
+  @override
+  String get clientRecordNoteSensitive => 'Sensitive note';
+
+  @override
+  String get clientRecordNotesNone => 'No note yet.';
+
+  @override
+  String get clientRecordPolicyRequired =>
+      'A sensitive note is kept in a sensitive record, under its retention policy.';
+
+  @override
+  String get clientRecordPurpose => 'Purpose';
+
+  @override
+  String get clientRecordPurposeRequired =>
+      'Say what it is for, in at most 200 characters.';
+
+  @override
+  String get clientRecordReviewNeeded => 'Kept under no policy: to review';
+
+  @override
+  String get clientRecordSensitive => 'Sensitive';
+
+  @override
+  String get clientRecordsClosed => 'This page is closed to you.';
+
+  @override
+  String get clientRecordsEmpty => 'No client record yet.';
+
+  @override
+  String get clientRecordsNew => 'New record';
+
+  @override
+  String get clientRecordsOpen => 'Open the client records';
+
+  @override
+  String get clientRecordsTitle => 'Client records';
+
+  @override
   String get closedPageNotOpen => 'This page isn\'t open to you.';
 
   @override
@@ -27354,6 +27474,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get membersTabBookings => 'Bookings';
+
+  @override
+  String get membersTabClientRecord => 'Client record';
 
   @override
   String get membersTabNotes => 'Notes';

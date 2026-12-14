@@ -4998,6 +4998,28 @@ Quando l’attività offre appuntamenti (un massaggio, una lezione privata), ne 
 - Se la connessione cade durante la prenotazione, tocchi **Invia di nuovo**: non viene mai prenotato due volte.
 - Il Suo appuntamento compare poi in **Lezioni** come una lezione di una persona; lì lo annulla secondo le regole dell’attività.
 
+<!-- anchor: user.members.client-records -->
+### Schede clienti
+
+**Destinatari:** Professionista · Amministratore · Proprietario
+
+La scheda di un cliente conserva note su di lui per una finalità, e i consensi che ha dato. Si trova nella scheda del membro, scheda **Scheda cliente**, e nella scheda di un cliente di fatturazione, sotto **Schede clienti**.
+
+**Passaggi**
+
+1. Apri il cliente, poi **Scheda cliente**.
+2. Tocca **Nuova scheda**, di’ a cosa serve e tocca **Salva**.
+3. Apri la scheda e tocca **Aggiungi una nota**; tocca una nota per correggerla.
+4. In **Consensi**, tocca **Registra un consenso**: la finalità, la versione del documento, la decisione e, se lo registri per il cliente, dove l’ha dato.
+
+**Da sapere**
+
+- Un professionista legge la scheda di un cliente finché c’è un appuntamento con lui in arrivo, e per alcuni mesi dopo l’ultimo (il passo di configurazione **Schede clienti** fissa quanti). Un appuntamento conta quando l’ha prenotato qualcun altro, o quando il cliente è venuto.
+- Oltre, solo l’assegnazione dell’amministratore delle schede apre la scheda. Una nota segnata come sensibile è letta solo dal suo autore, da un professionista assegnato e dall’amministratore.
+- Una correzione non sovrascrive mai: ogni versione resta. Se qualcuno ha cambiato la nota da quando l’hai aperta, ti viene detto e la riapri.
+- Ogni apertura di una scheda viene registrata. Una pagina che non puoi aprire dice solo che ti è chiusa.
+- Un consenso copre la versione del documento che nomina; una nuova versione si chiede di nuovo. Una revoca è una nuova decisione, e le precedenti restano.
+
 <!-- anchor: user.sessions.roster -->
 ### Elenco presenze
 

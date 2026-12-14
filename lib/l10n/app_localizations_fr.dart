@@ -8451,6 +8451,127 @@ class AppLocalizationsFr extends AppLocalizations {
       'Autoriser les cours ouverts aux utilisateurs inscrits';
 
   @override
+  String clientConsentByStaff(String evidence) {
+    return 'Enregistré par l’équipe pour le client : $evidence';
+  }
+
+  @override
+  String get clientConsentBySubject =>
+      'Enregistré par le client dans son compte';
+
+  @override
+  String get clientConsentDecision => 'Décision';
+
+  @override
+  String get clientConsentDocumentVersion => 'Version du document';
+
+  @override
+  String get clientConsentEvidence =>
+      'Où il a été donné (formulaire papier, e-mail)';
+
+  @override
+  String get clientConsentEvidenceRequired => 'Dites où le client l’a donné.';
+
+  @override
+  String get clientConsentGiven => 'Donné';
+
+  @override
+  String clientConsentLine(String purpose, String document, String decision) {
+    return '$purpose ($document) : $decision';
+  }
+
+  @override
+  String get clientConsentNothingToWithdraw =>
+      'Seul un consentement donné peut être retiré.';
+
+  @override
+  String get clientConsentRecord => 'Enregistrer un consentement';
+
+  @override
+  String get clientConsentRefused => 'Refusé';
+
+  @override
+  String get clientConsentTermsRequired =>
+      'Nommez la finalité et la version du document.';
+
+  @override
+  String get clientConsentUnknown => 'Inconnu de cette version de l’app';
+
+  @override
+  String get clientConsentWithdrawn => 'Retiré';
+
+  @override
+  String get clientConsentsNone => 'Aucun consentement enregistré.';
+
+  @override
+  String get clientConsentsTitle => 'Consentements';
+
+  @override
+  String get clientRecordArchived => 'Archivé';
+
+  @override
+  String get clientRecordArchivedRefusal =>
+      'Ce dossier est archivé et ne prend plus de note.';
+
+  @override
+  String get clientRecordChanged =>
+      'Quelqu’un l’a modifié depuis que vous l’avez ouvert. Rouvrez-le pour voir sa modification.';
+
+  @override
+  String get clientRecordNotReached =>
+      'Pas enregistré : la réponse n’est pas arrivée. Enregistrez à nouveau : rien n’est jamais enregistré deux fois.';
+
+  @override
+  String get clientRecordNoteAdd => 'Ajouter une note';
+
+  @override
+  String get clientRecordNoteBody => 'Note';
+
+  @override
+  String get clientRecordNoteEdit => 'Corriger la note';
+
+  @override
+  String get clientRecordNoteRequired => 'Écrivez la note.';
+
+  @override
+  String get clientRecordNoteSensitive => 'Note sensible';
+
+  @override
+  String get clientRecordNotesNone => 'Aucune note pour l’instant.';
+
+  @override
+  String get clientRecordPolicyRequired =>
+      'Une note sensible se garde dans un dossier sensible, sous sa politique de conservation.';
+
+  @override
+  String get clientRecordPurpose => 'Finalité';
+
+  @override
+  String get clientRecordPurposeRequired =>
+      'Dites à quoi il sert, en 200 caractères au plus.';
+
+  @override
+  String get clientRecordReviewNeeded => 'Conservé sans politique : à revoir';
+
+  @override
+  String get clientRecordSensitive => 'Sensible';
+
+  @override
+  String get clientRecordsClosed => 'Cette page vous est fermée.';
+
+  @override
+  String get clientRecordsEmpty => 'Aucun dossier client pour l’instant.';
+
+  @override
+  String get clientRecordsNew => 'Nouveau dossier';
+
+  @override
+  String get clientRecordsOpen => 'Ouvrir les dossiers clients';
+
+  @override
+  String get clientRecordsTitle => 'Dossiers clients';
+
+  @override
   String get closedPageNotOpen => 'Cette page ne vous est pas ouverte.';
 
   @override
@@ -27682,6 +27803,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get membersTabBookings => 'Réservations';
+
+  @override
+  String get membersTabClientRecord => 'Dossier client';
 
   @override
   String get membersTabNotes => 'Notes';

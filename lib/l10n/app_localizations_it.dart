@@ -8412,6 +8412,127 @@ class AppLocalizationsIt extends AppLocalizations {
       'Consenti corsi pubblici per utenti registrati';
 
   @override
+  String clientConsentByStaff(String evidence) {
+    return 'Registrato dallo staff per il cliente: $evidence';
+  }
+
+  @override
+  String get clientConsentBySubject => 'Registrato dal cliente nel suo account';
+
+  @override
+  String get clientConsentDecision => 'Decisione';
+
+  @override
+  String get clientConsentDocumentVersion => 'Versione del documento';
+
+  @override
+  String get clientConsentEvidence =>
+      'Dove è stato dato (modulo cartaceo, e-mail)';
+
+  @override
+  String get clientConsentEvidenceRequired => 'Di’ dove l’ha dato il cliente.';
+
+  @override
+  String get clientConsentGiven => 'Dato';
+
+  @override
+  String clientConsentLine(String purpose, String document, String decision) {
+    return '$purpose ($document): $decision';
+  }
+
+  @override
+  String get clientConsentNothingToWithdraw =>
+      'Si può revocare solo un consenso dato.';
+
+  @override
+  String get clientConsentRecord => 'Registra un consenso';
+
+  @override
+  String get clientConsentRefused => 'Rifiutato';
+
+  @override
+  String get clientConsentTermsRequired =>
+      'Indica la finalità e la versione del documento.';
+
+  @override
+  String get clientConsentUnknown => 'Sconosciuto a questa versione dell’app';
+
+  @override
+  String get clientConsentWithdrawn => 'Revocato';
+
+  @override
+  String get clientConsentsNone => 'Nessun consenso registrato.';
+
+  @override
+  String get clientConsentsTitle => 'Consensi';
+
+  @override
+  String get clientRecordArchived => 'Archiviata';
+
+  @override
+  String get clientRecordArchivedRefusal =>
+      'Questa scheda è archiviata e non accetta nuove note.';
+
+  @override
+  String get clientRecordChanged =>
+      'Qualcuno l’ha cambiato da quando l’hai aperto. Riaprilo per vedere la modifica.';
+
+  @override
+  String get clientRecordNotReached =>
+      'Non salvato: la risposta non è arrivata. Salva di nuovo: non viene mai registrato due volte.';
+
+  @override
+  String get clientRecordNoteAdd => 'Aggiungi una nota';
+
+  @override
+  String get clientRecordNoteBody => 'Nota';
+
+  @override
+  String get clientRecordNoteEdit => 'Correggi la nota';
+
+  @override
+  String get clientRecordNoteRequired => 'Scrivi la nota.';
+
+  @override
+  String get clientRecordNoteSensitive => 'Nota sensibile';
+
+  @override
+  String get clientRecordNotesNone => 'Ancora nessuna nota.';
+
+  @override
+  String get clientRecordPolicyRequired =>
+      'Una nota sensibile si conserva in una scheda sensibile, sotto la sua politica di conservazione.';
+
+  @override
+  String get clientRecordPurpose => 'Finalità';
+
+  @override
+  String get clientRecordPurposeRequired =>
+      'Di’ a cosa serve, in al massimo 200 caratteri.';
+
+  @override
+  String get clientRecordReviewNeeded =>
+      'Conservata senza politica: da rivedere';
+
+  @override
+  String get clientRecordSensitive => 'Sensibile';
+
+  @override
+  String get clientRecordsClosed => 'Questa pagina ti è chiusa.';
+
+  @override
+  String get clientRecordsEmpty => 'Ancora nessuna scheda cliente.';
+
+  @override
+  String get clientRecordsNew => 'Nuova scheda';
+
+  @override
+  String get clientRecordsOpen => 'Apri le schede clienti';
+
+  @override
+  String get clientRecordsTitle => 'Schede clienti';
+
+  @override
   String get closedPageNotOpen => 'Questa pagina non è aperta per lei.';
 
   @override
@@ -27591,6 +27712,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get membersTabBookings => 'Prenotazioni';
+
+  @override
+  String get membersTabClientRecord => 'Scheda cliente';
 
   @override
   String get membersTabNotes => 'Note';

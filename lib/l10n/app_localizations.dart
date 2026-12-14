@@ -13077,6 +13077,222 @@ abstract class AppLocalizations {
   /// **'Allow public classes for registered users'**
   String get classWorkspacePublic;
 
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by staff for the customer: {evidence}'**
+  String clientConsentByStaff(String evidence);
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by the customer in their account'**
+  String get clientConsentBySubject;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Decision'**
+  String get clientConsentDecision;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Document version'**
+  String get clientConsentDocumentVersion;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Where it was given (paper form, e-mail)'**
+  String get clientConsentEvidence;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Say where the customer gave it.'**
+  String get clientConsentEvidenceRequired;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Given'**
+  String get clientConsentGiven;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'{purpose} ({document}): {decision}'**
+  String clientConsentLine(String purpose, String document, String decision);
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Only a consent given can be withdrawn.'**
+  String get clientConsentNothingToWithdraw;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Record a consent'**
+  String get clientConsentRecord;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get clientConsentRefused;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Name the purpose and the version of the document.'**
+  String get clientConsentTermsRequired;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Not known to this version of the app'**
+  String get clientConsentUnknown;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get clientConsentWithdrawn;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'No consent recorded.'**
+  String get clientConsentsNone;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Consents'**
+  String get clientConsentsTitle;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get clientRecordArchived;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'This record is archived and takes no new note.'**
+  String get clientRecordArchivedRefusal;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Someone changed this since you opened it. Open it again to see their change.'**
+  String get clientRecordChanged;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved: the answer did not come. Save again: it is never recorded twice.'**
+  String get clientRecordNotReached;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get clientRecordNoteAdd;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get clientRecordNoteBody;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the note'**
+  String get clientRecordNoteEdit;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Write the note.'**
+  String get clientRecordNoteRequired;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive note'**
+  String get clientRecordNoteSensitive;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'No note yet.'**
+  String get clientRecordNotesNone;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'A sensitive note is kept in a sensitive record, under its retention policy.'**
+  String get clientRecordPolicyRequired;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Purpose'**
+  String get clientRecordPurpose;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Say what it is for, in at most 200 characters.'**
+  String get clientRecordPurposeRequired;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Kept under no policy: to review'**
+  String get clientRecordReviewNeeded;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive'**
+  String get clientRecordSensitive;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'This page is closed to you.'**
+  String get clientRecordsClosed;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'No client record yet.'**
+  String get clientRecordsEmpty;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'New record'**
+  String get clientRecordsNew;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Open the client records'**
+  String get clientRecordsOpen;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Client records'**
+  String get clientRecordsTitle;
+
   /// #4866 the notice on a person's start page after they asked for a page their role does not open
   ///
   /// In en, this message translates to:
@@ -43454,6 +43670,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bookings'**
   String get membersTabBookings;
+
+  /// #4182 the client records tab
+  ///
+  /// In en, this message translates to:
+  /// **'Client record'**
+  String get membersTabClientRecord;
 
   /// #3618 members at the desk: member tab
   ///

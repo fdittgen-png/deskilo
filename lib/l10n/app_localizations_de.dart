@@ -8436,6 +8436,128 @@ class AppLocalizationsDe extends AppLocalizations {
       'Öffentliche Kurse für registrierte Nutzer erlauben';
 
   @override
+  String clientConsentByStaff(String evidence) {
+    return 'Vom Team für den Kunden erfasst: $evidence';
+  }
+
+  @override
+  String get clientConsentBySubject => 'Vom Kunden in seinem Konto erfasst';
+
+  @override
+  String get clientConsentDecision => 'Entscheidung';
+
+  @override
+  String get clientConsentDocumentVersion => 'Fassung des Dokuments';
+
+  @override
+  String get clientConsentEvidence =>
+      'Wo sie gegeben wurde (Papierformular, E-Mail)';
+
+  @override
+  String get clientConsentEvidenceRequired =>
+      'Nennen Sie, wo der Kunde sie gegeben hat.';
+
+  @override
+  String get clientConsentGiven => 'Gegeben';
+
+  @override
+  String clientConsentLine(String purpose, String document, String decision) {
+    return '$purpose ($document): $decision';
+  }
+
+  @override
+  String get clientConsentNothingToWithdraw =>
+      'Nur eine gegebene Einwilligung kann widerrufen werden.';
+
+  @override
+  String get clientConsentRecord => 'Einwilligung erfassen';
+
+  @override
+  String get clientConsentRefused => 'Verweigert';
+
+  @override
+  String get clientConsentTermsRequired =>
+      'Nennen Sie den Zweck und die Fassung des Dokuments.';
+
+  @override
+  String get clientConsentUnknown => 'Dieser App-Version unbekannt';
+
+  @override
+  String get clientConsentWithdrawn => 'Widerrufen';
+
+  @override
+  String get clientConsentsNone => 'Keine Einwilligung erfasst.';
+
+  @override
+  String get clientConsentsTitle => 'Einwilligungen';
+
+  @override
+  String get clientRecordArchived => 'Archiviert';
+
+  @override
+  String get clientRecordArchivedRefusal =>
+      'Diese Akte ist archiviert und nimmt keine Notiz mehr auf.';
+
+  @override
+  String get clientRecordChanged =>
+      'Jemand hat dies geändert, seit Sie es geöffnet haben. Öffnen Sie es neu, um die Änderung zu sehen.';
+
+  @override
+  String get clientRecordNotReached =>
+      'Nicht gespeichert: die Antwort kam nicht an. Speichern Sie erneut: nichts wird doppelt festgehalten.';
+
+  @override
+  String get clientRecordNoteAdd => 'Notiz hinzufügen';
+
+  @override
+  String get clientRecordNoteBody => 'Notiz';
+
+  @override
+  String get clientRecordNoteEdit => 'Notiz berichtigen';
+
+  @override
+  String get clientRecordNoteRequired => 'Schreiben Sie die Notiz.';
+
+  @override
+  String get clientRecordNoteSensitive => 'Sensible Notiz';
+
+  @override
+  String get clientRecordNotesNone => 'Noch keine Notiz.';
+
+  @override
+  String get clientRecordPolicyRequired =>
+      'Eine sensible Notiz steht in einer sensiblen Akte, unter ihrer Aufbewahrungsrichtlinie.';
+
+  @override
+  String get clientRecordPurpose => 'Zweck';
+
+  @override
+  String get clientRecordPurposeRequired =>
+      'Nennen Sie den Zweck, in höchstens 200 Zeichen.';
+
+  @override
+  String get clientRecordReviewNeeded =>
+      'Ohne Richtlinie aufbewahrt: zu prüfen';
+
+  @override
+  String get clientRecordSensitive => 'Sensibel';
+
+  @override
+  String get clientRecordsClosed => 'Diese Seite ist Ihnen verschlossen.';
+
+  @override
+  String get clientRecordsEmpty => 'Noch keine Kundenakte.';
+
+  @override
+  String get clientRecordsNew => 'Neue Akte';
+
+  @override
+  String get clientRecordsOpen => 'Kundenakten öffnen';
+
+  @override
+  String get clientRecordsTitle => 'Kundenakten';
+
+  @override
   String get closedPageNotOpen => 'Diese Seite ist für Sie nicht geöffnet.';
 
   @override
@@ -27632,6 +27754,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get membersTabBookings => 'Buchungen';
+
+  @override
+  String get membersTabClientRecord => 'Kundenakte';
 
   @override
   String get membersTabNotes => 'Notizen';

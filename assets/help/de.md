@@ -4753,6 +4753,27 @@ Bietet der Betrieb Termine an (eine Massage, eine Einzelstunde), buchen Sie eine
 - Bricht die Verbindung beim Buchen ab, tippen Sie auf **Erneut senden**: Sie werden nie doppelt gebucht.
 - Ihr Termin erscheint danach unter **Kurse** wie ein Kurs für eine Person; dort stornieren Sie ihn nach den Regeln des Betriebs.
 
+### Kundenakten
+
+**Zielgruppe:** Fachkraft · Administrator · Inhaber
+
+Die Kundenakte eines Kunden hält Notizen zu ihm für einen Zweck fest, und die Einwilligungen, die er gegeben hat. Sie steht im Datensatz des Mitglieds, Reiter **Kundenakte**, und im Datensatz eines Rechnungskunden unter **Kundenakten**.
+
+**Schritte**
+
+1. Öffnen Sie den Kunden, dann **Kundenakte**.
+2. Tippen Sie auf **Neue Akte**, nennen Sie ihren Zweck und tippen Sie auf **Speichern**.
+3. Öffnen Sie die Akte und tippen Sie auf **Notiz hinzufügen**; tippen Sie auf eine Notiz, um sie zu berichtigen.
+4. Unter **Einwilligungen** tippen Sie auf **Einwilligung erfassen**: der Zweck, die Fassung des Dokuments, die Entscheidung und, wenn Sie sie für den Kunden erfassen, wo er sie gegeben hat.
+
+**Gut zu wissen**
+
+- Eine Fachkraft liest die Akte eines Kunden, solange ein Termin mit ihm bevorsteht, und einige Monate nach dem letzten (der Einrichtungsschritt **Kundenakten** legt fest, wie viele). Ein Termin zählt, wenn jemand anderes ihn gebucht hat oder der Kunde gekommen ist.
+- Danach öffnet nur eine Zuweisung durch die Aktenverwaltung die Akte. Eine als sensibel markierte Notiz lesen nur ihr Verfasser, eine zugewiesene Fachkraft und die Verwaltung.
+- Eine Berichtigung überschreibt nie: jede Fassung bleibt. Hat jemand die Notiz geändert, seit Sie sie geöffnet haben, erfahren Sie es und öffnen sie neu.
+- Jedes Öffnen einer Akte wird festgehalten. Eine Seite, die Sie nicht öffnen dürfen, sagt nur, dass sie Ihnen verschlossen ist.
+- Eine Einwilligung gilt für die Fassung des Dokuments, die sie nennt; eine neue Fassung wird neu erfragt. Ein Widerruf ist eine neue Entscheidung, die früheren bleiben.
+
 ### Teilnehmerliste
 
 **Zielgruppe:** Administrator:in · Inhaber

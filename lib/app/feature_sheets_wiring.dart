@@ -10,12 +10,13 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../core/ids/request_id.dart';
 import '../core/navigation/feature_sheets.dart'
-    show FeatureSheet, featureSheetsProvider, memberProfileOpenerProvider;
+    show FeatureSheet, clientRecordsOpenerProvider, featureSheetsProvider, memberProfileOpenerProvider;
 import '../core/navigation/note_money_records.dart';
 import '../core/time/business_calendar.dart';
 import '../features/calendar/presentation/widgets/access_sheet.dart';
 import '../features/events/providers/event_providers.dart';
 import '../features/members/presentation/member_profile_link.dart';
+import '../features/members/presentation/widgets/client_records_tab.dart';
 import '../features/money/domain/line_unit.dart';
 import '../features/money/domain/line_variant.dart';
 import '../features/money/domain/supplier_item_terms.dart';
@@ -73,6 +74,8 @@ final List<Override> featureSheetsFromApp = [
     FeatureSheet.mailSender: _openMailSender,
   }),
   memberProfileOpenerProvider.overrideWithValue(openMemberProfile),
+  // #4182 -- a customer's client records, from the billing customer's record (money never imports members).
+  clientRecordsOpenerProvider.overrideWithValue(showClientRecordsSheet),
   // #4795 -- the business's calendar for any feature, from its captured context (they never import the workspace).
   businessCalendarProvider.overrideWith((ref) => ref.watch(readyWorkspaceContextProvider)?.calendar),
   // #4766 -- the invoices and payments a message references, from money (the workspace never imports it).

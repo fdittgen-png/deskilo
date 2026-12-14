@@ -406,3 +406,11 @@ String? configureWorkspaceRoute({
   }
   return null;
 }
+
+/// #4182 -- whether the client records are offered at all: the feature on and one of their rights held. The server
+/// still decides, customer by customer, whether the page is open.
+bool clientRecordsShown({required bool featureOn, required Set<WorkspacePermission> held}) =>
+    featureOn &&
+    (held.contains(WorkspacePermission.readClientRecords) ||
+        held.contains(WorkspacePermission.administerClientRecords) ||
+        held.contains(WorkspacePermission.recordClientConsent));

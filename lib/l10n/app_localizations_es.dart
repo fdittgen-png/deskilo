@@ -8409,6 +8409,126 @@ class AppLocalizationsEs extends AppLocalizations {
       'Permitir clases públicas para usuarios registrados';
 
   @override
+  String clientConsentByStaff(String evidence) {
+    return 'Registrado por el equipo para el cliente: $evidence';
+  }
+
+  @override
+  String get clientConsentBySubject => 'Registrado por el cliente en su cuenta';
+
+  @override
+  String get clientConsentDecision => 'Decisión';
+
+  @override
+  String get clientConsentDocumentVersion => 'Versión del documento';
+
+  @override
+  String get clientConsentEvidence =>
+      'Dónde se dio (formulario en papel, correo)';
+
+  @override
+  String get clientConsentEvidenceRequired => 'Diga dónde lo dio el cliente.';
+
+  @override
+  String get clientConsentGiven => 'Dado';
+
+  @override
+  String clientConsentLine(String purpose, String document, String decision) {
+    return '$purpose ($document): $decision';
+  }
+
+  @override
+  String get clientConsentNothingToWithdraw =>
+      'Solo se puede retirar un consentimiento dado.';
+
+  @override
+  String get clientConsentRecord => 'Registrar un consentimiento';
+
+  @override
+  String get clientConsentRefused => 'Rechazado';
+
+  @override
+  String get clientConsentTermsRequired =>
+      'Indique la finalidad y la versión del documento.';
+
+  @override
+  String get clientConsentUnknown => 'Desconocido para esta versión de la app';
+
+  @override
+  String get clientConsentWithdrawn => 'Retirado';
+
+  @override
+  String get clientConsentsNone => 'Ningún consentimiento registrado.';
+
+  @override
+  String get clientConsentsTitle => 'Consentimientos';
+
+  @override
+  String get clientRecordArchived => 'Archivado';
+
+  @override
+  String get clientRecordArchivedRefusal =>
+      'Este expediente está archivado y no admite notas nuevas.';
+
+  @override
+  String get clientRecordChanged =>
+      'Alguien lo cambió desde que lo abrió. Ábralo de nuevo para ver su cambio.';
+
+  @override
+  String get clientRecordNotReached =>
+      'No guardado: la respuesta no llegó. Guarde de nuevo: nunca se registra dos veces.';
+
+  @override
+  String get clientRecordNoteAdd => 'Añadir una nota';
+
+  @override
+  String get clientRecordNoteBody => 'Nota';
+
+  @override
+  String get clientRecordNoteEdit => 'Corregir la nota';
+
+  @override
+  String get clientRecordNoteRequired => 'Escriba la nota.';
+
+  @override
+  String get clientRecordNoteSensitive => 'Nota sensible';
+
+  @override
+  String get clientRecordNotesNone => 'Todavía no hay notas.';
+
+  @override
+  String get clientRecordPolicyRequired =>
+      'Una nota sensible se guarda en un expediente sensible, bajo su política de conservación.';
+
+  @override
+  String get clientRecordPurpose => 'Finalidad';
+
+  @override
+  String get clientRecordPurposeRequired =>
+      'Diga para qué es, en 200 caracteres como máximo.';
+
+  @override
+  String get clientRecordReviewNeeded => 'Guardado sin política: por revisar';
+
+  @override
+  String get clientRecordSensitive => 'Sensible';
+
+  @override
+  String get clientRecordsClosed => 'Esta página le está cerrada.';
+
+  @override
+  String get clientRecordsEmpty => 'Todavía no hay expediente.';
+
+  @override
+  String get clientRecordsNew => 'Nuevo expediente';
+
+  @override
+  String get clientRecordsOpen => 'Abrir los expedientes';
+
+  @override
+  String get clientRecordsTitle => 'Expedientes de clientes';
+
+  @override
   String get closedPageNotOpen => 'Esta página no está abierta para usted.';
 
   @override
@@ -27553,6 +27673,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get membersTabBookings => 'Reservas';
+
+  @override
+  String get membersTabClientRecord => 'Expediente';
 
   @override
   String get membersTabNotes => 'Notas';
