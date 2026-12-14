@@ -461,7 +461,8 @@ class DemoAppointments implements AppointmentPort {
   /// The session of one for [s] at [at]'s start and its member's booking in it; refused with the next free times, after
   /// [giveBack].
   Future<({String session, SessionBookingAnswer booking, FreeTime time})> _place(String ws, String requestId,
-      DemoAppt s, ({String? practitionerId, DateTime startsAt, String memberId}) at, {void Function()? giveBack}) async {
+      DemoAppt s, ({String? practitionerId, DateTime startsAt, String memberId}) at,
+      {void Function()? giveBack}) async {
     final (:practitionerId, :startsAt, :memberId) = at;
     final pick =
         _free(ws, s, practitionerId, demoDateOf(startsAt)).where((f) => f.time.startsAt == startsAt).firstOrNull;
