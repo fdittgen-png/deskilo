@@ -32462,7 +32462,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get profilesPairProd => 'PROD';
 
   @override
-  String get profilesSectionMine => 'Tus espacios de trabajo';
+  String get profilesSectionMine => 'Sus espacios de trabajo';
 
   @override
   String get profilesSectionPlatform => 'Plataforma';

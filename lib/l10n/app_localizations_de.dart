@@ -32565,7 +32565,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profilesPairProd => 'PROD';
 
   @override
-  String get profilesSectionMine => 'Deine Arbeitsbereiche';
+  String get profilesSectionMine => 'Ihre Arbeitsbereiche';
 
   @override
   String get profilesSectionPlatform => 'Plattform';

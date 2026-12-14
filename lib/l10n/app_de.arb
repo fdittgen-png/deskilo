@@ -18035,7 +18035,7 @@
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
-  "profilesSectionMine": "Deine Arbeitsbereiche",
+  "profilesSectionMine": "Ihre Arbeitsbereiche",
   "profilesSectionPlatform": "Plattform",
   "profilesSiteLine": "Standort: {site}",
   "@profilesSiteLine": {
