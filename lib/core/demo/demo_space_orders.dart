@@ -25,7 +25,9 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
     (_made[fixture] ??= {}).putIfAbsent(key, () {
       final now = fixture.seededAt;
       final quotes = fixture.stores.at(key).customerQuotes;
-      final orders = FakeCustomerOrderRepository(clock: () => now)
+      final money = fixture.space(key).money;
+      // #4996 -- numbered from the space's own order series, as its series page previews it
+      final orders = FakeCustomerOrderRepository(clock: () => now, drawNumber: (j) => demoDrawNumber(money, j))
         // #4880 -- invoiced through the space's own money, from its one invoice series
         ..invoicing = fixture.space(key).money.standaloneInvoiceCommands
         ..quoteOf = quotes.forOrder

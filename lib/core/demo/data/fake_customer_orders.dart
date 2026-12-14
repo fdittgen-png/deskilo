@@ -26,7 +26,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     this.vatPercent = 20,
     this.currency = 'EUR',
     required this._clock,
+    this.drawNumber,
   });
+
+  /// #4996 -- the next number of a series of the space (`demoDrawNumber`), as the series page previews it; unset (the
+  /// money-less widget tests), the repository counts its own.
+  final String Function(String journal)? drawNumber;
 
   static bool _always() => true;
 
@@ -169,7 +174,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _cancel(_of(workspaceId).last, 'Customer cancelled before delivery');
   }
 
-  String _newReference(DateTime on) => 'ORD-${on.year}-${(_reference++).toString().padLeft(4, '0')}';
+  String _newReference(DateTime on) =>
+      drawNumber?.call('order') ?? 'ORD-${on.year}-${(_reference++).toString().padLeft(4, '0')}';
 
   void _freeze(_Rev rev) {
     rev

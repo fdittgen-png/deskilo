@@ -13,8 +13,13 @@ declare
   v_changes jsonb := '[]'::jsonb;
   k text;
 begin
-  if not (p_args->>'journal' = any (array['invoice', 'credit_note', 'vat_declaration', 'member', 'payment'])) then
+  if not (p_args->>'journal' = any (array['invoice', 'credit_note', 'vat_declaration', 'member', 'payment', 'quote', 'order'])) then
     raise exception 'unknown journal' using errcode = '22023';
+  end if;
+  -- the series of quotations and of sales orders exist while the business makes those documents, as on the series page
+  if (p_args->>'journal' = 'quote' and not public.feature_effective(p_workspace_id, 'customerQuotes'))
+     or (p_args->>'journal' = 'order' and not public.feature_effective(p_workspace_id, 'salesOrders')) then
+    raise exception 'this business makes no such documents' using errcode = '22023';
   end if;
   select * into v_seq from public.number_sequences
    where workspace_id = p_workspace_id and journal = p_args->>'journal';
