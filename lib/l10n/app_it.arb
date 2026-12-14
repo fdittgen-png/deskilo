@@ -16485,6 +16485,13 @@
   "@overviewPinned": {
     "description": "#2583 C2 overview layout"
   },
+  "overviewPlacesInUse": "Posti occupati ora",
+  "overviewPlacesLine": "{kind}: {used, plural, =0{nessuno} one{1} other{{used}}} su {bookable, plural, one{1 occupato} other{{bookable} occupati}}",
+  "overviewPlacesNone": "La pianta non ha posti prenotabili.",
+  "overviewPlacesParking": "Posti auto",
+  "overviewPlacesPlan": "Pianta",
+  "overviewPlacesRooms": "Sale riunioni",
+  "overviewPlacesSeats": "Posti",
   "overviewThisMonth": "Questo mese",
   "overviewTilePosition": "{title}, riquadro {position} di {count}",
   "@overviewTilePosition": {

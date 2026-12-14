@@ -92,6 +92,16 @@ void main() {
     expect(find.byKey(const ValueKey('overview-today-booking-done')), findsNothing);
   });
 
+  testWidgets('Places in use now stands beside the bookings, and says when the plan has none', (tester) async {
+    await _overview(tester);
+    final places = find.byKey(const ValueKey('overview-today-places'));
+    await tester.ensureVisible(places);
+    expect(places, findsOneWidget);
+    // The test business's plan here has no levels: nothing to count, said in words.
+    expect(find.byKey(const ValueKey('overview-today-places-none')), findsOneWidget);
+    expect(find.byKey(const ValueKey('overview-today-places-plan')), findsOneWidget);
+  });
+
   testWidgets('without the right to everyone\'s reservations there is no Today', (tester) async {
     await _overview(
       tester,
