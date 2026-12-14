@@ -127,6 +127,18 @@ class DemoAppointmentDeposits {
         currency: commands.currency);
   }
 
+  /// #3637 -- the hold of [bookingId], moved with its appointment to [sessionId] and [newBookingId]: the same invoice,
+  /// held until the same moment; null when the deposit is paid (nothing is held) or none was asked.
+  DateTime? moved(String bookingId, {required String sessionId, required String newBookingId}) {
+    final i = _holds.indexWhere((h) => h.bookingId == bookingId);
+    if (i < 0) return null;
+    final h = _holds[i];
+    _holds[i] = (workspaceId: h.workspaceId, sessionId: sessionId, bookingId: newBookingId, memberId: h.memberId,
+        invoiceId: h.invoiceId, until: h.until);
+    held(newBookingId);
+    return h.until;
+  }
+
   /// Each held appointment whose deposit invoice is paid in full is booked; each whose hold ended unpaid is credited,
   /// cancelled and freed.
   Future<void> follow() async {

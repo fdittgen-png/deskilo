@@ -140,4 +140,14 @@ abstract interface class AppointmentPort {
     required DateTime startsAt,
     required String memberId,
   });
+
+  /// Moves the appointment [bookingId] to the free time starting at [startsAt] with [practitionerId] or, null, anyone,
+  /// while its free cancellation lasts; its deposit and its price follow it (1185).
+  Future<AppointmentAnswer> reschedule(
+    String workspaceId, {
+    required String requestId,
+    required String bookingId,
+    String? practitionerId,
+    required DateTime startsAt,
+  });
 }

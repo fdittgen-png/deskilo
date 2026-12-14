@@ -43,6 +43,19 @@ class _Dropping implements AppointmentPort {
 
   @override
   Future<List<AppointmentService>> services(String w) => inner.services(w);
+
+  @override
+  Future<AppointmentAnswer> reschedule(String w, {required String requestId, required String bookingId,
+      String? practitionerId, required DateTime startsAt}) async {
+    requestIds.add(requestId);
+    final a = await inner.reschedule(w, requestId: requestId, bookingId: bookingId, practitionerId: practitionerId,
+        startsAt: startsAt);
+    if (drops > 0) {
+      drops--;
+      throw const _Lost();
+    }
+    return a;
+  }
 }
 
 void main() {

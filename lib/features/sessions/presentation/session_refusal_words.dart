@@ -71,6 +71,8 @@ String _bookingWords(AppLocalizations l10n, String? details) => switch (SessionR
   SessionBookingRefusal.depositPending =>
     l10n.refusalSessionDepositPending(int.tryParse(RegExp(r'"max":\s*(\d+)').firstMatch(details ?? '')?.group(1) ?? '') ??
         SettingDefaults.sessionsAppointmentMaxUnpaidDeposits),
+  SessionBookingRefusal.notMovable => l10n.refusalSessionAppointmentNotMovable,
+  SessionBookingRefusal.tooLate => l10n.refusalSessionAppointmentTooLate,
   SessionBookingRefusal.notBookable => l10n.refusalSessionBookingNotBookable,
 };
 

@@ -366,14 +366,29 @@ class _SessionAct extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final booking = mine;
-    return switch (booking?.state) {
-      SessionBookingState.booked || SessionBookingState.held || SessionBookingState.waiting => TextButton(
-        key: ValueKey('session-cancel-${session.id}'),
-        onPressed: () => _cancel(context, ref, booking!),
-        child: Text(
-          booking?.state == SessionBookingState.waiting ? l10n.sessionBookingLeaveList : l10n.sessionBookingCancel,
-        ),
+    final cancel = TextButton(
+      key: ValueKey('session-cancel-${session.id}'),
+      onPressed: booking == null ? null : () => _cancel(context, ref, booking),
+      child: Text(
+        booking?.state == SessionBookingState.waiting ? l10n.sessionBookingLeaveList : l10n.sessionBookingCancel,
       ),
+    );
+    return switch (booking?.state) {
+      // #3637 -- an appointment is moved to another free time while its free cancellation lasts
+      SessionBookingState.booked when session.appointment && !booking!.lateAt(ref.watch(clockProvider).now()) => Wrap(
+        children: [
+          TextButton(
+            key: ValueKey('session-move-${session.id}'),
+            onPressed: () => context.push(
+              Uri(path: Routes.sessionAppointment, queryParameters: {'move': booking.id, 'service': session.serviceId})
+                  .toString(),
+            ),
+            child: Text(l10n.appointmentMove),
+          ),
+          cancel,
+        ],
+      ),
+      SessionBookingState.booked || SessionBookingState.held || SessionBookingState.waiting => cancel,
       SessionBookingState.offered => FilledButton(
         key: ValueKey('session-take-${session.id}'),
         onPressed: () => _book(context, ref),

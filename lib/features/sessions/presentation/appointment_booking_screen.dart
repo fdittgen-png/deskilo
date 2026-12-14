@@ -3,7 +3,8 @@
 // #3637 (studio S8) -- booking an appointment: the person picks a service, a practitioner or anyone, a day and one of the
 // free times the server computes (1176), then confirms. The server decides every free time; a time taken meanwhile is
 // refused with the next free times, offered here at once. An answer that never came is sent again with the same request
-// (it is never booked twice). Times are the business's, on its clock.
+// (it is never booked twice). Times are the business's, on its clock. Opened to move an appointment ([moving]), it offers
+// that appointment's service only and moves it to the time picked (1185); its deposit and price follow it.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -29,7 +30,13 @@ import '../domain/session_booking.dart' show SessionBookingAnswer;
 import '../providers/session_booking_providers.dart';
 
 class AppointmentBookingScreen extends ConsumerWidget {
-  const AppointmentBookingScreen({super.key});
+  const AppointmentBookingScreen({super.key, this.moving, this.serviceId});
+
+  /// The booking moved to another time; null to book a new appointment.
+  final String? moving;
+
+  /// The service of the appointment moved: the only one offered while moving.
+  final String? serviceId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -39,7 +46,7 @@ class AppointmentBookingScreen extends ConsumerWidget {
     return Scaffold(
       appBar: pageBar(
         context,
-        title: l10n.appointmentTitle,
+        title: moving == null ? l10n.appointmentTitle : l10n.appointmentMoveTitle,
         actions: [HelpDot(l10n.appointmentTitle, anchor: HelpAnchor.sessionAppointments)],
       ),
       body: workspaceId == null || memberId == null
@@ -47,20 +54,23 @@ class AppointmentBookingScreen extends ConsumerWidget {
           : AsyncReadBody(
               value: ref.watch(appointmentServicesProvider(workspaceId)),
               onRetry: () => ref.invalidate(appointmentServicesProvider(workspaceId)),
-              data: (services) => services.isEmpty
-                  ? Center(child: Text(l10n.appointmentNoServices, key: const ValueKey('appointment-no-services')))
-                  : _Picker(workspaceId: workspaceId, memberId: memberId, services: services),
+              data: (all) => switch ([for (final s in all) if (moving == null || s.id == serviceId) s]) {
+                final services when services.isEmpty =>
+                  Center(child: Text(l10n.appointmentNoServices, key: const ValueKey('appointment-no-services'))),
+                final services => _Picker(workspaceId: workspaceId, memberId: memberId, services: services, moving: moving),
+              },
             ),
     );
   }
 }
 
 class _Picker extends ConsumerStatefulWidget {
-  const _Picker({required this.workspaceId, required this.memberId, required this.services});
+  const _Picker({required this.workspaceId, required this.memberId, required this.services, this.moving});
 
   final String workspaceId;
   final String memberId;
   final List<AppointmentService> services;
+  final String? moving;
 
   @override
   ConsumerState<_Picker> createState() => _PickerState();
@@ -179,6 +189,8 @@ class _PickerState extends ConsumerState<_Picker> {
           key: const ValueKey('appointment-confirm'),
           onPressed: _time == null || _sending ? null : () => _book(context),
           child: Text(switch (_time) {
+            final t? when widget.moving != null =>
+              l10n.appointmentMoveTo(format.datesAndTime(DateShape.weekdayMonthDay, t.startsAt)),
             final t? => l10n.appointmentConfirmAt(_service.name, format.datesAndTime(DateShape.weekdayMonthDay, t.startsAt)),
             null => l10n.appointmentConfirm,
           }),
@@ -243,13 +255,22 @@ class _PickerState extends ConsumerState<_Picker> {
     if (time == null) return;
     final l10n = context.l10n;
     _pick(() {}, time: time, sending: true);
-    final outcome = await ref.read(sessionBookingCommandsProvider).bookAppointment(
-      widget.workspaceId,
-      serviceId: _service.id,
-      practitionerId: _practitionerId,
-      startsAt: time.startsAt,
-      memberId: widget.memberId,
-    );
+    final commands = ref.read(sessionBookingCommandsProvider);
+    final moving = widget.moving;
+    final outcome = moving != null
+        ? await commands.rescheduleAppointment(
+            widget.workspaceId,
+            bookingId: moving,
+            practitionerId: _practitionerId,
+            startsAt: time.startsAt,
+          )
+        : await commands.bookAppointment(
+            widget.workspaceId,
+            serviceId: _service.id,
+            practitionerId: _practitionerId,
+            startsAt: time.startsAt,
+            memberId: widget.memberId,
+          );
     if (!context.mounted) return;
     ref.invalidate(freeTimesProvider);
     switch (outcome) {
@@ -258,7 +279,11 @@ class _PickerState extends ConsumerState<_Picker> {
         ref
           ..invalidate(upcomingSessionsProvider(widget.workspaceId))
           ..invalidate(memberSessionBookingsProvider((workspaceId: widget.workspaceId, memberId: widget.memberId)));
-        _toldBooked(context, answer);
+        if (moving != null) {
+          AppSnack.success(context, l10n.appointmentMoved);
+        } else {
+          _toldBooked(context, answer);
+        }
         if (context.canPop()) context.pop();
       case SessionCommandRefused(:final error):
         _pick(() {}, next: nextFreeTimesOf(refusalCodeOf(error).details));

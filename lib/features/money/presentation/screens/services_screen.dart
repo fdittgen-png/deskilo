@@ -18,12 +18,15 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../workspace/domain/workspace_feature.dart';
+import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/public_page.dart';
 import '../../domain/service_item.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/service_catalogue_providers.dart';
 import '../vat_price_label.dart';
+import '../widgets/kept_deposit_card.dart';
 import '../widgets/service_sheet.dart';
 
 /// Owner-only consumable-service catalog editor (#123): name and price
@@ -95,6 +98,7 @@ class ServicesScreen extends ConsumerWidget {
           ListView(
             children: [
               _PublicPageNotice(services: services),
+              const _KeptDeposits(),
               for (final group in groupServicesByCategory(services))
                 FormSection(
                   title: group.category.isEmpty
@@ -125,6 +129,7 @@ class ServicesScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _PublicPageNotice(services: services),
+            const _KeptDeposits(),
             Expanded(
               child: RecordsTable<ServiceItem>(
               tableId: 'services',
@@ -386,6 +391,26 @@ class _PublicPageNotice extends StatelessWidget {
           HelpDot(l10n.servicesTitle, anchor: HelpAnchor.serviceOverview),
         ],
       ),
+    );
+  }
+}
+
+/// #3637 -- how a kept appointment deposit is treated, for whoever may change the business's settings, while its
+/// appointments are on.
+class _KeptDeposits extends ConsumerWidget {
+  const _KeptDeposits();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+    if (workspaceId == null ||
+        !ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments) ||
+        !ref.watch(myPermissionsProvider).contains(WorkspacePermission.workspaceSettings)) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+      child: KeptDepositCard(workspaceId: workspaceId),
     );
   }
 }

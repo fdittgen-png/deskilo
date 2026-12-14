@@ -77,7 +77,11 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
         features: [WorkspaceFeature.sessions, WorkspaceFeature.sessionAppointments],
       ),
     ),
-    builder: (context, state) => const AppointmentBookingScreen(),
+    // #3637 -- `?move=<booking>&service=<service>`: the person's appointment moved to another free time of its service
+    builder: (context, state) => AppointmentBookingScreen(
+      moving: state.uri.queryParameters['move'],
+      serviceId: state.uri.queryParameters['service'],
+    ),
   ),
   // #3635 -- the roster of the day and one session's people: whoever may see the rosters
   GoRoute(

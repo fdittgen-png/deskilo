@@ -1,0 +1,105 @@
+{
+  "settingLabelSessionsKeptDepositTreatment": "Appointments: a deposit kept",
+  "@settingLabelSessionsKeptDepositTreatment": {
+    "description": "#3637 the setting: how a kept deposit is treated"
+  },
+  "settingHintSessionsKeptDepositTreatment": "How a paid deposit is treated when the appointment is cancelled after its free cancellation or the person does not come: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. Until you choose, it is returned. Confirm the choice with your accountant.",
+  "@settingHintSessionsKeptDepositTreatment": {
+    "description": "#3637 the setting's hint"
+  },
+  "settingChoiceSessionsKeptDepositTreatmentNone": "Not chosen yet (returned)",
+  "@settingChoiceSessionsKeptDepositTreatmentNone": {
+    "description": "#3637 choice: nothing chosen"
+  },
+  "settingChoiceSessionsKeptDepositTreatmentKeptInvoiced": "Kept as invoiced",
+  "@settingChoiceSessionsKeptDepositTreatmentKeptInvoiced": {
+    "description": "#3637 choice: kept as invoiced"
+  },
+  "settingChoiceSessionsKeptDepositTreatmentIndemnity": "Credited, with a cancellation indemnity outside the scope of VAT",
+  "@settingChoiceSessionsKeptDepositTreatmentIndemnity": {
+    "description": "#3637 choice: credit note and indemnity"
+  },
+  "settingChoiceSessionsKeptDepositTreatmentReturned": "Returned by a credit note",
+  "@settingChoiceSessionsKeptDepositTreatmentReturned": {
+    "description": "#3637 choice: returned"
+  },
+  "keptDepositTitle": "Deposits kept on a late cancellation",
+  "@keptDepositTitle": {
+    "description": "#3637 the card's title on the services page"
+  },
+  "keptDepositBody": "When a person cancels an appointment after its free cancellation, or does not come, the rules of the service may keep the deposit they paid. Choose how a kept deposit is treated. Until you confirm a choice, every deposit is returned.",
+  "@keptDepositBody": {
+    "description": "#3637 the card's text"
+  },
+  "keptDepositSuggested": "{choice} (suggested for your country)",
+  "@keptDepositSuggested": {
+    "description": "#3637 the choice the business's country suggests",
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      }
+    }
+  },
+  "keptDepositAccountant": "Confirm this treatment with your accountant before you choose it.",
+  "@keptDepositAccountant": {
+    "description": "#3637 the notice to check with the accountant"
+  },
+  "keptDepositNotChosen": "Not chosen yet: a kept deposit is returned.",
+  "@keptDepositNotChosen": {
+    "description": "#3637 status: nothing chosen"
+  },
+  "keptDepositChosen": "Chosen: {choice}. The settings' history keeps who chose it and when.",
+  "@keptDepositChosen": {
+    "description": "#3637 status: the treatment chosen",
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      }
+    }
+  },
+  "keptDepositConfirm": "Confirm this choice",
+  "@keptDepositConfirm": {
+    "description": "#3637 the button that saves the choice"
+  },
+  "keptDepositFailed": "The treatment of kept deposits was not saved.",
+  "@keptDepositFailed": {
+    "description": "#3637 saving the choice failed"
+  },
+  "keptDepositNote": "Chosen on the services page after checking with the accountant",
+  "@keptDepositNote": {
+    "description": "#3637 the note stored with the choice"
+  },
+  "appointmentMove": "Move",
+  "@appointmentMove": {
+    "description": "#3637 the button that moves an appointment"
+  },
+  "appointmentMoveTitle": "Move an appointment",
+  "@appointmentMoveTitle": {
+    "description": "#3637 the page title while moving"
+  },
+  "appointmentMoveTo": "Move to {when}",
+  "@appointmentMoveTo": {
+    "description": "#3637 the confirm button while moving",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "appointmentMoved": "Your appointment has moved. Its deposit and its price follow it.",
+  "@appointmentMoved": {
+    "description": "#3637 moved"
+  },
+  "meCommitmentKindAppointment": "Appointment",
+  "@meCommitmentKindAppointment": {
+    "description": "#3637 Me: what an appointment commitment is"
+  },
+  "refusalSessionAppointmentNotMovable": "Only an appointment still to come can be moved.",
+  "@refusalSessionAppointmentNotMovable": {
+    "description": "#3637 a move refused: not an appointment to come"
+  },
+  "refusalSessionAppointmentTooLate": "Its free cancellation has ended: this appointment can no longer be moved.",
+  "@refusalSessionAppointmentTooLate": {
+    "description": "#3637 a move refused: too late"
+  }
+}
