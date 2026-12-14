@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4352 / #4733 (1184): a practitioner's engagements, dated and several at once. The upgrade gives every practitioner kept
+-- #4352 / #4733 (1187): a practitioner's engagements, dated and several at once. The upgrade gives every practitioner kept
 -- from before one engagement "not stated" with no start and no end, and leaves the practitioner and an engagement already
 -- there as they were. As `authenticated`: an employee linked to the business's own member is taken, to another business's
 -- member refused in words; a contractor linked to the business's own supplier is taken, a supplier of another business
@@ -10,7 +10,7 @@
 -- purchases right; an assistant reads the word only and writes nothing; a save over an older revision is refused and
 -- changes nothing; an engagement is ended, never deleted, and keeps its kind; an older app's save changes no engagement;
 -- the person linked as an employee finds their links in their own export, and a person linked to none finds none.
--- The block between the UPGRADE markers is 1184's own text. Rolled back.
+-- The block between the UPGRADE markers is 1187's own text. Rolled back.
 begin;
 select plan(47);
 
@@ -81,13 +81,13 @@ insert into public.session_practitioners (id, workspace_id, display_name) values
   (pg_temp.u(403), pg_temp.u(101), 'Kept from before'),
   (pg_temp.u(404), pg_temp.u(101), 'Owner already');
 
--- ── the upgrade over practitioners as they were before 1184 ──
+-- ── the upgrade over practitioners as they were before 1187 ──
 -- one practitioner already has an engagement (an owner since January), the others none
 insert into public.session_practitioner_engagements (workspace_id, practitioner_id, kind, valid_from)
 values (pg_temp.u(101), pg_temp.u(404), 'owner', '2026-01-01');
 delete from public.session_practitioner_engagements where practitioner_id in (pg_temp.u(401), pg_temp.u(402), pg_temp.u(403));
 
--- BEGIN UPGRADE 1184_practitioner_engagements.sql
+-- BEGIN UPGRADE 1187_practitioner_engagements.sql
 insert into public.session_practitioner_engagements (workspace_id, practitioner_id, kind)
 select p.workspace_id, p.id, 'unstated'
   from public.session_practitioners p

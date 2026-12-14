@@ -40014,6 +40014,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ciò che dichiara sulle regole fiscali di una vendita al banco: nessuna significa che al Suo esercizio non si applica alcun obbligo fiscale di registratore (una Sua dichiarazione, annotata su ogni scontrino); registratore richiesto significa che si applica. Lo scontrino è emesso solo dove l\'operazione del Suo paese è supportata nel caso dichiarato.';
 
   @override
+  String get settingHintCounterFiscalYearStartMonth =>
+      'Il giornale di cassa chiude un esercizio di dodici mesi dal primo giorno di questo mese (1 = gennaio), chiamato con l\'anno in cui inizia. Una modifica vale dal prossimo esercizio non ancora chiuso: un esercizio che si sovrappone a uno già chiuso viene rifiutato.';
+
+  @override
   String get settingHintCounterLayoutCashierReorder =>
       'Un cassiere può riordinare i tasti di una cassa sul proprio dispositivo senza cambiare il layout pubblicato.';
 
@@ -40615,6 +40619,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelCounterFiscalObligation =>
       'Regole fiscali delle vendite al banco';
+
+  @override
+  String get settingLabelCounterFiscalYearStartMonth =>
+      'Mese di inizio dell\'esercizio';
 
   @override
   String get settingLabelCounterLayoutCashierReorder =>
@@ -50834,8 +50842,60 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillJournalClosesTitle => 'Periodi chiusi';
 
   @override
+  String tillJournalDayOpen(int sessions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other:
+          '$sessions sessioni di cassa di questo mese sono ancora aperte o non ancora in una chiusura giornaliera. Chiudetele, poi le loro giornate.',
+      one: 'Una sessione di cassa di questo mese è ancora aperta o non ancora in una chiusura giornaliera. Chiudetela, poi la sua giornata.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tillJournalEvidenceFails(String reason) {
+    return 'Non è una prova fiscale: $reason';
+  }
+
+  @override
+  String get tillJournalEvidenceHolds =>
+      'Prova fiscale: completa. La chiusura è firmata e dichiara esattamente questo periodo, le sue registrazioni e i suoi totali, e ogni registrazione è firmata con una chiave che l\'azienda pubblica.';
+
+  @override
+  String get tillJournalEvidenceKeys =>
+      'una firma non regge con le chiavi che l\'azienda pubblica.';
+
+  @override
+  String get tillJournalEvidenceMismatch =>
+      'le registrazioni o i totali non sono il periodo che dichiara la chiusura firmata.';
+
+  @override
+  String get tillJournalEvidenceNoBounds =>
+      'la chiusura non dichiara i limiti del suo periodo (una chiusura fatta prima che fossero dichiarati).';
+
+  @override
+  String get tillJournalEvidenceStructure => 'l\'archivio stesso non regge.';
+
+  @override
+  String get tillJournalEvidenceUnsigned =>
+      'una registrazione o la chiusura attende ancora la sua firma.';
+
+  @override
   String get tillJournalKept =>
       'Il giornale di cassa resta com\'è stato scritto: nulla viene modificato o cancellato.';
+
+  @override
+  String tillJournalMonthsOpen(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other:
+          '$months mesi di questo esercizio non sono ancora chiusi. Chiudete prima ogni mese.',
+      one: 'Un mese di questo esercizio non è ancora chiuso. Chiudete prima ogni mese.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get tillJournalNoClose => 'Nessun mese né anno è ancora chiuso.';
@@ -50871,6 +50931,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillJournalWaitsSignature => 'Attende la firma';
+
+  @override
+  String get tillJournalYearOverlap =>
+      'Questo esercizio si sovrapporrebbe a uno già chiuso. Un nuovo inizio dell\'esercizio vale dal prossimo esercizio non ancora chiuso.';
 
   @override
   String tillKeyInStock(String quantity) {

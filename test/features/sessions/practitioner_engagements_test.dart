@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4352 -- the rules of a practitioner's engagements before they are sent, and the in-memory store that keeps them as the
-// server does (1184): an engagement needs its link, ends after it starts and never meets another of the same kind, while
+// server does (1187): an engagement needs its link, ends after it starts and never meets another of the same kind, while
 // two kinds run at once and one ended on a day meets nothing begun that day; a kind that names a supplier is blocked while
 // the purchases are off; the reader's answer is read as the server writes it, an unknown kind kept as not stated; the
 // store refuses a member or a supplier of another business and keeps nothing of a refused change.
