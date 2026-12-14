@@ -8,9 +8,8 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_more_menu.dart';
-import '../../../../core/ui/kit/page_title.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -58,8 +57,8 @@ class InvoicesScreen extends ConsumerWidget {
 
     if (!canIssue) {
       return Scaffold(
-        appBar: AppBar(leading: PageBackButton.fallback(context),
-          title: PageTitle(l10n.myInvoicesTitle),
+        appBar: pageBar(context,
+          title: l10n.myInvoicesTitle,
           actions: [_memberMenu(context, more)],
         ),
         body: Column(

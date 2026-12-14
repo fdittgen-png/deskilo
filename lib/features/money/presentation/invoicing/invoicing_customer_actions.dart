@@ -14,7 +14,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/scoped_messenger.dart';
 import '../../application/receivables.dart';
@@ -122,16 +123,10 @@ class CustomerRecord extends ConsumerWidget {
         receivables.any((r) => r.customerId == customerId);
     if (!known) {
       return Scaffold(
-        appBar: AppBar(leading: PageBackButton.fallback(context),
-          automaticallyImplyLeading: onClose == null,
-          actions: [
-            if (onClose case final close?)
-              CloseButton(
-                key: const ValueKey('customer-page-close'),
-                onPressed: close,
-              ),
-          ],
-        ),
+        appBar: switch (onClose) {
+          final close? => recordPaneBar(context, title: context.l10n.featureInvoicing, onClose: close, closeKey: const ValueKey('customer-page-close')),
+          null => pageBar(context, title: context.l10n.featureInvoicing),
+        },
         body: Center(
           child: Text(
             context.l10n.searchRecordUnreadable,

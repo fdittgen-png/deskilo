@@ -24,5 +24,12 @@
   "overviewTodayBookings": "Reservas de hoy",
   "overviewTodayAll": "Todas",
   "overviewTodayNoBookings": "No hay más reservas hoy.",
-  "overviewTodaySomeone": "Un miembro"
+  "overviewTodaySomeone": "Un miembro",
+  "overviewPlacesInUse": "Puestos en uso ahora",
+  "overviewPlacesPlan": "Plano",
+  "overviewPlacesSeats": "Puestos",
+  "overviewPlacesRooms": "Salas de reuniones",
+  "overviewPlacesParking": "Plazas de aparcamiento",
+  "overviewPlacesLine": "{kind}: {used, plural, =0{ninguno} one{1} other{{used}}} de {bookable, plural, one{1 en uso} other{{bookable} en uso}}",
+  "overviewPlacesNone": "El plano no tiene puestos reservables."
 }

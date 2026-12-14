@@ -20,9 +20,7 @@ import '../../../../core/ui/app_tab_bar.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -67,9 +65,8 @@ class _ChartOfAccountsScreenState extends ConsumerState<ChartOfAccountsScreen> {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        appBar: AppBar(
-          leading: PageBackButton.fallback(context),
-          title: PageTitle(l10n.bookChartPageTitle),
+        appBar: pageBar(context,
+          title: l10n.bookChartPageTitle,
           actions: [
             if (all.length > 1 && site != null)
               DropdownButton<String>(

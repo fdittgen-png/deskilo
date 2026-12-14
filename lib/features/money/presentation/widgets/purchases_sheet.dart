@@ -10,7 +10,8 @@ import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_sheet.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/purchase.dart';
 import '../../domain/purchase_approval_reads.dart';
@@ -274,13 +275,10 @@ class PurchaseRecord extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        automaticallyImplyLeading: onClose == null,
-        actions: [
-          if (onClose case final close?)
-            CloseButton(key: const ValueKey('purchase-close'), onPressed: close),
-        ],
-      ),
+      appBar: switch (onClose) {
+        final close? => recordPaneBar(context, title: context.l10n.purchasesTitle, onClose: close, closeKey: const ValueKey('purchase-close')),
+        null => pageBar(context, title: context.l10n.purchasesTitle),
+      },
       body: _PurchaseDetailView(
         workspaceId: workspaceId,
         purchaseId: purchaseId,
