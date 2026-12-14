@@ -12,7 +12,7 @@ import 'tax_reference.dart';
 /// of law, #2539): without a day the predecessor keeps answering until the
 /// proposal is confirmed.
 /// #3637 -- the key of the issuing gate that says whether an appointment's deposit is invoiced in a country.
-const depositGateKey = 'appointment_deposit';
+const _depositGateKey = 'appointment_deposit';
 
 extension TaxReferenceQueries on TaxReferenceSet {
   TaxReferenceSet resolved(String? asOf) {
@@ -186,5 +186,5 @@ extension TaxReferenceQueries on TaxReferenceSet {
   /// own issuing gate keyed `appointment_deposit` says so. A country with no
   /// such row asks no deposit (the server refuses one, `deposit_unsupported`).
   bool depositInvoiceSupported(String country, {String? asOf}) => ownRows(TaxDomain.issuingGate, country, asOf: asOf)
-      .any((r) => r.key == depositGateKey && (r.value as IssuingGateValue).supported);
+      .any((r) => r.key == _depositGateKey && (r.value as IssuingGateValue).supported);
 }
