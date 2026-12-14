@@ -10748,6 +10748,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'No hay ningún terminal enchufado a este ordenador.';
 
   @override
+  String get devicesUsbOutdated =>
+      'Este terminal responde sin el enlace USB: su firmware es anterior al enlace. Actualice el firmware del terminal y vuelva a conectarlo.';
+
+  @override
+  String get devicesUsbRefused =>
+      'Este dispositivo no recibió permiso para usar este puerto USB. Vuelva a conectar y permítalo cuando Android lo pregunte.';
+
+  @override
   String get devicesUsbStop => 'Detener';
 
   @override

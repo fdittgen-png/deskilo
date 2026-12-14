@@ -16896,6 +16896,18 @@ abstract class AppLocalizations {
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
+  /// **'This board answers without the USB link: its firmware is older than the link. Update the board\'s firmware, then connect it again.'**
+  String get devicesUsbOutdated;
+
+  /// #4906 Settings › Devices: boards connected through this computer over USB
+  ///
+  /// In en, this message translates to:
+  /// **'This device was not allowed to use this USB port. Connect again and allow it when Android asks.'**
+  String get devicesUsbRefused;
+
+  /// #4906 Settings › Devices: boards connected through this computer over USB
+  ///
+  /// In en, this message translates to:
   /// **'Stop'**
   String get devicesUsbStop;
 

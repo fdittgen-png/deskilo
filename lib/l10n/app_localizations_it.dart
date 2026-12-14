@@ -10753,6 +10753,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nessun terminale è collegato a questo computer.';
 
   @override
+  String get devicesUsbOutdated =>
+      'Questo terminale risponde senza il collegamento USB: il suo firmware è precedente al collegamento. Aggiorni il firmware del terminale, poi lo colleghi di nuovo.';
+
+  @override
+  String get devicesUsbRefused =>
+      'Questo dispositivo non è stato autorizzato a usare questa porta USB. Colleghi di nuovo e lo consenta quando Android lo chiede.';
+
+  @override
   String get devicesUsbStop => 'Interrompi';
 
   @override

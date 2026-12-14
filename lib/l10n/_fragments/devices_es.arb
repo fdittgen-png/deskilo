@@ -93,5 +93,7 @@
   "devicesUsbStop": "Detener",
   "devicesUsbWaiting": "Conectado a través de este ordenador. Esperando a que el terminal diga cuál es.",
   "devicesUsbBoard": "Terminal {id}, firmware {firmware}: conectado a través de este ordenador",
-  "devicesUsbFailed": "No se pudo abrir este puerto. Revise el cable o cierre otra aplicación que lo use."
+  "devicesUsbFailed": "No se pudo abrir este puerto. Revise el cable o cierre otra aplicación que lo use.",
+  "devicesUsbRefused": "Este dispositivo no recibió permiso para usar este puerto USB. Vuelva a conectar y permítalo cuando Android lo pregunte.",
+  "devicesUsbOutdated": "Este terminal responde sin el enlace USB: su firmware es anterior al enlace. Actualice el firmware del terminal y vuelva a conectarlo."
 }

@@ -14135,6 +14135,14 @@
   "@devicesUsbNone": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"
   },
+  "devicesUsbOutdated": "This board answers without the USB link: its firmware is older than the link. Update the board's firmware, then connect it again.",
+  "@devicesUsbOutdated": {
+    "description": "#4906 Settings › Devices: boards connected through this computer over USB"
+  },
+  "devicesUsbRefused": "This device was not allowed to use this USB port. Connect again and allow it when Android asks.",
+  "@devicesUsbRefused": {
+    "description": "#4906 Settings › Devices: boards connected through this computer over USB"
+  },
   "devicesUsbStop": "Stop",
   "@devicesUsbStop": {
     "description": "#4906 Settings › Devices: boards connected through this computer over USB"

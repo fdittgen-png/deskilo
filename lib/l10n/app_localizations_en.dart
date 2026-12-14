@@ -10684,6 +10684,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicesUsbNone => 'No board is plugged into this computer.';
 
   @override
+  String get devicesUsbOutdated =>
+      'This board answers without the USB link: its firmware is older than the link. Update the board\'s firmware, then connect it again.';
+
+  @override
+  String get devicesUsbRefused =>
+      'This device was not allowed to use this USB port. Connect again and allow it when Android asks.';
+
+  @override
   String get devicesUsbStop => 'Stop';
 
   @override

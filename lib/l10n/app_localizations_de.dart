@@ -10781,6 +10781,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'An diesem Computer ist kein Terminal angeschlossen.';
 
   @override
+  String get devicesUsbOutdated =>
+      'Dieses Terminal antwortet ohne die USB-Verbindung: Seine Firmware ist älter als die Verbindung. Aktualisieren Sie die Firmware des Terminals und verbinden Sie es dann erneut.';
+
+  @override
+  String get devicesUsbRefused =>
+      'Dieses Gerät durfte diesen USB-Anschluss nicht nutzen. Verbinden Sie erneut und erlauben Sie es, wenn Android fragt.';
+
+  @override
   String get devicesUsbStop => 'Beenden';
 
   @override

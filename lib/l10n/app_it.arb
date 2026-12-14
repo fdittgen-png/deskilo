@@ -6085,6 +6085,8 @@
   "devicesUsbFailed": "Non è stato possibile aprire questa porta. Controlli il cavo o chiuda un'altra app che la usa.",
   "devicesUsbHint": "Un terminale senza Wi-Fi raggiunge la Sua attività tramite il computer a cui è collegato, finché questa app vi resta aperta.",
   "devicesUsbNone": "Nessun terminale è collegato a questo computer.",
+  "devicesUsbOutdated": "Questo terminale risponde senza il collegamento USB: il suo firmware è precedente al collegamento. Aggiorni il firmware del terminale, poi lo colleghi di nuovo.",
+  "devicesUsbRefused": "Questo dispositivo non è stato autorizzato a usare questa porta USB. Colleghi di nuovo e lo consenta quando Android lo chiede.",
   "devicesUsbStop": "Interrompi",
   "devicesUsbTitle": "Terminali su questo computer",
   "devicesUsbWaiting": "Collegato tramite questo computer. In attesa che il terminale dica quale è.",

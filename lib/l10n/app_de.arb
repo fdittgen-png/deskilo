@@ -6085,6 +6085,8 @@
   "devicesUsbFailed": "Dieser Anschluss konnte nicht geöffnet werden. Prüfen Sie das Kabel oder schließen Sie eine andere App, die ihn nutzt.",
   "devicesUsbHint": "Ein Terminal ohne WLAN erreicht Ihr Unternehmen über den Computer, an den es angeschlossen ist, solange diese App dort geöffnet bleibt.",
   "devicesUsbNone": "An diesem Computer ist kein Terminal angeschlossen.",
+  "devicesUsbOutdated": "Dieses Terminal antwortet ohne die USB-Verbindung: Seine Firmware ist älter als die Verbindung. Aktualisieren Sie die Firmware des Terminals und verbinden Sie es dann erneut.",
+  "devicesUsbRefused": "Dieses Gerät durfte diesen USB-Anschluss nicht nutzen. Verbinden Sie erneut und erlauben Sie es, wenn Android fragt.",
   "devicesUsbStop": "Beenden",
   "devicesUsbTitle": "Terminals an diesem Computer",
   "devicesUsbWaiting": "Über diesen Computer verbunden. Es wird gewartet, bis das Terminal sagt, welches es ist.",

@@ -93,5 +93,7 @@
   "devicesUsbStop": "Interrompi",
   "devicesUsbWaiting": "Collegato tramite questo computer. In attesa che il terminale dica quale è.",
   "devicesUsbBoard": "Terminale {id}, firmware {firmware}: collegato tramite questo computer",
-  "devicesUsbFailed": "Non è stato possibile aprire questa porta. Controlli il cavo o chiuda un'altra app che la usa."
+  "devicesUsbFailed": "Non è stato possibile aprire questa porta. Controlli il cavo o chiuda un'altra app che la usa.",
+  "devicesUsbRefused": "Questo dispositivo non è stato autorizzato a usare questa porta USB. Colleghi di nuovo e lo consenta quando Android lo chiede.",
+  "devicesUsbOutdated": "Questo terminale risponde senza il collegamento USB: il suo firmware è precedente al collegamento. Aggiorni il firmware del terminale, poi lo colleghi di nuovo."
 }

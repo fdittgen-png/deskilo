@@ -10802,6 +10802,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucun terminal n\'est branché sur cet ordinateur.';
 
   @override
+  String get devicesUsbOutdated =>
+      'Ce terminal répond sans la liaison USB : son micrologiciel est plus ancien que la liaison. Mettez à jour le micrologiciel du terminal, puis connectez-le à nouveau.';
+
+  @override
+  String get devicesUsbRefused =>
+      'Cet appareil n\'a pas été autorisé à utiliser ce port USB. Connectez-vous à nouveau et autorisez-le quand Android le demande.';
+
+  @override
   String get devicesUsbStop => 'Arrêter';
 
   @override

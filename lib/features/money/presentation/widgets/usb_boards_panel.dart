@@ -2,7 +2,9 @@
 //
 // #4906 -- Settings › Devices on a computer that can host a board on its cable: the ports a board may be on, and for each
 // one connected, what it says of itself. A board without Wi-Fi reaches the business this way while the app stays open.
-// Nothing shows where the platform has no serial port (the web, a phone).
+// A phone or tablet with USB host (Android) shows it too, and asks the person for each port first: a port refused says
+// so on its row. A board that answers without the link is named one whose firmware is to be updated.
+// Nothing shows where the platform has no serial port (the web, iOS).
 // #4466 -- a port with no board connected through it offers to install a board on it (BoardInstallTask).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -69,7 +71,11 @@ class _Panel extends StatelessWidget {
   Widget _row(BuildContext context, String path, UsbLinkBoard? board) {
     final l10n = context.l10n;
     final hello = board?.hello;
-    final said = hello == null ? l10n.devicesUsbWaiting : l10n.devicesUsbBoard(hello.id, hello.firmware ?? '—');
+    final said = hello != null
+        ? l10n.devicesUsbBoard(hello.id, hello.firmware ?? '—')
+        : board?.outdated ?? false
+        ? l10n.devicesUsbOutdated
+        : l10n.devicesUsbWaiting;
     // a column, not a tile with a trailing button: the button keeps its words on a phone's width
     return Padding(
       key: ValueKey('devices-usb-$path'),
@@ -79,7 +85,9 @@ class _Panel extends StatelessWidget {
         children: [
           Text(path, style: Theme.of(context).textTheme.bodyLarge),
           if (board != null)
-            Text(said, key: ValueKey('devices-usb-said-$path')),
+            Text(said, key: ValueKey('devices-usb-said-$path'))
+          else if (host.refused.contains(path))
+            Text(l10n.devicesUsbRefused, key: ValueKey('devices-usb-refused-$path')),
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: board == null
@@ -120,8 +128,11 @@ class _Panel extends StatelessWidget {
     builder: (_) => BoardInstallTask(path: path),
   );
 
-  void _start(BuildContext context, String path) {
-    if (!host.start(path)) {
+  /// A refused port says so on its row; a port that cannot be opened says so once.
+  Future<void> _start(BuildContext context, String path) async {
+    final started = await host.connect(path);
+    if (!context.mounted) return;
+    if (started == UsbLinkStart.failed) {
       AppSnack.error(context, context.l10n.devicesUsbFailed);
     }
   }

@@ -6085,6 +6085,8 @@
   "devicesUsbFailed": "No se pudo abrir este puerto. Revise el cable o cierre otra aplicación que lo use.",
   "devicesUsbHint": "Un terminal sin wifi llega a su negocio a través del ordenador al que está enchufado, mientras esta aplicación siga abierta en él.",
   "devicesUsbNone": "No hay ningún terminal enchufado a este ordenador.",
+  "devicesUsbOutdated": "Este terminal responde sin el enlace USB: su firmware es anterior al enlace. Actualice el firmware del terminal y vuelva a conectarlo.",
+  "devicesUsbRefused": "Este dispositivo no recibió permiso para usar este puerto USB. Vuelva a conectar y permítalo cuando Android lo pregunte.",
   "devicesUsbStop": "Detener",
   "devicesUsbTitle": "Terminales en este ordenador",
   "devicesUsbWaiting": "Conectado a través de este ordenador. Esperando a que el terminal diga cuál es.",
