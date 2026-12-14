@@ -972,7 +972,7 @@ If a step is refused because the engagement moved on meanwhile, it is read again
 
 **Audience:** Administrator · Owner
 
-Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything about items and stock is reached there, and only there is it set up. The group opens on **Operations**, the pages of every day; **Reports** holds the stock value and the expiry report, and **Setup** the places, the handling units, the item groups and the stock settings.
+Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything about items and stock is reached there, and only there is it set up. Its daily pages stand directly under its name; **Reports** holds the stock value and the expiry report, and **Setup** the places, the handling units, the item groups and the stock settings.
 
 - **Stock** shows what is on hand by item, variant, lot and place, with the exact quantity.
 - **Movements** is the log of every movement; open one to see what moved, as stored and as entered.

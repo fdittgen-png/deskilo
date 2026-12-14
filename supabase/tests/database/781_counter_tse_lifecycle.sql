@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4931 (1187): a German sale's TSE transaction begins with the first line of its basket, keeps one provider identity
+-- #4931 (1188): a German sale's TSE transaction begins with the first line of its basket, keeps one provider identity
 -- through every change, and ends with exactly one outcome: signed, failed in an outage, or cancelled. Once the payment
 -- is asked the basket waits for the outcome; a signed sale is finalized as signed; a cancellation, an emptied basket and
 -- a session that closes mark the open transaction for its cancellation, which the sweep lists; the finalize freezes when
@@ -181,11 +181,13 @@ select is(pg_temp.f(current_setting('t.d2b'), 'closing') || ' ' || pg_temp.txs(p
 do $d$ begin perform set_config('t.d3', pg_temp.draft(1300, array[302]), false); end $d$;
 select is(pg_temp.f(pg_temp.life(pg_temp.f(current_setting('t.d3'), 'receipt_id'), 'sync'), 'closing'), 'false',
   'an interrupted sale keeps its transaction open');
+-- counted as expected: no difference, so no reason from the business's list
 do $d$ begin
-  perform pg_temp.run_as(pg_temp.u(2), format('select public.counter_session_close_v1(%L, %L, %L, 10000, null::jsonb, %L, 0)::text',
-    pg_temp.u(101), pg_temp.u(7003), current_setting('t.session'), 'count'));
+  perform set_config('t.closed', pg_temp.run_as(pg_temp.u(2), format('select public.counter_session_close_v1(%L, %L, %L, %s, null::jsonb, null, 0)::text',
+    pg_temp.u(101), pg_temp.u(7003), current_setting('t.session'),
+    public.counter_session_cash(current_setting('t.session')::uuid) ->> 'expected_minor')), false);
 end $d$;
-select is(pg_temp.txs(pg_temp.f(current_setting('t.d3'), 'receipt_id')), 'requested:session_closed',
+select is(left(current_setting('t.closed'), 1) || ' ' || pg_temp.txs(pg_temp.f(current_setting('t.d3'), 'receipt_id')), '{ requested:session_closed',
   'the session closes: the sale left as a draft has its transaction marked for the cancellation');
 select is((select string_agg(e ->> 'receipt_id', ' ' order by e ->> 'receipt_id')
              from jsonb_array_elements(pg_temp.run_as(pg_temp.u(2), format('select public.counter_tse_sweep_v1(%L)::text', pg_temp.u(101)))::jsonb -> 'pending') e),

@@ -423,27 +423,27 @@ One account can belong to many spaces. Each space gives you a profile there: you
 
 You are in a space and want to reach a screen. Everything is in one menu, and a few buttons sit at the top.
 
-![](assets/help/images/user-start-navigation--menu.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--menu.en.bb6f8a2ed.jpg)
 
 **Steps**
 
 1. Tap the ☰ button at the top left. The menu opens with your space's name, **Back to Me** and the daily destinations: **Reserve**, **Calendar**, **Members**, **My finances**.
 2. Tap a destination to open it. A blue number beside it counts what waits there.
-3. Open **Reporting**, **People & access**, **Sales & collections**, **Cash & accounting** or **Workspace setup** to see the administration tools your role allows. A group with many pages opens on **Operations**, the daily work; tap **Reports** or **Setup** below it for what is read or configured. The number beside **Reports** or **Setup** counts its pages. One group is open at a time: opening another folds the one you had open, unless the page on screen is in it.
-4. At the bottom, **Document library**, **Privacy & data** and **Settings** are always close.
+3. Under **Manage**, open **Reporting**, **People & access**, **Sales & collections**, **Cash & accounting** or **Workspace setup** to see the administration tools your role allows. A group lists its daily pages directly under its name; what is read waits under **Reports** and what is configured under **Setup**, one level down. The number beside **Reports** or **Setup** counts its pages. A group shows all its pages, also one of your main activities: **Till** is also in **Sales & collections**, **Timetable** in **Classes and appointments**. Only one of the two rows is highlighted: the group's while the group is open, otherwise the main activity's. One group is open at a time: opening another folds the one you had open, unless the page on screen is in it.
+4. At the bottom, under **This space**, **Task wizard**, **Document library**, **Privacy & data** and **Settings** are always close.
 5. Tap the avatar at the top right, or **Back to Me**, to leave the space and return to [Me](app:/me).
 
-![](assets/help/images/user-start-navigation--groups.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--groups.en.bb6f8a2ed.jpg)
 
 **Good to know**
 
 - Destinations come and go with the features the owner switched on and with your role. A plain member sees none of the administration groups.
-- The menu and the bar open with your main activities, in the order your role works in: a member starts with **Reserve**, then the **Calendar** and the classes; the staff start with the **Calendar**, then **Reserve**, the classes and the till; the owners start with the overview. With **Main activity first** switched on, the business chooses which one comes first for its staff and for its members in the settings.
+- The menu and the bar open with your main activities, in the order your role works in: a member starts with **Reserve**, then the **Calendar** and the classes; the staff start with the **Calendar**, then **Reserve**, the classes and the till; the owners start with the overview. Where the menu also shows **Classes and appointments**, the classes to book read **Book a class**. With **Main activity first** switched on, the business chooses which one comes first for its staff and for its members in the settings.
 - When your space has Events switched on, **Events** at the top right (the tray icon with a count) collects what happened and what awaits your decision; when the Calendar holds the alerts, use its **Alerts** view. **Scan a space code** and **Edit workspace** appear on the Reserve screen when you may use them.
 - On a wide window, the menu stays open as a sidebar. A narrow window or enlarged text uses the ☰ menu.
 - In the apps for phones and computers, [Navigation style](help:user.profile.settings.navigation) in Settings lets you choose the classic bottom bar with the round **Reserve** button. Swipe that bar down for a full-screen view; swipe up, or long-press the **Reserve** button, to bring it back. A browser always uses the menu.
 
-![](assets/help/images/user-start-navigation--header.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--header.en.bb6f8a2ed.jpg)
 
 ![](assets/help/images/user-start-navigation--sidebar.en.b8fa17aa9.jpg)
 
@@ -3294,7 +3294,7 @@ If a step is refused because the engagement moved on meanwhile, it is read again
 
 **Audience:** Administrator · Owner
 
-Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything about items and stock is reached there, and only there is it set up. The group opens on **Operations**, the pages of every day; **Reports** holds the stock value and the expiry report, and **Setup** the places, the handling units, the item groups and the stock settings.
+Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything about items and stock is reached there, and only there is it set up. Its daily pages stand directly under its name; **Reports** holds the stock value and the expiry report, and **Setup** the places, the handling units, the item groups and the stock settings.
 
 - **Stock** shows what is on hand by item, variant, lot and place, with the exact quantity.
 - **Movements** is the log of every movement; open one to see what moved, as stored and as entered.

@@ -1183,6 +1183,14 @@
   "bankImportRepeated": "Questo file è già stato importato. Non è stato aggiunto nulla.",
   "bankImported": "Importato: {created, plural, one{1 voce nuova} other{{created} voci nuove}}, {known, plural, one{1 già nota} other{{known} già note}}, {review} da verificare.",
   "bankLineDuplicate": "Duplicato",
+  "bankLineKindCard": "Pagamento con carta",
+  "bankLineKindCashWithdrawal": "Prelievo di contanti",
+  "bankLineKindCheque": "Assegno",
+  "bankLineKindDirectDebit": "Addebito diretto",
+  "bankLineKindFee": "Commissione bancaria",
+  "bankLineKindInstantTransfer": "Bonifico istantaneo",
+  "bankLineKindReturnedDirectDebit": "Addebito insoluto",
+  "bankLineKindTransfer": "Bonifico",
   "bankLineMatched": "Salda {number}",
   "bankLineMoneyOut": "Uscita, da riconciliare",
   "bankLineOpen": "Da abbinare",
@@ -1198,6 +1206,22 @@
   "bankMatchTitle": "Abbinare {amount}",
   "bankOutNone": "Nessun pagamento di questo importo risulta registrato come effettuato.",
   "bankOutTitle": "Il pagamento registrato come effettuato",
+  "bankPreviewAccount": "Conto bancario",
+  "bankPreviewAccountAddNew": "Aggiunga {account} come nuovo conto",
+  "bankPreviewAccountFailed": "Non è stato possibile salvare il conto bancario. Non è stato importato nulla.",
+  "bankPreviewAccountUnknown": "Nessun conto bancario di questa attività è noto come {account}. Lo aggiunga, oppure scelga il conto a cui appartiene questo file.",
+  "bankPreviewAlreadyImported": "Già importato",
+  "bankPreviewClosing": "Saldo finale",
+  "bankPreviewFormat": "Formato",
+  "bankPreviewImport": "{count, plural, =0{Importi (nulla di nuovo)} one{Importi 1 movimento} other{Importi {count} movimenti}}",
+  "bankPreviewNoProposal": "Nessuna proposta",
+  "bankPreviewNotStated": "Non presente nel file",
+  "bankPreviewOpening": "Saldo iniziale",
+  "bankPreviewOpeningDerived": "{amount}, ricavato dal saldo finale",
+  "bankPreviewPeriod": "Periodo",
+  "bankPreviewPeriodValue": "{from} – {to}",
+  "bankPreviewProposed": "Proposta: fattura {number}, {member}",
+  "bankPreviewTitle": "Importi un estratto conto",
   "bankReconAccount": "Conto",
   "@bankReconAccount": {
     "description": "#2380 partial bank reconciliation report: bankReconAccount."
@@ -15945,8 +15969,9 @@
   "@myVisitsTitle": {
     "description": "#1835 Me › Home: the section listing the account's guest visits"
   },
-  "navLevelOperations": "Operazioni",
+  "navBookClass": "Prenota una lezione",
   "navLevelSetup": "Configurazione",
+  "navPartThisSpace": "Questo spazio",
   "navPurchasesGroup": "Acquisti e fornitori",
   "@navPurchasesGroup": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"
@@ -19364,6 +19389,7 @@
   "refusalCounterInvoiceCurrency": "Questa fattura è in un'altra valuta rispetto alla cassa. Non è stato incassato nulla.",
   "refusalCounterInvoiceNothingDue": "Su questa fattura non è più dovuto nulla. Non è stato incassato nulla.",
   "refusalCounterInvoiceOther": "Questa fattura non è di questa attività. Non è stato incassato nulla.",
+  "refusalCounterKept": "Questo resta come è stato registrato e ora non può essere modificato.",
   "refusalCounterNotOpen": "Questo scontrino non è più una bozza aperta, oppure per la stessa vendita ne è già stato emesso uno.",
   "refusalCounterOfflineConflict": "Una vendita inviata dalla cassa con questo numero è già stata ricevuta con un altro contenuto. Non è stato registrato nulla di nuovo; consultate l'elenco delle vendite offline.",
   "@refusalCounterOfflineConflict": {

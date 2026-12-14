@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #5016 (1188): in Germany, under the register obligation, a till payment of an invoice is signed by the TSE first: a
+-- #5016 (1192): in Germany, under the register obligation, a till payment of an invoice is signed by the TSE first: a
 -- receipt that settles a receivable (Forderungsauflösung), the amount per payment type and the whole amount under the
 -- VAT rate NULL, no VAT split. Unsigned it is refused before any number; asked by the cashier (transfer kind
 -- invoice_payment), signed or failed in an outage, it is written once and its receipt carries the TSE block. The

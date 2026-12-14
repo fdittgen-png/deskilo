@@ -2904,6 +2904,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankLineDuplicate => 'Duplikat';
 
   @override
+  String get bankLineKindCard => 'Kartenzahlung';
+
+  @override
+  String get bankLineKindCashWithdrawal => 'Barabhebung';
+
+  @override
+  String get bankLineKindCheque => 'Scheck';
+
+  @override
+  String get bankLineKindDirectDebit => 'Lastschrift';
+
+  @override
+  String get bankLineKindFee => 'Bankgebühr';
+
+  @override
+  String get bankLineKindInstantTransfer => 'Echtzeitüberweisung';
+
+  @override
+  String get bankLineKindReturnedDirectDebit => 'Rücklastschrift';
+
+  @override
+  String get bankLineKindTransfer => 'Überweisung';
+
+  @override
   String bankLineMatched(String number) {
     return 'Begleicht $number';
   }
@@ -2957,6 +2981,74 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankOutTitle => 'Die als geleistet erfasste Zahlung';
+
+  @override
+  String get bankPreviewAccount => 'Bankkonto';
+
+  @override
+  String bankPreviewAccountAddNew(String account) {
+    return '$account als neues Konto anlegen';
+  }
+
+  @override
+  String get bankPreviewAccountFailed =>
+      'Das Bankkonto konnte nicht gespeichert werden. Es wurde nichts importiert.';
+
+  @override
+  String bankPreviewAccountUnknown(String account) {
+    return 'Kein Bankkonto dieses Betriebs ist als $account bekannt. Legen Sie es an oder wählen Sie das Konto, zu dem diese Datei gehört.';
+  }
+
+  @override
+  String get bankPreviewAlreadyImported => 'Bereits importiert';
+
+  @override
+  String get bankPreviewClosing => 'Endsaldo';
+
+  @override
+  String get bankPreviewFormat => 'Dateiformat';
+
+  @override
+  String bankPreviewImport(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Umsätze importieren',
+      one: '1 Umsatz importieren',
+      zero: 'Importieren (nichts Neues)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankPreviewNoProposal => 'Kein Vorschlag';
+
+  @override
+  String get bankPreviewNotStated => 'Nicht in der Datei';
+
+  @override
+  String get bankPreviewOpening => 'Anfangssaldo';
+
+  @override
+  String bankPreviewOpeningDerived(String amount) {
+    return '$amount, aus dem Endsaldo errechnet';
+  }
+
+  @override
+  String get bankPreviewPeriod => 'Zeitraum';
+
+  @override
+  String bankPreviewPeriodValue(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String bankPreviewProposed(String number, String member) {
+    return 'Vorschlag: Rechnung $number, $member';
+  }
+
+  @override
+  String get bankPreviewTitle => 'Kontoauszug importieren';
 
   @override
   String get bankReconAccount => 'Konto';
@@ -28378,10 +28470,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get myVisitsTitle => 'Meine Besuche';
 
   @override
-  String get navLevelOperations => 'Vorgänge';
+  String get navBookClass => 'Kurs buchen';
 
   @override
   String get navLevelSetup => 'Einrichtung';
+
+  @override
+  String get navPartThisSpace => 'Dieser Space';
 
   @override
   String get navPurchasesGroup => 'Einkäufe und Lieferanten';
@@ -34931,6 +35026,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalCounterInvoiceOther =>
       'Diese Rechnung gehört nicht zu diesem Unternehmen. Nichts wurde angenommen.';
+
+  @override
+  String get refusalCounterKept =>
+      'Dies bleibt so, wie es erfasst wurde, und kann jetzt nicht geändert werden.';
 
   @override
   String get refusalCounterNotOpen =>

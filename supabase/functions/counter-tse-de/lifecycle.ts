@@ -21,7 +21,7 @@ import { Fiskaly, type FiskalyTx, isSigned, signedAnswer } from "./fiskaly.ts";
 import { type Begun, clientFor, type Deps, FN, isFinal, openFiskaly, record, recordOnly } from "./steps.ts";
 
 /** The most transactions one sweep closes; the rest wait for the next one. */
-export const SWEEP_LIMIT = 20;
+export const SWEEP_LIMIT = 20; // not-mirrored: the batch one sweep closes; the database clamps what it lists (1 to 100)
 
 /** The TSE's answer of a closed transaction, kept with its revision. */
 function closedAnswer(tx: FiskalyTx): Record<string, unknown> {
