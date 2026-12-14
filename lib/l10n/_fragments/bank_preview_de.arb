@@ -25,5 +25,6 @@
   "bankLineKindFee": "Bankgebühr",
   "bankLineKindReturnedDirectDebit": "Rücklastschrift",
   "bankFormatCamt052": "ISO-20022-Kontobericht (camt.052)",
-  "bankFormatCfonb120": "Französischer Kontoauszug (CFONB 120)"
+  "bankFormatCfonb120": "Französischer Kontoauszug (CFONB 120)",
+  "bankFormatQif": "Quicken (QIF)"
 }

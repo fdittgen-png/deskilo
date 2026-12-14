@@ -62,6 +62,7 @@ Map<String, _Getter> _part0() => {
   'badgePinNotSet': (l) => l.badgePinNotSet,
   'bankBasisCreditorReference': (l) => l.bankBasisCreditorReference,
   'bankFormatCsv': (l) => l.bankFormatCsv,
+  'bankFormatQif': (l) => l.bankFormatQif,
   'bankLineKindDirectDebit': (l) => l.bankLineKindDirectDebit,
   'bankLineKindTransfer': (l) => l.bankLineKindTransfer,
   'bankPreviewAccount': (l) => l.bankPreviewAccount,

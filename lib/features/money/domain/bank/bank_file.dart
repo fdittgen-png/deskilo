@@ -16,6 +16,9 @@ import 'coda.dart';
 import 'csv_statement.dart';
 import 'mt940.dart';
 import 'ofx.dart';
+import 'qif.dart';
+
+export 'qif.dart' show BankQifReading;
 
 /// The statement [bytes] carry as [format], read under [limits]; a CSV
 /// needs its [csv] mapping.
@@ -24,6 +27,7 @@ BankStatement parseBankFile(
   required BankFileFormat format,
   required BankFileLimits limits,
   BankCsvMapping? csv,
+  BankQifReading? qif,
 }) {
   if (bytes.length > limits.maxBytes) {
     throw BankFileException(
@@ -31,9 +35,9 @@ BankStatement parseBankFile(
       detail: '${bytes.length} bytes',
     );
   }
-  // #5067 -- an OFX is read by the charset it declares; a CFONB file, never declaring one, as UTF-8 or else the
-  // Windows-1252 French banks write
-  final text = format == BankFileFormat.ofx || format == BankFileFormat.cfonb120
+  // #5067 -- an OFX is read by the charset it declares; a CFONB file or a QIF, never declaring one, as UTF-8 or else
+  // the Windows-1252 older bank software writes
+  final text = format == BankFileFormat.ofx || format == BankFileFormat.cfonb120 || format == BankFileFormat.qif
       ? ofxText(bytes)
       : bankText(
           bytes,
@@ -47,6 +51,10 @@ BankStatement parseBankFile(
     BankFileFormat.camt054 ||
     BankFileFormat.camt052 => readCamt(_xmlOf(text), format),
     BankFileFormat.cfonb120 => readCfonb120(text),
+    BankFileFormat.qif => readQif(
+      text,
+      qif ?? (throw const BankFileException(BankFileProblem.malformed, detail: 'a QIF needs the account it is of')),
+    ),
     BankFileFormat.mt940 => readMt940(text),
     BankFileFormat.coda => readCoda(text),
     BankFileFormat.ofx => readOfx(text),
@@ -79,6 +87,7 @@ BankFileFormat? detectBankFormat(List<int> bytes) {
       return BankFileFormat.camt052;
     }
   }
+  if (RegExp(r'^!Type:', caseSensitive: false).hasMatch(head)) return BankFileFormat.qif;
   if (head.startsWith('OFXHEADER') ||
       RegExp('<OFX>', caseSensitive: false).hasMatch(text)) {
     return BankFileFormat.ofx;

@@ -25,5 +25,6 @@
   "bankLineKindFee": "Comisión bancaria",
   "bankLineKindReturnedDirectDebit": "Adeudo devuelto",
   "bankFormatCamt052": "Informe de cuenta ISO 20022 (camt.052)",
-  "bankFormatCfonb120": "Extracto bancario francés (CFONB 120)"
+  "bankFormatCfonb120": "Extracto bancario francés (CFONB 120)",
+  "bankFormatQif": "Quicken (QIF)"
 }

@@ -1175,6 +1175,7 @@
   "bankFormatCsv": "Foglio di calcolo (CSV)",
   "bankFormatMt940": "SWIFT MT940",
   "bankFormatOfx": "OFX / QFX",
+  "bankFormatQif": "Quicken (QIF)",
   "bankFormatRead": "Leggi",
   "bankFormatTitle": "Di quale file si tratta?",
   "bankImportAccountPick": "Importarlo in questo conto",

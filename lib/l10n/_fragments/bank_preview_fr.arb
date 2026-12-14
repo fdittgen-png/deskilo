@@ -25,5 +25,6 @@
   "bankLineKindFee": "Frais bancaires",
   "bankLineKindReturnedDirectDebit": "Prélèvement impayé",
   "bankFormatCamt052": "Rapport de compte ISO 20022 (camt.052)",
-  "bankFormatCfonb120": "Relevé bancaire CFONB 120"
+  "bankFormatCfonb120": "Relevé bancaire CFONB 120",
+  "bankFormatQif": "Quicken (QIF)"
 }

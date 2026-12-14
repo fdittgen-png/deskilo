@@ -25,5 +25,6 @@
   "bankLineKindFee": "Commissione bancaria",
   "bankLineKindReturnedDirectDebit": "Addebito insoluto",
   "bankFormatCamt052": "Rendiconto di conto ISO 20022 (camt.052)",
-  "bankFormatCfonb120": "Estratto conto francese (CFONB 120)"
+  "bankFormatCfonb120": "Estratto conto francese (CFONB 120)",
+  "bankFormatQif": "Quicken (QIF)"
 }

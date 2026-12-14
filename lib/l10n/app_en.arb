@@ -3658,6 +3658,10 @@
   "@bankFormatOfx": {
     "description": "#2380 Format: OFX or QFX."
   },
+  "bankFormatQif": "Quicken (QIF)",
+  "@bankFormatQif": {
+    "description": "#5067 Bank import: the Quicken Interchange Format, a product name kept as is in every language."
+  },
   "bankFormatRead": "Read",
   "@bankFormatRead": {
     "description": "#2380 Format dialog and CSV sheet: read the file."

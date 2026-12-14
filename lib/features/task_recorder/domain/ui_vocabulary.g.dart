@@ -9391,6 +9391,7 @@ const Set<String> uiLabelKeys = {
   'bankFormatCsv',
   'bankFormatMt940',
   'bankFormatOfx',
+  'bankFormatQif',
   'bankFormatRead',
   'bankFormatTitle',
   'bankImportAccountPick',

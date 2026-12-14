@@ -4621,6 +4621,12 @@ abstract class AppLocalizations {
   /// **'OFX / QFX'**
   String get bankFormatOfx;
 
+  /// #5067 Bank import: the Quicken Interchange Format, a product name kept as is in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'Quicken (QIF)'**
+  String get bankFormatQif;
+
   /// #2380 Format dialog and CSV sheet: read the file.
   ///
   /// In en, this message translates to:

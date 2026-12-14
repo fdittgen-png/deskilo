@@ -139,5 +139,9 @@
   "bankFormatCfonb120": "French bank statement (CFONB 120)",
   "@bankFormatCfonb120": {
     "description": "#5067 Bank import: a bank file format, as the format choice and the preview name it."
+  },
+  "bankFormatQif": "Quicken (QIF)",
+  "@bankFormatQif": {
+    "description": "#5067 Bank import: the Quicken Interchange Format, a product name kept as is in every language."
   }
 }

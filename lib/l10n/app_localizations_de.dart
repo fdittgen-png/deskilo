@@ -2863,6 +2863,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankFormatOfx => 'OFX / QFX';
 
   @override
+  String get bankFormatQif => 'Quicken (QIF)';
+
+  @override
   String get bankFormatRead => 'Lesen';
 
   @override

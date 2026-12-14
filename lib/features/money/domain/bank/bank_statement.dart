@@ -28,6 +28,9 @@ enum BankFileFormat {
   /// #5067 -- CFONB 120, the French banks' statement of 120-character records (relevé AFB).
   cfonb120,
 
+  /// #5067 -- Quicken Interchange Format: no account or currency of its own, the person's.
+  qif,
+
   /// SWIFT MT940 customer statement.
   mt940,
 

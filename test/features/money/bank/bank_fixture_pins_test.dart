@@ -72,6 +72,12 @@ const Map<String, (String, String, String)> _manifest = {
     'CFONB 120 (relevé de compte AFB), French bank statement record layout',
     _synthetic,
   ),
+  // #5067 -- invented names and amounts in the Quicken Interchange Format, French style (day first, comma radix)
+  'qif_statement.qif': (
+    'a7516eab208dbacfc92beaa99d8c5febc905d6be455f72d149e0e30777f0db7b',
+    'Quicken Interchange Format (QIF)',
+    _synthetic,
+  ),
   // #5067 -- camt053_statement.xml as a BankToCustomerAccountReport: the same entries under the camt.052 root
   'camt052_report.xml': (
     'fd8188fc56bea9d60559901994ae889059c91a3dfbed3fb9fbc8e93664cf6032',
