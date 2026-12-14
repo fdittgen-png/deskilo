@@ -14,6 +14,7 @@ import '../../../../core/navigation/feature_sheets.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/settings/settings.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/help_row.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -82,20 +83,13 @@ class WorkspaceParameterTiles {
   Widget _general(AppLocalizations l10n) =>
                   WorkspaceFormGroup(id: 'general', title: l10n.uxWorkspaceGeneral, icon: Icons.location_on_outlined, initiallyExpanded: true, children: [
                   _withDot(
-                    DropdownButtonFormField<String>(
+                    AppDropdownField<String>(
                       key: const Key('workspaceSettingsCountry'),
-                      isExpanded: true,
-                      initialValue: form.countryCode,
-                      decoration: InputDecoration(
-                        labelText: l10n.workspaceCountryLabel,
-                      ),
+                      label: l10n.workspaceCountryLabel,
+                      value: form.countryCode,
                       items: [
                         for (final country in CountryCatalog.countries)
-                          DropdownMenuItem(
-                            value: country.code,
-                            child: Text(
-                                localizedCountryName(l10n, country.code)),
-                          ),
+                          (country.code, localizedCountryName(l10n, country.code)),
                       ],
                       onChanged: busy ? null : onCountryPicked,
                     ),
@@ -120,25 +114,14 @@ class WorkspaceParameterTiles {
                   // #486 — the workspace's own language: invitations
                   // default to it.
                   _withDot(
-                    DropdownButtonFormField<String>(
+                    AppDropdownField<String>(
                       key: const Key('workspaceSettingsLanguage'),
-                      isExpanded: true,
-                      initialValue: form.defaultLocale,
-                      decoration: InputDecoration(
-                        labelText: l10n.workspaceLanguageLabel,
-                        helperMaxLines: 3,
-                        helperText: l10n.workspaceLanguageHelper,
-                      ),
+                      label: l10n.workspaceLanguageLabel,
+                      helper: l10n.workspaceLanguageHelper,
+                      value: form.defaultLocale,
                       items: [
-                        DropdownMenuItem(
-                          value: '',
-                          child: Text(l10n.workspaceLanguageUnset),
-                        ),
-                        for (final entry in WorkspaceSettingsForm.languages.entries)
-                          DropdownMenuItem(
-                            value: entry.key,
-                            child: Text(entry.value),
-                          ),
+                        ('', l10n.workspaceLanguageUnset),
+                        for (final entry in WorkspaceSettingsForm.languages.entries) (entry.key, entry.value),
                       ],
                       onChanged: busy
                           ? null

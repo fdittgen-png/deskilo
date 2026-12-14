@@ -30,6 +30,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -131,16 +132,11 @@ class _WordingScreenState extends ConsumerState<WordingScreen> {
             // #3947 — the language picker is a target of the kit's size.
             child: ConstrainedBox(
               constraints: const BoxConstraints(minWidth: KitMetrics.minTarget),
-              child: DropdownButton<String>(
+              child: AppCompactDropdown<String>(
                 key: const ValueKey('wording-locale'),
                 value: locale,
-                underline: const SizedBox.shrink(),
                 onChanged: (value) => setState(() => _locale = value),
-                items: [
-                  for (final code in locales)
-                    DropdownMenuItem(
-                        value: code, child: Text(code.toUpperCase())),
-                ],
+                items: [for (final code in locales) (code, code.toUpperCase())],
               ),
             ),
           ),

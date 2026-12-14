@@ -20,6 +20,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/import_public_holidays.dart';
@@ -264,24 +265,16 @@ class _HolidayImportSheetState extends ConsumerState<_HolidayImportSheet> {
               ],
             ),
             if (regions.isNotEmpty)
-              DropdownButtonFormField<String?>(
+              AppDropdownField<String?>(
                 key: const ValueKey('holiday-import-region'),
-                initialValue: _region,
-                decoration: InputDecoration(
-                  labelText: l10n.holidayImportRegion,
-                ),
+                label: l10n.holidayImportRegion,
+                value: _region,
                 items: [
-                  DropdownMenuItem<String?>(
-                    child: Text(
-                      l10n.holidayImportNationwide,
-                    ),
-                  ),
-                  for (final r in regions)
-                    DropdownMenuItem<String?>(
-                      value: r,
-                      child: _regionLabel(r, theme),
-                    ),
+                  (null, l10n.holidayImportNationwide),
+                  for (final r in regions) (r, holidayRegionName(r)),
                 ],
+                // The code under a region whose name is not the code itself.
+                details: (r) => r == null || holidayRegionName(r) == r ? null : r,
                 onChanged: _busy ? null : _setRegion,
               ),
             const SizedBox(height: AppSpacing.sm),
@@ -345,25 +338,6 @@ class _HolidayImportSheetState extends ConsumerState<_HolidayImportSheet> {
 
   /// The region's name, its code beside it as secondary text (#2079); a
   /// code without a name is shown alone.
-  Widget _regionLabel(String code, ThemeData theme) {
-    final name = holidayRegionName(code);
-    return Text.rich(
-      TextSpan(
-        text: name,
-        children: [
-          if (name != code)
-            TextSpan(
-              text: '  $code',
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-        ],
-      ),
-      overflow: TextOverflow.ellipsis,
-    );
-  }
-
   Widget _tile(ImportedHoliday d, AppLocalizations l10n, String locale) {
     final key = _dayKey(d.day);
     final v = _byDay[key];
