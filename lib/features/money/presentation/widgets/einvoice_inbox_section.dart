@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:convert';
 
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/files/file_drop.dart';
 import '../../../../core/files/file_picker.dart';
 import '../../../../core/i18n/fact_line.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -217,8 +217,9 @@ class EInvoiceInboxSection extends ConsumerWidget {
                   title: Text('${d.supplierName} · ${d.number}'),
                   subtitle: Text(
                     factLine(l10n, [
-                      d.issueDate,
-                      '${minorToText(d.grossCents, d.currency)} ${d.currency}',
+                      // #5002 -- the day and the amount as every money page writes them
+                      appFormatOf(context).isoDay(d.issueDate),
+                      appFormatOf(context).moneyIn(d.currency).formatMinor(d.grossCents),
                       _status(context, d),
                       if (d.supplierNumber.isNotEmpty)
                         l10n.eInvoiceInboxSupplierNumber(d.supplierNumber),

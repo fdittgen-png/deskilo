@@ -329,15 +329,26 @@ class AppFormat {
         ClockPref.auto => _autoTime(wall),
       };
 
-  /// #4818 -- the `auto` clock: 12- or 24-hour by the convention of [clockRegion]'s own format locale when one is
-  /// set (a business's country), else of [locale]; written in [locale] either way. An explicit choice never comes here.
-  String _autoTime(DateTime wall) {
+  /// #5002 -- whether times read on a 12-hour clock: the person's choice, else the `auto` convention ([_autoTime]); a
+  /// time picker follows it.
+  bool get twelveHourClock => switch (clock) {
+        ClockPref.h24 => false,
+        ClockPref.h12 => true,
+        ClockPref.auto => _autoTwelveHour(),
+      };
+
+  bool _autoTwelveHour() {
     final region = clockRegion?.toUpperCase();
     final convention = region == null || region.isEmpty
         ? locale
         : kFormatLocales.firstWhere((l) => l.endsWith('_$region'), orElse: () => locale);
-    final twelveHour = (DateFormat.jm(convention).pattern ?? '').contains('a');
-    return twelveHour ? DateFormat('h:mm a', locale).format(wall) : DateFormat.Hm(locale).format(wall);
+    return (DateFormat.jm(convention).pattern ?? '').contains('a');
+  }
+
+  /// #4818 -- the `auto` clock: 12- or 24-hour by the convention of [clockRegion]'s own format locale when one is
+  /// set (a business's country), else of [locale]; written in [locale] either way. An explicit choice never comes here.
+  String _autoTime(DateTime wall) {
+    return _autoTwelveHour() ? DateFormat('h:mm a', locale).format(wall) : DateFormat.Hm(locale).format(wall);
   }
 
   String time(DateTime instant) {
