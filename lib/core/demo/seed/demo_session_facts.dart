@@ -3,7 +3,8 @@
 // What the Demo's sessions (demo_session_seed.dart) say about the rest of the Demo, in no type of the sessions' own:
 // #3636 the dates of its timetable somebody booked, #3641 what a business has set up of its sessions, and #4352 whom
 // Studio Brighton's engagements name -- Dalia the member she is (an employee), Emil the supplier his own studio is (an
-// independent contractor).
+// independent contractor). And the seed's times and counts: when its roster's classes began and how many next free
+// times a refusal names.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 
 import 'demo_session_seed.dart'
@@ -41,3 +42,16 @@ const demoStudioEmilSupplier = Supplier(
   contact: 'Emil Brandt',
   city: 'Hove',
 );
+
+/// The Demo roster's class started this long ago; its first person arrived this much before it.
+const demoRosterUnderWay = Duration(minutes: 30);
+const demoRosterArrivedEarly = Duration(minutes: 5);
+/// The closed class started this long before now: it ended, and its attendance closed, before the class under way
+const demoRosterClosedAgo = Duration(hours: 3);
+
+/// The Friday of the week after [today]'s, whose Yoga Flow class Studio Brighton moves to the Saturday morning.
+DateTime demoStudioMovedFriday(DateTime today) =>
+    DateTime(today.year, today.month, today.day - today.weekday + DateTime.friday + DateTime.daysPerWeek);
+
+/// How many next free times a refusal names (as 1176's session_next_free_times is asked for).
+const demoNextFreeCount = 5;

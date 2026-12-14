@@ -16,16 +16,10 @@ import '../data/demo_sessions.dart' show DemoSessionBooking, demoSessionRefusal;
 import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_names.dart';
 import '../demo_space_ids.dart';
-import 'demo_session_facts.dart' show demoStudioDaliaMemberId, demoStudioEmilSupplier;
+import 'demo_session_facts.dart';
 import 'demo_space_seed.dart' show DemoSpace;
 
 export 'demo_session_facts.dart'; // the booked dates, the setup evidence and whom the engagements name
-
-/// The Demo roster's class started this long ago; its first person arrived this much before it.
-const _rosterUnderWay = Duration(minutes: 30);
-const _rosterArrivedEarly = Duration(minutes: 5);
-/// The closed class started this long before now: it ended, and its attendance closed, before the class under way
-const _rosterClosedAgo = Duration(hours: 3);
 
 /// The rooms of the reference business.
 const demoSessionRooms = <String, List<SessionRoom>>{
@@ -172,14 +166,10 @@ TimetableEntry _studioClass(String service, int weekday, int startMinute, int mi
       validFrom: from,
     );
 
-/// The Friday of the week after [today]'s, whose Yoga Flow class Studio Brighton moves to the Saturday morning.
-DateTime _studioMovedFriday(DateTime today) =>
-    DateTime(today.year, today.month, today.day - today.weekday + DateTime.friday + DateTime.daysPerWeek);
-
 /// What becomes of single dates of the Demo's timetable, by entry: Studio Brighton's Friday class of next week runs on the
 /// Saturday at 10:00.
 Map<String, Map<DateTime, DateChange>> demoSessionDateChanges(DateTime today) {
-  final friday = _studioMovedFriday(today);
+  final friday = demoStudioMovedFriday(today);
   return {
     'demo-studio-$demoStudioYogaFlowId-${DateTime.friday}': {
       friday: DateMoved(date: DateTime(friday.year, friday.month, friday.day + 1), startMinute: 10 * 60),
@@ -270,11 +260,11 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
     capacity: capacity,
     places: places,
   );
-  final under = minute.subtract(_rosterUnderWay);
+  final under = minute.subtract(demoRosterUnderWay);
   return (
     sessions: [
       session('yoga', 'Yoga flow', 'Inès Morel', under, 12, [
-        place('camille', 'Camille Roux', RosterPlaceState.attended, at: under.subtract(_rosterArrivedEarly), via: 'me'),
+        place('camille', 'Camille Roux', RosterPlaceState.attended, at: under.subtract(demoRosterArrivedEarly), via: 'me'),
         place('hugo', 'Hugo Lambert', RosterPlaceState.noShow),
         place('jade', 'Jade Perrin', RosterPlaceState.booked),
       ]),
@@ -285,9 +275,9 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
       session('barre', 'Barre', 'Tom Vidal', minute.add(const Duration(hours: 5)), 8, [
         place('emma', 'Emma Colin', RosterPlaceState.booked),
       ]),
-      session('stretch', 'Stretching', 'Tom Vidal', minute.subtract(_rosterClosedAgo), 8, [
+      session('stretch', 'Stretching', 'Tom Vidal', minute.subtract(demoRosterClosedAgo), 8, [
         place('lea', 'Léa Marchand', RosterPlaceState.noShow),
-        place('max', 'Max Bertin', RosterPlaceState.attended, at: minute.subtract(_rosterClosedAgo)),
+        place('max', 'Max Bertin', RosterPlaceState.attended, at: minute.subtract(demoRosterClosedAgo)),
       ], state: RosterSessionState.completed),
     ],
     mine: {'demo-roster-session-yoga', 'demo-roster-session-pilates'},
@@ -486,12 +476,12 @@ class DemoAppointments implements AppointmentPort {
   List<Map<String, String>> _next(String ws, _Appt s, String? practitionerId, DateTime after) {
     final out = <FreeTime>[];
     final first = demoDateOf(after);
-    for (var d = 0; d <= SettingDefaults.sessionsBookingOpensDays && out.length < _nextCount; d++) {
+    for (var d = 0; d <= SettingDefaults.sessionsBookingOpensDays && out.length < demoNextFreeCount; d++) {
       final day = DateTime(first.year, first.month, first.day + d);
       out.addAll(_onePerStart(_free(ws, s, practitionerId, day)).where((f) => f.startsAt.isAfter(after)));
     }
     return [
-      for (final f in out.take(_nextCount))
+      for (final f in out.take(demoNextFreeCount))
         {'practitioner_id': f.practitionerId, 'starts_at': f.startsAt.toUtc().toIso8601String(),
          'ends_at': f.endsAt.toUtc().toIso8601String()},
     ];
@@ -503,6 +493,3 @@ class DemoAppointments implements AppointmentPort {
 
   static Exception _refused(Map<String, Object> detail) => demoSessionRefusal(DkCode.dko08, jsonEncode(detail));
 }
-
-/// How many next free times a refusal names (as 1176's session_next_free_times is asked for).
-const _nextCount = 5;
