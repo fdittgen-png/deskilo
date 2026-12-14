@@ -268,6 +268,7 @@ class ChoiceMenuButton<T> extends StatelessWidget {
   final ValueChanged<T>? onSelected;
 
   /// The face; null draws [icon] (the platform's ⋮ when that is null too).
+  /// [tooltip] names it; "Show menu" when null.
   final Widget? child;
   final Widget? icon;
   final String? tooltip;
@@ -283,20 +284,20 @@ class ChoiceMenuButton<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final press = enabled ? () => _open(context) : null;
+    // Named as a platform menu button is: its tooltip, else "Show menu".
+    final message =
+        tooltip ?? MaterialLocalizations.of(context).showMenuTooltip;
     final face = child;
     if (face == null) {
       return IconButton(
-        tooltip: tooltip,
+        tooltip: message,
         onPressed: press,
         icon: icon ?? Icon(Icons.adaptive.more),
       );
     }
-    final button = InkWell(onTap: press, child: face);
-    final message = tooltip;
-    return Semantics(
-      button: true,
-      enabled: enabled,
-      child: message == null ? button : Tooltip(message: message, child: button),
+    return Tooltip(
+      message: message,
+      child: InkWell(onTap: press, child: face),
     );
   }
 }
