@@ -310,10 +310,11 @@ begin
   if v_id is not null and not coalesce(p_rotate, false) then
     return v_id;
   end if;
-  -- a replaced key keeps its public row for ever: what it signed stays verifiable
-  update public.counter_journal_keys set retired_at = now() where workspace_id = p_workspace_id and retired_at is null;
-  insert into public.counter_journal_keys (workspace_id, public_key, fingerprint)
-  values (p_workspace_id, p_public_key, encode(extensions.digest(decode(p_public_key, 'base64'), 'sha256'), 'hex'))
+  -- a replaced key keeps its public row for ever: what it signed stays verifiable. The clock, not the transaction's
+  -- start, dates both: a key's rank follows its creation even when two are made in one transaction.
+  update public.counter_journal_keys set retired_at = clock_timestamp() where workspace_id = p_workspace_id and retired_at is null;
+  insert into public.counter_journal_keys (workspace_id, public_key, fingerprint, created_at)
+  values (p_workspace_id, p_public_key, encode(extensions.digest(decode(p_public_key, 'base64'), 'sha256'), 'hex'), clock_timestamp())
   returning id into v_id;
   select id into v_secret from vault.secrets where name = v_name;
   if v_secret is null then

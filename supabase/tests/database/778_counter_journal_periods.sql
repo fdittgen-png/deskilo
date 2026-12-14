@@ -140,6 +140,8 @@ select is((current_setting('t.apr')::jsonb #>> array['body', 'streams', current_
           || '/' || (current_setting('t.apr')::jsonb #>> '{body,streams,business,end,position}')
           || '/' || (current_setting('t.apr')::jsonb #>> '{body,time_zone}'),
   '5/2/Europe/Paris', 'the close freezes each stream''s last position of the period, and the time zone');
+-- the close is signed by the signer's next pass; the archive kept is the one of the signed period
+select pg_temp.sign_all(101);
 select set_config('t.a1', pg_temp.arch(101, current_setting('t.apr'))::text, false);
 select is(pg_temp.shape(current_setting('t.a1')::jsonb), 'B2,B3*,B4,T3,T4,T5',
   'the delayed close''s archive: April''s entries, then the business entry written before the close as proof only, then the close');
@@ -212,7 +214,7 @@ do $d$ begin
   perform pg_temp.sale(104, current_setting('t.t'), 'receipt', 50, '2025-07-01 09:00+02');
   perform pg_temp.sign_all(104);
 end $d$;
-select is(pg_temp.pclose(104, 7401, 'year', '2024'), 'ERR DKL14 {"reason": "months_open", "months": 12}',
+select is(pg_temp.pclose(104, 7401, 'year', '2024'), 'ERR DKL14 {"months": 12, "reason": "months_open"}',
   'a fiscal year waits for each of its twelve months');
 do $d$
 declare m date;

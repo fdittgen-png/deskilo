@@ -472,11 +472,13 @@ Uint8List _rebuilt(
   period: data.period,
   startsAt: data.startsAt,
   publicKey: data.publicKey,
-  keys: data.keys,
-  close: data.close,
-  streams: data.streams,
-  statesBounds: data.statesBounds,
-  kind: data.kind,
+  facts: TillJournalCloseFacts(
+    keys: data.keys,
+    close: data.close,
+    streams: data.streams,
+    statesBounds: data.statesBounds,
+    kind: data.kind,
+  ),
 );
 
 /// An archive as the first format wrote it: one key in the manifest, entries without key ids.

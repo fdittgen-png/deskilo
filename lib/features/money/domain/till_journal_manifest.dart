@@ -126,3 +126,23 @@ class TillJournalKey {
     'retired_at': retiredAt,
   };
 }
+
+/// What a close states about its archive beside the entries: the close itself, the bounds it froze, whether it
+/// states them, its kind, and every public key of the business.
+class TillJournalCloseFacts {
+  const TillJournalCloseFacts({
+    this.close,
+    this.streams = const {},
+    this.statesBounds = false,
+    this.kind = '',
+    this.keys = const [],
+  });
+
+  final TillJournalCloseRef? close;
+  final Map<String, TillJournalBounds> streams;
+  final bool statesBounds;
+
+  /// `month_close` or `year_close`; empty in an archive of the first format.
+  final String kind;
+  final List<TillJournalKey> keys;
+}

@@ -66,7 +66,7 @@ class SupabaseTillJournal implements TillJournalPort {
           .from('counter_journal_keys')
           .select('id, fingerprint')
           .eq('workspace_id', workspaceId)
-          .order('id'),
+          .order('id', ascending: true),
     );
     return {for (final row in rows) JsonReader.of(row, context: 'counter_journal_keys').string('fingerprint')};
   }

@@ -84,12 +84,11 @@ TillJournalKey? tillJournalKeyOf(
 TillJournalEvidence judgeTillJournalEvidence({
   required bool structureHolds,
   required List<TillJournalEntry> entries,
-  required List<TillJournalKey> keys,
   required String period,
-  required TillJournalCloseRef? close,
-  required Map<String, TillJournalBounds> streams,
+  required TillJournalCloseFacts facts,
   Set<String> trustedFingerprints = const {},
 }) {
+  final TillJournalCloseFacts(:keys, :close, :streams) = facts;
   final faults = <TillJournalEvidenceFault>{
     if (!structureHolds) TillJournalEvidenceFault.structure,
   };

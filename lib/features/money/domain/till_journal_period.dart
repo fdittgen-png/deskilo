@@ -166,11 +166,13 @@ class TillJournalArchiveData {
     period: period,
     startsAt: startsAt,
     publicKey: publicKey,
-    keys: keys,
-    close: close,
-    streams: streams,
-    statesBounds: statesBounds,
-    kind: kind,
+    facts: TillJournalCloseFacts(
+      keys: keys,
+      close: close,
+      streams: streams,
+      statesBounds: statesBounds,
+      kind: kind,
+    ),
   );
 }
 

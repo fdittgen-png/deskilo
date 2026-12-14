@@ -35,19 +35,16 @@ String tillJournalLines(List<TillJournalEntry> entries) =>
     entries.map((e) => '${jsonEncode(e.toJson())}\n').join();
 
 /// The archive of [entries]. [startsAt] names, per stream, the entry the period continues from (absent: the stream
-/// starts at its genesis); [streams] the bounds the close froze, [close] the close it ends with, [keys] every public
-/// key of the business. [period] is the close's label (`2026-11`, `2026`).
+/// starts at its genesis); [facts] what the close states beside them (its bounds, itself, every public key of the
+/// business). [period] is the close's label (`2026-11`, `2026`).
 Uint8List buildTillJournalArchive({
   required List<TillJournalEntry> entries,
   required String period,
   Map<String, TillJournalPoint> startsAt = const {},
   String publicKey = '',
-  List<TillJournalKey> keys = const [],
-  TillJournalCloseRef? close,
-  Map<String, TillJournalBounds> streams = const {},
-  bool statesBounds = false,
-  String kind = '',
+  TillJournalCloseFacts facts = const TillJournalCloseFacts(),
 }) {
+  final TillJournalCloseFacts(:keys, :close, :streams, :statesBounds, :kind) = facts;
   final journal = utf8.encode(tillJournalLines(entries));
   final named = <String>{for (final e in entries) e.stream}.toList()..sort();
   final manifest = <String, Object?>{
@@ -193,10 +190,12 @@ TillJournalArchiveCheck verifyTillJournalArchive(List<int> bytes, {Set<String> t
     evidence: judgeTillJournalEvidence(
       structureHolds: faults.isEmpty && findings.isEmpty,
       entries: entries,
-      keys: keys,
       period: manifest.stringOr('period'),
-      close: TillJournalCloseRef.fromJson(manifest.raw('close')),
-      streams: tillJournalBoundsOf(manifest.objectOrEmpty('streams')),
+      facts: TillJournalCloseFacts(
+        keys: keys,
+        close: TillJournalCloseRef.fromJson(manifest.raw('close')),
+        streams: tillJournalBoundsOf(manifest.objectOrEmpty('streams')),
+      ),
       trustedFingerprints: trustedFingerprints,
     ),
   );
