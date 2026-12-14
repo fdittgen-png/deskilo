@@ -146,7 +146,7 @@ begin
     E'''expected_minor'', new.expected_minor, ''difference_minor'', new.difference_minor));',
     E'''expected_minor'', new.expected_minor, ''difference_minor'', new.difference_minor)\n                           || case when new.closed_with_unsent then jsonb_strip_nulls(jsonb_build_object(''closed_with_unsent'', true,\n                                ''unsent_count'', new.unsent_count, ''unsent_minor'', new.unsent_minor)) else ''{}''::jsonb end);');
   if v_new is null then
-    raise exception '1178: counter_journal_on_event till_closed anchor not found' using errcode = 'P0001';
+    raise exception '1177: counter_journal_on_event till_closed anchor not found' using errcode = 'P0001';
   end if;
   execute v_new;
 end
@@ -160,7 +160,7 @@ begin
     E'''unresolved_card_minor'', s.unresolved_card_minor::text) order by s.closed_at)',
     E'''unresolved_card_minor'', s.unresolved_card_minor::text)\n        || case when s.closed_with_unsent then jsonb_build_object(''closed_with_unsent'', true,\n             ''unsent_count'', s.unsent_count::text, ''unsent_minor'', s.unsent_minor::text) else ''{}''::jsonb end order by s.closed_at)');
   if v_new is null then
-    raise exception '1178: counter_day_close_v1 sessions anchor not found' using errcode = 'P0001';
+    raise exception '1177: counter_day_close_v1 sessions anchor not found' using errcode = 'P0001';
   end if;
   execute v_new;
 end
@@ -168,4 +168,4 @@ $patch$;
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1178);
+select public.set_deskilo_schema_version(1177);

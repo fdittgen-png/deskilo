@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4961 (1178): a manager closes a drawer while a device still holds offline sales of the session it has not sent. The close
+-- #4961 (1177): a manager closes a drawer while a device still holds offline sales of the session it has not sent. The close
 -- records it, with the number of sales and their cash or neither when the device could not read its store; a cashier cannot;
 -- the shape is refused when half given; the till journal's till_closed line and the day close's session rows carry it, and
 -- an ordinary close carries nothing new. Rolled back.
