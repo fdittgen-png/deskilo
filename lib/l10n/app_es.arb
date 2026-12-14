@@ -22659,6 +22659,8 @@
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Las sesiones se crean con 1 semana de antelación} other{Las sesiones se crean con {weeks} semanas de antelación}}",
   "sessionTimetableWeeksLabel": "Semanas de antelación",
   "sessionTimetableWeeksRange": "De {min} a {max} semanas.",
+  "settingChoiceStockRepeatedScanAddOne": "Añadir uno más",
+  "settingChoiceStockRepeatedScanAskQuantity": "Preguntar la cantidad",
   "settingCouldNotSave": "No se pudo guardar el ajuste",
   "@settingCouldNotSave": {
     "description": "#2484 settings: Snackbar."

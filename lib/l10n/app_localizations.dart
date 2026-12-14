@@ -62373,6 +62373,18 @@ abstract class AppLocalizations {
   /// **'From {min} to {max} weeks.'**
   String sessionTimetableWeeksRange(String min, String max);
 
+  /// #5061 stock settings: the choice of a code scanned again that adds one more to the line.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one more'**
+  String get settingChoiceStockRepeatedScanAddOne;
+
+  /// #5061 stock settings: the choice of a code scanned again that asks the quantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the quantity'**
+  String get settingChoiceStockRepeatedScanAskQuantity;
+
   /// #2484 settings: Snackbar.
   ///
   /// In en, this message translates to:

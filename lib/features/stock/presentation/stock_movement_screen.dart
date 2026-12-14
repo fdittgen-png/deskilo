@@ -101,7 +101,7 @@ class _Detail extends ConsumerWidget {
       children: [
         row('item', l10n.expenseSupplyItem, m.itemLabel),
         row('from', l10n.planFromLabel, addresses[m.fromLocationId] ?? m.fromLocationCode),
-        row('to', l10n.planToLabel, addresses[m.toLocationId] ?? m.toLocationCode),
+        row('to', l10n.planToLabel, stockMovementTo(l10n, m, addresses)),
         row(
           'lot',
           l10n.stockLotTitle,

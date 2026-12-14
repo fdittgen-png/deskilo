@@ -235,7 +235,7 @@ class _MovementsList extends ConsumerWidget {
     final fmt = appFormatOf(context);
     final day = fmt.dates(DateShape.numeric);
     String route(StockMovementRow m) =>
-        '${addresses[m.fromLocationId] ?? m.fromLocationCode} → ${addresses[m.toLocationId] ?? m.toLocationCode}';
+        '${addresses[m.fromLocationId] ?? m.fromLocationCode} → ${stockMovementTo(l10n, m, addresses)}';
     String when(StockMovementRow m) => day.format(stockDayOf(ref, m.occurredAt));
     // a loss says why it was one
     String cause(StockMovementRow m) => m.lossCause == null ? '' : stockLossCauseText(l10n, m.lossCause!);

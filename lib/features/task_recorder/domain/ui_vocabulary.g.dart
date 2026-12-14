@@ -17440,6 +17440,8 @@ const Set<String> uiLabelKeys = {
   'sessionTimetableUntilBeforeFrom',
   'sessionTimetableWeekday',
   'sessionTimetableWeeksLabel',
+  'settingChoiceStockRepeatedScanAddOne',
+  'settingChoiceStockRepeatedScanAskQuantity',
   'settingCouldNotSave',
   'settingEdit',
   'settingGroupBilling',

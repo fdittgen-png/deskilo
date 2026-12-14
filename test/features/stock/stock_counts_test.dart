@@ -244,6 +244,18 @@ void main() {
         expect(find.byKey(const ValueKey('stock-count-observed')), findsOneWidget);
         expect(w.reversals.counts('ws-1'), completion(isEmpty));
       });
+
+      testWidgets('#5061: the counted field names no empty unit before an item is chosen, and the item\'s unit after', (tester) async {
+        final w = _World();
+        await _open(tester, w, size);
+        await tester.tap(find.byKey(const ValueKey('stock-count-open')));
+        await _settle(tester);
+        expect(find.text(_en.stockCycleLineCounted), findsOneWidget);
+        expect(find.text(_en.stockCountsObserved('')), findsNothing);
+        await _choose(tester, 'stock-move-item', 'Coffee beans');
+        final unit = DemoStockLedger.items.firstWhere((i) => i.id == 'demo-item-beans').unit;
+        expect(find.text(_en.stockCountsObserved(unit)), findsOneWidget);
+      });
     });
   }
 
