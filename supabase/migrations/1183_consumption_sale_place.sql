@@ -10,7 +10,7 @@
 -- it; a place that is not one to sell from refuses the confirmation as an invoice is refused (DKI01 stock_sale_place).
 -- Decision recorded on #4904: no setting of its own, the invoice's place is the bill's.
 
--- restates 0747: 6 of 84 lines change (against the replayed snapshot, which carries every patch since 0747)
+-- restates 0747: 6 of 89 lines change (against the replayed snapshot, which carries every patch since 0747)
 create or replace function public.apply_stock_on_confirm()
  returns trigger
  language plpgsql
@@ -100,5 +100,8 @@ begin
   return new;
 end;
 $function$;
+
+-- a trigger function: no client calls it (as 0747)
+revoke execute on function public.apply_stock_on_confirm() from public, anon;
 
 select public.set_deskilo_schema_version(1183);
