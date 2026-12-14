@@ -349,7 +349,7 @@ typedef _Free = ({FreeTime time, int rank, List<String?> rooms});
 /// What an appointment of the Demo occupies: its practitioner, its room (none online) and its range, buffers included.
 typedef _Held = ({String sessionId, String practitionerId, String? room, DateTime from, DateTime to});
 
-/// #3637 -- the Demo's appointments, as 1176 and 1187 keep them: a service's free times are the hours of each practitioner
+/// #3637 -- the Demo's appointments, as 1176 and 1186 keep them: a service's free times are the hours of each practitioner
 /// who gives it (by name, then id) less what their appointments occupy, buffers included, on the service's step, with a
 /// room of its kind free, inside the booking window; one per start for anyone. Booking one makes a session of one and
 /// the booking in it, held while a deposit is paid; a time no longer free is refused with the next free times.

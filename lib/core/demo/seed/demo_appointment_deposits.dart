@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3637 -- the deposit of the Demo's appointments, as 1187 keeps it: a service's share of its price (its own, else the
+// #3637 -- the deposit of the Demo's appointments, as 1186 keeps it: a service's share of its price (its own, else the
 // business's), invoiced only where the business's country invoices a deposit (its tax reference says so), refused
 // before anything is written otherwise; refused too when the hold would outlast the free cancellation or the person
 // already holds as many unpaid deposits as the business allows. Booked, the time is held for the hold's length and the
