@@ -4,6 +4,10 @@
 // card -- its time span, the class, who gives it and where, its places -- that opens its sheet; each day ends with Add,
 // which opens the sheet on that day after its last class. From [_fullWidth] the seven days share the room;
 // below it the board scrolls sideways with columns of [_columnWidth]. The retired classes follow the board.
+//
+// #4803 -- Add on an empty day starts the class when the business's working day starts (its working hours), not at a
+// fixed hour. #4951 -- each card's Retire (or Bring back) names its class to a screen reader: the class, its day and
+// time, its teacher and room; the corner keeps its icon and short tooltip.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,15 +19,13 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/form_kit.dart';
 import '../domain/session_timetable.dart';
 import 'session_timetable_editor.dart';
+import 'session_timetable_fields.dart' show timetableDayStart;
 
 /// The room from which the seven days share the width rather than scroll.
 const double _fullWidth = 960;
 
 /// A day's column where the board scrolls sideways.
 const double _columnWidth = 168;
-
-/// The hour a new class of an empty day starts at.
-const int _firstClassMinute = 9 * 60;
 
 /// The names the board shows: the classes, the teachers and the rooms, by id.
 typedef TimetableNames = ({Map<String, String> services, Map<String, String> practitioners, Map<String, String> rooms});
@@ -130,9 +132,9 @@ class _DayColumn extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    // a new class of the day starts when its last one ends
-    final next = entries.isEmpty
-        ? _firstClassMinute
+    // a new class of the day starts when its last one ends, on an empty day when the working day starts (read on the tap)
+    int next() => entries.isEmpty
+        ? timetableDayStart(ref)
         : entries.map((e) => e.startMinute + e.durationMinutes).reduce((a, b) => a > b ? a : b);
     return DecoratedBox(
       key: ValueKey('session-timetable-column-$weekday'),
@@ -169,7 +171,7 @@ class _DayColumn extends ConsumerWidget {
                 ref,
                 workspaceId,
                 null,
-                at: (weekday: weekday, startMinute: next % (24 * 60)),
+                at: (weekday: weekday, startMinute: next() % (24 * 60)),
               ),
               icon: const Icon(Icons.add),
               label: Text(l10n.sessionTimetableAddShort, semanticsLabel: l10n.sessionTimetableAddOn(name)),
@@ -207,8 +209,13 @@ class TimetableClassCard extends ConsumerWidget {
     String clock(int minute) => format.wallTime(DateTime(2000, 1, 1, 0, minute));
     final e = entry;
     final span = '${clock(e.startMinute)} – ${clock(e.startMinute + e.durationMinutes)}';
-    final day = showDay ? '${weekdayHeaders(appFormatOf(context))[(e.weekday - weekStartOf(appFormatOf(context)) + 7) % 7].full} · ' : '';
+    final weekday = weekdayHeaders(appFormatOf(context))[(e.weekday - weekStartOf(appFormatOf(context)) + 7) % 7].full;
+    final day = showDay ? '$weekday · ' : '';
     final who = [names.practitioners[e.practitionerId] ?? '', ?names.rooms[e.roomId]].join(' · ');
+    final act = e.retired ? l10n.sessionRestore : l10n.sessionRetire;
+    final spoken = [names.services[e.serviceId] ?? '', weekday, span, ?names.practitioners[e.practitionerId], ?names.rooms[e.roomId]]
+        .where((part) => part.isNotEmpty)
+        .join(', ');
     return Card(
       key: ValueKey('session-timetable-entry-${e.id}'),
       margin: EdgeInsets.zero,
@@ -250,12 +257,20 @@ class TimetableClassCard extends ConsumerWidget {
                 Row(
                   children: [
                     Expanded(child: Text(l10n.sessionTimetablePlaces(e.capacity), style: theme.textTheme.bodySmall)),
-                    IconButton(
-                      key: ValueKey('session-timetable-retire-${e.id}'),
-                      tooltip: e.retired ? l10n.sessionRestore : l10n.sessionRetire,
-                      icon: Icon(e.retired ? Icons.unarchive_outlined : Icons.archive_outlined, size: 20),
-                      onPressed: () =>
-                          TimetableEditor.setRetired(context, ref, workspaceId, e, retired: !e.retired),
+                    // the short word shown on hover; the class it acts on said to a screen reader
+                    Tooltip(
+                      message: act,
+                      excludeFromSemantics: true,
+                      child: IconButton(
+                        key: ValueKey('session-timetable-retire-${e.id}'),
+                        icon: Icon(
+                          e.retired ? Icons.unarchive_outlined : Icons.archive_outlined,
+                          size: 20,
+                          semanticLabel: l10n.sessionActOn(act, spoken),
+                        ),
+                        onPressed: () =>
+                            TimetableEditor.setRetired(context, ref, workspaceId, e, retired: !e.retired),
+                      ),
                     ),
                   ],
                 ),

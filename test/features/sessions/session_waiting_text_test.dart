@@ -2,7 +2,7 @@
 //
 // #4804 -- where a person stands on a class's waiting list, as the booking page says it: their number when it is known,
 // and never "number 0" when it is not, on the page and as they join the list.
-import 'package:deskilo/features/sessions/presentation/session_booking_screen.dart';
+import 'package:deskilo/features/sessions/presentation/session_booking_act.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
 

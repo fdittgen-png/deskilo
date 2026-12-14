@@ -3,6 +3,9 @@
 // #3632 (studio S3) -- Classes: the next two weeks with their places; a place is booked, a full class's waiting list is
 // joined, a booking is cancelled in time, a late cancellation is asked first, a refusal is said in words, and the page
 // fits a phone.
+//
+// #4816 -- the places stay counted once booked, and a cancellation is confirmed first. #4951 -- each act names its class
+// to a screen reader, and the keyboard stays on the class once it acted.
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
@@ -13,7 +16,9 @@ import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:flutter/gestures.dart' show kSecondaryMouseButton;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -64,7 +69,7 @@ void main() {
       await _tap(tester, _key('session-book-demo-session-pilates-6'));
       // the tile says it (the notice waits behind the booking's)
       // #4689 -- a card on a phone, the places column of the table at a wider window
-      final where = size.width < 600 ? _key('session-demo-session-pilates-6') : _key('session-places-demo-session-pilates-6');
+      final where = size.width < 600 ? _key('session-demo-session-pilates-6') : _key('session-mine-demo-session-pilates-6');
       expect(find.descendant(of: where, matching: find.textContaining('On the waiting list, number'), matchRoot: true), findsOneWidget);
       expect(_key('session-cancel-demo-session-pilates-6'), findsOneWidget);
       final all = await book.upcoming('ws-1', from: kTestNow, to: kTestNow.add(const Duration(days: 14)));
@@ -117,7 +122,77 @@ void main() {
     await _pump(tester);
     // yoga-2 is booked for every Demo person; it starts in two days, so it is cancelled in time
     await _tap(tester, _key('session-cancel-demo-session-yoga-2'));
+    // #4816 -- asked first, with the class it frees
+    expect(find.text('Cancel this booking?'), findsOneWidget);
+    expect(find.textContaining('Yoga flow, '), findsWidgets);
+    await tester.tap(_key('session-cancel-keep'));
+    await tester.pumpAndSettle();
+    expect(_key('session-cancel-demo-session-yoga-2'), findsOneWidget, reason: 'keeping the place cancels nothing');
+    await _tap(tester, _key('session-cancel-demo-session-yoga-2'));
+    await tester.tap(_key('session-cancel-confirm'));
+    await tester.pumpAndSettle();
     expect(find.text('Cancelled in time.'), findsOneWidget);
+  });
+
+  // #4816 -- the places column keeps its count once the person booked; their place is a line of its own
+  testWidgets('at the desk a booked class still says how many places it has left', (tester) async {
+    final book = await _pump(tester, size: const Size(1440, 900));
+    await _tap(tester, _key('session-book-demo-session-yoga-3'));
+    final yoga = (await book.upcoming('ws-1', from: kTestNow, to: kTestNow.add(const Duration(days: 14))))
+        .firstWhere((s) => s.id == 'demo-session-yoga-3');
+    expect(tester.widget<Text>(_key('session-places-demo-session-yoga-3')).data, '${yoga.placesLeft} places left');
+    expect(tester.widget<Text>(_key('session-mine-demo-session-yoga-3')).data, 'You have a place');
+    final act = tester.getSize(_key('session-cancel-demo-session-yoga-3'));
+    expect(act.height, lessThan(56), reason: 'the act\'s word stays on one line');
+    expect(tester.takeException(), isNull);
+  });
+
+  // #4951 -- every act names its own class: the same class on other days, and two classes at one time, apart
+  for (final size in const [Size(1440, 900), Size(390, 844)]) {
+    testWidgets('at ${size.width.toInt()}: each act names its class to a screen reader', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await _pump(tester, size: size);
+      final labels = [
+        for (final e in find.byWidgetPredicate((w) => w is ButtonStyleButton && '${w.key}'.contains('session-')).evaluate())
+          tester.getSemantics(find.byWidget(e.widget)).label,
+      ];
+      expect(labels, isNotEmpty);
+      expect(labels.toSet(), hasLength(labels.length), reason: 'no two acts say the same: $labels');
+      expect(labels.where((l) => !RegExp(r'^[^:]+: [^,]+, .+, .+').hasMatch(l)), isEmpty,
+          reason: 'each says its word, then the class, its day and its time: $labels');
+      expect(labels.where((l) => l == 'Book' || l == 'Cancel booking'), isEmpty, reason: 'no act without its class');
+      expect(find.text('Book'), findsWidgets, reason: 'the button keeps its short word');
+      semantics.dispose();
+    });
+  }
+
+  testWidgets('on a phone a class booked from the keyboard keeps the focus on its act', (tester) async {
+    await _pump(tester, size: const Size(390, 844));
+    final list = find.byWidgetPredicate((w) => w is Scrollable && axisDirectionToAxis(w.axisDirection) == Axis.vertical).last;
+    await tester.scrollUntilVisible(_key('session-book-demo-session-yoga-3'), 200, scrollable: list);
+    tester.widget<ButtonStyleButton>(_key('session-book-demo-session-yoga-3')).focusNode!.requestFocus();
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.text('Your place is booked.'), findsOneWidget, reason: 'the key booked it');
+    expect(tester.widget<ButtonStyleButton>(_key('session-cancel-demo-session-yoga-3')).focusNode!.hasFocus, isTrue);
+  });
+
+  // #4951 -- at the desk a row takes no focus of its own (#3891): its act is in the row's menu, and runs on that class
+  testWidgets('at the desk the row\'s menu books that class, after the classes were narrowed', (tester) async {
+    final book = await _pump(tester, size: const Size(1440, 900));
+    await tester.ensureVisible(_key('records-chip-service-demo-service-pilates'));
+    await tester.pump();
+    await tester.tap(_key('records-chip-service-demo-service-pilates'));
+    await tester.pumpAndSettle();
+    await tester.tap(_key('records-row-demo-session-pilates-2'), buttons: kSecondaryMouseButton);
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: _key('records-action-book'), matching: find.text('Join the waiting list')), findsOneWidget);
+    await tester.tap(_key('records-action-book'));
+    await tester.pumpAndSettle();
+    final me = ProviderScope.containerOf(tester.element(find.byType(Scaffold).last)).read(myMemberProvider).value!.id;
+    final mine = await book.bookingsOf('ws-1', me);
+    expect(mine.where((b) => b.sessionId == 'demo-session-pilates-2' && b.state == SessionBookingState.waiting), hasLength(1));
   });
 
   testWidgets('a late cancellation asks first, and keeping the place cancels nothing', (tester) async {
