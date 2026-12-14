@@ -12,6 +12,7 @@ import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_operations.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/presentation/stock_loss_text.dart';
+import 'package:deskilo/features/stock/presentation/stock_place_text.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -109,6 +110,13 @@ void main() {
     expect([old.lossCause, old.lossNote], [null, null], reason: 'a loss recorded without a cause has none: nothing is guessed');
     final received = StockMovementRow.fromJson(_row(reason: 'receipt')..remove('loss_cause')..remove('loss_note'));
     expect(received.lossCause, isNull, reason: 'an answer of a server that does not know the cause yet');
+  });
+
+  test('#5061: goods the business used say so where they went; a loss names its place', () {
+    const words = {'p-9': 'Loss'};
+    expect(stockMovementTo(_en, StockMovementRow.fromJson(_row(reason: 'consumption')), words), _en.stockTakeOutUsed);
+    expect(stockMovementTo(_en, StockMovementRow.fromJson(_row()), words), 'Loss');
+    expect(stockMovementTo(_en, StockMovementRow.fromJson(_row()), const {}), 'LOSS', reason: 'a place the lists do not know is its code');
   });
 
   test('every cause has its words; one this app does not know is shown as it came', () {

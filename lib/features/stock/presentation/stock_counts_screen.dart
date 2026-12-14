@@ -399,7 +399,11 @@ class _CountDraft {
         key: const ValueKey('stock-count-observed'),
         controller: fields['observed'],
         fieldKey: 'observed',
-        label: l10n.stockCountsObserved(chosen?.unit ?? ''),
+        // #5061 -- the unit is named once an item is chosen
+        label: switch (chosen) {
+          final c? => l10n.stockCountsObserved(c.unit),
+          null => l10n.stockCycleLineCounted,
+        },
       ),
       if (reasons.isNotEmpty) ...[
         const FormGap(),

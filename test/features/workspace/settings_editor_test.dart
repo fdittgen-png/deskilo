@@ -121,6 +121,30 @@ final _seats = SettingDefinition(
   editPermission: 'workspaceSettings',
 );
 
+final _en = AppLocalizationsEn();
+
+final _scan = SettingDefinition(
+  key: 'stock.repeated_scan',
+  type: SettingType.choice,
+  defaultValue: 'add_one',
+  choices: ['add_one', 'ask_quantity'],
+  group: 'business',
+  scopes: {SettingScope.workspace},
+  editPermission: 'workspaceSettings',
+);
+
+final _highValue = SettingDefinition(
+  key: 'stock.cycle_count_high_value_minor',
+  type: SettingType.integer,
+  defaultValue: 50000,
+  min: 1,
+  max: 100000000,
+  unit: 'currency units',
+  group: 'business',
+  scopes: {SettingScope.workspace},
+  editPermission: 'workspaceSettings',
+);
+
 /// A task opening: a few bounded frames, never an open-ended settle (#4660).
 Future<void> _frames(WidgetTester tester) async {
   for (var i = 0; i < 10; i++) {
@@ -189,6 +213,43 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('setting-save')));
     await tester.pump(const Duration(seconds: 1));
     expect(store.writes.last.value, 'firm');
+  });
+
+  // #5061 -- a choice by its name, never its code; one this app does not name stays as it is stored
+  testWidgets('a choice is shown and offered by its name, and saved by its code', (tester) async {
+    final store = await _pump(tester, defs: [_scan, _mode]);
+    expect(find.text('Now: ${_en.settingChoiceStockRepeatedScanAddOne}'), findsOneWidget);
+    expect(find.textContaining('add_one'), findsNothing);
+    expect(find.text('Now: soft'), findsOneWidget, reason: 'a choice this app does not name');
+    await tester.tap(find.byKey(const ValueKey('setting-edit-stock.repeated_scan')));
+    await _frames(tester);
+    await tester.tap(find.byKey(const ValueKey('setting-value')));
+    await _frames(tester);
+    expect(find.text('ask_quantity'), findsNothing);
+    await tester.tap(find.text(_en.settingChoiceStockRepeatedScanAskQuantity).last);
+    await _frames(tester);
+    await tester.tap(find.byKey(const ValueKey('setting-save')));
+    await _frames(tester);
+    expect(store.writes.single.value, 'ask_quantity');
+    expect(find.text('Now: ${_en.settingChoiceStockRepeatedScanAskQuantity}'), findsOneWidget);
+  });
+
+  // #5061 -- an amount kept in minor units reads as money in the business's currency, its bounds too
+  testWidgets('an amount in minor units is shown as money, and typed as before', (tester) async {
+    final store = await _pump(tester, defs: [_highValue]);
+    expect(find.text('Now: €500.00'), findsOneWidget);
+    expect(find.textContaining('Between €0.01 and €1,000,000.00'), findsOneWidget);
+    expect(find.textContaining(_en.settingUnitCurrencyUnits), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('setting-edit-stock.cycle_count_high_value_minor')));
+    await _frames(tester);
+    expect(find.textContaining('€500.00'), findsWidgets, reason: 'the typed figure is said as money');
+    await tester.enterText(find.byKey(const ValueKey('setting-value')), '1250');
+    await _frames(tester);
+    expect(find.textContaining('€12.50'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('setting-save')));
+    await _frames(tester);
+    expect(store.writes.single.value, 1250, reason: 'the stored value is still in minor units');
+    expect(find.text('Now: €12.50'), findsOneWidget);
   });
 
   testWidgets('the history lists the versions, the closed one included', (tester) async {

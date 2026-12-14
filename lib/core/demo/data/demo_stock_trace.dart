@@ -198,7 +198,8 @@ class DemoStockTrace implements StockTraceReader {
       cutoff: now,
       calculatedAt: _orders.now(),
       currency: _currency,
-      movementsCounted: rows.length,
+      // #5061 -- the movements recorded up to the cutoff, as the server counts them (stock_valuation_v1), not the balances
+      movementsCounted: _ledger.movements.where((m) => !m.occurredAt.isAfter(now)).length,
       knownTotalMinor: total.toInt(),
       lines: lines,
       linesTruncated: false,
