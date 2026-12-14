@@ -50,7 +50,7 @@ class BankImportPreview {
 /// The preview of [statement] for a business whose active [accounts] it may land on, whose earlier statements'
 /// movements of the matched account are [earlier], and whose [open] invoices a movement may settle within
 /// [windowDays].
-BankImportPreview previewBankImport(
+BankImportPreview _previewBankImport(
   BankStatement statement, {
   required List<BankAccount> accounts,
   required List<StoredBankLine> earlier,
@@ -166,7 +166,7 @@ class BankImportPreviewCommands {
         earlier.addAll(await _statements.fetchLines(s.id));
       }
     }
-    return previewBankImport(
+    return _previewBankImport(
       statement,
       accounts: accounts,
       earlier: earlier,

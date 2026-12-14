@@ -34,12 +34,11 @@ String _kindLabel(AppLocalizations l10n, BankLineKind kind) =>
 /// The preview of [preview] as a form sheet: [onImport] imports into the chosen target and answers null when done or
 /// the sentence of its refusal; [accounts] are the business's active accounts a file without a known one may go to.
 AppFormSheet bankImportPreviewSheet(
-  BuildContext context, {
+  AppLocalizations l10n, {
   required BankImportPreview preview,
   required List<BankAccount> accounts,
   required Future<String?> Function(BankImportTarget target) onImport,
 }) {
-  final l10n = context.l10n;
   BankImportTarget target = switch (preview.account) {
     final a? => ExistingBankAccount(a),
     null => const NewBankAccount(),

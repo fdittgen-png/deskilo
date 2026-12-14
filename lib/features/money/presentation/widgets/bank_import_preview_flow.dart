@@ -41,16 +41,28 @@ class BankImportPreviewFlow {
     final settings = _ref.read(bankImportSettingsProvider);
     final BankStatement statement;
     try {
-      statement = fitBankStatement(parseBankFile(bytes, format: format, limits: settings.limits));
+      statement = fitBankStatement(
+        parseBankFile(bytes, format: format, limits: settings.limits),
+      );
     } on BankFileException catch (e, st) {
-      TraceLogger.instance.warn('money', 'bank file refused: $e', error: e, stackTrace: st);
-      AppSnack.error(context, bankFileRefusal(l10n, e, format: format, maxLines: settings.maxLines));
+      TraceLogger.instance.warn(
+        'money',
+        'bank file refused: $e',
+        error: e,
+        stackTrace: st,
+      );
+      AppSnack.error(
+        context,
+        bankFileRefusal(l10n, e, format: format, maxLines: settings.maxLines),
+      );
       return;
     }
     final BankImportPreview preview;
     final List<BankAccount> active;
     try {
-      final accounts = await _ref.read(bankAccountsProvider(workspaceId).future);
+      final accounts = await _ref.read(
+        bankAccountsProvider(workspaceId).future,
+      );
       active = [
         for (final a in accounts)
           if (!a.archived) a,
@@ -61,11 +73,20 @@ class BankImportPreviewFlow {
             workspaceId,
             statement,
             accounts: active,
-            open: openInvoices(await _ref.read(invoicesProvider.future), await _ref.read(invoiceMatchesProvider.future)),
+            open: openInvoices(
+              await _ref.read(invoicesProvider.future),
+              await _ref.read(invoiceMatchesProvider.future),
+            ),
             windowDays: settings.matchWindowDays,
           );
     } on Object catch (e, st) {
-      TraceLogger.instance.log(TraceLevel.info, 'money', 'the bank import preview could not be read', error: e, stackTrace: st);
+      TraceLogger.instance.log(
+        TraceLevel.info,
+        'money',
+        'the bank import preview could not be read',
+        error: e,
+        stackTrace: st,
+      );
       if (context.mounted) AppSnack.error(context, l10n.bankImportFailed);
       return;
     }
@@ -74,11 +95,16 @@ class BankImportPreviewFlow {
     final imported = await showScopedFormSheet(
       context,
       (sheetRef) => bankImportPreviewSheet(
-        context,
+        l10n,
         preview: preview,
         accounts: active,
         onImport: (target) async {
-          final result = await _import(sheetRef, l10n, statement, target, bytes: bytes, fileName: fileName, format: format);
+          final result = await _import(sheetRef, l10n, (
+            statement: statement,
+            bytes: bytes,
+            fileName: fileName,
+            format: format,
+          ), target);
           done = result.done;
           return result.refusal;
         },
@@ -88,28 +114,40 @@ class BankImportPreviewFlow {
       ..invalidate(bankStatementsProvider(workspaceId))
       ..invalidate(unattachedBankNamesProvider(workspaceId))
       ..invalidate(bankAccountsProvider(workspaceId));
-    if (imported && done != null && context.mounted) AppSnack.success(context, done!);
+    if (imported && done != null && context.mounted) {
+      AppSnack.success(context, done!);
+    }
   }
 
   /// Imports the file into [target]: what to say when done, or the sentence of its refusal.
   Future<({String? done, String? refusal})> _import(
     WidgetRef ref,
     AppLocalizations l10n,
-    BankStatement statement,
-    BankImportTarget target, {
-    required List<int> bytes,
-    required String fileName,
-    required BankFileFormat format,
-  }) async {
+    _Upload upload,
+    BankImportTarget target,
+  ) async {
+    final (:statement, :bytes, :fileName, :format) = upload;
     final settings = ref.read(bankImportSettingsProvider);
     final String? accountId;
     try {
-      accountId = await ref.read(bankImportPreviewCommandsProvider).accountFor(workspaceId, statement, target);
+      accountId = await ref
+          .read(bankImportPreviewCommandsProvider)
+          .accountFor(workspaceId, statement, target);
     } on BankAccountRefused catch (e, st) {
-      TraceLogger.instance.warn('money', 'bank account for an import refused: $e', error: e, stackTrace: st);
+      TraceLogger.instance.warn(
+        'money',
+        'bank account for an import refused: $e',
+        error: e,
+        stackTrace: st,
+      );
       return (done: null, refusal: bankAccountRefusalText(l10n, e));
     } on Object catch (e, st) {
-      TraceLogger.instance.warn('money', 'bank account for an import not saved: $e', error: e, stackTrace: st);
+      TraceLogger.instance.warn(
+        'money',
+        'bank account for an import not saved: $e',
+        error: e,
+        stackTrace: st,
+      );
       return (done: null, refusal: l10n.bankPreviewAccountFailed);
     }
     final outcome = await ref
@@ -122,14 +160,34 @@ class BankImportPreviewFlow {
           settings: settings,
           into: (bankAccountId: accountId, csv: null),
         );
-    if (outcome.accountRefused case final r?) return (done: null, refusal: bankAccountRefusalText(l10n, r));
+    if (outcome.accountRefused case final r?) {
+      return (done: null, refusal: bankAccountRefusalText(l10n, r));
+    }
     if (outcome.refused case final r?) {
-      return (done: null, refusal: bankFileRefusal(l10n, r, format: format, maxLines: settings.maxLines));
+      return (
+        done: null,
+        refusal: bankFileRefusal(
+          l10n,
+          r,
+          format: format,
+          maxLines: settings.maxLines,
+        ),
+      );
     }
     final result = outcome.result!;
     return (
-      done: result.repeated ? l10n.bankImportRepeated : l10n.bankImported(result.created, result.known, result.review),
+      done: result.repeated
+          ? l10n.bankImportRepeated
+          : l10n.bankImported(result.created, result.known, result.review),
       refusal: null,
     );
   }
 }
+
+/// The file being imported: what was read from it and the bytes kept as its original.
+typedef _Upload = ({
+  BankStatement statement,
+  List<int> bytes,
+  String fileName,
+  BankFileFormat format,
+});
