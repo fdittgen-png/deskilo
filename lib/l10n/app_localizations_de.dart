@@ -2847,10 +2847,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankFileTypeLabel => 'Kontoauszug';
 
   @override
+  String get bankFormatCamt052 => 'ISO-20022-Kontobericht (camt.052)';
+
+  @override
   String get bankFormatCamt053 => 'ISO-20022-Kontoauszug (camt.053)';
 
   @override
   String get bankFormatCamt054 => 'ISO-20022-Avis (camt.054)';
+
+  @override
+  String get bankFormatCfonb120 => 'Französischer Kontoauszug (CFONB 120)';
 
   @override
   String get bankFormatCoda => 'CODA (Belgien)';
@@ -2863,6 +2869,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankFormatOfx => 'OFX / QFX';
+
+  @override
+  String get bankFormatQif => 'Quicken (QIF)';
 
   @override
   String get bankFormatRead => 'Lesen';
@@ -35067,6 +35076,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Rechnung gehört nicht zu diesem Unternehmen. Nichts wurde angenommen.';
 
   @override
+  String get refusalCounterKept =>
+      'Dies bleibt so, wie es erfasst wurde, und kann jetzt nicht geändert werden.';
+
+  @override
   String get refusalCounterNotOpen =>
       'Dieser Beleg ist kein offener Entwurf mehr, oder für denselben Verkauf wurde schon ein Beleg ausgestellt.';
 
@@ -40253,6 +40266,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Was Sie zu den steuerlichen Vorgaben für einen Verkauf an der Kasse erklären: keine bedeutet, dass für Ihren Betrieb keine Kassenpflicht gilt (Ihre eigene Erklärung, auf jedem Beleg festgehalten); Kasse erforderlich bedeutet, dass eine gilt. Ein Beleg wird nur ausgestellt, wo der Vorgang Ihres Landes für den erklärten Fall unterstützt wird.';
 
   @override
+  String get settingHintCounterFiscalYearStartMonth =>
+      'Das Kassenjournal schließt ein Geschäftsjahr über zwölf Monate ab dem Ersten dieses Monats (1 = Januar), benannt nach dem Jahr, in dem es beginnt. Eine Änderung gilt ab dem nächsten noch nicht abgeschlossenen Jahr: Ein Jahr, das sich mit einem abgeschlossenen überschneidet, wird abgelehnt.';
+
+  @override
   String get settingHintCounterLayoutCashierReorder =>
       'Ein Kassierer darf die Tasten einer Kasse auf seinem eigenen Gerät umordnen, ohne das veröffentlichte Layout zu ändern.';
 
@@ -40861,6 +40878,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelCounterFiscalObligation =>
       'Steuerliche Vorgaben für Kassenverkäufe';
+
+  @override
+  String get settingLabelCounterFiscalYearStartMonth =>
+      'Monat, in dem das Geschäftsjahr beginnt';
 
   @override
   String get settingLabelCounterLayoutCashierReorder =>
@@ -51131,8 +51152,61 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillJournalClosesTitle => 'Abgeschlossene Zeiträume';
 
   @override
+  String tillJournalDayOpen(int sessions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other:
+          '$sessions Kassensitzungen dieses Monats sind noch offen oder in keinem Tagesabschluss. Schließen Sie sie und ihre Tage zuerst.',
+      one: 'Eine Kassensitzung dieses Monats ist noch offen oder in keinem Tagesabschluss. Schließen Sie sie und ihren Tag zuerst.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tillJournalEvidenceFails(String reason) {
+    return 'Kein steuerlicher Nachweis: $reason';
+  }
+
+  @override
+  String get tillJournalEvidenceHolds =>
+      'Steuerlicher Nachweis: vollständig. Der Abschluss ist signiert und nennt genau diesen Zeitraum, seine Einträge und seine Summen, und jeder Eintrag ist mit einem Schlüssel signiert, den das Unternehmen führt.';
+
+  @override
+  String get tillJournalEvidenceKeys =>
+      'eine Signatur hält mit den Schlüsseln des Unternehmens nicht.';
+
+  @override
+  String get tillJournalEvidenceMismatch =>
+      'die Einträge oder die Summen sind nicht der Zeitraum, den der signierte Abschluss nennt.';
+
+  @override
+  String get tillJournalEvidenceNoBounds =>
+      'der Abschluss nennt die Grenzen seines Zeitraums nicht (ein Abschluss von vor ihrer Angabe).';
+
+  @override
+  String get tillJournalEvidenceStructure =>
+      'das Archiv selbst hält nicht zusammen.';
+
+  @override
+  String get tillJournalEvidenceUnsigned =>
+      'ein Eintrag oder der Abschluss wartet noch auf seine Signatur.';
+
+  @override
   String get tillJournalKept =>
       'Das Kassenjournal bleibt, wie es geschrieben wurde: nichts darin wird geändert oder gelöscht.';
+
+  @override
+  String tillJournalMonthsOpen(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other:
+          '$months Monate dieses Geschäftsjahres sind noch nicht abgeschlossen. Schließen Sie zuerst jeden Monat ab.',
+      one: 'Ein Monat dieses Geschäftsjahres ist noch nicht abgeschlossen. Schließen Sie zuerst jeden Monat ab.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get tillJournalNoClose =>
@@ -51169,6 +51243,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillJournalWaitsSignature => 'Wartet auf die Signatur';
+
+  @override
+  String get tillJournalYearOverlap =>
+      'Dieses Geschäftsjahr würde sich mit einem bereits abgeschlossenen überschneiden. Ein geänderter Beginn des Geschäftsjahres gilt ab dem nächsten noch nicht abgeschlossenen Jahr.';
 
   @override
   String tillKeyInStock(String quantity) {

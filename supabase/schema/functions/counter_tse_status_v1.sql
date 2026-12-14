@@ -23,6 +23,10 @@ begin
     'environment', v_row.environment,
     'secrets_set', coalesce((select jsonb_agg(k order by k) from jsonb_object_keys(v_row.config) k), '[]'::jsonb),
     'clients', (select count(*) from public.counter_tse_clients c where c.workspace_id = p_workspace_id),
-    'open_outages', (select count(*) from public.counter_tse_outages o where o.workspace_id = p_workspace_id and o.ended_at is null));
+    'open_outages', (select count(*) from public.counter_tse_outages o where o.workspace_id = p_workspace_id and o.ended_at is null),
+    'open_transactions', (select count(*) from public.counter_tse_transactions t where t.workspace_id = p_workspace_id
+                            and t.state in ('requested', 'unknown') and t.close_reason is null),
+    'closing_transactions', (select count(*) from public.counter_tse_transactions t where t.workspace_id = p_workspace_id
+                               and t.state in ('requested', 'unknown') and t.close_reason is not null));
 end;
 $function$

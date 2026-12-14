@@ -4585,6 +4585,12 @@ abstract class AppLocalizations {
   /// **'Bank statement'**
   String get bankFileTypeLabel;
 
+  /// #5067 Bank import: a bank file format, as the format choice and the preview name it.
+  ///
+  /// In en, this message translates to:
+  /// **'ISO 20022 account report (camt.052)'**
+  String get bankFormatCamt052;
+
   /// #2380 Format: ISO 20022 end-of-day statement.
   ///
   /// In en, this message translates to:
@@ -4596,6 +4602,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'ISO 20022 notification (camt.054)'**
   String get bankFormatCamt054;
+
+  /// #5067 Bank import: a bank file format, as the format choice and the preview name it.
+  ///
+  /// In en, this message translates to:
+  /// **'French bank statement (CFONB 120)'**
+  String get bankFormatCfonb120;
 
   /// #2380 Format: Belgian CODA.
   ///
@@ -4620,6 +4632,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'OFX / QFX'**
   String get bankFormatOfx;
+
+  /// #5067 Bank import: the Quicken Interchange Format, a product name kept as is in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'Quicken (QIF)'**
+  String get bankFormatQif;
 
   /// #2380 Format dialog and CSV sheet: read the file.
   ///
@@ -55254,6 +55272,12 @@ abstract class AppLocalizations {
   /// **'This invoice is not one of this business. Nothing was taken.'**
   String get refusalCounterInvoiceOther;
 
+  /// #4931 refusal DKL03: a recorded thing kept as it is (a sale the TSE signed or is finishing, a finalized receipt)
+  ///
+  /// In en, this message translates to:
+  /// **'This is kept as it was recorded and cannot be changed now.'**
+  String get refusalCounterKept;
+
   /// #4185 refusal
   ///
   /// In en, this message translates to:
@@ -63201,6 +63225,12 @@ abstract class AppLocalizations {
   /// **'What you declare about the fiscal rules for a sale at the counter: none means no fiscal cash-register obligation applies to your business (your own declaration, recorded on each receipt); register required means one does. A receipt is issued only where your country\'s operation is supported under the case you declare.'**
   String get settingHintCounterFiscalObligation;
 
+  /// #4929 the setting: the month the fiscal year starts in
+  ///
+  /// In en, this message translates to:
+  /// **'The French till journal closes a fiscal year over twelve months from the first of this month (1 = January), named by the year it starts in. A change applies from the next year not yet closed: a year overlapping one already closed is refused.'**
+  String get settingHintCounterFiscalYearStartMonth;
+
   /// #4448 a till layout setting
   ///
   /// In en, this message translates to:
@@ -64154,6 +64184,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fiscal rules for counter sales'**
   String get settingLabelCounterFiscalObligation;
+
+  /// #4929 the setting: the month the fiscal year starts in
+  ///
+  /// In en, this message translates to:
+  /// **'Month the fiscal year starts in'**
+  String get settingLabelCounterFiscalYearStartMonth;
 
   /// #4448 a till layout setting
   ///
@@ -80651,11 +80687,65 @@ abstract class AppLocalizations {
   /// **'Closed periods'**
   String get tillJournalClosesTitle;
 
+  /// #4929 a month that cannot be closed yet
+  ///
+  /// In en, this message translates to:
+  /// **'{sessions, plural, one{A till session of this month is still open or not yet in a day close. Close it and its day first.} other{{sessions} till sessions of this month are still open or not yet in a day close. Close them and their days first.}}'**
+  String tillJournalDayOpen(int sessions);
+
+  /// #4930 the till journal screen: the fiscal evidence verdict of a kept archive, with the reason
+  ///
+  /// In en, this message translates to:
+  /// **'Not fiscal evidence: {reason}'**
+  String tillJournalEvidenceFails(String reason);
+
+  /// #4930 the till journal screen: the fiscal evidence verdict of a kept archive
+  ///
+  /// In en, this message translates to:
+  /// **'Fiscal evidence: complete. The close is signed and states exactly this period, its entries and its totals, and every entry is signed with a key the business lists.'**
+  String get tillJournalEvidenceHolds;
+
+  /// #4930 a reason an archive is not fiscal evidence
+  ///
+  /// In en, this message translates to:
+  /// **'a signature does not hold with the keys the business lists.'**
+  String get tillJournalEvidenceKeys;
+
+  /// #4930 a reason an archive is not fiscal evidence
+  ///
+  /// In en, this message translates to:
+  /// **'the entries or the totals are not the period the signed close states.'**
+  String get tillJournalEvidenceMismatch;
+
+  /// #4930 a reason an archive is not fiscal evidence
+  ///
+  /// In en, this message translates to:
+  /// **'the close does not state the bounds of its period (a close made before they were stated).'**
+  String get tillJournalEvidenceNoBounds;
+
+  /// #4930 a reason an archive is not fiscal evidence
+  ///
+  /// In en, this message translates to:
+  /// **'the archive itself does not hold together.'**
+  String get tillJournalEvidenceStructure;
+
+  /// #4930 a reason an archive is not fiscal evidence
+  ///
+  /// In en, this message translates to:
+  /// **'an entry or the close still waits for its signature.'**
+  String get tillJournalEvidenceUnsigned;
+
   /// #4371 the French till journal
   ///
   /// In en, this message translates to:
   /// **'The till journal is kept as it was written: nothing in it is changed or deleted.'**
   String get tillJournalKept;
+
+  /// #4929 a fiscal year that cannot be closed yet
+  ///
+  /// In en, this message translates to:
+  /// **'{months, plural, one{One month of this fiscal year is not closed yet. Close each month first.} other{{months} months of this fiscal year are not closed yet. Close each month first.}}'**
+  String tillJournalMonthsOpen(int months);
 
   /// #4371 the till journal screen
   ///
@@ -80704,6 +80794,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waits for its signature'**
   String get tillJournalWaitsSignature;
+
+  /// #4929 a fiscal year that overlaps one already closed
+  ///
+  /// In en, this message translates to:
+  /// **'This fiscal year would overlap a year already closed. A changed start of the fiscal year applies from the next year not yet closed.'**
+  String get tillJournalYearOverlap;
 
   /// #4520 on a till key: the quantity in stock with its unit; the quantity arrives formatted
   ///

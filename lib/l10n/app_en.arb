@@ -3651,6 +3651,10 @@
   "@bankFileTypeLabel": {
     "description": "#2380 File picker: the kind of file asked for."
   },
+  "bankFormatCamt052": "ISO 20022 account report (camt.052)",
+  "@bankFormatCamt052": {
+    "description": "#5067 Bank import: a bank file format, as the format choice and the preview name it."
+  },
   "bankFormatCamt053": "ISO 20022 statement (camt.053)",
   "@bankFormatCamt053": {
     "description": "#2380 Format: ISO 20022 end-of-day statement."
@@ -3658,6 +3662,10 @@
   "bankFormatCamt054": "ISO 20022 notification (camt.054)",
   "@bankFormatCamt054": {
     "description": "#2380 Format: ISO 20022 debit/credit notification."
+  },
+  "bankFormatCfonb120": "French bank statement (CFONB 120)",
+  "@bankFormatCfonb120": {
+    "description": "#5067 Bank import: a bank file format, as the format choice and the preview name it."
   },
   "bankFormatCoda": "CODA (Belgium)",
   "@bankFormatCoda": {
@@ -3674,6 +3682,10 @@
   "bankFormatOfx": "OFX / QFX",
   "@bankFormatOfx": {
     "description": "#2380 Format: OFX or QFX."
+  },
+  "bankFormatQif": "Quicken (QIF)",
+  "@bankFormatQif": {
+    "description": "#5067 Bank import: the Quicken Interchange Format, a product name kept as is in every language."
   },
   "bankFormatRead": "Read",
   "@bankFormatRead": {
@@ -45666,6 +45678,10 @@
   "@refusalCounterInvoiceOther": {
     "description": "#4970 refusal of a payment of an invoice at the till"
   },
+  "refusalCounterKept": "This is kept as it was recorded and cannot be changed now.",
+  "@refusalCounterKept": {
+    "description": "#4931 refusal DKL03: a recorded thing kept as it is (a sale the TSE signed or is finishing, a finalized receipt)"
+  },
   "refusalCounterNotOpen": "This receipt is no longer an open draft, or a receipt was already issued for the same sale.",
   "@refusalCounterNotOpen": {
     "description": "#4185 refusal"
@@ -52027,6 +52043,10 @@
   "@settingHintCounterFiscalObligation": {
     "description": "#4184 setting label/hint"
   },
+  "settingHintCounterFiscalYearStartMonth": "The French till journal closes a fiscal year over twelve months from the first of this month (1 = January), named by the year it starts in. A change applies from the next year not yet closed: a year overlapping one already closed is refused.",
+  "@settingHintCounterFiscalYearStartMonth": {
+    "description": "#4929 the setting: the month the fiscal year starts in"
+  },
   "settingHintCounterLayoutCashierReorder": "A cashier may reorder a till's keys on their own device without changing the published layout.",
   "@settingHintCounterLayoutCashierReorder": {
     "description": "#4448 a till layout setting"
@@ -52662,6 +52682,10 @@
   "settingLabelCounterFiscalObligation": "Fiscal rules for counter sales",
   "@settingLabelCounterFiscalObligation": {
     "description": "#4184 setting label/hint"
+  },
+  "settingLabelCounterFiscalYearStartMonth": "Month the fiscal year starts in",
+  "@settingLabelCounterFiscalYearStartMonth": {
+    "description": "#4929 the setting: the month the fiscal year starts in"
   },
   "settingLabelCounterLayoutCashierReorder": "Cashiers reorder the keys",
   "@settingLabelCounterLayoutCashierReorder": {
@@ -65788,9 +65812,60 @@
   "@tillJournalClosesTitle": {
     "description": "#4371 the till journal screen"
   },
+  "tillJournalDayOpen": "{sessions, plural, one{A till session of this month is still open or not yet in a day close. Close it and its day first.} other{{sessions} till sessions of this month are still open or not yet in a day close. Close them and their days first.}}",
+  "@tillJournalDayOpen": {
+    "description": "#4929 a month that cannot be closed yet",
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalEvidenceFails": "Not fiscal evidence: {reason}",
+  "@tillJournalEvidenceFails": {
+    "description": "#4930 the till journal screen: the fiscal evidence verdict of a kept archive, with the reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalEvidenceHolds": "Fiscal evidence: complete. The close is signed and states exactly this period, its entries and its totals, and every entry is signed with a key the business lists.",
+  "@tillJournalEvidenceHolds": {
+    "description": "#4930 the till journal screen: the fiscal evidence verdict of a kept archive"
+  },
+  "tillJournalEvidenceKeys": "a signature does not hold with the keys the business lists.",
+  "@tillJournalEvidenceKeys": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceMismatch": "the entries or the totals are not the period the signed close states.",
+  "@tillJournalEvidenceMismatch": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceNoBounds": "the close does not state the bounds of its period (a close made before they were stated).",
+  "@tillJournalEvidenceNoBounds": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceStructure": "the archive itself does not hold together.",
+  "@tillJournalEvidenceStructure": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceUnsigned": "an entry or the close still waits for its signature.",
+  "@tillJournalEvidenceUnsigned": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
   "tillJournalKept": "The till journal is kept as it was written: nothing in it is changed or deleted.",
   "@tillJournalKept": {
     "description": "#4371 the French till journal"
+  },
+  "tillJournalMonthsOpen": "{months, plural, one{One month of this fiscal year is not closed yet. Close each month first.} other{{months} months of this fiscal year are not closed yet. Close each month first.}}",
+  "@tillJournalMonthsOpen": {
+    "description": "#4929 a fiscal year that cannot be closed yet",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
   },
   "tillJournalNoClose": "No month or year is closed yet.",
   "@tillJournalNoClose": {
@@ -65828,6 +65903,10 @@
   "tillJournalWaitsSignature": "Waits for its signature",
   "@tillJournalWaitsSignature": {
     "description": "#4371 the till journal screen"
+  },
+  "tillJournalYearOverlap": "This fiscal year would overlap a year already closed. A changed start of the fiscal year applies from the next year not yet closed.",
+  "@tillJournalYearOverlap": {
+    "description": "#4929 a fiscal year that overlaps one already closed"
   },
   "tillKeyInStock": "{quantity} in stock",
   "@tillKeyInStock": {

@@ -9,8 +9,10 @@
 //
 // One run reads what waits for a signature (counter_journal_unsigned_v1), oldest first, until none waits or the run's
 // budget is spent. A business without a key gets one first: the pair is made here, the private key goes to Vault and
-// the public key to its row (counter_journal_key_store_v1). A signature is written once (counter_journal_sign_v1); a
-// second run over the same entry changes nothing.
+// the public key to its row (counter_journal_key_store_v1). Two runs provisioning at once store one key: the database
+// keeps the first, so the key is read back (counter_journal_signing_key_v1, its id with its private key) before signing.
+// A signature names the key it was made with and is written once (counter_journal_sign_v1); one made with a key
+// replaced meanwhile is refused and signed again on the next run; a second run over the same entry changes nothing.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { refuseDelegated } from "../_shared/delegated.ts";
@@ -104,24 +106,40 @@ export async function signHash(
 
 type Waiting = { entry_id: string; workspace_id: string; hash: string };
 
-/** The business's private key, made and stored first when it has none. */
+/** The key a business signs with: its id and its private key, read together. */
+export type SigningKey = { keyId: string; privateKey: string };
+
+function signingKey(data: unknown): SigningKey | null {
+  const row = data as Row | null;
+  const keyId = row?.key_id;
+  const privateKey = row?.private_key;
+  return typeof keyId === "string" && typeof privateKey === "string" &&
+      privateKey !== ""
+    ? { keyId, privateKey }
+    : null;
+}
+
+/** The business's signing key, made and stored first when it has none; the stored one when another run stored first. */
 async function keyOf(
   db: Db,
   subtle: SubtleCrypto,
   workspace: string,
-): Promise<string | null> {
-  const got = await db.rpc("counter_journal_private_key_v1", {
-    p_workspace_id: workspace,
-  });
+): Promise<SigningKey | null> {
+  const read = () =>
+    db.rpc("counter_journal_signing_key_v1", { p_workspace_id: workspace });
+  const got = await read();
   if (got.error) return null;
-  if (typeof got.data === "string" && got.data !== "") return got.data;
+  const known = signingKey(got.data);
+  if (known) return known;
   const pair = await newKeyPair(subtle);
   const stored = await db.rpc("counter_journal_key_store_v1", {
     p_workspace_id: workspace,
     p_public_key: pair.publicKey,
     p_private_key: pair.privateKey,
   });
-  return stored.error ? null : pair.privateKey;
+  if (stored.error) return null;
+  const again = await read();
+  return again.error ? null : signingKey(again.data);
 }
 
 export async function handle(
@@ -142,7 +160,7 @@ export async function handle(
   }
   const db = deps.service();
   const started = deps.now();
-  const keys = new Map<string, string | null>();
+  const keys = new Map<string, SigningKey | null>();
   let signed = 0;
   const failed = new Set<string>();
   while (deps.now() - started < RUN_BUDGET_MS) {
@@ -171,7 +189,8 @@ export async function handle(
       }
       const done = await db.rpc("counter_journal_sign_v1", {
         p_entry_id: w.entry_id,
-        p_signature: await signHash(deps.crypto, key, w.hash),
+        p_signature: await signHash(deps.crypto, key.privateKey, w.hash),
+        p_key_id: key.keyId,
       });
       if (done.error) {
         failed.add(w.workspace_id);

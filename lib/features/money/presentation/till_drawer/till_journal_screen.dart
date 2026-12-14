@@ -16,6 +16,8 @@ import '../../../../core/i18n/app_format.dart' show DateShape;
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/settings/active_settings.dart';
+import '../../../../core/settings/setting_defaults.g.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -29,6 +31,7 @@ import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/till_journal_archive.dart';
+import '../../domain/till_journal_evidence.dart' show TillJournalEvidenceFault;
 import '../../domain/till_journal_signature.dart'
     show TillJournalSignatureState;
 import '../../providers/business_day_provider.dart';
@@ -47,8 +50,9 @@ class TillJournalScreen extends ConsumerStatefulWidget {
 class _TillJournalScreenState extends ConsumerState<TillJournalScreen> {
   bool _busy = false;
 
-  /// What the last verification said, shown under its button.
+  /// What the last verification said, shown under its button: the structure, then the fiscal evidence apart.
   String? _verified;
+  String? _evidence;
 
   Future<void> _close(String workspaceId, TillPeriodKind kind, String period) =>
       _run(() async {
@@ -100,9 +104,15 @@ class _TillJournalScreenState extends ConsumerState<TillJournalScreen> {
   Future<void> _verifyFile(XFile file) async {
     final l10n = context.l10n;
     final bytes = await file.readAsBytes();
+    // the keys the business lists, read apart from the archive: a signature by any other key is no evidence
+    final workspaceId = widget.workspaceId;
+    final trusted = workspaceId == null
+        ? const <String>{}
+        : await ref.read(tillJournalPortProvider).keyFingerprints(workspaceId);
     String said;
+    String? evidence;
     try {
-      final check = verifyTillJournalArchive(bytes);
+      final check = verifyTillJournalArchive(bytes, trustedFingerprints: trusted);
       final broken =
           check.findings.length +
           check.archiveFaults.length +
@@ -114,6 +124,11 @@ class _TillJournalScreenState extends ConsumerState<TillJournalScreen> {
           : check.archiveFaults.contains(TillJournalArchiveFault.unreadable)
           ? l10n.tillJournalArchiveUnreadable
           : l10n.tillJournalArchiveBroken(broken == 0 ? 1 : broken);
+      if (!check.archiveFaults.contains(TillJournalArchiveFault.unreadable)) {
+        evidence = check.evidence.holds
+            ? l10n.tillJournalEvidenceHolds
+            : l10n.tillJournalEvidenceFails(_evidenceReason(l10n, check.evidence.faults.first));
+      }
     } on FormatException catch (e, st) {
       TraceLogger.instance.warn(
         'money',
@@ -123,7 +138,12 @@ class _TillJournalScreenState extends ConsumerState<TillJournalScreen> {
       );
       said = l10n.tillJournalArchiveUnreadable;
     }
-    if (mounted) setState(() => _verified = said);
+    if (mounted) {
+      setState(() {
+        _verified = said;
+        _evidence = evidence;
+      });
+    }
   }
 
   Future<void> _run(Future<void> Function() act) async {
@@ -157,7 +177,11 @@ class _TillJournalScreenState extends ConsumerState<TillJournalScreen> {
     if (workspaceId == null) return const LoadingView();
     final today = ref.watch(businessDayProvider);
     final lastMonth = TillPeriodKind.month.periodBefore(today);
-    final lastYear = TillPeriodKind.year.periodBefore(today);
+    final lastYear = TillPeriodKind.year.periodBefore(
+      today,
+      fiscalStartMonth: ref.watch(activeSettingsProvider)?.read<int>('counter.fiscal_year_start_month') ??
+          SettingDefaults.counterFiscalYearStartMonth,
+    );
     final closes = ref.watch(tillPeriodClosesProvider(workspaceId));
     final closed = {for (final c in closes.value ?? const <TillPeriodClose>[]) c.period}; // empty-ok: until read, both are offered and the server refuses a second close
     // #4795 slice 8 -- a Records page: the closed periods in a table at the desk, cards on a phone; closing last month
@@ -197,6 +221,10 @@ class _TillJournalScreenState extends ConsumerState<TillJournalScreen> {
           children: [
             if (_verified case final said?) ...[
               Text(said, key: const ValueKey('journal-verified')),
+              const FormGap.small(),
+            ],
+            if (_evidence case final evidence?) ...[
+              Text(evidence, key: const ValueKey('journal-evidence')),
               const FormGap.small(),
             ],
             Expanded(
@@ -295,3 +323,17 @@ String _periodName(BuildContext context, String period) {
   if (m == null) return period;
   return appFormatOf(context).dates(DateShape.monthYear).format(DateTime(int.parse(m[1]!), int.parse(m[2]!)));
 }
+
+/// #4930 -- why an archive is not fiscal evidence, in the reader's words: the first fault, grouped by what it means.
+String _evidenceReason(AppLocalizations l10n, TillJournalEvidenceFault fault) => switch (fault) {
+  TillJournalEvidenceFault.structure => l10n.tillJournalEvidenceStructure,
+  TillJournalEvidenceFault.unsigned || TillJournalEvidenceFault.closeUnsigned => l10n.tillJournalEvidenceUnsigned,
+  TillJournalEvidenceFault.badSignature ||
+  TillJournalEvidenceFault.unknownKey ||
+  TillJournalEvidenceFault.untrustedKey => l10n.tillJournalEvidenceKeys,
+  TillJournalEvidenceFault.noClose || TillJournalEvidenceFault.boundsNotStated => l10n.tillJournalEvidenceNoBounds,
+  TillJournalEvidenceFault.boundsMismatch ||
+  TillJournalEvidenceFault.periodMismatch ||
+  TillJournalEvidenceFault.countMismatch ||
+  TillJournalEvidenceFault.totalsMismatch => l10n.tillJournalEvidenceMismatch,
+};
