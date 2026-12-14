@@ -76,6 +76,9 @@ enum SessionActKind {
     leaveList => l10n.sessionBookingLeaveList,
   };
 
+  /// Whether the act gives up what the person holds (a place, a turn on the list): asked first, said as destructive.
+  bool get givesUp => this == cancel || this == leaveList;
+
   /// The act's id in its row's menu, as in its button's key `session-<id>-<session id>` (book and joinList share `book`,
   /// cancel and leaveList `cancel`).
   String get keyPart => switch (this) {

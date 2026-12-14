@@ -222,21 +222,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
             // #4951 -- the act outside the card's merged words: its own button, naming its class
             cardAction: (_, s) => act(s),
             // #4951 -- at the desk a row takes no focus of its own (#3891): the keyboard reaches its act in the row's menu
-            rowActions: (s) {
-              final kind = SessionActKind.of(s, mine[s.id]);
-              return [
-                RecordAction(
-                  id: kind.keyPart,
-                  label: kind.word(l10n),
-                  icon: kind.keyPart == 'cancel' ? Icons.event_busy_outlined : Icons.event_available_outlined,
-                  destructive: kind.keyPart == 'cancel',
-                  onRun: (s) => unawaited(
-                    SessionActs(context, ref, workspaceId: workspaceId, memberId: memberId)
-                        .run(kind, s, mine[s.id], sessionSpokenName(format, s, teachers[s.practitionerId])),
-                  ),
-                ),
-              ];
-            },
+            rowActions: (s) => [_rowAct(context, s, mine[s.id], teachers[s.practitionerId])],
             columns: [
               RecordColumn(
                 id: 'day',
@@ -284,34 +270,51 @@ class _SessionsState extends ConsumerState<_Sessions> {
                 id: 'places',
                 label: l10n.sessionBookingColumnPlaces,
                 flex: 3,
-                cell: (_, s) => Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      sessionPlacesText(l10n, s),
-                      key: ValueKey('session-places-${s.id}'),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    if (sessionMineText(context, s, mine[s.id]) case final held?)
-                      Text(
-                        held,
-                        key: ValueKey('session-mine-${s.id}'),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    if (s.capacity > 0)
-                      LinearProgressIndicator(value: (s.taken / s.capacity).clamp(0.0, 1.0).toDouble()),
-                  ],
-                ),
+                cell: (context, s) => _placesCell(context, s, mine[s.id]),
               ),
               RecordColumn(id: 'act', label: '', flex: 4, hideable: false, cell: (_, s) => act(s)),
             ],
           ),
         ),
       ],
+    );
+  }
+
+  /// #4816 -- the places a class has left, said whatever the person holds; their own place on the line under it.
+  static Widget _placesCell(BuildContext context, BookableSession s, MySessionBooking? mine) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        sessionPlacesText(context.l10n, s),
+        key: ValueKey('session-places-${s.id}'),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+      if (sessionMineText(context, s, mine) case final held?)
+        Text(
+          held,
+          key: ValueKey('session-mine-${s.id}'),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      if (s.capacity > 0) LinearProgressIndicator(value: (s.taken / s.capacity).clamp(0.0, 1.0).toDouble()),
+    ],
+  );
+
+  /// #4951 -- the act of a class in its row's menu at the desk: the same act as its button, run on that class.
+  RecordAction<BookableSession> _rowAct(BuildContext context, BookableSession s, MySessionBooking? mine, String? teacher) {
+    final kind = SessionActKind.of(s, mine);
+    final spoken = sessionSpokenName(businessClockFormatOf(context), s, teacher);
+    return RecordAction(
+      id: kind.keyPart,
+      label: kind.word(context.l10n),
+      icon: kind.givesUp ? Icons.event_busy_outlined : Icons.event_available_outlined,
+      destructive: kind.givesUp,
+      onRun: (s) => unawaited(
+        SessionActs(context, ref, workspaceId: workspaceId, memberId: memberId).run(kind, s, mine, spoken),
+      ),
     );
   }
 }

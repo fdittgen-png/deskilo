@@ -7,7 +7,7 @@
 //
 // #4803 -- Add on an empty day starts the class when the business's working day starts (its working hours), not at a
 // fixed hour. #4951 -- each card's Retire (or Bring back) names its class to a screen reader: the class, its day and
-// time, its teacher and room; the corner keeps its icon and short tooltip.
+// time, its teacher and room, in its tooltip.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -257,20 +257,13 @@ class TimetableClassCard extends ConsumerWidget {
                 Row(
                   children: [
                     Expanded(child: Text(l10n.sessionTimetablePlaces(e.capacity), style: theme.textTheme.bodySmall)),
-                    // the short word shown on hover; the class it acts on said to a screen reader
-                    Tooltip(
-                      message: act,
-                      excludeFromSemantics: true,
-                      child: IconButton(
-                        key: ValueKey('session-timetable-retire-${e.id}'),
-                        icon: Icon(
-                          e.retired ? Icons.unarchive_outlined : Icons.archive_outlined,
-                          size: 20,
-                          semanticLabel: l10n.sessionActOn(act, spoken),
-                        ),
-                        onPressed: () =>
-                            TimetableEditor.setRetired(context, ref, workspaceId, e, retired: !e.retired),
-                      ),
+                    // the act and the class it acts on, on hover and to a screen reader
+                    IconButton(
+                      key: ValueKey('session-timetable-retire-${e.id}'),
+                      tooltip: l10n.sessionActOn(act, spoken),
+                      icon: Icon(e.retired ? Icons.unarchive_outlined : Icons.archive_outlined, size: 20),
+                      onPressed: () =>
+                          TimetableEditor.setRetired(context, ref, workspaceId, e, retired: !e.retired),
                     ),
                   ],
                 ),

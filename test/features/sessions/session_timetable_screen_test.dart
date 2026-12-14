@@ -350,10 +350,9 @@ void main() {
   testWidgets('#4951 each Retire names its class: two of one day apart by their time, and each retires its own', (tester) async {
     final semantics = tester.ensureSemantics();
     final (timetable, _) = await _pump(tester, entries: [entry('e-mon', 'yoga', 1, 9 * 60), entry('e-mon2', 'yoga', 1, 18 * 60)]);
-    String said(String id) => tester.getSemantics(_key('session-timetable-retire-$id')).label;
-    expect(said('e-mon'), matches(RegExp(r'^Retire: Monday, 09:00 – 10:00, Ana, Studio 1$')));
-    expect(said('e-mon2'), matches(RegExp(r'^Retire: Monday, 18:00 – 19:00, Ana, Studio 1$')));
-    expect(find.bySemanticsLabel('Retire'), findsNothing, reason: 'no Retire without its class');
+    expect(find.byTooltip('Retire: Monday, 09:00 – 10:00, Ana, Studio 1'), findsOneWidget);
+    expect(find.byTooltip('Retire: Monday, 18:00 – 19:00, Ana, Studio 1'), findsOneWidget);
+    expect(find.byTooltip('Retire'), findsNothing, reason: 'no Retire without its class');
     await _tap(tester, _key('session-timetable-retire-e-mon2'));
     final held = {for (final e in await timetable.entries('ws-1')) e.id: e.retired};
     expect(held, {'e-mon': false, 'e-mon2': true});
