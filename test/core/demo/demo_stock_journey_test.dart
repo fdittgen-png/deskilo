@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4161 (B) -- the Stock screen in the Demo's reference business, through the
-// real routed app: the owner opens it by a link, reads exact quantities (a
-// syrup received in thirds is 0.999999 litre, not one), the movements, and one
+// real routed app: the owner opens it by a link, reads the quantities (a syrup
+// received in thirds is shown as 1 litre, #4812), the movements, and one
 // movement at its own address; a member, who may not see the stock, is turned
 // away by the link and is not offered the entry; another Demo business, which
 // keeps no stock, reads as empty rather than being refused.
@@ -56,11 +56,11 @@ String _path(ProviderContainer c) =>
     c.read(routerProvider).routeInformationProvider.value.uri.path;
 
 void main() {
-  testWidgets('the owner reads exact quantities, the movements, and one movement at its address', (tester) async {
+  testWidgets('the owner reads the quantities, the movements, and one movement at its address', (tester) async {
     final (_, container) = await _open(tester, persona: DemoPersona.owner, to: '/stock');
     expect(_path(container), '/stock');
     expect(find.text('12.5 kg'), findsOneWidget);
-    expect(find.text('0.999999 l'), findsOneWidget, reason: 'three thirds of a litre, exactly');
+    expect(find.text('1 l'), findsOneWidget, reason: '#4812: three thirds of a litre shown to three decimals');
     // #4561: 36 mugs in the main store less the 12 the Demo's mugs invoice delivered; #4623: less the 6 the telephone
     // order delivered on its Thursday
     expect(find.text('18 piece'), findsOneWidget);
@@ -70,7 +70,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('stock-movement-demo-stock-movement-7')));
     await tester.pumpAndSettle();
     expect(_path(container), '/stock/movements/demo-stock-movement-7');
-    expect(find.text('0.333333 l'), findsOneWidget);
+    expect(find.text('0.333 l'), findsOneWidget, reason: '#4812: shown to three decimals, stored exact');
     expect(find.text('1 third'), findsOneWidget, reason: 'entered beside stored');
     expect(find.text(_en.stockCostUnknown), findsOneWidget, reason: 'the owner may see costs; this one was never recorded');
   });

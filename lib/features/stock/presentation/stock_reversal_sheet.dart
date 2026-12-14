@@ -109,7 +109,7 @@ class _ReversalDraft {
     return {
       if (needsPlace && place == null) 'place': l10n.stockRequiredPlace,
       if (q == null || q <= ExactQuantity.zero) 'quantity': stockRefusalText(l10n, StockRefusal.quantityInvalid),
-      if (q != null && q > allows.remaining) 'quantity': l10n.stockReversalMoreThanRemains(format.quantity(allows.remaining), source.unit),
+      if (q != null && q > allows.remaining) 'quantity': l10n.stockReversalMoreThanRemains(format.shownQuantity(allows.remaining), source.unit),
     };
   }
 
@@ -145,7 +145,7 @@ class _ReversalDraft {
     return [
       Text(
         key: const ValueKey('stock-reversal-source'),
-        l10n.stockReversalSource(source.itemLabel, source.fromLocationCode, source.toLocationCode, appFormatOf(context).quantity(source.quantity), source.unit),
+        l10n.stockReversalSource(source.itemLabel, source.fromLocationCode, source.toLocationCode, appFormatOf(context).shownQuantity(source.quantity), source.unit),
         style: theme,
       ),
       const FormGap(),
@@ -153,7 +153,7 @@ class _ReversalDraft {
         key: const ValueKey('stock-reversal-remaining'),
         allows.fullyReversed
             ? l10n.stockReversalFully
-            : l10n.stockReversalRemaining(appFormatOf(context).quantity(allows.remaining), source.unit, appFormatOf(context).quantity(allows.reversed)),
+            : l10n.stockReversalRemaining(appFormatOf(context).shownQuantity(allows.remaining), source.unit, appFormatOf(context).shownQuantity(allows.reversed)),
         style: theme,
       ),
       const FormGap(),

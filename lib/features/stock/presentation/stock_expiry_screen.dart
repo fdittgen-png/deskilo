@@ -200,7 +200,7 @@ class _Rows extends StatelessWidget {
     String item(ExpiryRow r) => [r.itemName, if (r.variantLabel.isNotEmpty) r.variantLabel].join(' · ');
     String lot(ExpiryRow r) => [if (r.lotCode.isNotEmpty) r.lotCode, if (r.tag.isNotEmpty) r.tag].join(' · ');
     String place(ExpiryRow r) => [r.locationCode, if (r.locationName.isNotEmpty) r.locationName].join(' · ');
-    String quantity(ExpiryRow r) => '${fmt.quantity(r.quantity)} ${r.unit}'.trim();
+    String quantity(ExpiryRow r) => '${fmt.shownQuantity(r.quantity)} ${r.unit}'.trim();
     Widget days(ExpiryRow r) => Text(_days(l10n, r), style: r.days < 0 ? error : null);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

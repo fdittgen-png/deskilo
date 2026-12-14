@@ -188,14 +188,14 @@ class _CountView {
     final difference = count.difference;
     final fmt = appFormatOf(context);
     // the quantities in the member's format (1,5 in French), the difference with its sign
-    final sign = difference > ExactQuantity.zero ? '+${fmt.quantity(difference)}' : fmt.quantity(difference);
+    final sign = difference > ExactQuantity.zero ? '+${fmt.shownQuantity(difference)}' : fmt.shownQuantity(difference);
     return Text(
       key: ValueKey('stock-count-${count.countId}'),
       context.l10n.stockCountsLine(
         item?.name ?? count.itemId,
         place == null ? count.locationId : place!.code,
-        fmt.quantity(count.observed, unit: unit),
-        fmt.quantity(count.baseline, unit: unit),
+        fmt.shownQuantity(count.observed, unit: unit),
+        fmt.shownQuantity(count.baseline, unit: unit),
         '$sign $unit',
       ),
     );
