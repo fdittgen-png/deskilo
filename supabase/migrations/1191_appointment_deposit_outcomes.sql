@@ -45,8 +45,8 @@ on conflict (key) do nothing;
 insert into public.tax_reference
   (domain, country, key, valid_from, value, source, confirmed)
 values
-('issuing_gate', 'FR', 'appointment_deposit_kept_indemnity', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, '#3637 decision of 14 Dec 2026: the treatment suggested for a paid appointment deposit kept on a late cancellation or a no-show is a credit note of the deposit and a cancellation indemnity outside the scope of VAT; the owner confirms it with their accountant before choosing it', false),
-('issuing_gate', 'GB', 'appointment_deposit_kept_invoiced', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, '#3637 decision of 14 Dec 2026: the treatment suggested for a paid appointment deposit kept on a late cancellation or a no-show is to keep it as invoiced; the owner confirms it with their accountant before choosing it', false)
+('issuing_gate', 'FR', 'appointment_deposit_kept_indemnity', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'A paid appointment deposit kept on a late cancellation or a no-show is suggested as a credit note of the deposit and a cancellation indemnity outside the scope of VAT, because an indemnity for a service not performed pays for no supply; the owner confirms it with their accountant before choosing it', false),
+('issuing_gate', 'GB', 'appointment_deposit_kept_invoiced', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'A paid appointment deposit kept on a late cancellation or a no-show is suggested to stay as invoiced, because the deposit already paid for the booked service; the owner confirms it with their accountant before choosing it', false)
 on conflict (domain, country, key, valid_from) do nothing;
 -- END GENERATED SEED
 
