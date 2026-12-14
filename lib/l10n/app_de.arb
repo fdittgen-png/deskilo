@@ -27355,7 +27355,7 @@
   "taskGuideOptional": "Darf übersprungen werden",
   "taskGuideRecovery": "Bei Ablehnung: einen anderen Platz, Tag oder Zeitraum wählen und erneut bestätigen.",
   "taskGuideSave": "Leitfaden speichern",
-  "taskGuideTextLabel": "Text",
+  "taskGuideTextLabel": "Wortlaut",
   "taskGuideTitle": "Leitfaden-Entwurf",
   "taskGuideWaitsFor": "Wartet auf: {outcomes}",
   "taskOutputBusy": "Diese Ausgabe wird bereits erstellt.",

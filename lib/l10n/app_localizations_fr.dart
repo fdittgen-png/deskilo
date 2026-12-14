@@ -48470,7 +48470,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vos propres mots, gardés tels que vous les écrivez';
 
   @override
-  String get taskRecorderNoteLabel => 'Note';
+  String get taskRecorderNoteLabel => 'Remarque';
 
   @override
   String get taskRecorderOpenRecorder => 'Ouvrir l\'enregistreur de tâches';

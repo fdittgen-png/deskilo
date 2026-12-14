@@ -48061,7 +48061,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get taskGuideSave => 'Leitfaden speichern';
 
   @override
-  String get taskGuideTextLabel => 'Text';
+  String get taskGuideTextLabel => 'Wortlaut';
 
   @override
   String get taskGuideTitle => 'Leitfaden-Entwurf';

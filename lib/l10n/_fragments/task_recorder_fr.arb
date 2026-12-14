@@ -23,7 +23,7 @@
   "taskRecorderDiscard": "Jeter",
   "taskRecorderAddNote": "Ajouter une note",
   "taskRecorderNoteHint": "Vos propres mots, gardés tels que vous les écrivez",
-  "taskRecorderNoteLabel": "Note",
+  "taskRecorderNoteLabel": "Remarque",
   "taskRecorderRecording": "Enregistrement en cours",
   "taskRecorderIndicator": "{count, plural, one{Enregistrement d'une tâche : {count} étape} other{Enregistrement d'une tâche : {count} étapes}}",
   "taskRecorderMyRecordings": "Mes enregistrements sur cet appareil",
