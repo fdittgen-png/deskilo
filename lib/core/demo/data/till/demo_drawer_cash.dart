@@ -308,7 +308,8 @@ class DemoDrawerCash {
       ..closed = true
       ..counted = countedMinor
       ..banked = bankedMinor
-      ..reason = (differenceReason ?? '').trim();
+      ..reason = (differenceReason ?? '').trim()
+      ..unsent = count.unsent;
     return _s.answered[requestId] = DrawerClosed(
       sessionId: s.id,
       expectedMinor: s.expected,

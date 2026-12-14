@@ -24,6 +24,9 @@ class DaySession {
     required this.differenceReason,
     required this.bankedMinor,
     required this.unresolvedCardMinor,
+    this.closedWithUnsent = false,
+    this.unsentCount,
+    this.unsentMinor,
   });
 
   final String till;
@@ -37,6 +40,13 @@ class DaySession {
   final int bankedMinor;
   final int unresolvedCardMinor;
 
+  /// #4961 -- a manager closed the session while a device held offline sales of it that were not sent.
+  final bool closedWithUnsent;
+
+  /// What that device said it held; both null when it could not read its offline store.
+  final int? unsentCount;
+  final int? unsentMinor;
+
   factory DaySession.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'counter_day_report.sessions');
     return DaySession(
@@ -48,6 +58,9 @@ class DaySession {
       differenceReason: r.stringOr('difference_reason'),
       bankedMinor: _minor(r, 'banked_minor'),
       unresolvedCardMinor: _minor(r, 'unresolved_card_minor'),
+      closedWithUnsent: r.isTrue('closed_with_unsent'),
+      unsentCount: int.tryParse(r.textOrAbsent('unsent_count') ?? ''),
+      unsentMinor: int.tryParse(r.textOrAbsent('unsent_minor') ?? ''),
     );
   }
 }

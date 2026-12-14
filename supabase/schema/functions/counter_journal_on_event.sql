@@ -24,7 +24,9 @@ begin
     elsif old.state is distinct from new.state and new.state = 'closed' then
       perform public.counter_journal_append(v_ws, 'till:' || new.till_id::text, 'till_closed', new.id,
         jsonb_build_object('session_id', new.id, 'closed_at', new.closed_at, 'counted_minor', new.counted_minor,
-                           'expected_minor', new.expected_minor, 'difference_minor', new.difference_minor));
+                           'expected_minor', new.expected_minor, 'difference_minor', new.difference_minor)
+                           || case when new.closed_with_unsent then jsonb_strip_nulls(jsonb_build_object('closed_with_unsent', true,
+                                'unsent_count', new.unsent_count, 'unsent_minor', new.unsent_minor)) else '{}'::jsonb end);
     end if;
   when 'counter_cash_entries' then
     perform public.counter_journal_append(v_ws, public.counter_journal_stream(new.session_id), 'cash_entry', new.id,

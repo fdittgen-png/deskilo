@@ -28314,6 +28314,8 @@
   "tillDayAmountLine": "{label}: {amount}",
   "tillDayByRate": "Ventas por tipo de impuesto",
   "tillDayByTender": "Cobros por medio de pago",
+  "tillDayClosedWithUnsent": "Cerrada de todos modos por un responsable: {count, plural, one{1 venta} other{{count} ventas}}, {amount} en efectivo, seguían esperando en un dispositivo y no están en el efectivo esperado.",
+  "tillDayClosedWithUnsentUnknown": "Cerrada de todos modos por un responsable: el dispositivo no podía leer sus ventas sin conexión, así que al efectivo esperado puede faltarle lo vendido sin conexión.",
   "tillDayCorrections": "Correcciones: {amount}",
   "tillDayDepositsReturned": "Envases devueltos: {amount}",
   "tillDayDifferences": "Diferencia total de los cajones: {amount}",
