@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../domain/bi_report_definition.dart';
 
 /// The pages of a report as choices; a page with no card this reader may
@@ -138,7 +139,7 @@ class BiReportAddMenu extends StatelessWidget {
           child: Text(title(id)),
         ),
     ],
-    child: Chip(avatar: Icon(icon), label: Text(label)),
+    child: ReadOnlyChip(avatar: Icon(icon), label: label),
   );
 }
 

@@ -19,6 +19,7 @@ import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/access_summary.dart';
 import '../../domain/member.dart';
@@ -265,7 +266,7 @@ class _Permissions extends StatelessWidget {
                 child: Text(role.name, style: theme.textTheme.titleLarge),
               ),
               if (base != null && base == widget.myRole)
-                Chip(label: Text(l.rolesYourRole)),
+                ReadOnlyChip(label: l.rolesYourRole),
               if (role.own case final ownRole?)
                 OutlinedButton(
                   key: const ValueKey('roles-desk-edit-own'),

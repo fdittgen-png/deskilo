@@ -718,6 +718,11 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 
 **Wochenzeiten**: Jede Zeile ist ein Tag mit Beginn und Ende; **Zeiten hinzufügen** fügt den nächsten Tag über den Arbeitstag des Unternehmens hinzu. **Ausnahmen**: ein Datum mit Beginn und Ende, und **Arbeitet zu diesen Zeiten** eingeschaltet für zusätzliche Zeiten oder ausgeschaltet für Zeiten ohne Arbeit. Zwei Zeilen desselben Tages dürfen aneinandergrenzen (9:00–12:00 und 12:00–14:00), sich aber nie überschneiden; eine Ausnahme braucht ihr Datum. Eine Zeile, die eine Regel verletzt, sagt es darunter, und nichts wird gespeichert, bevor sie korrigiert ist.
 
+<!-- anchor: user.sessions.practitioners.engagements -->
+#### Tätigkeitsverhältnisse
+
+Wie die Person für den Betrieb arbeitet, jedes mit seinen Daten; mehrere können gleichzeitig laufen. Tippen Sie auf **Tätigkeitsverhältnis hinzufügen**, wählen Sie **Wie die Person hier arbeitet** — **Inhaber**, **Angestellt** (mit einem Mitglied des Betriebs verknüpft), **Freiberuflich** oder **Von einem anderen Betrieb gestellt** (jeweils mit einem Ihrer Lieferanten verknüpft) — und den ersten Tag unter **Ab**; **Beenden** beendet eines heute. Zwei derselben Art überschneiden sich nie, eines, das an einem Tag endet, und das nächste, das an diesem Tag beginnt, aber schon. Freiberufliche und Gestellte brauchen den **Einkauf**: solange er aus ist, sind diese beiden ausgegraut, mit dem Grund. **Auch angestellt** öffnet das Mitglied und **Auch Lieferant** den Lieferanten, für wer sie lesen darf: das Mitglied mit dem Recht auf die Löhne, den Lieferanten mit dem Recht auf den Einkauf. Eine Person von vorher oder ohne Tätigkeitsverhältnis zeigt **Nicht angegeben**. Nichts hier stellt jemandem etwas in Rechnung oder zahlt jemanden.
+
 **Siehe auch:** [Kursräume](help:user.sessions.rooms) · [Als Sitzung angeboten](help:user.money.services.session)
 
 <!-- anchor: user.sessions.timetable -->
@@ -735,7 +740,7 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 
 **Gut zu wissen**
 
-- Auf einem breiten Bildschirm ist der Stundenplan die Woche als Tafel: eine Spalte je Tag mit ihren Kursen nach Uhrzeit. Ein Tippen auf einen Kurs öffnet ihn; **Hinzufügen** am Ende eines Tages fügt an diesem Tag einen Kurs hinzu, der beginnt, wenn der letzte endet. Die Wochen im Voraus und die Schließtage stehen über der Tafel. Auf einem Telefon ist es die Liste nach Tagen.
+- Auf einem breiten Bildschirm ist der Stundenplan die Woche als Tafel: eine Spalte je Tag mit ihren Kursen nach Uhrzeit. Ein Tippen auf einen Kurs öffnet ihn; **Hinzufügen** am Ende eines Tages fügt an diesem Tag einen Kurs hinzu, der beginnt, wenn der letzte endet, an einem leeren Tag zu Beginn des Arbeitstags des Unternehmens (seine Arbeitszeiten). Die Wochen im Voraus und die Schließtage stehen über der Tafel. Auf einem Telefon ist es die Liste nach Tagen.
 - An einem Schließtag oder Feiertag wird keine Sitzung angelegt; ein Kurs am Samstag oder Sonntag wird wie jeder andere angelegt.
 - Tippen Sie oben auf die Zeile mit den Wochen im Voraus, dann auf **Wochen im Voraus**, um zu ändern, wie viele Wochen im Voraus Sitzungen angelegt werden; jede Stunde kommen die nächsten hinzu.
 - Eine Fachkraft oder ein Raum, die zu der Zeit schon belegt sind, werden abgelehnt, und die Meldung nennt den Tag.
@@ -787,7 +792,7 @@ Sie buchen einen Platz in den Kursen der nächsten zwei Wochen, setzen sich auf 
 
 **Schritte**
 
-1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten. Am Computer sind sie eine Tabelle — Tag, Uhrzeit, Kurs, Raum, Fachkraft und Plätze —, am Telefon ist jeder Kurs eine Karte. Eine Fachkraft wird nur genannt, wenn sie zugestimmt hat.
+1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten. Am Computer sind sie eine Tabelle — Tag, Uhrzeit, Kurs, Raum, Fachkraft und Plätze —, am Telefon ist jeder Kurs eine Karte. Eine Fachkraft wird nur genannt, wenn sie zugestimmt hat. Haben Sie einen Platz, bleiben die freien Plätze angezeigt, Ihr eigener Platz steht in der Zeile darunter.
 2. Tippen Sie auf **Buchen** für einen Platz oder auf **Auf die Warteliste**, wenn der Kurs voll ist.
 3. Um einen Platz zurückzugeben, tippen Sie auf **Buchung stornieren**; auf der Warteliste auf **Liste verlassen**.
 
@@ -796,6 +801,8 @@ Sie buchen einen Platz in den Kursen der nächsten zwei Wochen, setzen sich auf 
 - Wird ein Platz frei, nimmt ihn die erste wartende Person. Muss zuerst bezahlt werden, wird der Platz eine Weile für sie gehalten: **Platz nehmen** bucht ihn; danach geht er an die nächste Person.
 - Eine Stornierung nach der Frist des Unternehmens ist verspätet: Sie werden zuerst gefragt, und nach der Regel des Unternehmens kann die genutzte Sitzung verbraucht bleiben. Eine Buchung behält die Regel, unter der sie gemacht wurde.
 - Kommt die Antwort nicht an, ist **Erneut senden** sicher: nichts wird doppelt gebucht.
+- **Buchung stornieren** und **Liste verlassen** fragen zuerst und nennen den Kurs; **Platz behalten** ändert nichts.
+- Mit einem Bildschirmleser nennt jede Schaltfläche ihren Kurs: Tag, Uhrzeit, Raum und Fachkraft.
 - Ein Kursblock wird ganz gebucht: alle seine Sitzungen oder keine.
 
 <!-- anchor: user.sessions.held -->

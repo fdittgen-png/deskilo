@@ -9,6 +9,8 @@
 // its place's, such as an open invoice) it is the plain text, as before.
 import 'package:flutter/widgets.dart';
 
+import 'bar_title.dart';
+
 /// The label of the entry the desk's navigation selects, provided by the
 /// desk around its pages; absent off the desk.
 class DeskPlaceLabel extends InheritedWidget {
@@ -153,26 +155,7 @@ class PageTitle extends StatelessWidget {
         child: Text(text, maxLines: 1, softWrap: false),
       );
     }
-    return LayoutBuilder(
-      builder: (context, box) {
-        final style = DefaultTextStyle.of(context).style;
-        final painter = TextPainter(
-          text: TextSpan(text: text, style: style),
-          textDirection: Directionality.of(context),
-          textScaler: MediaQuery.textScalerOf(context),
-          maxLines: 1,
-        )..layout();
-        final fits = painter.width <= box.maxWidth;
-        painter.dispose();
-        return fits
-            ? Text(text, overflow: overflow)
-            : Semantics(
-                label: text,
-                excludeSemantics: true,
-                child: Text(short, overflow: overflow),
-              );
-      },
-    );
+    return CutTitle(text, whenCut: short, overflow: overflow);
   }
 }
 

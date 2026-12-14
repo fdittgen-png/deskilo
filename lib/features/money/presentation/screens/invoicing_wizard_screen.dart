@@ -8,6 +8,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../domain/billing_rules.dart';
 import '../../domain/invoicing_wizard.dart';
 import '../../providers/invoicing_wizard_providers.dart';
@@ -92,10 +93,10 @@ class _InvoicingWizardScreenState extends ConsumerState<InvoicingWizardScreen> {
         Padding(
           padding: const EdgeInsets.only(right: AppSpacing.md),
           child: Center(
-            child: Chip(
+            child: ReadOnlyChip(
               key: const ValueKey('wizard-run-chip'),
-              label: Text(wizardRunLabel(l10n, state.run)),
-              visualDensity: VisualDensity.compact,
+              label: wizardRunLabel(l10n, state.run),
+              compact: true,
             ),
           ),
         ),

@@ -270,11 +270,10 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
     int shown,
   ) =>
       Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.lg,
-          AppSpacing.sm,
-          AppSpacing.sm,
-          0,
+        padding: const EdgeInsets.only(
+          left: AppSpacing.lg,
+          top: AppSpacing.sm,
+          right: AppSpacing.sm,
         ),
         child: Column(children: [
           Row(children: [

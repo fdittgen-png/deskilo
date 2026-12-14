@@ -8,11 +8,15 @@
 // text after it; a group's pages and its second levels start in the column of
 // the group's title, with no icon; a page of a second level one step further.
 // A second level that opens with its group (Operations) is a label, never a
-// fold: its daily pages cannot be hidden.
+// fold: its daily pages cannot be hidden. A module's title wraps rather than
+// being cut and is bold while open; no chevron takes the primary colour; a
+// fold of a module (Reports, Setup) carries the count of its pages.
+// One module is open at a time ([ModuleFolds]).
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_typography.dart';
 import 'shell_drawer_entries.dart';
 import 'shell_nav_groups.dart';
 
@@ -81,6 +85,63 @@ class DrawerTile extends StatelessWidget {
   }
 }
 
+/// How a module folds beside the others: the controller of its fold, and
+/// what follows when the person opens it.
+typedef ModuleFold = ({ExpansibleController controller, VoidCallback onOpen});
+
+/// Keeps one module of the menu open at a time: opening one folds every
+/// other, except one that holds the page shown or that the table keeps open.
+class ModuleFolds extends StatefulWidget {
+  const ModuleFolds({required this.builder, super.key});
+
+  /// Builds the menu; `fold(group, keep: …)` gives a module its fold, [keep]
+  /// whether it stays open when another opens.
+  final Widget Function(
+    BuildContext context,
+    ModuleFold Function(NavGroup group, {required bool keep}) fold,
+  )
+  builder;
+
+  @override
+  State<ModuleFolds> createState() => _ModuleFoldsState();
+}
+
+class _ModuleFoldsState extends State<ModuleFolds> {
+  // One per module and opening state: a module drawn open for the page shown
+  // and the same module drawn folded are two tiles, as before (DrawerGroup's
+  // key).
+  final _folds = <String, ExpansibleController>{};
+  final _kept = <String>{};
+
+  ModuleFold _fold(NavGroup group, {required bool keep}) {
+    keep ? _kept.add(group.id) : _kept.remove(group.id);
+    final id = group.id;
+    return (
+      controller: _folds.putIfAbsent('$id-$keep', ExpansibleController.new),
+      onOpen: () {
+        for (final MapEntry(:key, value: fold) in _folds.entries) {
+          final other = key.substring(0, key.lastIndexOf('-'));
+          if (other == id || _kept.contains(other) || !fold.isExpanded) {
+            continue;
+          }
+          fold.collapse();
+        }
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    for (final fold in _folds.values) {
+      fold.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(context, _fold);
+}
+
 /// A titled [group] of entries, or a second level of one; nothing at all
 /// when it has none. [tile] draws an entry at its depth.
 class DrawerGroup extends StatelessWidget {
@@ -89,6 +150,7 @@ class DrawerGroup extends StatelessWidget {
     required this.tile,
     required this.expanded,
     this.after = const [],
+    this.fold,
     super.key,
   });
 
@@ -100,6 +162,10 @@ class DrawerGroup extends StatelessWidget {
   /// Widgets after the entries: the second levels of the group.
   final List<Widget> after;
   final Widget Function(DrawerEntry entry, int depth) tile;
+
+  /// A module's place among the others ([ModuleFolds]); null for a fold of
+  /// its own, a second level.
+  final ModuleFold? fold;
 
   String get id => group.id;
   String get title => group.title;
@@ -143,28 +209,93 @@ class DrawerGroup extends StatelessWidget {
         ],
       );
     }
+    final fold = this.fold;
+    final quietIcon = theme.colorScheme.onSurfaceVariant;
     return ListTileTheme.merge(
       horizontalTitleGap: AppSpacing.md,
       minLeadingWidth: 24,
       child: ExpansionTile(
         key: PageStorageKey('drawer-group-$id-$expanded'),
         initiallyExpanded: expanded,
+        controller: fold?.controller,
+        onExpansionChanged: fold == null
+            ? null
+            : (open) => open ? fold.onOpen() : null,
         dense: icon == null,
         tilePadding: EdgeInsetsDirectional.only(
           start: _rowStart(icon == null ? 1 : 0),
           end: AppSpacing.md,
         ),
         leading: icon == null ? null : Icon(icon),
-        title: Text(
-          title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: icon == null ? quiet : null,
-        ),
+        title: icon == null
+            ? _FoldTitle(id: id, title: title, count: group.everyEntry.length)
+            : _ModuleTitle(title: title, open: fold?.controller, expanded: expanded),
+        iconColor: quietIcon,
+        collapsedIconColor: quietIcon,
+        textColor: theme.colorScheme.onSurface,
+        collapsedTextColor: theme.colorScheme.onSurface,
         shape: const Border(),
         collapsedShape: const Border(),
         children: children,
       ),
+    );
+  }
+}
+
+/// A module's title: never cut (it wraps onto a second line), bold while the
+/// module is open.
+class _ModuleTitle extends StatelessWidget {
+  const _ModuleTitle({required this.title, required this.open, required this.expanded});
+
+  final String title;
+
+  /// The module's fold; null: [expanded] tells whether it is open.
+  final ExpansibleController? open;
+  final bool expanded;
+
+  @override
+  Widget build(BuildContext context) {
+    final open = this.open;
+    Widget text({required bool bold}) => Text(
+      title,
+      style: bold ? const TextStyle().strong : null,
+    );
+    if (open == null) return text(bold: expanded);
+    return ListenableBuilder(
+      listenable: open,
+      builder: (context, _) => text(bold: open.isExpanded),
+    );
+  }
+}
+
+/// A fold of a module (Reports, Setup): its quieter heading, with the number
+/// of pages it holds.
+class _FoldTitle extends StatelessWidget {
+  const _FoldTitle({required this.id, required this.title, required this.count});
+
+  final String id;
+  final String title;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final quiet = theme.textTheme.labelMedium?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    return Row(
+      children: [
+        Flexible(
+          child: Text(
+            title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: quiet,
+          ),
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        Text('$count', key: ValueKey('drawer-level-count-$id'), style: quiet),
+      ],
     );
   }
 }

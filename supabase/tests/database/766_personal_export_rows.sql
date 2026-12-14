@@ -4,7 +4,8 @@
 -- those tables in two businesses and for another person beside them: pg_temp.export_before is that function's body as
 -- it stood (1081 as patched by 1159 and 1166), compared array elements in any order. A person's export carries their own
 -- rows and never another person's, by each row's scope: their account, their member rows anywhere (employment), their
--- member row here, here only (exemption certificates). A row appended is a key of the export. No client reads or writes
+-- member row here, here only (exemption certificates). A row appended is a key of the export; one appended by a later
+-- migration is set apart from the comparison. No client reads or writes
 -- the rows. Rolled back.
 begin;
 select plan(20);
@@ -282,12 +283,15 @@ insert into public.tax_exemption_certificates (workspace_id, member_id, kind, st
   (pg_temp.u(101), pg_temp.u(202), 'nonprofit', 'CA', 'B-101');
 
 create temp table got (n int, w int, now_j jsonb, then_j jsonb) on commit drop;
+-- a row appended after 1180 (a later table) is a key of its own, set apart from the comparison with the function before
 insert into got
-select n, w, pg_temp.export_now(n, w), pg_temp.export_then(n, w)
-  from (values (1, 101), (2, 101), (1, 102)) x (n, w);
+select n, w, now_j - array(select t.export_key from public.personal_export_tables t where not (then_j ? t.export_key)), then_j
+  from (select n, w, pg_temp.export_now(n, w) now_j, pg_temp.export_then(n, w) then_j
+          from (values (1, 101), (2, 101), (1, 102)) x (n, w)) y;
 
 -- the rows
-select is((select count(*)::int from public.personal_export_tables), 37, 'the rows hold every table the export read whole (37)');
+select is((select count(*)::int from public.personal_export_tables t, got where got.n = 1 and got.w = 101 and got.then_j ? t.export_key), 37,
+  'the rows hold every table the export read whole (37)');
 select is((select count(*)::int from public.personal_export_tables t
             where not exists (select 1 from information_schema.columns c
                                where c.table_schema = 'public' and c.table_name = t.table_name and c.column_name = t.person_column)), 0,

@@ -35164,6 +35164,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un cycle se met à l\'emploi du temps avec sa série.';
 
   @override
+  String get refusalSessionEngagementDates =>
+      'Un engagement se termine après son début';
+
+  @override
+  String get refusalSessionEngagementLink =>
+      'Un salarié est lié à un membre, un indépendant ou une personne mise à disposition à un fournisseur';
+
+  @override
+  String get refusalSessionEngagementOverlap =>
+      'Cette personne a déjà un engagement de ce type à ces dates';
+
+  @override
   String get refusalSessionEntryChanged =>
       'Cette ligne de l\'emploi du temps a été modifiée entre-temps : rouvrez-la pour voir ce qu\'elle contient.';
 
@@ -35186,6 +35198,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionNotARecurrence =>
       'Cette ligne n\'a pas de séance ce jour-là.';
+
+  @override
+  String get refusalSessionNotAnEmployee =>
+      'Cette personne n’est pas salariée de cette entreprise';
 
   @override
   String get refusalSessionNothingToTake =>
@@ -35315,6 +35331,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cet abonnement a changé depuis que vous l\'avez ouvert : rechargez-le et réessayez.';
 
   @override
+  String get refusalSessionSupplierElsewhere =>
+      'Ce fournisseur appartient à une autre entreprise';
+
+  @override
   String get refusalStockConfig =>
       'Cette configuration de stock n’est pas valide : le champ nommé en donne la raison.';
 
@@ -35433,6 +35453,22 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSupplierReferenceTaken =>
       'Ce numéro de facture est déjà enregistré pour ce fournisseur, même si cette facture a été annulée ou créditée.';
+
+  @override
+  String get refusalTillEnforceByCommand =>
+      'Seul le propriétaire active l\'obligation, depuis la mise en service de la caisse.';
+
+  @override
+  String get refusalTillEnforceRefused =>
+      'La mise en service ne peut être imposée qu\'une fois les preuves de l\'entreprise et de chaque caisse, ou une exemption, en place.';
+
+  @override
+  String get refusalTillNotCommissioned =>
+      'Cette caisse n\'est pas mise en service ici : enregistrez ses preuves, ou le propriétaire accorde une exemption.';
+
+  @override
+  String get refusalTillOutageCutoff =>
+      'La TSE ne répond plus depuis avant le délai : les nouvelles ventes l\'attendent, ou attendent la décision du propriétaire de rouvrir les ventes.';
 
   @override
   String get refusalVatRateVersioned =>
@@ -38678,6 +38714,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String sessionActOn(String action, String target) {
+    return '$action : $target';
+  }
+
+  @override
   String get sessionBookingBook => 'Réserver';
 
   @override
@@ -38685,6 +38726,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionBookingCancel => 'Annuler la réservation';
+
+  @override
+  String sessionBookingCancelBody(String session) {
+    return '$session\n\nVotre place est libérée pour quelqu\'un d\'autre.';
+  }
+
+  @override
+  String get sessionBookingCancelTitle => 'Annuler cette réservation ?';
 
   @override
   String get sessionBookingCancelled => 'Annulé à temps.';
@@ -38755,7 +38804,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionBookingLateTitle => 'Annuler si tard ?';
 
   @override
+  String sessionBookingLeaveBody(String session) {
+    return '$session\n\nVous renoncez à votre tour sur la liste.';
+  }
+
+  @override
   String get sessionBookingLeaveList => 'Quitter la liste';
+
+  @override
+  String get sessionBookingLeaveTitle => 'Quitter la liste d\'attente ?';
 
   @override
   String get sessionBookingLost =>
@@ -38805,6 +38862,79 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionBookingYouAreIn => 'Vous avez une place';
+
+  @override
+  String get sessionEngagementAdd => 'Ajouter un engagement';
+
+  @override
+  String get sessionEngagementAlsoEmployee => 'Aussi salarié';
+
+  @override
+  String get sessionEngagementAlsoSupplier => 'Aussi fournisseur';
+
+  @override
+  String get sessionEngagementEnd => 'Terminer';
+
+  @override
+  String sessionEngagementEnds(String until) {
+    return 'se termine le $until';
+  }
+
+  @override
+  String get sessionEngagementFrom => 'À partir du';
+
+  @override
+  String sessionEngagementFromTo(String from, String until) {
+    return '$from – $until';
+  }
+
+  @override
+  String get sessionEngagementKind => 'Comment la personne travaille ici';
+
+  @override
+  String get sessionEngagementKindContractor => 'Indépendant';
+
+  @override
+  String get sessionEngagementKindEmployee => 'Salarié';
+
+  @override
+  String get sessionEngagementKindOwner => 'Propriétaire';
+
+  @override
+  String get sessionEngagementKindSupplied =>
+      'Mis à disposition par une autre entreprise';
+
+  @override
+  String get sessionEngagementLinkMissing => 'Choisissez à qui il est lié';
+
+  @override
+  String get sessionEngagementMember => 'Membre';
+
+  @override
+  String get sessionEngagementNeedsPurchases =>
+      'Nécessite les Achats, désactivés dans cette entreprise';
+
+  @override
+  String get sessionEngagementNew => 'Nouvel engagement';
+
+  @override
+  String get sessionEngagementNotStated => 'Non indiqué';
+
+  @override
+  String get sessionEngagementOverlap =>
+      'Il chevauche un autre engagement du même type';
+
+  @override
+  String sessionEngagementSince(String from) {
+    return 'depuis le $from';
+  }
+
+  @override
+  String get sessionEngagementsHint =>
+      'Comment cette personne travaille pour l’entreprise. Plusieurs peuvent courir en même temps, chacun avec ses dates.';
+
+  @override
+  String get sessionEngagementsTitle => 'Formes d’engagement';
 
   @override
   String sessionHeldEnded(String date) {
@@ -39790,6 +39920,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get settingChoiceCounterCommissioningModeEnforce => 'Imposer';
+
+  @override
+  String get settingChoiceCounterCommissioningModeWarn => 'Avertir seulement';
+
+  @override
   String get settingChoiceStockRepeatedScanAddOne => 'Ajouter un de plus';
 
   @override
@@ -39981,6 +40117,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tant qu\'une session est ouverte, la caisse ne voit pas les espèces attendues : elle compte le tiroir et voit l\'écart après la fermeture. Qui peut voir les finances le voit toujours.';
 
   @override
+  String get settingHintCounterCommissioningMode =>
+      'Avertir : une caisse non mise en service continue d\'ouvrir et de vendre, le signale, et chaque session et ticket l\'enregistre. Imposer : une caisse n\'ouvre et ne vend que mise en service. Seul le propriétaire bascule, depuis la mise en service de la caisse, une fois les preuves ou une exemption en place.';
+
+  @override
   String get settingHintCounterCountByDenomination =>
       'Le fond de caisse et le tiroir compté sont donnés par coupures (combien de chaque billet et pièce) plutôt qu\'en total. Les nombres doivent correspondre au montant.';
 
@@ -40039,6 +40179,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingHintCounterTerminalPairMinutes =>
       'Durée de validité du code qui relie un appareil de caisse. Un changement vaut pour le prochain code, pas pour un code déjà donné.';
+
+  @override
+  String get settingHintCounterTseOutageCutoffHours =>
+      'Combien de temps une caisse en Allemagne continue de vendre quand sa TSE ne répond pas, compté depuis le début de la panne. Ensuite, les nouvelles ventes attendent la TSE ou la décision motivée du propriétaire. 48 heures est une valeur par défaut du produit, pas un seuil légal : faites-la confirmer par un conseiller fiscal.';
 
   @override
   String get settingHintDirectoryGeocoderUrl =>
@@ -40579,6 +40723,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingLabelCounterBlindCount => 'Compter le tiroir à l\'aveugle';
 
   @override
+  String get settingLabelCounterCommissioningMode =>
+      'Mise en service des caisses';
+
+  @override
   String get settingLabelCounterCountByDenomination => 'Compter par coupures';
 
   @override
@@ -40633,6 +40781,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelCounterTerminalPairMinutes =>
       'Code de connexion d\'un appareil : minutes';
+
+  @override
+  String get settingLabelCounterTseOutageCutoffHours =>
+      'Délai de panne TSE (heures)';
 
   @override
   String get settingLabelDirectoryGeocoderUrl =>
@@ -49975,6 +50127,86 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String tillCommissioningBasis(String basis) {
+    return 'Motif : $basis';
+  }
+
+  @override
+  String get tillCommissioningCommissioned =>
+      'Mise en service faite : les preuves demandées dans ce pays sont enregistrées.';
+
+  @override
+  String tillCommissioningExempt(String date) {
+    return 'Exemptée jusqu\'au $date';
+  }
+
+  @override
+  String tillCommissioningGap(String what, String why) {
+    return '$what : $why';
+  }
+
+  @override
+  String get tillCommissioningKind => 'Preuve';
+
+  @override
+  String get tillCommissioningKindMissing => 'Choisissez la preuve.';
+
+  @override
+  String tillCommissioningLapsed(String date) {
+    return 'La dernière exemption a pris fin le $date.';
+  }
+
+  @override
+  String get tillCommissioningModeEnforce =>
+      'La mise en service est imposée : une caisse ne vend que mise en service.';
+
+  @override
+  String get tillCommissioningModeField => 'Mode d\'application';
+
+  @override
+  String get tillCommissioningModeSwitch =>
+      'Changer le mode de mise en service';
+
+  @override
+  String get tillCommissioningModeWarn =>
+      'La mise en service ne fait qu\'avertir : une caisse non mise en service continue de vendre.';
+
+  @override
+  String get tillCommissioningNotCommissioned =>
+      'Pas mise en service : les caisses ne vendent pas tant que les preuves ci-dessous ne sont pas enregistrées ou que le propriétaire n\'accorde pas d\'exemption.';
+
+  @override
+  String get tillCommissioningNotRequired =>
+      'Aucune preuve de mise en service n\'est demandée ici.';
+
+  @override
+  String get tillCommissioningRecord => 'Enregistrer une preuve';
+
+  @override
+  String get tillCommissioningReference => 'Référence';
+
+  @override
+  String get tillCommissioningReferenceMissing =>
+      'Saisissez la référence du document.';
+
+  @override
+  String get tillCommissioningRelease => 'Version de l\'app';
+
+  @override
+  String get tillCommissioningReleaseMissing =>
+      'Saisissez la version de l\'app couverte par cette preuve.';
+
+  @override
+  String get tillCommissioningTillMissing =>
+      'Choisissez la caisse de cette preuve.';
+
+  @override
+  String get tillCommissioningTitle => 'Mise en service';
+
+  @override
+  String get tillCommissioningValidUntil => 'Valable jusqu\'au (facultatif)';
+
+  @override
   String get tillConfirmSale => 'Confirmer la vente';
 
   @override
@@ -50648,7 +50880,75 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les ventes hors ligne de cet appareil ne peuvent pas être lues : des espèces vendues hors ligne peuvent manquer dans l\'espèce attendue.';
 
   @override
+  String get tillEvidenceClientRegistration =>
+      'Enregistrement de la caisse comme client chez le fournisseur TSE';
+
+  @override
+  String get tillEvidenceInstallation =>
+      'Identifiant d\'installation de la caisse';
+
+  @override
+  String get tillEvidenceOther => 'Preuve';
+
+  @override
+  String get tillEvidenceReleaseCertificate =>
+      'Certificat ou attestation de la version de l\'app';
+
+  @override
+  String get tillEvidenceTseCertification => 'Certification de la TSE';
+
+  @override
+  String get tillEvidenceTseClient => 'Client TSE de la caisse';
+
+  @override
+  String get tillEvidenceTseConnection => 'Connexion à la TSE';
+
+  @override
+  String get tillExemptionBasis => 'Motif';
+
+  @override
+  String get tillExemptionBasisMissing =>
+      'Indiquez sur quoi repose l\'exemption.';
+
+  @override
+  String get tillExemptionExpiry => 'Expire le';
+
+  @override
+  String get tillExemptionExpiryMissing => 'Choisissez un jour à venir.';
+
+  @override
+  String get tillExemptionGrant => 'Accorder une exemption';
+
+  @override
   String get tillFailed => 'La caisse n\'a pas pu le faire. Réessayez.';
+
+  @override
+  String get tillGapExpired => 'expirée';
+
+  @override
+  String get tillGapMissing => 'manquante';
+
+  @override
+  String get tillGapReleaseChanged =>
+      'enregistrée pour une autre version de l\'app';
+
+  @override
+  String get tillGapSiteChanged => 'enregistrée pour un autre site';
+
+  @override
+  String get tillGapTseClientMissing => 'pas enregistré';
+
+  @override
+  String get tillGapTseDisconnected => 'pas connectée';
+
+  @override
+  String get tillGapTseReplaced => 'enregistrée pour une autre TSS';
+
+  @override
+  String get tillGapTseTest => 'une TSS de test, pas celle de production';
+
+  @override
+  String get tillGapUnknown => 'pas acceptée';
 
   @override
   String tillJournalArchiveBroken(int count) {
@@ -51087,6 +51387,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillNextCustomer => 'Client suivant';
 
   @override
+  String get tillNotCommissioned =>
+      'Cette caisse n\'est pas encore mise en service ici.';
+
+  @override
   String get tillNotForCounter =>
       'Cet article n\'est pas en vente au comptoir.';
 
@@ -51298,6 +51602,31 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tillOpSignFiscal => 'signature d\'un ticket fiscal';
+
+  @override
+  String tillOutageBlocked(String till, String since, String cutoff) {
+    return '$till : TSE en panne depuis $since ; les nouvelles ventes sont arrêtées depuis $cutoff.';
+  }
+
+  @override
+  String tillOutageOpen(String till, String since, String cutoff) {
+    return '$till : TSE en panne depuis $since ; les nouvelles ventes s\'arrêtent à $cutoff.';
+  }
+
+  @override
+  String get tillOutageReopen => 'Rouvrir les ventes';
+
+  @override
+  String get tillOutageReopenReason => 'Motif';
+
+  @override
+  String get tillOutageReopenReasonMissing =>
+      'Indiquez pourquoi les ventes continuent.';
+
+  @override
+  String tillOutageReopened(String until) {
+    return 'Ventes rouvertes par le propriétaire jusqu\'à $until.';
+  }
 
   @override
   String get tillPayCash => 'Encaisser en espèces';
@@ -51753,6 +52082,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Non connectée : en Allemagne, une vente est définitive une fois signée par une TSE.';
 
   @override
+  String tillTseOutageSince(String time) {
+    return 'Panne TSE depuis : $time';
+  }
+
+  @override
   String get tillTseOwnerOnly => 'Seul le propriétaire connecte la TSE.';
 
   @override
@@ -51791,6 +52125,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tillTseTssInvalid =>
       'L\'ID de la TSS est l\'identifiant que fiskaly affiche pour la TSS (un UUID).';
+
+  @override
+  String tillUncommissionedNotice(String missing) {
+    return 'Cette caisse n\'est pas mise en service ($missing). Elle continue de vendre tant que la mise en service ne fait qu\'avertir ; chaque session et ticket l\'enregistre.';
+  }
 
   @override
   String get tillWeighByPrice => 'Au prix';

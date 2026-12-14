@@ -83,8 +83,11 @@ Future<void> showLayoutQuickPreview(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 0),
+              padding: const EdgeInsets.only(
+                left: AppSpacing.lg,
+                top: AppSpacing.md,
+                right: AppSpacing.lg,
+              ),
               child: Text(
                 l10n.reportLayoutPreview,
                 style: Theme.of(context).textTheme.titleMedium,

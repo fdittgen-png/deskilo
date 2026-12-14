@@ -448,7 +448,7 @@ Vous êtes dans un espace et voulez atteindre un écran. Tout est dans un seul m
 
 1. Touchez le bouton ☰ en haut à gauche. Le menu s'ouvre avec le nom de votre espace, **Retour à Moi** et les destinations du quotidien : **Réserver**, **Calendrier**, **Membres**, **Mes finances**.
 2. Touchez une destination pour l'ouvrir. Un nombre bleu à côté indique ce qui vous y attend.
-3. Ouvrez **Reporting**, **Membres et accès**, **Ventes et encaissements**, **Trésorerie et comptabilité** ou **Configurer l’espace** pour voir les outils d'administration que votre rôle autorise. Un groupe qui réunit beaucoup de pages s'ouvre sur **Opérations**, le travail de tous les jours ; touchez **Rapports** ou **Paramétrage**, en dessous, pour ce qui se consulte ou se configure.
+3. Ouvrez **Reporting**, **Membres et accès**, **Ventes et encaissements**, **Trésorerie et comptabilité** ou **Configurer l’espace** pour voir les outils d'administration que votre rôle autorise. Un groupe qui réunit beaucoup de pages s'ouvre sur **Opérations**, le travail de tous les jours ; touchez **Rapports** ou **Paramétrage**, en dessous, pour ce qui se consulte ou se configure. Le nombre à côté de **Rapports** ou **Paramétrage** compte ses pages. Un seul groupe est ouvert à la fois : en ouvrir un autre referme celui qui l'était, sauf s'il contient la page affichée.
 4. En bas, **Bibliothèque de documents**, **Confidentialité et données** et **Réglages** restent toujours à portée de main.
 5. Touchez l'avatar en haut à droite, ou **Retour à Moi**, pour quitter l'espace et revenir à [Moi](https://fdittgen-png.github.io/deskilo/#/me).
 
@@ -3757,6 +3757,8 @@ En Allemagne, une vente en caisse est définitive dès qu'une TSE (dispositif te
 
 Chaque vente d'une caisse allemande est alors signée à sa finalisation ; si la caisse n'a pas encore atteint la TSE, elle la sollicite une fois de plus avant de refuser la vente, jamais en boucle. Le ticket imprime la transaction TSE, son début et sa fin, le compteur de signatures, la signature, le numéro de série de la TSE et celui de la caisse, et le code QR de la TSE. Quand la TSE est injoignable, la vente reste définitive, la panne est enregistrée, et le ticket imprime **Panne de la TSE : ce ticket n'est pas signé par la TSE**. Une correction d'une vente allemande (un retour ou l'annulation de ses lignes) est signée de la même façon, comme sa propre transaction avec les montants qu'elle crédite, négatifs, et son ticket les imprime ; la TSE injoignable, elle est définitive avec sa panne. L'argent rendu pour une correction et les espèces entrées dans le tiroir ou sorties de celui-ci sont signés aussi, chacun comme sa propre transaction ; la TSE injoignable, ils sont enregistrés avec la panne. Dans la Démo, la caisse de la maison de Leipzig est allemande : une tasse signée par la TSE puis reprise, le retour signé lui aussi, et une seconde vendue pendant que la TSE était injoignable.
 
+**Mise en service.** Une caisse ne vend qu'une fois mise en service là où elle se trouve. La disponibilité de la caisse (le bouton liste de contrôle de la caisse) indique, sous **Mise en service**, ce que demande le pays : en France sous l'obligation de caisse le **Certificat ou attestation de la version de l'app** et l'**Identifiant d'installation de la caisse** ; en Allemagne la **Certification de la TSE** de la TSS connectée, l'**Enregistrement de la caisse comme client chez le fournisseur TSE** pour chaque caisse, et une TSE connectée en production (une TSS de test ne met rien en service). Le propriétaire enregistre chacune avec **Enregistrer une preuve** : sa référence, la version de l'app qu'elle couvre le cas échéant, et éventuellement sa date de fin de validité. Une preuve enregistrée pour une autre version, un autre site ou une autre TSS, ou échue, ne compte plus. Sans elle, le propriétaire peut **Accorder une exemption** avec son **Motif** et le jour où elle **Expire le**, tous deux obligatoires ; la disponibilité indique alors **Exemptée jusqu'au** ce jour, et ensuite la caisse n'est plus mise en service. La mise en service est vérifiée à nouveau à l'ouverture d'une caisse et avant que chaque vente soit numérotée. Un caissier voit l'état et ses dates ; les preuves, le motif de l'exemption et la raison d'une panne sont montrés au propriétaire et à qui gère les sites. En Allemagne, une caisse dont la TSE ne répond pas continue de vendre, chaque ticket imprimant l'échec de la TSE et le début de la panne ; une fois la panne plus ancienne que le **Délai de panne TSE (heures)** (un réglage du comptoir, 48 par défaut : une valeur du produit, pas un seuil légal, à faire confirmer par un conseiller fiscal), les nouvelles ventes sont refusées jusqu'à ce que la TSE réponde ou que le propriétaire choisisse **Rouvrir les ventes** avec un **Motif**, ce qui rouvre les ventes pour une période de plus. Par défaut, la mise en service ne fait qu'avertir : une caisse non mise en service continue d'ouvrir et de vendre sous un avis disant ce qui manque, chaque session et ticket l'enregistre, et le délai de panne ne fait qu'avertir lui aussi. Le propriétaire passe **Mise en service des caisses** à **Imposer** avec **Changer le mode de mise en service**, accepté seulement une fois les preuves ou une exemption en place ; les refus ci-dessus s'appliquent alors.
+
 <!-- anchor: user.money.till-journal -->
 ### Tenir le journal de caisse (France)
 
@@ -4846,6 +4848,11 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 
 **Horaires de la semaine** : chaque ligne est un jour avec un début et une fin ; **Ajouter des horaires** ajoute le jour suivant sur la journée de travail de l'entreprise. **Exceptions aux horaires** : une date avec un début et une fin, et **Travaille à ces heures** activé pour des heures en plus ou désactivé pour des heures non travaillées. Deux lignes d'un même jour peuvent se toucher (9:00–12:00 et 12:00–14:00) mais jamais se chevaucher ; une exception a besoin de sa date. Une ligne qui enfreint une règle le dit sous elle, et rien n'est enregistré avant la correction.
 
+<!-- anchor: user.sessions.practitioners.engagements -->
+#### Engagements
+
+Comment la personne travaille pour l'entreprise, chacun avec ses dates ; plusieurs peuvent courir en même temps. Touchez **Ajouter un engagement**, choisissez **Comment la personne travaille ici** — **Propriétaire**, **Salarié** (lié à un membre de l'entreprise), **Indépendant** ou **Mis à disposition par une autre entreprise** (chacun lié à l'un de vos fournisseurs) — et le jour où il commence **À partir du** ; **Terminer** en termine un aujourd'hui. Deux engagements d'un même type ne se chevauchent jamais, mais l'un qui se termine un jour et le suivant qui commence ce jour-là, si. Un indépendant ou une personne mise à disposition demande les **Achats** : tant qu'ils sont désactivés, ces deux choix sont grisés avec la raison. **Aussi salarié** ouvre le membre et **Aussi fournisseur** le fournisseur, pour qui peut les lire : le membre avec le droit sur la paie, le fournisseur avec le droit sur les achats. Une personne d'avant, ou sans engagement, se lit **Non indiqué**. Rien ici ne facture ni ne paie personne.
+
 **Voir aussi:** [Salles des séances](#salles-des-séances) · [Proposée en séance](#proposée-en-séance)
 
 <!-- anchor: user.sessions.timetable -->
@@ -4863,7 +4870,7 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 
 **Bon à savoir**
 
-- Sur un grand écran, l'emploi du temps est la semaine en tableau : une colonne par jour avec ses cours dans l'ordre des heures. Un appui sur un cours l'ouvre ; **Ajouter** au bas d'un jour ajoute un cours ce jour-là, qui commence à la fin du dernier. Les semaines à l'avance et les jours de fermeture se trouvent au-dessus du tableau. Sur un téléphone, c'est la liste par jour.
+- Sur un grand écran, l'emploi du temps est la semaine en tableau : une colonne par jour avec ses cours dans l'ordre des heures. Un appui sur un cours l'ouvre ; **Ajouter** au bas d'un jour ajoute un cours ce jour-là, qui commence à la fin du dernier, ou, un jour sans cours, au début de la journée de travail de l'entreprise (ses heures de travail). Les semaines à l'avance et les jours de fermeture se trouvent au-dessus du tableau. Sur un téléphone, c'est la liste par jour.
 - Aucune séance n'est créée un jour de fermeture ni un jour férié ; un cours du samedi ou du dimanche est créé comme les autres.
 - Touchez la ligne du haut qui dit combien de semaines à l'avance, puis **Semaines à l'avance**, pour changer combien de semaines à l'avance les séances sont créées ; chaque heure, les suivantes s'ajoutent.
 - Un intervenant ou une salle déjà occupés à cette heure sont refusés, et le message nomme le jour.
@@ -4915,7 +4922,7 @@ Vous réservez une place dans les cours des deux prochaines semaines, vous inscr
 
 **Étapes**
 
-1. Ouvrez **Cours**. Chaque cours indique son jour et son heure, et le nombre de places restantes ou de personnes en attente. Sur un ordinateur, ils forment un tableau — le jour, l'heure, le cours, la salle, l'intervenant et les places —, et sur un téléphone chaque cours est une carte. Un intervenant n'est nommé que s'il a accepté de l'être.
+1. Ouvrez **Cours**. Chaque cours indique son jour et son heure, et le nombre de places restantes ou de personnes en attente. Sur un ordinateur, ils forment un tableau — le jour, l'heure, le cours, la salle, l'intervenant et les places —, et sur un téléphone chaque cours est une carte. Un intervenant n'est nommé que s'il a accepté de l'être. Une fois votre place prise, les places restantes restent affichées, avec votre propre place sur la ligne en dessous.
 2. Touchez **Réserver** pour une place, ou **Liste d'attente** quand le cours est complet.
 3. Pour rendre une place, touchez **Annuler la réservation** ; sur la liste d'attente, **Quitter la liste**.
 
@@ -4924,6 +4931,8 @@ Vous réservez une place dans les cours des deux prochaines semaines, vous inscr
 - Quand une place se libère, la première personne en attente la prend. S'il faut d'abord payer, la place lui est réservée un moment : **Prendre la place** la réserve ; passé ce délai, elle va à la personne suivante.
 - Une annulation après le délai de l'entreprise est tardive : on vous le demande d'abord, et selon la règle de l'entreprise la séance utilisée peut rester décomptée. Une réservation garde la règle sous laquelle elle a été faite.
 - Si la réponse n'arrive pas, **Renvoyer** est sans risque : rien n'est réservé deux fois.
+- **Annuler la réservation** et **Quitter la liste** demandent d'abord et nomment le cours ; **Garder ma place** ne change rien.
+- Avec un lecteur d'écran, chaque bouton nomme son cours : son jour, son heure, sa salle et son intervenant.
 - Un cycle se réserve en entier : toutes ses séances, ou aucune.
 
 <!-- anchor: user.sessions.held -->

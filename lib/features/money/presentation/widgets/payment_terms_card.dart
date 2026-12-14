@@ -15,6 +15,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/member.dart';
 import '../../../workspace/domain/workspace_permission.dart';
@@ -65,13 +66,13 @@ class PaymentTermsCard extends ConsumerWidget {
                 child: Text(l10n.paymentTermsTitle,
                     style: theme.textTheme.titleMedium),
               ),
-              Chip(
+              ReadOnlyChip(
                 key: ValueKey(
                     'payment-terms-${overridden ? 'member' : 'workspace'}'),
-                label: Text(overridden
+                label: overridden
                     ? (l10n.paymentTermsOverridden)
-                    : (l10n.paymentTermsInherited)),
-                visualDensity: VisualDensity.compact,
+                    : (l10n.paymentTermsInherited),
+                compact: true,
               ),
             ]),
             if (rows.isEmpty)

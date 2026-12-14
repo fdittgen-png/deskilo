@@ -8,6 +8,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
+import 'practitioner_engagements.dart' show EngagementChanges;
+
 /// A room of the business.
 /// #4690 -- the place a class room is: one office, desk (a table) or level of the business ([kind] is its wire name).
 typedef RoomPlace = ({String kind, String id});
@@ -205,6 +207,7 @@ class PractitionerDraft {
     this.serviceIds = const {},
     this.hours = const [],
     this.exceptions = const [],
+    this.engagements = const EngagementChanges(),
   });
 
   final String displayName;
@@ -212,6 +215,9 @@ class PractitionerDraft {
   final Set<String> serviceIds;
   final List<WeeklyHours> hours;
   final List<HoursException> exceptions;
+
+  /// #4352 -- the engagements the sheet ends and adds, saved with the practitioner in one transaction.
+  final EngagementChanges engagements;
 }
 
 /// The bounds the server checks (1065).

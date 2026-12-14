@@ -17,11 +17,13 @@ import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/kit/read_only_chip.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_till.dart';
 import '../domain/till_adapter.dart';
 import '../providers/till_providers.dart';
+import 'till_commissioning_panel.dart';
 import 'till_text.dart';
 
 /// The owner's declaration, in words.
@@ -84,10 +86,10 @@ class _Operation extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(tillOperationName(l10n, o), style: theme.textTheme.titleSmall),
-              Chip(
+              ReadOnlyChip(
                 key: ValueKey('counter-readiness-${o.operation}-${o.supported ? 'supported' : 'unavailable'}'),
                 avatar: Icon(o.supported ? Icons.check_circle_outline : Icons.block, size: 18),
-                label: Text(o.supported ? l10n.tillReadinessSupported : l10n.tillReadinessUnavailable),
+                label: o.supported ? l10n.tillReadinessSupported : l10n.tillReadinessUnavailable,
               ),
             ],
           ),
@@ -155,7 +157,14 @@ class _ReadinessSheet extends ConsumerWidget {
                   onRetry: () => ref.invalidate(tillReadinessProvider(workspaceId)),
                   refusal: knownRefusalText(l10n, e),
                 ),
-                data: (readiness) => CounterReadinessPanel(readiness: readiness),
+                data: (readiness) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    CounterReadinessPanel(readiness: readiness),
+                    const FormGap(),
+                    TillCommissioningPanel(workspaceId: workspaceId, readiness: readiness),
+                  ],
+                ),
               ),
           const FormGap(),
           Text(l10n.tillReadinessSettings, style: theme.textTheme.titleMedium),

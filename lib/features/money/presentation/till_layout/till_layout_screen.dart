@@ -264,7 +264,11 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
               children: [
                 if (over != null)
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
+                    padding: const EdgeInsets.only(
+                      left: AppSpacing.md,
+                      top: AppSpacing.sm,
+                      right: AppSpacing.md,
+                    ),
                     child: Text(
                       l10n.tillLayoutBoardOver(TillBoardBounds.maxPages, TillBoardBounds.maxKeys),
                       key: const ValueKey('till-layout-board-over'),

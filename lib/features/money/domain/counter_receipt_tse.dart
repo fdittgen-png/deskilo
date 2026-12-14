@@ -21,6 +21,7 @@ class CounterReceiptTse {
     this.clientSerial = '',
     this.qrCodeData = '',
     this.failure = '',
+    this.outageStartedAt = '',
   });
 
   /// Signed by the TSE; false: the TSE failed and the receipt shows the outage.
@@ -43,6 +44,9 @@ class CounterReceiptTse {
   /// Why the TSE failed; empty for a signed one.
   final String failure;
 
+  /// #4932 -- when the outage this failure belongs to started, as the server recorded it; empty for a signed one.
+  final String outageStartedAt;
+
   /// The block of [json], or null when the receipt carries none (outside Germany, or before 1067).
   static CounterReceiptTse? read(Object? json) {
     if (json is! Map || json.isEmpty) return null;
@@ -60,6 +64,7 @@ class CounterReceiptTse {
       clientSerial: r.stringOrNull('client_serial_number') ?? '',
       qrCodeData: r.stringOrNull('qr_code_data') ?? '',
       failure: r.stringOrNull('failure') ?? '',
+      outageStartedAt: r.stringOrNull('outage_started_at') ?? '',
     );
   }
 }
