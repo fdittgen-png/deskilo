@@ -5,9 +5,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
-import '../../../features/money/providers/customer_order_providers.dart';
-import '../../../features/money/providers/customer_quote_providers.dart';
-
 import '../data/demo_money.dart';
 import '../data/demo_sessions.dart';
 import '../data/money/demo_credit_moves.dart';
@@ -65,13 +62,7 @@ List<Override> demoMoneyPortOverrides(
   expenseRepositoryProvider.overrideWith((ref) => money(ref).expenses),
   dunningRepositoryProvider.overrideWith((ref) => money(ref).dunning),
   billingRulesRepositoryProvider.overrideWith((ref) => money(ref).billing),
-  // #4996 -- the space's quotes and orders are seeded (numbered from their series) before a series is shown or drawn
-  documentNumberingProvider.overrideWith((ref) {
-    ref
-      ..read(customerQuoteRepositoryProvider)
-      ..read(customerOrderRepositoryProvider);
-    return money(ref).numbering;
-  }),
+  documentNumberingProvider.overrideWith((ref) => money(ref).numbering),
   paymentGatewayRepositoryProvider.overrideWith(
     (ref) => money(ref).paymentGateway,
   ),
