@@ -99,9 +99,9 @@ select is(pg_temp.f(pg_temp.run_as(1, pg_temp.create_sql(901, 204, 'operational'
 select is(pg_temp.f(pg_temp.run_as(1, pg_temp.create_sql(901, 204, 'operational')), 'replayed'), 'true',
           'the same request sent again is answered once, replayed');
 select is((select count(*)::int from public.client_records where member_id = pg_temp.u(204)), 1, 'and makes no second record');
-select like(pg_temp.run_as(1, pg_temp.create_sql(901, 206, 'operational')), 'ERR DKG07%',
+select alike(pg_temp.run_as(1, pg_temp.create_sql(901, 206, 'operational')), 'ERR DKG07%',
             'the same request id with another body is refused');
-select like(pg_temp.run_as(1, pg_temp.create_sql(902, 204, 'sensitive')), 'ERR DKX06%',
+select alike(pg_temp.run_as(1, pg_temp.create_sql(902, 204, 'sensitive')), 'ERR DKX06%',
             'a sensitive record without a policy is refused before anything is stored');
 select is((select count(*)::int from public.client_records where category = 'sensitive'), 0, 'and nothing is stored');
 select is(pg_temp.f(pg_temp.run_as(1, pg_temp.create_sql(903, 204, 'sensitive', pg_temp.u(701))), 'revision'), '1',
@@ -183,7 +183,7 @@ select is((select count(*)::int from public.client_record_note_revisions
           'and nothing is stored');
 select is(pg_temp.f(pg_temp.run_as(2, pg_temp.note_sql(933, 801, 851, 1, 'operational', 'Prefers afternoons')), 'revision'),
           '2', 'Pia corrects the note over the revision she read');
-select like(pg_temp.run_as(1, pg_temp.note_sql(934, 801, 851, 1, 'operational', 'Prefers evenings')), 'ERR DKO05%',
+select alike(pg_temp.run_as(1, pg_temp.note_sql(934, 801, 851, 1, 'operational', 'Prefers evenings')), 'ERR DKO05%',
             'a second edit from the same revision is refused');
 select is((select string_agg(body, '|' order by revision) from public.client_record_note_revisions
             where note_id = pg_temp.u(851)), 'Prefers mornings|Prefers afternoons', 'and both accepted revisions stay');
@@ -201,11 +201,11 @@ select is(pg_temp.f(pg_temp.run_as(4, pg_temp.consent_sql(941, 204, 'v1', 'given
 select ok(public.client_consent_given(pg_temp.u(101), pg_temp.u(204), 'Photos', 'v1')
           and not public.client_consent_given(pg_temp.u(101), pg_temp.u(204), 'Photos', 'v2'),
           'the consent covers its document version, never a new one');
-select like(pg_temp.run_as(1, pg_temp.consent_sql(942, 206, 'v1', 'given', 0, null)), 'ERR DKO01%',
+select alike(pg_temp.run_as(1, pg_temp.consent_sql(942, 206, 'v1', 'given', 0, null)), 'ERR DKO01%',
             'staff recording a consent say where it was given');
 select is(pg_temp.f(pg_temp.run_as(1, pg_temp.consent_sql(943, 206, 'v1', 'given', 0, 'Signed paper form')), 'source'), 'staff',
           'staff record Dan''s paper consent, marked as theirs');
-select like(pg_temp.run_as(4, pg_temp.consent_sql(944, 204, 'v1', 'withdrawn', 0, null)), 'ERR DKO05%',
+select alike(pg_temp.run_as(4, pg_temp.consent_sql(944, 204, 'v1', 'withdrawn', 0, null)), 'ERR DKO05%',
             'a withdrawal over a stale version is refused');
 select is(pg_temp.f(pg_temp.run_as(4, pg_temp.consent_sql(945, 204, 'v1', 'withdrawn', 1, null)), 'version'), '2',
           'Carla withdraws: a new version');
@@ -217,20 +217,20 @@ select ok(not public.client_consent_given(pg_temp.u(101), pg_temp.u(204), 'Photo
 select is(pg_temp.f(pg_temp.run_as(1, format('select public.retention_policy_terms_v1(%L, %L, %L, 1, %L)::text',
           pg_temp.u(101), pg_temp.u(951), pg_temp.u(701), '{"end_action": "archive"}')), 'version'), '2',
           'the administrator changes how a policy ends its records: a new version');
-select like(pg_temp.run_as(1, format('select public.retention_policy_terms_v1(%L, %L, %L, 1, %L)::text',
+select alike(pg_temp.run_as(1, format('select public.retention_policy_terms_v1(%L, %L, %L, 1, %L)::text',
           pg_temp.u(101), pg_temp.u(952), pg_temp.u(701), '{"end_action": "erase"}')), 'ERR DKO05%',
           'a change over the version read before is refused');
-select like(pg_temp.run_as(2, format('select public.retention_policy_terms_v1(%L, %L, %L, 2, %L)::text',
+select alike(pg_temp.run_as(2, format('select public.retention_policy_terms_v1(%L, %L, %L, 2, %L)::text',
           pg_temp.u(101), pg_temp.u(953), pg_temp.u(701), '{"end_action": "erase"}')), 'ERR DKN01%',
           'a practitioner does not administer the policy');
 
 -- ── no direct door ──────────────────────────────────────────────────────────────────────────────────────────────────
-select like(pg_temp.run_as(1, 'select count(*)::text from public.client_record_note_revisions'), 'ERR 42501%',
+select alike(pg_temp.run_as(1, 'select count(*)::text from public.client_record_note_revisions'), 'ERR 42501%',
             'not even the administrator reads the notes table directly');
-select like(pg_temp.run_as(2, format($q$insert into public.client_records (workspace_id, member_id, purpose, category,
+select alike(pg_temp.run_as(2, format($q$insert into public.client_records (workspace_id, member_id, purpose, category,
               author_member_id) values (%L, %L, 'x', 'operational', %L) returning id::text$q$, pg_temp.u(101), pg_temp.u(206),
               pg_temp.u(202))), 'ERR 42501%', 'nobody writes a record directly');
-select like(pg_temp.run_as(2, format('select public.client_record_access(%L, %L)', pg_temp.u(101), pg_temp.u(204))),
+select alike(pg_temp.run_as(2, format('select public.client_record_access(%L, %L)', pg_temp.u(101), pg_temp.u(204))),
             'ERR 42501%', 'the access rule is not called directly');
 
 select * from finish();
