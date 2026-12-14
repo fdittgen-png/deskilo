@@ -12,8 +12,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../auth/providers/sign_out.dart';
 import '../widgets/backend_candidate_form.dart';
@@ -62,8 +61,8 @@ class _BackendScreenState extends ConsumerState<BackendScreen> {
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.backendServerTitle),
+      appBar: pageBar(context,
+        title: l10n.backendServerTitle,
         actions: [HelpDot(topic, anchor: HelpAnchor.backendServer)],
       ),
       body: ListView(
