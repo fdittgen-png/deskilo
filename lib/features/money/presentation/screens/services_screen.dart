@@ -123,11 +123,20 @@ class ServicesScreen extends ConsumerWidget {
           ),
         // #3614 — a records table from a medium window; a service opens
         // in a side panel beside it.
-        AsyncData(value: final services) => Column(
+        // #3637 — the notice and the kept-deposit card above it take at most a third of the page, scrolled within
+        // it, so the table keeps the rest of the height.
+        AsyncData(value: final services) => LayoutBuilder(builder: (context, page) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _PublicPageNotice(services: services),
-            const KeptDeposits(),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: page.maxHeight / 3),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [_PublicPageNotice(services: services), const KeptDeposits()],
+                ),
+              ),
+            ),
             Expanded(
               child: RecordsTable<ServiceItem>(
               tableId: 'services',
@@ -166,7 +175,7 @@ class ServicesScreen extends ConsumerWidget {
               ),
             ),
           ],
-        ),
+        )),
         AsyncError(:final error) => ReadFailureBanner(
             error: error,
             onRetry: () => ref.invalidate(allServicesProvider),
