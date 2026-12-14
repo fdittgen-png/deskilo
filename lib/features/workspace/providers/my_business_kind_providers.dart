@@ -4,6 +4,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/supabase_my_business_kinds.dart';
+import '../domain/known_business_kind.dart';
 import '../domain/my_business_kinds.dart';
 import 'workspace_providers.dart';
 
@@ -17,4 +18,11 @@ final myBusinessKindsReaderProvider = Provider<MyBusinessKindsReader>(
 final myBusinessKindsProvider = FutureProvider.autoDispose<Map<String, String>>(
   (ref) => ref.watch(myBusinessKindsReaderProvider).read(),
   retry: (_, _) => null,
+);
+
+/// #3641 -- the way of offering a session the kind of business [workspaceId] proposes first
+/// ([KnownBusinessKind.firstSessionOffer]); null while its kind is unread, unset, unknown or proposes none.
+final kindFirstSessionOfferProvider = Provider.autoDispose.family<String?, String>(
+  (ref, workspaceId) =>
+      KnownBusinessKind.fromCode(ref.watch(myBusinessKindsProvider).value?[workspaceId])?.firstSessionOffer,
 );
