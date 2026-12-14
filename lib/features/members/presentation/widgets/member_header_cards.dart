@@ -326,7 +326,7 @@ class MemberChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.sm, vertical: AppSpacing.xs / 2),
+            horizontal: AppSpacing.sm, vertical: AppSpacing.xxs),
         decoration: BoxDecoration(
           color: background,
           border: outlined ? Border.all(color: foreground) : null,

@@ -21,6 +21,7 @@ import 'package:deskilo_document_model/paper.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../domain/address_window.dart';
 import '../../domain/invoice_report.dart';
 import 'report_page_style.dart';
@@ -149,7 +150,7 @@ class LayoutPageView extends StatelessWidget {
                     style: ReportPage.body.copyWith(fontSize: field.fontSizePt)),
                 if (recipientAddress.isNotEmpty)
                   Padding(
-                    padding: const EdgeInsets.only(top: 2),
+                    padding: const EdgeInsets.only(top: AppSpacing.xxs),
                     child: Text(recipientAddress,
                         style: ReportPage.body.copyWith(fontSize: field.fontSizePt)),
                   ),
@@ -307,7 +308,7 @@ class _Box {
             for (var i = 0; i < columns.length; i++)
               Expanded(
                 child: Padding(
-                  padding: EdgeInsets.only(left: i == 0 ? 0 : AppSpacing.lg),
+                  padding: i == 0 ? EdgeInsets.zero : const EdgeInsets.only(left: AppSpacing.lg),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
@@ -350,7 +351,7 @@ class _Box {
           TableRow(children: [
             for (var i = 0; i < count; i++)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 3),
+                padding: const EdgeInsets.symmetric(vertical: KitMetrics.nudge),
                 child: i < row.cells.length
                     ? Text(
                         row.cells[i].text,

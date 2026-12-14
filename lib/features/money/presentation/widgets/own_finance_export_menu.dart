@@ -12,6 +12,7 @@ import '../../../../core/files/file_delivery.dart';
 import '../../../../core/files/file_delivery_notice.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/ui/kit/choice_menu.dart';
 import '../../domain/account_activity.dart';
 import '../../domain/finance_overview.dart';
 import '../../domain/own_finance_csv.dart';
@@ -71,7 +72,7 @@ class OwnFinanceExportMenu extends ConsumerWidget {
         .value;
     final workspaces = overview.workspacesWith(home ?? const []);
     if (workspaces.isEmpty) return const SizedBox.shrink();
-    return PopupMenuButton<(String, String)>(
+    return ChoiceMenuButton<(String, String)>(
       key: const ValueKey('my-finances-export'),
       icon: const Icon(Icons.download_outlined),
       tooltip: l10n.myFinancesExport,
@@ -82,14 +83,12 @@ class OwnFinanceExportMenu extends ConsumerWidget {
         label: w.$2.isEmpty ? w.$1 : w.$2,
         paymentsOf: w.$1,
       ),
-      itemBuilder: (_) => [
+      choices: () => [
         for (final w in workspaces)
-          PopupMenuItem(
+          MenuChoice(
             key: ValueKey('my-finances-export-${w.$1}'),
             value: w,
-            child: Text(
-              l10n.myFinancesExportWorkspace(w.$2.isEmpty ? w.$1 : w.$2),
-            ),
+            label: l10n.myFinancesExportWorkspace(w.$2.isEmpty ? w.$1 : w.$2),
           ),
       ],
     );

@@ -56,7 +56,7 @@ Future<void> showStockChainSheet(BuildContext context, {required String workspac
       builder: (_) => SafeArea(
         child: SingleChildScrollView(
           key: const ValueKey('stock-chain-sheet'),
-          padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md),
+          padding: const EdgeInsets.only(left: AppSpacing.md, right: AppSpacing.md, bottom: AppSpacing.md),
           child: StockChainSection(workspaceId: workspaceId, lotId: lotId, pieceId: pieceId, counterLineId: counterLineId),
         ),
       ),

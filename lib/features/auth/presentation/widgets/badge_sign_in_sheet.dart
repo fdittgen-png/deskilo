@@ -9,6 +9,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/nfc/nfc_uid_reader.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/kit/progress_mark.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/badge_sign_in.dart';
@@ -36,7 +37,7 @@ Future<void> showBadgeSignInSheet(
       context,
       size: TaskSize.standard,
       builder: (_) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: AppSpacing.xl),
+        padding: const EdgeInsets.symmetric(horizontal: KitMetrics.sheetSideInset, vertical: AppSpacing.xl),
         child: _BadgeSignInSheet(scannedUid: scannedUid),
       ),
     );

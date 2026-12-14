@@ -2246,6 +2246,12 @@ abstract class AppLocalizations {
   /// **'Day'**
   String get appointmentDay;
 
+  /// #3637 after booking an appointment that asks a deposit; the amount and the time arrive formatted, the number is the invoice reference
+  ///
+  /// In en, this message translates to:
+  /// **'Held until {time}: pay the deposit of {amount} (invoice {number}) to confirm it.'**
+  String appointmentHeldForDeposit(String amount, String time, String number);
+
   /// #3637 the next free times a refusal names
   ///
   /// In en, this message translates to:
@@ -2263,6 +2269,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No free time that day. Try another day or anyone.'**
   String get appointmentNoTimes;
+
+  /// #3637 the action that opens the person's finances to pay a deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get appointmentPayDeposit;
 
   /// #3637 the practitioner picked
   ///
@@ -36874,6 +36886,54 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get languageTitle;
 
+  /// #3637 one late deposit: what arrived for which deposit invoice; the amounts arrive formatted, the number is the invoice reference
+  ///
+  /// In en, this message translates to:
+  /// **'{late} received for the deposit {number} of {deposit}'**
+  String lateDepositAmounts(String late, String number, String deposit);
+
+  /// #3637 settle: the money is kept as the customer's credit
+  ///
+  /// In en, this message translates to:
+  /// **'Kept as credit'**
+  String get lateDepositKeptAsCredit;
+
+  /// #3637 one late deposit: who, what and when
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {service} · {date}'**
+  String lateDepositLine(String name, String service, String date);
+
+  /// #3637 settling a late deposit failed
+  ///
+  /// In en, this message translates to:
+  /// **'This could not be noted. Try again.'**
+  String get lateDepositNotSettled;
+
+  /// #3637 settle: the money was refunded
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get lateDepositRefunded;
+
+  /// #3637 after settling a late deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Noted'**
+  String get lateDepositSettled;
+
+  /// #3637 what the card says
+  ///
+  /// In en, this message translates to:
+  /// **'These appointments were not kept: the money stays the customer\'s credit until you say whether it was refunded or is kept as credit.'**
+  String get lateDepositsIntro;
+
+  /// #3637 the card of deposits paid after their hold ended
+  ///
+  /// In en, this message translates to:
+  /// **'Deposits paid after their hold ended'**
+  String get lateDepositsTitle;
+
   /// #2569 premises lease
   ///
   /// In en, this message translates to:
@@ -55590,6 +55650,24 @@ abstract class AppLocalizations {
   /// **'A course is put on the timetable as its series.'**
   String get refusalSessionCourseSeriesRequired;
 
+  /// #3637 a booking refused: the person holds as many unpaid deposits as the business allows
+  ///
+  /// In en, this message translates to:
+  /// **'You already hold {n, plural, one{1 appointment} other{{n} appointments}} with an unpaid deposit. Pay a deposit, or wait until its hold ends, to book another.'**
+  String refusalSessionDepositPending(int n);
+
+  /// #3637 a booking refused: the free cancellation ends before the deposit's hold would
+  ///
+  /// In en, this message translates to:
+  /// **'This time is too close to pay its deposit before the free cancellation ends. Pick a later time.'**
+  String get refusalSessionDepositTooLate;
+
+  /// #3637 a booking refused: no deposit can be invoiced here (the country, or the invoices it needs are off)
+  ///
+  /// In en, this message translates to:
+  /// **'This appointment asks a deposit, and no deposit can be invoiced here. Book a service without a deposit, or ask the business.'**
+  String get refusalSessionDepositUnsupported;
+
   /// #4352 practitioner engagements: the server refused an engagement that ends before it starts
   ///
   /// In en, this message translates to:
@@ -61012,6 +61090,30 @@ abstract class AppLocalizations {
   /// **'{name} (retired)'**
   String servicesCategoryRetired(String name);
 
+  /// #3637 the helper under the deposit field
+  ///
+  /// In en, this message translates to:
+  /// **'Empty follows the business\'s setting; 0 asks none'**
+  String get servicesDepositHelp;
+
+  /// #3637 the service sheet: the share of the price asked as a deposit for an appointment
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit (% of the price)'**
+  String get servicesDepositPercent;
+
+  /// #3637 the deposit field when its share is above the bound
+  ///
+  /// In en, this message translates to:
+  /// **'A deposit is at most {max} of the price'**
+  String servicesDepositRange(String max);
+
+  /// #3637 the deposit field where the country invoices no deposit
+  ///
+  /// In en, this message translates to:
+  /// **'No deposit is invoiced in {country} yet: an appointment here asks none.'**
+  String servicesDepositUnavailable(String country);
+
   /// #3552 the service editor: what a stranger reads about the service
   ///
   /// In en, this message translates to:
@@ -63699,6 +63801,24 @@ abstract class AppLocalizations {
   /// **'How many minutes an appointment keeps its practitioner and its room free before it starts, to prepare. A service may set its own.'**
   String get settingHintSessionsAppointmentBufferBeforeMinutes;
 
+  /// #3637 the hint of the deposit share
+  ///
+  /// In en, this message translates to:
+  /// **'The share of an appointment\'s price paid as a deposit when it is booked; 0 asks none. A deposit is asked only where the business\'s country invoices one (today France and the United Kingdom); elsewhere a service that asks one cannot be booked. A service may set its own.'**
+  String get settingHintSessionsAppointmentDepositPercent;
+
+  /// #3637 the hint of the hold length
+  ///
+  /// In en, this message translates to:
+  /// **'How many minutes an appointment that asks a deposit is held while the person pays it. Unpaid by then, the time is free again and the deposit invoice is credited. The hold ends before the free cancellation does.'**
+  String get settingHintSessionsAppointmentHoldMinutes;
+
+  /// #3637 the hint of the unpaid deposit limit
+  ///
+  /// In en, this message translates to:
+  /// **'How many appointments with an unpaid deposit one person may hold at a time. Another is refused until one is paid or its hold ends.'**
+  String get settingHintSessionsAppointmentMaxUnpaidDeposits;
+
   /// #3637 the setting's hint
   ///
   /// In en, this message translates to:
@@ -64640,6 +64760,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Appointments: time kept free before'**
   String get settingLabelSessionsAppointmentBufferBeforeMinutes;
+
+  /// #3637 the setting: the share of the price asked as a deposit
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments: deposit (% of the price)'**
+  String get settingLabelSessionsAppointmentDepositPercent;
+
+  /// #3637 the setting: how long a time is held while its deposit is paid
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments: time held while the deposit is paid'**
+  String get settingLabelSessionsAppointmentHoldMinutes;
+
+  /// #3637 the setting: how many unpaid deposits a person may hold at once
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments: unpaid deposits a person may hold'**
+  String get settingLabelSessionsAppointmentMaxUnpaidDeposits;
 
   /// #3637 the setting: the step between two free times
   ///

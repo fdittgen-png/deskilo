@@ -4,10 +4,13 @@ import 'package:flutter/widgets.dart';
 /// Canonical spacing tokens (#210) — the padding/gap analog of [AppRadius].
 ///
 /// Pick a token instead of writing a raw `EdgeInsets` literal wherever the
-/// value maps cleanly (4→xs, 8→sm, 12→md, 16→lg, 24→xl). Screen-level
+/// value maps cleanly (2→xxs, 4→xs, 8→sm, 12→md, 16→lg, 24→xl). Screen-level
 /// bodies and ListViews use [screenGutter]; modal edit sheets use [xl].
 /// Pinned by test/core/theme/app_spacing_test.dart.
 abstract final class AppSpacing {
+  /// #4795 -- the hairline step: between a label and the line under it, inside a dense row.
+  static const double xxs = 2;
+
   /// Hairline gaps: chip spacing inside a row, icon-to-text micro gaps.
   static const double xs = 4;
 

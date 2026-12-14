@@ -6,12 +6,14 @@
 // it takes, its category (the workspace's existing categories proposed) and
 // whether it is shown on the public page.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceQueries;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/format/cents.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
+import '../../../../core/i18n/country_names.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart' show newRequestId;
 import '../../../../core/l10n/context_l10n.dart';
@@ -23,7 +25,9 @@ import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../application/save_service.dart';
 import '../../domain/service_item.dart';
-import '../../providers/bank_statement_providers.dart' show WorkspaceFeature, enabledFeaturesSyncProvider, kindFirstSessionOfferProvider;
+import '../../providers/bank_statement_providers.dart'
+    show WorkspaceFeature, currentWorkspaceProvider, enabledFeaturesSyncProvider, kindFirstSessionOfferProvider,
+        readyWorkspaceContextProvider;
 import '../../providers/money_providers.dart';
 import '../../providers/service_sale_unit_provider.dart';
 import 'line_unit_picker.dart' show LineUnitPicker;
@@ -113,6 +117,14 @@ class _ServiceSheet extends ConsumerStatefulWidget {
 }
 
 class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
+  /// #3637 -- the business's country by name where no deposit is invoiced there; null where one is, or while unknown.
+  String? _depositUnavailableIn(BuildContext context) {
+    final country = ref.watch(currentWorkspaceProvider).value?.countryCode;
+    final reference = ref.watch(readyWorkspaceContextProvider)?.taxReference.set;
+    if (country == null || reference == null || reference.depositInvoiceSupported(country)) return null;
+    return localizedCountryName(context.l10n, country);
+  }
+
   late final TextEditingController _name;
   late final TextEditingController _price;
   late final TextEditingController _description;
@@ -328,6 +340,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
                 first: ServiceOffer.of(ref.watch(kindFirstSessionOfferProvider(widget.workspaceId))),
                 appointmentTimes: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments),
                 timesProblem: _problems.contains(ServiceProblem.appointmentTimes),
+                depositUnavailableIn: _depositUnavailableIn(context),
               ),
             if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.promotions))
               ServicePromotionFields(

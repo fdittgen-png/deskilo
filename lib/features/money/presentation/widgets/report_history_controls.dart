@@ -10,6 +10,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/kit/choice_menu.dart';
 
 /// Below this width the pair folds into an overflow menu.
 ///
@@ -61,22 +62,22 @@ class ReportHistoryControls extends StatelessWidget {
 
     // Folded away is not taken away: both stay reachable, and each still
     // shows whether it has anything to do.
-    return PopupMenuButton<VoidCallback>(
+    return ChoiceMenuButton<VoidCallback>(
       key: const ValueKey('report-designer-history-menu'),
       tooltip: MaterialLocalizations.of(context).showMenuTooltip,
       onSelected: (action) => action(),
-      itemBuilder: (context) => [
-        PopupMenuItem<VoidCallback>(
+      choices: () => [
+        MenuChoice<VoidCallback>(
           key: const ValueKey('report-designer-undo-item'),
           enabled: canUndo,
           value: onUndo,
-          child: Text(undoLabel),
+          label: undoLabel,
         ),
-        PopupMenuItem<VoidCallback>(
+        MenuChoice<VoidCallback>(
           key: const ValueKey('report-designer-redo-item'),
           enabled: canRedo,
           value: onRedo,
-          child: Text(redoLabel),
+          label: redoLabel,
         ),
       ],
     );

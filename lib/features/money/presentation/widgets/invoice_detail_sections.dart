@@ -87,7 +87,7 @@ class InvoiceDetailSections {
       for (final (i, position) in invoice.lines.indexed)
         Padding(
           key: ValueKey('invoice-detail-line-$i'),
-          padding: const EdgeInsets.symmetric(vertical: 2),
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
           child: Row(
             children: [
               Expanded(
@@ -133,7 +133,7 @@ class InvoiceDetailSections {
         if (total.vatCents != 0)
           Padding(
             key: ValueKey('invoice-detail-vat-${total.percent}'),
-            padding: const EdgeInsets.symmetric(vertical: 2),
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
             child: Row(
               children: [
                 Expanded(

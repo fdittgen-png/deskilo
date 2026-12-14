@@ -310,7 +310,7 @@ class _FinanceDocument extends ConsumerWidget {
                         period,
                         Padding(
                           padding: const EdgeInsets.only(
-                            top: 2,
+                            top: AppSpacing.xxs,
                             bottom: AppSpacing.xs,
                           ),
                           child: workspace,
