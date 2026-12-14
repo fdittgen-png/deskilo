@@ -3045,7 +3045,7 @@ final List<({SettingSeed row, String since})> settingSeeds = [
     ),
   ),
   (
-    since: 'appointment_kept_deposit',
+    since: 'appointment_deposit_outcomes',
     row: (
       key: 'sessions.kept_deposit_treatment',
       type: 'enum',
