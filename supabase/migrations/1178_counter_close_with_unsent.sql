@@ -13,6 +13,7 @@
 -- A close without the exception is unchanged, its replay digest included.
 
 -- ── 1. the facts on the session ──────────────────────────────────────────────
+-- audience: all row readers (whoever reads a session reads how it was closed, as its counted amount and difference)
 alter table public.counter_till_sessions
   add column if not exists closed_with_unsent boolean not null default false,
   add column if not exists unsent_count integer,
@@ -64,12 +65,12 @@ begin
   v_me := public.counter_till_or_finance_actor(p_workspace_id);
   if p_request_id is null or p_session_id is null or p_counted_minor is null or p_counted_minor < 0
      or coalesce(p_banked_minor, 0) < 0 or coalesce(p_banked_minor, 0) > p_counted_minor then
-    raise exception 'a session is closed with a request id, its counted amount and what is banked' using errcode = '22023';
+    perform public.refuse('DKL02', '{"reason": "close_shape"}'::jsonb, 'a session is closed with a request id, its counted amount and what is banked');
   end if;
   -- #4961: the unsent sales come with the exception only, as a count and its cash or as neither
   if (p_unsent_count is null) <> (p_unsent_minor is null)
      or (p_unsent_count is not null and (not v_anyway or p_unsent_count <= 0 or p_unsent_minor < 0)) then
-    raise exception 'a close anyway names the unsent sales by their number and cash, or neither' using errcode = '22023';
+    perform public.refuse('DKL02', '{"reason": "unsent_shape"}'::jsonb, 'a close anyway names the unsent sales by their number and cash, or neither');
   end if;
   v_by_denomination := coalesce((public.setting_value(p_workspace_id, 'counter.count_by_denomination') #>> '{}')::boolean, false);
   if v_by_denomination and public.counter_denominations_total(p_denominations) is distinct from p_counted_minor then

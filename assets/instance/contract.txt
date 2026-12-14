@@ -695,6 +695,7 @@ constraint counter_till_sessions.counter_till_sessions_float_minor_check CHECK (
 constraint counter_till_sessions.counter_till_sessions_pkey PRIMARY KEY (id)
 constraint counter_till_sessions.counter_till_sessions_state_check CHECK ((state = ANY (ARRAY['open'::text, 'closed'::text])))
 constraint counter_till_sessions.counter_till_sessions_unresolved_card_minor_check CHECK (((unresolved_card_minor IS NULL) OR (unresolved_card_minor >= 0)))
+constraint counter_till_sessions.counter_till_sessions_unsent_check CHECK ((((NOT closed_with_unsent) AND (unsent_count IS NULL) AND (unsent_minor IS NULL)) OR (closed_with_unsent AND (((unsent_count IS NULL) AND (unsent_minor IS NULL)) OR ((unsent_count > 0) AND (unsent_minor >= 0))))))
 constraint counter_till_sessions.counter_till_sessions_workspace_id_closed_by_member_id_fkey FOREIGN KEY (workspace_id, closed_by_member_id) REFERENCES members(workspace_id, id)
 constraint counter_till_sessions.counter_till_sessions_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint counter_till_sessions.counter_till_sessions_workspace_id_id_key UNIQUE (workspace_id, id)
@@ -4273,7 +4274,7 @@ routine public.counter_cash_reason_save_v1(p_workspace_id uuid, p_code text, p_n
 routine public.counter_cash_reasons_builtin() -> TABLE(code text, processes text[], sort_order integer) | function | invoker | immutable | exec:service_role | body:aa8005c96b6b
 routine public.counter_cash_reasons_seed(p_workspace_id uuid, p_words text) -> void | function | definer | volatile | exec:service_role | body:2d8bf868092d
 routine public.counter_count_refusal(p_till counter_tills, p_counted jsonb, p_stored jsonb) -> bigint | function | definer | stable | exec:service_role | body:b002311fd1e8
-routine public.counter_day_close_v1(p_workspace_id uuid, p_request_id uuid, p_site_id uuid, p_business_date date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:574e10fa7ef5
+routine public.counter_day_close_v1(p_workspace_id uuid, p_request_id uuid, p_site_id uuid, p_business_date date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3d04ade98790
 routine public.counter_day_report_v1(p_workspace_id uuid, p_day_close_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6e7ad269ace0
 routine public.counter_denominations_total(p_denominations jsonb) -> bigint | function | invoker | immutable | exec:service_role | body:fe05c177ae65
 routine public.counter_discount_approve_v1(p_workspace_id uuid, p_receipt_id uuid, p_expected_revision integer, p_item_id uuid, p_discount_percent text, p_approver_member_id uuid, p_pin text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a3e45ef84ea6
@@ -4293,7 +4294,7 @@ routine public.counter_journal_heads(p_workspace_id uuid) -> jsonb | function | 
 routine public.counter_journal_kept() -> trigger | function | invoker | volatile | exec:service_role | body:fcc3aaf40c68
 routine public.counter_journal_key_secret_name(p_workspace_id uuid) -> text | function | invoker | immutable | exec:service_role | body:a6e684ed4f58
 routine public.counter_journal_key_store_v1(p_workspace_id uuid, p_public_key text, p_private_key text) -> uuid | function | definer | volatile | exec:service_role | body:cb7440f40fc1
-routine public.counter_journal_on_event() -> trigger | function | definer | volatile | exec:service_role | body:0d8f5a3defdf
+routine public.counter_journal_on_event() -> trigger | function | definer | volatile | exec:service_role | body:4f976c5b7ef7
 routine public.counter_journal_on_receipt() -> trigger | function | definer | volatile | exec:service_role | body:5ddef4024cd8
 routine public.counter_journal_on_switch() -> trigger | function | definer | volatile | exec:service_role | body:6b55faeb4834
 routine public.counter_journal_private_key_v1(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:b698eb1618ad
@@ -4335,7 +4336,7 @@ routine public.counter_selling_place(p_workspace_id uuid, p_till_id uuid) -> uui
 routine public.counter_selling_place_ok(p_workspace_id uuid, p_place_id uuid) -> boolean | function | definer | stable | exec:service_role | body:a0fec05f7ce4
 routine public.counter_selling_places_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d0103416b782
 routine public.counter_session_cash(p_session_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:a793b62d3eb2
-routine public.counter_session_close_v1(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_counted_minor bigint, p_denominations jsonb, p_difference_reason text, p_banked_minor bigint) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ce6c06a827f1
+routine public.counter_session_close_v1(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_counted_minor bigint, p_denominations jsonb, p_difference_reason text, p_banked_minor bigint, p_closed_with_unsent boolean, p_unsent_count integer, p_unsent_minor bigint) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5e278da16a94
 routine public.counter_session_expected_v1(p_workspace_id uuid, p_session_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:41c554e70aa8
 routine public.counter_session_invoice_cash(p_session_id uuid) -> bigint | function | definer | stable | exec:service_role | body:df275406a4ed
 routine public.counter_session_open_v1(p_workspace_id uuid, p_request_id uuid, p_till_id uuid, p_float_minor bigint, p_denominations jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8683106a6db7

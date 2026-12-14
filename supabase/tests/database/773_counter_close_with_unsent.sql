@@ -66,9 +66,9 @@ select set_config('t.till', pg_temp.f(pg_temp.run_as(pg_temp.u(1), format('selec
 select is((select count(*)::int from information_schema.columns where table_schema = 'public' and table_name = 'counter_till_sessions'
            and column_name in ('closed_with_unsent', 'unsent_count', 'unsent_minor')), 3, 'a session has the three facts of a close anyway');
 select set_config('t.s1', pg_temp.f(pg_temp.sopen(2, 7002, current_setting('t.till')::uuid, 5000), 'session_id'), false);
-select is(left(pg_temp.sanyway(1, 7003, current_setting('t.s1')::uuid, 5000, false, 1, 1000), 9), 'ERR 22023', 'unsent sales are named only with the exception');
-select is(left(pg_temp.sanyway(1, 7004, current_setting('t.s1')::uuid, 5000, true, 1, null), 9), 'ERR 22023', 'a count without its cash is refused');
-select is(left(pg_temp.sanyway(1, 7005, current_setting('t.s1')::uuid, 5000, true, 0, 0), 9), 'ERR 22023', 'and so is a count of no sale');
+select is(left(pg_temp.sanyway(1, 7003, current_setting('t.s1')::uuid, 5000, false, 1, 1000), 9), 'ERR DKL02', 'unsent sales are named only with the exception');
+select is(left(pg_temp.sanyway(1, 7004, current_setting('t.s1')::uuid, 5000, true, 1, null), 9), 'ERR DKL02', 'a count without its cash is refused');
+select is(left(pg_temp.sanyway(1, 7005, current_setting('t.s1')::uuid, 5000, true, 0, 0), 9), 'ERR DKL02', 'and so is a count of no sale');
 
 -- ── who closes anyway ──
 select is(left(pg_temp.sanyway(2, 7006, current_setting('t.s1')::uuid, 5000, true, 1, 1000), 9), 'ERR DKN01',
