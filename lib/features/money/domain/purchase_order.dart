@@ -128,6 +128,7 @@ class PurchaseOrder {
     this.cancelReason = '',
     this.createdAt,
     this.stateWire = '',
+    this.documentNumber,
   });
 
   /// Reads `purchase_order_json` (0681) and a table row with its lines and
@@ -157,6 +158,7 @@ class PurchaseOrder {
       sentVia: r.stringOrNull('sent_via'),
       cancelledAt: DateTime.tryParse(r.stringOr('cancelled_at')),
       cancelReason: r.stringOr('cancel_reason'),
+      documentNumber: r.stringOrNull('document_number'),
       createdAt: DateTime.tryParse(
         r.stringOrNull('created_at') ?? r.stringOr('created_datetime'),
       ),
@@ -165,8 +167,16 @@ class PurchaseOrder {
 
   final String id;
 
-  /// The order's number in its series, `YYYY-NNNN`.
+  /// The order's own identity, `YYYY-NNNN`, given at creation: what links its receipts, never shown as its number.
   final String reference;
+
+  /// #5002 -- the number of the purchase-order series, drawn when the order was sent; null on a draft and on an
+  /// order sent before the series (which shows its [reference]).
+  final String? documentNumber;
+
+  /// #5002 -- the number the order shows and prints: its series number once sent, its earlier number for an order sent
+  /// before the series; null for a draft, which shows that it is one.
+  String? get shownNumber => documentNumber ?? (state == PurchaseOrderState.draft ? null : reference);
   final String supplierId;
   final String supplierName;
   final PurchaseOrderState state;

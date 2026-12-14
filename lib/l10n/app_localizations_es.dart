@@ -28636,6 +28636,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get numberSequenceJournalMember => 'Socios';
 
   @override
+  String get numberSequenceJournalPurchaseOrder => 'Órdenes de compra';
+
+  @override
   String get numberSequenceJournalQuote => 'Presupuestos';
 
   @override
@@ -32994,6 +32997,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchaseOrderDescription => 'Qué se pide';
+
+  @override
+  String get purchaseOrderDraftNumber => 'Borrador';
 
   @override
   String get purchaseOrderEdit => 'Editar el pedido';

@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.purchase_order_json(p_order uuid)
  SET search_path TO 'public'
 AS $function$
   select jsonb_build_object(
-    'id', o.id, 'reference', o.reference, 'year', o.year, 'number', o.number,
+    'id', o.id, 'reference', o.reference, 'year', o.year, 'number', o.number, 'document_number', o.document_number,
     'supplier_id', o.supplier_id, 'supplier_name', s.name, 'state', o.state,
     'currency', o.currency, 'expected_on', o.expected_on, 'note', o.note,
     'recipient_email', o.recipient_email, 'revision', o.revision,

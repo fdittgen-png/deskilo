@@ -45237,6 +45237,12 @@ abstract class AppLocalizations {
   /// **'Members'**
   String get numberSequenceJournalMember;
 
+  /// #5002 Number series: the series purchase orders are numbered by, when sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase orders'**
+  String get numberSequenceJournalPurchaseOrder;
+
   /// #4996 number sequences: the series of quotations
   ///
   /// In en, this message translates to:
@@ -52023,6 +52029,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What is ordered'**
   String get purchaseOrderDescription;
+
+  /// #5002 Purchases: what a purchase order shows where its number goes while it is a draft (it is numbered when sent).
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get purchaseOrderDraftNumber;
 
   /// #3307 purchase orders
   ///

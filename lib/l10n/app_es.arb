@@ -16171,6 +16171,7 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalPurchaseOrder": "Órdenes de compra",
   "numberSequenceJournalQuote": "Presupuestos",
   "@numberSequenceJournalQuote": {
     "description": "#4996 number sequences: the series of quotations"
@@ -18232,6 +18233,7 @@
   "purchaseOrderCancel": "Anular el pedido",
   "purchaseOrderCancelReason": "¿Por qué se anula?",
   "purchaseOrderDescription": "Qué se pide",
+  "purchaseOrderDraftNumber": "Borrador",
   "purchaseOrderEdit": "Editar el pedido",
   "purchaseOrderEmail": "Dirección de correo para enviarlo",
   "purchaseOrderExpected": "Entrega prevista",

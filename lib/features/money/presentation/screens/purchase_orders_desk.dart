@@ -22,6 +22,7 @@ import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/purchase_order.dart';
 import '../../providers/purchase_order_providers.dart';
+import '../widgets/purchase_labels.dart';
 import '../widgets/purchase_order_record.dart';
 
 /// The orders list's address.
@@ -113,7 +114,7 @@ class _OrdersTable extends StatelessWidget {
       error: error,
       onRetry: onRetry,
       keyOf: (o) => o.id,
-      searchText: (o) => '${o.reference} ${o.supplierName}',
+      searchText: (o) => '${o.shownNumber ?? ''} ${o.reference} ${o.supplierName}',
       onOpen: (o) => onOpen(o.id),
       empty: EmptyState(
         key: const ValueKey('purchase-orders-empty'),
@@ -137,7 +138,7 @@ class _OrdersTable extends StatelessWidget {
           flex: 2,
           hideable: false,
           sortKey: (o) => o.reference,
-          cell: (_, o) => Text(o.reference),
+          cell: (context, o) => Text(purchaseOrderNumberText(context.l10n, o)),
         ),
         RecordColumn(
           id: 'supplier',
@@ -179,7 +180,7 @@ class _OrdersTable extends StatelessWidget {
       // expected, the total and, under it, the state in its chip.
       cardBuilder: (context, o) => ListTile(
         key: ValueKey('purchase-order-${o.reference}'),
-        title: Text(o.reference),
+        title: Text(purchaseOrderNumberText(context.l10n, o)),
         subtitle: Text(
           [
             o.supplierName,

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
+import '../../domain/purchase_order.dart';
 
 String purchaseKindLabel(AppLocalizations l10n, PurchaseKind kind) =>
     switch (kind) {
@@ -36,3 +37,7 @@ String purchasePurposeLabel(AppLocalizations l10n, PurchasePurpose purpose) =>
       PurchasePurpose.deposit => l10n.purchasesPurposeDeposit,
       PurchasePurpose.unresolved => l10n.purchasesPurposeReview,
     };
+
+/// #5002 -- the number a purchase order shows and prints: its series number once sent, "Draft" before.
+String purchaseOrderNumberText(AppLocalizations l10n, PurchaseOrder order) =>
+    order.shownNumber ?? l10n.purchaseOrderDraftNumber;

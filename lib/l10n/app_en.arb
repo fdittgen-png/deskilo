@@ -37487,6 +37487,10 @@
   "@numberSequenceJournalMember": {
     "description": "#928 number-sequence adopters: numberSequenceJournalMember"
   },
+  "numberSequenceJournalPurchaseOrder": "Purchase orders",
+  "@numberSequenceJournalPurchaseOrder": {
+    "description": "#5002 Number series: the series purchase orders are numbered by, when sent."
+  },
   "numberSequenceJournalQuote": "Quotations",
   "@numberSequenceJournalQuote": {
     "description": "#4996 number sequences: the series of quotations"
@@ -43022,6 +43026,10 @@
   "purchaseOrderDescription": "What is ordered",
   "@purchaseOrderDescription": {
     "description": "#3307 purchase orders"
+  },
+  "purchaseOrderDraftNumber": "Draft",
+  "@purchaseOrderDraftNumber": {
+    "description": "#5002 Purchases: what a purchase order shows where its number goes while it is a draft (it is numbered when sent)."
   },
   "purchaseOrderEdit": "Edit the order",
   "@purchaseOrderEdit": {

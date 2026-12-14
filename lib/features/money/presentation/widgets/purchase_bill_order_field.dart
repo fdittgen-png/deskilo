@@ -12,6 +12,7 @@ import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../domain/purchase_order.dart';
 import '../../providers/purchase_order_providers.dart';
+import 'purchase_labels.dart';
 
 /// As many lines as a helper sentence takes in the longest language.
 const int _helperLines = 6;
@@ -69,7 +70,7 @@ class PurchaseBillOrderField extends ConsumerWidget {
         for (final o in orders)
           DropdownMenuItem<String?>(
             value: o.id,
-            child: Text('${o.reference} · ${o.supplierName}'),
+            child: Text('${purchaseOrderNumberText(context.l10n, o)} · ${o.supplierName}'),
           ),
       ],
       onChanged: (id) => onChanged(orders.where((o) => o.id == id).firstOrNull),

@@ -25,6 +25,7 @@ import '../../domain/purchase_order.dart';
 import '../../domain/purchase_order_receipt.dart';
 import '../../providers/purchase_order_providers.dart';
 import '../purchase_order_stock_seam.dart';
+import 'purchase_labels.dart';
 
 /// #4963 -- what a field that is not a quantity reads as: below zero, so the line is refused as too many.
 final ExactQuantity _notAQuantity = -ExactQuantity.parse('1');
@@ -199,7 +200,7 @@ class _ReceiptSheet {
     await showAppFormSheet(
       context,
       AppFormSheet(
-        title: l10n.purchaseOrderReceiveTitle(order.reference),
+        title: l10n.purchaseOrderReceiveTitle(purchaseOrderNumberText(l10n, order)),
         submitLabel: l10n.purchaseOrderReceive,
         submitKey: const ValueKey('purchase-order-receive-confirm'),
         onDispose: () {
