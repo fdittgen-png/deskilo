@@ -278,7 +278,7 @@ abstract interface class SessionRosterPort {
   });
 
   /// Asks that [bookingId], left as not come by a closed attendance, counts as attended (`session_late_check_in_v1`,
-  /// 1182): a request validators decide; the answer is [RosterAnswer.pending].
+  /// 1178): a request validators decide; the answer is [RosterAnswer.pending].
   Future<RosterAnswer> reportLateCheckIn(
     String workspaceId, {
     required String requestId,

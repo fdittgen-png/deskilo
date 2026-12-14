@@ -4,7 +4,7 @@
 // mark them as not come (after the start), bring a no-show back. Every rule is the server's (1097); a refusal is worded by
 // the sessions' refusal table, and an answer that never came is sent again with the same request (nobody acts twice).
 // Once the attendance is closed the page says so, and a person left as not come can only be reported as checked in late:
-// a request validators decide (1182), the place unchanged until they do.
+// a request validators decide (1178), the place unchanged until they do.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

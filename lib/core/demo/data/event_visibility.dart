@@ -27,7 +27,7 @@ Set<WorkspacePermission> Function() demoViewerPermissions(
     );
 
 /// Who reads an event of each type beyond the person who asked and the person it is about, as the server's
-/// event_type_entries rows say (1182; event_type_registry_test keeps the two equal). A type with no entry is read by
+/// event_type_entries rows say (1178; event_type_registry_test keeps the two equal). A type with no entry is read by
 /// whoever manages the configuration.
 const Map<String, List<String>> _viewers = {
   'adjustment': ['viewFinances', 'issueInvoices'],

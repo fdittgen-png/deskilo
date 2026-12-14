@@ -174,7 +174,7 @@ enum EventType {
 
   /// #3635 -- a check-in that came after the attendance closed, asked for a place left as not come (by the person or by
   /// staff who check people in): validators decide; accepted, the place counts as attended and the use it spent comes
-  /// back once (1182).
+  /// back once (1178).
   sessionLateCheckIn('session_late_check_in'),
 
   /// #1088 — a wire word THIS build does not know. The `events.type`

@@ -3,7 +3,7 @@
 // #4143 -- the event types that can wait for a decision are those a
 // validation rule decides: the app's validation cards (_cardTypes in
 // validation_settings_screen.dart) and the server's types that wait for a
-// decision (the rows of event_type_entries, 1182, which
+// decision (the rows of event_type_entries, 1178, which
 // event_type_waits_for_decision reads) list the same types. A validator's
 // rule reads only those types.
 import 'dart:io';

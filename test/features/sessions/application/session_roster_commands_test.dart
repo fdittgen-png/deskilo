@@ -2,7 +2,7 @@
 //
 // #3635 -- the state rules of a roster (in memory, as 1097 keeps them) and the recovery after a lost answer: the same tap
 // is sent again with the same request id and the first answer comes back; an answer or a refusal ends the intent. A
-// no-show of a closed session is reported as checked in late (1182): a request that waits for a decision, one per intent.
+// no-show of a closed session is reported as checked in late (1178): a request that waits for a decision, one per intent.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/features/sessions/application/session_roster_commands.dart';
