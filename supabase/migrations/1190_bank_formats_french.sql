@@ -10,4 +10,4 @@ alter table public.bank_statements drop constraint bank_statements_format_check;
 alter table public.bank_statements add constraint bank_statements_format_check
   check (format in ('camt053', 'camt054', 'camt052', 'cfonb120', 'mt940', 'coda', 'ofx', 'qif', 'csv'));
 
-select public.set_deskilo_schema_version(1188);
+select public.set_deskilo_schema_version(1190);
