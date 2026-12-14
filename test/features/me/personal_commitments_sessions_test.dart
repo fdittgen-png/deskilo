@@ -75,6 +75,21 @@ MySessionsComposition _sessions(List<MySessionItem> items, {Object? bFailure}) =
 ]);
 
 void main() {
+  test('#3637 an appointment, as its host names its origin, is an appointment commitment; a host before 1185 names none',
+      () {
+    final row = {
+      'id': 'b9', 'workspace_id': 'ws-studio', 'workspace_name': 'Studio', 'session_id': 's9', 'service_id': 'svc-massage',
+      'service_name': 'Massage', 'practitioner_name': 'Léa', 'room_name': 'Cabine', 'state': 'booked',
+      'starts_at': _now.add(const Duration(hours: 3)).toIso8601String(),
+      'ends_at': _now.add(const Duration(hours: 4)).toIso8601String(), 'can_check_in': false,
+    };
+    final appointment = MySessionItem.fromJson({...row, 'origin': 'appointment'}, context: 'test');
+    final c = commitmentOfSession(appointment, now: _now)!;
+    expect(c.kind, CommitmentKind.appointment);
+    expect(c.ofSession, isTrue, reason: 'checked in and detailed as a session is');
+    expect(commitmentOfSession(MySessionItem.fromJson(row, context: 'test'), now: _now)!.kind, CommitmentKind.session);
+  });
+
   test('a class the person holds a place in is a session commitment, with the host\'s check-in and deadline', () {
     final c = commitmentOfSession(_class('b1', _now.add(const Duration(hours: 3)), checkIn: true), now: _now, source: 'inst-a')!;
     expect(c.kind, CommitmentKind.session);

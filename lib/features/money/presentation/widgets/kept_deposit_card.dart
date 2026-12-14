@@ -5,7 +5,6 @@
 // VAT, or returned. The treatment the business's country suggests (its tax reference) is preselected, and the owner
 // confirms it after checking with their accountant; until then the server returns every kept deposit. The choice is
 // stored as a setting, whose history keeps who chose and when.
-import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceQueries;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -20,7 +19,6 @@ import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../workspace/presentation/setting_value_text.dart';
 import '../../../workspace/providers/settings_providers.dart';
-import '../../providers/bank_statement_providers.dart' show currentWorkspaceProvider, readyWorkspaceContextProvider;
 
 /// The setting's key and the treatments it may hold ('' : not chosen yet).
 const _key = 'sessions.kept_deposit_treatment';
@@ -28,9 +26,13 @@ const _treatments = ['kept_invoiced', 'indemnity', 'returned'];
 
 /// The choice of how a kept deposit is treated, for whoever may change the business's settings.
 class KeptDepositCard extends ConsumerStatefulWidget {
-  const KeptDepositCard({required this.workspaceId, super.key});
+  const KeptDepositCard({required this.workspaceId, required this.suggested, super.key});
 
   final String workspaceId;
+
+  /// The treatment the business's country suggests (`kept_invoiced`, `indemnity` or `returned`), preselected until the
+  /// owner has chosen.
+  final String suggested;
 
   @override
   ConsumerState<KeptDepositCard> createState() => _KeptDepositCardState();
@@ -74,9 +76,7 @@ class _KeptDepositCardState extends ConsumerState<KeptDepositCard> {
     final definition = settings?.definitions[_key];
     if (settings == null || definition == null) return const SizedBox.shrink();
     final stored = settings.read<String>(_key);
-    final country = ref.watch(currentWorkspaceProvider).value?.countryCode;
-    final reference = ref.watch(readyWorkspaceContextProvider)?.taxReference.set;
-    final suggested = country == null || reference == null ? 'returned' : reference.keptDepositSuggestion(country);
+    final suggested = widget.suggested;
     final shown = _picked ?? (stored.isEmpty ? suggested : stored);
     final editable = definition.editable && !settings.holdsDefaultsOnly && !_busy;
     return Card(

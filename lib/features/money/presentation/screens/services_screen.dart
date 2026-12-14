@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceQueries;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -408,9 +409,15 @@ class _KeptDeposits extends ConsumerWidget {
         !ref.watch(myPermissionsProvider).contains(WorkspacePermission.workspaceSettings)) {
       return const SizedBox.shrink();
     }
+    // the treatment the country suggests, from its tax reference; returned where it names none or is not read yet
+    final country = ref.watch(currentWorkspaceProvider).value?.countryCode;
+    final reference = ref.watch(readyWorkspaceContextProvider)?.taxReference.set;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
-      child: KeptDepositCard(workspaceId: workspaceId),
+      child: KeptDepositCard(
+        workspaceId: workspaceId,
+        suggested: country == null || reference == null ? 'returned' : reference.keptDepositSuggestion(country),
+      ),
     );
   }
 }
