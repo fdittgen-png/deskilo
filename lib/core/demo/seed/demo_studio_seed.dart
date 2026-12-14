@@ -5,7 +5,6 @@
 // business and its people. Its two classes are in demo_money.dart, its closure day in demo_space_seed.dart and its
 // timetable in demo_session_seed.dart. #3642 (S13) extends this business -- its bookings, passes, appointments and
 // history -- over the same id, [demoStudioSpaceId].
-import '../../../features/workspace/domain/known_business_kind.dart';
 import '../data/business_kind_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_persona.dart';
@@ -29,7 +28,7 @@ DemoBusinessRow demoStudioSpace() => demoBusinessRow((
     'symbol_color': '#7C3AED',
   },
   registered: null,
-), demoKindProfile(KnownBusinessKind.studio));
+), demoKindProfile('studio'));
 
 /// Ada owns the studio, and one regular comes to its classes; #3642 brings Bruno in as a customer.
 void seedStudioPeople(FakeWorkspaceRepository space) => seedDemoBusinessPeople(

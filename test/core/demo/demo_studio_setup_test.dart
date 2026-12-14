@@ -15,7 +15,7 @@ void main() {
 
   test('a studio, a practice and a salon propose the sessions and their passes, and no places', () {
     for (final kind in sessionKinds) {
-      final profile = demoKindProfile(kind);
+      final profile = demoKindProfile(kind.code);
       expect(profile[WorkspaceFeature.sessions.dbKey], isTrue, reason: kind.code);
       expect(profile[WorkspaceFeature.sessionPasses.dbKey], isTrue, reason: kind.code);
       expect(profile[WorkspaceFeature.placeBooking.dbKey], isFalse, reason: kind.code);
@@ -24,7 +24,7 @@ void main() {
 
   test('a kind without sessions proposes none', () {
     for (final kind in [KnownBusinessKind.coworking, KnownBusinessKind.freelancer, KnownBusinessKind.shop]) {
-      expect(demoKindProfile(kind)[WorkspaceFeature.sessions.dbKey], isNot(isTrue), reason: kind.code);
+      expect(demoKindProfile(kind.code)[WorkspaceFeature.sessions.dbKey], isNot(isTrue), reason: kind.code);
     }
   });
 
@@ -34,7 +34,7 @@ void main() {
     expect(effective, containsAll([WorkspaceFeature.sessions, WorkspaceFeature.sessionPasses]));
     expect(effective, isNot(contains(WorkspaceFeature.placeBooking)));
     final again = proposalFor(
-      profile: demoKindProfile(KnownBusinessKind.studio),
+      profile: demoKindProfile(KnownBusinessKind.studio.code),
       raw: resolveEnabledFeatures(studio.featureFlags),
       country: studio.countryCode,
     );

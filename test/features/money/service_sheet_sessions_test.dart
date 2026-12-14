@@ -8,7 +8,6 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
-import 'package:deskilo/features/money/presentation/widgets/service_session_fields.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/my_business_kind_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -75,18 +74,6 @@ Future<List<String>> _menuOrder(WidgetTester tester) async {
 }
 
 void main() {
-  test('a studio proposes a class first, a practice and a salon an appointment, another kind none', () {
-    expect(firstOfferOf('studio'), ServiceOffer.klass);
-    expect(firstOfferOf('practice'), ServiceOffer.appointment);
-    expect(firstOfferOf('salon'), ServiceOffer.appointment);
-    expect(firstOfferOf('coworking'), isNull);
-    expect(firstOfferOf('a-kind-of-tomorrow'), isNull);
-    expect(firstOfferOf(null), isNull);
-    expect(offerChoices(null), [ServiceOffer.klass, ServiceOffer.appointment, ServiceOffer.course]);
-    expect(offerChoices(ServiceOffer.appointment), [ServiceOffer.appointment, ServiceOffer.klass, ServiceOffer.course]);
-    expect(offerChoices(ServiceOffer.unknown), [ServiceOffer.klass, ServiceOffer.appointment, ServiceOffer.course]);
-  });
-
   testWidgets('a practice lists an appointment first', (tester) async {
     await _pump(tester, sessions: true, kind: 'practice');
     expect(await _menuOrder(tester), ['An appointment', 'A class', 'A course']);

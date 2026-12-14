@@ -12,19 +12,10 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../workspace/domain/known_business_kind.dart';
 import '../../domain/service_session_facts.dart';
 
-/// #3641 -- the way of offering a session the business kind [kindCode] proposes first: a studio gives classes, a practice
-/// and a salon appointments; any other kind, or none, keeps the product's order.
-ServiceOffer? firstOfferOf(String? kindCode) => switch (KnownBusinessKind.fromCode(kindCode)) {
-  KnownBusinessKind.studio => ServiceOffer.klass,
-  KnownBusinessKind.practice || KnownBusinessKind.salon => ServiceOffer.appointment,
-  _ => null,
-};
-
 /// The known ways of offering a session, [first] ahead of the others, which keep the product's order.
-List<ServiceOffer> offerChoices(ServiceOffer? first) => [
+List<ServiceOffer> _offerChoices(ServiceOffer? first) => [
   if (first != null && first != ServiceOffer.unknown) first,
   for (final o in const [ServiceOffer.klass, ServiceOffer.appointment, ServiceOffer.course])
     if (o != first) o,
@@ -90,7 +81,7 @@ class ServiceSessionFields extends StatelessWidget {
   final ServiceSessionDraft draft;
   final bool capacityProblem;
 
-  /// The way of offering the business kind proposes first ([firstOfferOf]).
+  /// The way of offering the business kind proposes first (`kindFirstSessionOfferProvider`).
   final ServiceOffer? first;
 
   @override
@@ -113,7 +104,7 @@ class ServiceSessionFields extends StatelessWidget {
                     decoration: InputDecoration(labelText: l10n.servicesOfferedAs),
                     items: [
                       DropdownMenuItem(child: Text(l10n.servicesOfferedNone)),
-                      for (final o in offerChoices(first))
+                      for (final o in _offerChoices(first))
                         DropdownMenuItem(
                           value: o,
                           child: Text(switch (o) {

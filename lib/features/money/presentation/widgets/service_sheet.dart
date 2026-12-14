@@ -21,10 +21,9 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../workspace/providers/my_business_kind_providers.dart';
 import '../../application/save_service.dart';
 import '../../domain/service_item.dart';
-import '../../providers/bank_statement_providers.dart' show WorkspaceFeature, enabledFeaturesSyncProvider;
+import '../../providers/bank_statement_providers.dart' show WorkspaceFeature, enabledFeaturesSyncProvider, kindFirstSessionOfferProvider;
 import '../../providers/money_providers.dart';
 import '../../providers/service_sale_unit_provider.dart';
 import 'line_unit_picker.dart' show LineUnitPicker;
@@ -326,7 +325,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
                 draft: _sessionDraft,
                 capacityProblem: _problems.contains(ServiceProblem.usualCapacity),
                 // #3641 -- the business kind's way of offering a session comes first
-                first: firstOfferOf(ref.watch(myBusinessKindsProvider).value?[widget.workspaceId]),
+                first: ServiceOffer.of(ref.watch(kindFirstSessionOfferProvider(widget.workspaceId))),
               ),
             if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.promotions))
               ServicePromotionFields(
