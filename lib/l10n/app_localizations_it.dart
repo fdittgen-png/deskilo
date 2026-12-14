@@ -9995,6 +9995,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get demoNameSyrup => 'Sciroppo';
 
   @override
+  String get demoNameTenClassCard => 'Carnet 10 lezioni';
+
+  @override
+  String get demoNameTrialClass => 'Lezione di prova';
+
+  @override
   String get demoNameWindowDesk => 'Postazione alla finestra';
 
   @override

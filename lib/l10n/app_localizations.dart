@@ -15699,6 +15699,18 @@ abstract class AppLocalizations {
   /// **'Syrup'**
   String get demoNameSyrup;
 
+  /// #4819 a studio pass the Demo sells, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'10-class card'**
+  String get demoNameTenClassCard;
+
+  /// #4819 a studio pass the Demo sells, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Trial class'**
+  String get demoNameTrialClass;
+
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
   /// In en, this message translates to:
