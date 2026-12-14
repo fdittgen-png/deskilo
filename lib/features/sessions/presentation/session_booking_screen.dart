@@ -35,6 +35,7 @@ import '../application/session_booking_commands.dart';
 import '../domain/class_filter.dart';
 import '../domain/session_booking.dart';
 import '../providers/session_booking_providers.dart';
+import 'appointment_book_button.dart';
 import 'session_notices_dialog.dart';
 
 /// The booking page's address: the day to show and the session to bring forward.
@@ -61,6 +62,7 @@ class SessionBookingScreen extends ConsumerWidget {
             onPressed: () => context.go(Routes.calendar),
           ),
           const SessionHoldingsButton(),
+          const AppointmentBookButton(), // #3637 an appointment in a practitioner's free time
           const SessionNoticesButton(), // #3639 the notices this person gets
           HelpDot(l10n.sessionBookingTitle, anchor: HelpAnchor.sessionBooking),
         ],

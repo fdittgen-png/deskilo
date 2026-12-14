@@ -4967,6 +4967,27 @@ When the business sends session notices, you are told in your account and by pus
 - The business sets how long before a class the reminder comes, in its settings (Classes: remind a person who booked); 0 sends none.
 - If a push cannot reach your phone, the entry in your account stays, and your booking is not touched.
 
+<!-- anchor: user.sessions.appointments -->
+### Book an appointment
+
+**Audience:** Member · Administrator · Owner
+
+When the business gives appointments (a massage, a private class), you book one in a practitioner's free time: a service, a practitioner or anyone, a day and one of the free times.
+
+**Steps**
+
+1. Open **Classes** and tap **Book an appointment**.
+2. Under **What**, pick the service; under **With whom**, a practitioner or **Anyone**.
+3. Pick a **Day**, then one of the **Free times**, and tap **Book**.
+
+**Good to know**
+
+- The free times come from the practitioner's hours, less what is already booked, with the time the service keeps free before and after it. The business sets those times and the step between two free times in its settings (Appointments: step between free times, time kept free before, time kept free after); a service can set its own on its sheet, under **Appointment times**.
+- **Anyone** gives the time to the first practitioner who has it, in a fixed order. Only practitioners who agreed to be shown are named.
+- If someone else booked the same time a moment before you, you are told and offered the **Next free times**: tap one to pick it.
+- If the connection drops while you book, tap **Send again**: you are never booked twice.
+- Your appointment then appears in **Classes** like a class of one person; you cancel it there under the business's rules.
+
 <!-- anchor: user.sessions.roster -->
 ### Roster
 

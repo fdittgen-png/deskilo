@@ -326,6 +326,8 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
                 capacityProblem: _problems.contains(ServiceProblem.usualCapacity),
                 // #3641 -- the business kind's way of offering a session comes first
                 first: ServiceOffer.of(ref.watch(kindFirstSessionOfferProvider(widget.workspaceId))),
+                appointmentTimes: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments),
+                timesProblem: _problems.contains(ServiceProblem.appointmentTimes),
               ),
             if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.promotions))
               ServicePromotionFields(

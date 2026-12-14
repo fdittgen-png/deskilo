@@ -55,6 +55,8 @@ const Map<String, Set<WorkspaceFeature>> setupStepTakesIn = {
   // the space sets for itself.
   // #3639 -- the reminder's lead time is one of the values the business sets for itself.
   'limits': {_F.bookingGate, _F.configurableSettings, _F.sessionNotices},
+  // #3637 -- the services page sets an appointment's buffers and the step of its free times, beside the booking rules.
+  'session_rules': {_F.sessionAppointments},
   'kiosk': {_F.nfcBadges, _F.qrBadges, _F.kioskMemberPhotos, _F.badgeSignIn, _F.kioskEnrolment},
   // Billing, one tap away: carnets, a member's own conditions and the
   // billing rules that invoice the fee ahead and the usage after.

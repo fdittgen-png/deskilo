@@ -14,6 +14,8 @@ enum SessionBookingRefusal {
   paymentNeeded('payment_needed'),
   notAllowed('not_allowed'),
   offerExpired('offer_expired'),
+  // #3637 (1176) -- the appointment's time is not free (any more): the detail names the next free times
+  taken('taken'),
   notBookable('not_bookable');
 
   const SessionBookingRefusal(this.wire);
