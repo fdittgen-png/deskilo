@@ -457,5 +457,11 @@
   "sessionPlannerKeptBody": "Qualcuno ha prenotato queste date, quindi mantengono l’orario, la sala e il professionista di prima. Modificale una alla volta se devono cambiare anche loro.",
   "sessionPlannerPublishedCount": "{count, plural, =0{Nessun corso pubblicato in questi giorni} one{1 corso pubblicato in questi giorni} other{{count} corsi pubblicati in questi giorni}}",
   "sessionPlannerAllColumns": "Tutti",
-  "sessionResourceChanged": "Qualcun altro l’ha modificato nel frattempo; non è stato salvato nulla. Lo chiuda e lo riapra per vedere cosa contiene ora."
+  "sessionResourceChanged": "Qualcun altro l’ha modificato nel frattempo; non è stato salvato nulla. Lo chiuda e lo riapra per vedere cosa contiene ora.",
+  "sessionHoursEndOfDay": "mezzanotte",
+  "sessionHoursUntilEndOfDay": "Fino alla fine della giornata",
+  "sessionTimetableCapacityAboveRoom": "{capacity, plural, one{La sala ospita 1 persona} other{La sala ospita {capacity} persone}}: non più posti di così.",
+  "sessionTimetableNoPractitionerGives": "Nessun operatore tiene ancora questa lezione: aggiungila prima ai servizi di un operatore.",
+  "sessionTimetableOutsideHours": "Quest'orario è fuori dagli orari settimanali di {name}.",
+  "refusalSessionRoomTooSmall": "La sala ospita meno persone dei posti della lezione."
 }

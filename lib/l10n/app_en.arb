@@ -45700,6 +45700,10 @@
   "@refusalSessionRoomTaken": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionRoomTaken"
   },
+  "refusalSessionRoomTooSmall": "The room holds fewer people than the class's places.",
+  "@refusalSessionRoomTooSmall": {
+    "description": "#4804 (1179) the server refused an entry with more places than its room holds"
+  },
   "refusalSessionRosterBadgeUnknown": "This badge is not known.",
   "@refusalSessionRosterBadgeUnknown": {
     "description": "#3635 refusal DKO14 badge_unknown"
@@ -50150,6 +50154,10 @@
   "@sessionHoursEndNotAfterStart": {
     "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursEndNotAfterStart"
   },
+  "sessionHoursEndOfDay": "midnight",
+  "@sessionHoursEndOfDay": {
+    "description": "#4804 a practitioner's hours: the end of a span at midnight, shown in 'To {time}'"
+  },
   "sessionHoursExceptionAdd": "Add an exception",
   "@sessionHoursExceptionAdd": {
     "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursExceptionAdd"
@@ -50195,6 +50203,10 @@
         "type": "String"
       }
     }
+  },
+  "sessionHoursUntilEndOfDay": "Until the end of the day",
+  "@sessionHoursUntilEndOfDay": {
+    "description": "#4804 a practitioner's hours: the box that makes a span end at midnight"
   },
   "sessionHoursWeekday": "Day",
   "@sessionHoursWeekday": {
@@ -51095,6 +51107,15 @@
   "@sessionTimetableCapacity": {
     "description": "#3631 the timetable: sessionTimetableCapacity"
   },
+  "sessionTimetableCapacityAboveRoom": "{capacity, plural, one{The room holds 1 person} other{The room holds {capacity} people}}: no more places than that.",
+  "@sessionTimetableCapacityAboveRoom": {
+    "description": "#4804 the timetable: more places than the chosen room holds",
+    "placeholders": {
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
   "sessionTimetableCapacityRange": "Places from 1 to {max}.",
   "@sessionTimetableCapacityRange": {
     "description": "#3631 the timetable: sessionTimetableCapacityRange",
@@ -51172,6 +51193,19 @@
   "sessionTimetableNoClasses": "No service is offered as a class yet: choose how one is offered in its sheet.",
   "@sessionTimetableNoClasses": {
     "description": "#3631 the timetable: sessionTimetableNoClasses"
+  },
+  "sessionTimetableNoPractitionerGives": "No practitioner gives this class yet: add it to a practitioner's services first.",
+  "@sessionTimetableNoPractitionerGives": {
+    "description": "#4804 the timetable: no practitioner gives the chosen class"
+  },
+  "sessionTimetableOutsideHours": "This time is outside {name}'s weekly hours.",
+  "@sessionTimetableOutsideHours": {
+    "description": "#4804 the timetable: the time chosen is outside the chosen practitioner's weekly hours (a warning, the entry is kept)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "sessionTimetablePlaces": "{count, plural, one{1 place} other{{count} places}}",
   "@sessionTimetablePlaces": {
