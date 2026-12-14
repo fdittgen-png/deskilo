@@ -33,13 +33,17 @@ const _reviewed = {
   // (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry 1072's patch (the adapter switch,
   // counter_adapter_on); against those bodies the change is the mandatory operations and the commissioning (readiness) and
   // the commissioning check for issuing a receipt and settling an invoice (the gate). pgTAP 777 runs both.
-  'counter_readiness_v1@1183',
-  'counter_require_operation@1183',
+  'counter_readiness_v1@1184',
+  'counter_require_operation@1184',
   // #3636: 1167 restates session_generate from its snapshot (supabase/schema/functions, pg_get_functiondef of the
   // replayed schema), which carries 1105's patch (no shared-room refusal; a DKO15 occurrence skipped and reported as
   // `skipped`); against that body the change is p_booked (move / cancel of the booked sessions) and the `moved` and
   // `called_off` lists. pgTAP 760 runs, rolled back on dev over 1165..1167.
   'session_generate@1167',
+  // #4904: 1183 restates apply_stock_on_confirm from its snapshot (supabase/schema/functions, pg_get_functiondef of the
+  // replayed schema), which carries every patch since 0747; against that body the change is the consumption's place:
+  // invoice_sale_place instead of MAIN, and DKI01 when it is no place to sell from. pgTAP 410 asserts both.
+  'apply_stock_on_confirm@1183',
   // #5011: 1165 restates project_work_v1 from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed
   // schema through 1164), which carries 1162's minor digits, 1163's category_id and 1164's search_path; against that body
   // the change is the 'update' action. pgTAP 758 runs, rolled back on dev over 1156..1165.

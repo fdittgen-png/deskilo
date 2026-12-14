@@ -532,7 +532,7 @@ $o$,
   perform public.counter_commissioning_require(p_workspace_id, v_sess.till_id, v_sess.app_release, 'issue_receipt');
   perform public.counter_tse_outage_require(p_workspace_id, v_sess.till_id);
 $n$);
-  if v_new is null then raise exception '1183: counter_receipt_finalize_v1 commissioning anchor not found' using errcode = 'P0001'; end if;
+  if v_new is null then raise exception '1184: counter_receipt_finalize_v1 commissioning anchor not found' using errcode = 'P0001'; end if;
   execute v_new;
 end
 $patch$;
@@ -690,4 +690,4 @@ $fn$;
 revoke execute on function public.counter_tse_outage_reopen_v1(uuid, uuid, text) from public, anon;
 grant execute on function public.counter_tse_outage_reopen_v1(uuid, uuid, text) to authenticated;
 
-select public.set_deskilo_schema_version(1183);
+select public.set_deskilo_schema_version(1184);

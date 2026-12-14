@@ -4,6 +4,7 @@
 // computer"; connected, it says it waits until the board's hello names it, then names the board; Stop closes its port;
 // a port that cannot be opened is said so; where the platform has no serial port nothing shows.
 // #4466 -- a free port offers to install a board on it where this computer can write one, and opens the install task.
+// A port the person did not allow (Android) says so on its row; a board answering without the link is told to update.
 import 'dart:async';
 import 'dart:convert';
 
@@ -45,6 +46,15 @@ class _Port implements UsbSerialPort {
   }
 }
 
+/// Ports the person allows one by one, as on Android: this one is refused.
+class _RefusedPorts extends _Ports implements UsbSerialAccess {
+  @override
+  Future<UsbSerialAccessResult> request(String path) async => UsbSerialAccessResult.refused;
+
+  @override
+  Stream<void> get changes => const Stream.empty();
+}
+
 class _Ports implements UsbSerialPorts {
   _Ports({this.opens = true});
 
@@ -63,8 +73,9 @@ Future<_Ports> _pump(
   bool available = true,
   bool opens = true,
   bool installs = false,
+  bool refuses = false,
 }) async {
-  final ports = _Ports(opens: opens);
+  final ports = refuses ? _RefusedPorts() : _Ports(opens: opens);
   await pumpApp(
     tester,
     const Scaffold(body: UsbBoardsPanel()),
@@ -159,5 +170,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(BoardInstallTask), findsOneWidget);
     expect(find.text(_en.boardInstallIntro(_path)), findsOneWidget);
+  });
+
+  testWidgets('a port the person did not allow says so on its row, and stays to connect', (tester) async {
+    final ports = await _pump(tester, refuses: true);
+    await tester.tap(find.byKey(const ValueKey('devices-usb-connect-$_path')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('devices-usb-refused-$_path')), findsOneWidget);
+    expect(find.text(_en.devicesUsbRefused), findsOneWidget);
+    expect(find.text(_en.devicesUsbFailed), findsNothing);
+    expect(ports.port.fromBoard.hasListener, isFalse, reason: 'a refused port is never opened');
+    expect(find.byKey(const ValueKey('devices-usb-connect-$_path')), findsOneWidget);
+  });
+
+  testWidgets('a board answering with its log, not the link, is told to update its firmware', (tester) async {
+    final ports = await _pump(tester);
+    await tester.tap(find.byKey(const ValueKey('devices-usb-connect-$_path')));
+    await tester.pump();
+    ports.port.fromBoard.add(utf8.encode('I (312) boot: ESP-IDF v5.1 2nd stage bootloader\r\n' * 60));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text(_en.devicesUsbOutdated), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('devices-usb-stop-$_path')));
+    await tester.runAsync(() => untilReal(() => ports.port.closed, what: 'the port closing'));
   });
 }

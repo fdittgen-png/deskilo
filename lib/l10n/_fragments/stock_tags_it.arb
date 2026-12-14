@@ -4,6 +4,8 @@
   "settingHintStockTagRebindGraceDays": "Quanti giorni dopo il ritiro un codice di etichetta può essere associato di nuovo. 0 significa subito. Un'etichetta in uso non è mai associata due volte.",
   "settingLabelStockRepeatedScan": "Un codice scansionato di nuovo",
   "settingHintStockRepeatedScan": "Cosa fa un foglio di merci quando lo stesso codice è scansionato ancora: aggiungere uno alla riga o chiedere la quantità.",
+  "settingChoiceStockRepeatedScanAddOne": "Aggiungere uno",
+  "settingChoiceStockRepeatedScanAskQuantity": "Chiedere la quantità",
   "refusalStockTagBound": "Questa etichetta è già su un altro articolo, luogo o pezzo. La ritiri prima lì.",
   "refusalStockTagRetiredLately": "Questa etichetta è stata ritirata da poco e non può ancora essere associata di nuovo. Il tempo di attesa è un'impostazione dell'attività.",
   "refusalStockPieceInStock": "Questo pezzo è in magazzino. Lo scarichi o lo cancelli prima di ritirare la sua etichetta.",

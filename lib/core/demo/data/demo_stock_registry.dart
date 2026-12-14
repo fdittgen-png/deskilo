@@ -33,11 +33,11 @@ class DemoStockRegistry implements StockRegistry {
   };
 
   /// Item id -> the place it belongs at: the eye-level shelf of the sales floor, the back room,
-  /// the depot's reserve; the syrup has none yet.
+  /// the store's shelf A where the mugs are kept (#5061); the syrup has none yet.
   final Map<String, String?> _homes = {
     'demo-item-beans': DemoStockPlace.eyeShelf,
     'demo-item-milk': DemoStockPlace.back,
-    'demo-item-mugs': DemoStockPlace.depotBack,
+    'demo-item-mugs': DemoStockPlace.shelf,
   };
 
   Future<List<StockPlaceConfig>> _places() => _config.places(_workspaceId);

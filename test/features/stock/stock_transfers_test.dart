@@ -230,6 +230,30 @@ void main() {
         expect([lost.reason, lost.lossCause, lost.lossNote], ['loss', 'spoiled', 'the bag was left open'], reason: 'the loss says why, and its note is kept trimmed');
       });
 
+      testWidgets('#5061: the quantity names no empty unit, and "take from" offers the places that hold the item', (tester) async {
+        final w = _World();
+        await _open(tester, w, size, takeOut: true);
+        await _choose(tester, 'stock-transfers-more', _en.stockTakeOutOpen);
+        await _settle(tester);
+        expect(find.text(_en.purchasesQuantity), findsOneWidget, reason: 'before an item is chosen');
+        expect(find.text(_en.stockMoveQuantity('')), findsNothing);
+        // before an item is chosen, every place is offered
+        await tester.tap(find.byKey(const ValueKey('stock-move-from')));
+        await _settle(tester);
+        expect(find.text('DEPOT · Central depot'), findsWidgets);
+        await tester.tap(find.text('MAIN · Main store').last);
+        await _settle(tester);
+
+        await _choose(tester, 'stock-move-item', 'Mugs');
+        expect(find.text(_en.stockMoveQuantity('piece')), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('stock-move-from')));
+        await _settle(tester);
+        expect(find.text('DEPOT · Central depot'), findsNothing, reason: 'the depot holds no mugs');
+        expect(find.text('MAIN · Main store'), findsWidgets, reason: 'the place already chosen, which holds mugs');
+        expect(find.textContaining('SHELF-A'), findsWidgets, reason: 'shelf A holds mugs');
+        expect(w.ledger.balance('demo-item-mugs', 'demo-place-depot').isZero, isTrue);
+      });
+
       testWidgets('a loss that does not say why is refused under its field and moves nothing; with its cause it is taken', (tester) async {
         final w = _World();
         await _open(tester, w, size, takeOut: true);

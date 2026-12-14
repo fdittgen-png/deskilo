@@ -2,7 +2,8 @@
 //
 // #4906 -- the cable to a board, as the app sees it: a serial port of this computer that carries the board's frames. Our
 // own small interface, no plugin (a plugin would compile native code into every Android build): termios through FFI on
-// macOS and Linux, the Win32 API on Windows, and none on the web. The right one is chosen by a conditional import.
+// macOS and Linux, the app's own USB host channel on Android, and none on the web. The right one is chosen by a
+// conditional import.
 import 'usb_link_relay.dart' show UsbLinkConnect;
 import 'usb_serial_none.dart'
     if (dart.library.ffi) 'usb_serial_native.dart'
@@ -37,6 +38,20 @@ abstract interface class UsbSerialPorts {
 
   /// Opens [path] raw: every byte passes as it is, in both directions.
   UsbSerialPort open(String path);
+}
+
+/// What became of asking the person for a port.
+enum UsbSerialAccessResult { granted, refused, failed }
+
+/// Ports the person allows one by one before the app may open them (Android's USB host), and that come and go as
+/// cables are plugged in and pulled.
+abstract interface class UsbSerialAccess {
+  /// Asks the person to let the app use [path] (once per port; Android remembers the answer while it stays plugged in);
+  /// granted leaves it ready for [UsbSerialPorts.open].
+  Future<UsbSerialAccessResult> request(String path);
+
+  /// An event each time the ports change.
+  Stream<void> get changes;
 }
 
 /// This computer's serial ports, or none where the platform has no cable (the web).

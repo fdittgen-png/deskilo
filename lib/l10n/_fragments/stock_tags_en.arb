@@ -16,6 +16,14 @@
   "@settingHintStockRepeatedScan": {
     "description": "#4362/#4359 setting label/hint"
   },
+  "settingChoiceStockRepeatedScanAddOne": "Add one more",
+  "@settingChoiceStockRepeatedScanAddOne": {
+    "description": "#5061 stock settings: the choice of a code scanned again that adds one more to the line."
+  },
+  "settingChoiceStockRepeatedScanAskQuantity": "Ask the quantity",
+  "@settingChoiceStockRepeatedScanAskQuantity": {
+    "description": "#5061 stock settings: the choice of a code scanned again that asks the quantity."
+  },
   "refusalStockTagBound": "This tag is already on another item, place or piece. Retire it there first.",
   "@refusalStockTagBound": {
     "description": "#4362 refusal"

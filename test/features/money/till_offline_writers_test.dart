@@ -109,6 +109,29 @@ void main() {
     ids = 0;
   });
 
+  test('two tills retry one attempt concurrently and after restart without consuming another number', () async {
+    final a = await opened();
+    final b = make();
+    await b.goOffline(sessionId: 's1', now: _t0);
+
+    Future<OfflineSale> sell(TillOfflineQueue queue, String id) => queue.record(
+      basket: _basket,
+      cashGivenMinor: 200,
+      now: _t0,
+      attemptId: id,
+    );
+
+    final replies = await Future.wait([sell(a, 'same'), sell(b, 'same')]);
+    expect(replies.map((s) => s.seq), [1, 1]);
+    expect((await afterRestart()).single.requestId, 'same');
+
+    final resumed = make();
+    await resumed.goOffline(sessionId: 's1', now: _t0);
+    expect((await sell(resumed, 'same')).seq, 1);
+    expect((await sell(resumed, 'next')).seq, 2);
+    expect((await afterRestart()).map((s) => s.requestId), ['same', 'next']);
+  });
+
   test('two instances that read the same state each keep their sale, numbered one after the other', () async {
     final a = await opened();
     final b = make();

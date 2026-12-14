@@ -109,6 +109,12 @@ void wireDecisionEffects(
       case EventType.serviceCharge:
         final (:cents, :quantity) = _serviceCharge(e);
         ledger(e, LedgerKind.charge, LedgerCategory.service, cents, '${e.payload['name']} x$quantity');
+        // #4904 -- a product consumed leaves the stock, as the server's confirmation takes it (1183)
+        if (e.payload['service_id'] case final String item when quantity > 0) {
+          final goods = (eventId: e.id, itemId: item, quantity: quantity);
+          money.consumedGoods.add(goods);
+          money.onConsumedGoods?.call(goods);
+        }
       default:
         break;
     }
