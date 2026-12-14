@@ -4967,6 +4967,27 @@ Quando l’attività invia gli avvisi di sessione, viene avvisato nel suo accoun
 - L’attività stabilisce quanto prima di una lezione arriva il promemoria, nelle sue impostazioni (Corsi: ricordare a chi ha prenotato); 0 non ne invia.
 - Se una notifica non raggiunge il suo telefono, la voce del suo account resta e la sua prenotazione non viene toccata.
 
+<!-- anchor: user.sessions.appointments -->
+### Prenota un appuntamento
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Quando l’attività offre appuntamenti (un massaggio, una lezione privata), ne prenoti uno in un orario libero di un professionista: un servizio, un professionista o chiunque, un giorno e uno degli orari liberi.
+
+**Passaggi**
+
+1. Apri **Lezioni** e tocca **Prenota un appuntamento**.
+2. In **Cosa**, scegli il servizio; in **Con chi**, un professionista o **Chiunque**.
+3. Scegli un **Giorno**, poi uno degli **Orari liberi**, e tocca **Prenota**.
+
+**Da sapere**
+
+- Gli orari liberi derivano dagli orari del professionista, meno ciò che è già prenotato, con il tempo che il servizio tiene libero prima e dopo. L’attività fissa questi tempi e l’intervallo tra due orari liberi nelle sue impostazioni (Appuntamenti: intervallo tra gli orari liberi, tempo tenuto libero prima, tempo tenuto libero dopo); un servizio può fissare i propri sulla sua scheda, in **Tempi dell’appuntamento**.
+- **Chiunque** assegna l’orario al primo professionista che lo ha libero, in un ordine fisso. Sono nominati solo i professionisti che hanno accettato di essere mostrati.
+- Se qualcun altro ha prenotato lo stesso orario poco prima di te, vieni avvisato e ti vengono proposti gli **Orari liberi successivi**: toccane uno per sceglierlo.
+- Se la connessione cade durante la prenotazione, tocca **Invia di nuovo**: non vieni mai prenotato due volte.
+- Il tuo appuntamento compare poi in **Lezioni** come una lezione di una persona; lì lo annulli secondo le regole dell’attività.
+
 <!-- anchor: user.sessions.roster -->
 ### Elenco presenze
 

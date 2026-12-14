@@ -114,8 +114,9 @@ class ServiceSessionFacts {
         'level': offered && level.trim().isNotEmpty ? level.trim() : null,
         'room_kind': offered && roomKind.trim().isNotEmpty ? roomKind.trim() : null,
         if (delivery != ServiceDelivery.unknown) 'delivery': offered ? delivery?.wire : null,
-        // an appointment's own times; another way of offering keeps none
-        ...(offeredAs == ServiceOffer.appointment ? appointment : AppointmentTimes.business).toRow(),
+        // an appointment's own times; another way of offering keeps none, one this app does not know keeps its own
+        if (offeredAs != ServiceOffer.unknown)
+          ...(offeredAs == ServiceOffer.appointment ? appointment : AppointmentTimes.business).toRow(),
       };
 
   @override

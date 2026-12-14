@@ -4724,6 +4724,26 @@ Wenn der Betrieb Hinweise zu Einheiten sendet, werden Sie im Konto und per Push 
 - Der Betrieb legt in seinen Einstellungen fest, wie lange vor einem Kurs die Erinnerung kommt (Kurse: wer gebucht hat, erinnern); 0 sendet keine.
 - Erreicht ein Push Ihr Telefon nicht, bleibt der Eintrag in Ihrem Konto, und Ihre Buchung bleibt unberührt.
 
+### Termin buchen
+
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
+
+Bietet der Betrieb Termine an (eine Massage, eine Einzelstunde), buchen Sie einen in der freien Zeit einer behandelnden Person: eine Leistung, eine behandelnde Person oder egal wer, einen Tag und eine der freien Zeiten.
+
+**Schritte**
+
+1. Öffnen Sie **Kurse** und tippen Sie auf **Termin buchen**.
+2. Wählen Sie unter **Was** die Leistung, unter **Mit wem** eine behandelnde Person oder **Egal wer**.
+3. Wählen Sie einen **Tag**, dann eine der **Freien Zeiten**, und tippen Sie auf **Buchen**.
+
+**Gut zu wissen**
+
+- Die freien Zeiten ergeben sich aus den Arbeitszeiten der behandelnden Person, abzüglich dessen, was schon gebucht ist, mit der Zeit, die die Leistung davor und danach freihält. Der Betrieb legt diese Zeiten und den Abstand zwischen zwei freien Zeiten in seinen Einstellungen fest (Termine: Abstand zwischen freien Zeiten, freigehaltene Zeit davor, freigehaltene Zeit danach); eine Leistung kann auf ihrem Blatt unter **Terminzeiten** eigene festlegen.
+- **Egal wer** gibt die Zeit der ersten behandelnden Person, die sie frei hat, in einer festen Reihenfolge. Genannt werden nur Personen, die der Anzeige zugestimmt haben.
+- Hat jemand anderes dieselbe Zeit kurz vor Ihnen gebucht, werden Sie informiert und Ihnen die **Nächsten freien Zeiten** angeboten: Tippen Sie eine an, um sie zu wählen.
+- Bricht die Verbindung beim Buchen ab, tippen Sie auf **Erneut senden**: Sie werden nie doppelt gebucht.
+- Ihr Termin erscheint danach unter **Kurse** wie ein Kurs für eine Person; dort stornieren Sie ihn nach den Regeln des Betriebs.
+
 ### Teilnehmerliste
 
 **Zielgruppe:** Administrator:in · Inhaber
