@@ -11,6 +11,7 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../vat_tax_point_labels.dart';
 
@@ -56,27 +57,14 @@ class VatDeclarationPeriodField extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final words = vatWords(l10n);
-    final field = DropdownButtonFormField<VatDeclarationPeriod>(
+    final field = AppDropdownField<VatDeclarationPeriod>(
       key: const ValueKey('legal-identity-declaration-period'),
-      initialValue: value,
-      isExpanded: true,
-      items: [
-        for (final period in VatDeclarationPeriod.values)
-          DropdownMenuItem(
-            value: period,
-            child: Text(vatDeclarationPeriodName(l10n, period)),
-          ),
-      ],
+      value: value,
+      label: words.vatDeclPeriodField,
+      helper: words.vatDeclPeriodHint,
+      help: HelpDot(words.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatDeclaration),
+      items: [for (final period in VatDeclarationPeriod.values) (period, vatDeclarationPeriodName(l10n, period))],
       onChanged: (v) => onChanged(v ?? value),
-      decoration: InputDecoration(
-        labelText: words.vatDeclPeriodField,
-        helperMaxLines: 4,
-        helperText: words.vatDeclPeriodHint,
-        suffixIcon: HelpDot(
-          words.helpTopicVat,
-          anchor: MoneyHelpAnchor.moneyVatDeclaration,
-        ),
-      ),
     );
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.sm),
