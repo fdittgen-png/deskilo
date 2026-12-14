@@ -5,9 +5,11 @@ import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/feature_flags_write.dart';
 import '../domain/local_setup.dart';
+import '../domain/payment_instructions.dart';
 import '../domain/setup_journey.dart';
 import '../domain/setup_level_change.dart';
 import '../domain/setup_levels.dart';
+import '../domain/workspace_xml.dart';
 import '../providers/local_setup_providers.dart';
 import '../providers/workspace_providers.dart';
 
@@ -80,6 +82,35 @@ Future<bool?> applySetupLevelsWhole(
     ref
       ..invalidate(setupJourneyProvider(workspaceId))
       ..invalidate(myWorkspacesProvider);
+  }
+}
+
+/// #3713 -- the settings of an imported workspace file ([data]: its locale and payment instructions; [flags]: its
+/// features) and, when [profileXml] carries one, the journey of its profile, as one change. True once all are written;
+/// false on a server from before, where the caller writes them one after the other. A refused part is thrown as the
+/// server refused it, every part left as it was. The journey is read again either way.
+Future<bool> importSettingsWhole(
+  WidgetRef ref,
+  String workspaceId,
+  WorkspaceXmlData data,
+  Map<String, bool> flags,
+  String? profileXml,
+) async {
+  final profile = profileXml == null ? null : SetupProfile.fromWorkspaceXml(profileXml);
+  final read = profile == null ? null : await ref.read(localSetupRepositoryProvider).setupJourney(workspaceId);
+  try {
+    return await ref.read(workspaceRepositoryProvider).importSettingsWhole(workspaceId, (
+      countryCode: data.settings.countryCode,
+      currencyCode: data.settings.currencyCode,
+      timezone: data.settings.timezone,
+      paymentInstructions: PaymentInstructions.fromDb(data.settings.paymentInstructions),
+      flags: flags,
+      profile: profile,
+      expectedVersion: read?.version,
+      requestId: newRequestId(),
+    ));
+  } finally {
+    ref.invalidate(setupJourneyProvider(workspaceId));
   }
 }
 
