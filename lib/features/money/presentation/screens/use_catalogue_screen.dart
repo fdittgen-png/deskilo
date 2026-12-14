@@ -16,13 +16,11 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
+import '../../../../core/ui/adaptive/page_measure.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/service_item.dart';
 import '../../providers/bank_statement_providers.dart'
@@ -75,9 +73,8 @@ class UseCatalogueScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        leading: PageBackButton.fallback(context),
-        title: PageTitle(title),
+      appBar: pageBar(context,
+        title: title,
         actions: [
           if (workspaceId != null && inPlace != null)
             pageBarAction(
@@ -95,34 +92,31 @@ class UseCatalogueScreen extends ConsumerWidget {
           ? const SizedBox.shrink()
           : SingleChildScrollView(
               padding: AppSpacing.gutterAll,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(sessionsOnly ? l10n.sessionProductsSubtitle : l10n.useCatalogueSubtitle),
-                      const FormGap(),
-                      AsyncReadBody<List<CatalogueEntry>>.part(
-                        value: ref.watch(useCatalogueProvider(workspaceId)),
-                        onRetry: () =>
-                            ref.invalidate(useCatalogueProvider(workspaceId)),
-                        data: (all) => _Entries(
-                          all: [
-                            for (final e in all)
-                              if (!sessionsOnly || e.owner == CatalogueOwner.studio) e,
-                          ],
-                          inPlace: inPlace,
-                          onOpen: open,
-                          onSetActive: setActive,
-                          sessionsOnly: sessionsOnly,
-                          tillKeys: tillKeys
-                              ? (workspaceId: workspaceId, names: itemNames, afterChange: refresh)
-                              : null,
-                        ),
+              child: FormColumn(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(sessionsOnly ? l10n.sessionProductsSubtitle : l10n.useCatalogueSubtitle),
+                    const FormGap(),
+                    AsyncReadBody<List<CatalogueEntry>>.part(
+                      value: ref.watch(useCatalogueProvider(workspaceId)),
+                      onRetry: () =>
+                          ref.invalidate(useCatalogueProvider(workspaceId)),
+                      data: (all) => _Entries(
+                        all: [
+                          for (final e in all)
+                            if (!sessionsOnly || e.owner == CatalogueOwner.studio) e,
+                        ],
+                        inPlace: inPlace,
+                        onOpen: open,
+                        onSetActive: setActive,
+                        sessionsOnly: sessionsOnly,
+                        tillKeys: tillKeys
+                            ? (workspaceId: workspaceId, names: itemNames, afterChange: refresh)
+                            : null,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),

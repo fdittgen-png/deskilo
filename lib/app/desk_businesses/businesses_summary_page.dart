@@ -19,7 +19,7 @@ import '../../core/storage/start_page_store.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/form_kit.dart';
-import '../../core/ui/kit/page_title.dart';
+import '../../core/ui/kit/page_bar.dart';
 import '../../features/workspace/domain/businesses_summary.dart';
 import '../../features/workspace/providers/active_workspace_providers.dart';
 import '../../features/workspace/providers/businesses_summary_providers.dart';
@@ -37,8 +37,8 @@ class BusinessesSummaryPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(
-        title: PageTitle(l10n.businessesSummaryTitle),
+      appBar: pageBar(context,
+        title: l10n.businessesSummaryTitle,
         actions: [HelpDot(l10n.businessesSummaryTitle, anchor: HelpAnchor.businessesSummary)],
       ),
       body: SingleChildScrollView(

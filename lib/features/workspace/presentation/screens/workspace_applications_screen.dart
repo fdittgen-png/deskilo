@@ -8,8 +8,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../auth/providers/auth_providers.dart';
 import '../../domain/workspace_application.dart';
@@ -39,8 +38,8 @@ class _ApplicationsState extends ConsumerState<WorkspaceApplicationsScreen> {
     final provider = workspaceApplicationsProvider(before: _pages.lastOrNull);
     final applications = ref.watch(provider);
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.applicationsTitle),
+      appBar: pageBar(context,
+        title: l10n.applicationsTitle,
         actions: [
           IconButton(
             key: const ValueKey('workspace-applications-pending-approval-refresh'),

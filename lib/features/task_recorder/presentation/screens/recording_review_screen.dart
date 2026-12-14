@@ -20,8 +20,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/stored_recording.dart';
 import '../../domain/task_recording_codec.dart';
@@ -151,8 +150,8 @@ class _RecordingReviewScreenState extends ConsumerState<RecordingReviewScreen> {
     final title =
         source?.title ?? (l10n.taskRecorderUntitled);
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(title),
+      appBar: pageBar(context,
+        title: title,
         actions: [
           IconButton(
             key: const ValueKey('task-recording-delete'),

@@ -11,9 +11,9 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/locale/device_locale.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/page_measure.dart';
 import '../../../../core/ui/inline_banner.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/wizard_form_layout.dart';
 import '../../../../core/ui/wizard_navigation.dart';
 import '../../../../core/ui/wizard_progress.dart';
@@ -329,10 +329,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         onChanged: _busy ? null : (join) => setState(() => _joinMode = join));
     if (_joinMode) {
       return Scaffold(
-        appBar: AppBar(leading: PageBackButton.fallback(context),
-          title: PageTitle(l10n.onboardingTitle),
-          actions: [const ApplicationRequestsEntry(), const AccountPortalEntry(), signOut],
-        ),
+        appBar: pageBar(context, title: l10n.onboardingTitle,
+          actions: [const ApplicationRequestsEntry(), const AccountPortalEntry(), signOut]),
         body: _centered(Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [modeSwitch, const SizedBox(height: AppSpacing.xl),
@@ -391,10 +389,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Widget _centered(Widget child) => Center(
         child: SingleChildScrollView(
           padding: AppSpacing.xlAll,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
-            child: child,
-          ),
+          child: FormColumn(child: child),
         ),
       );
 

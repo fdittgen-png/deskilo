@@ -34,12 +34,7 @@ class MyPaymentTermsScreen extends ConsumerWidget {
           ? const SizedBox.shrink()
           : SingleChildScrollView(
               padding: AppSpacing.gutterAll,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 560),
-                  child: PaymentTermsCard(member: member, isSelf: true),
-                ),
-              ),
+              child: PaymentTermsCard(member: member, isSelf: true),
             ),
     );
   }
