@@ -125,5 +125,6 @@ begin
   end loop;
 end;
 $fn$;
+revoke execute on function public.session_free_times_core(uuid, uuid, uuid, date) from public, anon, authenticated;
 
 select public.set_deskilo_schema_version(1177);
