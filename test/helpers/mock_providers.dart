@@ -445,6 +445,13 @@ List<Override> standardTestOverrides({
     sessionResourceRepositoryProvider.overrideWith(
       (ref) => sessionResources ?? InMemorySessionResources(offered: (_, _) async => false),
     ),
+    // #4352 -- the practitioners' engagements: those the given resources keep, else none
+    practitionerEngagementReaderProvider.overrideWith(
+      (ref) => switch (sessionResources) {
+        InMemorySessionResources(:final engagements?) => engagements,
+        _ => InMemoryPractitionerEngagements(),
+      },
+    ),
     // #3631 -- the timetable, in memory: none until a test gives some.
     sessionTimetableRepositoryProvider.overrideWith(
       (ref) => sessionTimetable ?? InMemorySessionTimetable(today: () => DateTime(2026, 3, 2), location: () => tz.UTC),
