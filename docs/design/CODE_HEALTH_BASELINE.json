@@ -851,15 +851,11 @@
 
       "lib/features/money/presentation/widgets/report_preview.dart": 1,
 
-      "lib/features/profile/presentation/screens/personal_info_screen.dart": 1,
-
       "lib/features/reservations/presentation/widgets/booking_controls.dart": 1,
 
 
 
       "lib/features/task_recorder/presentation/guide_host/guide_host.dart": 1,
-
-      "lib/features/workspace/presentation/screens/onboarding_screen.dart": 1,
 
       "lib/features/workspace/presentation/screens/pending_approval_screen.dart": 1,
 

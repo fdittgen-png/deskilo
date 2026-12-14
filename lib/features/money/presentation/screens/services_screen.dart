@@ -14,9 +14,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -77,8 +75,8 @@ class ServicesScreen extends ConsumerWidget {
         AppShortcutId.newRecord: () => _editSheet(context, ref),
       },
       child: Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.servicesTitle),
+      appBar: pageBar(context,
+        title: l10n.servicesTitle,
         actions: [
           // #3614 — worded in the bar: a new service opens beside the table.
           pageBarAction(

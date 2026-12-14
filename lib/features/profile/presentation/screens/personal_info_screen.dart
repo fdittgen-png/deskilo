@@ -162,28 +162,23 @@ class _PersonalInfoScreenState extends ConsumerState<PersonalInfoScreen> {
           }
           return SingleChildScrollView(
           padding: AppSpacing.gutterAll,
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: PersonalInfoForm(
-                initial: p?.identity ?? PersonalInfo.empty,
-                workspaceCountry: workspaceCountry,
-                saving: _saving,
-                onSave: _save,
-                extraSection: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    BirthdayField(
-                      key: const ValueKey('personal-info-birthday-field'),
-                      value: _birthday,
-                      today: ref.read(clockProvider).now(),
-                      enabled: !_saving,
-                      onChanged: (d) => setState(() => _birthday = d),
-                    ),
-                    ?_questions(),
-                  ],
+          child: PersonalInfoForm(
+            initial: p?.identity ?? PersonalInfo.empty,
+            workspaceCountry: workspaceCountry,
+            saving: _saving,
+            onSave: _save,
+            extraSection: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                BirthdayField(
+                  key: const ValueKey('personal-info-birthday-field'),
+                  value: _birthday,
+                  today: ref.read(clockProvider).now(),
+                  enabled: !_saving,
+                  onChanged: (d) => setState(() => _birthday = d),
                 ),
-              ),
+                ?_questions(),
+              ],
             ),
           ),
         );
