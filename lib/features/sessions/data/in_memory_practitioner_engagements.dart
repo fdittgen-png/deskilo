@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4352 -- the practitioners' engagements kept in memory (the Demo's, and the tests'), under the rules the server applies
-// (1172): two engagements of one kind never overlap, an employee names a member of the business and a contractor or a
+// (1183): two engagements of one kind never overlap, an employee names a member of the business and a contractor or a
 // supplied practitioner one of its suppliers ([members] and [suppliers] answer which are the business's), an engagement
 // is ended by its id and never deleted, and a change is kept whole or not at all. The reader answers the member to
 // whoever reads the pay and the supplier to whoever manages the purchases ([pay], [purchases]).
@@ -70,7 +70,7 @@ class InMemoryPractitionerEngagements implements PractitionerEngagementReader {
     ];
   }
 
-  /// Applies [changes] to [practitionerId]'s engagements, as the practitioner's save does (1172): the ends first, then the
+  /// Applies [changes] to [practitionerId]'s engagements, as the practitioner's save does (1183): the ends first, then the
   /// additions, each checked; nothing is kept when one is refused.
   void apply(
     String workspaceId,
