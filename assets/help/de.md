@@ -429,7 +429,7 @@ Sie sind in einem Space und möchten einen Bildschirm erreichen. Alles liegt in 
 
 1. Tippen Sie oben links auf die Schaltfläche ☰. Das Menü öffnet sich mit dem Namen Ihres Spaces, **Zurück zu Ich** und den täglichen Zielen: **Reservieren**, **Kalender**, **Mitglieder**, **Meine Finanzen**.
 2. Tippen Sie auf ein Ziel, um es zu öffnen. Eine blaue Zahl daneben zählt, was dort wartet.
-3. Öffnen Sie **Reporting**, **Mitglieder und Zugang**, **Verkauf & Zahlungseingang**, **Geld & Buchhaltung** oder **Workspace einrichten**, um die Verwaltungswerkzeuge zu sehen, die Ihre Rolle zulässt. Eine Gruppe mit vielen Seiten öffnet sich auf **Vorgänge**, die tägliche Arbeit; tippen Sie darunter auf **Berichte** oder **Einrichtung** für das, was gelesen oder eingerichtet wird.
+3. Öffnen Sie **Reporting**, **Mitglieder und Zugang**, **Verkauf & Zahlungseingang**, **Geld & Buchhaltung** oder **Workspace einrichten**, um die Verwaltungswerkzeuge zu sehen, die Ihre Rolle zulässt. Eine Gruppe mit vielen Seiten öffnet sich auf **Vorgänge**, die tägliche Arbeit; tippen Sie darunter auf **Berichte** oder **Einrichtung** für das, was gelesen oder eingerichtet wird. Die Zahl neben **Berichte** oder **Einrichtung** zählt ihre Seiten. Es ist immer nur eine Gruppe offen: Wenn Sie eine andere öffnen, schließt sich die bisher offene, außer die angezeigte Seite liegt darin.
 4. Ganz unten sind **Dokumentbibliothek**, **Datenschutz & Daten** und **Einstellungen** immer griffbereit.
 5. Tippen Sie oben rechts auf den Avatar oder auf **Zurück zu Ich**, um den Space zu verlassen und zu [Ich](app:/me) zurückzukehren.
 
@@ -4607,6 +4607,10 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 #### Zeiten und Ausnahmen
 
 **Wochenzeiten**: Jede Zeile ist ein Tag mit Beginn und Ende; **Zeiten hinzufügen** fügt den nächsten Tag über den Arbeitstag des Unternehmens hinzu. **Ausnahmen**: ein Datum mit Beginn und Ende, und **Arbeitet zu diesen Zeiten** eingeschaltet für zusätzliche Zeiten oder ausgeschaltet für Zeiten ohne Arbeit. Zwei Zeilen desselben Tages dürfen aneinandergrenzen (9:00–12:00 und 12:00–14:00), sich aber nie überschneiden; eine Ausnahme braucht ihr Datum. Eine Zeile, die eine Regel verletzt, sagt es darunter, und nichts wird gespeichert, bevor sie korrigiert ist.
+
+#### Tätigkeitsverhältnisse
+
+Wie die Person für den Betrieb arbeitet, jedes mit seinen Daten; mehrere können gleichzeitig laufen. Tippen Sie auf **Tätigkeitsverhältnis hinzufügen**, wählen Sie **Wie die Person hier arbeitet** — **Inhaber**, **Angestellt** (mit einem Mitglied des Betriebs verknüpft), **Freiberuflich** oder **Von einem anderen Betrieb gestellt** (jeweils mit einem Ihrer Lieferanten verknüpft) — und den ersten Tag unter **Ab**; **Beenden** beendet eines heute. Zwei derselben Art überschneiden sich nie, eines, das an einem Tag endet, und das nächste, das an diesem Tag beginnt, aber schon. Freiberufliche und Gestellte brauchen den **Einkauf**: solange er aus ist, sind diese beiden ausgegraut, mit dem Grund. **Auch angestellt** öffnet das Mitglied und **Auch Lieferant** den Lieferanten, für wer sie lesen darf: das Mitglied mit dem Recht auf die Löhne, den Lieferanten mit dem Recht auf den Einkauf. Eine Person von vorher oder ohne Tätigkeitsverhältnis zeigt **Nicht angegeben**. Nichts hier stellt jemandem etwas in Rechnung oder zahlt jemanden.
 
 **Siehe auch:** [Kursräume](help:user.sessions.rooms) · [Als Sitzung angeboten](help:user.money.services.session)
 

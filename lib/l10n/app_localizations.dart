@@ -55320,6 +55320,24 @@ abstract class AppLocalizations {
   /// **'A course is put on the timetable as its series.'**
   String get refusalSessionCourseSeriesRequired;
 
+  /// #4352 practitioner engagements: the server refused an engagement that ends before it starts
+  ///
+  /// In en, this message translates to:
+  /// **'An engagement ends after it starts'**
+  String get refusalSessionEngagementDates;
+
+  /// #4352 practitioner engagements: the server refused an engagement without its member or supplier
+  ///
+  /// In en, this message translates to:
+  /// **'An employee is linked to a member, a contractor or a supplied practitioner to a supplier'**
+  String get refusalSessionEngagementLink;
+
+  /// #4352 practitioner engagements: the server refused two engagements of one kind at once
+  ///
+  /// In en, this message translates to:
+  /// **'This practitioner already has an engagement of this kind on those dates'**
+  String get refusalSessionEngagementOverlap;
+
   /// #3631 a refusal of the timetable: refusalSessionEntryChanged
   ///
   /// In en, this message translates to:
@@ -55355,6 +55373,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This entry has no session on that day.'**
   String get refusalSessionNotARecurrence;
+
+  /// #4352 practitioner engagements: the server refused a member of another business
+  ///
+  /// In en, this message translates to:
+  /// **'This person is not an employee of this business'**
+  String get refusalSessionNotAnEmployee;
 
   /// #3633 the words of a session entitlement's refusal (1074)
   ///
@@ -55547,6 +55571,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This subscription changed since you opened it: reload it and try again.'**
   String get refusalSessionSubscriptionMoved;
+
+  /// #4352 practitioner engagements: the server refused a supplier of another business
+  ///
+  /// In en, this message translates to:
+  /// **'This supplier belongs to another business'**
+  String get refusalSessionSupplierElsewhere;
 
   /// #4169 (0836) DKG11: a stock configuration that is not valid, the field and reason in the detail.
   ///
@@ -61077,6 +61107,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have a place'**
   String get sessionBookingYouAreIn;
+
+  /// #4352 practitioner engagements: the button that adds an engagement
+  ///
+  /// In en, this message translates to:
+  /// **'Add an engagement'**
+  String get sessionEngagementAdd;
+
+  /// #4352 practitioner engagements: the chip that opens the member an employee is
+  ///
+  /// In en, this message translates to:
+  /// **'Also an employee'**
+  String get sessionEngagementAlsoEmployee;
+
+  /// #4352 practitioner engagements: the chip that opens the supplier a contractor is
+  ///
+  /// In en, this message translates to:
+  /// **'Also a supplier'**
+  String get sessionEngagementAlsoSupplier;
+
+  /// #4352 practitioner engagements: the button that ends an engagement today
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get sessionEngagementEnd;
+
+  /// #4352 practitioner engagements: an engagement the sheet ends on save
+  ///
+  /// In en, this message translates to:
+  /// **'ends {until}'**
+  String sessionEngagementEnds(String until);
+
+  /// #4352 practitioner engagements: the label of the first day
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get sessionEngagementFrom;
+
+  /// #4352 practitioner engagements: an engagement with an end
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {until}'**
+  String sessionEngagementFromTo(String from, String until);
+
+  /// #4352 practitioner engagements: the label of the kind
+  ///
+  /// In en, this message translates to:
+  /// **'How they work here'**
+  String get sessionEngagementKind;
+
+  /// #4352 practitioner engagements: the kind: an independent contractor
+  ///
+  /// In en, this message translates to:
+  /// **'Independent contractor'**
+  String get sessionEngagementKindContractor;
+
+  /// #4352 practitioner engagements: the kind: an employee
+  ///
+  /// In en, this message translates to:
+  /// **'Employee'**
+  String get sessionEngagementKindEmployee;
+
+  /// #4352 practitioner engagements: the kind: the owner
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get sessionEngagementKindOwner;
+
+  /// #4352 practitioner engagements: the kind: supplied by another business
+  ///
+  /// In en, this message translates to:
+  /// **'Supplied by another business'**
+  String get sessionEngagementKindSupplied;
+
+  /// #4352 practitioner engagements: an engagement added without its member or supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who it is linked to'**
+  String get sessionEngagementLinkMissing;
+
+  /// #4352 practitioner engagements: the label of the member an employee is
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get sessionEngagementMember;
+
+  /// #4352 practitioner engagements: why a contractor or a supplied practitioner cannot be chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Purchases, which is off in this business'**
+  String get sessionEngagementNeedsPurchases;
+
+  /// #4352 practitioner engagements: the title of the dialog that adds an engagement
+  ///
+  /// In en, this message translates to:
+  /// **'New engagement'**
+  String get sessionEngagementNew;
+
+  /// #4352 practitioner engagements: a practitioner with no stated engagement
+  ///
+  /// In en, this message translates to:
+  /// **'Not stated'**
+  String get sessionEngagementNotStated;
+
+  /// #4352 practitioner engagements: an engagement added over another of the same kind
+  ///
+  /// In en, this message translates to:
+  /// **'It meets another engagement of the same kind'**
+  String get sessionEngagementOverlap;
+
+  /// #4352 practitioner engagements: an engagement that goes on
+  ///
+  /// In en, this message translates to:
+  /// **'since {from}'**
+  String sessionEngagementSince(String from);
+
+  /// #4352 practitioner engagements: what the engagements say
+  ///
+  /// In en, this message translates to:
+  /// **'How this person works for the business. Several can run at once, each with its dates.'**
+  String get sessionEngagementsHint;
+
+  /// #4352 practitioner engagements: the heading of the engagements on a practitioner's sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Engagements'**
+  String get sessionEngagementsTitle;
 
   /// #3633 what I hold
   ///

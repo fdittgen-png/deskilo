@@ -448,7 +448,7 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 
 1. Tocchi il pulsante ☰ in alto a sinistra. Il menu si apre con il nome del suo spazio, **Torna a Io** e le destinazioni di ogni giorno: **Prenota**, **Calendario**, **Membri**, **Le mie finanze**.
 2. Tocchi una destinazione per aprirla. Un numero blu accanto indica ciò che vi attende.
-3. Apra **Reportistica**, **Membri e accesso**, **Vendite e incassi**, **Cassa e contabilità** o **Configurare lo spazio** per vedere gli strumenti di amministrazione che il suo ruolo consente. Un gruppo con molte pagine si apre su **Operazioni**, il lavoro quotidiano; tocchi **Report** o **Configurazione**, sotto, per ciò che si consulta o si configura.
+3. Apra **Reportistica**, **Membri e accesso**, **Vendite e incassi**, **Cassa e contabilità** o **Configurare lo spazio** per vedere gli strumenti di amministrazione che il suo ruolo consente. Un gruppo con molte pagine si apre su **Operazioni**, il lavoro quotidiano; tocchi **Report** o **Configurazione**, sotto, per ciò che si consulta o si configura. Il numero accanto a **Report** o **Configurazione** conta le sue pagine. È aperto un solo gruppo alla volta: aprirne un altro chiude quello aperto, a meno che contenga la pagina sullo schermo.
 4. In fondo, **Biblioteca documenti**, **Privacy e dati** e **Impostazioni** sono sempre a portata di mano.
 5. Tocchi l'avatar in alto a destra, oppure **Torna a Io**, per lasciare lo spazio e tornare a [Io](https://fdittgen-png.github.io/deskilo/#/me).
 
@@ -4845,6 +4845,11 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 #### Orari ed eccezioni
 
 **Orari settimanali**: ogni riga è un giorno con un inizio e una fine; **Aggiungi orari** aggiunge il giorno seguente con la giornata lavorativa dell'attività. **Eccezioni**: una data con un inizio e una fine, e **Lavora in questi orari** attivo per ore in più o spento per ore non lavorate. Due righe dello stesso giorno possono toccarsi (9:00–12:00 e 12:00–14:00) ma mai sovrapporsi; un'eccezione ha bisogno della sua data. Una riga che viola una regola lo dice sotto di sé, e nulla si salva prima della correzione.
+
+<!-- anchor: user.sessions.practitioners.engagements -->
+#### Rapporti di lavoro
+
+Come la persona lavora per l'attività, ciascun rapporto con le sue date; possono valerne diversi insieme. Tocca **Aggiungi un rapporto**, scegli **Come lavora qui** — **Titolare**, **Dipendente** (collegato a un membro dell'attività), **Libero professionista** o **Messo a disposizione da un'altra attività** (ciascuno collegato a uno dei tuoi fornitori) — e il giorno in cui inizia in **Dal**; **Termina** ne chiude uno oggi. Due rapporti dello stesso tipo non si sovrappongono mai, ma uno che termina un giorno e il successivo che inizia quel giorno sì. Un libero professionista o una persona messa a disposizione richiede gli **Acquisti**: finché sono disattivati, quelle due scelte sono in grigio con il motivo. **Anche dipendente** apre il membro e **Anche fornitore** il fornitore, per chi può leggerli: il membro con il diritto sulle paghe, il fornitore con il diritto sugli acquisti. Una persona di prima, o senza rapporto, si legge **Non indicato**. Nulla qui fattura o paga qualcuno.
 
 **Vedi anche:** [Sale delle sessioni](#sale-delle-sessioni) · [Offerto come sessione](#offerto-come-sessione)
 

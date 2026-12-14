@@ -213,11 +213,10 @@ class _DeskLayout extends StatelessWidget {
         ConstrainedBox(
           constraints: BoxConstraints(maxHeight: box.maxHeight * _headerShare),
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.md,
-              AppSpacing.md,
-              AppSpacing.md,
-              0,
+            padding: const EdgeInsets.only(
+              left: AppSpacing.md,
+              top: AppSpacing.md,
+              right: AppSpacing.md,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -320,11 +319,10 @@ class InvoicingDeskHome extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            AppSpacing.md,
-            AppSpacing.sm,
-            AppSpacing.md,
-            0,
+          padding: const EdgeInsetsDirectional.only(
+            start: AppSpacing.md,
+            top: AppSpacing.sm,
+            end: AppSpacing.md,
           ),
           child: Align(
             alignment: AlignmentDirectional.centerEnd,

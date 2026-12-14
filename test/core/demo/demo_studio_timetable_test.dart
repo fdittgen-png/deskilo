@@ -109,7 +109,7 @@ void main() {
     });
 
     test('its week is five classes with Dalia in Studio A, within her hours: 52 places', () {
-      final dalia = demoSessionPractitioners[demoStudioSpaceId]!.single;
+      final dalia = demoSessionPractitioners[demoStudioSpaceId]!.singleWhere((p) => p.id == 'demo-studio-dalia');
       final room = demoSessionRooms[demoStudioSpaceId]!.single;
       expect(studio, hasLength(5));
       expect(studio.fold<int>(0, (sum, e) => sum + e.capacity), 52);
@@ -136,7 +136,7 @@ void main() {
       expect(moved.key.weekday, DateTime.friday);
       final to = moved.value as DateMoved;
       expect(to.date, moved.key.add(const Duration(days: 1)));
-      final saturday = demoSessionPractitioners[demoStudioSpaceId]!.single.hours.singleWhere(
+      final saturday = demoSessionPractitioners[demoStudioSpaceId]!.singleWhere((p) => p.id == 'demo-studio-dalia').hours.singleWhere(
         (h) => h.weekday == DateTime.saturday,
       );
       expect(saturday.startMinute <= to.startMinute && to.startMinute + friday.durationMinutes <= saturday.endMinute, isTrue);

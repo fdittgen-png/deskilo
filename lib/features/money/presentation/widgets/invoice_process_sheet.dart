@@ -74,11 +74,10 @@ class _ProcessBody extends StatelessWidget {
         ),
         child: SingleChildScrollView(
           key: const ValueKey('invoice-process-sheet'),
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.xl,
-            0,
-            AppSpacing.xl,
-            AppSpacing.xl,
+          padding: const EdgeInsets.only(
+            left: AppSpacing.xl,
+            right: AppSpacing.xl,
+            bottom: AppSpacing.xl,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

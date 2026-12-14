@@ -11,7 +11,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../widgets/payment_terms_card.dart';
 
@@ -23,12 +23,12 @@ class MyPaymentTermsScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final member = ref.watch(myMemberProvider).value;
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: HelpDotTitle(
-          l10n.paymentTermsTitle,
-          l10n.helpTopicSettings,
-          anchor: HelpAnchor.profilePaymentTerms,
-        ),
+      appBar: pageBar(
+        context,
+        title: l10n.paymentTermsTitle,
+        actions: [
+          HelpDot(l10n.helpTopicSettings, anchor: HelpAnchor.profilePaymentTerms),
+        ],
       ),
       body: member == null
           ? const SizedBox.shrink()

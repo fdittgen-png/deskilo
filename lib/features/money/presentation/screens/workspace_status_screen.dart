@@ -120,11 +120,10 @@ class _State extends ConsumerState<WorkspaceStatusScreen> {
       // figures as tiles on the grid, the members below.
       body: DashboardScrollView(
         key: const ValueKey('status-page'),
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.md,
-          0,
-          AppSpacing.md,
-          AppSpacing.md,
+        padding: const EdgeInsets.only(
+          left: AppSpacing.md,
+          right: AppSpacing.md,
+          bottom: AppSpacing.md,
         ),
         filterBar: FilterBar(
           key: const ValueKey('status-filter-bar'),

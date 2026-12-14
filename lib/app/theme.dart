@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../core/theme/app_radius.dart';
+import '../core/theme/app_spacing.dart';
 import '../core/theme/contrast.dart';
 import '../core/theme/contrast_audit.dart';
 import '../core/theme/shell_metrics.dart';
@@ -155,7 +156,10 @@ ThemeData _finish(ThemeData base, {required bool animations}) {
       // enforces. (ChipThemeData has no visualDensity; a global one would
       // shrink IconButtons below the 48dp guard, so we tighten padding.)
       labelPadding: const EdgeInsets.symmetric(horizontal: 6),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xs,
+      ),
     ),
     // One card everywhere: a flat surface, a hairline, one radius — never
     // a beige slab. Lists, hints, forms and summaries all read as the same

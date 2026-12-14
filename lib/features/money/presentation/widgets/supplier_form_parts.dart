@@ -56,7 +56,12 @@ class SupplierFormFrame extends StatelessWidget {
           children: [
             Flexible(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.xl, AppSpacing.xl, AppSpacing.md),
+                padding: const EdgeInsets.only(
+                  left: AppSpacing.xl,
+                  top: AppSpacing.xl,
+                  right: AppSpacing.xl,
+                  bottom: AppSpacing.md,
+                ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -69,7 +74,11 @@ class SupplierFormFrame extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(AppSpacing.xl, 0, AppSpacing.xl, AppSpacing.lg),
+              padding: const EdgeInsets.only(
+                left: AppSpacing.xl,
+                right: AppSpacing.xl,
+                bottom: AppSpacing.lg,
+              ),
               // Side by side while they fit; stacked when they do not.
               child: OverflowBar(
                 alignment: MainAxisAlignment.end,

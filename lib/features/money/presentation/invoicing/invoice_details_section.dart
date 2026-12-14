@@ -78,11 +78,10 @@ class InvoiceDetailsSection extends ConsumerWidget {
         shape: const Border(),
         collapsedShape: const Border(),
         expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-        childrenPadding: const EdgeInsets.fromLTRB(
-          AppSpacing.md,
-          0,
-          AppSpacing.md,
-          AppSpacing.md,
+        childrenPadding: const EdgeInsets.only(
+          left: AppSpacing.md,
+          right: AppSpacing.md,
+          bottom: AppSpacing.md,
         ),
         children: [
           line(

@@ -273,11 +273,10 @@ class _Detail extends StatelessWidget {
             ),
           ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.md,
-            AppSpacing.sm,
-            AppSpacing.md,
-            0,
+          padding: const EdgeInsets.only(
+            left: AppSpacing.md,
+            top: AppSpacing.sm,
+            right: AppSpacing.md,
           ),
           child: Text(
             l10n.processSwitchHint,
@@ -379,11 +378,10 @@ class _SubprocessHeading extends StatelessWidget {
       excludeSemantics: true,
       label: [copy.title, stateLabel, count].join('. '),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.md,
-          AppSpacing.md,
-          AppSpacing.md,
-          0,
+        padding: const EdgeInsets.only(
+          left: AppSpacing.md,
+          top: AppSpacing.md,
+          right: AppSpacing.md,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -432,8 +430,11 @@ class _ChangeActions extends StatelessWidget {
     return Padding(
       padding: compact
           ? const EdgeInsets.only(top: AppSpacing.xs)
-          : const EdgeInsets.fromLTRB(
-              AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
+          : const EdgeInsets.only(
+            left: AppSpacing.md,
+            top: AppSpacing.sm,
+            right: AppSpacing.md,
+          ),
       child: Wrap(
         spacing: AppSpacing.sm,
         children: [
