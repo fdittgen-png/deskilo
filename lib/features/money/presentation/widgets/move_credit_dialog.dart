@@ -12,6 +12,7 @@ import '../../../../core/text/collation.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../workspace/domain/member.dart';
@@ -155,21 +156,12 @@ class _MoveCreditDialogState extends ConsumerState<_MoveCreditDialog> {
           children: [
             Text(l10n.creditMoveBody),
             const FormGap.small(),
-            DropdownButtonFormField<String>(
+            AppDropdownField<String>(
               key: const ValueKey('credit-move-member'),
-              initialValue: _to,
-              isExpanded: true,
-              decoration: InputDecoration(
-                labelText: l10n.creditMoveMemberLabel,
-                errorText: _memberError,
-              ),
-              items: [
-                for (final m in members)
-                  DropdownMenuItem(
-                    value: m.id,
-                    child: Text(names[m.id] ?? m.id),
-                  ),
-              ],
+              label: l10n.creditMoveMemberLabel,
+              error: _memberError,
+              value: _to,
+              items: [for (final m in members) (m.id, names[m.id] ?? m.id)],
               onChanged: (id) => setState(() => _to = id),
             ),
             const FormGap.small(),

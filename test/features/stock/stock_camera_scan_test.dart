@@ -13,6 +13,7 @@ import 'package:deskilo/core/demo/data/demo_stock_registry.dart';
 import 'package:deskilo/core/scan/goods_code_formats.dart';
 import 'package:deskilo/core/scan/goods_scan_widget.dart';
 import 'package:deskilo/core/scan/qr_scan_widget.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/stock/presentation/stock_transfers_screen.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -78,7 +79,7 @@ Future<(_Camera, DemoStockLedger)> _open(WidgetTester tester, Size size, {bool f
   return (camera, ledger);
 }
 
-String? _shown(WidgetTester tester, String key) => tester.widget<DropdownButtonFormField<String?>>(find.byKey(ValueKey(key))).initialValue;
+String? _shown(WidgetTester tester, String key) => tester.widget<AppDropdownField<String?>>(find.byKey(ValueKey(key))).value;
 
 void main() {
   for (final (name, size) in [('phone', const Size(390, 844)), ('desk', const Size(1440, 900))]) {

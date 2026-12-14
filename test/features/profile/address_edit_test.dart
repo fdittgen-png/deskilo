@@ -7,6 +7,7 @@
 // the tile reflects the value afterwards.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/country/country_catalog.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
 import 'package:flutter/material.dart';
@@ -156,10 +157,10 @@ void main() {
     expect(text('street'), '5 Place du Marché');
     expect(
       tester
-          .widget<DropdownButtonFormField<String>>(
+          .widget<AppDropdownField<String>>(
             find.byKey(const ValueKey('personal-info-country')),
           )
-          .initialValue,
+          .value,
       'DE',
     );
   });
@@ -184,8 +185,8 @@ void main() {
     await openForm(tester);
     expect(
       tester
-          .widget<DropdownButtonFormField<String>>(find.byKey(const ValueKey('personal-info-country')))
-          .initialValue,
+          .widget<AppDropdownField<String>>(find.byKey(const ValueKey('personal-info-country')))
+          .value,
       'BR',
     );
 

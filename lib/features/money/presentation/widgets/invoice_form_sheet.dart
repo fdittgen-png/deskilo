@@ -16,6 +16,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/inline_banner.dart';
@@ -389,16 +390,11 @@ class _InvoiceFormState extends State<_InvoiceForm> {
           ),
         ],
         const SizedBox(height: AppSpacing.sm),
-        DropdownButtonFormField<String>(
+        AppDropdownField<String>(
           key: const ValueKey('invoice-member-dropdown'),
-          initialValue: _memberId,
-          items: [
-            for (final member in widget.members)
-              DropdownMenuItem(
-                value: member.id,
-                child: Text(member.name),
-              ),
-          ],
+          label: l10n.invoiceMemberLabel,
+          value: _memberId,
+          items: [for (final member in widget.members) (member.id, member.name)],
           onChanged: (value) {
             _changed();
             setState(() {
@@ -408,9 +404,6 @@ class _InvoiceFormState extends State<_InvoiceForm> {
             });
             unawaited(_load());
           },
-          decoration: InputDecoration(
-            labelText: l10n.invoiceMemberLabel,
-          ),
         ),
         const SizedBox(height: AppSpacing.sm),
         _periodRow(context, monthLabel, atCurrent),
