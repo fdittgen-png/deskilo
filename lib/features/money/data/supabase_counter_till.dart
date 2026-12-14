@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/trace/tse_refusal.dart';
+import '../domain/counter_book.dart' show CounterBookTender;
 import '../domain/counter_receipt_document.dart';
 import '../domain/counter_till.dart';
 import '../domain/till_basket.dart' show tillLineIdsFor;
@@ -101,12 +102,15 @@ class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillS
   Future<CounterReceiptDocument> receipt(String workspaceId, String receiptId) async {
     final row = await _client
         .from(counterReceiptsTable)
-        .select('frozen, note')
+        .select('frozen, note, counter_tenders(id, part, kind, amount_minor, state, reconciliation, cash_given_minor, change_minor)')
         .eq('workspace_id', workspaceId)
         .eq('id', receiptId)
         .eq('state', 'finalized')
         .single();
-    return CounterReceiptDocument.decode(row['frozen'], note: row['note'] as String? ?? '');
+    // #4873 -- the tenders the server keeps for it: what the shared receipt says was paid, given and returned
+    final tenders = row['counter_tenders'];
+    return CounterReceiptDocument.decode(row['frozen'], note: row['note'] as String? ?? '',
+        paid: [if (tenders is List) for (final t in tenders) CounterBookTender.fromJson(t)]);
   }
 
   @override

@@ -51238,6 +51238,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillReceiptChange => 'Rückgeld';
 
   @override
+  String tillReceiptChangeLine(String amount) {
+    return 'Rückgeld: $amount';
+  }
+
+  @override
   String tillReceiptCopy(String copy) {
     return 'KOPIE $copy — kein neuer Beleg';
   }
@@ -51274,6 +51279,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String tillReceiptNumber(String number) {
     return 'Beleg $number';
+  }
+
+  @override
+  String tillReceiptPaidLine(String tender, String amount) {
+    return '$tender: $amount';
   }
 
   @override
