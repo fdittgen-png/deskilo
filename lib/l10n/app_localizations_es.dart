@@ -38531,6 +38531,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String sessionActOn(String action, String target) {
+    return '$action: $target';
+  }
+
+  @override
   String get sessionBookingBook => 'Reservar';
 
   @override
@@ -38538,6 +38543,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionBookingCancel => 'Cancelar la reserva';
+
+  @override
+  String sessionBookingCancelBody(String session) {
+    return '$session\n\nSu plaza queda libre para otra persona.';
+  }
+
+  @override
+  String get sessionBookingCancelTitle => '¿Cancelar esta reserva?';
 
   @override
   String get sessionBookingCancelled => 'Cancelada a tiempo.';
@@ -38608,7 +38621,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionBookingLateTitle => '¿Cancelar tan tarde?';
 
   @override
+  String sessionBookingLeaveBody(String session) {
+    return '$session\n\nRenuncia a su turno en la lista.';
+  }
+
+  @override
   String get sessionBookingLeaveList => 'Salir de la lista';
+
+  @override
+  String get sessionBookingLeaveTitle => '¿Salir de la lista de espera?';
 
   @override
   String get sessionBookingLost =>

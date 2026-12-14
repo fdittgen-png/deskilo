@@ -4868,7 +4868,7 @@ You put your classes on the week once; their sessions are made for the coming we
 
 **Good to know**
 
-- On a wide screen the timetable is the week as a board: a column per day with its classes in time order. A tap on a class opens it; **Add** at the end of a day adds a class on that day, starting when its last class ends. The weeks ahead and the closure days stand above the board. On a phone it is the list by day.
+- On a wide screen the timetable is the week as a board: a column per day with its classes in time order. A tap on a class opens it; **Add** at the end of a day adds a class on that day, starting when its last class ends, or on an empty day when the business's working day starts (its working hours). The weeks ahead and the closure days stand above the board. On a phone it is the list by day.
 - A session is never made on a closure day or a public holiday; a Saturday or Sunday class is made like any other.
 - Tap the line at the top that says how many weeks ahead sessions are made, then **Weeks ahead**, to change how many weeks ahead the sessions are made; every hour the next ones are added.
 - A practitioner or a room already busy at that time is refused, and the message names the day.
@@ -4920,7 +4920,7 @@ You book a place in the business's classes of the next two weeks, join the waiti
 
 **Steps**
 
-1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown.
+1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown. Once you hold a place, the places left are still shown, with your own place on the line below.
 2. Tap **Book** for a place, or **Join the waiting list** when the class is full.
 3. To give a place back, tap **Cancel booking**; on the waiting list, **Leave the list**.
 
@@ -4929,6 +4929,8 @@ You book a place in the business's classes of the next two weeks, join the waiti
 - When a place frees up, the first person waiting takes it. If something must be paid first, the place is held for them for a while: **Take the place** books it; after that time it goes to the next person.
 - A cancellation after the business's deadline is late: you are asked first, and under the business's rule the session the booking used may stay spent. A booking keeps the rule it was made under.
 - If the answer does not arrive, **Send again** is safe: nothing is booked twice.
+- **Cancel booking** and **Leave the list** ask first and name the class; **Keep my place** changes nothing.
+- With a screen reader, each button names its class: its day, time, room and practitioner.
 - A course is booked whole: every one of its sessions, or none.
 
 <!-- anchor: user.sessions.held -->

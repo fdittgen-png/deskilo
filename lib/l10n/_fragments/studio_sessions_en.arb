@@ -1187,5 +1187,43 @@
   "refusalSessionRoomTooSmall": "The room holds fewer people than the class's places.",
   "@refusalSessionRoomTooSmall": {
     "description": "#4804 (1179) the server refused an entry with more places than its room holds"
+  },
+  "sessionActOn": "{action}: {target}",
+  "@sessionActOn": {
+    "description": "#4951 what a screen reader says for an act on a class or a timetable entry: the short word of its button and the class it acts on",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBookingCancelTitle": "Cancel this booking?",
+  "@sessionBookingCancelTitle": {
+    "description": "#4816 the booking page: asked before a booking is cancelled in time"
+  },
+  "sessionBookingCancelBody": "{session}\n\nYour place is freed for someone else.",
+  "@sessionBookingCancelBody": {
+    "description": "#4816 the booking page: the class (name, day, time, room) and what cancelling does",
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBookingLeaveTitle": "Leave the waiting list?",
+  "@sessionBookingLeaveTitle": {
+    "description": "#4816 the booking page: asked before the person leaves a waiting list"
+  },
+  "sessionBookingLeaveBody": "{session}\n\nYou give up your turn on the list.",
+  "@sessionBookingLeaveBody": {
+    "description": "#4816 the booking page: the class (name, day, time, room) and what leaving the list does",
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
   }
 }

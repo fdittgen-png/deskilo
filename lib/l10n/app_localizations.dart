@@ -60904,6 +60904,12 @@ abstract class AppLocalizations {
   /// **'A capacity from 1 to {max}.'**
   String servicesUsualCapacityRange(String max);
 
+  /// #4951 what a screen reader says for an act on a class or a timetable entry: the short word of its button and the class it acts on
+  ///
+  /// In en, this message translates to:
+  /// **'{action}: {target}'**
+  String sessionActOn(String action, String target);
+
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
@@ -60921,6 +60927,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel booking'**
   String get sessionBookingCancel;
+
+  /// #4816 the booking page: the class (name, day, time, room) and what cancelling does
+  ///
+  /// In en, this message translates to:
+  /// **'{session}\n\nYour place is freed for someone else.'**
+  String sessionBookingCancelBody(String session);
+
+  /// #4816 the booking page: asked before a booking is cancelled in time
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this booking?'**
+  String get sessionBookingCancelTitle;
 
   /// #3632 the booking page
   ///
@@ -61012,11 +61030,23 @@ abstract class AppLocalizations {
   /// **'Cancel this late?'**
   String get sessionBookingLateTitle;
 
+  /// #4816 the booking page: the class (name, day, time, room) and what leaving the list does
+  ///
+  /// In en, this message translates to:
+  /// **'{session}\n\nYou give up your turn on the list.'**
+  String sessionBookingLeaveBody(String session);
+
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
   /// **'Leave the list'**
   String get sessionBookingLeaveList;
+
+  /// #4816 the booking page: asked before the person leaves a waiting list
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the waiting list?'**
+  String get sessionBookingLeaveTitle;
 
   /// #3632 the booking page
   ///
