@@ -46292,6 +46292,48 @@ abstract class AppLocalizations {
   /// **'Your pinned tiles'**
   String get overviewPinned;
 
+  /// #4935 the Overview card counting the places reserved or checked in right now
+  ///
+  /// In en, this message translates to:
+  /// **'Places in use now'**
+  String get overviewPlacesInUse;
+
+  /// #4935 Places in use now: one line per kind of place; kind is a counted kind word (Seats, Meeting rooms), used and bookable are counts
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}: {used, plural, =0{none} one{1} other{{used}}} of {bookable, plural, one{1 in use} other{{bookable} in use}}'**
+  String overviewPlacesLine(String kind, int used, int bookable);
+
+  /// #4935 Places in use now when the plan holds no bookable place
+  ///
+  /// In en, this message translates to:
+  /// **'The plan has no places to book.'**
+  String get overviewPlacesNone;
+
+  /// #4935 Places in use now: the parking spaces, counted
+  ///
+  /// In en, this message translates to:
+  /// **'Parking spaces'**
+  String get overviewPlacesParking;
+
+  /// #4935 the link in Places in use now that opens Reserve
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get overviewPlacesPlan;
+
+  /// #4935 Places in use now: the meeting rooms, counted
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting rooms'**
+  String get overviewPlacesRooms;
+
+  /// #4935 Places in use now: the seats, counted
+  ///
+  /// In en, this message translates to:
+  /// **'Seats'**
+  String get overviewPlacesSeats;
+
   /// #2583 the workspace overview
   ///
   /// In en, this message translates to:

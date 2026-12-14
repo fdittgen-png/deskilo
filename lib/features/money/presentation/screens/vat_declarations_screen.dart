@@ -24,7 +24,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/inline_banner.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/print_or_retry.dart';
@@ -419,9 +419,9 @@ class _VatDeclarationsScreenState
     final period = periods[_periodIndex.clamp(0, periods.length - 1)];
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: pageBar(context,
+        title: l10n.vatDeclScreenTitle,
         leading: BackButton(key: const ValueKey('vat-declarations-back-button'), onPressed: () => context.go('/money')),
-        title: PageTitle(l10n.vatDeclScreenTitle),
       ),
       body: regime != VatRegime.vatRegistered
           ? VatRegimeGate(setsRegime: _files) // #4695

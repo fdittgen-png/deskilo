@@ -16485,6 +16485,13 @@
   "@overviewPinned": {
     "description": "#2583 C2 overview layout"
   },
+  "overviewPlacesInUse": "Puestos en uso ahora",
+  "overviewPlacesLine": "{kind}: {used, plural, =0{ninguno} one{1} other{{used}}} de {bookable, plural, one{1 en uso} other{{bookable} en uso}}",
+  "overviewPlacesNone": "El plano no tiene puestos reservables.",
+  "overviewPlacesParking": "Plazas de aparcamiento",
+  "overviewPlacesPlan": "Plano",
+  "overviewPlacesRooms": "Salas de reuniones",
+  "overviewPlacesSeats": "Puestos",
   "overviewThisMonth": "Este mes",
   "overviewTilePosition": "{title}, mosaico {position} de {count}",
   "@overviewTilePosition": {

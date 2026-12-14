@@ -13,8 +13,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_permission.dart';
@@ -119,8 +118,8 @@ class _InvoiceRegisterScreenState
     final dateFormat = appFormatOf(context).dates(DateShape.date);
 
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.invoiceRegisterTitle),
+      appBar: pageBar(context,
+        title: l10n.invoiceRegisterTitle,
         actions: [
           // #3614 — the year in the bar, beside the export.
           if (invoicesAsync.value case final invoices?)

@@ -6,6 +6,7 @@
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../features/workspace/providers/overview_today_cards.dart';
+import 'overview_today/places_in_use_card.dart';
 import 'overview_today/today_bookings_card.dart';
 
 /// Puts the Today cards in a scope's overrides (main.dart, the demo container,
@@ -13,5 +14,6 @@ import 'overview_today/today_bookings_card.dart';
 final List<Override> overviewTodayFromFeatures = [
   overviewTodayCardsProvider.overrideWithValue([
     (workspaceId) => TodayBookingsCard(workspaceId: workspaceId),
+    (workspaceId) => PlacesInUseCard(workspaceId: workspaceId),
   ]),
 ];

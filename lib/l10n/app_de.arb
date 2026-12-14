@@ -16485,6 +16485,13 @@
   "@overviewPinned": {
     "description": "#2583 C2 overview layout"
   },
+  "overviewPlacesInUse": "Jetzt belegte Plätze",
+  "overviewPlacesLine": "{kind}: {used, plural, =0{keiner} one{1} other{{used}}} von {bookable, plural, one{1 belegt} other{{bookable} belegt}}",
+  "overviewPlacesNone": "Der Plan hat keine buchbaren Plätze.",
+  "overviewPlacesParking": "Parkplätze",
+  "overviewPlacesPlan": "Raumplan",
+  "overviewPlacesRooms": "Besprechungsräume",
+  "overviewPlacesSeats": "Plätze",
   "overviewThisMonth": "Dieser Monat",
   "overviewTilePosition": "{title}, Kachel {position} von {count}",
   "@overviewTilePosition": {

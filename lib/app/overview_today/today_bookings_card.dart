@@ -17,7 +17,6 @@ import '../../core/navigation/routes.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/business_calendar.dart';
 import '../../core/time/clock.dart';
-import '../../core/ui/async_read_body.dart';
 import '../../features/plan/domain/level.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/reservations/domain/reservation.dart';
@@ -25,6 +24,7 @@ import '../../features/reservations/presentation/widgets/my_reservations_layout.
 import '../../features/reservations/providers/reservation_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../resource_agenda/resource_agenda_places.dart';
+import 'today_read_failure.dart';
 
 /// How many of the day's next bookings the card lists; "All" opens the rest.
 const _shown = 5;
@@ -53,7 +53,7 @@ class TodayBookingsCard extends ConsumerWidget {
       sources.add(floorPlanProvider(level.id));
       places.addLevel(level, plan.value, now);
     }
-    final failure = _failure(ref, reads, sources);
+    final failure = todayReadFailure(ref, reads, sources);
     final next = [
       for (final b in bookings.value ?? const <Reservation>[]) // empty-ok: a failed read shows the banner below
         if (b.held && b.endsAt.isAfter(now)) b,
@@ -103,18 +103,4 @@ class TodayBookingsCard extends ConsumerWidget {
       ),
     );
   }
-}
-
-/// The first read that failed without a value, as the shared banner shows it; Try again repeats every read.
-Widget? _failure(WidgetRef ref, List<AsyncValue<Object?>> reads, List<ProviderOrFamily> sources) {
-  final failed = reads.where((r) => r.hasError && !r.hasValue).firstOrNull;
-  if (failed == null) return null;
-  return ReadFailureBanner(
-    error: failed.error!,
-    onRetry: () {
-      for (final s in sources) {
-        ref.invalidate(s);
-      }
-    },
-  );
 }

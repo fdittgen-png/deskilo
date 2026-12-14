@@ -16485,6 +16485,13 @@
   "@overviewPinned": {
     "description": "#2583 C2 overview layout"
   },
+  "overviewPlacesInUse": "Places occupées maintenant",
+  "overviewPlacesLine": "{kind} : {used, plural, =0{aucune} one{1} other{{used}}} sur {bookable, plural, one{{bookable} occupée} other{{bookable} occupées}}",
+  "overviewPlacesNone": "Le plan n'a aucune place à réserver.",
+  "overviewPlacesParking": "Places de parking",
+  "overviewPlacesPlan": "Voir le plan",
+  "overviewPlacesRooms": "Salles de réunion",
+  "overviewPlacesSeats": "Places",
   "overviewThisMonth": "Ce mois-ci",
   "overviewTilePosition": "{title}, tuile {position} sur {count}",
   "@overviewTilePosition": {

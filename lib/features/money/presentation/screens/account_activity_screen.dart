@@ -9,8 +9,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../auth/providers/auth_providers.dart';
 import '../../domain/account_activity.dart';
@@ -40,7 +39,8 @@ class _ActivityState extends ConsumerState<AccountActivityScreen> {
     final provider = accountActivityProvider(_kind, before: _pages.lastOrNull);
     final rows = ref.watch(provider);
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
+      appBar: pageBar(context,
+        title: l10n.accountActivityTitle,
         actions: [
           IconButton(
             key: const ValueKey('account-activity-portal-connections'),
@@ -49,9 +49,6 @@ class _ActivityState extends ConsumerState<AccountActivityScreen> {
             icon: const Icon(Icons.dns_outlined),
           ),
         ],
-        title: PageTitle(
-          l10n.accountActivityTitle,
-        ),
       ),
       body: account == null
           ? const SizedBox.shrink()
