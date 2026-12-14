@@ -5,7 +5,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
-import '../../../features/sessions/providers/late_deposit_providers.dart';
+import '../../../features/money/providers/late_deposit_providers.dart';
 import '../data/demo_late_deposits.dart';
 import '../data/demo_money.dart';
 import '../data/demo_sessions.dart';

@@ -24,7 +24,6 @@ import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../core/ui/loading_view.dart';
-import '../../../sessions/presentation/late_deposits_card.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myPermissionsProvider;
 import '../../application/credit_move_commands.dart';
@@ -35,6 +34,7 @@ import '../../providers/money_providers.dart';
 import '../invoice_followup_actions.dart' show matchInvoiceToPayment;
 import 'assign_payment_sheet.dart';
 import 'invoicing_reads.dart';
+import 'late_deposits_card.dart';
 
 class PaymentsToMatchScreen extends ConsumerStatefulWidget {
   const PaymentsToMatchScreen({

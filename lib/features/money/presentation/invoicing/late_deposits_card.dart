@@ -9,17 +9,17 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/i18n/app_format.dart';
-import '../../../core/i18n/format_controller.dart';
-import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/trace/refusal_text.dart';
-import '../../../core/trace/trace_logger.dart';
-import '../../../core/ui/app_snack.dart';
-import '../../../core/ui/async_read_body.dart';
-import '../../../core/ui/kit/kit_card.dart';
-import '../domain/late_deposits.dart';
-import '../providers/late_deposit_providers.dart';
+import '../../../../core/i18n/app_format.dart';
+import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/trace/refusal_text.dart';
+import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/kit/kit_card.dart';
+import '../../domain/late_deposits.dart';
+import '../../providers/late_deposit_providers.dart';
 
 /// The open late deposits of [workspaceId], each with its two outcomes; [canSettle] false shows them without the buttons.
 class LateDepositsCard extends ConsumerWidget {

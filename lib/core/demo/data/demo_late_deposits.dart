@@ -3,7 +3,7 @@
 // #3637 -- the Demo's deposits paid after their hold ended, as 1183 lists and settles them: the reference business
 // has one, a massage whose deposit arrived once the time had been freed, open until whoever manages the billing says
 // whether it was refunded or is kept as credit. Settling it again the same way answers the same.
-import '../../../features/sessions/domain/late_deposits.dart';
+import '../../../features/money/domain/late_deposits.dart';
 import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_space_ids.dart';
 import 'demo_money.dart';
