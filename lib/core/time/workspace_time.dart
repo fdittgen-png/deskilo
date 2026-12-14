@@ -52,6 +52,9 @@ abstract final class WorkspaceTime {
   /// Back to device-local (tests).
   static void reset() => _location = null;
 
+  /// The installed workspace zone's name; null on device-local (tests: a bundled test file must not leave one behind).
+  static String? get installedName => _location?.name;
+
   /// [hour] o'clock on the calendar date [year]-[month]-[day], on the
   /// workspace clock. Overflowing [day] (e.g. day+1) normalizes through
   /// the constructors, keeping the maths DST-agnostic (wall-clock

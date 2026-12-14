@@ -57,6 +57,7 @@ class _DayReportView extends StatelessWidget {
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
+        // content-fit: a full-screen dialog of the report's figure lines, each label kept near its amount as on its paper
         constraints: const BoxConstraints(maxWidth: 720),
         child: ListView(
           key: const ValueKey('day-report'),

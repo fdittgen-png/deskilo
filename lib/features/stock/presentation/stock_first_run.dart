@@ -41,6 +41,7 @@ class StockFirstRun extends ConsumerWidget {
     return Center(
       key: const ValueKey('stock-first-run'),
       child: ConstrainedBox(
+        // content-fit: one invitation, a paragraph and its buttons, in the middle of the page
         constraints: const BoxConstraints(maxWidth: kMessageColumnWidth),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.md),

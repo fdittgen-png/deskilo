@@ -7,8 +7,8 @@ import '../../../../core/i18n/money_format.dart';
 import '../../../../core/navigation/page_spec.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/domain/workspace_event.dart';
 import '../../../events/providers/event_providers.dart';
@@ -209,7 +209,7 @@ class WizardHint extends StatelessWidget {
         child: Align(
           alignment: AlignmentDirectional.centerStart,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
+            constraints: const BoxConstraints(maxWidth: KitMetrics.paragraphMaxWidth),
             child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
           ),
         ),

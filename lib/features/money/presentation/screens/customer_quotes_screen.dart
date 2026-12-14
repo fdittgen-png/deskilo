@@ -19,10 +19,10 @@ import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
+import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/customer_quote.dart';
@@ -108,7 +108,7 @@ class _Body extends ConsumerWidget {
           child: Align(
             alignment: AlignmentDirectional.centerStart,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
+              constraints: const BoxConstraints(maxWidth: MasterListMetrics.introMaxWidth),
               child: Text(l10n.quotesIntro, style: Theme.of(context).textTheme.bodyMedium),
             ),
           ),
