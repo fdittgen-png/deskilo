@@ -740,7 +740,7 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 
 **Conviene saber**
 
-- En una pantalla ancha, el horario es la semana como tablero: una columna por día con sus clases por hora. Un toque en una clase la abre; **Añadir** al final de un día añade una clase ese día, que empieza cuando termina la última. Las semanas de antelación y los días de cierre están encima del tablero. En un teléfono es la lista por días.
+- En una pantalla ancha, el horario es la semana como tablero: una columna por día con sus clases por hora. Un toque en una clase la abre; **Añadir** al final de un día añade una clase ese día, que empieza cuando termina la última o, en un día vacío, cuando empieza la jornada de la empresa (su horario de trabajo). Las semanas de antelación y los días de cierre están encima del tablero. En un teléfono es la lista por días.
 - No se crea ninguna sesión en un día de cierre ni en un festivo; una clase de sábado o domingo se crea como cualquier otra.
 - Toque la línea de arriba que dice con cuántas semanas de antelación, y luego **Semanas de antelación**, para cambiar con cuántas semanas de antelación se crean las sesiones; cada hora se añaden las siguientes.
 - Un profesional o una sala ya ocupados a esa hora se rechazan, y el mensaje dice el día.
@@ -792,7 +792,7 @@ Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lis
 
 **Pasos**
 
-1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Un profesional solo se nombra si aceptó mostrarse.
+1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Un profesional solo se nombra si aceptó mostrarse. Cuando tiene una plaza, las plazas libres siguen mostrándose, con su propia plaza en la línea de debajo.
 2. Toque **Reservar** para una plaza, o **Lista de espera** cuando la clase está completa.
 3. Para devolver una plaza, toque **Cancelar la reserva**; en la lista de espera, **Salir de la lista**.
 
@@ -801,6 +801,8 @@ Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lis
 - Cuando se libera una plaza, la primera persona en espera la toma. Si antes hay que pagar, la plaza se le reserva un tiempo: **Tomar la plaza** la reserva; pasado ese tiempo, pasa a la siguiente persona.
 - Una cancelación después del plazo de la empresa es tardía: se le pregunta antes, y según la regla de la empresa la sesión usada puede quedar gastada. Una reserva conserva la regla con la que se hizo.
 - Si la respuesta no llega, **Enviar de nuevo** es seguro: nada se reserva dos veces.
+- **Cancelar la reserva** y **Salir de la lista** preguntan antes y nombran la clase; **Mantener mi plaza** no cambia nada.
+- Con un lector de pantalla, cada botón nombra su clase: su día, hora, sala y profesional.
 - Un curso se reserva entero: todas sus sesiones, o ninguna.
 
 <!-- anchor: user.sessions.held -->

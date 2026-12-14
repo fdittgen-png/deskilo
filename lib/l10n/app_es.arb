@@ -19637,6 +19637,10 @@
     "description": "#4518 supplier contacts: refusalSupplierContact"
   },
   "refusalSupplierReferenceTaken": "Este número de factura ya está registrado para este proveedor, aunque esa factura se haya anulado o abonado.",
+  "refusalTillEnforceByCommand": "Solo el propietario activa la exigencia, desde la puesta en servicio de la caja.",
+  "refusalTillEnforceRefused": "La puesta en servicio solo se puede exigir cuando las pruebas de la empresa y de cada caja, o una exención, están registradas.",
+  "refusalTillNotCommissioned": "Esta caja no está puesta en servicio aquí: registre sus pruebas, o el propietario concede una exención.",
+  "refusalTillOutageCutoff": "La TSE no responde desde antes del plazo: las nuevas ventas la esperan, o esperan la decisión del propietario de reabrir las ventas.",
   "refusalVatRateVersioned": "Este tipo ya figura en facturas emitidas, así que su porcentaje se mantiene. Use «Cambio por ley» para fijar el nuevo valor a partir de una fecha. No se ha guardado nada.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
@@ -22185,6 +22189,18 @@
   "servicesTitle": "Servicios",
   "servicesUsualCapacity": "Capacidad habitual",
   "servicesUsualCapacityRange": "Una capacidad de 1 a {max}.",
+  "sessionActOn": "{action}: {target}",
+  "@sessionActOn": {
+    "description": "#4951 what a screen reader says for an act on a class or a timetable entry: the short word of its button and the class it acts on",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
   "sessionBookingBook": "Reservar",
   "@sessionBookingBook": {
     "description": "#3632 the booking page"
@@ -22196,6 +22212,19 @@
   "sessionBookingCancel": "Cancelar la reserva",
   "@sessionBookingCancel": {
     "description": "#3632 the booking page"
+  },
+  "sessionBookingCancelBody": "{session}\n\nSu plaza queda libre para otra persona.",
+  "@sessionBookingCancelBody": {
+    "description": "#4816 the booking page: the class (name, day, time, room) and what cancelling does",
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBookingCancelTitle": "¿Cancelar esta reserva?",
+  "@sessionBookingCancelTitle": {
+    "description": "#4816 the booking page: asked before a booking is cancelled in time"
   },
   "sessionBookingCancelled": "Cancelada a tiempo.",
   "@sessionBookingCancelled": {
@@ -22269,9 +22298,22 @@
   "@sessionBookingLateTitle": {
     "description": "#3632 the booking page"
   },
+  "sessionBookingLeaveBody": "{session}\n\nRenuncia a su turno en la lista.",
+  "@sessionBookingLeaveBody": {
+    "description": "#4816 the booking page: the class (name, day, time, room) and what leaving the list does",
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
   "sessionBookingLeaveList": "Salir de la lista",
   "@sessionBookingLeaveList": {
     "description": "#3632 the booking page"
+  },
+  "sessionBookingLeaveTitle": "¿Salir de la lista de espera?",
+  "@sessionBookingLeaveTitle": {
+    "description": "#4816 the booking page: asked before the person leaves a waiting list"
   },
   "sessionBookingLost": "La respuesta no llegó. Enviarlo de nuevo es seguro: nada se reserva dos veces.",
   "@sessionBookingLost": {
@@ -22721,6 +22763,8 @@
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Las sesiones se crean con 1 semana de antelación} other{Las sesiones se crean con {weeks} semanas de antelación}}",
   "sessionTimetableWeeksLabel": "Semanas de antelación",
   "sessionTimetableWeeksRange": "De {min} a {max} semanas.",
+  "settingChoiceCounterCommissioningModeEnforce": "Exigir",
+  "settingChoiceCounterCommissioningModeWarn": "Solo avisar",
   "settingChoiceSessionsKeptDepositTreatmentIndemnity": "Anulado con una rectificativa, con una indemnización por cancelación no sujeta al IVA",
   "settingChoiceSessionsKeptDepositTreatmentKeptInvoiced": "Retenido tal como se facturó",
   "settingChoiceSessionsKeptDepositTreatmentNone": "Aún sin elegir (devuelto)",
@@ -22888,6 +22932,7 @@
     "description": "#2487 settings: Setting hint."
   },
   "settingHintCounterBlindCount": "Mientras una sesión está abierta, la caja no ve el efectivo esperado: cuenta el cajón y ve la diferencia después del cierre. Quien puede ver las finanzas siempre lo ve.",
+  "settingHintCounterCommissioningMode": "Avisar: una caja sin puesta en servicio sigue abriendo y vendiendo, lo indica, y cada sesión y ticket lo registra. Exigir: una caja solo abre y vende puesta en servicio. Solo el propietario lo cambia, desde la puesta en servicio de la caja, cuando las pruebas o una exención están registradas.",
   "settingHintCounterCountByDenomination": "El fondo y el cajón contado se dan por denominaciones (cuántos de cada billete y moneda) en lugar de un total. Las cuentas deben sumar el importe.",
   "settingHintCounterCustomerlessSales": "Permitidas: se puede vender sin nombrar un cliente. Rechazadas: cada venta nombra uno. Una venta sin cliente nunca crea una cuenta, un miembro ni una suscripción.",
   "settingHintCounterDocumentChannel": "Compartido (mensaje o correo), impreso o ambos. El ticket es el mismo documento inmutable en todos los casos.",
@@ -22912,6 +22957,7 @@
   "settingHintCounterTerminalOperatorMinutes": "Cuánto tiempo vende un cajero que autorizó un terminal de caja antes de autorizarlo de nuevo; nunca más que su propia sesión.",
   "settingHintCounterTerminalPairAttempts": "Cuántas veces puede presentarse un código con un dispositivo o una prueba incorrectos antes de agotarse.",
   "settingHintCounterTerminalPairMinutes": "Cuánto tiempo es válido el código que conecta un dispositivo de caja. Un cambio se aplica al próximo código, no a uno ya dado.",
+  "settingHintCounterTseOutageCutoffHours": "Cuánto tiempo sigue vendiendo una caja en Alemania mientras su TSE no responde, contado desde el inicio de la avería. Después, las nuevas ventas esperan a la TSE o a la decisión motivada del propietario. 48 horas es un valor por defecto del producto, no un umbral legal: haga que lo confirme un asesor fiscal.",
   "settingHintDirectoryGeocoderUrl": "El servicio compatible con Photon que sitúa una dirección publicada en el mapa de descubrimiento: una dirección https en la internet pública, sin nombre de usuario, contraseña, consulta ni #. Déjelo vacío para usar la dirección con la que se construyó esta versión de la aplicación; si no, el servicio público Photon.",
   "settingHintDirectoryTileUrlTemplate": "El servidor de teselas con el que se dibuja el mapa de descubrimiento, con los marcadores z, x e y entre llaves en su dirección (se admite s entre llaves para un subdominio): https, en la internet pública, sin nombre de usuario, contraseña ni #. Déjelo vacío para usar el servidor de esta versión de la aplicación; si no, OpenStreetMap. Un nuevo host vuelve a preguntar a cada persona antes de cargar el mapa.",
   "settingHintDirectoryUpcomingWindowDays": "Cuántos días antes muestra el directorio la próxima reserva de un miembro.",
@@ -23226,6 +23272,7 @@
     "description": "#2487 settings: Setting label."
   },
   "settingLabelCounterBlindCount": "Contar el cajón a ciegas",
+  "settingLabelCounterCommissioningMode": "Puesta en servicio de las cajas",
   "settingLabelCounterCountByDenomination": "Contar por denominaciones",
   "settingLabelCounterCustomerlessSales": "Ventas sin cliente nombrado",
   "settingLabelCounterDocumentChannel": "Cómo sale el ticket del mostrador",
@@ -23250,6 +23297,7 @@
   "settingLabelCounterTerminalOperatorMinutes": "Cajero de un dispositivo: minutos",
   "settingLabelCounterTerminalPairAttempts": "Código de conexión de un dispositivo: intentos",
   "settingLabelCounterTerminalPairMinutes": "Código de conexión de un dispositivo: minutos",
+  "settingLabelCounterTseOutageCutoffHours": "Plazo de avería de la TSE (horas)",
   "settingLabelDirectoryGeocoderUrl": "Servicio de búsqueda de direcciones",
   "settingLabelDirectoryTileUrlTemplate": "Servidor de teselas del mapa",
   "settingLabelDirectoryUpcomingWindowDays": "Vista previa del directorio",
@@ -28392,6 +28440,27 @@
     "description": "#4366 the till"
   },
   "tillChangeDue": "Cambio a devolver: {amount}",
+  "tillCommissioningBasis": "Fundamento: {basis}",
+  "tillCommissioningCommissioned": "Puesta en servicio: las pruebas que pide este país están registradas.",
+  "tillCommissioningExempt": "Exenta hasta el {date}",
+  "tillCommissioningGap": "{what}: {why}",
+  "tillCommissioningKind": "Prueba",
+  "tillCommissioningKindMissing": "Elija la prueba.",
+  "tillCommissioningLapsed": "La última exención venció el {date}.",
+  "tillCommissioningModeEnforce": "La puesta en servicio se exige: una caja solo vende puesta en servicio.",
+  "tillCommissioningModeField": "Modo",
+  "tillCommissioningModeSwitch": "Cambiar el modo de puesta en servicio",
+  "tillCommissioningModeWarn": "La puesta en servicio solo avisa: una caja sin puesta en servicio sigue vendiendo.",
+  "tillCommissioningNotCommissioned": "Sin puesta en servicio: las cajas no venden hasta que se registren las pruebas de abajo o el propietario conceda una exención.",
+  "tillCommissioningNotRequired": "Aquí no se pide ninguna prueba de puesta en servicio.",
+  "tillCommissioningRecord": "Registrar una prueba",
+  "tillCommissioningReference": "Referencia",
+  "tillCommissioningReferenceMissing": "Introduzca la referencia del documento.",
+  "tillCommissioningRelease": "Versión de la app",
+  "tillCommissioningReleaseMissing": "Introduzca la versión de la app que cubre esta prueba.",
+  "tillCommissioningTillMissing": "Elija la caja de esta prueba.",
+  "tillCommissioningTitle": "Puesta en servicio",
+  "tillCommissioningValidUntil": "Válida hasta (opcional)",
   "tillConfirmSale": "Confirmar la venta",
   "@tillConfirmSale": {
     "description": "#4366 the till: the sale was sent and its answer was lost; send it again under the same request"
@@ -28636,7 +28705,28 @@
   "tillDrawerUnsentFirst": "Envíe primero las ventas de este dispositivo; mientras esperan, solo un responsable cierra.",
   "tillDrawerUnsentStill": "No todas las ventas se enviaron: el resto queda en este dispositivo.",
   "tillDrawerUnsentUnknown": "Las ventas sin conexión de este dispositivo no se pueden leer: puede faltar efectivo vendido sin conexión en el efectivo esperado.",
+  "tillEvidenceClientRegistration": "Registro de la caja como cliente en el proveedor de la TSE",
+  "tillEvidenceInstallation": "Identificador de instalación de la caja",
+  "tillEvidenceOther": "Prueba",
+  "tillEvidenceReleaseCertificate": "Certificado o atestación de la versión de la app",
+  "tillEvidenceTseCertification": "Certificación de la TSE",
+  "tillEvidenceTseClient": "Cliente TSE de la caja",
+  "tillEvidenceTseConnection": "Conexión a la TSE",
+  "tillExemptionBasis": "Fundamento",
+  "tillExemptionBasisMissing": "Indique en qué se basa la exención.",
+  "tillExemptionExpiry": "Vence el",
+  "tillExemptionExpiryMissing": "Elija un día futuro.",
+  "tillExemptionGrant": "Conceder una exención",
   "tillFailed": "La caja no pudo hacerlo. Inténtelo de nuevo.",
+  "tillGapExpired": "vencida",
+  "tillGapMissing": "falta",
+  "tillGapReleaseChanged": "registrada para otra versión de la app",
+  "tillGapSiteChanged": "registrada para otro centro",
+  "tillGapTseClientMissing": "sin registrar",
+  "tillGapTseDisconnected": "sin conectar",
+  "tillGapTseReplaced": "registrada para otra TSS",
+  "tillGapTseTest": "una TSS de prueba, no la real",
+  "tillGapUnknown": "no aceptada",
   "tillJournalArchiveBroken": "{count, plural, one{Este archivo no es íntegro: un asiento se borró, cambió o movió, o su firma no es válida.} other{Este archivo no es íntegro: {count} asientos se borraron, cambiaron o movieron, o sus firmas no son válidas.}}",
   "@tillJournalArchiveBroken": {
     "description": "#4371 the till journal screen",
@@ -28877,6 +28967,7 @@
   "tillNeedsConnectionLine": "«{line}» no se puede vender sin conexión tal como está: se vende cuando vuelva la conexión. La cesta se conserva.",
   "tillNeedsConnectionSale": "Una venta a un cliente o con una nota no se hace sin conexión: se hace cuando vuelva la conexión. La cesta se conserva.",
   "tillNextCustomer": "Siguiente cliente",
+  "tillNotCommissioned": "Esta caja aún no está puesta en servicio aquí.",
   "tillNotForCounter": "Este artículo no está a la venta en el mostrador.",
   "@tillNotForCounter": {
     "description": "#4366 the till"
@@ -29053,6 +29144,12 @@
   "tillOpReconcileTender": "conciliación de un pago con tarjeta",
   "tillOpSettleInvoice": "cobro de una factura",
   "tillOpSignFiscal": "firma de un ticket fiscal",
+  "tillOutageBlocked": "{till}: TSE averiada desde {since}; las nuevas ventas están detenidas desde {cutoff}.",
+  "tillOutageOpen": "{till}: TSE averiada desde {since}; las nuevas ventas se detienen a las {cutoff}.",
+  "tillOutageReopen": "Reabrir las ventas",
+  "tillOutageReopenReason": "Motivo",
+  "tillOutageReopenReasonMissing": "Indique por qué siguen las ventas.",
+  "tillOutageReopened": "Ventas reabiertas por el propietario hasta {until}.",
   "tillPayCash": "Cobrar en efectivo",
   "tillPayInvoiceAboveDue": "Es más de lo pendiente ({due}).",
   "tillPayInvoiceAmountBad": "Escriba el importe pagado.",
@@ -29300,6 +29397,7 @@
   "tillTseFailed": "Fallo de la TSE: este ticket no está firmado por la TSE",
   "tillTseLive": "Producción",
   "tillTseNotConnected": "No conectada: en Alemania una venta es definitiva una vez firmada por una TSE.",
+  "tillTseOutageSince": "Avería de la TSE desde: {time}",
   "tillTseOwnerOnly": "Solo el propietario conecta la TSE.",
   "tillTseSecretMissing": "Introdúzcalo una vez: se guarda en el servidor y nunca se vuelve a mostrar.",
   "tillTseSecretSet": "Definido. Déjelo vacío para conservarlo.",
@@ -29310,6 +29408,7 @@
   "tillTseTransaction": "Transacción TSE: {number}",
   "tillTseTssId": "ID de la TSS",
   "tillTseTssInvalid": "El ID de la TSS es el identificador que fiskaly muestra para la TSS (un UUID).",
+  "tillUncommissionedNotice": "Esta caja no está puesta en servicio ({missing}). Sigue vendiendo mientras la puesta en servicio solo avise; cada sesión y ticket lo registra.",
   "tillWeighByPrice": "Por precio",
   "tillWeighByWeight": "Por peso",
   "tillWeighFirst": "Pese primero este artículo.",

@@ -3584,6 +3584,8 @@ En Alemania, una venta en caja es definitiva en cuanto una TSE (dispositivo téc
 
 Cada venta de una caja alemana se firma entonces al finalizarla; si la caja aún no ha alcanzado la TSE, la consulta una vez más antes de rechazar la venta, nunca en bucle. El ticket imprime la transacción TSE, su inicio y su fin, el contador de firmas, la firma, el número de serie de la TSE y el de la caja, y el código QR de la TSE. Cuando la TSE no responde, la venta sigue siendo definitiva, el fallo queda registrado y el ticket imprime **Fallo de la TSE: este ticket no está firmado por la TSE**. Una corrección de una venta alemana (una devolución o la anulación de sus líneas) se firma del mismo modo, como su propia transacción con los importes que abona, negativos, y su ticket los imprime; si la TSE no responde, es definitiva con su fallo. El dinero devuelto por una corrección y el efectivo que entra en el cajón o sale de él se firman también, cada uno como su propia transacción; si la TSE no responde, se registran con el fallo. En la Demo, la caja de la casa de Leipzig es alemana: una taza firmada por la TSE y devuelta, la devolución firmada también, y una segunda vendida mientras la TSE no respondía.
 
+**Puesta en servicio.** Una caja solo vende una vez puesta en servicio donde está. La disponibilidad de la caja (el botón de lista de control de la caja) indica, bajo **Puesta en servicio**, lo que pide el país: en Francia con la obligación de caja el **Certificado o atestación de la versión de la app** y el **Identificador de instalación de la caja**; en Alemania la **Certificación de la TSE** de la TSS conectada, el **Registro de la caja como cliente en el proveedor de la TSE** de cada caja y una TSE conectada en real (una TSS de prueba no pone nada en servicio). El propietario registra cada una con **Registrar una prueba**: su referencia, la versión de la app que cubre cuando cubre una, y opcionalmente hasta cuándo es válida. Una prueba registrada para otra versión, otro centro u otra TSS, o vencida, deja de contar. Sin ella el propietario puede **Conceder una exención** con su **Fundamento** y el día en que **Vence el**, ambos obligatorios; la disponibilidad dice entonces **Exenta hasta el** ese día, y después la caja vuelve a no estar puesta en servicio. La puesta en servicio se comprueba de nuevo al abrir una caja y antes de numerar cada venta. Un cajero ve el estado y sus fechas; las pruebas, el fundamento de la exención y el motivo de una avería se muestran al propietario y a quien gestiona los centros. En Alemania una caja cuya TSE no responde sigue vendiendo, y cada ticket imprime el fallo de la TSE y cuándo empezó la avería; cuando la avería supera el **Plazo de avería de la TSE (horas)** (un ajuste del mostrador, 48 por defecto: un valor del producto, no un umbral legal, que debe confirmar un asesor fiscal), las nuevas ventas se rechazan hasta que la TSE responda o el propietario pulse **Reabrir las ventas** con un **Motivo**, lo que reabre las ventas por un periodo más. Por defecto la puesta en servicio solo avisa: una caja sin puesta en servicio sigue abriendo y vendiendo bajo un aviso de lo que falta, cada sesión y ticket lo registra, y el plazo de avería también solo avisa. El propietario cambia **Puesta en servicio de las cajas** a **Exigir** con **Cambiar el modo de puesta en servicio**, aceptado solo cuando las pruebas o una exención están registradas; entonces se aplican los rechazos de arriba.
+
 ### Llevar el diario de caja (Francia)
 
 **Público:** Administrador/a · Propietario
@@ -4628,7 +4630,7 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 
 **Conviene saber**
 
-- En una pantalla ancha, el horario es la semana como tablero: una columna por día con sus clases por hora. Un toque en una clase la abre; **Añadir** al final de un día añade una clase ese día, que empieza cuando termina la última. Las semanas de antelación y los días de cierre están encima del tablero. En un teléfono es la lista por días.
+- En una pantalla ancha, el horario es la semana como tablero: una columna por día con sus clases por hora. Un toque en una clase la abre; **Añadir** al final de un día añade una clase ese día, que empieza cuando termina la última o, en un día vacío, cuando empieza la jornada de la empresa (su horario de trabajo). Las semanas de antelación y los días de cierre están encima del tablero. En un teléfono es la lista por días.
 - No se crea ninguna sesión en un día de cierre ni en un festivo; una clase de sábado o domingo se crea como cualquier otra.
 - Toque la línea de arriba que dice con cuántas semanas de antelación, y luego **Semanas de antelación**, para cambiar con cuántas semanas de antelación se crean las sesiones; cada hora se añaden las siguientes.
 - Un profesional o una sala ya ocupados a esa hora se rechazan, y el mensaje dice el día.
@@ -4678,7 +4680,7 @@ Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lis
 
 **Pasos**
 
-1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Un profesional solo se nombra si aceptó mostrarse.
+1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Un profesional solo se nombra si aceptó mostrarse. Cuando tiene una plaza, las plazas libres siguen mostrándose, con su propia plaza en la línea de debajo.
 2. Toque **Reservar** para una plaza, o **Lista de espera** cuando la clase está completa.
 3. Para devolver una plaza, toque **Cancelar la reserva**; en la lista de espera, **Salir de la lista**.
 
@@ -4687,6 +4689,8 @@ Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lis
 - Cuando se libera una plaza, la primera persona en espera la toma. Si antes hay que pagar, la plaza se le reserva un tiempo: **Tomar la plaza** la reserva; pasado ese tiempo, pasa a la siguiente persona.
 - Una cancelación después del plazo de la empresa es tardía: se le pregunta antes, y según la regla de la empresa la sesión usada puede quedar gastada. Una reserva conserva la regla con la que se hizo.
 - Si la respuesta no llega, **Enviar de nuevo** es seguro: nada se reserva dos veces.
+- **Cancelar la reserva** y **Salir de la lista** preguntan antes y nombran la clase; **Mantener mi plaza** no cambia nada.
+- Con un lector de pantalla, cada botón nombra su clase: su día, hora, sala y profesional.
 - Un curso se reserva entero: todas sus sesiones, o ninguna.
 
 ### Mis bonos y abonos

@@ -23,6 +23,7 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/counter_till.dart';
 import '../domain/till_adapter.dart';
 import '../providers/till_providers.dart';
+import 'till_commissioning_panel.dart';
 import 'till_text.dart';
 
 /// The owner's declaration, in words.
@@ -156,7 +157,14 @@ class _ReadinessSheet extends ConsumerWidget {
                   onRetry: () => ref.invalidate(tillReadinessProvider(workspaceId)),
                   refusal: knownRefusalText(l10n, e),
                 ),
-                data: (readiness) => CounterReadinessPanel(readiness: readiness),
+                data: (readiness) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    CounterReadinessPanel(readiness: readiness),
+                    const FormGap(),
+                    TillCommissioningPanel(workspaceId: workspaceId, readiness: readiness),
+                  ],
+                ),
               ),
           const FormGap(),
           Text(l10n.tillReadinessSettings, style: theme.textTheme.titleMedium),

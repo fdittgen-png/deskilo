@@ -8,6 +8,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/time/work_hours.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
@@ -328,6 +329,34 @@ void main() {
     );
     await _tap(tester, _key('session-timetable-open-e-wed'));
     expect(_key('session-timetable-booked-kept'), findsNothing);
+  });
+
+  testWidgets('#4803 Add on an empty day starts the class when the business\'s working day starts', (tester) async {
+    final (timetable, ids) = await _pump(tester, classes: ['Yoga'], entries: [entry('e-wed', 'yoga', 3, 18 * 60)]);
+    await _tap(tester, _key('session-timetable-add-day-2'));
+    await _tap(tester, _key('session-timetable-service-${ids.single}'));
+    await _tap(tester, _key('session-timetable-practitioner-ana'));
+    await _tap(tester, _key('session-timetable-room-room-1'));
+    await _tap(tester, _key('session-timetable-save'));
+    final made = (await timetable.entries('ws-1')).where((e) => e.id != 'e-wed').single;
+    final hours = ProviderScope.containerOf(tester.element(find.byType(Scaffold).last))
+            .read(readyWorkspaceContextProvider)
+            ?.calendar
+            .workHours ??
+        WorkHours.defaults;
+    expect((made.weekday, made.startMinute), (2, hours.startMinutes), reason: 'the working hours, not a fixed hour');
+  });
+
+  testWidgets('#4951 each Retire names its class: two of one day apart by their time, and each retires its own', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final (timetable, _) = await _pump(tester, entries: [entry('e-mon', 'yoga', 1, 9 * 60), entry('e-mon2', 'yoga', 1, 18 * 60)]);
+    expect(find.byTooltip('Retire: Monday, 09:00 – 10:00, Ana, Studio 1'), findsOneWidget);
+    expect(find.byTooltip('Retire: Monday, 18:00 – 19:00, Ana, Studio 1'), findsOneWidget);
+    expect(find.byTooltip('Retire'), findsNothing, reason: 'no Retire without its class');
+    await _tap(tester, _key('session-timetable-retire-e-mon2'));
+    final held = {for (final e in await timetable.entries('ws-1')) e.id: e.retired};
+    expect(held, {'e-mon': false, 'e-mon2': true});
+    semantics.dispose();
   });
 
   for (final width in const [390.0, 768.0, 1024.0, 1440.0, 1920.0]) {

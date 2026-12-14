@@ -26,6 +26,8 @@ String settingChoiceLabel(AppLocalizations l10n, String key, String value) => sw
   ('sessions.kept_deposit_treatment', 'kept_invoiced') => l10n.settingChoiceSessionsKeptDepositTreatmentKeptInvoiced,
   ('sessions.kept_deposit_treatment', 'indemnity') => l10n.settingChoiceSessionsKeptDepositTreatmentIndemnity,
   ('sessions.kept_deposit_treatment', 'returned') => l10n.settingChoiceSessionsKeptDepositTreatmentReturned,
+  ('counter.commissioning_mode', 'warn') => l10n.settingChoiceCounterCommissioningModeWarn, // #4932
+  ('counter.commissioning_mode', 'enforce') => l10n.settingChoiceCounterCommissioningModeEnforce,
   _ => value,
 };
 
