@@ -226,6 +226,26 @@ alter table public.retention_holds
   add column client_record_id uuid references public.client_records (id) on delete set null,
   add constraint retention_holds_client_record check (client_record_id is null or doc_class = 'client_record');
 
+-- A hold of the client-record class is placed, changed and released only by whoever administers the client records,
+-- whichever door the write comes through; a hold of any other class is the books' as before.
+create or replace function public.client_record_holds_guard()
+returns trigger language plpgsql set search_path = public as $fn$
+declare
+  v_row public.retention_holds := case when tg_op = 'DELETE' then old else new end;
+begin
+  if auth.uid() is not null
+     and ((tg_op <> 'INSERT' and old.doc_class is not distinct from 'client_record')
+          or (tg_op <> 'DELETE' and new.doc_class is not distinct from 'client_record'))
+     and not public.has_permission(v_row.workspace_id, 'administerClientRecords') then
+    raise exception 'only whoever administers the client records holds them' using errcode = 'DKN01';
+  end if;
+  return v_row;
+end;
+$fn$;
+revoke execute on function public.client_record_holds_guard() from public, anon, authenticated;
+create trigger client_record_holds_guard before insert or update or delete on public.retention_holds
+  for each row execute function public.client_record_holds_guard();
+
 -- Nobody reads or writes these tables directly: every read goes through a reader that records it, every write through
 -- its command. The read policy names the administrator for the policy manifest; the grant is taken back.
 select public.ensure_table_guards('public.client_records', array['administerClientRecords']);

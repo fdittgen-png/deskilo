@@ -7,7 +7,7 @@
 -- consent is versioned and withdrawn by a new version; a request id answers once. No table is read or written directly.
 -- Rolled back.
 begin;
-select plan(50);
+select plan(56);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00041820' || lpad(n::text, 4, '0'))::uuid;
@@ -66,8 +66,8 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
        '', now(), now(), now() from generate_series(1, 10) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions) values
   (pg_temp.u(101), 'Practice Records', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
-   '{"services": true, "sessions": true, "clientRecords": true}',
-   '{"member": ["readClientRecords", "writeClientRecords"]}');
+   '{"services": true, "sessions": true, "clientRecords": true, "moneyTab": true, "invoicing": true, "accountingBook": true}',
+   '{"member": ["readClientRecords", "writeClientRecords"], "admin": ["manageBilling"]}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
 select pg_temp.u(200 + n), pg_temp.u(101), pg_temp.u(n), n = 1, n = 5, 'active', '2026-01-01'
   from generate_series(1, 9) n;
@@ -223,6 +223,24 @@ select alike(pg_temp.run_as(1, format('select public.retention_policy_terms_v1(%
 select alike(pg_temp.run_as(2, format('select public.retention_policy_terms_v1(%L, %L, %L, 2, %L)::text',
           pg_temp.u(101), pg_temp.u(953), pg_temp.u(701), '{"end_action": "erase"}')), 'ERR DKN01%',
           'a practitioner does not administer the policy');
+
+-- ── holds of the client-record class ────────────────────────────────────────────────────────────────────────────────
+select is(pg_temp.f(pg_temp.run_as(1, format('select public.client_record_hold_place_v1(%L, %L, %L, %L)::text',
+          pg_temp.u(101), pg_temp.u(961), pg_temp.u(801), 'A dispute')), 'id') is not null, true,
+          'the administrator holds Carla''s record');
+select alike(pg_temp.run_as(5, format('select public.release_retention_hold(%L, %L)::text',
+          (select id from public.retention_holds where client_record_id = pg_temp.u(801)), 'Closed')), 'ERR DKN01%',
+          'whoever manages billing does not release it through the books'' door');
+select is((select released_at from public.retention_holds where client_record_id = pg_temp.u(801)), null::timestamptz,
+          'and the hold stays');
+select is(pg_temp.f(pg_temp.run_as(1, format('select public.client_record_hold_release_v1(%L, %L, %L, %L)::text',
+          pg_temp.u(101), pg_temp.u(962), (select id from public.retention_holds where client_record_id = pg_temp.u(801)),
+          'The dispute is settled')), 'id') is not null, true, 'the administrator releases it through the records'' door');
+select alike(pg_temp.run_as(5, format('select public.place_retention_hold(%L, null, null, %L)::text', pg_temp.u(101),
+          'A tax audit')), '{%', 'whoever manages billing still holds the books as before');
+select alike(pg_temp.run_as(5, format('select public.release_retention_hold(%L, %L)::text',
+          (select id from public.retention_holds where workspace_id = pg_temp.u(101) and doc_class is null), 'Audit closed')),
+          '{%', 'and releases that hold as before');
 
 -- ── no direct door ──────────────────────────────────────────────────────────────────────────────────────────────────
 select alike(pg_temp.run_as(1, 'select count(*)::text from public.client_record_note_revisions'), 'ERR 42501%',
