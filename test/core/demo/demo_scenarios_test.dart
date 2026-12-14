@@ -1755,8 +1755,9 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
   // the same time a moment later, is told it is taken and offered the next free times.
   WorkspaceFeature.sessionAppointments: _action(
     _member,
-    'Bruno books a massage with Léa at her first free time of the next working day; Clara, asking for the same time '
-        'a moment later, is told it is taken and offered the next free times',
+    'Bruno books a massage with Léa at her first free time of the next working day: it is held while he pays its deposit, '
+        'a quarter of its price; Clara, asking for the same time a moment later, is told it is taken and offered the next '
+        'free times',
     (w) async {
       final appointments = DemoAppointments(w.f.money, DemoSessionBooking(w.f.money.clock));
       var day = demoDateOf(w.f.money.clock()).add(const Duration(days: 1));
@@ -1774,7 +1775,8 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
             memberId: 'member-3');
         return false;
       } on PostgrestException catch (e) {
-        return booked.booking.state == SessionBookingState.booked && nextFreeTimesOf(e.details).isNotEmpty;
+        return booked.booking.state == SessionBookingState.held && booked.booking.deposit?.amountMinor == 1500 &&
+            nextFreeTimesOf(e.details).isNotEmpty;
       }
     },
   ),
