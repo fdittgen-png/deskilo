@@ -23,5 +23,7 @@
   "bankLineKindCheque": "Chèque",
   "bankLineKindCashWithdrawal": "Retrait d'espèces",
   "bankLineKindFee": "Frais bancaires",
-  "bankLineKindReturnedDirectDebit": "Prélèvement impayé"
+  "bankLineKindReturnedDirectDebit": "Prélèvement impayé",
+  "bankFormatCamt052": "Rapport de compte ISO 20022 (camt.052)",
+  "bankFormatCfonb120": "Relevé bancaire CFONB 120"
 }

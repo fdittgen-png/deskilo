@@ -29,7 +29,7 @@ import 'bank_import_preview_flow.dart';
 
 /// The file name endings the bank formats are delivered with.
 const List<String> _bankFileExtensions = [
-  'xml', 'camt', 'sta', 'mt940', 'txt', 'cod', 'coda', 'ofx', 'qfx', 'csv',
+  'xml', 'camt', 'sta', 'mt940', 'txt', 'cod', 'coda', 'ofx', 'qfx', 'csv', 'cfonb', 'dat', 'qif',
 ];
 
 /// Picks, reads and imports one bank file into [workspaceId]; a

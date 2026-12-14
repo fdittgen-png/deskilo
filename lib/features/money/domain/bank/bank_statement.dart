@@ -22,6 +22,12 @@ enum BankFileFormat {
   /// ISO 20022 BankToCustomerDebitCreditNotification (intraday advice).
   camt054,
 
+  /// #5067 -- ISO 20022 BankToCustomerAccountReport (intraday account report).
+  camt052,
+
+  /// #5067 -- CFONB 120, the French banks' statement of 120-character records (relevé AFB).
+  cfonb120,
+
   /// SWIFT MT940 customer statement.
   mt940,
 

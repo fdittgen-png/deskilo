@@ -2835,10 +2835,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankFileTypeLabel => 'Extracto bancario';
 
   @override
+  String get bankFormatCamt052 => 'Informe de cuenta ISO 20022 (camt.052)';
+
+  @override
   String get bankFormatCamt053 => 'Extracto ISO 20022 (camt.053)';
 
   @override
   String get bankFormatCamt054 => 'Aviso ISO 20022 (camt.054)';
+
+  @override
+  String get bankFormatCfonb120 => 'Extracto bancario francés (CFONB 120)';
 
   @override
   String get bankFormatCoda => 'CODA (Bélgica)';
