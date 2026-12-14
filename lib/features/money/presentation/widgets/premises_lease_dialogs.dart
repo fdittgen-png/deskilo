@@ -13,10 +13,12 @@ import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/premises_lease.dart';
 import '../../providers/lease_site_names_provider.dart';
@@ -55,7 +57,9 @@ class LeaseDateButton extends StatelessWidget {
           firstDate: first,
           lastDate: last,
         );
-        if (d != null) onPicked(d);
+        if (d == null || !context.mounted) return;
+        TaskSession.maybeOf(context)?.markChanged();
+        onPicked(d);
       },
       child: Text(
         context.l10n.labelWithValue(label, value == null ? '–' : appFormatOf(context).dates(DateShape.date).format(value!)),
@@ -74,8 +78,9 @@ Future<bool?> showLeaseDialog(
   BuildContext context,
   String workspaceId, {
   PremisesLease? lease,
-}) => showAppDialog<bool>(
-  context: context,
+}) => showTask<bool>(
+  context,
+  size: TaskSize.standard,
   builder: (_) => _LeaseDialog(workspaceId: workspaceId, lease: lease),
 );
 
@@ -220,29 +225,37 @@ class _LeaseDialogState extends ConsumerState<_LeaseDialog> {
     final standIn = ReadsAnswer.of([suppliers]).standIn(
       onRetry: () => ref.invalidate(suppliersProvider(widget.workspaceId)),
     );
+    final cancel = TextButton(
+      key: const ValueKey('lease-cancel'),
+      onPressed: () => Navigator.of(context).maybePop(false),
+      child: Text(material.cancelButtonLabel),
+    );
     if (standIn != null) {
-      return AlertDialog(title: Text(l10n.leaseFormTitle), content: standIn);
+      return TaskChoice(title: l10n.leaseFormTitle, content: standIn, actions: [cancel]);
     }
     final locked =
         widget.lease != null && widget.lease!.status != LeaseStatus.draft;
     final now = ref.read(clockProvider).now();
-    return AlertDialog(
-      title: Text(l10n.leaseFormTitle),
-      content: SingleChildScrollView(
-        child: Column(
+    return TaskChoice(
+      title: l10n.leaseFormTitle,
+      content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            DropdownButtonFormField<String>(
+            AppDropdownField<String>(
               key: const ValueKey('lease-lessor'),
-              initialValue: _supplierId,
-              decoration: InputDecoration(labelText: l10n.leaseFieldLessor),
+              value: _supplierId,
+              label: l10n.leaseFieldLessor,
               items: [
                 for (final s in suppliers.requireValue)
-                  if (s.isActive || s.id == _supplierId)
-                    DropdownMenuItem(value: s.id, child: Text(s.name)),
+                  if (s.isActive || s.id == _supplierId) (s.id, s.name),
               ],
-              onChanged: locked ? null : (v) => setState(() => _supplierId = v),
+              onChanged: locked
+                  ? null
+                  : (v) => setState(() {
+                      TaskSession.maybeOf(context)?.markChanged();
+                      _supplierId = v;
+                    }),
             ),
             if (suppliers.requireValue.isEmpty)
               Text(
@@ -319,13 +332,8 @@ class _LeaseDialogState extends ConsumerState<_LeaseDialog> {
               ),
           ],
         ),
-      ),
       actions: [
-        TextButton(
-          key: const ValueKey('lease-cancel'),
-          onPressed: () => Navigator.of(context).pop(false),
-          child: Text(material.cancelButtonLabel),
-        ),
+        cancel,
         FilledButton(
           key: const ValueKey('lease-save'),
           onPressed: _save,

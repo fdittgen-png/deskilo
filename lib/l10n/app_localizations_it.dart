@@ -48006,6 +48006,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get taskGuideSave => 'Salva la guida';
 
   @override
+  String get taskGuideTextLabel => 'Testo';
+
+  @override
   String get taskGuideTitle => 'Bozza di guida';
 
   @override
@@ -48355,6 +48358,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get taskRecorderNoteHint => 'Le sue parole, conservate come le scrive';
+
+  @override
+  String get taskRecorderNoteLabel => 'Nota';
 
   @override
   String get taskRecorderOpenRecorder => 'Apri il registratore di attività';
