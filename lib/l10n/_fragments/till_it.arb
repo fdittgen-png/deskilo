@@ -278,6 +278,8 @@
   "@tillReceiptChange": {
     "description": "#4368 the till's receipt printer"
   },
+  "tillReceiptPaidLine": "{tender}: {amount}",
+  "tillReceiptChangeLine": "Resto: {amount}",
   "tillReceiptThanks": "Grazie",
   "@tillReceiptThanks": {
     "description": "#4368 the till's receipt printer"

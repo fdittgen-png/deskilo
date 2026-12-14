@@ -50638,6 +50638,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillReceiptChange => 'Change';
 
   @override
+  String tillReceiptChangeLine(String amount) {
+    return 'Change: $amount';
+  }
+
+  @override
   String tillReceiptCopy(String copy) {
     return 'COPY $copy — not a new receipt';
   }
@@ -50674,6 +50679,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String tillReceiptNumber(String number) {
     return 'Receipt $number';
+  }
+
+  @override
+  String tillReceiptPaidLine(String tender, String amount) {
+    return '$tender: $amount';
   }
 
   @override

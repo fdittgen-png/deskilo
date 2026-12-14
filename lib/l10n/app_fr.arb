@@ -29071,6 +29071,7 @@
   "@tillReceiptChange": {
     "description": "#4368 the till's receipt printer"
   },
+  "tillReceiptChangeLine": "Rendu : {amount}",
   "tillReceiptCopy": "DUPLICATA {copy} — pas un nouveau ticket",
   "tillReceiptCorrects": "Corrige le ticket {number}",
   "tillReceiptCustomer": "Client : {name}",
@@ -29078,6 +29079,7 @@
   "tillReceiptIssuedUnder": "Émis selon : {specification} ({version})",
   "tillReceiptLine": "{label} : {quantity} {unit}  {amount}",
   "tillReceiptNumber": "Ticket {number}",
+  "tillReceiptPaidLine": "{tender} : {amount}",
   "tillReceiptPrintNote": "Aucune imprimante de tickets n'est reliée à l'application : imprimez depuis le menu de partage.",
   "tillReceiptShare": "Partager le ticket",
   "tillReceiptShow": "Afficher le ticket",

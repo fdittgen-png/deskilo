@@ -80813,6 +80813,12 @@ abstract class AppLocalizations {
   /// **'Change'**
   String get tillReceiptChange;
 
+  /// #4873 the change given back on the shared receipt; amount arrives formatted in the receipt's currency
+  ///
+  /// In en, this message translates to:
+  /// **'Change: {amount}'**
+  String tillReceiptChangeLine(String amount);
+
   /// #4476 a receipt printed again; copy is its number among the copies, a label (1, 2, ...)
   ///
   /// In en, this message translates to:
@@ -80859,6 +80865,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Receipt {number}'**
   String tillReceiptNumber(String number);
+
+  /// #4873 a tender on the shared receipt; tender is its name (Cash, Card), amount arrives formatted in the receipt's currency
+  ///
+  /// In en, this message translates to:
+  /// **'{tender}: {amount}'**
+  String tillReceiptPaidLine(String tender, String amount);
 
   /// #4184 the counter receipt document
   ///

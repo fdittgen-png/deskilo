@@ -65877,6 +65877,15 @@
   "@tillReceiptChange": {
     "description": "#4368 the till's receipt printer"
   },
+  "tillReceiptChangeLine": "Change: {amount}",
+  "@tillReceiptChangeLine": {
+    "description": "#4873 the change given back on the shared receipt; amount arrives formatted in the receipt's currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "tillReceiptCopy": "COPY {copy} — not a new receipt",
   "@tillReceiptCopy": {
     "description": "#4476 a receipt printed again; copy is its number among the copies, a label (1, 2, ...)",
@@ -65943,6 +65952,18 @@
     "description": "#4366 the till",
     "placeholders": {
       "number": {
+        "type": "String"
+      }
+    }
+  },
+  "tillReceiptPaidLine": "{tender}: {amount}",
+  "@tillReceiptPaidLine": {
+    "description": "#4873 a tender on the shared receipt; tender is its name (Cash, Card), amount arrives formatted in the receipt's currency",
+    "placeholders": {
+      "tender": {
+        "type": "String"
+      },
+      "amount": {
         "type": "String"
       }
     }
