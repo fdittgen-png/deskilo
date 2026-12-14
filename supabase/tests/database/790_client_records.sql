@@ -53,7 +53,7 @@ create function pg_temp.read_sql(p_record int) returns text language sql immutab
 $f$;
 create function pg_temp.reads(p_reader int, p_member int, p_path text) returns int language sql as $f$
   select count(*)::int from public.client_record_reads r
-   where r.reader_member_id = pg_temp.u(p_reader) and r.member_id = pg_temp.u(p_member) and r.path = p_path
+   where r.reader_member_id = pg_temp.u(p_reader) and r.member_id = pg_temp.u(p_member) and r.reach = p_path
 $f$;
 grant execute on all functions in schema pg_temp to authenticated;
 
@@ -73,6 +73,8 @@ insert into public.services (id, workspace_id, name, price_cents, duration_minut
   (pg_temp.u(301), pg_temp.u(101), 'Consultation', 0, 60, 'appointment', 1, 'online');
 insert into public.session_practitioners (id, workspace_id, display_name, member_id) values
   (pg_temp.u(501), pg_temp.u(101), 'Pia', pg_temp.u(202)), (pg_temp.u(502), pg_temp.u(101), 'Ugo', pg_temp.u(203));
+insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id) values
+  (pg_temp.u(101), pg_temp.u(501), pg_temp.u(301));
 -- Carla: to come, booked by herself. Dan: to come, booked by Pia, nothing more. Eve: two months ago, booked by Sam.
 -- Fay: a month ago, booked by Pia, attended with Fay's own check-in. Gil: fourteen months ago, booked by Sam.
 -- Dan again, another session: booked by Pia and checked in by Pia herself.

@@ -55,6 +55,7 @@ const _ceilings = <String, int>{
   'lib/core': 3,
   'lib/features/auth': 2,
   'lib/features/calendar': 10,
+  'lib/features/client_records': 0,
   'lib/features/directory': 19,
   'lib/features/editor': 0,
   'lib/features/events': 19,

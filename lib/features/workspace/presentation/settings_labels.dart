@@ -8,7 +8,6 @@
 import '../../../core/settings/setting_group.dart';
 import '../../../core/settings/settings.dart';
 import '../../../l10n/app_localizations.dart';
-import 'client_record_setting_words.dart';
 import 'quote_setting_words.dart';
 
 String settingLabel(AppLocalizations l10n, String key) => switch (key) {

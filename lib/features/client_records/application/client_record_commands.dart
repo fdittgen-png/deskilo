@@ -66,7 +66,7 @@ class ClientRecordCommands {
   /// Writes [draft]: a new note or a correction over the revision read; done with the revision written.
   Future<CommandOutcome<int>> writeNote(String workspaceId, ClientNoteDraft draft, {ClientRecordAttempt? attempt}) {
     if (!draft.sendable) {
-      return Future.value(CommandRefused(Refusal(cause: const ClientRecordDraftInvalid({}))));
+      return Future.value(const CommandRefused(Refusal(cause: ClientRecordDraftInvalid({}))));
     }
     final requestId = attempt?._idFor(
           ['note', draft.recordId, draft.noteId, draft.expectedRevision, draft.category.wire, draft.body],
