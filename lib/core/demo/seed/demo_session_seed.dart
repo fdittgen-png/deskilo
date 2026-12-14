@@ -12,7 +12,7 @@ import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../../text/collation.dart';
 import '../data/demo_money.dart';
-import '../data/demo_sessions.dart' show DemoSessionBooking;
+import '../data/demo_sessions.dart' show DemoSessionBooking, demoSessionRefusal;
 import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_names.dart';
 import '../demo_space_ids.dart';
@@ -167,6 +167,12 @@ TimetableEntry _studioClass(String service, int weekday, int startMinute, int mi
       validFrom: from,
     );
 
+/// What becomes of single dates of the timetable, by entry: Studio Brighton's Friday class of next week runs Saturday 10:00.
+Map<String, Map<DateTime, DateChange>> demoSessionDateChanges(DateTime today) => {
+  'demo-studio-$demoStudioYogaFlowId-${DateTime.friday}': {
+    demoStudioMovedFriday(today): DateMoved(date: demoStudioMovedSaturday(today), startMinute: 10 * 60),
+  },
+};
 /// #3633 -- the passes and memberships the reference business sells: a pass of ten classes, a trial class, and a membership
 /// of two classes a week (billed monthly), with an archived pass that is no longer sold. #4578: the pass and the trial are
 /// sold at the till as their catalogue items.
@@ -338,7 +344,6 @@ SessionHoldings demoSessionHoldings(DateTime today) {
 /// #3637 -- a service booked as an appointment, as the Demo reads it from its catalogue, its business defaults filled in.
 typedef _Appt = ({String id, String name, int minutes, String roomKind, bool online, int before, int after, int step,
     DepositAsked deposit});
-
 /// A free time with the practitioner's place in the fixed order and the rooms free for it.
 typedef _Free = ({FreeTime time, int rank, List<String?> rooms});
 /// What an appointment of the Demo occupies: its practitioner, its room (none online) and its range, buffers included.
@@ -369,7 +374,6 @@ class DemoAppointments implements AppointmentPort {
          step: s.session.appointment.step ?? SettingDefaults.sessionsAppointmentStepMinutes, deposit: (id: s.id,
          name: s.name, price: s.priceCents, percent: s.session.appointment.depositPercent, vatRateId: s.vatRateId)),
   ];
-
 
   Future<_Appt?> _service(String ws, String id) async => (await _services(ws)).where((s) => s.id == id).firstOrNull;
 
@@ -489,8 +493,7 @@ class DemoAppointments implements AppointmentPort {
   }
 
   static AppointmentAnswer _replay(AppointmentAnswer a) => AppointmentAnswer(
-      booking: SessionBookingAnswer(bookingId: a.booking.bookingId, state: a.booking.state, replayed: true,
-          heldUntil: a.booking.heldUntil, deposit: a.booking.deposit),
+      booking: DemoSessionBooking.replayed(a.booking),
       sessionId: a.sessionId, practitionerId: a.practitionerId, startsAt: a.startsAt, endsAt: a.endsAt);
 
   static Exception _refused(Map<String, Object> detail) => demoSessionRefusal(DkCode.dko08, jsonEncode(detail));

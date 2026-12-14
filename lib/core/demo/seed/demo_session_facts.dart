@@ -4,10 +4,8 @@
 // #3636 the dates of its timetable somebody booked, #3641 what a business has set up of its sessions, and #4352 whom
 // Studio Brighton's engagements name -- Dalia the member she is (an employee), Emil the supplier his own studio is (an
 // independent contractor). And the seed's times and counts: when its roster's classes began and how many next free
-// times a refusal names; where the reference business's classes are held, its booking deadlines and how a refusal is
-// raised.
+// times a refusal names; where the reference business's classes are held and its booking deadlines.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
-import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import 'demo_session_seed.dart'
     show demoSessionPractitioners, demoSessionProducts, demoSessionRooms, demoSessionTimetable;
@@ -55,6 +53,10 @@ const demoRosterClosedAgo = Duration(hours: 3);
 DateTime demoStudioMovedFriday(DateTime today) =>
     DateTime(today.year, today.month, today.day - today.weekday + DateTime.friday + DateTime.daysPerWeek);
 
+/// The Saturday after it, whose morning takes that class.
+DateTime demoStudioMovedSaturday(DateTime today) =>
+    DateTime(today.year, today.month, today.day - today.weekday + DateTime.saturday + DateTime.daysPerWeek);
+
 /// How many next free times a refusal names (as 1176's session_next_free_times is asked for).
 const demoNextFreeCount = 5;
 
@@ -70,7 +72,3 @@ const demoSessionCancelHours = 12;
 /// #3634 -- minutes before a class a person may check in from the app (the default of
 /// `sessions.self_check_in_minutes`, 1097).
 const demoSelfCheckInMinutes = 15;
-
-/// #3637 -- a refusal of the Demo's sessions as the server raises it: [code] and its JSON [details].
-PostgrestException demoSessionRefusal(String code, String details) =>
-    PostgrestException(message: 'refused', code: code, details: details);

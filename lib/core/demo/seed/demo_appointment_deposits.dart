@@ -17,10 +17,10 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxRefere
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../data/demo_money.dart';
+import '../data/demo_sessions.dart' show demoSessionRefusal;
 import '../data/money/standalone/demo_standalone_domain.dart';
 import '../demo_clock.dart' show demoDateOf;
 import '../demo_workspace_context.dart' show demoTaxReference;
-import 'demo_session_facts.dart' show demoSessionRefusal;
 
 /// What a service asks as a deposit: its price, its own share (null: the business's), its name and VAT rate.
 typedef DepositAsked = ({String id, String name, int price, int? percent, String? vatRateId});

@@ -121,16 +121,6 @@ List<Override> demoSessionOverrides(
   }),
 ];
 
-/// What becomes of single dates of the timetable, by entry: Studio Brighton's Friday class of next week runs Saturday 10:00.
-Map<String, Map<DateTime, DateChange>> demoSessionDateChanges(DateTime today) {
-  final friday = demoStudioMovedFriday(today);
-  return {
-    'demo-studio-$demoStudioYogaFlowId-${DateTime.friday}': {
-      friday: DateMoved(date: DateTime(friday.year, friday.month, friday.day + 1), startMinute: 10 * 60),
-    },
-  };
-}
-
 class DemoSessionBooking implements SessionBookingPort {
   DemoSessionBooking(DateTime Function() now) : _now = now {
     // #4816 -- the business's day and wall clock (#2327's demoAt), never the device's: a browser on another zone
@@ -338,7 +328,7 @@ class DemoSessionBooking implements SessionBookingPort {
     required String sessionId,
     required String memberId,
   }) async {
-    if (_answers[requestId] case final a?) return _replay(a);
+    if (_answers[requestId] case final a?) return replayed(a);
     _seed(memberId);
     final s = _of(sessionId);
     final mine = _bookings
@@ -378,7 +368,7 @@ class DemoSessionBooking implements SessionBookingPort {
     required String requestId,
     required String bookingId,
   }) async {
-    if (_answers[requestId] case final a?) return _replay(a);
+    if (_answers[requestId] case final a?) return replayed(a);
     final i = _bookings.indexOfId(bookingId);
     if (i < 0) throw _refused(DkCode.dko09, 'unknown');
     final (:booking, :memberId) = _bookings[i];
@@ -423,7 +413,7 @@ class DemoSessionBooking implements SessionBookingPort {
     required String requestId,
     required String bookingId,
   }) async {
-    if (_answers[requestId] case final a?) return _replay(a);
+    if (_answers[requestId] case final a?) return replayed(a);
     final i = _bookings.indexOfId(bookingId);
     if (i < 0) throw _refused(DkCode.dko14, SessionRosterRefusal.unknown.wire);
     final (:booking, :memberId) = _bookings[i];
@@ -450,12 +440,18 @@ class DemoSessionBooking implements SessionBookingPort {
     return _answers[requestId] = SessionBookingAnswer(bookingId: bookingId, state: SessionBookingState.attended);
   }
 
-  static SessionBookingAnswer _replay(SessionBookingAnswer a) => SessionBookingAnswer(
-      bookingId: a.bookingId, state: a.state, waitingPosition: a.waitingPosition, late: a.late, replayed: true);
+  /// The same request's answer again, marked replayed: a class's booking, or an appointment's with its hold.
+  static SessionBookingAnswer replayed(SessionBookingAnswer a) => SessionBookingAnswer(bookingId: a.bookingId,
+      state: a.state, waitingPosition: a.waitingPosition, late: a.late, heldUntil: a.heldUntil, deposit: a.deposit,
+      replayed: true);
 
   static PostgrestException _refused(String code, String reason) =>
       PostgrestException(message: 'refused', code: code, details: '{"reason": "$reason"}');
 }
+
+/// #3637 -- a refusal of the Demo's sessions as the server raises it: [code] and its JSON [details].
+PostgrestException demoSessionRefusal(String code, String details) =>
+    PostgrestException(message: 'refused', code: code, details: details);
 
 final _books = Expando<DemoSessionBooking>('demo session bookings');
 

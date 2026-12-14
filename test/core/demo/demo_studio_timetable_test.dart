@@ -4,7 +4,6 @@
 // places it twice a week in the studio, within her hours; the in-memory timetable starts from it. #3636 -- and once more on
 // the Tuesday of the week, for that date only.
 import 'package:deskilo/core/demo/data/demo_money.dart' show demoStudioClassId, demoStudioPilatesMatId, demoStudioYogaFlowId;
-import 'package:deskilo/core/demo/data/demo_sessions.dart' show demoSessionDateChanges;
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
