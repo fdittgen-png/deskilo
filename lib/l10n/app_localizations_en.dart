@@ -49312,6 +49312,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillDayByTender => 'Takings by tender';
 
   @override
+  String tillDayClosedWithUnsent(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales',
+      one: '1 sale',
+    );
+    return 'Closed anyway by a manager: $_temp0, $amount in cash, were still waiting on a device and are not in the expected cash.';
+  }
+
+  @override
+  String get tillDayClosedWithUnsentUnknown =>
+      'Closed anyway by a manager: the device could not read its offline sales, so cash sold offline may be missing from the expected cash.';
+
+  @override
   String tillDayCorrections(String amount) {
     return 'Corrections: $amount';
   }

@@ -49713,6 +49713,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillDayByTender => 'Cobros por medio de pago';
 
   @override
+  String tillDayClosedWithUnsent(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ventas',
+      one: '1 venta',
+    );
+    return 'Cerrada de todos modos por un responsable: $_temp0, $amount en efectivo, seguían esperando en un dispositivo y no están en el efectivo esperado.';
+  }
+
+  @override
+  String get tillDayClosedWithUnsentUnknown =>
+      'Cerrada de todos modos por un responsable: el dispositivo no podía leer sus ventas sin conexión, así que al efectivo esperado puede faltarle lo vendido sin conexión.';
+
+  @override
   String tillDayCorrections(String amount) {
     return 'Correcciones: $amount';
   }

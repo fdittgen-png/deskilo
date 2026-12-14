@@ -198,5 +198,7 @@
   "tillDrawerUnsentStill": "Non tutte le vendite sono passate: il resto resta su questo dispositivo.",
   "tillDrawerCloseAnyway": "Chiudere comunque: le vendite restano su questo dispositivo per un responsabile",
   "tillDrawerUnsentFirst": "Inviate prima le vendite di questo dispositivo; finché attendono, chiude solo un responsabile.",
-  "tillDrawerUnsentExplains": "Della differenza, {amount} è contante venduto su questo dispositivo e non ancora inviato."
+  "tillDrawerUnsentExplains": "Della differenza, {amount} è contante venduto su questo dispositivo e non ancora inviato.",
+  "tillDayClosedWithUnsent": "Chiusa comunque da un responsabile: {count, plural, one{1 vendita} other{{count} vendite}}, {amount} in contanti, erano ancora in attesa su un dispositivo e non sono nel contante atteso.",
+  "tillDayClosedWithUnsentUnknown": "Chiusa comunque da un responsabile: il dispositivo non poteva leggere le sue vendite offline, quindi al contante atteso può mancare quanto venduto offline."
 }

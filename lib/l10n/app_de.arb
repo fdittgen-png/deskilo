@@ -28314,6 +28314,8 @@
   "tillDayAmountLine": "{label}: {amount}",
   "tillDayByRate": "Verkäufe nach Steuersatz",
   "tillDayByTender": "Einnahmen nach Zahlungsart",
+  "tillDayClosedWithUnsent": "Von einer Leitung trotzdem geschlossen: {count, plural, one{1 Verkauf} other{{count} Verkäufe}}, {amount} in bar, warteten noch auf einem Gerät und fehlen im erwarteten Bargeldbestand.",
+  "tillDayClosedWithUnsentUnknown": "Von einer Leitung trotzdem geschlossen: Das Gerät konnte seine Offline-Verkäufe nicht lesen, daher kann offline verkauftes Bargeld im erwarteten Bestand fehlen.",
   "tillDayCorrections": "Korrekturen: {amount}",
   "tillDayDepositsReturned": "Zurückgenommenes Pfand: {amount}",
   "tillDayDifferences": "Gesamtdifferenz der Schubladen: {amount}",
