@@ -269,6 +269,14 @@ class AppFormat {
   String datesAndTime(DateShape shape, DateTime instant) =>
       '${dates(shape).format(_wall(instant))} ${time(instant)}';
 
+  /// #5002 -- when something was written or decided, as a feed or a conversation shows it: the day and month and the
+  /// time within the year of [now], the whole date and the time for an earlier year (a stamp of a past year always
+  /// carries its year).
+  String stamp(DateTime instant, {required DateTime now}) => datesAndTime(
+    _wall(instant).year == _wall(now).year ? DateShape.monthDay : DateShape.date,
+    instant,
+  );
+
   /// The wall-clock the reader asked for: the workspace's, or the
   /// device's with a zone label wherever the two differ.
   DateTime _wall(DateTime instant) => switch (timeZoneMode) {

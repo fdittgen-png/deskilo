@@ -143,7 +143,7 @@ class AccountingStatusGrid extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final format = appFormatOf(context);
-    final dates = format.dates(DateShape.numeric);
+    final dates = format.dates(DateShape.date);
     final status = _accountingStatusOf(ref, workspaceId);
     String figure<T>(AsyncValue<T> v, String Function(T) say) => switch (v) {
       AsyncData(:final value) => say(value),

@@ -49,7 +49,7 @@ class AccountingExportsScreen extends ConsumerWidget {
     final invoices = ref.watch(invoicesProvider);
     final names = ref.watch(memberLabelsProvider);
     final format = appFormatOf(context);
-    final dates = format.dates(DateShape.numeric);
+    final dates = format.dates(DateShape.date);
     String period(BookExport e) =>
         '${dates.format(e.from)} – ${dates.format(e.to)}';
     Future<void> again(BookExport e) => exportAccountingFile(

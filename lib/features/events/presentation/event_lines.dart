@@ -38,8 +38,10 @@ String eventLine(
   WorkspaceEvent event,
   Map<String, String> names,
   Map<String, String> targets,
-  MoneyFormat currency,
-) {
+  MoneyFormat currency, {
+  // #5002 -- a day the sentence names is written as the page writes dates
+  AppFormat? format,
+}) {
   final actor = names[event.actorMemberId] ?? '';
   final target = targets[event.payloadTargetId] ?? '';
   final cents = event.payload['amount_cents'] as int?;
@@ -101,9 +103,10 @@ String eventLine(
             : l10n.eventRoleDemote(actor)),
     (EventType.reservationDelete, _) => l10n.eventReservationDeleteLine(
           actor,
-          (event.payload['starts_at'] as String? ?? '')
-              .split('T')
-              .first,
+          switch ((format, DateTime.tryParse(event.payload['starts_at'] as String? ?? ''))) {
+            (final f?, final at?) => f.dates(DateShape.date).format(f.wall(at)),
+            _ => (event.payload['starts_at'] as String? ?? '').split('T').first,
+          },
           event.payload['was_checked_in'] == true
               ? l10n.eventReservationDeleteCheckedIn
               : l10n.eventReservationDeleteUnused,
@@ -251,10 +254,10 @@ String? eventQuorumProgress(
 
 /// When: the booked range when the event carries one, and when it was
 /// raised.
-String eventWhen(WorkspaceEvent event, AppFormat format) {
+String eventWhen(WorkspaceEvent event, AppFormat format, {required DateTime now}) {
   final start = event.payloadStart;
   final end = event.payloadEnd;
-  final created = format.datesAndTime(DateShape.monthDay, event.createdAt);
+  final created = format.stamp(event.createdAt, now: now);
   if (start == null || end == null) return created;
   final range = '${format.dates(DateShape.weekdayMonthDay).format(format.wall(start))} '
       '${format.time(start)}–'

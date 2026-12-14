@@ -13,12 +13,13 @@
 // how many validations are still awaited. A rule that asks for them one
 // after another (#840) labels the steps instead of numbering a list.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderScope;
 
-import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/status_colors.dart';
+import '../../../../core/time/clock.dart' show clockProvider;
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../domain/event_decision.dart';
 
@@ -145,7 +146,10 @@ class _TrailEntry extends StatelessWidget {
         ? (l10n.eventSystemDecider)
         : (names[decision.memberId] ?? '');
     final when =
-        appFormatOf(context).datesAndTime(DateShape.monthDay, decision.decidedAt);
+        appFormatOf(context).stamp(
+          decision.decidedAt,
+          now: ProviderScope.containerOf(context, listen: false).read(clockProvider).now(),
+        );
     final color = decision.accept
         ? AppStatusColors.successOf(theme.brightness)
         : theme.colorScheme.error;
