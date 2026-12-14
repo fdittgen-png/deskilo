@@ -4991,7 +4991,11 @@ Bietet der Betrieb Termine an (eine Massage, eine Einzelstunde), buchen Sie eine
 - **Egal wer** gibt die Zeit der ersten behandelnden Person, die sie frei hat, in einer festen Reihenfolge. Genannt werden nur Personen, die der Anzeige zugestimmt haben.
 - Hat jemand anderes dieselbe Zeit kurz vor Ihnen gebucht, werden Sie informiert und Ihnen die **Nächsten freien Zeiten** angeboten: Tippen Sie eine an, um sie zu wählen.
 - Bricht die Verbindung beim Buchen ab, tippen Sie auf **Erneut senden**: Sie werden nie doppelt gebucht.
-- Ihr Termin erscheint danach unter **Kurse** wie ein Kurs für eine Person; dort stornieren Sie ihn nach den Regeln des Betriebs.
+- Ihr Termin erscheint danach unter **Kurse** wie ein Kurs für eine Person. Solange die kostenlose Stornierung läuft, öffnet **Verschieben** daneben die freien Zeiten derselben Leistung: wählen Sie eine und tippen Sie **Verschieben auf**. Eine Anzahlung, bezahlt oder noch reserviert, und der Preis gehen mit, und die alte Zeit ist wieder frei (#3637).
+- **Stornieren** gibt die Zeit frei. Rechtzeitig storniert, wird eine bezahlte Anzahlung per Gutschrift erstattet; eine unbezahlte wird per Gutschrift storniert, wie am Ende ihrer Reservierung. Nach Ende der kostenlosen Stornierung storniert, oder wenn Sie nicht kommen, können die Regeln der Leistung die Anzahlung einbehalten: der Betrieb behandelt sie so, wie seine Inhaberin oder sein Inhaber es gewählt hat.
+- Hat der Termin stattgefunden, wird Ihnen der Rest des Preises (der Preis abzüglich der Anzahlung) berechnet, mit Verweis auf die Anzahlungsrechnung; beide ergeben den Preis.
+- Für den Betrieb: auf der Seite **Leistungen** legt **Einbehaltene Anzahlungen bei später Absage** fest, wie eine einbehaltene Anzahlung behandelt wird: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Die für Ihr Land vorgeschlagene Behandlung ist vorausgewählt; stimmen Sie sie mit Ihrer Steuerberatung ab und tippen Sie dann **Diese Wahl bestätigen**. Bis dahin wird jede Anzahlung erstattet. Der Verlauf der Einstellungen hält fest, wer wann gewählt hat. Eine Gutschrift wird mit der Person wie jede Gutschrift ausgeglichen (erstattet oder mit einer Rechnung verrechnet); nichts wird automatisch erstattet.
+- Unter **Ich** erscheint ein Termin als Termin, neben Ihren Kursen und Plätzen. Ein verbundener Assistent kann für Sie einen Termin buchen, nach denselben Regeln.
 
 <!-- anchor: user.sessions.roster -->
 ### Teilnehmerliste

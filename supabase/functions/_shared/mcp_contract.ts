@@ -139,7 +139,7 @@ export const MCP_OPERATIONS: Record<McpOperationId, McpOperation> = {
   cancel_session_booking: {"id":"cancel_session_booking","rpc":null,"handler":true,"dispatch":true,"authority":{"kind":"self"},"features":["mcpAccess","sessions"],"scope":"own","mutation":"write","idempotency":"request_id","confirmation":"none","params":{"request_id":"p_client_request_id"},"fixed":{},"output":["booking_id","state","late","replayed"]},
   list_my_session_bookings: {"id":"list_my_session_bookings","rpc":null,"handler":true,"dispatch":true,"authority":{"kind":"self"},"features":["mcpAccess","sessions"],"scope":"own","mutation":"read","idempotency":"none","confirmation":"none","params":{},"fixed":{},"output":["items","booking_id","session_id","service","starts_at","ends_at","state","waiting_position","cancel_deadline"]},
   list_my_session_holdings: {"id":"list_my_session_holdings","rpc":null,"handler":true,"dispatch":true,"authority":{"kind":"self"},"features":["mcpAccess","sessionPasses"],"scope":"own","mutation":"read","idempotency":"none","confirmation":"none","params":{},"fixed":{},"output":["items","holding_id","kind","product","sessions_left","valid_from","valid_until","state"]},
-  book_appointment: {"id":"book_appointment","rpc":null,"handler":true,"dispatch":true,"authority":{"kind":"self"},"features":["mcpAccess","sessionAppointments"],"scope":"own","mutation":"write","idempotency":"request_id","confirmation":"none","params":{"request_id":"p_client_request_id"},"fixed":{},"output":["booking_id","state","held_until","starts_at","ends_at","cancel_deadline","replayed","next","services"]},
+  book_appointment: {"id":"book_appointment","rpc":null,"handler":true,"dispatch":true,"authority":{"kind":"self"},"features":["mcpAccess","sessionAppointments"],"scope":"own","mutation":"write","idempotency":"request_id","confirmation":"none","params":{"request_id":"p_client_request_id"},"fixed":{},"output":["booking_id","state","held_until","starts_at","ends_at","cancel_deadline","replayed","next","services","practitioner_id","service_id","name","duration_minutes"]},
 };
 
 export const MCP_INPUT_SCHEMAS: Record<McpOperationId, unknown> = {
@@ -244,7 +244,7 @@ export const MCP_OUTPUT_ALLOWED: Record<McpOperationId, readonly string[]> = {
   cancel_session_booking: ["booking_id","confirmation_id","expires_at","late","reason","replayed","state","unchanged"],
   list_my_session_bookings: ["booking_id","cancel_deadline","confirmation_id","ends_at","expires_at","items","reason","service","session_id","starts_at","state","unchanged","waiting_position"],
   list_my_session_holdings: ["confirmation_id","expires_at","holding_id","items","kind","product","reason","sessions_left","state","unchanged","valid_from","valid_until"],
-  book_appointment: ["booking_id","cancel_deadline","confirmation_id","ends_at","expires_at","held_until","next","reason","replayed","services","starts_at","state","unchanged"],
+  book_appointment: ["booking_id","cancel_deadline","confirmation_id","duration_minutes","ends_at","expires_at","held_until","next","practitioner_id","reason","replayed","service_id","services","starts_at","state","unchanged"],
 };
 
 /** #1645 — display fields the database may add after its four-layer consent check. */
@@ -297,7 +297,7 @@ export const MCP_OUTPUT_OPTIONAL: Record<McpOperationId, readonly string[]> = {
   cancel_session_booking: [],
   list_my_session_bookings: [],
   list_my_session_holdings: [],
-  book_appointment: [],
+  book_appointment: ["name"],
 };
 
 export const MCP_FORBIDDEN_INPUTS: readonly string[] = ["actor","actor_id","user_id","role","roles","permission","permissions","is_admin","is_owner","sql","query","table","rpc","function","url","approval","approved","decided_by","status_override","secret","password","api_key","token","access_token","client_secret","private_key","credentials"];

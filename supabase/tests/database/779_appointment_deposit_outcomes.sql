@@ -111,7 +111,7 @@ do $$ begin perform pg_temp.pay('09:00', 2); end $$;
 update public.session_bookings set state = 'attended', checked_in_at = now(), checked_in_via = 'roster'
  where id = (pg_temp.dep('09:00', 2)).booking_id;
 update public.sessions set state = 'completed' where id = (pg_temp.dep('09:00', 2)).session_id;
-select is((select format('%s %s %s', i.total_cents, i.lines -> 0 ->> 'label', i.lines -> 0 ->> 'vat_percent')
+select is((select format('%s %s %s', i.total_cents, i.lines -> 0 ->> 'label', (i.lines -> 0 ->> 'vat_percent')::numeric::int)
              from public.invoices i where i.id = (pg_temp.dep('09:00', 2)).remainder_invoice_id),
           format('4500 Solde : Massage (acompte facturé n° %s) 20',
                  (select i.number from public.invoices i where i.id = (pg_temp.dep('09:00', 2)).invoice_id)),
@@ -183,7 +183,7 @@ select is((select format('%s %s %s', d.outcome, c.total_cents, i.total_cents) fr
              join public.invoices c on c.id = d.credit_note_id join public.invoices i on i.id = d.indemnity_invoice_id
             where d.id = current_setting('t.dora_dep')::uuid),
           'indemnity -1500 1500', 'her deposit is credited and a cancellation indemnity of the same amount issued');
-select is((select format('%s|%s|%s|%s', i.lines -> 0 ->> 'label', i.lines -> 0 ->> 'vat_percent', i.vat_totals -> 0 ->> 'category',
+select is((select format('%s|%s|%s|%s', i.lines -> 0 ->> 'label', (i.lines -> 0 ->> 'vat_percent')::numeric::int, i.vat_totals -> 0 ->> 'category',
                          i.vat_totals -> 0 ->> 'exemption_reason')
              from public.session_deposits d join public.invoices i on i.id = d.indemnity_invoice_id
             where d.id = current_setting('t.dora_dep')::uuid),

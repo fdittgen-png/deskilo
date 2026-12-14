@@ -107,9 +107,9 @@ select is(pg_temp.call(2, 'book_appointment', pg_temp.args(301, '09:00'), pg_tem
 insert into r values ('taken', pg_temp.call(3, 'book_appointment', pg_temp.args(301, '09:00'), pg_temp.u(602)));
 select is(format('%s %s', r.v->>'status', r.v->'data'->>'reason'), 'conflict taken', 'the time is no longer free')
   from r where k = 'taken';
-select is((select string_agg(to_char((t->>'starts_at')::timestamptz at time zone 'Europe/Paris', 'HH24:MI'), ',')
-             from jsonb_array_elements(r.v->'data'->'next') t), '09:30', 'and the next free time is named')
-  from r where k = 'taken';
+select is(format('%s %s', to_char((r.v->'data'->'next'->0->>'starts_at')::timestamptz at time zone 'Europe/Paris', 'HH24:MI'),
+                 r.v->'data'->'next'->0->>'practitioner_id' = pg_temp.u(501)::text),
+          '09:30 true', 'and the next free time is named, with who has it') from r where k = 'taken';
 insert into r values ('class', pg_temp.call(3, 'book_appointment', pg_temp.args(302, '09:30'), pg_temp.u(603)));
 select is(format('%s %s %s', r.v->'data'->>'reason', r.v->'data'->'services'->0->>'name',
                  jsonb_array_length(r.v->'data'->'services')),

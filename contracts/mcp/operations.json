@@ -756,6 +756,18 @@
   "services": {
    "class": "operational",
    "purpose": "the appointment services of a business, named when one asked is not (#3637)"
+  },
+  "practitioner_id": {
+   "class": "operational",
+   "purpose": "who has a free time of an appointment: their reference (#3637)"
+  },
+  "service_id": {
+   "class": "operational",
+   "purpose": "an appointment service: its reference (#3637)"
+  },
+  "duration_minutes": {
+   "class": "operational",
+   "purpose": "an appointment service: how long it lasts (#3637)"
   }
  },
  "operations": [
@@ -4565,7 +4577,11 @@
     "cancel_deadline",
     "replayed",
     "next",
-    "services"
+    "services",
+    "practitioner_id",
+    "service_id",
+    "name",
+    "duration_minutes"
    ],
    "label": {
     "key": "mcpOpBookAppointment",
