@@ -1,0 +1,13 @@
+{
+  "@@locale": "it",
+  "documentLineIncomplete": "la riga {number} non è completa",
+  "biCountCreditNotes": "{count, plural, one{{count} nota di credito} other{{count} note di credito}}",
+  "biCountInvoices": "{count, plural, one{{count} fattura} other{{count} fatture}}",
+  "biCountBookings": "{count, plural, one{{count} prenotazione} other{{count} prenotazioni}}",
+  "biCountRooms": "{count, plural, one{{count} sala} other{{count} sale}}",
+  "biCountCustomers": "{count, plural, one{{count} cliente} other{{count} clienti}}",
+  "purchasesClaimsTitleSupplier": "Pagamenti al fornitore",
+  "purchasesClaimsTitleMixed": "Quanto è dovuto",
+  "purchaseApprovalEvidenceOnPurchasesPage": "Le ricevute e la fattura del fornitore di questo acquisto si trovano nella pagina degli acquisti.",
+  "purchaseSettlementOnceApproved": "Dovuto una volta approvato"
+}

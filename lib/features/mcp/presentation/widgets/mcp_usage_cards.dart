@@ -127,7 +127,7 @@ class McpMyUsageSection extends ConsumerWidget {
                               if (c.lastUsedAt != null)
                                 Text(
                                   l10n.mcpUsageLastUsed(
-                                        format.datesAndTime(DateShape.numeric, c.lastUsedAt!),
+                                        format.datesAndTime(DateShape.date, c.lastUsedAt!),
                                       ),
                                   style: Theme.of(context).textTheme.bodySmall,
                                 ),

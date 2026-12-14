@@ -4,11 +4,11 @@ import 'dart:math' show min;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/clock.dart' show clockProvider;
 import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/row_menu.dart';
@@ -245,7 +245,10 @@ class ConversationBubble extends ConsumerWidget {
     final l10n = context.l10n;
     final when = timeOnly
         ? ref.watch(appFormatProvider).time(note.createdAt)
-        : appFormatOf(context).datesAndTime(DateShape.monthDay, note.createdAt);
+        : appFormatOf(context).stamp(
+            note.createdAt,
+            now: ProviderScope.containerOf(context, listen: false).read(clockProvider).now(),
+          );
     final split = splitLeadingQuote(note.body);
     return KeyedSubtree(
         key: ValueKey('bubble-${note.id}'),

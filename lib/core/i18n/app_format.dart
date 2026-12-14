@@ -188,6 +188,17 @@ class AppFormat {
     return '${_exactText(negative ? '-$major' : major)} $currency';
   }
 
+  /// #5002 -- an exact amount in major units (`9.5`, a unit price that may hold more digits than the currency's
+  /// minor units) in the member's format, at least the currency's own decimals, its code after it: `9.50 EUR`.
+  String exactMajor(String major, String currency) {
+    final exponent = exponentOf(currency);
+    final dot = major.indexOf('.');
+    final whole = dot < 0 ? major : major.substring(0, dot);
+    var fraction = dot < 0 ? '' : major.substring(dot + 1);
+    if (fraction.length < exponent) fraction = fraction.padRight(exponent, '0');
+    return '${_exactText(fraction.isEmpty ? whole : '$whole.$fraction')} $currency';
+  }
+
   /// A canonical decimal text (`-1234.5`) in the member's format: the whole
   /// part grouped when [grouped], the fraction kept as it is.
   String _exactText(String text, {bool grouped = true}) {
@@ -269,6 +280,14 @@ class AppFormat {
   String datesAndTime(DateShape shape, DateTime instant) =>
       '${dates(shape).format(_wall(instant))} ${time(instant)}';
 
+  /// #5002 -- when something was written or decided, as a feed or a conversation shows it: the day and month and the
+  /// time within the year of [now], the whole date and the time for an earlier year (a stamp of a past year always
+  /// carries its year).
+  String stamp(DateTime instant, {required DateTime now}) => datesAndTime(
+    _wall(instant).year == _wall(now).year ? DateShape.monthDay : DateShape.date,
+    instant,
+  );
+
   /// The wall-clock the reader asked for: the workspace's, or the
   /// device's with a zone label wherever the two differ.
   DateTime _wall(DateTime instant) => switch (timeZoneMode) {
@@ -310,15 +329,26 @@ class AppFormat {
         ClockPref.auto => _autoTime(wall),
       };
 
-  /// #4818 -- the `auto` clock: 12- or 24-hour by the convention of [clockRegion]'s own format locale when one is
-  /// set (a business's country), else of [locale]; written in [locale] either way. An explicit choice never comes here.
-  String _autoTime(DateTime wall) {
+  /// #5002 -- whether times read on a 12-hour clock: the person's choice, else the `auto` convention ([_autoTime]); a
+  /// time picker follows it.
+  bool get twelveHourClock => switch (clock) {
+        ClockPref.h24 => false,
+        ClockPref.h12 => true,
+        ClockPref.auto => _autoTwelveHour(),
+      };
+
+  bool _autoTwelveHour() {
     final region = clockRegion?.toUpperCase();
     final convention = region == null || region.isEmpty
         ? locale
         : kFormatLocales.firstWhere((l) => l.endsWith('_$region'), orElse: () => locale);
-    final twelveHour = (DateFormat.jm(convention).pattern ?? '').contains('a');
-    return twelveHour ? DateFormat('h:mm a', locale).format(wall) : DateFormat.Hm(locale).format(wall);
+    return (DateFormat.jm(convention).pattern ?? '').contains('a');
+  }
+
+  /// #4818 -- the `auto` clock: 12- or 24-hour by the convention of [clockRegion]'s own format locale when one is
+  /// set (a business's country), else of [locale]; written in [locale] either way. An explicit choice never comes here.
+  String _autoTime(DateTime wall) {
+    return _autoTwelveHour() ? DateFormat('h:mm a', locale).format(wall) : DateFormat.Hm(locale).format(wall);
   }
 
   String time(DateTime instant) {

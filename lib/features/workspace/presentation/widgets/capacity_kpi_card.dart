@@ -265,7 +265,7 @@ List<String> capacityKpiDetails(
   // The day in the locale's form, the time on the person's own clock.
   final computedWall = WorkspaceTime.wall(kpi.computedAt);
   final computed =
-      '${DateFormat.yMd(locale).format(computedWall)}, '
+      '${DateFormat.yMMMd(locale).format(computedWall)}, '
       '${format.wallTime(computedWall)}';
   return <String>[
     l10n.capacityKpiDefinition,

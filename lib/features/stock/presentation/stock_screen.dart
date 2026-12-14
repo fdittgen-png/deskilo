@@ -233,7 +233,7 @@ class _MovementsList extends ConsumerWidget {
     final addresses = stockPlaceWords(ref, l10n, workspaceId);
     final walk = ref.watch(provider);
     final fmt = appFormatOf(context);
-    final day = fmt.dates(DateShape.numeric);
+    final day = fmt.dates(DateShape.date);
     String route(StockMovementRow m) =>
         '${addresses[m.fromLocationId] ?? m.fromLocationCode} → ${stockMovementTo(l10n, m, addresses)}';
     String when(StockMovementRow m) => day.format(stockDayOf(ref, m.occurredAt));

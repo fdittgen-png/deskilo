@@ -3621,6 +3621,61 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String biCountBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reservas',
+      one: '$count reserva',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountCreditNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count abonos',
+      one: '$count abono',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountCustomers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clientes',
+      one: '$count cliente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count facturas',
+      one: '$count factura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count salas',
+      one: '$count sala',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get biCoverageConfirmedValues => 'solo valores confirmados';
 
   @override
@@ -3678,7 +3733,7 @@ class AppLocalizationsEs extends AppLocalizations {
     String topNet,
     String net,
   ) {
-    return 'Los $top mayores de $customers clientes: $topNet de $net facturados sin IVA';
+    return 'Los $top mayores de $customers: $topNet de $net facturados sin IVA';
   }
 
   @override
@@ -3705,7 +3760,7 @@ class AppLocalizationsEs extends AppLocalizations {
     String writtenOff,
     String offs,
   ) {
-    return '$credited en $notes abonos, $writtenOff dados de baja en $offs facturas';
+    return '$credited en $notes, $writtenOff dados de baja en $offs';
   }
 
   @override
@@ -5019,7 +5074,7 @@ class AppLocalizationsEs extends AppLocalizations {
     String uses,
     String rooms,
   ) {
-    return '$charges cobrados por $uses reservas, las salas cuestan $cost ($rooms salas)';
+    return '$charges cobrados por $uses, las salas cuestan $cost ($rooms)';
   }
 
   @override
@@ -5033,7 +5088,7 @@ class AppLocalizationsEs extends AppLocalizations {
     String cost,
     String uses,
   ) {
-    return '$room: cobrado $charges, coste $cost, $uses reservas';
+    return '$room: cobrado $charges, coste $cost, $uses';
   }
 
   @override
@@ -11384,6 +11439,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get documentLanguageTitle => 'Idioma de cartas y notificaciones';
+
+  @override
+  String documentLineIncomplete(String number) {
+    return 'la línea $number no está completa';
+  }
 
   @override
   String get documentTermsCustomer => 'Condiciones del cliente';
@@ -32876,6 +32936,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseApprovalChanged => 'Cambiado entretanto, no enviado';
 
   @override
+  String get purchaseApprovalEvidenceOnPurchasesPage =>
+      'Los justificantes y la factura del proveedor de esta compra están en la página de compras.';
+
+  @override
   String get purchaseApprovalEvidenceUnavailable =>
       'Los justificantes no están disponibles en esta vista. Para revisarlos, contacte con una persona autorizada a acceder a los detalles de la compra.';
 
@@ -33411,6 +33475,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get purchaseSettlementNothingOwed => 'Nada adeudado';
 
   @override
+  String get purchaseSettlementOnceApproved => 'Se deberá una vez aprobado';
+
+  @override
   String get purchaseSettlementPartly => 'Saldado en parte';
 
   @override
@@ -33466,6 +33533,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchasesClaimsTitle => 'Reembolso';
+
+  @override
+  String get purchasesClaimsTitleMixed => 'Lo que se debe';
+
+  @override
+  String get purchasesClaimsTitleSupplier => 'Pagos al proveedor';
 
   @override
   String get purchasesCreditApplied =>

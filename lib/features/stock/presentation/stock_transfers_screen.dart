@@ -108,7 +108,7 @@ class _OnTheWay extends ConsumerWidget {
     final l10n = context.l10n;
     final transfers = ref.watch(openTransfersProvider(workspaceId));
     final addresses = ref.watch(stockAddressesProvider(workspaceId));
-    final dates = appFormatOf(context).dates(DateShape.numeric);
+    final dates = appFormatOf(context).dates(DateShape.date);
     String route(StockTransfer t) => l10n.stockTransferRoute(addresses[t.fromLocationId] ?? t.fromCode, addresses[t.toLocationId] ?? t.toCode);
     Future<void> receive(StockTransfer t) => _receive(context, ref, workspaceId, t);
     return StockRead<List<StockTransfer>>(

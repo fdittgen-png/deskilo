@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/collation.dart';
@@ -215,7 +214,7 @@ class SeatListView extends ConsumerWidget {
       l10n.listWholeReservable,
       if (tables > 0) l10n.listCoversTables(tables),
       if (seats > 0) l10n.listCoversSeats(seats),
-      if (priceCents > 0) '${centsToMajor(priceCents)} $currency',
+      if (priceCents > 0) appFormatOf(context).moneyIn(currency).formatMinor(priceCents), // #5002
     ].join(' · ');
   }
 

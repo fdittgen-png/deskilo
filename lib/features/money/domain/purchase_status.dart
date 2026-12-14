@@ -25,8 +25,11 @@ enum PurchaseApproval {
 
 /// What became of what it made the space owe.
 enum PurchaseSettlement {
-  /// Not approved yet, or nobody is owed anything (the space paid at once).
+  /// Nobody is owed anything: the space paid at once, or the document was rejected or cancelled.
   nothingOwed,
+
+  /// #5002 -- a draft or a document waiting for its decision: what it lists is owed once it is approved.
+  owedOnceApproved,
   unpaid,
   partlySettled,
   settled,
@@ -71,7 +74,9 @@ PurchaseStatus purchaseStatusOf(PurchaseDetail detail) {
   // A state this app does not know is not read as "not approved": what it
   // owes is what the server listed.
   final settlement =
-      (approval != PurchaseApproval.approved &&
+      total > 0 && (approval == PurchaseApproval.draft || approval == PurchaseApproval.waiting)
+      ? PurchaseSettlement.owedOnceApproved
+      : (approval != PurchaseApproval.approved &&
               approval != PurchaseApproval.unknown) ||
           total == 0
       ? PurchaseSettlement.nothingOwed
