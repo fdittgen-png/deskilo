@@ -44,8 +44,9 @@ class SessionBookingCommands {
 
   final SessionBookingPort _port;
 
-  /// #3637 -- where appointments are booked; null where nothing books them.
-  final AppointmentPort? _appointments;
+  /// #3637 -- where appointments are booked, read when one is (a page of classes alone never builds it); null where
+  /// nothing books them.
+  final AppointmentPort Function()? _appointments;
   final String Function() _newId;
   final bool Function(Object) _isLost;
 
@@ -71,7 +72,7 @@ class SessionBookingCommands {
     required DateTime startsAt,
     required String memberId,
   }) {
-    final port = _appointments ?? (throw StateError('no appointment port'));
+    final port = (_appointments ?? (throw StateError('no appointment port')))();
     return _run(
       'appointment:$serviceId:${practitionerId ?? ''}:${startsAt.toUtc().toIso8601String()}:$memberId',
       (id) async => (await port.book(

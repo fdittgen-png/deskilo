@@ -65,7 +65,7 @@ void main() {
       ));
     book = DemoSessionBooking(() => now);
     port = _Dropping(DemoAppointments(money, book));
-    commands = SessionBookingCommands(book, appointments: port, newId: () => 'req-${++n}', isLost: (e) => e is _Lost);
+    commands = SessionBookingCommands(book, appointments: () => port, newId: () => 'req-${++n}', isLost: (e) => e is _Lost);
   });
 
   final ten = demoAt(2026, 12, 15, 10);

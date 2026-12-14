@@ -20,7 +20,7 @@ final sessionBookingPortProvider = Provider<SessionBookingPort>(
 
 /// The commands of the booking page: one per port, so a lost answer is recovered with the same request id.
 final sessionBookingCommandsProvider = Provider<SessionBookingCommands>(
-  (ref) => SessionBookingCommands(ref.watch(sessionBookingPortProvider), appointments: ref.watch(appointmentPortProvider)),
+  (ref) => SessionBookingCommands(ref.watch(sessionBookingPortProvider), appointments: () => ref.read(appointmentPortProvider)),
 );
 
 /// #3637 -- where appointments are read and booked. The Demo overrides it.
