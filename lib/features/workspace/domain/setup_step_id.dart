@@ -47,6 +47,8 @@ enum SetupStepId {
   sharedRoles('shared_roles'),
   sharedRoom('shared_room'),
   spaceRental('space_rental'),
+  // #4182 — the client records
+  clientRecords('client_records'),
 
   /// A step this app does not know.
   unknown('');

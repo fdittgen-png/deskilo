@@ -106,6 +106,10 @@ String _laterLabel(AppLocalizations l10n, WorkspacePermission permission) =>
           l10n.permApproveCounterDiscounts,
         WorkspacePermission.viewRoster => l10n.permViewRoster,
         WorkspacePermission.checkInSessions => l10n.permCheckInSessions,
+        WorkspacePermission.readClientRecords => l10n.permReadClientRecords,
+        WorkspacePermission.writeClientRecords => l10n.permWriteClientRecords,
+        WorkspacePermission.recordClientConsent => l10n.permRecordClientConsent,
+        WorkspacePermission.administerClientRecords => l10n.permAdministerClientRecords,
         _ => permission.name,
       };
 
@@ -158,6 +162,10 @@ final Map<WorkspacePermission, String Function(AppLocalizations)> _allows = {
   WorkspacePermission.approveCounterDiscounts: (l10n) => l10n.permAllowsApproveCounterDiscounts,
   WorkspacePermission.viewRoster: (l10n) => l10n.permAllowsViewRoster,
   WorkspacePermission.checkInSessions: (l10n) => l10n.permAllowsCheckInSessions,
+  WorkspacePermission.readClientRecords: (l10n) => l10n.permAllowsReadClientRecords,
+  WorkspacePermission.writeClientRecords: (l10n) => l10n.permAllowsWriteClientRecords,
+  WorkspacePermission.recordClientConsent: (l10n) => l10n.permAllowsRecordClientConsent,
+  WorkspacePermission.administerClientRecords: (l10n) => l10n.permAllowsAdministerClientRecords,
 };
 
 /// The line of what [permission] allows.

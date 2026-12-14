@@ -23,9 +23,10 @@ void main() {
   // 41→42 (2026-11-25): #4476 overrideTillPrice — a till price other than the item's, with a reason.
   // 42→43 (2026-12-01): #4575 approveCounterDiscounts — a discount above the limit approved at the till.
   // 43→45 (2026-12-06): #3635 viewRoster and checkInSessions — a session's roster and its check-in.
-  test('the catalog carries 45 permissions, wire names equal to Dart names',
+  // 45→49 (2026-12-14): #4182 the client records — read, write, consent and administer, none an admin default.
+  test('the catalog carries 49 permissions, wire names equal to Dart names',
       () {
-    expect(WorkspacePermission.values, hasLength(45));
+    expect(WorkspacePermission.values, hasLength(49));
     for (final p in WorkspacePermission.values) {
       expect(p.wireName, p.name);
     }

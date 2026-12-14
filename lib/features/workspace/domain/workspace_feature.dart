@@ -465,14 +465,15 @@ enum WorkspaceFeature {
   performanceTraces,
   availabilitySearch,
   sessionNotices,
-  sessionAppointments;
+  sessionAppointments,
+  clientRecords;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;
 }
 
 /// The declarative feature registry, in DISPLAY order: children follow their parent.
-const Map<WorkspaceFeature, FeatureManifestEntry> featureManifest = {...earlyFeatureManifest, ...midFeatureManifest, ...lateFeatureManifest, ...stockFeatureManifest, ...organisationFeatureManifest, ...shellFeatureManifest};
+const Map<WorkspaceFeature, FeatureManifestEntry> featureManifest = {...earlyFeatureManifest, ...midFeatureManifest, ...lateFeatureManifest, ...stockFeatureManifest, ...organisationFeatureManifest, ...shellFeatureManifest, ...recordsFeatureManifest};
 
 /// #2566 — a flag nobody has chosen is what a NEW workspace stores for it: a core flag follows `defaultOn`, a platform flag is off. SQL twin: `feature_raw`.
 bool _unchosenFeatureIsOn(FeatureManifestEntry entry) =>

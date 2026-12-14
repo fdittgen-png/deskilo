@@ -2987,6 +2987,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
       note: 'Whether the commissioning of the tills only warns (warn: a till not commissioned keeps opening and selling, says so, and each session and receipt records it) or is enforced (enforce: it opens and sells only commissioned, and a German till stops new sales past the TSE outage cutoff). Only the owner switches it, with the evidence or an exemption in place at that moment.',
     ),
   ),
+  (
+    since: 'client_records',
+    row: (
+      key: 'client_records.access_window_months',
+      type: 'int',
+      defaultValue: 12,
+      min: 0,
+      max: 120,
+      unit: 'months',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'administerClientRecords',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'client records (#4182)',
+      note: 'For how many months after their last appointment with a customer a practitioner still reads the customer\'s client record. 0: only while an appointment is to come. Outside it, only an assignment by the record administrator opens the record.',
+    ),
+  ),
 ];
 
 /// #4514 -- a setting a later migration removed: its row stays above for the block of the migration that created it,
