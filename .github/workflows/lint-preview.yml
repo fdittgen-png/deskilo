@@ -22,7 +22,7 @@ on:
 
 concurrency:
   group: lint-preview-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false   # a dispatched run is started on purpose and is never cancelled (#3750)
 
 permissions:
   contents: read
