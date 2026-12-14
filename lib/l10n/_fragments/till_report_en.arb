@@ -51,6 +51,10 @@
   "@reportFieldMeaningReceiptCustomer": {
     "description": "#4583 report guide: meaning of receipt_customer"
   },
+  "reportFieldMeaningReceiptSeller": "Who made the sale, with its word",
+  "@reportFieldMeaningReceiptSeller": {
+    "description": "#4873 report guide: meaning of receipt_seller"
+  },
   "reportFieldMeaningReceiptTaxSplit": "The tax by VAT rate: each rate with its tax, when the receipt holds more than one",
   "@reportFieldMeaningReceiptTaxSplit": {
     "description": "#4373 report guide: meaning of receipt_tax_split"

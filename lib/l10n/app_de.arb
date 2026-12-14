@@ -20412,6 +20412,7 @@
     "description": "#4481 report guide: meaning of receipt_footer"
   },
   "reportFieldMeaningReceiptNote": "Die Notiz des Kunden zum Verkauf",
+  "reportFieldMeaningReceiptSeller": "Wer verkauft hat, mit der Bezeichnung",
   "reportFieldMeaningReceiptTax": "Die im Gesamtbetrag eines Kassenbelegs enthaltene Steuer",
   "@reportFieldMeaningReceiptTax": {
     "description": "#4481 report guide: meaning of receipt_tax"
@@ -29096,6 +29097,7 @@
   "tillReceiptNumber": "Beleg {number}",
   "tillReceiptPaidLine": "{tender}: {amount}",
   "tillReceiptPrintNote": "Mit der App ist kein Belegdrucker verbunden: Drucken Sie über das Teilen-Menü.",
+  "tillReceiptSeller": "Bedient von: {name}",
   "tillReceiptShare": "Beleg teilen",
   "tillReceiptShow": "Beleg anzeigen",
   "tillReceiptTax": "davon Steuer",

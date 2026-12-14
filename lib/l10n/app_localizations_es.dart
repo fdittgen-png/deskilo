@@ -36200,6 +36200,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportFieldMeaningReceiptNote => 'La nota del cliente de la venta';
 
   @override
+  String get reportFieldMeaningReceiptSeller =>
+      'Quién hizo la venta, con su rótulo';
+
+  @override
   String get reportFieldMeaningReceiptTax =>
       'El impuesto incluido en el total de un documento de caja';
 
@@ -51131,6 +51135,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tillReceiptPrintNote =>
       'No hay ninguna impresora de tickets conectada a la aplicación: imprima desde el menú de compartir.';
+
+  @override
+  String tillReceiptSeller(String name) {
+    return 'Atendido por: $name';
+  }
 
   @override
   String get tillReceiptShare => 'Compartir el ticket';

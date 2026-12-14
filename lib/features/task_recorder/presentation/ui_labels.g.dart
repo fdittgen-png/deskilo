@@ -6076,6 +6076,7 @@ Map<String, _Getter> _part11() => {
   'repartitionStatusPending': (l) => l.repartitionStatusPending,
   'reportFieldGroupVat': (l) => l.reportFieldGroupVat,
   'reportFieldMeaningReceiptFooter': (l) => l.reportFieldMeaningReceiptFooter,
+  'reportFieldMeaningReceiptSeller': (l) => l.reportFieldMeaningReceiptSeller,
   'reportFieldMeaningVat': (l) => l.reportFieldMeaningVat,
   'reportFieldMeaningVatTotal': (l) => l.reportFieldMeaningVatTotal,
   'reportLayoutActive': (l) => l.reportLayoutActive,

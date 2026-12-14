@@ -57228,6 +57228,12 @@ abstract class AppLocalizations {
   /// **'The customer\'s note the sale was made with'**
   String get reportFieldMeaningReceiptNote;
 
+  /// #4873 report guide: meaning of receipt_seller
+  ///
+  /// In en, this message translates to:
+  /// **'Who made the sale, with its word'**
+  String get reportFieldMeaningReceiptSeller;
+
   /// #4481 report guide: meaning of receipt_tax
   ///
   /// In en, this message translates to:
@@ -80931,6 +80937,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No receipt printer is connected to the app: print from the share sheet.'**
   String get tillReceiptPrintNote;
+
+  /// #4873 the receipt names who made the sale
+  ///
+  /// In en, this message translates to:
+  /// **'Served by: {name}'**
+  String tillReceiptSeller(String name);
 
   /// #4184 the counter receipt document
   ///
