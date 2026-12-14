@@ -30,13 +30,16 @@ BankStatement parseBankFile(
       detail: '${bytes.length} bytes',
     );
   }
-  final text = bankText(
-    bytes,
-    latin1Fallback:
-        format == BankFileFormat.coda ||
-        format == BankFileFormat.mt940 ||
-        format == BankFileFormat.csv,
-  );
+  // #5067 -- an OFX is read by the charset it declares
+  final text = format == BankFileFormat.ofx
+      ? ofxText(bytes)
+      : bankText(
+          bytes,
+          latin1Fallback:
+              format == BankFileFormat.coda ||
+              format == BankFileFormat.mt940 ||
+              format == BankFileFormat.csv,
+        );
   final statement = switch (format) {
     BankFileFormat.camt053 ||
     BankFileFormat.camt054 => readCamt(_xmlOf(text), format),

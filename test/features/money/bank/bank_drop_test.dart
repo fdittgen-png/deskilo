@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3623 — a bank file dropped onto the statements sheet takes the SAME path
-// as a picked one: the format dialog, the import, the same refusals. A
+// as a picked one: the preview (#5067), the import, the same refusals. A
 // wrong kind and an oversized file are refused in words, nothing imported.
 import 'dart:io';
 import 'dart:typed_data';
@@ -83,13 +83,14 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('a dropped bank file goes through the format dialog and is '
+  testWidgets('a dropped bank file goes through its preview and is '
       'imported like a picked one', (tester) async {
     await pump(tester);
     drop.drop(DroppedItems([_dropped('notification.xml')]));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('bank-format-group')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('bank-format-read')));
+    // #5067 -- a recognised file goes straight to its preview, no format to choose
+    expect(find.byKey(const ValueKey('bank-format-group')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('bank-preview-import')));
     await tester.pumpAndSettle();
     expect(
       find.text('Imported: 3 new entries, 0 already known, 0 to review.'),

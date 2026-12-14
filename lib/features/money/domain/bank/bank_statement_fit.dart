@@ -18,6 +18,7 @@ BankStatement fitBankStatement(BankStatement s) {
     statementId: _cut(s.statementId, BankColumnWidths.statementRef),
     openingCents: s.openingCents,
     closingCents: s.closingCents,
+    derivedOpeningCents: s.derivedOpeningCents,
     lines: [
       for (final l in s.lines)
         if (l.transactionId.length > BankColumnWidths.transactionId)
@@ -42,6 +43,7 @@ BankStatement fitBankStatement(BankStatement s) {
                 ? ''
                 : l.endToEndId,
             remittance: _cut(l.remittance, BankColumnWidths.remittance),
+            kind: l.kind,
           ),
     ],
   );
