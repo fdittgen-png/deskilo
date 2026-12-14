@@ -66,6 +66,9 @@ enum KnownRefusal {
   counterCorrectionBeyond,
   counterChanged,
 
+  /// #4931 -- DKL03: what was recorded is kept as it is (a German sale the TSE signed or is finishing).
+  counterKept,
+
   /// #4185 (0894, 0895) -- DKL07: goods cannot be sold or taken back here (the goods ledger is off, or there is no place to
   /// take them from or put them back); DKL11: a card authorization is open, unknown or already settled.
   counterGoods,
@@ -154,6 +157,8 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dkl08: KnownRefusal.counterCorrectionBeyond,
   DkCode.dkl07: KnownRefusal.counterGoods,
   DkCode.dkl10: KnownRefusal.counterChanged,
+  // #4931 -- kept as recorded: a sale the TSE signed or is finishing, a finalized receipt (0893, 0977)
+  DkCode.dkl03: KnownRefusal.counterKept,
   DkCode.dkl11: KnownRefusal.counterTenderState,
   DkCode.dkl12: KnownRefusal.counterTill,
   DkCode.dkl13: KnownRefusal.counterCashEntry,
@@ -240,6 +245,7 @@ String? _counterRefusalText(AppLocalizations l10n, KnownRefusal refusal) => swit
       KnownRefusal.counterTenders => l10n.refusalCounterTenders,
       KnownRefusal.counterCorrectionBeyond => l10n.refusalCounterCorrectionBeyond,
       KnownRefusal.counterChanged => l10n.refusalCounterChanged,
+      KnownRefusal.counterKept => l10n.refusalCounterKept,
       KnownRefusal.counterGoods => l10n.refusalCounterGoods,
       KnownRefusal.counterTenderState => l10n.refusalCounterTenderState,
       KnownRefusal.counterTill => l10n.refusalCounterTill,

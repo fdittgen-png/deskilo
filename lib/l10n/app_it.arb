@@ -19389,6 +19389,7 @@
   "refusalCounterInvoiceCurrency": "Questa fattura è in un'altra valuta rispetto alla cassa. Non è stato incassato nulla.",
   "refusalCounterInvoiceNothingDue": "Su questa fattura non è più dovuto nulla. Non è stato incassato nulla.",
   "refusalCounterInvoiceOther": "Questa fattura non è di questa attività. Non è stato incassato nulla.",
+  "refusalCounterKept": "Questo resta come è stato registrato e ora non può essere modificato.",
   "refusalCounterNotOpen": "Questo scontrino non è più una bozza aperta, oppure per la stessa vendita ne è già stato emesso uno.",
   "refusalCounterOfflineConflict": "Una vendita inviata dalla cassa con questo numero è già stata ricevuta con un altro contenuto. Non è stato registrato nulla di nuovo; consultate l'elenco delle vendite offline.",
   "@refusalCounterOfflineConflict": {
@@ -22924,6 +22925,10 @@
   "settingHintCounterCustomerlessSales": "Consentite: si può vendere senza indicare un cliente. Rifiutate: ogni vendita ne indica uno. Una vendita senza cliente non crea mai un account, un socio o un abbonamento.",
   "settingHintCounterDocumentChannel": "Condiviso (messaggio o posta), stampato o entrambi. Lo scontrino è lo stesso documento immutabile in ogni caso.",
   "settingHintCounterFiscalObligation": "Ciò che dichiara sulle regole fiscali di una vendita al banco: nessuna significa che al Suo esercizio non si applica alcun obbligo fiscale di registratore (una Sua dichiarazione, annotata su ogni scontrino); registratore richiesto significa che si applica. Lo scontrino è emesso solo dove l'operazione del Suo paese è supportata nel caso dichiarato.",
+  "settingHintCounterFiscalYearStartMonth": "Il giornale di cassa chiude un esercizio di dodici mesi dal primo giorno di questo mese (1 = gennaio), chiamato con l'anno in cui inizia. Una modifica vale dal prossimo esercizio non ancora chiuso: un esercizio che si sovrappone a uno già chiuso viene rifiutato.",
+  "@settingHintCounterFiscalYearStartMonth": {
+    "description": "#4929 the setting: the month the fiscal year starts in"
+  },
   "settingHintCounterLayoutCashierReorder": "Un cassiere può riordinare i tasti di una cassa sul proprio dispositivo senza cambiare il layout pubblicato.",
   "settingHintCounterLayoutMaxCells": "Il numero massimo di celle di un layout di cassa, su tutte le pagine e dimensioni. Un layout più grande viene rifiutato al salvataggio.",
   "settingHintCounterMaxDiscount": "Lo sconto massimo, in percentuale, che un cassiere può applicare a una riga di cassa. 0 significa nessuno sconto alla cassa.",
@@ -23260,6 +23265,10 @@
   "settingLabelCounterCustomerlessSales": "Vendite senza cliente indicato",
   "settingLabelCounterDocumentChannel": "Come lo scontrino lascia il banco",
   "settingLabelCounterFiscalObligation": "Regole fiscali delle vendite al banco",
+  "settingLabelCounterFiscalYearStartMonth": "Mese di inizio dell'esercizio",
+  "@settingLabelCounterFiscalYearStartMonth": {
+    "description": "#4929 the setting: the month the fiscal year starts in"
+  },
   "settingLabelCounterLayoutCashierReorder": "I cassieri riordinano i tasti",
   "settingLabelCounterLayoutMaxCells": "Dimensione del layout di cassa",
   "settingLabelCounterMaxDiscount": "Sconto massimo alla cassa",
@@ -28754,9 +28763,60 @@
   "@tillJournalClosesTitle": {
     "description": "#4371 the till journal screen"
   },
+  "tillJournalDayOpen": "{sessions, plural, one{Una sessione di cassa di questo mese è ancora aperta o non ancora in una chiusura giornaliera. Chiudetela, poi la sua giornata.} other{{sessions} sessioni di cassa di questo mese sono ancora aperte o non ancora in una chiusura giornaliera. Chiudetele, poi le loro giornate.}}",
+  "@tillJournalDayOpen": {
+    "description": "#4929 a month that cannot be closed yet",
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalEvidenceFails": "Non è una prova fiscale: {reason}",
+  "@tillJournalEvidenceFails": {
+    "description": "#4930 the till journal screen: the fiscal evidence verdict of a kept archive, with the reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalEvidenceHolds": "Prova fiscale: completa. La chiusura è firmata e dichiara esattamente questo periodo, le sue registrazioni e i suoi totali, e ogni registrazione è firmata con una chiave che l'azienda pubblica.",
+  "@tillJournalEvidenceHolds": {
+    "description": "#4930 the till journal screen: the fiscal evidence verdict of a kept archive"
+  },
+  "tillJournalEvidenceKeys": "una firma non regge con le chiavi che l'azienda pubblica.",
+  "@tillJournalEvidenceKeys": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceMismatch": "le registrazioni o i totali non sono il periodo che dichiara la chiusura firmata.",
+  "@tillJournalEvidenceMismatch": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceNoBounds": "la chiusura non dichiara i limiti del suo periodo (una chiusura fatta prima che fossero dichiarati).",
+  "@tillJournalEvidenceNoBounds": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceStructure": "l'archivio stesso non regge.",
+  "@tillJournalEvidenceStructure": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceUnsigned": "una registrazione o la chiusura attende ancora la sua firma.",
+  "@tillJournalEvidenceUnsigned": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
   "tillJournalKept": "Il giornale di cassa resta com'è stato scritto: nulla viene modificato o cancellato.",
   "@tillJournalKept": {
     "description": "#4371 the French till journal"
+  },
+  "tillJournalMonthsOpen": "{months, plural, one{Un mese di questo esercizio non è ancora chiuso. Chiudete prima ogni mese.} other{{months} mesi di questo esercizio non sono ancora chiusi. Chiudete prima ogni mese.}}",
+  "@tillJournalMonthsOpen": {
+    "description": "#4929 a fiscal year that cannot be closed yet",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
   },
   "tillJournalNoClose": "Nessun mese né anno è ancora chiuso.",
   "@tillJournalNoClose": {
@@ -28794,6 +28854,10 @@
   "tillJournalWaitsSignature": "Attende la firma",
   "@tillJournalWaitsSignature": {
     "description": "#4371 the till journal screen"
+  },
+  "tillJournalYearOverlap": "Questo esercizio si sovrapporrebbe a uno già chiuso. Un nuovo inizio dell'esercizio vale dal prossimo esercizio non ancora chiuso.",
+  "@tillJournalYearOverlap": {
+    "description": "#4929 a fiscal year that overlaps one already closed"
   },
   "tillKeyInStock": "{quantity} in giacenza",
   "tillKeyPrice": "{amount} per {unit}",
