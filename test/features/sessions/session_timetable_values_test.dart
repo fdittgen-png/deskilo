@@ -54,7 +54,7 @@ Future<(InMemorySessionTimetable, String, String)> _pump(WidgetTester tester) as
   final resources = InMemorySessionResources(
     offered: (_, _) async => true,
     rooms: {
-      'ws-1': const [SessionRoom(id: 'room-1', name: 'Studio 1', capacity: 14), SessionRoom(id: 'cabin', name: 'Cabin', capacity: 1)],
+      'ws-1': const [SessionRoom(id: 'room-1', name: 'Studio 1', capacity: 14), SessionRoom(id: 'cabin', name: 'Cabin')],
     },
     practitioners: {
       'ws-1': [
