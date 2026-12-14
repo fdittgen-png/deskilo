@@ -95,6 +95,7 @@ on conflict (key) do nothing;
 -- END GENERATED SEED
 
 -- ── 2. the retention policy and the hold, ready for the client records ──────────────────────────────────────────────
+-- audience: all row readers (the policy's terms, read with the policy by whoever reads the policies)
 alter table public.retention_policies
   add column version integer not null default 1 check (version >= 1),
   add column effective_from date,
@@ -215,6 +216,7 @@ select public.ensure_system_columns('client_record_reads');
 create index client_record_reads_member on public.client_record_reads (workspace_id, member_id, read_at);
 
 -- a hold of the client-record class: every record of the business, or one
+-- audience: all row readers (which record a hold names, read with the hold)
 alter table public.retention_holds
   add column client_record_id uuid references public.client_records (id) on delete set null,
   add constraint retention_holds_client_record check (client_record_id is null or doc_class = 'client_record');
@@ -269,6 +271,14 @@ create trigger client_record_assignments_rules before update or delete on public
 create trigger client_record_reads_rules before update or delete on public.client_record_reads
   for each row execute function public.client_record_rules();
 
+-- The customer a client-record command is about: their member row of this business (a billing-only customer included),
+-- answered as its id and business only, or no row. Every client-record function asks this one question.
+create or replace function public.client_record_customer(p_workspace_id uuid, p_member_id uuid)
+returns table (id uuid, workspace_id uuid) language sql stable security definer set search_path = public as $fn$
+  select c.id, c.workspace_id from public.members c where c.workspace_id = p_workspace_id and c.id = p_member_id
+$fn$;
+revoke execute on function public.client_record_customer(uuid, uuid) from public, anon, authenticated;
+
 -- ── 5. the access rule: one function, every read and every write ────────────────────────────────────────────────────
 -- The path by which the signed-in person reaches the customer [p_member_id]'s client record for a note of [p_category]
 -- written by [p_author_member_id] (null: any note, or a new one), or null when the page is closed to them.
@@ -285,7 +295,7 @@ begin
   select m.id into v_me from public.members m
    where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
   if v_me is null
-     or not exists (select 1 from public.members c where c.workspace_id = p_workspace_id and c.id = p_member_id) then
+     or not exists (select 1 from public.client_record_customer(p_workspace_id, p_member_id)) then
     return null;
   end if;
   if public.has_permission(p_workspace_id, 'administerClientRecords') then
@@ -421,7 +431,7 @@ declare
   v_list jsonb;
 begin
   if public.mcp_is_delegated() or v_me is null or not public.feature_effective(p_workspace_id, 'clientRecords')
-     or not exists (select 1 from public.members c where c.workspace_id = p_workspace_id and c.id = p_member_id) then
+     or not exists (select 1 from public.client_record_customer(p_workspace_id, p_member_id)) then
     perform public.client_record_closed();
   end if;
   v_path := case when v_me = p_member_id then 'subject'
@@ -659,7 +669,7 @@ declare
   v_id uuid;
 begin
   if public.mcp_is_delegated() or v_me is null or not public.feature_effective(p_workspace_id, 'clientRecords')
-     or not exists (select 1 from public.members c where c.workspace_id = p_workspace_id and c.id = p_member_id) then
+     or not exists (select 1 from public.client_record_customer(p_workspace_id, p_member_id)) then
     perform public.client_record_closed();
   end if;
   if v_me = p_member_id then
@@ -726,7 +736,7 @@ begin
   if v_done is not null then
     return v_done || jsonb_build_object('replayed', true);
   end if;
-  if not exists (select 1 from public.members c where c.workspace_id = p_workspace_id and c.id = p_member_id)
+  if not exists (select 1 from public.client_record_customer(p_workspace_id, p_member_id))
      or not exists (select 1 from public.members a where a.workspace_id = p_workspace_id and a.id = p_assignee_member_id
                                                       and a.status = 'active' and a.user_id is not null) then
     raise exception 'an assignment names a customer and an active member of the business' using errcode = 'DKO01',
@@ -865,6 +875,34 @@ end;
 $fn$;
 revoke execute on function public.client_record_hold_release_v1(uuid, uuid, uuid, text) from public, anon;
 grant execute on function public.client_record_hold_release_v1(uuid, uuid, uuid, text) to authenticated;
+
+-- the builtin association template names every feature, clientRecords among them (dart run tool/build_builtin_templates.dart)
+insert into public.workspace_templates
+  (key, name, description, sort_order, visibility, schema_version, template_version,
+   tags, entities, configuration, floor_plan)
+values (
+  'association_fr',
+  'Association de coworking (France)',
+  'Pour une association de coworking en France : demi-journées de 7 h à 13 h et de 13 h à 19 h du lundi au vendredi, jours fériés de l''année et de la suivante, cotisations à 50 % et 100 %, deux carnets prépayés pour qui ne cotise pas, les rôles du bureau, un calendrier où se prennent les validations, les mots de l''association, et deux étages prêts à réserver.',
+  1,
+  'builtin',
+  1,
+  1,
+  array['association', 'coworking', 'france'],
+  array['identity', 'tariffs', 'credit_products', 'floor_plan', 'booking_rules', 'closure_days', 'lexicon', 'workspace_roles', 'features'],
+  $cfg${"workspace":{"default_locale":"fr","vat_regime":"not_subject","booking_rules":{"granularity":"half_day","open_weekdays":[1,2,3,4,5],"work_start_minutes":420,"half_boundary_minutes":780,"work_end_minutes":1140,"max_series_days":180,"advance_horizon_days":90,"max_duration_minutes":1440,"min_duration_minutes":30},"subscription_levels":{"allow_custom":false,"extra_levels":[],"enabled_presets":[50,100]},"feature_flags":{"accessorySupplements":false,"accountingBook":false,"accountingConnectors":false,"accountingExportProfiles":false,"accountingPeriods":false,"adminInvoicing":false,"adminLevelAssign":false,"adminSeatBlocking":false,"assetRegister":false,"autoCheckInOut":false,"availabilitySearch":false,"badgeSignIn":false,"bankImport":false,"biReportDesigner":false,"billingCustomers":false,"bookForOthers":true,"bookingGate":true,"bookingPolicies":true,"businessesSummary":true,"calendarFileExport":true,"calendarHub":true,"calendarTab":true,"calendarValidations":true,"calendarViews":true,"capacityKpi":false,"captureProtection":true,"carnets":true,"clientRecords":false,"coOwner":false,"configurableSettings":false,"configurationTransfer":false,"counterCashReasons":false,"counterEmbeddedTerminal":false,"counterIscaFr":false,"counterOfflineCash":false,"counterReceiptPrinter":false,"counterReceipts":false,"counterStockOnKeys":false,"counterTagSales":false,"counterTillLayout":false,"counterTillSessions":false,"counterTseDe":false,"customFields":false,"customRoles":true,"customerQuotes":false,"dataAccessLog":false,"dataExport":true,"dataReport":true,"decisionSurface":false,"deletionRequests":true,"demoMode":false,"deployments":false,"documents":true,"dunning":false,"einvoiceCustomerDelivery":false,"environmentPairs":false,"eventsTab":false,"expenseCategories":false,"expenseRepartition":false,"expenseRepartitionWizard":false,"externalRooms":false,"financeFaces":true,"foreignCurrencyPurchases":false,"formHelpHints":true,"goodsDelivery":false,"guestParticipation":false,"guestPasses":false,"holidayImport":false,"inputVat":false,"instanceWizard":false,"invoiceAddressWindow":false,"invoiceCreditNotes":false,"invoiceEmail":false,"invoiceJourney":false,"invoicePdfTemplate":false,"invoiceSettlement":false,"invoicing":true,"invoicingWizard":false,"kioskEnrolment":false,"kioskMemberPhotos":false,"kioskMode":false,"letterStandard":false,"levelBooking":false,"mainActivitiesOrder":false,"managedProfileAccess":false,"managedProfiles":false,"mcpAccess":false,"meetingRooms":false,"memberAccountMenu":false,"memberDataExport":true,"memberEnvironments":false,"memberGettingStarted":true,"memberNotifications":true,"memberOrigin":false,"memberPage":false,"memberPaymentTerms":false,"memberReports":false,"membersDirectory":false,"messageForwarding":true,"messageGestures":true,"messageMentions":true,"messagesHub":true,"moneyTab":true,"mtdSubmission":false,"multiSite":false,"navigationStyle":true,"nfcBadges":false,"nfcSeatTags":false,"notificationGrouping":false,"numberSequences":false,"onlinePayments":false,"organisation":true,"parking":false,"paymentReminders":false,"paymentTermProfiles":false,"pdfExport":true,"performanceTraces":false,"personalInfo":true,"personalShell":false,"placeBooking":true,"placeFeedback":true,"planDecor":true,"planMemberPhotos":false,"planObjectDelete":true,"premisesLease":false,"priceNegotiations":false,"privacyRecords":false,"promotions":false,"publicHolidays":false,"publicListings":false,"purchaseAnalytics":false,"purchaseOrders":false,"purchases":false,"pushNotifications":true,"qrBadges":false,"quickSearch":true,"recapitulativeStatement":false,"recordingPrivacy":false,"regionalFormats":true,"reminderEmail":false,"reportDesignExchange":false,"reportDesigner":false,"reportLayouts":false,"reportTexts":false,"richMessageRefs":true,"roleAssignment":true,"roleManagement":true,"salesOrders":false,"salesTax":false,"scheduledExpenses":false,"seatDayTimeline":true,"seriesBooking":true,"serviceCategories":false,"serviceFulfilment":false,"services":true,"sessionAppointments":false,"sessionNotices":false,"sessionPasses":false,"sessions":false,"settlementFold":false,"setupGuide":true,"singleRoomLevelNames":true,"spaceInquiries":true,"spaceQrCodes":true,"spaceRental":false,"standaloneInvoicing":false,"stockCountReasons":false,"stockCounts":false,"stockCycleCounts":false,"stockExpiryReport":false,"stockHandlingUnits":false,"stockItemGroups":false,"stockLabels":false,"stockLots":false,"stockManagement":false,"stockReceiving":false,"stockReorder":false,"stockReturns":false,"stockScanning":false,"stockTagReads":false,"stockTags":false,"stockTakeOut":false,"subscriptionInvoices":false,"supplierContacts":false,"supplyClassification":false,"supplyExpenses":false,"taskRecorder":false,"tillCategories":false,"uiAnimations":true,"uniqueMonograms":true,"unitsOfMeasure":false,"usageInvoices":false,"usageRecords":false,"usageReport":false,"useCatalogue":false,"validationChain":false,"validationScopes":false,"vatCounterparty":false,"vatDeclarations":false,"vatFilingProfiles":false,"vatGroups":false,"vatManagement":false,"vatRateHistory":false,"vatReport":false,"viesVerification":false,"webMcp":false,"whatsappIntegration":false,"workingHours":true,"workspaceBranding":false,"workspaceLibrary":false,"workspaceOverview":false,"workspaceStatus":false,"workspaceVocabulary":true},"lexicon":{"fr":{"spaceKindSeat":"Place","spaceKindLevel":"Étage","shellReserveButton":"Réservations"}}},"tables":{"fee_bands":[{"from_pct":0,"to_pct":50,"fee_cents":5000,"overage_fee_cents":0},{"from_pct":50,"to_pct":100,"fee_cents":10000,"overage_fee_cents":0}],"workspace_roles":[{"key":"tresorier","names":{"fr":"Trésorier·ère","en":"Treasurer","de":"Kassenwart","es":"Tesorero/a","it":"Tesoriere"},"permissions":["viewFinances","issueInvoices","manageBilling","approveExpenses","exportData"],"sort_order":1,"active":true},{"key":"secretaire","names":{"fr":"Secrétaire","en":"Secretary","de":"Schriftführer","es":"Secretario/a","it":"Segretario"},"permissions":["manageMembers","manageDocuments","viewPersonalData"],"sort_order":2,"active":true},{"key":"referent_salle","names":{"fr":"Référent·e de salle","en":"Room steward","de":"Raumverantwortlicher","es":"Responsable de sala","it":"Referente di sala"},"permissions":["manageReservations","manageValidation","operateKiosk"],"sort_order":3,"active":true}],"credit_products":[{"name":"Carnet 10 demi-journées","half_days":10,"price_cents":5000,"validity_months":null,"active":true,"sort_order":1},{"name":"Carnet 20 demi-journées","half_days":20,"price_cents":8000,"validity_months":null,"active":true,"sort_order":2}]},"holidays":{"years":2}}$cfg$::jsonb,
+  $tpl$[{"name":"Rez-de-chaussée","sort_order":0,"bookable_as_whole":false,"price_cents":0,"background_path":"","site":null,"images":[],"offices":[{"name":"Salle principale","color":0,"bookable_as_whole":true,"price_cents":0,"x":0,"y":0,"w":40,"h":24,"desks":[{"name":"Table 1","x":2,"y":2,"w":14,"h":8,"bookable_as_whole":true,"price_cents":0,"seats":[{"name":"A1","x":4,"y":4,"orientation":"n","chair":"standard","amenities":[],"accessories":[]},{"name":"A2","x":12,"y":4,"orientation":"n","chair":"standard","amenities":[],"accessories":[]}]},{"name":"Table 2","x":22,"y":2,"w":14,"h":8,"bookable_as_whole":true,"price_cents":0,"seats":[{"name":"B1","x":24,"y":4,"orientation":"n","chair":"standard","amenities":[],"accessories":[]},{"name":"B2","x":32,"y":4,"orientation":"n","chair":"standard","amenities":[],"accessories":[]}]}]}]},{"name":"Étage","sort_order":1,"bookable_as_whole":false,"price_cents":0,"background_path":"","site":null,"images":[],"offices":[{"name":"Salle du haut","color":0,"bookable_as_whole":true,"price_cents":0,"x":0,"y":0,"w":40,"h":24,"desks":[{"name":"Table 3","x":2,"y":2,"w":14,"h":8,"bookable_as_whole":true,"price_cents":0,"seats":[{"name":"C1","x":4,"y":4,"orientation":"n","chair":"standard","amenities":[],"accessories":[]},{"name":"C2","x":12,"y":4,"orientation":"n","chair":"standard","amenities":[],"accessories":[]}]},{"name":"Table 4","x":22,"y":2,"w":14,"h":8,"bookable_as_whole":true,"price_cents":0,"seats":[{"name":"D1","x":24,"y":4,"orientation":"n","chair":"standard","amenities":[],"accessories":[]},{"name":"D2","x":32,"y":4,"orientation":"n","chair":"standard","amenities":[],"accessories":[]}]}]}]}]$tpl$::jsonb
+)
+on conflict (key) where owner_workspace_id is null do update
+  set name = excluded.name,
+      description = excluded.description,
+      sort_order = excluded.sort_order,
+      schema_version = excluded.schema_version,
+      template_version = public.workspace_templates.template_version + 1,
+      tags = excluded.tags,
+      entities = excluded.entities,
+      configuration = excluded.configuration,
+      floor_plan = excluded.floor_plan;
 
 -- ── 8. the setup step and the level ─────────────────────────────────────────────────────────────────────────────────
 -- restates 1113

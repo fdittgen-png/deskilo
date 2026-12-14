@@ -15,7 +15,7 @@ import '../../providers/workspace_providers.dart';
 import 'settings_editor.dart';
 
 /// The settings of the client records, whose keys share this prefix.
-const clientRecordSettingsPrefix = 'client_records.';
+const _clientRecordSettingsPrefix = 'client_records.';
 
 class SetupClientRecordsStep extends ConsumerWidget {
   const SetupClientRecordsStep({super.key, required this.workspace});
@@ -32,7 +32,7 @@ class SetupClientRecordsStep extends ConsumerWidget {
       SettingsEditor(
         scope: SettingScope.workspace,
         workspaceId: workspace.id,
-        keyPrefix: clientRecordSettingsPrefix,
+        keyPrefix: _clientRecordSettingsPrefix,
         canEdit: true,
         held: ref.watch(myPermissionsProvider),
       ),

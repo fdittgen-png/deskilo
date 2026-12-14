@@ -5,11 +5,11 @@
 // the person refused in those words only; a write whose answer was lost sent again with the same request id and
 // answered once; a consent checked before it is sent, versioned, and withdrawn by a new version.
 import 'package:deskilo/core/failure/app_failure.dart';
-import 'package:deskilo/features/client_records/application/client_record_commands.dart';
-import 'package:deskilo/features/client_records/domain/client_consent.dart';
-import 'package:deskilo/features/client_records/domain/client_record.dart';
-import 'package:deskilo/features/client_records/domain/client_record_repository.dart';
-import 'package:deskilo/features/client_records/providers/client_record_providers.dart';
+import 'package:deskilo/features/members/application/client_record_commands.dart';
+import 'package:deskilo/features/members/domain/client_consent.dart';
+import 'package:deskilo/features/members/domain/client_record.dart';
+import 'package:deskilo/features/members/domain/client_record_repository.dart';
+import 'package:deskilo/features/members/providers/client_record_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

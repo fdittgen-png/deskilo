@@ -2,12 +2,13 @@
 //
 // #4182 -- the client records as the server of 1186 keeps them, in memory: one answer per request id (the same id with
 // another body refused, DKG07), notes over the revision read (DKO05), consents versioned per purpose, a closed page for
-// whoever [closedFor] names (DKN01), and a write whose answer is lost after it was stored ([loseNextAnswer]).
+// whoever [closedFor] names (closed), and a write whose answer is lost after it was stored ([loseNextAnswer]).
 import 'dart:io';
 
-import 'package:deskilo/features/client_records/domain/client_consent.dart';
-import 'package:deskilo/features/client_records/domain/client_record.dart';
-import 'package:deskilo/features/client_records/domain/client_record_repository.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/features/members/domain/client_consent.dart';
+import 'package:deskilo/features/members/domain/client_record.dart';
+import 'package:deskilo/features/members/domain/client_record_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class FakeClientRecordRepository implements ClientRecordRepository {
@@ -34,7 +35,7 @@ class FakeClientRecordRepository implements ClientRecordRepository {
     sent++;
     final seen = _requests[requestId];
     if (seen != null) {
-      if (seen.$1 != body) throw _refusal('DKG07', 'this request id was already used for a different request');
+      if (seen.$1 != body) throw _refusal(DkCode.dkg07, 'this request id was already used for a different request');
       return seen.$2 as T;
     }
     final answer = act();
@@ -48,7 +49,7 @@ class FakeClientRecordRepository implements ClientRecordRepository {
 
   @override
   Future<List<ClientRecordSummary>> recordsOf(String workspaceId, String memberId) async {
-    if (closedFor.contains(memberId)) throw _refusal('DKN01', 'this page is closed to you');
+    if (closedFor.contains(memberId)) throw _refusal(DkCode.dkn01, 'this page is closed to you');
     return [
       for (final MapEntry(:key, :value) in records.entries)
         if (value == memberId)
@@ -66,7 +67,7 @@ class FakeClientRecordRepository implements ClientRecordRepository {
   @override
   Future<ClientRecord> read(String workspaceId, String recordId) async {
     final member = records[recordId];
-    if (member == null || closedFor.contains(member)) throw _refusal('DKN01', 'this page is closed to you');
+    if (member == null || closedFor.contains(member)) throw _refusal(DkCode.dkn01, 'this page is closed to you');
     return ClientRecord.fromJson({
       'id': recordId,
       'member_id': member,
@@ -102,9 +103,9 @@ class FakeClientRecordRepository implements ClientRecordRepository {
     String? policyId,
     required String requestId,
   }) => _once(requestId, '$memberId|$purpose|${category.wire}|$policyId', () {
-    if (closedFor.contains(memberId)) throw _refusal('DKN01', 'this page is closed to you');
+    if (closedFor.contains(memberId)) throw _refusal(DkCode.dkn01, 'this page is closed to you');
     if (category == ClientRecordCategory.sensitive && policyId == null) {
-      throw _refusal('DKX06', 'a sensitive record is kept under a policy', 'policy_required');
+      throw _refusal(DkCode.dkx06, 'a sensitive record is kept under a policy', 'policy_required');
     }
     final id = 'record-${records.length + 1}';
     records[id] = memberId;
@@ -117,10 +118,10 @@ class FakeClientRecordRepository implements ClientRecordRepository {
     '${draft.recordId}|${draft.noteId}|${draft.expectedRevision}|${draft.body}',
     () {
       final member = records[draft.recordId];
-      if (member == null || closedFor.contains(member)) throw _refusal('DKN01', 'this page is closed to you');
+      if (member == null || closedFor.contains(member)) throw _refusal(DkCode.dkn01, 'this page is closed to you');
       final revisions = notes.putIfAbsent(draft.noteId, () => []);
       if (revisions.length != draft.expectedRevision) {
-        throw _refusal('DKO05', 'the note changed since it was read', 'note_changed');
+        throw _refusal(DkCode.dko05, 'the note changed since it was read', 'note_changed');
       }
       revisions.add(draft.body);
       return revisions.length;
@@ -140,7 +141,7 @@ class FakeClientRecordRepository implements ClientRecordRepository {
     () {
       final list = consents.putIfAbsent(memberId, () => []);
       final latest = latestConsent(list, draft.purpose)?.version ?? 0;
-      if (latest != expectedVersion) throw _refusal('DKO05', 'the consent changed since it was read', 'consent_changed');
+      if (latest != expectedVersion) throw _refusal(DkCode.dko05, 'the consent changed since it was read', 'consent_changed');
       list.add(ClientConsent(
         purpose: draft.purpose.trim(),
         documentVersion: draft.documentVersion.trim(),

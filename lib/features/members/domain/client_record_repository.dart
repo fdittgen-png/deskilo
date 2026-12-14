@@ -4,6 +4,7 @@
 // the request id the app drew for the action, so a write sent again after a lost answer acts once, and names the
 // revision it was read at where it changes something. A refusal names no record: the page is closed, whatever the
 // reason.
+import '../../../core/codes/dk_code.dart';
 import 'client_consent.dart';
 import 'client_record.dart';
 
@@ -32,12 +33,12 @@ enum ClientRecordRefusal {
 
   /// The refusal [code] with its [details] (the server's detail text) stand for.
   static ClientRecordRefusal of(String? code, String? details) => switch ((code, details)) {
-    ('DKN01', _) => closed,
-    ('DKO05', _) => changed,
-    ('DKX06', _) => policyRequired,
-    ('DKO01', 'record_archived') => archived,
-    ('DKO01', 'nothing_to_withdraw') => nothingToWithdraw,
-    ('DKO01', _) => invalid,
+    (DkCode.dkn01, _) => closed,
+    (DkCode.dko05, _) => changed,
+    (DkCode.dkx06, _) => policyRequired,
+    (DkCode.dko01, 'record_archived') => archived,
+    (DkCode.dko01, 'nothing_to_withdraw') => nothingToWithdraw,
+    (DkCode.dko01, _) => invalid,
     _ => other,
   };
 }

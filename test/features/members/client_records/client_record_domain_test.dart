@@ -2,9 +2,10 @@
 //
 // #4182 -- the client record as the server answers it: a word this app does not know is read as unknown and allows no
 // action; a refusal is read by its code and detail; the bounds are the columns' own.
-import 'package:deskilo/features/client_records/domain/client_consent.dart';
-import 'package:deskilo/features/client_records/domain/client_record.dart';
-import 'package:deskilo/features/client_records/domain/client_record_repository.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/features/members/domain/client_consent.dart';
+import 'package:deskilo/features/members/domain/client_record.dart';
+import 'package:deskilo/features/members/domain/client_record_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -36,12 +37,12 @@ void main() {
   });
 
   test('a refusal is read by its code and detail', () {
-    expect(ClientRecordRefusal.of('DKN01', null), ClientRecordRefusal.closed);
-    expect(ClientRecordRefusal.of('DKO05', 'note_changed'), ClientRecordRefusal.changed);
-    expect(ClientRecordRefusal.of('DKX06', 'policy_required'), ClientRecordRefusal.policyRequired);
-    expect(ClientRecordRefusal.of('DKO01', 'record_archived'), ClientRecordRefusal.archived);
-    expect(ClientRecordRefusal.of('DKO01', 'body'), ClientRecordRefusal.invalid);
-    expect(ClientRecordRefusal.of('XX000', null), ClientRecordRefusal.other);
+    expect(ClientRecordRefusal.of(DkCode.dkn01, null), ClientRecordRefusal.closed);
+    expect(ClientRecordRefusal.of(DkCode.dko05, 'note_changed'), ClientRecordRefusal.changed);
+    expect(ClientRecordRefusal.of(DkCode.dkx06, 'policy_required'), ClientRecordRefusal.policyRequired);
+    expect(ClientRecordRefusal.of(DkCode.dko01, 'record_archived'), ClientRecordRefusal.archived);
+    expect(ClientRecordRefusal.of(DkCode.dko01, 'body'), ClientRecordRefusal.invalid);
+    expect(ClientRecordRefusal.of(DkCode.dkg07, null), ClientRecordRefusal.other);
   });
 
   test('a note in an unknown category or beyond the bound is not sendable', () {
