@@ -2,8 +2,8 @@
 -- #4970 (1171): a payment at the till settles an invoice. Two partial payments are two receipts of kind payment, each with
 -- its own number, and the invoice is paid once they reach what is due; the same request again is a replay that credits
 -- nothing twice. Each refusal before a number is drawn: nothing due, an amount above what is due, an invoice of another
--- business, a cancelled one, another currency, a closed till, tenders that do not add up, a country with a fiscal chain, a
--- journalled till (in France, the one country with the journal). The success cases run in Spain, where a receipt is issued without a fiscal chain; Italy states the
+-- business, a cancelled one, another currency, a closed till, tenders that do not add up, a country with a fiscal chain
+-- (Germany); France takes it as it issues its receipts (1186). The success cases run in Spain, where a receipt is issued without a fiscal chain; Italy states the
 -- operation unavailable, as it states its receipts. The payments add nothing to the day's revenue and the drawer counts
 -- them. Rolled back.
 begin;
@@ -135,14 +135,14 @@ select is(pg_temp.pay(1, 101, 9205, current_setting('t.s')::uuid, pg_temp.u(303)
 select is(pg_temp.pay(1, 101, 9206, current_setting('t.s')::uuid, pg_temp.u(304), 1000, '[{"kind": "cash", "amount_minor": 900}]'),
           'ERR DKL06 tender_sum', 'tenders that do not add up to the amount: refused');
 select is(left(pg_temp.pay(1, 101, 9207, null, pg_temp.u(304), 1000), 9), 'ERR DKL12', 'without an open till: refused');
-select is(left(pg_temp.pay(1, 106, 9208, null, pg_temp.u(306), 1000), 9), 'ERR DKL01', 'France refuses it until the payment is journalled');
+select is(left(pg_temp.pay(1, 106, 9208, null, pg_temp.u(306), 1000), 1), '{', 'France takes it as it issues its receipts: here without a fiscal register (1186)');
 select is(left(pg_temp.pay(1, 107, 9209, null, pg_temp.u(307), 1000), 9), 'ERR DKL01', 'Germany refuses it until the payment is signed');
 select is((select outcome from public.counter_country_operations where country_code = 'IT' and operation = 'settle_invoice' and regime = 'none'),
           'unavailable', 'Italy states it unavailable, as it states its receipts');
--- the journal exists in France only (counterIscaFr), where the registry already refuses the operation; the payment's own
--- journal check stands behind it
-select is(left(pg_temp.pay(1, 108, 9210, null, pg_temp.u(308), 1000), 9), 'ERR DKL01',
-          'a journalled till refuses it: no payment counted as a sale');
+-- a journalled till journals a payment outside the sales totals (1186, pgTAP 778); like every till with sessions, it takes
+-- one only in an open session
+select is(left(pg_temp.pay(1, 108, 9210, null, pg_temp.u(308), 1000), 9), 'ERR DKL12',
+          'a journalled till takes it in an open session only, as every till with sessions');
 select is(pg_temp.seq(), current_setting('t.seq'), 'and no receipt number was drawn');
 
 -- ── revenue and the drawer ──
