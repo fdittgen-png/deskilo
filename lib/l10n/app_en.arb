@@ -46989,6 +46989,10 @@
   "@reportFieldMeaningReceiptNote": {
     "description": "#4583 report guide: meaning of receipt_note"
   },
+  "reportFieldMeaningReceiptSeller": "Who made the sale, with its word",
+  "@reportFieldMeaningReceiptSeller": {
+    "description": "#4873 report guide: meaning of receipt_seller"
+  },
   "reportFieldMeaningReceiptTax": "The tax included in a till document's total",
   "@reportFieldMeaningReceiptTax": {
     "description": "#4481 report guide: meaning of receipt_tax"
@@ -65950,6 +65954,15 @@
   "tillReceiptPrintNote": "No receipt printer is connected to the app: print from the share sheet.",
   "@tillReceiptPrintNote": {
     "description": "#4184 the counter receipt document"
+  },
+  "tillReceiptSeller": "Served by: {name}",
+  "@tillReceiptSeller": {
+    "description": "#4873 the receipt names who made the sale",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "tillReceiptShare": "Share the receipt",
   "@tillReceiptShare": {

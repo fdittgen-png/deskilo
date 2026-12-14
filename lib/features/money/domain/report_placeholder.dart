@@ -157,6 +157,8 @@ enum ReportPlaceholder {
   receiptNote('receipt_note', ReportFieldGroup.document, till: true),
   // #4583 — the customer the sale was made to, with its word.
   receiptCustomer('receipt_customer', ReportFieldGroup.document, till: true),
+  // #4873 — who made the sale, with its word.
+  receiptSeller('receipt_seller', ReportFieldGroup.document, till: true),
   // #4373 — the tax by VAT rate under the tax, each a label and its amount; empty when one rate holds the whole tax.
   receiptTaxSplit('receipt_tax_split', ReportFieldGroup.loops, fill: ReportPlaceholderFill.list, till: true),
   // #4892 — what an invoice still owes once something was paid or credited:

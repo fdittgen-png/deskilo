@@ -37,7 +37,7 @@ String _rate(AppFormat format, CounterReceiptTax tax) {
 }
 
 /// The lines of [doc] as words, one per line of the document, in the order a receipt prints them.
-List<String> _counterReceiptLines(AppLocalizations l10n, AppFormat format, CounterReceiptDocument doc, {int? copy}) {
+List<String> _counterReceiptLines(AppLocalizations l10n, AppFormat format, CounterReceiptDocument doc, {int? copy, String seller = ''}) {
   final money = format.moneyIn(doc.currency);
   final corrects = doc.corrects;
   final op = doc.operation;
@@ -45,6 +45,7 @@ List<String> _counterReceiptLines(AppLocalizations l10n, AppFormat format, Count
     if (copy != null) l10n.tillReceiptCopy('$copy'),
     l10n.tillReceiptNumber(doc.number),
     if (doc.issuedAt != null) format.dateTime(doc.issuedAt!),
+    if (seller.isNotEmpty) l10n.tillReceiptSeller(seller),
     if (corrects != null) l10n.tillReceiptCorrects(corrects.number),
     for (final l in doc.lines) ...[
       l10n.tillReceiptLine(l.returned ? l10n.tillReturnedLabel(l.label) : l.label, l.quantity, l.unit, money.formatMinor(l.grossMinor)),
@@ -65,8 +66,16 @@ List<String> _counterReceiptLines(AppLocalizations l10n, AppFormat format, Count
 
 /// The receipt as one text: what is shared.
 @visibleForTesting
-String counterReceiptText(AppLocalizations l10n, AppFormat format, CounterReceiptDocument doc, {int? copy}) =>
-    _counterReceiptLines(l10n, format, doc, copy: copy).join('\n');
+String counterReceiptText(AppLocalizations l10n, AppFormat format, CounterReceiptDocument doc, {int? copy, String seller = ''}) =>
+    _counterReceiptLines(l10n, format, doc, copy: copy, seller: seller).join('\n');
+
+/// #4583, #4873 -- the name of the member [id] of [workspaceId] (the customer, or who made the sale), from the business's
+/// members; empty for nobody named or a member not read.
+String counterMemberName(WidgetRef ref, String workspaceId, String? id) {
+  if (id == null) return '';
+  final members = ref.read(tillCustomersProvider(workspaceId)).value ?? const []; // empty-ok: unread members only leave the receipt unnamed
+  return members.where((m) => m.id == id).firstOrNull?.name ?? '';
+}
 
 /// Shows the finalized receipt [receiptId] of the business [workspaceId]; [copy] marks it as that copy (#4476).
 Future<void> showCounterReceiptSheet(BuildContext context, {required String workspaceId, required String receiptId, int? copy}) =>
@@ -134,7 +143,8 @@ class _CounterReceiptView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    final lines = _counterReceiptLines(l10n, format, document, copy: copy);
+    final seller = counterMemberName(ref, reprint.workspaceId, document.sellerId);
+    final lines = _counterReceiptLines(l10n, format, document, copy: copy, seller: seller);
     return SingleChildScrollView(
       key: const ValueKey('counter-receipt'),
       child: Column(
@@ -155,7 +165,7 @@ class _CounterReceiptView extends ConsumerWidget {
             key: const ValueKey('counter-receipt-share'),
             icon: const Icon(Icons.share),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-            onPressed: () => ref.read(textSharerProvider)(counterReceiptText(l10n, format, document)),
+            onPressed: () => ref.read(textSharerProvider)(counterReceiptText(l10n, format, document, seller: seller)),
             label: Text(l10n.tillReceiptShare),
           ),
           if (counterChannelPrints(channel))
@@ -193,7 +203,9 @@ class _PrintCopyButtonState extends ConsumerState<_PrintCopyButton> {
       final settings = await ref.read(tillPrinterSettingsProvider.future);
       final (:workspaceId, :receiptId) = widget.reprint;
       final copy = await ref.read(tillCopyPortProvider)!.copy(workspaceId, requestId: newRequestId(), receiptId: receiptId);
-      final receipt = counterReceiptPrint(l10n, format, widget.document, business: ref.read(tillBusinessProvider).name, copy: copy, customer: _customer(workspaceId));
+      final receipt = counterReceiptPrint(l10n, format, widget.document, business: ref.read(tillBusinessProvider).name, copy: copy,
+          customer: counterMemberName(ref, workspaceId, widget.document.customerId),
+          seller: counterMemberName(ref, workspaceId, widget.document.sellerId));
       await printTillDocument(ref, kindId: 'till_receipt', receipt: receipt, settings: settings);
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'a receipt copy was not printed', error: e, stackTrace: st);
@@ -203,13 +215,6 @@ class _PrintCopyButtonState extends ConsumerState<_PrintCopyButton> {
     }
   }
 
-  /// #4583 -- the name of the member the receipt was sold to, from the business's members; empty for nobody named.
-  String _customer(String workspaceId) {
-    final id = widget.document.customerId;
-    if (id == null) return '';
-    final members = ref.read(tillCustomersProvider(workspaceId)).value ?? const []; // empty-ok: unread members only leave the copy unnamed
-    return members.where((m) => m.id == id).firstOrNull?.name ?? '';
-  }
 
   @override
   Widget build(BuildContext context) {

@@ -16672,6 +16672,7 @@ const Set<String> uiLabelKeys = {
   'reportFieldMeaningReceiptCustomer',
   'reportFieldMeaningReceiptFooter',
   'reportFieldMeaningReceiptNote',
+  'reportFieldMeaningReceiptSeller',
   'reportFieldMeaningReceiptTax',
   'reportFieldMeaningReceiptTaxLabel',
   'reportFieldMeaningReceiptTaxSplit',

@@ -36212,6 +36212,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'La nota del cliente della vendita';
 
   @override
+  String get reportFieldMeaningReceiptSeller =>
+      'Chi ha fatto la vendita, con la sua etichetta';
+
+  @override
   String get reportFieldMeaningReceiptTax =>
       'L\'imposta inclusa nel totale di un documento di cassa';
 
@@ -51154,6 +51158,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tillReceiptPrintNote =>
       'Nessuna stampante di scontrini è collegata all\'app: stampi dal menu di condivisione.';
+
+  @override
+  String tillReceiptSeller(String name) {
+    return 'Servito da: $name';
+  }
 
   @override
   String get tillReceiptShare => 'Condividere lo scontrino';

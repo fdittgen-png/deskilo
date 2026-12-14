@@ -20397,6 +20397,7 @@
     "description": "#4481 report guide: meaning of receipt_footer"
   },
   "reportFieldMeaningReceiptNote": "La note du client jointe à la vente",
+  "reportFieldMeaningReceiptSeller": "Qui a fait la vente, précédé de son libellé",
   "reportFieldMeaningReceiptTax": "La taxe comprise dans le total d'un document de caisse",
   "@reportFieldMeaningReceiptTax": {
     "description": "#4481 report guide: meaning of receipt_tax"
@@ -29079,6 +29080,7 @@
   "tillReceiptLine": "{label} : {quantity} {unit}  {amount}",
   "tillReceiptNumber": "Ticket {number}",
   "tillReceiptPrintNote": "Aucune imprimante de tickets n'est reliée à l'application : imprimez depuis le menu de partage.",
+  "tillReceiptSeller": "Servi par : {name}",
   "tillReceiptShare": "Partager le ticket",
   "tillReceiptShow": "Afficher le ticket",
   "tillReceiptTax": "dont taxe",

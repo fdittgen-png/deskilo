@@ -20397,6 +20397,7 @@
     "description": "#4481 report guide: meaning of receipt_footer"
   },
   "reportFieldMeaningReceiptNote": "La nota del cliente della vendita",
+  "reportFieldMeaningReceiptSeller": "Chi ha fatto la vendita, con la sua etichetta",
   "reportFieldMeaningReceiptTax": "L'imposta inclusa nel totale di un documento di cassa",
   "@reportFieldMeaningReceiptTax": {
     "description": "#4481 report guide: meaning of receipt_tax"
@@ -29079,6 +29080,7 @@
   "tillReceiptLine": "{label}: {quantity} {unit}  {amount}",
   "tillReceiptNumber": "Scontrino {number}",
   "tillReceiptPrintNote": "Nessuna stampante di scontrini è collegata all'app: stampi dal menu di condivisione.",
+  "tillReceiptSeller": "Servito da: {name}",
   "tillReceiptShare": "Condividere lo scontrino",
   "tillReceiptShow": "Mostrare lo scontrino",
   "tillReceiptTax": "di cui imposta",

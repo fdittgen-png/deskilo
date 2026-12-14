@@ -102,7 +102,7 @@ class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillS
   Future<CounterReceiptDocument> receipt(String workspaceId, String receiptId) async {
     final row = await _client
         .from(counterReceiptsTable)
-        .select('frozen, note, counter_tenders(id, part, kind, amount_minor, state, reconciliation, cash_given_minor, change_minor)')
+        .select('frozen, note, finalized_by_member_id, counter_tenders(id, part, kind, amount_minor, state, reconciliation, cash_given_minor, change_minor)')
         .eq('workspace_id', workspaceId)
         .eq('id', receiptId)
         .eq('state', 'finalized')
@@ -110,7 +110,8 @@ class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillS
     // #4873 -- the tenders the server keeps for it: what the shared receipt says was paid, given and returned
     final tenders = row['counter_tenders'];
     return CounterReceiptDocument.decode(row['frozen'], note: row['note'] as String? ?? '',
-        paid: [if (tenders is List) for (final t in tenders) CounterBookTender.fromJson(t)]);
+        paid: [if (tenders is List) for (final t in tenders) CounterBookTender.fromJson(t)],
+        sellerId: row['finalized_by_member_id'] as String?);
   }
 
   @override
