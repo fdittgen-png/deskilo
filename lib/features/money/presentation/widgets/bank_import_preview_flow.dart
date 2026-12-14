@@ -36,13 +36,14 @@ class BankImportPreviewFlow {
     required List<int> bytes,
     required String fileName,
     required BankFileFormat format,
+    BankQifReading? qif,
   }) async {
     final l10n = context.l10n;
     final settings = _ref.read(bankImportSettingsProvider);
     final BankStatement statement;
     try {
       statement = fitBankStatement(
-        parseBankFile(bytes, format: format, limits: settings.limits),
+        parseBankFile(bytes, format: format, limits: settings.limits, qif: qif),
       );
     } on BankFileException catch (e, st) {
       TraceLogger.instance.warn(
@@ -104,6 +105,7 @@ class BankImportPreviewFlow {
             bytes: bytes,
             fileName: fileName,
             format: format,
+            qif: qif,
           ), target);
           done = result.done;
           return result.refusal;
@@ -126,7 +128,7 @@ class BankImportPreviewFlow {
     _Upload upload,
     BankImportTarget target,
   ) async {
-    final (:statement, :bytes, :fileName, :format) = upload;
+    final (:statement, :bytes, :fileName, :format, :qif) = upload;
     final settings = ref.read(bankImportSettingsProvider);
     final String? accountId;
     try {
@@ -158,7 +160,7 @@ class BankImportPreviewFlow {
           fileName: fileName,
           format: format,
           settings: settings,
-          into: (bankAccountId: accountId, csv: null),
+          into: (bankAccountId: accountId, csv: null, qif: qif),
         );
     if (outcome.accountRefused case final r?) {
       return (done: null, refusal: bankAccountRefusalText(l10n, r));
@@ -190,4 +192,5 @@ typedef _Upload = ({
   List<int> bytes,
   String fileName,
   BankFileFormat format,
+  BankQifReading? qif,
 });
