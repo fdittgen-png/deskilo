@@ -7,8 +7,7 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/page_spec.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../widgets/backend_candidate_form.dart';
 import 'new_instance_screen.dart';
 
@@ -51,8 +50,8 @@ class ServerChoiceScreen extends StatelessWidget {
       ),
     );
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.serverChoiceTitle),
+      appBar: pageBar(context,
+        title: l10n.serverChoiceTitle,
         actions: [HelpDot(l10n.helpTopicServer, anchor: HelpAnchor.backendServer)],
       ),
       body: SafeArea(

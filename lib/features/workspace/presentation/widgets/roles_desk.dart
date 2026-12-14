@@ -15,7 +15,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -276,11 +275,11 @@ class _Permissions extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          // A sentence to read, held to the reading column.
+          // A sentence to read, held to a paragraph's width.
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
+              constraints: const BoxConstraints(maxWidth: KitMetrics.paragraphMaxWidth),
               child: Text(widget.intro, style: theme.textTheme.bodyMedium),
             ),
           ),

@@ -16,7 +16,6 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/business_calendar.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/guarded.dart';
-import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/kit/record_pane_bar.dart';
@@ -181,18 +180,13 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
       },
       body: w == null || read == null
           ? const SizedBox.shrink()
-          : Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
-                child: AsyncReadBody<ProjectBook>(
-                  value: read,
-                  onRetry: () => _reread(w),
-                  retryKey: const ValueKey('projects-retry'),
-                  refusal: (error) =>
-                      classifyReadFailure(error) == ReadFailure.transient ? null : l10n.projectsUnavailable,
-                  data: (book) => _content(w, book),
-                ),
-              ),
+          : AsyncReadBody<ProjectBook>(
+              value: read,
+              onRetry: () => _reread(w),
+              retryKey: const ValueKey('projects-retry'),
+              refusal: (error) =>
+                  classifyReadFailure(error) == ReadFailure.transient ? null : l10n.projectsUnavailable,
+              data: (book) => _content(w, book),
             ),
     );
   }
