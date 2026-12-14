@@ -239,7 +239,8 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
     try {
       await _sell([(n: 1, itemId: itemId, quantity: ExactQuantity.parse('$quantity'))], {'event': eventId});
     } on StockNotEnough catch (e, st) {
-      TraceLogger.instance.warn('stock', 'a consumption the shelf cannot serve moves nothing', error: e, stackTrace: st);
+      TraceLogger.instance.warn('stock', 'a consumption the shelf cannot serve moves nothing',
+          error: e, stackTrace: st);
     }
   }
 

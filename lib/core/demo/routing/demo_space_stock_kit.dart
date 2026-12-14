@@ -10,7 +10,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../time/clock.dart';
 import '../data/demo_item_groups.dart';
-import '../data/demo_money.dart' show DemoConsumedGoods;
 import '../data/demo_stock_candidates.dart';
 import '../data/demo_stock_code_resolver.dart';
 import '../data/demo_stock_config_commands.dart';
@@ -22,6 +21,7 @@ import '../data/demo_stock_registry.dart';
 import '../data/demo_stock_reorder.dart';
 import '../data/demo_stock_reversals.dart';
 import '../data/demo_stock_tags.dart';
+import '../data/money/demo_consumed_goods.dart';
 import '../demo_fixture.dart';
 import '../demo_space_orders.dart' show seedDemoOrderDelivery;
 import '../demo_space_pick.dart';

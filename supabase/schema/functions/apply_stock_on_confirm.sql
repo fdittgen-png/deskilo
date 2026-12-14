@@ -70,7 +70,7 @@ begin
       if v_main is null then
         raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'stock_sale_place';
       end if;
-      -- exactly what the charge says, from MAIN and the places inside it: less
+      -- exactly what the charge says, from that place and the places inside it: less
       -- there refuses the confirmation (DKG03, naming what is there), never clips.
       -- The item is locked first, as every stock command does (no deadlock with a return)
       perform 1 from public.services s where s.id = v_service_id for update;

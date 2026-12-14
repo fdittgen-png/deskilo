@@ -28,6 +28,7 @@ import 'fixture_clock.dart';
 import 'money/demo_accounting_source_queries.dart';
 import 'money/demo_billing_rules_repository.dart';
 import 'money/demo_commercial_terms_repository.dart';
+import 'money/demo_consumed_goods.dart';
 import 'money/demo_document_numbering.dart';
 import 'money/demo_dunning_repository.dart';
 import 'money/demo_einvoice_transmissions.dart';
@@ -146,7 +147,7 @@ DateTime demoDueOn(DateTime issuedAt) =>
 
 /// #4569 -- the Demo's in-memory money: the store every money port adapter reads and writes, and the adapters
 /// themselves; recorded payments are captured for assertions (they only become ledger credits after confirmation).
-class DemoMoney with DemoClaimsStore {
+class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// VAT declarations (0107), newest period first on read.
   final List<VatDeclaration> vatDeclarations = [];
 
@@ -402,11 +403,6 @@ class DemoMoney with DemoClaimsStore {
     String? period,
   })>[];
 
-  /// #4904 -- the goods a confirmed consumption put on a member's bill, in order: the business's stock kit books those
-  /// it finds when it opens, then each new one through [onConsumedGoods], as the server's confirmation does (1184).
-  final consumedGoods = <DemoConsumedGoods>[];
-  void Function(DemoConsumedGoods goods)? onConsumedGoods;
-
   final submittedExpenses = <({
     int amountCents,
     String category,
@@ -501,6 +497,3 @@ class DemoMoney with DemoClaimsStore {
 
 
 }
-
-/// #4904 -- a confirmed consumption of an item: its event, the item and how many.
-typedef DemoConsumedGoods = ({String eventId, String itemId, int quantity});
