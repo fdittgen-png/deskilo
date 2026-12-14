@@ -4,10 +4,10 @@
 // its tab; a page of a branch (the overview, the classes) opens its location.
 import 'package:flutter/material.dart';
 
+import '../../features/sessions/domain/studio_pages.dart';
 import '../route_classes.dart' show placeOf;
 import 'shell_destinations.dart';
 import 'shell_drawer_entries.dart';
-import 'shell_session_entries.dart';
 
 /// The destination table's entries.
 extension NavTableEntries on DrawerEntries {
@@ -32,7 +32,7 @@ extension NavTableEntries on DrawerEntries {
           shellPageNavIcon(nav) ?? shellBranchIcon(nav.branch),
           // #4836 — where the studio's group shows too, the member's row
           // says what it does, so the two rows do not read the same.
-          nav.id == 'classes' && sessionPages().isNotEmpty
+          nav.id == 'classes' && studioPagesShown(features, permissions)
               ? l10n.navBookClass
               : shellPageNavLabel(nav, l10n) ?? tabTitles[nav.branch],
           () => go(nav.location!, push: false),
