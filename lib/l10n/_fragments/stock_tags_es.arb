@@ -4,6 +4,8 @@
   "settingHintStockTagRebindGraceDays": "Cuántos días después de retirarla puede volver a vincularse un código de etiqueta. 0 significa de inmediato. Una etiqueta vigente nunca se vincula dos veces.",
   "settingLabelStockRepeatedScan": "Un código escaneado de nuevo",
   "settingHintStockRepeatedScan": "Qué hace una hoja de mercancías cuando se escanea otra vez el mismo código: añadir uno más a la línea o preguntar la cantidad.",
+  "settingChoiceStockRepeatedScanAddOne": "Añadir uno más",
+  "settingChoiceStockRepeatedScanAskQuantity": "Preguntar la cantidad",
   "refusalStockTagBound": "Esta etiqueta ya está en otro artículo, lugar o pieza. Retírela primero allí.",
   "refusalStockTagRetiredLately": "Esta etiqueta se retiró hace poco y todavía no se puede asociar de nuevo. El plazo de espera es un ajuste del negocio.",
   "refusalStockPieceInStock": "Esta pieza está en stock. Sáquela o désela de baja antes de retirar su etiqueta.",

@@ -6,6 +6,8 @@
 // different sites load them onto the way, to be received on the other side. A
 // refusal says why under the sheet and moves nothing; one request id per form
 // makes a retry answer once. The quantity is read exactly, as it was typed.
+import 'dart:async';
+
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,11 +17,13 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_operations.dart';
 import '../domain/stock_page.dart';
+import '../domain/stock_queries.dart';
 import '../domain/stock_scan_session.dart';
 import '../domain/stock_sites.dart';
 import '../providers/stock_providers.dart';
@@ -50,6 +54,7 @@ Future<bool> showStockMoveSheet(
     takeOut: takeOut,
     locale: appFormatOf(context).locale,
     separator: container.read(stockAddressSeparatorProvider),
+    holdersOf: (itemId) => _placesHolding(container.read(stockQueriesProvider), workspaceId, itemId),
   );
   if (container.read(stockScanningProvider)) {
     draft.scanner = StockScanFeed(
@@ -75,8 +80,30 @@ Future<bool> showStockMoveSheet(
   );
 }
 
+/// The rows read per page while the places holding an item are gathered.
+const _holdersPageSize = 200;
+
+/// #5061 -- the ids of the places that hold some of [itemId], read a page at a time to the end.
+Future<Set<String>> _placesHolding(StockQueries queries, String workspaceId, String itemId) async {
+  final out = <String>{};
+  StockCursor? after;
+  do {
+    final page = await queries.onHandPage(workspaceId, itemId: itemId, limit: _holdersPageSize, after: after);
+    out.addAll([for (final r in page.rows) if (r.quantity > ExactQuantity.zero) r.locationId]);
+    after = page.complete ? null : page.next;
+  } while (after != null);
+  return out;
+}
+
 class _MoveDraft {
-  _MoveDraft(this.items, List<StockPlaceConfig> places, {required this.takeOut, required this.locale, required this.separator})
+  _MoveDraft(
+    this.items,
+    List<StockPlaceConfig> places, {
+    required this.takeOut,
+    required this.locale,
+    required this.separator,
+    required this.holdersOf,
+  })
     : places = stockRealPlaces(places),
       all = places,
       fields = FormControllers({'quantity': '', _noteField: ''});
@@ -91,6 +118,14 @@ class _MoveDraft {
   final String locale;
   final String separator;
   final FormControllers fields;
+
+  /// Reads the places that hold some of an item (#5061).
+  final Future<Set<String>> Function(String itemId) holdersOf;
+
+  /// The places that hold some of the chosen item; null before one is chosen, while they are read, or when they
+  /// could not be read: then every place is offered.
+  Set<String>? holding;
+  bool _disposed = false;
 
   /// One per form: a retry of the same submit answers once.
   final String requestId = newRequestId();
@@ -110,6 +145,7 @@ class _MoveDraft {
   VoidCallback? _refresh;
 
   void dispose() {
+    _disposed = true;
     scanner?.dispose();
     _quantityFocus.dispose();
     fields.dispose();
@@ -128,7 +164,7 @@ class _MoveDraft {
       }
     } else if (result.outcome == ScanOutcome.line && line != null) {
       scanner?.session.lines.removeWhere((l) => l != line);
-      item = line.itemId;
+      _choose(line.itemId);
       // A quantity with no six-decimal value is asked of the person (#4393).
       final text = line.quantityText;
       if (result.asksQuantity || text == null) {
@@ -141,6 +177,29 @@ class _MoveDraft {
   }
 
   StockItem? get chosen => items.where((i) => i.id == item).firstOrNull;
+
+  /// [id] is the chosen item: the places that hold some of it are read, and "take from" offers only those.
+  void _choose(String? id) {
+    if (id == item && holding != null) return;
+    item = id;
+    holding = null;
+    if (id == null) return;
+    unawaited(holdersOf(id).then(
+      (held) {
+        if (_disposed || item != id) return;
+        holding = held;
+        _refresh?.call();
+      },
+      onError: (Object e, StackTrace st) =>
+          TraceLogger.instance.warn('stock', 'places holding an item were not read; every place is offered', error: e, stackTrace: st),
+    ));
+  }
+
+  /// The places goods are taken from: those that hold some of the chosen item, and the one already chosen.
+  List<StockPlaceConfig> get _fromPlaces {
+    final held = holding;
+    return held == null ? places : [for (final p in places) if (held.contains(p.id) || p.id == from) p];
+  }
 
   bool get betweenSites => from != null && to != null && stockSiteOf(from!, all) != stockSiteOf(to!, all);
 
@@ -185,7 +244,7 @@ class _MoveDraft {
 
   List<Widget> build(BuildContext context, VoidCallback refresh) {
     final l10n = context.l10n;
-    final unit = chosen?.unit ?? '';
+    final unit = chosen?.unit;
     final options = [for (final p in places) (p.id, stockPlaceTitle(p, separator))];
     _refresh = refresh;
     return [
@@ -212,7 +271,7 @@ class _MoveDraft {
         value: item,
         options: [for (final i in items) (i.id, i.name)],
         onPicked: (v) {
-          item = v;
+          _choose(v);
           refresh();
         },
       ),
@@ -221,7 +280,7 @@ class _MoveDraft {
         keyName: 'from',
         label: l10n.stockMoveFrom,
         value: from,
-        options: options,
+        options: [for (final p in _fromPlaces) (p.id, stockPlaceTitle(p, separator))],
         onPicked: (v) {
           from = v;
           refresh();
@@ -253,7 +312,8 @@ class _MoveDraft {
         key: const ValueKey('stock-move-quantity'),
         controller: fields['quantity'],
         fieldKey: 'quantity',
-        label: l10n.stockMoveQuantity(unit),
+        // #5061 -- the unit is named once an item is chosen; before, the field is the quantity alone
+        label: unit == null ? l10n.purchasesQuantity : l10n.stockMoveQuantity(unit),
         focusNode: _quantityFocus,
       ),
       // a loss says why: the cause is asked, the note is the person's to add

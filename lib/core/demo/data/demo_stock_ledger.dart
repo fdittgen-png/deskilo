@@ -20,6 +20,7 @@ import 'package:deskilo/features/stock/domain/unit_conversions.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show LineTrack, LineTrackKind;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../trace/trace_logger.dart';
 import '../demo_names.dart';
 import 'demo_stock_candidates.dart';
 import 'demo_stock_config_commands.dart';
@@ -230,6 +231,18 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   @override
   Future<Map<int, List<LineTrack>>> sellAtCounter(String receiptId, List<DemoCounterGoodsLine> lines) =>
       _sell(lines, {'counter_receipt': receiptId});
+
+  /// #4904 -- a product a member consumed on their bill leaves the main store, linked to the confirmed event. An item
+  /// the ledger does not keep moves nothing; a shelf that holds less moves nothing either, and says so in the trace.
+  Future<void> sellOnCharge(String eventId, String itemId, int quantity) async {
+    if (!sells(itemId) || quantity < 1) return;
+    try {
+      await _sell([(n: 1, itemId: itemId, quantity: ExactQuantity.parse('$quantity'))], {'event': eventId});
+    } on StockNotEnough catch (e, st) {
+      TraceLogger.instance.warn('stock', 'a consumption the shelf cannot serve moves nothing',
+          error: e, stackTrace: st);
+    }
+  }
 
   Future<Map<int, List<LineTrack>>> _sell(
     List<({int n, String itemId, ExactQuantity quantity})> lines,

@@ -112,8 +112,10 @@ class _Units extends StatelessWidget {
     final rows = [
       for (final d in UnitDimension.values) ...units.where((u) => u.dimension == d),
     ];
+    // #5061 -- the base unit converts to nothing but itself ("1 m2 = 1 m²" said nothing): its line is left empty
     String line(WorkspaceUnit u) {
       final base = baseUnitOf(units, u.dimension);
+      if (base != null && base.code == u.code) return '';
       return l10n.measureUnitLine(u.code, factorText(u), base == null ? '' : measureUnitName(l10n, base));
     }
 
@@ -162,7 +164,7 @@ class _Units extends StatelessWidget {
         key: ValueKey('measure-unit-${u.code}'),
         row: u,
         title: measureUnitName(l10n, u),
-        subtitle: [measureDimensionText(l10n, u.dimension), line(u), if (tags(u).isNotEmpty) tags(u)].join(' · '),
+        subtitle: [measureDimensionText(l10n, u.dimension), if (line(u).isNotEmpty) line(u), if (tags(u).isNotEmpty) tags(u)].join(' · '),
         actions: actions(u),
         keyOf: (a) => ValueKey('measure-unit-${a.id}-${u.code}'),
       ),

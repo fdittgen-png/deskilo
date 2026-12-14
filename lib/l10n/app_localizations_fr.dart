@@ -39790,6 +39790,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get settingChoiceStockRepeatedScanAddOne => 'Ajouter un de plus';
+
+  @override
+  String get settingChoiceStockRepeatedScanAskQuantity =>
+      'Demander la quantité';
+
+  @override
   String get settingCouldNotSave => 'Le réglage n\'a pas pu être enregistré';
 
   @override

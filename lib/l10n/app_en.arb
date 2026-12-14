@@ -51323,6 +51323,14 @@
       }
     }
   },
+  "settingChoiceStockRepeatedScanAddOne": "Add one more",
+  "@settingChoiceStockRepeatedScanAddOne": {
+    "description": "#5061 stock settings: the choice of a code scanned again that adds one more to the line."
+  },
+  "settingChoiceStockRepeatedScanAskQuantity": "Ask the quantity",
+  "@settingChoiceStockRepeatedScanAskQuantity": {
+    "description": "#5061 stock settings: the choice of a code scanned again that asks the quantity."
+  },
   "settingCouldNotSave": "The setting could not be saved",
   "@settingCouldNotSave": {
     "description": "#2484 settings: Snackbar."
