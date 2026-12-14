@@ -110,12 +110,12 @@ class _Detail extends ConsumerWidget {
         row(
           'stored',
           l10n.stockStoredLabel,
-          l10n.stockQuantityWithUnit(appFormatOf(context).quantity(m.quantity), stockUnitWord(l10n, m.unit)),
+          l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(m.quantity), stockUnitWord(l10n, m.unit)),
         ),
         row(
           'entered',
           l10n.stockEnteredLabel,
-          l10n.stockQuantityWithUnit(appFormatOf(context).quantity(m.enteredQuantity), stockUnitWord(l10n, m.enteredUnit)),
+          l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(m.enteredQuantity), stockUnitWord(l10n, m.enteredUnit)),
         ),
         row('when', l10n.stockWhenLabel, day),
         row('reason', l10n.creditMoveReasonLabel, stockMoveReasonText(l10n, m.reason)),
@@ -174,14 +174,14 @@ class _Reversals extends ConsumerWidget {
                 title: Text(
                   a.fullyReversed
                       ? l10n.stockReversalFully
-                      : l10n.stockReversalRemaining(appFormatOf(context).quantity(a.remaining), stockUnitWord(l10n, movement.unit), appFormatOf(context).quantity(a.reversed)),
+                      : l10n.stockReversalRemaining(appFormatOf(context).shownQuantity(a.remaining), stockUnitWord(l10n, movement.unit), appFormatOf(context).shownQuantity(a.reversed)),
                 ),
               ),
               for (final r in a.reversals)
                 ListTile(
                   dense: true,
                   key: ValueKey('stock-reversal-${r.lineId}'),
-                  title: Text(l10n.stockReversalEntry(_kindText(l10n, r.kind), appFormatOf(context).quantity(r.quantity), stockUnitWord(l10n, movement.unit))),
+                  title: Text(l10n.stockReversalEntry(_kindText(l10n, r.kind), appFormatOf(context).shownQuantity(r.quantity), stockUnitWord(l10n, movement.unit))),
                 ),
               if (mayManage && !a.fullyReversed)
                 Padding(

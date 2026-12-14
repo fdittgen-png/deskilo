@@ -106,12 +106,11 @@ class WorkspaceSettingsRestore {
 
     final (:planKept, :refused) =
         await _applyConfigurationAndPlan(workspace, data, choice, progress);
-    final brandRefused = await host.applyImportedSettings(
+    final (:brandRefused, :whole) = await host.applyImportedSettings(
         workspace, data, progress,
-        switchTransferOn: choice.switchOn);
-    // #2868 — the file's <profile> becomes the space's setup journey.
-    await saveImportedSetupProfile(ref,
-        workspaceId: workspace.id, xml: content);
+        switchTransferOn: choice.switchOn, profileXml: content);
+    // #2868 — the file's <profile> becomes the space's setup journey (#3713: with the settings, when written whole).
+    if (!whole) await saveImportedSetupProfile(ref, workspaceId: workspace.id, xml: content);
     refreshImported(ref, configuration: choice.apply);
     if (!context.mounted) return;
     // Re-seed the form so the imported settings show immediately.

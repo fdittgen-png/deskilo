@@ -9,11 +9,13 @@ import 'dart:typed_data';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/backend/schema_version.dart' show isMissingFunction;
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/server_names.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/payment_instructions.dart';
+import '../domain/setup_journey.dart' show setupCatalogueVersion;
 import '../domain/workspace_branding.dart';
 import '../domain/workspace_document.dart';
 import '../domain/workspace_identity_repository.dart';
@@ -22,6 +24,37 @@ import 'supabase_workspace_rows.dart';
 
 mixin SupabaseWorkspaceIdentity on SupabaseWorkspaceRows
     implements WorkspaceIdentityRepository {
+  @override
+  Future<bool> importSettingsWhole(String workspaceId, ImportedSettings settings) async {
+    final profile = settings.profile;
+    final provenance = profile?.provenance.asImported;
+    try {
+      await client.rpc<Object?>('import_workspace_settings_v1', params: {
+        'p_workspace_id': workspaceId,
+        'p_request_id': settings.requestId,
+        'p_country': settings.countryCode,
+        'p_currency': settings.currencyCode,
+        'p_timezone': settings.timezone,
+        'p_payment_instructions': settings.paymentInstructions.toDb(),
+        'p_flags': settings.flags,
+        if (profile != null) ...{
+          'p_answers': profile.answers.toJson(),
+          'p_levels': {for (final MapEntry(:key, :value) in profile.levels.entries) key.name: value},
+          'p_expected_version': settings.expectedVersion,
+          'p_answer_sources': provenance!.storedAnswerSources,
+          'p_level_sources': provenance.storedLevelSources,
+          'p_undecided': provenance.undecided.toList()..sort(),
+          'p_catalogue_version': provenance.catalogueVersion ?? setupCatalogueVersion,
+        },
+      });
+      return true;
+    } on Object catch (e, st) {
+      if (e is! PostgrestException || !isMissingFunction(e)) rethrow;
+      TraceLogger.instance.log(TraceLevel.debug, 'workspace', 'import_workspace_settings_v1: not on this server', error: e, stackTrace: st);
+      return false;
+    }
+  }
+
   @override
   Future<void> updateWorkspaceLocale(
     String workspaceId, {

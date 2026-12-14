@@ -2,6 +2,8 @@
 //
 // #4520 -- an item shows its stock at the till: its key says how many are in stock, in the reader's own format and the
 // item's unit; a key of an item that does not show it says nothing more; the Demo reads the stock as the server does.
+import 'dart:async';
+
 import 'package:deskilo/core/demo/data/demo_item_groups.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
@@ -116,6 +118,22 @@ void main() {
     }
     expect(stock, {'demo-item-mugs': mugs.text});
     expect(onTheRoad.isZero, isFalse, reason: 'the Demo has mugs on the road, which the key does not count');
+  });
+
+  // #4812 -- the Demo's seed books its deliveries a moment after the space opens: the keys wait for them, so the first
+  // figure is the one the key keeps (the Mugs key read 52, then 34 without a sale)
+  test('the Demo\'s keys wait for the seed\'s deliveries before they count', () async {
+    const ws = 'ws-1';
+    final config = DemoStockConfigCommands(ws);
+    final ledger = DemoStockLedger(ws, config);
+    final seed = Completer<void>();
+    final groups = DemoItemGroups(ws, config, () => DateTime(2026, 11, 28));
+    final before = (await DemoTillStock(ledger, groups).stockOnKeys(ws))['demo-item-mugs']!;
+    final read = DemoTillStock(ledger, groups, ready: seed.future).stockOnKeys(ws);
+    await ledger.sellOnDelivery('seed-delivery', [(itemId: 'demo-item-mugs', quantity: ExactQuantity.parse('12'))]);
+    seed.complete();
+    expect((await read)['demo-item-mugs'], (ExactQuantity.parse(before) - ExactQuantity.parse('12')).text,
+        reason: 'read after the seed, not before it');
   });
 
   test('the server\'s answer is read by item, every digit kept', () {

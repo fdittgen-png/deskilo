@@ -186,7 +186,7 @@ class _OnHandList extends ConsumerWidget {
     String where(StockOnHandRow row) =>
         '${addresses[row.locationId] ?? row.locationLabel} · '
         '${row.lotCode == null ? l10n.stockNoLot : l10n.stockLotLabel(row.lotCode!)}';
-    String quantity(StockOnHandRow row) => l10n.stockQuantityWithUnit(fmt.quantity(row.quantity), stockUnitWord(l10n, row.unit));
+    String quantity(StockOnHandRow row) => l10n.stockQuantityWithUnit(fmt.shownQuantity(row.quantity), stockUnitWord(l10n, row.unit));
     String key(StockOnHandRow row) => 'stock-onhand-${row.itemId}-${row.locationId}-${row.lotId}';
     final strong = Theme.of(context).textTheme.titleMedium;
     return _Walk<StockOnHandRow>(
@@ -239,7 +239,7 @@ class _MovementsList extends ConsumerWidget {
     String when(StockMovementRow m) => day.format(stockDayOf(ref, m.occurredAt));
     // a loss says why it was one
     String cause(StockMovementRow m) => m.lossCause == null ? '' : stockLossCauseText(l10n, m.lossCause!);
-    String quantity(StockMovementRow m) => l10n.stockQuantityWithUnit(fmt.quantity(m.quantity), stockUnitWord(l10n, m.unit));
+    String quantity(StockMovementRow m) => l10n.stockQuantityWithUnit(fmt.shownQuantity(m.quantity), stockUnitWord(l10n, m.unit));
     final strong = Theme.of(context).textTheme.titleMedium;
     return _Walk<StockMovementRow>(
       walk: walk,

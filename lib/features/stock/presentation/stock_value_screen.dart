@@ -87,7 +87,7 @@ class _Value extends ConsumerWidget {
     String unit(String id) => items[id]?.unit ?? '';
     final dates = fmt.dates(DateShape.date);
     String stamp(DateTime at) => dates.format(stockDayOf(ref, at));
-    String quantity(_StockValueRow g) => l10n.stockQuantityWithUnit(fmt.quantity(g.quantity), unit(g.itemId));
+    String quantity(_StockValueRow g) => l10n.stockQuantityWithUnit(fmt.shownQuantity(g.quantity), unit(g.itemId));
     String worth(_StockValueRow g) => switch (g.valueMinor) {
       final minor? => money.formatMinor(minor),
       null => g.noLot ? l10n.stockValueUncostedNoLot : l10n.stockValueUncostedNoCost,

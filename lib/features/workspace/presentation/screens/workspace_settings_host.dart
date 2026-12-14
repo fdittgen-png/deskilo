@@ -26,12 +26,14 @@ abstract interface class WorkspaceSettingsHost {
   Future<void> runTool(String message, Future<void> Function() action);
 
   /// Settings ride the EXISTING owner writers (#153/#155/#146) after an
-  /// XML import; the brand colour's refusal, or ''.
-  Future<String> applyImportedSettings(
+  /// XML import; the brand colour's refusal, or ''. #3713 -- with [profileXml], on a server that writes them whole
+  /// the profile's journey goes with them ([whole] true): the caller does not save it again.
+  Future<({String brandRefused, bool whole})> applyImportedSettings(
     Workspace workspace,
     WorkspaceXmlData data,
     XmlImportProgress progress, {
     required bool switchTransferOn,
+    String? profileXml,
   });
 
   /// Re-seed the form so imported settings show immediately.

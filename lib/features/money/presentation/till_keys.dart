@@ -151,7 +151,7 @@ Widget tillKeyLabel(BuildContext context, TillKey item) {
         Text(l10n.tillWeighByWeight, key: ValueKey('till-key-weighed-${item.id}'), style: small, textAlign: TextAlign.center),
       if (parsed != null)
       Text(
-        context.l10n.tillKeyInStock(appFormatOf(context).quantity(parsed, unit: lineUnitName(l10n, code: item.unit))),
+        context.l10n.tillKeyInStock(appFormatOf(context).shownQuantity(parsed, unit: lineUnitName(l10n, code: item.unit))),
         key: ValueKey('till-key-stock-${item.id}'),
         style: Theme.of(context).textTheme.labelSmall,
         textAlign: TextAlign.center,
