@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4928 #4930 #5017 -- a closed period's archive is judged twice, apart: whether it holds together, and whether it is
-// fiscal evidence. The fixture is pgTAP 778's April: a close made after a business entry was written past the period's
+// fiscal evidence. The fixture is pgTAP 786's April: a close made after a business entry was written past the period's
 // end (a delayed close), so the business stream reaches the close through a proof-only entry; a till payment of an
 // invoice in the period is chained and is no revenue. Genuine, it verifies and is evidence, read back from its bytes
 // alone with the business's key pinned (as outside the source business). After a key replacement each entry is checked
@@ -136,7 +136,7 @@ TillJournalEntry _asProof(TillJournalEntry e, {bool proof = true}) =>
       proof: proof,
     );
 
-/// pgTAP 778's April: March before it, April's sales (a payment among them), a business entry past its end, its close.
+/// pgTAP 786's April: March before it, April's sales (a payment among them), a business entry past its end, its close.
 ({TillJournalArchiveData data, Uint8List bytes}) _april({
   bool closeSigned = true,
   _Key? lateSigner,

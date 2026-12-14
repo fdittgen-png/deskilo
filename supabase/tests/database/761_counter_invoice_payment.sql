@@ -139,7 +139,7 @@ select is(left(pg_temp.pay(1, 106, 9208, null, pg_temp.u(306), 1000), 1), '{', '
 select is(left(pg_temp.pay(1, 107, 9209, null, pg_temp.u(307), 1000), 9), 'ERR DKL01', 'Germany refuses it until the payment is signed');
 select is((select outcome from public.counter_country_operations where country_code = 'IT' and operation = 'settle_invoice' and regime = 'none'),
           'unavailable', 'Italy states it unavailable, as it states its receipts');
--- a journalled till journals a payment outside the sales totals (1187, pgTAP 778); like every till with sessions, it takes
+-- a journalled till journals a payment outside the sales totals (1187, pgTAP 786); like every till with sessions, it takes
 -- one only in an open session
 select is(left(pg_temp.pay(1, 108, 9210, null, pg_temp.u(308), 1000), 9), 'ERR DKL12',
           'a journalled till takes it in an open session only, as every till with sessions');
