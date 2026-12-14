@@ -1,0 +1,193 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #5067 -- a recognised bank file, read here, shown in its preview and imported from it: the account it lands on (or
+// added, or the chosen one taught its name), each movement with what it may settle and whether it is already
+// imported; then the import, and the statements and open names read again where the reconciliation happens.
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/scoped_form_sheet.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../application/bank_import_preview.dart';
+import '../../domain/bank/bank_file.dart';
+import '../../domain/bank/bank_match.dart';
+import '../../domain/bank/bank_records.dart';
+import '../../domain/bank/bank_statement.dart';
+import '../../domain/bank/bank_statement_fit.dart';
+import '../../providers/bank_statement_providers.dart';
+import '../../providers/money_providers.dart';
+import '../bank_account_words.dart';
+import '../bank_labels.dart';
+import 'bank_import_preview_sheet.dart';
+
+/// One recognised file of [workspaceId], from its preview to its import.
+class BankImportPreviewFlow {
+  const BankImportPreviewFlow(this._ref, {required this.workspaceId});
+
+  final WidgetRef _ref;
+  final String workspaceId;
+
+  /// Reads [bytes] as [format], shows what they will bring and imports them when the person says so.
+  Future<void> run(
+    BuildContext context, {
+    required List<int> bytes,
+    required String fileName,
+    required BankFileFormat format,
+  }) async {
+    final l10n = context.l10n;
+    final settings = _ref.read(bankImportSettingsProvider);
+    final BankStatement statement;
+    try {
+      statement = fitBankStatement(
+        parseBankFile(bytes, format: format, limits: settings.limits),
+      );
+    } on BankFileException catch (e, st) {
+      TraceLogger.instance.warn(
+        'money',
+        'bank file refused: $e',
+        error: e,
+        stackTrace: st,
+      );
+      AppSnack.error(
+        context,
+        bankFileRefusal(l10n, e, format: format, maxLines: settings.maxLines),
+      );
+      return;
+    }
+    final BankImportPreview preview;
+    final List<BankAccount> active;
+    try {
+      final accounts = await _ref.read(
+        bankAccountsProvider(workspaceId).future,
+      );
+      active = [
+        for (final a in accounts)
+          if (!a.archived) a,
+      ];
+      preview = await _ref
+          .read(bankImportPreviewCommandsProvider)
+          .preview(
+            workspaceId,
+            statement,
+            accounts: active,
+            open: openInvoices(
+              await _ref.read(invoicesProvider.future),
+              await _ref.read(invoiceMatchesProvider.future),
+            ),
+            windowDays: settings.matchWindowDays,
+          );
+    } on Object catch (e, st) {
+      TraceLogger.instance.log(
+        TraceLevel.info,
+        'money',
+        'the bank import preview could not be read',
+        error: e,
+        stackTrace: st,
+      );
+      if (context.mounted) AppSnack.error(context, l10n.bankImportFailed);
+      return;
+    }
+    if (!context.mounted) return;
+    String? done;
+    final imported = await showScopedFormSheet(
+      context,
+      (sheetRef) => bankImportPreviewSheet(
+        l10n,
+        preview: preview,
+        accounts: active,
+        onImport: (target) async {
+          final result = await _import(sheetRef, l10n, (
+            statement: statement,
+            bytes: bytes,
+            fileName: fileName,
+            format: format,
+          ), target);
+          done = result.done;
+          return result.refusal;
+        },
+      ),
+    );
+    _ref
+      ..invalidate(bankStatementsProvider(workspaceId))
+      ..invalidate(unattachedBankNamesProvider(workspaceId))
+      ..invalidate(bankAccountsProvider(workspaceId));
+    if (imported && done != null && context.mounted) {
+      AppSnack.success(context, done!);
+    }
+  }
+
+  /// Imports the file into [target]: what to say when done, or the sentence of its refusal.
+  Future<({String? done, String? refusal})> _import(
+    WidgetRef ref,
+    AppLocalizations l10n,
+    _Upload upload,
+    BankImportTarget target,
+  ) async {
+    final (:statement, :bytes, :fileName, :format) = upload;
+    final settings = ref.read(bankImportSettingsProvider);
+    final String? accountId;
+    try {
+      accountId = await ref
+          .read(bankImportPreviewCommandsProvider)
+          .accountFor(workspaceId, statement, target);
+    } on BankAccountRefused catch (e, st) {
+      TraceLogger.instance.warn(
+        'money',
+        'bank account for an import refused: $e',
+        error: e,
+        stackTrace: st,
+      );
+      return (done: null, refusal: bankAccountRefusalText(l10n, e));
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn(
+        'money',
+        'bank account for an import not saved: $e',
+        error: e,
+        stackTrace: st,
+      );
+      return (done: null, refusal: l10n.bankPreviewAccountFailed);
+    }
+    final outcome = await ref
+        .read(bankImportCommandsProvider)
+        .importFile(
+          workspaceId,
+          bytes: bytes,
+          fileName: fileName,
+          format: format,
+          settings: settings,
+          into: (bankAccountId: accountId, csv: null),
+        );
+    if (outcome.accountRefused case final r?) {
+      return (done: null, refusal: bankAccountRefusalText(l10n, r));
+    }
+    if (outcome.refused case final r?) {
+      return (
+        done: null,
+        refusal: bankFileRefusal(
+          l10n,
+          r,
+          format: format,
+          maxLines: settings.maxLines,
+        ),
+      );
+    }
+    final result = outcome.result!;
+    return (
+      done: result.repeated
+          ? l10n.bankImportRepeated
+          : l10n.bankImported(result.created, result.known, result.review),
+      refusal: null,
+    );
+  }
+}
+
+/// The file being imported: what was read from it and the bytes kept as its original.
+typedef _Upload = ({
+  BankStatement statement,
+  List<int> bytes,
+  String fileName,
+  BankFileFormat format,
+});

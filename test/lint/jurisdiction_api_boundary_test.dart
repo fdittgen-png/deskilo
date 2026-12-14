@@ -226,6 +226,7 @@ void main() {
       {
         'src/accounting_format_contribution.dart',
         'src/archive_contribution.dart',
+        'src/bank_statement_contribution.dart',
         'src/capability_descriptor.dart',
         'src/filing_context.dart',
         'src/generated_artifact.dart',

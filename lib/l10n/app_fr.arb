@@ -1183,6 +1183,14 @@
   "bankImportRepeated": "Ce fichier a déjà été importé. Rien n'a été ajouté.",
   "bankImported": "Importé : {created, plural, one{{created} nouvelle écriture} other{{created} nouvelles écritures}}, {known, plural, one{{known} déjà connue} other{{known} déjà connues}}, {review} à vérifier.",
   "bankLineDuplicate": "Doublon",
+  "bankLineKindCard": "Paiement par carte",
+  "bankLineKindCashWithdrawal": "Retrait d'espèces",
+  "bankLineKindCheque": "Chèque",
+  "bankLineKindDirectDebit": "Prélèvement",
+  "bankLineKindFee": "Frais bancaires",
+  "bankLineKindInstantTransfer": "Virement instantané",
+  "bankLineKindReturnedDirectDebit": "Prélèvement impayé",
+  "bankLineKindTransfer": "Virement",
   "bankLineMatched": "Règle {number}",
   "bankLineMoneyOut": "Sortie, à rapprocher",
   "bankLineOpen": "À rapprocher",
@@ -1198,6 +1206,22 @@
   "bankMatchTitle": "Rapprocher {amount}",
   "bankOutNone": "Aucun paiement de ce montant n'est enregistré comme effectué.",
   "bankOutTitle": "Le paiement enregistré comme effectué",
+  "bankPreviewAccount": "Compte bancaire",
+  "bankPreviewAccountAddNew": "Ajouter {account} comme nouveau compte",
+  "bankPreviewAccountFailed": "Le compte bancaire n'a pas pu être enregistré. Rien n'a été importé.",
+  "bankPreviewAccountUnknown": "Aucun compte bancaire de cette activité n'est connu sous {account}. Ajoutez-le, ou choisissez le compte dont ce fichier est le relevé.",
+  "bankPreviewAlreadyImported": "Déjà importé",
+  "bankPreviewClosing": "Solde final",
+  "bankPreviewFormat": "Format du fichier",
+  "bankPreviewImport": "{count, plural, =0{Importer (rien de nouveau)} one{Importer 1 mouvement} other{Importer {count} mouvements}}",
+  "bankPreviewNoProposal": "Aucune proposition",
+  "bankPreviewNotStated": "Absent du fichier",
+  "bankPreviewOpening": "Solde initial",
+  "bankPreviewOpeningDerived": "{amount}, calculé à partir du solde final",
+  "bankPreviewPeriod": "Période",
+  "bankPreviewPeriodValue": "{from} – {to}",
+  "bankPreviewProposed": "Proposé : facture {number}, {member}",
+  "bankPreviewTitle": "Importer un relevé bancaire",
   "bankReconAccount": "Compte",
   "@bankReconAccount": {
     "description": "#2380 partial bank reconciliation report: bankReconAccount."
@@ -15945,8 +15969,9 @@
   "@myVisitsTitle": {
     "description": "#1835 Me › Home: the section listing the account's guest visits"
   },
-  "navLevelOperations": "Opérations",
+  "navBookClass": "Réserver un cours",
   "navLevelSetup": "Paramétrage",
+  "navPartThisSpace": "Cet espace",
   "navPurchasesGroup": "Achats et fournisseurs",
   "@navPurchasesGroup": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"

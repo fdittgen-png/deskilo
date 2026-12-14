@@ -199,7 +199,6 @@ class ShellDrawer extends ConsumerWidget {
               workspace.currencyCode, perms, permanent: permanent),
     );
     final navigation = menu.navigation;
-    final administration = menu.administration;
     final account = menu.account;
     final groups = menu.groups;
     // #4836 — the one entry that owns the page: one highlighted row.
@@ -288,15 +287,17 @@ class ShellDrawer extends ConsumerWidget {
                     builder: (context, fold) => Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      for (final e in navigation) tile(e),
-                      if (!groups.first.isEmpty) ...[
-                        const Divider(),
-                        group(groups.first, fold),
-                      ],
-                      if (administration.isNotEmpty) const Divider(),
+                      // #4836 — three parts: the person's activities, the
+                      // modules (Manage), what belongs to the space (This
+                      // space); a part with no row is not drawn.
+                      for (final e in navigation)
+                        _mainTile(e, groups, active, fold) ?? tile(e),
+                      if (groups.any((g) => !g.isEmpty))
+                        MenuPartLabel(label: context.l10n.billingCustomerManage),
                       // Each group hides itself when empty (shell_nav_groups.dart).
-                      for (final g in groups.skip(1)) group(g, fold),
-                      const Divider(),
+                      for (final g in groups) group(g, fold),
+                      if (account.isNotEmpty)
+                        MenuPartLabel(label: context.l10n.navPartThisSpace),
                       for (final e in account) tile(e),
                     ],
                   ),
@@ -316,6 +317,26 @@ class ShellDrawer extends ConsumerWidget {
           )
         : Drawer(key: const ValueKey('shell-drawer'), child: content);
   }
+}
+
+/// #4836 — a first-level row whose page its module also lists: highlighted
+/// only while that module is folded, else the module's row is. Null for any
+/// other row.
+Widget? _mainTile(
+  DrawerEntry e,
+  List<NavGroup> groups,
+  NavActive active,
+  ModuleFold Function(NavGroup, {required bool keep}) folds,
+) {
+  final holder = e.key == active.entry
+      ? groups.where((g) => g.holds(active)).firstOrNull
+      : null;
+  if (holder == null) return null;
+  return FoldWatch(
+    fold: folds(holder, keep: holder.opensAt(active)).controller,
+    builder: (context, {required open}) =>
+        DrawerTile(entry: e, selected: !open, badge: 0),
+  );
 }
 
 /// #4836 — the part of the menu that never scrolls: the business, its other
