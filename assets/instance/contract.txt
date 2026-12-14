@@ -5691,6 +5691,7 @@ routine public.session_entitlements_follow_settlement(p_workspace_id uuid, p_inv
 routine public.session_entitlements_on_counter_correction() -> trigger | function | definer | volatile | exec:service_role | body:add052e30b9e
 routine public.session_entitlements_on_counter_sale() -> trigger | function | definer | volatile | exec:service_role | body:f06dbf0d1a3d
 routine public.session_entitlements_on_settlement() -> trigger | function | definer | volatile | exec:service_role | body:059f654a77e2
+routine public.session_entry_room_capacity() -> trigger | function | invoker | volatile | exec:service_role | body:afb4134d4288
 routine public.session_entry_save(p_workspace_id uuid, p_entry_id uuid, p_expected_revision integer, p_entry jsonb, p_booked text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ec9385b4e046
 routine public.session_exception_save(p_workspace_id uuid, p_entry_id uuid, p_expected_revision integer, p_recurrence_date date, p_change jsonb, p_booked text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d6082b3300d2
 routine public.session_generate(p_entry_id uuid, p_until date, p_booked text) -> jsonb | function | definer | volatile | exec:service_role | body:4e4172390030
@@ -6963,6 +6964,7 @@ trigger session_subscription_periods.session_subscription_periods_rules CREATE T
 trigger session_subscription_periods.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_subscription_periods FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_subscriptions.session_subscriptions_rules CREATE TRIGGER session_subscriptions_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_subscriptions FOR EACH ROW EXECUTE FUNCTION session_entitlement_rules()
 trigger session_subscriptions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_subscriptions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_timetable_entries.session_entry_room_capacity CREATE TRIGGER session_entry_room_capacity BEFORE INSERT OR UPDATE ON public.session_timetable_entries FOR EACH ROW EXECUTE FUNCTION session_entry_room_capacity()
 trigger session_timetable_entries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_timetable_entries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_timetable_exceptions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_timetable_exceptions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger sessions.sessions_rules CREATE TRIGGER sessions_rules BEFORE INSERT OR UPDATE ON public.sessions FOR EACH ROW EXECUTE FUNCTION sessions_rules()
