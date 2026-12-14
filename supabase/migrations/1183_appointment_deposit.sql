@@ -911,8 +911,8 @@ end
 $cron$;
 
 -- ── 11. the reconciliation ──────────────────────────────────────────────────────────────────────────────────────────
--- The deposits of [p_workspace_id] whose hold lapsed and for which money arrived, the open ones first: the person, the
--- service and the appointment, the deposit and its invoice, what arrived and how, and how it was settled. For whoever
+-- The deposits of [p_workspace_id] whose hold lapsed and for which money arrived, the open ones first: the person (as
+-- the deposit invoice names them), the service and the appointment, the deposit and its invoice, what arrived and how, and how it was settled. For whoever
 -- reads the business's finances.
 create or replace function public.session_deposit_reconciliations_v1(p_workspace_id uuid)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
@@ -922,8 +922,7 @@ begin
   end if;
   return coalesce((
     select jsonb_agg(jsonb_build_object(
-             'deposit_id', d.id, 'member_id', b.member_id,
-             'member_name', coalesce(nullif(btrim(p.display_name), ''), i.member_name),
+             'deposit_id', d.id, 'member_id', b.member_id, 'member_name', i.member_name,
              'service_name', sv.name, 'starts_at', s.starts_at,
              'invoice_id', d.invoice_id, 'number', i.number, 'credit_note_id', d.credit_note_id,
              'amount_minor', d.amount_minor, 'late_minor', d.late_minor, 'currency', d.currency,
@@ -935,8 +934,6 @@ begin
       join public.sessions s on s.id = d.session_id
       join public.services sv on sv.id = s.service_id
       join public.invoices i on i.id = d.invoice_id
-      left join public.members m on m.id = b.member_id
-      left join public.profiles p on p.id = m.user_id
      where d.workspace_id = p_workspace_id and d.reconcile_state is not null), '[]'::jsonb);
 end;
 $fn$;
