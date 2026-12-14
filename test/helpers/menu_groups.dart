@@ -40,16 +40,16 @@ List<String> menuEntriesOf(WidgetTester tester, String id) {
   ];
 }
 
-/// The id of the group or second level the entry [key] is drawn in; null
-/// while the entry is not built.
+/// The id of the group or fold the entry [key] is drawn in; null while the
+/// entry is not built in one (a main activity's row of the first level is in
+/// none, #4836).
 String? menuPlaceOf(WidgetTester tester, String key) {
-  final tile = find.byKey(ValueKey(key));
-  if (tile.evaluate().isEmpty) return null;
-  return tester
-      .widget<DrawerGroup>(
-        find.ancestor(of: tile, matching: find.byType(DrawerGroup)).first,
-      )
-      .id;
+  final holder = find.ancestor(
+    of: find.byKey(ValueKey(key)),
+    matching: find.byType(DrawerGroup),
+  );
+  if (holder.evaluate().isEmpty) return null;
+  return tester.widget<DrawerGroup>(holder.first).id;
 }
 
 /// Whether the group [id] shows anything: a group that holds no entry for

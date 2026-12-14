@@ -195,8 +195,8 @@ void main() {
             reason: '$id › $level › $key',
           );
           expect(
-            find.descendant(of: page, matching: find.byType(Icon)),
-            findsNothing,
+            tester.widget<ListTile>(page).leading,
+            isNull,
             reason: '$key has no icon',
           );
         }

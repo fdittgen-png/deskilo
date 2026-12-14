@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3926 — at the desk, the cash page's doors are entries of the menu: Cash &
-// accounting holds money in and out and the bank statements, under its
-// Operations level (directly in the group for a person it shows one level
-// only), each shown only with its own right and flag, neither when neither
+// accounting holds money in and out and the bank statements among its daily
+// pages, directly in the group (#4836), each shown only with its own right and flag, neither when neither
 // shows. The cash page goes to the first door the person may open (in and
 // out, else the purchases, else the money page). On a phone the menu keeps
 // its Cash entry and the page stays.
@@ -206,7 +205,7 @@ void main() {
   }
 
   testWidgets('where the group also holds a report and a setting, the cash '
-      'doors sit under Operations, there as soon as the group opens', (
+      'doors are its daily pages, there as soon as the group opens', (
     tester,
   ) async {
     await _pumpMenu(
@@ -224,12 +223,11 @@ void main() {
     );
     await openMenuGroup(tester, 'finance');
     expect(menuLevelsOf(tester, 'finance'), [
-      'finance-operations',
       'finance-reports',
       'finance-setup',
     ]);
     for (final key in ['drawer-cash-in-out', 'drawer-bank-statements']) {
-      expect(menuPlaceOf(tester, key), 'finance-operations', reason: key);
+      expect(menuPlaceOf(tester, key), 'finance', reason: key);
     }
     expect(find.byKey(const ValueKey('drawer-cash')), findsNothing);
   });
