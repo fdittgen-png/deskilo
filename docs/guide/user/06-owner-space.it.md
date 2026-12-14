@@ -860,6 +860,7 @@ Quando l’attività offre appuntamenti (un massaggio, una lezione privata), ne 
 **Da sapere**
 
 - Gli orari liberi derivano dagli orari del professionista, meno ciò che è già prenotato, con il tempo che il servizio tiene libero prima e dopo. L’attività fissa questi tempi e l’intervallo tra due orari liberi nelle sue impostazioni (Appuntamenti: intervallo tra gli orari liberi, tempo tenuto libero prima, tempo tenuto libero dopo); un servizio può fissare i propri sulla sua scheda, in **Tempi dell’appuntamento**.
+- Quando una sala è anche uno spazio che i membri prenotano (un ufficio, un tavolo), vi si offre un orario solo se nessuno ha prenotato quello spazio, il piano in cui si trova o un posto al suo interno, per quell’orario. Un’altra sala libera dello stesso tipo continua a offrire l’orario.
 - **Chiunque** assegna l’orario al primo professionista che lo ha libero, in un ordine fisso. Sono nominati solo i professionisti che hanno accettato di essere mostrati.
 - Se qualcun altro ha prenotato lo stesso orario poco prima di Lei, viene avvisato e Le vengono proposti gli **Orari liberi successivi**: ne tocchi uno per sceglierlo.
 - Se la connessione cade durante la prenotazione, tocchi **Invia di nuovo**: non viene mai prenotato due volte.
@@ -884,6 +885,7 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - Il personale registra da 30 minuti prima dell'inizio per impostazione predefinita (impostazione **Lezioni: apertura delle presenze (minuti prima)**); una persona si registra dall'app da 15 minuti prima fino alla fine (**Lezioni: registrazione autonoma (minuti prima)**, 0 la disattiva), mai su un posto che il personale ha segnato come assente.
 - Accanto all'ora di arrivo, l'elenco dice come è stata registrata la persona quando non è stato il personale: **Registrato dall'app** per chi si è registrato da sé, **Registrato all'ingresso** per un badge al tablet dell'ingresso.
 - Le presenze si chiudono 30 minuti dopo la fine per impostazione predefinita (impostazione **Lezioni: chiusura delle presenze (minuti dopo)**): dopo non si registra né si segna più nessuno, e chi non è venuto conta allora come assente secondo la regola delle assenze dell'attività.
+- Dopo la chiusura, una persona segnata come assente che invece era presente può ancora contare: tocchi **Segnala un check-in in ritardo** sulla sua riga. È una richiesta che decidono i validatori (regola di validazione **Check-in in ritardo a un corso**); la riga resta **Non è venuto** finché non viene accettata. Accettata, la persona conta come registrata e ciò che il suo posto ha consumato torna una volta; rifiutata, nulla cambia. Un posto viene esaminato una sola volta, e non c'è un termine per chiederlo.
 - La parola per le persone segue il tipo di attività (partecipanti, oppure clienti per uno studio o un salone) e può essere rinominata in **Terminologia**.
 
 <!-- anchor: user.workspace.settings.privacy-records -->

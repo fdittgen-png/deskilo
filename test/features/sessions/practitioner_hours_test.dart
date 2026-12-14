@@ -206,4 +206,19 @@ void main() {
       expect(tom.exceptions, isEmpty);
     },
   );
+
+  // #4804 -- a span ends at midnight: the box says so, the span reads "To midnight", and it is saved ending at 24:00
+  testWidgets('a span is made to end at midnight from its box, and saved so', (tester) async {
+    final resources = await _pump(tester);
+    await tester.tap(_key('session-practitioner-add'));
+    await tester.pumpAndSettle();
+    await tester.enterText(_key('session-practitioner-name'), 'Ana');
+    await _tap(tester, _key('practitioner-hours-add'));
+    await _tap(tester, _key('practitioner-hours-0-day-1'));
+    await _tap(tester, _key('practitioner-hours-0-end-of-day'));
+    expect(find.text('To midnight'), findsWidgets);
+    await _tap(tester, _key('session-practitioner-save'));
+    expect((await resources.practitioners('ws-1')).single.hours.single.endMinute, 24 * 60);
+    expect(tester.takeException(), isNull);
+  });
 }

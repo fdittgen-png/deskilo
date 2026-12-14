@@ -13105,6 +13105,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventSessionCalledOff => 'Una sesión que reservó se ha cancelado';
 
   @override
+  String eventSessionLateCheckInLine(String actor, String service) {
+    return '$actor comunica un registro tardío en $service';
+  }
+
+  @override
   String get eventSessionMoved =>
       'Una sesión que reservó ha cambiado: conserva su plaza';
 
@@ -13284,6 +13289,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Sesión cancelada';
+
+  @override
+  String get eventTypeSessionLateCheckIn => 'Registro tardío en una clase';
 
   @override
   String get eventTypeSessionMoved => 'Sesión cambiada';
@@ -29293,6 +29301,42 @@ class AppLocalizationsEs extends AppLocalizations {
   String get overviewPinned => 'Sus mosaicos fijados';
 
   @override
+  String get overviewPlacesInUse => 'Puestos en uso ahora';
+
+  @override
+  String overviewPlacesLine(String kind, int used, int bookable) {
+    String _temp0 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used',
+      one: '1',
+      zero: 'ninguno',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      bookable,
+      locale: localeName,
+      other: '$bookable en uso',
+      one: '1 en uso',
+    );
+    return '$kind: $_temp0 de $_temp1';
+  }
+
+  @override
+  String get overviewPlacesNone => 'El plano no tiene puestos reservables.';
+
+  @override
+  String get overviewPlacesParking => 'Plazas de aparcamiento';
+
+  @override
+  String get overviewPlacesPlan => 'Plano';
+
+  @override
+  String get overviewPlacesRooms => 'Salas de reuniones';
+
+  @override
+  String get overviewPlacesSeats => 'Puestos';
+
+  @override
   String get overviewThisMonth => 'Este mes';
 
   @override
@@ -35035,6 +35079,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get refusalSessionRoomTaken => 'La sala ya está ocupada a esa hora.';
 
   @override
+  String get refusalSessionRoomTooSmall =>
+      'La sala admite menos personas que las plazas de la clase.';
+
+  @override
   String get refusalSessionRosterBadgeUnknown =>
       'Esta credencial no se reconoce.';
 
@@ -35055,6 +35103,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta persona no tiene una plaza reservada en esta sesión.';
 
   @override
+  String get refusalSessionRosterNotClosed =>
+      'La asistencia de esta clase sigue abierta: registra a la persona directamente.';
+
+  @override
   String get refusalSessionRosterNotFromMe =>
       'El registro desde la app no está abierto para esta sesión.';
 
@@ -35063,8 +35115,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta plaza no está reservada, así que nadie puede registrarse en ella.';
 
   @override
+  String get refusalSessionRosterNotNoShow =>
+      'Solo una persona marcada como no presentada puede comunicarse como registrada tarde.';
+
+  @override
   String get refusalSessionRosterRefused =>
       'La lista lo ha rechazado. No se ha cambiado nada.';
+
+  @override
+  String get refusalSessionRosterReviewed =>
+      'Este registro tardío ya se revisó.';
 
   @override
   String get refusalSessionRosterSpan =>
@@ -38743,6 +38803,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionHoursEndNotAfterStart => 'El final va después del inicio.';
 
   @override
+  String get sessionHoursEndOfDay => 'medianoche';
+
+  @override
   String get sessionHoursExceptionAdd => 'Añadir una excepción';
 
   @override
@@ -38773,6 +38836,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String sessionHoursTo(String time) {
     return 'Hasta $time';
   }
+
+  @override
+  String get sessionHoursUntilEndOfDay => 'Hasta el final del día';
 
   @override
   String get sessionHoursWeekday => 'Día';
@@ -39337,6 +39403,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionRosterFailed => 'No ha funcionado. No se ha cambiado nada.';
 
   @override
+  String sessionRosterLateSent(String person) {
+    return 'Enviado para revisión: el registro tardío de $person. Nada cambia hasta que se acepte.';
+  }
+
+  @override
   String get sessionRosterLost =>
       'La respuesta no llegó. Volver a enviarla es seguro: nadie se registra dos veces.';
 
@@ -39363,6 +39434,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionRosterPreviousDay => 'Día anterior';
+
+  @override
+  String get sessionRosterReportLate => 'Comunicar un registro tardío';
 
   @override
   String get sessionRosterSendAgain => 'Enviar de nuevo';
@@ -39455,6 +39529,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionTimetableCapacity => 'Plazas';
 
   @override
+  String sessionTimetableCapacityAboveRoom(int capacity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: 'La sala admite $capacity personas',
+      one: 'La sala admite 1 persona',
+    );
+    return '$_temp0: no más plazas que eso.';
+  }
+
+  @override
   String sessionTimetableCapacityRange(String max) {
     return 'Plazas de 1 a $max.';
   }
@@ -39512,6 +39597,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sessionTimetableNoClasses =>
       'Ningún servicio se ofrece aún como clase: elíjalo en su ficha.';
+
+  @override
+  String get sessionTimetableNoPractitionerGives =>
+      'Ningún profesional imparte aún esta clase: añádala primero a los servicios de un profesional.';
+
+  @override
+  String sessionTimetableOutsideHours(String name) {
+    return 'Esta hora está fuera del horario semanal de $name.';
+  }
 
   @override
   String sessionTimetablePlaces(int count) {
@@ -49767,6 +49861,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillDayByTender => 'Cobros por medio de pago';
+
+  @override
+  String tillDayClosedWithUnsent(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ventas',
+      one: '1 venta',
+    );
+    return 'Cerrada de todos modos por un responsable: $_temp0, $amount en efectivo, seguían esperando en un dispositivo y no están en el efectivo esperado.';
+  }
+
+  @override
+  String get tillDayClosedWithUnsentUnknown =>
+      'Cerrada de todos modos por un responsable: el dispositivo no podía leer sus ventas sin conexión, así que al efectivo esperado puede faltarle lo vendido sin conexión.';
 
   @override
   String tillDayCorrections(String amount) {

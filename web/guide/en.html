@@ -1095,7 +1095,7 @@
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
-<li>A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, role changes, new members, invoices, refunds and subscription changes.</li>
+<li>A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, late check-ins to a class, role changes, new members, invoices, refunds and subscription changes.</li>
 <li>Every decision is an event: who decided, when, and on what. Nothing is validated silently.</li>
 <li>The banner on top applies to every rule: <strong>Nobody validates their own</strong>.</li>
 <li>You need the permission to configure validation policies; owners always have it.</li>
@@ -3467,6 +3467,7 @@
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>The free times come from the practitioner's hours, less what is already booked, with the time the service keeps free before and after it. The business sets those times and the step between two free times in its settings (Appointments: step between free times, time kept free before, time kept free after); a service can set its own on its sheet, under <strong>Appointment times</strong>.</li>
+<li>When a room is also a place members book (an office, a desk), a time is offered in it only while nobody has booked that place, the level it is on or a seat inside it, for that time. Another free room of the same kind still offers the time.</li>
 <li><strong>Anyone</strong> gives the time to the first practitioner who has it, in a fixed order. Only practitioners who agreed to be shown are named.</li>
 <li>If someone else booked the same time a moment before you, you are told and offered the <strong>Next free times</strong>: tap one to pick it.</li>
 <li>If the connection drops while you book, tap <strong>Send again</strong>: you are never booked twice.</li>
@@ -3485,6 +3486,7 @@
 <li>Staff check people in from 30 minutes before the start by default (setting <strong>Classes: check-in opens (minutes before)</strong>); a person checks themselves in from the app from 15 minutes before until the end (<strong>Classes: self check-in (minutes before)</strong>, 0 turns it off), never over a place staff marked as not come.</li>
 <li>Beside the time a person came, the roster says how when it was not staff: <strong>Checked in from the app</strong> for a person who checked themselves in, <strong>Checked in at the door</strong> for a badge at the door tablet.</li>
 <li>The attendance closes 30 minutes after the end by default (setting <strong>Classes: attendance closes (minutes after)</strong>): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.</li>
+<li>After the close, a person marked as not come who did come can still count: tap <strong>Report a late check-in</strong> on their row. It is a request the validators decide (validation rule <strong>Late check-in to a class</strong>); the row stays <strong>Did not come</strong> until it is accepted. Accepted, the person counts as checked in and what their place used comes back once; refused, nothing changes. A place is reviewed once, and there is no time limit for asking.</li>
 <li>The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in <strong>Wording</strong>.</li>
 </ul>
 </div></article><article class="section no-media" id="user.workspace.settings.privacy-records" data-roles="owner admin"><header><h3>Privacy records <a class="permalink" href="#user.workspace.settings.privacy-records" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-admin">Administrator with the permission</span></div></header><div class="body"><p>A business may keep its privacy records: its <strong>Retention policies</strong>, how long it keeps what each covers and on what basis, and its <strong>Data stores</strong>, where it keeps personal data, for what purpose and under which policy. A privacy notice and a retention hold then name a policy instead of describing it in words. A business that keeps none writes its retention in words, as before. The <strong>Privacy records</strong> feature turns this on.</p>

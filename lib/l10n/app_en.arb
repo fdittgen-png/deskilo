@@ -17287,6 +17287,18 @@
   "@eventSessionCalledOff": {
     "description": "#3639 the account entry: a session the person booked was called off"
   },
+  "eventSessionLateCheckInLine": "{actor} reports a late check-in to {service}",
+  "@eventSessionLateCheckInLine": {
+    "description": "#3635 events feed: who reported a late check-in to which class (the person it is for follows)",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "service": {
+        "type": "String"
+      }
+    }
+  },
   "eventSessionMoved": "A session you booked has moved: your place stays yours",
   "@eventSessionMoved": {
     "description": "#3636 the account entry: a session the person booked moved with its people (its new time follows)"
@@ -17535,6 +17547,10 @@
   "eventTypeSessionCalledOff": "Session called off",
   "@eventTypeSessionCalledOff": {
     "description": "#3639 the type of an account entry"
+  },
+  "eventTypeSessionLateCheckIn": "Late check-in to a class",
+  "@eventTypeSessionLateCheckIn": {
+    "description": "#3635 validation domain: a check-in after the attendance of a class closed, reviewed before it counts"
   },
   "eventTypeSessionMoved": "Session moved",
   "@eventTypeSessionMoved": {
@@ -38326,6 +38342,45 @@
   "@overviewPinned": {
     "description": "#2583 C2 overview layout"
   },
+  "overviewPlacesInUse": "Places in use now",
+  "@overviewPlacesInUse": {
+    "description": "#4935 the Overview card counting the places reserved or checked in right now"
+  },
+  "overviewPlacesLine": "{kind}: {used, plural, =0{none} one{1} other{{used}}} of {bookable, plural, one{1 in use} other{{bookable} in use}}",
+  "@overviewPlacesLine": {
+    "description": "#4935 Places in use now: one line per kind of place; kind is a counted kind word (Seats, Meeting rooms), used and bookable are counts",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "used": {
+        "type": "int"
+      },
+      "bookable": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewPlacesNone": "The plan has no places to book.",
+  "@overviewPlacesNone": {
+    "description": "#4935 Places in use now when the plan holds no bookable place"
+  },
+  "overviewPlacesParking": "Parking spaces",
+  "@overviewPlacesParking": {
+    "description": "#4935 Places in use now: the parking spaces, counted"
+  },
+  "overviewPlacesPlan": "Plan",
+  "@overviewPlacesPlan": {
+    "description": "#4935 the link in Places in use now that opens Reserve"
+  },
+  "overviewPlacesRooms": "Meeting rooms",
+  "@overviewPlacesRooms": {
+    "description": "#4935 Places in use now: the meeting rooms, counted"
+  },
+  "overviewPlacesSeats": "Seats",
+  "@overviewPlacesSeats": {
+    "description": "#4935 Places in use now: the seats, counted"
+  },
   "overviewThisMonth": "This month",
   "@overviewThisMonth": {
     "description": "#2583 the workspace overview"
@@ -45661,6 +45716,10 @@
   "@refusalSessionRoomTaken": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionRoomTaken"
   },
+  "refusalSessionRoomTooSmall": "The room holds fewer people than the class's places.",
+  "@refusalSessionRoomTooSmall": {
+    "description": "#4804 (1179) the server refused an entry with more places than its room holds"
+  },
   "refusalSessionRosterBadgeUnknown": "This badge is not known.",
   "@refusalSessionRosterBadgeUnknown": {
     "description": "#3635 refusal DKO14 badge_unknown"
@@ -45681,6 +45740,10 @@
   "@refusalSessionRosterNotBooked": {
     "description": "#3635 refusal DKO14 not_booked"
   },
+  "refusalSessionRosterNotClosed": "The attendance of this class is still open: check the person in instead.",
+  "@refusalSessionRosterNotClosed": {
+    "description": "#3635 refusal DKO14 not_closed"
+  },
   "refusalSessionRosterNotFromMe": "Checking in from the app is not open for this session.",
   "@refusalSessionRosterNotFromMe": {
     "description": "#3635 refusal DKO14 not_from_me"
@@ -45689,9 +45752,17 @@
   "@refusalSessionRosterNotHeld": {
     "description": "#3635 refusal DKO14 not_held"
   },
+  "refusalSessionRosterNotNoShow": "Only a person marked as not come can be reported as checked in late.",
+  "@refusalSessionRosterNotNoShow": {
+    "description": "#3635 refusal DKO14 not_no_show"
+  },
   "refusalSessionRosterRefused": "The roster refused this. Nothing was changed.",
   "@refusalSessionRosterRefused": {
     "description": "#3635 refusal DKO14 any other reason"
+  },
+  "refusalSessionRosterReviewed": "This late check-in was already reviewed.",
+  "@refusalSessionRosterReviewed": {
+    "description": "#3635 refusal DKO14 reviewed: a late check-in for a place already accepted or refused"
   },
   "refusalSessionRosterSpan": "That period is too long to list: choose a shorter one.",
   "@refusalSessionRosterSpan": {
@@ -50205,6 +50276,10 @@
   "@sessionHoursEndNotAfterStart": {
     "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursEndNotAfterStart"
   },
+  "sessionHoursEndOfDay": "midnight",
+  "@sessionHoursEndOfDay": {
+    "description": "#4804 a practitioner's hours: the end of a span at midnight, shown in 'To {time}'"
+  },
   "sessionHoursExceptionAdd": "Add an exception",
   "@sessionHoursExceptionAdd": {
     "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursExceptionAdd"
@@ -50250,6 +50325,10 @@
         "type": "String"
       }
     }
+  },
+  "sessionHoursUntilEndOfDay": "Until the end of the day",
+  "@sessionHoursUntilEndOfDay": {
+    "description": "#4804 a practitioner's hours: the box that makes a span end at midnight"
   },
   "sessionHoursWeekday": "Day",
   "@sessionHoursWeekday": {
@@ -50973,6 +51052,15 @@
   "@sessionRosterFailed": {
     "description": "#3635 the roster: a command failed"
   },
+  "sessionRosterLateSent": "Sent for review: {person}'s late check-in. Nothing changes until it is accepted.",
+  "@sessionRosterLateSent": {
+    "description": "#3635 the roster: a late check-in was sent to the validators",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
   "sessionRosterLost": "The answer did not arrive. Sending it again is safe: nobody is checked in twice.",
   "@sessionRosterLost": {
     "description": "#3635 the roster: the answer of a command did not arrive"
@@ -51009,6 +51097,10 @@
   "sessionRosterPreviousDay": "Previous day",
   "@sessionRosterPreviousDay": {
     "description": "#3635 the roster: previous day button"
+  },
+  "sessionRosterReportLate": "Report a late check-in",
+  "@sessionRosterReportLate": {
+    "description": "#3635 the roster of a closed class: ask that a person marked as not come counts as checked in"
   },
   "sessionRosterSendAgain": "Send again",
   "@sessionRosterSendAgain": {
@@ -51137,6 +51229,15 @@
   "@sessionTimetableCapacity": {
     "description": "#3631 the timetable: sessionTimetableCapacity"
   },
+  "sessionTimetableCapacityAboveRoom": "{capacity, plural, one{The room holds 1 person} other{The room holds {capacity} people}}: no more places than that.",
+  "@sessionTimetableCapacityAboveRoom": {
+    "description": "#4804 the timetable: more places than the chosen room holds",
+    "placeholders": {
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
   "sessionTimetableCapacityRange": "Places from 1 to {max}.",
   "@sessionTimetableCapacityRange": {
     "description": "#3631 the timetable: sessionTimetableCapacityRange",
@@ -51214,6 +51315,19 @@
   "sessionTimetableNoClasses": "No service is offered as a class yet: choose how one is offered in its sheet.",
   "@sessionTimetableNoClasses": {
     "description": "#3631 the timetable: sessionTimetableNoClasses"
+  },
+  "sessionTimetableNoPractitionerGives": "No practitioner gives this class yet: add it to a practitioner's services first.",
+  "@sessionTimetableNoPractitionerGives": {
+    "description": "#4804 the timetable: no practitioner gives the chosen class"
+  },
+  "sessionTimetableOutsideHours": "This time is outside {name}'s weekly hours.",
+  "@sessionTimetableOutsideHours": {
+    "description": "#4804 the timetable: the time chosen is outside the chosen practitioner's weekly hours (a warning, the entry is kept)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "sessionTimetablePlaces": "{count, plural, one{1 place} other{{count} places}}",
   "@sessionTimetablePlaces": {
@@ -64151,6 +64265,22 @@
   "tillDayByTender": "Takings by tender",
   "@tillDayByTender": {
     "description": "#4367 till sessions: the cash drawer"
+  },
+  "tillDayClosedWithUnsent": "Closed anyway by a manager: {count, plural, one{1 sale} other{{count} sales}}, {amount} in cash, were still waiting on a device and are not in the expected cash.",
+  "@tillDayClosedWithUnsent": {
+    "description": "#4961 the day report: a session a manager closed while a device held offline sales of it not sent; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillDayClosedWithUnsentUnknown": "Closed anyway by a manager: the device could not read its offline sales, so cash sold offline may be missing from the expected cash.",
+  "@tillDayClosedWithUnsentUnknown": {
+    "description": "#4961 the day report: a session a manager closed while the device could not read its offline sales"
   },
   "tillDayCorrections": "Corrections: {amount}",
   "@tillDayCorrections": {

@@ -93,6 +93,40 @@ booking_for() {
 }
 MINE=$(booking_for "$MEMBER")
 THEIRS=$(booking_for "$RIVAL")
+# A loses its transaction while B is queued. Observe the actual blocker
+# before releasing A, so two sequential successes cannot pass this test.
+rollback_check() (
+  set -euo pipefail
+  local tag="deskilo_waiter_$$" blocked=false
+  local first=${MINE//1 day/6 days} second=${THEIRS//1 day/6 days}
+  coproc OWNER { psql "$DB_URL" -XqtA -v ON_ERROR_STOP=1; }
+  local owner=$OWNER_PID
+  printf "begin; set local idle_in_transaction_session_timeout='20s'; %s; select pg_backend_pid();\n" "$first" >&"${OWNER[1]}"
+  read -rt 10 pid <&"${OWNER[0]}"
+  [[ $pid =~ ^[0-9]+$ ]]
+  psql_q "set application_name='$tag'; set statement_timeout='15s'; $second" &
+  local waiter=$!
+  for ((i=0; i<80; i++)); do
+    if [[ $(psql_q "select exists(select from pg_stat_activity where application_name='$tag' and $pid = any(pg_blocking_pids(pid)))") == t ]]; then
+      blocked=true
+      break
+    fi
+    sleep .05
+  done
+  printf 'rollback;\n\\q\n' >&"${OWNER[1]}"
+  wait "$owner"
+  wait "$waiter"
+  [[ $blocked == true ]] || { echo 'No overlapping booking observed'; exit 1; }
+  local result
+  result=$(psql_q "select count(*) || '|' || min(member_id::text) from public.reservations
+    where workspace_id='$WS' and seat_id='$SEAT'
+    and starts_at=date_trunc('day',now()) + interval '6 days 9 hours'")
+  [[ $result == "1|$RIVAL" ]] || { echo "Unexpected booking after rollback: $result"; exit 1; }
+  say "rollback released the waiting booking; only the rival persisted"
+)
+rollback_check
+[[ $? == 0 ]] || fail "booking rollback recovery failed"
+
 
 # A takes the seat and holds it for three seconds.
 psql "$DB_URL" -qX -v ON_ERROR_STOP=1 \

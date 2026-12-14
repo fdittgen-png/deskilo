@@ -24,5 +24,12 @@
   "overviewTodayBookings": "Buchungen heute",
   "overviewTodayAll": "Alle",
   "overviewTodayNoBookings": "Heute keine weiteren Buchungen.",
-  "overviewTodaySomeone": "Ein Mitglied"
+  "overviewTodaySomeone": "Ein Mitglied",
+  "overviewPlacesInUse": "Jetzt belegte Plätze",
+  "overviewPlacesPlan": "Raumplan",
+  "overviewPlacesSeats": "Plätze",
+  "overviewPlacesRooms": "Besprechungsräume",
+  "overviewPlacesParking": "Parkplätze",
+  "overviewPlacesLine": "{kind}: {used, plural, =0{keiner} one{1} other{{used}}} von {bookable, plural, one{1 belegt} other{{bookable} belegt}}",
+  "overviewPlacesNone": "Der Plan hat keine buchbaren Plätze."
 }

@@ -13013,6 +13013,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventSessionCalledOff => 'A session you booked was called off';
 
   @override
+  String eventSessionLateCheckInLine(String actor, String service) {
+    return '$actor reports a late check-in to $service';
+  }
+
+  @override
   String get eventSessionMoved =>
       'A session you booked has moved: your place stays yours';
 
@@ -13188,6 +13193,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Session called off';
+
+  @override
+  String get eventTypeSessionLateCheckIn => 'Late check-in to a class';
 
   @override
   String get eventTypeSessionMoved => 'Session moved';
@@ -29091,6 +29099,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overviewPinned => 'Your pinned tiles';
 
   @override
+  String get overviewPlacesInUse => 'Places in use now';
+
+  @override
+  String overviewPlacesLine(String kind, int used, int bookable) {
+    String _temp0 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used',
+      one: '1',
+      zero: 'none',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      bookable,
+      locale: localeName,
+      other: '$bookable in use',
+      one: '1 in use',
+    );
+    return '$kind: $_temp0 of $_temp1';
+  }
+
+  @override
+  String get overviewPlacesNone => 'The plan has no places to book.';
+
+  @override
+  String get overviewPlacesParking => 'Parking spaces';
+
+  @override
+  String get overviewPlacesPlan => 'Plan';
+
+  @override
+  String get overviewPlacesRooms => 'Meeting rooms';
+
+  @override
+  String get overviewPlacesSeats => 'Seats';
+
+  @override
   String get overviewThisMonth => 'This month';
 
   @override
@@ -34779,6 +34823,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The room is already taken at that time.';
 
   @override
+  String get refusalSessionRoomTooSmall =>
+      'The room holds fewer people than the class\'s places.';
+
+  @override
   String get refusalSessionRosterBadgeUnknown => 'This badge is not known.';
 
   @override
@@ -34798,6 +34846,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This person has no booked place in this session.';
 
   @override
+  String get refusalSessionRosterNotClosed =>
+      'The attendance of this class is still open: check the person in instead.';
+
+  @override
   String get refusalSessionRosterNotFromMe =>
       'Checking in from the app is not open for this session.';
 
@@ -34806,8 +34858,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'This place is not held, so nobody can check in to it.';
 
   @override
+  String get refusalSessionRosterNotNoShow =>
+      'Only a person marked as not come can be reported as checked in late.';
+
+  @override
   String get refusalSessionRosterRefused =>
       'The roster refused this. Nothing was changed.';
+
+  @override
+  String get refusalSessionRosterReviewed =>
+      'This late check-in was already reviewed.';
 
   @override
   String get refusalSessionRosterSpan =>
@@ -38455,6 +38515,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionHoursEndNotAfterStart => 'The end comes after the start.';
 
   @override
+  String get sessionHoursEndOfDay => 'midnight';
+
+  @override
   String get sessionHoursExceptionAdd => 'Add an exception';
 
   @override
@@ -38485,6 +38548,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String sessionHoursTo(String time) {
     return 'To $time';
   }
+
+  @override
+  String get sessionHoursUntilEndOfDay => 'Until the end of the day';
 
   @override
   String get sessionHoursWeekday => 'Day';
@@ -39048,6 +39114,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionRosterFailed => 'That did not work. Nothing was changed.';
 
   @override
+  String sessionRosterLateSent(String person) {
+    return 'Sent for review: $person\'s late check-in. Nothing changes until it is accepted.';
+  }
+
+  @override
   String get sessionRosterLost =>
       'The answer did not arrive. Sending it again is safe: nobody is checked in twice.';
 
@@ -39074,6 +39145,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRosterPreviousDay => 'Previous day';
+
+  @override
+  String get sessionRosterReportLate => 'Report a late check-in';
 
   @override
   String get sessionRosterSendAgain => 'Send again';
@@ -39166,6 +39240,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionTimetableCapacity => 'Places';
 
   @override
+  String sessionTimetableCapacityAboveRoom(int capacity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: 'The room holds $capacity people',
+      one: 'The room holds 1 person',
+    );
+    return '$_temp0: no more places than that.';
+  }
+
+  @override
   String sessionTimetableCapacityRange(String max) {
     return 'Places from 1 to $max.';
   }
@@ -39224,6 +39309,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sessionTimetableNoClasses =>
       'No service is offered as a class yet: choose how one is offered in its sheet.';
+
+  @override
+  String get sessionTimetableNoPractitionerGives =>
+      'No practitioner gives this class yet: add it to a practitioner\'s services first.';
+
+  @override
+  String sessionTimetableOutsideHours(String name) {
+    return 'This time is outside $name\'s weekly hours.';
+  }
 
   @override
   String sessionTimetablePlaces(int count) {
@@ -49366,6 +49460,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillDayByTender => 'Takings by tender';
+
+  @override
+  String tillDayClosedWithUnsent(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales',
+      one: '1 sale',
+    );
+    return 'Closed anyway by a manager: $_temp0, $amount in cash, were still waiting on a device and are not in the expected cash.';
+  }
+
+  @override
+  String get tillDayClosedWithUnsentUnknown =>
+      'Closed anyway by a manager: the device could not read its offline sales, so cash sold offline may be missing from the expected cash.';
 
   @override
   String tillDayCorrections(String amount) {

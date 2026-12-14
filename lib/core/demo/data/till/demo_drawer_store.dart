@@ -48,6 +48,9 @@ class DemoDrawerSession {
   int banked = 0;
   String reason = '';
 
+  /// #4961 -- set when a manager closed it while a device held offline sales of it not sent.
+  UnsentAtClose? unsent;
+
   /// What the entries of [kind] add up to.
   int sum(String kind) =>
       entries.where((e) => e.kind == kind).fold(0, (a, e) => a + e.amount);

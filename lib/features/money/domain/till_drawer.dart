@@ -348,12 +348,25 @@ class DrawerEntry {
 /// What the person counted when closing a session: the cash (as a total, or by denomination), what was taken to the bank and the
 /// reason of a difference.
 class DrawerCount {
-  const DrawerCount({required this.countedMinor, required this.bankedMinor, this.denominations, this.differenceReason});
+  const DrawerCount({required this.countedMinor, required this.bankedMinor, this.denominations, this.differenceReason, this.unsent});
 
   final int countedMinor;
   final int bankedMinor;
   final Denominations? denominations;
   final String? differenceReason;
+
+  /// #4961 -- set when a manager closes while this device holds offline sales of the session not sent.
+  final UnsentAtClose? unsent;
+}
+
+/// #4961 -- what the closing device held and had not sent: the number of sales and their cash, or neither when it could
+/// not read its offline store.
+class UnsentAtClose {
+  const UnsentAtClose({required this.count, required this.minor});
+  const UnsentAtClose.unknown() : count = null, minor = null;
+
+  final int? count;
+  final int? minor;
 }
 
 /// The cash drawer's server.
