@@ -1,0 +1,58 @@
+{
+  "featureClientRecordsTitle": "Client records",
+  "@featureClientRecordsTitle": {
+    "description": "#4182 the feature: a customer's client record"
+  },
+  "featureClientRecordsDesc": "A customer's client record: notes kept in versions that are never overwritten, and the consents the customer gave. A practitioner reads a customer's record around their appointments with that customer, or when the record administrator assigns them; notes marked sensitive are read only by their author, an assigned practitioner and the administrator. Every read is recorded.",
+  "@featureClientRecordsDesc": {
+    "description": "#4182 what the feature does"
+  },
+  "permReadClientRecords": "Read client records",
+  "@permReadClientRecords": {
+    "description": "#4182 the roles page: the right to read a customer's client record within its scope"
+  },
+  "permAllowsReadClientRecords": "Read a customer's client record around one's own appointments with them, or when assigned to them.",
+  "@permAllowsReadClientRecords": {
+    "description": "#4182 the roles page: what reading client records allows"
+  },
+  "permWriteClientRecords": "Write in client records",
+  "@permWriteClientRecords": {
+    "description": "#4182 the roles page: the right to write notes in a client record"
+  },
+  "permAllowsWriteClientRecords": "Write and correct notes in a customer's client record, within the same scope as reading it.",
+  "@permAllowsWriteClientRecords": {
+    "description": "#4182 the roles page: what writing in client records allows"
+  },
+  "permRecordClientConsent": "Record consents",
+  "@permRecordClientConsent": {
+    "description": "#4182 the roles page: the right to record a customer's consent"
+  },
+  "permAllowsRecordClientConsent": "Record a consent a customer gave on paper or by e-mail, or its withdrawal, saying where it was given.",
+  "@permAllowsRecordClientConsent": {
+    "description": "#4182 the roles page: what recording consents allows"
+  },
+  "permAdministerClientRecords": "Administer client records",
+  "@permAdministerClientRecords": {
+    "description": "#4182 the roles page: the right to administer the client records"
+  },
+  "permAllowsAdministerClientRecords": "Read every client record, assign practitioners to customers, and set the record policy and its holds.",
+  "@permAllowsAdministerClientRecords": {
+    "description": "#4182 the roles page: what administering client records allows"
+  },
+  "settingLabelClientRecordsAccessWindowMonths": "Client records: months after the last appointment",
+  "@settingLabelClientRecordsAccessWindowMonths": {
+    "description": "#4182 the setting: the window after a practitioner's last appointment"
+  },
+  "settingHintClientRecordsAccessWindowMonths": "For how many months after their last appointment with a customer a practitioner still reads the customer's client record. 0: only while an appointment is to come. Outside it, only an assignment by the record administrator opens the record.",
+  "@settingHintClientRecordsAccessWindowMonths": {
+    "description": "#4182 the setting's hint"
+  },
+  "setupStepTitleClientRecords": "Client records",
+  "@setupStepTitleClientRecords": {
+    "description": "#4182 setupStepTitle: the label for case 'client_records'."
+  },
+  "setupStepHintClientRecords": "For how long after their last appointment a practitioner still reads a customer's client record. The rights to read, write and administer the records are given on the roles page.",
+  "@setupStepHintClientRecords": {
+    "description": "#4182 setupStepHint: the label for case 'client_records'."
+  }
+}

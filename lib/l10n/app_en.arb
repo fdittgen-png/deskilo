@@ -19243,6 +19243,14 @@
   "@featureChangedMeanwhile": {
     "description": "#1851 B feature switch consent: featureChangedMeanwhile"
   },
+  "featureClientRecordsDesc": "A customer's client record: notes kept in versions that are never overwritten, and the consents the customer gave. A practitioner reads a customer's record around their appointments with that customer, or when the record administrator assigns them; notes marked sensitive are read only by their author, an assigned practitioner and the administrator. Every read is recorded.",
+  "@featureClientRecordsDesc": {
+    "description": "#4182 what the feature does"
+  },
+  "featureClientRecordsTitle": "Client records",
+  "@featureClientRecordsTitle": {
+    "description": "#4182 the feature: a customer's client record"
+  },
   "featureCoOwner": "Co-owners",
   "@featureCoOwner": {
     "description": "Feature toggle: co-ownership (0058)"
@@ -39572,9 +39580,17 @@
   "@permAccessProd": {
     "description": "#987/#989 environment pairs: permAccessProd"
   },
+  "permAdministerClientRecords": "Administer client records",
+  "@permAdministerClientRecords": {
+    "description": "#4182 the roles page: the right to administer the client records"
+  },
   "permAllowsAccessProd": "Enter the production side of a development and production pair.",
   "@permAllowsAccessProd": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
+  },
+  "permAllowsAdministerClientRecords": "Read every client record, assign practitioners to customers, and set the record policy and its holds.",
+  "@permAllowsAdministerClientRecords": {
+    "description": "#4182 the roles page: what administering client records allows"
   },
   "permAllowsApproveCounterDiscounts": "Give a till line a discount above the business's limit, or approve one for another cashier with your PIN.",
   "@permAllowsApproveCounterDiscounts": {
@@ -39700,6 +39716,14 @@
   "@permAllowsPaymentTermsEdit": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
+  "permAllowsReadClientRecords": "Read a customer's client record around one's own appointments with them, or when assigned to them.",
+  "@permAllowsReadClientRecords": {
+    "description": "#4182 the roles page: what reading client records allows"
+  },
+  "permAllowsRecordClientConsent": "Record a consent a customer gave on paper or by e-mail, or its withdrawal, saying where it was given.",
+  "@permAllowsRecordClientConsent": {
+    "description": "#4182 the roles page: what recording consents allows"
+  },
   "permAllowsRecordOutgoingPayments": "Record and reverse the cash paid out to a member for an approved claim.",
   "@permAllowsRecordOutgoingPayments": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
@@ -39751,6 +39775,10 @@
   "permAllowsWorkspaceSettings": "Edit the space's identity, booking rules and features.",
   "@permAllowsWorkspaceSettings": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
+  },
+  "permAllowsWriteClientRecords": "Write and correct notes in a customer's client record, within the same scope as reading it.",
+  "@permAllowsWriteClientRecords": {
+    "description": "#4182 the roles page: what writing in client records allows"
   },
   "permApproveCounterDiscounts": "Approve a discount above the limit at the till",
   "@permApproveCounterDiscounts": {
@@ -39908,6 +39936,14 @@
   "@permPaymentTermsEdit": {
     "description": "#881 member payment conditions: permPaymentTermsEdit"
   },
+  "permReadClientRecords": "Read client records",
+  "@permReadClientRecords": {
+    "description": "#4182 the roles page: the right to read a customer's client record within its scope"
+  },
+  "permRecordClientConsent": "Record consents",
+  "@permRecordClientConsent": {
+    "description": "#4182 the roles page: the right to record a customer's consent"
+  },
   "permRecordOutgoingPayments": "Record payments to members",
   "@permRecordOutgoingPayments": {
     "description": "#2574 purchase payments"
@@ -39959,6 +39995,10 @@
   "permWorkspaceSettings": "Edit workspace settings",
   "@permWorkspaceSettings": {
     "description": "Permission label (#513)"
+  },
+  "permWriteClientRecords": "Write in client records",
+  "@permWriteClientRecords": {
+    "description": "#4182 the roles page: the right to write notes in a client record"
   },
   "personalBirthday": "Birthday",
   "@personalBirthday": {
@@ -51868,6 +51908,10 @@
   "@settingHintCalendarRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintClientRecordsAccessWindowMonths": "For how many months after their last appointment with a customer a practitioner still reads the customer's client record. 0: only while an appointment is to come. Outside it, only an assignment by the record administrator opens the record.",
+  "@settingHintClientRecordsAccessWindowMonths": {
+    "description": "#4182 the setting's hint"
+  },
   "settingHintCounterBlindCount": "While a session is open the counter does not see the expected cash: they count the drawer and see the difference after the close. Someone who may see the finances always sees it.",
   "@settingHintCounterBlindCount": {
     "description": "#4367 setting label/hint or refusal"
@@ -52491,6 +52535,10 @@
   "settingLabelCalendarRangeDays": "Calendar range",
   "@settingLabelCalendarRangeDays": {
     "description": "#2487 settings: Setting label."
+  },
+  "settingLabelClientRecordsAccessWindowMonths": "Client records: months after the last appointment",
+  "@settingLabelClientRecordsAccessWindowMonths": {
+    "description": "#4182 the setting: the window after a practitioner's last appointment"
   },
   "settingLabelCounterBlindCount": "Count the drawer blind",
   "@settingLabelCounterBlindCount": {
@@ -55610,6 +55658,10 @@
   "@setupStepHintBasics": {
     "description": "#3485 setupStepHint: the label for case 'basics'."
   },
+  "setupStepHintClientRecords": "For how long after their last appointment a practitioner still reads a customer's client record. The rights to read, write and administer the records are given on the roles page.",
+  "@setupStepHintClientRecords": {
+    "description": "#4182 setupStepHint: the label for case 'client_records'."
+  },
   "setupStepHintDocuments": "Your letterhead on invoices and letters.",
   "@setupStepHintDocuments": {
     "description": "#3485 setupStepHint: the label for case 'documents'."
@@ -55800,6 +55852,10 @@
   "setupStepTitleBasics": "Name, country and time zone",
   "@setupStepTitleBasics": {
     "description": "#3485 setupStepTitle: the label for case 'basics'."
+  },
+  "setupStepTitleClientRecords": "Client records",
+  "@setupStepTitleClientRecords": {
+    "description": "#4182 setupStepTitle: the label for case 'client_records'."
   },
   "setupStepTitleDocuments": "Invoice look",
   "@setupStepTitleDocuments": {

@@ -1,0 +1,16 @@
+{
+  "featureClientRecordsTitle": "Expedientes de clientes",
+  "featureClientRecordsDesc": "El expediente de un cliente: notas guardadas en versiones que nunca se sobrescriben, y los consentimientos que el cliente dio. Un profesional lee el expediente de un cliente en torno a sus citas con ese cliente, o cuando el administrador de expedientes se lo asigna; las notas marcadas como sensibles solo las leen su autor, un profesional asignado y el administrador. Cada lectura queda registrada.",
+  "permReadClientRecords": "Leer expedientes de clientes",
+  "permAllowsReadClientRecords": "Leer el expediente de un cliente en torno a las propias citas con él, o cuando se le asigna.",
+  "permWriteClientRecords": "Escribir en expedientes de clientes",
+  "permAllowsWriteClientRecords": "Escribir y corregir notas en el expediente de un cliente, con el mismo alcance que al leerlo.",
+  "permRecordClientConsent": "Registrar consentimientos",
+  "permAllowsRecordClientConsent": "Registrar un consentimiento que un cliente dio en papel o por correo electrónico, o su retirada, indicando dónde lo dio.",
+  "permAdministerClientRecords": "Administrar expedientes de clientes",
+  "permAllowsAdministerClientRecords": "Leer todos los expedientes, asignar profesionales a clientes y fijar la política de los expedientes y sus bloqueos.",
+  "settingLabelClientRecordsAccessWindowMonths": "Expedientes de clientes: meses tras la última cita",
+  "settingHintClientRecordsAccessWindowMonths": "Durante cuántos meses tras su última cita con un cliente un profesional sigue leyendo el expediente de ese cliente. 0: solo mientras haya una cita por venir. Fuera de ese plazo, solo una asignación del administrador de expedientes abre el expediente.",
+  "setupStepTitleClientRecords": "Expedientes de clientes",
+  "setupStepHintClientRecords": "Durante cuánto tiempo tras su última cita un profesional sigue leyendo el expediente de un cliente. Los derechos de leer, escribir y administrar los expedientes se dan en la página de roles."
+}

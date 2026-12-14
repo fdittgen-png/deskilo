@@ -14632,6 +14632,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Funktionen haben sich inzwischen geändert, daher wurde nichts gespeichert. Prüfen Sie die Liste und schalten Sie erneut.';
 
   @override
+  String get featureClientRecordsDesc =>
+      'Die Kundenakte eines Kunden: Notizen in Fassungen, die nie überschrieben werden, und die Einwilligungen, die der Kunde gegeben hat. Eine Fachkraft liest die Akte eines Kunden rund um ihre Termine mit diesem Kunden oder wenn die Aktenverwaltung sie zuweist; als sensibel markierte Notizen lesen nur ihr Verfasser, eine zugewiesene Fachkraft und die Verwaltung. Jeder Lesezugriff wird festgehalten.';
+
+  @override
+  String get featureClientRecordsTitle => 'Kundenakten';
+
+  @override
   String get featureCoOwner => 'Mitinhaber';
 
   @override
@@ -30335,8 +30342,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get permAccessProd => 'Den Produktionsraum betreten';
 
   @override
+  String get permAdministerClientRecords => 'Kundenakten verwalten';
+
+  @override
   String get permAllowsAccessProd =>
       'Die Produktionsseite eines Entwicklungs- und Produktionspaars betreten.';
+
+  @override
+  String get permAllowsAdministerClientRecords =>
+      'Jede Kundenakte lesen, Fachkräfte Kunden zuweisen und die Aktenrichtlinie und ihre Sperren festlegen.';
 
   @override
   String get permAllowsApproveCounterDiscounts =>
@@ -30463,6 +30477,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Änderung der Zahlungsbedingungen eines Mitglieds beantragen; die Genehmigung entscheidet.';
 
   @override
+  String get permAllowsReadClientRecords =>
+      'Die Kundenakte eines Kunden rund um die eigenen Termine mit ihm lesen, oder wenn man ihm zugewiesen ist.';
+
+  @override
+  String get permAllowsRecordClientConsent =>
+      'Eine Einwilligung erfassen, die ein Kunde auf Papier oder per E-Mail gegeben hat, oder ihren Widerruf, mit der Angabe, wo sie gegeben wurde.';
+
+  @override
   String get permAllowsRecordOutgoingPayments =>
       'Die an ein Mitglied für eine genehmigte Forderung gezahlte Summe erfassen und stornieren.';
 
@@ -30511,6 +30533,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get permAllowsWorkspaceSettings =>
       'Identität, Buchungsregeln und Funktionen des Space bearbeiten.';
+
+  @override
+  String get permAllowsWriteClientRecords =>
+      'Notizen in der Kundenakte eines Kunden schreiben und berichtigen, im selben Umfang wie beim Lesen.';
 
   @override
   String get permApproveCounterDiscounts =>
@@ -30634,6 +30660,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Änderung der Zahlungsbedingungen beantragen';
 
   @override
+  String get permReadClientRecords => 'Kundenakten lesen';
+
+  @override
+  String get permRecordClientConsent => 'Einwilligungen erfassen';
+
+  @override
   String get permRecordOutgoingPayments => 'Zahlungen an Mitglieder erfassen';
 
   @override
@@ -30672,6 +30704,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get permWorkspaceSettings => 'Workspace-Einstellungen bearbeiten';
+
+  @override
+  String get permWriteClientRecords => 'In Kundenakten schreiben';
 
   @override
   String get personalBirthday => 'Geburtstag';
@@ -40154,6 +40189,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Von der Plattform festgelegt: der längste Zeitraum, den eine Kalenderabfrage anfordern darf. Er begrenzt die Abfrage.';
 
   @override
+  String get settingHintClientRecordsAccessWindowMonths =>
+      'Wie viele Monate nach ihrem letzten Termin mit einem Kunden eine Fachkraft die Kundenakte dieses Kunden noch liest. 0: nur solange ein Termin bevorsteht. Danach öffnet nur eine Zuweisung durch die Aktenverwaltung die Akte.';
+
+  @override
   String get settingHintCounterBlindCount =>
       'Solange eine Sitzung offen ist, sieht die Kasse das erwartete Bargeld nicht: Sie zählt die Schublade und sieht die Differenz nach dem Abschluss. Wer die Finanzen sehen darf, sieht es immer.';
 
@@ -40752,6 +40791,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelCalendarRangeDays => 'Kalenderzeitraum';
+
+  @override
+  String get settingLabelClientRecordsAccessWindowMonths =>
+      'Kundenakten: Monate nach dem letzten Termin';
 
   @override
   String get settingLabelCounterBlindCount => 'Die Schublade blind zählen';
@@ -43334,6 +43377,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie der Bereich heißt und wo er liegt: Datum, Währung und Feiertage ergeben sich daraus.';
 
   @override
+  String get setupStepHintClientRecords =>
+      'Wie lange nach ihrem letzten Termin eine Fachkraft die Kundenakte eines Kunden noch liest. Die Rechte, Akten zu lesen, zu schreiben und zu verwalten, werden auf der Seite der Rollen vergeben.';
+
+  @override
   String get setupStepHintDocuments =>
       'Ihr Briefkopf auf Rechnungen und Briefen.';
 
@@ -43500,6 +43547,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupStepTitleBasics => 'Name, Land und Zeitzone';
+
+  @override
+  String get setupStepTitleClientRecords => 'Kundenakten';
 
   @override
   String get setupStepTitleDocuments => 'Rechnungsbild';

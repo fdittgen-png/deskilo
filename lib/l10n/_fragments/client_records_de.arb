@@ -1,0 +1,16 @@
+{
+  "featureClientRecordsTitle": "Kundenakten",
+  "featureClientRecordsDesc": "Die Kundenakte eines Kunden: Notizen in Fassungen, die nie überschrieben werden, und die Einwilligungen, die der Kunde gegeben hat. Eine Fachkraft liest die Akte eines Kunden rund um ihre Termine mit diesem Kunden oder wenn die Aktenverwaltung sie zuweist; als sensibel markierte Notizen lesen nur ihr Verfasser, eine zugewiesene Fachkraft und die Verwaltung. Jeder Lesezugriff wird festgehalten.",
+  "permReadClientRecords": "Kundenakten lesen",
+  "permAllowsReadClientRecords": "Die Kundenakte eines Kunden rund um die eigenen Termine mit ihm lesen, oder wenn man ihm zugewiesen ist.",
+  "permWriteClientRecords": "In Kundenakten schreiben",
+  "permAllowsWriteClientRecords": "Notizen in der Kundenakte eines Kunden schreiben und berichtigen, im selben Umfang wie beim Lesen.",
+  "permRecordClientConsent": "Einwilligungen erfassen",
+  "permAllowsRecordClientConsent": "Eine Einwilligung erfassen, die ein Kunde auf Papier oder per E-Mail gegeben hat, oder ihren Widerruf, mit der Angabe, wo sie gegeben wurde.",
+  "permAdministerClientRecords": "Kundenakten verwalten",
+  "permAllowsAdministerClientRecords": "Jede Kundenakte lesen, Fachkräfte Kunden zuweisen und die Aktenrichtlinie und ihre Sperren festlegen.",
+  "settingLabelClientRecordsAccessWindowMonths": "Kundenakten: Monate nach dem letzten Termin",
+  "settingHintClientRecordsAccessWindowMonths": "Wie viele Monate nach ihrem letzten Termin mit einem Kunden eine Fachkraft die Kundenakte dieses Kunden noch liest. 0: nur solange ein Termin bevorsteht. Danach öffnet nur eine Zuweisung durch die Aktenverwaltung die Akte.",
+  "setupStepTitleClientRecords": "Kundenakten",
+  "setupStepHintClientRecords": "Wie lange nach ihrem letzten Termin eine Fachkraft die Kundenakte eines Kunden noch liest. Die Rechte, Akten zu lesen, zu schreiben und zu verwalten, werden auf der Seite der Rollen vergeben."
+}

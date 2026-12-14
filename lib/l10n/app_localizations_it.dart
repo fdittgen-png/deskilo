@@ -14599,6 +14599,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le funzionalità sono cambiate nel frattempo, quindi non è stato salvato nulla. Controlli l\'elenco e riprovi.';
 
   @override
+  String get featureClientRecordsDesc =>
+      'La scheda di un cliente: note conservate in versioni mai sovrascritte, e i consensi che il cliente ha dato. Un professionista legge la scheda di un cliente intorno ai suoi appuntamenti con quel cliente, o quando l’amministratore delle schede glielo assegna; le note segnate come sensibili sono lette solo dal loro autore, da un professionista assegnato e dall’amministratore. Ogni lettura viene registrata.';
+
+  @override
+  String get featureClientRecordsTitle => 'Schede clienti';
+
+  @override
   String get featureCoOwner => 'Comproprietari';
 
   @override
@@ -30288,8 +30295,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get permAccessProd => 'Entrare nello spazio di produzione';
 
   @override
+  String get permAdministerClientRecords => 'Amministrare le schede clienti';
+
+  @override
   String get permAllowsAccessProd =>
       'Entrare nella produzione di una coppia sviluppo e produzione.';
+
+  @override
+  String get permAllowsAdministerClientRecords =>
+      'Leggere ogni scheda, assegnare professionisti ai clienti e fissare la politica delle schede e i suoi blocchi.';
 
   @override
   String get permAllowsApproveCounterDiscounts =>
@@ -30415,6 +30429,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Chiedere una modifica delle condizioni di pagamento di un membro; decide la convalida.';
 
   @override
+  String get permAllowsReadClientRecords =>
+      'Leggere la scheda di un cliente intorno ai propri appuntamenti con lui, o quando si è assegnati.';
+
+  @override
+  String get permAllowsRecordClientConsent =>
+      'Registrare un consenso che un cliente ha dato su carta o via e-mail, o la sua revoca, indicando dove è stato dato.';
+
+  @override
   String get permAllowsRecordOutgoingPayments =>
       'Registrare e annullare il pagamento a un membro per una richiesta approvata.';
 
@@ -30463,6 +30485,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get permAllowsWorkspaceSettings =>
       'Modificare l\'identità dello spazio, le regole di prenotazione e le funzioni.';
+
+  @override
+  String get permAllowsWriteClientRecords =>
+      'Scrivere e correggere note nella scheda di un cliente, con lo stesso ambito della lettura.';
 
   @override
   String get permApproveCounterDiscounts =>
@@ -30586,6 +30612,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Richiedere modifiche alle condizioni di pagamento';
 
   @override
+  String get permReadClientRecords => 'Leggere le schede clienti';
+
+  @override
+  String get permRecordClientConsent => 'Registrare i consensi';
+
+  @override
   String get permRecordOutgoingPayments => 'Registrare i pagamenti ai soci';
 
   @override
@@ -30624,6 +30656,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get permWorkspaceSettings => 'Modificare le impostazioni dello spazio';
+
+  @override
+  String get permWriteClientRecords => 'Scrivere nelle schede clienti';
 
   @override
   String get personalBirthday => 'Data di nascita';
@@ -40082,6 +40117,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Fissato dalla piattaforma: il periodo più lungo che una richiesta del calendario può chiedere. Delimita la richiesta.';
 
   @override
+  String get settingHintClientRecordsAccessWindowMonths =>
+      'Per quanti mesi dopo il suo ultimo appuntamento con un cliente un professionista legge ancora la scheda di quel cliente. 0: solo finché c’è un appuntamento in arrivo. Oltre, solo un’assegnazione dell’amministratore delle schede apre la scheda.';
+
+  @override
   String get settingHintCounterBlindCount =>
       'Finché una sessione è aperta la cassa non vede il contante atteso: conta il cassetto e vede la differenza dopo la chiusura. Chi può vedere le finanze lo vede sempre.';
 
@@ -40685,6 +40724,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingLabelCalendarRangeDays => 'Periodo del calendario';
+
+  @override
+  String get settingLabelClientRecordsAccessWindowMonths =>
+      'Schede clienti: mesi dopo l’ultimo appuntamento';
 
   @override
   String get settingLabelCounterBlindCount => 'Contare il cassetto alla cieca';
@@ -43271,6 +43314,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Come si chiama lo spazio e dove si trova: date, valuta e festività ne derivano.';
 
   @override
+  String get setupStepHintClientRecords =>
+      'Per quanto tempo dopo il suo ultimo appuntamento un professionista legge ancora la scheda di un cliente. I diritti di leggere, scrivere e amministrare le schede si danno nella pagina dei ruoli.';
+
+  @override
   String get setupStepHintDocuments =>
       'La sua intestazione su fatture e lettere.';
 
@@ -43434,6 +43481,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get setupStepTitleBasics => 'Nome, paese e fuso orario';
+
+  @override
+  String get setupStepTitleClientRecords => 'Schede clienti';
 
   @override
   String get setupStepTitleDocuments => 'Aspetto delle fatture';

@@ -14588,6 +14588,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las funciones cambiaron mientras tanto, así que no se guardó nada. Revise la lista y vuelva a intentarlo.';
 
   @override
+  String get featureClientRecordsDesc =>
+      'El expediente de un cliente: notas guardadas en versiones que nunca se sobrescriben, y los consentimientos que el cliente dio. Un profesional lee el expediente de un cliente en torno a sus citas con ese cliente, o cuando el administrador de expedientes se lo asigna; las notas marcadas como sensibles solo las leen su autor, un profesional asignado y el administrador. Cada lectura queda registrada.';
+
+  @override
+  String get featureClientRecordsTitle => 'Expedientes de clientes';
+
+  @override
   String get featureCoOwner => 'Copropietarios';
 
   @override
@@ -30243,8 +30250,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get permAccessProd => 'Entrar en el espacio de producción';
 
   @override
+  String get permAdministerClientRecords =>
+      'Administrar expedientes de clientes';
+
+  @override
   String get permAllowsAccessProd =>
       'Entrar en la producción de un par de desarrollo y producción.';
+
+  @override
+  String get permAllowsAdministerClientRecords =>
+      'Leer todos los expedientes, asignar profesionales a clientes y fijar la política de los expedientes y sus bloqueos.';
 
   @override
   String get permAllowsApproveCounterDiscounts =>
@@ -30371,6 +30386,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Solicitar un cambio de las condiciones de pago de un miembro; la validación decide.';
 
   @override
+  String get permAllowsReadClientRecords =>
+      'Leer el expediente de un cliente en torno a las propias citas con él, o cuando se le asigna.';
+
+  @override
+  String get permAllowsRecordClientConsent =>
+      'Registrar un consentimiento que un cliente dio en papel o por correo electrónico, o su retirada, indicando dónde lo dio.';
+
+  @override
   String get permAllowsRecordOutgoingPayments =>
       'Registrar y anular el pago hecho a un miembro por una solicitud aprobada.';
 
@@ -30419,6 +30442,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get permAllowsWorkspaceSettings =>
       'Editar la identidad del espacio, sus reglas de reserva y sus funciones.';
+
+  @override
+  String get permAllowsWriteClientRecords =>
+      'Escribir y corregir notas en el expediente de un cliente, con el mismo alcance que al leerlo.';
 
   @override
   String get permApproveCounterDiscounts =>
@@ -30540,6 +30567,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get permPaymentTermsEdit => 'Solicitar cambios de condiciones de pago';
 
   @override
+  String get permReadClientRecords => 'Leer expedientes de clientes';
+
+  @override
+  String get permRecordClientConsent => 'Registrar consentimientos';
+
+  @override
   String get permRecordOutgoingPayments => 'Registrar pagos a miembros';
 
   @override
@@ -30578,6 +30611,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permWorkspaceSettings => 'Editar la configuración del espacio';
+
+  @override
+  String get permWriteClientRecords => 'Escribir en expedientes de clientes';
 
   @override
   String get personalBirthday => 'Fecha de nacimiento';
@@ -40032,6 +40068,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Fijado por la plataforma: el periodo más largo que puede pedir una consulta del calendario. Acota la consulta.';
 
   @override
+  String get settingHintClientRecordsAccessWindowMonths =>
+      'Durante cuántos meses tras su última cita con un cliente un profesional sigue leyendo el expediente de ese cliente. 0: solo mientras haya una cita por venir. Fuera de ese plazo, solo una asignación del administrador de expedientes abre el expediente.';
+
+  @override
   String get settingHintCounterBlindCount =>
       'Mientras una sesión está abierta, la caja no ve el efectivo esperado: cuenta el cajón y ve la diferencia después del cierre. Quien puede ver las finanzas siempre lo ve.';
 
@@ -40638,6 +40678,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingLabelCalendarRangeDays => 'Periodo del calendario';
+
+  @override
+  String get settingLabelClientRecordsAccessWindowMonths =>
+      'Expedientes de clientes: meses tras la última cita';
 
   @override
   String get settingLabelCounterBlindCount => 'Contar el cajón a ciegas';
@@ -43226,6 +43270,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cómo se llama el espacio y dónde está: las fechas, la moneda y los festivos dependen de ello.';
 
   @override
+  String get setupStepHintClientRecords =>
+      'Durante cuánto tiempo tras su última cita un profesional sigue leyendo el expediente de un cliente. Los derechos de leer, escribir y administrar los expedientes se dan en la página de roles.';
+
+  @override
   String get setupStepHintDocuments => 'Su membrete en facturas y cartas.';
 
   @override
@@ -43389,6 +43437,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setupStepTitleBasics => 'Nombre, país y zona horaria';
+
+  @override
+  String get setupStepTitleClientRecords => 'Expedientes de clientes';
 
   @override
   String get setupStepTitleDocuments => 'Aspecto de las facturas';

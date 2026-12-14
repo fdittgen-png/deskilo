@@ -14484,6 +14484,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'The features changed meanwhile, so nothing was written. Check the list and switch again.';
 
   @override
+  String get featureClientRecordsDesc =>
+      'A customer\'s client record: notes kept in versions that are never overwritten, and the consents the customer gave. A practitioner reads a customer\'s record around their appointments with that customer, or when the record administrator assigns them; notes marked sensitive are read only by their author, an assigned practitioner and the administrator. Every read is recorded.';
+
+  @override
+  String get featureClientRecordsTitle => 'Client records';
+
+  @override
   String get featureCoOwner => 'Co-owners';
 
   @override
@@ -30032,8 +30039,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get permAccessProd => 'Enter the production workspace';
 
   @override
+  String get permAdministerClientRecords => 'Administer client records';
+
+  @override
   String get permAllowsAccessProd =>
       'Enter the production side of a development and production pair.';
+
+  @override
+  String get permAllowsAdministerClientRecords =>
+      'Read every client record, assign practitioners to customers, and set the record policy and its holds.';
 
   @override
   String get permAllowsApproveCounterDiscounts =>
@@ -30158,6 +30172,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Request a change of a member\'s payment conditions; validation decides.';
 
   @override
+  String get permAllowsReadClientRecords =>
+      'Read a customer\'s client record around one\'s own appointments with them, or when assigned to them.';
+
+  @override
+  String get permAllowsRecordClientConsent =>
+      'Record a consent a customer gave on paper or by e-mail, or its withdrawal, saying where it was given.';
+
+  @override
   String get permAllowsRecordOutgoingPayments =>
       'Record and reverse the cash paid out to a member for an approved claim.';
 
@@ -30206,6 +30228,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get permAllowsWorkspaceSettings =>
       'Edit the space\'s identity, booking rules and features.';
+
+  @override
+  String get permAllowsWriteClientRecords =>
+      'Write and correct notes in a customer\'s client record, within the same scope as reading it.';
 
   @override
   String get permApproveCounterDiscounts =>
@@ -30326,6 +30352,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get permPaymentTermsEdit => 'Request payment-condition changes';
 
   @override
+  String get permReadClientRecords => 'Read client records';
+
+  @override
+  String get permRecordClientConsent => 'Record consents';
+
+  @override
   String get permRecordOutgoingPayments => 'Record payments to members';
 
   @override
@@ -30363,6 +30395,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permWorkspaceSettings => 'Edit workspace settings';
+
+  @override
+  String get permWriteClientRecords => 'Write in client records';
 
   @override
   String get personalBirthday => 'Birthday';
@@ -39742,6 +39777,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fixed by the platform: the longest range one calendar request may ask for. It bounds the query.';
 
   @override
+  String get settingHintClientRecordsAccessWindowMonths =>
+      'For how many months after their last appointment with a customer a practitioner still reads the customer\'s client record. 0: only while an appointment is to come. Outside it, only an assignment by the record administrator opens the record.';
+
+  @override
   String get settingHintCounterBlindCount =>
       'While a session is open the counter does not see the expected cash: they count the drawer and see the difference after the close. Someone who may see the finances always sees it.';
 
@@ -40338,6 +40377,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelCalendarRangeDays => 'Calendar range';
+
+  @override
+  String get settingLabelClientRecordsAccessWindowMonths =>
+      'Client records: months after the last appointment';
 
   @override
   String get settingLabelCounterBlindCount => 'Count the drawer blind';
@@ -42879,6 +42922,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'What the space is called and where it is: dates, money and holidays follow from it.';
 
   @override
+  String get setupStepHintClientRecords =>
+      'For how long after their last appointment a practitioner still reads a customer\'s client record. The rights to read, write and administer the records are given on the roles page.';
+
+  @override
   String get setupStepHintDocuments =>
       'Your letterhead on invoices and letters.';
 
@@ -43040,6 +43087,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupStepTitleBasics => 'Name, country and time zone';
+
+  @override
+  String get setupStepTitleClientRecords => 'Client records';
 
   @override
   String get setupStepTitleDocuments => 'Invoice look';

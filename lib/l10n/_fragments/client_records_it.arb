@@ -1,0 +1,16 @@
+{
+  "featureClientRecordsTitle": "Schede clienti",
+  "featureClientRecordsDesc": "La scheda di un cliente: note conservate in versioni mai sovrascritte, e i consensi che il cliente ha dato. Un professionista legge la scheda di un cliente intorno ai suoi appuntamenti con quel cliente, o quando l’amministratore delle schede glielo assegna; le note segnate come sensibili sono lette solo dal loro autore, da un professionista assegnato e dall’amministratore. Ogni lettura viene registrata.",
+  "permReadClientRecords": "Leggere le schede clienti",
+  "permAllowsReadClientRecords": "Leggere la scheda di un cliente intorno ai propri appuntamenti con lui, o quando si è assegnati.",
+  "permWriteClientRecords": "Scrivere nelle schede clienti",
+  "permAllowsWriteClientRecords": "Scrivere e correggere note nella scheda di un cliente, con lo stesso ambito della lettura.",
+  "permRecordClientConsent": "Registrare i consensi",
+  "permAllowsRecordClientConsent": "Registrare un consenso che un cliente ha dato su carta o via e-mail, o la sua revoca, indicando dove è stato dato.",
+  "permAdministerClientRecords": "Amministrare le schede clienti",
+  "permAllowsAdministerClientRecords": "Leggere ogni scheda, assegnare professionisti ai clienti e fissare la politica delle schede e i suoi blocchi.",
+  "settingLabelClientRecordsAccessWindowMonths": "Schede clienti: mesi dopo l’ultimo appuntamento",
+  "settingHintClientRecordsAccessWindowMonths": "Per quanti mesi dopo il suo ultimo appuntamento con un cliente un professionista legge ancora la scheda di quel cliente. 0: solo finché c’è un appuntamento in arrivo. Oltre, solo un’assegnazione dell’amministratore delle schede apre la scheda.",
+  "setupStepTitleClientRecords": "Schede clienti",
+  "setupStepHintClientRecords": "Per quanto tempo dopo il suo ultimo appuntamento un professionista legge ancora la scheda di un cliente. I diritti di leggere, scrivere e amministrare le schede si danno nella pagina dei ruoli."
+}

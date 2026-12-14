@@ -1,0 +1,16 @@
+{
+  "featureClientRecordsTitle": "Dossiers clients",
+  "featureClientRecordsDesc": "Le dossier client d’un client : des notes conservées en versions jamais écrasées, et les consentements que le client a donnés. Un praticien lit le dossier d’un client autour de ses rendez-vous avec ce client, ou quand l’administrateur des dossiers le lui attribue ; les notes marquées sensibles ne sont lues que par leur auteur, un praticien attribué et l’administrateur. Chaque lecture est enregistrée.",
+  "permReadClientRecords": "Lire les dossiers clients",
+  "permAllowsReadClientRecords": "Lire le dossier client d’un client autour de ses propres rendez-vous avec lui, ou quand il vous est attribué.",
+  "permWriteClientRecords": "Écrire dans les dossiers clients",
+  "permAllowsWriteClientRecords": "Écrire et corriger des notes dans le dossier client d’un client, dans le même périmètre que sa lecture.",
+  "permRecordClientConsent": "Enregistrer les consentements",
+  "permAllowsRecordClientConsent": "Enregistrer un consentement qu’un client a donné sur papier ou par e-mail, ou son retrait, en indiquant où il a été donné.",
+  "permAdministerClientRecords": "Administrer les dossiers clients",
+  "permAllowsAdministerClientRecords": "Lire tous les dossiers clients, attribuer des praticiens aux clients, et fixer la politique des dossiers et ses gels.",
+  "settingLabelClientRecordsAccessWindowMonths": "Dossiers clients : mois après le dernier rendez-vous",
+  "settingHintClientRecordsAccessWindowMonths": "Pendant combien de mois après son dernier rendez-vous avec un client un praticien lit encore le dossier client de ce client. 0 : seulement tant qu’un rendez-vous est à venir. Au-delà, seule une attribution par l’administrateur des dossiers ouvre le dossier.",
+  "setupStepTitleClientRecords": "Dossiers clients",
+  "setupStepHintClientRecords": "Pendant combien de temps après son dernier rendez-vous un praticien lit encore le dossier client d’un client. Les droits de lire, d’écrire et d’administrer les dossiers se donnent sur la page des rôles."
+}

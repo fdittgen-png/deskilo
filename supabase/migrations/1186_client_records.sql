@@ -306,7 +306,9 @@ begin
     return null;
   end if;
   v_months := (public.setting_value(p_workspace_id, 'client_records.access_window_months') #>> '{}')::integer;
-  -- the reader's own appointments with the customer, as a linked practitioner: kept, neither cancelled nor expired
+  -- the reader's own appointments with the customer, as a linked practitioner: kept, neither cancelled nor expired, and
+  -- booked by someone other than the reader (the customer, a scheduler), or attended with a check-in the reader did not
+  -- make. A booking the reader made themself, and nothing more, opens nothing.
   return (select case when max(s.ends_at) >= now() then 'appointment_upcoming'
                       when max(s.starts_at) >= now() - make_interval(months => v_months) then 'appointment_window' end
             from public.sessions s
@@ -315,7 +317,9 @@ begin
            where s.workspace_id = p_workspace_id and s.origin = 'appointment'
              and s.state not in ('draft', 'cancelled', 'expired')
              and b.member_id = p_member_id and b.state in ('booked', 'held', 'attended', 'no_show')
-             and p.member_id = v_me);
+             and p.member_id = v_me
+             and (b.created_by_user is distinct from auth.uid()
+                  or (b.state = 'attended' and b.checked_in_by is distinct from v_me)));
 end;
 $fn$;
 revoke execute on function public.client_record_access(uuid, uuid, text, uuid) from public, anon, authenticated;
@@ -353,7 +357,8 @@ begin
   if v_r.id is null then
     perform public.client_record_closed();
   end if;
-  v_path := public.client_record_access(p_workspace_id, v_r.member_id, v_r.category, v_r.author_member_id);
+  v_path := public.client_record_access(p_workspace_id, v_r.member_id, v_r.category,
+                                        case when v_r.category = 'sensitive' then v_r.author_member_id end);
   with latest as (
     select distinct on (n.note_id) n.* from public.client_record_note_revisions n
      where n.record_id = v_r.id order by n.note_id, n.revision desc)
@@ -527,7 +532,8 @@ declare
   v_state text;
 begin
   select * into v_r from public.client_records r where r.id = p_record_id and r.workspace_id = p_workspace_id for update;
-  if v_r.id is null or public.client_record_access(p_workspace_id, v_r.member_id, v_r.category, v_r.author_member_id) is null then
+  if v_r.id is null or public.client_record_access(p_workspace_id, v_r.member_id, v_r.category,
+                                                    case when v_r.category = 'sensitive' then v_r.author_member_id end) is null then
     perform public.client_record_closed();
   end if;
   v_done := public.request_begin(p_workspace_id, p_request_id, 'client_record_update', v_digest);
@@ -586,9 +592,14 @@ begin
     select * into v_last from public.client_record_note_revisions n
      where n.note_id = p_note_id order by n.revision desc limit 1;
   end if;
+  -- the record itself at the note's category, as a new note would be written; a sensitive note in a sensitive record
+  -- by the administrator, an assignment or the record's author. A correction also needs the note's own reach.
   if v_r.id is null or p_note_id is null or (v_last.id is not null and v_last.record_id <> v_r.id)
-     or public.client_record_access(p_workspace_id, v_r.member_id, coalesce(v_last.category, p_category),
-                                    v_last.author_member_id) is null then
+     or p_category is null or p_category not in ('operational', 'sensitive')
+     or public.client_record_access(p_workspace_id, v_r.member_id, p_category,
+                                    case when p_category = 'sensitive' then v_r.author_member_id end) is null
+     or (v_last.id is not null
+         and public.client_record_access(p_workspace_id, v_r.member_id, v_last.category, v_last.author_member_id) is null) then
     perform public.client_record_closed();
   end if;
   v_done := public.request_begin(p_workspace_id, p_request_id, 'client_record_note_write', v_digest);

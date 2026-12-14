@@ -8394,6 +8394,8 @@
   "featureCarnetsTitle": "Carnet",
   "featureChangeUnconfirmed": "La modifica è stata inviata, ma non è stato possibile ricaricare le funzionalità per confermarla. Riapra la schermata per vedere lo stato.",
   "featureChangedMeanwhile": "Le funzionalità sono cambiate nel frattempo, quindi non è stato salvato nulla. Controlli l'elenco e riprovi.",
+  "featureClientRecordsDesc": "La scheda di un cliente: note conservate in versioni mai sovrascritte, e i consensi che il cliente ha dato. Un professionista legge la scheda di un cliente intorno ai suoi appuntamenti con quel cliente, o quando l’amministratore delle schede glielo assegna; le note segnate come sensibili sono lette solo dal loro autore, da un professionista assegnato e dall’amministratore. Ogni lettura viene registrata.",
+  "featureClientRecordsTitle": "Schede clienti",
   "featureCoOwner": "Comproprietari",
   "featureCoOwnerDesc": "Nominare comproprietari: permessi da proprietario subito (attivo) o successione in attesa (passivo).",
   "featureConfigurableSettingsDesc": "Limiti, termini e valori predefiniti che si modificano nell'app senza attendere una versione: l'operatore imposta i valori predefiniti, gli amministratori di uno spazio i propri.",
@@ -16967,7 +16969,9 @@
   "@permAccessProd": {
     "description": "#987/#989 environment pairs: permAccessProd"
   },
+  "permAdministerClientRecords": "Amministrare le schede clienti",
   "permAllowsAccessProd": "Entrare nella produzione di una coppia sviluppo e produzione.",
+  "permAllowsAdministerClientRecords": "Leggere ogni scheda, assegnare professionisti ai clienti e fissare la politica delle schede e i suoi blocchi.",
   "permAllowsApproveCounterDiscounts": "Dare a una riga di cassa uno sconto oltre il limite dell'attività, o approvarlo per un altro cassiere con il proprio PIN.",
   "permAllowsApproveExpenses": "Approvare le spese presentate dai membri.",
   "permAllowsApproveStockAdjustments": "Approvare la rettifica proposta da un inventario.",
@@ -16999,6 +17003,8 @@
   "permAllowsOperateKiosk": "Configurare il chiosco e assegnare i badge.",
   "permAllowsOverrideTillPrice": "Vendere una riga di cassa a un prezzo diverso da quello dell'articolo, con un motivo che lo scontrino conserva. Senza questo diritto, una riga di cassa è venduta al prezzo dell'articolo.",
   "permAllowsPaymentTermsEdit": "Chiedere una modifica delle condizioni di pagamento di un membro; decide la convalida.",
+  "permAllowsReadClientRecords": "Leggere la scheda di un cliente intorno ai propri appuntamenti con lui, o quando si è assegnati.",
+  "permAllowsRecordClientConsent": "Registrare un consenso che un cliente ha dato su carta o via e-mail, o la sua revoca, indicando dove è stato dato.",
   "permAllowsRecordOutgoingPayments": "Registrare e annullare il pagamento a un membro per una richiesta approvata.",
   "permAllowsUseMessages": "Usare conversazioni, il flusso degli avvisi e le notifiche.",
   "permAllowsViewAnalytics": "Consultare i dati operativi dello spazio, come l'occupazione; né persone né denaro.",
@@ -17012,6 +17018,7 @@
   "permAllowsViewRoster": "Leggere chi è prenotato in ogni sessione del giorno e chi è venuto.",
   "permAllowsViewStock": "Vedere il magazzino: cosa è dove, i lotti e i movimenti.",
   "permAllowsWorkspaceSettings": "Modificare l'identità dello spazio, le regole di prenotazione e le funzioni.",
+  "permAllowsWriteClientRecords": "Scrivere e correggere note nella scheda di un cliente, con lo stesso ambito della lettura.",
   "permApproveCounterDiscounts": "Approvare uno sconto oltre il limite alla cassa",
   "permApproveExpenses": "Approvare le spese",
   "@permApproveExpenses": {
@@ -17114,6 +17121,8 @@
   "@permPaymentTermsEdit": {
     "description": "#881 member payment conditions: permPaymentTermsEdit"
   },
+  "permReadClientRecords": "Leggere le schede clienti",
+  "permRecordClientConsent": "Registrare i consensi",
   "permRecordOutgoingPayments": "Registrare i pagamenti ai soci",
   "@permRecordOutgoingPayments": {
     "description": "#2574 purchase payments"
@@ -17157,6 +17166,7 @@
   "@permWorkspaceSettings": {
     "description": "Permission label (#513)"
   },
+  "permWriteClientRecords": "Scrivere nelle schede clienti",
   "personalBirthday": "Data di nascita",
   "personalBirthdayClear": "Rimuovi la data di nascita",
   "personalBirthdayHelp": "Possono leggerla solo lei, le persone autorizzate a vedere i dati personali dei membri e l'amministratore dei dati personali dello spazio. Chi si limita a emettere fatture no.",
@@ -22918,6 +22928,7 @@
   "@settingHintCalendarRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintClientRecordsAccessWindowMonths": "Per quanti mesi dopo il suo ultimo appuntamento con un cliente un professionista legge ancora la scheda di quel cliente. 0: solo finché c’è un appuntamento in arrivo. Oltre, solo un’assegnazione dell’amministratore delle schede apre la scheda.",
   "settingHintCounterBlindCount": "Finché una sessione è aperta la cassa non vede il contante atteso: conta il cassetto e vede la differenza dopo la chiusura. Chi può vedere le finanze lo vede sempre.",
   "settingHintCounterCommissioningMode": "Avvisa: una cassa non messa in servizio continua ad aprire e vendere, lo segnala, e ogni sessione e scontrino lo registra. Imponi: una cassa apre e vende solo se messa in servizio. Solo il titolare la cambia, dalla messa in servizio della cassa, una volta registrate le prove o un'esenzione.",
   "settingHintCounterCountByDenomination": "Il fondo e il cassetto contato si indicano per tagli (quanti di ogni banconota e moneta) invece che come totale. I conteggi devono dare l'importo.",
@@ -23254,6 +23265,7 @@
   "@settingLabelCalendarRangeDays": {
     "description": "#2487 settings: Setting label."
   },
+  "settingLabelClientRecordsAccessWindowMonths": "Schede clienti: mesi dopo l’ultimo appuntamento",
   "settingLabelCounterBlindCount": "Contare il cassetto alla cieca",
   "settingLabelCounterCommissioningMode": "Messa in servizio delle casse",
   "settingLabelCounterCountByDenomination": "Contare per tagli",
@@ -24354,6 +24366,7 @@
   "setupStepHintAssets": "Ciò che lo spazio possiede e come perde valore.",
   "setupStepHintAssistant": "Lasci che un assistente IA aiuti, sempre con la sua conferma.",
   "setupStepHintBasics": "Come si chiama lo spazio e dove si trova: date, valuta e festività ne derivano.",
+  "setupStepHintClientRecords": "Per quanto tempo dopo il suo ultimo appuntamento un professionista legge ancora la scheda di un cliente. I diritti di leggere, scrivere e amministrare le schede si danno nella pagina dei ruoli.",
   "setupStepHintDocuments": "La sua intestazione su fatture e lettere.",
   "setupStepHintEinvoicing": "Inviare le fatture tramite la piattaforma di fatturazione elettronica.",
   "setupStepHintFirstBooking": "Prenoti un posto come farebbe un membro.",
@@ -24402,6 +24415,7 @@
   "setupStepTitleAssets": "Attrezzature",
   "setupStepTitleAssistant": "Assistente",
   "setupStepTitleBasics": "Nome, paese e fuso orario",
+  "setupStepTitleClientRecords": "Schede clienti",
   "setupStepTitleDocuments": "Aspetto delle fatture",
   "setupStepTitleEinvoicing": "Fatturazione elettronica",
   "setupStepTitleFirstBooking": "Una prima prenotazione",

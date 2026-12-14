@@ -8394,6 +8394,8 @@
   "featureCarnetsTitle": "Carnets",
   "featureChangeUnconfirmed": "La modification a été envoyée, mais les fonctionnalités n'ont pas pu être rechargées pour la confirmer. Rouvrez l'écran pour voir l'état actuel.",
   "featureChangedMeanwhile": "Les fonctionnalités ont changé entre-temps, rien n'a donc été enregistré. Vérifiez la liste et recommencez.",
+  "featureClientRecordsDesc": "Le dossier client d’un client : des notes conservées en versions jamais écrasées, et les consentements que le client a donnés. Un praticien lit le dossier d’un client autour de ses rendez-vous avec ce client, ou quand l’administrateur des dossiers le lui attribue ; les notes marquées sensibles ne sont lues que par leur auteur, un praticien attribué et l’administrateur. Chaque lecture est enregistrée.",
+  "featureClientRecordsTitle": "Dossiers clients",
   "featureCoOwner": "Copropriétaires",
   "featureCoOwnerDesc": "Nommer des copropriétaires : permissions de propriétaire immédiates (actif) ou succession en attente (passif).",
   "featureConfigurableSettingsDesc": "Limites, délais et valeurs par défaut que l'on modifie dans l'application sans attendre une version : l'opérateur fixe les valeurs par défaut, les administrateurs d'un espace les leurs.",
@@ -16967,7 +16969,9 @@
   "@permAccessProd": {
     "description": "#987/#989 environment pairs: permAccessProd"
   },
+  "permAdministerClientRecords": "Administrer les dossiers clients",
   "permAllowsAccessProd": "Entrer dans la production d'une paire développement et production.",
+  "permAllowsAdministerClientRecords": "Lire tous les dossiers clients, attribuer des praticiens aux clients, et fixer la politique des dossiers et ses gels.",
   "permAllowsApproveCounterDiscounts": "Accorder à une ligne de caisse une remise au-delà de la limite de l'entreprise, ou l'approuver pour un autre caissier avec son code PIN.",
   "permAllowsApproveExpenses": "Approuver les dépenses soumises par les membres.",
   "permAllowsApproveStockAdjustments": "Approuver l'ajustement proposé par un inventaire.",
@@ -16999,6 +17003,8 @@
   "permAllowsOperateKiosk": "Configurer la borne et attribuer les badges.",
   "permAllowsOverrideTillPrice": "Vendre une ligne de caisse à un autre prix que celui de l'article, avec un motif que le ticket conserve. Sans ce droit, une ligne de caisse est vendue au prix de l'article.",
   "permAllowsPaymentTermsEdit": "Demander un changement des conditions de paiement d'un membre ; la validation décide.",
+  "permAllowsReadClientRecords": "Lire le dossier client d’un client autour de ses propres rendez-vous avec lui, ou quand il vous est attribué.",
+  "permAllowsRecordClientConsent": "Enregistrer un consentement qu’un client a donné sur papier ou par e-mail, ou son retrait, en indiquant où il a été donné.",
   "permAllowsRecordOutgoingPayments": "Enregistrer et annuler le paiement versé à un membre pour une demande approuvée.",
   "permAllowsUseMessages": "Utiliser les conversations, le fil des alertes et les notifications.",
   "permAllowsViewAnalytics": "Consulter les chiffres d'activité de l'espace, comme l'occupation ; ni personnes, ni argent.",
@@ -17012,6 +17018,7 @@
   "permAllowsViewRoster": "Lire qui est inscrit à chaque séance du jour et qui est venu.",
   "permAllowsViewStock": "Voir le stock : quoi est où, ses lots et ses mouvements.",
   "permAllowsWorkspaceSettings": "Modifier l'identité de l'espace, ses règles de réservation et ses fonctions.",
+  "permAllowsWriteClientRecords": "Écrire et corriger des notes dans le dossier client d’un client, dans le même périmètre que sa lecture.",
   "permApproveCounterDiscounts": "Accorder une remise au-delà de la limite à la caisse",
   "permApproveExpenses": "Approuver les dépenses",
   "@permApproveExpenses": {
@@ -17114,6 +17121,8 @@
   "@permPaymentTermsEdit": {
     "description": "#881 member payment conditions: permPaymentTermsEdit"
   },
+  "permReadClientRecords": "Lire les dossiers clients",
+  "permRecordClientConsent": "Enregistrer les consentements",
   "permRecordOutgoingPayments": "Enregistrer les paiements aux membres",
   "@permRecordOutgoingPayments": {
     "description": "#2574 purchase payments"
@@ -17157,6 +17166,7 @@
   "@permWorkspaceSettings": {
     "description": "Permission label (#513)"
   },
+  "permWriteClientRecords": "Écrire dans les dossiers clients",
   "personalBirthday": "Date de naissance",
   "personalBirthdayClear": "Effacer la date de naissance",
   "personalBirthdayHelp": "Seuls vous, les personnes autorisées à voir les données personnelles des membres et l'administrateur des données personnelles de l'espace peuvent la lire. Une personne qui ne fait que facturer ne le peut pas.",
@@ -22918,6 +22928,7 @@
   "@settingHintCalendarRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintClientRecordsAccessWindowMonths": "Pendant combien de mois après son dernier rendez-vous avec un client un praticien lit encore le dossier client de ce client. 0 : seulement tant qu’un rendez-vous est à venir. Au-delà, seule une attribution par l’administrateur des dossiers ouvre le dossier.",
   "settingHintCounterBlindCount": "Tant qu'une session est ouverte, la caisse ne voit pas les espèces attendues : elle compte le tiroir et voit l'écart après la fermeture. Qui peut voir les finances le voit toujours.",
   "settingHintCounterCommissioningMode": "Avertir : une caisse non mise en service continue d'ouvrir et de vendre, le signale, et chaque session et ticket l'enregistre. Imposer : une caisse n'ouvre et ne vend que mise en service. Seul le propriétaire bascule, depuis la mise en service de la caisse, une fois les preuves ou une exemption en place.",
   "settingHintCounterCountByDenomination": "Le fond de caisse et le tiroir compté sont donnés par coupures (combien de chaque billet et pièce) plutôt qu'en total. Les nombres doivent correspondre au montant.",
@@ -23254,6 +23265,7 @@
   "@settingLabelCalendarRangeDays": {
     "description": "#2487 settings: Setting label."
   },
+  "settingLabelClientRecordsAccessWindowMonths": "Dossiers clients : mois après le dernier rendez-vous",
   "settingLabelCounterBlindCount": "Compter le tiroir à l'aveugle",
   "settingLabelCounterCommissioningMode": "Mise en service des caisses",
   "settingLabelCounterCountByDenomination": "Compter par coupures",
@@ -24354,6 +24366,7 @@
   "setupStepHintAssets": "Ce que l'espace possède et comment cela se déprécie.",
   "setupStepHintAssistant": "Laissez un assistant IA aider, toujours avec votre confirmation.",
   "setupStepHintBasics": "Le nom de l'espace et son lieu : les dates, la monnaie et les jours fériés en découlent.",
+  "setupStepHintClientRecords": "Pendant combien de temps après son dernier rendez-vous un praticien lit encore le dossier client d’un client. Les droits de lire, d’écrire et d’administrer les dossiers se donnent sur la page des rôles.",
   "setupStepHintDocuments": "Votre en-tête sur les factures et les courriers.",
   "setupStepHintEinvoicing": "L'envoi des factures par la plateforme de facturation électronique.",
   "setupStepHintFirstBooking": "Réservez une place comme le ferait un membre.",
@@ -24402,6 +24415,7 @@
   "setupStepTitleAssets": "Équipements",
   "setupStepTitleAssistant": "Assistant",
   "setupStepTitleBasics": "Nom, pays et fuseau horaire",
+  "setupStepTitleClientRecords": "Dossiers clients",
   "setupStepTitleDocuments": "Présentation des factures",
   "setupStepTitleEinvoicing": "Facturation électronique",
   "setupStepTitleFirstBooking": "Une première réservation",
