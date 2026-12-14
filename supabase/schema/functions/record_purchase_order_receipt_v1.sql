@@ -43,6 +43,22 @@ begin
        (select nullif(w.timezone, '') from public.workspaces w where w.id = p_workspace_id), 'UTC'))::date then
     raise exception 'a delivery is not dated in the future' using errcode = '22023';
   end if;
+  -- #4973: each order line once, each quantity at most six decimals: refused before anything is written
+  for e in select jsonb_build_object('line_no', (x.value ->> 'line_no')::int)
+             from jsonb_array_elements(p_lines) x
+            where x.value ->> 'line_no' is not null
+            group by (x.value ->> 'line_no')::int having count(*) > 1
+            order by (x.value ->> 'line_no')::int limit 1 loop
+    perform public.refuse('DKX12', jsonb_build_object('line_no', (e ->> 'line_no')::int, 'problem', 'duplicate'),
+      format('line %s is named twice in one delivery', e ->> 'line_no'));
+  end loop;
+  for e in select x.value from jsonb_array_elements(p_lines) with ordinality x
+            where scale(nullif(x.value ->> 'quantity', '')::numeric) > 6
+               or scale(nullif(x.value ->> 'rejected_quantity', '')::numeric) > 6
+            order by x.ordinality limit 1 loop
+    perform public.refuse('DKX12', jsonb_build_object('line_no', (e ->> 'line_no')::int, 'problem', 'scale'),
+      format('line %s has a quantity with more than six decimals', e ->> 'line_no'));
+  end loop;
   insert into public.purchase_order_receipts (workspace_id, order_id, received_on, note, actor_member_id)
   values (p_workspace_id, v_order.id, p_received_on, left(btrim(coalesce(p_note, '')), 500), v_me)
   returning id into v_receipt;

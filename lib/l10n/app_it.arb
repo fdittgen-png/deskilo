@@ -18318,6 +18318,7 @@
     }
   },
   "purchaseOrderPrint": "Stampa",
+  "purchaseOrderQuantityDecimals": "Al massimo sei decimali",
   "purchaseOrderReceive": "Registra una consegna",
   "purchaseOrderReceiveLine": "{description} ({left} in arrivo)",
   "purchaseOrderReceiveNote": "Nota (facoltativa)",
@@ -19468,6 +19469,8 @@
   "@refusalPrivacyRecord": {
     "description": "#4534 privacy records: refusalPrivacyRecord"
   },
+  "refusalQuantityDecimals": "Riga {line}: una quantità ha al massimo sei decimali.",
+  "refusalReceiptLineTwice": "La riga {line} compare due volte in questa consegna: inseritela una sola volta.",
   "refusalReceiptQuantities": "Riga {line}: accettati e respinti insieme non superano ciò che resta da ricevere, e qualcosa deve arrivare.",
   "refusalReceiptRejectionReason": "Indicate perché la merce della riga {line} è respinta.",
   "refusalRetentionHold": "Questo blocco non è stato impostato: il suo emittente, la sua classe di documenti o il suo motivo è stato rifiutato.",

@@ -33335,6 +33335,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseOrderPrint => 'Drucken';
 
   @override
+  String get purchaseOrderQuantityDecimals =>
+      'Höchstens sechs Nachkommastellen';
+
+  @override
   String get purchaseOrderReceive => 'Wareneingang erfassen';
 
   @override
@@ -35158,6 +35162,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalPrivacyRecord =>
       'Nichts wurde gespeichert: Die Aufbewahrungsrichtlinie oder der Datenspeicher ist kein aktiver Eintrag dieses Unternehmens, oder einer seiner Werte wurde abgelehnt.';
+
+  @override
+  String refusalQuantityDecimals(String line) {
+    return 'Zeile $line: Eine Menge hat höchstens sechs Nachkommastellen.';
+  }
+
+  @override
+  String refusalReceiptLineTwice(String line) {
+    return 'Zeile $line steht zweimal in dieser Lieferung: Erfassen Sie sie nur einmal.';
+  }
 
   @override
   String refusalReceiptQuantities(String line) {

@@ -18318,6 +18318,7 @@
     }
   },
   "purchaseOrderPrint": "Imprimer",
+  "purchaseOrderQuantityDecimals": "Six décimales au plus",
   "purchaseOrderReceive": "Enregistrer une réception",
   "purchaseOrderReceiveLine": "{description} ({left} à venir)",
   "purchaseOrderReceiveNote": "Note (facultative)",
@@ -19468,6 +19469,8 @@
   "@refusalPrivacyRecord": {
     "description": "#4534 privacy records: refusalPrivacyRecord"
   },
+  "refusalQuantityDecimals": "Ligne {line} : une quantité a six décimales au plus.",
+  "refusalReceiptLineTwice": "La ligne {line} figure deux fois dans cette livraison : saisissez-la une seule fois.",
   "refusalReceiptQuantities": "Ligne {line} : acceptés et refusés ensemble ne dépassent pas ce qui reste à recevoir, et quelque chose doit arriver.",
   "refusalReceiptRejectionReason": "Indiquez pourquoi les marchandises de la ligne {line} sont refusées.",
   "refusalRetentionHold": "Ce gel n'a pas été posé : son émetteur, sa catégorie de documents ou son motif a été refusé.",

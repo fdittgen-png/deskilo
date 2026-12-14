@@ -43399,6 +43399,10 @@
   "@purchaseOrderPrint": {
     "description": "#3307 purchase orders"
   },
+  "purchaseOrderQuantityDecimals": "At most six decimals",
+  "@purchaseOrderQuantityDecimals": {
+    "description": "#4973 purchase order form: the error under a line's quantity typed with more than six decimals"
+  },
   "purchaseOrderReceive": "Record a delivery",
   "@purchaseOrderReceive": {
     "description": "#3307 goods receipts"
@@ -45773,6 +45777,24 @@
   "refusalPrivacyRecord": "This was not saved: the retention policy or data store is not an active record of this business, or a value of it was refused.",
   "@refusalPrivacyRecord": {
     "description": "#4534 privacy records: refusalPrivacyRecord"
+  },
+  "refusalQuantityDecimals": "Line {line}: a quantity has at most six decimals.",
+  "@refusalQuantityDecimals": {
+    "description": "#4973 refusal: a delivery or an order line names a quantity with more than six decimals",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalReceiptLineTwice": "Line {line} is named twice in this delivery: enter it once.",
+  "@refusalReceiptLineTwice": {
+    "description": "#4973 refusal: one delivery names the same order line twice",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
   },
   "refusalReceiptQuantities": "Line {line}: accepted and rejected together cannot exceed what is left to arrive, and something must arrive.",
   "@refusalReceiptQuantities": {

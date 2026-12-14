@@ -33380,6 +33380,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get purchaseOrderPrint => 'Imprimer';
 
   @override
+  String get purchaseOrderQuantityDecimals => 'Six décimales au plus';
+
+  @override
   String get purchaseOrderReceive => 'Enregistrer une réception';
 
   @override
@@ -35202,6 +35205,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalPrivacyRecord =>
       'Rien n\'a été enregistré : la politique de conservation ou le stockage de données n\'est pas un registre actif de cette entreprise, ou l\'une de ses valeurs a été refusée.';
+
+  @override
+  String refusalQuantityDecimals(String line) {
+    return 'Ligne $line : une quantité a six décimales au plus.';
+  }
+
+  @override
+  String refusalReceiptLineTwice(String line) {
+    return 'La ligne $line figure deux fois dans cette livraison : saisissez-la une seule fois.';
+  }
 
   @override
   String refusalReceiptQuantities(String line) {

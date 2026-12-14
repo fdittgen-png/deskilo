@@ -10244,6 +10244,7 @@ Map<String, _Getter> _part19() => {
   'purchaseApprovalFxUnavailable': (l) => l.purchaseApprovalFxUnavailable,
   'purchaseLinkInboxFailed': (l) => l.purchaseLinkInboxFailed,
   'purchaseNeedsReview': (l) => l.purchaseNeedsReview,
+  'purchaseOrderQuantityDecimals': (l) => l.purchaseOrderQuantityDecimals,
   'purchaseOrderVatRate': (l) => l.purchaseOrderVatRate,
   'purchasesFxRateDate': (l) => l.purchasesFxRateDate,
   'purchasesOffsetSaved': (l) => l.purchasesOffsetSaved,

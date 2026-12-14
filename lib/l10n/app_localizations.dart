@@ -52398,6 +52398,12 @@ abstract class AppLocalizations {
   /// **'Print'**
   String get purchaseOrderPrint;
 
+  /// #4973 purchase order form: the error under a line's quantity typed with more than six decimals
+  ///
+  /// In en, this message translates to:
+  /// **'At most six decimals'**
+  String get purchaseOrderQuantityDecimals;
+
   /// #3307 goods receipts
   ///
   /// In en, this message translates to:
@@ -55391,6 +55397,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This was not saved: the retention policy or data store is not an active record of this business, or a value of it was refused.'**
   String get refusalPrivacyRecord;
+
+  /// #4973 refusal: a delivery or an order line names a quantity with more than six decimals
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line}: a quantity has at most six decimals.'**
+  String refusalQuantityDecimals(String line);
+
+  /// #4973 refusal: one delivery names the same order line twice
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line} is named twice in this delivery: enter it once.'**
+  String refusalReceiptLineTwice(String line);
 
   /// #4968 purchase controls
   ///
