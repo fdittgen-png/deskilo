@@ -22155,6 +22155,18 @@
   "servicesTitle": "Services",
   "servicesUsualCapacity": "Capacité habituelle",
   "servicesUsualCapacityRange": "Une capacité de 1 à {max}.",
+  "sessionActOn": "{action} : {target}",
+  "@sessionActOn": {
+    "description": "#4951 what a screen reader says for an act on a class or a timetable entry: the short word of its button and the class it acts on",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
   "sessionBookingBook": "Réserver",
   "@sessionBookingBook": {
     "description": "#3632 the booking page"
@@ -22166,6 +22178,19 @@
   "sessionBookingCancel": "Annuler la réservation",
   "@sessionBookingCancel": {
     "description": "#3632 the booking page"
+  },
+  "sessionBookingCancelBody": "{session}\n\nVotre place est libérée pour quelqu'un d'autre.",
+  "@sessionBookingCancelBody": {
+    "description": "#4816 the booking page: the class (name, day, time, room) and what cancelling does",
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBookingCancelTitle": "Annuler cette réservation ?",
+  "@sessionBookingCancelTitle": {
+    "description": "#4816 the booking page: asked before a booking is cancelled in time"
   },
   "sessionBookingCancelled": "Annulé à temps.",
   "@sessionBookingCancelled": {
@@ -22239,9 +22264,22 @@
   "@sessionBookingLateTitle": {
     "description": "#3632 the booking page"
   },
+  "sessionBookingLeaveBody": "{session}\n\nVous renoncez à votre tour sur la liste.",
+  "@sessionBookingLeaveBody": {
+    "description": "#4816 the booking page: the class (name, day, time, room) and what leaving the list does",
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
   "sessionBookingLeaveList": "Quitter la liste",
   "@sessionBookingLeaveList": {
     "description": "#3632 the booking page"
+  },
+  "sessionBookingLeaveTitle": "Quitter la liste d'attente ?",
+  "@sessionBookingLeaveTitle": {
+    "description": "#4816 the booking page: asked before the person leaves a waiting list"
   },
   "sessionBookingLost": "La réponse n'est pas arrivée. Renvoyer est sans risque : rien n'est réservé deux fois.",
   "@sessionBookingLost": {

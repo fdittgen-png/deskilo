@@ -3,6 +3,8 @@
 // #3632 (studio S3) -- Classes: the next two weeks with their places; a place is booked, a full class's waiting list is
 // joined, a booking is cancelled in time, a late cancellation is asked first, a refusal is said in words, and the page
 // fits a phone.
+//
+// #4816 -- a cancellation is confirmed first (the acts themselves: session_booking_acts_test.dart).
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
@@ -53,6 +55,12 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
+/// Answers a question the page asked (a dialog's button).
+Future<void> _answer(WidgetTester tester, Finder button) async {
+  await tester.tap(button);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   for (final size in const [Size(800, 1400), Size(390, 844)]) {
     testWidgets('at ${size.width.toInt()}: a place is booked, and a full class takes the person on its list', (tester) async {
@@ -64,7 +72,7 @@ void main() {
       await _tap(tester, _key('session-book-demo-session-pilates-6'));
       // the tile says it (the notice waits behind the booking's)
       // #4689 -- a card on a phone, the places column of the table at a wider window
-      final where = size.width < 600 ? _key('session-demo-session-pilates-6') : _key('session-places-demo-session-pilates-6');
+      final where = size.width < 600 ? _key('session-demo-session-pilates-6') : _key('session-mine-demo-session-pilates-6');
       expect(find.descendant(of: where, matching: find.textContaining('On the waiting list, number'), matchRoot: true), findsOneWidget);
       expect(_key('session-cancel-demo-session-pilates-6'), findsOneWidget);
       final all = await book.upcoming('ws-1', from: kTestNow, to: kTestNow.add(const Duration(days: 14)));
@@ -117,6 +125,13 @@ void main() {
     await _pump(tester);
     // yoga-2 is booked for every Demo person; it starts in two days, so it is cancelled in time
     await _tap(tester, _key('session-cancel-demo-session-yoga-2'));
+    // #4816 -- asked first, with the class it frees
+    expect(find.text('Cancel this booking?'), findsOneWidget);
+    expect(find.textContaining('Yoga flow, '), findsWidgets);
+    await _answer(tester, _key('session-cancel-keep'));
+    expect(_key('session-cancel-demo-session-yoga-2'), findsOneWidget, reason: 'keeping the place cancels nothing');
+    await _tap(tester, _key('session-cancel-demo-session-yoga-2'));
+    await _answer(tester, _key('session-cancel-confirm'));
     expect(find.text('Cancelled in time.'), findsOneWidget);
   });
 
@@ -130,12 +145,10 @@ void main() {
     clock.at = yoga.startsAt.subtract(const Duration(hours: 11));
     await _tap(tester, _key('session-cancel-demo-session-yoga-1'));
     expect(find.text('Cancel this late?'), findsOneWidget);
-    await tester.tap(find.text('Keep my place'));
-    await tester.pumpAndSettle();
+    await _answer(tester, find.text('Keep my place'));
     expect(_key('session-cancel-demo-session-yoga-1'), findsOneWidget);
     await _tap(tester, _key('session-cancel-demo-session-yoga-1'));
-    await tester.tap(_key('session-cancel-late'));
-    await tester.pumpAndSettle();
+    await _answer(tester, _key('session-cancel-late'));
     // the notice waits behind the booking's: the tile and the book say it
     expect(_key('session-book-demo-session-yoga-1'), findsOneWidget);
     final me = ProviderScope.containerOf(tester.element(find.byType(Scaffold).last)).read(myMemberProvider).value!.id;
