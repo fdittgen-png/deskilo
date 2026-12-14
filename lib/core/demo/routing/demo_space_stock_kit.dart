@@ -4,10 +4,13 @@
 // command of a business share its own, so what one does the others show. Each is made when its business is first
 // read (the reference business mirrors into the shop: the same four items and places, the same movements).
 // #4718: its own unit, apart from the overrides that read it.
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../time/clock.dart';
 import '../data/demo_item_groups.dart';
+import '../data/demo_money.dart' show DemoConsumedGoods;
 import '../data/demo_stock_candidates.dart';
 import '../data/demo_stock_code_resolver.dart';
 import '../data/demo_stock_config_commands.dart';
@@ -109,7 +112,16 @@ class DemoStock {
                     (_) => seedDemoDeliveredGoods(money, ledger, id, now()),
                   )
                 : Future<void>.value())
-            .then((_) => seedDemoOrderDelivery(fixture, key, money, ledger));
+            .then((_) => seedDemoOrderDelivery(fixture, key, money, ledger))
+            .then((_) async {
+              // #4904 -- what members consumed before the stock opened, then each new consumption
+              Future<void> take(DemoConsumedGoods c) => ledger.sellOnCharge(c.eventId, c.itemId, c.quantity);
+
+              for (final c in [...money.consumedGoods]) {
+                await take(c);
+              }
+              money.onConsumedGoods = (c) => unawaited(take(c));
+            });
   }
 
   /// The business this kit belongs to: what every command, trace and count of the kit is scoped to.

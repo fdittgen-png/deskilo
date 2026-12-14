@@ -402,6 +402,11 @@ class DemoMoney with DemoClaimsStore {
     String? period,
   })>[];
 
+  /// #4904 -- the goods a confirmed consumption put on a member's bill, in order: the business's stock kit books those
+  /// it finds when it opens, then each new one through [onConsumedGoods], as the server's confirmation does (1184).
+  final consumedGoods = <DemoConsumedGoods>[];
+  void Function(DemoConsumedGoods goods)? onConsumedGoods;
+
   final submittedExpenses = <({
     int amountCents,
     String category,
@@ -496,3 +501,6 @@ class DemoMoney with DemoClaimsStore {
 
 
 }
+
+/// #4904 -- a confirmed consumption of an item: its event, the item and how many.
+typedef DemoConsumedGoods = ({String eventId, String itemId, int quantity});
