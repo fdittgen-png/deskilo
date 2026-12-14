@@ -14,3 +14,9 @@ String? noticeSessionIdOf(WorkspaceEvent event) =>
 /// Whether a called-off session's [event] says what paid for it comes back.
 bool noticePaidBackOf(WorkspaceEvent event) =>
     event.payload['paid_back'] == true;
+
+/// The class a late check-in's [event] asks about, by its service's name ('' when the payload names none).
+String lateCheckInServiceOf(WorkspaceEvent event) => switch (event.payload['service']) {
+  final String name => name,
+  _ => '',
+};

@@ -76,6 +76,7 @@ class _DayReportView extends StatelessWidget {
                       Text(l10n.tillDaySessionLine(s.till, m(s.expectedMinor), m(s.countedMinor), m(s.differenceMinor)), key: ValueKey('day-session-${s.till}')),
                       if (s.differenceReason.isNotEmpty) Text(l10n.tillDaySessionReason(cashReasonText(l10n, s.differenceReason, reasons))),
                       if (s.bankedMinor > 0) Text(l10n.tillDrawerClosedBanked(m(s.bankedMinor))),
+                      if (dayUnsentLine(l10n, m, s) case final unsent?) Text(unsent, key: ValueKey('day-session-unsent-${s.till}')),
                     ],
                   ),
                 ),

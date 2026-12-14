@@ -53,4 +53,27 @@ void main() {
       }
     }
   });
+
+  // #4961 -- a session a manager closed while a device held offline sales of it not sent says so on paper and on screen
+  test('a close anyway reads from the server\'s report and prints its line, with or without the device\'s figures', () {
+    Map<String, Object?> row(Map<String, Object?> more) => {
+          'till': 'Front counter', 'float_minor': '5000', 'expected_minor': '7000', 'counted_minor': '7000', 'difference_minor': '0',
+          'difference_reason': null, 'banked_minor': '0', 'unresolved_card_minor': '0', ...more,
+        };
+    final known = DaySession.fromJson(row({'closed_with_unsent': true, 'unsent_count': '1', 'unsent_minor': '1000'}));
+    final unknown = DaySession.fromJson(row({'closed_with_unsent': true, 'unsent_count': null, 'unsent_minor': null}));
+    final plain = DaySession.fromJson(row({}));
+    expect((known.closedWithUnsent, known.unsentCount, known.unsentMinor), (true, 1, 1000));
+    expect((unknown.closedWithUnsent, unknown.unsentCount), (true, null));
+    expect(plain.closedWithUnsent, isFalse);
+
+    final report = DayReport(
+      dayCloseId: 'd2', number: 'Z-00004', businessDate: '2026-12-12', sessions: [known, unknown, plain], differencesMinor: 0,
+      salesByRate: const [], salesByTender: const {}, salesTotalMinor: 0, firstReceipt: '', lastReceipt: '', correctionsMinor: 0,
+      refunds: const {}, paidInMinor: 0, paidOutMinor: 0,
+    );
+    final lines = [for (final l in dayReportPrint(l10n: _en, fmt: _format, business: 'Épicerie', report: report, currency: 'EUR').lines) l.label];
+    expect(lines.where((l) => l == _en.tillDayClosedWithUnsent(1, '€10.00')), hasLength(1));
+    expect(lines.where((l) => l == _en.tillDayClosedWithUnsentUnknown), hasLength(1));
+  });
 }

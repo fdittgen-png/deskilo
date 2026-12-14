@@ -166,14 +166,15 @@ class _CloseForm {
     final count = _countedMinor()!;
     final reason = _reason ?? '';
     final denominations = _counted();
-    if (_unsent.any) {
+    final unsent = _unsent.any ? (_unsent.unreadable ? const UnsentAtClose.unknown() : UnsentAtClose(count: _unsent.count, minor: _unsent.minor)) : null;
+    if (unsent != null) {
       TraceLogger.instance.warn('money', 'a drawer is closed by a manager while this device holds offline sales of it not sent');
     }
     try {
       closed = await _commands.closeSession(
-        requestId: _intent.idFor('${_input.session.id}|$count|${denominations?.toJson()}|$reason|${_bankedMinor()}'),
+        requestId: _intent.idFor('${_input.session.id}|$count|${denominations?.toJson()}|$reason|${_bankedMinor()}|${unsent?.count}|${unsent?.minor}|${unsent != null}'),
         sessionId: _input.session.id,
-        count: DrawerCount(countedMinor: count, bankedMinor: _bankedMinor() ?? 0, denominations: denominations, differenceReason: reason.isEmpty ? null : reason),
+        count: DrawerCount(countedMinor: count, bankedMinor: _bankedMinor() ?? 0, denominations: denominations, differenceReason: reason.isEmpty ? null : reason, unsent: unsent),
       );
       return null;
     } on Object catch (e, st) {

@@ -13144,6 +13144,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine von Ihnen gebuchte Einheit wurde abgesagt';
 
   @override
+  String eventSessionLateCheckInLine(String actor, String service) {
+    return '$actor meldet ein verspätetes Einchecken in $service';
+  }
+
+  @override
   String get eventSessionMoved =>
       'Eine von Ihnen gebuchte Einheit wurde verlegt: Ihr Platz bleibt Ihnen';
 
@@ -13328,6 +13333,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Einheit abgesagt';
+
+  @override
+  String get eventTypeSessionLateCheckIn =>
+      'Verspätetes Einchecken in einen Kurs';
 
   @override
   String get eventTypeSessionMoved => 'Einheit verlegt';
@@ -35159,6 +35168,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Raum ist zu dieser Zeit schon belegt.';
 
   @override
+  String get refusalSessionRoomTooSmall =>
+      'Der Raum fasst weniger Personen, als der Kurs Plätze hat.';
+
+  @override
   String get refusalSessionRosterBadgeUnknown =>
       'Dieser Ausweis ist nicht bekannt.';
 
@@ -35179,6 +35192,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Person hat in dieser Sitzung keinen gebuchten Platz.';
 
   @override
+  String get refusalSessionRosterNotClosed =>
+      'Die Anwesenheit dieses Kurses ist noch offen: Checken Sie die Person stattdessen ein.';
+
+  @override
   String get refusalSessionRosterNotFromMe =>
       'Das Einchecken über die App ist für diese Sitzung nicht geöffnet.';
 
@@ -35187,8 +35204,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Platz ist nicht reserviert, deshalb kann niemand darauf einchecken.';
 
   @override
+  String get refusalSessionRosterNotNoShow =>
+      'Nur eine als nicht erschienen markierte Person kann als verspätet eingecheckt gemeldet werden.';
+
+  @override
   String get refusalSessionRosterRefused =>
       'Die Teilnehmerliste hat das abgelehnt. Es wurde nichts geändert.';
+
+  @override
+  String get refusalSessionRosterReviewed =>
+      'Dieses verspätete Einchecken wurde bereits geprüft.';
 
   @override
   String get refusalSessionRosterSpan =>
@@ -38802,6 +38827,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionHoursEndNotAfterStart => 'Das Ende liegt nach dem Beginn.';
 
   @override
+  String get sessionHoursEndOfDay => 'Mitternacht';
+
+  @override
   String get sessionHoursExceptionAdd => 'Ausnahme hinzufügen';
 
   @override
@@ -38832,6 +38860,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String sessionHoursTo(String time) {
     return 'Bis $time';
   }
+
+  @override
+  String get sessionHoursUntilEndOfDay => 'Bis zum Ende des Tages';
 
   @override
   String get sessionHoursWeekday => 'Tag';
@@ -39398,6 +39429,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das hat nicht funktioniert. Es wurde nichts geändert.';
 
   @override
+  String sessionRosterLateSent(String person) {
+    return 'Zur Prüfung gesendet: das verspätete Einchecken von $person. Bis zur Annahme ändert sich nichts.';
+  }
+
+  @override
   String get sessionRosterLost =>
       'Die Antwort ist nicht angekommen. Erneut senden ist sicher: niemand wird doppelt eingecheckt.';
 
@@ -39424,6 +39460,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionRosterPreviousDay => 'Vorheriger Tag';
+
+  @override
+  String get sessionRosterReportLate => 'Verspätetes Einchecken melden';
 
   @override
   String get sessionRosterSendAgain => 'Erneut senden';
@@ -39517,6 +39556,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionTimetableCapacity => 'Plätze';
 
   @override
+  String sessionTimetableCapacityAboveRoom(int capacity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: 'Der Raum fasst $capacity Personen',
+      one: 'Der Raum fasst 1 Person',
+    );
+    return '$_temp0: nicht mehr Plätze als das.';
+  }
+
+  @override
   String sessionTimetableCapacityRange(String max) {
     return 'Plätze von 1 bis $max.';
   }
@@ -39575,6 +39625,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get sessionTimetableNoClasses =>
       'Noch keine Leistung wird als Kurs angeboten: Wählen Sie es in ihrem Blatt.';
+
+  @override
+  String get sessionTimetableNoPractitionerGives =>
+      'Noch keine Fachkraft gibt diesen Kurs: Fügen Sie ihn zuerst den Leistungen einer Fachkraft hinzu.';
+
+  @override
+  String sessionTimetableOutsideHours(String name) {
+    return 'Diese Zeit liegt außerhalb der Wochenzeiten von $name.';
+  }
 
   @override
   String sessionTimetablePlaces(int count) {
@@ -49876,6 +49935,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillDayByTender => 'Einnahmen nach Zahlungsart';
+
+  @override
+  String tillDayClosedWithUnsent(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Verkäufe',
+      one: '1 Verkauf',
+    );
+    return 'Von einer Leitung trotzdem geschlossen: $_temp0, $amount in bar, warteten noch auf einem Gerät und fehlen im erwarteten Bargeldbestand.';
+  }
+
+  @override
+  String get tillDayClosedWithUnsentUnknown =>
+      'Von einer Leitung trotzdem geschlossen: Das Gerät konnte seine Offline-Verkäufe nicht lesen, daher kann offline verkauftes Bargeld im erwarteten Bestand fehlen.';
 
   @override
   String tillDayCorrections(String amount) {

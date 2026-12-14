@@ -1,0 +1,9 @@
+{
+  "eventTypeSessionLateCheckIn": "Check-in in ritardo a un corso",
+  "eventSessionLateCheckInLine": "{actor} segnala un check-in in ritardo a {service}",
+  "sessionRosterReportLate": "Segnala un check-in in ritardo",
+  "sessionRosterLateSent": "Inviato per la revisione: il check-in in ritardo di {person}. Nulla cambia finché non viene accettato.",
+  "refusalSessionRosterReviewed": "Questo check-in in ritardo è già stato esaminato.",
+  "refusalSessionRosterNotNoShow": "Solo una persona segnata come assente può essere segnalata come arrivata in ritardo.",
+  "refusalSessionRosterNotClosed": "Le presenze di questo corso sono ancora aperte: registra invece la persona."
+}

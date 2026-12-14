@@ -73,6 +73,15 @@ class SessionRosterCommands {
     ),
   );
 
+  /// Asks that a no-show of a closed session counts as attended: a request validators decide.
+  Future<RosterCommandOutcome> reportLateCheckIn(
+    String workspaceId, {
+    required String bookingId,
+  }) => _run(
+    'late:$bookingId',
+    (id) => _port.reportLateCheckIn(workspaceId, requestId: id, bookingId: bookingId),
+  );
+
   Future<RosterCommandOutcome> _run(
     String intent,
     Future<RosterAnswer> Function(String id) send,

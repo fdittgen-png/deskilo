@@ -7,7 +7,7 @@
 // #3631 (1074) -- the timetable's: DKO05 the entry changed since it was read, DKO06 moving or cancelling booked
 // sessions waits for their messages. #3636 (1095) -- DKO01 already_copied: a session copied twice into one date.
 // #4690 -- DKO15: the room's place is booked then. #3636 (1167) -- DKO06 booked_move_removed; DKO01
-// booked_unknown.
+// booked_unknown. #4804 (1179) -- DKO01 room_too_small: more places than the room holds.
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
@@ -80,11 +80,15 @@ String _rosterWords(AppLocalizations l10n, String? details) => switch (SessionRo
   SessionRosterRefusal.badgeUnknown => l10n.refusalSessionRosterBadgeUnknown,
   SessionRosterRefusal.noBooking => l10n.refusalSessionRosterNoBooking,
   SessionRosterRefusal.span => l10n.refusalSessionRosterSpan,
+  SessionRosterRefusal.reviewed => l10n.refusalSessionRosterReviewed,
+  SessionRosterRefusal.notNoShow => l10n.refusalSessionRosterNotNoShow,
+  SessionRosterRefusal.notClosed => l10n.refusalSessionRosterNotClosed,
   SessionRosterRefusal.refused => l10n.refusalSessionRosterRefused,
 };
 
 String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {
   _roomRequired => l10n.refusalSessionRoomRequired,
+  _roomTooSmall => l10n.refusalSessionRoomTooSmall,
   _appointmentCapacity => l10n.refusalSessionAppointmentCapacity,
   _practitionerService => l10n.refusalSessionPractitionerService,
   _serviceNotOffered => l10n.refusalSessionServiceNotOffered,
@@ -106,6 +110,7 @@ String? _reasonOf(String? details) => RegExp(r'"reason":\s*"(\w+)"').firstMatch(
 // the details 1065 raises, as the server writes them
 const _roomTaken = 'room_taken';
 const _roomRequired = 'room_required';
+const _roomTooSmall = 'room_too_small'; // #4804 (1179): more places than the room holds
 const _appointmentCapacity = 'appointment_capacity';
 const _practitionerService = 'practitioner_service';
 const _serviceNotOffered = 'service_not_offered';
