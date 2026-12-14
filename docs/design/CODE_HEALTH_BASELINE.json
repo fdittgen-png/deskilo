@@ -619,8 +619,6 @@
 
       "lib/features/money/presentation/screens/money_online_payment.dart": 1,
 
-      "lib/features/money/presentation/standalone/standalone_invoice_screen.dart": 2,
-
       "lib/features/money/presentation/widgets/account_card.dart": 1,
 
       "lib/features/money/presentation/widgets/bill_view_cards.dart": 1,
@@ -678,8 +676,6 @@
       "lib/features/workspace/presentation/widgets/invitation_join_panel.dart": 1,
 
       "lib/features/workspace/presentation/widgets/member_note_body.dart": 1,
-
-      "lib/features/workspace/presentation/widgets/member_note_composer.dart": 2,
 
       "lib/features/workspace/presentation/widgets/ref_picker_filters_panel.dart": 1,
 
@@ -994,7 +990,7 @@
     {"id":"lib/features/money/presentation/widgets/book_profile_sheet.dart#_BookProfileSheetState.build(BuildContext context)","cog":23,"cyc":25,"len":160,"params":1},
     {"id":"lib/features/money/presentation/widgets/consumption_sheet.dart#showConsumptionSheet(BuildContext context,WidgetRef ref,{required String subjectMemberId,String? subjectName})","cog":25,"cyc":22,"len":184,"params":4},
     {"id":"lib/features/money/presentation/widgets/e_invoice_sheet.dart#showEInvoiceSheet(BuildContext context,{required EInvoiceRoute route,required EInvoiceReadiness readiness,required bool canFixIdentity,bool canSend,bool canSendCustomer,bool identityFixedSince,String validator,String sendChannel,List<ChannelGap> sendGaps,List<EInvoiceMandate> mandates,required DateTime today})","cog":0,"cyc":1,"len":37,"params":12},
-    {"id":"lib/features/money/presentation/widgets/e_invoice_sheet.dart#_EInvoiceBody.build(BuildContext context)","cog":35,"cyc":29,"len":257,"params":1},
+    {"id":"lib/features/money/presentation/widgets/e_invoice_sheet.dart#_EInvoiceBody.build(BuildContext context)","cog":35,"cyc":29,"len":256,"params":1},
     {"id":"lib/features/money/presentation/widgets/expense_repartition_sheet.dart#_RepartitionWizardState.build(BuildContext context)","cog":26,"cyc":20,"len":211,"params":1},
     {"id":"lib/features/money/presentation/widgets/expense_sheet.dart#showExpenseSheet(BuildContext context,WidgetRef ref,MoneyFormat currency)","cog":29,"cyc":18,"len":203,"params":3},
     {"id":"lib/features/money/presentation/widgets/guest_pass_sale_section.dart#GuestPassSaleSection._with({GuestPassOffer? offer,String? seatId,DateTime? day,int? startMinutes,int? endMinutes,int? days,bool? paid,String? method})","cog":1,"cyc":10,"len":22,"params":8},
@@ -1087,11 +1083,11 @@
     {"id":"lib/features/workspace/presentation/widgets/member_note_composer.dart#_MemberNoteComposerState.build(BuildContext context)","cog":22,"cyc":14,"len":161,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/member_note_sheet.dart#showMemberNoteSheet(BuildContext context,WidgetRef ref,{required MemberNote note,required String title,String? replyToMemberId,String replyToName,Future<void> Function()? onDelete})","cog":7,"cyc":5,"len":81,"params":7},
     {"id":"lib/features/workspace/presentation/widgets/note_record_choices.dart#noteRecordChoices(WidgetRef ref,BuildContext context,NoteRecordKind kind)","cog":42,"cyc":34,"len":167,"params":3},
-    {"id":"lib/features/workspace/presentation/widgets/process_overview.dart#_ProcessOverviewState.build(BuildContext context)","cog":35,"cyc":15,"len":125,"params":1},
+    {"id":"lib/features/workspace/presentation/widgets/process_overview.dart#_ProcessOverviewState.build(BuildContext context)","cog":35,"cyc":15,"len":124,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/question_editor_sheet.dart#_QuestionEditorSheetState.build(BuildContext context)","cog":21,"cyc":20,"len":167,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/ref_picker_filter.dart#applyRefFilter(List<T> all,RefFilter filter,{String? ignoreFacet})","cog":32,"cyc":23,"len":53,"params":3},
     {"id":"lib/features/workspace/presentation/widgets/ref_picker_sheet.dart#refCandidate({required String id,required String label,String? detail,required IconData icon,String extraKeywords,Map<String, RefFacetValue> facets,int? amountCents,DateTime? at})","cog":0,"cyc":2,"len":20,"params":8},
-    {"id":"lib/features/workspace/presentation/widgets/ref_picker_sheet.dart#_RefPickerSheetState.build(BuildContext context)","cog":38,"cyc":23,"len":198,"params":1},
+    {"id":"lib/features/workspace/presentation/widgets/ref_picker_sheet.dart#_RefPickerSheetState.build(BuildContext context)","cog":38,"cyc":23,"len":196,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/save_template_sheet.dart#_SaveTemplateSheetState.build(BuildContext context)","cog":38,"cyc":22,"len":143,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/template_apply_sheet.dart#_TemplateApplySheetState.build(BuildContext context)","cog":51,"cyc":19,"len":111,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/workspace_fields_section.dart#_WorkspaceFieldsSectionState._control(WorkspaceField field,FieldProblem? problem,AppLocalizations l10n,ThemeData theme)","cog":31,"cyc":26,"len":127,"params":4},

@@ -132,11 +132,10 @@ class RegionalFormatsScreen extends ConsumerWidget {
  anchor: HelpAnchor.profileClock,
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              0,
-              AppSpacing.lg,
-              AppSpacing.sm,
+            padding: const EdgeInsets.only(
+              left: AppSpacing.lg,
+              right: AppSpacing.lg,
+              bottom: AppSpacing.sm,
             ),
             child: SegmentedButton<ClockPref>(
               showSelectedIcon: false,

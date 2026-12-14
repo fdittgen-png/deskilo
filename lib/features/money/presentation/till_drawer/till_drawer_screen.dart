@@ -19,6 +19,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../application/till_drawer_commands.dart';
 import '../../domain/till_drawer.dart';
@@ -93,11 +94,10 @@ class TillDrawerScreen extends ConsumerWidget {
             for (final door in doors) TextButton(key: ValueKey(door.key), onPressed: door.open, child: Text(door.label)),
           if (add != null && !addBelow) pageBarAction(key: addKey, label: l10n.tillDrawerAddTill, onPressed: add),
           if (!worded && doors.isNotEmpty)
-            PopupMenuButton<_Door>(
+            PageMoreMenu(
               key: const ValueKey('drawer-doors'),
-              onSelected: (door) => door.open(),
-              itemBuilder: (_) => [
-                for (final door in doors) PopupMenuItem(key: ValueKey(door.key), value: door, child: Text(door.label)),
+              entries: [
+                for (final door in doors) PageMoreEntry(key: ValueKey(door.key), label: door.label, onSelected: door.open),
               ],
             ),
           HelpDot(l10n.tillDrawerManage, anchor: MoneyHelpAnchor.moneyTillDrawer)],

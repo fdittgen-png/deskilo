@@ -200,11 +200,10 @@ class _InvoiceRegisterScreenState
   ) => Align(
     alignment: AlignmentDirectional.centerStart,
     child: Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.lg,
-        AppSpacing.md,
-        AppSpacing.lg,
-        0,
+      padding: const EdgeInsets.only(
+        left: AppSpacing.lg,
+        top: AppSpacing.md,
+        right: AppSpacing.lg,
       ),
       child: InputChip(
         key: const ValueKey('invoice-register-period'),

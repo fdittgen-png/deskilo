@@ -166,11 +166,10 @@ class BiScreen extends ConsumerWidget {
                     ),
                 ],
               ),
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.md,
-          0,
-          AppSpacing.md,
-          AppSpacing.md,
+        padding: const EdgeInsets.only(
+          left: AppSpacing.md,
+          right: AppSpacing.md,
+          bottom: AppSpacing.md,
         ),
         children: [
           if (query != null)
