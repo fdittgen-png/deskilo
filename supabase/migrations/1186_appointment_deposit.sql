@@ -63,8 +63,8 @@ alter table public.services
 insert into public.tax_reference
   (domain, country, key, valid_from, value, source, confirmed)
 values
-('issuing_gate', 'FR', 'appointment_deposit', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, '#3637 decision of 14 Dec 2026: an appointment''s deposit is invoiced when it is asked, as one line of the service at its VAT rate (a down payment on a service is taxed when it is received, art. 269-2-c CGI), and credited in full when the hold lapses unpaid', false),
-('issuing_gate', 'GB', 'appointment_deposit', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, '#3637 decision of 14 Dec 2026: an appointment''s deposit is invoiced when it is asked, as one line of the service at its VAT rate (a deposit paid in advance creates a tax point when it is received, HMRC VAT Notice 700 section 14), and credited in full when the hold lapses unpaid', false)
+('issuing_gate', 'FR', 'appointment_deposit', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'An appointment''s deposit is invoiced when it is asked, as one line of the service at its VAT rate, because a down payment on a service is taxed when it is received; it is credited in full when the hold lapses unpaid', false),
+('issuing_gate', 'GB', 'appointment_deposit', '1900-01-01', '{"supported":true,"requires_tax_number":false,"national_channel_required":false}'::jsonb, 'An appointment''s deposit is invoiced when it is asked, as one line of the service at its VAT rate, because a deposit paid in advance creates a tax point when it is received; it is credited in full when the hold lapses unpaid', false)
 on conflict (domain, country, key, valid_from) do nothing;
 -- END GENERATED SEED
 
