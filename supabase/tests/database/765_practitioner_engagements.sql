@@ -87,7 +87,7 @@ insert into public.session_practitioner_engagements (workspace_id, practitioner_
 values (pg_temp.u(101), pg_temp.u(404), 'owner', '2026-01-01');
 delete from public.session_practitioner_engagements where practitioner_id in (pg_temp.u(401), pg_temp.u(402), pg_temp.u(403));
 
--- BEGIN UPGRADE 1186_practitioner_engagements.sql
+-- BEGIN UPGRADE 1184_practitioner_engagements.sql
 insert into public.session_practitioner_engagements (workspace_id, practitioner_id, kind)
 select p.workspace_id, p.id, 'unstated'
   from public.session_practitioners p

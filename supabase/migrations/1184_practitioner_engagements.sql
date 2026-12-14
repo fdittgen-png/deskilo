@@ -337,7 +337,7 @@ revoke execute on function public.session_practitioner_engagements_v1(uuid, uuid
 grant execute on function public.session_practitioner_engagements_v1(uuid, uuid) to authenticated;
 
 -- ── every practitioner kept from before: "not stated" ───────────────────
--- BEGIN UPGRADE 1186_practitioner_engagements.sql
+-- BEGIN UPGRADE 1184_practitioner_engagements.sql
 insert into public.session_practitioner_engagements (workspace_id, practitioner_id, kind)
 select p.workspace_id, p.id, 'unstated'
   from public.session_practitioners p
