@@ -10007,6 +10007,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get demoNameBoardroom => 'Salle de réunion';
 
   @override
+  String get demoNameBottleDeposit => 'Consigne bouteille';
+
+  @override
+  String get demoNameCoffeeBeans => 'Café en grains';
+
+  @override
   String get demoNameFirstFloor => 'Premier étage';
 
   @override
@@ -10016,13 +10022,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get demoNameGroundFloor => 'Rez-de-chaussée';
 
   @override
+  String get demoNameInstallationCable => 'Câble d’installation';
+
+  @override
   String get demoNameMainRoom => 'Salle principale';
 
   @override
   String get demoNameMarketStall => 'Stand du marché';
 
   @override
+  String get demoNameMugs => 'Tasses';
+
+  @override
+  String get demoNameOatMilk => 'Lait d’avoine';
+
+  @override
   String get demoNameParking => 'Places de stationnement';
+
+  @override
+  String get demoNameSyrup => 'Sirop';
 
   @override
   String get demoNameWindowDesk => 'Bureau côté fenêtre';
@@ -34836,6 +34854,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalCounterOfflineConflict =>
       'Une vente envoyée par la caisse sous ce numéro a déjà été reçue avec un autre contenu. Rien n\'a été enregistré de nouveau ; consultez la liste des ventes hors ligne.';
+
+  @override
+  String get refusalCounterPaymentNotReversible =>
+      'Ce paiement ne peut pas être annulé ici : ce n\'est pas le paiement d\'une facture, il est déjà annulé, il attend sa validation, un paiement plus récent de la facture le suit, ou il est daté dans une période comptable clôturée. Rien n\'a été remboursé.';
 
   @override
   String get refusalCounterTenderState =>

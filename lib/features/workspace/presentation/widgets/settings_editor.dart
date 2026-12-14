@@ -17,7 +17,6 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
-import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
@@ -328,10 +327,9 @@ Future<void> showSettingsEditorSheet(
   String? workspaceId,
   required bool canEdit,
 }) =>
-    showAppSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
+    showTask<void>(
+      context,
+      size: TaskSize.standard,
       builder: (context) => SheetShell(
         title: title,
         children: [

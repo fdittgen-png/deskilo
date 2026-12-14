@@ -12,6 +12,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/work_hours.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_sheet.dart';
@@ -62,9 +63,9 @@ Future<void> scanSpace(BuildContext context, WidgetRef ref) async {
   final nfcReady = seatTagsOn && await nfcReader.isAvailable();
   if (!context.mounted) return;
 
-  final code = await showAppSheet<SpaceCode>(
-    context: context,
-    isScrollControlled: true,
+  final code = await showTask<SpaceCode>(
+    context,
+    size: TaskSize.standard,
     builder: (context) => SpaceScanSheet(
       workspaceId: workspace.id,
       scanBuilder:

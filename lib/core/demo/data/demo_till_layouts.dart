@@ -102,7 +102,12 @@ class DemoTillLayouts implements TillLayoutPort {
 }
 
 /// The Demo's goods, as keys: what the counters sell.
-const _demoItems = [('demo-item-beans', 'Coffee beans'), ('demo-item-milk', 'Oat milk'), ('demo-item-mugs', 'Mugs'), ('demo-item-syrup', 'Syrup')];
+List<(String, String)> get _demoItems => [ // #4819 in the Demo's language
+  ('demo-item-beans', DemoNames.of(DemoName.coffeeBeans)),
+  ('demo-item-milk', DemoNames.of(DemoName.oatMilk)),
+  ('demo-item-mugs', DemoNames.of(DemoName.mugs)),
+  ('demo-item-syrup', DemoNames.of(DemoName.syrup)),
+];
 
 /// [layout] with a key for each of the Demo's goods on every grid of its first page, at the first free places (two
 /// columns wide on the tablet and the desk).

@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/copy_value.dart';
 import '../../../../core/ui/loading_view.dart';
@@ -34,9 +34,9 @@ Future<void> showInquirySheet(
   PublicWorkspace workspace, {
   PublicService? about,
 }) async {
-  final inquiry = await showAppSheet<String>(
-    context: context,
-    isScrollControlled: true,
+  final inquiry = await showTask<String>(
+    context,
+    size: TaskSize.standard,
     builder: (_) => _InquirySheet(workspace: workspace, about: about),
   );
   if (inquiry == null || !context.mounted) return;

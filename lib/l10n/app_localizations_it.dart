@@ -9959,6 +9959,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get demoNameBoardroom => 'Sala riunioni';
 
   @override
+  String get demoNameBottleDeposit => 'Vuoto a rendere';
+
+  @override
+  String get demoNameCoffeeBeans => 'Caffè in grani';
+
+  @override
   String get demoNameFirstFloor => 'Primo piano';
 
   @override
@@ -9968,13 +9974,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get demoNameGroundFloor => 'Piano terra';
 
   @override
+  String get demoNameInstallationCable => 'Cavo di installazione';
+
+  @override
   String get demoNameMainRoom => 'Sala principale';
 
   @override
   String get demoNameMarketStall => 'Banco del mercato';
 
   @override
+  String get demoNameMugs => 'Tazze';
+
+  @override
+  String get demoNameOatMilk => 'Bevanda d’avena';
+
+  @override
   String get demoNameParking => 'Parcheggio';
+
+  @override
+  String get demoNameSyrup => 'Sciroppo';
 
   @override
   String get demoNameWindowDesk => 'Postazione alla finestra';
@@ -34729,6 +34747,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalCounterOfflineConflict =>
       'Una vendita inviata dalla cassa con questo numero è già stata ricevuta con un altro contenuto. Non è stato registrato nulla di nuovo; consultate l\'elenco delle vendite offline.';
+
+  @override
+  String get refusalCounterPaymentNotReversible =>
+      'Questo pagamento non può essere stornato qui: non è il pagamento di una fattura, è già stornato, attende la sua convalida, è seguito da un pagamento successivo della fattura, oppure è datato in un periodo contabile chiuso. Non è stato restituito nulla.';
 
   @override
   String get refusalCounterTenderState =>

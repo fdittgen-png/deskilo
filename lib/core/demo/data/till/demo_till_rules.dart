@@ -5,6 +5,7 @@
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import '../../../jurisdiction/installed_invoice_mentions.dart';
+import '../../demo_names.dart';
 import '../demo_money.dart'
     show
         demoCarnetTenItem,
@@ -14,7 +15,7 @@ import '../demo_money.dart'
 import 'demo_till_domain.dart';
 
 /// The Demo's bag of coffee beans, which the seeded book sells.
-const demoTillBeansName = 'Coffee beans';
+String get demoTillBeansName => DemoNames.of(DemoName.coffeeBeans); // #4819
 
 /// The prices, in cents, of Demo items the stock registry does not carry (the variants' T-shirt, the counter's day desk).
 const demoTillUnstocked = <String, int>{

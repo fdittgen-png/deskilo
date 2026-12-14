@@ -15627,6 +15627,18 @@ abstract class AppLocalizations {
   /// **'Boardroom'**
   String get demoNameBoardroom;
 
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Bottle deposit'**
+  String get demoNameBottleDeposit;
+
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee beans'**
+  String get demoNameCoffeeBeans;
+
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
   /// In en, this message translates to:
@@ -15645,6 +15657,12 @@ abstract class AppLocalizations {
   /// **'Ground floor'**
   String get demoNameGroundFloor;
 
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Installation cable'**
+  String get demoNameInstallationCable;
+
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
   /// In en, this message translates to:
@@ -15657,11 +15675,29 @@ abstract class AppLocalizations {
   /// **'Market stall'**
   String get demoNameMarketStall;
 
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Mugs'**
+  String get demoNameMugs;
+
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Oat milk'**
+  String get demoNameOatMilk;
+
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
   /// In en, this message translates to:
   /// **'Parking'**
   String get demoNameParking;
+
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Syrup'**
+  String get demoNameSyrup;
 
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
@@ -54815,6 +54851,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A sale sent from the till under this number was already received with other content. Nothing was recorded again; look at the list of offline sales.'**
   String get refusalCounterOfflineConflict;
+
+  /// #5031 refusal of a reversal of a payment of an invoice at the till
+  ///
+  /// In en, this message translates to:
+  /// **'This payment cannot be reversed here: it is not a payment of an invoice, is already reversed, awaits its validation, is followed by a later payment of the invoice, or is dated inside a closed period of the books. Nothing was paid back.'**
+  String get refusalCounterPaymentNotReversible;
 
   /// #4185 refusal
   ///

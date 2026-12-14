@@ -9893,6 +9893,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoNameBoardroom => 'Boardroom';
 
   @override
+  String get demoNameBottleDeposit => 'Bottle deposit';
+
+  @override
+  String get demoNameCoffeeBeans => 'Coffee beans';
+
+  @override
   String get demoNameFirstFloor => 'First floor';
 
   @override
@@ -9902,13 +9908,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoNameGroundFloor => 'Ground floor';
 
   @override
+  String get demoNameInstallationCable => 'Installation cable';
+
+  @override
   String get demoNameMainRoom => 'Main room';
 
   @override
   String get demoNameMarketStall => 'Market stall';
 
   @override
+  String get demoNameMugs => 'Mugs';
+
+  @override
+  String get demoNameOatMilk => 'Oat milk';
+
+  @override
   String get demoNameParking => 'Parking';
+
+  @override
+  String get demoNameSyrup => 'Syrup';
 
   @override
   String get demoNameWindowDesk => 'Window desk';
@@ -34433,6 +34451,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalCounterOfflineConflict =>
       'A sale sent from the till under this number was already received with other content. Nothing was recorded again; look at the list of offline sales.';
+
+  @override
+  String get refusalCounterPaymentNotReversible =>
+      'This payment cannot be reversed here: it is not a payment of an invoice, is already reversed, awaits its validation, is followed by a later payment of the invoice, or is dated inside a closed period of the books. Nothing was paid back.';
 
   @override
   String get refusalCounterTenderState =>

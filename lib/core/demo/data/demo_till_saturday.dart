@@ -7,6 +7,7 @@
 // beans weighed at the scale, a discount above the limit a supervisor approved and one refused (that basket sold at its
 // price), and a card whose answer was lost and read back from the terminal's journal. The day is the Saturday of the week before the Demo's day, so it is past whatever day the Demo
 // opens on.
+import '../demo_names.dart';
 import 'demo_stock_registry.dart';
 import 'demo_till.dart';
 
@@ -67,7 +68,7 @@ DemoTill seedDemoSaturday(DemoTill till) {
     }
 
     // a weighed basket takes the exact weight from the scale, at the price of a kilogram
-    add('Coffee beans', _weighed(twist) ?? '${basket.beans}', 'kg', price('demo-item-beans'));
+    add(DemoNames.of(DemoName.coffeeBeans), _weighed(twist) ?? '${basket.beans}', 'kg', price('demo-item-beans'));
     if (twist == _Twist.approved || twist == _Twist.refused) {
       till.seedApproval(
         receiptId: id,
@@ -80,8 +81,8 @@ DemoTill seedDemoSaturday(DemoTill till) {
     // the approved discount is taken off each litre, as the server prices it; a refused one leaves the price
     final milk = price('demo-item-milk');
     final approved = (milk * (100 - int.parse(_discountPercent)) / 100).round();
-    add('Oat milk', '${basket.milk}', 'l', twist == _Twist.approved ? approved : milk);
-    add('Mugs', '${basket.mugs}', 'piece', price('demo-item-mugs'));
+    add(DemoNames.of(DemoName.oatMilk), '${basket.milk}', 'l', twist == _Twist.approved ? approved : milk);
+    add(DemoNames.of(DemoName.mugs), '${basket.mugs}', 'piece', price('demo-item-mugs'));
     add('Coffee', '${basket.coffees}', 'unit', _coffeeMinor, goods: false);
     till.seedSale(id, front, saturday.add(Duration(minutes: 30 * i)), lines, card: twist == _Twist.card);
   }

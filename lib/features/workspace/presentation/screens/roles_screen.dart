@@ -10,8 +10,8 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
-import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -108,10 +108,9 @@ class RolesScreen extends ConsumerWidget {
     if (workspace == null) return;
     final locale =
         workspace.defaultLocale.isEmpty ? 'en' : workspace.defaultLocale;
-    final draft = await showAppSheet<WorkspaceRole>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
+    final draft = await showTask<WorkspaceRole>(
+      context,
+      size: TaskSize.standard,
       builder: (sheetContext) => RoleEditorSheet(
         initial: role,
         workspaceLocale: locale,

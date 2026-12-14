@@ -18,5 +18,6 @@
   "refusalCounterInvoiceOther": "Questa fattura non è di questa attività. Non è stato incassato nulla.",
   "refusalCounterInvoiceClosed": "Questa fattura è annullata o saldata da un'altra fattura. Non è stato incassato nulla.",
   "refusalCounterInvoiceCurrency": "Questa fattura è in un'altra valuta rispetto alla cassa. Non è stato incassato nulla.",
+  "refusalCounterPaymentNotReversible": "Questo pagamento non può essere stornato qui: non è il pagamento di una fattura, è già stornato, attende la sua convalida, è seguito da un pagamento successivo della fattura, oppure è datato in un periodo contabile chiuso. Non è stato restituito nulla.",
   "tillOpSettleInvoice": "incasso di una fattura"
 }

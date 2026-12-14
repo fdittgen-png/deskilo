@@ -9985,6 +9985,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get demoNameBoardroom => 'Konferenzraum';
 
   @override
+  String get demoNameBottleDeposit => 'Flaschenpfand';
+
+  @override
+  String get demoNameCoffeeBeans => 'Kaffeebohnen';
+
+  @override
   String get demoNameFirstFloor => 'Erster Stock';
 
   @override
@@ -9994,13 +10000,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get demoNameGroundFloor => 'Erdgeschoss';
 
   @override
+  String get demoNameInstallationCable => 'Installationskabel';
+
+  @override
   String get demoNameMainRoom => 'Hauptraum';
 
   @override
   String get demoNameMarketStall => 'Marktstand';
 
   @override
+  String get demoNameMugs => 'Tassen';
+
+  @override
+  String get demoNameOatMilk => 'Hafermilch';
+
+  @override
   String get demoNameParking => 'Parkplätze';
+
+  @override
+  String get demoNameSyrup => 'Sirup';
 
   @override
   String get demoNameWindowDesk => 'Fensterplatz';
@@ -34790,6 +34808,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalCounterOfflineConflict =>
       'Ein von der Kasse unter dieser Nummer gesendeter Verkauf wurde bereits mit anderem Inhalt empfangen. Es wurde nichts erneut erfasst; sehen Sie in der Liste der Offline-Verkäufe nach.';
+
+  @override
+  String get refusalCounterPaymentNotReversible =>
+      'Diese Zahlung kann hier nicht zurückgebucht werden: Sie ist keine Zahlung einer Rechnung, ist bereits zurückgebucht, wartet auf ihre Freigabe, ihr folgt eine spätere Zahlung der Rechnung, oder sie liegt in einem abgeschlossenen Buchungszeitraum. Nichts wurde ausgezahlt.';
 
   @override
   String get refusalCounterTenderState =>
