@@ -2246,7 +2246,7 @@ abstract class AppLocalizations {
   /// **'Day'**
   String get appointmentDay;
 
-  /// #3637 after booking an appointment that asks a deposit
+  /// #3637 after booking an appointment that asks a deposit; the amount and the time arrive formatted, the number is the invoice reference
   ///
   /// In en, this message translates to:
   /// **'Held until {time}: pay the deposit of {amount} (invoice {number}) to confirm it.'**
@@ -36604,7 +36604,7 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get languageTitle;
 
-  /// #3637 one late deposit: what arrived for which deposit invoice
+  /// #3637 one late deposit: what arrived for which deposit invoice; the amounts arrive formatted, the number is the invoice reference
   ///
   /// In en, this message translates to:
   /// **'{late} received for the deposit {number} of {deposit}'**

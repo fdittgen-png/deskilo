@@ -1759,7 +1759,7 @@
   },
   "appointmentHeldForDeposit": "Held until {time}: pay the deposit of {amount} (invoice {number}) to confirm it.",
   "@appointmentHeldForDeposit": {
-    "description": "#3637 after booking an appointment that asks a deposit",
+    "description": "#3637 after booking an appointment that asks a deposit; the amount and the time arrive formatted, the number is the invoice reference",
     "placeholders": {
       "amount": {
         "type": "String",
@@ -30495,7 +30495,7 @@
   },
   "lateDepositAmounts": "{late} received for the deposit {number} of {deposit}",
   "@lateDepositAmounts": {
-    "description": "#3637 one late deposit: what arrived for which deposit invoice",
+    "description": "#3637 one late deposit: what arrived for which deposit invoice; the amounts arrive formatted, the number is the invoice reference",
     "placeholders": {
       "late": {
         "type": "String",
