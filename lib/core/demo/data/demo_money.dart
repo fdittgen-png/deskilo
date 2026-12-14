@@ -28,6 +28,7 @@ import 'fixture_clock.dart';
 import 'money/demo_accounting_source_queries.dart';
 import 'money/demo_billing_rules_repository.dart';
 import 'money/demo_commercial_terms_repository.dart';
+import 'money/demo_consumed_goods.dart';
 import 'money/demo_document_numbering.dart';
 import 'money/demo_dunning_repository.dart';
 import 'money/demo_einvoice_transmissions.dart';
@@ -146,7 +147,7 @@ DateTime demoDueOn(DateTime issuedAt) =>
 
 /// #4569 -- the Demo's in-memory money: the store every money port adapter reads and writes, and the adapters
 /// themselves; recorded payments are captured for assertions (they only become ledger credits after confirmation).
-class DemoMoney with DemoClaimsStore {
+class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// VAT declarations (0107), newest period first on read.
   final List<VatDeclaration> vatDeclarations = [];
 
