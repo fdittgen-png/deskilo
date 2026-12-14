@@ -172,6 +172,11 @@ enum EventType {
   /// stands. Nobody decides it.
   sessionMoved('session_moved'),
 
+  /// #3635 -- a check-in that came after the attendance closed, asked for a place left as not come (by the person or by
+  /// staff who check people in): validators decide; accepted, the place counts as attended and the use it spent comes
+  /// back once (1182).
+  sessionLateCheckIn('session_late_check_in'),
+
   /// #1088 — a wire word THIS build does not know. The `events.type`
   /// constraint has been widened six times; a client that has not been
   /// updated yet must still show the rest of the feed, and must still

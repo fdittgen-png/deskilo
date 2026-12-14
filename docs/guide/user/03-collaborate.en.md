@@ -171,7 +171,7 @@ You decide, for each kind of act, whether a person must confirm it first, and wh
 
 **Good to know**
 
-- A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, role changes, new members, invoices, refunds and subscription changes.
+- A rule covers acts such as payments, expenses, services, extra half-days, booking deletions, reservations, late check-ins to a class, role changes, new members, invoices, refunds and subscription changes.
 - Every decision is an event: who decided, when, and on what. Nothing is validated silently.
 - The banner on top applies to every rule: **Nobody validates their own**.
 - You need the permission to configure validation policies; owners always have it.

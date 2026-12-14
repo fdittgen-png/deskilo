@@ -20577,6 +20577,12 @@ abstract class AppLocalizations {
   /// **'A session you booked was called off'**
   String get eventSessionCalledOff;
 
+  /// #3635 events feed: who reported a late check-in to which class (the person it is for follows)
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} reports a late check-in to {service}'**
+  String eventSessionLateCheckInLine(String actor, String service);
+
   /// #3636 the account entry: a session the person booked moved with its people (its new time follows)
   ///
   /// In en, this message translates to:
@@ -20888,6 +20894,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Session called off'**
   String get eventTypeSessionCalledOff;
+
+  /// #3635 validation domain: a check-in after the attendance of a class closed, reviewed before it counts
+  ///
+  /// In en, this message translates to:
+  /// **'Late check-in to a class'**
+  String get eventTypeSessionLateCheckIn;
 
   /// #3636 the type of an account entry: a booked session moved
   ///
@@ -55410,6 +55422,12 @@ abstract class AppLocalizations {
   /// **'This person has no booked place in this session.'**
   String get refusalSessionRosterNotBooked;
 
+  /// #3635 refusal DKO14 not_closed
+  ///
+  /// In en, this message translates to:
+  /// **'The attendance of this class is still open: check the person in instead.'**
+  String get refusalSessionRosterNotClosed;
+
   /// #3635 refusal DKO14 not_from_me
   ///
   /// In en, this message translates to:
@@ -55422,11 +55440,23 @@ abstract class AppLocalizations {
   /// **'This place is not held, so nobody can check in to it.'**
   String get refusalSessionRosterNotHeld;
 
+  /// #3635 refusal DKO14 not_no_show
+  ///
+  /// In en, this message translates to:
+  /// **'Only a person marked as not come can be reported as checked in late.'**
+  String get refusalSessionRosterNotNoShow;
+
   /// #3635 refusal DKO14 any other reason
   ///
   /// In en, this message translates to:
   /// **'The roster refused this. Nothing was changed.'**
   String get refusalSessionRosterRefused;
+
+  /// #3635 refusal DKO14 reviewed: a late check-in for a place already accepted or refused
+  ///
+  /// In en, this message translates to:
+  /// **'This late check-in was already reviewed.'**
+  String get refusalSessionRosterReviewed;
 
   /// #3635 refusal DKO14 span
   ///
@@ -61923,6 +61953,12 @@ abstract class AppLocalizations {
   /// **'That did not work. Nothing was changed.'**
   String get sessionRosterFailed;
 
+  /// #3635 the roster: a late check-in was sent to the validators
+  ///
+  /// In en, this message translates to:
+  /// **'Sent for review: {person}\'s late check-in. Nothing changes until it is accepted.'**
+  String sessionRosterLateSent(String person);
+
   /// #3635 the roster: the answer of a command did not arrive
   ///
   /// In en, this message translates to:
@@ -61970,6 +62006,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Previous day'**
   String get sessionRosterPreviousDay;
+
+  /// #3635 the roster of a closed class: ask that a person marked as not come counts as checked in
+  ///
+  /// In en, this message translates to:
+  /// **'Report a late check-in'**
+  String get sessionRosterReportLate;
 
   /// #3635 the roster: send a command again
   ///

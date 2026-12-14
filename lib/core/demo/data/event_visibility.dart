@@ -26,58 +26,64 @@ Set<WorkspacePermission> Function() demoViewerPermissions(
       custom: roles.grantedTo(actor()),
     );
 
+/// Who reads an event of each type beyond the person who asked and the person it is about, as the server's
+/// event_type_entries rows say (1182; event_type_registry_test keeps the two equal). A type with no entry is read by
+/// whoever manages the configuration.
+const Map<String, List<String>> _viewers = {
+  'adjustment': ['viewFinances', 'issueInvoices'],
+  'badge_security_alert': ['workspaceSettings'],
+  'billing_party_link_requested': ['manageMembers'],
+  'commitment_variance': ['managePurchases', 'viewFinances'],
+  'credential_change': ['manageIntegrations'],
+  'einvoice_outcome_unknown': ['issueInvoices'],
+  'expense': ['approveExpenses', 'viewFinances'],
+  'expense_repartition': ['approveExpenses', 'viewFinances'],
+  'expense_schedule': ['approveExpenses', 'viewFinances'],
+  'invoice_issue': ['viewFinances', 'issueInvoices'],
+  'invoice_issued': ['viewFinances', 'issueInvoices'],
+  'invoice_payment': ['viewFinances', 'issueInvoices'],
+  'invoice_payment_reversed': ['viewFinances', 'issueInvoices'],
+  'invoice_reminder': ['viewFinances', 'issueInvoices'],
+  'invoice_void': ['viewFinances', 'issueInvoices'],
+  'invoice_writeoff': ['viewFinances', 'issueInvoices'],
+  'kiosk_device': ['workspaceSettings'],
+  'lease_change': ['manageLease', 'viewFinances'],
+  'matrix_change': ['manageRoles', 'manageMembers'],
+  'member_join': ['manageMembers'],
+  'member_roles_left': ['manageMembers'],
+  'member_status_change': ['manageMembers'],
+  'party_link_requested': ['manageMembers'],
+  'payment': ['viewFinances', 'issueInvoices'],
+  'payment_attempt_unreadable': ['viewFinances'],
+  'payment_instructions_change': ['manageIntegrations'],
+  'payment_terms_change': ['paymentTermsEdit', 'viewNegotiations'],
+  'price_negotiation': ['viewNegotiations'],
+  'privacy_incident': ['managePrivacy'],
+  'quota': ['manageReservations', 'viewFinances', 'issueInvoices'],
+  'refund': ['viewFinances', 'issueInvoices'],
+  'reservation': ['manageReservations'],
+  'reservation_delete': ['manageReservations'],
+  'role_change': ['manageMembers'],
+  'service_charge': ['viewFinances', 'issueInvoices'],
+  'session_booked': [],
+  'session_called_off': [],
+  'session_late_check_in': ['checkInSessions'],
+  'session_moved': [],
+  'session_place_offered': [],
+  'session_reminder': [],
+  'settlement_review': ['viewFinances'],
+  'space_reservation': ['manageReservations'],
+  'stock_count_overdue': ['manageStock'],
+  'stock_low': ['manageStock', 'managePurchases'],
+  'subscription_change': ['manageMembers'],
+  'supplier_party_link': ['managePurchases'],
+  'usage_correction': ['viewFinances', 'issueInvoices'],
+  'usage_record_delete': ['viewFinances', 'issueInvoices'],
+};
+
 /// The permissions any one of which reads an event of [type] (a db name).
 Set<WorkspacePermission> eventTypeViewPermissions(String type) {
-  final names = switch (type) {
-    'payment' ||
-    'adjustment' ||
-    'service_charge' ||
-    'invoice_payment' ||
-    'invoice_payment_reversed' ||
-    'invoice_writeoff' ||
-    'invoice_reminder' ||
-    'invoice_issued' ||
-    'invoice_issue' ||
-    'invoice_void' ||
-    'refund' ||
-    'usage_correction' ||
-    'usage_record_delete' => const ['viewFinances', 'issueInvoices'],
-    'expense' ||
-    'expense_schedule' ||
-    'expense_repartition' => const ['approveExpenses', 'viewFinances'],
-    'reservation' ||
-    'space_reservation' ||
-    'reservation_delete' => const ['manageReservations'],
-    'quota' => const ['manageReservations', 'viewFinances', 'issueInvoices'],
-    'member_join' ||
-    'member_status_change' ||
-    'subscription_change' ||
-    'role_change' => const ['manageMembers'],
-    'matrix_change' => const ['manageRoles', 'manageMembers'],
-    'price_negotiation' => const ['viewNegotiations'],
-    'payment_terms_change' => const ['paymentTermsEdit', 'viewNegotiations'],
-    'lease_change' => const ['manageLease', 'viewFinances'],
-    'commitment_variance' => const ['managePurchases', 'viewFinances'],
-    'badge_security_alert' || 'kiosk_device' => const ['workspaceSettings'],
-    'payment_instructions_change' || 'credential_change' => const [
-      'manageIntegrations',
-    ],
-    'privacy_incident' => const ['managePrivacy'],
-    'settlement_review' || 'payment_attempt_unreadable' => const ['viewFinances'],
-    'stock_count_overdue' => const ['manageStock'],
-    'einvoice_outcome_unknown' => const ['issueInvoices'],
-    // #4168 (1049)
-    // #4690 -- the roles a member left without their person, told to the same readers
-    'billing_party_link_requested' || 'member_roles_left' || 'party_link_requested' => const ['manageMembers'],
-    // #3855
-    'supplier_party_link' => const ['managePurchases'],
-    // #3639 -- a person's session notices: nobody reads them but that person
-    'session_booked' || 'session_reminder' || 'session_place_offered' || 'session_called_off' ||
-        'session_moved' => const <String>[],
-    // #4294 (0856)
-    'stock_low' => const ['manageStock', 'managePurchases'],
-    _ => const ['manageConfiguration'],
-  };
+  final names = _viewers[type] ?? const ['manageConfiguration'];
   return {
     for (final p in WorkspacePermission.values)
       if (names.contains(p.name)) p,
