@@ -246,13 +246,19 @@ class ShellDrawer extends ConsumerWidget {
         onHouse: (house) => unawaited(enterSpace(context, ref, house)),
       );
     }
-    // A group, then its second levels: each open as the table says.
-    Widget group(NavGroup g) => DrawerGroup(
+    // A group, then its second levels: each open as the table says. A
+    // module folds beside the others ([fold]): one open at a time.
+    Widget group(NavGroup g, [ModuleFold? fold]) => DrawerGroup(
       group: g,
       tile: tile,
       expanded: g.opensAt(active),
+      fold: fold,
       after: [for (final s in g.sub) if (!s.isEmpty) group(s)],
     );
+    Widget module(
+      NavGroup g,
+      ModuleFold Function(NavGroup, {required bool keep}) fold,
+    ) => group(g, fold(g, keep: g.opensAt(active)));
 
     // #4836 — the business and the way back to Me stay above the list: a
     // long menu scrolls under them, never them away.
@@ -282,20 +288,22 @@ class ShellDrawer extends ConsumerWidget {
                 child: SingleChildScrollView(
                   key: const ValueKey('drawer-list'),
                   padding: AppSpacing.smH,
-                  child: Column(
+                  child: ModuleFolds(
+                    builder: (context, fold) => Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       for (final e in navigation) tile(e),
                       if (!groups.first.isEmpty) ...[
                         const Divider(),
-                        group(groups.first),
+                        module(groups.first, fold),
                       ],
                       if (administration.isNotEmpty) const Divider(),
                       // Each group hides itself when empty (shell_nav_groups.dart).
-                      for (final g in groups.skip(1)) group(g),
+                      for (final g in groups.skip(1)) module(g, fold),
                       const Divider(),
                       for (final e in account) tile(e),
                     ],
+                  ),
                   ),
                 ),
               ),

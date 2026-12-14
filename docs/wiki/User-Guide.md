@@ -448,7 +448,7 @@ You are in a space and want to reach a screen. Everything is in one menu, and a 
 
 1. Tap the ☰ button at the top left. The menu opens with your space's name, **Back to Me** and the daily destinations: **Reserve**, **Calendar**, **Members**, **My finances**.
 2. Tap a destination to open it. A blue number beside it counts what waits there.
-3. Open **Reporting**, **People & access**, **Sales & collections**, **Cash & accounting** or **Workspace setup** to see the administration tools your role allows. A group with many pages opens on **Operations**, the daily work; tap **Reports** or **Setup** below it for what is read or configured.
+3. Open **Reporting**, **People & access**, **Sales & collections**, **Cash & accounting** or **Workspace setup** to see the administration tools your role allows. A group with many pages opens on **Operations**, the daily work; tap **Reports** or **Setup** below it for what is read or configured. The number beside **Reports** or **Setup** counts its pages. One group is open at a time: opening another folds the one you had open, unless the page on screen is in it.
 4. At the bottom, **Document library**, **Privacy & data** and **Settings** are always close.
 5. Tap the avatar at the top right, or **Back to Me**, to leave the space and return to [Me](https://fdittgen-png.github.io/deskilo/#/me).
 

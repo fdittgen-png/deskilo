@@ -54,7 +54,11 @@ class PeriodReservationsScreen extends ConsumerWidget {
     final read = ref.watch(periodRowsProvider(ask));
     return Scaffold(
       appBar: pageBar(context,
-        title: fromMonth == toMonth
+        // Opened by its address with no months: the page is named, never
+        // "Bookings of" with nothing after it.
+        title: fromMonth.isEmpty
+            ? l10n.calendarKindReservation
+            : fromMonth == toMonth || toMonth.isEmpty
             ? l10n.periodReservationsTitle(fromMonth)
             : l10n.periodReservationsTitle('$fromMonth – $toMonth'),
         bottom: levelName == null
