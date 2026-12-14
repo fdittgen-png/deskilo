@@ -20,7 +20,7 @@ begin
     execute p_sql into v;
   exception when others then
     get stacked diagnostics d = pg_exception_detail;
-    v := 'ERR ' || sqlstate || coalesce(' ' || nullif(d, ''), '');
+    v := 'ERR ' || sqlstate || coalesce(' ' || nullif(d, ''), ' ' || sqlerrm);
   end;
   reset role;
   perform set_config('request.jwt.claims', '', true);
