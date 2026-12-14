@@ -27,6 +27,8 @@ enum DemoName {
   syrup,
   bottleDeposit,
   installationCable,
+  tenClassCard,
+  trialClass,
 }
 
 /// The language the Demo's names are written in, fixed when its data is built.
@@ -59,6 +61,8 @@ abstract final class DemoNames {
       DemoName.syrup => l.demoNameSyrup,
       DemoName.bottleDeposit => l.demoNameBottleDeposit,
       DemoName.installationCable => l.demoNameInstallationCable,
+      DemoName.tenClassCard => l.demoNameTenClassCard,
+      DemoName.trialClass => l.demoNameTrialClass,
     };
   }
 }
