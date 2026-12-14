@@ -1183,6 +1183,14 @@
   "bankImportRepeated": "Diese Datei wurde bereits importiert. Nichts wurde hinzugefügt.",
   "bankImported": "Importiert: {created, plural, one{1 neuer Eintrag} other{{created} neue Einträge}}, {known, plural, one{1 bereits bekannt} other{{known} bereits bekannt}}, {review} zu prüfen.",
   "bankLineDuplicate": "Duplikat",
+  "bankLineKindCard": "Kartenzahlung",
+  "bankLineKindCashWithdrawal": "Barabhebung",
+  "bankLineKindCheque": "Scheck",
+  "bankLineKindDirectDebit": "Lastschrift",
+  "bankLineKindFee": "Bankgebühr",
+  "bankLineKindInstantTransfer": "Echtzeitüberweisung",
+  "bankLineKindReturnedDirectDebit": "Rücklastschrift",
+  "bankLineKindTransfer": "Überweisung",
   "bankLineMatched": "Begleicht {number}",
   "bankLineMoneyOut": "Ausgang, abzugleichen",
   "bankLineOpen": "Zuzuordnen",
@@ -1198,6 +1206,22 @@
   "bankMatchTitle": "{amount} zuordnen",
   "bankOutNone": "Keine Zahlung dieses Betrags ist als geleistet erfasst.",
   "bankOutTitle": "Die als geleistet erfasste Zahlung",
+  "bankPreviewAccount": "Bankkonto",
+  "bankPreviewAccountAddNew": "{account} als neues Konto anlegen",
+  "bankPreviewAccountFailed": "Das Bankkonto konnte nicht gespeichert werden. Es wurde nichts importiert.",
+  "bankPreviewAccountUnknown": "Kein Bankkonto dieses Betriebs ist als {account} bekannt. Legen Sie es an oder wählen Sie das Konto, zu dem diese Datei gehört.",
+  "bankPreviewAlreadyImported": "Bereits importiert",
+  "bankPreviewClosing": "Endsaldo",
+  "bankPreviewFormat": "Dateiformat",
+  "bankPreviewImport": "{count, plural, =0{Importieren (nichts Neues)} one{1 Umsatz importieren} other{{count} Umsätze importieren}}",
+  "bankPreviewNoProposal": "Kein Vorschlag",
+  "bankPreviewNotStated": "Nicht in der Datei",
+  "bankPreviewOpening": "Anfangssaldo",
+  "bankPreviewOpeningDerived": "{amount}, aus dem Endsaldo errechnet",
+  "bankPreviewPeriod": "Zeitraum",
+  "bankPreviewPeriodValue": "{from} – {to}",
+  "bankPreviewProposed": "Vorschlag: Rechnung {number}, {member}",
+  "bankPreviewTitle": "Kontoauszug importieren",
   "bankReconAccount": "Konto",
   "@bankReconAccount": {
     "description": "#2380 partial bank reconciliation report: bankReconAccount."
@@ -15945,8 +15969,9 @@
   "@myVisitsTitle": {
     "description": "#1835 Me › Home: the section listing the account's guest visits"
   },
-  "navLevelOperations": "Vorgänge",
+  "navBookClass": "Kurs buchen",
   "navLevelSetup": "Einrichtung",
+  "navPartThisSpace": "Dieser Space",
   "navPurchasesGroup": "Einkäufe und Lieferanten",
   "@navPurchasesGroup": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"

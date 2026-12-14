@@ -972,7 +972,7 @@ Wird ein Schritt abgelehnt, weil sich der Auftrag inzwischen geändert hat, wird
 
 **Zielgruppe:** Administrator:in · Inhaber
 
-Öffnen Sie **Lager** im Menü, direkt unter **Einkäufe und Lieferanten**. Alles zu Artikeln und Beständen erreichen Sie dort, und nur dort wird es eingerichtet. Die Gruppe öffnet sich auf **Vorgänge**, die Seiten des Alltags; **Berichte** enthält den Lagerwert und den Verfallsbericht, **Einrichtung** die Lagerorte, die Packeinheiten, die Artikelgruppen und die Lagereinstellungen.
+Öffnen Sie **Lager** im Menü, direkt unter **Einkäufe und Lieferanten**. Alles zu Artikeln und Beständen erreichen Sie dort, und nur dort wird es eingerichtet. Ihre Seiten des Alltags stehen direkt unter ihrem Namen; **Berichte** enthält den Lagerwert und den Verfallsbericht, **Einrichtung** die Lagerorte, die Packeinheiten, die Artikelgruppen und die Lagereinstellungen.
 
 - **Lager** zeigt, was nach Artikel, Variante, Charge und Lagerort vorrätig ist, mit der genauen Menge.
 - **Bewegungen** ist das Protokoll jeder Bewegung; öffnen Sie eine, um zu sehen, was sich bewegt hat, wie gespeichert und wie eingegeben.

@@ -2733,28 +2733,28 @@
   {
    "id": "user-start-navigation",
    "lang": "en",
-   "file": "user-start-navigation.en.b8fa17aa9.jpg",
+   "file": "user-start-navigation.en.bb6f8a2ed.jpg",
    "parts": [
-    "user-start-navigation--menu.en.b8fa17aa9.jpg",
-    "user-start-navigation--groups.en.b8fa17aa9.jpg"
+    "user-start-navigation--menu.en.bb6f8a2ed.jpg",
+    "user-start-navigation--groups.en.bb6f8a2ed.jpg"
    ],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "b6f8a2ed",
+   "version": "1.0.3+4",
+   "taken": "2026-12-14",
    "shows": "the menu opened from the hamburger"
   },
   {
    "id": "user-start-navigation--header",
    "lang": "en",
-   "file": "user-start-navigation--header.en.b8fa17aa9.jpg",
+   "file": "user-start-navigation--header.en.bb6f8a2ed.jpg",
    "parts": [],
    "persona": "owner",
    "view": "phone",
-   "build": "8fa17aa9",
-   "version": "1.0.2+3",
-   "taken": "2026-10-10",
+   "build": "b6f8a2ed",
+   "version": "1.0.3+4",
+   "taken": "2026-12-14",
    "shows": "the title bar buttons"
   },
   {

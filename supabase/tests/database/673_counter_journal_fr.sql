@@ -185,7 +185,7 @@ select is(pg_temp.pclose(2, 7024, 'month', '2020-01'), 'ERR DKN01 ', 'a member w
 
 -- ── the archive holds the period's chain ──
 select is(pg_temp.run_as(pg_temp.u(1), format('select jsonb_array_length(public.counter_journal_archive_v1(%L, %L) -> %L)::text', pg_temp.u(101), pg_temp.f(current_setting('t.m'), 'entry_id'), 'entries')),
-          '4', 'the archive of the month holds its entries and, on the close''s stream, every entry up to the close (1186)');
+          '4', 'the archive of the month holds its entries and, on the close''s stream, every entry up to the close');
 
 -- ── without the journal, a French sale under the obligation is refused ──
 select set_config('t.till5', pg_temp.f(pg_temp.run_as(pg_temp.u(4), format('select public.counter_till_save_v1(%L, %L, null, %L, null, true)::text', pg_temp.u(105), pg_temp.u(7101), 'Till X')), 'till_id'), false);

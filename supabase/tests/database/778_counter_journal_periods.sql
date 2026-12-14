@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4928 #4929 #5017 (1186): a French till journal's month and year closes freeze their period, and a till payment of
+-- #4928 #4929 #5017 (1187): a French till journal's month and year closes freeze their period, and a till payment of
 -- an invoice is journalled outside the sales totals.
 --   * The period is read by the positions the close froze per stream. A close made after business-stream entries
 --     written once the period ended (a delayed close) keeps them in its archive as proof-only entries, so the chain

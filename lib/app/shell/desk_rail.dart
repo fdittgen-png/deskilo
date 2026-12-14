@@ -21,7 +21,7 @@ import 'shell_nav_groups.dart';
 /// A cache extent far beyond any rail: every item of it is built.
 const double _everyItem = 100000;
 
-class DeskRail extends StatelessWidget {
+class DeskRail extends StatefulWidget {
   const DeskRail({
     required this.destinations,
     required this.groups,
@@ -51,7 +51,30 @@ class DeskRail extends StatelessWidget {
   final List<Workspace> houses;
   final ValueChanged<Workspace>? onHouse;
 
-  bool _current(DrawerEntry e) => e.key == active.entry;
+  @override
+  State<DeskRail> createState() => _DeskRailState();
+}
+
+class _DeskRailState extends State<DeskRail> {
+  /// #4836 — the group whose flyout is open: while it lists the page shown,
+  /// its row there is the highlighted one, not the first level's.
+  final _open = ValueNotifier<String?>(null);
+
+  @override
+  void dispose() {
+    _open.dispose();
+    super.dispose();
+  }
+
+  NavActive get active => widget.active;
+
+  /// Whether [e] is the one highlighted row of the rail itself.
+  bool _current(DrawerEntry e) {
+    if (e.key != active.entry) return false;
+    final open = _open.value;
+    return open == null ||
+        !widget.groups.any((g) => g.id == open && g.holds(active));
+  }
 
   /// A house: its name in whole words, announced and explained as
   /// `Name — Country · CUR`.
@@ -61,26 +84,31 @@ class DeskRail extends StatelessWidget {
     bool selected = false,
   }) {
     final full = houseLabel(context.l10n, house);
+    final onHouse = widget.onHouse;
     return _RailItem(
       key: ValueKey('rail-house-${house.id}'),
       icon: WorkspaceAvatar(workspace: house, radius: 12),
       label: full,
       shown: _WholeWords(text: house.name),
       selected: selected,
-      onTap: onHouse == null || selected ? null : () => onHouse!(house),
+      onTap: onHouse == null || selected ? null : () => onHouse(house),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    Widget item(DrawerEntry e) => _RailItem(
-      key: ValueKey('rail-${e.key}'),
-      icon: Icon(e.icon),
-      label: e.label,
-      selected: _current(e),
-      badge: badgeOf(e),
-      onTap: e.onTap,
+    final DeskRail(:houses, :current, :groups, :account) = widget;
+    Widget item(DrawerEntry e) => ValueListenableBuilder(
+      valueListenable: _open,
+      builder: (context, _, _) => _RailItem(
+        key: ValueKey('rail-${e.key}'),
+        icon: Icon(e.icon),
+        label: e.label,
+        selected: _current(e),
+        badge: widget.badgeOf(e),
+        onTap: e.onTap,
+      ),
     );
     return Material(
       key: const ValueKey('desk-rail'),
@@ -106,10 +134,10 @@ class DeskRail extends StatelessWidget {
                       key: const ValueKey('rail-back-to-me'),
                       icon: const PersonalAvatar(),
                       label: context.l10n.spaceBackToMe,
-                      onTap: onBackToMe,
+                      onTap: widget.onBackToMe,
                     ),
                     if (houses.isNotEmpty && current != null)
-                      _houseItem(context, current!, selected: true),
+                      _houseItem(context, current, selected: true),
                   ],
                 ),
               ),
@@ -127,10 +155,17 @@ class DeskRail extends StatelessWidget {
                   children: [
                     for (final house in houses) _houseItem(context, house),
                     const Divider(),
-                    for (final e in destinations) item(e),
+                    for (final e in widget.destinations) item(e),
                     const Divider(),
                     for (final g in groups)
-                      if (!g.isEmpty) _RailGroup(group: g, active: active),
+                      if (!g.isEmpty)
+                        _RailGroup(
+                          group: g,
+                          active: active,
+                          onOpen: (open) => _open.value = open
+                              ? g.id
+                              : (_open.value == g.id ? null : _open.value),
+                        ),
                     const Divider(),
                     for (final e in account) item(e),
                   ],
@@ -285,14 +320,22 @@ class _WholeWords extends StatelessWidget {
   }
 }
 
-/// A group: its icon and title open its entries beside the rail. Every second
-/// level is a heading with its entries under it: a flyout is transient and
-/// has the height, so nothing in it waits behind a submenu (#4836).
+/// A group: its icon and title open its entries beside the rail, its daily
+/// pages first, then Reports and Setup each as a heading with its entries
+/// under it: a flyout is transient and has the height, so nothing in it waits
+/// behind a submenu (#4836).
 class _RailGroup extends StatelessWidget {
-  const _RailGroup({required this.group, required this.active});
+  const _RailGroup({
+    required this.group,
+    required this.active,
+    required this.onOpen,
+  });
 
   final NavGroup group;
   final NavActive active;
+
+  /// Told when the flyout opens (true) and closes (false).
+  final ValueChanged<bool> onOpen;
 
   /// [g]'s entries and levels; [under]: drawn under a level's heading, one
   /// step further in (#4836). A page in a flyout has no icon: only the first
@@ -333,6 +376,8 @@ class _RailGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MenuAnchor(
+    onOpen: () => onOpen(true),
+    onClose: () => onOpen(false),
     alignmentOffset: const Offset(AppSpacing.xs, 0),
     style: const MenuStyle(
       alignment: AlignmentDirectional.topEnd,
@@ -342,7 +387,8 @@ class _RailGroup extends StatelessWidget {
       key: ValueKey('rail-group-${group.id}'),
       icon: Icon(group.icon),
       label: group.title,
-      selected: group.holds(active),
+      // A main activity's page leaves its group as it was (#4836).
+      selected: group.opensAt(active),
       onTap: () =>
           controller.isOpen ? controller.close() : controller.open(),
     ),

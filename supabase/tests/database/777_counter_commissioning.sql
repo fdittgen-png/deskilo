@@ -168,7 +168,7 @@ select is((select (r ->> 'ready') || ' ' || (select count(*) from jsonb_array_el
 select is((select (r ->> 'ready') || ' ' || (r #>> '{commissioning,state}') || ' '
                   || (select e ->> 'mandatory' from jsonb_array_elements(r -> 'operations') e where e ->> 'operation' = 'settle_invoice')
              from (select pg_temp.ready(104) r) x),
-  'true not_required true', 'France without the obligation is ready: settling an invoice, offered there as its receipts are (1186), is required and supported');
+  'true not_required true', 'France without the obligation is ready: settling an invoice, offered there as its receipts are, is required and supported');
 delete from public.counter_country_operations where country_code = 'FR' and regime = 'none' and operation = 'settle_invoice';
 select is((select (r ->> 'ready') || ' ' || (select e ->> 'reason' from jsonb_array_elements(r -> 'operations') e where e ->> 'operation' = 'settle_invoice')
              from (select pg_temp.ready(104) r) x),

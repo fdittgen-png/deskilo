@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4371 -- the till journal's signer against a fake database that keeps 1072's and 1186's rules (pgTAP 673 and 779
+// #4371 -- the till journal's signer against a fake database that keeps 1072's and 1187's rules (pgTAP 673 and 779
 // prove those on the real one): a business gets one key, the first stored when two runs provision at once, each entry
 // is signed once under the key that made its signature, and the signature verifies with the public key alone, as the
 // app's verifier (till_journal_signature.dart) checks it.

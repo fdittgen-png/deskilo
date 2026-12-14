@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4931 (1187): a German sale's TSE transaction begins with the first line of its basket, keeps one provider identity
+-- #4931 (1188): a German sale's TSE transaction begins with the first line of its basket, keeps one provider identity
 -- through every change, and ends with exactly one outcome: signed, failed in an outage, or cancelled. Once the payment
 -- is asked the basket waits for the outcome; a signed sale is finalized as signed; a cancellation, an emptied basket and
 -- a session that closes mark the open transaction for its cancellation, which the sweep lists; the finalize freezes when
