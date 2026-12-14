@@ -10958,10 +10958,6 @@
   "@clientConsentBySubject": {
     "description": "#4182 the client records tab"
   },
-  "clientConsentDecision": "Decision",
-  "@clientConsentDecision": {
-    "description": "#4182 the client records tab"
-  },
   "clientConsentDocumentVersion": "Document version",
   "@clientConsentDocumentVersion": {
     "description": "#4182 the client records tab"
@@ -11041,10 +11037,6 @@
   "@clientRecordNotReached": {
     "description": "#4182 the client records tab"
   },
-  "clientRecordNoteAdd": "Add a note",
-  "@clientRecordNoteAdd": {
-    "description": "#4182 the client records tab"
-  },
   "clientRecordNoteBody": "Note",
   "@clientRecordNoteBody": {
     "description": "#4182 the client records tab"
@@ -11099,10 +11091,6 @@
   },
   "clientRecordsOpen": "Open the client records",
   "@clientRecordsOpen": {
-    "description": "#4182 the client records tab"
-  },
-  "clientRecordsTitle": "Client records",
-  "@clientRecordsTitle": {
     "description": "#4182 the client records tab"
   },
   "closedPageNotOpen": "This page isn't open to you.",
@@ -56017,7 +56005,7 @@
   "@setupStepTitleBasics": {
     "description": "#3485 setupStepTitle: the label for case 'basics'."
   },
-  "setupStepTitleClientRecords": "Client records",
+  "setupStepTitleClientRecords": "Client records: reading window",
   "@setupStepTitleClientRecords": {
     "description": "#4182 setupStepTitle: the label for case 'client_records'."
   },

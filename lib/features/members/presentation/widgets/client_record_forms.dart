@@ -10,6 +10,7 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/client_record_commands.dart';
@@ -19,7 +20,7 @@ import '../../domain/client_record_repository.dart';
 import '../../providers/client_record_providers.dart';
 
 /// The sentence for a command that did not complete; null when it did.
-String? clientRecordOutcomeText(AppLocalizations l10n, CommandOutcome<Object?> outcome) => switch (outcome) {
+String? _outcomeText(AppLocalizations l10n, CommandOutcome<Object?> outcome) => switch (outcome) {
   CommandDone() || CommandHeld() => null,
   CommandUnreached() => l10n.clientRecordNotReached,
   CommandRefused() => switch (ClientRecordCommands.refusalOf(outcome)) {
@@ -52,7 +53,7 @@ Future<void> showClientRecordCreate(BuildContext context, String workspaceId, St
             memberId: memberId, purpose: fields.text('clientRecordPurpose'),
             category: ClientRecordCategory.operational, attempt: attempt);
         ref.invalidate(clientRecordsOfProvider(workspaceId, memberId));
-        return clientRecordOutcomeText(l10n, outcome);
+        return _outcomeText(l10n, outcome);
       },
       builder: (context, _) => [
         AppTextField(
@@ -83,7 +84,7 @@ Future<void> showClientNoteSheet(BuildContext context, String workspaceId, Clien
       body: fields['clientNoteBody'].text,
     );
     return AppFormSheet(
-      title: note == null ? l10n.clientRecordNoteAdd : l10n.clientRecordNoteEdit,
+      title: note == null ? l10n.tillNoteAdd : l10n.clientRecordNoteEdit,
       submitLabel: l10n.commonSave,
       submitKey: const ValueKey('client-note-save'),
       onDispose: fields.dispose,
@@ -91,7 +92,7 @@ Future<void> showClientNoteSheet(BuildContext context, String workspaceId, Clien
       onSubmit: () async {
         final outcome = await ref.read(clientRecordCommandsProvider).writeNote(workspaceId, draft(), attempt: attempt);
         ref.invalidate(clientRecordProvider(workspaceId, record.summary.id));
-        return clientRecordOutcomeText(l10n, outcome);
+        return _outcomeText(l10n, outcome);
       },
       builder: (context, refresh) => [
         AppTextField(
@@ -104,9 +105,9 @@ Future<void> showClientNoteSheet(BuildContext context, String workspaceId, Clien
         ),
         // a note keeps its category; only a sensitive record takes a sensitive note
         if (note == null && record.summary.category == ClientRecordCategory.sensitive)
-          SwitchListTile(
+          AppSwitchRow(
             key: const ValueKey('client-note-sensitive'),
-            title: Text(l10n.clientRecordNoteSensitive),
+            title: l10n.clientRecordNoteSensitive,
             value: sensitive,
             onChanged: (v) {
               sensitive = v;
@@ -159,7 +160,7 @@ Future<void> showClientConsentSheet(
         final outcome = await ref.read(clientRecordCommandsProvider).recordConsent(
             workspaceId, memberId, draft(), byStaff: byStaff, consents: consents, attempt: attempt);
         ref.invalidate(clientConsentsOfProvider(workspaceId, memberId));
-        return clientRecordOutcomeText(l10n, outcome);
+        return _outcomeText(l10n, outcome);
       },
       builder: (context, refresh) => [
         AppTextField(key: const ValueKey('client-consent-purpose'), controller: fields['consentPurpose'],
@@ -172,7 +173,7 @@ Future<void> showClientConsentSheet(
         AppDropdownField<ConsentDecision>(
           key: const ValueKey('client-consent-decision'),
           fieldKey: 'consentDecision',
-          label: l10n.clientConsentDecision,
+          label: l10n.exportColumnNameDecision,
           value: decision,
           items: [for (final d in ConsentDecision.values) if (d != ConsentDecision.unknown) (d, consentDecisionText(l10n, d))],
           onChanged: (d) {

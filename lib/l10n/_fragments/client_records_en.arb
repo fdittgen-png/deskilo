@@ -47,7 +47,7 @@
   "@settingHintClientRecordsAccessWindowMonths": {
     "description": "#4182 the setting's hint"
   },
-  "setupStepTitleClientRecords": "Client records",
+  "setupStepTitleClientRecords": "Client records: reading window",
   "@setupStepTitleClientRecords": {
     "description": "#4182 setupStepTitle: the label for case 'client_records'."
   },
@@ -57,10 +57,6 @@
   },
   "membersTabClientRecord": "Client record",
   "@membersTabClientRecord": {
-    "description": "#4182 the client records tab"
-  },
-  "clientRecordsTitle": "Client records",
-  "@clientRecordsTitle": {
     "description": "#4182 the client records tab"
   },
   "clientRecordsClosed": "This page is closed to you.",
@@ -101,10 +97,6 @@
   },
   "clientRecordNotesNone": "No note yet.",
   "@clientRecordNotesNone": {
-    "description": "#4182 the client records tab"
-  },
-  "clientRecordNoteAdd": "Add a note",
-  "@clientRecordNoteAdd": {
     "description": "#4182 the client records tab"
   },
   "clientRecordNoteEdit": "Correct the note",
@@ -153,10 +145,6 @@
   },
   "clientConsentDocumentVersion": "Document version",
   "@clientConsentDocumentVersion": {
-    "description": "#4182 the client records tab"
-  },
-  "clientConsentDecision": "Decision",
-  "@clientConsentDecision": {
     "description": "#4182 the client records tab"
   },
   "clientConsentGiven": "Given",

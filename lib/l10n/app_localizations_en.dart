@@ -8363,9 +8363,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Recorded by the customer in their account';
 
   @override
-  String get clientConsentDecision => 'Decision';
-
-  @override
   String get clientConsentDocumentVersion => 'Document version';
 
   @override
@@ -8424,9 +8421,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Not saved: the answer did not come. Save again: it is never recorded twice.';
 
   @override
-  String get clientRecordNoteAdd => 'Add a note';
-
-  @override
   String get clientRecordNoteBody => 'Note';
 
   @override
@@ -8469,9 +8463,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clientRecordsOpen => 'Open the client records';
-
-  @override
-  String get clientRecordsTitle => 'Client records';
 
   @override
   String get closedPageNotOpen => 'This page isn\'t open to you.';
@@ -43212,7 +43203,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupStepTitleBasics => 'Name, country and time zone';
 
   @override
-  String get setupStepTitleClientRecords => 'Client records';
+  String get setupStepTitleClientRecords => 'Client records: reading window';
 
   @override
   String get setupStepTitleDocuments => 'Invoice look';

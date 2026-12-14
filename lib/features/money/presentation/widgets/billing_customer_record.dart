@@ -18,9 +18,6 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
-import '../../../workspace/domain/workspace_feature.dart';
-import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
@@ -197,12 +194,9 @@ class BillingCustomerRecord extends ConsumerWidget {
           ],
         ),
         // #4182 -- the customer's client records, for whoever may read them; the server decides the customer
-        if (clientRecordsShown(
-          featureOn: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.clientRecords),
-          held: ref.watch(myPermissionsProvider),
-        ))
+        if (ref.watch(clientRecordsOfferedProvider))
           _Section(
-            title: l10n.clientRecordsTitle,
+            title: l10n.featureClientRecordsTitle,
             children: [
               _door(
                 key: ValueKey('billing-customer-client-records-$id'),

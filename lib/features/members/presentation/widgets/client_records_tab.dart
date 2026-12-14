@@ -7,8 +7,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/data/app_failure_from.dart';
-import '../../../../core/failure/app_failure.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -17,8 +15,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/providers/workspace_providers.dart';
+import '../../application/client_record_commands.dart';
 import '../../domain/client_consent.dart';
 import '../../domain/client_record.dart';
 import '../../domain/client_record_repository.dart';
@@ -26,10 +23,7 @@ import '../../providers/client_record_providers.dart';
 import 'client_record_forms.dart';
 
 /// Whether [error] is the server saying the page is closed to the reader.
-bool _closed(Object error) => switch (appFailureFrom(error)) {
-  Refusal(:final code, :final details) => ClientRecordRefusal.of(code, details) == ClientRecordRefusal.closed,
-  _ => false,
-};
+bool _closed(Object error) => ClientRecordCommands.isClosed(error);
 
 /// A read that failed: closed in those words, anything else with its retry.
 Widget _failed(AppLocalizations l10n, Object error, VoidCallback retry) => _closed(error)
@@ -38,29 +32,29 @@ Widget _failed(AppLocalizations l10n, Object error, VoidCallback retry) => _clos
 
 /// The client records and consents of the customer [memberId] of [workspaceId].
 class ClientRecordsTab extends ConsumerWidget {
-  const ClientRecordsTab({super.key, required this.workspaceId, required this.memberId});
+  const ClientRecordsTab({super.key, required this.workspaceId, required this.memberId, required this.rights});
 
   final String workspaceId;
   final String memberId;
+  final ClientRecordRights rights;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final held = ref.watch(myPermissionsProvider);
     final records = ref.watch(clientRecordsOfProvider(workspaceId, memberId));
     return ListView(
       key: const ValueKey('client-records'),
       padding: AppSpacing.lgAll,
       children: [
         ListTile(
-          title: Text(l10n.clientRecordsTitle, style: Theme.of(context).textTheme.titleMedium),
-          trailing: HelpDot(l10n.clientRecordsTitle, anchor: HelpAnchor.clientRecords),
+          title: Text(l10n.featureClientRecordsTitle, style: Theme.of(context).textTheme.titleMedium),
+          trailing: HelpDot(l10n.featureClientRecordsTitle, anchor: HelpAnchor.clientRecords),
         ),
         switch (records) {
           AsyncValue(hasValue: true, :final value?) => Column(children: [
             if (value.isEmpty) Text(l10n.clientRecordsEmpty, key: const ValueKey('client-records-empty')),
-            for (final r in value) _RecordTile(workspaceId: workspaceId, summary: r),
-            if (held.contains(WorkspacePermission.writeClientRecords))
+            for (final r in value) _RecordTile(workspaceId: workspaceId, summary: r, canWrite: rights.canWrite),
+            if (rights.canWrite)
               ListTile(
                 key: const ValueKey('client-records-new'),
                 leading: const Icon(Icons.add),
@@ -73,17 +67,18 @@ class ClientRecordsTab extends ConsumerWidget {
           _ => const LoadingView(),
         },
         const Divider(),
-        _Consents(workspaceId: workspaceId, memberId: memberId),
+        _Consents(workspaceId: workspaceId, memberId: memberId, rights: rights),
       ],
     );
   }
 }
 
 class _RecordTile extends StatelessWidget {
-  const _RecordTile({required this.workspaceId, required this.summary});
+  const _RecordTile({required this.workspaceId, required this.summary, required this.canWrite});
 
   final String workspaceId;
   final ClientRecordSummary summary;
+  final bool canWrite;
 
   @override
   Widget build(BuildContext context) {
@@ -99,7 +94,7 @@ class _RecordTile extends StatelessWidget {
       ].join(' · ')),
       onTap: () => showAppDialog<void>(
         context: context,
-        builder: (_) => Dialog(child: _RecordNotes(workspaceId: workspaceId, recordId: summary.id)),
+        builder: (_) => Dialog(child: _RecordNotes(workspaceId: workspaceId, recordId: summary.id, canWrite: canWrite)),
       ),
     );
   }
@@ -107,15 +102,15 @@ class _RecordTile extends StatelessWidget {
 
 /// One record opened on its notes, with the way to add or correct one.
 class _RecordNotes extends ConsumerWidget {
-  const _RecordNotes({required this.workspaceId, required this.recordId});
+  const _RecordNotes({required this.workspaceId, required this.recordId, required this.canWrite});
 
   final String workspaceId;
   final String recordId;
+  final bool canWrite;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final canWrite = ref.watch(myPermissionsProvider).contains(WorkspacePermission.writeClientRecords);
     return switch (ref.watch(clientRecordProvider(workspaceId, recordId))) {
       AsyncValue(hasValue: true, :final value?) => ListView(
         key: ValueKey('client-record-notes-$recordId'),
@@ -135,7 +130,7 @@ class _RecordNotes extends ConsumerWidget {
             ListTile(
               key: const ValueKey('client-note-add'),
               leading: const Icon(Icons.add),
-              title: Text(l10n.clientRecordNoteAdd),
+              title: Text(l10n.tillNoteAdd),
               onTap: () => showClientNoteSheet(context, workspaceId, value),
             ),
         ],
@@ -148,16 +143,17 @@ class _RecordNotes extends ConsumerWidget {
 
 /// The customer's consents, latest first, each saying who recorded it.
 class _Consents extends ConsumerWidget {
-  const _Consents({required this.workspaceId, required this.memberId});
+  const _Consents({required this.workspaceId, required this.memberId, required this.rights});
 
   final String workspaceId;
   final String memberId;
+  final ClientRecordRights rights;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final byStaff = ref.watch(myMemberProvider).value?.id != memberId;
-    final mayRecord = !byStaff || ref.watch(myPermissionsProvider).contains(WorkspacePermission.recordClientConsent);
+    final byStaff = !rights.isCustomer;
+    final mayRecord = rights.isCustomer || rights.canRecordConsent;
     return switch (ref.watch(clientConsentsOfProvider(workspaceId, memberId))) {
       AsyncValue(hasValue: true, :final value?) => Column(
         key: const ValueKey('client-consents'),
@@ -195,8 +191,12 @@ class _Consents extends ConsumerWidget {
 }
 
 /// The client records of [memberId] as a dialog, for a record of another feature.
-Future<void> showClientRecordsSheet(BuildContext context, {required String workspaceId, required String memberId}) =>
-    showAppDialog<void>(
-      context: context,
-      builder: (_) => Dialog(child: ClientRecordsTab(workspaceId: workspaceId, memberId: memberId)),
-    );
+Future<void> showClientRecordsSheet(
+  BuildContext context, {
+  required String workspaceId,
+  required String memberId,
+  required ClientRecordRights rights,
+}) => showAppDialog<void>(
+  context: context,
+  builder: (_) => Dialog(child: ClientRecordsTab(workspaceId: workspaceId, memberId: memberId, rights: rights)),
+);

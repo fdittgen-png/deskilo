@@ -8417,9 +8417,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get clientConsentBySubject => 'Registrado por el cliente en su cuenta';
 
   @override
-  String get clientConsentDecision => 'Decisión';
-
-  @override
   String get clientConsentDocumentVersion => 'Versión del documento';
 
   @override
@@ -8479,9 +8476,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'No guardado: la respuesta no llegó. Guarde de nuevo: nunca se registra dos veces.';
 
   @override
-  String get clientRecordNoteAdd => 'Añadir una nota';
-
-  @override
   String get clientRecordNoteBody => 'Nota';
 
   @override
@@ -8524,9 +8518,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get clientRecordsOpen => 'Abrir los expedientes';
-
-  @override
-  String get clientRecordsTitle => 'Expedientes de clientes';
 
   @override
   String get closedPageNotOpen => 'Esta página no está abierta para usted.';
@@ -43562,7 +43553,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get setupStepTitleBasics => 'Nombre, país y zona horaria';
 
   @override
-  String get setupStepTitleClientRecords => 'Expedientes de clientes';
+  String get setupStepTitleClientRecords => 'Expedientes: plazo de lectura';
 
   @override
   String get setupStepTitleDocuments => 'Aspecto de las facturas';

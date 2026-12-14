@@ -8420,9 +8420,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get clientConsentBySubject => 'Registrato dal cliente nel suo account';
 
   @override
-  String get clientConsentDecision => 'Decisione';
-
-  @override
   String get clientConsentDocumentVersion => 'Versione del documento';
 
   @override
@@ -8430,7 +8427,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Dove è stato dato (modulo cartaceo, e-mail)';
 
   @override
-  String get clientConsentEvidenceRequired => 'Di’ dove l’ha dato il cliente.';
+  String get clientConsentEvidenceRequired => 'Dica dove l’ha dato il cliente.';
 
   @override
   String get clientConsentGiven => 'Dato';
@@ -8452,7 +8449,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get clientConsentTermsRequired =>
-      'Indica la finalità e la versione del documento.';
+      'Indichi la finalità e la versione del documento.';
 
   @override
   String get clientConsentUnknown => 'Sconosciuto a questa versione dell’app';
@@ -8475,14 +8472,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get clientRecordChanged =>
-      'Qualcuno l’ha cambiato da quando l’hai aperto. Riaprilo per vedere la modifica.';
+      'Qualcuno l’ha cambiato da quando l’ha aperto. Lo riapra per vedere la modifica.';
 
   @override
   String get clientRecordNotReached =>
-      'Non salvato: la risposta non è arrivata. Salva di nuovo: non viene mai registrato due volte.';
-
-  @override
-  String get clientRecordNoteAdd => 'Aggiungi una nota';
+      'Non salvato: la risposta non è arrivata. Salvi di nuovo: non viene mai registrato due volte.';
 
   @override
   String get clientRecordNoteBody => 'Nota';
@@ -8491,7 +8485,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get clientRecordNoteEdit => 'Correggi la nota';
 
   @override
-  String get clientRecordNoteRequired => 'Scrivi la nota.';
+  String get clientRecordNoteRequired => 'Scriva la nota.';
 
   @override
   String get clientRecordNoteSensitive => 'Nota sensibile';
@@ -8508,7 +8502,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get clientRecordPurposeRequired =>
-      'Di’ a cosa serve, in al massimo 200 caratteri.';
+      'Dica a cosa serve, in al massimo 200 caratteri.';
 
   @override
   String get clientRecordReviewNeeded =>
@@ -8518,7 +8512,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get clientRecordSensitive => 'Sensibile';
 
   @override
-  String get clientRecordsClosed => 'Questa pagina ti è chiusa.';
+  String get clientRecordsClosed => 'Questa pagina Le è chiusa.';
 
   @override
   String get clientRecordsEmpty => 'Ancora nessuna scheda cliente.';
@@ -8528,9 +8522,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get clientRecordsOpen => 'Apri le schede clienti';
-
-  @override
-  String get clientRecordsTitle => 'Schede clienti';
 
   @override
   String get closedPageNotOpen => 'Questa pagina non è aperta per lei.';
@@ -43607,7 +43598,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get setupStepTitleBasics => 'Nome, paese e fuso orario';
 
   @override
-  String get setupStepTitleClientRecords => 'Schede clienti';
+  String get setupStepTitleClientRecords =>
+      'Schede clienti: periodo di lettura';
 
   @override
   String get setupStepTitleDocuments => 'Aspetto delle fatture';

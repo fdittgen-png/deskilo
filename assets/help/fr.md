@@ -4753,9 +4753,9 @@ Quand le commerce propose des rendez-vous (un massage, un cours particulier), vo
 - Si la connexion tombe pendant la réservation, touchez **Renvoyer** : vous n’êtes jamais réservé deux fois.
 - Votre rendez-vous apparaît ensuite dans **Cours** comme un cours d’une personne ; vous l’annulez là, selon les règles du commerce.
 
-### Dossiers clients
+### Tenir le dossier client d’un client
 
-**Public :** Praticien · Administrateur · Propriétaire
+**Public :** Membre · Administrateur·rice · Propriétaire
 
 Le dossier client d’un client garde des notes sur lui pour une finalité, et les consentements qu’il a donnés. Il se trouve sur la fiche du membre, onglet **Dossier client**, et sur la fiche d’un client facturé, sous **Dossiers clients**.
 
@@ -4764,11 +4764,11 @@ Le dossier client d’un client garde des notes sur lui pour une finalité, et l
 1. Ouvrez le client, puis **Dossier client**.
 2. Touchez **Nouveau dossier**, dites à quoi il sert, puis **Enregistrer**.
 3. Ouvrez le dossier et touchez **Ajouter une note** ; touchez une note pour la corriger.
-4. Sous **Consentements**, touchez **Enregistrer un consentement** : la finalité, la version du document, la décision et, si vous l’enregistrez pour le client, où il l’a donné.
+4. Touchez **Enregistrer un consentement** : la finalité, la version du document, la décision et, si vous l’enregistrez pour le client, où il l’a donné.
 
 **Bon à savoir**
 
-- Un praticien lit le dossier d’un client tant qu’un rendez-vous avec lui est à venir, et quelques mois après le dernier (l’étape de configuration **Dossiers clients** fixe combien). Un rendez-vous compte quand quelqu’un d’autre l’a réservé, ou quand le client y est venu.
+- Un praticien lit le dossier d’un client tant qu’un rendez-vous avec lui est à venir, et quelques mois après le dernier ; l’étape de configuration **Dossiers clients : délai de lecture** fixe combien. Un rendez-vous compte quand quelqu’un d’autre l’a réservé, ou quand le client y est venu.
 - Au-delà, seule l’attribution par l’administrateur des dossiers ouvre le dossier. Une note marquée sensible n’est lue que par son auteur, un praticien attribué et l’administrateur.
 - Une correction n’écrase jamais : chaque version reste. Si quelqu’un a modifié la note depuis que vous l’avez ouverte, vous en êtes averti et la rouvrez.
 - Chaque ouverture d’un dossier est enregistrée. Une page que vous ne pouvez pas ouvrir dit seulement qu’elle vous est fermée.

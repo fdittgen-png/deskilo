@@ -8460,9 +8460,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Enregistré par le client dans son compte';
 
   @override
-  String get clientConsentDecision => 'Décision';
-
-  @override
   String get clientConsentDocumentVersion => 'Version du document';
 
   @override
@@ -8522,10 +8519,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Pas enregistré : la réponse n’est pas arrivée. Enregistrez à nouveau : rien n’est jamais enregistré deux fois.';
 
   @override
-  String get clientRecordNoteAdd => 'Ajouter une note';
-
-  @override
-  String get clientRecordNoteBody => 'Note';
+  String get clientRecordNoteBody => 'Texte de la note';
 
   @override
   String get clientRecordNoteEdit => 'Corriger la note';
@@ -8567,9 +8561,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get clientRecordsOpen => 'Ouvrir les dossiers clients';
-
-  @override
-  String get clientRecordsTitle => 'Dossiers clients';
 
   @override
   String get closedPageNotOpen => 'Cette page ne vous est pas ouverte.';
@@ -43754,7 +43745,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupStepTitleBasics => 'Nom, pays et fuseau horaire';
 
   @override
-  String get setupStepTitleClientRecords => 'Dossiers clients';
+  String get setupStepTitleClientRecords =>
+      'Dossiers clients : délai de lecture';
 
   @override
   String get setupStepTitleDocuments => 'Présentation des factures';

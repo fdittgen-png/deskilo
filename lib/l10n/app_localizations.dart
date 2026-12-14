@@ -13092,12 +13092,6 @@ abstract class AppLocalizations {
   /// #4182 the client records tab
   ///
   /// In en, this message translates to:
-  /// **'Decision'**
-  String get clientConsentDecision;
-
-  /// #4182 the client records tab
-  ///
-  /// In en, this message translates to:
   /// **'Document version'**
   String get clientConsentDocumentVersion;
 
@@ -13200,12 +13194,6 @@ abstract class AppLocalizations {
   /// #4182 the client records tab
   ///
   /// In en, this message translates to:
-  /// **'Add a note'**
-  String get clientRecordNoteAdd;
-
-  /// #4182 the client records tab
-  ///
-  /// In en, this message translates to:
   /// **'Note'**
   String get clientRecordNoteBody;
 
@@ -13286,12 +13274,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the client records'**
   String get clientRecordsOpen;
-
-  /// #4182 the client records tab
-  ///
-  /// In en, this message translates to:
-  /// **'Client records'**
-  String get clientRecordsTitle;
 
   /// #4866 the notice on a person's start page after they asked for a page their role does not open
   ///
@@ -68489,7 +68471,7 @@ abstract class AppLocalizations {
   /// #4182 setupStepTitle: the label for case 'client_records'.
   ///
   /// In en, this message translates to:
-  /// **'Client records'**
+  /// **'Client records: reading window'**
   String get setupStepTitleClientRecords;
 
   /// #3485 setupStepTitle: the label for case 'documents'.

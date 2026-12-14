@@ -3,10 +3,10 @@
 // #4182 -- a customer's client records as a writer meets them: the records listed, one opened on its notes, a note
 // added through its sheet and shown; a page closed to the reader says only that; a consent recorded by staff says
 // where it was given; the record rights decide whether the tab is offered at all.
+import 'package:deskilo/features/members/domain/client_record_repository.dart';
 import 'package:deskilo/features/members/presentation/widgets/client_records_tab.dart';
 import 'package:deskilo/features/members/providers/client_record_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
-import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,16 +23,17 @@ Future<FakeClientRecordRepository> _pump(WidgetTester tester, {Set<String> close
     ..closedFor.addAll(closed);
   await pumpApp(
     tester,
-    const Scaffold(body: ClientRecordsTab(workspaceId: 'ws-1', memberId: 'carla')),
+    const Scaffold(
+      body: ClientRecordsTab(
+        workspaceId: 'ws-1',
+        memberId: 'carla',
+        rights: ClientRecordRights(canWrite: true, canRecordConsent: true, isCustomer: false),
+      ),
+    ),
     size: const Size(900, 1400),
     overrides: [
       ...standardTestOverrides(),
       clientRecordRepositoryProvider.overrideWithValue(repo),
-      myPermissionsProvider.overrideWithValue({
-        WorkspacePermission.readClientRecords,
-        WorkspacePermission.writeClientRecords,
-        WorkspacePermission.recordClientConsent,
-      }),
     ],
   );
   await tester.pumpAndSettle();

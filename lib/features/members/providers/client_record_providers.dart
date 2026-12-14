@@ -5,18 +5,18 @@
 // the server, so nothing here retries on its own.
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../workspace/providers/operation_context_providers.dart';
 import '../application/client_record_commands.dart';
-import '../data/supabase_client_record_repository.dart';
 import '../domain/client_consent.dart';
 import '../domain/client_record.dart';
 import '../domain/client_record_repository.dart';
 
 part 'client_record_providers.g.dart';
 
+/// The door to the selected business's client records: the app wires the live one (`clientRecordsFromApp`), on the
+/// selected business's client; the tests replace it.
 @riverpod
 ClientRecordRepository clientRecordRepository(Ref ref) =>
-    SupabaseClientRecordRepository(ref.watch(selectedWorkspaceClientProvider));
+    throw UnimplementedError('the client records are wired by the app');
 
 /// Writing notes and recording consents, behind the form's own checks.
 @riverpod

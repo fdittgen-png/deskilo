@@ -8444,9 +8444,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get clientConsentBySubject => 'Vom Kunden in seinem Konto erfasst';
 
   @override
-  String get clientConsentDecision => 'Entscheidung';
-
-  @override
   String get clientConsentDocumentVersion => 'Fassung des Dokuments';
 
   @override
@@ -8507,9 +8504,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nicht gespeichert: die Antwort kam nicht an. Speichern Sie erneut: nichts wird doppelt festgehalten.';
 
   @override
-  String get clientRecordNoteAdd => 'Notiz hinzufügen';
-
-  @override
   String get clientRecordNoteBody => 'Notiz';
 
   @override
@@ -8553,9 +8547,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get clientRecordsOpen => 'Kundenakten öffnen';
-
-  @override
-  String get clientRecordsTitle => 'Kundenakten';
 
   @override
   String get closedPageNotOpen => 'Diese Seite ist für Sie nicht geöffnet.';
@@ -43674,7 +43665,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupStepTitleBasics => 'Name, Land und Zeitzone';
 
   @override
-  String get setupStepTitleClientRecords => 'Kundenakten';
+  String get setupStepTitleClientRecords => 'Kundenakten: Lesezeitraum';
 
   @override
   String get setupStepTitleDocuments => 'Rechnungsbild';

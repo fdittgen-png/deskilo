@@ -40,6 +40,12 @@ class ClientRecordCommands {
     _ => null,
   };
 
+  /// Whether a failed read [error] is the server saying the page is closed to the person.
+  static bool isClosed(Object error) => switch (appFailureFrom(error)) {
+    Refusal(:final code, :final details) => ClientRecordRefusal.of(code, details) == ClientRecordRefusal.closed,
+    _ => false,
+  };
+
   /// Opens a record of [category] for the customer [memberId]; done with its id.
   Future<CommandOutcome<String>> create(
     String workspaceId, {

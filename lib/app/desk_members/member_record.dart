@@ -28,6 +28,7 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/widgets/member_note_dialog.dart';
 import '../../features/workspace/presentation/widgets/open_conversation.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
+import '../feature_sheets_wiring.dart' show clientRecordRightsOf;
 import 'member_desk_providers.dart';
 import 'member_plan_tab.dart';
 import 'members_desk.dart';
@@ -90,7 +91,11 @@ class MemberRecord extends ConsumerWidget {
           (
             'client-record',
             l.membersTabClientRecord,
-            ClientRecordsTab(workspaceId: member.workspaceId, memberId: memberId),
+            ClientRecordsTab(
+              workspaceId: member.workspaceId,
+              memberId: memberId,
+              rights: clientRecordRightsOf(ref, memberId),
+            ),
           ),
       ],
     ];

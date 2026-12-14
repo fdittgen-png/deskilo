@@ -198,6 +198,9 @@ const Map<String, _Proof> _shapeChanges = {
   '1184_practitioner_engagements.sql': _Fixture(
     'supabase/tests/database/765_practitioner_engagements.sql',
   ),
+  '1186_client_records.sql': _Fixture(
+    'supabase/tests/database/791_client_record_policy_upgrade.sql',
+  ),
   '1157_session_resource_revisions.sql': _NoOwnerRows(
     '#4801 a revision on the rooms and practitioners, 1 on every row; it moves by its trigger, never from an owner value',
   ),

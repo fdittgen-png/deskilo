@@ -66,6 +66,20 @@ class ClientNoteDraft {
       body.trim().isNotEmpty && body.length <= ClientRecordLimits.noteBody && category != ClientRecordCategory.unknown;
 }
 
+/// What the person may do on a customer's client records, as their rights say; the server decides again.
+class ClientRecordRights {
+  const ClientRecordRights({required this.canWrite, required this.canRecordConsent, required this.isCustomer});
+
+  /// Opens records and writes notes (writeClientRecords).
+  final bool canWrite;
+
+  /// Records a consent for the customer (recordClientConsent).
+  final bool canRecordConsent;
+
+  /// The person is the customer themself: they record their own consent.
+  final bool isCustomer;
+}
+
 abstract interface class ClientRecordRepository {
   /// The records of the customer [memberId] the reader may open.
   Future<List<ClientRecordSummary>> recordsOf(String workspaceId, String memberId);

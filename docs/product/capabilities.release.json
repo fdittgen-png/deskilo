@@ -1572,6 +1572,12 @@
       ]
     },
     {
+      "key": "clientRecords",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "coOwner",
       "maturity": "beta",
       "lifecycle": "active",
