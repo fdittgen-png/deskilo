@@ -21,6 +21,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
 import '../../time/calendar_days.dart';
+import '../demo_names.dart';
 import '../demo_space_ids.dart';
 import 'event_repository.dart';
 import 'fixture_clock.dart';
@@ -116,9 +117,12 @@ const demoBrightonClasses = [
 /// names them as the products' till items), added with the class.
 const demoStudioPassTenId = 'demo-service-pass-ten';
 const demoStudioPassTrialId = 'demo-service-pass-trial';
-const demoStudioPasses = [
-  ServiceItem(id: demoStudioPassTenId, workspaceId: 'ws-1', name: 'Carte 10 cours', priceCents: 12000, active: true),
-  ServiceItem(id: demoStudioPassTrialId, workspaceId: 'ws-1', name: "Cours d'essai", priceCents: 1500, active: true),
+/// #4819 -- named in the language the Demo was entered in.
+List<ServiceItem> get demoStudioPasses => [
+  ServiceItem(id: demoStudioPassTenId, workspaceId: 'ws-1', name: DemoNames.of(DemoName.tenClassCard),
+      priceCents: 12000, active: true),
+  ServiceItem(id: demoStudioPassTrialId, workspaceId: 'ws-1', name: DemoNames.of(DemoName.trialClass),
+      priceCents: 1500, active: true),
 ];
 
 /// The reference space's one package, as /billing lists it: #4860 what Farid

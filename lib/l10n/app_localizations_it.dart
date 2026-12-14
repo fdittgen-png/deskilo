@@ -8912,6 +8912,19 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get counterPaymentReverse => 'Storna questo pagamento';
+
+  @override
+  String counterPaymentReverseConfirm(String number) {
+    return 'Stornare il pagamento $number? I suoi mezzi di pagamento vengono restituiti dal cassetto e l\'importo torna dovuto sulla fattura. Non si può annullare.';
+  }
+
+  @override
+  String counterPaymentReversed(String number) {
+    return 'Pagamento stornato: scontrino $number';
+  }
+
+  @override
   String get counterSaleAnswerRefHint =>
       'Come stampato sul giornale o sulla ricevuta del terminale (facoltativo).';
 
@@ -9993,6 +10006,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get demoNameSyrup => 'Sciroppo';
+
+  @override
+  String get demoNameTenClassCard => 'Carnet 10 lezioni';
+
+  @override
+  String get demoNameTrialClass => 'Lezione di prova';
 
   @override
   String get demoNameWindowDesk => 'Postazione alla finestra';
@@ -51117,6 +51136,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillReceiptChange => 'Resto';
 
   @override
+  String tillReceiptChangeLine(String amount) {
+    return 'Resto: $amount';
+  }
+
+  @override
   String tillReceiptCopy(String copy) {
     return 'COPIA $copy — non è un nuovo scontrino';
   }
@@ -51153,6 +51177,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String tillReceiptNumber(String number) {
     return 'Scontrino $number';
+  }
+
+  @override
+  String tillReceiptPaidLine(String tender, String amount) {
+    return '$tender: $amount';
   }
 
   @override

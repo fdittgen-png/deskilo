@@ -4863,6 +4863,9 @@
   },
   "counterLotsExpired": "Solo {held} de los {asked} pedidos se pueden vender aquí: {expired} más han caducado. No se vendió nada.",
   "counterLotsShort": "Solo hay aquí {held} de los {asked} pedidos. No se vendió nada.",
+  "counterPaymentReverse": "Anular este pago",
+  "counterPaymentReverseConfirm": "¿Anular el pago {number}? Sus medios de pago se devuelven desde el cajón y el importe vuelve a deberse en la factura. No se puede deshacer.",
+  "counterPaymentReversed": "Pago anulado: ticket {number}",
   "counterSaleAnswerRefHint": "Tal como figura en el diario o el comprobante del terminal (opcional).",
   "counterSaleAnswerRefLabel": "Referencia de la transacción del terminal",
   "counterSaleAtMost": "Como máximo {left}.",
@@ -5583,6 +5586,14 @@
   "demoNameSyrup": "Jarabe",
   "@demoNameSyrup": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameTenClassCard": "Bono de 10 clases",
+  "@demoNameTenClassCard": {
+    "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
+  },
+  "demoNameTrialClass": "Clase de prueba",
+  "@demoNameTrialClass": {
+    "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
   },
   "demoNameWindowDesk": "Puesto junto a la ventana",
   "@demoNameWindowDesk": {
@@ -29072,6 +29083,7 @@
   "@tillReceiptChange": {
     "description": "#4368 the till's receipt printer"
   },
+  "tillReceiptChangeLine": "Cambio: {amount}",
   "tillReceiptCopy": "COPIA {copy} — no es un tique nuevo",
   "tillReceiptCorrects": "Corrige el ticket {number}",
   "tillReceiptCustomer": "Cliente: {name}",
@@ -29079,6 +29091,7 @@
   "tillReceiptIssuedUnder": "Emitido según: {specification} ({version})",
   "tillReceiptLine": "{label}: {quantity} {unit}  {amount}",
   "tillReceiptNumber": "Ticket {number}",
+  "tillReceiptPaidLine": "{tender}: {amount}",
   "tillReceiptPrintNote": "No hay ninguna impresora de tickets conectada a la aplicación: imprima desde el menú de compartir.",
   "tillReceiptSeller": "Atendido por: {name}",
   "tillReceiptShare": "Compartir el ticket",

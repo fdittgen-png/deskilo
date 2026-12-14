@@ -11582,6 +11582,28 @@
       }
     }
   },
+  "counterPaymentReverse": "Reverse this payment",
+  "@counterPaymentReverse": {
+    "description": "#5031 the action on a payment receipt that reverses the payment of an invoice taken at the till"
+  },
+  "counterPaymentReverseConfirm": "Reverse payment {number}? Its tenders are paid back out of the drawer and the amount is due again on the invoice. This cannot be undone.",
+  "@counterPaymentReverseConfirm": {
+    "description": "#5031 the question before a payment is reversed; number is the payment receipt's reference, as printed (for instance T-0007)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "counterPaymentReversed": "Payment reversed: receipt {number}",
+  "@counterPaymentReversed": {
+    "description": "#5031 said once a payment was reversed; number is the reversal receipt's reference, as printed (for instance T-0009)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "counterSaleAnswerRefHint": "As printed on the terminal's journal or slip (optional).",
   "@counterSaleAnswerRefHint": {
     "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns"
@@ -13139,6 +13161,14 @@
   "demoNameSyrup": "Syrup",
   "@demoNameSyrup": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameTenClassCard": "10-class card",
+  "@demoNameTenClassCard": {
+    "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
+  },
+  "demoNameTrialClass": "Trial class",
+  "@demoNameTrialClass": {
+    "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
   },
   "demoNameWindowDesk": "Window desk",
   "@demoNameWindowDesk": {
@@ -65881,6 +65911,15 @@
   "@tillReceiptChange": {
     "description": "#4368 the till's receipt printer"
   },
+  "tillReceiptChangeLine": "Change: {amount}",
+  "@tillReceiptChangeLine": {
+    "description": "#4873 the change given back on the shared receipt; amount arrives formatted in the receipt's currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "tillReceiptCopy": "COPY {copy} — not a new receipt",
   "@tillReceiptCopy": {
     "description": "#4476 a receipt printed again; copy is its number among the copies, a label (1, 2, ...)",
@@ -65947,6 +65986,18 @@
     "description": "#4366 the till",
     "placeholders": {
       "number": {
+        "type": "String"
+      }
+    }
+  },
+  "tillReceiptPaidLine": "{tender}: {amount}",
+  "@tillReceiptPaidLine": {
+    "description": "#4873 a tender on the shared receipt; tender is its name (Cash, Card), amount arrives formatted in the receipt's currency",
+    "placeholders": {
+      "tender": {
+        "type": "String"
+      },
+      "amount": {
         "type": "String"
       }
     }

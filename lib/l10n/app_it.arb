@@ -4863,6 +4863,9 @@
   },
   "counterLotsExpired": "Solo {held} dei {asked} richiesti sono vendibili qui: altri {expired} sono scaduti. Non è stato venduto nulla.",
   "counterLotsShort": "Qui ci sono solo {held} dei {asked} richiesti. Non è stato venduto nulla.",
+  "counterPaymentReverse": "Storna questo pagamento",
+  "counterPaymentReverseConfirm": "Stornare il pagamento {number}? I suoi mezzi di pagamento vengono restituiti dal cassetto e l'importo torna dovuto sulla fattura. Non si può annullare.",
+  "counterPaymentReversed": "Pagamento stornato: scontrino {number}",
   "counterSaleAnswerRefHint": "Come stampato sul giornale o sulla ricevuta del terminale (facoltativo).",
   "counterSaleAnswerRefLabel": "Riferimento della transazione del terminale",
   "counterSaleAtMost": "Al massimo {left}.",
@@ -5583,6 +5586,14 @@
   "demoNameSyrup": "Sciroppo",
   "@demoNameSyrup": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameTenClassCard": "Carnet 10 lezioni",
+  "@demoNameTenClassCard": {
+    "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
+  },
+  "demoNameTrialClass": "Lezione di prova",
+  "@demoNameTrialClass": {
+    "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
   },
   "demoNameWindowDesk": "Postazione alla finestra",
   "@demoNameWindowDesk": {
@@ -29072,6 +29083,7 @@
   "@tillReceiptChange": {
     "description": "#4368 the till's receipt printer"
   },
+  "tillReceiptChangeLine": "Resto: {amount}",
   "tillReceiptCopy": "COPIA {copy} — non è un nuovo scontrino",
   "tillReceiptCorrects": "Corregge lo scontrino {number}",
   "tillReceiptCustomer": "Cliente: {name}",
@@ -29079,6 +29091,7 @@
   "tillReceiptIssuedUnder": "Emesso secondo: {specification} ({version})",
   "tillReceiptLine": "{label}: {quantity} {unit}  {amount}",
   "tillReceiptNumber": "Scontrino {number}",
+  "tillReceiptPaidLine": "{tender}: {amount}",
   "tillReceiptPrintNote": "Nessuna stampante di scontrini è collegata all'app: stampi dal menu di condivisione.",
   "tillReceiptSeller": "Servito da: {name}",
   "tillReceiptShare": "Condividere lo scontrino",

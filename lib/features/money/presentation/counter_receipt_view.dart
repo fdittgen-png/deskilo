@@ -56,8 +56,8 @@ List<String> _counterReceiptLines(AppLocalizations l10n, AppFormat format, Count
     // #4873 -- how it was paid: each tender, the cash handed over, the change given back
     ...switch (counterReceiptPaid(l10n, format, doc)) {
       (:final tenders, :final change) => [
-        for (final t in tenders) '${t.label} ${t.amount}',
-        if (change.isNotEmpty) '${l10n.tillReceiptChange} $change',
+        for (final t in tenders) l10n.tillReceiptPaidLine(t.label, t.amount),
+        if (change.isNotEmpty) l10n.tillReceiptChangeLine(change),
       ],
     },
     if (op.specification.isNotEmpty) l10n.tillReceiptIssuedUnder(op.specification, op.specificationVersion),

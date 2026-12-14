@@ -4863,6 +4863,9 @@
   },
   "counterLotsExpired": "Seuls {held} des {asked} demandés sont vendables ici : {expired} de plus ont dépassé leur date. Rien n'a été vendu.",
   "counterLotsShort": "Seuls {held} des {asked} demandés sont ici. Rien n'a été vendu.",
+  "counterPaymentReverse": "Annuler ce paiement",
+  "counterPaymentReverseConfirm": "Annuler le paiement {number} ? Ses moyens de paiement sont rendus depuis le tiroir et le montant est de nouveau dû sur la facture. Cette opération est définitive.",
+  "counterPaymentReversed": "Paiement annulé : ticket {number}",
   "counterSaleAnswerRefHint": "Telle qu'imprimée sur le journal ou le ticket du terminal (facultatif).",
   "counterSaleAnswerRefLabel": "Référence de transaction du terminal",
   "counterSaleAtMost": "Au plus {left}.",
@@ -5583,6 +5586,14 @@
   "demoNameSyrup": "Sirop",
   "@demoNameSyrup": {
     "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameTenClassCard": "Carte 10 cours",
+  "@demoNameTenClassCard": {
+    "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
+  },
+  "demoNameTrialClass": "Cours d'essai",
+  "@demoNameTrialClass": {
+    "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
   },
   "demoNameWindowDesk": "Bureau côté fenêtre",
   "@demoNameWindowDesk": {
@@ -29072,6 +29083,7 @@
   "@tillReceiptChange": {
     "description": "#4368 the till's receipt printer"
   },
+  "tillReceiptChangeLine": "Rendu : {amount}",
   "tillReceiptCopy": "DUPLICATA {copy} — pas un nouveau ticket",
   "tillReceiptCorrects": "Corrige le ticket {number}",
   "tillReceiptCustomer": "Client : {name}",
@@ -29079,6 +29091,7 @@
   "tillReceiptIssuedUnder": "Émis selon : {specification} ({version})",
   "tillReceiptLine": "{label} : {quantity} {unit}  {amount}",
   "tillReceiptNumber": "Ticket {number}",
+  "tillReceiptPaidLine": "{tender} : {amount}",
   "tillReceiptPrintNote": "Aucune imprimante de tickets n'est reliée à l'application : imprimez depuis le menu de partage.",
   "tillReceiptSeller": "Servi par : {name}",
   "tillReceiptShare": "Partager le ticket",

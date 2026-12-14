@@ -13863,6 +13863,24 @@ abstract class AppLocalizations {
   /// **'Only {held} of the {asked} asked for is here. Nothing was sold.'**
   String counterLotsShort(String held, String asked);
 
+  /// #5031 the action on a payment receipt that reverses the payment of an invoice taken at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse this payment'**
+  String get counterPaymentReverse;
+
+  /// #5031 the question before a payment is reversed; number is the payment receipt's reference, as printed (for instance T-0007)
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse payment {number}? Its tenders are paid back out of the drawer and the amount is due again on the invoice. This cannot be undone.'**
+  String counterPaymentReverseConfirm(String number);
+
+  /// #5031 said once a payment was reversed; number is the reversal receipt's reference, as printed (for instance T-0009)
+  ///
+  /// In en, this message translates to:
+  /// **'Payment reversed: receipt {number}'**
+  String counterPaymentReversed(String number);
+
   /// #4185 the counter sale: card at the till, receipts, corrections, refunds, returns
   ///
   /// In en, this message translates to:
@@ -15698,6 +15716,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Syrup'**
   String get demoNameSyrup;
+
+  /// #4819 a studio pass the Demo sells, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'10-class card'**
+  String get demoNameTenClassCard;
+
+  /// #4819 a studio pass the Demo sells, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Trial class'**
+  String get demoNameTrialClass;
 
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
@@ -80819,6 +80849,12 @@ abstract class AppLocalizations {
   /// **'Change'**
   String get tillReceiptChange;
 
+  /// #4873 the change given back on the shared receipt; amount arrives formatted in the receipt's currency
+  ///
+  /// In en, this message translates to:
+  /// **'Change: {amount}'**
+  String tillReceiptChangeLine(String amount);
+
   /// #4476 a receipt printed again; copy is its number among the copies, a label (1, 2, ...)
   ///
   /// In en, this message translates to:
@@ -80865,6 +80901,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Receipt {number}'**
   String tillReceiptNumber(String number);
+
+  /// #4873 a tender on the shared receipt; tender is its name (Cash, Card), amount arrives formatted in the receipt's currency
+  ///
+  /// In en, this message translates to:
+  /// **'{tender}: {amount}'**
+  String tillReceiptPaidLine(String tender, String amount);
 
   /// #4184 the counter receipt document
   ///

@@ -8938,6 +8938,19 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get counterPaymentReverse => 'Diese Zahlung zurückbuchen';
+
+  @override
+  String counterPaymentReverseConfirm(String number) {
+    return 'Zahlung $number zurückbuchen? Ihre Zahlungsmittel werden aus der Kasse ausgezahlt, und der Betrag ist auf der Rechnung wieder fällig. Das kann nicht rückgängig gemacht werden.';
+  }
+
+  @override
+  String counterPaymentReversed(String number) {
+    return 'Zahlung zurückgebucht: Beleg $number';
+  }
+
+  @override
   String get counterSaleAnswerRefHint =>
       'Wie im Journal oder auf dem Beleg des Terminals gedruckt (optional).';
 
@@ -10019,6 +10032,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get demoNameSyrup => 'Sirup';
+
+  @override
+  String get demoNameTenClassCard => '10er-Karte';
+
+  @override
+  String get demoNameTrialClass => 'Probestunde';
 
   @override
   String get demoNameWindowDesk => 'Fensterplatz';
@@ -51223,6 +51242,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillReceiptChange => 'Rückgeld';
 
   @override
+  String tillReceiptChangeLine(String amount) {
+    return 'Rückgeld: $amount';
+  }
+
+  @override
   String tillReceiptCopy(String copy) {
     return 'KOPIE $copy — kein neuer Beleg';
   }
@@ -51259,6 +51283,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String tillReceiptNumber(String number) {
     return 'Beleg $number';
+  }
+
+  @override
+  String tillReceiptPaidLine(String tender, String amount) {
+    return '$tender: $amount';
   }
 
   @override

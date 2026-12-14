@@ -8854,6 +8854,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get counterPaymentReverse => 'Reverse this payment';
+
+  @override
+  String counterPaymentReverseConfirm(String number) {
+    return 'Reverse payment $number? Its tenders are paid back out of the drawer and the amount is due again on the invoice. This cannot be undone.';
+  }
+
+  @override
+  String counterPaymentReversed(String number) {
+    return 'Payment reversed: receipt $number';
+  }
+
+  @override
   String get counterSaleAnswerRefHint =>
       'As printed on the terminal\'s journal or slip (optional).';
 
@@ -9927,6 +9940,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoNameSyrup => 'Syrup';
+
+  @override
+  String get demoNameTenClassCard => '10-class card';
+
+  @override
+  String get demoNameTrialClass => 'Trial class';
 
   @override
   String get demoNameWindowDesk => 'Window desk';
@@ -50642,6 +50661,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillReceiptChange => 'Change';
 
   @override
+  String tillReceiptChangeLine(String amount) {
+    return 'Change: $amount';
+  }
+
+  @override
   String tillReceiptCopy(String copy) {
     return 'COPY $copy — not a new receipt';
   }
@@ -50678,6 +50702,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String tillReceiptNumber(String number) {
     return 'Receipt $number';
+  }
+
+  @override
+  String tillReceiptPaidLine(String tender, String amount) {
+    return '$tender: $amount';
   }
 
   @override

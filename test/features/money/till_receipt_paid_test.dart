@@ -63,8 +63,8 @@ void main() {
   test('the shared text says the same', () {
     final doc = CounterReceiptDocument.decode(_frozen, paid: [_t(1, 'cash', 210, given: 500)]);
     final text = counterReceiptText(_en, _format, doc);
-    expect(text, contains('${_en.tillReceiptCash} €5.00'));
-    expect(text, contains('${_en.tillReceiptChange} €2.90'));
+    expect(text, contains(_en.tillReceiptPaidLine(_en.tillReceiptCash, '€5.00')));
+    expect(text, contains(_en.tillReceiptChangeLine('€2.90')));
   });
 
   test('a receipt without tenders, or paid exactly, prints no change', () {

@@ -8954,6 +8954,19 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get counterPaymentReverse => 'Annuler ce paiement';
+
+  @override
+  String counterPaymentReverseConfirm(String number) {
+    return 'Annuler le paiement $number ? Ses moyens de paiement sont rendus depuis le tiroir et le montant est de nouveau dû sur la facture. Cette opération est définitive.';
+  }
+
+  @override
+  String counterPaymentReversed(String number) {
+    return 'Paiement annulé : ticket $number';
+  }
+
+  @override
   String get counterSaleAnswerRefHint =>
       'Telle qu\'imprimée sur le journal ou le ticket du terminal (facultatif).';
 
@@ -10041,6 +10054,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get demoNameSyrup => 'Sirop';
+
+  @override
+  String get demoNameTenClassCard => 'Carte 10 cours';
+
+  @override
+  String get demoNameTrialClass => 'Cours d\'essai';
 
   @override
   String get demoNameWindowDesk => 'Bureau côté fenêtre';
@@ -51278,6 +51297,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillReceiptChange => 'Rendu';
 
   @override
+  String tillReceiptChangeLine(String amount) {
+    return 'Rendu : $amount';
+  }
+
+  @override
   String tillReceiptCopy(String copy) {
     return 'DUPLICATA $copy — pas un nouveau ticket';
   }
@@ -51314,6 +51338,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String tillReceiptNumber(String number) {
     return 'Ticket $number';
+  }
+
+  @override
+  String tillReceiptPaidLine(String tender, String amount) {
+    return '$tender : $amount';
   }
 
   @override
