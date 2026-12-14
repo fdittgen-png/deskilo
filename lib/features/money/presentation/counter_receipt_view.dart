@@ -71,7 +71,7 @@ String counterReceiptText(AppLocalizations l10n, AppFormat format, CounterReceip
 
 /// #4583, #4873 -- the name of the member [id] of [workspaceId] (the customer, or who made the sale), from the business's
 /// members; empty for nobody named or a member not read.
-String counterMemberName(WidgetRef ref, String workspaceId, String? id) {
+String _memberName(WidgetRef ref, String workspaceId, String? id) {
   if (id == null) return '';
   final members = ref.read(tillCustomersProvider(workspaceId)).value ?? const []; // empty-ok: unread members only leave the receipt unnamed
   return members.where((m) => m.id == id).firstOrNull?.name ?? '';
@@ -143,7 +143,7 @@ class _CounterReceiptView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    final seller = counterMemberName(ref, reprint.workspaceId, document.sellerId);
+    final seller = _memberName(ref, reprint.workspaceId, document.sellerId);
     final lines = _counterReceiptLines(l10n, format, document, copy: copy, seller: seller);
     return SingleChildScrollView(
       key: const ValueKey('counter-receipt'),
@@ -204,8 +204,10 @@ class _PrintCopyButtonState extends ConsumerState<_PrintCopyButton> {
       final (:workspaceId, :receiptId) = widget.reprint;
       final copy = await ref.read(tillCopyPortProvider)!.copy(workspaceId, requestId: newRequestId(), receiptId: receiptId);
       final receipt = counterReceiptPrint(l10n, format, widget.document, business: ref.read(tillBusinessProvider).name, copy: copy,
-          customer: counterMemberName(ref, workspaceId, widget.document.customerId),
-          seller: counterMemberName(ref, workspaceId, widget.document.sellerId));
+          people: (
+            customer: _memberName(ref, workspaceId, widget.document.customerId),
+            seller: _memberName(ref, workspaceId, widget.document.sellerId),
+          ));
       await printTillDocument(ref, kindId: 'till_receipt', receipt: receipt, settings: settings);
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'a receipt copy was not printed', error: e, stackTrace: st);

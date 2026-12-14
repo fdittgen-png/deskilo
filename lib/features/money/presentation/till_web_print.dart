@@ -101,17 +101,20 @@ Future<InvoicePdfTemplate> _designOf(WidgetRef ref) async {
   );
 }
 
-/// What the frozen receipt [doc] of [business] prints, as the copy number [copy] the server counted; #4583 -- [customer]
-/// is the name of the member it was sold to (empty for nobody named); #4873 -- [seller] the name of who made the sale.
+/// #4583, #4873 -- the names a receipt prints: the member it was sold to and who made the sale; empty for none.
+typedef ReceiptPeople = ({String customer, String seller});
+
+/// What the frozen receipt [doc] of [business] prints, as the copy number [copy] the server counted; #4583 -- who it was sold to
+/// and #4873 who made it are [people].
 ReceiptPrint counterReceiptPrint(
   AppLocalizations l10n,
   AppFormat fmt,
   CounterReceiptDocument doc, {
   required String business,
   required int copy,
-  String customer = '',
-  String seller = '',
+  ReceiptPeople people = (customer: '', seller: ''),
 }) {
+  final (:customer, :seller) = people;
   final money = fmt.moneyIn(doc.currency);
   final separator = decimalSeparatorOf(fmt.locale);
   final paid = counterReceiptPaid(l10n, fmt, doc);

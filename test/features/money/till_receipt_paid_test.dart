@@ -80,7 +80,7 @@ void main() {
   test('the receipt names who made the sale under the customer, and nothing where it is not known', () {
     final doc = CounterReceiptDocument.decode(_frozen, sellerId: 'm-ana');
     expect(doc.sellerId, 'm-ana');
-    final named = counterReceiptPrint(_en, _format, doc, business: 'Shop', copy: 1, customer: 'Ada', seller: 'Ana');
+    final named = counterReceiptPrint(_en, _format, doc, business: 'Shop', copy: 1, people: (customer: 'Ada', seller: 'Ana'));
     expect(named.seller, _en.tillReceiptSeller('Ana'));
     final roll = String.fromCharCodes(encodeReceipt(named, const EscposProfile()));
     expect(roll.indexOf('Ada'), lessThan(roll.indexOf('Ana')));
