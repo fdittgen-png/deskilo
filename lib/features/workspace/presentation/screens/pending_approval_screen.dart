@@ -9,8 +9,7 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../directory/presentation/account_portal_entry.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
 import '../../providers/workspace_providers.dart';
@@ -81,8 +80,8 @@ class _PendingApprovalScreenState extends ConsumerState<PendingApprovalScreen> {
     final checked = _lastChecked;
     final notUpdated = _notUpdated;
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.pendingApprovalTitle),
+      appBar: pageBar(context,
+        title: l10n.pendingApprovalTitle,
         actions: const [ApplicationRequestsEntry(), AccountPortalEntry()],
       ),
       body: Center(
