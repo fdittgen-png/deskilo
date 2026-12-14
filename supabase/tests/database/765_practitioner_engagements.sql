@@ -8,10 +8,11 @@
 -- nor the employment record, nor without the purchases right the supplier, while the owner reads them; a direct read of
 -- the tables a reader without those rights shows no member link and no supplier link; linking a supplier needs the
 -- purchases right; an assistant reads the word only and writes nothing; a save over an older revision is refused and
--- changes nothing; an engagement is ended, never deleted, and keeps its kind; an older app's save changes no engagement.
+-- changes nothing; an engagement is ended, never deleted, and keeps its kind; an older app's save changes no engagement;
+-- the person linked as an employee finds their links in their own export, and a person linked to none finds none.
 -- The block between the UPGRADE markers is 1172's own text. Rolled back.
 begin;
-select plan(45);
+select plan(47);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004352' || lpad(n::text, 4, '0'))::uuid;
@@ -216,6 +217,14 @@ select is(pg_temp.as_user(1, format($s$update public.session_practitioner_engage
 select is(pg_temp.as_user(1, pg_temp.save_sql(402, pg_temp.rev(402), null))
           || ' ' || (select count(*) from public.session_practitioner_engagements where practitioner_id = pg_temp.u(402)),
           'ok 2', 'an older app''s save is taken and changes no engagement');
+
+-- ── a person's own export: the links that name them ──
+select is(pg_temp.as_user(3, format($s$select jsonb_array_length(public.export_my_data(%L)
+            -> 'session_practitioner_engagement_members')::text$s$, pg_temp.u(101))), '2',
+          'the member linked as an employee finds both links in their own export');
+select is(pg_temp.as_user(2, format($s$select jsonb_array_length(public.export_my_data(%L)
+            -> 'session_practitioner_engagement_members')::text$s$, pg_temp.u(101))), '0',
+          'a person linked to none finds none');
 
 select * from finish();
 rollback;
