@@ -28338,7 +28338,7 @@
   "tillCommissioningKindMissing": "Choisissez la preuve.",
   "tillCommissioningLapsed": "La dernière exemption a pris fin le {date}.",
   "tillCommissioningModeEnforce": "La mise en service est imposée : une caisse ne vend que mise en service.",
-  "tillCommissioningModeField": "Mode",
+  "tillCommissioningModeField": "Mode d'application",
   "tillCommissioningModeSwitch": "Changer le mode de mise en service",
   "tillCommissioningModeWarn": "La mise en service ne fait qu'avertir : une caisse non mise en service continue de vendre.",
   "tillCommissioningNotCommissioned": "Pas mise en service : les caisses ne vendent pas tant que les preuves ci-dessous ne sont pas enregistrées ou que le propriétaire n'accorde pas d'exemption.",

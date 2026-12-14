@@ -57,7 +57,7 @@
   "tillCommissioningModeWarn": "La mise en service ne fait qu'avertir : une caisse non mise en service continue de vendre.",
   "tillCommissioningModeEnforce": "La mise en service est imposée : une caisse ne vend que mise en service.",
   "tillCommissioningModeSwitch": "Changer le mode de mise en service",
-  "tillCommissioningModeField": "Mode",
+  "tillCommissioningModeField": "Mode d'application",
   "refusalTillEnforceRefused": "La mise en service ne peut être imposée qu'une fois les preuves de l'entreprise et de chaque caisse, ou une exemption, en place.",
   "refusalTillEnforceByCommand": "Seul le propriétaire active l'obligation, depuis la mise en service de la caisse."
 }

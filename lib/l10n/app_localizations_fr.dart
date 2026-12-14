@@ -50047,7 +50047,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'La mise en service est imposée : une caisse ne vend que mise en service.';
 
   @override
-  String get tillCommissioningModeField => 'Mode';
+  String get tillCommissioningModeField => 'Mode d\'application';
 
   @override
   String get tillCommissioningModeSwitch =>
