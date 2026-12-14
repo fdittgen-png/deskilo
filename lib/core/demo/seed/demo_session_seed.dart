@@ -264,7 +264,8 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
   return (
     sessions: [
       session('yoga', 'Yoga flow', 'Inès Morel', under, 12, [
-        place('camille', 'Camille Roux', RosterPlaceState.attended, at: under.subtract(demoRosterArrivedEarly), via: 'me'),
+        place('camille', 'Camille Roux', RosterPlaceState.attended,
+            at: under.subtract(demoRosterArrivedEarly), via: 'me'),
         place('hugo', 'Hugo Lambert', RosterPlaceState.noShow),
         place('jade', 'Jade Perrin', RosterPlaceState.booked),
       ]),
