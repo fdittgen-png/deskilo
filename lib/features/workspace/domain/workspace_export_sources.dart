@@ -423,7 +423,7 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('counter_discount_approvals'), // #4575 -- who approved a discount above the limit
   // #3630 -- the studio's session model: rooms, practitioners with their services and hours, courses, sessions, enrolments, bookings
   ExportSource.everyColumn('session_rooms'), ExportSource.everyColumn('session_practitioners'),
-  ExportSource.everyColumn('session_practitioner_services'), ExportSource.everyColumn('session_practitioner_hours'),
+  ExportSource.everyColumn('session_practitioner_services'), ExportSource.everyColumn('session_practitioner_hours'), ExportSource.everyColumn('session_practitioner_engagements'), ExportSource.everyColumn('session_practitioner_engagement_members'), ExportSource.everyColumn('session_practitioner_engagement_suppliers'), // #4352
   ExportSource.everyColumn('session_course_series'), ExportSource.everyColumn('sessions'),
   ExportSource.everyColumn('session_enrolments'), ExportSource.everyColumn('session_bookings'),
   // #4997 -- whether the business publishes its classes, and which classes it lists in the class directory

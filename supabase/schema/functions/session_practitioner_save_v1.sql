@@ -1,18 +1,26 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.session_practitioner_save_v1(p_workspace_id uuid, p_id uuid, p_display_name text, p_public_lines text, p_service_ids uuid[], p_hours jsonb, p_expected_revision integer DEFAULT NULL::integer)
+CREATE OR REPLACE FUNCTION public.session_practitioner_save_v1(p_workspace_id uuid, p_id uuid, p_display_name text, p_public_lines text, p_service_ids uuid[], p_hours jsonb, p_expected_revision integer DEFAULT NULL::integer, p_engagements jsonb DEFAULT NULL::jsonb)
  RETURNS uuid
  LANGUAGE plpgsql
  SET search_path TO 'public'
 AS $function$
 declare
   v_id uuid;
+  v_item jsonb;
+  v_engagement uuid;
 begin
+  if public.mcp_is_delegated() then
+    raise exception 'an assistant does not save a practitioner' using errcode = 'DKN01';
+  end if;
   if not public.has_permission(p_workspace_id, 'manageServices') then
     raise exception 'only whoever manages the services saves a practitioner' using errcode = 'DKN01';
   end if;
   if p_hours is not null and jsonb_typeof(p_hours) <> 'array' then
     raise exception 'the hours are a list' using errcode = 'DKO01', detail = 'hours_shape';
+  end if;
+  if p_engagements is not null and jsonb_typeof(p_engagements) <> 'array' then
+    raise exception 'the engagements are a list' using errcode = 'DKO01', detail = 'engagements_shape';
   end if;
   if p_id is null then
     insert into public.session_practitioners (workspace_id, display_name, public_lines)
@@ -42,6 +50,35 @@ begin
   select p_workspace_id, v_id, (h ->> 'weekday')::int, (h ->> 'on_date')::date, (h ->> 'starts')::time,
          (h ->> 'ends')::time, coalesce((h ->> 'available')::boolean, true)
     from jsonb_array_elements(coalesce(p_hours, '[]'::jsonb)) as h;
+  -- #4352: the engagements are not written whole: those named by id are ended (first, so one ended on a day and the next
+  -- begun that day never meet), the others are added, and an engagement the list does not name is kept as it is
+  for v_item in select e from jsonb_array_elements(coalesce(p_engagements, '[]'::jsonb)) as e where e ? 'id' loop
+    update public.session_practitioner_engagements
+       set valid_until = (v_item ->> 'valid_until')::date
+     where id = (v_item ->> 'id')::uuid and practitioner_id = v_id and workspace_id = p_workspace_id;
+    if not found then
+      raise exception 'not an engagement of this practitioner' using errcode = 'DKO01', detail = 'engagement_unknown';
+    end if;
+  end loop;
+  for v_item in select e from jsonb_array_elements(coalesce(p_engagements, '[]'::jsonb)) as e where not e ? 'id' loop
+    insert into public.session_practitioner_engagements (workspace_id, practitioner_id, kind, valid_from, valid_until)
+    values (p_workspace_id, v_id, v_item ->> 'kind', (v_item ->> 'valid_from')::date, (v_item ->> 'valid_until')::date)
+    returning id into v_engagement;
+    if v_item ->> 'member_id' is not null then
+      insert into public.session_practitioner_engagement_members (engagement_id, workspace_id, member_id)
+      values (v_engagement, p_workspace_id, (v_item ->> 'member_id')::uuid);
+    end if;
+    if v_item ->> 'supplier_id' is not null then
+      insert into public.session_practitioner_engagement_suppliers (engagement_id, workspace_id, supplier_id)
+      values (v_engagement, p_workspace_id, (v_item ->> 'supplier_id')::uuid);
+    end if;
+    -- said now, not when the transaction ends: an employee names a member, a contractor or a supplied practitioner a supplier
+    if (v_item ->> 'kind' = 'employee' and v_item ->> 'member_id' is null)
+       or (v_item ->> 'kind' in ('contractor', 'supplied') and v_item ->> 'supplier_id' is null) then
+      raise exception 'an employee is linked to a member, a contractor or a supplied practitioner to a supplier'
+        using errcode = 'DKO01', detail = 'engagement_link';
+    end if;
+  end loop;
   return v_id;
 end;
 $function$

@@ -2962,6 +2962,28 @@ constraint session_notices.session_notices_workspace_id_member_id_fkey FOREIGN K
 constraint session_notices.session_notices_workspace_id_session_id_fkey FOREIGN KEY (workspace_id, session_id) REFERENCES sessions(workspace_id, id)
 constraint session_notices.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_notices.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_practitioner_engagement_members.session_practitioner_engagement_members_pkey PRIMARY KEY (engagement_id)
+constraint session_practitioner_engagement_members.session_practitioner_engagement_members_workspace_id_engagement_id_fkey FOREIGN KEY (workspace_id, engagement_id) REFERENCES session_practitioner_engagements(workspace_id, id) ON DELETE CASCADE
+constraint session_practitioner_engagement_members.session_practitioner_engagement_members_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_practitioner_engagement_members.session_practitioner_engagement_members_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
+constraint session_practitioner_engagement_members.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_practitioner_engagement_members.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_practitioner_engagement_suppliers.session_practitioner_engagement_suppliers_pkey PRIMARY KEY (engagement_id)
+constraint session_practitioner_engagement_suppliers.session_practitioner_engagement_suppliers_workspace_id_engagement_id_fkey FOREIGN KEY (workspace_id, engagement_id) REFERENCES session_practitioner_engagements(workspace_id, id) ON DELETE CASCADE
+constraint session_practitioner_engagement_suppliers.session_practitioner_engagement_suppliers_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_practitioner_engagement_suppliers.session_practitioner_engagement_suppliers_workspace_id_supplier_id_fkey FOREIGN KEY (workspace_id, supplier_id) REFERENCES suppliers(workspace_id, id) ON DELETE CASCADE
+constraint session_practitioner_engagement_suppliers.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_practitioner_engagement_suppliers.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_practitioner_engagements.session_practitioner_engagements_dates CHECK (((valid_until IS NULL) OR (valid_from IS NULL) OR (valid_from < valid_until)))
+constraint session_practitioner_engagements.session_practitioner_engagements_kind CHECK ((kind = ANY (ARRAY['owner'::text, 'employee'::text, 'contractor'::text, 'supplied'::text, 'unstated'::text])))
+constraint session_practitioner_engagements.session_practitioner_engagements_no_overlap EXCLUDE USING gist (practitioner_id WITH =, kind WITH =, daterange(valid_from, valid_until, '[)'::text) WITH &&)
+constraint session_practitioner_engagements.session_practitioner_engagements_pkey PRIMARY KEY (id)
+constraint session_practitioner_engagements.session_practitioner_engagements_start CHECK (((valid_from IS NOT NULL) OR (kind = 'unstated'::text)))
+constraint session_practitioner_engagements.session_practitioner_engagements_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_practitioner_engagements.session_practitioner_engagements_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint session_practitioner_engagements.session_practitioner_engagements_workspace_id_practitioner_id_fkey FOREIGN KEY (workspace_id, practitioner_id) REFERENCES session_practitioners(workspace_id, id) ON DELETE CASCADE
+constraint session_practitioner_engagements.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_practitioner_engagements.system_company_present CHECK ((company_id IS NOT NULL))
 constraint session_practitioner_hours.session_practitioner_hours_check CHECK (((weekday IS NULL) <> (on_date IS NULL)))
 constraint session_practitioner_hours.session_practitioner_hours_check1 CHECK ((starts < ends))
 constraint session_practitioner_hours.session_practitioner_hours_pkey PRIMARY KEY (id)
@@ -5726,7 +5748,11 @@ routine public.session_notices_dispatch(p_limit integer) -> jsonb | function | d
 routine public.session_offers_tick() -> jsonb | function | definer | volatile | exec:service_role | body:e66b2258b9ef
 routine public.session_places_core(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> TABLE(session_id uuid, taken integer, waiting integer) | function | definer | stable | exec:service_role | body:b5a09bf80b27
 routine public.session_places_v1(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> TABLE(session_id uuid, taken integer, waiting integer) | function | definer | stable | exec:authenticated,service_role | body:b293ea69ec73
-routine public.session_practitioner_save_v1(p_workspace_id uuid, p_id uuid, p_display_name text, p_public_lines text, p_service_ids uuid[], p_hours jsonb, p_expected_revision integer) -> uuid | function | invoker | volatile | exec:authenticated,service_role | body:4061f1924268
+routine public.session_practitioner_engagement_link_rule() -> trigger | function | invoker | volatile | exec:service_role | body:e2ae1557d83e
+routine public.session_practitioner_engagements_linked() -> trigger | function | invoker | volatile | exec:service_role | body:fa994b2b8d78
+routine public.session_practitioner_engagements_rule() -> trigger | function | invoker | volatile | exec:service_role | body:9a1337884278
+routine public.session_practitioner_engagements_v1(p_workspace_id uuid, p_practitioner_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c85e1de9a092
+routine public.session_practitioner_save_v1(p_workspace_id uuid, p_id uuid, p_display_name text, p_public_lines text, p_service_ids uuid[], p_hours jsonb, p_expected_revision integer, p_engagements jsonb) -> uuid | function | invoker | volatile | exec:authenticated,service_role | body:b98363737a00
 routine public.session_practitioner_services_rule() -> trigger | function | invoker | volatile | exec:service_role | body:42b44f7bfe89
 routine public.session_practitioners_consent_rule() -> trigger | function | invoker | volatile | exec:service_role | body:a9aeab4a4e68
 routine public.session_promote_first(p_workspace_id uuid, p_session_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:451b2314b2f0
@@ -6955,6 +6981,16 @@ trigger session_notice_attempts.zz_system_columns_stamp CREATE TRIGGER zz_system
 trigger session_notice_choices.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_notice_choices FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_notice_deliveries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_notice_deliveries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_notices.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_notices FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_practitioner_engagement_members.session_practitioner_engagement_members_rule CREATE TRIGGER session_practitioner_engagement_members_rule BEFORE INSERT OR DELETE OR UPDATE ON public.session_practitioner_engagement_members FOR EACH ROW EXECUTE FUNCTION session_practitioner_engagement_link_rule()
+trigger session_practitioner_engagement_members.session_practitioner_engagement_members_rules CREATE TRIGGER session_practitioner_engagement_members_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_practitioner_engagement_members FOR EACH ROW EXECUTE FUNCTION session_model_rules()
+trigger session_practitioner_engagement_members.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_practitioner_engagement_members FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_practitioner_engagement_suppliers.session_practitioner_engagement_suppliers_rule CREATE TRIGGER session_practitioner_engagement_suppliers_rule BEFORE INSERT OR DELETE OR UPDATE ON public.session_practitioner_engagement_suppliers FOR EACH ROW EXECUTE FUNCTION session_practitioner_engagement_link_rule()
+trigger session_practitioner_engagement_suppliers.session_practitioner_engagement_suppliers_rules CREATE TRIGGER session_practitioner_engagement_suppliers_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_practitioner_engagement_suppliers FOR EACH ROW EXECUTE FUNCTION session_model_rules()
+trigger session_practitioner_engagement_suppliers.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_practitioner_engagement_suppliers FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_practitioner_engagements.session_practitioner_engagements_linked CREATE CONSTRAINT TRIGGER session_practitioner_engagements_linked AFTER INSERT ON public.session_practitioner_engagements DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION session_practitioner_engagements_linked()
+trigger session_practitioner_engagements.session_practitioner_engagements_rule CREATE TRIGGER session_practitioner_engagements_rule BEFORE INSERT OR DELETE OR UPDATE ON public.session_practitioner_engagements FOR EACH ROW EXECUTE FUNCTION session_practitioner_engagements_rule()
+trigger session_practitioner_engagements.session_practitioner_engagements_rules CREATE TRIGGER session_practitioner_engagements_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_practitioner_engagements FOR EACH ROW EXECUTE FUNCTION session_model_rules()
+trigger session_practitioner_engagements.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_practitioner_engagements FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_practitioner_hours.session_practitioner_hours_rules CREATE TRIGGER session_practitioner_hours_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_practitioner_hours FOR EACH ROW EXECUTE FUNCTION session_model_rules()
 trigger session_practitioner_hours.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_practitioner_hours FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_practitioner_services.session_practitioner_services_offered CREATE TRIGGER session_practitioner_services_offered BEFORE INSERT OR UPDATE ON public.session_practitioner_services FOR EACH ROW EXECUTE FUNCTION session_practitioner_services_rule()

@@ -4,7 +4,8 @@
 // them, and the services each one gives -- among those offered as a session. Whoever manages the services adds one, changes
 // it, and retires one (it stays on the sessions it gave, and can be brought back). The public page shows a practitioner only
 // once they agreed to it themselves, and the link to a member is written elsewhere (#3855): neither is set here. Their week
-// and its dated exceptions are written in the same sheet (practitioner_hours_fields.dart).
+// and its dated exceptions are written in the same sheet (practitioner_hours_fields.dart), and so are its engagements
+// (#4352, practitioner_engagements_fields.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -29,6 +30,7 @@ import '../application/session_resource_commands.dart';
 import '../domain/session_resources.dart';
 import '../providers/practitioner_record_cards.dart';
 import '../providers/session_providers.dart';
+import 'practitioner_engagements_fields.dart';
 import 'practitioner_hours_fields.dart';
 import 'session_refused_text.dart';
 import 'widgets/session_setup_grid.dart';
@@ -90,6 +92,8 @@ abstract final class _Editor {
       hours: held?.hours ?? const [],
       exceptions: held?.exceptions ?? const [],
     );
+    // #4352 -- the engagements the sheet ends and adds, saved with the practitioner
+    final engagements = PractitionerEngagementsDraft();
     // #4910 -- the sheet reads and saves through the app's providers, not the page under it, which may be built again.
     final scope = ProviderScope.containerOf(context, listen: false);
     await showAppFormSheet(
@@ -116,6 +120,7 @@ abstract final class _Editor {
               serviceIds: given,
               hours: hours.weekly,
               exceptions: hours.exceptions,
+              engagements: engagements.changes,
             ),
             id: held?.id,
             expectedRevision: held?.revision,
@@ -170,6 +175,12 @@ abstract final class _Editor {
             ),
           ),
           PractitionerHoursFields(draft: hours),
+          PractitionerEngagementsFields(
+            workspaceId: workspaceId,
+            practitionerId: held?.id,
+            draft: engagements,
+            refresh: refresh,
+          ),
           // #4690 -- what other features draw on a teacher's record (the business the teacher is)
           if (held != null)
             for (final card in scope.read(practitionerRecordCardsProvider)) card(workspaceId, held.id, held.displayName),
