@@ -18,6 +18,10 @@ enum SessionRosterRefusal {
   badgeUnknown('badge_unknown'),
   noBooking('no_booking'),
   span('span'),
+  // #3635 (1178) -- a late check-in asked for a place already reviewed, not a no-show, or while the attendance is open
+  reviewed('reviewed'),
+  notNoShow('not_no_show'),
+  notClosed('not_closed'),
   refused('');
 
   const SessionRosterRefusal(this.wire);

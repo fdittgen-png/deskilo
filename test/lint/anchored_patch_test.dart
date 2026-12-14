@@ -91,6 +91,14 @@ const _reviewed = {
   // and the schema-wide set, rolled back.
   'event_type_view_permissions@1108',
   'event_type_waits_for_decision@1108',
+  // #3635: 1178 restates event_type_view_permissions and event_type_waits_for_decision once, to read the rows of
+  // event_type_entries (the event types as a registry, between the EVENT TYPE ROWS markers). The rows carry the live
+  // bodies (supabase/schema/functions, pg_get_functiondef of the replayed schema: 1108 with 1166's and 1167's patches)
+  // type for type, plus session_late_check_in; the bodies are short (no share line). pgTAP 775 compares, for every type
+  // of events_type_check and for one with no row, the new answers against the old bodies copied verbatim. Neither
+  // function is restated or patched again: event_type_registry_test fails any later migration that does.
+  'event_type_view_permissions@1178',
+  'event_type_waits_for_decision@1178',
   // #4648/1106 restates tax_reference_valid from the LIVE dev body (pg_get_functiondef at schema 1102, the snapshot):
   // every earlier patch is carried (0605's last whole text and the country branch of 0634); it adds the country's
   // wallets and names the two exceptions its checks catch (a date that does not parse, a pattern that does not
@@ -131,6 +139,11 @@ const _reviewed = {
   // 79bc879977735a6a2c4066cd0f6fbc72 again at schema 1079: no patch since); it adds only the six keys of what a person
   // holds (migration_share: 25 of 186 lines); probed on dev, rolled back.
   'export_my_data@1081',
+  // #4352/1180 restates export_my_data from its live body (the snapshot of supabase/schema/functions at 1166: 1081 as
+  // patched by 1159's class keys and 1166's notice keys), carrying both patches; it moves the 37 keys read whole to rows
+  // of personal_export_tables that the function reads in one loop (migration_share: 24 of 140 lines), and every other key
+  // is its code unchanged; pgTAP 766 compares the export with that body verbatim, rolled back.
+  'export_my_data@1180',
   // #4668/1082 (ported from #4492's 0981) restates stock_record from the LIVE dev body (pg_get_functiondef at schema
   // 1081, md5 1eebb71866fb04dfe3edf876d398e87d: 0837 as patched by 0840, 0896 and 0941, unchanged since that port was
   // written) and adds only the two facts of a loss to the insert; probed on dev, rolled back.

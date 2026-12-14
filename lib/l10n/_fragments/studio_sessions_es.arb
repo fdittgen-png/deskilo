@@ -457,5 +457,11 @@
   "sessionPlannerKeptBody": "Alguien reservó estas fechas, así que conservan su hora, su sala y su profesional anteriores. Cámbielas una a una si también deben cambiar.",
   "sessionPlannerPublishedCount": "{count, plural, =0{Ninguna clase publicada en estos días} one{1 clase publicada en estos días} other{{count} clases publicadas en estos días}}",
   "sessionPlannerAllColumns": "Todos",
-  "sessionResourceChanged": "Otra persona lo cambió mientras tanto; no se guardó nada. Ciérrelo y vuelva a abrirlo para ver lo que contiene ahora."
+  "sessionResourceChanged": "Otra persona lo cambió mientras tanto; no se guardó nada. Ciérrelo y vuelva a abrirlo para ver lo que contiene ahora.",
+  "sessionHoursEndOfDay": "medianoche",
+  "sessionHoursUntilEndOfDay": "Hasta el final del día",
+  "sessionTimetableCapacityAboveRoom": "{capacity, plural, one{La sala admite 1 persona} other{La sala admite {capacity} personas}}: no más plazas que eso.",
+  "sessionTimetableNoPractitionerGives": "Ningún profesional imparte aún esta clase: añádala primero a los servicios de un profesional.",
+  "sessionTimetableOutsideHours": "Esta hora está fuera del horario semanal de {name}.",
+  "refusalSessionRoomTooSmall": "La sala admite menos personas que las plazas de la clase."
 }

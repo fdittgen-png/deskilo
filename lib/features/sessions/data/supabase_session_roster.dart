@@ -80,4 +80,20 @@ class SupabaseSessionRoster implements SessionRosterPort {
       },
     ),
   );
+
+  @override
+  Future<RosterAnswer> reportLateCheckIn(
+    String workspaceId, {
+    required String requestId,
+    required String bookingId,
+  }) async => RosterAnswer.fromJson(
+    await _client.rpc<Object?>(
+      'session_late_check_in_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_request_id': requestId,
+        'p_booking_id': bookingId,
+      },
+    ),
+  );
 }
