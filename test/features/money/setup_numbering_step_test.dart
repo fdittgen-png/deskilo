@@ -12,6 +12,7 @@
 // proposes the credit-note series too: until it is saved, credit notes take
 // invoice numbers and the card says so; Save stores it.
 import 'package:deskilo/app/routes/setup_grow_pages.dart';
+import 'package:deskilo/core/ui/app_text_field.dart';
 import 'package:deskilo/features/workspace/presentation/screens/setup_step_screen.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
@@ -54,10 +55,10 @@ void main() {
     await _pump(tester, money);
     expect(
       tester
-          .widget<TextField>(
+          .widget<AppTextField>(
             find.byKey(const ValueKey('number-sequence-prefix-invoice')),
           )
-          .controller!
+          .controller
           .text,
       'FA-',
     );
