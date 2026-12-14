@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async' show unawaited;
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/till_day.dart';
 import '../domain/till_drawer.dart';
+import 'tse_lifecycle.dart' show sweepTse;
 import 'tse_signed_command.dart';
 
 /// #4367 -- the till sessions' commands and the table reads behind the port. A refusal is thrown as the server sent it
@@ -147,9 +150,11 @@ class SupabaseTillDrawer implements TillDrawerPort {
   Future<DrawerCash> expected(String workspaceId, {required String sessionId}) async =>
       DrawerCash.fromJson(await _call('counter_session_expected_v1', {'p_workspace_id': workspaceId, 'p_session_id': sessionId}));
 
+  /// #4931 -- the close marks a German sale left as a draft for its TSE cancellation; the sweep then closes it at the TSE
+  /// without holding up the close.
   @override
-  Future<DrawerClosed> closeSession(String workspaceId, {required String requestId, required String sessionId, required DrawerCount count}) async =>
-      DrawerClosed.fromJson(await _call('counter_session_close_v1', {
+  Future<DrawerClosed> closeSession(String workspaceId, {required String requestId, required String sessionId, required DrawerCount count}) async {
+    final closed = DrawerClosed.fromJson(await _call('counter_session_close_v1', {
         'p_workspace_id': workspaceId,
         'p_request_id': requestId,
         'p_session_id': sessionId,
@@ -163,6 +168,9 @@ class SupabaseTillDrawer implements TillDrawerPort {
           'p_unsent_minor': unsent.minor,
         },
       }));
+    unawaited(sweepTse(_client, workspaceId));
+    return closed;
+  }
 
   @override
   Future<List<DayCloseRow>> dayCloses(String workspaceId) async {
