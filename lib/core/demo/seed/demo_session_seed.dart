@@ -9,6 +9,7 @@ import '../../../features/sessions/providers/session_providers.dart';
 import '../data/demo_money.dart';
 import '../demo_names.dart';
 import '../demo_space_ids.dart';
+import 'demo_money_finish.dart' show demoStudioMassageId;
 import 'demo_space_seed.dart' show DemoSpace;
 
 /// The Demo roster's class started this long ago; its first person arrived this much before it.
@@ -49,6 +50,21 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
       ],
     ),
     SessionPractitioner(id: 'demo-practitioner-tom', displayName: 'Tom Vidal'),
+    // #3637 -- Léa gives the massage as an appointment, Monday to Saturday from 10:00 to 17:00, and is named on the picker
+    SessionPractitioner(
+      id: 'demo-practitioner-lea',
+      displayName: 'Léa Garnier',
+      publicConsent: true,
+      serviceIds: {demoStudioMassageId},
+      hours: [
+        (weekday: DateTime.monday, startMinute: 10 * 60, endMinute: 17 * 60),
+        (weekday: DateTime.tuesday, startMinute: 10 * 60, endMinute: 17 * 60),
+        (weekday: DateTime.wednesday, startMinute: 10 * 60, endMinute: 17 * 60),
+        (weekday: DateTime.thursday, startMinute: 10 * 60, endMinute: 17 * 60),
+        (weekday: DateTime.friday, startMinute: 10 * 60, endMinute: 17 * 60),
+        (weekday: DateTime.saturday, startMinute: 10 * 60, endMinute: 17 * 60),
+      ],
+    ),
   ],
   // Dalia gives both classes: in the evening on Monday, Wednesday and Friday, at noon on Tuesday and Thursday, and on
   // Saturday morning (where the moved Friday class goes)

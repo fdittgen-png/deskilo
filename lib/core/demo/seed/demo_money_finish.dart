@@ -3,6 +3,7 @@
 // #3601 -- the last steps of the Demo's money, in one place: the year of
 // invoices, their VAT, the register's order and the plan prices the live
 // statement charges; the studio's class before the VAT (#3631).
+import '../../../features/money/domain/service_item.dart';
 import '../data/demo_money.dart';
 import 'demo_money_seed.dart' show alignDemoBandsWithPlans;
 import 'demo_year_seed.dart' show applyDemoVat, seedDemoYearOfMoney;
@@ -32,6 +33,7 @@ void _orderDemoRegister(DemoMoney money, {String owner = 'member-1'}) {
 void finishDemoMoney(DemoMoney money, DateTime now) {
   seedDemoYearOfMoney(money, now);
   if (!money.services.any((s) => s.id == demoStudioClassId)) money.services.add(demoStudioClass);
+  if (!money.services.any((s) => s.id == demoStudioMassageId)) money.services.add(_demoStudioMassage); // #3637
   for (final pass in [...demoStudioPasses, ...demoCoworkingPasses]) { // #4578, #4718 P4
     if (!money.services.any((s) => s.id == pass.id)) money.services.add(pass);
   }
@@ -39,3 +41,23 @@ void finishDemoMoney(DemoMoney money, DateTime now) {
   _orderDemoRegister(money);
   alignDemoBandsWithPlans(money, now);
 }
+
+/// #3637 -- the reference business's appointment: a massage of an hour in a cabin, a quarter of an hour kept after it to
+/// tidy up, offered every half hour.
+const demoStudioMassageId = 'demo-service-massage';
+
+const _demoStudioMassage = ServiceItem(
+  id: demoStudioMassageId,
+  workspaceId: 'ws-1',
+  name: 'Massage',
+  priceCents: 6000,
+  active: true,
+  durationMinutes: 60,
+  session: ServiceSessionFacts(
+    offeredAs: ServiceOffer.appointment,
+    usualCapacity: 1,
+    roomKind: 'Cabine',
+    delivery: ServiceDelivery.onSite,
+    appointment: AppointmentTimes(bufferAfter: 15, step: 30),
+  ),
+);

@@ -98,9 +98,9 @@ insert into public.session_practitioner_services (workspace_id, practitioner_id,
   (pg_temp.u(101), pg_temp.u(501), pg_temp.u(302)), (pg_temp.u(101), pg_temp.u(501), pg_temp.u(303));
 -- both work 9:00 to 12:00 that weekday; Eva is away from 11:00 that day
 insert into public.session_practitioner_hours (workspace_id, practitioner_id, weekday, on_date, starts, ends, available)
-select pg_temp.u(101), pg_temp.u(p), extract(isodow from pg_temp.d())::int, null, '09:00', '12:00', true from unnest(array[501, 502]) p
+select pg_temp.u(101), pg_temp.u(p), extract(isodow from pg_temp.d())::int, null, '09:00'::time, '12:00'::time, true from unnest(array[501, 502]) p
 union all
-select pg_temp.u(101), pg_temp.u(502), null, pg_temp.d(), '11:00', '12:00', false;
+select pg_temp.u(101), pg_temp.u(502), null, pg_temp.d(), '11:00'::time, '12:00'::time, false;
 
 select is(pg_temp.times(2, 301, pg_temp.u(501)), '09:00,09:30,10:00,10:30,11:00',
           'Ana''s free times: her hours on the service''s step, the massage fitting inside them');

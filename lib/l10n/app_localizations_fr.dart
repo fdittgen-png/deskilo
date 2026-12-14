@@ -1325,6 +1325,46 @@ class AppLocalizationsFr extends AppLocalizations {
   String get applicationsTitle => 'Demandes d’accès';
 
   @override
+  String get appointmentAnyone => 'N’importe qui';
+
+  @override
+  String get appointmentBooked => 'Votre rendez-vous est réservé.';
+
+  @override
+  String get appointmentConfirm => 'Réserver';
+
+  @override
+  String appointmentConfirmAt(String service, String when) {
+    return 'Réserver $service le $when';
+  }
+
+  @override
+  String get appointmentDay => 'Jour';
+
+  @override
+  String get appointmentNextTimes => 'Créneaux libres suivants';
+
+  @override
+  String get appointmentNoServices =>
+      'Rien ne se réserve encore en rendez-vous ici.';
+
+  @override
+  String get appointmentNoTimes =>
+      'Aucun créneau libre ce jour-là. Essayez un autre jour ou n’importe qui.';
+
+  @override
+  String get appointmentPractitioner => 'Avec qui';
+
+  @override
+  String get appointmentService => 'Quoi';
+
+  @override
+  String get appointmentTime => 'Créneaux libres';
+
+  @override
+  String get appointmentTitle => 'Prendre rendez-vous';
+
+  @override
   String get archiveSwissNeedsExportLog =>
       'La documentation des procédures de cette archive suisse indique que chaque téléchargement est inscrit au journal des exports, et cet espace n\'en tient pas : activez d\'abord les périodes comptables ou les systèmes comptables.';
 
@@ -15546,6 +15586,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get featureServicesDesc =>
       'Catalogue de services et suivi des consommations.';
+
+  @override
+  String get featureSessionAppointmentsDesc =>
+      'Une personne prend rendez-vous : une prestation, un praticien ou n’importe lequel, un jour et l’un des créneaux libres, calculés à partir des horaires du praticien moins ce qui est déjà réservé, avec le temps gardé libre avant et après. Si deux personnes demandent le même créneau, l’une l’obtient et l’autre se voit proposer les créneaux libres suivants.';
+
+  @override
+  String get featureSessionAppointmentsTitle => 'Rendez-vous';
 
   @override
   String get featureSessionNoticesDesc =>
@@ -34990,6 +35037,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un rendez-vous ne se met pas à l\'emploi du temps : il se prend dans le temps libre de l\'intervenant.';
 
   @override
+  String get refusalSessionAppointmentTaken =>
+      'Ce créneau n’est plus libre. Choisissez l’un des créneaux libres suivants.';
+
+  @override
   String get refusalSessionBookedChangeWaits =>
       'Les séances réservées restent telles quelles pour l\'instant : les déplacer ou les annuler viendra avec les messages aux personnes inscrites.';
 
@@ -38378,6 +38429,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String get servicesActive => 'Actif';
 
   @override
+  String get servicesAppointmentStep =>
+      'Minutes entre les créneaux (vide : celles de l’entreprise)';
+
+  @override
+  String get servicesAppointmentTimes => 'Temps du rendez-vous';
+
+  @override
+  String servicesAppointmentTimesRange(
+    String max,
+    String minStep,
+    String maxStep,
+  ) {
+    return 'Minutes gardées libres : 0 à $max. Entre les créneaux : $minStep à $maxStep.';
+  }
+
+  @override
+  String get servicesBufferAfter =>
+      'Minutes gardées libres après (vide : celles de l’entreprise)';
+
+  @override
+  String get servicesBufferBefore =>
+      'Minutes gardées libres avant (vide : celles de l’entreprise)';
+
+  @override
   String get servicesCategory => 'Catégorie';
 
   @override
@@ -40101,6 +40176,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Jours pendant lesquels une invitation personnelle peut être utilisée après sa création. Les invitations déjà envoyées gardent leur date. Peut seulement être raccourcie.';
 
   @override
+  String get settingHintSessionsAppointmentBufferAfterMinutes =>
+      'Combien de minutes un rendez-vous garde son praticien et sa salle libres après sa fin, pour ranger. Une prestation peut fixer les siennes.';
+
+  @override
+  String get settingHintSessionsAppointmentBufferBeforeMinutes =>
+      'Combien de minutes un rendez-vous garde son praticien et sa salle libres avant de commencer, pour préparer. Une prestation peut fixer les siennes.';
+
+  @override
+  String get settingHintSessionsAppointmentStepMinutes =>
+      'Les minutes entre deux créneaux proposés : 15 propose 9:00, 9:15, 9:30. Une prestation peut fixer le sien.';
+
+  @override
   String get settingHintSessionsAttendanceCloseMinutes =>
       'Combien de minutes après une séance ses présences sont closes : qui n\'est pas venu est alors absent.';
 
@@ -40671,6 +40758,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelSecurityInvitationExpiryDays =>
       'Validité d\'une invitation';
+
+  @override
+  String get settingLabelSessionsAppointmentBufferAfterMinutes =>
+      'Rendez-vous : temps gardé libre après';
+
+  @override
+  String get settingLabelSessionsAppointmentBufferBeforeMinutes =>
+      'Rendez-vous : temps gardé libre avant';
+
+  @override
+  String get settingLabelSessionsAppointmentStepMinutes =>
+      'Rendez-vous : intervalle entre les créneaux';
 
   @override
   String get settingLabelSessionsAttendanceCloseMinutes =>

@@ -1321,6 +1321,46 @@ class AppLocalizationsDe extends AppLocalizations {
   String get applicationsTitle => 'Arbeitsplatzanfragen';
 
   @override
+  String get appointmentAnyone => 'Egal wer';
+
+  @override
+  String get appointmentBooked => 'Ihr Termin ist gebucht.';
+
+  @override
+  String get appointmentConfirm => 'Buchen';
+
+  @override
+  String appointmentConfirmAt(String service, String when) {
+    return '$service am $when buchen';
+  }
+
+  @override
+  String get appointmentDay => 'Tag';
+
+  @override
+  String get appointmentNextTimes => 'Nächste freie Zeiten';
+
+  @override
+  String get appointmentNoServices =>
+      'Hier wird noch nichts als Termin gebucht.';
+
+  @override
+  String get appointmentNoTimes =>
+      'An diesem Tag keine freie Zeit. Versuchen Sie einen anderen Tag oder egal wer.';
+
+  @override
+  String get appointmentPractitioner => 'Mit wem';
+
+  @override
+  String get appointmentService => 'Was';
+
+  @override
+  String get appointmentTime => 'Freie Zeiten';
+
+  @override
+  String get appointmentTitle => 'Termin buchen';
+
+  @override
   String get archiveSwissNeedsExportLog =>
       'Die Verfahrensdokumentation dieses Schweizer Archivs hält fest, dass jeder Download im Exportprotokoll steht, und dieser Space führt keines: schalten Sie zuerst die Buchungsperioden oder die Buchhaltungssysteme ein.';
 
@@ -15507,6 +15547,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureServicesDesc => 'Leistungskatalog und Verbrauchserfassung.';
+
+  @override
+  String get featureSessionAppointmentsDesc =>
+      'Eine Person bucht einen Termin: eine Leistung, eine behandelnde Person oder egal wer, einen Tag und eine der freien Zeiten, berechnet aus den Arbeitszeiten abzüglich dessen, was schon gebucht ist, mit der davor und danach freigehaltenen Zeit. Fragen zwei Personen nach derselben Zeit, bekommt eine sie, der anderen werden die nächsten freien Zeiten angeboten.';
+
+  @override
+  String get featureSessionAppointmentsTitle => 'Termine';
 
   @override
   String get featureSessionNoticesDesc =>
@@ -34944,6 +34991,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Termin kommt nicht in den Stundenplan: Er wird in der freien Zeit der Fachkraft vereinbart.';
 
   @override
+  String get refusalSessionAppointmentTaken =>
+      'Diese Zeit ist nicht mehr frei. Wählen Sie eine der nächsten freien Zeiten.';
+
+  @override
   String get refusalSessionBookedChangeWaits =>
       'Gebuchte Sitzungen bleiben vorerst, wie sie sind: Verschieben oder Absagen kommt mit den Nachrichten an die Gebuchten.';
 
@@ -38324,6 +38375,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get servicesActive => 'Aktiv';
 
   @override
+  String get servicesAppointmentStep =>
+      'Minuten zwischen freien Zeiten (leer: die des Betriebs)';
+
+  @override
+  String get servicesAppointmentTimes => 'Terminzeiten';
+
+  @override
+  String servicesAppointmentTimesRange(
+    String max,
+    String minStep,
+    String maxStep,
+  ) {
+    return 'Freigehaltene Minuten: 0 bis $max. Zwischen freien Zeiten: $minStep bis $maxStep.';
+  }
+
+  @override
+  String get servicesBufferAfter =>
+      'Danach freigehaltene Minuten (leer: die des Betriebs)';
+
+  @override
+  String get servicesBufferBefore =>
+      'Davor freigehaltene Minuten (leer: die des Betriebs)';
+
+  @override
   String get servicesCategory => 'Kategorie';
 
   @override
@@ -40046,6 +40121,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Tage, die eine persönliche Einladung nach dem Erstellen eingelöst werden kann. Bereits versendete Einladungen behalten ihr Datum. Kann nur verkürzt werden.';
 
   @override
+  String get settingHintSessionsAppointmentBufferAfterMinutes =>
+      'Wie viele Minuten ein Termin die behandelnde Person und den Raum nach dem Ende freihält, zum Aufräumen. Eine Leistung kann einen eigenen Wert festlegen.';
+
+  @override
+  String get settingHintSessionsAppointmentBufferBeforeMinutes =>
+      'Wie viele Minuten ein Termin die behandelnde Person und den Raum vor dem Beginn freihält, zur Vorbereitung. Eine Leistung kann einen eigenen Wert festlegen.';
+
+  @override
+  String get settingHintSessionsAppointmentStepMinutes =>
+      'Die Minuten zwischen zwei angebotenen freien Zeiten: 15 bietet 9:00, 9:15, 9:30. Eine Leistung kann einen eigenen Wert festlegen.';
+
+  @override
   String get settingHintSessionsAttendanceCloseMinutes =>
       'Wie viele Minuten nach einer Sitzung ihre Anwesenheit schließt: Wer nicht gekommen ist, gilt dann als nicht erschienen.';
 
@@ -40605,6 +40692,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelSecurityInvitationExpiryDays =>
       'Gültigkeit einer Einladung';
+
+  @override
+  String get settingLabelSessionsAppointmentBufferAfterMinutes =>
+      'Termine: freigehaltene Zeit danach';
+
+  @override
+  String get settingLabelSessionsAppointmentBufferBeforeMinutes =>
+      'Termine: freigehaltene Zeit davor';
+
+  @override
+  String get settingLabelSessionsAppointmentStepMinutes =>
+      'Termine: Abstand zwischen freien Zeiten';
 
   @override
   String get settingLabelSessionsAttendanceCloseMinutes =>

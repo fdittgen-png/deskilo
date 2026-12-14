@@ -16,7 +16,6 @@
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
-import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../calendar/calendar_item.dart';
@@ -25,6 +24,7 @@ import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_table.dart';
 import '../seed/demo_session_seed.dart';
+import 'demo_appointments.dart';
 import 'demo_money.dart';
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
@@ -48,6 +48,8 @@ List<Override> demoSessionOverrides(
   sessionBookingPortProvider.overrideWith(
     (ref) => _demoSessionBookingOf(money(ref), money(ref).clock),
   ),
+  // #3637 -- the appointments, booked into the same book as the classes
+  appointmentPortProvider.overrideWith((ref) => DemoAppointments(money(ref), _demoSessionBookingOf(money(ref), money(ref).clock))),
   // #3635 -- today's rosters: a class under way with each state once
   sessionRosterPortProvider.overrideWith((ref) {
     final clock = money(ref).clock;
@@ -126,7 +128,6 @@ const _cancelHours = 12;
 /// `sessions.self_check_in_minutes`, 1097).
 const _selfCheckInMinutes = 15;
 
-@visibleForTesting
 class DemoSessionBooking implements SessionBookingPort {
   DemoSessionBooking(DateTime Function() now) : _now = now {
     // #4816 -- the business's day and wall clock (#2327's demoAt), never the device's: a browser on another zone
@@ -178,7 +179,7 @@ class DemoSessionBooking implements SessionBookingPort {
     _Where at = (room: '', practitionerId: ''),
     String level = '',
   }) {
-    _put(
+    put(
       BookableSession(
         id: 'demo-session-$id',
         serviceName: name,
@@ -199,7 +200,8 @@ class DemoSessionBooking implements SessionBookingPort {
       _sessions.byId(sessionId) ??
       (throw _refused(DkCode.dko08, SessionBookingRefusal.notBookable.wire));
 
-  void _put(BookableSession s) => _sessions.upsert(s);
+  /// #3637 -- also the session of one an appointment of the Demo is booked in ([DemoAppointments]).
+  void put(BookableSession s) => _sessions.upsert(s);
 
   /// Each state once for [memberId], the first time their bookings are read.
   void _seed(String memberId) {
@@ -347,7 +349,7 @@ class DemoSessionBooking implements SessionBookingPort {
       cancelDeadline: s.startsAt.subtract(const Duration(hours: _cancelHours)),
     );
     _bookings.add((memberId: memberId, booking: booking));
-    _put(
+    put(
       full
           ? s.withPlaces(taken: s.taken, waiting: s.waiting + 1)
           : s.withPlaces(taken: s.taken + 1, waiting: s.waiting),
@@ -373,7 +375,7 @@ class DemoSessionBooking implements SessionBookingPort {
     if (booking.state != SessionBookingState.cancelled) {
       final s = _of(booking.sessionId);
       // a freed place goes to the first person waiting (the Demo counts the others, it does not name them)
-      _put(
+      put(
         booking.state.holdsPlace
             ? s.withPlaces(
                 taken: s.waiting > 0 ? s.taken : s.taken - 1,
@@ -437,21 +439,11 @@ class DemoSessionBooking implements SessionBookingPort {
     return _answers[requestId] = SessionBookingAnswer(bookingId: bookingId, state: SessionBookingState.attended);
   }
 
-  static SessionBookingAnswer _replay(SessionBookingAnswer a) =>
-      SessionBookingAnswer(
-        bookingId: a.bookingId,
-        state: a.state,
-        waitingPosition: a.waitingPosition,
-        late: a.late,
-        replayed: true,
-      );
+  static SessionBookingAnswer _replay(SessionBookingAnswer a) => SessionBookingAnswer(
+      bookingId: a.bookingId, state: a.state, waitingPosition: a.waitingPosition, late: a.late, replayed: true);
 
   static PostgrestException _refused(String code, String reason) =>
-      PostgrestException(
-        message: 'refused',
-        code: code,
-        details: '{"reason": "$reason"}',
-      );
+      PostgrestException(message: 'refused', code: code, details: '{"reason": "$reason"}');
 }
 
 final _books = Expando<DemoSessionBooking>('demo session bookings');
