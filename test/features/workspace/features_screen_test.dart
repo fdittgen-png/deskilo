@@ -131,7 +131,8 @@ void main() {
     // #4735 — meCalendar was asked for until the owner made it on by default (9 Dec).
     // #2833 — availabilitySearch: the installation's search is asked for.
     // #3639 — sessionNotices: what a person who booked a session is told is asked for.
-    expect(onCount, featureManifest.length - 103);
+    // #3637 — sessionAppointments: the appointments in a practitioner's free time are asked for.
+    expect(onCount, featureManifest.length - 104);
   });
 
   testWidgets(

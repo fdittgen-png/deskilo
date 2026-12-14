@@ -839,6 +839,27 @@ Cuando el negocio envía avisos de sesión, recibe un aviso en su cuenta y por n
 - El negocio fija cuánto antes de una clase llega el recordatorio, en sus ajustes (Clases: recordar a quien reservó); 0 no envía ninguno.
 - Si una notificación no llega a su teléfono, la entrada de su cuenta se queda y su reserva no cambia.
 
+<!-- anchor: user.sessions.appointments -->
+### Reservar una cita
+
+**Público:** Miembro · Administrador/a · Propietario
+
+Cuando el negocio ofrece citas (un masaje, una clase particular), usted reserva una en una hora libre de un profesional: un servicio, un profesional o cualquiera, un día y una de las horas libres.
+
+**Pasos**
+
+1. Abra **Clases** y toque **Reservar una cita**.
+2. En **Qué**, elija el servicio; en **Con quién**, un profesional o **Cualquiera**.
+3. Elija un **Día**, luego una de las **Horas libres**, y toque **Reservar**.
+
+**Conviene saber**
+
+- Las horas libres salen del horario del profesional, menos lo ya reservado, con el tiempo que el servicio deja libre antes y después. El negocio fija esos tiempos y el intervalo entre dos horas libres en sus ajustes (Citas: intervalo entre horas libres, tiempo libre antes, tiempo libre después); un servicio puede fijar los suyos en su ficha, en **Tiempos de la cita**.
+- **Cualquiera** da la hora al primer profesional que la tiene libre, en un orden fijo. Solo se nombra a los profesionales que aceptaron mostrarse.
+- Si otra persona reservó la misma hora justo antes que usted, se le avisa y se le ofrecen las **Siguientes horas libres**: toque una para elegirla.
+- Si la conexión se corta mientras reserva, toque **Enviar de nuevo**: nunca se reserva dos veces.
+- Su cita aparece después en **Clases** como una clase de una persona; allí la cancela según las reglas del negocio.
+
 <!-- anchor: user.sessions.roster -->
 ### Lista de asistencia
 

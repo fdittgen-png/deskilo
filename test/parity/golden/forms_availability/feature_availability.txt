@@ -210,3 +210,4 @@ useCatalogue | everywhere | y y y y y y y y y y
 performanceTraces | everywhere | y y y y y y y y y y
 availabilitySearch | everywhere | y y y y y y y y y y
 sessionNotices | everywhere | y y y y y y y y y y
+sessionAppointments | everywhere | y y y y y y y y y y
