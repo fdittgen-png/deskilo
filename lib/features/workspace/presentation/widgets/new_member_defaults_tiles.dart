@@ -18,6 +18,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/labeled_rows.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -78,7 +79,7 @@ class NewMemberDefaultsTiles extends StatelessWidget {
           if (failure case final error?)
             ReadFailureBanner(error: error, onRetry: onRetry ?? () {})
           else
-            const SizedBox(height: 80, child: LoadingView()),
+            const SizedBox(height: KitMetrics.loadingSlotSmall, child: LoadingView()),
         ],
       );
     }

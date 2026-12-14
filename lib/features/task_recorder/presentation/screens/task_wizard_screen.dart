@@ -29,6 +29,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/row_menu.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/stored_guide.dart';
 import '../../domain/stored_recording.dart';
@@ -226,23 +227,24 @@ class _GuideTile extends ConsumerWidget {
                 : _start(context, ref, guide),
             child: Text(l10n.guideStart),
           ),
-          PopupMenuButton<_WizardAction>(
-            key: ValueKey('task-wizard-menu-${stored.id}'),
-            onSelected: (v) => switch (v) {
-              _WizardAction.edit => unawaited(_edit(context, ref)),
-              _WizardAction.delete => unawaited(_delete(context, ref)),
-            },
-            itemBuilder: (_) => [
-              PopupMenuItem(
-                value: _WizardAction.edit,
-                child: Text(l10n.taskWizardEdit),
+          RowMenu(
+            keyPrefix: 'task-wizard',
+            buttonKey: ValueKey('task-wizard-menu-${stored.id}'),
+            expand: false,
+            actions: [
+              RowAction(
+                id: 'edit-${stored.id}',
+                label: l10n.taskWizardEdit,
+                onSelected: () => _edit(context, ref),
               ),
-              PopupMenuItem(
-                key: ValueKey('task-wizard-delete-${stored.id}'),
-                value: _WizardAction.delete,
-                child: Text(l10n.taskWizardDeleteGuide),
+              RowAction(
+                id: 'delete-${stored.id}',
+                label: l10n.taskWizardDeleteGuide,
+                destructive: true,
+                onSelected: () => _delete(context, ref),
               ),
             ],
+            child: const SizedBox.shrink(),
           ),
         ],
       ),
@@ -343,9 +345,6 @@ class _Recordings extends ConsumerWidget {
     );
   }
 }
-
-/// #4418 -- what a stored guide's row menu offers.
-enum _WizardAction { edit, delete }
 
 Future<void> _addFromFile(BuildContext context, WidgetRef ref) async {
   if (ref.read(guideStoreProvider) == null) return;

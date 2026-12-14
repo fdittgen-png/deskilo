@@ -12,6 +12,8 @@ import '../../../../core/l10n/lexicon.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
+import '../../../../core/ui/kit/choice_menu.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../plan/domain/half_day_windows.dart';
 import '../../../plan/domain/level.dart';
 import '../../../workspace/domain/booking_granularity.dart';
@@ -91,7 +93,7 @@ class WindowControls extends StatelessWidget {
           // taking two rows and taking three. The 48 is the tap target
           // itself, so this shrinks the padding, never the target.
           labelPadding: EdgeInsets.zero,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: AppSpacing.sm),
+          padding: const EdgeInsets.symmetric(horizontal: KitMetrics.cardPadding, vertical: AppSpacing.sm),
           // No checkmark: it is drawn INSIDE the chip, beside an icon
           // that is already the label, so a selected chip grew by 18dp
           // and read as two symbols meaning one thing. The fill says
@@ -227,7 +229,6 @@ class LevelSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final labels = levelLabels(levels); // #4847 — two levels of one name told apart
     final currentLabel = labels[current.id] ?? current.name;
     return Card(
@@ -235,24 +236,18 @@ class LevelSelector extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          PopupMenuButton<String>(
+          ChoiceMenuButton<String>(
             key: ValueKey('$keyPrefix-level-menu'),
             enabled: levels.length > 1,
             tooltip: currentLabel,
             onSelected: onSelected,
-            itemBuilder: (context) => [
+            choices: () => [
               for (final level in levels)
-                PopupMenuItem(
+                MenuChoice(
                   key: ValueKey('$keyPrefix-level-${level.id}'),
                   value: level.id,
-                  child: Row(
-                    children: [
-                      Icon(level.id == current.id ? Icons.check : null,
-                          size: 18, color: scheme.primary),
-                      const SizedBox(width: AppSpacing.sm),
-                      Expanded(child: Text(labels[level.id]!)),
-                    ],
-                  ),
+                  checked: level.id == current.id,
+                  label: labels[level.id]!,
                 ),
             ],
             child: ConstrainedBox(

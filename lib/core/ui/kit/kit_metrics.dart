@@ -57,4 +57,51 @@ abstract final class KitMetrics {
   /// #4069 — how many of a list's next records a summary shows before its
   /// link to the rest ("All bookings (14)"): a member's next bookings.
   static const int previewRows = 3;
+
+  // #4795 -- the insets and offsets that have no spacing step, one name per use.
+
+  /// The thinnest room: above and below a badge's or a tag's words.
+  static const double hairline = 1;
+
+  /// Between the lines of a dense preview (a report's lines, a row's label).
+  static const double nudge = 3;
+
+  /// Beside the words of a small badge or tag, and between a toolbar's controls.
+  static const double chipInset = 6;
+
+  /// Beside the counter in a guide's bubble.
+  static const double counterInset = 5;
+
+  /// Between the hour cells of a week strip.
+  static const double cellGap = 0.5;
+
+  /// Beside a sheet's content where it has no form gutter of its own (the badge sign-in).
+  static const double sheetSideInset = 20;
+
+  /// Beside the words inside a text field (the theme's dense fields).
+  static const double fieldInset = 14;
+
+  /// Where a line under an icon row starts, so it lines up with the row's words.
+  static const double iconTextIndent = 28;
+
+  /// The room above an empty state at the top of a list.
+  static const double emptyStateTop = 48;
+
+  /// How far a report page's break line stays from the page's edges.
+  static const double pageBreakInset = 48;
+
+  /// Where a list row's words start after its leading tile.
+  static const double listTextIndent = 72;
+
+  /// Below the mark on the boot splash.
+  static const double splashGap = 32;
+
+  /// The room a small panel keeps while its content loads (the new member's defaults).
+  static const double loadingSlotSmall = 80;
+
+  /// The room a page's slot keeps while its content loads (a managed profile).
+  static const double loadingSlot = 160;
+
+  /// The room a sheet keeps while its content loads (a template, a process change).
+  static const double loadingSlotSheet = 200;
 }
