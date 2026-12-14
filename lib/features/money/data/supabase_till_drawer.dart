@@ -13,9 +13,12 @@ import 'tse_signed_command.dart';
 const String counterTillSessionsTable = 'counter_till_sessions';
 
 class SupabaseTillDrawer implements TillDrawerPort {
-  SupabaseTillDrawer(this._client);
+  SupabaseTillDrawer(this._client, {this.release});
 
   final SupabaseClient _client;
+
+  /// #4932 -- the release this app runs: a session opens for it, and keeps it.
+  final Future<String> Function()? release;
 
   Future<Object?> _call(String fn, Map<String, Object?> params) async {
     try {
@@ -62,14 +65,17 @@ class SupabaseTillDrawer implements TillDrawerPort {
       TillSellingPlaces.fromJson(await _call('counter_selling_places_v1', {'p_workspace_id': workspaceId}));
 
   @override
-  Future<DrawerOpened> openSession(String workspaceId, {required String requestId, required String tillId, required int floatMinor, Denominations? denominations}) async =>
-      DrawerOpened.fromJson(await _call('counter_session_open_v1', {
-        'p_workspace_id': workspaceId,
-        'p_request_id': requestId,
-        'p_till_id': tillId,
-        'p_float_minor': floatMinor,
-        'p_denominations': denominations?.toJson(),
-      }));
+  Future<DrawerOpened> openSession(String workspaceId, {required String requestId, required String tillId, required int floatMinor, Denominations? denominations}) async {
+    final running = await release?.call() ?? '';
+    return DrawerOpened.fromJson(await _call('counter_session_open_v1', {
+      'p_workspace_id': workspaceId,
+      'p_request_id': requestId,
+      'p_till_id': tillId,
+      'p_float_minor': floatMinor,
+      'p_denominations': denominations?.toJson(),
+      if (running.isNotEmpty) 'p_release': running,
+    }));
+  }
 
   @override
   Future<List<CashReason>> cashReasons(String workspaceId) async {
