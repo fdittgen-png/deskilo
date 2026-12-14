@@ -1345,7 +1345,7 @@ Decide, per ogni tipo di atto, se una persona deve prima confermarlo e chi.
 
 **Da sapere**
 
-- Una regola copre atti come pagamenti, spese, servizi, mezze giornate extra, eliminazioni di prenotazioni, prenotazioni, cambi di ruolo, nuovi membri, fatture, rimborsi e modifiche di abbonamento.
+- Una regola copre atti come pagamenti, spese, servizi, mezze giornate extra, eliminazioni di prenotazioni, prenotazioni, check-in in ritardo a un corso, cambi di ruolo, nuovi membri, fatture, rimborsi e modifiche di abbonamento.
 - Ogni decisione è un evento: chi ha deciso, quando e su che cosa. Nulla viene convalidato in silenzio.
 - Il banner in alto vale per ogni regola: **Nessuno convalida il proprio**.
 - Serve il permesso di configurare le regole di convalida; i proprietari ce l'hanno sempre.
@@ -5007,6 +5007,7 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - Il personale registra da 30 minuti prima dell'inizio per impostazione predefinita (impostazione **Lezioni: apertura delle presenze (minuti prima)**); una persona si registra dall'app da 15 minuti prima fino alla fine (**Lezioni: registrazione autonoma (minuti prima)**, 0 la disattiva), mai su un posto che il personale ha segnato come assente.
 - Accanto all'ora di arrivo, l'elenco dice come è stata registrata la persona quando non è stato il personale: **Registrato dall'app** per chi si è registrato da sé, **Registrato all'ingresso** per un badge al tablet dell'ingresso.
 - Le presenze si chiudono 30 minuti dopo la fine per impostazione predefinita (impostazione **Lezioni: chiusura delle presenze (minuti dopo)**): dopo non si registra né si segna più nessuno, e chi non è venuto conta allora come assente secondo la regola delle assenze dell'attività.
+- Dopo la chiusura, una persona segnata come assente che invece era presente può ancora contare: tocchi **Segnala un check-in in ritardo** sulla sua riga. È una richiesta che decidono i validatori (regola di validazione **Check-in in ritardo a un corso**); la riga resta **Non è venuto** finché non viene accettata. Accettata, la persona conta come registrata e ciò che il suo posto ha consumato torna una volta; rifiutata, nulla cambia. Un posto viene esaminato una sola volta, e non c'è un termine per chiederlo.
 - La parola per le persone segue il tipo di attività (partecipanti, oppure clienti per uno studio o un salone) e può essere rinominata in **Terminologia**.
 
 <!-- anchor: user.workspace.settings.privacy-records -->

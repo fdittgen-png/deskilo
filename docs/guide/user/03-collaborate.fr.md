@@ -171,7 +171,7 @@ Vous décidez, pour chaque type d'acte, si une personne doit d'abord le confirme
 
 **Bon à savoir**
 
-- Une règle couvre des actes comme les paiements, les dépenses, les services, les demi-journées supplémentaires, les suppressions de réservation, les réservations, les changements de rôle, les nouveaux membres, les factures, les remboursements et les changements d'abonnement.
+- Une règle couvre des actes comme les paiements, les dépenses, les services, les demi-journées supplémentaires, les suppressions de réservation, les réservations, les pointages tardifs à un cours, les changements de rôle, les nouveaux membres, les factures, les remboursements et les changements d'abonnement.
 - Chaque décision est un événement : qui a décidé, quand, et sur quoi. Rien n'est validé en silence.
 - La bannière du haut s'applique à toutes les règles : **Personne ne valide le sien**.
 - Vous avez besoin de la permission de configurer les règles de validation ; les propriétaires l'ont toujours.

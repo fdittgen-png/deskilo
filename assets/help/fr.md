@@ -1290,7 +1290,7 @@ Vous décidez, pour chaque type d'acte, si une personne doit d'abord le confirme
 
 **Bon à savoir**
 
-- Une règle couvre des actes comme les paiements, les dépenses, les services, les demi-journées supplémentaires, les suppressions de réservation, les réservations, les changements de rôle, les nouveaux membres, les factures, les remboursements et les changements d'abonnement.
+- Une règle couvre des actes comme les paiements, les dépenses, les services, les demi-journées supplémentaires, les suppressions de réservation, les réservations, les pointages tardifs à un cours, les changements de rôle, les nouveaux membres, les factures, les remboursements et les changements d'abonnement.
 - Chaque décision est un événement : qui a décidé, quand, et sur quoi. Rien n'est validé en silence.
 - La bannière du haut s'applique à toutes les règles : **Personne ne valide le sien**.
 - Vous avez besoin de la permission de configurer les règles de validation ; les propriétaires l'ont toujours.
@@ -4762,6 +4762,7 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 - L'équipe pointe à partir de 30 minutes avant le début par défaut (réglage **Cours : ouverture du pointage (minutes avant)**) ; une personne se pointe depuis l'app à partir de 15 minutes avant et jusqu'à la fin (**Cours : pointage par la personne (minutes avant)**, 0 le désactive), jamais sur une place que l'équipe a marquée comme absente.
 - À côté de l'heure d'arrivée, la feuille de présence dit comment la personne a été pointée quand ce n'est pas par l'équipe : **Pointé depuis l'app** pour une personne qui s'est pointée elle-même, **Pointé à l'accueil** pour un badge présenté à la tablette de l'entrée.
 - Les présences closent 30 minutes après la fin par défaut (réglage **Cours : clôture des présences (minutes après)**) : plus personne n'est pointé ni marqué ensuite, et qui n'est pas venu compte alors comme absent selon la règle d'absence de l'entreprise.
+- Après la clôture, une personne marquée absente qui était bien là peut encore compter : touchez **Signaler un pointage tardif** sur sa ligne. C'est une demande que les validateurs décident (règle de validation **Pointage tardif à un cours**) ; la ligne reste **N'est pas venu** tant qu'elle n'est pas acceptée. Acceptée, la personne compte comme pointée et ce que sa place a consommé revient une fois ; refusée, rien ne change. Une place est examinée une seule fois, et la demande n'a pas de délai.
 - Le mot pour les personnes suit le type d'entreprise (participants, ou clients pour un cabinet ou un salon) et peut être renommé dans **Vocabulaire**.
 
 ### Registres de confidentialité
@@ -9553,7 +9554,7 @@ Vous voulez choisir, acte par acte, si une seconde personne doit donner son acco
 | Groupe | Domaines, en mots simples | Pendant l’attente |
 |---|---|---|
 | **Argent** | Un paiement, une dépense, un service, une facture rapprochée de son paiement, une facture émise ou annulée, un remboursement, une passation en perte, un accord de prix, une dépense partagée, une dépense programmée, un changement de conditions de paiement, un départ anticipé, un relevé d’usage supprimé | Le montant ne compte sur le relevé de personne. |
-| **Réservations** | Les **Demi-journées supplémentaires** qu’un membre demande, les **Réservations d'espaces entiers**, une réservation faite pour un membre par un administrateur, une **Suppression de réservation** | La place reste telle qu’elle était. |
+| **Réservations** | Les **Demi-journées supplémentaires** qu’un membre demande, les **Réservations d'espaces entiers**, une réservation faite pour un membre par un administrateur, une **Suppression de réservation**, un **Pointage tardif à un cours** après la clôture des présences | La place reste telle qu’elle était. |
 | **Personnes et rôles** | **Nouveau membre**, un changement de rôle, un changement de statut, un changement d’abonnement, un changement de la matrice des permissions | La personne garde l’accès qu’elle a actuellement. |
 
 Chaque domaine démarre sur **Hérite de la règle par défaut** : une validation par n’importe quel administrateur ou propriétaire. **Règle par défaut** est la règle dont héritent toutes les autres. Un domaine que vous ouvrez et enregistrez devient **Personnalisée**.

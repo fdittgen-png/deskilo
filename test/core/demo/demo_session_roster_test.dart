@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3635 -- the Demo's reference business has a class under way today whose roster holds one person checked in, one
-// marked as not come and one still booked; the instructor's day lists it, and "All" adds the other practitioner's.
+// marked as not come and one still booked; the instructor's day lists it, and "All" adds the other practitioner's,
+// among them a class whose attendance is closed with a no-show whose late check-in can be reported.
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_roster.dart';
 import 'package:deskilo/features/sessions/domain/session_roster.dart';
@@ -47,5 +48,19 @@ void main() {
           .checkedInAt,
       isNotNull,
     );
+  });
+
+  test('All adds a closed class with a no-show to report late', () async {
+    final seed = demoSessionRosters(now);
+    final roster = InMemorySessionRoster(sessions: seed.sessions, mine: seed.mine, now: () => now);
+    final all = await roster.day('ws-1', from: DateTime(2026, 12, 4), to: DateTime(2026, 12, 5), mine: false);
+    final closed = all.singleWhere((s) => s.state == RosterSessionState.completed);
+    final places = (await roster.roster('ws-1', closed.id)).places;
+    final late = await roster.reportLateCheckIn(
+      'ws-1',
+      requestId: 'demo-late',
+      bookingId: places.firstWhere((p) => p.state == RosterPlaceState.noShow).bookingId,
+    );
+    expect(late.pending, isTrue);
   });
 }

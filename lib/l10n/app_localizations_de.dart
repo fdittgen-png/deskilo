@@ -13144,6 +13144,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine von Ihnen gebuchte Einheit wurde abgesagt';
 
   @override
+  String eventSessionLateCheckInLine(String actor, String service) {
+    return '$actor meldet ein verspätetes Einchecken in $service';
+  }
+
+  @override
   String get eventSessionMoved =>
       'Eine von Ihnen gebuchte Einheit wurde verlegt: Ihr Platz bleibt Ihnen';
 
@@ -13328,6 +13333,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Einheit abgesagt';
+
+  @override
+  String get eventTypeSessionLateCheckIn =>
+      'Verspätetes Einchecken in einen Kurs';
 
   @override
   String get eventTypeSessionMoved => 'Einheit verlegt';
@@ -35179,6 +35188,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Person hat in dieser Sitzung keinen gebuchten Platz.';
 
   @override
+  String get refusalSessionRosterNotClosed =>
+      'Die Anwesenheit dieses Kurses ist noch offen: Checken Sie die Person stattdessen ein.';
+
+  @override
   String get refusalSessionRosterNotFromMe =>
       'Das Einchecken über die App ist für diese Sitzung nicht geöffnet.';
 
@@ -35187,8 +35200,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Platz ist nicht reserviert, deshalb kann niemand darauf einchecken.';
 
   @override
+  String get refusalSessionRosterNotNoShow =>
+      'Nur eine als nicht erschienen markierte Person kann als verspätet eingecheckt gemeldet werden.';
+
+  @override
   String get refusalSessionRosterRefused =>
       'Die Teilnehmerliste hat das abgelehnt. Es wurde nichts geändert.';
+
+  @override
+  String get refusalSessionRosterReviewed =>
+      'Dieses verspätete Einchecken wurde bereits geprüft.';
 
   @override
   String get refusalSessionRosterSpan =>
@@ -39398,6 +39419,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das hat nicht funktioniert. Es wurde nichts geändert.';
 
   @override
+  String sessionRosterLateSent(String person) {
+    return 'Zur Prüfung gesendet: das verspätete Einchecken von $person. Bis zur Annahme ändert sich nichts.';
+  }
+
+  @override
   String get sessionRosterLost =>
       'Die Antwort ist nicht angekommen. Erneut senden ist sicher: niemand wird doppelt eingecheckt.';
 
@@ -39424,6 +39450,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionRosterPreviousDay => 'Vorheriger Tag';
+
+  @override
+  String get sessionRosterReportLate => 'Verspätetes Einchecken melden';
 
   @override
   String get sessionRosterSendAgain => 'Erneut senden';
