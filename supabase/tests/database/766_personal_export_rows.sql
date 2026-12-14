@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4352 (migration 1173): the tables a person's data export reads whole are rows of personal_export_tables. The export
+-- #4352 (migration 1180): the tables a person's data export reads whole are rows of personal_export_tables. The export
 -- answers what the function before the rows answered, key for key and row for row, for a person with data in several of
 -- those tables in two businesses and for another person beside them: pg_temp.export_before is that function's body as
 -- it stood (1081 as patched by 1159 and 1166), compared array elements in any order. A person's export carries their own
