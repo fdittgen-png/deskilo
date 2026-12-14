@@ -2,7 +2,7 @@
 //
 // #3630, #3632, #3633 -- the Demo's sessions: the reference business's rooms and practitioners (a service is offered as a
 // session when the money fake's service says so), its bookings, one book per business on the Demo's clock, and the
-// passes and memberships it sells, and what a person holds of them.
+// passes and memberships it sells, and what a person holds of them. #4352: how its practitioners work for it.
 //
 // #3631 (studio S2) -- its timetable, in memory: the sessions are made from the business's day in its zone, starting
 // from the Demo's own timetable, Yoga twice a week.
@@ -33,7 +33,6 @@ List<Override> demoSessionOverrides(
   DemoMoney Function(Ref ref) money,
   String? Function(Ref ref) zone,
 ) => [
-  // #4352 -- how the practitioners work for the business; the practitioner's save keeps its changes there
   practitionerEngagementReaderProvider.overrideWith(
     (ref) => InMemoryPractitionerEngagements(engagements: demoPractitionerEngagements),
   ),

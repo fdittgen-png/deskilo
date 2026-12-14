@@ -6,8 +6,7 @@
 // Brighton's (demo_studio_seed.dart): Studio A, Dalia, and five classes a week, 52 places, with one Friday moved to the
 // Saturday.
 import 'dart:convert' show jsonEncode;
-// #4352 -- and how its practitioners work for it: Dalia is an employee (the member she is), Emil an independent contractor
-// (the supplier his own studio is).
+
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 
 import '../../../features/sessions/providers/session_providers.dart';
@@ -20,6 +19,8 @@ import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_names.dart';
 import '../demo_space_ids.dart';
 import 'demo_space_seed.dart' show DemoSpace;
+
+part 'demo_engagement_seed.dart'; // #4352 -- how Studio Brighton's practitioners work for it
 
 /// The Demo roster's class started this long ago; its first person arrived this much before it.
 const _rosterUnderWay = Duration(minutes: 30);
@@ -97,41 +98,6 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
       displayName: 'Emil Brandt',
       serviceIds: {demoStudioPilatesMatId},
       hours: [(weekday: DateTime.thursday, startMinute: 18 * 60, endMinute: 21 * 60)],
-    ),
-  ],
-};
-
-/// #4352 -- the member Dalia is in Studio Brighton, whom her engagement as an employee names.
-const demoStudioDaliaMemberId = 'brighton-teacher-dalia';
-
-/// #4352 -- the supplier Emil's own studio is, whom his engagement as an independent contractor names.
-const demoStudioEmilSupplier = Supplier(
-  id: 'demo-studio-supplier-emil',
-  number: '1',
-  name: 'Emil Brandt Pilates',
-  contact: 'Emil Brandt',
-  city: 'Hove',
-);
-
-/// #4352 -- how Studio Brighton's practitioners work for it: Dalia an employee since January, Emil an independent contractor
-/// since March. Nothing here bills or pays anyone.
-final demoPractitionerEngagements = <String, List<PractitionerEngagement>>{
-  demoStudioSpaceId: [
-    PractitionerEngagement(
-      id: 'demo-studio-engagement-dalia',
-      practitionerId: 'demo-studio-dalia',
-      kind: EngagementKind.employee,
-      validFrom: DateTime(2026),
-      memberId: demoStudioDaliaMemberId,
-      employed: true,
-    ),
-    PractitionerEngagement(
-      id: 'demo-studio-engagement-emil',
-      practitionerId: 'demo-studio-emil',
-      kind: EngagementKind.contractor,
-      validFrom: DateTime(2026, 3),
-      supplierId: demoStudioEmilSupplier.id,
-      supplierName: demoStudioEmilSupplier.name,
     ),
   ],
 };
