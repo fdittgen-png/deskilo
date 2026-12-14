@@ -4,11 +4,11 @@
 // #3636 the dates of its timetable somebody booked, #3641 what a business has set up of its sessions, and #4352 whom
 // Studio Brighton's engagements name -- Dalia the member she is (an employee), Emil the supplier his own studio is (an
 // independent contractor). And the seed's times and counts: when its roster's classes began and how many next free
-// times a refusal names. And, in the sessions' own type, the one date of Studio Brighton's timetable that moves.
+// times a refusal names; where the reference business's classes are held, its booking deadlines and how a refusal is
+// raised.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/sessions/domain/session_change_set.dart' show DateChange, DateMoved;
-import '../data/demo_money.dart' show demoStudioYogaFlowId;
 import 'demo_session_seed.dart'
     show demoSessionPractitioners, demoSessionProducts, demoSessionRooms, demoSessionTimetable;
 
@@ -52,19 +52,25 @@ const demoRosterArrivedEarly = Duration(minutes: 5);
 const demoRosterClosedAgo = Duration(hours: 3);
 
 /// The Friday of the week after [today]'s, whose Yoga Flow class Studio Brighton moves to the Saturday morning.
-DateTime _studioMovedFriday(DateTime today) =>
+DateTime demoStudioMovedFriday(DateTime today) =>
     DateTime(today.year, today.month, today.day - today.weekday + DateTime.friday + DateTime.daysPerWeek);
-
-/// What becomes of single dates of the Demo's timetable, by entry: Studio Brighton's Friday class of next week runs on the
-/// Saturday at 10:00.
-Map<String, Map<DateTime, DateChange>> demoSessionDateChanges(DateTime today) {
-  final friday = _studioMovedFriday(today);
-  return {
-    'demo-studio-$demoStudioYogaFlowId-${DateTime.friday}': {
-      friday: DateMoved(date: DateTime(friday.year, friday.month, friday.day + 1), startMinute: 10 * 60),
-    },
-  };
-}
 
 /// How many next free times a refusal names (as 1176's session_next_free_times is asked for).
 const demoNextFreeCount = 5;
+
+/// The room a Demo class is held in and the teacher who gives it.
+typedef DemoClassWhere = ({String room, String practitionerId});
+
+const DemoClassWhere demoLumiereClass = (room: 'Studio Lumière', practitionerId: 'demo-practitioner-ines');
+const DemoClassWhere demoCabineClass = (room: 'Cabine 2', practitionerId: 'demo-practitioner-tom');
+
+/// Hours before a class its booking is cancelled in time (the default of `sessions.cancel_deadline_hours`).
+const demoSessionCancelHours = 12;
+
+/// #3634 -- minutes before a class a person may check in from the app (the default of
+/// `sessions.self_check_in_minutes`, 1097).
+const demoSelfCheckInMinutes = 15;
+
+/// #3637 -- a refusal of the Demo's sessions as the server raises it: [code] and its JSON [details].
+PostgrestException demoSessionRefusal(String code, String details) =>
+    PostgrestException(message: 'refused', code: code, details: details);

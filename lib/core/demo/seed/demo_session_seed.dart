@@ -12,7 +12,7 @@ import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../../text/collation.dart';
 import '../data/demo_money.dart';
-import '../data/demo_sessions.dart' show DemoSessionBooking, demoSessionRefusal;
+import '../data/demo_sessions.dart' show DemoSessionBooking;
 import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_names.dart';
 import '../demo_space_ids.dart';
@@ -20,7 +20,7 @@ import 'demo_appointment_deposits.dart';
 import 'demo_session_facts.dart';
 import 'demo_space_seed.dart' show DemoSpace;
 
-export 'demo_session_facts.dart'; // the booked and moved dates, the setup evidence and whom the engagements name
+export 'demo_session_facts.dart'; // the booked dates, the setup evidence and whom the engagements name
 
 /// The rooms of the reference business.
 const demoSessionRooms = <String, List<SessionRoom>>{

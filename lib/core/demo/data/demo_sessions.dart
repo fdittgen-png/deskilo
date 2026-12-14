@@ -121,18 +121,15 @@ List<Override> demoSessionOverrides(
   }),
 ];
 
-/// The room a Demo class is held in and the teacher who gives it.
-typedef _Where = ({String room, String practitionerId});
-
-const _Where _lumiere = (room: 'Studio Lumière', practitionerId: 'demo-practitioner-ines');
-const _Where _cabine = (room: 'Cabine 2', practitionerId: 'demo-practitioner-tom');
-
-/// Hours before a class its booking is cancelled in time (the default of `sessions.cancel_deadline_hours`).
-const _cancelHours = 12;
-
-/// #3634 -- minutes before a class a person may check in from the app (the default of
-/// `sessions.self_check_in_minutes`, 1097).
-const _selfCheckInMinutes = 15;
+/// What becomes of single dates of the timetable, by entry: Studio Brighton's Friday class of next week runs Saturday 10:00.
+Map<String, Map<DateTime, DateChange>> demoSessionDateChanges(DateTime today) {
+  final friday = demoStudioMovedFriday(today);
+  return {
+    'demo-studio-$demoStudioYogaFlowId-${DateTime.friday}': {
+      friday: DateMoved(date: DateTime(friday.year, friday.month, friday.day + 1), startMinute: 10 * 60),
+    },
+  };
+}
 
 class DemoSessionBooking implements SessionBookingPort {
   DemoSessionBooking(DateTime Function() now) : _now = now {
@@ -146,7 +143,7 @@ class DemoSessionBooking implements SessionBookingPort {
         'Yoga flow',
         at(d, 9),
         (capacity: 12, taken: 4 + d % 5, waiting: 0),
-        at: _lumiere,
+        at: demoLumiereClass,
         level: 'All levels',
       );
       _session(
@@ -154,7 +151,7 @@ class DemoSessionBooking implements SessionBookingPort {
         'Pilates',
         at(d, 18),
         (capacity: 6, taken: 6, waiting: d % 3),
-        at: _cabine,
+        at: demoCabineClass,
         level: 'Intermediate',
       );
       if (d.isEven) {
@@ -163,7 +160,7 @@ class DemoSessionBooking implements SessionBookingPort {
           'Barre',
           at(d, 12, 30),
           (capacity: 8, taken: 2, waiting: 0),
-          at: _lumiere,
+          at: demoLumiereClass,
           level: 'Beginner',
         );
       }
@@ -182,7 +179,7 @@ class DemoSessionBooking implements SessionBookingPort {
     String name,
     DateTime start,
     ({int capacity, int taken, int waiting}) seats, {
-    _Where at = (room: '', practitionerId: ''),
+    DemoClassWhere at = (room: '', practitionerId: ''),
     String level = '',
   }) {
     put(
@@ -236,7 +233,7 @@ class DemoSessionBooking implements SessionBookingPort {
         cancelDeadline:
             deadline ??
             _of('demo-session-$session').startsAt
-                .subtract(const Duration(hours: _cancelHours)),
+                .subtract(const Duration(hours: demoSessionCancelHours)),
         cancelledLate: late,
       ),
     ));
@@ -294,7 +291,7 @@ class DemoSessionBooking implements SessionBookingPort {
               memberId: memberId,
               canCheckIn:
                   (b.booking.state == SessionBookingState.booked || b.booking.state == SessionBookingState.held) &&
-                  !now.isBefore(s.startsAt.subtract(const Duration(minutes: _selfCheckInMinutes))) &&
+                  !now.isBefore(s.startsAt.subtract(const Duration(minutes: demoSelfCheckInMinutes))) &&
                   now.isBefore(s.endsAt),
               waitingPosition: b.booking.waitingPosition,
               offeredUntil: b.booking.offeredUntil,
@@ -360,7 +357,7 @@ class DemoSessionBooking implements SessionBookingPort {
       sessionId: sessionId,
       state: full ? SessionBookingState.waiting : SessionBookingState.booked,
       waitingPosition: full ? s.waiting + 1 : null,
-      cancelDeadline: s.startsAt.subtract(const Duration(hours: _cancelHours)),
+      cancelDeadline: s.startsAt.subtract(const Duration(hours: demoSessionCancelHours)),
     );
     _bookings.add((memberId: memberId, booking: booking));
     put(
@@ -432,7 +429,7 @@ class DemoSessionBooking implements SessionBookingPort {
     final (:booking, :memberId) = _bookings[i];
     final s = _of(booking.sessionId);
     final now = _now();
-    if (now.isBefore(s.startsAt.subtract(const Duration(minutes: _selfCheckInMinutes)))) {
+    if (now.isBefore(s.startsAt.subtract(const Duration(minutes: demoSelfCheckInMinutes)))) {
       throw _refused(DkCode.dko14, SessionRosterRefusal.tooEarly.wire);
     }
     if (!now.isBefore(s.endsAt)) throw _refused(DkCode.dko14, SessionRosterRefusal.closed.wire);
@@ -459,10 +456,6 @@ class DemoSessionBooking implements SessionBookingPort {
   static PostgrestException _refused(String code, String reason) =>
       PostgrestException(message: 'refused', code: code, details: '{"reason": "$reason"}');
 }
-
-/// #3637 -- a refusal of the Demo's sessions as the server raises it: [code] and its JSON [details].
-PostgrestException demoSessionRefusal(String code, String details) =>
-    PostgrestException(message: 'refused', code: code, details: details);
 
 final _books = Expando<DemoSessionBooking>('demo session bookings');
 
