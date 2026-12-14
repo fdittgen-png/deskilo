@@ -10,6 +10,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_spacing.dart';
+import 'bar_title.dart';
 import 'page_back_button.dart';
 import 'page_title.dart';
 
@@ -22,20 +23,37 @@ PreferredSizeWidget pageBar(
   List<Widget> actions = const [],
   PreferredSizeWidget? bottom,
   bool impliesBack = true,
+}) => titledPageBar(
+  context,
+  title: BarTitle(title),
+  leading: leading,
+  actions: actions,
+  bottom: bottom,
+  impliesBack: impliesBack,
+);
+
+/// [pageBar] for a [title] that says more than its words: what it shows when they do not fit (a record's number).
+PreferredSizeWidget titledPageBar(
+  BuildContext context, {
+  required BarTitle title,
+  Widget? leading,
+  List<Widget> actions = const [],
+  PreferredSizeWidget? bottom,
+  bool impliesBack = true,
 }) {
   final impliedBack =
       impliesBack &&
       leading == null &&
       (ModalRoute.of(context)?.impliesAppBarDismissal ?? false);
   final nothingToShow =
-      PageTitle.repeatsPlace(context, title) &&
+      PageTitle.repeatsPlace(context, title.text) &&
       leading == null &&
       actions.isEmpty &&
       bottom == null &&
       !impliedBack;
-  if (nothingToShow) return QuietPageBar(title: title);
+  if (nothingToShow) return QuietPageBar(title: title.text);
   return AppBar(
-    title: PageTitle(title),
+    title: PageTitle(title.text, whenCut: title.whenCut),
     // #4618 -- a page reached by a link has a way back where nothing implies one
     leading: leading ?? (impliesBack ? PageBackButton.fallback(context) : null),
     // #4795 -- a page standing beside its list has its own close, never a back arrow

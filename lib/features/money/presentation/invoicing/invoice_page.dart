@@ -20,9 +20,10 @@ import '../../../../core/shortcuts/shortcut_scope.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/kit/bar_title.dart';
 import '../../../../core/ui/kit/kit_card.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/kit/story.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -65,8 +66,8 @@ Future<void> openInvoicePage(BuildContext context, String invoiceId) =>
 
 /// #4094 -- the bar's title: the words and the number, or the number alone
 /// when the bar has not the width for both.
-Widget _numberTitle(AppLocalizations l, Invoice invoice) =>
-    PageTitle(l.invoicePageTitle(invoice.number), whenCut: invoice.number);
+BarTitle _numberTitle(AppLocalizations l, Invoice invoice) =>
+    BarTitle(l.invoicePageTitle(invoice.number), whenCut: invoice.number);
 
 class InvoicePage extends ConsumerWidget {
   const InvoicePage({super.key, required this.invoiceId, this.onClose});
@@ -79,9 +80,12 @@ class InvoicePage extends ConsumerWidget {
   /// The page before its invoice is read, or once it cannot be: a way out.
   Widget _waiting(BuildContext context, {required bool unreadable}) => Scaffold(
     key: ValueKey('invoice-page-$invoiceId'),
-    appBar: AppBar(
-      automaticallyImplyLeading: false,
+    // no invoice to name yet: the place, and the page's own close
+    appBar: pageBar(
+      context,
+      title: context.l10n.featureInvoicing,
       actions: [_closeButton(context)],
+      impliesBack: false,
     ),
     body: unreadable
         ? Center(
@@ -160,23 +164,31 @@ class InvoicePage extends ConsumerWidget {
     final rules = ref.watch(dunningRulesProvider).value;
     if (rules == null) return readsStandIn(ref, [dunningRulesProvider])!;
     final mode = rules.automatic ? ReminderMode.automatic : ReminderMode.byHand;
+    final menu = InvoiceMoreMenu(
+      invoice: invoice,
+      receivable: r,
+      awaitsReplacement:
+          lifecycle == InvoiceLifecycle.erroneous && replacement == null,
+    );
     return ShortcutScope(
       handlers: _keys(context, ref, invoice),
       child: Scaffold(
       key: ValueKey('invoice-page-$invoiceId'),
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        automaticallyImplyLeading: onClose == null,
-        title: _numberTitle(l, invoice),
-        actions: [
-          InvoiceMoreMenu(
-            invoice: invoice,
-            receivable: r,
-            awaitsReplacement:
-                lifecycle == InvoiceLifecycle.erroneous && replacement == null,
-          ),
-          if (onClose != null) _closeButton(context),
-        ],
-      ),
+      appBar: switch (onClose) {
+        // beside the invoices: the invoice's own header and its close
+        final close? => titledRecordPaneBar(
+          context,
+          title: _numberTitle(l, invoice),
+          onClose: close,
+          closeKey: const ValueKey('invoice-page-close'),
+          actions: [menu],
+        ),
+        null => titledPageBar(
+          context,
+          title: _numberTitle(l, invoice),
+          actions: [menu],
+        ),
+      },
       // While a source the bar reads has failed, the bar would offer an
       // action on a guess: it stays away until the source reads again.
       bottomNavigationBar: r == null || _barSourceFailed(ref)

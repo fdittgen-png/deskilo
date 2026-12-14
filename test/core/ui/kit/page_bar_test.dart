@@ -5,10 +5,12 @@
 // the desk the bar is drawn as before. #4492 — the bar's one main action, the
 // worded More behind which the other actions stand, and the bottom bar's
 // buttons kept to the page's column.
+import 'package:deskilo/core/ui/kit/bar_title.dart';
 import 'package:deskilo/core/ui/kit/bottom_action_bar.dart';
 import 'package:deskilo/core/ui/kit/page_bar.dart';
 import 'package:deskilo/core/ui/kit/page_more_menu.dart';
 import 'package:deskilo/core/ui/kit/page_title.dart';
+import 'package:deskilo/core/ui/kit/record_pane_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -190,5 +192,94 @@ void main() {
     // centred under the column
     final box = tester.getRect(find.byKey(const ValueKey('colours-save')));
     expect(box.center.dx, 600);
+  });
+
+  // A record's bar named by words and its number: the number alone where the
+  // words do not fit, the whole name for a screen reader; never cut.
+  const title = BarTitle('Invoice INV-2026-0001', whenCut: 'INV-2026-0001');
+
+  Future<void> titled(
+    WidgetTester tester,
+    double width,
+    PreferredSizeWidget Function(BuildContext) bar,
+  ) async {
+    tester.view
+      ..physicalSize = Size(width, 800)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) =>
+              Scaffold(appBar: bar(context), body: const Text('body')),
+        ),
+      ),
+    );
+    await tester.pump();
+  }
+
+  testWidgets('a page bar with a number: the whole name where it fits, the '
+      'number alone where it does not', (tester) async {
+    final semantics = tester.ensureSemantics();
+    PreferredSizeWidget bar(BuildContext context) =>
+        titledPageBar(context, title: title);
+    await titled(tester, 1200, bar);
+    expect(find.text(title.text), findsOneWidget);
+    await titled(tester, 120, bar);
+    expect(find.text(title.text), findsNothing);
+    expect(find.text(title.whenCut!), findsOneWidget);
+    expect(find.bySemanticsLabel(title.text), findsOneWidget);
+    semantics.dispose();
+  });
+
+  testWidgets('a page bar with a number tells the desk its whole name', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PageNameScope(
+          path: '/invoices/1',
+          child: Builder(
+            builder: (context) => Scaffold(
+              appBar: titledPageBar(context, title: title),
+              body: const Text('body'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(PageNameScope.nameOf(tester.element(find.text('body'))), title.text);
+  });
+
+  testWidgets('a record pane with a number: its close, and the number alone '
+      'where the words do not fit', (tester) async {
+    var closed = 0;
+    PreferredSizeWidget bar(BuildContext context) => titledRecordPaneBar(
+      context,
+      title: title,
+      onClose: () => closed++,
+      closeKey: const ValueKey('invoice-close'),
+    );
+    await titled(tester, 1200, bar);
+    expect(find.text(title.text), findsOneWidget);
+    await titled(tester, 180, bar);
+    expect(find.text(title.whenCut!), findsOneWidget);
+    expect(find.byType(BackButton), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('invoice-close')));
+    expect(closed, 1);
+  });
+
+  testWidgets('a record pane without a number keeps its words on one line', (
+    tester,
+  ) async {
+    await titled(
+      tester,
+      1200,
+      (context) => recordPaneBar(context, title: 'Supplier'),
+    );
+    final text = tester.widget<Text>(find.text('Supplier'));
+    expect(text.maxLines, 1);
+    expect(text.overflow, TextOverflow.ellipsis);
   });
 }
