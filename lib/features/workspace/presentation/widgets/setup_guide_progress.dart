@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/setup_status.dart';
@@ -58,7 +59,7 @@ class SetupGuideMilestones extends StatelessWidget {
         children: [
           for (final m in status.milestones)
             if (m.applies)
-              Chip(
+              ReadOnlyChip(
                 key: ValueKey('setup-milestone-${m.milestone}'),
                 avatar: Icon(
                   m.reached
@@ -68,13 +69,11 @@ class SetupGuideMilestones extends StatelessWidget {
                       : Icons.radio_button_unchecked,
                   size: 18,
                 ),
-                label: Text(
-                  m.reached
-                      ? '${l10n.setupMilestoneName(m.milestone)} · '
-                            '${l10n.setupStateName('ready')}'
-                      : '${l10n.setupMilestoneName(m.milestone)} · '
-                            '${l10n.setupGuideProgress(m.ready, m.required)}',
-                ),
+                label: m.reached
+                    ? '${l10n.setupMilestoneName(m.milestone)} · '
+                          '${l10n.setupStateName('ready')}'
+                    : '${l10n.setupMilestoneName(m.milestone)} · '
+                          '${l10n.setupGuideProgress(m.ready, m.required)}',
               ),
         ],
       ),

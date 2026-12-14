@@ -387,7 +387,7 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 
 1. Tocchi il pulsante ☰ in alto a sinistra. Il menu si apre con il nome del suo spazio, **Torna a Io** e le destinazioni di ogni giorno: **Prenota**, **Calendario**, **Membri**, **Le mie finanze**.
 2. Tocchi una destinazione per aprirla. Un numero blu accanto indica ciò che vi attende.
-3. Apra **Reportistica**, **Membri e accesso**, **Vendite e incassi**, **Cassa e contabilità** o **Configurare lo spazio** per vedere gli strumenti di amministrazione che il suo ruolo consente. Un gruppo con molte pagine si apre su **Operazioni**, il lavoro quotidiano; tocchi **Report** o **Configurazione**, sotto, per ciò che si consulta o si configura.
+3. Apra **Reportistica**, **Membri e accesso**, **Vendite e incassi**, **Cassa e contabilità** o **Configurare lo spazio** per vedere gli strumenti di amministrazione che il suo ruolo consente. Un gruppo con molte pagine si apre su **Operazioni**, il lavoro quotidiano; tocchi **Report** o **Configurazione**, sotto, per ciò che si consulta o si configura. Il numero accanto a **Report** o **Configurazione** conta le sue pagine. È aperto un solo gruppo alla volta: aprirne un altro chiude quello aperto, a meno che contenga la pagina sullo schermo.
 4. In fondo, **Biblioteca documenti**, **Privacy e dati** e **Impostazioni** sono sempre a portata di mano.
 5. Tocchi l'avatar in alto a destra, oppure **Torna a Io**, per lasciare lo spazio e tornare a [Io](app:/me).
 

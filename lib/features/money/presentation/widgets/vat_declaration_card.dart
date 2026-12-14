@@ -12,6 +12,7 @@ import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../application/vat_declaration_rows.dart';
 import '../vat_tax_point_labels.dart';
 
@@ -57,14 +58,11 @@ class VatDeclarationCard extends StatelessWidget {
                     .textTheme.titleMedium,
               ),
             ),
-            Chip(
+            ReadOnlyChip(
               key: ValueKey(
                   'vat-decl-status-${declaration.id}'),
-              label: Text(
-                statusLabel,
-              ),
-              visualDensity:
-                  VisualDensity.compact,
+              label: statusLabel,
+              compact: true,
             ),
           ],
         ),

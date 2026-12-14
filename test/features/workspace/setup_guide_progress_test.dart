@@ -9,6 +9,7 @@
 // opens the levels screen; every counter of the plan reads the same with
 // or without them.
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
+import 'package:deskilo/core/ui/kit/read_only_chip.dart';
 import 'package:deskilo/features/workspace/domain/setup_status.dart';
 import 'package:deskilo/features/workspace/presentation/screens/setup_guide_screen.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -216,9 +217,9 @@ void main() {
       for (final key in ['setup-guide-progress', 'setup-guide-optional'])
         tester.getSemantics(find.byKey(ValueKey(key))).label,
       find
-          .byType(Chip)
+          .byType(ReadOnlyChip)
           .evaluate()
-          .map((e) => ((e.widget as Chip).label as Text).data)
+          .map((e) => (e.widget as ReadOnlyChip).label)
           .join(),
     ];
     final semantics = tester.ensureSemantics();

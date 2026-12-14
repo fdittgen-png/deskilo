@@ -6615,6 +6615,7 @@ const List<String> uiKeyPatterns = [
   'drawer-hidden-{}',
   'drawer-house-{}',
   'drawer-layout-{}',
+  'drawer-level-count-{}',
   'drawer-level-{}',
   'drawer-menu-{}',
   'drawer-nav-{}',

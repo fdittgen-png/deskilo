@@ -219,8 +219,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('in a flyout the operations are there at once; reports and '
-      'setup open when asked', (tester) async {
+  testWidgets('in a flyout every level is there at once: reports and setup '
+      'are labels over their pages, as operations is (#4836)', (tester) async {
     final router = await _pump(tester, _rail);
     await _go(tester, router, '/reserve');
     await _railShows(tester, 'rail-group-sales');
@@ -228,17 +228,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(_key('rail-drawer-quotes'), findsOneWidget);
     expect(_key('rail-drawer-billing-customers'), findsOneWidget);
-    expect(_key('rail-drawer-payment-methods'), findsNothing);
-    expect(
-      tester.widget(_key('rail-group-sales-operations')),
-      isNot(isA<SubmenuButton>()),
-      reason: 'a heading over its entries, not a control',
-    );
+    expect(_key('rail-drawer-payment-methods'), findsOneWidget);
     expect(find.text(_en.navLevelOperations), findsOneWidget);
-    for (final level in ['sales-reports', 'sales-setup']) {
-      expect(tester.widget(_key('rail-group-$level')), isA<SubmenuButton>());
+    for (final level in ['sales-operations', 'sales-reports', 'sales-setup']) {
+      expect(
+        tester.widget(_key('rail-group-$level')),
+        isNot(isA<SubmenuButton>()),
+        reason: '$level: a heading over its entries, not a control',
+      );
     }
-    await tester.tap(_key('rail-group-sales-setup'));
+    expect(find.byType(SubmenuButton), findsNothing);
+    await tester.ensureVisible(_key('rail-drawer-payment-methods'));
     await tester.pumpAndSettle();
     await tester.tap(_key('rail-drawer-payment-methods'));
     await tester.pumpAndSettle();
@@ -273,10 +273,6 @@ void main() {
       tester.widget(_key('rail-group-sales-setup')),
       isNot(isA<SubmenuButton>()),
       reason: 'the level of the page on screen is drawn open',
-    );
-    expect(
-      tester.widget(_key('rail-group-sales-reports')),
-      isA<SubmenuButton>(),
     );
     final scheme = Theme.of(tester.element(_key('rail-drawer-payment-methods')))
         .colorScheme;

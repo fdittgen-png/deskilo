@@ -16,6 +16,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/progress_mark.dart';
+import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../reservations/domain/reservation_export.dart';
 import '../../../reservations/providers/reservation_providers.dart';
 import '../../../workspace/domain/workspace_permission.dart';
@@ -303,11 +304,10 @@ class _TraceTile extends StatelessWidget {
     final title = Text(entry.message);
     final subtitle = Row(
       children: [
-        Chip(
-          label: Text(entry.area),
-          labelStyle: theme.textTheme.labelSmall,
-          visualDensity: VisualDensity.compact,
-          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ReadOnlyChip(
+          label: entry.area,
+          look: ChipThemeData(labelStyle: theme.textTheme.labelSmall),
+          compact: true,
         ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(

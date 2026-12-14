@@ -4,8 +4,8 @@
 // at enlarged text: in the drawer of a phone (390) and in the sidebar of a
 // wide window (1440), at a text scale of 1.3, with every group and every
 // second level open, nothing overflows and no heading of a level is cut. A
-// group's own title keeps its one line and its ellipsis, as an entry's
-// label does. A level's heading has no icon, starts where its group's title
+// group's own title is never cut either: it wraps onto a second line
+// (#4836). A level's heading has no icon, starts where its group's title
 // starts, and is drawn smaller and quieter than it. Measured in the app's
 // own font: the test font's letters are squares.
 import 'package:deskilo/app/app.dart';
@@ -65,23 +65,36 @@ Finder _heading(WidgetTester tester, String id) => find
     )
     .first;
 
-/// The headings of second levels that are cut, after every group and level
-/// was opened; at least one level per language is measured.
+/// The headings of modules and second levels that are cut, each measured
+/// while its module is open (one module is open at a time, #4836); at least
+/// one level per language is measured.
 Future<List<String>> _cutHeadings(WidgetTester tester) async {
-  final tree = await menuTreeDrawn(tester);
-  await tester.pumpAndSettle();
-  final levels = [
-    for (final shape in tree.values)
-      if (shape is Map) ...shape.keys.cast<String>(),
+  final groups = [
+    for (final g in tester.widgetList<DrawerGroup>(find.byType(DrawerGroup)))
+      if (g.icon != null && (g.entries.isNotEmpty || g.after.isNotEmpty)) g.id,
   ];
-  expect(levels, hasLength(13), reason: 'every level of the menu is drawn (#3636: the studio has two)');
-  return [
-    for (final id in levels)
-      if (tester
-          .renderObject<RenderParagraph>(_heading(tester, id))
-          .didExceedMaxLines)
-        '$id: ${tester.widget<DrawerGroup>(menuGroup(id)).title}',
-  ];
+  // #4836: a module's title wraps where it does not fit; it is never cut.
+  expect(groups, hasLength(greaterThanOrEqualTo(8)));
+  final cut = <String>[];
+  var levels = 0;
+  for (final id in groups) {
+    await openMenuGroupWhole(tester, id);
+    await tester.pumpAndSettle();
+    final inside = menuLevelsOf(tester, id);
+    levels += inside.length;
+    for (final heading in [id, ...inside]) {
+      final title = tester.renderObject<RenderParagraph>(
+        _heading(tester, heading),
+      );
+      // A module's title wraps (no line limit); a level's keeps one line.
+      final wraps = heading == id;
+      if (title.didExceedMaxLines || (wraps && title.maxLines != null)) {
+        cut.add('$heading: ${tester.widget<DrawerGroup>(menuGroup(heading)).title}');
+      }
+    }
+  }
+  expect(levels, 13, reason: 'every level of the menu is drawn (#3636: the studio has two)');
+  return cut;
 }
 
 void main() {
