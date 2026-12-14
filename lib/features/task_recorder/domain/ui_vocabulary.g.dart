@@ -234,6 +234,7 @@ const Set<String> uiKeys = {
   'auth-join',
   'auth-join-hint',
   'auth-outcome',
+  'auth-password',
   'auth-pending',
   'auth-server',
   'auth-show-password',
