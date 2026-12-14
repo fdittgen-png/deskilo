@@ -125,7 +125,8 @@ void main() {
     await _settle(tester);
     // #3842 — at the desk the order is a row of the table.
     expect(find.byKey(const ValueKey('records-rows')), findsOneWidget);
-    expect(find.text('2026-0001'), findsOneWidget);
+    // #5002 -- a draft shows that it is one; it is numbered when sent
+    expect(find.byKey(const ValueKey('purchase-order-number-2026-0001')), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('purchase-order-new')));
     await _settle(tester);

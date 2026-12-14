@@ -153,7 +153,7 @@ void main() {
       }
       expect(NumberJournal.fromWire('delivery_note_future'), NumberJournal.unknown);
       expect(NumberJournal.fromWire(null), NumberJournal.unknown);
-      expect(NumberSequence.journals, ['invoice', 'credit_note', 'vat_declaration', 'member', 'payment', 'quote', 'order']);
+      expect(NumberSequence.journals, ['invoice', 'credit_note', 'vat_declaration', 'member', 'payment', 'quote', 'order', 'purchase_order']);
     });
 
     test('a series of an unknown kind is named neutrally, on the screen and in a proposal', () {

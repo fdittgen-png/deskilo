@@ -138,7 +138,10 @@ class _OrdersTable extends StatelessWidget {
           flex: 2,
           hideable: false,
           sortKey: (o) => o.reference,
-          cell: (context, o) => Text(purchaseOrderNumberText(context.l10n, o)),
+          cell: (context, o) => Text(
+            purchaseOrderNumberText(context.l10n, o),
+            key: ValueKey('purchase-order-number-${o.reference}'),
+          ),
         ),
         RecordColumn(
           id: 'supplier',
