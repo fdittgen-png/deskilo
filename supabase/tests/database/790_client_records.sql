@@ -7,7 +7,7 @@
 -- consent is versioned and withdrawn by a new version; a request id answers once. No table is read or written directly.
 -- Rolled back.
 begin;
-select plan(46);
+select plan(47);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00041820' || lpad(n::text, 4, '0'))::uuid;
@@ -172,7 +172,10 @@ select is(pg_temp.run_as(3, pg_temp.note_sql(931, 801, 861, 0, 'operational', 'U
           'ERR DKN01 this page is closed to you', 'Ugo, who cannot reach Carla''s record, adds no operational note to it');
 select is(pg_temp.run_as(2, pg_temp.note_sql(932, 802, 862, 0, 'sensitive', 'Pia''s line')),
           'ERR DKN01 this page is closed to you', 'Pia, without sensitive access to Carla, adds no sensitive note');
-select is((select count(*)::int from public.client_record_note_revisions where note_id in (pg_temp.u(861), pg_temp.u(862))), 0,
+select is(pg_temp.run_as(2, pg_temp.note_sql(935, 802, 863, 0, 'operational', 'Pia''s ordinary line')),
+          'ERR DKN01 this page is closed to you', 'nor an operational note in Carla''s sensitive record');
+select is((select count(*)::int from public.client_record_note_revisions
+            where note_id in (pg_temp.u(861), pg_temp.u(862), pg_temp.u(863))), 0,
           'and nothing is stored');
 select is(pg_temp.f(pg_temp.run_as(2, pg_temp.note_sql(933, 801, 851, 1, 'operational', 'Prefers afternoons')), 'revision'),
           '2', 'Pia corrects the note over the revision she read');

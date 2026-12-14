@@ -592,10 +592,13 @@ begin
     select * into v_last from public.client_record_note_revisions n
      where n.note_id = p_note_id order by n.revision desc limit 1;
   end if;
-  -- the record itself at the note's category, as a new note would be written; a sensitive note in a sensitive record
-  -- by the administrator, an assignment or the record's author. A correction also needs the note's own reach.
+  -- the record itself at its own category (a sensitive record: the administrator, an assignment or the record's
+  -- author), then at the note's category; an operational note in a sensitive record is written only by whoever reaches
+  -- the sensitive record. A correction also needs the note's own reach.
   if v_r.id is null or p_note_id is null or (v_last.id is not null and v_last.record_id <> v_r.id)
      or p_category is null or p_category not in ('operational', 'sensitive')
+     or public.client_record_access(p_workspace_id, v_r.member_id, v_r.category,
+                                    case when v_r.category = 'sensitive' then v_r.author_member_id end) is null
      or public.client_record_access(p_workspace_id, v_r.member_id, p_category,
                                     case when p_category = 'sensitive' then v_r.author_member_id end) is null
      or (v_last.id is not null
