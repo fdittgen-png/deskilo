@@ -3,7 +3,8 @@
 // #4906 -- the relay on a loopback, without a board: a fake cable carries the board's frames, fake sockets stand for the
 // installation. A stream to the installation on 443 is accepted, then carried both ways, its bytes untouched; any other
 // host or port is refused; one socket per stream however opens race; at most two streams; data before `accepted` refused;
-// a stream the installation does not keep up with is closed; bytes without a delimiter and a flood of frames stay bounded.
+// a stream the installation does not keep up with is closed; bytes without a delimiter and a flood of frames stay bounded;
+// a board that answers without the link (its log, another version, a hello naming nobody) is said to predate it.
 // Every wait is bounded: a test fails, never hangs.
 import 'dart:async';
 import 'dart:convert';
@@ -346,4 +347,72 @@ void main() {
       expect(rig.relay.openStreams, 0);
     },
   );
+
+  group('a board whose firmware predates the link', () {
+    Future<int> said(_Rig rig, Future<void> Function() act) async {
+      var n = 0;
+      rig.relay.outdated.listen((_) => n++);
+      await act();
+      await pumpEventQueue();
+      return n;
+    }
+
+    test('its log, with no frame past the bound, is said once', () async {
+      rig = _Rig();
+      final log = utf8.encode('I (312) boot: ESP-IDF v5.3 2nd stage bootloader\r\n' * 100);
+      expect(log.length, greaterThan(UsbLinkRelay.maxUnframed));
+      expect(await said(rig, () async {
+        rig.cable.add(log);
+        rig.cable.add(log);
+      }), 1);
+    });
+
+    test('a hello naming no board is said', () async {
+      rig = _Rig();
+      expect(await said(rig, () => rig.send(0, UsbLinkKind.hello, utf8.encode('not json'))), 1);
+    });
+
+    test('a whole frame of another version of the link is said', () async {
+      rig = _Rig();
+      expect(await said(rig, () async => rig.cable.add(_otherVersionHello())), 1);
+    });
+
+    test('a board that names itself is not, however much it logs before', () async {
+      rig = _Rig();
+      expect(await said(rig, () async {
+        // a log line, ended by a delimiter as the board ends it before its first frame
+        rig.cable.add([...utf8.encode('I (12) boot: short\r\n'), 0]);
+        await rig.send(0, UsbLinkKind.hello, utf8.encode('{"id":"a2fa6c72"}'));
+        rig.cable.add(List<int>.filled(UsbLinkRelay.maxUnframed * 2, 0x41));
+      }), 0);
+    });
+  });
+}
+
+/// A well-formed hello of link version 2: CRC-16/CCITT-FALSE over the body, COBS, a closing 0x00.
+List<int> _otherVersionHello() {
+  final body = [2, 0, UsbLinkKind.hello.index, 0, 2, 0x7b, 0x7d];
+  var c = 0xFFFF;
+  for (final b in body) {
+    c ^= b << 8;
+    for (var i = 0; i < 8; i++) {
+      c = (c & 0x8000) != 0 ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF;
+    }
+  }
+  final raw = [...body, c >> 8, c & 0xFF];
+  final out = <int>[0];
+  var at = 0, code = 1;
+  for (final b in raw) {
+    if (b == 0) {
+      out[at] = code;
+      at = out.length;
+      out.add(0);
+      code = 1;
+    } else {
+      out.add(b);
+      code++;
+    }
+  }
+  out[at] = code;
+  return [...out, 0];
 }

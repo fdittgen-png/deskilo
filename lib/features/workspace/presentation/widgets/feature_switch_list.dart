@@ -32,6 +32,8 @@ class FeatureSwitchList extends ConsumerWidget {
       shrinkWrap: true,
       roomyTargets: true,
       showHint: false,
+      // the page's own section heading names these features (#5061)
+      surfaceHeadings: false,
       rows: [for (final f in features) featureManifest[f]!],
       raw: raw,
       country: workspace.countryCode,

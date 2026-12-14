@@ -10763,7 +10763,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'Ce terminal n\'a pas de Wi-Fi : il joint votre entreprise par un ordinateur. Branchez-le sur un ordinateur où DesKilo est ouvert et, sur cet ordinateur, touchez Connecter par cet ordinateur sous Terminaux sur cet ordinateur dans Appareils. Reliez-le ensuite ici comme tout terminal.';
+      'Ce terminal n\'a pas de Wi-Fi : il joint votre entreprise par l\'appareil auquel il est branché. Branchez-le sur un ordinateur, un téléphone ou une tablette où DesKilo est ouvert et, sur cet appareil, touchez Connecter par cet appareil sous Terminaux sur cet appareil dans Appareils. Reliez-le ensuite ici comme tout terminal.';
 
   @override
   String get devicePairingWithdraw => 'Retirer le code';
@@ -10783,11 +10783,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String devicesUsbBoard(String id, String firmware) {
-    return 'Terminal $id, micrologiciel $firmware : connecté par cet ordinateur';
+    return 'Terminal $id, micrologiciel $firmware : connecté par cet appareil';
   }
 
   @override
-  String get devicesUsbConnect => 'Connecter par cet ordinateur';
+  String get devicesUsbConnect => 'Connecter par cet appareil';
 
   @override
   String get devicesUsbFailed =>
@@ -10795,21 +10795,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get devicesUsbHint =>
-      'Un terminal sans Wi-Fi joint votre entreprise par l\'ordinateur auquel il est branché, tant que cette application y reste ouverte.';
+      'Un terminal sans Wi-Fi joint votre entreprise par l\'ordinateur, le téléphone ou la tablette auquel il est branché, tant que cette application y reste ouverte.';
 
   @override
   String get devicesUsbNone =>
-      'Aucun terminal n\'est branché sur cet ordinateur.';
+      'Aucun terminal n\'est branché sur cet appareil.';
+
+  @override
+  String get devicesUsbOutdated =>
+      'Ce terminal répond sans la liaison USB : son micrologiciel est plus ancien que la liaison. Mettez à jour le micrologiciel du terminal, puis connectez-le à nouveau.';
+
+  @override
+  String get devicesUsbRefused =>
+      'Cet appareil n\'a pas été autorisé à utiliser ce port USB. Connectez-vous à nouveau et autorisez-le quand Android le demande.';
 
   @override
   String get devicesUsbStop => 'Arrêter';
 
   @override
-  String get devicesUsbTitle => 'Terminaux sur cet ordinateur';
+  String get devicesUsbTitle => 'Terminaux sur cet appareil';
 
   @override
   String get devicesUsbWaiting =>
-      'Connecté par cet ordinateur. En attente que le terminal dise lequel il est.';
+      'Connecté par cet appareil. En attente que le terminal dise lequel il est.';
 
   @override
   String get diagnosticsErrorsTab => 'Erreurs';
@@ -39780,6 +39788,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'De $min à $max semaines.';
   }
+
+  @override
+  String get settingChoiceStockRepeatedScanAddOne => 'Ajouter un de plus';
+
+  @override
+  String get settingChoiceStockRepeatedScanAskQuantity =>
+      'Demander la quantité';
 
   @override
   String get settingCouldNotSave => 'Le réglage n\'a pas pu être enregistré';

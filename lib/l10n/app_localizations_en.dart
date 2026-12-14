@@ -10646,7 +10646,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'This board has no Wi-Fi: it reaches your business through a computer. Plug it into a computer where DesKilo is open and, on that computer, press Connect through this computer under Boards on this computer in Devices. Then connect it here as any board.';
+      'This board has no Wi-Fi: it reaches your business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, on that device, press Connect through this device under Boards on this device in Devices. Then connect it here as any board.';
 
   @override
   String get devicePairingWithdraw => 'Withdraw the code';
@@ -10666,11 +10666,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String devicesUsbBoard(String id, String firmware) {
-    return 'Board $id, firmware $firmware: connected through this computer';
+    return 'Board $id, firmware $firmware: connected through this device';
   }
 
   @override
-  String get devicesUsbConnect => 'Connect through this computer';
+  String get devicesUsbConnect => 'Connect through this device';
 
   @override
   String get devicesUsbFailed =>
@@ -10678,20 +10678,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicesUsbHint =>
-      'A board without Wi-Fi reaches your business through the computer it is plugged into, while this app stays open on it.';
+      'A board without Wi-Fi reaches your business through the computer, phone or tablet it is plugged into, while this app stays open on it.';
 
   @override
-  String get devicesUsbNone => 'No board is plugged into this computer.';
+  String get devicesUsbNone => 'No board is plugged into this device.';
+
+  @override
+  String get devicesUsbOutdated =>
+      'This board answers without the USB link: its firmware is older than the link. Update the board\'s firmware, then connect it again.';
+
+  @override
+  String get devicesUsbRefused =>
+      'This device was not allowed to use this USB port. Connect again and allow it when Android asks.';
 
   @override
   String get devicesUsbStop => 'Stop';
 
   @override
-  String get devicesUsbTitle => 'Boards on this computer';
+  String get devicesUsbTitle => 'Boards on this device';
 
   @override
   String get devicesUsbWaiting =>
-      'Connected through this computer. Waiting for the board to say which it is.';
+      'Connected through this device. Waiting for the board to say which it is.';
 
   @override
   String get diagnosticsErrorsTab => 'Errors';
@@ -39316,6 +39324,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'From $min to $max weeks.';
   }
+
+  @override
+  String get settingChoiceStockRepeatedScanAddOne => 'Add one more';
+
+  @override
+  String get settingChoiceStockRepeatedScanAskQuantity => 'Ask the quantity';
 
   @override
   String get settingCouldNotSave => 'The setting could not be saved';

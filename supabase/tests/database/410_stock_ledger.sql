@@ -8,7 +8,7 @@
 -- and a delegated assistant see or move nothing; with the feature off the
 -- command refuses and the old shelf count works as before. Rolled back.
 begin;
-select plan(25);
+select plan(27);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -220,5 +220,23 @@ $f$;
 select is(pg_temp.try(format('update public.services set stock = 30 where id = %L', pg_temp.u(301))) || ' ' || pg_temp.on_hand(301, 'MAIN')::text,
   'DKG13 17.000000', 'an edited count is refused once the ledger exists, and changes no balance');
 
+-- #4904 (1183): a member's consumption leaves the place the business sells from, as an invoice's goods do.
+insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'stock.invoice_sale_place', '"SHELF-A"'::jsonb)
+on conflict do nothing;
+update public.setting_values set value = '"SHELF-A"'::jsonb where workspace_id = pg_temp.u(101) and key = 'stock.invoice_sale_place';
+select set_config('t.main', pg_temp.on_hand(301, 'MAIN')::text, false);
+select set_config('t.shelf', pg_temp.on_hand(301, 'SHELF-A')::text, false);
+select pg_temp.run_as(pg_temp.u(1), format('select public.record_service_charge(%L, %L, %L, 2)::text',
+         pg_temp.u(101), pg_temp.u(201), pg_temp.u(301)));
+update public.events set status = 'confirmed'
+ where workspace_id = pg_temp.u(101) and type = 'service_charge' and status <> 'confirmed';
+select is((pg_temp.on_hand(301, 'SHELF-A') - current_setting('t.shelf')::numeric)::text || ' '
+          || (pg_temp.on_hand(301, 'MAIN') - current_setting('t.main')::numeric)::text,
+  '-2.000000 0.000000', 'with SHELF-A as the place it sells from, a confirmed consumption of 2 leaves SHELF-A and not MAIN');
+update public.setting_values set value = '"NOWHERE"'::jsonb where workspace_id = pg_temp.u(101) and key = 'stock.invoice_sale_place';
+select pg_temp.run_as(pg_temp.u(1), format('select public.record_service_charge(%L, %L, %L, 1)::text',
+         pg_temp.u(101), pg_temp.u(201), pg_temp.u(301)));
+select is(pg_temp.refusal(format($q$update public.events set status = 'confirmed' where workspace_id = %L and type = 'service_charge' and status <> 'confirmed'$q$, pg_temp.u(101))),
+  'DKI01', 'a place to sell from that is no place refuses the confirmation, as an invoice is refused');
 select * from finish();
 rollback;

@@ -16830,7 +16830,7 @@ abstract class AppLocalizations {
   /// #4906 Settings › Devices: a scanned board that connects over USB through the app on its computer (being built); no code is given
   ///
   /// In en, this message translates to:
-  /// **'This board has no Wi-Fi: it reaches your business through a computer. Plug it into a computer where DesKilo is open and, on that computer, press Connect through this computer under Boards on this computer in Devices. Then connect it here as any board.'**
+  /// **'This board has no Wi-Fi: it reaches your business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, on that device, press Connect through this device under Boards on this device in Devices. Then connect it here as any board.'**
   String get devicePairingUsbHost;
 
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
@@ -16866,13 +16866,13 @@ abstract class AppLocalizations {
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
-  /// **'Board {id}, firmware {firmware}: connected through this computer'**
+  /// **'Board {id}, firmware {firmware}: connected through this device'**
   String devicesUsbBoard(String id, String firmware);
 
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
-  /// **'Connect through this computer'**
+  /// **'Connect through this device'**
   String get devicesUsbConnect;
 
   /// #4906 Settings › Devices: boards connected through this computer over USB
@@ -16884,14 +16884,26 @@ abstract class AppLocalizations {
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
-  /// **'A board without Wi-Fi reaches your business through the computer it is plugged into, while this app stays open on it.'**
+  /// **'A board without Wi-Fi reaches your business through the computer, phone or tablet it is plugged into, while this app stays open on it.'**
   String get devicesUsbHint;
 
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
-  /// **'No board is plugged into this computer.'**
+  /// **'No board is plugged into this device.'**
   String get devicesUsbNone;
+
+  /// #4906 Settings › Devices: boards connected through this computer over USB
+  ///
+  /// In en, this message translates to:
+  /// **'This board answers without the USB link: its firmware is older than the link. Update the board\'s firmware, then connect it again.'**
+  String get devicesUsbOutdated;
+
+  /// #4906 Settings › Devices: boards connected through this computer over USB
+  ///
+  /// In en, this message translates to:
+  /// **'This device was not allowed to use this USB port. Connect again and allow it when Android asks.'**
+  String get devicesUsbRefused;
 
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
@@ -16902,13 +16914,13 @@ abstract class AppLocalizations {
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
-  /// **'Boards on this computer'**
+  /// **'Boards on this device'**
   String get devicesUsbTitle;
 
   /// #4906 Settings › Devices: boards connected through this computer over USB
   ///
   /// In en, this message translates to:
-  /// **'Connected through this computer. Waiting for the board to say which it is.'**
+  /// **'Connected through this device. Waiting for the board to say which it is.'**
   String get devicesUsbWaiting;
 
   /// #4731 Diagnostics page (platform admin): diagnosticsErrorsTab.
@@ -62372,6 +62384,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {min} to {max} weeks.'**
   String sessionTimetableWeeksRange(String min, String max);
+
+  /// #5061 stock settings: the choice of a code scanned again that adds one more to the line.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one more'**
+  String get settingChoiceStockRepeatedScanAddOne;
+
+  /// #5061 stock settings: the choice of a code scanned again that asks the quantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the quantity'**
+  String get settingChoiceStockRepeatedScanAskQuantity;
 
   /// #2484 settings: Snackbar.
   ///

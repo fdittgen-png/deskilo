@@ -10742,7 +10742,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'Dieses Terminal hat kein WLAN: Es erreicht Ihr Unternehmen über einen Computer. Stecken Sie es an einen Computer, auf dem DesKilo geöffnet ist, und tippen Sie dort unter Geräte bei Terminals an diesem Computer auf Über diesen Computer verbinden. Verbinden Sie es dann hier wie jedes Terminal.';
+      'Dieses Terminal hat kein WLAN: Es erreicht Ihr Unternehmen über das Gerät, an dem es steckt. Stecken Sie es an einen Computer, ein Telefon oder ein Tablet, auf dem DesKilo geöffnet ist, und tippen Sie dort unter Geräte bei Terminals an diesem Gerät auf Über dieses Gerät verbinden. Verbinden Sie es dann hier wie jedes Terminal.';
 
   @override
   String get devicePairingWithdraw => 'Code zurückziehen';
@@ -10762,11 +10762,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String devicesUsbBoard(String id, String firmware) {
-    return 'Terminal $id, Firmware $firmware: über diesen Computer verbunden';
+    return 'Terminal $id, Firmware $firmware: über dieses Gerät verbunden';
   }
 
   @override
-  String get devicesUsbConnect => 'Über diesen Computer verbinden';
+  String get devicesUsbConnect => 'Über dieses Gerät verbinden';
 
   @override
   String get devicesUsbFailed =>
@@ -10774,21 +10774,29 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get devicesUsbHint =>
-      'Ein Terminal ohne WLAN erreicht Ihr Unternehmen über den Computer, an den es angeschlossen ist, solange diese App dort geöffnet bleibt.';
+      'Ein Terminal ohne WLAN erreicht Ihr Unternehmen über den Computer, das Telefon oder das Tablet, an das es angeschlossen ist, solange diese App dort geöffnet bleibt.';
 
   @override
   String get devicesUsbNone =>
-      'An diesem Computer ist kein Terminal angeschlossen.';
+      'An diesem Gerät ist kein Terminal angeschlossen.';
+
+  @override
+  String get devicesUsbOutdated =>
+      'Dieses Terminal antwortet ohne die USB-Verbindung: Seine Firmware ist älter als die Verbindung. Aktualisieren Sie die Firmware des Terminals und verbinden Sie es dann erneut.';
+
+  @override
+  String get devicesUsbRefused =>
+      'Dieses Gerät durfte diesen USB-Anschluss nicht nutzen. Verbinden Sie erneut und erlauben Sie es, wenn Android fragt.';
 
   @override
   String get devicesUsbStop => 'Beenden';
 
   @override
-  String get devicesUsbTitle => 'Terminals an diesem Computer';
+  String get devicesUsbTitle => 'Terminals an diesem Gerät';
 
   @override
   String get devicesUsbWaiting =>
-      'Über diesen Computer verbunden. Es wird gewartet, bis das Terminal sagt, welches es ist.';
+      'Über dieses Gerät verbunden. Es wird gewartet, bis das Terminal sagt, welches es ist.';
 
   @override
   String get diagnosticsErrorsTab => 'Fehler';
@@ -39725,6 +39733,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'Von $min bis $max Wochen.';
   }
+
+  @override
+  String get settingChoiceStockRepeatedScanAddOne => 'Eins mehr hinzufügen';
+
+  @override
+  String get settingChoiceStockRepeatedScanAskQuantity => 'Die Menge erfragen';
 
   @override
   String get settingCouldNotSave =>

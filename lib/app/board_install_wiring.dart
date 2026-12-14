@@ -17,10 +17,10 @@ final Override boardInstallTargetFromApp = boardInstallTargetProvider.overrideWi
 );
 
 /// This computer's serial ports as the installer writes a board on them; none where it has none (the web) or where a
-/// port cannot set its control lines yet.
+/// port cannot set its control lines yet (a phone's USB host, whose ports the person allows one by one).
 final Override boardInstallerFromApp = boardInstallerProvider.overrideWith((ref) {
   final ports = usbSerialPorts();
-  if (ports == null) return null;
+  if (ports == null || ports is UsbSerialAccess) return null;
   return (path, job, {step, progress}) async {
     final port = ports.open(path);
     try {

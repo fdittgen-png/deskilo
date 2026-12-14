@@ -11,6 +11,8 @@ import '../../../l10n/app_localizations.dart';
 import '../../money/presentation/standalone/line_unit_text.dart' show lineUnitName;
 
 import '../domain/stock_config.dart';
+import '../domain/stock_page.dart';
+import '../domain/stock_vocabularies.dart';
 import '../providers/stock_providers.dart';
 
 /// A place's own title: its address, then its name when it has one. The system's places (a
@@ -39,6 +41,11 @@ Map<String, String> stockPlaceWords(WidgetRef ref, AppLocalizations l10n, String
   final separator = ref.watch(stockAddressSeparatorProvider);
   return {if (places != null) for (final p in places) p.id: stockPlaceShown(l10n, p, separator)};
 }
+
+/// #5061 -- where a movement went, as the lists show it: goods the business used itself say so, not the loss place the
+/// ledger books them to, so a take-out for use never reads as a loss; any other movement names its place.
+String stockMovementTo(AppLocalizations l10n, StockMovementRow m, Map<String, String> words) =>
+    StockMoveReason.of(m.reason) == StockMoveReason.consumption ? l10n.stockTakeOutUsed : words[m.toLocationId] ?? m.toLocationCode;
 
 /// #4812 -- a stock unit in the reader's language: a piece by the app's word, a symbol as it is.
 String stockUnitWord(AppLocalizations l10n, String code) => lineUnitName(l10n, code: code);
