@@ -10,12 +10,45 @@ import 'adaptive/task_surface.dart';
 /// One choice of [AppChoiceChips]: the value it stands for, its words, the key a test finds it by and whether it can be
 /// chosen now.
 class AppChoice<T> {
-  const AppChoice({required this.value, required this.label, required this.key, this.enabled = true});
+  const AppChoice({required this.value, required this.label, required this.key, this.enabled = true, this.icon});
 
   final T value;
   final String label;
   final Key key;
   final bool enabled;
+
+  /// #4795 -- in [AppSegmentedChoice], the symbol shown instead of the words; the words are then its tooltip and its
+  /// name for a screen reader.
+  final IconData? icon;
+}
+
+/// #4795 -- one of a few choices side by side as segments (a direction, a kind): the chosen one is selected; a tap names
+/// the choice and tells the task it changed.
+class AppSegmentedChoice<T> extends StatelessWidget {
+  const AppSegmentedChoice({super.key, required this.choices, required this.selected, required this.onSelected});
+
+  final List<AppChoice<T>> choices;
+  final T selected;
+  final ValueChanged<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) => SegmentedButton<T>(
+    segments: [
+      for (final c in choices)
+        ButtonSegment<T>(
+          value: c.value,
+          enabled: c.enabled,
+          icon: c.icon == null ? null : Icon(c.icon, key: c.key),
+          label: c.icon == null ? Text(c.label, key: c.key) : null,
+          tooltip: c.icon == null ? null : c.label,
+        ),
+    ],
+    selected: {selected},
+    onSelectionChanged: (chosen) {
+      TaskSession.maybeOf(context)?.markChanged();
+      onSelected(chosen.first);
+    },
+  );
 }
 
 /// A row of single-choice chips: the chosen one is selected; a tap names the choice and tells the task it changed.
@@ -80,19 +113,26 @@ class AppSwitchRow extends StatelessWidget {
   /// #4795 -- a line under the title saying what the switch decides.
   final String? subtitle;
   final bool value;
-  final ValueChanged<bool> onChanged;
+
+  /// Null shows the switch disabled (for example while the form saves).
+  final ValueChanged<bool>? onChanged;
 
   @override
-  Widget build(BuildContext context) => SwitchListTile(
-    contentPadding: EdgeInsets.zero,
-    title: Text(title),
-    subtitle: subtitle == null ? null : Text(subtitle!),
-    value: value,
-    onChanged: (v) {
-      TaskSession.maybeOf(context)?.markChanged();
-      onChanged(v);
-    },
-  );
+  Widget build(BuildContext context) {
+    final change = onChanged;
+    return SwitchListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(title),
+      subtitle: subtitle == null ? null : Text(subtitle!),
+      value: value,
+      onChanged: change == null
+          ? null
+          : (v) {
+              TaskSession.maybeOf(context)?.markChanged();
+              change(v);
+            },
+    );
+  }
 }
 
 /// #4795 -- a box ticked or not inside a form: a change names the new value and tells the task it changed. With a

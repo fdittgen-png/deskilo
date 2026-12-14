@@ -2216,6 +2216,78 @@ abstract class AppLocalizations {
   /// **'Workspace requests'**
   String get applicationsTitle;
 
+  /// #3637 any practitioner who gives the service
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone'**
+  String get appointmentAnyone;
+
+  /// #3637 the appointment booked
+  ///
+  /// In en, this message translates to:
+  /// **'Your appointment is booked.'**
+  String get appointmentBooked;
+
+  /// #3637 the confirm button before a time is picked
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get appointmentConfirm;
+
+  /// #3637 the confirm button with the time picked
+  ///
+  /// In en, this message translates to:
+  /// **'Book {service} on {when}'**
+  String appointmentConfirmAt(String service, String when);
+
+  /// #3637 the day picked
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get appointmentDay;
+
+  /// #3637 the next free times a refusal names
+  ///
+  /// In en, this message translates to:
+  /// **'Next free times'**
+  String get appointmentNextTimes;
+
+  /// #3637 no service offered as an appointment
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is booked as an appointment here yet.'**
+  String get appointmentNoServices;
+
+  /// #3637 no free time on the day
+  ///
+  /// In en, this message translates to:
+  /// **'No free time that day. Try another day or anyone.'**
+  String get appointmentNoTimes;
+
+  /// #3637 the practitioner picked
+  ///
+  /// In en, this message translates to:
+  /// **'With whom'**
+  String get appointmentPractitioner;
+
+  /// #3637 the service picked
+  ///
+  /// In en, this message translates to:
+  /// **'What'**
+  String get appointmentService;
+
+  /// #3637 the free times of the day
+  ///
+  /// In en, this message translates to:
+  /// **'Free times'**
+  String get appointmentTime;
+
+  /// #3637 the page and its button on Classes
+  ///
+  /// In en, this message translates to:
+  /// **'Book an appointment'**
+  String get appointmentTitle;
+
   /// #2377 The Swiss archive refused: no export log is kept (neither book periods nor accounting systems on).
   ///
   /// In en, this message translates to:
@@ -13863,6 +13935,24 @@ abstract class AppLocalizations {
   /// **'Only {held} of the {asked} asked for is here. Nothing was sold.'**
   String counterLotsShort(String held, String asked);
 
+  /// #5031 the action on a payment receipt that reverses the payment of an invoice taken at the till
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse this payment'**
+  String get counterPaymentReverse;
+
+  /// #5031 the question before a payment is reversed; number is the payment receipt's reference, as printed (for instance T-0007)
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse payment {number}? Its tenders are paid back out of the drawer and the amount is due again on the invoice. This cannot be undone.'**
+  String counterPaymentReverseConfirm(String number);
+
+  /// #5031 said once a payment was reversed; number is the reversal receipt's reference, as printed (for instance T-0009)
+  ///
+  /// In en, this message translates to:
+  /// **'Payment reversed: receipt {number}'**
+  String counterPaymentReversed(String number);
+
   /// #4185 the counter sale: card at the till, receipts, corrections, refunds, returns
   ///
   /// In en, this message translates to:
@@ -15627,6 +15717,18 @@ abstract class AppLocalizations {
   /// **'Boardroom'**
   String get demoNameBoardroom;
 
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Bottle deposit'**
+  String get demoNameBottleDeposit;
+
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee beans'**
+  String get demoNameCoffeeBeans;
+
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
   /// In en, this message translates to:
@@ -15645,6 +15747,12 @@ abstract class AppLocalizations {
   /// **'Ground floor'**
   String get demoNameGroundFloor;
 
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Installation cable'**
+  String get demoNameInstallationCable;
+
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
   /// In en, this message translates to:
@@ -15657,11 +15765,41 @@ abstract class AppLocalizations {
   /// **'Market stall'**
   String get demoNameMarketStall;
 
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Mugs'**
+  String get demoNameMugs;
+
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Oat milk'**
+  String get demoNameOatMilk;
+
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
   /// In en, this message translates to:
   /// **'Parking'**
   String get demoNameParking;
+
+  /// #4819 an item the Demo sells or buys, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Syrup'**
+  String get demoNameSyrup;
+
+  /// #4819 a studio pass the Demo sells, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'10-class card'**
+  String get demoNameTenClassCard;
+
+  /// #4819 a studio pass the Demo sells, in the language the Demo was entered in
+  ///
+  /// In en, this message translates to:
+  /// **'Trial class'**
+  String get demoNameTrialClass;
 
   /// #4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in
   ///
@@ -18686,6 +18824,12 @@ abstract class AppLocalizations {
   /// **'Edit workspace'**
   String get editorOpenTooltip;
 
+  /// #4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Facing down on the plan'**
+  String get editorOrientationDown;
+
   /// #1216 what the four sitting-direction arrows are relative to
   ///
   /// In en, this message translates to:
@@ -18697,6 +18841,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sitting direction'**
   String get editorOrientationLabel;
+
+  /// #4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Facing left on the plan'**
+  String get editorOrientationLeft;
+
+  /// #4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Facing right on the plan'**
+  String get editorOrientationRight;
+
+  /// #4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Facing up on the plan'**
+  String get editorOrientationUp;
 
   /// #2631 resource_editor: editorParkingAccessible
   ///
@@ -24680,6 +24842,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Service catalog and consumption tracking.'**
   String get featureServicesDesc;
+
+  /// #3637 what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'A person books an appointment: a service, a practitioner or anyone, a day and one of the free times, worked out from the practitioner\'s hours less what is already booked, with the time kept free before and after. Of two people asking for the same time, one gets it and the other is offered the next free times.'**
+  String get featureSessionAppointmentsDesc;
+
+  /// #3637 the feature: appointments in a practitioner's free time
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get featureSessionAppointmentsTitle;
 
   /// #3639 what the feature does
   ///
@@ -54828,6 +55002,12 @@ abstract class AppLocalizations {
   /// **'A sale sent from the till under this number was already received with other content. Nothing was recorded again; look at the list of offline sales.'**
   String get refusalCounterOfflineConflict;
 
+  /// #5031 refusal of a reversal of a payment of an invoice at the till
+  ///
+  /// In en, this message translates to:
+  /// **'This payment cannot be reversed here: it is not a payment of an invoice, is already reversed, awaits its validation, is followed by a later payment of the invoice, or is dated inside a closed period of the books. Nothing was paid back.'**
+  String get refusalCounterPaymentNotReversible;
+
   /// #4185 refusal
   ///
   /// In en, this message translates to:
@@ -54989,6 +55169,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An appointment is not put on the timetable: it is taken in the practitioner\'s free time.'**
   String get refusalSessionAppointmentNotTimetabled;
+
+  /// #3637 an appointment's time taken meanwhile
+  ///
+  /// In en, this message translates to:
+  /// **'This time is not free any more. Pick one of the next free times.'**
+  String get refusalSessionAppointmentTaken;
 
   /// #3631 a refusal of the timetable: refusalSessionBookedChangeWaits
   ///
@@ -57161,6 +57347,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The customer\'s note the sale was made with'**
   String get reportFieldMeaningReceiptNote;
+
+  /// #4873 report guide: meaning of receipt_seller
+  ///
+  /// In en, this message translates to:
+  /// **'Who made the sale, with its word'**
+  String get reportFieldMeaningReceiptSeller;
 
   /// #4481 report guide: meaning of receipt_tax
   ///
@@ -60384,6 +60576,40 @@ abstract class AppLocalizations {
   /// **'Active'**
   String get servicesActive;
 
+  /// #3637 the service's own step
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes between free times (empty: the business\'s)'**
+  String get servicesAppointmentStep;
+
+  /// #3637 the heading of an appointment's own buffers and step on the service sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment times'**
+  String get servicesAppointmentTimes;
+
+  /// #3637 the bounds of an appointment's own times
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes kept free: 0 to {max}. Between free times: {minStep} to {maxStep}.'**
+  String servicesAppointmentTimesRange(
+    String max,
+    String minStep,
+    String maxStep,
+  );
+
+  /// #3637 the service's own buffer after
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes kept free after (empty: the business\'s)'**
+  String get servicesBufferAfter;
+
+  /// #3637 the service's own buffer before
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes kept free before (empty: the business\'s)'**
+  String get servicesBufferBefore;
+
   /// #3552 the service editor: the group the service is listed under
   ///
   /// In en, this message translates to:
@@ -62849,6 +63075,24 @@ abstract class AppLocalizations {
   /// **'Days a personal invitation can be redeemed after it is created. Invitations already sent keep their date. Can only be shortened.'**
   String get settingHintSecurityInvitationExpiryDays;
 
+  /// #3637 the setting's hint
+  ///
+  /// In en, this message translates to:
+  /// **'How many minutes an appointment keeps its practitioner and its room free after it ends, to tidy up. A service may set its own.'**
+  String get settingHintSessionsAppointmentBufferAfterMinutes;
+
+  /// #3637 the setting's hint
+  ///
+  /// In en, this message translates to:
+  /// **'How many minutes an appointment keeps its practitioner and its room free before it starts, to prepare. A service may set its own.'**
+  String get settingHintSessionsAppointmentBufferBeforeMinutes;
+
+  /// #3637 the setting's hint
+  ///
+  /// In en, this message translates to:
+  /// **'The minutes between two free times offered: 15 offers 9:00, 9:15, 9:30. A service may set its own.'**
+  String get settingHintSessionsAppointmentStepMinutes;
+
   /// #3635 settings: hint of sessions.attendance_close_minutes
   ///
   /// In en, this message translates to:
@@ -63754,6 +63998,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invitation validity'**
   String get settingLabelSecurityInvitationExpiryDays;
+
+  /// #3637 the setting: the buffer after an appointment
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments: time kept free after'**
+  String get settingLabelSessionsAppointmentBufferAfterMinutes;
+
+  /// #3637 the setting: the buffer before an appointment
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments: time kept free before'**
+  String get settingLabelSessionsAppointmentBufferBeforeMinutes;
+
+  /// #3637 the setting: the step between two free times
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments: step between free times'**
+  String get settingLabelSessionsAppointmentStepMinutes;
 
   /// #3635 settings: label of sessions.attendance_close_minutes
   ///
@@ -75681,6 +75943,12 @@ abstract class AppLocalizations {
   /// **'Save the guide'**
   String get taskGuideSave;
 
+  /// #4795 guide draft: the label of the words a step shows
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get taskGuideTextLabel;
+
   /// #1867 guide draft: taskGuideTitle
   ///
   /// In en, this message translates to:
@@ -76226,6 +76494,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your own words, kept as you write them'**
   String get taskRecorderNoteHint;
+
+  /// #4795 task recorder: the label of the note typed during a recording
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get taskRecorderNoteLabel;
 
   /// #1865 task recorder: taskRecorderOpenRecorder
   ///
@@ -80813,6 +81087,12 @@ abstract class AppLocalizations {
   /// **'Change'**
   String get tillReceiptChange;
 
+  /// #4873 the change given back on the shared receipt; amount arrives formatted in the receipt's currency
+  ///
+  /// In en, this message translates to:
+  /// **'Change: {amount}'**
+  String tillReceiptChangeLine(String amount);
+
   /// #4476 a receipt printed again; copy is its number among the copies, a label (1, 2, ...)
   ///
   /// In en, this message translates to:
@@ -80860,11 +81140,23 @@ abstract class AppLocalizations {
   /// **'Receipt {number}'**
   String tillReceiptNumber(String number);
 
+  /// #4873 a tender on the shared receipt; tender is its name (Cash, Card), amount arrives formatted in the receipt's currency
+  ///
+  /// In en, this message translates to:
+  /// **'{tender}: {amount}'**
+  String tillReceiptPaidLine(String tender, String amount);
+
   /// #4184 the counter receipt document
   ///
   /// In en, this message translates to:
   /// **'No receipt printer is connected to the app: print from the share sheet.'**
   String get tillReceiptPrintNote;
+
+  /// #4873 the receipt names who made the sale
+  ///
+  /// In en, this message translates to:
+  /// **'Served by: {name}'**
+  String tillReceiptSeller(String name);
 
   /// #4184 the counter receipt document
   ///

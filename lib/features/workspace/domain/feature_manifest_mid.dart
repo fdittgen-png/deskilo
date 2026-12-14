@@ -359,6 +359,15 @@ const Map<WorkspaceFeature, FeatureManifestEntry> midFeatureManifest = {
     defaultOn: false,
     since: 1166,
   ),
+  // #3637 — an appointment: a person picks a service, a practitioner or anyone, a day and one of the free times the
+  // server computes from the practitioner's hours less what occupies them, buffers included. Off: no appointment is booked.
+  WorkspaceFeature.sessionAppointments: FeatureManifestEntry(
+    feature: WorkspaceFeature.sessionAppointments,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.sessions,
+    defaultOn: false,
+  ),
   // #873 — the month-end consumption report, from the usage records.
   WorkspaceFeature.usageReport: FeatureManifestEntry(
     feature: WorkspaceFeature.usageReport,

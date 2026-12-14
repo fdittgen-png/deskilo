@@ -20,6 +20,7 @@ import '../data/floor_plan_repository.dart';
 import '../data/reservation_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_clock.dart';
+import '../demo_names.dart';
 import 'demo_people_seed.dart';
 import 'demo_resource_seed.dart';
 import 'demo_space_seed.dart';
@@ -403,7 +404,7 @@ void _seedOwnCosts(DemoMoney money, DateTime now) {
   schedule(
     'demo-schedule-coffee',
     'member-2',
-    'Coffee beans',
+    DemoNames.of(DemoName.coffeeBeans), // #4819
     3600,
     DateTime(now.year),
   );

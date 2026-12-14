@@ -5,6 +5,7 @@
 export 'active_workspace_providers.dart';
 export 'member_display_providers.dart' show accountMemberNameProvider, mayIssueInvoicesProvider, mayManageBillingCustomersProvider, maySeeAllPurchasesProvider, mayViewFinancesProvider, memberNamesProvider, memberProfilesProvider;
 export 'member_notes_providers.dart';
+export 'my_business_kind_providers.dart' show kindFirstSessionOfferProvider; // #3641
 export 'operation_context_providers.dart'; // #2561 C1: the contexts
 export 'workspace_brand_providers.dart';
 export 'workspace_core_providers.dart';

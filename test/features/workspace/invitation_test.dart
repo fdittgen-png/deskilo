@@ -224,6 +224,9 @@ void main() {
 
       await tester.tap(toggle);
       await tester.pumpAndSettle();
+      // the invitation opens as a task: in the test window its buttons sit below the fold
+      await tester.ensureVisible(find.byKey(const ValueKey('invite-whatsapp')));
+      await tester.pump();
       await tester.tap(find.byKey(const ValueKey('invite-whatsapp')));
       await tester.pumpAndSettle();
       expect(repo.mintedInvitations.single.alsoProd, isTrue);

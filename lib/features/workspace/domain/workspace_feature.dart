@@ -105,8 +105,7 @@ enum WorkspaceFeature {
   /// #802 — the subscription invoice, raised BEFORE the month it pays for. Off, the fee stays on the whole-month invoice as it always was.
   subscriptionInvoices,
 
-  /// #802 — the end-of-month invoice for what the month actually cost beyond the subscription. Off, the extras stay on the
-  /// whole-month invoice.
+  /// #802 — the end-of-month invoice for what the month cost beyond the subscription. Off, the extras stay on the whole-month invoice.
   usageInvoices,
 
   /// #804 — several open invoices regrouped into one the member pays, the originals kept and traceable.
@@ -465,7 +464,8 @@ enum WorkspaceFeature {
   useCatalogue,
   performanceTraces,
   availabilitySearch,
-  sessionNotices;
+  sessionNotices,
+  sessionAppointments;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

@@ -13,7 +13,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/links/link_launcher.dart';
 import '../../../core/privacy/privacy_policy.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/ui/adaptive/page_measures.dart';
+import '../../../core/ui/kit/kit_metrics.dart';
 
 class AssistantDisclosureNote extends ConsumerWidget {
   const AssistantDisclosureNote({super.key});
@@ -21,14 +21,14 @@ class AssistantDisclosureNote extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    // The note stays inside the reading measure whatever the window is: a line
+    // The note stays inside a paragraph's width whatever the window is: a line
     // of text wider than that is not read (the desk guards measure it).
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
       child: Align(
         alignment: AlignmentDirectional.centerStart,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
+          constraints: const BoxConstraints(maxWidth: KitMetrics.paragraphMaxWidth),
           child: Column(
             key: const ValueKey('assistant-disclosure'),
             crossAxisAlignment: CrossAxisAlignment.start,

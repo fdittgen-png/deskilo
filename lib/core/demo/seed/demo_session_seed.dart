@@ -5,8 +5,16 @@
 // #3631 (studio S2) -- its class, Yoga, and the timetable that gives it twice a week within Inès's hours. And Studio
 // Brighton's (demo_studio_seed.dart): Studio A, Dalia, and five classes a week, 52 places, with one Friday moved to the
 // Saturday.
+import 'dart:convert' show jsonEncode;
+
 import '../../../features/sessions/providers/session_providers.dart';
+import '../../codes/dk_code.dart';
+import '../../settings/setting_defaults.g.dart';
+import '../../text/collation.dart';
 import '../data/demo_money.dart';
+import '../data/demo_sessions.dart' show DemoSessionBooking, demoSessionRefusal;
+import '../demo_clock.dart' show demoAt, demoDateOf;
+import '../demo_names.dart';
 import '../demo_space_ids.dart';
 import 'demo_space_seed.dart' show DemoSpace;
 
@@ -50,6 +58,21 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
       ],
     ),
     SessionPractitioner(id: 'demo-practitioner-tom', displayName: 'Tom Vidal'),
+    // #3637 -- Léa gives the massage as an appointment, Monday to Saturday from 10:00 to 17:00, and is named on the picker
+    SessionPractitioner(
+      id: 'demo-practitioner-lea',
+      displayName: 'Léa Garnier',
+      publicConsent: true,
+      serviceIds: {demoStudioMassageId},
+      hours: [
+        (weekday: DateTime.monday, startMinute: 10 * 60, endMinute: 17 * 60),
+        (weekday: DateTime.tuesday, startMinute: 10 * 60, endMinute: 17 * 60),
+        (weekday: DateTime.wednesday, startMinute: 10 * 60, endMinute: 17 * 60),
+        (weekday: DateTime.thursday, startMinute: 10 * 60, endMinute: 17 * 60),
+        (weekday: DateTime.friday, startMinute: 10 * 60, endMinute: 17 * 60),
+        (weekday: DateTime.saturday, startMinute: 10 * 60, endMinute: 17 * 60),
+      ],
+    ),
   ],
   // Dalia gives both classes: in the evening on Monday, Wednesday and Friday, at noon on Tuesday and Thursday, and on
   // Saturday morning (where the moved Friday class goes)
@@ -142,12 +165,13 @@ Map<String, Set<DateTime>> demoSessionBooked(DateTime today) => {
 /// #3633 -- the passes and memberships the reference business sells: a pass of ten classes, a trial class, and a membership
 /// of two classes a week (billed monthly), with an archived pass that is no longer sold. #4578: the pass and the trial are
 /// sold at the till as their catalogue items.
-const demoSessionProducts = <String, List<SessionProduct>>{
+/// #4819 -- built when read: the pass and the trial are named in the Demo's language.
+Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<SessionProduct>>{
   'ws-1': [
     SessionProduct(
       id: 'demo-product-ten',
       kind: SessionProductKind.sessionPass,
-      name: 'Carte 10 cours',
+      name: DemoNames.of(DemoName.tenClassCard),
       sessions: 10,
       validityDays: 180,
       priceMinor: 12000,
@@ -157,14 +181,14 @@ const demoSessionProducts = <String, List<SessionProduct>>{
     SessionProduct(
       id: 'demo-product-trial',
       kind: SessionProductKind.trial,
-      name: "Cours d'essai",
+      name: DemoNames.of(DemoName.trialClass),
       sessions: 1,
       validityDays: 30,
       priceMinor: 1500,
       currency: 'EUR',
       catalogueItemId: demoStudioPassTrialId,
     ),
-    SessionProduct(
+    const SessionProduct(
       id: 'demo-product-membership',
       kind: SessionProductKind.membership,
       name: 'Deux cours par semaine',
@@ -173,7 +197,7 @@ const demoSessionProducts = <String, List<SessionProduct>>{
       priceMinor: 5900,
       currency: 'EUR',
     ),
-    SessionProduct(
+    const SessionProduct(
       id: 'demo-product-five-old',
       kind: SessionProductKind.sessionPass,
       name: 'Carte 5 cours',
@@ -270,7 +294,7 @@ SessionHoldings demoSessionHoldings(DateTime today) {
       HeldEntitlement(
         id: 'demo-held-ten',
         kind: SessionProductKind.sessionPass,
-        name: 'Carte 10 cours',
+        name: DemoNames.of(DemoName.tenClassCard),
         state: HeldState.active,
         validFrom: day(-30),
         validUntil: day(157),
@@ -293,7 +317,7 @@ SessionHoldings demoSessionHoldings(DateTime today) {
       HeldEntitlement(
         id: 'demo-held-trial',
         kind: SessionProductKind.trial,
-        name: "Cours d'essai",
+        name: DemoNames.of(DemoName.trialClass),
         state: HeldState.active,
         validFrom: day(-75),
         validUntil: day(-45),
@@ -317,3 +341,157 @@ SessionHoldings demoSessionHoldings(DateTime today) {
     ],
   );
 }
+
+/// #3637 -- a service booked as an appointment, as the Demo reads it from its catalogue: its times with the business's
+/// defaults filled in.
+typedef _Appt = ({String id, String name, int minutes, String roomKind, bool online, int before, int after, int step});
+
+/// A free time with the practitioner's place in the fixed order and the rooms free for it.
+typedef _Free = ({FreeTime time, int rank, List<String?> rooms});
+
+/// What an appointment of the Demo occupies: its practitioner, its room (none online) and its range, buffers included.
+typedef _Held = ({String practitionerId, String? room, DateTime from, DateTime to});
+
+/// #3637 -- the Demo's appointments, as 1176 keeps them: a service's free times are the hours of each
+/// practitioner who gives it (by name, then id) less what their appointments occupy, buffers included, on the
+/// service's step, with a room of its kind free for the same range, inside the booking window; one per start
+/// for anyone. Booking one makes a session of one in the Demo's book of classes and the booking in it; a time
+/// no longer free is refused with the next free times; the same request answers once.
+class DemoAppointments implements AppointmentPort {
+  DemoAppointments(this._money, this._book);
+
+  final DemoMoney _money;
+  final DemoSessionBooking _book;
+  final List<_Held> _held = [];
+  final Map<String, AppointmentAnswer> _answers = {};
+
+  Future<List<_Appt>> _services(String ws) async => [
+    for (final s in await _money.commercialTerms.fetchServices(ws))
+      if (s.active && s.session.offeredAs?.wire == 'appointment' && (s.durationMinutes ?? 0) > 0)
+        (id: s.id, name: s.name, minutes: s.durationMinutes!, roomKind: s.session.roomKind.trim().toLowerCase(),
+         online: s.session.delivery?.wire == 'online',
+         before: s.session.appointment.bufferBefore ?? SettingDefaults.sessionsAppointmentBufferBeforeMinutes,
+         after: s.session.appointment.bufferAfter ?? SettingDefaults.sessionsAppointmentBufferAfterMinutes,
+         step: s.session.appointment.step ?? SettingDefaults.sessionsAppointmentStepMinutes),
+  ];
+
+  Future<_Appt?> _service(String ws, String id) async => (await _services(ws)).where((s) => s.id == id).firstOrNull;
+
+  List<SessionPractitioner> _givers(String ws, String serviceId, String? practitionerId) => [
+    for (final p in demoSessionPractitioners[ws] ?? const <SessionPractitioner>[])
+      if (!p.retired && p.serviceIds.contains(serviceId) && (practitionerId == null || p.id == practitionerId)) p,
+  ]..sort((a, b) => switch (compareNames(a.displayName, b.displayName)) { 0 => a.id.compareTo(b.id), final c => c });
+
+  List<String?> _rooms(String ws, _Appt s) => s.online
+      ? const [null]
+      : [
+          for (final r in (demoSessionRooms[ws] ?? const <SessionRoom>[]).toList()
+            ..sort((a, b) => compareNames(a.name, b.name)))
+            if (!r.retired && (s.roomKind.isEmpty || r.kind.trim().toLowerCase() == s.roomKind)) r.name,
+        ];
+
+  bool _clear(bool Function(_Held h) whose, DateTime from, DateTime to) =>
+      !_held.any((h) => whose(h) && h.from.isBefore(to) && from.isBefore(h.to));
+
+  /// The starts on the step inside [p]'s hours of [day], within the booking window.
+  Iterable<DateTime> _starts(SessionPractitioner p, _Appt s, DateTime day) sync* {
+    final now = _money.clock();
+    final latest = now.add(const Duration(days: SettingDefaults.sessionsBookingOpensDays));
+    for (final h in p.hours.where((h) => h.weekday == day.weekday)) {
+      for (var m = h.startMinute; m + s.minutes <= h.endMinute; m += s.step) {
+        final start = demoAt(day.year, day.month, day.day, m ~/ 60, m % 60);
+        if (!start.isBefore(now) && !start.isAfter(latest)) yield start;
+      }
+    }
+  }
+
+  /// Every free time of [s] on [day] for [practitionerId] or anyone, by start then the fixed order.
+  List<_Free> _free(String ws, _Appt s, String? practitionerId, DateTime day) {
+    final rooms = _rooms(ws, s);
+    final givers = _givers(ws, s.id, practitionerId);
+    final out = <_Free>[];
+    for (var rank = 0; rank < givers.length; rank++) {
+      final p = givers[rank];
+      for (final start in _starts(p, s, day)) {
+        final from = start.subtract(Duration(minutes: s.before));
+        final to = start.add(Duration(minutes: s.minutes + s.after));
+        final free = [for (final r in rooms) if (r == null || _clear((x) => x.room == r, from, to)) r];
+        if (free.isEmpty || !_clear((x) => x.practitionerId == p.id, from, to)) continue;
+        final time = FreeTime(practitionerId: p.id, startsAt: start, endsAt: start.add(Duration(minutes: s.minutes)));
+        out.add((time: time, rank: rank, rooms: free));
+      }
+    }
+    return out
+      ..sort((a, b) => switch (a.time.startsAt.compareTo(b.time.startsAt)) { 0 => a.rank - b.rank, final c => c });
+  }
+
+  static List<FreeTime> _onePerStart(Iterable<_Free> all) {
+    final seen = <DateTime>{};
+    return [for (final f in all) if (seen.add(f.time.startsAt)) f.time];
+  }
+
+  @override
+  Future<List<AppointmentService>> services(String workspaceId) async => [
+    for (final s in (await _services(workspaceId))..sort((a, b) => compareNames(a.name, b.name)))
+      AppointmentService(id: s.id, name: s.name, durationMinutes: s.minutes, practitioners: [
+        for (final p in _givers(workspaceId, s.id, null))
+          if (p.publicConsent) AppointmentPractitioner(id: p.id, name: p.displayName),
+      ]),
+  ];
+
+  @override
+  Future<List<FreeTime>> freeTimes(String workspaceId,
+      {required String serviceId, String? practitionerId, required DateTime day}) async {
+    final s = await _service(workspaceId, serviceId);
+    return s == null ? const [] : _onePerStart(_free(workspaceId, s, practitionerId, day));
+  }
+
+  @override
+  Future<AppointmentAnswer> book(String workspaceId, {required String requestId, required String serviceId,
+      String? practitionerId, required DateTime startsAt, required String memberId}) async {
+    if (_answers[requestId] case final a?) return _replay(a);
+    final s = await _service(workspaceId, serviceId);
+    if (s == null) throw _refused({'reason': SessionBookingRefusal.notBookable.wire});
+    final pick = _free(workspaceId, s, practitionerId, demoDateOf(startsAt))
+        .where((f) => f.time.startsAt == startsAt)
+        .firstOrNull;
+    if (pick == null) {
+      final next = _next(workspaceId, s, practitionerId, startsAt);
+      throw _refused({'reason': SessionBookingRefusal.taken.wire, 'next': next});
+    }
+    final t = pick.time;
+    final session = BookableSession(
+        id: 'demo-appointment-${_held.length + 1}', serviceName: s.name, startsAt: t.startsAt, endsAt: t.endsAt,
+        capacity: 1, roomName: pick.rooms.first ?? '', practitionerId: t.practitionerId, serviceId: s.id);
+    _book.put(session);
+    final booking = await _book.book(workspaceId, requestId: requestId, sessionId: session.id, memberId: memberId);
+    _held.add((practitionerId: t.practitionerId, room: pick.rooms.first,
+        from: t.startsAt.subtract(Duration(minutes: s.before)), to: t.endsAt.add(Duration(minutes: s.after))));
+    return _answers[requestId] = AppointmentAnswer(booking: booking, sessionId: session.id,
+        practitionerId: t.practitionerId, startsAt: t.startsAt, endsAt: t.endsAt);
+  }
+
+  /// The next free times after [after], from its day on over the booking window, as a refusal names them.
+  List<Map<String, String>> _next(String ws, _Appt s, String? practitionerId, DateTime after) {
+    final out = <FreeTime>[];
+    final first = demoDateOf(after);
+    for (var d = 0; d <= SettingDefaults.sessionsBookingOpensDays && out.length < _nextCount; d++) {
+      final day = DateTime(first.year, first.month, first.day + d);
+      out.addAll(_onePerStart(_free(ws, s, practitionerId, day)).where((f) => f.startsAt.isAfter(after)));
+    }
+    return [
+      for (final f in out.take(_nextCount))
+        {'practitioner_id': f.practitionerId, 'starts_at': f.startsAt.toUtc().toIso8601String(),
+         'ends_at': f.endsAt.toUtc().toIso8601String()},
+    ];
+  }
+
+  static AppointmentAnswer _replay(AppointmentAnswer a) => AppointmentAnswer(
+      booking: SessionBookingAnswer(bookingId: a.booking.bookingId, state: a.booking.state, replayed: true),
+      sessionId: a.sessionId, practitionerId: a.practitionerId, startsAt: a.startsAt, endsAt: a.endsAt);
+
+  static Exception _refused(Map<String, Object> detail) => demoSessionRefusal(DkCode.dko08, jsonEncode(detail));
+}
+
+/// How many next free times a refusal names (as 1176's session_next_free_times is asked for).
+const _nextCount = 5;

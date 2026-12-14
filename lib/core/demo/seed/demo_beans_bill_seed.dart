@@ -10,6 +10,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import '../../time/calendar_days.dart';
 import '../data/purchase_order_repository.dart';
 import '../data/purchase_repository.dart';
+import '../demo_names.dart';
 import 'purchasing/demo_purchase_documents.dart' show demoSupplierDateOf;
 import 'purchasing/demo_purchasing_domain.dart'; // #4404 the purchases through the Demo's door
 
@@ -29,7 +30,7 @@ void seedDemoBeansBill(FakePurchaseRepository purchases, FakePurchaseOrderReposi
         id: _demoBeansBillId,
         kind: PurchaseKind.bill,
         state: PurchaseState.approved,
-        category: 'Coffee beans',
+        category: DemoNames.of(DemoName.coffeeBeans), // #4819
         reference: 'CI-${now.year}-0412',
         currency: orders.currency,
         grossCents: gross,
@@ -41,7 +42,7 @@ void seedDemoBeansBill(FakePurchaseRepository purchases, FakePurchaseOrderReposi
       lines: [
         PurchaseLine(
           lineNo: 1,
-          description: 'Coffee beans',
+          description: DemoNames.of(DemoName.coffeeBeans),
           grossCents: gross,
           netCents: vat.netCents,
           taxCents: vat.vatCents,

@@ -3688,6 +3688,7 @@ Un client paie à la caisse une facture déjà émise. Ce n'est pas une nouvelle
 - Chaque paiement partiel a son propre ticket ; la facture est payée quand ils atteignent ce qui était dû.
 - Un paiement en espèces est confirmé aussitôt ; un paiement autrement attend sa validation, comme tout paiement.
 - Pas encore en France ni en Allemagne : la caisse le dit et rien n'est encaissé.
+- Pour défaire un paiement, ouvrez son ticket dans **Tickets de caisse** et touchez **Annuler ce paiement** : ses moyens de paiement sont rendus depuis le tiroir de la caisse ouverte et le montant est de nouveau dû sur la facture. Le paiement le plus récent d'une facture s'annule en premier ; rien n'est supprimé des comptes.
 
 <!-- anchor: user.money.till-printer -->
 ### Imprimer le ticket et ouvrir le tiroir
@@ -4965,6 +4966,27 @@ Quand le commerce envoie les avis de séance, vous êtes averti dans votre compt
 - Un rappel est vérifié à nouveau juste avant son envoi : un cours déplacé, annulé ou que vous avez annulé n’en envoie aucun, pas plus qu’un rappel désactivé après la réservation.
 - Le commerce fixe combien de temps avant un cours vient le rappel, dans ses réglages (Cours : rappeler à qui a réservé) ; 0 n’en envoie aucun.
 - Si une notification ne peut pas atteindre votre téléphone, l’entrée de votre compte reste, et votre réservation n’est pas touchée.
+
+<!-- anchor: user.sessions.appointments -->
+### Prendre rendez-vous
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Quand le commerce propose des rendez-vous (un massage, un cours particulier), vous en prenez un sur un créneau libre d’un praticien : une prestation, un praticien ou n’importe qui, un jour et l’un des créneaux libres.
+
+**Étapes**
+
+1. Ouvrez **Cours** et touchez **Prendre rendez-vous**.
+2. Sous **Quoi**, choisissez la prestation ; sous **Avec qui**, un praticien ou **N’importe qui**.
+3. Choisissez un **Jour**, puis l’un des **Créneaux libres**, et touchez **Réserver**.
+
+**Bon à savoir**
+
+- Les créneaux libres viennent des horaires du praticien, moins ce qui est déjà réservé, avec le temps que la prestation garde libre avant et après. Le commerce fixe ces temps et l’intervalle entre deux créneaux dans ses réglages (Rendez-vous : intervalle entre les créneaux, temps gardé libre avant, temps gardé libre après) ; une prestation peut fixer les siens sur sa fiche, sous **Temps du rendez-vous**.
+- **N’importe qui** donne le créneau au premier praticien qui l’a, dans un ordre fixe. Seuls les praticiens qui ont accepté d’être affichés sont nommés.
+- Si quelqu’un d’autre a réservé le même créneau juste avant vous, vous en êtes averti et les **Créneaux libres suivants** vous sont proposés : touchez-en un pour le choisir.
+- Si la connexion tombe pendant la réservation, touchez **Renvoyer** : vous n’êtes jamais réservé deux fois.
+- Votre rendez-vous apparaît ensuite dans **Cours** comme un cours d’une personne ; vous l’annulez là, selon les règles du commerce.
 
 <!-- anchor: user.sessions.roster -->
 ### Liste d'appel
@@ -6274,7 +6296,7 @@ Quand vous modifiez un service, l'interrupteur **Actif** décide s'il peut encor
 <!-- anchor: user.money.services.session -->
 #### Proposée en séance
 
-Avec la fonction **Cours et rendez-vous** active, **Proposée en** dit si la prestation est **Un cours collectif**, **Un rendez-vous** ou **Un cycle**, ou **Pas une séance**. Une séance a une durée, et la **Capacité habituelle** va de 1 à 1000. **Niveau**, **Type de salle** et **Donnée en ligne** sont facultatifs. Une façon de proposer que cette version ne connaît pas s'affiche **Proposée autrement** et reste telle quelle.
+Avec la fonction **Cours et rendez-vous** active, **Proposée en** dit si la prestation est **Un cours collectif**, **Un rendez-vous** ou **Un cycle**, ou **Pas une séance**. Le type d'entreprise décide laquelle vient en premier : un **Studio** propose d'abord **Un cours collectif**, un **Cabinet** ou un **Salon** **Un rendez-vous**. Une séance a une durée, et la **Capacité habituelle** va de 1 à 1000. **Niveau**, **Type de salle** et **Donnée en ligne** sont facultatifs. Une façon de proposer que cette version ne connaît pas s'affiche **Proposée autrement** et reste telle quelle.
 
 <!-- anchor: user.money.services.promotion -->
 #### Promotion

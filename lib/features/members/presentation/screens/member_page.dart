@@ -383,67 +383,61 @@ class _MemberSectionsState extends State<_MemberSections> {
   }
 
   @override
-  Widget build(BuildContext context) => Align(
-    alignment: Alignment.topCenter,
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 760),
-      child: Column(
-        children: [
-          Padding(
-            padding: AppSpacing.smAll,
-            child: Wrap(
-              key: const ValueKey('member-section-navigation'),
-              spacing: AppSpacing.xs,
-              children: [
-                for (final section in widget.sections)
-                  TextButton(
-                    key: ValueKey('member-section-${section.id}'),
-                    onPressed: () => _jump(section.id),
-                    child: Text(section.title),
-                  ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-              key: const ValueKey('member-page-sections'),
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg,
-                0,
-                AppSpacing.lg,
-                AppSpacing.xl,
+  Widget build(BuildContext context) => Column(
+    children: [
+      Padding(
+        padding: AppSpacing.smAll,
+        child: Wrap(
+          key: const ValueKey('member-section-navigation'),
+          spacing: AppSpacing.xs,
+          children: [
+            for (final section in widget.sections)
+              TextButton(
+                key: ValueKey('member-section-${section.id}'),
+                onPressed: () => _jump(section.id),
+                child: Text(section.title),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                for (final section in widget.sections)
-                    Focus(
-                      key: _anchors.putIfAbsent(section.id, GlobalKey.new),
-                      focusNode: _focus.putIfAbsent(
-                        section.id,
-                        () => FocusNode(skipTraversal: true),
-                      ),
-                    child: section.showHeading
-                        ? FormSection(
-                            key: ValueKey('member-page-${section.id}'),
-                            title: section.title,
-                            children: section.children,
-                          )
-                        : Padding(
-                            padding: const EdgeInsets.only(top: AppSpacing.md),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: section.children,
-                            ),
-                          ),
-                    ),
-                ],
-              ),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
-    ),
+      Expanded(
+        child: SingleChildScrollView(
+          key: const ValueKey('member-page-sections'),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            0,
+            AppSpacing.lg,
+            AppSpacing.xl,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+            for (final section in widget.sections)
+                Focus(
+                  key: _anchors.putIfAbsent(section.id, GlobalKey.new),
+                  focusNode: _focus.putIfAbsent(
+                    section.id,
+                    () => FocusNode(skipTraversal: true),
+                  ),
+                child: section.showHeading
+                    ? FormSection(
+                        key: ValueKey('member-page-${section.id}'),
+                        title: section.title,
+                        children: section.children,
+                      )
+                    : Padding(
+                        padding: const EdgeInsets.only(top: AppSpacing.md),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: section.children,
+                        ),
+                      ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    ],
   );
 }
 

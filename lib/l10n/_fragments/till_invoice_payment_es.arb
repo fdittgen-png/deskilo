@@ -18,5 +18,9 @@
   "refusalCounterInvoiceOther": "Esta factura no es de esta empresa. No se ha cobrado nada.",
   "refusalCounterInvoiceClosed": "Esta factura está anulada o saldada por otra factura. No se ha cobrado nada.",
   "refusalCounterInvoiceCurrency": "Esta factura está en otra moneda que la de la caja. No se ha cobrado nada.",
+  "refusalCounterPaymentNotReversible": "Este pago no se puede anular aquí: no es el pago de una factura, ya está anulado, espera su validación, le sigue un pago posterior de la factura o está fechado en un periodo contable cerrado. No se ha devuelto nada.",
+  "counterPaymentReverse": "Anular este pago",
+  "counterPaymentReverseConfirm": "¿Anular el pago {number}? Sus medios de pago se devuelven desde el cajón y el importe vuelve a deberse en la factura. No se puede deshacer.",
+  "counterPaymentReversed": "Pago anulado: ticket {number}",
   "tillOpSettleInvoice": "cobro de una factura"
 }

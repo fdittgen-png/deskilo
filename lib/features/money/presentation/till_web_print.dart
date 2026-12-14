@@ -15,6 +15,7 @@ import '../../../core/format/decimal_input.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/state/policy_read.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/counter_book.dart' show TenderKind;
 import '../domain/counter_receipt_document.dart';
 import '../domain/escpos_receipt.dart';
 import '../domain/invoice_pdf_template.dart';
@@ -25,6 +26,7 @@ import '../domain/till_report_data.dart';
 import '../providers/money_providers.dart';
 import 'invoice_documents.dart';
 import 'report_layout_actions.dart';
+import 'till_drawer/day_report_view.dart' show dayTenderName;
 import 'till_tse_lines.dart';
 
 /// The roll the till printer setting names: 58 mm below 80.
@@ -82,18 +84,40 @@ Future<InvoicePdfTemplate> _designOf(WidgetRef ref) async {
   return invoicePdfTemplateFor(ref);
 }
 
-/// What the frozen receipt [doc] of [business] prints, as the copy number [copy] the server counted; #4583 -- [customer]
-/// is the name of the member it was sold to (empty for nobody named).
+/// #4873 -- how [doc] was paid, as the receipt says it: each accepted tender with its name and amount (a cash tender with
+/// the cash handed over, where the till said it), and the change given back (empty for none).
+({List<ReceiptPrintTender> tenders, String change}) counterReceiptPaid(AppLocalizations l10n, AppFormat fmt, CounterReceiptDocument doc) {
+  final money = fmt.moneyIn(doc.currency);
+  final change = doc.paid.fold(0, (sum, t) => sum + (t.changeMinor ?? 0));
+  return (
+    tenders: [
+      for (final t in doc.paid)
+        ReceiptPrintTender(
+          label: TenderKind.of(t.kind) == TenderKind.cash ? l10n.tillReceiptCash : dayTenderName(l10n, t.kind),
+          amount: money.formatMinor(t.cashGivenMinor ?? t.amountMinor),
+        ),
+    ],
+    change: change > 0 ? money.formatMinor(change) : '',
+  );
+}
+
+/// #4583, #4873 -- the names a receipt prints: the member it was sold to and who made the sale; empty for none.
+typedef ReceiptPeople = ({String customer, String seller});
+
+/// What the frozen receipt [doc] of [business] prints, as the copy number [copy] the server counted; #4583 -- who it was sold to
+/// and #4873 who made it are [people].
 ReceiptPrint counterReceiptPrint(
   AppLocalizations l10n,
   AppFormat fmt,
   CounterReceiptDocument doc, {
   required String business,
   required int copy,
-  String customer = '',
+  ReceiptPeople people = (customer: '', seller: ''),
 }) {
+  final (:customer, :seller) = people;
   final money = fmt.moneyIn(doc.currency);
   final separator = decimalSeparatorOf(fmt.locale);
+  final paid = counterReceiptPaid(l10n, fmt, doc);
   return ReceiptPrint(
     business: business,
     title: l10n.tillReceiptNumber(doc.number),
@@ -119,11 +143,14 @@ ReceiptPrint counterReceiptPrint(
     ],
     totalLabel: l10n.tillPrintTotal,
     total: money.formatMinor(doc.totals.grossMinor),
-    tenders: const [],
+    tenders: paid.tenders,
+    changeLabel: paid.change.isEmpty ? '' : l10n.tillReceiptChange,
+    change: paid.change,
     copyMark: l10n.tillReceiptCopy('$copy'),
     footer: l10n.tillReceiptThanks,
     note: doc.note,
     customer: customer.isEmpty ? '' : l10n.tillReceiptCustomer(customer),
+    seller: seller.isEmpty ? '' : l10n.tillReceiptSeller(seller),
     // #4369 -- a German sale prints what its TSE signed, as returned, and its QR code; or the outage
     fiscal: switch (doc.tse) { final tse? => tseReceiptLines(l10n, tse), null => const [] },
     qr: doc.tse?.qrCodeData ?? '',

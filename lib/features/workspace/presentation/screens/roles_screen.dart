@@ -10,10 +10,9 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
-import '../../../../core/ui/app_sheet.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../task_recorder/domain/action_registry.dart';
 import '../../../task_recorder/presentation/recorder_seam.dart';
@@ -108,10 +107,9 @@ class RolesScreen extends ConsumerWidget {
     if (workspace == null) return;
     final locale =
         workspace.defaultLocale.isEmpty ? 'en' : workspace.defaultLocale;
-    final draft = await showAppSheet<WorkspaceRole>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
+    final draft = await showTask<WorkspaceRole>(
+      context,
+      size: TaskSize.standard,
       builder: (sheetContext) => RoleEditorSheet(
         initial: role,
         workspaceLocale: locale,
@@ -170,8 +168,8 @@ class RolesScreen extends ConsumerWidget {
   }) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.rolesTitle),
+      appBar: pageBar(context,
+        title: l10n.rolesTitle,
         actions: [
           HelpDot(
             l10n.helpHintMembersTip4Topic,
@@ -227,8 +225,8 @@ class RolesScreen extends ConsumerWidget {
               administrator: administrator, ownRolesLink: ownRolesLink));
     }
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.rolesTitle),
+      appBar: pageBar(context,
+        title: l10n.rolesTitle,
         actions: [
           HelpDot(
             l10n.helpHintMembersTip4Topic,

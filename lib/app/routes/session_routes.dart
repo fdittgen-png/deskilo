@@ -7,6 +7,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
+import '../../features/sessions/presentation/appointment_booking_screen.dart';
 import '../../features/sessions/presentation/session_holdings_screen.dart';
 import '../../features/sessions/presentation/session_practitioners_screen.dart';
 import '../../features/sessions/presentation/session_rooms_screen.dart';
@@ -66,6 +67,17 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
     path: Routes.sessionHoldings,
     redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.sessions, WorkspaceFeature.sessionPasses])),
     builder: (context, state) => const SessionHoldingsScreen(),
+  ),
+  // #3637 -- an appointment in a practitioner's free time: whoever may book books one for themselves
+  GoRoute(
+    path: Routes.sessionAppointment,
+    redirect: env.guard(
+      const RouteAccess(
+        permission: WorkspacePermission.makeReservations,
+        features: [WorkspaceFeature.sessions, WorkspaceFeature.sessionAppointments],
+      ),
+    ),
+    builder: (context, state) => const AppointmentBookingScreen(),
   ),
   // #3635 -- the roster of the day and one session's people: whoever may see the rosters
   GoRoute(

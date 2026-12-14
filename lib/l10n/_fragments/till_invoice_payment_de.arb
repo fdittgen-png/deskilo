@@ -18,5 +18,9 @@
   "refusalCounterInvoiceOther": "Diese Rechnung gehört nicht zu diesem Unternehmen. Nichts wurde angenommen.",
   "refusalCounterInvoiceClosed": "Diese Rechnung ist storniert oder durch eine andere beglichen. Nichts wurde angenommen.",
   "refusalCounterInvoiceCurrency": "Diese Rechnung ist in einer anderen Währung als die Kasse. Nichts wurde angenommen.",
+  "refusalCounterPaymentNotReversible": "Diese Zahlung kann hier nicht zurückgebucht werden: Sie ist keine Zahlung einer Rechnung, ist bereits zurückgebucht, wartet auf ihre Freigabe, ihr folgt eine spätere Zahlung der Rechnung, oder sie liegt in einem abgeschlossenen Buchungszeitraum. Nichts wurde ausgezahlt.",
+  "counterPaymentReverse": "Diese Zahlung zurückbuchen",
+  "counterPaymentReverseConfirm": "Zahlung {number} zurückbuchen? Ihre Zahlungsmittel werden aus der Kasse ausgezahlt, und der Betrag ist auf der Rechnung wieder fällig. Das kann nicht rückgängig gemacht werden.",
+  "counterPaymentReversed": "Zahlung zurückgebucht: Beleg {number}",
   "tillOpSettleInvoice": "Zahlung einer Rechnung annehmen"
 }

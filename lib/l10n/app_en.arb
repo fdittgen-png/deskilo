@@ -1727,6 +1727,64 @@
   "@applicationsTitle": {
     "description": "Workspace admission history and discussion (#1791)"
   },
+  "appointmentAnyone": "Anyone",
+  "@appointmentAnyone": {
+    "description": "#3637 any practitioner who gives the service"
+  },
+  "appointmentBooked": "Your appointment is booked.",
+  "@appointmentBooked": {
+    "description": "#3637 the appointment booked"
+  },
+  "appointmentConfirm": "Book",
+  "@appointmentConfirm": {
+    "description": "#3637 the confirm button before a time is picked"
+  },
+  "appointmentConfirmAt": "Book {service} on {when}",
+  "@appointmentConfirmAt": {
+    "description": "#3637 the confirm button with the time picked",
+    "placeholders": {
+      "service": {
+        "type": "String",
+        "example": "Massage"
+      },
+      "when": {
+        "type": "String",
+        "example": "Tue 16 Dec 10:30"
+      }
+    }
+  },
+  "appointmentDay": "Day",
+  "@appointmentDay": {
+    "description": "#3637 the day picked"
+  },
+  "appointmentNextTimes": "Next free times",
+  "@appointmentNextTimes": {
+    "description": "#3637 the next free times a refusal names"
+  },
+  "appointmentNoServices": "Nothing is booked as an appointment here yet.",
+  "@appointmentNoServices": {
+    "description": "#3637 no service offered as an appointment"
+  },
+  "appointmentNoTimes": "No free time that day. Try another day or anyone.",
+  "@appointmentNoTimes": {
+    "description": "#3637 no free time on the day"
+  },
+  "appointmentPractitioner": "With whom",
+  "@appointmentPractitioner": {
+    "description": "#3637 the practitioner picked"
+  },
+  "appointmentService": "What",
+  "@appointmentService": {
+    "description": "#3637 the service picked"
+  },
+  "appointmentTime": "Free times",
+  "@appointmentTime": {
+    "description": "#3637 the free times of the day"
+  },
+  "appointmentTitle": "Book an appointment",
+  "@appointmentTitle": {
+    "description": "#3637 the page and its button on Classes"
+  },
   "archiveSwissNeedsExportLog": "This Swiss archive's procedures document states that every download is written to the export log, and this space keeps none: switch on the book periods or the accounting systems first.",
   "@archiveSwissNeedsExportLog": {
     "description": "#2377 The Swiss archive refused: no export log is kept (neither book periods nor accounting systems on)."
@@ -11582,6 +11640,28 @@
       }
     }
   },
+  "counterPaymentReverse": "Reverse this payment",
+  "@counterPaymentReverse": {
+    "description": "#5031 the action on a payment receipt that reverses the payment of an invoice taken at the till"
+  },
+  "counterPaymentReverseConfirm": "Reverse payment {number}? Its tenders are paid back out of the drawer and the amount is due again on the invoice. This cannot be undone.",
+  "@counterPaymentReverseConfirm": {
+    "description": "#5031 the question before a payment is reversed; number is the payment receipt's reference, as printed (for instance T-0007)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "counterPaymentReversed": "Payment reversed: receipt {number}",
+  "@counterPaymentReversed": {
+    "description": "#5031 said once a payment was reversed; number is the reversal receipt's reference, as printed (for instance T-0009)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "counterSaleAnswerRefHint": "As printed on the terminal's journal or slip (optional).",
   "@counterSaleAnswerRefHint": {
     "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns"
@@ -13092,6 +13172,14 @@
   "@demoNameBoardroom": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
   },
+  "demoNameBottleDeposit": "Bottle deposit",
+  "@demoNameBottleDeposit": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameCoffeeBeans": "Coffee beans",
+  "@demoNameCoffeeBeans": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
   "demoNameFirstFloor": "First floor",
   "@demoNameFirstFloor": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
@@ -13104,6 +13192,10 @@
   "@demoNameGroundFloor": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
   },
+  "demoNameInstallationCable": "Installation cable",
+  "@demoNameInstallationCable": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
   "demoNameMainRoom": "Main room",
   "@demoNameMainRoom": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
@@ -13112,9 +13204,29 @@
   "@demoNameMarketStall": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
   },
+  "demoNameMugs": "Mugs",
+  "@demoNameMugs": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameOatMilk": "Oat milk",
+  "@demoNameOatMilk": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
   "demoNameParking": "Parking",
   "@demoNameParking": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameSyrup": "Syrup",
+  "@demoNameSyrup": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameTenClassCard": "10-class card",
+  "@demoNameTenClassCard": {
+    "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
+  },
+  "demoNameTrialClass": "Trial class",
+  "@demoNameTrialClass": {
+    "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
   },
   "demoNameWindowDesk": "Window desk",
   "@demoNameWindowDesk": {
@@ -15557,6 +15669,10 @@
   "@editorOpenTooltip": {
     "description": "Tooltip of the app-bar icon opening the editor (owners only)"
   },
+  "editorOrientationDown": "Facing down on the plan",
+  "@editorOrientationDown": {
+    "description": "#4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan"
+  },
   "editorOrientationHint": "Which way the chair faces on the plan.",
   "@editorOrientationHint": {
     "description": "#1216 what the four sitting-direction arrows are relative to"
@@ -15564,6 +15680,18 @@
   "editorOrientationLabel": "Sitting direction",
   "@editorOrientationLabel": {
     "description": "Label above the seat orientation arrows (n/e/s/w)"
+  },
+  "editorOrientationLeft": "Facing left on the plan",
+  "@editorOrientationLeft": {
+    "description": "#4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan"
+  },
+  "editorOrientationRight": "Facing right on the plan",
+  "@editorOrientationRight": {
+    "description": "#4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan"
+  },
+  "editorOrientationUp": "Facing up on the plan",
+  "@editorOrientationUp": {
+    "description": "#4795 tooltip and screen-reader name of a seat's sitting-direction arrow, relative to the plan"
   },
   "editorParkingAccessible": "Accessible",
   "@editorParkingAccessible": {
@@ -20195,6 +20323,14 @@
   "featureServicesDesc": "Service catalog and consumption tracking.",
   "@featureServicesDesc": {
     "description": "One-line description under the Services switch"
+  },
+  "featureSessionAppointmentsDesc": "A person books an appointment: a service, a practitioner or anyone, a day and one of the free times, worked out from the practitioner's hours less what is already booked, with the time kept free before and after. Of two people asking for the same time, one gets it and the other is offered the next free times.",
+  "@featureSessionAppointmentsDesc": {
+    "description": "#3637 what the feature does"
+  },
+  "featureSessionAppointmentsTitle": "Appointments",
+  "@featureSessionAppointmentsTitle": {
+    "description": "#3637 the feature: appointments in a practitioner's free time"
   },
   "featureSessionNoticesDesc": "A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder.",
   "@featureSessionNoticesDesc": {
@@ -45267,6 +45403,10 @@
   "@refusalCounterOfflineConflict": {
     "description": "#4373 refusal"
   },
+  "refusalCounterPaymentNotReversible": "This payment cannot be reversed here: it is not a payment of an invoice, is already reversed, awaits its validation, is followed by a later payment of the invoice, or is dated inside a closed period of the books. Nothing was paid back.",
+  "@refusalCounterPaymentNotReversible": {
+    "description": "#5031 refusal of a reversal of a payment of an invoice at the till"
+  },
   "refusalCounterTenderState": "This card authorization is still open, unknown or already settled: ask the provider about it instead of asking again.",
   "@refusalCounterTenderState": {
     "description": "#4185 refusal"
@@ -45400,6 +45540,10 @@
   "refusalSessionAppointmentNotTimetabled": "An appointment is not put on the timetable: it is taken in the practitioner's free time.",
   "@refusalSessionAppointmentNotTimetabled": {
     "description": "#3631 a refusal of the timetable: refusalSessionAppointmentNotTimetabled"
+  },
+  "refusalSessionAppointmentTaken": "This time is not free any more. Pick one of the next free times.",
+  "@refusalSessionAppointmentTaken": {
+    "description": "#3637 an appointment's time taken meanwhile"
   },
   "refusalSessionBookedChangeWaits": "Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.",
   "@refusalSessionBookedChangeWaits": {
@@ -46988,6 +47132,10 @@
   "reportFieldMeaningReceiptNote": "The customer's note the sale was made with",
   "@reportFieldMeaningReceiptNote": {
     "description": "#4583 report guide: meaning of receipt_note"
+  },
+  "reportFieldMeaningReceiptSeller": "Who made the sale, with its word",
+  "@reportFieldMeaningReceiptSeller": {
+    "description": "#4873 report guide: meaning of receipt_seller"
   },
   "reportFieldMeaningReceiptTax": "The tax included in a till document's total",
   "@reportFieldMeaningReceiptTax": {
@@ -49509,6 +49657,40 @@
   "@servicesActive": {
     "description": "Label of the activate/deactivate switch in the edit sheet"
   },
+  "servicesAppointmentStep": "Minutes between free times (empty: the business's)",
+  "@servicesAppointmentStep": {
+    "description": "#3637 the service's own step"
+  },
+  "servicesAppointmentTimes": "Appointment times",
+  "@servicesAppointmentTimes": {
+    "description": "#3637 the heading of an appointment's own buffers and step on the service sheet"
+  },
+  "servicesAppointmentTimesRange": "Minutes kept free: 0 to {max}. Between free times: {minStep} to {maxStep}.",
+  "@servicesAppointmentTimesRange": {
+    "description": "#3637 the bounds of an appointment's own times",
+    "placeholders": {
+      "max": {
+        "type": "String",
+        "example": "240"
+      },
+      "minStep": {
+        "type": "String",
+        "example": "5"
+      },
+      "maxStep": {
+        "type": "String",
+        "example": "240"
+      }
+    }
+  },
+  "servicesBufferAfter": "Minutes kept free after (empty: the business's)",
+  "@servicesBufferAfter": {
+    "description": "#3637 the service's own buffer after"
+  },
+  "servicesBufferBefore": "Minutes kept free before (empty: the business's)",
+  "@servicesBufferBefore": {
+    "description": "#3637 the service's own buffer before"
+  },
   "servicesCategory": "Category",
   "@servicesCategory": {
     "description": "#3552 the service editor: the group the service is listed under"
@@ -51601,6 +51783,18 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSessionsAppointmentBufferAfterMinutes": "How many minutes an appointment keeps its practitioner and its room free after it ends, to tidy up. A service may set its own.",
+  "@settingHintSessionsAppointmentBufferAfterMinutes": {
+    "description": "#3637 the setting's hint"
+  },
+  "settingHintSessionsAppointmentBufferBeforeMinutes": "How many minutes an appointment keeps its practitioner and its room free before it starts, to prepare. A service may set its own.",
+  "@settingHintSessionsAppointmentBufferBeforeMinutes": {
+    "description": "#3637 the setting's hint"
+  },
+  "settingHintSessionsAppointmentStepMinutes": "The minutes between two free times offered: 15 offers 9:00, 9:15, 9:30. A service may set its own.",
+  "@settingHintSessionsAppointmentStepMinutes": {
+    "description": "#3637 the setting's hint"
+  },
   "settingHintSessionsAttendanceCloseMinutes": "How many minutes after a session its attendance closes: whoever has not come is then a no-show.",
   "@settingHintSessionsAttendanceCloseMinutes": {
     "description": "#3635 settings: hint of sessions.attendance_close_minutes"
@@ -52204,6 +52398,18 @@
   "settingLabelSecurityInvitationExpiryDays": "Invitation validity",
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
+  },
+  "settingLabelSessionsAppointmentBufferAfterMinutes": "Appointments: time kept free after",
+  "@settingLabelSessionsAppointmentBufferAfterMinutes": {
+    "description": "#3637 the setting: the buffer after an appointment"
+  },
+  "settingLabelSessionsAppointmentBufferBeforeMinutes": "Appointments: time kept free before",
+  "@settingLabelSessionsAppointmentBufferBeforeMinutes": {
+    "description": "#3637 the setting: the buffer before an appointment"
+  },
+  "settingLabelSessionsAppointmentStepMinutes": "Appointments: step between free times",
+  "@settingLabelSessionsAppointmentStepMinutes": {
+    "description": "#3637 the setting: the step between two free times"
   },
   "settingLabelSessionsAttendanceCloseMinutes": "Classes: attendance closes (minutes after)",
   "@settingLabelSessionsAttendanceCloseMinutes": {
@@ -61806,6 +62012,10 @@
   "@taskGuideSave": {
     "description": "#1867 guide draft: taskGuideSave"
   },
+  "taskGuideTextLabel": "Text",
+  "@taskGuideTextLabel": {
+    "description": "#4795 guide draft: the label of the words a step shows"
+  },
   "taskGuideTitle": "Guide draft",
   "@taskGuideTitle": {
     "description": "#1867 guide draft: taskGuideTitle"
@@ -62200,6 +62410,10 @@
   "taskRecorderNoteHint": "Your own words, kept as you write them",
   "@taskRecorderNoteHint": {
     "description": "#1865 task recorder: taskRecorderNoteHint"
+  },
+  "taskRecorderNoteLabel": "Note",
+  "@taskRecorderNoteLabel": {
+    "description": "#4795 task recorder: the label of the note typed during a recording"
   },
   "taskRecorderOpenRecorder": "Open the task recorder",
   "@taskRecorderOpenRecorder": {
@@ -65890,6 +66104,15 @@
   "@tillReceiptChange": {
     "description": "#4368 the till's receipt printer"
   },
+  "tillReceiptChangeLine": "Change: {amount}",
+  "@tillReceiptChangeLine": {
+    "description": "#4873 the change given back on the shared receipt; amount arrives formatted in the receipt's currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "tillReceiptCopy": "COPY {copy} — not a new receipt",
   "@tillReceiptCopy": {
     "description": "#4476 a receipt printed again; copy is its number among the copies, a label (1, 2, ...)",
@@ -65960,9 +66183,30 @@
       }
     }
   },
+  "tillReceiptPaidLine": "{tender}: {amount}",
+  "@tillReceiptPaidLine": {
+    "description": "#4873 a tender on the shared receipt; tender is its name (Cash, Card), amount arrives formatted in the receipt's currency",
+    "placeholders": {
+      "tender": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "tillReceiptPrintNote": "No receipt printer is connected to the app: print from the share sheet.",
   "@tillReceiptPrintNote": {
     "description": "#4184 the counter receipt document"
+  },
+  "tillReceiptSeller": "Served by: {name}",
+  "@tillReceiptSeller": {
+    "description": "#4873 the receipt names who made the sale",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "tillReceiptShare": "Share the receipt",
   "@tillReceiptShare": {

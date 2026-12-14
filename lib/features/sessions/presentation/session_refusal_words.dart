@@ -64,6 +64,7 @@ String _bookingWords(AppLocalizations l10n, String? details) => switch (SessionR
   SessionBookingRefusal.paymentNeeded => l10n.refusalSessionBookingPaymentNeeded,
   SessionBookingRefusal.notAllowed => l10n.refusalSessionBookingNotAllowed,
   SessionBookingRefusal.offerExpired => l10n.refusalSessionOfferExpired,
+  SessionBookingRefusal.taken => l10n.refusalSessionAppointmentTaken,
   SessionBookingRefusal.notBookable => l10n.refusalSessionBookingNotBookable,
 };
 

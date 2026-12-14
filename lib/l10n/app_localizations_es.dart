@@ -1320,6 +1320,46 @@ class AppLocalizationsEs extends AppLocalizations {
   String get applicationsTitle => 'Solicitudes de acceso';
 
   @override
+  String get appointmentAnyone => 'Cualquiera';
+
+  @override
+  String get appointmentBooked => 'Su cita está reservada.';
+
+  @override
+  String get appointmentConfirm => 'Reservar';
+
+  @override
+  String appointmentConfirmAt(String service, String when) {
+    return 'Reservar $service el $when';
+  }
+
+  @override
+  String get appointmentDay => 'Día';
+
+  @override
+  String get appointmentNextTimes => 'Siguientes horas libres';
+
+  @override
+  String get appointmentNoServices =>
+      'Aquí todavía no se reserva nada como cita.';
+
+  @override
+  String get appointmentNoTimes =>
+      'Ninguna hora libre ese día. Pruebe otro día o cualquiera.';
+
+  @override
+  String get appointmentPractitioner => 'Con quién';
+
+  @override
+  String get appointmentService => 'Qué';
+
+  @override
+  String get appointmentTime => 'Horas libres';
+
+  @override
+  String get appointmentTitle => 'Reservar una cita';
+
+  @override
   String get archiveSwissNeedsExportLog =>
       'La documentación de los procedimientos de este archivo suizo indica que cada descarga queda registrada en el registro de exportaciones, y este espacio no lleva ninguno: active primero los periodos contables o los sistemas contables.';
 
@@ -8909,6 +8949,19 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get counterPaymentReverse => 'Anular este pago';
+
+  @override
+  String counterPaymentReverseConfirm(String number) {
+    return '¿Anular el pago $number? Sus medios de pago se devuelven desde el cajón y el importe vuelve a deberse en la factura. No se puede deshacer.';
+  }
+
+  @override
+  String counterPaymentReversed(String number) {
+    return 'Pago anulado: ticket $number';
+  }
+
+  @override
   String get counterSaleAnswerRefHint =>
       'Tal como figura en el diario o el comprobante del terminal (opcional).';
 
@@ -9953,6 +10006,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get demoNameBoardroom => 'Sala de juntas';
 
   @override
+  String get demoNameBottleDeposit => 'Depósito de botella';
+
+  @override
+  String get demoNameCoffeeBeans => 'Café en grano';
+
+  @override
   String get demoNameFirstFloor => 'Primera planta';
 
   @override
@@ -9962,13 +10021,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get demoNameGroundFloor => 'Planta baja';
 
   @override
+  String get demoNameInstallationCable => 'Cable de instalación';
+
+  @override
   String get demoNameMainRoom => 'Sala principal';
 
   @override
   String get demoNameMarketStall => 'Puesto de mercado';
 
   @override
+  String get demoNameMugs => 'Tazas';
+
+  @override
+  String get demoNameOatMilk => 'Bebida de avena';
+
+  @override
   String get demoNameParking => 'Aparcamiento';
+
+  @override
+  String get demoNameSyrup => 'Jarabe';
+
+  @override
+  String get demoNameTenClassCard => 'Bono de 10 clases';
+
+  @override
+  String get demoNameTrialClass => 'Clase de prueba';
 
   @override
   String get demoNameWindowDesk => 'Puesto junto a la ventana';
@@ -11896,10 +11973,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get editorOpenTooltip => 'Editar espacio';
 
   @override
+  String get editorOrientationDown => 'Hacia abajo en el plano';
+
+  @override
   String get editorOrientationHint => 'Hacia dónde mira la silla en el plano.';
 
   @override
   String get editorOrientationLabel => 'Dirección de asiento';
+
+  @override
+  String get editorOrientationLeft => 'Hacia la izquierda en el plano';
+
+  @override
+  String get editorOrientationRight => 'Hacia la derecha en el plano';
+
+  @override
+  String get editorOrientationUp => 'Hacia arriba en el plano';
 
   @override
   String get editorParkingAccessible => 'Accesible';
@@ -15439,6 +15528,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get featureServicesDesc =>
       'Catálogo de servicios y registro de consumos.';
+
+  @override
+  String get featureSessionAppointmentsDesc =>
+      'Una persona reserva una cita: un servicio, un profesional o cualquiera, un día y una de las horas libres, calculadas a partir del horario del profesional menos lo ya reservado, con el tiempo que se deja libre antes y después. Si dos personas piden la misma hora, una la obtiene y a la otra se le ofrecen las siguientes horas libres.';
+
+  @override
+  String get featureSessionAppointmentsTitle => 'Citas';
 
   @override
   String get featureSessionNoticesDesc =>
@@ -34698,6 +34794,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una venta enviada desde la caja con este número ya se recibió con otro contenido. No se registró nada de nuevo; consulte la lista de ventas sin conexión.';
 
   @override
+  String get refusalCounterPaymentNotReversible =>
+      'Este pago no se puede anular aquí: no es el pago de una factura, ya está anulado, espera su validación, le sigue un pago posterior de la factura o está fechado en un periodo contable cerrado. No se ha devuelto nada.';
+
+  @override
   String get refusalCounterTenderState =>
       'Esta autorización de tarjeta sigue abierta, es desconocida o ya está resuelta: consulte al proveedor en lugar de pedirla otra vez.';
 
@@ -34807,6 +34907,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalSessionAppointmentNotTimetabled =>
       'Una cita no va en el horario: se toma en el tiempo libre del profesional.';
+
+  @override
+  String get refusalSessionAppointmentTaken =>
+      'Esta hora ya no está libre. Elija una de las siguientes horas libres.';
 
   @override
   String get refusalSessionBookedChangeWaits =>
@@ -36165,6 +36269,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportFieldMeaningReceiptNote => 'La nota del cliente de la venta';
+
+  @override
+  String get reportFieldMeaningReceiptSeller =>
+      'Quién hizo la venta, con su rótulo';
 
   @override
   String get reportFieldMeaningReceiptTax =>
@@ -38191,6 +38299,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get servicesActive => 'Activo';
 
   @override
+  String get servicesAppointmentStep =>
+      'Minutos entre horas libres (vacío: los del negocio)';
+
+  @override
+  String get servicesAppointmentTimes => 'Tiempos de la cita';
+
+  @override
+  String servicesAppointmentTimesRange(
+    String max,
+    String minStep,
+    String maxStep,
+  ) {
+    return 'Minutos libres: de 0 a $max. Entre horas libres: de $minStep a $maxStep.';
+  }
+
+  @override
+  String get servicesBufferAfter =>
+      'Minutos libres después (vacío: los del negocio)';
+
+  @override
+  String get servicesBufferBefore =>
+      'Minutos libres antes (vacío: los del negocio)';
+
+  @override
   String get servicesCategory => 'Categoría';
 
   @override
@@ -39913,6 +40045,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'Días en que una invitación personal puede canjearse tras crearse. Las invitaciones ya enviadas conservan su fecha. Solo se puede acortar.';
 
   @override
+  String get settingHintSessionsAppointmentBufferAfterMinutes =>
+      'Cuántos minutos una cita deja libres a su profesional y su sala después de terminar, para recoger. Un servicio puede fijar los suyos.';
+
+  @override
+  String get settingHintSessionsAppointmentBufferBeforeMinutes =>
+      'Cuántos minutos una cita deja libres a su profesional y su sala antes de empezar, para preparar. Un servicio puede fijar los suyos.';
+
+  @override
+  String get settingHintSessionsAppointmentStepMinutes =>
+      'Los minutos entre dos horas libres ofrecidas: 15 ofrece 9:00, 9:15, 9:30. Un servicio puede fijar el suyo.';
+
+  @override
   String get settingHintSessionsAttendanceCloseMinutes =>
       'Cuántos minutos después de una sesión se cierra su asistencia: quien no vino queda como ausente.';
 
@@ -40488,6 +40632,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSecurityInvitationExpiryDays =>
       'Validez de una invitación';
+
+  @override
+  String get settingLabelSessionsAppointmentBufferAfterMinutes =>
+      'Citas: tiempo libre después';
+
+  @override
+  String get settingLabelSessionsAppointmentBufferBeforeMinutes =>
+      'Citas: tiempo libre antes';
+
+  @override
+  String get settingLabelSessionsAppointmentStepMinutes =>
+      'Citas: intervalo entre horas libres';
 
   @override
   String get settingLabelSessionsAttendanceCloseMinutes =>
@@ -47933,6 +48089,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get taskGuideSave => 'Guardar la guía';
 
   @override
+  String get taskGuideTextLabel => 'Texto';
+
+  @override
   String get taskGuideTitle => 'Borrador de guía';
 
   @override
@@ -48272,6 +48431,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get taskRecorderNoteHint =>
       'Sus propias palabras, guardadas tal como las escribe';
+
+  @override
+  String get taskRecorderNoteLabel => 'Nota';
 
   @override
   String get taskRecorderOpenRecorder => 'Abrir el grabador de tareas';
@@ -51055,6 +51217,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillReceiptChange => 'Cambio';
 
   @override
+  String tillReceiptChangeLine(String amount) {
+    return 'Cambio: $amount';
+  }
+
+  @override
   String tillReceiptCopy(String copy) {
     return 'COPIA $copy — no es un tique nuevo';
   }
@@ -51094,8 +51261,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String tillReceiptPaidLine(String tender, String amount) {
+    return '$tender: $amount';
+  }
+
+  @override
   String get tillReceiptPrintNote =>
       'No hay ninguna impresora de tickets conectada a la aplicación: imprima desde el menú de compartir.';
+
+  @override
+  String tillReceiptSeller(String name) {
+    return 'Atendido por: $name';
+  }
 
   @override
   String get tillReceiptShare => 'Compartir el ticket';

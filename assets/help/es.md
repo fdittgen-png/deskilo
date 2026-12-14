@@ -3522,6 +3522,7 @@ Un cliente paga en la caja una factura ya emitida. No es una venta nueva: la fac
 - Cada pago parcial tiene su propio recibo; la factura queda pagada cuando alcanzan lo debido.
 - Un pago en efectivo se confirma en el acto; uno de otro modo espera su validación, como cualquier pago.
 - Todavía no en Francia ni en Alemania: la caja lo indica y no se cobra nada.
+- Para deshacer un pago, abra su recibo en **Tickets de caja** y toque **Anular este pago**: sus medios de pago se devuelven desde el cajón de la caja abierta y el importe vuelve a deberse en la factura. El pago más reciente de una factura se anula primero; no se borra nada de las cuentas.
 
 ### Imprimir el tique y abrir el cajón
 
@@ -4722,6 +4723,26 @@ Cuando el negocio envía avisos de sesión, recibe un aviso en su cuenta y por n
 - Un recordatorio se comprueba de nuevo justo antes de enviarse: una clase movida, cancelada o que usted canceló no envía ninguno, ni tampoco un recordatorio desactivado después de reservar.
 - El negocio fija cuánto antes de una clase llega el recordatorio, en sus ajustes (Clases: recordar a quien reservó); 0 no envía ninguno.
 - Si una notificación no llega a su teléfono, la entrada de su cuenta se queda y su reserva no cambia.
+
+### Reservar una cita
+
+**Público:** Miembro · Administrador/a · Propietario
+
+Cuando el negocio ofrece citas (un masaje, una clase particular), usted reserva una en una hora libre de un profesional: un servicio, un profesional o cualquiera, un día y una de las horas libres.
+
+**Pasos**
+
+1. Abra **Clases** y toque **Reservar una cita**.
+2. En **Qué**, elija el servicio; en **Con quién**, un profesional o **Cualquiera**.
+3. Elija un **Día**, luego una de las **Horas libres**, y toque **Reservar**.
+
+**Conviene saber**
+
+- Las horas libres salen del horario del profesional, menos lo ya reservado, con el tiempo que el servicio deja libre antes y después. El negocio fija esos tiempos y el intervalo entre dos horas libres en sus ajustes (Citas: intervalo entre horas libres, tiempo libre antes, tiempo libre después); un servicio puede fijar los suyos en su ficha, en **Tiempos de la cita**.
+- **Cualquiera** da la hora al primer profesional que la tiene libre, en un orden fijo. Solo se nombra a los profesionales que aceptaron mostrarse.
+- Si otra persona reservó la misma hora justo antes que usted, se le avisa y se le ofrecen las **Siguientes horas libres**: toque una para elegirla.
+- Si la conexión se corta mientras reserva, toque **Enviar de nuevo**: nunca se reserva dos veces.
+- Su cita aparece después en **Clases** como una clase de una persona; allí la cancela según las reglas del negocio.
 
 ### Lista de asistencia
 
@@ -5961,7 +5982,7 @@ Al editar un servicio, el interruptor **Activo** decide si todavía se puede ven
 
 #### Ofrecido como sesión
 
-Con la función **Clases y citas** activa, **Ofrecido como** indica si el servicio es **Una clase**, **Una cita** o **Un curso**, o **No es una sesión**. Una sesión tiene una duración, y la **Capacidad habitual** va de 1 a 1000. **Nivel**, **Tipo de sala** y **Impartido en línea** son opcionales. Una forma de ofrecer que esta versión no conoce aparece como **Ofrecido de otra forma** y se conserva tal cual.
+Con la función **Clases y citas** activa, **Ofrecido como** indica si el servicio es **Una clase**, **Una cita** o **Un curso**, o **No es una sesión**. El tipo de negocio decide cuál aparece primero: un **Estudio** muestra primero **Una clase**, una **Consulta** o un **Salón** **Una cita**. Una sesión tiene una duración, y la **Capacidad habitual** va de 1 a 1000. **Nivel**, **Tipo de sala** y **Impartido en línea** son opcionales. Una forma de ofrecer que esta versión no conoce aparece como **Ofrecido de otra forma** y se conserva tal cual.
 
 #### Promoción
 
@@ -8374,6 +8395,7 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 - **Espacio de coworking** no propone nada: el espacio se queda como estaba.
 - Una función aún no revisada como estable solo se activa si la marca; si no, actívela más tarde en **Funciones**.
 - Hoy un negocio sin plazas obtiene sus servicios con precios, facturas, pago en línea, mensajes y su página pública.
+- Un **Estudio**, una **Consulta** y un **Salón** proponen además **Clases y citas** y **Bonos de sesiones**. Un estudio ofrece sus servicios primero como clases, una consulta o un salón como citas ([Ofrecido como sesión](help:user.money.services.session)).
 - Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](help:user.sessions.booking)); la reserva de una cita suelta no forma parte de esta versión. Con **Bonos de sesiones**, la caja vende bonos, pruebas y sesiones sueltas ([Bonos y membresías](help:user.sessions.products)); venderlos en factura o pagarlos en línea no forma parte de esta versión.
 
 **Véase también:** [¿Qué tipo de negocio es? (Guía de usuario)](help:user.workspace.settings.business-kind) · [Activar o desactivar procesos enteros](help:user.features.processes)

@@ -10,6 +10,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/screens/validation_settings.dart';
 
+/// The switch of the toggle row [row].
+Switch _switchOf(WidgetTester tester, Finder row) =>
+    tester.widget<Switch>(find.descendant(of: row, matching: find.byType(Switch)));
+
 void main() {
   testWidgets(
       'renders the default card and one card per event type with the '
@@ -139,8 +143,8 @@ void main() {
     await tester.pumpAndSettle();
     final owner = find.byKey(const Key('auto-validate-owner'));
     final admin = find.byKey(const Key('auto-validate-admin'));
-    expect(tester.widget<SwitchListTile>(owner).value, isFalse);
-    expect(tester.widget<SwitchListTile>(admin).value, isFalse);
+    expect(_switchOf(tester, owner).value, isFalse);
+    expect(_switchOf(tester, admin).value, isFalse);
   });
 
   testWidgets('#629 — toggling both auto-validation switches persists '
@@ -173,9 +177,7 @@ void main() {
     await tester.tap(find.text('Booking deletion'));
     await tester.pumpAndSettle();
     expect(
-      tester
-          .widget<SwitchListTile>(find.byKey(const Key('auto-validate-admin')))
-          .value,
+      _switchOf(tester, find.byKey(const Key('auto-validate-admin'))).value,
       isTrue,
     );
     await tester.tap(find.byKey(const Key('auto-validate-admin')));

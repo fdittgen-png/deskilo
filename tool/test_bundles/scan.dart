@@ -50,6 +50,11 @@ String? unbundleableReason(
   if (_golden.hasMatch(source)) {
     return 'its goldens resolve against its own location';
   }
+  if (source.contains('loadRealFonts')) {
+    // real fonts stay loaded in the engine for the rest of the isolate: every later file of the bundle measures its
+    // text with them and lays out differently (desk_filter_line at 1100 px after desk_booking_chip)
+    return 'it loads real fonts for the whole isolate';
+  }
   if (_timeZones.hasMatch(source)) {
     return 'it loads the process-wide time-zone database';
   }
@@ -149,11 +154,52 @@ List<List<String>> chunk(
 /// group builds at declaration time would then fail to load. Each file
 /// declares under the platform's own HTTP behaviour, as it does alone (the
 /// tests themselves run later, in the runner's zones, unchanged).
-const _aloneSource = '''
+const _aloneSource = r'''
 class _PlatformHttp extends io.HttpOverrides {}
 
-void _alone(void Function() declare) =>
-    io.HttpOverrides.runWithHttpOverrides(declare, _PlatformHttp());''';
+/// The preferences store the bundle started with: a file alone starts with it (no mock, so a read fails and stays in
+/// memory), whatever an earlier file of the bundle installed.
+final SharedPreferencesStorePlatform _prefsAtStart = SharedPreferencesStorePlatform.instance;
+
+/// [file]'s tests, declared as alone: under the platform's own HTTP, and after it the process state a file may change
+/// (the view, the stored preferences, the workspace clock and hours) put back as a file starts with it, so the next
+/// file of the bundle starts as it would alone. What a file left changed is named as that file's.
+void _alone(String file, void Function() declare) {
+  _prefsAtStart; // read before any file can install a mock
+  io.HttpOverrides.runWithHttpOverrides(declare, _PlatformHttp());
+  tearDownAll(() => _putBack(file));
+}
+
+void _putBack(String file) {
+  final left = <String>[
+    if (WorkspaceTime.installedName != null) 'the workspace time zone (${WorkspaceTime.installedName})',
+    if (WorkHours.current != WorkHours.defaults) 'the work hours',
+    if (!identical(SharedPreferencesStorePlatform.instance, _prefsAtStart)) 'the stored preferences',
+    if (BindingBase.debugBindingType() != null) ..._viewLeft(),
+  ];
+  WorkspaceTime.reset();
+  WorkHours.reset();
+  SharedPreferencesStorePlatform.instance = _prefsAtStart;
+  SharedPreferences.resetStatic();
+  if (left.isNotEmpty) {
+    // ignore: avoid_print -- the bundle names the file that leaves state behind; the next file starts clean anyway
+    print('BUNDLE STATE: $file leaves ${left.join(', ')} changed: reset it in its tearDown');
+  }
+}
+
+/// The test view's size and pixel ratio a file left set, put back.
+List<String> _viewLeft() {
+  final binding = TestWidgetsFlutterBinding.instance;
+  final view = binding.platformDispatcher.implicitView;
+  if (view is! TestFlutterView) return const [];
+  final size = view.physicalSize;
+  final ratio = view.devicePixelRatio;
+  view.reset();
+  return [
+    if (view.physicalSize != size) 'the view size',
+    if (view.devicePixelRatio != ratio) 'the device pixel ratio',
+  ];
+}''';
 
 /// The entrypoint that runs [files] (repository-relative, under test/),
 /// written to [bundlePath] (repository-relative, outside test/ so that no
@@ -169,7 +215,14 @@ String bundleSource(String bundlePath, List<String> files, {String? config}) {
     )
     ..writeln("import 'dart:io' as io;")
     ..writeln()
+    ..writeln("import 'package:deskilo/core/time/work_hours.dart';")
+    ..writeln("import 'package:deskilo/core/time/workspace_time.dart';")
+    ..writeln("import 'package:flutter/foundation.dart' show BindingBase;")
     ..writeln("import 'package:flutter_test/flutter_test.dart';")
+    ..writeln("import 'package:shared_preferences/shared_preferences.dart';")
+    ..writeln(
+      "import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';",
+    )
     ..writeln();
   if (config != null) b.writeln("import '$up$config' as config;");
   for (var i = 0; i < files.length; i++) {
@@ -183,7 +236,7 @@ String bundleSource(String bundlePath, List<String> files, {String? config}) {
           : 'Future<void> main() => config.testExecutable(() {',
     );
   for (var i = 0; i < files.length; i++) {
-    b.writeln("  group('${files[i]}', () => _alone(t$i.main));");
+    b.writeln("  group('${files[i]}', () => _alone('${files[i]}', t$i.main));");
   }
   b
     ..writeln(config == null ? '}' : '});')

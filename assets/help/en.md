@@ -3522,6 +3522,7 @@ A customer pays an invoice you already issued, at the till. It is no new sale: t
 - Each partial payment has its own receipt; the invoice is paid once they reach what was due.
 - A payment in cash is confirmed at once; one paid otherwise waits for its validation, like any payment.
 - Not yet in France or Germany: the till says so and nothing is taken.
+- To undo a payment, open its receipt in **Counter receipts** and press **Reverse this payment**: its tenders are paid back out of the open till's drawer and the amount is due again on the invoice. The latest payment of an invoice is reversed first; nothing is deleted from the accounts.
 
 ### Print the receipt and open the drawer
 
@@ -4722,6 +4723,26 @@ When the business sends session notices, you are told in your account and by pus
 - A reminder is checked again just before it goes out: a class that moved, was called off or that you cancelled sends none, and neither does a reminder you turned off after booking.
 - The business sets how long before a class the reminder comes, in its settings (Classes: remind a person who booked); 0 sends none.
 - If a push cannot reach your phone, the entry in your account stays, and your booking is not touched.
+
+### Book an appointment
+
+**Audience:** Member · Administrator · Owner
+
+When the business gives appointments (a massage, a private class), you book one in a practitioner's free time: a service, a practitioner or anyone, a day and one of the free times.
+
+**Steps**
+
+1. Open **Classes** and tap **Book an appointment**.
+2. Under **What**, pick the service; under **With whom**, a practitioner or **Anyone**.
+3. Pick a **Day**, then one of the **Free times**, and tap **Book**.
+
+**Good to know**
+
+- The free times come from the practitioner's hours, less what is already booked, with the time the service keeps free before and after it. The business sets those times and the step between two free times in its settings (Appointments: step between free times, time kept free before, time kept free after); a service can set its own on its sheet, under **Appointment times**.
+- **Anyone** gives the time to the first practitioner who has it, in a fixed order. Only practitioners who agreed to be shown are named.
+- If someone else booked the same time a moment before you, you are told and offered the **Next free times**: tap one to pick it.
+- If the connection drops while you book, tap **Send again**: you are never booked twice.
+- Your appointment then appears in **Classes** like a class of one person; you cancel it there under the business's rules.
 
 ### Roster
 
@@ -5961,7 +5982,7 @@ When editing a service, the **Active** switch decides whether it can still be so
 
 #### Offered as a session
 
-With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is.
+With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. The kind of business sets which comes first: a **Studio** lists **A class** first, a **Practice** or a **Salon** **An appointment**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is.
 
 #### Promotion
 
@@ -8374,6 +8395,7 @@ You want the app to match your business before you set anything up. The first st
 - **Coworking space** proposes nothing: the space keeps everything as it was.
 - A feature not yet reviewed as stable is switched on only if you tick it; otherwise switch it on later in **Features**.
 - Today a business without places gets its services with prices, invoices, online payment, messages and its public page.
+- A **Studio**, a **Practice** and a **Salon** also propose **Classes and appointments** and **Session passes**. A studio offers its services as classes first, a practice or a salon as appointments ([Offered as a session](help:user.money.services.session)).
 - With **Classes and appointments** on, members book the classes of the timetable ([Classes](help:user.sessions.booking)); booking a single appointment is not part of this version. With **Session passes** on, the till sells passes, trials and single sessions ([Passes and memberships](help:user.sessions.products)); selling them on an invoice or paying them online is not part of this version.
 
 **See also:** [What kind of business is it? (User Guide)](help:user.workspace.settings.business-kind) · [Switch features on and off](help:user.features.processes)

@@ -3688,6 +3688,7 @@ Ein Kunde bezahlt an der Kasse eine bereits ausgestellte Rechnung. Das ist kein 
 - Jede Teilzahlung hat ihren eigenen Beleg; die Rechnung ist bezahlt, sobald sie den offenen Betrag erreichen.
 - Eine Barzahlung ist sofort bestätigt; eine andere Zahlung wartet wie jede Zahlung auf ihre Freigabe.
 - Noch nicht in Frankreich und Deutschland: Die Kasse sagt es, und nichts wird angenommen.
+- Um eine Zahlung rückgängig zu machen, öffnen Sie ihren Beleg unter **Kassenbelege** und tippen Sie auf **Diese Zahlung zurückbuchen**: Ihre Zahlungsmittel werden aus der Lade der offenen Kasse ausgezahlt, und der Betrag ist auf der Rechnung wieder fällig. Die jüngste Zahlung einer Rechnung wird zuerst zurückgebucht; aus der Buchhaltung wird nichts gelöscht.
 
 <!-- anchor: user.money.till-printer -->
 ### Den Beleg drucken und die Kassenlade öffnen
@@ -4965,6 +4966,27 @@ Wenn der Betrieb Hinweise zu Einheiten sendet, werden Sie im Konto und per Push 
 - Eine Erinnerung wird kurz vor dem Versand erneut geprüft: Ein verschobener, abgesagter oder von Ihnen stornierter Kurs sendet keine, ebenso wenig eine nach der Buchung ausgeschaltete Erinnerung.
 - Der Betrieb legt in seinen Einstellungen fest, wie lange vor einem Kurs die Erinnerung kommt (Kurse: wer gebucht hat, erinnern); 0 sendet keine.
 - Erreicht ein Push Ihr Telefon nicht, bleibt der Eintrag in Ihrem Konto, und Ihre Buchung bleibt unberührt.
+
+<!-- anchor: user.sessions.appointments -->
+### Termin buchen
+
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
+
+Bietet der Betrieb Termine an (eine Massage, eine Einzelstunde), buchen Sie einen in der freien Zeit einer behandelnden Person: eine Leistung, eine behandelnde Person oder egal wer, einen Tag und eine der freien Zeiten.
+
+**Schritte**
+
+1. Öffnen Sie **Kurse** und tippen Sie auf **Termin buchen**.
+2. Wählen Sie unter **Was** die Leistung, unter **Mit wem** eine behandelnde Person oder **Egal wer**.
+3. Wählen Sie einen **Tag**, dann eine der **Freien Zeiten**, und tippen Sie auf **Buchen**.
+
+**Gut zu wissen**
+
+- Die freien Zeiten ergeben sich aus den Arbeitszeiten der behandelnden Person, abzüglich dessen, was schon gebucht ist, mit der Zeit, die die Leistung davor und danach freihält. Der Betrieb legt diese Zeiten und den Abstand zwischen zwei freien Zeiten in seinen Einstellungen fest (Termine: Abstand zwischen freien Zeiten, freigehaltene Zeit davor, freigehaltene Zeit danach); eine Leistung kann auf ihrem Blatt unter **Terminzeiten** eigene festlegen.
+- **Egal wer** gibt die Zeit der ersten behandelnden Person, die sie frei hat, in einer festen Reihenfolge. Genannt werden nur Personen, die der Anzeige zugestimmt haben.
+- Hat jemand anderes dieselbe Zeit kurz vor Ihnen gebucht, werden Sie informiert und Ihnen die **Nächsten freien Zeiten** angeboten: Tippen Sie eine an, um sie zu wählen.
+- Bricht die Verbindung beim Buchen ab, tippen Sie auf **Erneut senden**: Sie werden nie doppelt gebucht.
+- Ihr Termin erscheint danach unter **Kurse** wie ein Kurs für eine Person; dort stornieren Sie ihn nach den Regeln des Betriebs.
 
 <!-- anchor: user.sessions.roster -->
 ### Teilnehmerliste
@@ -6274,7 +6296,7 @@ Beim Bearbeiten einer Leistung entscheidet der Schalter **Aktiv**, ob sie noch v
 <!-- anchor: user.money.services.session -->
 #### Als Sitzung angeboten
 
-Mit eingeschalteter Funktion **Kurse und Termine** sagt **Angeboten als**, ob die Leistung **Ein Kurs**, **Ein Termin** oder **Eine Kursreihe** ist, oder **Keine Sitzung**. Eine Sitzung hat eine Dauer, und die **Übliche Teilnehmerzahl** liegt zwischen 1 und 1000. **Stufe**, **Raumart** und **Online gegeben** sind freiwillig. Eine Angebotsform, die diese Version nicht kennt, erscheint als **Anders angeboten** und bleibt, wie sie ist.
+Mit eingeschalteter Funktion **Kurse und Termine** sagt **Angeboten als**, ob die Leistung **Ein Kurs**, **Ein Termin** oder **Eine Kursreihe** ist, oder **Keine Sitzung**. Die Art des Unternehmens bestimmt, was zuerst steht: ein **Studio** nennt zuerst **Ein Kurs**, eine **Praxis** oder ein **Salon** **Ein Termin**. Eine Sitzung hat eine Dauer, und die **Übliche Teilnehmerzahl** liegt zwischen 1 und 1000. **Stufe**, **Raumart** und **Online gegeben** sind freiwillig. Eine Angebotsform, die diese Version nicht kennt, erscheint als **Anders angeboten** und bleibt, wie sie ist.
 
 <!-- anchor: user.money.services.promotion -->
 #### Aktion

@@ -22,7 +22,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -177,20 +176,15 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
               retryKey: const ValueKey('engagement-retry'),
               onRetry: () => ref.invalidate(serviceFulfilmentProvider(
                   (workspaceId: workspace.id, fulfilmentId: widget.fulfilmentId))),
-              data: (e) => Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
-                  child: _Content(
-                    workspaceId: workspace.id,
-                    item: e,
-                    canAct: canIssue,
-                    busy: _busy,
-                    said: _said,
-                    onStep: (to) => to == FulfilmentState.cancelled ? _cancel(workspace.id, e) : _step(workspace.id, e, to),
-                    canInvoice: canInvoice,
-                    onLink: () => _link(workspace.id, e),
-                  ),
-                ),
+              data: (e) => _Content(
+                workspaceId: workspace.id,
+                item: e,
+                canAct: canIssue,
+                busy: _busy,
+                said: _said,
+                onStep: (to) => to == FulfilmentState.cancelled ? _cancel(workspace.id, e) : _step(workspace.id, e, to),
+                canInvoice: canInvoice,
+                onLink: () => _link(workspace.id, e),
               ),
             ),
     );

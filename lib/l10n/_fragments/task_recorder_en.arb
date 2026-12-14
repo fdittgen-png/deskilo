@@ -79,6 +79,10 @@
   "@taskRecorderNoteHint": {
     "description": "#1865 task recorder: taskRecorderNoteHint"
   },
+  "taskRecorderNoteLabel": "Note",
+  "@taskRecorderNoteLabel": {
+    "description": "#4795 task recorder: the label of the note typed during a recording"
+  },
   "taskRecorderRecording": "Recording",
   "@taskRecorderRecording": {
     "description": "#1865 task recorder: taskRecorderRecording"
@@ -600,6 +604,10 @@
   "taskGuideEditText": "Write the words",
   "@taskGuideEditText": {
     "description": "#1867 guide draft: taskGuideEditText"
+  },
+  "taskGuideTextLabel": "Text",
+  "@taskGuideTextLabel": {
+    "description": "#4795 guide draft: the label of the words a step shows"
   },
   "taskGuideOptional": "The reader may skip it",
   "@taskGuideOptional": {

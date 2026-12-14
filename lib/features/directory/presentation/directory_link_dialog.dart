@@ -8,9 +8,9 @@ import '../../../core/backend/personal_home_providers.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/ui/adaptive/task_choice.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/public_workspace.dart';
 import '../providers/directory_providers.dart';
@@ -138,10 +138,7 @@ class _DirectoryLinkState extends ConsumerState<DirectoryLinkDialog> {
     // #2555 — a failed read is not kept: the next attempt asks again.
     if (!read && mounted) ref.invalidate(directoryHomeProvider);
     if (!read || !mounted || home == null) return;
-    final connected = await showAppDialog<bool>(
-      context: context,
-      builder: (_) => ConnectionDialog(origin: home!.url, publicKey: home!.key),
-    );
+    final connected = await showConnectionTask(context, origin: home!.url, publicKey: home!.key);
     if (connected == true && mounted) setState(() => _needsAccount = false);
   }
 
@@ -165,10 +162,9 @@ class _DirectoryLinkState extends ConsumerState<DirectoryLinkDialog> {
     final l = context.l10n;
     final state = _state;
     final ready = _candidate != null && !_busy;
-    return AlertDialog(
-      title: Text(l.portalRegisterDirectory),
-      content: SingleChildScrollView(
-        child: Column(
+    return TaskChoice(
+      title: l.portalRegisterDirectory,
+      content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -211,11 +207,10 @@ class _DirectoryLinkState extends ConsumerState<DirectoryLinkDialog> {
             ],
           ],
         ),
-      ),
       actions: [
         TextButton(
           key: const ValueKey('directory-link-close'),
-          onPressed: _busy ? null : () => Navigator.of(context).pop(),
+          onPressed: _busy ? null : () => Navigator.of(context).maybePop(),
           child: Text(MaterialLocalizations.of(context).closeButtonLabel),
         ),
         OutlinedButton(

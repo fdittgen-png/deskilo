@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/kit/kit_metrics.dart';
 import '../../../core/ui/loading_view.dart';
 import '../domain/counter_till.dart';
 import '../domain/till_drawer.dart';
@@ -240,7 +241,8 @@ class _Notice extends StatelessWidget {
     child: SingleChildScrollView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 720),
+        // a notice and what stands behind it read as a paragraph, inside whatever measure the till's page has
+        constraints: const BoxConstraints(maxWidth: KitMetrics.paragraphMaxWidth),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

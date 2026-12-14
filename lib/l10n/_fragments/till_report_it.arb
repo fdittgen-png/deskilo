@@ -45,5 +45,6 @@
   },
   "reportFieldMeaningReceiptNote": "La nota del cliente della vendita",
   "reportFieldMeaningReceiptCustomer": "Il cliente a cui è fatta la vendita, con la sua etichetta",
+  "reportFieldMeaningReceiptSeller": "Chi ha fatto la vendita, con la sua etichetta",
   "reportFieldMeaningReceiptTaxSplit": "L'imposta per aliquota IVA: ogni aliquota con la sua imposta, quando lo scontrino ne ha più di una"
 }

@@ -220,15 +220,7 @@ class DemoTillSale {
     _passes.sold(workspaceId, rec.subjectId, receiptId, _s.lines[receiptId]);
     for (final t in tenders) {
       if (t.tenderId == null) {
-        rec.tenders.add(
-          CounterBookTender(
-            id: 'demo-tender-${++_s.tenderSeq}',
-            part: rec.tenders.length + 1,
-            kind: t.kind,
-            amountMinor: t.amountMinor,
-            state: 'accepted',
-          ),
-        );
+        rec.tenders.add(_accepted(t, rec.tenders.length + 1));
       }
     }
     final took = goods == null || goodsLines.isEmpty
@@ -369,6 +361,20 @@ class DemoTillSale {
     );
   }
 
+  /// [t] taken as part [part] of a sale: accepted at once, with the cash handed over and the change (#4971).
+  CounterBookTender _accepted(TillTender t, int part) {
+    final given = t.cashGivenMinor;
+    return CounterBookTender(
+      id: 'demo-tender-${++_s.tenderSeq}',
+      part: part,
+      kind: t.kind,
+      amountMinor: t.amountMinor,
+      state: 'accepted',
+      cashGivenMinor: given,
+      changeMinor: given == null ? null : given - t.amountMinor,
+    );
+  }
+
   Future<CounterReceiptDocument> receipt(
     String workspaceId,
     String receiptId,
@@ -381,6 +387,7 @@ class DemoTillSale {
     return CounterReceiptDocument.decode(
       frozen,
       note: _s.book[receiptId]?.note ?? '',
+      paid: _s.book[receiptId]?.tenders ?? const [],
     );
   }
 

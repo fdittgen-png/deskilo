@@ -628,6 +628,18 @@
   "@applicationsTitle": {
     "description": "Workspace admission history and discussion (#1791)"
   },
+  "appointmentAnyone": "Egal wer",
+  "appointmentBooked": "Ihr Termin ist gebucht.",
+  "appointmentConfirm": "Buchen",
+  "appointmentConfirmAt": "{service} am {when} buchen",
+  "appointmentDay": "Tag",
+  "appointmentNextTimes": "Nächste freie Zeiten",
+  "appointmentNoServices": "Hier wird noch nichts als Termin gebucht.",
+  "appointmentNoTimes": "An diesem Tag keine freie Zeit. Versuchen Sie einen anderen Tag oder egal wer.",
+  "appointmentPractitioner": "Mit wem",
+  "appointmentService": "Was",
+  "appointmentTime": "Freie Zeiten",
+  "appointmentTitle": "Termin buchen",
   "archiveSwissNeedsExportLog": "Die Verfahrensdokumentation dieses Schweizer Archivs hält fest, dass jeder Download im Exportprotokoll steht, und dieser Space führt keines: schalten Sie zuerst die Buchungsperioden oder die Buchhaltungssysteme ein.",
   "assignPaymentAction": "Rechnungen zuordnen",
   "assignPaymentActionFor": "{amount} Rechnungen zuordnen",
@@ -4863,6 +4875,9 @@
   },
   "counterLotsExpired": "Nur {held} der verlangten {asked} sind hier verkäuflich: {expired} weitere sind abgelaufen. Es wurde nichts verkauft.",
   "counterLotsShort": "Nur {held} der verlangten {asked} sind hier. Es wurde nichts verkauft.",
+  "counterPaymentReverse": "Diese Zahlung zurückbuchen",
+  "counterPaymentReverseConfirm": "Zahlung {number} zurückbuchen? Ihre Zahlungsmittel werden aus der Kasse ausgezahlt, und der Betrag ist auf der Rechnung wieder fällig. Das kann nicht rückgängig gemacht werden.",
+  "counterPaymentReversed": "Zahlung zurückgebucht: Beleg {number}",
   "counterSaleAnswerRefHint": "Wie im Journal oder auf dem Beleg des Terminals gedruckt (optional).",
   "counterSaleAnswerRefLabel": "Transaktionsreferenz des Terminals",
   "counterSaleAtMost": "Höchstens {left}.",
@@ -5536,6 +5551,14 @@
   "@demoNameBoardroom": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
   },
+  "demoNameBottleDeposit": "Flaschenpfand",
+  "@demoNameBottleDeposit": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameCoffeeBeans": "Kaffeebohnen",
+  "@demoNameCoffeeBeans": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
   "demoNameFirstFloor": "Erster Stock",
   "@demoNameFirstFloor": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
@@ -5548,6 +5571,10 @@
   "@demoNameGroundFloor": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
   },
+  "demoNameInstallationCable": "Installationskabel",
+  "@demoNameInstallationCable": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
   "demoNameMainRoom": "Hauptraum",
   "@demoNameMainRoom": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
@@ -5556,9 +5583,29 @@
   "@demoNameMarketStall": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
   },
+  "demoNameMugs": "Tassen",
+  "@demoNameMugs": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameOatMilk": "Hafermilch",
+  "@demoNameOatMilk": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
   "demoNameParking": "Parkplätze",
   "@demoNameParking": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameSyrup": "Sirup",
+  "@demoNameSyrup": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameTenClassCard": "10er-Karte",
+  "@demoNameTenClassCard": {
+    "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
+  },
+  "demoNameTrialClass": "Probestunde",
+  "@demoNameTrialClass": {
+    "description": "#4819 a studio pass the Demo sells, in the language the Demo was entered in"
   },
   "demoNameWindowDesk": "Fensterplatz",
   "@demoNameWindowDesk": {
@@ -6792,8 +6839,12 @@
   "editorOfficeNameNumbered": "Büro {number}",
   "editorOfficeProperties": "Büro",
   "editorOpenTooltip": "Workspace bearbeiten",
+  "editorOrientationDown": "Auf dem Plan nach unten",
   "editorOrientationHint": "Wohin der Stuhl auf dem Plan schaut.",
   "editorOrientationLabel": "Sitzrichtung",
+  "editorOrientationLeft": "Auf dem Plan nach links",
+  "editorOrientationRight": "Auf dem Plan nach rechts",
+  "editorOrientationUp": "Auf dem Plan nach oben",
   "editorParkingAccessible": "Barrierefrei",
   "@editorParkingAccessible": {
     "description": "#2631 resource_editor: editorParkingAccessible"
@@ -8994,6 +9045,8 @@
   },
   "featureServices": "Leistungen",
   "featureServicesDesc": "Leistungskatalog und Verbrauchserfassung.",
+  "featureSessionAppointmentsDesc": "Eine Person bucht einen Termin: eine Leistung, eine behandelnde Person oder egal wer, einen Tag und eine der freien Zeiten, berechnet aus den Arbeitszeiten abzüglich dessen, was schon gebucht ist, mit der davor und danach freigehaltenen Zeit. Fragen zwei Personen nach derselben Zeit, bekommt eine sie, der anderen werden die nächsten freien Zeiten angeboten.",
+  "featureSessionAppointmentsTitle": "Termine",
   "featureSessionNoticesDesc": "Wer eine Einheit gebucht hat, wird im eigenen Konto und per Push informiert: gebucht, eine Erinnerung vor dem Beginn, ein von der Warteliste freigehaltener Platz, eine abgesagte Einheit. Jede Person wählt, ob sie die Buchungsbestätigung und die Erinnerung erhält.",
   "featureSessionNoticesTitle": "Hinweise zu Einheiten",
   "featureSessionPassesDesc": "Was eine Sitzung bezahlt: Karten, Probestunden, Einzelstunden und Mitgliedschaften, die eine Person hält, von der Buchung in der Reihenfolge verbraucht, die der Betrieb festlegt; eine Karte kann für Daten eingefroren werden.",
@@ -19307,6 +19360,7 @@
   "@refusalCounterOfflineConflict": {
     "description": "#4373 refusal"
   },
+  "refusalCounterPaymentNotReversible": "Diese Zahlung kann hier nicht zurückgebucht werden: Sie ist keine Zahlung einer Rechnung, ist bereits zurückgebucht, wartet auf ihre Freigabe, ihr folgt eine spätere Zahlung der Rechnung, oder sie liegt in einem abgeschlossenen Buchungszeitraum. Nichts wurde ausgezahlt.",
   "refusalCounterTenderState": "Diese Kartenfreigabe ist noch offen, unbekannt oder schon abgeschlossen: Fragen Sie beim Anbieter nach, statt erneut anzufragen.",
   "refusalCounterTenders": "Die Zahlungen begleichen diesen Verkauf nicht genau, oder eine davon wird hier nicht angenommen.",
   "refusalCounterTill": "Die Kasse ist dafür nicht bereit: Öffnen Sie sie zuerst, oder sie ist schon offen oder geschlossen.",
@@ -19383,6 +19437,7 @@
   "refusalSessionAlreadyCopied": "Dieser Kurs wurde bereits auf diesen Tag kopiert.",
   "refusalSessionAppointmentCapacity": "Ein Termin ist für eine Person.",
   "refusalSessionAppointmentNotTimetabled": "Ein Termin kommt nicht in den Stundenplan: Er wird in der freien Zeit der Fachkraft vereinbart.",
+  "refusalSessionAppointmentTaken": "Diese Zeit ist nicht mehr frei. Wählen Sie eine der nächsten freien Zeiten.",
   "refusalSessionBookedChangeWaits": "Gebuchte Sitzungen bleiben vorerst, wie sie sind: Verschieben oder Absagen kommt mit den Nachrichten an die Gebuchten.",
   "refusalSessionBookedMoveRemoved": "Ein aus dem Stundenplan genommener Kurs kann nicht mit den Gebuchten verlegt werden: Lassen Sie ihn bestehen oder sagen Sie ihn für sie ab.",
   "refusalSessionBookedUnknown": "Ein gebuchter Kurs wird beibehalten, verlegt oder abgesagt: Wählen Sie eine der drei Antworten.",
@@ -20377,6 +20432,7 @@
     "description": "#4481 report guide: meaning of receipt_footer"
   },
   "reportFieldMeaningReceiptNote": "Die Notiz des Kunden zum Verkauf",
+  "reportFieldMeaningReceiptSeller": "Wer verkauft hat, mit der Bezeichnung",
   "reportFieldMeaningReceiptTax": "Die im Gesamtbetrag eines Kassenbelegs enthaltene Steuer",
   "@reportFieldMeaningReceiptTax": {
     "description": "#4481 report guide: meaning of receipt_tax"
@@ -22027,6 +22083,11 @@
   },
   "serviceStockCount": "{count} auf Lager",
   "servicesActive": "Aktiv",
+  "servicesAppointmentStep": "Minuten zwischen freien Zeiten (leer: die des Betriebs)",
+  "servicesAppointmentTimes": "Terminzeiten",
+  "servicesAppointmentTimesRange": "Freigehaltene Minuten: 0 bis {max}. Zwischen freien Zeiten: {minStep} bis {maxStep}.",
+  "servicesBufferAfter": "Danach freigehaltene Minuten (leer: die des Betriebs)",
+  "servicesBufferBefore": "Davor freigehaltene Minuten (leer: die des Betriebs)",
   "servicesCategory": "Kategorie",
   "servicesCategoryNone": "Keine Kategorie",
   "@servicesCategoryNone": {
@@ -22919,6 +22980,9 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSessionsAppointmentBufferAfterMinutes": "Wie viele Minuten ein Termin die behandelnde Person und den Raum nach dem Ende freihält, zum Aufräumen. Eine Leistung kann einen eigenen Wert festlegen.",
+  "settingHintSessionsAppointmentBufferBeforeMinutes": "Wie viele Minuten ein Termin die behandelnde Person und den Raum vor dem Beginn freihält, zur Vorbereitung. Eine Leistung kann einen eigenen Wert festlegen.",
+  "settingHintSessionsAppointmentStepMinutes": "Die Minuten zwischen zwei angebotenen freien Zeiten: 15 bietet 9:00, 9:15, 9:30. Eine Leistung kann einen eigenen Wert festlegen.",
   "settingHintSessionsAttendanceCloseMinutes": "Wie viele Minuten nach einer Sitzung ihre Anwesenheit schließt: Wer nicht gekommen ist, gilt dann als nicht erschienen.",
   "settingHintSessionsBookingClosesMinutes": "Wie viele Minuten vor einem Kurs die Buchung schließt. 0 lässt sie bis zum Beginn offen.",
   "@settingHintSessionsBookingClosesMinutes": {
@@ -23250,6 +23314,9 @@
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
+  "settingLabelSessionsAppointmentBufferAfterMinutes": "Termine: freigehaltene Zeit danach",
+  "settingLabelSessionsAppointmentBufferBeforeMinutes": "Termine: freigehaltene Zeit davor",
+  "settingLabelSessionsAppointmentStepMinutes": "Termine: Abstand zwischen freien Zeiten",
   "settingLabelSessionsAttendanceCloseMinutes": "Kurse: Anwesenheit schließt (Minuten danach)",
   "settingLabelSessionsBookingClosesMinutes": "Kurse: Buchung schließt (Minuten vorher)",
   "@settingLabelSessionsBookingClosesMinutes": {
@@ -27358,6 +27425,7 @@
   "taskGuideOptional": "Darf übersprungen werden",
   "taskGuideRecovery": "Bei Ablehnung: einen anderen Platz, Tag oder Zeitraum wählen und erneut bestätigen.",
   "taskGuideSave": "Leitfaden speichern",
+  "taskGuideTextLabel": "Wortlaut",
   "taskGuideTitle": "Leitfaden-Entwurf",
   "taskGuideWaitsFor": "Wartet auf: {outcomes}",
   "taskOutputBusy": "Diese Ausgabe wird bereits erstellt.",
@@ -27449,6 +27517,7 @@
   "taskRecorderNoOutcome": "Keine Antwort aufgezeichnet",
   "taskRecorderNoRecordings": "Keine Aufzeichnungen auf diesem Gerät.",
   "taskRecorderNoteHint": "Ihre eigenen Worte, so gespeichert, wie Sie sie schreiben",
+  "taskRecorderNoteLabel": "Notiz",
   "taskRecorderOpenRecorder": "Aufgabenrekorder öffnen",
   "taskRecorderOutcomeCancelled": "Storniert",
   "taskRecorderOutcomeCheckedIn": "Eingecheckt",
@@ -29053,6 +29122,7 @@
   "@tillReceiptChange": {
     "description": "#4368 the till's receipt printer"
   },
+  "tillReceiptChangeLine": "Rückgeld: {amount}",
   "tillReceiptCopy": "KOPIE {copy} — kein neuer Beleg",
   "tillReceiptCorrects": "Berichtigt Beleg {number}",
   "tillReceiptCustomer": "Kunde: {name}",
@@ -29060,7 +29130,9 @@
   "tillReceiptIssuedUnder": "Ausgestellt nach: {specification} ({version})",
   "tillReceiptLine": "{label}: {quantity} {unit}  {amount}",
   "tillReceiptNumber": "Beleg {number}",
+  "tillReceiptPaidLine": "{tender}: {amount}",
   "tillReceiptPrintNote": "Mit der App ist kein Belegdrucker verbunden: Drucken Sie über das Teilen-Menü.",
+  "tillReceiptSeller": "Bedient von: {name}",
   "tillReceiptShare": "Beleg teilen",
   "tillReceiptShow": "Beleg anzeigen",
   "tillReceiptTax": "davon Steuer",

@@ -3522,6 +3522,7 @@ Un cliente paga alla cassa una fattura già emessa. Non è una nuova vendita: la
 - Ogni pagamento parziale ha il proprio scontrino; la fattura è pagata quando raggiungono il dovuto.
 - Un pagamento in contanti è confermato subito; uno pagato diversamente attende la convalida, come ogni pagamento.
 - Non ancora in Francia né in Germania: la cassa lo dice e non viene incassato nulla.
+- Per annullare un pagamento, apra il suo scontrino in **Scontrini di cassa** e tocchi **Storna questo pagamento**: i suoi mezzi di pagamento vengono restituiti dal cassetto della cassa aperta e l'importo torna dovuto sulla fattura. Il pagamento più recente di una fattura si storna per primo; nulla viene cancellato dalla contabilità.
 
 ### Stampare lo scontrino e aprire il cassetto
 
@@ -4722,6 +4723,26 @@ Quando l’attività invia gli avvisi di sessione, viene avvisato nel suo accoun
 - Un promemoria viene controllato di nuovo poco prima dell’invio: una lezione spostata, annullata o che lei ha disdetto non ne invia, e nemmeno un promemoria disattivato dopo la prenotazione.
 - L’attività stabilisce quanto prima di una lezione arriva il promemoria, nelle sue impostazioni (Corsi: ricordare a chi ha prenotato); 0 non ne invia.
 - Se una notifica non raggiunge il suo telefono, la voce del suo account resta e la sua prenotazione non viene toccata.
+
+### Prenota un appuntamento
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+Quando l’attività offre appuntamenti (un massaggio, una lezione privata), ne prenota uno in un orario libero di un professionista: un servizio, un professionista o chiunque, un giorno e uno degli orari liberi.
+
+**Passaggi**
+
+1. Apra **Lezioni** e tocchi **Prenota un appuntamento**.
+2. In **Cosa**, scelga il servizio; in **Con chi**, un professionista o **Chiunque**.
+3. Scelga un **Giorno**, poi uno degli **Orari liberi**, e tocchi **Prenota**.
+
+**Da sapere**
+
+- Gli orari liberi derivano dagli orari del professionista, meno ciò che è già prenotato, con il tempo che il servizio tiene libero prima e dopo. L’attività fissa questi tempi e l’intervallo tra due orari liberi nelle sue impostazioni (Appuntamenti: intervallo tra gli orari liberi, tempo tenuto libero prima, tempo tenuto libero dopo); un servizio può fissare i propri sulla sua scheda, in **Tempi dell’appuntamento**.
+- **Chiunque** assegna l’orario al primo professionista che lo ha libero, in un ordine fisso. Sono nominati solo i professionisti che hanno accettato di essere mostrati.
+- Se qualcun altro ha prenotato lo stesso orario poco prima di Lei, viene avvisato e Le vengono proposti gli **Orari liberi successivi**: ne tocchi uno per sceglierlo.
+- Se la connessione cade durante la prenotazione, tocchi **Invia di nuovo**: non viene mai prenotato due volte.
+- Il Suo appuntamento compare poi in **Lezioni** come una lezione di una persona; lì lo annulla secondo le regole dell’attività.
 
 ### Elenco presenze
 
@@ -5961,7 +5982,7 @@ Quando modifica un servizio, l'interruttore **Attivo** decide se può ancora ess
 
 #### Offerto come sessione
 
-Con la funzione **Lezioni e appuntamenti** attiva, **Offerto come** dice se il servizio è **Una lezione**, **Un appuntamento** o **Un corso**, oppure **Non è una sessione**. Una sessione ha una durata, e la **Capienza abituale** va da 1 a 1000. **Livello**, **Tipo di sala** e **Erogato online** sono facoltativi. Un modo di offrire che questa versione non conosce appare come **Offerto in altro modo** e resta com'è.
+Con la funzione **Lezioni e appuntamenti** attiva, **Offerto come** dice se il servizio è **Una lezione**, **Un appuntamento** o **Un corso**, oppure **Non è una sessione**. Il tipo di attività decide quale viene per primo: uno **Studio** mostra prima **Una lezione**, un **Ambulatorio** o un **Salone** **Un appuntamento**. Una sessione ha una durata, e la **Capienza abituale** va da 1 a 1000. **Livello**, **Tipo di sala** e **Erogato online** sono facoltativi. Un modo di offrire che questa versione non conosce appare come **Offerto in altro modo** e resta com'è.
 
 #### Promozione
 
@@ -8374,6 +8395,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 - **Spazio di coworking** non propone nulla: lo spazio resta com’era.
 - Una funzione non ancora esaminata come stabile viene attivata solo se la spunta; altrimenti la attivi più tardi in **Funzioni**.
 - Oggi un’attività senza posti ha i suoi servizi con i prezzi, le fatture, il pagamento online, i messaggi e la sua pagina pubblica.
+- Uno **Studio**, un **Ambulatorio** e un **Salone** propongono anche **Lezioni e appuntamenti** e **Carnet di sessioni**. Uno studio offre i suoi servizi prima come lezioni, un ambulatorio o un salone come appuntamenti ([Offerto come sessione](help:user.money.services.session)).
 - Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](help:user.sessions.booking)); la prenotazione di un singolo appuntamento non fa parte di questa versione. Con **Carnet di sessioni**, la cassa vende carnet, prove e sessioni singole ([Carnet e abbonamenti](help:user.sessions.products)); venderli in fattura o pagarli online non fa parte di questa versione.
 
 **Vedi anche:** [Che tipo di attività è? (Guida utente)](help:user.workspace.settings.business-kind) · [Attivare o disattivare interi processi](help:user.features.processes)

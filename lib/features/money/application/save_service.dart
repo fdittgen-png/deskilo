@@ -67,6 +67,7 @@ enum ServiceProblem {
   promotionPrice,
   promotionDates,
   offerTerms, // #2833
+  appointmentTimes, // #3637
 }
 
 /// The problems of [draft], none when it can be saved.
@@ -81,6 +82,9 @@ Set<ServiceProblem> serviceProblems(ServiceDraft draft) => {
     if (draft.details.durationMinutes == null) ServiceProblem.offeredWithoutDuration,
     if (draft.session!.usualCapacity case final c? when c < 1 || c > ServiceSessionFacts.maxUsualCapacity)
       ServiceProblem.usualCapacity,
+    // #3637 -- an appointment's buffers and step inside the bounds the server keeps
+    if (draft.session!.offeredAs == ServiceOffer.appointment && !draft.session!.appointment.valid)
+      ServiceProblem.appointmentTimes,
   },
   // #4681 -- a promotion the server keeps: above zero, below the regular price, ending on or after it starts
   if (!draft.promotionIsPrice) ServiceProblem.promotionPrice,

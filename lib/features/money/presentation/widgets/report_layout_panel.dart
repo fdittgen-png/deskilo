@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 
 class ReportLayoutPanel extends StatelessWidget {
   const ReportLayoutPanel({
@@ -67,7 +67,7 @@ class ReportLayoutPanel extends StatelessWidget {
             // #3948 — the explanation keeps a reading line's width.
             ConstrainedBox(
               constraints:
-                  const BoxConstraints(maxWidth: kReadingColumnWidth),
+                  const BoxConstraints(maxWidth: KitMetrics.paragraphMaxWidth),
               child: Text(
                 l10n.reportLayoutSubtitle,
                 style: theme.textTheme.bodySmall,

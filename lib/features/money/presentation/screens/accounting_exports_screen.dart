@@ -15,8 +15,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/time/calendar_days.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../providers/book_period_providers.dart';
 import '../../providers/money_providers.dart';
@@ -60,8 +59,8 @@ class AccountingExportsScreen extends ConsumerWidget {
       label: period(e),
     );
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l.accountingExportsTitle),
+      appBar: pageBar(context,
+        title: l.accountingExportsTitle,
         actions: [
           OutlinedButton.icon(
             key: const ValueKey('accounting-exports-new'),

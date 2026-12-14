@@ -317,13 +317,19 @@ class TillDraftHeader {
 
 /// A tender: `cash` or `other`, an exact amount in minor units; or (#4185) an accepted card authorization of the sale, named by its [tenderId] (the server knows its amount).
 class TillTender {
-  const TillTender({required this.kind, required this.amountMinor, this.tenderId});
+  const TillTender({required this.kind, required this.amountMinor, this.tenderId, this.cashGivenMinor});
 
   final String kind;
   final int amountMinor;
   final String? tenderId;
 
-  Map<String, Object?> toJson() => tenderId != null ? {'tender_id': tenderId} : {'kind': kind, 'amount_minor': amountMinor};
+  /// #4971 -- the cash the customer handed over for a cash tender; the server keeps it with the change (given minus
+  /// [amountMinor]) on the tender, and the drawer counts [amountMinor] only.
+  final int? cashGivenMinor;
+
+  Map<String, Object?> toJson() => tenderId != null
+      ? {'tender_id': tenderId}
+      : {'kind': kind, 'amount_minor': amountMinor, if (kind == 'cash' && cashGivenMinor != null) 'cash_given_minor': cashGivenMinor};
 }
 
 /// #4185 -- a card authorization asked of the terminal for a sale: the server's record of it, before any answer.

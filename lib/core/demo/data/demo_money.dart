@@ -21,6 +21,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
 import '../../time/calendar_days.dart';
+import '../demo_names.dart';
 import '../demo_space_ids.dart';
 import 'event_repository.dart';
 import 'fixture_clock.dart';
@@ -64,19 +65,17 @@ export 'money/demo_tax_reporting_repository.dart';
 const demoStudioClassId = 'demo-service-yoga';
 
 const demoStudioClass = ServiceItem(
-  id: demoStudioClassId,
-  workspaceId: 'ws-1',
-  name: 'Yoga',
-  priceCents: 1800,
-  active: true,
-  durationMinutes: 60,
-  session: ServiceSessionFacts(
-    offeredAs: ServiceOffer.klass,
-    usualCapacity: 12,
-    roomKind: 'Studio',
-    delivery: ServiceDelivery.onSite,
-  ),
-);
+    id: demoStudioClassId, workspaceId: 'ws-1', name: 'Yoga', priceCents: 1800, active: true, durationMinutes: 60,
+    session: ServiceSessionFacts(
+        offeredAs: ServiceOffer.klass, usualCapacity: 12, roomKind: 'Studio', delivery: ServiceDelivery.onSite));
+
+/// #3637 -- the reference business's appointment: a massage of an hour in a cabin, a quarter of an hour
+/// kept after it to tidy up, offered every half hour, added with the class.
+const demoStudioMassageId = 'demo-service-massage';
+const demoStudioMassage = ServiceItem(
+    id: demoStudioMassageId, workspaceId: 'ws-1', name: 'Massage', priceCents: 6000, active: true, durationMinutes: 60,
+    session: ServiceSessionFacts(offeredAs: ServiceOffer.appointment, usualCapacity: 1, roomKind: 'Cabine',
+        delivery: ServiceDelivery.onSite, appointment: AppointmentTimes(bufferAfter: 15, step: 30)));
 
 /// #3631 -- Studio Brighton's two classes, in pence: Yoga Flow for twelve, Pilates Mat for eight, in a studio room.
 const demoStudioYogaFlowId = 'demo-studio-yoga-flow';
@@ -116,9 +115,12 @@ const demoBrightonClasses = [
 /// names them as the products' till items), added with the class.
 const demoStudioPassTenId = 'demo-service-pass-ten';
 const demoStudioPassTrialId = 'demo-service-pass-trial';
-const demoStudioPasses = [
-  ServiceItem(id: demoStudioPassTenId, workspaceId: 'ws-1', name: 'Carte 10 cours', priceCents: 12000, active: true),
-  ServiceItem(id: demoStudioPassTrialId, workspaceId: 'ws-1', name: "Cours d'essai", priceCents: 1500, active: true),
+/// #4819 -- named in the language the Demo was entered in.
+List<ServiceItem> get demoStudioPasses => [
+  ServiceItem(id: demoStudioPassTenId, workspaceId: 'ws-1', name: DemoNames.of(DemoName.tenClassCard),
+      priceCents: 12000, active: true),
+  ServiceItem(id: demoStudioPassTrialId, workspaceId: 'ws-1', name: DemoNames.of(DemoName.trialClass),
+      priceCents: 1500, active: true),
 ];
 
 /// The reference space's one package, as /billing lists it: #4860 what Farid

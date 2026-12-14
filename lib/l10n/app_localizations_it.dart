@@ -1321,6 +1321,46 @@ class AppLocalizationsIt extends AppLocalizations {
   String get applicationsTitle => 'Richieste di accesso';
 
   @override
+  String get appointmentAnyone => 'Chiunque';
+
+  @override
+  String get appointmentBooked => 'Il Suo appuntamento è prenotato.';
+
+  @override
+  String get appointmentConfirm => 'Prenota';
+
+  @override
+  String appointmentConfirmAt(String service, String when) {
+    return 'Prenota $service il $when';
+  }
+
+  @override
+  String get appointmentDay => 'Giorno';
+
+  @override
+  String get appointmentNextTimes => 'Orari liberi successivi';
+
+  @override
+  String get appointmentNoServices =>
+      'Qui non si prenota ancora nulla come appuntamento.';
+
+  @override
+  String get appointmentNoTimes =>
+      'Nessun orario libero quel giorno. Provi un altro giorno o chiunque.';
+
+  @override
+  String get appointmentPractitioner => 'Con chi';
+
+  @override
+  String get appointmentService => 'Cosa';
+
+  @override
+  String get appointmentTime => 'Orari liberi';
+
+  @override
+  String get appointmentTitle => 'Prenota un appuntamento';
+
+  @override
   String get archiveSwissNeedsExportLog =>
       'La documentazione delle procedure di questo archivio svizzero indica che ogni download è registrato nel registro delle esportazioni, e questo spazio non ne tiene: attivi prima i periodi contabili o i sistemi contabili.';
 
@@ -8912,6 +8952,19 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get counterPaymentReverse => 'Storna questo pagamento';
+
+  @override
+  String counterPaymentReverseConfirm(String number) {
+    return 'Stornare il pagamento $number? I suoi mezzi di pagamento vengono restituiti dal cassetto e l\'importo torna dovuto sulla fattura. Non si può annullare.';
+  }
+
+  @override
+  String counterPaymentReversed(String number) {
+    return 'Pagamento stornato: scontrino $number';
+  }
+
+  @override
   String get counterSaleAnswerRefHint =>
       'Come stampato sul giornale o sulla ricevuta del terminale (facoltativo).';
 
@@ -9959,6 +10012,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get demoNameBoardroom => 'Sala riunioni';
 
   @override
+  String get demoNameBottleDeposit => 'Vuoto a rendere';
+
+  @override
+  String get demoNameCoffeeBeans => 'Caffè in grani';
+
+  @override
   String get demoNameFirstFloor => 'Primo piano';
 
   @override
@@ -9968,13 +10027,31 @@ class AppLocalizationsIt extends AppLocalizations {
   String get demoNameGroundFloor => 'Piano terra';
 
   @override
+  String get demoNameInstallationCable => 'Cavo di installazione';
+
+  @override
   String get demoNameMainRoom => 'Sala principale';
 
   @override
   String get demoNameMarketStall => 'Banco del mercato';
 
   @override
+  String get demoNameMugs => 'Tazze';
+
+  @override
+  String get demoNameOatMilk => 'Bevanda d’avena';
+
+  @override
   String get demoNameParking => 'Parcheggio';
+
+  @override
+  String get demoNameSyrup => 'Sciroppo';
+
+  @override
+  String get demoNameTenClassCard => 'Carnet 10 lezioni';
+
+  @override
+  String get demoNameTrialClass => 'Lezione di prova';
 
   @override
   String get demoNameWindowDesk => 'Postazione alla finestra';
@@ -11899,11 +11976,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get editorOpenTooltip => 'Modifica spazio';
 
   @override
+  String get editorOrientationDown => 'Verso il basso sulla pianta';
+
+  @override
   String get editorOrientationHint =>
       'Da che parte guarda la sedia sulla pianta.';
 
   @override
   String get editorOrientationLabel => 'Direzione di seduta';
+
+  @override
+  String get editorOrientationLeft => 'Verso sinistra sulla pianta';
+
+  @override
+  String get editorOrientationRight => 'Verso destra sulla pianta';
+
+  @override
+  String get editorOrientationUp => 'Verso l\'alto sulla pianta';
 
   @override
   String get editorParkingAccessible => 'Accessibile';
@@ -15449,6 +15538,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get featureServicesDesc =>
       'Catalogo dei servizi e registrazione dei consumi.';
+
+  @override
+  String get featureSessionAppointmentsDesc =>
+      'Una persona prenota un appuntamento: un servizio, un professionista o chiunque, un giorno e uno degli orari liberi, calcolati dagli orari del professionista meno ciò che è già prenotato, con il tempo tenuto libero prima e dopo. Se due persone chiedono lo stesso orario, una lo ottiene e all’altra vengono proposti gli orari liberi successivi.';
+
+  @override
+  String get featureSessionAppointmentsTitle => 'Appuntamenti';
 
   @override
   String get featureSessionNoticesDesc =>
@@ -34739,6 +34835,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una vendita inviata dalla cassa con questo numero è già stata ricevuta con un altro contenuto. Non è stato registrato nulla di nuovo; consultate l\'elenco delle vendite offline.';
 
   @override
+  String get refusalCounterPaymentNotReversible =>
+      'Questo pagamento non può essere stornato qui: non è il pagamento di una fattura, è già stornato, attende la sua convalida, è seguito da un pagamento successivo della fattura, oppure è datato in un periodo contabile chiuso. Non è stato restituito nulla.';
+
+  @override
   String get refusalCounterTenderState =>
       'Questa autorizzazione della carta è ancora aperta, sconosciuta o già conclusa: chieda al fornitore invece di richiederla di nuovo.';
 
@@ -34848,6 +34948,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionAppointmentNotTimetabled =>
       'Un appuntamento non va nell\'orario: si prende nel tempo libero del professionista.';
+
+  @override
+  String get refusalSessionAppointmentTaken =>
+      'Questo orario non è più libero. Scelga uno degli orari liberi successivi.';
 
   @override
   String get refusalSessionBookedChangeWaits =>
@@ -36208,6 +36312,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get reportFieldMeaningReceiptNote =>
       'La nota del cliente della vendita';
+
+  @override
+  String get reportFieldMeaningReceiptSeller =>
+      'Chi ha fatto la vendita, con la sua etichetta';
 
   @override
   String get reportFieldMeaningReceiptTax =>
@@ -38239,6 +38347,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get servicesActive => 'Attivo';
 
   @override
+  String get servicesAppointmentStep =>
+      'Minuti tra gli orari liberi (vuoto: quelli dell’attività)';
+
+  @override
+  String get servicesAppointmentTimes => 'Tempi dell’appuntamento';
+
+  @override
+  String servicesAppointmentTimesRange(
+    String max,
+    String minStep,
+    String maxStep,
+  ) {
+    return 'Minuti tenuti liberi: da 0 a $max. Tra gli orari liberi: da $minStep a $maxStep.';
+  }
+
+  @override
+  String get servicesBufferAfter =>
+      'Minuti tenuti liberi dopo (vuoto: quelli dell’attività)';
+
+  @override
+  String get servicesBufferBefore =>
+      'Minuti tenuti liberi prima (vuoto: quelli dell’attività)';
+
+  @override
   String get servicesCategory => 'Categoria';
 
   @override
@@ -39962,6 +40094,18 @@ class AppLocalizationsIt extends AppLocalizations {
       'Giorni in cui un invito personale può essere utilizzato dopo la creazione. Gli inviti già inviati mantengono la loro data. Può solo essere accorciata.';
 
   @override
+  String get settingHintSessionsAppointmentBufferAfterMinutes =>
+      'Quanti minuti un appuntamento tiene liberi il professionista e la sala dopo la fine, per riordinare. Un servizio può fissare i propri.';
+
+  @override
+  String get settingHintSessionsAppointmentBufferBeforeMinutes =>
+      'Quanti minuti un appuntamento tiene liberi il professionista e la sala prima di iniziare, per preparare. Un servizio può fissare i propri.';
+
+  @override
+  String get settingHintSessionsAppointmentStepMinutes =>
+      'I minuti tra due orari liberi offerti: 15 offre 9:00, 9:15, 9:30. Un servizio può fissare il proprio.';
+
+  @override
   String get settingHintSessionsAttendanceCloseMinutes =>
       'Quanti minuti dopo una sessione si chiudono le presenze: chi non è venuto risulta assente.';
 
@@ -40536,6 +40680,18 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSecurityInvitationExpiryDays =>
       'Validità di un invito';
+
+  @override
+  String get settingLabelSessionsAppointmentBufferAfterMinutes =>
+      'Appuntamenti: tempo tenuto libero dopo';
+
+  @override
+  String get settingLabelSessionsAppointmentBufferBeforeMinutes =>
+      'Appuntamenti: tempo tenuto libero prima';
+
+  @override
+  String get settingLabelSessionsAppointmentStepMinutes =>
+      'Appuntamenti: intervallo tra gli orari liberi';
 
   @override
   String get settingLabelSessionsAttendanceCloseMinutes =>
@@ -47977,6 +48133,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get taskGuideSave => 'Salva la guida';
 
   @override
+  String get taskGuideTextLabel => 'Testo';
+
+  @override
   String get taskGuideTitle => 'Bozza di guida';
 
   @override
@@ -48326,6 +48485,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get taskRecorderNoteHint => 'Le sue parole, conservate come le scrive';
+
+  @override
+  String get taskRecorderNoteLabel => 'Nota';
 
   @override
   String get taskRecorderOpenRecorder => 'Apri il registratore di attività';
@@ -51119,6 +51281,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillReceiptChange => 'Resto';
 
   @override
+  String tillReceiptChangeLine(String amount) {
+    return 'Resto: $amount';
+  }
+
+  @override
   String tillReceiptCopy(String copy) {
     return 'COPIA $copy — non è un nuovo scontrino';
   }
@@ -51158,8 +51325,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String tillReceiptPaidLine(String tender, String amount) {
+    return '$tender: $amount';
+  }
+
+  @override
   String get tillReceiptPrintNote =>
       'Nessuna stampante di scontrini è collegata all\'app: stampi dal menu di condivisione.';
+
+  @override
+  String tillReceiptSeller(String name) {
+    return 'Servito da: $name';
+  }
 
   @override
   String get tillReceiptShare => 'Condividere lo scontrino';

@@ -18,5 +18,9 @@
   "refusalCounterInvoiceOther": "Cette facture n'est pas de cette entreprise. Rien n'a été encaissé.",
   "refusalCounterInvoiceClosed": "Cette facture est annulée ou réglée par une autre facture. Rien n'a été encaissé.",
   "refusalCounterInvoiceCurrency": "Cette facture est dans une autre devise que celle de la caisse. Rien n'a été encaissé.",
+  "refusalCounterPaymentNotReversible": "Ce paiement ne peut pas être annulé ici : ce n'est pas le paiement d'une facture, il est déjà annulé, il attend sa validation, un paiement plus récent de la facture le suit, ou il est daté dans une période comptable clôturée. Rien n'a été remboursé.",
+  "counterPaymentReverse": "Annuler ce paiement",
+  "counterPaymentReverseConfirm": "Annuler le paiement {number} ? Ses moyens de paiement sont rendus depuis le tiroir et le montant est de nouveau dû sur la facture. Cette opération est définitive.",
+  "counterPaymentReversed": "Paiement annulé : ticket {number}",
   "tillOpSettleInvoice": "encaissement d'une facture"
 }

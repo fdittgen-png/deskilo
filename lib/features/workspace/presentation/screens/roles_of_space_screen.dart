@@ -17,7 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/records_table.dart';
@@ -51,12 +51,10 @@ class _RolesOfSpaceScreenState extends ConsumerState<RolesOfSpaceScreen> {
     final locale =
         workspace.defaultLocale.isEmpty ? 'en' : workspace.defaultLocale;
     var saved = false; // #1884 B — a sheet closed unsaved is a step too
-    // #4795 -- still a sheet: its editor's switches and choices move to the form kit before it opens as a task
-    // (slice 7 of #4795, the sheets without fields)
-    await showAppSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
+    // #4795 -- opens as a task: a sheet on a phone, a dialog or a side panel at the desk
+    await showTask<void>(
+      context,
+      size: TaskSize.standard,
       builder: (sheetContext) => RoleEditorSheet(
         initial: role,
         workspaceLocale: locale,

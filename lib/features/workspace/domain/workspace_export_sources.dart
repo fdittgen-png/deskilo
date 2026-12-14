@@ -339,7 +339,7 @@ const List<ExportSource> workspaceExportSources = [
       'session_no_show_cost', 'session_max_places', 'session_waiting_list', 'session_promote_until_minutes',
       // #4681 — its promotional price and its days.
       'promo_price_cents', 'promo_from', 'promo_until',
-      'session_min_participants',
+      'session_min_participants', 'session_buffer_before_minutes', 'session_buffer_after_minutes', 'session_step_minutes', // #3637
       // #2833 — the terms its public price is compared by.
       'offer_unit', 'offer_resource', 'offer_party_size', 'offer_eligibility', 'offer_fees_cents',
     },
@@ -418,7 +418,7 @@ const List<ExportSource> workspaceExportSources = [
   // #4171 — what was put away from a delivery.
   ExportSource.everyColumn('stock_receipt_allocations'),
   // #4184, #4185, #4367, #4476 — the counter: receipts, lines, tenders, refunds, tills, sessions, cash entries, day closes, copies.
-  ExportSource.everyColumn('counter_receipts'), ExportSource.everyColumn('counter_receipt_lines'), ExportSource.everyColumn('counter_tenders'), ExportSource.everyColumn('counter_refunds'),
+  ExportSource.everyColumn('counter_receipts'), ExportSource.everyColumn('counter_receipt_lines'), ExportSource.everyColumn('counter_tenders'), ExportSource.everyColumn('counter_refunds'), ExportSource.everyColumn('counter_payment_reversals'),
   ExportSource.everyColumn('counter_tills'), ExportSource.everyColumn('counter_till_sessions'), ExportSource.everyColumn('counter_cash_entries'), ExportSource.everyColumn('counter_day_closes'), ExportSource.everyColumn('counter_offline_sales'), ExportSource.everyColumn('counter_receipt_copies'),
   ExportSource.everyColumn('counter_discount_approvals'), // #4575 -- who approved a discount above the limit
   // #3630 -- the studio's session model: rooms, practitioners with their services and hours, courses, sessions, enrolments, bookings

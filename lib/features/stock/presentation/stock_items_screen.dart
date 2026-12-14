@@ -29,7 +29,6 @@ import '../../../core/scan/scan_scope.dart';
 import '../../../core/storage/pane_width_store.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/list_detail_scaffold.dart';
@@ -86,15 +85,8 @@ class StockItemsScreen extends ConsumerWidget {
               itemId: id,
               onClose: () => closeRecord(context, Routes.stockItems),
             ),
-            // At the desk the grid takes the page's measure; on a phone the cards keep the reading width.
-            list: desk
-                ? items
-                : Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
-                      child: items,
-                    ),
-                  ),
+            // the grid at the desk and the cards on a phone both take the page's measure, its route's
+            list: items,
           );
         },
       ),

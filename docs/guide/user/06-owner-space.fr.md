@@ -839,6 +839,27 @@ Quand le commerce envoie les avis de séance, vous êtes averti dans votre compt
 - Le commerce fixe combien de temps avant un cours vient le rappel, dans ses réglages (Cours : rappeler à qui a réservé) ; 0 n’en envoie aucun.
 - Si une notification ne peut pas atteindre votre téléphone, l’entrée de votre compte reste, et votre réservation n’est pas touchée.
 
+<!-- anchor: user.sessions.appointments -->
+### Prendre rendez-vous
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Quand le commerce propose des rendez-vous (un massage, un cours particulier), vous en prenez un sur un créneau libre d’un praticien : une prestation, un praticien ou n’importe qui, un jour et l’un des créneaux libres.
+
+**Étapes**
+
+1. Ouvrez **Cours** et touchez **Prendre rendez-vous**.
+2. Sous **Quoi**, choisissez la prestation ; sous **Avec qui**, un praticien ou **N’importe qui**.
+3. Choisissez un **Jour**, puis l’un des **Créneaux libres**, et touchez **Réserver**.
+
+**Bon à savoir**
+
+- Les créneaux libres viennent des horaires du praticien, moins ce qui est déjà réservé, avec le temps que la prestation garde libre avant et après. Le commerce fixe ces temps et l’intervalle entre deux créneaux dans ses réglages (Rendez-vous : intervalle entre les créneaux, temps gardé libre avant, temps gardé libre après) ; une prestation peut fixer les siens sur sa fiche, sous **Temps du rendez-vous**.
+- **N’importe qui** donne le créneau au premier praticien qui l’a, dans un ordre fixe. Seuls les praticiens qui ont accepté d’être affichés sont nommés.
+- Si quelqu’un d’autre a réservé le même créneau juste avant vous, vous en êtes averti et les **Créneaux libres suivants** vous sont proposés : touchez-en un pour le choisir.
+- Si la connexion tombe pendant la réservation, touchez **Renvoyer** : vous n’êtes jamais réservé deux fois.
+- Votre rendez-vous apparaît ensuite dans **Cours** comme un cours d’une personne ; vous l’annulez là, selon les règles du commerce.
+
 <!-- anchor: user.sessions.roster -->
 ### Liste d'appel
 
