@@ -143,11 +143,10 @@ class PurchasesDesk extends ConsumerWidget {
       children: [
         if (doors.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.md,
-              AppSpacing.md,
-              AppSpacing.md,
-              0,
+            padding: const EdgeInsets.only(
+              left: AppSpacing.md,
+              top: AppSpacing.md,
+              right: AppSpacing.md,
             ),
             child: Wrap(
               spacing: AppSpacing.sm,

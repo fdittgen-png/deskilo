@@ -10,8 +10,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../money/presentation/widgets/payment_terms_card.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
@@ -59,7 +58,7 @@ class MemberPage extends ConsumerWidget {
     final member = membersAsync.value?.where((m) => m.id == memberId).firstOrNull;
     if (member == null) {
       return Scaffold(
-        appBar: AppBar(leading: PageBackButton.fallback(context),),
+        appBar: untitledPageBar(context),
         body: membersAsync.isLoading
             ? const LoadingView()
             : EmptyState(
@@ -193,11 +192,10 @@ class _MemberPageBody extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Padding(
-                          padding: const EdgeInsets.fromLTRB(
-                            AppSpacing.lg,
-                            AppSpacing.md,
-                            AppSpacing.lg,
-                            0,
+                          padding: const EdgeInsets.only(
+                            left: AppSpacing.lg,
+                            top: AppSpacing.md,
+                            right: AppSpacing.lg,
                           ),
                           child: Text(
                             title,
@@ -320,8 +318,9 @@ class _MemberPageBody extends ConsumerWidget {
     if (!framed) return body;
     return Scaffold(
       key: const ValueKey('member-page'),
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(name, overflow: TextOverflow.ellipsis),
+      appBar: pageBar(
+        context,
+        title: name,
         actions: [
           if (canMessage)
             IconButton(
@@ -403,11 +402,10 @@ class _MemberSectionsState extends State<_MemberSections> {
       Expanded(
         child: SingleChildScrollView(
           key: const ValueKey('member-page-sections'),
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.lg,
-            0,
-            AppSpacing.lg,
-            AppSpacing.xl,
+          padding: const EdgeInsets.only(
+            left: AppSpacing.lg,
+            right: AppSpacing.lg,
+            bottom: AppSpacing.xl,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

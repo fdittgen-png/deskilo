@@ -103,11 +103,10 @@ class _SuppliersScreenState extends ConsumerState<SuppliersScreen> {
           : Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.md,
-                    AppSpacing.md,
-                    AppSpacing.md,
-                    0,
+                  padding: const EdgeInsets.only(
+                    left: AppSpacing.md,
+                    top: AppSpacing.md,
+                    right: AppSpacing.md,
                   ),
                   child: AppTextField(
                     key: const ValueKey('suppliers-search'),

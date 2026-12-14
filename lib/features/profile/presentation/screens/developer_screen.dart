@@ -327,11 +327,10 @@ class _TraceTile extends StatelessWidget {
       leading: leading,
       title: title,
       subtitle: subtitle,
-      childrenPadding: const EdgeInsets.fromLTRB(
-        AppSpacing.lg,
-        0,
-        AppSpacing.lg,
-        AppSpacing.md,
+      childrenPadding: const EdgeInsets.only(
+        left: AppSpacing.lg,
+        right: AppSpacing.lg,
+        bottom: AppSpacing.md,
       ),
       expandedCrossAxisAlignment: CrossAxisAlignment.start,
       children: [

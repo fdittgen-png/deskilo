@@ -406,8 +406,8 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
   Widget _header(String workspaceName, List<Level> levels, Level level) {
     final l10n = context.l10n;
     return Padding(
-              padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, 0),
+              padding: const EdgeInsets.only(
+                  left: AppSpacing.lg, top: AppSpacing.sm, right: AppSpacing.lg),
               child: Row(
                 children: [
                   Icon(

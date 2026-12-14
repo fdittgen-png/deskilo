@@ -17,6 +17,7 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/text/collation.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/calendar_days.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -249,7 +250,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
         appBar: _bar(context),
         body: Center(
           child: Padding(
-            padding: const EdgeInsets.all(24),
+            padding: AppSpacing.xlAll,
             child: Text(l.standaloneInvoiceUnavailable, textAlign: TextAlign.center),
           ),
         ),
@@ -260,7 +261,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     return Scaffold(
       appBar: _bar(context),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: AppSpacing.lgAll,
         children: [
           if (_waiting)
             const LoadingView()

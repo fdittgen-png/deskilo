@@ -256,11 +256,10 @@ class _InvoiceDetailBody extends ConsumerWidget {
           maxHeight: MediaQuery.of(context).size.height * 0.9,
         ),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.xl,
-            0,
-            AppSpacing.xl,
-            AppSpacing.xl,
+          padding: const EdgeInsets.only(
+            left: AppSpacing.xl,
+            right: AppSpacing.xl,
+            bottom: AppSpacing.xl,
           ),
           // #3611 — the record's text can be selected with a mouse.
           child: DeskSelection(child: Column(

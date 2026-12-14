@@ -116,11 +116,10 @@ class _RowsHeader extends StatelessWidget {
     );
     return Padding(
       key: const ValueKey('finances-rows-header'),
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.md,
-        0,
-        AppSpacing.md,
-        AppSpacing.sm,
+      padding: const EdgeInsets.only(
+        left: AppSpacing.md,
+        right: AppSpacing.md,
+        bottom: AppSpacing.sm,
       ),
       child: Row(
         children: [
@@ -295,11 +294,10 @@ class _FinanceDocument extends ConsumerWidget {
             key: ValueKey('finances-open-${invoice.id}'),
             onTap: invoice.target == null ? null : () => onOpen(invoice),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.md,
-                0,
-                AppSpacing.md,
+              padding: const EdgeInsets.only(
+                left: AppSpacing.md,
+                top: AppSpacing.md,
+                bottom: AppSpacing.md,
               ),
               child: Row(
                 children: [
@@ -311,7 +309,10 @@ class _FinanceDocument extends ConsumerWidget {
                         number,
                         period,
                         Padding(
-                          padding: const EdgeInsets.only(top: 2, bottom: AppSpacing.xs),
+                          padding: const EdgeInsets.only(
+                            top: 2,
+                            bottom: AppSpacing.xs,
+                          ),
                           child: workspace,
                         ),
                         states,
