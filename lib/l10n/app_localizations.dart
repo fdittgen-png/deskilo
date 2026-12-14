@@ -55758,6 +55758,30 @@ abstract class AppLocalizations {
   /// **'This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.'**
   String get refusalSupplierReferenceTaken;
 
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner turns the enforcement on, from the till\'s commissioning.'**
+  String get refusalTillEnforceByCommand;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'The commissioning can be enforced only once the evidence of the business and of each till, or an exemption, is in place.'**
+  String get refusalTillEnforceRefused;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'This till is not commissioned here: record its evidence, or the owner grants an exemption.'**
+  String get refusalTillNotCommissioned;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'The TSE has not answered since before the cutoff: new sales wait for it, or for the owner\'s decision to reopen selling.'**
+  String get refusalTillOutageCutoff;
+
   /// #2356: refusalVatRateVersioned
   ///
   /// In en, this message translates to:
@@ -62541,6 +62565,18 @@ abstract class AppLocalizations {
   /// **'From {min} to {max} weeks.'**
   String sessionTimetableWeeksRange(String min, String max);
 
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Enforce'**
+  String get settingChoiceCounterCommissioningModeEnforce;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Warn only'**
+  String get settingChoiceCounterCommissioningModeWarn;
+
   /// #5061 stock settings: the choice of a code scanned again that adds one more to the line.
   ///
   /// In en, this message translates to:
@@ -62853,6 +62889,12 @@ abstract class AppLocalizations {
   /// **'While a session is open the counter does not see the expected cash: they count the drawer and see the difference after the close. Someone who may see the finances always sees it.'**
   String get settingHintCounterBlindCount;
 
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Warn: a till not commissioned keeps opening and selling, says so, and each session and receipt records it. Enforce: a till opens and sells only commissioned. Only the owner switches it, from the till\'s commissioning, once the evidence or an exemption is in place.'**
+  String get settingHintCounterCommissioningMode;
+
   /// #4367 setting label/hint or refusal
   ///
   /// In en, this message translates to:
@@ -62942,6 +62984,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How long the code that connects a till board stays valid. A change applies to the next code, not to one already given.'**
   String get settingHintCounterTerminalPairMinutes;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'How long a till in Germany keeps selling while its TSE does not answer, counted from the start of the outage. After it, new sales wait for the TSE or for the owner\'s reasoned decision. 48 hours is a product default, not a legal threshold: have it confirmed by a tax adviser.'**
+  String get settingHintCounterTseOutageCutoffHours;
 
   /// #2488 Setting hint.
   ///
@@ -63777,6 +63825,12 @@ abstract class AppLocalizations {
   /// **'Count the drawer blind'**
   String get settingLabelCounterBlindCount;
 
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Till commissioning'**
+  String get settingLabelCounterCommissioningMode;
+
   /// #4367 setting label/hint or refusal
   ///
   /// In en, this message translates to:
@@ -63866,6 +63920,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Board connection code: minutes'**
   String get settingLabelCounterTerminalPairMinutes;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'TSE outage cutoff (hours)'**
+  String get settingLabelCounterTseOutageCutoffHours;
 
   /// #2488 Setting label.
   ///
@@ -78925,6 +78985,132 @@ abstract class AppLocalizations {
   /// **'Change due: {amount}'**
   String tillChangeDue(String amount);
 
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Basis: {basis}'**
+  String tillCommissioningBasis(String basis);
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Commissioned: the evidence this country asks for is recorded.'**
+  String get tillCommissioningCommissioned;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Exempt until {date}'**
+  String tillCommissioningExempt(String date);
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'{what}: {why}'**
+  String tillCommissioningGap(String what, String why);
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence'**
+  String get tillCommissioningKind;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the evidence.'**
+  String get tillCommissioningKindMissing;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'The last exemption ran out on {date}.'**
+  String tillCommissioningLapsed(String date);
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'The commissioning is enforced: a till sells only commissioned.'**
+  String get tillCommissioningModeEnforce;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get tillCommissioningModeField;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Change the commissioning mode'**
+  String get tillCommissioningModeSwitch;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'The commissioning only warns: a till not commissioned keeps selling.'**
+  String get tillCommissioningModeWarn;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Not commissioned: the tills do not sell until the evidence below is recorded or the owner grants an exemption.'**
+  String get tillCommissioningNotCommissioned;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'No commissioning evidence is required here.'**
+  String get tillCommissioningNotRequired;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Record evidence'**
+  String get tillCommissioningRecord;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get tillCommissioningReference;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the reference of the document.'**
+  String get tillCommissioningReferenceMissing;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'App release'**
+  String get tillCommissioningRelease;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the app release this evidence covers.'**
+  String get tillCommissioningReleaseMissing;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the till this evidence is for.'**
+  String get tillCommissioningTillMissing;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Commissioning'**
+  String get tillCommissioningTitle;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until (optional)'**
+  String get tillCommissioningValidUntil;
+
   /// #4366 the till: the sale was sent and its answer was lost; send it again under the same request
   ///
   /// In en, this message translates to:
@@ -79973,11 +80159,137 @@ abstract class AppLocalizations {
   /// **'The offline sales on this device cannot be read: cash sold offline may be missing from the expected cash.'**
   String get tillDrawerUnsentUnknown;
 
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Client registration of the till at the TSE provider'**
+  String get tillEvidenceClientRegistration;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Installation id of the till'**
+  String get tillEvidenceInstallation;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence'**
+  String get tillEvidenceOther;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate or attestation of the app release'**
+  String get tillEvidenceReleaseCertificate;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'TSE certification'**
+  String get tillEvidenceTseCertification;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'TSE client of the till'**
+  String get tillEvidenceTseClient;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'TSE connection'**
+  String get tillEvidenceTseConnection;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Basis'**
+  String get tillExemptionBasis;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Say on what the exemption rests.'**
+  String get tillExemptionBasisMissing;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Expires on'**
+  String get tillExemptionExpiry;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day still to come.'**
+  String get tillExemptionExpiryMissing;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Grant an exemption'**
+  String get tillExemptionGrant;
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
   /// **'The till could not do that. Try again.'**
   String get tillFailed;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'expired'**
+  String get tillGapExpired;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'missing'**
+  String get tillGapMissing;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'recorded for another app release'**
+  String get tillGapReleaseChanged;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'recorded for another site'**
+  String get tillGapSiteChanged;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'not registered'**
+  String get tillGapTseClientMissing;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'not connected'**
+  String get tillGapTseDisconnected;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'recorded for another TSS'**
+  String get tillGapTseReplaced;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'a test TSS, not the live one'**
+  String get tillGapTseTest;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'not accepted'**
+  String get tillGapUnknown;
 
   /// #4371 the till journal screen
   ///
@@ -80651,6 +80963,12 @@ abstract class AppLocalizations {
   /// **'Next customer'**
   String get tillNextCustomer;
 
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'This till is not commissioned here yet.'**
+  String get tillNotCommissioned;
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -80956,6 +81274,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'signing a fiscal receipt'**
   String get tillOpSignFiscal;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'{till}: TSE out since {since}; new sales are stopped since {cutoff}.'**
+  String tillOutageBlocked(String till, String since, String cutoff);
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'{till}: TSE out since {since}; new sales stop at {cutoff}.'**
+  String tillOutageOpen(String till, String since, String cutoff);
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen selling'**
+  String get tillOutageReopen;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get tillOutageReopenReason;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Say why selling goes on.'**
+  String get tillOutageReopenReasonMissing;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Selling reopened by the owner until {until}.'**
+  String tillOutageReopened(String until);
 
   /// #4366 the till
   ///
@@ -81650,6 +82004,12 @@ abstract class AppLocalizations {
   /// **'Not connected: in Germany a sale is final once a TSE signs it.'**
   String get tillTseNotConnected;
 
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'TSE outage since: {time}'**
+  String tillTseOutageSince(String time);
+
   /// #4369 the owner's TSE connection sheet
   ///
   /// In en, this message translates to:
@@ -81709,6 +82069,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The TSS ID is the id fiskaly shows for the TSS (a UUID).'**
   String get tillTseTssInvalid;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'This register is not commissioned ({missing}). It keeps selling while the commissioning only warns; each session and receipt records it.'**
+  String tillUncommissionedNotice(String missing);
 
   /// #4574 a weighed item sold by price
   ///

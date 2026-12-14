@@ -21,6 +21,8 @@ String settingChoiceLabel(AppLocalizations l10n, String key, String value) => sw
   ('stock.group_default_tag_mode', 'per_batch') => l10n.itemGroupTagBatch,
   ('stock.group_default_tag_mode', 'per_unit') => l10n.itemGroupTagUnit,
   ('stock.price_rounding', 'none') => l10n.itemGroupRoundingNone,
+  ('counter.commissioning_mode', 'warn') => l10n.settingChoiceCounterCommissioningModeWarn, // #4932
+  ('counter.commissioning_mode', 'enforce') => l10n.settingChoiceCounterCommissioningModeEnforce,
   _ => value,
 };
 
