@@ -2,8 +2,8 @@
 -- #4970 (1171): a payment at the till settles an invoice. Two partial payments are two receipts of kind payment, each with
 -- its own number, and the invoice is paid once they reach what is due; the same request again is a replay that credits
 -- nothing twice. Each refusal before a number is drawn: nothing due, an amount above what is due, an invoice of another
--- business, a cancelled one, another currency, a closed till, tenders that do not add up, a country with a fiscal chain
--- (Germany); France takes it as it issues its receipts (1187). The success cases run in Spain, where a receipt is issued without a fiscal chain; Italy states the
+-- business, a cancelled one, another currency, a closed till, tenders that do not add up; France (1187) and Germany (1192)
+-- take it as they issue their receipts. The success cases run in Spain, where a receipt is issued without a fiscal chain; Italy states the
 -- operation unavailable, as it states its receipts. The payments add nothing to the day's revenue and the drawer counts
 -- them. Rolled back.
 begin;
@@ -136,7 +136,7 @@ select is(pg_temp.pay(1, 101, 9206, current_setting('t.s')::uuid, pg_temp.u(304)
           'ERR DKL06 tender_sum', 'tenders that do not add up to the amount: refused');
 select is(left(pg_temp.pay(1, 101, 9207, null, pg_temp.u(304), 1000), 9), 'ERR DKL12', 'without an open till: refused');
 select is(left(pg_temp.pay(1, 106, 9208, null, pg_temp.u(306), 1000), 1), '{', 'France takes it as it issues its receipts: here without a fiscal register');
-select is(left(pg_temp.pay(1, 107, 9209, null, pg_temp.u(307), 1000), 9), 'ERR DKL01', 'Germany refuses it until the payment is signed');
+select is(left(pg_temp.pay(1, 107, 9209, null, pg_temp.u(307), 1000), 1), '{', 'Germany takes it as it issues its receipts: here without a register obligation (signed under one)');
 select is((select outcome from public.counter_country_operations where country_code = 'IT' and operation = 'settle_invoice' and regime = 'none'),
           'unavailable', 'Italy states it unavailable, as it states its receipts');
 -- a journalled till journals a payment outside the sales totals (1187, pgTAP 786); like every till with sessions, it takes

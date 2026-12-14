@@ -11406,6 +11406,86 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get dsfinvkAttach => 'Attach the TSE provider\'s export';
+
+  @override
+  String dsfinvkAttached(String name) {
+    return 'Attached unchanged: $name';
+  }
+
+  @override
+  String get dsfinvkCloseTills =>
+      'Close every till first: a till session of this period is still open.';
+
+  @override
+  String dsfinvkExported(String versions, String files, String sha) {
+    return 'Exported in DSFinV-K $versions: $files files, fingerprint $sha';
+  }
+
+  @override
+  String get dsfinvkFrom => 'From';
+
+  @override
+  String get dsfinvkIntro =>
+      'The till data of a period in the tax authority\'s format, each record in the DSFinV-K version of the day it was recorded. Submitting it is yours to do.';
+
+  @override
+  String get dsfinvkNotExported => 'The export was not made.';
+
+  @override
+  String get dsfinvkPeriodInvalid =>
+      'Choose a period of at most a year that does not end before it starts.';
+
+  @override
+  String dsfinvkRegCertification(String reference) {
+    return 'TSE certification: $reference';
+  }
+
+  @override
+  String get dsfinvkRegCopy => 'Copy';
+
+  @override
+  String get dsfinvkRegInUse => 'today, still in use';
+
+  @override
+  String dsfinvkRegTill(String name, String start, String end) {
+    return 'Till $name: in use from $start until $end';
+  }
+
+  @override
+  String dsfinvkRegTse(String serial, String type, String start, String end) {
+    return 'TSE $serial ($type): in use from $start until $end';
+  }
+
+  @override
+  String get dsfinvkRegistration => 'Registration sheet';
+
+  @override
+  String get dsfinvkRegistrationIntro =>
+      'What the business reports to the tax office for each till and each TSE (§ 146a(4) AO). Report it yourself through ELSTER: there is no file to submit, so copy this summary.';
+
+  @override
+  String get dsfinvkRepeated =>
+      'The same bytes as an earlier export of this period.';
+
+  @override
+  String get dsfinvkTitle => 'Till data for the tax office (DSFinV-K)';
+
+  @override
+  String get dsfinvkTo => 'To';
+
+  @override
+  String dsfinvkUnclosed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records of days without a day close.',
+      one: 'One record of a day without a day close.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get dunningAutomatic => 'Automatic reminders';
 
   @override
@@ -50236,6 +50316,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillDrawerFailed => 'The till could not do that. Try again.';
+
+  @override
+  String get tillDrawerFiscalExport => 'Tax export';
 
   @override
   String get tillDrawerFloat => 'Float in the drawer';

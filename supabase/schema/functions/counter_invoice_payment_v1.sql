@@ -26,6 +26,7 @@ declare
   v_t jsonb;
   v_part int := 0;
   v_left bigint;
+  v_tse public.counter_tse_transactions;
 begin
   v_me := public.counter_actor(p_workspace_id);
   if p_request_id is null or p_invoice_id is null or p_amount_minor is null or p_amount_minor <= 0 then
@@ -66,6 +67,16 @@ begin
   end if;
   perform public.counter_payment_tenders(p_tenders, p_amount_minor);
 
+  -- #5016 -- under Germany's register obligation the payment is signed by the TSE first: a receipt settling a
+  -- receivable (Forderungsauflösung), the amount per payment type, the whole amount under the VAT rate NULL
+  if public.counter_tse_required(p_workspace_id) then
+    v_tse := public.counter_tse_transfer_signed(p_workspace_id, p_request_id, v_sess.till_id,
+      public.counter_tse_transfer_data(
+        (select jsonb_object_agg(g.kind, g.total) from (
+           select case when t ->> 'kind' = 'cash' then 'CASH' else 'NON_CASH' end kind, sum((t ->> 'amount_minor')::bigint)::bigint total
+             from jsonb_array_elements(p_tenders) t group by 1) g), v_currency) || '{"receipt_type": "RECEIPT"}'::jsonb);
+  end if;
+
   -- everything is accepted: now the number, the credit and its part of the invoice
   v_number := public.next_document_number(p_workspace_id, 'receipt');
   v_today := public.workspace_today(p_workspace_id);
@@ -99,6 +110,9 @@ begin
       'specification', v_op.specification, 'specification_version', v_op.specification_version,
       'effective_from', v_op.effective_from, 'adapter', v_op.adapter, 'confirmed', v_op.confirmed),
     'corrects', null);
+  if v_tse.id is not null then
+    v_frozen := v_frozen || jsonb_build_object('tse', public.counter_tse_block(v_tse));
+  end if;
   insert into public.counter_receipts (workspace_id, state, kind, currency, financial_subject_id, source_kind, source_ref, number,
                                        frozen, total_minor, tax_minor, operation_id, fiscal_assumption, created_by_member_id,
                                        finalized_by_member_id, finalized_at, till_session_id)

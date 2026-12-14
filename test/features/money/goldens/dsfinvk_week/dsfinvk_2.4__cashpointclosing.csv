@@ -1,0 +1,5 @@
+Z_KASSE_ID,Z_ERSTELLUNG,Z_NR,Z_BUCHUNGSTAG,TAXONOMIE_VERSION,Z_START_ID,Z_ENDE_ID,NAME,STRASSE,PLZ,ORT,LAND,STNR,USTID,Z_SE_ZAHLUNGEN,Z_SE_BARZAHLUNGEN
+"kasse-1",2026-12-01T20:00:00,1,2026-12-01T00:00:00,"2.4","c1","r1","Bäckerei Sonnenschein","Hauptstraße 1","04109","Leipzig","DE","","DE123456789",55.38,55.38
+"kasse-1",2026-12-02T20:00:00,2,2026-12-02T00:00:00,"2.4","r2","f1","Bäckerei Sonnenschein","Hauptstraße 1","04109","Leipzig","DE","","DE123456789",10.00,0.00
+"kasse-1",2026-12-04T20:00:00,4,2026-12-04T00:00:00,"2.4","r4","c2","Bäckerei Sonnenschein","Hauptstraße 1","04109","Leipzig","DE","","DE123456789",18.00,18.00
+"kasse-1",2026-12-05T20:00:00,5,2026-12-05T00:00:00,"2.4","r5","r5","Bäckerei Sonnenschein","Hauptstraße 1","04109","Leipzig","DE","","DE123456789",1.19,1.19
