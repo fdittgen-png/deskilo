@@ -6,6 +6,7 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../data/purchase_repository.dart';
+import '../../demo_names.dart';
 import 'demo_purchase_documents.dart';
 import 'demo_purchase_suppliers.dart';
 import 'demo_purchasing_domain.dart';
@@ -98,7 +99,7 @@ void _seedCaptured(FakePurchaseRepository purchases, _Days d) {
         PurchaseKind.memberReceipt,
         PurchaseState.pending,
         demoMeta('', today),
-        [demoBought(1, 'Coffee beans', 3600, 5.5)],
+        [demoBought(1, DemoNames.of(DemoName.coffeeBeans), 3600, 5.5)],
       ),
     )
     ..add(

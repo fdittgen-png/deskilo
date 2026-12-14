@@ -2,6 +2,7 @@
 //
 // #4367, #4372, #4576 -- the Demo till's book as a visitor finds it: seeded sales paid in cash or by a card read back
 // from the terminal's journal, the morning's open sale whose card answer was lost, and the gift baskets sold by tag.
+import '../../demo_names.dart';
 import '../demo_stock_registry.dart';
 import 'demo_till_domain.dart';
 import 'demo_till_rules.dart';
@@ -112,7 +113,7 @@ class DemoTillSeed {
             id: sold,
             kind: 'sale',
             lines: [
-              line(sold, 1, 'Oat milk', '2', 'l', 2 * milk),
+              line(sold, 1, DemoNames.of(DemoName.oatMilk), '2', 'l', 2 * milk),
               line(sold, 2, demoTillBeansName, '1', 'kg', beans),
             ],
             totals: totals(2 * milk + beans),
