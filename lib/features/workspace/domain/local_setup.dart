@@ -137,6 +137,11 @@ abstract interface class LocalSetupRepository {
     SetupProvenance? provenance,
   });
 
+  /// #3713 -- applies the features of a level change and saves the journey as one change (`apply_setup_levels_v1`,
+  /// 1175): both are written, or nothing is and the answer says what moved; [SetupLevelsOutcome.unsupported] on a
+  /// server from before it, where the app keeps its two writes.
+  Future<SetupLevelsApplied> applySetupLevelsWhole(String workspaceId, SetupLevelsRequest request);
+
   /// 9999 — reports one finished session on a step. The same session
   /// (workspace, step, opened at) reported again changes nothing; the
   /// server keeps no person with it, and none while the workspace films
@@ -146,4 +151,34 @@ abstract interface class LocalSetupRepository {
   /// 9999 — per step, the range the instance observed (median to 80th
   /// percentile, in minutes), only for steps with enough sessions.
   Future<Map<String, SetupEstimate>> stepTimingRanges();
+}
+
+/// #3713 -- what applying a level change whole did: both written, or nothing because the features or the journey moved.
+enum SetupLevelsOutcome {
+  applied,
+  flagsMoved,
+  journeyMoved,
+
+  /// The server has no `apply_setup_levels_v1`: nothing was written, the app writes the features, then the journey.
+  unsupported,
+}
+
+/// #3713 -- one level change and the journey it is saved with: the features against the read-set they were planned on
+/// ([expected]), the answers and levels against the journey version read ([expectedVersion]).
+typedef SetupLevelsRequest = ({
+  Map<String, bool> flags,
+  Map<String, bool> expected,
+  SetupAnswers answers,
+  SetupLevelVector levels,
+  int? expectedVersion,
+  String requestId,
+  SetupProvenance? provenance,
+});
+
+/// #3713 -- the answer of [LocalSetupRepository.applySetupLevelsWhole]: its [outcome] and the features that [moved].
+class SetupLevelsApplied {
+  const SetupLevelsApplied(this.outcome, {this.moved = const []});
+
+  final SetupLevelsOutcome outcome;
+  final List<String> moved;
 }

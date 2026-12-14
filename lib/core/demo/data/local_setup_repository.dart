@@ -173,6 +173,11 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
 
   /// Like save_setup_journey: idempotent per request, refused when the
   /// stored version is not the one the write was made against.
+  /// #3713 -- the Demo keeps the two writes (features, then journey): it answers as a server from before 1175.
+  @override
+  Future<SetupLevelsApplied> applySetupLevelsWhole(String workspaceId, SetupLevelsRequest request) async =>
+      const SetupLevelsApplied(SetupLevelsOutcome.unsupported);
+
   @override
   Future<int> saveSetupJourney(
     String workspaceId, {
