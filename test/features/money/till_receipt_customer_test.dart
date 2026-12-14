@@ -132,7 +132,7 @@ void main() {
       CounterReceiptDocument.decode(frozen('m-ada')),
       business: 'Shop',
       copy: 1,
-      customer: 'Ada Lovelace',
+      people: (customer: 'Ada Lovelace', seller: ''),
     );
     expect(copy.customer, _en.tillReceiptCustomer('Ada Lovelace'));
     expect(

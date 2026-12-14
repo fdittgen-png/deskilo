@@ -14,8 +14,11 @@ import '../../../../core/nfc/nfc_uid_reader.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_choice_controls.dart';
+import '../../../../core/ui/form_kit.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../plan/domain/floor_plan.dart';
 import '../../../plan/domain/floor_plan_rules.dart';
 import '../../../plan/domain/seat.dart';
@@ -79,9 +82,9 @@ Future<void> showSeatPropertiesSheet(
   var orientation = seat.orientation;
   var blocked = seat.isBlockedAt(ref.read(clockProvider).now());
 
-  final saved = await showAppSheet<bool>(
-    context: context,
-    isScrollControlled: true,
+  final saved = await showTask<bool>(
+    context,
+    size: TaskSize.standard,
     builder: (context) => Padding(
       padding: EdgeInsets.only(
         left: AppSpacing.xl,
@@ -104,11 +107,10 @@ Future<void> showSeatPropertiesSheet(
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: AppSpacing.md),
-              TextField(
+              AppTextField(
+                key: const ValueKey('editor-seat-name'),
                 controller: name,
-                decoration: InputDecoration(
-                  labelText: l10n.editorSeatNameLabel,
-                ),
+                label: l10n.editorSeatNameLabel,
               ),
               const SizedBox(height: AppSpacing.md),
               Text(l10n.editorOrientationLabel),
@@ -123,35 +125,17 @@ Future<void> showSeatPropertiesSheet(
                     ),
               ),
               const SizedBox(height: AppSpacing.xs),
-              SegmentedButton<SeatOrientation>(
-                segments: const [
-                  ButtonSegment(
-                    value: SeatOrientation.n,
-                    icon: Icon(Icons.arrow_upward),
-                  ),
-                  ButtonSegment(
-                    value: SeatOrientation.e,
-                    icon: Icon(Icons.arrow_forward),
-                  ),
-                  ButtonSegment(
-                    value: SeatOrientation.s,
-                    icon: Icon(Icons.arrow_downward),
-                  ),
-                  ButtonSegment(
-                    value: SeatOrientation.w,
-                    icon: Icon(Icons.arrow_back),
-                  ),
-                ],
-                selected: {orientation},
-                onSelectionChanged: (selection) =>
-                    setSheetState(() => orientation = selection.first),
+              AppSegmentedChoice<SeatOrientation>(
+                key: const ValueKey('editor-seat-orientation'),
+                choices: _orientationChoices(l10n),
+                selected: orientation,
+                onSelected: (o) => setSheetState(() => orientation = o),
               ),
               const SizedBox(height: AppSpacing.md),
-              TextField(
+              AppTextField(
+                key: const ValueKey('editor-seat-chair'),
                 controller: chair,
-                decoration: InputDecoration(
-                  labelText: l10n.editorChairLabel,
-                ),
+                label: l10n.editorChairLabel,
               ),
               const SizedBox(height: AppSpacing.md),
               ResourceFields(
@@ -184,26 +168,22 @@ Future<void> showSeatPropertiesSheet(
                   ),
                 )
               else
-                Wrap(
-                  spacing: 8,
-                  children: [
+                AppFilterChips<String>(
+                  key: const ValueKey('seat-properties-sheet-accessories'),
+                  choices: [
                     for (final accessory in catalog)
-                      FilterChip(
+                      AppChoice(
+                        value: accessory.id,
                         key: ValueKey('seat-properties-sheet-filter-chip-${accessory.id}'),
-                        label: Text(accessoryChoiceLabel(
+                        label: accessoryChoiceLabel(
                             accessory,
                             accessory.supplementCents > 0
                                 ? currency.formatMinor(accessory.supplementCents)
-                                : null)),
-                        selected:
-                            selectedAccessories.contains(accessory.id),
-                        onSelected: (selected) => setSheetState(() {
-                          selected
-                              ? selectedAccessories.add(accessory.id)
-                              : selectedAccessories.remove(accessory.id);
-                        }),
+                                : null),
                       ),
                   ],
+                  selected: selectedAccessories,
+                  onToggled: (id) => setSheetState(() => _toggle(selectedAccessories, id)),
                 ),
               const SizedBox(height: AppSpacing.md),
               // #585 — a physical tag on the chair resolves to this
@@ -239,12 +219,9 @@ Future<void> showSeatPropertiesSheet(
                       : null,
                 ),
               ),
-              SwitchListTile(
+              AppSwitchRow(
                 key: ValueKey('seat-properties-sheet-editor-blocked-label-$levelId'),
-                contentPadding: EdgeInsets.zero,
-                title: Text(
-                  l10n.editorBlockedLabel,
-                ),
+                title: l10n.editorBlockedLabel,
                 value: blocked,
                 onChanged: (v) => setSheetState(() => blocked = v),
               ),
@@ -278,6 +255,22 @@ Future<void> showSeatPropertiesSheet(
       initialAccessories: initialAccessories,
     ),
   );
+}
+
+/// The four sitting directions, each an arrow named for a screen reader.
+List<AppChoice<SeatOrientation>> _orientationChoices(AppLocalizations l10n) => [
+  for (final (o, icon, label) in [
+    (SeatOrientation.n, Icons.arrow_upward, l10n.editorOrientationUp),
+    (SeatOrientation.e, Icons.arrow_forward, l10n.editorOrientationRight),
+    (SeatOrientation.s, Icons.arrow_downward, l10n.editorOrientationDown),
+    (SeatOrientation.w, Icons.arrow_back, l10n.editorOrientationLeft),
+  ])
+    AppChoice(value: o, icon: icon, label: label, key: ValueKey('editor-seat-orientation-${o.name}')),
+];
+
+/// [id] in [chosen] or not, the other way round.
+void _toggle(Set<String> chosen, String id) {
+  if (!chosen.remove(id)) chosen.add(id);
 }
 
 typedef _SeatForm = ({

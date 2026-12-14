@@ -45,5 +45,6 @@
   },
   "reportFieldMeaningReceiptNote": "La note du client jointe à la vente",
   "reportFieldMeaningReceiptCustomer": "Le client à qui la vente est faite, précédé de son libellé",
+  "reportFieldMeaningReceiptSeller": "Qui a fait la vente, précédé de son libellé",
   "reportFieldMeaningReceiptTaxSplit": "La TVA par taux : chaque taux avec sa taxe, quand le ticket en compte plusieurs"
 }

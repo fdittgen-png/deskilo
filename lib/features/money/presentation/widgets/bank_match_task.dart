@@ -1,0 +1,199 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #2380 — which invoice money in settles: the suggestions first, with why;
+// then every other open invoice in its currency; how an overpayment resolves
+// and the note a difference needs. It is a form, so it opens as a task.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:flutter/material.dart';
+
+import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/radio_row.dart';
+import '../../domain/bank/bank_match.dart';
+import '../../domain/bank/bank_records.dart';
+import '../bank_labels.dart';
+
+/// The invoice chosen for a movement, how an overpayment resolves, and
+/// the note a difference needs.
+typedef BankMatchChoice = ({
+  OpenInvoice invoice,
+  MatchResolution overResolution,
+  String note,
+});
+
+/// Asks which invoice [line] settles, as a task (a sheet on a phone, a side panel at the desk): [suggestions] first,
+/// then [others]; [proposed] is the invoice chosen beside the movement at the desk. Null when left.
+Future<BankMatchChoice?> showBankMatchTask(
+  BuildContext context, {
+  required StoredBankLine line,
+  required List<BankMatchSuggestion> suggestions,
+  required List<OpenInvoice> others,
+  String? proposed,
+}) => showTask<BankMatchChoice>(
+  context,
+  size: TaskSize.standard,
+  builder: (_) => _BankMatchTask(line: line, suggestions: suggestions, others: others, proposed: proposed),
+);
+
+class _BankMatchTask extends StatefulWidget {
+  const _BankMatchTask({
+    required this.line,
+    required this.suggestions,
+    required this.others,
+    this.proposed,
+  });
+
+  final StoredBankLine line;
+  final List<BankMatchSuggestion> suggestions;
+
+  /// #3616 — the invoice chosen beside the movement at the desk: a
+  /// proposal the person still confirms here, with the difference's note
+  /// when the amounts differ.
+  final String? proposed;
+
+  /// The other open invoices in the movement's currency.
+  final List<OpenInvoice> others;
+
+  @override
+  State<_BankMatchTask> createState() => _BankMatchTaskState();
+}
+
+class _BankMatchTaskState extends State<_BankMatchTask> {
+  final _note = TextEditingController();
+  late String? _invoiceId =
+      widget.proposed ?? widget.suggestions.firstOrNull?.invoice.id;
+  MatchResolution _over = MatchResolution.overCreditNote;
+  String? _error;
+
+  @override
+  void dispose() {
+    _note.dispose();
+    super.dispose();
+  }
+
+  OpenInvoice? get _invoice {
+    for (final i in [
+      for (final s in widget.suggestions) s.invoice,
+      ...widget.others,
+    ]) {
+      if (i.id == _invoiceId) return i;
+    }
+    return null;
+  }
+
+  void _submit() {
+    final invoice = _invoice;
+    if (invoice == null) return;
+    final paid = widget.line.amountCents;
+    final needsNote =
+        paid < invoice.dueCents ||
+        (paid > invoice.dueCents && _over == MatchResolution.overForced);
+    if (needsNote && _note.text.trim().isEmpty) {
+      setState(() => _error = context.l10n.invoiceMatchNoteRequired);
+      return;
+    }
+    Navigator.of(context).pop<BankMatchChoice>((
+      invoice: invoice,
+      overResolution: _over,
+      note: _note.text.trim(),
+    ));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final money = appFormatOf(context).moneyIn(widget.line.currency);
+    final invoice = _invoice;
+    final paid = widget.line.amountCents;
+    Widget option(OpenInvoice i, String? why) => RadioRow<String>(
+      key: ValueKey('bank-match-invoice-${i.id}'),
+      value: i.id,
+      title: Text('${i.number} · ${money.formatMinor(i.dueCents)}'),
+      subtitle: Text(why == null ? i.memberName : '${i.memberName} · $why'),
+    );
+    return TaskChoice(
+      title: l10n.bankMatchTitle(money.formatMinor(paid)),
+      content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.bankMatchPick, style: Theme.of(context).textTheme.bodySmall),
+            if (widget.suggestions.isEmpty && widget.others.isEmpty)
+              Text(l10n.bankMatchNoInvoice, key: const ValueKey('bank-match-none'))
+            else
+              RadioGroup<String>(
+                key: const ValueKey('bank-match-invoice-group'),
+                groupValue: _invoiceId,
+                onChanged: (v) => setState(() {
+                  TaskSession.maybeOf(context)?.markChanged();
+                  _invoiceId = v;
+                  _error = null;
+                }),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (final s in widget.suggestions)
+                      option(s.invoice, bankMatchBasisLabel(l10n, s.basis)),
+                    for (final i in widget.others) option(i, null),
+                  ],
+                ),
+              ),
+            if (invoice != null && paid > invoice.dueCents) ...[
+              const FormGap.small(),
+              Text(l10n.invoiceMatchOver(money.formatMinor(paid - invoice.dueCents))),
+              RadioGroup<MatchResolution>(
+                key: const ValueKey('bank-match-over-group'),
+                groupValue: _over,
+                onChanged: (v) => setState(() {
+                  TaskSession.maybeOf(context)?.markChanged();
+                  _over = v ?? _over;
+                }),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    RadioRow<MatchResolution>(
+                      key: const ValueKey('bank-match-credit-note'),
+                      value: MatchResolution.overCreditNote,
+                      title: Text(l10n.invoiceMatchCreditNote),
+                    ),
+                    RadioRow<MatchResolution>(
+                      key: const ValueKey('bank-match-force'),
+                      value: MatchResolution.overForced,
+                      title: Text(l10n.invoiceMatchForce),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            if (invoice != null && paid < invoice.dueCents) ...[
+              const FormGap.small(),
+              Text(l10n.invoiceMatchUnder(money.formatMinor(invoice.dueCents - paid))),
+            ],
+            const FormGap.small(),
+            AppTextField(
+              key: const ValueKey('bank-match-note'),
+              controller: _note,
+              label: l10n.invoiceMatchNoteLabel,
+              error: _error,
+              maxLines: 2,
+            ),
+          ],
+        ),
+      actions: [
+        TextButton(
+          key: const ValueKey('bank-match-cancel'),
+          onPressed: () => Navigator.of(context).maybePop(),
+          child: Text(l10n.commonCancel),
+        ),
+        FilledButton(
+          key: const ValueKey('bank-match-confirm'),
+          onPressed: invoice == null ? null : _submit,
+          child: Text(l10n.bankMatchConfirm),
+        ),
+      ],
+    );
+  }
+}

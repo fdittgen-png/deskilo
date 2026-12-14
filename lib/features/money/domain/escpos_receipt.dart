@@ -98,6 +98,7 @@ class ReceiptPrint {
     this.qr = '',
     this.note = '',
     this.customer = '',
+    this.seller = '',
     this.fiscal = const [],
   });
 
@@ -129,6 +130,9 @@ class ReceiptPrint {
   /// for a sale to nobody named.
   final String customer;
 
+  /// #4873 -- who made the sale, with its word (`Served by: Ana`), printed under the customer; empty where unknown.
+  final String seller;
+
   /// What the QR code carries (for instance the address that shows the receipt); empty for none.
   final String qr;
 
@@ -155,6 +159,7 @@ Uint8List encodeReceipt(ReceiptPrint receipt, EscposProfile profile) {
     ..line(receipt.title)
     ..line(receipt.issuedAt);
   if (receipt.customer.isNotEmpty) out.line(receipt.customer);
+  if (receipt.seller.isNotEmpty) out.line(receipt.seller);
   out
     ..align(0)
     ..line('-' * cols);

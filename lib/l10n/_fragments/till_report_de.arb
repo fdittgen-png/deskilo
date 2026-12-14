@@ -45,5 +45,6 @@
   },
   "reportFieldMeaningReceiptNote": "Die Notiz des Kunden zum Verkauf",
   "reportFieldMeaningReceiptCustomer": "Der Kunde, an den verkauft wurde, mit seiner Bezeichnung",
+  "reportFieldMeaningReceiptSeller": "Wer verkauft hat, mit der Bezeichnung",
   "reportFieldMeaningReceiptTaxSplit": "Die Steuer nach Steuersatz: jeder Satz mit seiner Steuer, wenn der Bon mehrere enthält"
 }

@@ -11852,10 +11852,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editorOpenTooltip => 'Edit workspace';
 
   @override
+  String get editorOrientationDown => 'Facing down on the plan';
+
+  @override
   String get editorOrientationHint => 'Which way the chair faces on the plan.';
 
   @override
   String get editorOrientationLabel => 'Sitting direction';
+
+  @override
+  String get editorOrientationLeft => 'Facing left on the plan';
+
+  @override
+  String get editorOrientationRight => 'Facing right on the plan';
+
+  @override
+  String get editorOrientationUp => 'Facing up on the plan';
 
   @override
   String get editorParkingAccessible => 'Accessible';
@@ -35927,6 +35939,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The customer\'s note the sale was made with';
 
   @override
+  String get reportFieldMeaningReceiptSeller =>
+      'Who made the sale, with its word';
+
+  @override
   String get reportFieldMeaningReceiptTax =>
       'The tax included in a till document\'s total';
 
@@ -50708,6 +50724,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tillReceiptPrintNote =>
       'No receipt printer is connected to the app: print from the share sheet.';
+
+  @override
+  String tillReceiptSeller(String name) {
+    return 'Served by: $name';
+  }
 
   @override
   String get tillReceiptShare => 'Share the receipt';
