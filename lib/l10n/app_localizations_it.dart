@@ -2840,10 +2840,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankFileTypeLabel => 'Estratto conto';
 
   @override
+  String get bankFormatCamt052 => 'Rendiconto di conto ISO 20022 (camt.052)';
+
+  @override
   String get bankFormatCamt053 => 'Estratto ISO 20022 (camt.053)';
 
   @override
   String get bankFormatCamt054 => 'Avviso ISO 20022 (camt.054)';
+
+  @override
+  String get bankFormatCfonb120 => 'Estratto conto francese (CFONB 120)';
 
   @override
   String get bankFormatCoda => 'CODA (Belgio)';
@@ -2856,6 +2862,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankFormatOfx => 'OFX / QFX';
+
+  @override
+  String get bankFormatQif => 'Quicken (QIF)';
 
   @override
   String get bankFormatRead => 'Leggi';

@@ -252,7 +252,7 @@ constraint bank_statements.bank_statements_bank_account FOREIGN KEY (workspace_i
 constraint bank_statements.bank_statements_check CHECK ((period_to >= period_from))
 constraint bank_statements.bank_statements_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
 constraint bank_statements.bank_statements_file_name_check CHECK ((char_length(file_name) <= 255))
-constraint bank_statements.bank_statements_format_check CHECK ((format = ANY (ARRAY['camt053'::text, 'camt054'::text, 'mt940'::text, 'coda'::text, 'ofx'::text, 'csv'::text])))
+constraint bank_statements.bank_statements_format_check CHECK ((format = ANY (ARRAY['camt053'::text, 'camt054'::text, 'camt052'::text, 'cfonb120'::text, 'mt940'::text, 'coda'::text, 'ofx'::text, 'qif'::text, 'csv'::text])))
 constraint bank_statements.bank_statements_imported_by_member_id_fkey FOREIGN KEY (imported_by_member_id) REFERENCES members(id) ON DELETE SET NULL
 constraint bank_statements.bank_statements_pkey PRIMARY KEY (id)
 constraint bank_statements.bank_statements_source UNIQUE (workspace_id, source_sha256)
