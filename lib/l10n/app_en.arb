@@ -17287,6 +17287,18 @@
   "@eventSessionCalledOff": {
     "description": "#3639 the account entry: a session the person booked was called off"
   },
+  "eventSessionLateCheckInLine": "{actor} reports a late check-in to {service}",
+  "@eventSessionLateCheckInLine": {
+    "description": "#3635 events feed: who reported a late check-in to which class (the person it is for follows)",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "service": {
+        "type": "String"
+      }
+    }
+  },
   "eventSessionMoved": "A session you booked has moved: your place stays yours",
   "@eventSessionMoved": {
     "description": "#3636 the account entry: a session the person booked moved with its people (its new time follows)"
@@ -17535,6 +17547,10 @@
   "eventTypeSessionCalledOff": "Session called off",
   "@eventTypeSessionCalledOff": {
     "description": "#3639 the type of an account entry"
+  },
+  "eventTypeSessionLateCheckIn": "Late check-in to a class",
+  "@eventTypeSessionLateCheckIn": {
+    "description": "#3635 validation domain: a check-in after the attendance of a class closed, reviewed before it counts"
   },
   "eventTypeSessionMoved": "Session moved",
   "@eventTypeSessionMoved": {
@@ -45704,6 +45720,10 @@
   "@refusalSessionRosterNotBooked": {
     "description": "#3635 refusal DKO14 not_booked"
   },
+  "refusalSessionRosterNotClosed": "The attendance of this class is still open: check the person in instead.",
+  "@refusalSessionRosterNotClosed": {
+    "description": "#3635 refusal DKO14 not_closed"
+  },
   "refusalSessionRosterNotFromMe": "Checking in from the app is not open for this session.",
   "@refusalSessionRosterNotFromMe": {
     "description": "#3635 refusal DKO14 not_from_me"
@@ -45712,9 +45732,17 @@
   "@refusalSessionRosterNotHeld": {
     "description": "#3635 refusal DKO14 not_held"
   },
+  "refusalSessionRosterNotNoShow": "Only a person marked as not come can be reported as checked in late.",
+  "@refusalSessionRosterNotNoShow": {
+    "description": "#3635 refusal DKO14 not_no_show"
+  },
   "refusalSessionRosterRefused": "The roster refused this. Nothing was changed.",
   "@refusalSessionRosterRefused": {
     "description": "#3635 refusal DKO14 any other reason"
+  },
+  "refusalSessionRosterReviewed": "This late check-in was already reviewed.",
+  "@refusalSessionRosterReviewed": {
+    "description": "#3635 refusal DKO14 reviewed: a late check-in for a place already accepted or refused"
   },
   "refusalSessionRosterSpan": "That period is too long to list: choose a shorter one.",
   "@refusalSessionRosterSpan": {
@@ -50890,6 +50918,15 @@
   "@sessionRosterFailed": {
     "description": "#3635 the roster: a command failed"
   },
+  "sessionRosterLateSent": "Sent for review: {person}'s late check-in. Nothing changes until it is accepted.",
+  "@sessionRosterLateSent": {
+    "description": "#3635 the roster: a late check-in was sent to the validators",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
   "sessionRosterLost": "The answer did not arrive. Sending it again is safe: nobody is checked in twice.",
   "@sessionRosterLost": {
     "description": "#3635 the roster: the answer of a command did not arrive"
@@ -50926,6 +50963,10 @@
   "sessionRosterPreviousDay": "Previous day",
   "@sessionRosterPreviousDay": {
     "description": "#3635 the roster: previous day button"
+  },
+  "sessionRosterReportLate": "Report a late check-in",
+  "@sessionRosterReportLate": {
+    "description": "#3635 the roster of a closed class: ask that a person marked as not come counts as checked in"
   },
   "sessionRosterSendAgain": "Send again",
   "@sessionRosterSendAgain": {

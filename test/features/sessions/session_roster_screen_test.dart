@@ -3,6 +3,7 @@
 // #3635 (studio S6) -- Roster: the day's sessions (mine, then all), a session's people with their state, a check-in that
 // changes the row, a person marked as not come and brought back, the attendance closed said and offering nothing, the
 // refusal said in words, the word for the people following the business kind, and both pages fit a phone and a tablet.
+// A no-show of a closed attendance is reported as checked in late: sent for review, the row unchanged until decided.
 // #4691 -- the day said without a time, someone who gives no class opened on all of them, and at the desk the day's list
 // beside the chosen session's people, a check-in one click in that pane.
 import 'dart:async';
@@ -241,6 +242,21 @@ void main() {
       expect(_key('roster-checkin-demo-roster-booking-jade'), findsNothing);
       expect(_key('roster-absent-demo-roster-booking-jade'), findsNothing);
       expect(_key('roster-undo-demo-roster-booking-hugo'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'a closed attendance offers a no-show only "Report a late check-in", which is sent for review and changes nothing yet',
+    (tester) async {
+      await _pump(tester, route: Routes.sessionRosterOf(_yoga), closed: true);
+      expect(_key('roster-late-demo-roster-booking-jade'), findsNothing, reason: 'only a no-show is reported late');
+      expect(_key('roster-late-demo-roster-booking-camille'), findsNothing);
+      await _tap(tester, _key('roster-late-demo-roster-booking-hugo'));
+      expect(
+        find.text("Sent for review: Hugo Lambert's late check-in. Nothing changes until it is accepted."),
+        findsOneWidget,
+      );
+      expect(_text(tester, 'roster-state-demo-roster-booking-hugo'), 'Did not come');
     },
   );
 
