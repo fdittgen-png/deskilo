@@ -49,12 +49,15 @@ class TillReadinessGate extends ConsumerWidget {
             text: tillProblemText(l10n, e),
             onRetry: () => ref.invalidate(tillReadinessProvider(workspaceId)),
           ),
-          data: (readiness) => readiness.ready
-              ? _SessionGate(
-                  workspaceId: workspaceId,
-                  keys: keys,
-                  scan: scan,
-                  currency: currency,
+          data: (readiness) => readiness.sells
+              ? TillUncommissionedNotice(
+                  readiness: readiness,
+                  child: _SessionGate(
+                    workspaceId: workspaceId,
+                    keys: keys,
+                    scan: scan,
+                    currency: currency,
+                  ),
                 )
               : _Notice(
                   key: const ValueKey('till-not-ready'),

@@ -15,6 +15,7 @@ declare
   v_session public.counter_till_sessions;
   v_result jsonb;
   v_release text := nullif(btrim(coalesce(p_release, '')), '');
+  v_uncommissioned boolean;
 begin
   v_me := public.counter_till_actor(p_workspace_id);
   if p_request_id is null or p_till_id is null or p_float_minor is null or p_float_minor < 0 then
@@ -44,9 +45,12 @@ begin
                 and c.site_key in ('', coalesce(v_till.site_id::text, ''))) then
     raise exception 'the day of this till is already closed' using errcode = 'DKL15', detail = jsonb_build_object('reason', 'day_closed', 'till_id', v_till.id)::text;
   end if;
+  v_uncommissioned := (public.counter_commissioning_state(p_workspace_id, v_till.id, v_release) ->> 'state') = 'not_commissioned';
   begin
-    insert into public.counter_till_sessions (workspace_id, till_id, opened_by_member_id, float_minor, float_denominations, app_release)
-    values (p_workspace_id, v_till.id, v_me, p_float_minor, case when v_by_denomination then p_denominations end, v_release)
+    insert into public.counter_till_sessions (workspace_id, till_id, opened_by_member_id, float_minor, float_denominations, app_release,
+                                              uncommissioned)
+    values (p_workspace_id, v_till.id, v_me, p_float_minor, case when v_by_denomination then p_denominations end, v_release,
+            v_uncommissioned)
     returning * into v_session;
   exception when unique_violation then
     raise exception 'this till is already open' using errcode = 'DKL12',
@@ -56,7 +60,8 @@ begin
   -- checked again at each open, after what the till's own rules refuse: the declaration, the country, the TSE, the till's
   -- site or the release may have moved; a refusal takes the session back with it
   perform public.counter_commissioning_require(p_workspace_id, v_till.id, v_release, 'open_session');
-  v_result := jsonb_build_object('session_id', v_session.id, 'till_id', v_till.id, 'float_minor', p_float_minor::text, 'replayed', false);
+  v_result := jsonb_build_object('session_id', v_session.id, 'till_id', v_till.id, 'float_minor', p_float_minor::text, 'replayed', false,
+                                 'uncommissioned', v_uncommissioned);
   return public.purchase_request_end(p_workspace_id, p_request_id, 'counter_session_open', v_digest, v_result);
 end;
 $function$

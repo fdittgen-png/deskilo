@@ -51,6 +51,22 @@ class SupabaseTillCommissioning implements TillCommissioningPort {
   }
 
   @override
+  Future<void> setMode(
+    String workspaceId, {
+    required TillCommissioningMode mode,
+    String? release,
+  }) async {
+    await _client.rpc<Object?>(
+      'counter_commissioning_mode_set_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_mode': mode.wire,
+        if ((release ?? '').trim().isNotEmpty) 'p_release': release!.trim(),
+      },
+    );
+  }
+
+  @override
   Future<void> reopenOutage(
     String workspaceId, {
     required String outageId,

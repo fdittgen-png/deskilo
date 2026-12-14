@@ -48,5 +48,16 @@
   "tillNotCommissioned": "Cette caisse n'est pas encore mise en service ici.",
   "refusalTillNotCommissioned": "Cette caisse n'est pas mise en service ici : enregistrez ses preuves, ou le propriétaire accorde une exemption.",
   "refusalTillOutageCutoff": "La TSE ne répond plus depuis avant le délai : les nouvelles ventes l'attendent, ou attendent la décision du propriétaire de rouvrir les ventes.",
-  "tillTseOutageSince": "Panne TSE depuis : {time}"
+  "tillTseOutageSince": "Panne TSE depuis : {time}",
+  "settingLabelCounterCommissioningMode": "Mise en service des caisses",
+  "settingHintCounterCommissioningMode": "Avertir : une caisse non mise en service continue d'ouvrir et de vendre, le signale, et chaque session et ticket l'enregistre. Imposer : une caisse n'ouvre et ne vend que mise en service. Seul le propriétaire bascule, depuis la mise en service de la caisse, une fois les preuves ou une exemption en place.",
+  "settingChoiceCounterCommissioningModeWarn": "Avertir seulement",
+  "settingChoiceCounterCommissioningModeEnforce": "Imposer",
+  "tillUncommissionedNotice": "Cette caisse n'est pas mise en service ({missing}). Elle continue de vendre tant que la mise en service ne fait qu'avertir ; chaque session et ticket l'enregistre.",
+  "tillCommissioningModeWarn": "La mise en service ne fait qu'avertir : une caisse non mise en service continue de vendre.",
+  "tillCommissioningModeEnforce": "La mise en service est imposée : une caisse ne vend que mise en service.",
+  "tillCommissioningModeSwitch": "Changer le mode de mise en service",
+  "tillCommissioningModeField": "Mode",
+  "refusalTillEnforceRefused": "La mise en service ne peut être imposée qu'une fois les preuves de l'entreprise et de chaque caisse, ou une exemption, en place.",
+  "refusalTillEnforceByCommand": "Seul le propriétaire active l'obligation, depuis la mise en service de la caisse."
 }

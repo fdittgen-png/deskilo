@@ -130,7 +130,8 @@ class TillOperation {
 /// till commissioned, by its evidence or the owner's exemption, with no TSE outage past its cutoff.
 class TillReadiness {
   const TillReadiness({required this.country, required this.fiscalObligation, required this.ready, required this.operations,
-      this.commissioning = TillCommissioning.none, this.tills = const [], this.outages = const [], this.owner = false, this.details = false});
+      this.commissioning = TillCommissioning.none, this.tills = const [], this.outages = const [], this.owner = false, this.details = false,
+      this.operationsReady, this.mode = TillCommissioningMode.unknown});
 
   final String country;
 
@@ -148,12 +149,21 @@ class TillReadiness {
   /// The reader sees the details (evidence references, the exemption's basis): the owner and who manages the sites.
   final bool details;
 
+  /// Every applicable mandatory operation is supported (null from a server before 1184: [ready] alone), and whether the
+  /// commissioning only warns.
+  final bool? operationsReady;
+  final TillCommissioningMode mode;
+
+  /// The till may sell: ready, or its operations ready while the commissioning only warns (then it says what is missing).
+  bool get sells => ready || ((operationsReady ?? false) && mode == TillCommissioningMode.warn);
+
   /// The registry names no operation for this country under this declaration: nothing is supported, nothing guessed.
   bool get unknownCountry => operations.every((o) => o.reason == 'no_row');
 
   /// The same readiness over [ops] (the operations with their registry's evidence).
   TillReadiness withOperations(List<TillOperation> ops) => TillReadiness(country: country, fiscalObligation: fiscalObligation,
-      ready: ready, operations: ops, commissioning: commissioning, tills: tills, outages: outages, owner: owner, details: details);
+      ready: ready, operations: ops, commissioning: commissioning, tills: tills, outages: outages, owner: owner, details: details,
+      operationsReady: operationsReady, mode: mode);
 
   /// The operations that block selling: the ones the till needs and the country does not allow.
   List<TillOperation> get blocking => [
@@ -173,6 +183,8 @@ class TillReadiness {
       outages: [for (final o in r.listOrAbsent('outages')) TillOutage.fromJson(o)],
       owner: r.isTrue('owner'),
       details: r.isTrue('details'),
+      operationsReady: r.raw('operations_ready') is bool ? r.isTrue('operations_ready') : null,
+      mode: TillCommissioningMode.fromWire(r.stringOrNull('mode')),
     );
   }
 }

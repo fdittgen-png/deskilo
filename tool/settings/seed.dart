@@ -2968,6 +2968,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
       note: 'How long a till in Germany keeps selling while its TSE does not answer, in hours from the start of the outage. Each sale meanwhile is marked as a TSE failure. After it, new sales are refused until the TSE answers or the owner reopens selling for one more period with a reason. A product default, not a legal threshold: have its legal basis confirmed by a tax adviser.',
     ),
   ),
+  (
+    since: 'counter_commissioning',
+    row: (
+      key: 'counter.commissioning_mode',
+      type: 'enum',
+      defaultValue: 'warn',
+      min: null,
+      max: null,
+      unit: '',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: false,
+      choices: ['warn', 'enforce'],
+      source: 'till commissioning (#4932)',
+      note: 'Whether the commissioning of the tills only warns (warn: a till not commissioned keeps opening and selling, says so, and each session and receipt records it) or is enforced (enforce: it opens and sells only commissioned, and a German till stops new sales past the TSE outage cutoff). Only the owner switches it, with the evidence or an exemption in place at that moment.',
+    ),
+  ),
 ];
 
 /// #4514 -- a setting a later migration removed: its row stays above for the block of the migration that created it,

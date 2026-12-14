@@ -35287,6 +35287,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este número de factura ya está registrado para este proveedor, aunque esa factura se haya anulado o abonado.';
 
   @override
+  String get refusalTillEnforceByCommand =>
+      'Solo el propietario activa la exigencia, desde la puesta en servicio de la caja.';
+
+  @override
+  String get refusalTillEnforceRefused =>
+      'La puesta en servicio solo se puede exigir cuando las pruebas de la empresa y de cada caja, o una exención, están registradas.';
+
+  @override
   String get refusalTillNotCommissioned =>
       'Esta caja no está puesta en servicio aquí: registre sus pruebas, o el propietario concede una exención.';
 
@@ -39623,6 +39631,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get settingChoiceCounterCommissioningModeEnforce => 'Exigir';
+
+  @override
+  String get settingChoiceCounterCommissioningModeWarn => 'Solo avisar';
+
+  @override
   String get settingChoiceStockRepeatedScanAddOne => 'Añadir uno más';
 
   @override
@@ -39812,6 +39826,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingHintCounterBlindCount =>
       'Mientras una sesión está abierta, la caja no ve el efectivo esperado: cuenta el cajón y ve la diferencia después del cierre. Quien puede ver las finanzas siempre lo ve.';
+
+  @override
+  String get settingHintCounterCommissioningMode =>
+      'Avisar: una caja sin puesta en servicio sigue abriendo y vendiendo, lo indica, y cada sesión y ticket lo registra. Exigir: una caja solo abre y vende puesta en servicio. Solo el propietario lo cambia, desde la puesta en servicio de la caja, cuando las pruebas o una exención están registradas.';
 
   @override
   String get settingHintCounterCountByDenomination =>
@@ -40415,6 +40433,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingLabelCounterBlindCount => 'Contar el cajón a ciegas';
+
+  @override
+  String get settingLabelCounterCommissioningMode =>
+      'Puesta en servicio de las cajas';
 
   @override
   String get settingLabelCounterCountByDenomination =>
@@ -49805,6 +49827,21 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get tillCommissioningModeEnforce =>
+      'La puesta en servicio se exige: una caja solo vende puesta en servicio.';
+
+  @override
+  String get tillCommissioningModeField => 'Modo';
+
+  @override
+  String get tillCommissioningModeSwitch =>
+      'Cambiar el modo de puesta en servicio';
+
+  @override
+  String get tillCommissioningModeWarn =>
+      'La puesta en servicio solo avisa: una caja sin puesta en servicio sigue vendiendo.';
+
+  @override
   String get tillCommissioningNotCommissioned =>
       'Sin puesta en servicio: las cajas no venden hasta que se registren las pruebas de abajo o el propietario conceda una exención.';
 
@@ -51745,6 +51782,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tillTseTssInvalid =>
       'El ID de la TSS es el identificador que fiskaly muestra para la TSS (un UUID).';
+
+  @override
+  String tillUncommissionedNotice(String missing) {
+    return 'Esta caja no está puesta en servicio ($missing). Sigue vendiendo mientras la puesta en servicio solo avise; cada sesión y ticket lo registra.';
+  }
 
   @override
   String get tillWeighByPrice => 'Por precio';

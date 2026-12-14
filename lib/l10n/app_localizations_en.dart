@@ -35030,6 +35030,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.';
 
   @override
+  String get refusalTillEnforceByCommand =>
+      'Only the owner turns the enforcement on, from the till\'s commissioning.';
+
+  @override
+  String get refusalTillEnforceRefused =>
+      'The commissioning can be enforced only once the evidence of the business and of each till, or an exemption, is in place.';
+
+  @override
   String get refusalTillNotCommissioned =>
       'This till is not commissioned here: record its evidence, or the owner grants an exemption.';
 
@@ -39334,6 +39342,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get settingChoiceCounterCommissioningModeEnforce => 'Enforce';
+
+  @override
+  String get settingChoiceCounterCommissioningModeWarn => 'Warn only';
+
+  @override
   String get settingChoiceStockRepeatedScanAddOne => 'Add one more';
 
   @override
@@ -39522,6 +39536,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintCounterBlindCount =>
       'While a session is open the counter does not see the expected cash: they count the drawer and see the difference after the close. Someone who may see the finances always sees it.';
+
+  @override
+  String get settingHintCounterCommissioningMode =>
+      'Warn: a till not commissioned keeps opening and selling, says so, and each session and receipt records it. Enforce: a till opens and sells only commissioned. Only the owner switches it, from the till\'s commissioning, once the evidence or an exemption is in place.';
 
   @override
   String get settingHintCounterCountByDenomination =>
@@ -40115,6 +40133,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelCounterBlindCount => 'Count the drawer blind';
+
+  @override
+  String get settingLabelCounterCommissioningMode => 'Till commissioning';
 
   @override
   String get settingLabelCounterCountByDenomination => 'Count by denomination';
@@ -49403,6 +49424,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tillCommissioningModeEnforce =>
+      'The commissioning is enforced: a till sells only commissioned.';
+
+  @override
+  String get tillCommissioningModeField => 'Mode';
+
+  @override
+  String get tillCommissioningModeSwitch => 'Change the commissioning mode';
+
+  @override
+  String get tillCommissioningModeWarn =>
+      'The commissioning only warns: a till not commissioned keeps selling.';
+
+  @override
   String get tillCommissioningNotCommissioned =>
       'Not commissioned: the tills do not sell until the evidence below is recorded or the owner grants an exemption.';
 
@@ -51332,6 +51367,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tillTseTssInvalid =>
       'The TSS ID is the id fiskaly shows for the TSS (a UUID).';
+
+  @override
+  String tillUncommissionedNotice(String missing) {
+    return 'This register is not commissioned ($missing). It keeps selling while the commissioning only warns; each session and receipt records it.';
+  }
 
   @override
   String get tillWeighByPrice => 'By price';

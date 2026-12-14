@@ -275,3 +275,58 @@ Future<bool> showTillReopenSheet(
     ),
   );
 }
+
+/// The commissioning mode: warn only, or enforce (the server refuses enforce while evidence is missing). True once
+/// switched.
+Future<bool> showTillModeSheet(
+  BuildContext context, {
+  required TillCommissioningMode current,
+  required Future<void> Function(TillCommissioningMode mode) setMode,
+}) {
+  final l10n = context.l10n;
+  var mode = current == TillCommissioningMode.unknown
+      ? TillCommissioningMode.warn
+      : current;
+  return showAppFormSheet(
+    context,
+    AppFormSheet(
+      title: l10n.tillCommissioningModeSwitch,
+      submitLabel: l10n.tillCommissioningModeSwitch,
+      submitKey: const ValueKey('till-mode-submit'),
+      onSubmit: () async {
+        try {
+          await setMode(mode);
+          return null;
+        } on Object catch (e, st) {
+          TraceLogger.instance.warn(
+            'money',
+            'the commissioning mode was not switched',
+            error: e,
+            stackTrace: st,
+          );
+          return tillProblemText(l10n, e);
+        }
+      },
+      builder: (context, refresh) => [
+        AppDropdownField<TillCommissioningMode>(
+          key: const ValueKey('till-mode-field'),
+          label: l10n.tillCommissioningModeField,
+          value: mode,
+          items: [
+            (
+              TillCommissioningMode.warn,
+              l10n.settingChoiceCounterCommissioningModeWarn,
+            ),
+            (
+              TillCommissioningMode.enforce,
+              l10n.settingChoiceCounterCommissioningModeEnforce,
+            ),
+          ],
+          itemKey: (m) => ValueKey('till-mode-${m.wire}'),
+          helper: l10n.settingHintCounterCommissioningMode,
+          onChanged: (m) => mode = m ?? mode,
+        ),
+      ],
+    ),
+  );
+}

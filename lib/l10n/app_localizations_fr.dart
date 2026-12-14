@@ -35435,6 +35435,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce numéro de facture est déjà enregistré pour ce fournisseur, même si cette facture a été annulée ou créditée.';
 
   @override
+  String get refusalTillEnforceByCommand =>
+      'Seul le propriétaire active l\'obligation, depuis la mise en service de la caisse.';
+
+  @override
+  String get refusalTillEnforceRefused =>
+      'La mise en service ne peut être imposée qu\'une fois les preuves de l\'entreprise et de chaque caisse, ou une exemption, en place.';
+
+  @override
   String get refusalTillNotCommissioned =>
       'Cette caisse n\'est pas mise en service ici : enregistrez ses preuves, ou le propriétaire accorde une exemption.';
 
@@ -39798,6 +39806,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get settingChoiceCounterCommissioningModeEnforce => 'Imposer';
+
+  @override
+  String get settingChoiceCounterCommissioningModeWarn => 'Avertir seulement';
+
+  @override
   String get settingChoiceStockRepeatedScanAddOne => 'Ajouter un de plus';
 
   @override
@@ -39987,6 +40001,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingHintCounterBlindCount =>
       'Tant qu\'une session est ouverte, la caisse ne voit pas les espèces attendues : elle compte le tiroir et voit l\'écart après la fermeture. Qui peut voir les finances le voit toujours.';
+
+  @override
+  String get settingHintCounterCommissioningMode =>
+      'Avertir : une caisse non mise en service continue d\'ouvrir et de vendre, le signale, et chaque session et ticket l\'enregistre. Imposer : une caisse n\'ouvre et ne vend que mise en service. Seul le propriétaire bascule, depuis la mise en service de la caisse, une fois les preuves ou une exemption en place.';
 
   @override
   String get settingHintCounterCountByDenomination =>
@@ -40589,6 +40607,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelCounterBlindCount => 'Compter le tiroir à l\'aveugle';
+
+  @override
+  String get settingLabelCounterCommissioningMode =>
+      'Mise en service des caisses';
 
   @override
   String get settingLabelCounterCountByDenomination => 'Compter par coupures';
@@ -50021,6 +50043,21 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get tillCommissioningModeEnforce =>
+      'La mise en service est imposée : une caisse ne vend que mise en service.';
+
+  @override
+  String get tillCommissioningModeField => 'Mode';
+
+  @override
+  String get tillCommissioningModeSwitch =>
+      'Changer le mode de mise en service';
+
+  @override
+  String get tillCommissioningModeWarn =>
+      'La mise en service ne fait qu\'avertir : une caisse non mise en service continue de vendre.';
+
+  @override
   String get tillCommissioningNotCommissioned =>
       'Pas mise en service : les caisses ne vendent pas tant que les preuves ci-dessous ne sont pas enregistrées ou que le propriétaire n\'accorde pas d\'exemption.';
 
@@ -51974,6 +52011,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tillTseTssInvalid =>
       'L\'ID de la TSS est l\'identifiant que fiskaly affiche pour la TSS (un UUID).';
+
+  @override
+  String tillUncommissionedNotice(String missing) {
+    return 'Cette caisse n\'est pas mise en service ($missing). Elle continue de vendre tant que la mise en service ne fait qu\'avertir ; chaque session et ticket l\'enregistre.';
+  }
 
   @override
   String get tillWeighByPrice => 'Au prix';

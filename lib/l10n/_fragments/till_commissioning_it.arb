@@ -48,5 +48,16 @@
   "tillNotCommissioned": "Questa cassa non è ancora messa in servizio qui.",
   "refusalTillNotCommissioned": "Questa cassa non è messa in servizio qui: registrate le sue prove, oppure il titolare concede un'esenzione.",
   "refusalTillOutageCutoff": "La TSE non risponde da prima del termine: le nuove vendite la attendono, o attendono la decisione del titolare di riaprire le vendite.",
-  "tillTseOutageSince": "Guasto TSE dal: {time}"
+  "tillTseOutageSince": "Guasto TSE dal: {time}",
+  "settingLabelCounterCommissioningMode": "Messa in servizio delle casse",
+  "settingHintCounterCommissioningMode": "Avvisa: una cassa non messa in servizio continua ad aprire e vendere, lo segnala, e ogni sessione e scontrino lo registra. Imponi: una cassa apre e vende solo se messa in servizio. Solo il titolare la cambia, dalla messa in servizio della cassa, una volta registrate le prove o un'esenzione.",
+  "settingChoiceCounterCommissioningModeWarn": "Solo avvisare",
+  "settingChoiceCounterCommissioningModeEnforce": "Imporre",
+  "tillUncommissionedNotice": "Questa cassa non è messa in servizio ({missing}). Continua a vendere finché la messa in servizio si limita ad avvisare; ogni sessione e scontrino lo registra.",
+  "tillCommissioningModeWarn": "La messa in servizio si limita ad avvisare: una cassa non messa in servizio continua a vendere.",
+  "tillCommissioningModeEnforce": "La messa in servizio è imposta: una cassa vende solo se messa in servizio.",
+  "tillCommissioningModeSwitch": "Cambia la modalità di messa in servizio",
+  "tillCommissioningModeField": "Modalità",
+  "refusalTillEnforceRefused": "La messa in servizio si può imporre solo quando sono registrate le prove dell'attività e di ogni cassa, o un'esenzione.",
+  "refusalTillEnforceByCommand": "Solo il titolare attiva l'obbligo, dalla messa in servizio della cassa."
 }

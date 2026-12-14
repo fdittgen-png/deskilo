@@ -157,6 +157,9 @@ create trigger counter_tse_reopenings_kept before update on public.counter_tse_r
 alter table public.counter_till_sessions add column app_release text
   check (app_release is null or char_length(app_release) between 1 and 100);
 -- audience: all row readers (the release beside the till and the float of the session)
+-- while the commissioning only warns, a session opened and a receipt made on a till not commissioned say so
+alter table public.counter_till_sessions add column uncommissioned boolean not null default false;
+alter table public.counter_receipts add column uncommissioned boolean not null default false;
 
 -- ── 4. the cutoff ───────────────────────────────────────────────────────────────────────────────────────────────────
 -- BEGIN GENERATED SEED (dart run tool/build_settings_seed.dart)
@@ -164,7 +167,8 @@ insert into public.setting_definitions
   (key, type, default_value, min_value, max_value, unit, group_key, scopes,
    edit_permission, floor_value, editable, choices, source, note)
 values
-('counter.tse_outage_cutoff_hours', 'int', '48'::jsonb, 1, 720, 'hours', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'till commissioning (#4932)', 'How long a till in Germany keeps selling while its TSE does not answer, in hours from the start of the outage. Each sale meanwhile is marked as a TSE failure. After it, new sales are refused until the TSE answers or the owner reopens selling for one more period with a reason. A product default, not a legal threshold: have its legal basis confirmed by a tax adviser.')
+('counter.tse_outage_cutoff_hours', 'int', '48'::jsonb, 1, 720, 'hours', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'till commissioning (#4932)', 'How long a till in Germany keeps selling while its TSE does not answer, in hours from the start of the outage. Each sale meanwhile is marked as a TSE failure. After it, new sales are refused until the TSE answers or the owner reopens selling for one more period with a reason. A product default, not a legal threshold: have its legal basis confirmed by a tax adviser.'),
+('counter.commissioning_mode', 'enum', '"warn"'::jsonb, null, null, '', 'business', array['workspace'], 'workspaceSettings', null, false, '["warn","enforce"]'::jsonb, 'till commissioning (#4932)', 'Whether the commissioning of the tills only warns (warn: a till not commissioned keeps opening and selling, says so, and each session and receipt records it) or is enforced (enforce: it opens and sells only commissioned, and a German till stops new sales past the TSE outage cutoff). Only the owner switches it, with the evidence or an exemption in place at that moment.')
 on conflict (key) do nothing;
 -- END GENERATED SEED
 
@@ -192,13 +196,22 @@ returns jsonb language sql stable security definer set search_path = public as $
 $fn$;
 revoke execute on function public.counter_tse_outage_state(uuid, uuid) from public, anon, authenticated;
 
--- A new sale on a till whose TSE has been out past the cutoff, with no reopening running, is refused.
+-- The business's commissioning mode: warn (nothing is refused for it) or enforce (switched on by the owner).
+create or replace function public.counter_commissioning_mode(p_workspace_id uuid)
+returns text language sql stable security definer set search_path = public as $fn$
+  select public.setting_value(p_workspace_id, 'counter.commissioning_mode') #>> '{}'
+$fn$;
+revoke execute on function public.counter_commissioning_mode(uuid) from public, anon, authenticated;
+
+-- A new sale on a till whose TSE has been out past the cutoff, with no reopening running, is refused where the
+-- commissioning is enforced; where it only warns, the till sells on and the readiness says so.
 create or replace function public.counter_tse_outage_require(p_workspace_id uuid, p_till_id uuid)
 returns void language plpgsql stable security definer set search_path = public as $fn$
 declare
   v_out jsonb;
 begin
-  if p_till_id is null or not public.counter_tse_required(p_workspace_id) then
+  if p_till_id is null or not public.counter_tse_required(p_workspace_id)
+     or public.counter_commissioning_mode(p_workspace_id) is distinct from 'enforce' then
     return;
   end if;
   select e into v_out from jsonb_array_elements(public.counter_tse_outage_state(p_workspace_id, p_till_id)) e
@@ -299,12 +312,16 @@ end;
 $fn$;
 revoke execute on function public.counter_commissioning_state(uuid, uuid, text) from public, anon, authenticated;
 
--- The gate: commissioned, exempt or not required, else refused before anything is numbered or taken.
+-- The gate where the commissioning is enforced: commissioned, exempt or not required, else refused before anything is
+-- numbered or taken. Where it only warns, nothing is refused here: the session and the receipt record it.
 create or replace function public.counter_commissioning_require(p_workspace_id uuid, p_till_id uuid, p_release text, p_operation text)
 returns void language plpgsql stable security definer set search_path = public as $fn$
 declare
   v_state jsonb;
 begin
+  if public.counter_commissioning_mode(p_workspace_id) is distinct from 'enforce' then
+    return;
+  end if;
   v_state := public.counter_commissioning_state(p_workspace_id, p_till_id, p_release);
   if v_state ->> 'state' = 'not_commissioned' then
     perform public.refuse('DKL01', jsonb_build_object('reason', 'not_commissioned', 'operation', p_operation,
@@ -336,6 +353,7 @@ declare
   v_outages jsonb;
   v_tills jsonb := '[]'::jsonb;
   v_details boolean;
+  v_ops_ready boolean;
 begin
   if public.mcp_is_delegated() or auth.uid() is null
      or not (public.has_permission(p_workspace_id, 'issueInvoices') or public.has_permission(p_workspace_id, 'viewFinances')) then
@@ -380,6 +398,7 @@ begin
       'note', '', 'confirmed', false, 'mandatory', true));
     v_ready := false;
   end loop;
+  v_ops_ready := v_ready;
   v_comm := public.counter_commissioning_state(p_workspace_id, p_till_id, v_release);
   if v_comm ->> 'state' = 'not_commissioned' then
     v_ready := false;
@@ -409,6 +428,7 @@ begin
   end if;
   return jsonb_build_object('country', v_country, 'fiscal_obligation', v_regime, 'ready', v_ready, 'operations', v_ops,
     'commissioning', v_comm, 'outages', v_outages, 'tills', v_tills, 'owner', public.is_owner_of(p_workspace_id), 'details', v_details,
+    'operations_ready', v_ops_ready, 'mode', public.counter_commissioning_mode(p_workspace_id),
     'outage_cutoff_hours', (public.setting_value(p_workspace_id, 'counter.tse_outage_cutoff_hours') #>> '{}')::int);
 end;
 $fn$;
@@ -463,6 +483,7 @@ declare
   v_session public.counter_till_sessions;
   v_result jsonb;
   v_release text := nullif(btrim(coalesce(p_release, '')), '');
+  v_uncommissioned boolean;
 begin
   v_me := public.counter_till_actor(p_workspace_id);
   if p_request_id is null or p_till_id is null or p_float_minor is null or p_float_minor < 0 then
@@ -492,9 +513,12 @@ begin
                 and c.site_key in ('', coalesce(v_till.site_id::text, ''))) then
     raise exception 'the day of this till is already closed' using errcode = 'DKL15', detail = jsonb_build_object('reason', 'day_closed', 'till_id', v_till.id)::text;
   end if;
+  v_uncommissioned := (public.counter_commissioning_state(p_workspace_id, v_till.id, v_release) ->> 'state') = 'not_commissioned';
   begin
-    insert into public.counter_till_sessions (workspace_id, till_id, opened_by_member_id, float_minor, float_denominations, app_release)
-    values (p_workspace_id, v_till.id, v_me, p_float_minor, case when v_by_denomination then p_denominations end, v_release)
+    insert into public.counter_till_sessions (workspace_id, till_id, opened_by_member_id, float_minor, float_denominations, app_release,
+                                              uncommissioned)
+    values (p_workspace_id, v_till.id, v_me, p_float_minor, case when v_by_denomination then p_denominations end, v_release,
+            v_uncommissioned)
     returning * into v_session;
   exception when unique_violation then
     raise exception 'this till is already open' using errcode = 'DKL12',
@@ -504,7 +528,8 @@ begin
   -- checked again at each open, after what the till's own rules refuse: the declaration, the country, the TSE, the till's
   -- site or the release may have moved; a refusal takes the session back with it
   perform public.counter_commissioning_require(p_workspace_id, v_till.id, v_release, 'open_session');
-  v_result := jsonb_build_object('session_id', v_session.id, 'till_id', v_till.id, 'float_minor', p_float_minor::text, 'replayed', false);
+  v_result := jsonb_build_object('session_id', v_session.id, 'till_id', v_till.id, 'float_minor', p_float_minor::text, 'replayed', false,
+                                 'uncommissioned', v_uncommissioned);
   return public.purchase_request_end(p_workspace_id, p_request_id, 'counter_session_open', v_digest, v_result);
 end;
 $fn$;
@@ -689,5 +714,100 @@ end;
 $fn$;
 revoke execute on function public.counter_tse_outage_reopen_v1(uuid, uuid, text) from public, anon;
 grant execute on function public.counter_tse_outage_reopen_v1(uuid, uuid, text) to authenticated;
+
+-- ── 9. the mode: warn by default, enforced only by the owner's command ─────────────────────────────────────────────
+-- A receipt made final on a till not commissioned says so while the commissioning only warns (where it is enforced,
+-- such a sale was refused before it was numbered).
+create or replace function public.counter_receipts_commissioning_mark()
+returns trigger language plpgsql security definer set search_path = public as $fn$
+declare
+  v_sess public.counter_till_sessions;
+begin
+  if not (old.state = 'draft' and new.state = 'finalized') then return new; end if;
+  select * into v_sess from public.counter_till_sessions s where s.workspace_id = new.workspace_id and s.id = new.till_session_id;
+  new.uncommissioned := (public.counter_commissioning_state(new.workspace_id, v_sess.till_id, v_sess.app_release) ->> 'state') = 'not_commissioned';
+  return new;
+end;
+$fn$;
+revoke execute on function public.counter_receipts_commissioning_mark() from public, anon, authenticated;
+create trigger counter_receipts_commissioning_mark before update on public.counter_receipts
+  for each row execute function public.counter_receipts_commissioning_mark();
+
+-- No write of the settings turns the enforcement on: only the owner's command, which checks the commissioning first.
+create or replace function public.counter_commissioning_mode_guard()
+returns trigger language plpgsql set search_path = public as $fn$
+begin
+  if new.key = 'counter.commissioning_mode' and new.value = '"enforce"'::jsonb
+     and (tg_op = 'INSERT' or new.value is distinct from old.value)
+     and current_setting('deskilo.counter_commissioning_switch', true) is distinct from 'on' then
+    perform public.refuse('DKL01', '{"reason": "enforce_by_command"}'::jsonb, 'the owner switches the commissioning on with its own command');
+  end if;
+  return new;
+end;
+$fn$;
+revoke execute on function public.counter_commissioning_mode_guard() from public, anon, authenticated;
+create trigger counter_commissioning_mode_guard before insert or update on public.setting_values
+  for each row execute function public.counter_commissioning_mode_guard();
+
+-- The owner switches the mode. To enforce, the business and each of its active tills must be commissioned (or
+-- exempt) for the app release named at that moment, so the switch never closes a till in the same step. Recorded as a
+-- setting change, with who and when.
+create or replace function public.counter_commissioning_mode_set_v1(p_workspace_id uuid, p_mode text, p_release text default null)
+returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
+declare
+  v_release text := nullif(btrim(coalesce(p_release, '')), '');
+  v_missing jsonb := '[]'::jsonb;
+  v_state jsonb;
+  t public.counter_tills;
+begin
+  if public.mcp_is_delegated() or not public.is_owner_of(p_workspace_id) then
+    perform public.refuse('DKN01', null, 'only the owner switches the commissioning mode');
+  end if;
+  if coalesce(p_mode, '') not in ('warn', 'enforce') then
+    perform public.refuse('DKL02', '{"reason": "commissioning_mode"}'::jsonb, 'the commissioning warns or is enforced');
+  end if;
+  if p_mode = 'enforce' then
+    v_state := public.counter_commissioning_state(p_workspace_id, null, v_release);
+    if v_state ->> 'state' = 'not_commissioned' then
+      v_missing := v_missing || (v_state -> 'missing');
+    end if;
+    for t in select * from public.counter_tills x where x.workspace_id = p_workspace_id and x.active order by x.id loop
+      v_state := public.counter_commissioning_state(p_workspace_id, t.id, v_release);
+      if v_state ->> 'state' = 'not_commissioned' then
+        v_missing := v_missing || (select coalesce(jsonb_agg(m), '[]'::jsonb) from jsonb_array_elements(v_state -> 'missing') m
+                                    where m ->> 'scope' = 'till');
+      end if;
+    end loop;
+    if jsonb_array_length(v_missing) > 0 then
+      perform public.refuse('DKL01', jsonb_build_object('reason', 'enforce_not_commissioned', 'missing', v_missing),
+        'the commissioning is enforced only once its evidence or an exemption is in place');
+    end if;
+    perform set_config('deskilo.counter_commissioning_switch', 'on', true);
+  end if;
+  perform public.store_setting(p_workspace_id, 'counter.commissioning_mode', to_jsonb(p_mode), 'switched by the owner', auth.uid());
+  perform set_config('deskilo.counter_commissioning_switch', '', true);
+  return jsonb_build_object('mode', public.counter_commissioning_mode(p_workspace_id));
+end;
+$fn$;
+revoke execute on function public.counter_commissioning_mode_set_v1(uuid, text, text) from public, anon;
+grant execute on function public.counter_commissioning_mode_set_v1(uuid, text, text) to authenticated;
+
+-- a card authorization asked on a till not commissioned is refused at the request too, where the commissioning is
+-- enforced (the sale itself could never be made final)
+do $patch$
+declare v_def text; v_new text;
+begin
+  v_def := pg_get_functiondef('public.counter_tender_request_v1(uuid, uuid, uuid, text, bigint)'::regprocedure);
+  v_new := pg_temp.anchor_replace(v_def,
+    $o$  perform public.counter_require_operation(p_workspace_id, 'reconcile_tender');
+$o$,
+    $n$  perform public.counter_require_operation(p_workspace_id, 'reconcile_tender');
+  perform public.counter_commissioning_require(p_workspace_id, s.till_id, s.app_release, 'reconcile_tender')
+     from public.counter_till_sessions s where s.workspace_id = p_workspace_id and s.id = v_rec.till_session_id;
+$n$);
+  if v_new is null then raise exception '1184: counter_tender_request_v1 commissioning anchor not found' using errcode = 'P0001'; end if;
+  execute v_new;
+end
+$patch$;
 
 select public.set_deskilo_schema_version(1184);

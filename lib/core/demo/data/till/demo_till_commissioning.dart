@@ -50,6 +50,15 @@ class DemoTillCommissioning implements TillCommissioningPort {
   }
 
   @override
+  Future<void> setMode(
+    String workspaceId, {
+    required TillCommissioningMode mode,
+    String? release,
+  }) async {
+    records.add({'kind': 'mode', 'mode': mode.wire, 'release': release});
+  }
+
+  @override
   Future<void> reopenOutage(
     String workspaceId, {
     required String outageId,

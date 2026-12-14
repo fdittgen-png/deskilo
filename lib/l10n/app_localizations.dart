@@ -55731,6 +55731,18 @@ abstract class AppLocalizations {
   /// #4932 till commissioning
   ///
   /// In en, this message translates to:
+  /// **'Only the owner turns the enforcement on, from the till\'s commissioning.'**
+  String get refusalTillEnforceByCommand;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'The commissioning can be enforced only once the evidence of the business and of each till, or an exemption, is in place.'**
+  String get refusalTillEnforceRefused;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
   /// **'This till is not commissioned here: record its evidence, or the owner grants an exemption.'**
   String get refusalTillNotCommissioned;
 
@@ -62397,6 +62409,18 @@ abstract class AppLocalizations {
   /// **'From {min} to {max} weeks.'**
   String sessionTimetableWeeksRange(String min, String max);
 
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Enforce'**
+  String get settingChoiceCounterCommissioningModeEnforce;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Warn only'**
+  String get settingChoiceCounterCommissioningModeWarn;
+
   /// #5061 stock settings: the choice of a code scanned again that adds one more to the line.
   ///
   /// In en, this message translates to:
@@ -62708,6 +62732,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'While a session is open the counter does not see the expected cash: they count the drawer and see the difference after the close. Someone who may see the finances always sees it.'**
   String get settingHintCounterBlindCount;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Warn: a till not commissioned keeps opening and selling, says so, and each session and receipt records it. Enforce: a till opens and sells only commissioned. Only the owner switches it, from the till\'s commissioning, once the evidence or an exemption is in place.'**
+  String get settingHintCounterCommissioningMode;
 
   /// #4367 setting label/hint or refusal
   ///
@@ -63638,6 +63668,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Count the drawer blind'**
   String get settingLabelCounterBlindCount;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Till commissioning'**
+  String get settingLabelCounterCommissioningMode;
 
   /// #4367 setting label/hint or refusal
   ///
@@ -78838,6 +78874,30 @@ abstract class AppLocalizations {
   /// #4932 till commissioning
   ///
   /// In en, this message translates to:
+  /// **'The commissioning is enforced: a till sells only commissioned.'**
+  String get tillCommissioningModeEnforce;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get tillCommissioningModeField;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'Change the commissioning mode'**
+  String get tillCommissioningModeSwitch;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'The commissioning only warns: a till not commissioned keeps selling.'**
+  String get tillCommissioningModeWarn;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
   /// **'Not commissioned: the tills do not sell until the evidence below is recorded or the owner grants an exemption.'**
   String get tillCommissioningNotCommissioned;
 
@@ -81853,6 +81913,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The TSS ID is the id fiskaly shows for the TSS (a UUID).'**
   String get tillTseTssInvalid;
+
+  /// #4932 till commissioning
+  ///
+  /// In en, this message translates to:
+  /// **'This register is not commissioned ({missing}). It keeps selling while the commissioning only warns; each session and receipt records it.'**
+  String tillUncommissionedNotice(String missing);
 
   /// #4574 a weighed item sold by price
   ///

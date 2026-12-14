@@ -70,6 +70,8 @@ abstract final class SettingDefaults {
   static const int calendarRangeDays = 400;
   /// `counter.blind_count`
   static const bool counterBlindCount = true;
+  /// `counter.commissioning_mode`
+  static const String counterCommissioningMode = 'warn';
   /// `counter.count_by_denomination`
   static const bool counterCountByDenomination = false;
   /// `counter.customerless_sales`

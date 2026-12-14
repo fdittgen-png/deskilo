@@ -9,6 +9,9 @@ AS $function$
 declare
   v_state jsonb;
 begin
+  if public.counter_commissioning_mode(p_workspace_id) is distinct from 'enforce' then
+    return;
+  end if;
   v_state := public.counter_commissioning_state(p_workspace_id, p_till_id, p_release);
   if v_state ->> 'state' = 'not_commissioned' then
     perform public.refuse('DKL01', jsonb_build_object('reason', 'not_commissioned', 'operation', p_operation,

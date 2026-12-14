@@ -35328,6 +35328,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo numero di fattura è già registrato per questo fornitore, anche se quella fattura è stata annullata o stornata.';
 
   @override
+  String get refusalTillEnforceByCommand =>
+      'Solo il titolare attiva l\'obbligo, dalla messa in servizio della cassa.';
+
+  @override
+  String get refusalTillEnforceRefused =>
+      'La messa in servizio si può imporre solo quando sono registrate le prove dell\'attività e di ogni cassa, o un\'esenzione.';
+
+  @override
   String get refusalTillNotCommissioned =>
       'Questa cassa non è messa in servizio qui: registrate le sue prove, oppure il titolare concede un\'esenzione.';
 
@@ -39672,6 +39680,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get settingChoiceCounterCommissioningModeEnforce => 'Imporre';
+
+  @override
+  String get settingChoiceCounterCommissioningModeWarn => 'Solo avvisare';
+
+  @override
   String get settingChoiceStockRepeatedScanAddOne => 'Aggiungere uno';
 
   @override
@@ -39861,6 +39875,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingHintCounterBlindCount =>
       'Finché una sessione è aperta la cassa non vede il contante atteso: conta il cassetto e vede la differenza dopo la chiusura. Chi può vedere le finanze lo vede sempre.';
+
+  @override
+  String get settingHintCounterCommissioningMode =>
+      'Avvisa: una cassa non messa in servizio continua ad aprire e vendere, lo segnala, e ogni sessione e scontrino lo registra. Imponi: una cassa apre e vende solo se messa in servizio. Solo il titolare la cambia, dalla messa in servizio della cassa, una volta registrate le prove o un\'esenzione.';
 
   @override
   String get settingHintCounterCountByDenomination =>
@@ -40461,6 +40479,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingLabelCounterBlindCount => 'Contare il cassetto alla cieca';
+
+  @override
+  String get settingLabelCounterCommissioningMode =>
+      'Messa in servizio delle casse';
 
   @override
   String get settingLabelCounterCountByDenomination => 'Contare per tagli';
@@ -49864,6 +49886,21 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get tillCommissioningModeEnforce =>
+      'La messa in servizio è imposta: una cassa vende solo se messa in servizio.';
+
+  @override
+  String get tillCommissioningModeField => 'Modalità';
+
+  @override
+  String get tillCommissioningModeSwitch =>
+      'Cambia la modalità di messa in servizio';
+
+  @override
+  String get tillCommissioningModeWarn =>
+      'La messa in servizio si limita ad avvisare: una cassa non messa in servizio continua a vendere.';
+
+  @override
   String get tillCommissioningNotCommissioned =>
       'Non messa in servizio: le casse non vendono finché non sono registrate le prove qui sotto o il titolare concede un\'esenzione.';
 
@@ -51812,6 +51849,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tillTseTssInvalid =>
       'L\'ID della TSS è l\'identificativo che fiskaly mostra per la TSS (un UUID).';
+
+  @override
+  String tillUncommissionedNotice(String missing) {
+    return 'Questa cassa non è messa in servizio ($missing). Continua a vendere finché la messa in servizio si limita ad avvisare; ogni sessione e scontrino lo registra.';
+  }
 
   @override
   String get tillWeighByPrice => 'A prezzo';

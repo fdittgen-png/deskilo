@@ -9,7 +9,8 @@ AS $function$
 declare
   v_out jsonb;
 begin
-  if p_till_id is null or not public.counter_tse_required(p_workspace_id) then
+  if p_till_id is null or not public.counter_tse_required(p_workspace_id)
+     or public.counter_commissioning_mode(p_workspace_id) is distinct from 'enforce' then
     return;
   end if;
   select e into v_out from jsonb_array_elements(public.counter_tse_outage_state(p_workspace_id, p_till_id)) e

@@ -64,6 +64,8 @@ TillReadiness _readiness({
   ],
   'owner': owner,
   'details': owner,
+  'operations_ready': true,
+  'mode': 'warn',
 });
 
 Future<DemoTillCommissioning> _pump(
@@ -194,6 +196,57 @@ void main() {
           'reason': 'provider incident',
         });
       });
+
+      testWidgets(
+        'the owner switches the mode: the form offers each by name and sends it',
+        (tester) async {
+          final port = await _pump(tester, _readiness(owner: true), size);
+          expect(
+            find.byKey(const ValueKey('till-commissioning-mode-warn')),
+            findsOneWidget,
+          );
+          await _tap(
+            tester,
+            find.byKey(const ValueKey('till-commissioning-mode')),
+          );
+          await _tap(tester, find.byKey(const ValueKey('till-mode-field')));
+          await _tap(
+            tester,
+            find.byKey(const ValueKey('till-mode-enforce')).last,
+          );
+          await _tap(tester, find.byKey(const ValueKey('till-mode-submit')));
+          expect(port.records.single['kind'], 'mode');
+          expect(port.records.single['mode'], 'enforce');
+        },
+      );
+
+      testWidgets(
+        'while it only warns, the till sells under a notice of what is missing',
+        (tester) async {
+          final readiness = _readiness(owner: false);
+          expect(readiness.sells, isTrue);
+          await pumpApp(
+            tester,
+            Scaffold(
+              body: TillUncommissionedNotice(
+                readiness: readiness,
+                child: const Text('the till'),
+              ),
+            ),
+            size: size,
+            overrides: standardTestOverrides(),
+          );
+          expect(find.text('the till'), findsOneWidget);
+          expect(
+            find.text(
+              _en.tillUncommissionedNotice(
+                '${_en.tillEvidenceTseConnection}, ${_en.tillEvidenceTseClient}',
+              ),
+            ),
+            findsOneWidget,
+          );
+        },
+      );
 
       testWidgets(
         'a cashier reads the state and its date: no action, no basis',

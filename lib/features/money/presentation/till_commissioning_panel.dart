@@ -15,6 +15,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/inline_banner.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_till.dart';
 import '../providers/business_day_provider.dart';
@@ -98,6 +99,18 @@ class TillCommissioningPanel extends ConsumerWidget {
               ],
             ),
           ),
+        if (c.state != TillCommissioningState.notRequired)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            child: Text(
+              readiness.mode == TillCommissioningMode.warn
+                  ? l10n.tillCommissioningModeWarn
+                  : l10n.tillCommissioningModeEnforce,
+              key: ValueKey(
+                'till-commissioning-mode-${readiness.mode.wire.isEmpty ? 'unknown' : readiness.mode.wire}',
+              ),
+            ),
+          ),
         if (owner && c.state != TillCommissioningState.notRequired) ...[
           const FormGap(),
           Wrap(
@@ -114,6 +127,11 @@ class TillCommissioningPanel extends ConsumerWidget {
                 key: const ValueKey('till-commissioning-exempt'),
                 onPressed: () => unawaited(_exempt(context, ref)),
                 child: Text(l10n.tillExemptionGrant),
+              ),
+              OutlinedButton(
+                key: const ValueKey('till-commissioning-mode'),
+                onPressed: () => unawaited(_mode(context, ref)),
+                child: Text(l10n.tillCommissioningModeSwitch),
               ),
             ],
           ),
@@ -144,6 +162,18 @@ class TillCommissioningPanel extends ConsumerWidget {
     TillCommissioningState.notCommissioned ||
     TillCommissioningState.unknown => l10n.tillCommissioningNotCommissioned,
   };
+
+  Future<void> _mode(BuildContext context, WidgetRef ref) async {
+    final port = ref.read(tillCommissioningPortProvider);
+    final release = ref.read(appVersionProvider).value ?? '';
+    final done = await showTillModeSheet(
+      context,
+      current: readiness.mode,
+      setMode: (mode) =>
+          port.setMode(workspaceId, mode: mode, release: release),
+    );
+    _changed(ref, done);
+  }
 
   void _changed(WidgetRef ref, bool done) {
     if (done) ref.invalidate(tillReadinessProvider(workspaceId));
@@ -192,5 +222,43 @@ class TillCommissioningPanel extends ConsumerWidget {
           port.reopenOutage(workspaceId, outageId: outageId, reason: reason),
     );
     _changed(ref, done);
+  }
+}
+
+/// The till over a persistent notice while the commissioning only warns and the register is not commissioned: what is
+/// missing, and that each session and receipt records it. A commissioned till shows [child] alone.
+class TillUncommissionedNotice extends StatelessWidget {
+  const TillUncommissionedNotice({
+    super.key,
+    required this.readiness,
+    required this.child,
+  });
+
+  final TillReadiness readiness;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (readiness.ready) return child;
+    final l10n = context.l10n;
+    final gaps = <String>{
+      for (final g in [
+        ...readiness.commissioning.missing,
+        for (final t in readiness.tills) ...t.missing,
+      ])
+        tillEvidenceKindName(l10n, g.evidence),
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        InlineBanner(
+          key: const ValueKey('till-uncommissioned-notice'),
+          icon: Icons.warning_amber_outlined,
+          severity: InlineBannerSeverity.info,
+          text: l10n.tillUncommissionedNotice(gaps.join(', ')),
+        ),
+        Expanded(child: child),
+      ],
+    );
   }
 }

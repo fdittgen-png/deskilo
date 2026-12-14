@@ -253,5 +253,54 @@
         "type": "String"
       }
     }
+  },
+  "settingLabelCounterCommissioningMode": "Till commissioning",
+  "@settingLabelCounterCommissioningMode": {
+    "description": "#4932 till commissioning"
+  },
+  "settingHintCounterCommissioningMode": "Warn: a till not commissioned keeps opening and selling, says so, and each session and receipt records it. Enforce: a till opens and sells only commissioned. Only the owner switches it, from the till's commissioning, once the evidence or an exemption is in place.",
+  "@settingHintCounterCommissioningMode": {
+    "description": "#4932 till commissioning"
+  },
+  "settingChoiceCounterCommissioningModeWarn": "Warn only",
+  "@settingChoiceCounterCommissioningModeWarn": {
+    "description": "#4932 till commissioning"
+  },
+  "settingChoiceCounterCommissioningModeEnforce": "Enforce",
+  "@settingChoiceCounterCommissioningModeEnforce": {
+    "description": "#4932 till commissioning"
+  },
+  "tillUncommissionedNotice": "This register is not commissioned ({missing}). It keeps selling while the commissioning only warns; each session and receipt records it.",
+  "@tillUncommissionedNotice": {
+    "description": "#4932 till commissioning",
+    "placeholders": {
+      "missing": {
+        "type": "String"
+      }
+    }
+  },
+  "tillCommissioningModeWarn": "The commissioning only warns: a till not commissioned keeps selling.",
+  "@tillCommissioningModeWarn": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningModeEnforce": "The commissioning is enforced: a till sells only commissioned.",
+  "@tillCommissioningModeEnforce": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningModeSwitch": "Change the commissioning mode",
+  "@tillCommissioningModeSwitch": {
+    "description": "#4932 till commissioning"
+  },
+  "tillCommissioningModeField": "Mode",
+  "@tillCommissioningModeField": {
+    "description": "#4932 till commissioning"
+  },
+  "refusalTillEnforceRefused": "The commissioning can be enforced only once the evidence of the business and of each till, or an exemption, is in place.",
+  "@refusalTillEnforceRefused": {
+    "description": "#4932 till commissioning"
+  },
+  "refusalTillEnforceByCommand": "Only the owner turns the enforcement on, from the till's commissioning.",
+  "@refusalTillEnforceByCommand": {
+    "description": "#4932 till commissioning"
   }
 }

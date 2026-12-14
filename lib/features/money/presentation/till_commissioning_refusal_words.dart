@@ -44,6 +44,9 @@ String? _tillCommissioningWords(
   return switch (TillCommissioningRefusal.fromWire(reason)) {
     TillCommissioningRefusal.notCommissioned => l10n.refusalTillNotCommissioned,
     TillCommissioningRefusal.outageCutoff => l10n.refusalTillOutageCutoff,
+    TillCommissioningRefusal.enforceRefused => l10n.refusalTillEnforceRefused,
+    TillCommissioningRefusal.enforceByCommand =>
+      l10n.refusalTillEnforceByCommand,
     TillCommissioningRefusal.unknown => null,
   };
 }

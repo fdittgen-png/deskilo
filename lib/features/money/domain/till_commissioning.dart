@@ -33,6 +33,25 @@ enum TillCommissioningState {
       this == commissioned || this == exempt || this == notRequired;
 }
 
+/// Whether the business's commissioning only warns or is enforced (`counter.commissioning_mode`).
+enum TillCommissioningMode {
+  /// A till not commissioned keeps opening and selling, and says so.
+  warn('warn'),
+
+  /// A till sells only commissioned; switched on by the owner.
+  enforce('enforce'),
+
+  /// A mode this build does not know: read as enforced, nothing is assumed to sell.
+  unknown('');
+
+  const TillCommissioningMode(this.wire);
+
+  final String wire;
+
+  static TillCommissioningMode fromWire(String? raw) =>
+      values.where((m) => m != unknown && m.wire == raw).firstOrNull ?? unknown;
+}
+
 /// Why a piece of commissioning is missing.
 enum TillCommissioningReason {
   missing('missing'),
@@ -79,6 +98,12 @@ enum TillEvidence {
 enum TillCommissioningRefusal {
   notCommissioned('not_commissioned'),
   outageCutoff('tse_outage_cutoff'),
+
+  /// The owner asked to enforce the commissioning while evidence was missing.
+  enforceRefused('enforce_not_commissioned'),
+
+  /// A settings write tried to enforce it past the owner's command.
+  enforceByCommand('enforce_by_command'),
 
   /// Another reason: the counter's own words stand.
   unknown('');
@@ -283,6 +308,13 @@ abstract interface class TillCommissioningPort {
     String workspaceId, {
     required String basis,
     required DateTime expiresAt,
+  });
+
+  /// Switches the commissioning mode; enforcing needs the business and its tills commissioned for [release].
+  Future<void> setMode(
+    String workspaceId, {
+    required TillCommissioningMode mode,
+    String? release,
   });
 
   /// Reopens selling past the cutoff of [outageId] for one more period, for [reason].

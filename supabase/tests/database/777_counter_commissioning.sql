@@ -10,7 +10,7 @@
 -- a new sale is refused until the owner reopens selling with a reason.
 -- Rolled back.
 begin;
-select plan(47);
+select plan(58);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -116,7 +116,10 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
    '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true}', '{}'),
   (pg_temp.u(105), 'Caisse exemptée', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'vat_registered',
    '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true, "counterIscaFr": true}',
-   '{"member": ["issueInvoices"], "admin": ["issueInvoices", "manageSites"]}');
+   '{"member": ["issueInvoices"], "admin": ["issueInvoices", "manageSites"]}'),
+  (pg_temp.u(106), 'Caisse existante', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'vat_registered',
+   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true, "counterIscaFr": true}',
+   '{"member": ["issueInvoices"]}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'),
   (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active'),
@@ -126,10 +129,13 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
   (pg_temp.u(214), pg_temp.u(104), pg_temp.u(1), true, true, 'active'),
   (pg_temp.u(215), pg_temp.u(105), pg_temp.u(1), true, true, 'active'),
   (pg_temp.u(216), pg_temp.u(105), pg_temp.u(2), false, false, 'active'),
-  (pg_temp.u(217), pg_temp.u(105), pg_temp.u(3), false, true, 'active');
+  (pg_temp.u(217), pg_temp.u(105), pg_temp.u(3), false, true, 'active'),
+  (pg_temp.u(218), pg_temp.u(106), pg_temp.u(1), true, true, 'active'),
+  (pg_temp.u(219), pg_temp.u(106), pg_temp.u(2), false, false, 'active');
 insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, group_key) values
   (pg_temp.u(801), pg_temp.u(101), 'Regelsatz', 19, 'S', true, 'standard'),
-  (pg_temp.u(802), pg_temp.u(102), 'Standard', 20, 'S', true, 'standard');
+  (pg_temp.u(802), pg_temp.u(102), 'Standard', 20, 'S', true, 'standard'),
+  (pg_temp.u(806), pg_temp.u(106), 'Standard', 20, 'S', true, 'standard');
 insert into public.services (id, workspace_id, name, price_cents, active) values
   (pg_temp.u(301), pg_temp.u(101), 'Brot', 238, true);
 insert into public.setting_values (scope, workspace_id, key, value) values
@@ -138,6 +144,12 @@ do $d$ begin
   perform set_config('t.t1', pg_temp.till(101, 7001, 'Kasse 1'), false);
   perform set_config('t.t3', pg_temp.till(102, 7003, 'Caisse 1'), false);
   perform set_config('t.t4', pg_temp.till(102, 7004, 'Caisse 2'), false);
+  perform set_config('t.t6', pg_temp.till(106, 7006, 'Caisse 6'), false);
+  -- these businesses enforce the commissioning (the owner's switch is proved for 106 below)
+  perform set_config('deskilo.counter_commissioning_switch', 'on', true);
+  insert into public.setting_values (scope, workspace_id, key, value)
+  select 'workspace', pg_temp.u(w), 'counter.commissioning_mode', '"enforce"'::jsonb from unnest(array[101, 102, 105]) w;
+  perform set_config('deskilo.counter_commissioning_switch', '', true);
 end $d$;
 
 -- ── what is mandatory and what counts is data ──
@@ -300,6 +312,49 @@ insert into public.setting_values (scope, workspace_id, key, value) values
 select is((select (r ->> 'outage_cutoff_hours') || ' ' || ((r #>> '{outages,0,cutoff_at}')::timestamptz - (r #>> '{outages,0,started_at}')::timestamptz)::text
              from (select pg_temp.ready(101, current_setting('t.t1')) r) x),
   '100 4 days 04:00:00', 'the cutoff is the business''s setting');
+
+-- ── an existing business after the migration: the commissioning warns, nothing is refused ──
+select is((select (r ->> 'ready') || ' ' || (r ->> 'operations_ready') || ' ' || (r ->> 'mode') || ' ' || (r #>> '{commissioning,state}')
+             from (select pg_temp.ready(106) r) x),
+  'false true warn not_commissioned', 'a business that never commissioned its tills warns by default: not commissioned, its operations ready');
+do $d$ begin perform set_config('t.s6', pg_temp.sopen(106, 7601, current_setting('t.t6')), false); end $d$;
+select is((select uncommissioned from public.counter_till_sessions where id = pg_temp.f(current_setting('t.s6'), 'session_id')::uuid), true,
+  'its till still opens, without a release named, and the session records that it ran uncommissioned');
+do $d$ begin
+  perform set_config('t.r6', pg_temp.f(pg_temp.run_as(pg_temp.u(2), format('select public.counter_receipt_draft_v1(%L, %L, null, null, %L::jsonb)::text',
+    pg_temp.u(106), pg_temp.u(7602), jsonb_build_object('source_ref', 'w-1', 'till_id', current_setting('t.t6'), 'lines', jsonb_build_array(jsonb_build_object(
+      'description', 'Item', 'quantity', '1', 'unit_price', '12.50', 'supply', 'general',
+      'unit', jsonb_build_object('code', 'unit', 'label', 'unit', 'un_ece_code', 'C62'))))::text)), 'receipt_id'), false);
+  perform pg_temp.fin(106, 7603, current_setting('t.r6'), 1250);
+end $d$;
+select is((select state || ' ' || uncommissioned::text from public.counter_receipts where id = current_setting('t.r6')::uuid), 'finalized true',
+  'it sells, and the receipt records that it was made uncommissioned');
+select is(left(pg_temp.run_as(pg_temp.u(1), format('select public.counter_session_close_v1(%L, %L, %L, %s, %L::jsonb, %L, %s)::text', pg_temp.u(106),
+            pg_temp.u(7604), pg_temp.f(current_setting('t.s6'), 'session_id'), 1250, null, null, 0)), 1),
+  '{', 'and it closes');
+select is(left(pg_temp.run_as(pg_temp.u(2), format('select public.counter_commissioning_mode_set_v1(%L, %L, %L)::text', pg_temp.u(106), 'enforce', '1.0.0')), 9),
+  'ERR DKN01', 'a cashier does not switch the enforcement on');
+select is((select left(v, 9) || ' ' || (v like '%enforce_not_commissioned%')::text
+             from (select pg_temp.run_as(pg_temp.u(1), format('select public.counter_commissioning_mode_set_v1(%L, %L, %L)::text', pg_temp.u(106), 'enforce', '1.0.0')) v) x),
+  'ERR DKL01 true', 'nor does the owner while evidence is missing: the switch never closes the till');
+select is(pg_temp.raised(format($q$insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', %L, 'counter.commissioning_mode', '"enforce"')$q$,
+            pg_temp.u(106))) like 'DKL01 %enforce_by_command%', true, 'no settings write turns it on past the owner''s command');
+do $d$ begin
+  perform pg_temp.evidence(1, 106, null, 'release_certificate', 'NF525-6', '1.0.0');
+  perform pg_temp.evidence(1, 106, current_setting('t.t6'), 'installation', 'INST-6');
+end $d$;
+select is(pg_temp.f(pg_temp.run_as(pg_temp.u(1), format('select public.counter_commissioning_mode_set_v1(%L, %L, %L)::text', pg_temp.u(106), 'enforce', '1.0.0')), 'mode'),
+  'enforce', 'with its evidence recorded the owner switches the enforcement on');
+select is((select count(*)::int from public.setting_values where workspace_id = pg_temp.u(106) and key = 'counter.commissioning_mode'
+             and value = '"enforce"'::jsonb and valid_to is null and changed_by = pg_temp.u(1)), 1, 'the switch is recorded with who made it and when');
+do $d$ begin perform pg_temp.evidence(1, 106, null, 'release_certificate', 'NF525-7', '2.0.0'); end $d$;
+select is((select left(v, 9) || ' ' || (v like '%"not_commissioned"%')::text from (select pg_temp.sopen(106, 7605, current_setting('t.t6'), '1.0.0') v) x),
+  'ERR DKL01 true', 'enforced, a till no longer covered by its evidence does not open');
+do $d$ begin
+  perform pg_temp.run_as(pg_temp.u(1), format('select public.counter_commissioning_mode_set_v1(%L, %L)::text', pg_temp.u(106), 'warn'));
+  perform set_config('t.s7', pg_temp.sopen(106, 7606, current_setting('t.t6'), '1.0.0'), false);
+end $d$;
+select is(pg_temp.f(current_setting('t.s7'), 'uncommissioned'), 'true', 'switched back to warnings, it opens again, recorded uncommissioned');
 
 select * from finish();
 rollback;

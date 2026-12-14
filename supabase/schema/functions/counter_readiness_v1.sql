@@ -21,6 +21,7 @@ declare
   v_outages jsonb;
   v_tills jsonb := '[]'::jsonb;
   v_details boolean;
+  v_ops_ready boolean;
 begin
   if public.mcp_is_delegated() or auth.uid() is null
      or not (public.has_permission(p_workspace_id, 'issueInvoices') or public.has_permission(p_workspace_id, 'viewFinances')) then
@@ -65,6 +66,7 @@ begin
       'note', '', 'confirmed', false, 'mandatory', true));
     v_ready := false;
   end loop;
+  v_ops_ready := v_ready;
   v_comm := public.counter_commissioning_state(p_workspace_id, p_till_id, v_release);
   if v_comm ->> 'state' = 'not_commissioned' then
     v_ready := false;
@@ -94,6 +96,7 @@ begin
   end if;
   return jsonb_build_object('country', v_country, 'fiscal_obligation', v_regime, 'ready', v_ready, 'operations', v_ops,
     'commissioning', v_comm, 'outages', v_outages, 'tills', v_tills, 'owner', public.is_owner_of(p_workspace_id), 'details', v_details,
+    'operations_ready', v_ops_ready, 'mode', public.counter_commissioning_mode(p_workspace_id),
     'outage_cutoff_hours', (public.setting_value(p_workspace_id, 'counter.tse_outage_cutoff_hours') #>> '{}')::int);
 end;
 $function$

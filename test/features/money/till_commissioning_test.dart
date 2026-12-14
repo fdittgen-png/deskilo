@@ -140,6 +140,19 @@ void main() {
       );
     });
 
+    test('while the commissioning only warns, a till whose operations are ready sells; enforced, or unknown, it does not', () {
+      TillReadiness read(String mode) => TillReadiness.fromJson({
+        ..._answer(commissioning: {'state': 'not_commissioned'}),
+        'operations_ready': true,
+        'mode': mode,
+      });
+      expect(read('warn').sells, isTrue);
+      expect(read('enforce').sells, isFalse);
+      expect(read('strict').mode, TillCommissioningMode.unknown);
+      expect(read('strict').sells, isFalse);
+      expect(TillReadiness.fromJson(_answer()).sells, isFalse);
+    });
+
     test('a server before the commissioning answers none: nothing to show', () {
       final r = TillReadiness.fromJson(_answer());
       expect(r.commissioning.state, TillCommissioningState.notRequired);
@@ -281,6 +294,13 @@ void main() {
           ),
         ),
         _en.refusalTillOutageCutoff,
+      );
+      expect(
+        knownRefusalText(
+          _en,
+          refused('{"reason": "enforce_not_commissioned", "missing": []}'),
+        ),
+        _en.refusalTillEnforceRefused,
       );
     });
 

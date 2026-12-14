@@ -35392,6 +35392,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Rechnungsnummer ist für diesen Lieferanten bereits erfasst, auch wenn jene Rechnung storniert oder gutgeschrieben wurde.';
 
   @override
+  String get refusalTillEnforceByCommand =>
+      'Nur der Inhaber schaltet die Durchsetzung ein, in der Inbetriebnahme der Kasse.';
+
+  @override
+  String get refusalTillEnforceRefused =>
+      'Die Inbetriebnahme lässt sich erst durchsetzen, wenn die Nachweise des Betriebs und jeder Kasse oder eine Befreiung vorliegen.';
+
+  @override
   String get refusalTillNotCommissioned =>
       'Diese Kasse ist hier nicht in Betrieb genommen: Erfassen Sie ihre Nachweise, oder der Inhaber erteilt eine Befreiung.';
 
@@ -39743,6 +39751,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get settingChoiceCounterCommissioningModeEnforce => 'Durchsetzen';
+
+  @override
+  String get settingChoiceCounterCommissioningModeWarn => 'Nur warnen';
+
+  @override
   String get settingChoiceStockRepeatedScanAddOne => 'Eins mehr hinzufügen';
 
   @override
@@ -39932,6 +39946,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingHintCounterBlindCount =>
       'Solange eine Sitzung offen ist, sieht die Kasse das erwartete Bargeld nicht: Sie zählt die Schublade und sieht die Differenz nach dem Abschluss. Wer die Finanzen sehen darf, sieht es immer.';
+
+  @override
+  String get settingHintCounterCommissioningMode =>
+      'Warnen: Eine nicht in Betrieb genommene Kasse öffnet und verkauft weiter, sagt es, und jede Sitzung und jeder Beleg hält es fest. Durchsetzen: Eine Kasse öffnet und verkauft nur in Betrieb genommen. Nur der Inhaber schaltet um, in der Inbetriebnahme der Kasse, sobald die Nachweise oder eine Befreiung vorliegen.';
 
   @override
   String get settingHintCounterCountByDenomination =>
@@ -40527,6 +40545,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelCounterBlindCount => 'Die Schublade blind zählen';
+
+  @override
+  String get settingLabelCounterCommissioningMode =>
+      'Inbetriebnahme der Kassen';
 
   @override
   String get settingLabelCounterCountByDenomination => 'Nach Stückelung zählen';
@@ -49970,6 +49992,20 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get tillCommissioningModeEnforce =>
+      'Die Inbetriebnahme wird durchgesetzt: Eine Kasse verkauft nur in Betrieb genommen.';
+
+  @override
+  String get tillCommissioningModeField => 'Modus';
+
+  @override
+  String get tillCommissioningModeSwitch => 'Modus der Inbetriebnahme ändern';
+
+  @override
+  String get tillCommissioningModeWarn =>
+      'Die Inbetriebnahme warnt nur: Eine nicht in Betrieb genommene Kasse verkauft weiter.';
+
+  @override
   String get tillCommissioningNotCommissioned =>
       'Nicht in Betrieb genommen: Die Kassen verkaufen erst, wenn die Nachweise unten erfasst sind oder der Inhaber eine Befreiung erteilt.';
 
@@ -51917,6 +51953,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillTseTssInvalid =>
       'Die TSS-ID ist die ID, die fiskaly für die TSS anzeigt (eine UUID).';
+
+  @override
+  String tillUncommissionedNotice(String missing) {
+    return 'Diese Kasse ist nicht in Betrieb genommen ($missing). Sie verkauft weiter, solange die Inbetriebnahme nur warnt; jede Sitzung und jeder Beleg hält es fest.';
+  }
 
   @override
   String get tillWeighByPrice => 'Nach Preis';
