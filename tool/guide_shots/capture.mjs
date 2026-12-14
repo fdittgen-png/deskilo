@@ -88,7 +88,9 @@ for (const lang of langs) {
     await sleep(page, 9000);
     await page.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
     await sleep(page, 1200);
-    await click(t('demoEntryStart'));
+    // The demo page opens on its door (demoEntryAction), which enters the demo; an older build asks again
+    // in a sheet (demoEntryStart).
+    try { await click(t('demoEntryAction')); } catch { await click(t('demoEntryStart')); }
     await sleep(page, 4500);
     persona = 'owner';
   }
@@ -164,7 +166,10 @@ for (const lang of langs) {
     let bottom = 0;
     for (const k of ['demoSessionLeave', 'demoSessionReset']) {
       const loc = page.locator(ROLES).filter({ hasText: new RegExp(esc(t(k)), 'i') });
-      if (await loc.count()) { const r = await loc.first().boundingBox(); if (r) bottom = Math.max(bottom, r.y + r.height); }
+      // The banner's own control, never a container that holds the whole page with it (the wide window).
+      for (const r of await Promise.all((await loc.all()).map(l => l.boundingBox()))) {
+        if (r && r.height < 120) bottom = Math.max(bottom, r.y + r.height);
+      }
     }
     return bottom ? Math.ceil(bottom) + 8 : 0;
   }

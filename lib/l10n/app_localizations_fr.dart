@@ -2911,6 +2911,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankLineDuplicate => 'Doublon';
 
   @override
+  String get bankLineKindCard => 'Paiement par carte';
+
+  @override
+  String get bankLineKindCashWithdrawal => 'Retrait d\'espèces';
+
+  @override
+  String get bankLineKindCheque => 'Chèque';
+
+  @override
+  String get bankLineKindDirectDebit => 'Prélèvement';
+
+  @override
+  String get bankLineKindFee => 'Frais bancaires';
+
+  @override
+  String get bankLineKindInstantTransfer => 'Virement instantané';
+
+  @override
+  String get bankLineKindReturnedDirectDebit => 'Prélèvement impayé';
+
+  @override
+  String get bankLineKindTransfer => 'Virement';
+
+  @override
   String bankLineMatched(String number) {
     return 'Règle $number';
   }
@@ -2964,6 +2988,74 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankOutTitle => 'Le paiement enregistré comme effectué';
+
+  @override
+  String get bankPreviewAccount => 'Compte bancaire';
+
+  @override
+  String bankPreviewAccountAddNew(String account) {
+    return 'Ajouter $account comme nouveau compte';
+  }
+
+  @override
+  String get bankPreviewAccountFailed =>
+      'Le compte bancaire n\'a pas pu être enregistré. Rien n\'a été importé.';
+
+  @override
+  String bankPreviewAccountUnknown(String account) {
+    return 'Aucun compte bancaire de cette activité n\'est connu sous $account. Ajoutez-le, ou choisissez le compte dont ce fichier est le relevé.';
+  }
+
+  @override
+  String get bankPreviewAlreadyImported => 'Déjà importé';
+
+  @override
+  String get bankPreviewClosing => 'Solde final';
+
+  @override
+  String get bankPreviewFormat => 'Format du fichier';
+
+  @override
+  String bankPreviewImport(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Importer $count mouvements',
+      one: 'Importer 1 mouvement',
+      zero: 'Importer (rien de nouveau)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankPreviewNoProposal => 'Aucune proposition';
+
+  @override
+  String get bankPreviewNotStated => 'Absent du fichier';
+
+  @override
+  String get bankPreviewOpening => 'Solde initial';
+
+  @override
+  String bankPreviewOpeningDerived(String amount) {
+    return '$amount, calculé à partir du solde final';
+  }
+
+  @override
+  String get bankPreviewPeriod => 'Période';
+
+  @override
+  String bankPreviewPeriodValue(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String bankPreviewProposed(String number, String member) {
+    return 'Proposé : facture $number, $member';
+  }
+
+  @override
+  String get bankPreviewTitle => 'Importer un relevé bancaire';
 
   @override
   String get bankReconAccount => 'Compte';
@@ -28426,10 +28518,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get myVisitsTitle => 'Mes visites';
 
   @override
-  String get navLevelOperations => 'Opérations';
+  String get navBookClass => 'Réserver un cours';
 
   @override
   String get navLevelSetup => 'Paramétrage';
+
+  @override
+  String get navPartThisSpace => 'Cet espace';
 
   @override
   String get navPurchasesGroup => 'Achats et fournisseurs';
@@ -38714,6 +38809,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String sessionActOn(String action, String target) {
+    return '$action : $target';
+  }
+
+  @override
   String get sessionBookingBook => 'Réserver';
 
   @override
@@ -38721,6 +38821,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionBookingCancel => 'Annuler la réservation';
+
+  @override
+  String sessionBookingCancelBody(String session) {
+    return '$session\n\nVotre place est libérée pour quelqu\'un d\'autre.';
+  }
+
+  @override
+  String get sessionBookingCancelTitle => 'Annuler cette réservation ?';
 
   @override
   String get sessionBookingCancelled => 'Annulé à temps.';
@@ -38791,7 +38899,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionBookingLateTitle => 'Annuler si tard ?';
 
   @override
+  String sessionBookingLeaveBody(String session) {
+    return '$session\n\nVous renoncez à votre tour sur la liste.';
+  }
+
+  @override
   String get sessionBookingLeaveList => 'Quitter la liste';
+
+  @override
+  String get sessionBookingLeaveTitle => 'Quitter la liste d\'attente ?';
 
   @override
   String get sessionBookingLost =>

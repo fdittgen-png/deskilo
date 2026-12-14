@@ -4669,6 +4669,54 @@ abstract class AppLocalizations {
   /// **'Duplicate'**
   String get bankLineDuplicate;
 
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Card payment'**
+  String get bankLineKindCard;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash withdrawal'**
+  String get bankLineKindCashWithdrawal;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheque'**
+  String get bankLineKindCheque;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct debit'**
+  String get bankLineKindDirectDebit;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank fee'**
+  String get bankLineKindFee;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant transfer'**
+  String get bankLineKindInstantTransfer;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned direct debit'**
+  String get bankLineKindReturnedDirectDebit;
+
+  /// #5067 Bank import preview: a movement's kind from its bank label.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get bankLineKindTransfer;
+
   /// #2380 Movement status: matched to an invoice.
   ///
   /// In en, this message translates to:
@@ -4758,6 +4806,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The payment recorded as made'**
   String get bankOutTitle;
+
+  /// #5067 Bank import preview: the bank account the file lands on, a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank account'**
+  String get bankPreviewAccount;
+
+  /// #5067 Bank import preview: a choice in the account list: add the file's account as a new bank account.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {account} as a new account'**
+  String bankPreviewAccountAddNew(String account);
+
+  /// #5067 Bank import preview: the new account could not be added or the file's account recorded on the chosen one.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank account could not be saved. Nothing was imported.'**
+  String get bankPreviewAccountFailed;
+
+  /// #5067 Bank import preview: no account of the business is known by the file's account name or IBAN.
+  ///
+  /// In en, this message translates to:
+  /// **'No bank account of this business is known as {account}. Add it, or choose the account this file is of.'**
+  String bankPreviewAccountUnknown(String account);
+
+  /// #5067 Bank import preview: a movement an earlier statement already holds.
+  ///
+  /// In en, this message translates to:
+  /// **'Already imported'**
+  String get bankPreviewAlreadyImported;
+
+  /// #5067 Bank import preview: the balance after the movements, a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing balance'**
+  String get bankPreviewClosing;
+
+  /// #5067 Bank import preview: the file's detected format, a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get bankPreviewFormat;
+
+  /// #5067 Bank import preview: the import button with the number of movements it adds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Import (nothing new)} one{Import 1 movement} other{Import {count} movements}}'**
+  String bankPreviewImport(int count);
+
+  /// #5067 Bank import preview: a movement nothing is proposed for.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing proposed'**
+  String get bankPreviewNoProposal;
+
+  /// #5067 Bank import preview: a balance the file does not state.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the file'**
+  String get bankPreviewNotStated;
+
+  /// #5067 Bank import preview: the balance before the movements, a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get bankPreviewOpening;
+
+  /// #5067 Bank import preview: an opening balance the file does not state, worked out from its closing balance; {amount} arrives formatted in the statement's currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}, worked out from the closing balance'**
+  String bankPreviewOpeningDerived(String amount);
+
+  /// #5067 Bank import preview: the first and last day of the movements, a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get bankPreviewPeriod;
+
+  /// #5067 Bank import preview: the period: first – last day.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String bankPreviewPeriodValue(String from, String to);
+
+  /// #5067 Bank import preview: what a movement may settle; {number} is the invoice's reference as printed, {member} the member's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed: invoice {number}, {member}'**
+  String bankPreviewProposed(String number, String member);
+
+  /// #5067 Bank import preview: the import preview's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a bank statement'**
+  String get bankPreviewTitle;
 
   /// #2380 partial bank reconciliation report: bankReconAccount.
   ///
@@ -44613,17 +44757,23 @@ abstract class AppLocalizations {
   /// **'My visits'**
   String get myVisitsTitle;
 
-  /// The first second-level heading inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): the documents and lists worked on every day
+  /// #4836 the menu row that opens the classes to book, named by its verb where the menu also shows the group Classes and appointments (owner, staff), so the two rows do not read the same
   ///
   /// In en, this message translates to:
-  /// **'Operations'**
-  String get navLevelOperations;
+  /// **'Book a class'**
+  String get navBookClass;
 
-  /// The last second-level heading inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): what is configured once and changed rarely
+  /// The second-level fold inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): what is configured once and changed rarely
   ///
   /// In en, this message translates to:
   /// **'Setup'**
   String get navLevelSetup;
+
+  /// #4836 the label over the last part of the business menu (drawer, sidebar): the task wizard, the document library, privacy and the settings, which belong to the space rather than to a module; not a control
+  ///
+  /// In en, this message translates to:
+  /// **'This space'**
+  String get navPartThisSpace;
 
   /// #3070 purchases and suppliers navigation group and approvals queue
   ///
@@ -60928,6 +61078,12 @@ abstract class AppLocalizations {
   /// **'A capacity from 1 to {max}.'**
   String servicesUsualCapacityRange(String max);
 
+  /// #4951 what a screen reader says for an act on a class or a timetable entry: the short word of its button and the class it acts on
+  ///
+  /// In en, this message translates to:
+  /// **'{action}: {target}'**
+  String sessionActOn(String action, String target);
+
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
@@ -60945,6 +61101,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel booking'**
   String get sessionBookingCancel;
+
+  /// #4816 the booking page: the class (name, day, time, room) and what cancelling does
+  ///
+  /// In en, this message translates to:
+  /// **'{session}\n\nYour place is freed for someone else.'**
+  String sessionBookingCancelBody(String session);
+
+  /// #4816 the booking page: asked before a booking is cancelled in time
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this booking?'**
+  String get sessionBookingCancelTitle;
 
   /// #3632 the booking page
   ///
@@ -61036,11 +61204,23 @@ abstract class AppLocalizations {
   /// **'Cancel this late?'**
   String get sessionBookingLateTitle;
 
+  /// #4816 the booking page: the class (name, day, time, room) and what leaving the list does
+  ///
+  /// In en, this message translates to:
+  /// **'{session}\n\nYou give up your turn on the list.'**
+  String sessionBookingLeaveBody(String session);
+
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
   /// **'Leave the list'**
   String get sessionBookingLeaveList;
+
+  /// #4816 the booking page: asked before the person leaves a waiting list
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the waiting list?'**
+  String get sessionBookingLeaveTitle;
 
   /// #3632 the booking page
   ///

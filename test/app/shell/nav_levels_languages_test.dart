@@ -3,7 +3,7 @@
 // The two levels of the business menu read as two levels in every language
 // at enlarged text: in the drawer of a phone (390) and in the sidebar of a
 // wide window (1440), at a text scale of 1.3, with every group and every
-// second level open, nothing overflows and no heading of a level is cut. A
+// fold (Reports, Setup) open, nothing overflows and no heading of a fold is cut. A
 // group's own title is never cut either: it wraps onto a second line
 // (#4836). A level's heading has no icon, starts where its group's title
 // starts, and is drawn smaller and quieter than it. Measured in the app's
@@ -93,7 +93,8 @@ Future<List<String>> _cutHeadings(WidgetTester tester) async {
       }
     }
   }
-  expect(levels, 13, reason: 'every level of the menu is drawn (#3636: the studio has two)');
+  // #4836: no Operations; the folds are Reports and Setup (stock, sales, finance: both; people, studio: setup).
+  expect(levels, 8, reason: 'every fold of the menu is drawn');
   return cut;
 }
 

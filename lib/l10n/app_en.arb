@@ -3701,6 +3701,38 @@
   "@bankLineDuplicate": {
     "description": "#2380 Movement status: a duplicate, settles nothing."
   },
+  "bankLineKindCard": "Card payment",
+  "@bankLineKindCard": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
+  "bankLineKindCashWithdrawal": "Cash withdrawal",
+  "@bankLineKindCashWithdrawal": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
+  "bankLineKindCheque": "Cheque",
+  "@bankLineKindCheque": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
+  "bankLineKindDirectDebit": "Direct debit",
+  "@bankLineKindDirectDebit": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
+  "bankLineKindFee": "Bank fee",
+  "@bankLineKindFee": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
+  "bankLineKindInstantTransfer": "Instant transfer",
+  "@bankLineKindInstantTransfer": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
+  "bankLineKindReturnedDirectDebit": "Returned direct debit",
+  "@bankLineKindReturnedDirectDebit": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
+  "bankLineKindTransfer": "Transfer",
+  "@bankLineKindTransfer": {
+    "description": "#5067 Bank import preview: a movement's kind from its bank label."
+  },
   "bankLineMatched": "Settles {number}",
   "@bankLineMatched": {
     "description": "#2380 Movement status: matched to an invoice.",
@@ -3783,6 +3815,106 @@
   "bankOutTitle": "The payment recorded as made",
   "@bankOutTitle": {
     "description": "#2380 Reconcile dialog title for money out."
+  },
+  "bankPreviewAccount": "Bank account",
+  "@bankPreviewAccount": {
+    "description": "#5067 Bank import preview: the bank account the file lands on, a label."
+  },
+  "bankPreviewAccountAddNew": "Add {account} as a new account",
+  "@bankPreviewAccountAddNew": {
+    "description": "#5067 Bank import preview: a choice in the account list: add the file's account as a new bank account.",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "bankPreviewAccountFailed": "The bank account could not be saved. Nothing was imported.",
+  "@bankPreviewAccountFailed": {
+    "description": "#5067 Bank import preview: the new account could not be added or the file's account recorded on the chosen one."
+  },
+  "bankPreviewAccountUnknown": "No bank account of this business is known as {account}. Add it, or choose the account this file is of.",
+  "@bankPreviewAccountUnknown": {
+    "description": "#5067 Bank import preview: no account of the business is known by the file's account name or IBAN.",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "bankPreviewAlreadyImported": "Already imported",
+  "@bankPreviewAlreadyImported": {
+    "description": "#5067 Bank import preview: a movement an earlier statement already holds."
+  },
+  "bankPreviewClosing": "Closing balance",
+  "@bankPreviewClosing": {
+    "description": "#5067 Bank import preview: the balance after the movements, a label."
+  },
+  "bankPreviewFormat": "Format",
+  "@bankPreviewFormat": {
+    "description": "#5067 Bank import preview: the file's detected format, a label."
+  },
+  "bankPreviewImport": "{count, plural, =0{Import (nothing new)} one{Import 1 movement} other{Import {count} movements}}",
+  "@bankPreviewImport": {
+    "description": "#5067 Bank import preview: the import button with the number of movements it adds.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankPreviewNoProposal": "Nothing proposed",
+  "@bankPreviewNoProposal": {
+    "description": "#5067 Bank import preview: a movement nothing is proposed for."
+  },
+  "bankPreviewNotStated": "Not in the file",
+  "@bankPreviewNotStated": {
+    "description": "#5067 Bank import preview: a balance the file does not state."
+  },
+  "bankPreviewOpening": "Opening balance",
+  "@bankPreviewOpening": {
+    "description": "#5067 Bank import preview: the balance before the movements, a label."
+  },
+  "bankPreviewOpeningDerived": "{amount}, worked out from the closing balance",
+  "@bankPreviewOpeningDerived": {
+    "description": "#5067 Bank import preview: an opening balance the file does not state, worked out from its closing balance; {amount} arrives formatted in the statement's currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankPreviewPeriod": "Period",
+  "@bankPreviewPeriod": {
+    "description": "#5067 Bank import preview: the first and last day of the movements, a label."
+  },
+  "bankPreviewPeriodValue": "{from} – {to}",
+  "@bankPreviewPeriodValue": {
+    "description": "#5067 Bank import preview: the period: first – last day.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "bankPreviewProposed": "Proposed: invoice {number}, {member}",
+  "@bankPreviewProposed": {
+    "description": "#5067 Bank import preview: what a movement may settle; {number} is the invoice's reference as printed, {member} the member's name.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "member": {
+        "type": "String"
+      }
+    }
+  },
+  "bankPreviewTitle": "Import a bank statement",
+  "@bankPreviewTitle": {
+    "description": "#5067 Bank import preview: the import preview's title."
   },
   "bankReconAccount": "Account",
   "@bankReconAccount": {
@@ -37048,13 +37180,17 @@
   "@myVisitsTitle": {
     "description": "#1835 Me › Home: the section listing the account's guest visits"
   },
-  "navLevelOperations": "Operations",
-  "@navLevelOperations": {
-    "description": "The first second-level heading inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): the documents and lists worked on every day"
+  "navBookClass": "Book a class",
+  "@navBookClass": {
+    "description": "#4836 the menu row that opens the classes to book, named by its verb where the menu also shows the group Classes and appointments (owner, staff), so the two rows do not read the same"
   },
   "navLevelSetup": "Setup",
   "@navLevelSetup": {
-    "description": "The last second-level heading inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): what is configured once and changed rarely"
+    "description": "The second-level fold inside a group of the business menu (drawer, sidebar, rail flyout, breadcrumb): what is configured once and changed rarely"
+  },
+  "navPartThisSpace": "This space",
+  "@navPartThisSpace": {
+    "description": "#4836 the label over the last part of the business menu (drawer, sidebar): the task wizard, the document library, privacy and the settings, which belong to the space rather than to a module; not a control"
   },
   "navPurchasesGroup": "Purchases & suppliers",
   "@navPurchasesGroup": {
@@ -49951,6 +50087,18 @@
       }
     }
   },
+  "sessionActOn": "{action}: {target}",
+  "@sessionActOn": {
+    "description": "#4951 what a screen reader says for an act on a class or a timetable entry: the short word of its button and the class it acts on",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
   "sessionBookingBook": "Book",
   "@sessionBookingBook": {
     "description": "#3632 the booking page"
@@ -49962,6 +50110,19 @@
   "sessionBookingCancel": "Cancel booking",
   "@sessionBookingCancel": {
     "description": "#3632 the booking page"
+  },
+  "sessionBookingCancelBody": "{session}\n\nYour place is freed for someone else.",
+  "@sessionBookingCancelBody": {
+    "description": "#4816 the booking page: the class (name, day, time, room) and what cancelling does",
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBookingCancelTitle": "Cancel this booking?",
+  "@sessionBookingCancelTitle": {
+    "description": "#4816 the booking page: asked before a booking is cancelled in time"
   },
   "sessionBookingCancelled": "Cancelled in time.",
   "@sessionBookingCancelled": {
@@ -50038,9 +50199,22 @@
   "@sessionBookingLateTitle": {
     "description": "#3632 the booking page"
   },
+  "sessionBookingLeaveBody": "{session}\n\nYou give up your turn on the list.",
+  "@sessionBookingLeaveBody": {
+    "description": "#4816 the booking page: the class (name, day, time, room) and what leaving the list does",
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
   "sessionBookingLeaveList": "Leave the list",
   "@sessionBookingLeaveList": {
     "description": "#3632 the booking page"
+  },
+  "sessionBookingLeaveTitle": "Leave the waiting list?",
+  "@sessionBookingLeaveTitle": {
+    "description": "#4816 the booking page: asked before the person leaves a waiting list"
   },
   "sessionBookingLost": "The answer did not arrive. Sending it again is safe: nothing is booked twice.",
   "@sessionBookingLost": {

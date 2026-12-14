@@ -1183,6 +1183,14 @@
   "bankImportRepeated": "Questo file è già stato importato. Non è stato aggiunto nulla.",
   "bankImported": "Importato: {created, plural, one{1 voce nuova} other{{created} voci nuove}}, {known, plural, one{1 già nota} other{{known} già note}}, {review} da verificare.",
   "bankLineDuplicate": "Duplicato",
+  "bankLineKindCard": "Pagamento con carta",
+  "bankLineKindCashWithdrawal": "Prelievo di contanti",
+  "bankLineKindCheque": "Assegno",
+  "bankLineKindDirectDebit": "Addebito diretto",
+  "bankLineKindFee": "Commissione bancaria",
+  "bankLineKindInstantTransfer": "Bonifico istantaneo",
+  "bankLineKindReturnedDirectDebit": "Addebito insoluto",
+  "bankLineKindTransfer": "Bonifico",
   "bankLineMatched": "Salda {number}",
   "bankLineMoneyOut": "Uscita, da riconciliare",
   "bankLineOpen": "Da abbinare",
@@ -1198,6 +1206,22 @@
   "bankMatchTitle": "Abbinare {amount}",
   "bankOutNone": "Nessun pagamento di questo importo risulta registrato come effettuato.",
   "bankOutTitle": "Il pagamento registrato come effettuato",
+  "bankPreviewAccount": "Conto bancario",
+  "bankPreviewAccountAddNew": "Aggiunga {account} come nuovo conto",
+  "bankPreviewAccountFailed": "Non è stato possibile salvare il conto bancario. Non è stato importato nulla.",
+  "bankPreviewAccountUnknown": "Nessun conto bancario di questa attività è noto come {account}. Lo aggiunga, oppure scelga il conto a cui appartiene questo file.",
+  "bankPreviewAlreadyImported": "Già importato",
+  "bankPreviewClosing": "Saldo finale",
+  "bankPreviewFormat": "Formato",
+  "bankPreviewImport": "{count, plural, =0{Importi (nulla di nuovo)} one{Importi 1 movimento} other{Importi {count} movimenti}}",
+  "bankPreviewNoProposal": "Nessuna proposta",
+  "bankPreviewNotStated": "Non presente nel file",
+  "bankPreviewOpening": "Saldo iniziale",
+  "bankPreviewOpeningDerived": "{amount}, ricavato dal saldo finale",
+  "bankPreviewPeriod": "Periodo",
+  "bankPreviewPeriodValue": "{from} – {to}",
+  "bankPreviewProposed": "Proposta: fattura {number}, {member}",
+  "bankPreviewTitle": "Importi un estratto conto",
   "bankReconAccount": "Conto",
   "@bankReconAccount": {
     "description": "#2380 partial bank reconciliation report: bankReconAccount."
@@ -15945,8 +15969,9 @@
   "@myVisitsTitle": {
     "description": "#1835 Me › Home: the section listing the account's guest visits"
   },
-  "navLevelOperations": "Operazioni",
+  "navBookClass": "Prenota una lezione",
   "navLevelSetup": "Configurazione",
+  "navPartThisSpace": "Questo spazio",
   "navPurchasesGroup": "Acquisti e fornitori",
   "@navPurchasesGroup": {
     "description": "#3070 purchases and suppliers navigation group and approvals queue"
@@ -22155,6 +22180,18 @@
   "servicesTitle": "Servizi",
   "servicesUsualCapacity": "Capienza abituale",
   "servicesUsualCapacityRange": "Una capienza da 1 a {max}.",
+  "sessionActOn": "{action}: {target}",
+  "@sessionActOn": {
+    "description": "#4951 what a screen reader says for an act on a class or a timetable entry: the short word of its button and the class it acts on",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
   "sessionBookingBook": "Prenotare",
   "@sessionBookingBook": {
     "description": "#3632 the booking page"
@@ -22166,6 +22203,19 @@
   "sessionBookingCancel": "Annullare la prenotazione",
   "@sessionBookingCancel": {
     "description": "#3632 the booking page"
+  },
+  "sessionBookingCancelBody": "{session}\n\nIl suo posto si libera per qualcun altro.",
+  "@sessionBookingCancelBody": {
+    "description": "#4816 the booking page: the class (name, day, time, room) and what cancelling does",
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBookingCancelTitle": "Annullare questa prenotazione?",
+  "@sessionBookingCancelTitle": {
+    "description": "#4816 the booking page: asked before a booking is cancelled in time"
   },
   "sessionBookingCancelled": "Annullata in tempo.",
   "@sessionBookingCancelled": {
@@ -22239,9 +22289,22 @@
   "@sessionBookingLateTitle": {
     "description": "#3632 the booking page"
   },
+  "sessionBookingLeaveBody": "{session}\n\nRinuncia al suo turno nella lista.",
+  "@sessionBookingLeaveBody": {
+    "description": "#4816 the booking page: the class (name, day, time, room) and what leaving the list does",
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
   "sessionBookingLeaveList": "Lasciare la lista",
   "@sessionBookingLeaveList": {
     "description": "#3632 the booking page"
+  },
+  "sessionBookingLeaveTitle": "Lasciare la lista d'attesa?",
+  "@sessionBookingLeaveTitle": {
+    "description": "#4816 the booking page: asked before the person leaves a waiting list"
   },
   "sessionBookingLost": "La risposta non è arrivata. Inviare di nuovo è sicuro: niente viene prenotato due volte.",
   "@sessionBookingLost": {

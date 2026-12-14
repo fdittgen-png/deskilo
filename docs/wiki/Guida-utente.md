@@ -442,27 +442,27 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 
 È in uno spazio e vuole raggiungere una schermata. Tutto si trova in un unico menu e pochi pulsanti stanno in alto.
 
-<p><img src="images/user-start-navigation--menu.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-navigation--menu.it.bb6f8a2ed.jpg" width="280"></p>
 
 **Passaggi**
 
 1. Tocchi il pulsante ☰ in alto a sinistra. Il menu si apre con il nome del suo spazio, **Torna a Io** e le destinazioni di ogni giorno: **Prenota**, **Calendario**, **Membri**, **Le mie finanze**.
 2. Tocchi una destinazione per aprirla. Un numero blu accanto indica ciò che vi attende.
-3. Apra **Reportistica**, **Membri e accesso**, **Vendite e incassi**, **Cassa e contabilità** o **Configurare lo spazio** per vedere gli strumenti di amministrazione che il suo ruolo consente. Un gruppo con molte pagine si apre su **Operazioni**, il lavoro quotidiano; tocchi **Report** o **Configurazione**, sotto, per ciò che si consulta o si configura. Il numero accanto a **Report** o **Configurazione** conta le sue pagine. È aperto un solo gruppo alla volta: aprirne un altro chiude quello aperto, a meno che contenga la pagina sullo schermo.
-4. In fondo, **Biblioteca documenti**, **Privacy e dati** e **Impostazioni** sono sempre a portata di mano.
+3. Sotto **Gestire**, apra **Reportistica**, **Membri e accesso**, **Vendite e incassi**, **Cassa e contabilità** o **Configurare lo spazio** per vedere gli strumenti di amministrazione che il suo ruolo consente. Un gruppo elenca le sue pagine di ogni giorno direttamente sotto il suo nome; ciò che si consulta attende sotto **Report** e ciò che si configura sotto **Configurazione**, un livello più in basso. Il numero accanto a **Report** o **Configurazione** conta le sue pagine. Un gruppo mostra tutte le sue pagine, anche quella di una delle sue attività principali: **Cassa** è anche in **Vendite e incassi**, **Orario** in **Lezioni e appuntamenti**. Solo una delle due righe è evidenziata: quella del gruppo finché il gruppo è aperto, altrimenti quella dell'attività principale. È aperto un solo gruppo alla volta: aprirne un altro chiude quello aperto, a meno che contenga la pagina sullo schermo.
+4. In fondo, sotto **Questo spazio**, **Assistente attività**, **Biblioteca documenti**, **Privacy e dati** e **Impostazioni** sono sempre a portata di mano.
 5. Tocchi l'avatar in alto a destra, oppure **Torna a Io**, per lasciare lo spazio e tornare a [Io](https://fdittgen-png.github.io/deskilo/#/me).
 
-<p><img src="images/user-start-navigation--groups.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-navigation--groups.it.bb6f8a2ed.jpg" width="280"></p>
 
 **Da sapere**
 
 - Le destinazioni vanno e vengono con le funzioni attivate dal proprietario e con il suo ruolo. Un semplice membro non vede nessuno dei gruppi di amministrazione.
-- Il menu e la barra iniziano con le vostre attività principali, nell'ordine in cui lavora il vostro ruolo: un membro inizia con **Prenota**, poi il **Calendario** e i corsi; lo staff inizia con il **Calendario**, poi **Prenota**, i corsi e la cassa; i titolari iniziano con la panoramica. Con **Attività principale per prima** attivata, l'azienda sceglie nelle impostazioni quale viene per prima per il suo staff e per i suoi membri.
+- Il menu e la barra iniziano con le vostre attività principali, nell'ordine in cui lavora il vostro ruolo: un membro inizia con **Prenota**, poi il **Calendario** e i corsi; lo staff inizia con il **Calendario**, poi **Prenota**, i corsi e la cassa; i titolari iniziano con la panoramica. Dove il menu mostra anche **Lezioni e appuntamenti**, i corsi da prenotare si chiamano **Prenota una lezione**. Con **Attività principale per prima** attivata, l'azienda sceglie nelle impostazioni quale viene per prima per il suo staff e per i suoi membri.
 - Se il suo spazio ha attivato gli Eventi, **Eventi** in alto a destra (l'icona del vassoio con un conteggio) raccoglie ciò che è successo e ciò che attende la sua decisione; quando il Calendario contiene gli avvisi, usi la sua vista **Avvisi**. **Scansiona un codice spazio** e **Modifica spazio** compaiono nella schermata Prenota quando può usarli.
 - In una finestra larga, il menu resta aperto come barra laterale. Una finestra stretta o un testo ingrandito usano il menu ☰.
 - Nelle app per telefoni e computer, lo [Stile di navigazione](#stile-di-navigazione) nelle Impostazioni le permette di scegliere la classica barra in basso con il pulsante rotondo **Prenota**. Faccia scorrere quella barra verso il basso per una vista a schermo intero; verso l'alto, o con una pressione lunga sul pulsante **Prenota**, per riportarla. Un browser usa sempre il menu.
 
-<p><img src="images/user-start-navigation--header.it.b8fa17aa9.jpg" width="280"></p>
+<p><img src="images/user-start-navigation--header.it.bb6f8a2ed.jpg" width="280"></p>
 
 <p><img src="images/user-start-navigation--sidebar.it.b8fa17aa9.jpg" width="560"></p>
 
@@ -3447,7 +3447,7 @@ Se un passaggio viene rifiutato perché il servizio è cambiato nel frattempo, v
 
 **Destinatari:** Amministratore · Proprietario
 
-Aprite **Magazzino** nel menu, subito sotto **Acquisti e fornitori**. Tutto ciò che riguarda articoli e giacenze si raggiunge lì, e solo lì si imposta. Il gruppo si apre su **Operazioni**, le pagine di ogni giorno; **Report** riunisce il valore del magazzino e il rapporto di scadenza, e **Configurazione** le ubicazioni, le unità di movimentazione, i gruppi di articoli e le impostazioni del magazzino.
+Aprite **Magazzino** nel menu, subito sotto **Acquisti e fornitori**. Tutto ciò che riguarda articoli e giacenze si raggiunge lì, e solo lì si imposta. Le sue pagine di ogni giorno stanno direttamente sotto il suo nome; **Report** riunisce il valore del magazzino e il rapporto di scadenza, e **Configurazione** le ubicazioni, le unità di movimentazione, i gruppi di articoli e le impostazioni del magazzino.
 
 - **Magazzino** mostra ciò che è disponibile per articolo, variante, lotto e ubicazione, con la quantità esatta.
 - **Movimenti** è il registro di ogni movimento; apritene uno per vedere cosa si è mosso, come memorizzato e come inserito.
@@ -4872,7 +4872,7 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 
 **Da sapere**
 
-- Su uno schermo largo l'orario è la settimana come tabellone: una colonna per giorno con le sue lezioni in ordine di ora. Un tocco su una lezione la apre; **Aggiungi** in fondo a un giorno aggiunge una lezione quel giorno, che inizia quando finisce l'ultima. Le settimane di anticipo e i giorni di chiusura sono sopra il tabellone. Su un telefono è l'elenco per giorno.
+- Su uno schermo largo l'orario è la settimana come tabellone: una colonna per giorno con le sue lezioni in ordine di ora. Un tocco su una lezione la apre; **Aggiungi** in fondo a un giorno aggiunge una lezione quel giorno, che inizia quando finisce l'ultima o, in un giorno vuoto, quando inizia la giornata di lavoro dell'attività (il suo orario di lavoro). Le settimane di anticipo e i giorni di chiusura sono sopra il tabellone. Su un telefono è l'elenco per giorno.
 - Nessuna sessione si crea in un giorno di chiusura o festivo; una lezione del sabato o della domenica si crea come le altre.
 - Tocca la riga in alto che dice con quante settimane di anticipo, poi **Settimane di anticipo**, per cambiare con quante settimane di anticipo si creano le sessioni; ogni ora si aggiungono le successive.
 - Un professionista o una sala già occupati a quell'ora vengono rifiutati, e il messaggio dice il giorno.
@@ -4924,7 +4924,7 @@ Prenota un posto nelle lezioni delle prossime due settimane, si iscrive alla lis
 
 **Passaggi**
 
-1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, il professionista e i posti — e su un telefono ogni corso è una scheda. Un professionista è indicato solo se ha accettato di essere mostrato.
+1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, il professionista e i posti — e su un telefono ogni corso è una scheda. Un professionista è indicato solo se ha accettato di essere mostrato. Quando ha un posto, i posti rimasti restano mostrati, con il suo posto sulla riga sotto.
 2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo.
 3. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
 
@@ -4933,6 +4933,8 @@ Prenota un posto nelle lezioni delle prossime due settimane, si iscrive alla lis
 - Quando si libera un posto, lo prende la prima persona in attesa. Se prima bisogna pagare, il posto le è tenuto per un po': **Prendere il posto** lo prenota; trascorso quel tempo, passa alla persona successiva.
 - Un annullamento dopo il termine dell'attività è tardivo: le viene chiesto prima, e secondo la regola dell'attività la sessione usata può restare consumata. Una prenotazione mantiene la regola con cui è stata fatta.
 - Se la risposta non arriva, **Invia di nuovo** è sicuro: niente viene prenotato due volte.
+- **Annullare la prenotazione** e **Lasciare la lista** chiedono prima e indicano la lezione; **Tenere il posto** non cambia nulla.
+- Con un lettore di schermo, ogni pulsante indica la sua lezione: giorno, ora, sala e professionista.
 - Un corso si prenota intero: tutte le sue sessioni, o nessuna.
 
 <!-- anchor: user.sessions.held -->

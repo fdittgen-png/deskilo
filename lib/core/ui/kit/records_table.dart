@@ -44,6 +44,7 @@ class RecordsTable<T> extends StatefulWidget {
     required this.searchText,
     required this.onOpen,
     required this.cardBuilder,
+    this.cardAction,
     required this.empty,
     this.state = RecordsState.ready,
     this.error,
@@ -88,6 +89,11 @@ class RecordsTable<T> extends StatefulWidget {
 
   /// A row as a card, on a phone: the same data.
   final Widget Function(BuildContext context, T row) cardBuilder;
+
+  /// #4951 — the row's own act on its card (book, cancel…), under its words
+  /// and outside the card's merged words, so a screen reader reaches it as
+  /// its own button rather than as part of the card's tap.
+  final Widget Function(BuildContext context, T row)? cardAction;
 
   /// What an empty table says: one sentence and one action.
   final Widget empty;
@@ -388,7 +394,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
       final key = widget.keyOf(r);
       final selected = _c.selected.contains(key);
       // The card's words name its tap; its tick is a visible box beside it.
-      final card = MergeSemantics(
+      final words = MergeSemantics(
         child: InkWell(
           key: ValueKey('records-card-$key'),
           onTap: () => widget.onOpen(r),
@@ -399,6 +405,16 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
           child: widget.cardBuilder(context, r),
         ),
       );
+      final act = widget.cardAction?.call(context, r);
+      final card = act == null
+          ? words
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                words,
+                Align(alignment: AlignmentDirectional.centerEnd, child: act),
+              ],
+            );
       if (!_selectable) return card;
       return Row(
         children: [

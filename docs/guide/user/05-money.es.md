@@ -972,7 +972,7 @@ Si un paso se rechaza porque el servicio ha cambiado entretanto, se vuelve a lee
 
 **Público:** Administrador/a · Propietario
 
-Abra **Existencias** en el menú, justo debajo de **Compras y proveedores**. Todo lo relativo a artículos y existencias se alcanza allí, y solo allí se configura. El grupo se abre en **Operaciones**, las páginas de cada día; **Informes** reúne el valor de las existencias y el informe de caducidad, y **Configuración** las ubicaciones, las unidades de manipulación, los grupos de artículos y los ajustes de existencias.
+Abra **Existencias** en el menú, justo debajo de **Compras y proveedores**. Todo lo relativo a artículos y existencias se alcanza allí, y solo allí se configura. Sus páginas de cada día están directamente bajo su nombre; **Informes** reúne el valor de las existencias y el informe de caducidad, y **Configuración** las ubicaciones, las unidades de manipulación, los grupos de artículos y los ajustes de existencias.
 
 - **Existencias** muestra lo que hay por artículo, variante, lote y ubicación, con la cantidad exacta.
 - **Movimientos** es el registro de cada movimiento; abra uno para ver qué se movió, tal como se guardó y tal como se introdujo.

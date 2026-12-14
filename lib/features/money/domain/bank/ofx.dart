@@ -7,6 +7,8 @@
 // aggregate. A bank statement (STMTRS) or a card statement (CCSTMTRS)
 // gives the account, its currency and one line per STMTTRN; `FITID` is
 // the bank's identity of the movement. Pure Dart.
+import '../../../../core/jurisdiction/installed_bank_statements.dart';
+import 'bank_label_kinds.dart';
 import 'bank_statement.dart';
 import 'bank_values.dart';
 import 'structured_reference.dart';
@@ -33,16 +35,18 @@ BankStatement readOfx(String text) {
   String? account;
   String? currency;
   int? closing;
+  DateTime? closingAsOf;
   final lines = <BankLine>[];
   for (final s in statements) {
     final from = s.child('BANKACCTFROM') ?? s.child('CCACCTFROM');
     final id = from?.value('ACCTID') ?? '';
     final bank = from?.value('BANKID') ?? '';
+    // #5067 -- a bank naming its account by national parts (a French RIB): read as their IBAN, by the country add-on
+    final rib = bankIbanOfParts(bank: bank, branch: from?.value('BRANCHID') ?? '', account: id);
     final number = RegExp(r'^[A-Za-z]{2}\d{2}').hasMatch(id)
         ? compactIban(id)
-        : bank.isEmpty || id.isEmpty
-        ? id
-        : '$bank/$id';
+        : rib ??
+              (bank.isEmpty || id.isEmpty ? id : '$bank/$id');
     if (account != null && number != account) {
       throw const BankFileException(
         BankFileProblem.malformed,
@@ -53,26 +57,48 @@ BankStatement readOfx(String text) {
     final ccy = bankCurrency(s.value('CURDEF') ?? '');
     currency ??= ccy;
     final list = s.child('BANKTRANLIST');
+    final country = RegExp(r'^[A-Z]{2}\d{2}').hasMatch(number) ? number.substring(0, 2) : '';
     for (final t in list?.all('STMTTRN') ?? const <_Node>[]) {
-      lines.add(_lineOf(t, lines.length + 1, ccy));
+      lines.add(_lineOf(t, lines.length + 1, ccy, country));
     }
-    final bal = s.child('LEDGERBAL')?.value('BALAMT');
-    if (bal != null) closing = _ofxAmount(bal, ccy);
+    final ledger = s.child('LEDGERBAL');
+    final bal = ledger?.value('BALAMT');
+    if (bal != null) {
+      closing = _ofxAmount(bal, ccy);
+      final asOf = ledger?.value('DTASOF');
+      closingAsOf = asOf == null || asOf.isEmpty ? null : _day(asOf, 0);
+    }
   }
   return BankStatement(
     format: BankFileFormat.ofx,
     account: account ?? '',
     currency: currency ?? '',
     closingCents: closing,
+    derivedOpeningCents: _derivedOpening(closing, closingAsOf, lines),
     lines: lines,
   );
 }
 
-BankLine _lineOf(_Node t, int position, String currency) {
+/// #5067 -- the balance before the movements: the ledger balance minus them, when it is dated on or after the last one
+/// (a balance dated earlier does not count them all).
+int? _derivedOpening(int? closing, DateTime? asOf, List<BankLine> lines) {
+  if (closing == null || asOf == null || lines.isEmpty) return null;
+  final last = lines.map((l) => l.bookingDate).reduce((a, b) => a.isAfter(b) ? a : b);
+  if (asOf.isBefore(last)) return null;
+  return closing - lines.fold<int>(0, (sum, l) => sum + l.amountCents);
+}
+
+BankLine _lineOf(_Node t, int position, String currency, String country) {
   final posted = _day(t.value('DTPOSTED'), position);
   final user = t.value('DTUSER');
   final refnum = normalizeReference(t.value('REFNUM') ?? '');
-  final memo = t.value('MEMO') ?? '';
+  final name = t.value('NAME') ?? t.child('PAYEE')?.value('NAME') ?? '';
+  // #5067 -- a bank that writes its whole label in NAME: the kind from its prefix, the counterparty after it; an
+  // account of a known country with no memo keeps the label whole as the remittance (a label of no known prefix too),
+  // so a number or a name in it is still found
+  final label = splitBankLabel(name, country);
+  final given = t.value('MEMO') ?? '';
+  final memo = given.isEmpty && country.isNotEmpty ? name : given;
   return BankLine(
     position: position,
     bookingDate: posted,
@@ -80,11 +106,12 @@ BankLine _lineOf(_Node t, int position, String currency) {
     amountCents: _ofxAmount(t.value('TRNAMT') ?? '', currency, line: position),
     currency: currency,
     transactionId: t.value('FITID') ?? '',
-    counterpartyName: t.value('NAME') ?? t.child('PAYEE')?.value('NAME') ?? '',
+    counterpartyName: label?.counterparty ?? name,
     reference: isQrReference(refnum) || isCreditorReference(refnum)
         ? refnum
         : structuredReferenceIn(memo) ?? '',
     remittance: memo,
+    kind: label?.kind,
   );
 }
 

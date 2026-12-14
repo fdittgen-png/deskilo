@@ -463,5 +463,43 @@
   "sessionTimetableCapacityAboveRoom": "{capacity, plural, one{La salle accueille {capacity} personne} other{La salle accueille {capacity} personnes}} : pas plus de places que cela.",
   "sessionTimetableNoPractitionerGives": "Aucun intervenant ne donne encore ce cours : ajoutez-le d'abord aux prestations d'un intervenant.",
   "sessionTimetableOutsideHours": "Cet horaire est en dehors des heures hebdomadaires de {name}.",
-  "refusalSessionRoomTooSmall": "La salle accueille moins de personnes que les places du cours."
+  "refusalSessionRoomTooSmall": "La salle accueille moins de personnes que les places du cours.",
+  "sessionActOn": "{action} : {target}",
+  "@sessionActOn": {
+    "description": "#4951 what a screen reader says for an act on a class or a timetable entry: the short word of its button and the class it acts on",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBookingCancelTitle": "Annuler cette réservation ?",
+  "@sessionBookingCancelTitle": {
+    "description": "#4816 the booking page: asked before a booking is cancelled in time"
+  },
+  "sessionBookingCancelBody": "{session}\n\nVotre place est libérée pour quelqu'un d'autre.",
+  "@sessionBookingCancelBody": {
+    "description": "#4816 the booking page: the class (name, day, time, room) and what cancelling does",
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBookingLeaveTitle": "Quitter la liste d'attente ?",
+  "@sessionBookingLeaveTitle": {
+    "description": "#4816 the booking page: asked before the person leaves a waiting list"
+  },
+  "sessionBookingLeaveBody": "{session}\n\nVous renoncez à votre tour sur la liste.",
+  "@sessionBookingLeaveBody": {
+    "description": "#4816 the booking page: the class (name, day, time, room) and what leaving the list does",
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  }
 }
