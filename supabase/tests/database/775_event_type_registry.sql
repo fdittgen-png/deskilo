@@ -1,8 +1,8 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #3635 (1174): the event types are rows (event_type_entries), and event_type_waits_for_decision and
+-- #3635 (1182): the event types are rows (event_type_entries), and event_type_waits_for_decision and
 -- event_type_view_permissions read them. For every type the events_type_check constraint names, and for a type it does
--- not name, the two functions answer exactly what their bodies answered before 1174 (copied here verbatim from the
--- replayed definitions, 1108 with 1166's and 1167's patches) -- except the one type 1174 adds, which waits for a
+-- not name, the two functions answer exactly what their bodies answered before 1182 (copied here verbatim from the
+-- replayed definitions, 1108 with 1166's and 1167's patches) -- except the one type 1182 adds, which waits for a
 -- decision and is read by whoever checks people in. Every type of the constraint has its row. Rolled back.
 begin;
 select plan(5);

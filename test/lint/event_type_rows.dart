@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3635 -- the event types as the migrations' rows (`event_type_entries`, from 1174): one row per type, whether it
+// #3635 -- the event types as the migrations' rows (`event_type_entries`, from 1182): one row per type, whether it
 // waits for a decision and who reads it. Read by the lints that once parsed the bodies of
 // event_type_waits_for_decision and event_type_view_permissions.
 
 /// The migration that makes the event types rows: from it on, nothing restates or patches the two functions.
-const eventTypeRowsFrom = '1174';
+const eventTypeRowsFrom = '1182';
 
 /// One event type's row.
 typedef EventTypeRow = ({bool waits, List<String> viewers});

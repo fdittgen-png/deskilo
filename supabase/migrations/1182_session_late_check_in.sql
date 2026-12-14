@@ -267,4 +267,4 @@ create trigger events_session_late_check_in
   after update of status on public.events
   for each row execute function public.session_late_check_in_decided();
 
-select public.set_deskilo_schema_version(1174);
+select public.set_deskilo_schema_version(1182);

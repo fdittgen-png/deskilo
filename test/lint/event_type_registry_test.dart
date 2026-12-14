@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3635 -- the event types are ROWS (`event_type_entries`, 1174): whether a type waits for a validators' decision and
+// #3635 -- the event types are ROWS (`event_type_entries`, 1182): whether a type waits for a validators' decision and
 // who reads it are read by event_type_waits_for_decision and event_type_view_permissions from the rows, and a new type
 // is one row between the markers `-- BEGIN EVENT TYPE ROWS` / `-- END EVENT TYPE ROWS`. The two functions are never
 // restated or patched again. The rows name every event type of the app (EventType), and the Demo reads an event with
