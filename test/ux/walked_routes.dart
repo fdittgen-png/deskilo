@@ -275,6 +275,8 @@ const List<DeskWalkPage> deskWalkMorePages = [
   ('/task-recorder', PageKind.task, 'account', 'task-recorder'),
   ('/task-wizard', PageKind.task, 'account', 'task-wizard'),
   ('/task-workbench', PageKind.task, 'account', 'task-workbench'),
+  // #3637 -- booking an appointment in a practitioner's free time
+  ('/sessions/appointment', PageKind.task, 'sessions', 'appointment'),
 ];
 
 /// Every page the walk renders.

@@ -1324,7 +1324,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appointmentAnyone => 'Chiunque';
 
   @override
-  String get appointmentBooked => 'Il tuo appuntamento è prenotato.';
+  String get appointmentBooked => 'Il Suo appuntamento è prenotato.';
 
   @override
   String get appointmentConfirm => 'Prenota';
@@ -1346,7 +1346,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get appointmentNoTimes =>
-      'Nessun orario libero quel giorno. Prova un altro giorno o chiunque.';
+      'Nessun orario libero quel giorno. Provi un altro giorno o chiunque.';
 
   @override
   String get appointmentPractitioner => 'Con chi';
@@ -34931,7 +34931,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalSessionAppointmentTaken =>
-      'Questo orario non è più libero. Scegli uno degli orari liberi successivi.';
+      'Questo orario non è più libero. Scelga uno degli orari liberi successivi.';
 
   @override
   String get refusalSessionBookedChangeWaits =>

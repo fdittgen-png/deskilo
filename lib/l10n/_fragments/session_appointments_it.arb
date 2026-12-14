@@ -12,7 +12,7 @@
   "servicesBufferAfter": "Minuti tenuti liberi dopo (vuoto: quelli dell’attività)",
   "servicesAppointmentStep": "Minuti tra gli orari liberi (vuoto: quelli dell’attività)",
   "servicesAppointmentTimesRange": "Minuti tenuti liberi: da 0 a {max}. Tra gli orari liberi: da {minStep} a {maxStep}.",
-  "refusalSessionAppointmentTaken": "Questo orario non è più libero. Scegli uno degli orari liberi successivi.",
+  "refusalSessionAppointmentTaken": "Questo orario non è più libero. Scelga uno degli orari liberi successivi.",
   "appointmentTitle": "Prenota un appuntamento",
   "appointmentNoServices": "Qui non si prenota ancora nulla come appuntamento.",
   "appointmentService": "Cosa",
@@ -20,9 +20,9 @@
   "appointmentAnyone": "Chiunque",
   "appointmentDay": "Giorno",
   "appointmentTime": "Orari liberi",
-  "appointmentNoTimes": "Nessun orario libero quel giorno. Prova un altro giorno o chiunque.",
+  "appointmentNoTimes": "Nessun orario libero quel giorno. Provi un altro giorno o chiunque.",
   "appointmentNextTimes": "Orari liberi successivi",
   "appointmentConfirm": "Prenota",
   "appointmentConfirmAt": "Prenota {service} il {when}",
-  "appointmentBooked": "Il tuo appuntamento è prenotato."
+  "appointmentBooked": "Il Suo appuntamento è prenotato."
 }

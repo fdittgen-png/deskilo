@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3637 (studio S8) -- appointments on the server: the services booked as appointments (`services`, offered_as) with the
-// practitioners who give them (`session_practitioner_services`) and may be named (`session_teachers_v1`), the free
+// practitioners who give them (`session_practitioner_services`) and may be named (the booking port's teachers), the free
 // times (`session_free_times_v1`) and the booking (`book_appointment_once`), 1176. A read is retried on a dropped
 // connection; the booking never is here -- the commands resend it with the same request id.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, isoDay;
@@ -9,14 +9,18 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/retry.dart';
 import '../domain/appointments.dart';
+import '../domain/session_booking.dart';
 
 /// The most services or practitioner links one read answers: far above a business's catalogue.
 const _rowCap = 1000;
 
 class SupabaseAppointments implements AppointmentPort {
-  SupabaseAppointments(this._client);
+  SupabaseAppointments(this._client, this._booking);
 
   final SupabaseClient _client;
+
+  /// The booking port: who among the practitioners may be named.
+  final SessionBookingPort _booking;
 
   @override
   Future<List<AppointmentService>> services(String workspaceId) async {
@@ -40,14 +44,7 @@ class SupabaseAppointments implements AppointmentPort {
           .eq('workspace_id', workspaceId)
           .limit(_rowCap),
     );
-    final named = await retryTransient(
-      'session_teachers_v1',
-      () => _client.rpc<Object?>('session_teachers_v1', params: {'p_workspace_id': workspaceId}),
-    );
-    final names = {
-      for (final t in named as List)
-        if (JsonReader.of(t, context: 'session_teachers_v1') case final r) r.string('practitioner_id'): r.string('name'),
-    };
+    final names = await _booking.teachers(workspaceId);
     final byService = <String, List<AppointmentPractitioner>>{};
     for (final l in links) {
       final r = JsonReader.of(l, context: 'session_practitioner_services');

@@ -844,21 +844,21 @@ Quando l’attività invia gli avvisi di sessione, viene avvisato nel suo accoun
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-Quando l’attività offre appuntamenti (un massaggio, una lezione privata), ne prenoti uno in un orario libero di un professionista: un servizio, un professionista o chiunque, un giorno e uno degli orari liberi.
+Quando l’attività offre appuntamenti (un massaggio, una lezione privata), ne prenota uno in un orario libero di un professionista: un servizio, un professionista o chiunque, un giorno e uno degli orari liberi.
 
 **Passaggi**
 
-1. Apri **Lezioni** e tocca **Prenota un appuntamento**.
-2. In **Cosa**, scegli il servizio; in **Con chi**, un professionista o **Chiunque**.
-3. Scegli un **Giorno**, poi uno degli **Orari liberi**, e tocca **Prenota**.
+1. Apra **Lezioni** e tocchi **Prenota un appuntamento**.
+2. In **Cosa**, scelga il servizio; in **Con chi**, un professionista o **Chiunque**.
+3. Scelga un **Giorno**, poi uno degli **Orari liberi**, e tocchi **Prenota**.
 
 **Da sapere**
 
 - Gli orari liberi derivano dagli orari del professionista, meno ciò che è già prenotato, con il tempo che il servizio tiene libero prima e dopo. L’attività fissa questi tempi e l’intervallo tra due orari liberi nelle sue impostazioni (Appuntamenti: intervallo tra gli orari liberi, tempo tenuto libero prima, tempo tenuto libero dopo); un servizio può fissare i propri sulla sua scheda, in **Tempi dell’appuntamento**.
 - **Chiunque** assegna l’orario al primo professionista che lo ha libero, in un ordine fisso. Sono nominati solo i professionisti che hanno accettato di essere mostrati.
-- Se qualcun altro ha prenotato lo stesso orario poco prima di te, vieni avvisato e ti vengono proposti gli **Orari liberi successivi**: toccane uno per sceglierlo.
-- Se la connessione cade durante la prenotazione, tocca **Invia di nuovo**: non vieni mai prenotato due volte.
-- Il tuo appuntamento compare poi in **Lezioni** come una lezione di una persona; lì lo annulli secondo le regole dell’attività.
+- Se qualcun altro ha prenotato lo stesso orario poco prima di Lei, viene avvisato e Le vengono proposti gli **Orari liberi successivi**: ne tocchi uno per sceglierlo.
+- Se la connessione cade durante la prenotazione, tocchi **Invia di nuovo**: non viene mai prenotato due volte.
+- Il Suo appuntamento compare poi in **Lezioni** come una lezione di una persona; lì lo annulla secondo le regole dell’attività.
 
 <!-- anchor: user.sessions.roster -->
 ### Elenco presenze

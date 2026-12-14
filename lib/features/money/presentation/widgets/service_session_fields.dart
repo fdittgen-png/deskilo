@@ -199,6 +199,7 @@ class _AppointmentTimesFields extends StatelessWidget {
           keyboardType: TextInputType.number,
           inputFormatters: digits,
         ),
+        const FormGap(),
         AppTextField(
           key: const ValueKey('services-buffer-after'),
           controller: draft.bufferAfter,
@@ -206,6 +207,7 @@ class _AppointmentTimesFields extends StatelessWidget {
           keyboardType: TextInputType.number,
           inputFormatters: digits,
         ),
+        const FormGap(),
         AppTextField(
           key: const ValueKey('services-appointment-step'),
           controller: draft.step,

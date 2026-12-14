@@ -2,11 +2,10 @@
 //
 // #3637 -- booking an appointment keeps the booking's recovery: a lost answer keeps the request id, so the same intent
 // sent again is answered once (never a second appointment); a refusal ends the intent and carries the next free times.
-import 'package:deskilo/core/demo/data/demo_appointments.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/demo_clock.dart' show demoAt;
-import 'package:deskilo/core/demo/seed/demo_money_finish.dart' show demoStudioMassageId;
+import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show DemoAppointments;
 import 'package:deskilo/core/trace/refusal_text.dart' show refusalCodeOf;
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/sessions/application/session_booking_commands.dart';

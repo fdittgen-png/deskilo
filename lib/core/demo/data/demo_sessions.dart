@@ -24,7 +24,6 @@ import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_table.dart';
 import '../seed/demo_session_seed.dart';
-import 'demo_appointments.dart';
 import 'demo_money.dart';
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
@@ -49,7 +48,8 @@ List<Override> demoSessionOverrides(
     (ref) => _demoSessionBookingOf(money(ref), money(ref).clock),
   ),
   // #3637 -- the appointments, booked into the same book as the classes
-  appointmentPortProvider.overrideWith((ref) => DemoAppointments(money(ref), _demoSessionBookingOf(money(ref), money(ref).clock))),
+  appointmentPortProvider.overrideWith(
+      (ref) => DemoAppointments(money(ref), _demoSessionBookingOf(money(ref), money(ref).clock))),
   // #3635 -- today's rosters: a class under way with each state once
   sessionRosterPortProvider.overrideWith((ref) {
     final clock = money(ref).clock;

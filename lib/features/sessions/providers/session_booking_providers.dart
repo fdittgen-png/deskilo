@@ -25,7 +25,7 @@ final sessionBookingCommandsProvider = Provider<SessionBookingCommands>(
 
 /// #3637 -- where appointments are read and booked. The Demo overrides it.
 final appointmentPortProvider = Provider<AppointmentPort>(
-  (ref) => SupabaseAppointments(ref.watch(selectedWorkspaceClientProvider)),
+  (ref) => SupabaseAppointments(ref.watch(selectedWorkspaceClientProvider), ref.watch(sessionBookingPortProvider)),
 );
 
 /// #3637 -- the services of [workspaceId] booked as appointments, with the practitioners the picker names.

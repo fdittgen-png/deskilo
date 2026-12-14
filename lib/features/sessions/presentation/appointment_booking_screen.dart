@@ -14,12 +14,13 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/kit/page_title.dart';
+import '../../../core/ui/kit/page_bar.dart';
+import '../../money/providers/business_day_provider.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myMemberProvider;
 import '../application/session_booking_commands.dart';
 import '../domain/appointments.dart';
@@ -34,8 +35,9 @@ class AppointmentBookingScreen extends ConsumerWidget {
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
     final memberId = ref.watch(myMemberProvider).value?.id;
     return Scaffold(
-      appBar: AppBar(
-        title: PageTitle(l10n.appointmentTitle),
+      appBar: pageBar(
+        context,
+        title: l10n.appointmentTitle,
         actions: [HelpDot(l10n.appointmentTitle, anchor: HelpAnchor.sessionAppointments)],
       ),
       body: workspaceId == null || memberId == null
@@ -77,17 +79,21 @@ class _PickerState extends ConsumerState<_Picker> {
   List<FreeTime> _next = const [];
   bool _sending = false;
 
-  void _pick(void Function() change) => setState(() {
-    change();
-    _time = null;
-    _next = const [];
-  });
+  /// One change of the picker: what it changes, the time picked with it (none: the times are read again) and the next
+  /// free times a refusal named (gone with any pick).
+  void _pick(void Function() change, {FreeTime? time, List<FreeTime> next = const [], bool sending = false}) =>
+      setState(() {
+        change();
+        _time = time;
+        _next = next;
+        _sending = sending;
+      });
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
-    final today = DateUtils.dateOnly(format.wall(ref.watch(clockProvider).now()));
+    final today = ref.watch(businessDayProvider);
     final day = _day ?? today;
     return ListView(
       padding: AppSpacing.gutterAll,
@@ -130,8 +136,7 @@ class _PickerState extends ConsumerState<_Picker> {
         ),
         const FormGap(),
         Text(l10n.appointmentDay, style: Theme.of(context).textTheme.titleSmall),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
+        EdgeFadeScroll(
           child: Row(
             children: [
               for (var i = 0; i < _daysOffered; i++)
@@ -159,13 +164,9 @@ class _PickerState extends ConsumerState<_Picker> {
             children: [
               for (final t in _next)
                 ActionChip(
-                  key: ValueKey('appointment-next-${t.startsAt.toUtc().toIso8601String()}'),
+                  key: ValueKey('appointment-next-${t.startsAt.millisecondsSinceEpoch}'),
                   label: Text(format.datesAndTime(DateShape.weekdayMonthDay, t.startsAt)),
-                  onPressed: () => setState(() {
-                    _day = DateUtils.dateOnly(format.wall(t.startsAt));
-                    _time = t;
-                    _next = const [];
-                  }),
+                  onPressed: () => _pick(() => _day = DateUtils.dateOnly(format.wall(t.startsAt)), time: t),
                 ),
             ],
           ),
@@ -200,7 +201,7 @@ class _PickerState extends ConsumerState<_Picker> {
                     key: ValueKey('appointment-time-${format.time(t.startsAt)}'),
                     label: Text(format.time(t.startsAt)),
                     selected: _time == t,
-                    onSelected: (_) => setState(() => _time = t),
+                    onSelected: (_) => _pick(() {}, time: t),
                   ),
               ],
             ),
@@ -211,7 +212,7 @@ class _PickerState extends ConsumerState<_Picker> {
     final time = _time;
     if (time == null) return;
     final l10n = context.l10n;
-    setState(() => _sending = true);
+    _pick(() {}, time: time, sending: true);
     final outcome = await ref.read(sessionBookingCommandsProvider).bookAppointment(
       widget.workspaceId,
       serviceId: _service.id,
@@ -220,22 +221,20 @@ class _PickerState extends ConsumerState<_Picker> {
       memberId: widget.memberId,
     );
     if (!context.mounted) return;
-    setState(() => _sending = false);
     ref.invalidate(freeTimesProvider);
     switch (outcome) {
       case SessionCommandDone():
+        _pick(() {});
         ref
           ..invalidate(upcomingSessionsProvider(widget.workspaceId))
           ..invalidate(memberSessionBookingsProvider((workspaceId: widget.workspaceId, memberId: widget.memberId)));
         AppSnack.success(context, l10n.appointmentBooked);
         if (context.canPop()) context.pop();
       case SessionCommandRefused(:final error):
-        setState(() {
-          _time = null;
-          _next = nextFreeTimesOf(refusalCodeOf(error).details);
-        });
+        _pick(() {}, next: nextFreeTimesOf(refusalCodeOf(error).details));
         AppSnack.error(context, knownRefusalText(l10n, error) ?? l10n.sessionBookingFailed);
       case SessionCommandLost():
+        _pick(() {}, time: time);
         AppSnack.error(
           context,
           l10n.sessionBookingLost,

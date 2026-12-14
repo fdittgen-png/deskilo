@@ -6,11 +6,10 @@
 import 'dart:convert' show jsonDecode;
 
 import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/core/demo/data/demo_appointments.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/demo_clock.dart' show demoAt;
-import 'package:deskilo/core/demo/seed/demo_money_finish.dart' show demoStudioMassageId;
+import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show DemoAppointments;
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/sessions/domain/appointments.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
