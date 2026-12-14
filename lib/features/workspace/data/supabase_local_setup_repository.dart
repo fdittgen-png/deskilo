@@ -2,6 +2,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/backend/schema_version.dart' show isMissingFunction;
+import '../../../core/trace/trace_logger.dart';
 import '../domain/local_setup.dart';
 import '../domain/setup_journey.dart';
 import '../domain/setup_levels.dart';
@@ -126,6 +128,44 @@ class SupabaseLocalSetupRepository implements LocalSetupRepository {
           params: {'p_workspace_id': workspaceId},
         ),
       );
+
+  @override
+  Future<SetupLevelsApplied> applySetupLevelsWhole(String workspaceId, SetupLevelsRequest request) async {
+    final (:flags, :expected, :answers, :levels, :expectedVersion, :requestId, :provenance) = request;
+    try {
+      final answer = await _client.rpc<Object?>(
+        'apply_setup_levels_v1',
+        params: {
+          'p_workspace_id': workspaceId,
+          'p_flags': flags,
+          'p_expected': expected.isEmpty ? null : expected,
+          'p_answers': answers.toJson(),
+          'p_levels': {for (final MapEntry(:key, :value) in levels.entries) key.name: value},
+          'p_expected_version': expectedVersion,
+          'p_request_id': requestId,
+          if (provenance != null) ...{
+            'p_answer_sources': provenance.storedAnswerSources,
+            'p_level_sources': provenance.storedLevelSources,
+            'p_undecided': provenance.undecided.toList()..sort(),
+            'p_catalogue_version': provenance.catalogueVersion ?? setupCatalogueVersion,
+          },
+        },
+      );
+      final r = JsonReader.of(answer, context: 'apply_setup_levels_v1');
+      return SetupLevelsApplied(
+        switch (r.stringOrNull('refusal')) {
+          'flags_moved' => SetupLevelsOutcome.flagsMoved,
+          'journey_moved' => SetupLevelsOutcome.journeyMoved,
+          _ => SetupLevelsOutcome.applied,
+        },
+        moved: r.strings('moved'),
+      );
+    } on Object catch (e, st) {
+      if (e is! PostgrestException || !isMissingFunction(e)) rethrow;
+      TraceLogger.instance.log(TraceLevel.debug, 'workspace', 'apply_setup_levels_v1: not on this server', error: e, stackTrace: st);
+      return const SetupLevelsApplied(SetupLevelsOutcome.unsupported);
+    }
+  }
 
   @override
   Future<int> saveSetupJourney(

@@ -3,9 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../domain/feature_flags_write.dart';
+import '../domain/local_setup.dart';
 import '../domain/setup_journey.dart';
+import '../domain/setup_level_change.dart';
 import '../domain/setup_levels.dart';
 import '../providers/local_setup_providers.dart';
+import '../providers/workspace_providers.dart';
 
 /// #2868 — remembers the [answers] and the [levels] the owner applied, as
 /// one write against the journey version the screen read
@@ -33,6 +37,49 @@ Future<void> saveSetupJourney(
         );
   } finally {
     ref.invalidate(setupJourneyProvider(workspaceId));
+  }
+}
+
+/// #3713 -- [change] and the [journey] as one change, on a server that
+/// writes them whole (1175): true once both are written. Nothing is written when either moved: [FeatureFlagsConflict]
+/// names the moved features, [SetupJourneyConflict] says another configurer saved. Null on a server from before, where
+/// the caller writes the features, then the journey. The journey and the spaces are read again either way.
+/// The journey a level change is saved with: its answers and levels against the version read, and their sources.
+typedef SetupJourneyToSave = ({
+  SetupAnswers answers,
+  SetupLevelVector levels,
+  int? expectedVersion,
+  SetupProvenance? provenance,
+});
+
+Future<bool?> applySetupLevelsWhole(
+  WidgetRef ref, {
+  required String workspaceId,
+  required SetupLevelChange change,
+  required SetupJourneyToSave journey,
+}) async {
+  final (:answers, :levels, :expectedVersion, :provenance) = journey;
+  try {
+    final applied = await ref.read(localSetupRepositoryProvider).applySetupLevelsWhole(workspaceId, (
+      flags: change.flags,
+      expected: change.expected,
+      answers: answers,
+      levels: levels,
+      expectedVersion: expectedVersion,
+      requestId: newRequestId(),
+      provenance: provenance,
+    ));
+    return switch (applied.outcome) {
+      SetupLevelsOutcome.applied => true,
+      SetupLevelsOutcome.flagsMoved => throw FeatureFlagsConflict(applied.moved),
+      SetupLevelsOutcome.journeyMoved =>
+        throw const SetupJourneyConflict('${SetupJourneyConflict.messagePrefix} another configurer saved meanwhile'),
+      SetupLevelsOutcome.unsupported => null,
+    };
+  } finally {
+    ref
+      ..invalidate(setupJourneyProvider(workspaceId))
+      ..invalidate(myWorkspacesProvider);
   }
 }
 

@@ -12,6 +12,7 @@ import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/presentation/demo_workspace.dart';
 import 'package:deskilo/core/links/link_launcher.dart';
+import 'package:deskilo/features/workspace/domain/local_setup.dart';
 import 'package:deskilo/features/workspace/domain/setup_level_change.dart';
 import 'package:deskilo/features/workspace/domain/setup_level_demo.dart';
 import 'package:deskilo/features/workspace/domain/setup_levels.dart';
@@ -23,6 +24,19 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+
+/// #3713 -- a server that writes a level change whole, answering [outcome].
+class _Whole extends FakeLocalSetupRepository {
+  _Whole(this.outcome);
+  final SetupLevelsOutcome outcome;
+  int calls = 0;
+
+  @override
+  Future<SetupLevelsApplied> applySetupLevelsWhole(String workspaceId, SetupLevelsRequest request) async {
+    calls++;
+    return SetupLevelsApplied(outcome, moved: outcome == SetupLevelsOutcome.flagsMoved ? const ['invoicing'] : const []);
+  }
+}
 
 Future<void> _pump(
   WidgetTester tester,
@@ -195,6 +209,24 @@ void main() {
     expect(_answer(tester, 'public_page'), isTrue);
     expect(_answer(tester, 'door_tablet'), isFalse);
   });
+
+  for (final (outcome, words) in [
+    (SetupLevelsOutcome.journeyMoved, 'Someone else saved other answers meanwhile. Here they are: look again, then apply.'),
+    (SetupLevelsOutcome.flagsMoved, 'The features changed meanwhile. Look again, then apply.'),
+  ]) {
+    testWidgets('#3713 -- on a server that writes the change whole, ${outcome.name} writes nothing and says so',
+        (tester) async {
+      final local = _Whole(outcome);
+      final workspace = FakeWorkspaceRepository.withWorkspace();
+      await _pump(tester, local, workspace);
+      await _tap(tester, 'setup-question-issue_invoices');
+      await _apply(tester);
+      expect(local.calls, 1, reason: 'one change, sent once');
+      expect(workspace.flagWrites, isEmpty, reason: 'no feature written behind it');
+      expect(await local.setupJourney('ws-1'), isNull, reason: 'nor a journey');
+      expect(find.text(words), findsOneWidget);
+    });
+  }
 
   testWidgets('beside the questions, what the law of the country asks, '
       'with its source and "ask your accountant" where unconfirmed', (

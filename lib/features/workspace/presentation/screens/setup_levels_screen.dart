@@ -414,19 +414,15 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
       errorText: l10n.setupLevelsApplyFailed,
       action: () async {
         try {
-          await applySetupLevels(
-            ref,
-            workspaceId: workspace.id,
-            change: change,
-          );
-          await saveSetupJourney(
-            ref,
-            workspaceId: workspace.id,
-            answers: _answers,
-            levels: vector,
-            expectedVersion: journeyVersion,
-            provenance: setupProvenanceToSave(_sources, _unknown, _chosen.keys),
-          );
+          // #3713 -- one change on a server that writes it whole; else the features, then the journey
+          final provenance = setupProvenanceToSave(_sources, _unknown, _chosen.keys);
+          final whole = await applySetupLevelsWhole(ref, workspaceId: workspace.id, change: change,
+              journey: (answers: _answers, levels: vector, expectedVersion: journeyVersion, provenance: provenance));
+          if (whole == null) {
+            await applySetupLevels(ref, workspaceId: workspace.id, change: change);
+            await saveSetupJourney(ref, workspaceId: workspace.id, answers: _answers, levels: vector,
+                expectedVersion: journeyVersion, provenance: provenance);
+          }
           messenger.showSnackBar(
             SnackBar(content: Text(l10n.setupLevelsApplied)),
           );
@@ -436,8 +432,8 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
           _chosen.clear();
         } on SetupJourneyConflict catch (e, st) {
           TraceLogger.instance.log(TraceLevel.info, 'workspace', 'setup_levels_screen: SetupJourneyConflict handled', error: e, stackTrace: st);
-          // The features are applied; the answers someone else saved are
-          // shown instead of these, never overwritten.
+          // The answers someone else saved are shown instead of these, never overwritten (#3713: on a server that writes
+          // the change whole, these features were not applied either).
           messenger.showSnackBar(
             SnackBar(content: Text(l10n.setupJourneyConflict)),
           );
