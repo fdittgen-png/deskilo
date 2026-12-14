@@ -43,5 +43,29 @@
   "demoNameBakeryCounter": "Mostrador de panadería",
   "@demoNameBakeryCounter": {
     "description": "#4819 a name in the Demo's data (a level, a place or a till), in the language the Demo was entered in"
+  },
+  "demoNameCoffeeBeans": "Café en grano",
+  "@demoNameCoffeeBeans": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameOatMilk": "Bebida de avena",
+  "@demoNameOatMilk": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameMugs": "Tazas",
+  "@demoNameMugs": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameSyrup": "Jarabe",
+  "@demoNameSyrup": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameBottleDeposit": "Depósito de botella",
+  "@demoNameBottleDeposit": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
+  },
+  "demoNameInstallationCable": "Cable de instalación",
+  "@demoNameInstallationCable": {
+    "description": "#4819 an item the Demo sells or buys, in the language the Demo was entered in"
   }
 }

@@ -9,6 +9,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/stock/domain/stock_expiry.dart';
 import '../../../features/stock/domain/stock_tags.dart';
+import '../demo_names.dart';
 import 'demo_stock_ids.dart';
 import 'demo_stock_tags.dart';
 
@@ -26,11 +27,16 @@ class _Lot {
   final String placeName;
 }
 
-const _lots = [
-  _Lot('demo-item-milk', 'Oat milk', 'MILK-09', -6, '2', 'l', DemoStockPlace.main, 'MAIN', 'Main store'),
-  _Lot('demo-item-milk', 'Oat milk', 'MILK-12', 4, '6', 'l', DemoStockPlace.main, 'MAIN', 'Main store'),
-  _Lot('demo-item-apples', 'Apples, crate', 'APPLES-OLD', -2, '1', 'piece', DemoStockPlace.shelf, 'SHELF-A', 'Shelf A'),
-  _Lot('demo-item-apples', 'Apples, crate', 'APPLES-1', 12, '1', 'piece', DemoStockPlace.back, 'BACK', 'Back room'),
+/// #4819 -- built when read: the oat milk is named in the Demo's language.
+List<_Lot> get _lots => [
+  _Lot('demo-item-milk', DemoNames.of(DemoName.oatMilk), 'MILK-09', -6, '2', 'l',
+      DemoStockPlace.main, 'MAIN', 'Main store'),
+  _Lot('demo-item-milk', DemoNames.of(DemoName.oatMilk), 'MILK-12', 4, '6', 'l',
+      DemoStockPlace.main, 'MAIN', 'Main store'),
+  const _Lot('demo-item-apples', 'Apples, crate', 'APPLES-OLD', -2, '1', 'piece',
+      DemoStockPlace.shelf, 'SHELF-A', 'Shelf A'),
+  const _Lot('demo-item-apples', 'Apples, crate', 'APPLES-1', 12, '1', 'piece',
+      DemoStockPlace.back, 'BACK', 'Back room'),
 ];
 
 /// The gift basket's lot expires this many days after the Demo's day.

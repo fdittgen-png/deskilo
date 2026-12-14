@@ -11,6 +11,7 @@
 // converted ([quoteInvoiced]); its lines in force are what the Demo delivers (linesInForce).
 import '../../../features/money/domain/customer_order.dart';
 import '../../time/calendar_days.dart';
+import '../demo_names.dart';
 import '../demo_table.dart';
 import 'quotes/demo_frozen_line.dart';
 import 'quotes/demo_invoice_through_money.dart';
@@ -149,12 +150,13 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       unEceCode: 'DAY',
       unitPrice: '650',
     );
-    const mugs = StandaloneLine(description: 'Mugs', quantity: '6', unitCode: 'piece', unitLabel: 'pc',
+    final mugs = StandaloneLine(description: DemoNames.of(DemoName.mugs), quantity: '6', unitCode: 'piece',
+        unitLabel: 'pc',
         unEceCode: 'C62', unitPrice: '9.50', supply: 'goods', itemId: 'demo-item-mugs');
     seedConfirmed(
       workspaceId,
       subjectId: 'demo-customer-lumi',
-      lines: const [aprons, mugs],
+      lines: [aprons, mugs],
       orderedOn: monday,
       extras: (
         requestedOn: addCalendarDays(monday, 3),

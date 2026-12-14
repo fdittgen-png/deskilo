@@ -20,6 +20,7 @@ import 'package:deskilo/features/stock/domain/unit_conversions.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show LineTrack, LineTrackKind;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../demo_names.dart';
 import 'demo_stock_candidates.dart';
 import 'demo_stock_config_commands.dart';
 import 'demo_stock_ids.dart';
@@ -28,19 +29,40 @@ import 'money/demo_standalone_invoice_commands.dart' show DemoInvoiceGoods;
 import 'till/demo_till_goods.dart';
 
 // #4366 -- the beans are weighed at the counter and sit under their own key colour; the till categories are the shop's shelves, named by their codes (the Demo drawer keeps them).
-const _beans = StockItem(id: 'demo-item-beans', name: 'Coffee beans', unit: 'kg', tillCategory: 'coffee', quickKeyColour: '#6d4c41', soldByWeight: true);
-const _milk = StockItem(id: 'demo-item-milk', name: 'Oat milk', unit: 'l', tillCategory: 'fresh');
-const _mugs = StockItem(id: 'demo-item-mugs', name: 'Mugs', unit: 'piece', tillCategory: 'gifts', tillShowsStock: true); // #4520
+StockItem get _beans => StockItem(
+  id: 'demo-item-beans',
+  name: DemoNames.of(DemoName.coffeeBeans),
+  unit: 'kg',
+  tillCategory: 'coffee',
+  quickKeyColour: '#6d4c41',
+  soldByWeight: true,
+);
+StockItem get _milk =>
+    StockItem(id: 'demo-item-milk', name: DemoNames.of(DemoName.oatMilk), unit: 'l', tillCategory: 'fresh');
+StockItem get _mugs => StockItem( // #4520
+  id: 'demo-item-mugs',
+  name: DemoNames.of(DemoName.mugs),
+  unit: 'piece',
+  tillCategory: 'gifts',
+  tillShowsStock: true,
+);
 // #4487 -- the syrup comes in a glass bottle: its deposit goes with it at the till, and is taken back there (#4478).
-const _syrup = StockItem(id: 'demo-item-syrup', name: 'Syrup', unit: 'l', tillCategory: 'coffee', depositItemId: _bottleDeposit);
-const _bottle = StockItem(id: _bottleDeposit, name: 'Bottle deposit', unit: 'piece', tillCategory: 'coffee');
+StockItem get _syrup => StockItem(
+  id: 'demo-item-syrup',
+  name: DemoNames.of(DemoName.syrup),
+  unit: 'l',
+  tillCategory: 'coffee',
+  depositItemId: _bottleDeposit,
+);
+StockItem get _bottle =>
+    StockItem(id: _bottleDeposit, name: DemoNames.of(DemoName.bottleDeposit), unit: 'piece', tillCategory: 'coffee');
 // A T-shirt with no stock yet: the item the Demo's variants are edited on.
 const _shirt = StockItem(id: 'demo-item-shirt', name: 'T-shirt', unit: 'piece');
 // #4362 -- a gift basket, each piece tagged one by one, and a crate of apples, one tag per crate.
 const _basket = StockItem(id: 'demo-item-basket', name: 'Gift basket', unit: 'piece');
 const _apples = StockItem(id: 'demo-item-apples', name: 'Apples, crate', unit: 'piece');
 // #4442 -- installation cable: bought by the km, counted and sold by the metre through the business's km-to-m conversion.
-const _cable = StockItem(id: 'demo-item-cable', name: 'Installation cable', unit: 'm');
+StockItem get _cable => StockItem(id: 'demo-item-cable', name: DemoNames.of(DemoName.installationCable), unit: 'm');
 
 /// #4487 -- the Demo's one deposit item: the glass bottle of its syrup.
 const _bottleDeposit = 'demo-item-bottle';
@@ -60,7 +82,8 @@ typedef _Story = ({
   String? from,
 });
 
-const _stories = <_Story>[
+/// #4819 -- built when read: its items are named in the Demo's language.
+List<_Story> get _stories => <_Story>[
   (n: 8, item: _mugs, stored: '6', enteredUnit: 'piece', entered: '6', reason: 'transfer', daysAgo: 0, to: DemoStockPlace.transit, from: DemoStockPlace.main),
   (n: 11, item: _cable, stored: '25', enteredUnit: 'm', entered: '25', reason: 'sale', daysAgo: 1, to: DemoStockPlace.customer, from: DemoStockPlace.main),
   (n: 9, item: _mugs, stored: '2', enteredUnit: 'piece', entered: '2', reason: 'sale', daysAgo: 2, to: DemoStockPlace.customer, from: DemoStockPlace.shelf),
@@ -142,7 +165,8 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   /// The ledger every Demo stock fake reads and writes.
   late final StockLedger core;
 
-  static const items = [_beans, _milk, _mugs, _syrup, _shirt, _basket, _apples, _bottle, _cable];
+  /// #4819 -- named in the language the Demo was entered in.
+  static List<StockItem> get items => [_beans, _milk, _mugs, _syrup, _shirt, _basket, _apples, _bottle, _cable];
 
   /// #4350 -- the services turned into items in this session.
   final DemoStockCandidates? candidates;

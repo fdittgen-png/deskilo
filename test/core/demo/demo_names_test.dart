@@ -3,7 +3,9 @@
 // #4819 -- the Demo's levels, places and tills are named in the language the
 // visitor saw when the Demo was entered or reset, and keep that language until
 // the next Reset; anything built without a language reads them in English.
+import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/till/demo_drawer_rules.dart';
+import 'package:deskilo/core/demo/data/till/demo_till_rules.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_names.dart';
 import 'package:deskilo/core/demo/demo_session.dart';
@@ -35,6 +37,12 @@ void main() {
       demoDrawerTills.map((t) => t.name),
       containsAll(['Ladentheke', 'Marktstand', 'Bäckertheke']),
     );
+  });
+
+  test('built in German, the goods it sells and buys read in German', () {
+    DemoNames.language = 'de';
+    expect(DemoStockLedger.items.map((i) => i.name), containsAll(['Kaffeebohnen', 'Hafermilch', 'Tassen', 'Sirup']));
+    expect(demoTillBeansName, 'Kaffeebohnen');
   });
 
   test('built without a language, they read in English', () {
