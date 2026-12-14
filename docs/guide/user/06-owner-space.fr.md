@@ -855,6 +855,7 @@ Quand le commerce propose des rendez-vous (un massage, un cours particulier), vo
 **Bon à savoir**
 
 - Les créneaux libres viennent des horaires du praticien, moins ce qui est déjà réservé, avec le temps que la prestation garde libre avant et après. Le commerce fixe ces temps et l’intervalle entre deux créneaux dans ses réglages (Rendez-vous : intervalle entre les créneaux, temps gardé libre avant, temps gardé libre après) ; une prestation peut fixer les siens sur sa fiche, sous **Temps du rendez-vous**.
+- Quand une salle est aussi un espace que les membres réservent (un bureau, une table), un créneau n’y est proposé que si personne n’a réservé cet espace, le niveau où il se trouve ou une place à l’intérieur, à ce moment-là. Une autre salle libre du même type propose toujours le créneau.
 - **N’importe qui** donne le créneau au premier praticien qui l’a, dans un ordre fixe. Seuls les praticiens qui ont accepté d’être affichés sont nommés.
 - Si quelqu’un d’autre a réservé le même créneau juste avant vous, vous en êtes averti et les **Créneaux libres suivants** vous sont proposés : touchez-en un pour le choisir.
 - Si la connexion tombe pendant la réservation, touchez **Renvoyer** : vous n’êtes jamais réservé deux fois.

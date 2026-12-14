@@ -4983,6 +4983,7 @@ Cuando el negocio ofrece citas (un masaje, una clase particular), usted reserva 
 **Conviene saber**
 
 - Las horas libres salen del horario del profesional, menos lo ya reservado, con el tiempo que el servicio deja libre antes y después. El negocio fija esos tiempos y el intervalo entre dos horas libres en sus ajustes (Citas: intervalo entre horas libres, tiempo libre antes, tiempo libre después); un servicio puede fijar los suyos en su ficha, en **Tiempos de la cita**.
+- Cuando una sala es también un espacio que los miembros reservan (una oficina, una mesa), solo se ofrece una hora en ella si nadie ha reservado ese espacio, la planta en la que está o un puesto dentro de él, para esa hora. Otra sala libre del mismo tipo sigue ofreciendo la hora.
 - **Cualquiera** da la hora al primer profesional que la tiene libre, en un orden fijo. Solo se nombra a los profesionales que aceptaron mostrarse.
 - Si otra persona reservó la misma hora justo antes que usted, se le avisa y se le ofrecen las **Siguientes horas libres**: toque una para elegirla.
 - Si la conexión se corta mientras reserva, toque **Enviar de nuevo**: nunca se reserva dos veces.
