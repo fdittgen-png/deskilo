@@ -150,11 +150,11 @@ void main() {
       );
       // The properties are a task: at this width a dialog that scrolls to its button.
       await tester.ensureVisible(find.byType(Switch));
-      await tester.pumpAndSettle();
+      await tester.pump();
       await tester.tap(find.byType(Switch));
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.widgetWithText(FilledButton, 'Save'));
-      await tester.pumpAndSettle();
+      await tester.pump();
       await tester.tap(find.widgetWithText(FilledButton, 'Save'));
       await tester.pumpAndSettle();
 
@@ -197,7 +197,7 @@ void main() {
       await tester.tap(find.byIcon(Icons.arrow_forward));
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.widgetWithText(FilledButton, 'Save'));
-      await tester.pumpAndSettle();
+      await tester.pump();
       await tester.tap(find.widgetWithText(FilledButton, 'Save'));
       await tester.pumpAndSettle();
 

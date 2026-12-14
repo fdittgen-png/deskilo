@@ -403,6 +403,7 @@ class _QuestionEditorSheetState extends State<QuestionEditorSheet> {
                 style: theme.textTheme.labelLarge,
               ),
               AppChoiceChips<WorkspaceFieldVisibility>(
+                key: const ValueKey('question-editor-visibility'),
                 choices: [
                   for (final visibility in WorkspaceFieldVisibility.values)
                     AppChoice(
@@ -421,6 +422,7 @@ class _QuestionEditorSheetState extends State<QuestionEditorSheet> {
                 style: theme.textTheme.labelLarge,
               ),
               AppFilterChips<WorkspaceFieldContext>(
+                key: const ValueKey('question-editor-contexts'),
                 choices: [
                   for (final context in WorkspaceFieldContext.values)
                     AppChoice(

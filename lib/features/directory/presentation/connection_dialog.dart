@@ -32,6 +32,7 @@ Future<bool?> showConnectionTask(BuildContext context, {String origin = '', Stri
   builder: (_) => ConnectionDialog(origin: origin, publicKey: publicKey),
 );
 
+@visibleForTesting
 class ConnectionDialog extends ConsumerStatefulWidget {
   const ConnectionDialog({
     super.key,

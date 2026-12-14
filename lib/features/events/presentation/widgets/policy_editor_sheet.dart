@@ -152,6 +152,7 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
 
   /// Which admins may validate: all of them (none picked), or the ones picked.
   Widget _adminChips(AppLocalizations l10n) => AppFilterChips<String?>(
+        key: const ValueKey('policy-editor-sheet-admins'),
         choices: [
           AppChoice(
             value: null,

@@ -191,11 +191,7 @@ class _LevelList extends ConsumerWidget {
                 icon: Icon(
                   level.bookableAsWhole ? Icons.layers : Icons.layers_outlined,
                 ),
-                onPressed: () => showTask<void>(
-                  context,
-                  size: TaskSize.short,
-                  builder: (_) => _LevelBookingDialog(level: level),
-                ),
+                onPressed: () => _openLevelBooking(context, level),
               ),
               MenuAnchor(
             builder: (context, controller, child) => IconButton(
@@ -226,11 +222,7 @@ class _LevelList extends ConsumerWidget {
               // price, per level.
               MenuItemButton(
                 key: ValueKey('editor-level-bookable-toggle-$index'),
-                onPressed: () => showTask<void>(
-                  context,
-                  size: TaskSize.short,
-                  builder: (_) => _LevelBookingDialog(level: level),
-                ),
+                onPressed: () => _openLevelBooking(context, level),
                 child: Text(
                   l10n.levelBookableToggle,
                 ),
@@ -276,6 +268,10 @@ class _LevelList extends ConsumerWidget {
   }
 }
 
+
+/// Opens [level]'s whole-level booking as a short task.
+Future<void> _openLevelBooking(BuildContext context, Level level) =>
+    showTask<void>(context, size: TaskSize.short, builder: (_) => _LevelBookingDialog(level: level));
 
 /// Owner dialog (0050): mark [level] bookable as one whole booking and
 /// price it per half-day. Saves through setLevelBooking.
