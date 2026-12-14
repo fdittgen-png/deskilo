@@ -16,7 +16,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/rights_labels.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -83,50 +82,45 @@ class _Body extends ConsumerWidget {
     final requests = ref.watch(workspaceRightsRequestsProvider(workspaceId));
     final names = {for (final m in space.members) m.id: m.name};
     final date = appFormatOf(context).dates(DateShape.date);
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
-        child: ListView(
-          padding: AppSpacing.gutterAll,
+    return ListView(
+      padding: AppSpacing.gutterAll,
+      children: [
+        Text(l10n.privacyAdminIntro),
+        const SizedBox(height: AppSpacing.md),
+        Wrap(
+          spacing: AppSpacing.md,
+          runSpacing: AppSpacing.sm,
           children: [
-            Text(l10n.privacyAdminIntro),
-            const SizedBox(height: AppSpacing.md),
-            Wrap(
-              spacing: AppSpacing.md,
-              runSpacing: AppSpacing.sm,
-              children: [
-                _RecordButton(space: space),
-                _IncidentButton(space: space),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            requests.when(
-              loading: () => const LoadingView(),
-              error: (e, _) => ReadFailureBanner(
-                key: const ValueKey('privacy-admin-load-failed'),
-                error: e,
-                onRetry: () =>
-                    ref.invalidate(workspaceRightsRequestsProvider(workspaceId)),
-              ),
-              data: (list) => list.isEmpty
-                  ? Text(
-                      l10n.privacyAdminEmpty,
-                      key: const ValueKey('privacy-admin-empty'),
-                    )
-                  : Column(
-                      children: [
-                        for (final r in list)
-                          RightsRequestCard(
-                            request: r,
-                            who: names[r.memberId] ?? '',
-                            date: date,
-                          ),
-                      ],
-                    ),
-            ),
+            _RecordButton(space: space),
+            _IncidentButton(space: space),
           ],
         ),
-      ),
+        const SizedBox(height: AppSpacing.lg),
+        requests.when(
+          loading: () => const LoadingView(),
+          error: (e, _) => ReadFailureBanner(
+            key: const ValueKey('privacy-admin-load-failed'),
+            error: e,
+            onRetry: () =>
+                ref.invalidate(workspaceRightsRequestsProvider(workspaceId)),
+          ),
+          data: (list) => list.isEmpty
+              ? Text(
+                  l10n.privacyAdminEmpty,
+                  key: const ValueKey('privacy-admin-empty'),
+                )
+              : Column(
+                  children: [
+                    for (final r in list)
+                      RightsRequestCard(
+                        request: r,
+                        who: names[r.memberId] ?? '',
+                        date: date,
+                      ),
+                  ],
+                ),
+        ),
+      ],
     );
   }
 }

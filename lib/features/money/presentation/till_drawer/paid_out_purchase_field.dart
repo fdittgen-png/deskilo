@@ -83,6 +83,7 @@ class _PaidOutPurchaseFieldState extends State<PaidOutPurchaseField> {
         child: Card(
           margin: EdgeInsets.zero,
           child: ConstrainedBox(
+            // content-fit: the purchases found, a supplier, a reference, a date and an amount on a line, under the field they fill
             constraints: const BoxConstraints(maxHeight: 280, maxWidth: kMessageColumnWidth),
             child: ListView(
               padding: EdgeInsets.zero,

@@ -13,10 +13,10 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/dashboard_grid.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
@@ -232,7 +232,7 @@ class _StatusBody extends StatelessWidget {
           child: Align(
             alignment: AlignmentDirectional.centerStart,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
+              constraints: const BoxConstraints(maxWidth: KitMetrics.paragraphMaxWidth),
               child: Text(l10n.statusNetExplanation, style: theme.textTheme.bodySmall),
             ),
           ),

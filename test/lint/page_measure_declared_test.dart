@@ -19,7 +19,7 @@ final _selfMeasure = RegExp(r'\b(WorkArea|ReadingColumn)\(');
 /// that still cap their own width: a `maxWidth:` of a page measure constant, or of a number of at least 480 (written
 /// there or a constant of the same file), not marked `// content-fit: <why>` on its line or the one above. Measured
 /// on 13 Dec 2026; only falls, to 0 (the route's measure caps a page, `FormColumn` a form section).
-const int _selfCappedCeiling = 38;
+const int _selfCappedCeiling = 13;
 
 const _pageMeasures = {
   'kReadingColumnWidth',

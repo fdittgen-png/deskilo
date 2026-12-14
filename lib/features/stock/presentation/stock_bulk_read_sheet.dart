@@ -16,7 +16,6 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/refusal_text.dart';
-import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/app_durations.dart';
 import '../../../core/ui/form_kit.dart';
 import '../domain/stock_bulk_read.dart';
@@ -141,83 +140,80 @@ class _State extends ConsumerState<StockBulkReadSheet> {
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, MediaQuery.viewInsetsOf(context).bottom + AppSpacing.md),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              Row(
-                children: [
-                  Expanded(child: Text(l10n.stockBulkReadTitle, style: theme.textTheme.titleLarge)),
-                  HelpDot(l10n.stockBulkReadTitle, anchor: MoneyHelpAnchor.moneyStockBulkRead),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(l10n.stockBulkReadHint, style: theme.textTheme.bodySmall),
-              const SizedBox(height: AppSpacing.md),
-              if (!_session.stopped)
-                AppTextField(
-                  key: const ValueKey('stock-bulk-input'),
-                  controller: _input,
-                  focusNode: _focus,
-                  autofocus: true,
-                  maxLines: 3,
-                  label: l10n.stockBulkReadField,
-                  prefixIcon: const Icon(Icons.sensors),
-                  onSubmitted: _typed,
-                  // a reader that ends a tag with a line break types it into the field
-                  onChanged: (t) {
-                    if (t.contains('\n')) _typed(t);
-                  },
-                ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                l10n.stockBulkReadCount(_session.codes.length),
-                key: const ValueKey('stock-bulk-count'),
-                style: theme.textTheme.titleSmall,
-              ),
-              Text(l10n.stockBulkReadLimit(_session.limit), key: const ValueKey('stock-bulk-limit'), style: theme.textTheme.bodySmall),
-              if (_session.repeats > 0) Text(l10n.stockBulkReadRepeats(_session.repeats), key: const ValueKey('stock-bulk-repeats'), style: theme.textTheme.bodySmall),
-              if (_session.dropped > 0) Text(l10n.stockBulkReadDropped(_session.dropped), key: const ValueKey('stock-bulk-dropped'), style: theme.textTheme.bodySmall),
-              if (_resolving) Padding(padding: const EdgeInsets.only(top: AppSpacing.xs), child: Text(l10n.stockBulkReadResolving, style: theme.textTheme.bodySmall)),
-              if (tally != null) ...[
-                const SizedBox(height: AppSpacing.sm),
-                for (final line in tally.lines)
-                  ListTile(
-                    key: ValueKey('stock-bulk-line-${line.itemId}-${line.variantId ?? ''}-${line.lotId ?? ''}'),
-                    dense: true,
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(l10n.stockBulkReadPieces([line.itemName, line.variantLabel, line.lotCode].where((t) => t != null && t.isNotEmpty).join(' · '), line.count)),
-                  ),
-                if (widget.expected != null)
-                  _CompareTable(rows: compareDelivery(widget.expected!, tally), names: {for (final l in tally.lines) l.itemId: l.itemName}),
-                _Apart(keyName: 'unknown', title: l10n.stockBulkReadUnknown, codes: tally.unknown),
-                _Apart(keyName: 'not-in-stock', title: l10n.stockBulkReadNotInStock, codes: [for (final c in tally.notInStock) c.input]),
-                _Apart(keyName: 'not-pieces', title: l10n.stockBulkReadNotPieces, codes: [for (final c in tally.notPieces) c.input]),
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            Row(
+              children: [
+                Expanded(child: Text(l10n.stockBulkReadTitle, style: theme.textTheme.titleLarge)),
+                HelpDot(l10n.stockBulkReadTitle, anchor: MoneyHelpAnchor.moneyStockBulkRead),
               ],
-              if (_problem != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: AppSpacing.sm),
-                  child: Text(_problem!, key: const ValueKey('stock-bulk-problem'), style: TextStyle(color: theme.colorScheme.error)),
-                ),
-              const SizedBox(height: AppSpacing.md),
-              Wrap(
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.sm,
-                children: [
-                  if (!_session.stopped)
-                    OutlinedButton(key: const ValueKey('stock-bulk-stop'), onPressed: _session.codes.isEmpty ? null : _stop, child: Text(l10n.stockBulkReadStop))
-                  else
-                    OutlinedButton(key: const ValueKey('stock-bulk-again'), onPressed: _confirming ? null : () => Navigator.of(context).pop(false), child: Text(l10n.stockBulkReadAgain)),
-                  FilledButton(
-                    key: const ValueKey('stock-bulk-confirm'),
-                    onPressed: _session.stopped && _resolution != null && !_resolving && !_confirming ? _confirm : null,
-                    child: Text(widget.confirmLabel),
-                  ),
-                ],
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(l10n.stockBulkReadHint, style: theme.textTheme.bodySmall),
+            const SizedBox(height: AppSpacing.md),
+            if (!_session.stopped)
+              AppTextField(
+                key: const ValueKey('stock-bulk-input'),
+                controller: _input,
+                focusNode: _focus,
+                autofocus: true,
+                maxLines: 3,
+                label: l10n.stockBulkReadField,
+                prefixIcon: const Icon(Icons.sensors),
+                onSubmitted: _typed,
+                // a reader that ends a tag with a line break types it into the field
+                onChanged: (t) {
+                  if (t.contains('\n')) _typed(t);
+                },
               ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              l10n.stockBulkReadCount(_session.codes.length),
+              key: const ValueKey('stock-bulk-count'),
+              style: theme.textTheme.titleSmall,
+            ),
+            Text(l10n.stockBulkReadLimit(_session.limit), key: const ValueKey('stock-bulk-limit'), style: theme.textTheme.bodySmall),
+            if (_session.repeats > 0) Text(l10n.stockBulkReadRepeats(_session.repeats), key: const ValueKey('stock-bulk-repeats'), style: theme.textTheme.bodySmall),
+            if (_session.dropped > 0) Text(l10n.stockBulkReadDropped(_session.dropped), key: const ValueKey('stock-bulk-dropped'), style: theme.textTheme.bodySmall),
+            if (_resolving) Padding(padding: const EdgeInsets.only(top: AppSpacing.xs), child: Text(l10n.stockBulkReadResolving, style: theme.textTheme.bodySmall)),
+            if (tally != null) ...[
+              const SizedBox(height: AppSpacing.sm),
+              for (final line in tally.lines)
+                ListTile(
+                  key: ValueKey('stock-bulk-line-${line.itemId}-${line.variantId ?? ''}-${line.lotId ?? ''}'),
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.stockBulkReadPieces([line.itemName, line.variantLabel, line.lotCode].where((t) => t != null && t.isNotEmpty).join(' · '), line.count)),
+                ),
+              if (widget.expected != null)
+                _CompareTable(rows: compareDelivery(widget.expected!, tally), names: {for (final l in tally.lines) l.itemId: l.itemName}),
+              _Apart(keyName: 'unknown', title: l10n.stockBulkReadUnknown, codes: tally.unknown),
+              _Apart(keyName: 'not-in-stock', title: l10n.stockBulkReadNotInStock, codes: [for (final c in tally.notInStock) c.input]),
+              _Apart(keyName: 'not-pieces', title: l10n.stockBulkReadNotPieces, codes: [for (final c in tally.notPieces) c.input]),
             ],
-          ),
+            if (_problem != null)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.sm),
+                child: Text(_problem!, key: const ValueKey('stock-bulk-problem'), style: TextStyle(color: theme.colorScheme.error)),
+              ),
+            const SizedBox(height: AppSpacing.md),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: [
+                if (!_session.stopped)
+                  OutlinedButton(key: const ValueKey('stock-bulk-stop'), onPressed: _session.codes.isEmpty ? null : _stop, child: Text(l10n.stockBulkReadStop))
+                else
+                  OutlinedButton(key: const ValueKey('stock-bulk-again'), onPressed: _confirming ? null : () => Navigator.of(context).pop(false), child: Text(l10n.stockBulkReadAgain)),
+                FilledButton(
+                  key: const ValueKey('stock-bulk-confirm'),
+                  onPressed: _session.stopped && _resolution != null && !_resolving && !_confirming ? _confirm : null,
+                  child: Text(widget.confirmLabel),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
