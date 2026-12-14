@@ -32510,6 +32510,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get profilesPairProd => 'PROD';
 
   @override
+  String get profilesSectionMine => 'I tuoi spazi di lavoro';
+
+  @override
+  String get profilesSectionPlatform => 'Piattaforma';
+
+  @override
   String profilesSiteLine(String site) {
     return 'Sede: $site';
   }

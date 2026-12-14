@@ -42353,6 +42353,14 @@
   "@profilesPairProd": {
     "description": "#987/#989 environment pairs: profilesPairProd"
   },
+  "profilesSectionMine": "Your workspaces",
+  "@profilesSectionMine": {
+    "description": "The name of the profiles page's section listing the workspaces the person belongs to (#4795)."
+  },
+  "profilesSectionPlatform": "Platform",
+  "@profilesSectionPlatform": {
+    "description": "The name of the profiles page's section with the platform owner's tools and every workspace (#4795)."
+  },
   "profilesSiteLine": "Site: {site}",
   "@profilesSiteLine": {
     "description": "#974 profiles site: profilesSiteLine",

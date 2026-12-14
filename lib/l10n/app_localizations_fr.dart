@@ -32611,6 +32611,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profilesPairProd => 'PROD';
 
   @override
+  String get profilesSectionMine => 'Vos espaces de travail';
+
+  @override
+  String get profilesSectionPlatform => 'Plateforme';
+
+  @override
   String profilesSiteLine(String site) {
     return 'Site : $site';
   }

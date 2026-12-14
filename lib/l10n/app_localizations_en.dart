@@ -32233,6 +32233,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilesPairProd => 'PROD';
 
   @override
+  String get profilesSectionMine => 'Your workspaces';
+
+  @override
+  String get profilesSectionPlatform => 'Platform';
+
+  @override
   String profilesSiteLine(String site) {
     return 'Site: $site';
   }

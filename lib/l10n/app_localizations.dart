@@ -51187,6 +51187,18 @@ abstract class AppLocalizations {
   /// **'PROD'**
   String get profilesPairProd;
 
+  /// The name of the profiles page's section listing the workspaces the person belongs to (#4795).
+  ///
+  /// In en, this message translates to:
+  /// **'Your workspaces'**
+  String get profilesSectionMine;
+
+  /// The name of the profiles page's section with the platform owner's tools and every workspace (#4795).
+  ///
+  /// In en, this message translates to:
+  /// **'Platform'**
+  String get profilesSectionPlatform;
+
   /// #974 profiles site: profilesSiteLine
   ///
   /// In en, this message translates to:
