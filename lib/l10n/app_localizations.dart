@@ -5728,31 +5728,31 @@ abstract class AppLocalizations {
   /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 booking} other{{count} bookings}}'**
+  /// **'{count, plural, one{{count} booking} other{{count} bookings}}'**
   String biCountBookings(int count);
 
   /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 credit note} other{{count} credit notes}}'**
+  /// **'{count, plural, one{{count} credit note} other{{count} credit notes}}'**
   String biCountCreditNotes(int count);
 
   /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 customer} other{{count} customers}}'**
+  /// **'{count, plural, one{{count} customer} other{{count} customers}}'**
   String biCountCustomers(int count);
 
   /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 invoice} other{{count} invoices}}'**
+  /// **'{count, plural, one{{count} invoice} other{{count} invoices}}'**
   String biCountInvoices(int count);
 
   /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 room} other{{count} rooms}}'**
+  /// **'{count, plural, one{{count} room} other{{count} rooms}}'**
   String biCountRooms(int count);
 
   /// #2581 analytical report print layout and exports
@@ -17816,7 +17816,7 @@ abstract class AppLocalizations {
   /// **'Language of letters and notifications'**
   String get documentLanguageTitle;
 
-  /// #5002 Quotes and orders: a quote or order line the server found incomplete (no price, no quantity...); {number} is the line's position.
+  /// #5002 Quotes and orders: a quote or order line the server found incomplete (no price, no quantity...); {number} is the line's position, a reference (not a formatted number).
   ///
   /// In en, this message translates to:
   /// **'line {number} is not complete'**

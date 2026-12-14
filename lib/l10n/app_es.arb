@@ -1585,11 +1585,11 @@
       }
     }
   },
-  "biCountBookings": "{count, plural, one{1 reserva} other{{count} reservas}}",
-  "biCountCreditNotes": "{count, plural, one{1 abono} other{{count} abonos}}",
-  "biCountCustomers": "{count, plural, one{1 cliente} other{{count} clientes}}",
-  "biCountInvoices": "{count, plural, one{1 factura} other{{count} facturas}}",
-  "biCountRooms": "{count, plural, one{1 sala} other{{count} salas}}",
+  "biCountBookings": "{count, plural, one{{count} reserva} other{{count} reservas}}",
+  "biCountCreditNotes": "{count, plural, one{{count} abono} other{{count} abonos}}",
+  "biCountCustomers": "{count, plural, one{{count} cliente} other{{count} clientes}}",
+  "biCountInvoices": "{count, plural, one{{count} factura} other{{count} facturas}}",
+  "biCountRooms": "{count, plural, one{{count} sala} other{{count} salas}}",
   "biCoverageConfirmedValues": "solo valores confirmados",
   "@biCoverageConfirmedValues": {
     "description": "#2581 analytical report print layout and exports"

@@ -2,14 +2,14 @@
   "@@locale": "en",
   "documentLineIncomplete": "line {number} is not complete",
   "@documentLineIncomplete": {
-    "description": "#5002 Quotes and orders: a quote or order line the server found incomplete (no price, no quantity...); {number} is the line's position.",
+    "description": "#5002 Quotes and orders: a quote or order line the server found incomplete (no price, no quantity...); {number} is the line's position, a reference (not a formatted number).",
     "placeholders": {
       "number": {
         "type": "String"
       }
     }
   },
-  "biCountCreditNotes": "{count, plural, one{1 credit note} other{{count} credit notes}}",
+  "biCountCreditNotes": "{count, plural, one{{count} credit note} other{{count} credit notes}}",
   "@biCountCreditNotes": {
     "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
     "placeholders": {
@@ -18,7 +18,7 @@
       }
     }
   },
-  "biCountInvoices": "{count, plural, one{1 invoice} other{{count} invoices}}",
+  "biCountInvoices": "{count, plural, one{{count} invoice} other{{count} invoices}}",
   "@biCountInvoices": {
     "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
     "placeholders": {
@@ -27,7 +27,7 @@
       }
     }
   },
-  "biCountBookings": "{count, plural, one{1 booking} other{{count} bookings}}",
+  "biCountBookings": "{count, plural, one{{count} booking} other{{count} bookings}}",
   "@biCountBookings": {
     "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
     "placeholders": {
@@ -36,7 +36,7 @@
       }
     }
   },
-  "biCountRooms": "{count, plural, one{1 room} other{{count} rooms}}",
+  "biCountRooms": "{count, plural, one{{count} room} other{{count} rooms}}",
   "@biCountRooms": {
     "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
     "placeholders": {
@@ -45,7 +45,7 @@
       }
     }
   },
-  "biCountCustomers": "{count, plural, one{1 customer} other{{count} customers}}",
+  "biCountCustomers": "{count, plural, one{{count} customer} other{{count} customers}}",
   "@biCountCustomers": {
     "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
     "placeholders": {

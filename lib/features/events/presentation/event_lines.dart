@@ -103,10 +103,7 @@ String eventLine(
             : l10n.eventRoleDemote(actor)),
     (EventType.reservationDelete, _) => l10n.eventReservationDeleteLine(
           actor,
-          switch ((format, DateTime.tryParse(event.payload['starts_at'] as String? ?? ''))) {
-            (final f?, final at?) => f.dates(DateShape.date).format(f.wall(at)),
-            _ => (event.payload['starts_at'] as String? ?? '').split('T').first,
-          },
+          _deletedDay(event.payload['starts_at'] as String? ?? '', format),
           event.payload['was_checked_in'] == true
               ? l10n.eventReservationDeleteCheckedIn
               : l10n.eventReservationDeleteUnused,
@@ -251,6 +248,12 @@ String? eventQuorumProgress(
   }
   return l10n.eventValidations(accepts, required);
 }
+
+/// #5002 -- the day of a deleted booking as the page writes dates; the stored day as it is when no format is given.
+String _deletedDay(String startsAt, AppFormat? format) => switch ((format, DateTime.tryParse(startsAt))) {
+  (final f?, final at?) => f.dates(DateShape.date).format(f.wall(at)),
+  _ => startsAt.split('T').first,
+};
 
 /// When: the booked range when the event carries one, and when it was
 /// raised.

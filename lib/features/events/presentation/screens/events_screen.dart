@@ -243,8 +243,7 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
     return l10n.eventAutoValidated;
   }
 
-  String _when(WorkspaceEvent event) =>
-      eventWhen(event, ref.watch(appFormatProvider), now: ref.read(clockProvider).now());
+  String _when(WorkspaceEvent event) => eventWhen(event, ref.watch(appFormatProvider), now: ref.read(clockProvider).now());
 
   Widget _eventTile(
     BuildContext context,

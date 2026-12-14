@@ -7,6 +7,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
 import '../../providers/purchase_providers.dart';
 import 'purchase_payables.dart';
@@ -91,11 +92,7 @@ class PurchaseClaimsSection extends ConsumerWidget {
         const SizedBox(height: AppSpacing.lg),
         // #5002 -- a supplier's bill is paid, a member's expense reimbursed
         Text(
-          claims.every((c) => c.creditorKind == CreditorKind.member)
-              ? l10n.purchasesClaimsTitle
-              : claims.every((c) => c.creditorKind == CreditorKind.supplier)
-              ? l10n.purchasesClaimsTitleSupplier
-              : l10n.purchasesClaimsTitleMixed,
+          _claimsTitle(l10n, claims),
           style: Theme.of(context).textTheme.titleSmall,
         ),
         for (final o in claims) ...[
@@ -144,3 +141,11 @@ class PurchaseClaimsSection extends ConsumerWidget {
     );
   }
 }
+
+/// #5002 -- a member's expense is reimbursed, a supplier's bill paid; both on one document, what is owed.
+String _claimsTitle(AppLocalizations l10n, List<PurchaseObligation> claims) =>
+    claims.every((c) => c.creditorKind == CreditorKind.member)
+    ? l10n.purchasesClaimsTitle
+    : claims.every((c) => c.creditorKind == CreditorKind.supplier)
+    ? l10n.purchasesClaimsTitleSupplier
+    : l10n.purchasesClaimsTitleMixed;

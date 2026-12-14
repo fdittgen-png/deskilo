@@ -81,13 +81,11 @@ String standaloneMissingSentence(AppLocalizations l, List<String> keys) =>
 /// draft names the same way. Never an identifier.
 String salesDocumentMissingList(AppLocalizations l, List<String> keys) => [
   for (final k in keys)
-    switch (k) {
-      'valid_until' => l.quoteFieldValidUntil,
-      'requested_on' => l.orderFieldRequestedOn,
-      'decided_on' => l.quoteFieldDecidedOn,
-      _ when _wholeLine.hasMatch(k) => l.documentLineIncomplete(_wholeLine.firstMatch(k)!.group(1)!),
+    switch ((SalesDocumentFact.fromWire(k), wholeLineMissing(k))) {
+      (SalesDocumentFact.validUntil, _) => l.quoteFieldValidUntil,
+      (SalesDocumentFact.requestedOn, _) => l.orderFieldRequestedOn,
+      (SalesDocumentFact.decidedOn, _) => l.quoteFieldDecidedOn,
+      (_, final line?) => l.documentLineIncomplete(line),
       _ => _text(l, k),
     },
 ].join('; ');
-
-final _wholeLine = RegExp(r'^line_(\d+)$');

@@ -3629,7 +3629,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count Buchungen',
-      one: '1 Buchung',
+      one: '$count Buchung',
     );
     return '$_temp0';
   }
@@ -3640,7 +3640,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count Gutschriften',
-      one: '1 Gutschrift',
+      one: '$count Gutschrift',
     );
     return '$_temp0';
   }
@@ -3651,7 +3651,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count Kunden',
-      one: '1 Kunde',
+      one: '$count Kunde',
     );
     return '$_temp0';
   }
@@ -3662,7 +3662,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count Rechnungen',
-      one: '1 Rechnung',
+      one: '$count Rechnung',
     );
     return '$_temp0';
   }
@@ -3673,7 +3673,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count Räume',
-      one: '1 Raum',
+      one: '$count Raum',
     );
     return '$_temp0';
   }
