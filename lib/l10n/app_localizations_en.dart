@@ -34575,6 +34575,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This invoice is not one of this business. Nothing was taken.';
 
   @override
+  String get refusalCounterKept =>
+      'This is kept as it was recorded and cannot be changed now.';
+
+  @override
   String get refusalCounterNotOpen =>
       'This receipt is no longer an open draft, or a receipt was already issued for the same sale.';
 

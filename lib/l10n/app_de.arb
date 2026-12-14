@@ -19364,6 +19364,7 @@
   "refusalCounterInvoiceCurrency": "Diese Rechnung ist in einer anderen Währung als die Kasse. Nichts wurde angenommen.",
   "refusalCounterInvoiceNothingDue": "Auf dieser Rechnung ist nichts mehr offen. Nichts wurde angenommen.",
   "refusalCounterInvoiceOther": "Diese Rechnung gehört nicht zu diesem Unternehmen. Nichts wurde angenommen.",
+  "refusalCounterKept": "Dies bleibt so, wie es erfasst wurde, und kann jetzt nicht geändert werden.",
   "refusalCounterNotOpen": "Dieser Beleg ist kein offener Entwurf mehr, oder für denselben Verkauf wurde schon ein Beleg ausgestellt.",
   "refusalCounterOfflineConflict": "Ein von der Kasse unter dieser Nummer gesendeter Verkauf wurde bereits mit anderem Inhalt empfangen. Es wurde nichts erneut erfasst; sehen Sie in der Liste der Offline-Verkäufe nach.",
   "@refusalCounterOfflineConflict": {

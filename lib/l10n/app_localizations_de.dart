@@ -34933,6 +34933,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Rechnung gehört nicht zu diesem Unternehmen. Nichts wurde angenommen.';
 
   @override
+  String get refusalCounterKept =>
+      'Dies bleibt so, wie es erfasst wurde, und kann jetzt nicht geändert werden.';
+
+  @override
   String get refusalCounterNotOpen =>
       'Dieser Beleg ist kein offener Entwurf mehr, oder für denselben Verkauf wurde schon ein Beleg ausgestellt.';
 

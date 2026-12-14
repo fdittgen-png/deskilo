@@ -19364,6 +19364,7 @@
   "refusalCounterInvoiceCurrency": "Cette facture est dans une autre devise que celle de la caisse. Rien n'a été encaissé.",
   "refusalCounterInvoiceNothingDue": "Plus rien n'est dû sur cette facture. Rien n'a été encaissé.",
   "refusalCounterInvoiceOther": "Cette facture n'est pas de cette entreprise. Rien n'a été encaissé.",
+  "refusalCounterKept": "Ceci reste tel qu'il a été enregistré et ne peut pas être modifié maintenant.",
   "refusalCounterNotOpen": "Ce ticket n'est plus un brouillon ouvert, ou un ticket a déjà été émis pour la même vente.",
   "refusalCounterOfflineConflict": "Une vente envoyée par la caisse sous ce numéro a déjà été reçue avec un autre contenu. Rien n'a été enregistré de nouveau ; consultez la liste des ventes hors ligne.",
   "@refusalCounterOfflineConflict": {

@@ -34978,6 +34978,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette facture n\'est pas de cette entreprise. Rien n\'a été encaissé.';
 
   @override
+  String get refusalCounterKept =>
+      'Ceci reste tel qu\'il a été enregistré et ne peut pas être modifié maintenant.';
+
+  @override
   String get refusalCounterNotOpen =>
       'Ce ticket n\'est plus un brouillon ouvert, ou un ticket a déjà été émis pour la même vente.';
 

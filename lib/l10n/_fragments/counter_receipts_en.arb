@@ -51,6 +51,10 @@
   "@refusalCounterChanged": {
     "description": "#4185 refusal"
   },
+  "refusalCounterKept": "This is kept as it was recorded and cannot be changed now.",
+  "@refusalCounterKept": {
+    "description": "#4931 refusal DKL03: a recorded thing kept as it is (a sale the TSE signed or is finishing, a finalized receipt)"
+  },
   "refusalCounterGoods": "Goods cannot be sold or taken back here: the goods ledger is off, or there is no place to take them from or put them back.",
   "@refusalCounterGoods": {
     "description": "#4185 refusal"

@@ -19364,6 +19364,7 @@
   "refusalCounterInvoiceCurrency": "Questa fattura è in un'altra valuta rispetto alla cassa. Non è stato incassato nulla.",
   "refusalCounterInvoiceNothingDue": "Su questa fattura non è più dovuto nulla. Non è stato incassato nulla.",
   "refusalCounterInvoiceOther": "Questa fattura non è di questa attività. Non è stato incassato nulla.",
+  "refusalCounterKept": "Questo resta come è stato registrato e ora non può essere modificato.",
   "refusalCounterNotOpen": "Questo scontrino non è più una bozza aperta, oppure per la stessa vendita ne è già stato emesso uno.",
   "refusalCounterOfflineConflict": "Una vendita inviata dalla cassa con questo numero è già stata ricevuta con un altro contenuto. Non è stato registrato nulla di nuovo; consultate l'elenco delle vendite offline.",
   "@refusalCounterOfflineConflict": {
