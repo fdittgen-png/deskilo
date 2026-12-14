@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- #4906: the boards whose plugging in offers to open the app: Espressif's
+     USB (0x303A), the ESP32 family's USB-Serial/JTAG and native USB CDC. -->
+<resources>
+    <usb-device vendor-id="12346" />
+</resources>

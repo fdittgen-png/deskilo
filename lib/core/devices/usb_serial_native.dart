@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4906 -- the serial ports of a computer the app runs on natively: termios through FFI on macOS and Linux. Windows and
-// Android get their own implementation of the same interface; until then they have none here.
+// #4906 -- the serial ports of a device the app runs on natively: termios through FFI on macOS and Linux, the app's own
+// USB host channel on Android (usb_serial_android.dart). Windows gets its own implementation of the same interface;
+// until then it has none here.
 import 'dart:async';
 import 'dart:ffi';
 import 'dart:io';
@@ -12,9 +13,13 @@ import 'package:meta/meta.dart' show visibleForTesting;
 import '../trace/trace_logger.dart';
 import 'usb_link_relay.dart';
 import 'usb_serial.dart';
+import 'usb_serial_android.dart';
 
-UsbSerialPorts? usbSerialPorts() =>
-    (Platform.isMacOS || Platform.isLinux) ? PosixSerialPorts() : null;
+UsbSerialPorts? usbSerialPorts() => Platform.isAndroid
+    ? AndroidUsbSerialPorts.instance
+    : (Platform.isMacOS || Platform.isLinux)
+    ? PosixSerialPorts()
+    : null;
 
 /// #4906 -- a plain TCP connection of this computer to the installation: the board's TLS runs inside it, end to end.
 UsbLinkConnect? usbLinkConnect() =>

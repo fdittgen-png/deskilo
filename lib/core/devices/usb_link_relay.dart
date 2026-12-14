@@ -54,6 +54,10 @@ class UsbLinkRelay {
   /// The most bytes of a stream waiting for the installation to take them; past it the stream is closed.
   static const maxQueued = 64 * 1024;
 
+  /// The bytes a board may send before its first frame: more than any frame holds. Past them, with no frame read, the
+  /// board's firmware is taken to predate the link (it writes its log, not frames).
+  static const maxUnframed = 2 * 1024;
+
   /// The cable's bytes from the board, and how bytes are written to it (done when written).
   final Stream<List<int>> fromBoard;
   final FutureOr<void> Function(List<int> bytes) toBoard;
@@ -70,6 +74,10 @@ class UsbLinkRelay {
   final _writes = <int, Future<void>>{};
   final _queued = <int, int>{};
   final _hello = StreamController<UsbLinkBoardHello>.broadcast();
+  final _outdated = StreamController<void>.broadcast();
+  var _framed = false;
+  var _unframed = 0;
+  var _saidOutdated = false;
   Future<void> _cableOut = Future<void>.value();
   StreamSubscription<List<int>>? _cable;
   bool _stopped = false;
@@ -77,6 +85,10 @@ class UsbLinkRelay {
 
   /// The board's hellos: who is on the cable, for the app to show it (never to decide by).
   Stream<UsbLinkBoardHello> get hellos => _hello.stream;
+
+  /// Once, when the board answers without the link this app speaks: bytes but no frame, a frame of another version of
+  /// the link, or a hello that names no board. Its firmware predates the link and is to be updated.
+  Stream<void> get outdated => _outdated.stream;
 
   /// The streams open now.
   int get openStreams => _sockets.length;
@@ -92,9 +104,21 @@ class UsbLinkRelay {
   void start() => _cable ??= fromBoard.listen((bytes) {
     for (final d in _reader.feed(bytes)) {
       final frame = d.frame;
-      if (frame != null) _take(frame);
+      if (frame != null) {
+        _framed = true;
+        _take(frame);
+      } else if (d.refusal == UsbLinkRefusal.version) {
+        _sayOutdated();
+      }
     }
+    if (!_framed && (_unframed += bytes.length) > maxUnframed) _sayOutdated();
   }, onDone: () => unawaited(stop()));
+
+  void _sayOutdated() {
+    if (_saidOutdated) return;
+    _saidOutdated = true;
+    _outdated.add(null);
+  }
 
   /// The cable is gone or the relay is stopped: every stream ends, as a lost network ends it for the board.
   Future<void> stop() async {
@@ -113,7 +137,11 @@ class UsbLinkRelay {
   void _take(UsbLinkFrame f) {
     switch (f.kind) {
       case UsbLinkKind.hello:
-        if (UsbLinkBoardHello.fromPayload(f.payload) case final hello?) _hello.add(hello);
+        if (UsbLinkBoardHello.fromPayload(f.payload) case final hello?) {
+          _hello.add(hello);
+        } else {
+          _sayOutdated();
+        }
       case UsbLinkKind.open:
         unawaited(
           _open(f.stream, utf8.decode(f.payload, allowMalformed: true)),
