@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('AppSpacing pinning', () {
     test('token values are the #210 constants', () {
+      expect(AppSpacing.xxs, 2);
       expect(AppSpacing.xs, 4);
       expect(AppSpacing.sm, 8);
       expect(AppSpacing.md, 12);

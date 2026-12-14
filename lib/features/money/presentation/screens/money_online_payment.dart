@@ -424,7 +424,7 @@ class PaymentDiagnosticsDialog extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           for (final line in lines)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
               child: Text(
                 line,
                 style: small?.copyWith(fontFamily: 'monospace'),

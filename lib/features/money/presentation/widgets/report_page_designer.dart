@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/kit/choice_menu.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/invoice_pdf_template.dart';
@@ -362,24 +363,26 @@ class ReportPageDesignerState extends ConsumerState<ReportPageDesigner> {
               key: const ValueKey('report-designer-pages'),
               style: theme.textTheme.labelSmall,
             ),
-            // A null-valued PopupMenuItem never reaches onSelected —
-            // fit-width travels as the 0 sentinel instead.
-            PopupMenuButton<double>(
+            // A null choice answers nothing — fit-width travels as the 0
+            // sentinel instead.
+            ChoiceMenuButton<double>(
               key: const ValueKey('report-designer-zoom'),
               tooltip: l10n.reportDesignerZoom,
-              initialValue: _zoom ?? 0,
               onSelected: (zoom) =>
                   setState(() => _zoom = zoom == 0 ? null : zoom),
-              itemBuilder: (context) => [
-                PopupMenuItem(
+              choices: () => [
+                MenuChoice(
+                  key: const ValueKey('report-designer-zoom-fit'),
                   value: 0.0,
-                  child:
-                      Text(l10n.reportDesignerZoomFit),
+                  checked: _zoom == null,
+                  label: l10n.reportDesignerZoomFit,
                 ),
                 for (final zoom in const [0.75, 1.0, 1.5])
-                  PopupMenuItem(
+                  MenuChoice(
+                    key: ValueKey('report-designer-zoom-$zoom'),
                     value: zoom,
-                    child: Text(_zoomLabel(zoom)),
+                    checked: _zoom == zoom,
+                    label: _zoomLabel(zoom),
                   ),
               ],
               // #3947 — the zoom menu is a target of the kit's size.

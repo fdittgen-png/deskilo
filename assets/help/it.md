@@ -438,14 +438,14 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 **Da sapere**
 
 - Le destinazioni vanno e vengono con le funzioni attivate dal proprietario e con il suo ruolo. Un semplice membro non vede nessuno dei gruppi di amministrazione.
-- Il menu e la barra iniziano con le vostre attività principali, nell'ordine in cui lavora il vostro ruolo: un membro inizia con **Prenota**, poi il **Calendario** e i corsi; lo staff inizia con il **Calendario**, poi **Prenota**, i corsi e la cassa; i titolari iniziano con la panoramica. Dove il menu mostra anche **Lezioni e appuntamenti**, i corsi da prenotare si chiamano **Prenota una lezione**. Con **Attività principale per prima** attivata, l'azienda sceglie nelle impostazioni quale viene per prima per il suo staff e per i suoi membri.
+- Il menu e la barra iniziano con le vostre attività principali, nell'ordine in cui lavora il vostro ruolo: un membro inizia con **Prenota**, poi il **Calendario** e i corsi; lo staff inizia con il **Calendario**, poi **Prenota**, i corsi e la cassa; i titolari iniziano con la panoramica. Dove il menu mostra anche **Lezioni e appuntamenti**, i corsi da prenotare si chiamano **Prenota una lezione**: la pagina porta questo nome ed è la prima pagina del gruppo, quindi il suo percorso si legge **Lezioni e appuntamenti › Prenota una lezione**. Con **Attività principale per prima** attivata, l'azienda sceglie nelle impostazioni quale viene per prima per il suo staff e per i suoi membri.
 - Se il suo spazio ha attivato gli Eventi, **Eventi** in alto a destra (l'icona del vassoio con un conteggio) raccoglie ciò che è successo e ciò che attende la sua decisione; quando il Calendario contiene gli avvisi, usi la sua vista **Avvisi**. **Scansiona un codice spazio** e **Modifica spazio** compaiono nella schermata Prenota quando può usarli.
 - In una finestra larga, il menu resta aperto come barra laterale. Una finestra stretta o un testo ingrandito usano il menu ☰.
 - Nelle app per telefoni e computer, lo [Stile di navigazione](help:user.profile.settings.navigation) nelle Impostazioni le permette di scegliere la classica barra in basso con il pulsante rotondo **Prenota**. Faccia scorrere quella barra verso il basso per una vista a schermo intero; verso l'alto, o con una pressione lunga sul pulsante **Prenota**, per riportarla. Un browser usa sempre il menu.
 
 ![](assets/help/images/user-start-navigation--header.it.bb6f8a2ed.jpg)
 
-![](assets/help/images/user-start-navigation--sidebar.it.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--sidebar.it.b5d6c3db6.jpg)
 
 **Vedi anche:** [Stile di navigazione](help:user.profile.settings.navigation) · [Io: la sua casa e i suoi spazi](help:user.me.home)
 
@@ -4747,6 +4747,10 @@ Quando l’attività offre appuntamenti (un massaggio, una lezione privata), ne 
 **Da sapere**
 
 - Gli orari liberi derivano dagli orari del professionista, meno ciò che è già prenotato, con il tempo che il servizio tiene libero prima e dopo. L’attività fissa questi tempi e l’intervallo tra due orari liberi nelle sue impostazioni (Appuntamenti: intervallo tra gli orari liberi, tempo tenuto libero prima, tempo tenuto libero dopo); un servizio può fissare i propri sulla sua scheda, in **Tempi dell’appuntamento**.
+- Quando un servizio chiede un acconto (una parte del suo prezzo, fissata dall’azienda o nella scheda del servizio in **Tempi dell’appuntamento**), la prenotazione tiene l’orario ed emette la fattura d’acconto. L’orario resta riservato per il tempo fissato dall’azienda (30 minuti salvo altra impostazione) e la prenotazione finisce prima della fine della cancellazione gratuita. Paghi la fattura dalle Sue finanze: **Paga** nella conferma le apre. Pagato per intero in tempo, l’appuntamento è confermato.
+- Se non è pagato quando la prenotazione finisce, l’orario torna libero e la fattura d’acconto è stornata da una nota di credito: non deve nulla. Il denaro che arriva comunque resta il Suo credito presso l’azienda, che annota se è stato rimborsato o resta come credito; l’appuntamento non torna.
+- Un acconto è chiesto solo dove il paese dell’azienda lo fattura (oggi Francia e Regno Unito); altrove un servizio che lo chiede non si può prenotare e la sua scheda dice perché. Un orario troppo vicino alla fine della sua cancellazione gratuita non è riservato con acconto, e Lei ha al massimo tanti acconti non pagati quanti l’azienda ne consente (Appuntamenti: acconti non pagati per persona, uno salvo altra impostazione).
+- Per l’azienda: un acconto pagato dopo la fine della sua prenotazione compare in cima a **Pagamenti da abbinare**, dove chi gestisce la fatturazione lo segna come **Rimborsato** o **Tenuto come credito**.
 - Quando una sala è anche uno spazio che i membri prenotano (un ufficio, un tavolo), vi si offre un orario solo se nessuno ha prenotato quello spazio, il piano in cui si trova o un posto al suo interno, per quell’orario. Un’altra sala libera dello stesso tipo continua a offrire l’orario.
 - **Chiunque** assegna l’orario al primo professionista che lo ha libero, in un ordine fisso. Sono nominati solo i professionisti che hanno accettato di essere mostrati.
 - Se qualcun altro ha prenotato lo stesso orario poco prima di Lei, viene avvisato e Le vengono proposti gli **Orari liberi successivi**: ne tocchi uno per sceglierlo.

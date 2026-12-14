@@ -76,7 +76,8 @@ const seedEnd = '-- END GENERATED SEED';
 /// [migration] with its seed block replaced by the current seed.
 String withTaxReferenceSeed(String migration, List<SeedRow> rows) {
   final start = migration.indexOf(seedBegin);
-  final end = migration.indexOf(seedEnd);
+  // the end that closes this block: a migration may carry another tool's block too
+  final end = start < 0 ? -1 : migration.indexOf(seedEnd, start);
   if (start < 0 || end < start) {
     throw StateError('the migration has no seed block between "$seedBegin" '
         'and "$seedEnd"');
@@ -88,7 +89,8 @@ String withTaxReferenceSeed(String migration, List<SeedRow> rows) {
 /// The seed block of [migration], as written.
 String? seedBlockOf(String migration) {
   final start = migration.indexOf(seedBegin);
-  final end = migration.indexOf(seedEnd);
+  // the end that closes this block: a migration may carry another tool's block too
+  final end = start < 0 ? -1 : migration.indexOf(seedEnd, start);
   if (start < 0 || end < start) return null;
   return migration.substring(start + seedBegin.length + 1, end - 1);
 }

@@ -8,11 +8,15 @@
 // offered before the levels is placed exactly once, a main activity's page
 // in its group too.
 import 'package:deskilo/app/shell/shell_cash_entries.dart';
+import 'package:deskilo/app/shell/shell_destinations.dart';
 import 'package:deskilo/app/shell/shell_drawer_entries.dart';
+import 'package:deskilo/app/shell/shell_nav_entries.dart';
 import 'package:deskilo/app/shell/shell_nav_groups.dart';
 import 'package:deskilo/app/shell/shell_sales_entries.dart';
 import 'package:deskilo/app/shell/shell_session_entries.dart';
 import 'package:deskilo/app/shell/shell_stock_entries.dart';
+import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/features/sessions/domain/studio_pages.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:flutter/material.dart';
@@ -22,6 +26,9 @@ import '../../helpers/menu_groups.dart';
 import '../../helpers/pump_app.dart';
 
 final _everyFeature = WorkspaceFeature.values.toSet();
+
+/// The classes to book, a destination of the table (shell_destinations.dart).
+const _classes = ShellNav('classes', ShellBranch.messages, location: Routes.sessionBooking);
 final _everyRight = WorkspacePermission.values.toSet();
 
 /// The entry keys of the one-level menu, group by group, as it stood before
@@ -80,7 +87,8 @@ const _keysBefore = <String>{
   'drawer-setup-guide',
   'drawer-master-data',
   'drawer-availability',
-  // #4620 -- the studio group.
+  // #4620 -- the studio group; #4836 -- the classes to book are its page too.
+  'drawer-nav-classes',
   'drawer-session-roster',
   'drawer-session-timetable',
   'drawer-session-rooms',
@@ -116,6 +124,8 @@ Future<_Menu> _menu(
           accountMenu: false,
           permanent: desk,
           visibleBranches: const [],
+          // #4836 -- the member's classes row, which the studio lists too.
+          navs: const [_classes],
           tabTitles: const [],
           currentIndex: 0,
           onBranch: (_) {},
@@ -148,6 +158,9 @@ Future<_Menu> _menu(
               ...entries.accounting(),
               ...administration,
               ...reporting,
+              // #4836 -- where the studio shows, the classes to book are its page.
+              if (studioPagesShown(entries.features, entries.permissions))
+                ...entries.navTableEntries(),
             ])
               e.key,
           },

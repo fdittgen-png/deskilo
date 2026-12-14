@@ -15,6 +15,7 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/wizard_navigation.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/providers/sign_out.dart';
@@ -268,7 +269,7 @@ class _InvitationJoinPanelState extends ConsumerState<InvitationJoinPanel> {
             ),
             if (label != null)
               Padding(
-                padding: const EdgeInsets.only(left: 28),
+                padding: const EdgeInsets.only(left: KitMetrics.iconTextIndent),
                 child: Text(
                   l10n.invitationServerLabel(label),
                   style: theme.textTheme.bodySmall,

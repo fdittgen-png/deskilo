@@ -12,6 +12,7 @@ import '../data/money/demo_goods_delivery.dart';
 import '../data/money/demo_invoice_goods_catalogue.dart';
 import '../data/money/demo_settlement_reviews.dart';
 import '../demo_fixture.dart';
+import 'demo_late_deposits.dart';
 import 'demo_routing_features.dart';
 import 'demo_space_stock_kit.dart';
 
@@ -59,6 +60,8 @@ List<Override> demoMoneyPortOverrides(
     money,
     (ref) => ref.read(currentWorkspaceProvider).value?.timezone,
   ),
+  // #3637 -- the deposits paid after their hold ended
+  lateDepositPortProvider.overrideWith((ref) => DemoLateDeposits.of(money(ref))),
   expenseRepositoryProvider.overrideWith((ref) => money(ref).expenses),
   dunningRepositoryProvider.overrideWith((ref) => money(ref).dunning),
   billingRulesRepositoryProvider.overrideWith((ref) => money(ref).billing),

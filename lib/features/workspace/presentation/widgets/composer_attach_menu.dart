@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/kit/choice_menu.dart';
 import '../../domain/member_note_refs.dart';
 import 'note_record_open.dart';
 
@@ -35,25 +36,22 @@ class ComposerAttachMenu extends StatelessWidget {
   final VoidCallback onMention;
   final ValueChanged<NoteRecordKind> onRecord;
 
-  PopupMenuItem<Object> _item(
+  MenuChoice<Object> _item(
     String key,
     Object value,
     IconData icon,
     String label,
-  ) => PopupMenuItem(
+  ) => MenuChoice(
     key: ValueKey(key),
     value: value,
-    child: ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: Icon(icon),
-      title: Text(label),
-    ),
+    leading: Icon(icon),
+    label: label,
   );
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return PopupMenuButton<Object>(
+    return ChoiceMenuButton<Object>(
       key: const ValueKey('composer-attach'),
       tooltip: l10n.composerAttach,
       icon: const Icon(Icons.add_circle_outline),
@@ -65,7 +63,7 @@ class ComposerAttachMenu extends StatelessWidget {
         final NoteRecordKind kind => onRecord(kind),
         _ => null,
       },
-      itemBuilder: (context) => [
+      choices: () => [
         _item(
           'member-note-ref-reservation',
           _Attach.reservation,

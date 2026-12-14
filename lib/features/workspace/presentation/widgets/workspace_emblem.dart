@@ -17,6 +17,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../providers/workspace_providers.dart';
 
 class WorkspaceEmblem extends ConsumerWidget {
@@ -35,7 +36,7 @@ class WorkspaceEmblem extends ConsumerWidget {
         : ref.watch(workspaceEmblemOfProvider(workspaceId!)).value;
     if (bytes == null || bytes.isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: 6),
+      padding: const EdgeInsets.only(top: KitMetrics.chipInset),
       child: Image.memory(
         bytes,
         height: height,

@@ -438,14 +438,14 @@ You are in a space and want to reach a screen. Everything is in one menu, and a 
 **Good to know**
 
 - Destinations come and go with the features the owner switched on and with your role. A plain member sees none of the administration groups.
-- The menu and the bar open with your main activities, in the order your role works in: a member starts with **Reserve**, then the **Calendar** and the classes; the staff start with the **Calendar**, then **Reserve**, the classes and the till; the owners start with the overview. Where the menu also shows **Classes and appointments**, the classes to book read **Book a class**. With **Main activity first** switched on, the business chooses which one comes first for its staff and for its members in the settings.
+- The menu and the bar open with your main activities, in the order your role works in: a member starts with **Reserve**, then the **Calendar** and the classes; the staff start with the **Calendar**, then **Reserve**, the classes and the till; the owners start with the overview. Where the menu also shows **Classes and appointments**, the classes to book read **Book a class**: the page has that name and is the group's first page, so its path reads **Classes and appointments › Book a class**. With **Main activity first** switched on, the business chooses which one comes first for its staff and for its members in the settings.
 - When your space has Events switched on, **Events** at the top right (the tray icon with a count) collects what happened and what awaits your decision; when the Calendar holds the alerts, use its **Alerts** view. **Scan a space code** and **Edit workspace** appear on the Reserve screen when you may use them.
 - On a wide window, the menu stays open as a sidebar. A narrow window or enlarged text uses the ☰ menu.
 - In the apps for phones and computers, [Navigation style](help:user.profile.settings.navigation) in Settings lets you choose the classic bottom bar with the round **Reserve** button. Swipe that bar down for a full-screen view; swipe up, or long-press the **Reserve** button, to bring it back. A browser always uses the menu.
 
 ![](assets/help/images/user-start-navigation--header.en.bb6f8a2ed.jpg)
 
-![](assets/help/images/user-start-navigation--sidebar.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--sidebar.en.b5d6c3db6.jpg)
 
 **See also:** [Navigation style](help:user.profile.settings.navigation) · [Me: your home and your spaces](help:user.me.home)
 
@@ -4747,6 +4747,10 @@ When the business gives appointments (a massage, a private class), you book one 
 **Good to know**
 
 - The free times come from the practitioner's hours, less what is already booked, with the time the service keeps free before and after it. The business sets those times and the step between two free times in its settings (Appointments: step between free times, time kept free before, time kept free after); a service can set its own on its sheet, under **Appointment times**.
+- Where a service asks a deposit (a share of its price, set by the business or on the service's sheet under **Appointment times**), booking holds the time and issues the deposit invoice. The time is held for the business's hold time (30 minutes unless it sets another), and it ends before the free cancellation does. Pay the invoice from your finances: **Pay** on the confirmation opens them. Paid in full in time, the appointment is confirmed.
+- Unpaid when the hold ends, the time is free again and the deposit invoice is cancelled by a credit note: you owe nothing. Money that still arrives stays your credit with the business, which notes whether it was refunded or is kept as credit; the appointment does not come back.
+- A deposit is asked only where the business's country invoices one (France and the United Kingdom today); elsewhere a service that asks one cannot be booked, and its sheet says why. A time too close to the end of its free cancellation is not held for a deposit, and you hold at most as many unpaid deposits as the business allows (Appointments: unpaid deposits a person may hold, one unless it sets another).
+- For the business: a deposit paid after its hold ended is listed at the top of **Payments to match**, where whoever manages the billing marks it **Refunded** or **Kept as credit**.
 - When a room is also a place members book (an office, a desk), a time is offered in it only while nobody has booked that place, the level it is on or a seat inside it, for that time. Another free room of the same kind still offers the time.
 - **Anyone** gives the time to the first practitioner who has it, in a fixed order. Only practitioners who agreed to be shown are named.
 - If someone else booked the same time a moment before you, you are told and offered the **Next free times**: tap one to pick it.

@@ -16,6 +16,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
@@ -178,7 +179,7 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
                 ),
                 if (everyone.isEmpty)
                   Padding(
-                    padding: const EdgeInsets.only(top: 48),
+                    padding: const EdgeInsets.only(top: KitMetrics.emptyStateTop),
                     child: EmptyState(
                       icon: Icons.people_outline,
                       title: l10n.directoryEmpty,

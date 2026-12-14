@@ -575,15 +575,10 @@
       "lib/features/money/presentation/till_gates.dart": 1
     },
     "rawInsets": {
-      "lib/app/shell/shell_swipe_coach_mark.dart": 1,
 
-      "lib/features/auth/presentation/widgets/badge_sign_in_sheet.dart": 1,
 
-      "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
 
-      "lib/features/calendar/presentation/widgets/calendar_feed.dart": 1,
 
-      "lib/features/calendar/presentation/widgets/day_timeline_axis.dart": 1,
 
       "lib/features/directory/presentation/directory_map.dart": 2,
 
@@ -593,112 +588,65 @@
 
       "lib/features/directory/presentation/messenger/reaction_strip.dart": 1,
 
-      "lib/features/events/presentation/screens/events_screen.dart": 1,
-
-      "lib/features/events/presentation/widgets/validation_policy_card.dart": 1,
-
-      "lib/features/events/presentation/widgets/validation_trail.dart": 2,
-
-
-      "lib/features/me/presentation/public_profile_tile.dart": 1,
-
-      "lib/features/members/presentation/screens/directory_screen.dart": 1,
-
-      "lib/features/members/presentation/widgets/directory_chips.dart": 1,
-
-      "lib/features/members/presentation/widgets/directory_member_row.dart": 2,
-
-      "lib/features/members/presentation/widgets/member_contact_card.dart": 2,
-
-      "lib/features/members/presentation/widgets/member_header_cards.dart": 1,
-
-      "lib/features/members/presentation/widgets/member_money_card.dart": 3,
-
-
-      "lib/features/money/presentation/screens/invoices_screen.dart": 1,
-
-      "lib/features/money/presentation/screens/money_online_payment.dart": 1,
-
-      "lib/features/money/presentation/widgets/account_card.dart": 1,
-
-      "lib/features/money/presentation/widgets/bill_view_cards.dart": 1,
-
-      "lib/features/money/presentation/widgets/billing_editor_sections.dart": 1,
-
-      "lib/features/money/presentation/widgets/dev_label.dart": 1,
-
-      "lib/features/money/presentation/widgets/finance_document_views.dart": 1,
-
-      "lib/features/money/presentation/widgets/invoice_detail_sections.dart": 2,
-
-      "lib/features/money/presentation/widgets/invoice_preview_body.dart": 2,
-
-      "lib/features/money/presentation/widgets/invoice_process_sheet.dart": 2,
-
-      "lib/features/money/presentation/widgets/report_layout_preview.dart": 2,
-
-      "lib/features/money/presentation/widgets/report_markup_guide.dart": 1,
-
-      "lib/features/money/presentation/widgets/report_preview.dart": 2,
-
-      "lib/features/money/presentation/widgets/report_template_toolbar.dart": 3,
-
-      "lib/features/money/presentation/widgets/report_visual_editor.dart": 6,
-
-      "lib/features/money/presentation/widgets/report_visual_editor_actions.dart": 3,
-
-      "lib/features/money/presentation/widgets/usage_face.dart": 2,
-
-      "lib/features/reservations/presentation/widgets/booking_controls.dart": 1,
-
-      "lib/features/reservations/presentation/widgets/month_grid.dart": 1,
-
-      "lib/features/reservations/presentation/widgets/place_feedback_bar.dart": 1,
-
-      "lib/features/reservations/presentation/widgets/seat_legend.dart": 1,
-
-      "lib/features/reservations/presentation/widgets/seat_list_view.dart": 1,
-
-      "lib/features/reservations/presentation/widgets/space_act_form.dart": 1,
-
-      "lib/features/reservations/presentation/widgets/week_grid_cells.dart": 1,
 
 
 
-      "lib/features/task_recorder/presentation/guide_host/guide_bubble.dart": 1,
 
-      "lib/features/workspace/presentation/widgets/conversation_day_separator.dart": 1,
+      "lib/features/me/presentation/public_profile_tile.dart": 1
 
-      "lib/features/workspace/presentation/widgets/feature_maturity_badge.dart": 1,
 
-      "lib/features/workspace/presentation/widgets/feature_tile.dart": 5,
 
-      "lib/features/workspace/presentation/widgets/invitation_join_panel.dart": 1,
 
-      "lib/features/workspace/presentation/widgets/member_note_body.dart": 1,
 
-      "lib/features/workspace/presentation/widgets/ref_picker_filters_panel.dart": 1,
 
-      "lib/features/workspace/presentation/widgets/setup_week_strip.dart": 1,
 
-      "lib/features/workspace/presentation/widgets/workspace_avatar.dart": 1,
 
-      "lib/features/workspace/presentation/widgets/workspace_emblem.dart": 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     },
     "rawGap": {
-      "lib/app/boot_splash.dart": 1,
 
-      "lib/app/shell/shell_bottom_bar.dart": 1,
 
       "lib/app/shell/shell_swipe_coach_mark.dart": 2,
 
-      "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
 
       "lib/features/calendar/presentation/widgets/day_timeline_cells.dart": 1,
 
       "lib/features/directory/presentation/directory_carousel.dart": 1,
 
-      "lib/features/editor/presentation/widgets/editor_toolbar.dart": 1,
 
       "lib/features/me/presentation/me_home_tab.dart": 1,
 
@@ -1087,7 +1035,7 @@
     {"id":"lib/features/workspace/presentation/widgets/question_editor_sheet.dart#_QuestionEditorSheetState.build(BuildContext context)","cog":21,"cyc":20,"len":167,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/ref_picker_filter.dart#applyRefFilter(List<T> all,RefFilter filter,{String? ignoreFacet})","cog":32,"cyc":23,"len":53,"params":3},
     {"id":"lib/features/workspace/presentation/widgets/ref_picker_sheet.dart#refCandidate({required String id,required String label,String? detail,required IconData icon,String extraKeywords,Map<String, RefFacetValue> facets,int? amountCents,DateTime? at})","cog":0,"cyc":2,"len":20,"params":8},
-    {"id":"lib/features/workspace/presentation/widgets/ref_picker_sheet.dart#_RefPickerSheetState.build(BuildContext context)","cog":38,"cyc":23,"len":196,"params":1},
+    {"id":"lib/features/workspace/presentation/widgets/ref_picker_sheet.dart#_RefPickerSheetState.build(BuildContext context)","cog":38,"cyc":23,"len":195,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/save_template_sheet.dart#_SaveTemplateSheetState.build(BuildContext context)","cog":38,"cyc":22,"len":143,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/template_apply_sheet.dart#_TemplateApplySheetState.build(BuildContext context)","cog":51,"cyc":19,"len":111,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/workspace_fields_section.dart#_WorkspaceFieldsSectionState._control(WorkspaceField field,FieldProblem? problem,AppLocalizations l10n,ThemeData theme)","cog":31,"cyc":26,"len":127,"params":4},
