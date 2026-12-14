@@ -28281,6 +28281,8 @@
   "tillDayAmountLine": "{label} : {amount}",
   "tillDayByRate": "Ventes par taux de taxe",
   "tillDayByTender": "Encaissements par moyen de paiement",
+  "tillDayClosedWithUnsent": "Clôturée quand même par un responsable : {count, plural, one{{count} vente} other{{count} ventes}}, {amount} en espèces, attendaient encore sur un appareil et ne sont pas dans l'espèce attendue.",
+  "tillDayClosedWithUnsentUnknown": "Clôturée quand même par un responsable : l'appareil ne pouvait pas lire ses ventes hors ligne, l'espèce attendue peut donc en manquer.",
   "tillDayCorrections": "Corrections : {amount}",
   "tillDayDepositsReturned": "Consignes reprises : {amount}",
   "tillDayDifferences": "Écart total des tiroirs : {amount}",

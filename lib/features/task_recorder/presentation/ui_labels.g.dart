@@ -3090,6 +3090,7 @@ Map<String, _Getter> _part5() => {
   'tillCategoriesAdd': (l) => l.tillCategoriesAdd,
   'tillCategoriesSaved': (l) => l.tillCategoriesSaved,
   'tillCategoryAll': (l) => l.tillCategoryAll,
+  'tillDayClosedWithUnsentUnknown': (l) => l.tillDayClosedWithUnsentUnknown,
   'tillDiscountApproveNotAllowed': (l) => l.tillDiscountApproveNotAllowed,
   'tillDiscountApprovePin': (l) => l.tillDiscountApprovePin,
   'tillDrawerClosedSame': (l) => l.tillDrawerClosedSame,

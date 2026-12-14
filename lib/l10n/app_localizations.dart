@@ -78513,6 +78513,18 @@ abstract class AppLocalizations {
   /// **'Takings by tender'**
   String get tillDayByTender;
 
+  /// #4961 the day report: a session a manager closed while a device held offline sales of it not sent; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Closed anyway by a manager: {count, plural, one{1 sale} other{{count} sales}}, {amount} in cash, were still waiting on a device and are not in the expected cash.'**
+  String tillDayClosedWithUnsent(int count, String amount);
+
+  /// #4961 the day report: a session a manager closed while the device could not read its offline sales
+  ///
+  /// In en, this message translates to:
+  /// **'Closed anyway by a manager: the device could not read its offline sales, so cash sold offline may be missing from the expected cash.'**
+  String get tillDayClosedWithUnsentUnknown;
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:

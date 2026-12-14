@@ -49743,6 +49743,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillDayByTender => 'Einnahmen nach Zahlungsart';
 
   @override
+  String tillDayClosedWithUnsent(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Verkäufe',
+      one: '1 Verkauf',
+    );
+    return 'Von einer Leitung trotzdem geschlossen: $_temp0, $amount in bar, warteten noch auf einem Gerät und fehlen im erwarteten Bargeldbestand.';
+  }
+
+  @override
+  String get tillDayClosedWithUnsentUnknown =>
+      'Von einer Leitung trotzdem geschlossen: Das Gerät konnte seine Offline-Verkäufe nicht lesen, daher kann offline verkauftes Bargeld im erwarteten Bestand fehlen.';
+
+  @override
   String tillDayCorrections(String amount) {
     return 'Korrekturen: $amount';
   }

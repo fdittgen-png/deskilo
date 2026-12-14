@@ -198,5 +198,7 @@
   "tillDrawerUnsentStill": "Toutes les ventes ne sont pas passées : le reste demeure sur cet appareil.",
   "tillDrawerCloseAnyway": "Clôturer quand même : les ventes restent sur cet appareil pour un responsable",
   "tillDrawerUnsentFirst": "Envoyez d'abord les ventes de cet appareil ; seul un responsable clôture tant qu'elles attendent.",
-  "tillDrawerUnsentExplains": "De l'écart, {amount} sont des espèces vendues sur cet appareil et pas encore envoyées."
+  "tillDrawerUnsentExplains": "De l'écart, {amount} sont des espèces vendues sur cet appareil et pas encore envoyées.",
+  "tillDayClosedWithUnsent": "Clôturée quand même par un responsable : {count, plural, one{{count} vente} other{{count} ventes}}, {amount} en espèces, attendaient encore sur un appareil et ne sont pas dans l'espèce attendue.",
+  "tillDayClosedWithUnsentUnknown": "Clôturée quand même par un responsable : l'appareil ne pouvait pas lire ses ventes hors ligne, l'espèce attendue peut donc en manquer."
 }

@@ -151,6 +151,11 @@ class SupabaseTillDrawer implements TillDrawerPort {
         'p_denominations': count.denominations?.toJson(),
         'p_difference_reason': count.differenceReason,
         'p_banked_minor': count.bankedMinor,
+        if (count.unsent case final unsent?) ...{
+          'p_closed_with_unsent': true,
+          'p_unsent_count': unsent.count,
+          'p_unsent_minor': unsent.minor,
+        },
       }));
 
   @override

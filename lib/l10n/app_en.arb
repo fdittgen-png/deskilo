@@ -63902,6 +63902,22 @@
   "@tillDayByTender": {
     "description": "#4367 till sessions: the cash drawer"
   },
+  "tillDayClosedWithUnsent": "Closed anyway by a manager: {count, plural, one{1 sale} other{{count} sales}}, {amount} in cash, were still waiting on a device and are not in the expected cash.",
+  "@tillDayClosedWithUnsent": {
+    "description": "#4961 the day report: a session a manager closed while a device held offline sales of it not sent; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillDayClosedWithUnsentUnknown": "Closed anyway by a manager: the device could not read its offline sales, so cash sold offline may be missing from the expected cash.",
+  "@tillDayClosedWithUnsentUnknown": {
+    "description": "#4961 the day report: a session a manager closed while the device could not read its offline sales"
+  },
   "tillDayCorrections": "Corrections: {amount}",
   "@tillDayCorrections": {
     "description": "#4367 till sessions: the cash drawer",
