@@ -38,6 +38,7 @@ class FeatureCapabilityList extends StatelessWidget {
     this.schema,
     this.shrinkWrap = false,
     this.roomyTargets = false,
+    this.surfaceHeadings = true,
   });
 
   /// The rows that survived the screen's filter, in registry order.
@@ -71,6 +72,10 @@ class FeatureCapabilityList extends StatelessWidget {
   /// The rows' More / Less controls get the full 48 dp target.
   final bool roomyTargets;
 
+  /// #5061 -- the heading of each surface over its rows. Off on a page whose own section names the features (the Stock
+  /// settings): the stock's features sit on the Money surface, and its heading there read as the page's own.
+  final bool surfaceHeadings;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -101,7 +106,7 @@ class FeatureCapabilityList extends StatelessWidget {
         for (final surface in FeatureSurface.values) ...[
           // A heading over nothing is worse than no heading: while
           // filtering, a surface that matched nothing is simply absent.
-          if (rows.any((e) => e.surface == surface))
+          if (surfaceHeadings && rows.any((e) => e.surface == surface))
             FeatureSurfaceHeading(surface: surface),
           for (final entry in rows)
             if (entry.surface == surface) _tile(l10n, entry),

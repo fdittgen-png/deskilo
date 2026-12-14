@@ -1290,7 +1290,7 @@ Decide, per ogni tipo di atto, se una persona deve prima confermarlo e chi.
 
 **Da sapere**
 
-- Una regola copre atti come pagamenti, spese, servizi, mezze giornate extra, eliminazioni di prenotazioni, prenotazioni, cambi di ruolo, nuovi membri, fatture, rimborsi e modifiche di abbonamento.
+- Una regola copre atti come pagamenti, spese, servizi, mezze giornate extra, eliminazioni di prenotazioni, prenotazioni, check-in in ritardo a un corso, cambi di ruolo, nuovi membri, fatture, rimborsi e modifiche di abbonamento.
 - Ogni decisione è un evento: chi ha deciso, quando e su che cosa. Nulla viene convalidato in silenzio.
 - Il banner in alto vale per ogni regola: **Nessuno convalida il proprio**.
 - Serve il permesso di configurare le regole di convalida; i proprietari ce l'hanno sempre.
@@ -4767,6 +4767,7 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 - Il personale registra da 30 minuti prima dell'inizio per impostazione predefinita (impostazione **Lezioni: apertura delle presenze (minuti prima)**); una persona si registra dall'app da 15 minuti prima fino alla fine (**Lezioni: registrazione autonoma (minuti prima)**, 0 la disattiva), mai su un posto che il personale ha segnato come assente.
 - Accanto all'ora di arrivo, l'elenco dice come è stata registrata la persona quando non è stato il personale: **Registrato dall'app** per chi si è registrato da sé, **Registrato all'ingresso** per un badge al tablet dell'ingresso.
 - Le presenze si chiudono 30 minuti dopo la fine per impostazione predefinita (impostazione **Lezioni: chiusura delle presenze (minuti dopo)**): dopo non si registra né si segna più nessuno, e chi non è venuto conta allora come assente secondo la regola delle assenze dell'attività.
+- Dopo la chiusura, una persona segnata come assente che invece era presente può ancora contare: tocchi **Segnala un check-in in ritardo** sulla sua riga. È una richiesta che decidono i validatori (regola di validazione **Check-in in ritardo a un corso**); la riga resta **Non è venuto** finché non viene accettata. Accettata, la persona conta come registrata e ciò che il suo posto ha consumato torna una volta; rifiutata, nulla cambia. Un posto viene esaminato una sola volta, e non c'è un termine per chiederlo.
 - La parola per le persone segue il tipo di attività (partecipanti, oppure clienti per uno studio o un salone) e può essere rinominata in **Terminologia**.
 
 ### Registri della privacy
@@ -4832,7 +4833,7 @@ Un terminale di cassa è il piccolo schermo al banco che incassa. Lo si collega 
 - Solo il titolare dell'attività ottiene un codice, approva un terminale o lo rimuove. Chi può aprire le impostazioni vede l'elenco.
 - **Rimuovere** termina il collegamento di un terminale con l'attività. Per usarlo di nuovo, lo colleghi con un nuovo codice.
 - Digitare il codice accanto al QR (dove non c'è fotocamera) mostra di quale terminale si tratta; per collegarlo, scansioni il suo codice QR. Un terminale il cui codice QR non viene accettato per il collegamento ha bisogno prima del nuovo firmware.
-- Un terminale senza Wi-Fi (per ora l'Elecrow CrowPanel Advance 10.1) raggiunge l'attività tramite un computer. Lo colleghi a un computer con DesKilo aperto e, su quel computer, tocchi **Collega tramite questo computer** in **Terminali su questo computer**; poi lo colleghi con il suo codice QR come ogni terminale, finché quel computer resta acceso.
+- Un terminale senza Wi-Fi (per ora l'Elecrow CrowPanel Advance 10.1) raggiunge l'attività tramite il dispositivo a cui è collegato. Lo colleghi a un computer, telefono o tablet con DesKilo aperto e, su quel dispositivo, tocchi **Collega tramite questo dispositivo** in **Terminali su questo dispositivo**; poi lo colleghi con il suo codice QR come ogni terminale, finché quel computer resta acceso.
 - Un codice presentato troppe volte da un terminale sbagliato si esaurisce (5 volte per impostazione predefinita). Entrambi i numeri sono nelle impostazioni dell'attività: **Codice di collegamento di un dispositivo: minuti** e **Codice di collegamento di un dispositivo: tentativi**.
 - Un terminale vende solo per un cassiere che lo ha autorizzato dal proprio accesso. **Cassiere di un dispositivo: minuti** (30 per impostazione predefinita) stabilisce quanto dura un'autorizzazione, mai più dell'accesso del cassiere; uscire la termina.
 - **Vendere su un terminale di cassa.** In **Casse e cassetti**, **Terminali di cassa** elenca i terminali collegati per chi può vendere. Un terminale che **Chiede un cassiere** propone **Vendere su questo terminale a mio nome**: da quel momento vende a Suo nome fino all'ora indicata (**Lei vende su di esso fino alle** …). **Terminare** lo ferma; il terminale conserva il carrello e chiede di nuovo un cassiere. In **Dispositivi**, ogni terminale indica chi vende su di esso e fino a quando, e il proprietario può **Terminare**.
@@ -4854,7 +4855,7 @@ Un terminale nuovo, o uno da far ripartire da zero, si installa dal computer a c
 
 **Passaggi**
 
-1. Colleghi il terminale a questo computer con un cavo USB che trasmette dati. Compare sotto **Terminali su questo computer** in [Dispositivi](app:/settings/devices).
+1. Colleghi il terminale a questo dispositivo con un cavo USB che trasmette dati. Compare sotto **Terminali su questo dispositivo** in [Dispositivi](app:/settings/devices).
 2. Tocchi **Installa su un terminale** accanto alla sua porta.
 3. Tocchi **Scegli i file del pacchetto** e scelga install.json e le immagini che nomina, come le impacchetta la compilazione del firmware per il suo terminale.
 4. Verifichi il **Modello di terminale**, come stampato sul terminale. Scelga il suo **Uso** e la **Lingua del suo schermo**.
@@ -9558,7 +9559,7 @@ Vuole scegliere, atto per atto, se una seconda persona debba essere d’accordo.
 | Gruppo | Ambiti, in parole semplici | Durante l’attesa |
 |---|---|---|
 | **Denaro** | Un pagamento, una spesa, un servizio, una fattura abbinata al suo pagamento, una fattura emessa o annullata, un rimborso, uno stralcio, un accordo sul prezzo, una spesa condivisa, una spesa programmata, una modifica delle condizioni di pagamento, una partenza anticipata, un rilevamento di utilizzo rimosso | L’importo non conta sull’estratto conto di nessuno. |
-| **Prenotazioni** | Le **Mezze giornate extra** richieste da un membro, le **Prenotazioni di spazi interi**, una prenotazione fatta per un membro da un amministratore, una **Eliminazione prenotazione** | Il posto resta com’era. |
+| **Prenotazioni** | Le **Mezze giornate extra** richieste da un membro, le **Prenotazioni di spazi interi**, una prenotazione fatta per un membro da un amministratore, una **Eliminazione prenotazione**, un **Check-in in ritardo a un corso** dopo la chiusura delle presenze | Il posto resta com’era. |
 | **Persone e ruoli** | **Nuovo membro**, un cambio di ruolo, un cambio di stato, una modifica dell’abbonamento, una modifica della matrice dei permessi | La persona conserva l’accesso che ha adesso. |
 
 Ogni ambito parte con **Eredita la predefinita**: una convalida da parte di un qualsiasi amministratore o proprietario. **Regola predefinita** è la regola che tutte le altre ereditano. Un ambito che apre e salva diventa **Personalizzata**.

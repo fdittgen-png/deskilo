@@ -10771,7 +10771,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get devicePairingUsbHost =>
-      'Ce terminal n\'a pas de Wi-Fi : il joint votre entreprise par un ordinateur. Branchez-le sur un ordinateur où DesKilo est ouvert et, sur cet ordinateur, touchez Connecter par cet ordinateur sous Terminaux sur cet ordinateur dans Appareils. Reliez-le ensuite ici comme tout terminal.';
+      'Ce terminal n\'a pas de Wi-Fi : il joint votre entreprise par l\'appareil auquel il est branché. Branchez-le sur un ordinateur, un téléphone ou une tablette où DesKilo est ouvert et, sur cet appareil, touchez Connecter par cet appareil sous Terminaux sur cet appareil dans Appareils. Reliez-le ensuite ici comme tout terminal.';
 
   @override
   String get devicePairingWithdraw => 'Retirer le code';
@@ -10791,11 +10791,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String devicesUsbBoard(String id, String firmware) {
-    return 'Terminal $id, micrologiciel $firmware : connecté par cet ordinateur';
+    return 'Terminal $id, micrologiciel $firmware : connecté par cet appareil';
   }
 
   @override
-  String get devicesUsbConnect => 'Connecter par cet ordinateur';
+  String get devicesUsbConnect => 'Connecter par cet appareil';
 
   @override
   String get devicesUsbFailed =>
@@ -10803,21 +10803,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get devicesUsbHint =>
-      'Un terminal sans Wi-Fi joint votre entreprise par l\'ordinateur auquel il est branché, tant que cette application y reste ouverte.';
+      'Un terminal sans Wi-Fi joint votre entreprise par l\'ordinateur, le téléphone ou la tablette auquel il est branché, tant que cette application y reste ouverte.';
 
   @override
   String get devicesUsbNone =>
-      'Aucun terminal n\'est branché sur cet ordinateur.';
+      'Aucun terminal n\'est branché sur cet appareil.';
+
+  @override
+  String get devicesUsbOutdated =>
+      'Ce terminal répond sans la liaison USB : son micrologiciel est plus ancien que la liaison. Mettez à jour le micrologiciel du terminal, puis connectez-le à nouveau.';
+
+  @override
+  String get devicesUsbRefused =>
+      'Cet appareil n\'a pas été autorisé à utiliser ce port USB. Connectez-vous à nouveau et autorisez-le quand Android le demande.';
 
   @override
   String get devicesUsbStop => 'Arrêter';
 
   @override
-  String get devicesUsbTitle => 'Terminaux sur cet ordinateur';
+  String get devicesUsbTitle => 'Terminaux sur cet appareil';
 
   @override
   String get devicesUsbWaiting =>
-      'Connecté par cet ordinateur. En attente que le terminal dise lequel il est.';
+      'Connecté par cet appareil. En attente que le terminal dise lequel il est.';
 
   @override
   String get diagnosticsErrorsTab => 'Erreurs';
@@ -13176,6 +13184,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une séance que vous avez réservée est annulée';
 
   @override
+  String eventSessionLateCheckInLine(String actor, String service) {
+    return '$actor signale un pointage tardif à $service';
+  }
+
+  @override
   String get eventSessionMoved =>
       'Une séance que vous avez réservée a été déplacée : votre place reste la vôtre';
 
@@ -13361,6 +13374,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eventTypeSessionCalledOff => 'Séance annulée';
+
+  @override
+  String get eventTypeSessionLateCheckIn => 'Pointage tardif à un cours';
 
   @override
   String get eventTypeSessionMoved => 'Séance déplacée';
@@ -35261,6 +35277,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La salle est déjà prise à ce moment-là.';
 
   @override
+  String get refusalSessionRoomTooSmall =>
+      'La salle accueille moins de personnes que les places du cours.';
+
+  @override
   String get refusalSessionRosterBadgeUnknown => 'Ce badge n\'est pas reconnu.';
 
   @override
@@ -35280,6 +35300,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette personne n\'a pas de place réservée dans cette séance.';
 
   @override
+  String get refusalSessionRosterNotClosed =>
+      'Les présences de ce cours sont encore ouvertes : pointez plutôt la personne.';
+
+  @override
   String get refusalSessionRosterNotFromMe =>
       'Le pointage depuis l\'app n\'est pas ouvert pour cette séance.';
 
@@ -35288,8 +35312,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette place n\'est pas réservée : personne ne peut s\'y pointer.';
 
   @override
+  String get refusalSessionRosterNotNoShow =>
+      'Seule une personne marquée absente peut être signalée comme arrivée en retard.';
+
+  @override
   String get refusalSessionRosterRefused =>
       'La liste d\'appel l\'a refusé. Rien n\'a été modifié.';
+
+  @override
+  String get refusalSessionRosterReviewed =>
+      'Ce pointage tardif a déjà été examiné.';
 
   @override
   String get refusalSessionRosterSpan =>
@@ -38929,6 +38961,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionHoursEndNotAfterStart => 'La fin vient après le début.';
 
   @override
+  String get sessionHoursEndOfDay => 'minuit';
+
+  @override
   String get sessionHoursExceptionAdd => 'Ajouter une exception';
 
   @override
@@ -38959,6 +38994,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String sessionHoursTo(String time) {
     return 'À $time';
   }
+
+  @override
+  String get sessionHoursUntilEndOfDay => 'Jusqu\'à la fin de la journée';
 
   @override
   String get sessionHoursWeekday => 'Jour';
@@ -39528,6 +39566,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cela n\'a pas fonctionné. Rien n\'a été modifié.';
 
   @override
+  String sessionRosterLateSent(String person) {
+    return 'Envoyé pour validation : le pointage tardif de $person. Rien ne change tant qu\'il n\'est pas accepté.';
+  }
+
+  @override
   String get sessionRosterLost =>
       'La réponse n\'est pas arrivée. Renvoyer est sans risque : personne n\'est pointé deux fois.';
 
@@ -39554,6 +39597,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionRosterPreviousDay => 'Jour précédent';
+
+  @override
+  String get sessionRosterReportLate => 'Signaler un pointage tardif';
 
   @override
   String get sessionRosterSendAgain => 'Renvoyer';
@@ -39647,6 +39693,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionTimetableCapacity => 'Nombre de places';
 
   @override
+  String sessionTimetableCapacityAboveRoom(int capacity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: 'La salle accueille $capacity personnes',
+      one: 'La salle accueille $capacity personne',
+    );
+    return '$_temp0 : pas plus de places que cela.';
+  }
+
+  @override
   String sessionTimetableCapacityRange(String max) {
     return 'Places de 1 à $max.';
   }
@@ -39705,6 +39762,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get sessionTimetableNoClasses =>
       'Aucune prestation n\'est encore proposée en cours collectif : choisissez-le dans sa fiche.';
+
+  @override
+  String get sessionTimetableNoPractitionerGives =>
+      'Aucun intervenant ne donne encore ce cours : ajoutez-le d\'abord aux prestations d\'un intervenant.';
+
+  @override
+  String sessionTimetableOutsideHours(String name) {
+    return 'Cet horaire est en dehors des heures hebdomadaires de $name.';
+  }
 
   @override
   String sessionTimetablePlaces(int count) {
@@ -39796,6 +39862,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'De $min à $max semaines.';
   }
+
+  @override
+  String get settingChoiceStockRepeatedScanAddOne => 'Ajouter un de plus';
+
+  @override
+  String get settingChoiceStockRepeatedScanAskQuantity =>
+      'Demander la quantité';
 
   @override
   String get settingCouldNotSave => 'Le réglage n\'a pas pu être enregistré';
@@ -50025,6 +50098,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tillDayByTender => 'Encaissements par moyen de paiement';
+
+  @override
+  String tillDayClosedWithUnsent(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ventes',
+      one: '$count vente',
+    );
+    return 'Clôturée quand même par un responsable : $_temp0, $amount en espèces, attendaient encore sur un appareil et ne sont pas dans l\'espèce attendue.';
+  }
+
+  @override
+  String get tillDayClosedWithUnsentUnknown =>
+      'Clôturée quand même par un responsable : l\'appareil ne pouvait pas lire ses ventes hors ligne, l\'espèce attendue peut donc en manquer.';
 
   @override
   String tillDayCorrections(String amount) {

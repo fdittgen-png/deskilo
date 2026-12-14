@@ -203,7 +203,7 @@ class StockItemView extends ConsumerWidget {
       null => l10n.stockRegistryNoHome,
     };
     String onHand(StockRegistryRow r) => l10n.stockRegistryOnHand(
-      l10n.stockQuantityWithUnit(format.quantity(r.onHand), r.unit),
+      l10n.stockQuantityWithUnit(format.shownQuantity(r.onHand), r.unit),
     );
     return StockItemSection(
       key: const ValueKey('stock-item-section-stock'),

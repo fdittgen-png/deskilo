@@ -219,7 +219,8 @@ class SessionRoster {
   );
 }
 
-/// The answer of a check-in or an attendance mark. [replayed] when the same request was answered before.
+/// The answer of a check-in or an attendance mark. [replayed] when the same request was answered before; [pending] when
+/// a late check-in was sent for review (the place stays as it is until validators decide).
 @immutable
 class RosterAnswer {
   const RosterAnswer({
@@ -227,6 +228,7 @@ class RosterAnswer {
     required this.state,
     this.checkedInAt,
     this.replayed = false,
+    this.pending = false,
   });
 
   factory RosterAnswer.fromJson(Object? json) {
@@ -236,6 +238,7 @@ class RosterAnswer {
       state: RosterPlaceState.of(r.stringOrNull('state')),
       checkedInAt: r.dateTimeOrNull('checked_in_at'),
       replayed: r.boolOr('replayed', fallback: false),
+      pending: r.boolOr('pending', fallback: false),
     );
   }
 
@@ -243,6 +246,7 @@ class RosterAnswer {
   final RosterPlaceState state;
   final DateTime? checkedInAt;
   final bool replayed;
+  final bool pending;
 }
 
 /// Where rosters are read and attendance is written: the server, or the Demo.
@@ -271,5 +275,13 @@ abstract interface class SessionRosterPort {
     required String requestId,
     required String bookingId,
     required bool came,
+  });
+
+  /// Asks that [bookingId], left as not come by a closed attendance, counts as attended (`session_late_check_in_v1`,
+  /// 1178): a request validators decide; the answer is [RosterAnswer.pending].
+  Future<RosterAnswer> reportLateCheckIn(
+    String workspaceId, {
+    required String requestId,
+    required String bookingId,
   });
 }

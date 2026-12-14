@@ -276,7 +276,9 @@ void main() {
     // restores the same lockfile-keyed pub cache: 14.
     // 2026-12-09 #4746: "money a-m and reservations" reached its 30-minute limit three times in a day;
     // reservations is its own shard and restores the same lockfile-keyed pub cache: 15.
-    expect(seen, 15, reason: 'cache steps counted on 2026-11-02: pub x7, '
+    // 2026-12-14: lint-preview (the whole test/lint and test/i18n on a branch in CI, by dispatch, so a lane does not
+    // hold the shared local test lock) restores the same lockfile-keyed pub cache: 16.
+    expect(seen, 16, reason: 'cache steps counted on 2026-11-02: pub x7, '
         'pods, avd — a new one is a deliberate decision, bump with a reason');
   });
 }

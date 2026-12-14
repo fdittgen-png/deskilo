@@ -164,6 +164,36 @@ void main() {
     expect(q.waitingIn(_session).count, 1);
   });
 
+  testWidgets('a manager\'s close anyway is on the record: the day report names the 1 sale and its 10 still on the device', (tester) async {
+    final x = await seed();
+    await open(tester, x, manager: true);
+    await count(tester, '70');
+    await _tap(tester, 'drawer-close-anyway');
+    await _tap(tester, 'drawer-close-submit');
+    final day = await x.drawer.closeDay('ws-1', requestId: 'day', businessDate: '2026-12-12');
+    final s = day.sessions.single;
+    expect((s.closedWithUnsent, s.unsentCount, s.unsentMinor), (true, 1, 1000));
+  });
+
+  testWidgets('a manager closing on a device that cannot read its offline sales records that it did not know', (tester) async {
+    final x = await seed();
+    x.store.readFails = true;
+    await open(tester, x, manager: true);
+    await count(tester, '70');
+    await _tap(tester, 'drawer-close-anyway');
+    await _tap(tester, 'drawer-close-submit');
+    expect(_key('drawer-closed-counts'), findsOneWidget);
+    final s = (await x.drawer.closeDay('ws-1', requestId: 'day', businessDate: '2026-12-12')).sessions.single;
+    expect((s.closedWithUnsent, s.unsentCount, s.unsentMinor), (true, null, null));
+  });
+
+  test('a close after the sales were sent carries no exception', () async {
+    final x = await seed();
+    await x.drawer.closeSession('ws-1', requestId: 'c', sessionId: _session, count: const DrawerCount(countedMinor: 7000, bankedMinor: 0));
+    final s = (await x.drawer.closeDay('ws-1', requestId: 'day', businessDate: '2026-12-12')).sessions.single;
+    expect((s.closedWithUnsent, s.unsentCount, s.unsentMinor), (false, null, null));
+  });
+
   testWidgets('a device whose offline state cannot be read says it does not know, and a cashier does not close', (tester) async {
     final x = await seed();
     x.store.readFails = true;

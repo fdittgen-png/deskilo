@@ -171,7 +171,7 @@ Decide, per ogni tipo di atto, se una persona deve prima confermarlo e chi.
 
 **Da sapere**
 
-- Una regola copre atti come pagamenti, spese, servizi, mezze giornate extra, eliminazioni di prenotazioni, prenotazioni, cambi di ruolo, nuovi membri, fatture, rimborsi e modifiche di abbonamento.
+- Una regola copre atti come pagamenti, spese, servizi, mezze giornate extra, eliminazioni di prenotazioni, prenotazioni, check-in in ritardo a un corso, cambi di ruolo, nuovi membri, fatture, rimborsi e modifiche di abbonamento.
 - Ogni decisione è un evento: chi ha deciso, quando e su che cosa. Nulla viene convalidato in silenzio.
 - Il banner in alto vale per ogni regola: **Nessuno convalida il proprio**.
 - Serve il permesso di configurare le regole di convalida; i proprietari ce l'hanno sempre.

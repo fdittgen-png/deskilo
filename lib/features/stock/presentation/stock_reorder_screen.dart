@@ -185,8 +185,8 @@ class _LowList extends ConsumerWidget {
               subtitle: Text(
                 l10n.stockReorderLowRow(
                   r.siteCode,
-                  l10n.stockQuantityWithUnit(appFormatOf(context).quantity(r.onHand), r.unit),
-                  l10n.stockQuantityWithUnit(appFormatOf(context).quantity(r.reorderPoint), r.unit),
+                  l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(r.onHand), r.unit),
+                  l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(r.reorderPoint), r.unit),
                 ),
               ),
             ),
@@ -231,7 +231,7 @@ class _ToOrder extends ConsumerWidget {
                 contentPadding: EdgeInsets.zero,
                 title: Text(g.itemName),
                 subtitle: Text(
-                  l10n.stockReorderGapRow(g.siteCode, l10n.stockQuantityWithUnit(appFormatOf(context).quantity(g.quantity), g.unit)),
+                  l10n.stockReorderGapRow(g.siteCode, l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(g.quantity), g.unit)),
                 ),
               ),
           ],
@@ -298,8 +298,8 @@ class _PointsList extends ConsumerWidget {
   final void Function(StockReorderPoint point)? onEdit;
 
   String _rule(BuildContext context, AppLocalizations l10n, StockReorderPoint p, String unit) {
-    if (p.targetQuantity != null) return l10n.stockReorderRuleTarget(l10n.stockQuantityWithUnit(appFormatOf(context).quantity(p.targetQuantity!), unit));
-    if (p.reorderQuantity != null) return l10n.stockReorderRuleQuantity(l10n.stockQuantityWithUnit(appFormatOf(context).quantity(p.reorderQuantity!), unit));
+    if (p.targetQuantity != null) return l10n.stockReorderRuleTarget(l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(p.targetQuantity!), unit));
+    if (p.reorderQuantity != null) return l10n.stockReorderRuleQuantity(l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(p.reorderQuantity!), unit));
     return l10n.stockReorderRuleNone;
   }
 
@@ -332,7 +332,7 @@ class _PointsList extends ConsumerWidget {
                     [
                       l10n.stockReorderPointRow(
                         site == null ? p.siteId : stockAddress(site, separator),
-                        l10n.stockQuantityWithUnit(appFormatOf(context).quantity(p.reorderPoint), unit),
+                        l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(p.reorderPoint), unit),
                         _rule(context, l10n, p, unit),
                       ),
                       if (!p.active) l10n.stockReorderPointInactive,
@@ -409,7 +409,7 @@ class _GroupCardState extends ConsumerState<_GroupCard> {
               Text(
                 l10n.stockReorderGroupLine(
                   line.itemName,
-                  l10n.stockQuantityWithUnit(appFormatOf(context).quantity(line.quantity), line.unit),
+                  l10n.stockQuantityWithUnit(appFormatOf(context).shownQuantity(line.quantity), line.unit),
                   line.siteCode,
                 ),
                 key: ValueKey('stock-order-line-${line.pointId}'),

@@ -29,6 +29,14 @@ import 'day_report_view.dart' show dayTenderName;
 String dayRateLine(AppLocalizations l10n, AppFormat fmt, String Function(int) m, DayRate r) =>
     l10n.tillDayRateLine(fmt.ratePercent(r.percentValue), m(r.netMinor), m(r.taxMinor), m(r.grossMinor));
 
+/// #4961 -- what the report says of [s] when a manager closed it while a device held offline sales of it not sent; null otherwise.
+String? dayUnsentLine(AppLocalizations l10n, String Function(int) m, DaySession s) => !s.closedWithUnsent
+    ? null
+    : switch ((s.unsentCount, s.unsentMinor)) {
+        (final int count, final int minor) => l10n.tillDayClosedWithUnsent(count, m(minor)),
+        _ => l10n.tillDayClosedWithUnsentUnknown,
+      };
+
 /// What the day report [report] prints, in [currency].
 @visibleForTesting
 ReceiptPrint dayReportPrint({required AppLocalizations l10n, required AppFormat fmt, required String business, required DayReport report, required String currency}) {
@@ -41,7 +49,10 @@ ReceiptPrint dayReportPrint({required AppLocalizations l10n, required AppFormat 
     issuedAt: l10n.tillDayReportDate(fmt.isoDay(report.businessDate)),
     lines: [
       said(l10n.tillDaySessions),
-      for (final s in report.sessions) said(l10n.tillDaySessionLine(s.till, m(s.expectedMinor), m(s.countedMinor), m(s.differenceMinor))),
+      for (final s in report.sessions) ...[
+        said(l10n.tillDaySessionLine(s.till, m(s.expectedMinor), m(s.countedMinor), m(s.differenceMinor))),
+        if (dayUnsentLine(l10n, m, s) case final unsent?) said(unsent),
+      ],
       said(l10n.tillDayDifferences(m(report.differencesMinor))),
       if (report.firstReceipt.isNotEmpty) said(l10n.tillDayReceiptRange(report.firstReceipt, report.lastReceipt)),
       if (report.salesByRate.isNotEmpty) said(l10n.tillDayByRate),

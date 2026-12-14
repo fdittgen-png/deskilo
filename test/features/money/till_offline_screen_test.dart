@@ -77,6 +77,9 @@ Future<void> _tap(WidgetTester tester, String key) async {
   await _settle(tester);
 }
 
+/// #4958 -- how many times the till read the stock of its keys.
+var _stockReads = 0;
+
 Future<DemoTill> _open(WidgetTester tester, Size size, {FaultyOfflineStore? store, TillOfflinePort? offlinePort, String? decider = 'manager-1'}) async {
   final drawer = DemoTillDrawer();
   await drawer.openSession('ws-1', requestId: 'o', tillId: 'demo-till-front', floatMinor: 1000);
@@ -90,6 +93,11 @@ Future<DemoTill> _open(WidgetTester tester, Size size, {FaultyOfflineStore? stor
     size: size,
     overrides: [
       ...standardTestOverrides(),
+      // #4958 -- how many times the keys read the stock
+      tillStockProvider.overrideWith((ref, workspaceId) async {
+        _stockReads++;
+        return const {};
+      }),
       stockQueriesProvider.overrideWithValue(DemoStockQueries(ledger)),
       servicesProvider.overrideWith((ref) async => [const ServiceItem(id: 'demo-item-milk', workspaceId: 'ws-1', name: 'Milk', priceCents: 210, active: true)]),
       tillPortProvider.overrideWithValue(till),
@@ -173,7 +181,9 @@ void main() {
           await _tap(tester, 'till-next');
         }
         till.connected = true;
+        final before = _stockReads;
         await _tap(tester, 'till-offline-send');
+        expect(_stockReads, greaterThan(before), reason: '#4958: the sales sent took their goods, the keys read the stock again');
         expect(find.text(_en.tillOfflineReportAccepted(1)), findsOneWidget);
         expect(find.text(_en.tillOfflineReportRefused(2, _en.tillOfflineReasonPrice)), findsOneWidget);
         expect(find.text(_en.tillOfflineReportRefused(3, _en.tillOfflineReasonCash)), findsOneWidget);

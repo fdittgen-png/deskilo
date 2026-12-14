@@ -198,5 +198,7 @@
   "tillDrawerUnsentStill": "Nicht jeder Verkauf ging durch: Der Rest bleibt auf diesem Gerät.",
   "tillDrawerCloseAnyway": "Trotzdem schließen: Die Verkäufe bleiben für eine Leitung auf diesem Gerät",
   "tillDrawerUnsentFirst": "Senden Sie zuerst die Verkäufe auf diesem Gerät; solange sie warten, schließt nur eine Leitung.",
-  "tillDrawerUnsentExplains": "Von der Differenz sind {amount} Bargeld, das auf diesem Gerät verkauft und noch nicht gesendet wurde."
+  "tillDrawerUnsentExplains": "Von der Differenz sind {amount} Bargeld, das auf diesem Gerät verkauft und noch nicht gesendet wurde.",
+  "tillDayClosedWithUnsent": "Von einer Leitung trotzdem geschlossen: {count, plural, one{1 Verkauf} other{{count} Verkäufe}}, {amount} in bar, warteten noch auf einem Gerät und fehlen im erwarteten Bargeldbestand.",
+  "tillDayClosedWithUnsentUnknown": "Von einer Leitung trotzdem geschlossen: Das Gerät konnte seine Offline-Verkäufe nicht lesen, daher kann offline verkauftes Bargeld im erwarteten Bestand fehlen."
 }

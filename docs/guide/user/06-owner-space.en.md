@@ -884,6 +884,7 @@ The people booked into a class, who came and who did not: check them in as they 
 - Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens (minutes before)**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in (minutes before)**, 0 turns it off), never over a place staff marked as not come.
 - Beside the time a person came, the roster says how when it was not staff: **Checked in from the app** for a person who checked themselves in, **Checked in at the door** for a badge at the door tablet.
 - The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
+- After the close, a person marked as not come who did come can still count: tap **Report a late check-in** on their row. It is a request the validators decide (validation rule **Late check-in to a class**); the row stays **Did not come** until it is accepted. Accepted, the person counts as checked in and what their place used comes back once; refused, nothing changes. A place is reviewed once, and there is no time limit for asking.
 - The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
@@ -952,7 +953,7 @@ A till board is the small screen at the counter that takes payments. You connect
 - Only the business's owner gets a code, approves a board or removes one. Whoever may open the settings sees the list.
 - **Remove** ends a board's connection to the business. To use it again, connect it with a new code.
 - Typing the code beside the QR (where there is no camera) shows which board it is; to connect it, scan its QR code. A board whose QR code is not accepted for connecting needs the new firmware first.
-- A board without Wi-Fi (the Elecrow CrowPanel Advance 10.1 for now) reaches the business through a computer. Plug it into a computer where DesKilo is open and, there, press **Connect through this computer** under **Boards on this computer**; then connect it with its QR code as any board, while that computer stays on.
+- A board without Wi-Fi (the Elecrow CrowPanel Advance 10.1 for now) reaches the business through the device it is plugged into. Plug it into a computer, phone or tablet where DesKilo is open and, there, press **Connect through this device** under **Boards on this device**; then connect it with its QR code as any board, while that computer stays on.
 - A code a wrong board presents too often is used up (5 times by default). Both numbers are in the business settings: **Board connection code: minutes** and **Board connection code: attempts**.
 - A board sells only for a cashier who authorized it, in their own sign-in. **Board cashier: minutes** (30 by default) is how long one authorization lasts, never longer than the cashier's sign-in; signing out ends it.
 - **Sell on a till board.** In **Tills and drawers**, **Till boards** lists the connected boards for whoever may sell. A board that **Asks for a cashier** offers **Sell on this board as me**: from then on it sells in your name, until the time shown (**You sell on it until** …). **End** stops it; the board keeps its basket and asks for a cashier again. In **Devices**, each board says who sells on it and until when, and the owner can **End** it.
@@ -975,7 +976,7 @@ A new board, or one to start again, is installed from the computer it is plugged
 
 **Steps**
 
-1. Plug the board into this computer with a USB cable that carries data. It appears under **Boards on this computer** in [Devices](app:/settings/devices).
+1. Plug the board into this device with a USB cable that carries data. It appears under **Boards on this device** in [Devices](app:/settings/devices).
 2. Tap **Install on a board** beside its port.
 3. Tap **Choose the package files** and pick install.json and the images it names, as the firmware build packages them for your board.
 4. Check the **Board model**, as printed on the board. Choose its **Use** and the **Language of its screen**.

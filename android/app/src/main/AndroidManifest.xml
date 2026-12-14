@@ -57,6 +57,12 @@
         android:name="android.hardware.nfc"
         android:required="false"
         tools:replace="android:required" />
+    <!-- #4906: a board on the USB port of a phone or tablet. Optional
+         hardware: a device without USB host still installs, and the app
+         lists no board port there. -->
+    <uses-feature
+        android:name="android.hardware.usb.host"
+        android:required="false" />
     <application
         android:allowBackup="false"
         android:label="DesKilo"
@@ -92,6 +98,14 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="deskilo"/>
             </intent-filter>
+            <!-- #4906: a board plugged in offers to open the app, which then
+                 lists its port; the person still allows each port. -->
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/device_filter" />
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
