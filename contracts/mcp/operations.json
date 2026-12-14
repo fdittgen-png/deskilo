@@ -744,6 +744,18 @@
   "waiting_position": {
    "class": "operational",
    "purpose": "a session, a booking of it or a pass: its reference, times, places, state or count (#3641)"
+  },
+  "held_until": {
+   "class": "operational",
+   "purpose": "an appointment held while its deposit is paid: until when (#3637)"
+  },
+  "next": {
+   "class": "operational",
+   "purpose": "the next free times of an appointment refused as taken (#3637)"
+  },
+  "services": {
+   "class": "operational",
+   "purpose": "the appointment services of a business, named when one asked is not (#3637)"
   }
  },
  "operations": [
@@ -4482,6 +4494,88 @@
     "es": "Ver sus bonos y abonos",
     "it": "Vedere i suoi carnet e abbonamenti"
    }
+  },
+  {
+   "id": "book_appointment",
+   "dispatch": true,
+   "handler": true,
+   "title": "Book an appointment",
+   "description": "Books an appointment for the person: a service booked as an appointment, at one of its free times, with a practitioner or anyone. The same rules as in the app apply. A time no longer free is refused with reason taken and the next free times in next; a service_id that is not an appointment service is refused with reason not_bookable and the appointment services in services. Where the service asks a deposit, the time is held while the person pays its invoice in the DesKilo app: state held with held_until.",
+   "rpc": null,
+   "authority": {
+    "kind": "self"
+   },
+   "features": [
+    "mcpAccess",
+    "sessionAppointments"
+   ],
+   "scope": "own",
+   "mutation": "write",
+   "idempotency": "request_id",
+   "confirmation": "none",
+   "input": {
+    "request_id": {
+     "type": "uuid",
+     "required": true,
+     "param": "p_client_request_id",
+     "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+     "examples": [
+      "6b1d3f0e-0000-4000-8000-000000000001"
+     ]
+    },
+    "workspace_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000a1"
+     ]
+    },
+    "service_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The appointment service to book. A service_id that is not one is refused with the services that are.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000d1"
+     ]
+    },
+    "practitioner_id": {
+     "type": "uuid",
+     "required": false,
+     "description": "Who gives it; leave it out for anyone.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000d2"
+     ]
+    },
+    "starts_at": {
+     "type": "datetime",
+     "required": true,
+     "description": "The free time to book, ISO 8601 with an explicit offset.",
+     "examples": [
+      "2026-10-05T10:00:00+02:00"
+     ]
+    }
+   },
+   "output": [
+    "booking_id",
+    "state",
+    "held_until",
+    "starts_at",
+    "ends_at",
+    "cancel_deadline",
+    "replayed",
+    "next",
+    "services"
+   ],
+   "label": {
+    "key": "mcpOpBookAppointment",
+    "en": "Book an appointment for you",
+    "fr": "Prendre un rendez-vous pour vous",
+    "de": "Einen Termin f\u00fcr Sie buchen",
+    "es": "Pedir una cita para usted",
+    "it": "Prenotare un appuntamento per lei"
+   },
+   "destructive": false
   }
  ],
  "native_rpcs": [

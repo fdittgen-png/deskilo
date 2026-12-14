@@ -3006,6 +3006,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
       note: 'How many appointments with an unpaid deposit one person may hold at a time; another is refused until one is paid or its hold ends.',
     ),
   ),
+  (
+    since: 'appointment_kept_deposit',
+    row: (
+      key: 'sessions.kept_deposit_treatment',
+      type: 'enum',
+      defaultValue: '',
+      min: null,
+      max: null,
+      unit: '',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: ['', 'kept_invoiced', 'indemnity', 'returned'],
+      source: 'appointment kept deposit (#3637)',
+      note: 'How a paid deposit is treated when the appointment is cancelled after its free cancellation or the person does not come: kept as invoiced, credited with a cancellation indemnity outside the scope of VAT, or returned by a credit note. Empty means the owner has not chosen yet: the deposit is then returned.',
+    ),
+  ),
 ];
 
 /// #4514 -- a setting a later migration removed: its row stays above for the block of the migration that created it,

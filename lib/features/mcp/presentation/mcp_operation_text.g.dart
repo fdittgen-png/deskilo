@@ -105,5 +105,7 @@ String mcpOperationLabel(AppLocalizations l10n, String op) =>
         l10n.mcpOpMySessionBookings,
       McpOperationId.listMySessionHoldings =>
         l10n.mcpOpMySessionHoldings,
+      McpOperationId.bookAppointment =>
+        l10n.mcpOpBookAppointment,
       null => op,
     };

@@ -55,6 +55,7 @@ enum McpOperationId {
   cancelSessionBooking('cancel_session_booking'),
   listMySessionBookings('list_my_session_bookings'),
   listMySessionHoldings('list_my_session_holdings'),
+  bookAppointment('book_appointment'),
   ;
 
   const McpOperationId(this.id);

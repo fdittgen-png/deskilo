@@ -676,4 +676,4 @@ grant execute on function public.session_deposit_reconcile_v1(uuid, uuid, text, 
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1183);
+select public.set_deskilo_schema_version(1184);

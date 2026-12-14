@@ -46,5 +46,6 @@
   "mcpOpBookSession": "Reservar una clase o una cita para usted",
   "mcpOpCancelSessionBooking": "Cancelar su reserva de una clase o una cita",
   "mcpOpMySessionBookings": "Ver sus reservas de clases y citas",
-  "mcpOpMySessionHoldings": "Ver sus bonos y abonos"
+  "mcpOpMySessionHoldings": "Ver sus bonos y abonos",
+  "mcpOpBookAppointment": "Pedir una cita para usted"
 }
