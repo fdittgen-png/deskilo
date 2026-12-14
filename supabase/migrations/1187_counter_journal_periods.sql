@@ -411,7 +411,7 @@ $patch$;
 update public.counter_country_operations s
    set adapter = i.adapter, outcome = i.outcome, reason = i.reason, confirmed = false,
        evidence = case when i.outcome = 'supported'
-                       then 'pgTAP 778 (a till payment of an invoice is journalled as a payment, outside the sales totals)'
+                       then 'pgTAP 786 (a till payment of an invoice is journalled as a payment, outside the sales totals)'
                        else i.evidence end
   from public.counter_country_operations i
  where s.country_code = 'FR' and s.operation = 'settle_invoice'
