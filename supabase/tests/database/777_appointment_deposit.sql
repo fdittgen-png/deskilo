@@ -76,7 +76,7 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
    '34120', '4 avenue de Castelnau, 34120 Pézenas'),
   (pg_temp.u(102), 'Studio Anzahlung', 'DE', 'EUR', 'Europe/Paris', pg_temp.u(1),
    '{"invoicing": true, "standaloneInvoicing": true, "invoiceCreditNotes": true, "services": true, "sessions": true, "sessionAppointments": true}',
-   '{"member": ["makeReservations"]}', 'not_subject', null, null, 'Hauptstraße 1', 'Leipzig', '04109', 'Hauptstraße 1, 04109 Leipzig');
+   '{"member": ["makeReservations"]}', 'not_subject', '', '', 'Hauptstraße 1', 'Leipzig', '04109', 'Hauptstraße 1, 04109 Leipzig');
 delete from public.validation_policies where workspace_id in (pg_temp.u(101), pg_temp.u(102));
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),
