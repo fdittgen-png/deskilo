@@ -26,7 +26,6 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_more_menu.dart';
@@ -307,27 +306,22 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
       bottomNavigationBar: recordBottomBar(context, actions),
       body: id == null || read == null
           ? const SizedBox.shrink()
-          : Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
-                child: AsyncReadBody(
-                  value: read,
-                  refusal: (error) => error is QuoteRefusal
-                      ? quoteRefusalText(l10n, error)
-                      : null,
-                  retryKey: const ValueKey('quote-retry'),
-                  onRetry: () => ref.invalidate(
-                    customerQuoteProvider((workspaceId: id, quoteId: widget.quoteId)),
-                  ),
-                  data: (quote) => _Content(
-                    quote: quote,
-                    workspaceId: id,
-                    canIssue: canIssue,
-                    said: _said,
-                  ),
-                ),
-              ),
+          : AsyncReadBody(
+            value: read,
+            refusal: (error) => error is QuoteRefusal
+                ? quoteRefusalText(l10n, error)
+                : null,
+            retryKey: const ValueKey('quote-retry'),
+            onRetry: () => ref.invalidate(
+              customerQuoteProvider((workspaceId: id, quoteId: widget.quoteId)),
             ),
+            data: (quote) => _Content(
+              quote: quote,
+              workspaceId: id,
+              canIssue: canIssue,
+              said: _said,
+            ),
+          ),
     );
   }
 }

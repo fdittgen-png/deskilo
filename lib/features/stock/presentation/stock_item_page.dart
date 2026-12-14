@@ -15,7 +15,6 @@ import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/list_detail_route.dart';
-import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
@@ -77,15 +76,10 @@ class StockItemPage extends ConsumerWidget {
               ),
         ],
       ),
-      // a record reads in the reading column, beside its list or as its own page
+      // a record takes the room it is given: its pane beside the list, or its route's measure as a page of its own
       body: workspaceId == null
           ? const LoadingView()
-          : Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
-                child: _ItemBody(workspaceId: workspaceId, itemId: itemId),
-              ),
-            ),
+          : _ItemBody(workspaceId: workspaceId, itemId: itemId),
     );
   }
 

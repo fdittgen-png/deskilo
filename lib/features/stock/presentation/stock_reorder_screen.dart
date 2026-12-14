@@ -33,10 +33,6 @@ import 'stock_reorder_point_sheet.dart';
 import 'stock_sheet_opener.dart';
 
 abstract final class _ReorderMetrics {
-  // content-fit: two columns of rows a person reads as lines (a name, then a sentence); wider, the rows
-  // would be spread across a large screen with nothing between their ends
-  static const double maxWidth = 1280;
-
   /// What asks for something takes the larger share beside the reorder points.
   static const int asksFlex = 3;
   static const int pointsFlex = 2;
@@ -71,49 +67,44 @@ class StockReorderScreen extends ConsumerWidget {
           return SingleChildScrollView(
             key: const ValueKey('stock-reorder-scroll'),
             padding: const EdgeInsets.all(AppSpacing.md),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: _ReorderMetrics.maxWidth),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l10n.stockReorderIntro, style: Theme.of(context).textTheme.bodyMedium),
+                const SizedBox(height: AppSpacing.md),
+                Flex(
+                  direction: beside ? Axis.horizontal : Axis.vertical,
+                  crossAxisAlignment: beside ? CrossAxisAlignment.start : CrossAxisAlignment.stretch,
                   children: [
-                    Text(l10n.stockReorderIntro, style: Theme.of(context).textTheme.bodyMedium),
-                    const SizedBox(height: AppSpacing.md),
-                    Flex(
-                      direction: beside ? Axis.horizontal : Axis.vertical,
-                      crossAxisAlignment: beside ? CrossAxisAlignment.start : CrossAxisAlignment.stretch,
-                      children: [
-                        Flexible(
-                          flex: beside ? _ReorderMetrics.asksFlex : 0,
-                          fit: beside ? FlexFit.tight : FlexFit.loose,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              _Panel(
-                                keyName: 'stock-reorder-panel-low',
-                                title: l10n.stockReorderLowTitle,
-                                child: _LowList(workspaceId: workspaceId),
-                              ),
-                              const SizedBox(height: AppSpacing.md),
-                              _Panel(
-                                keyName: 'stock-reorder-panel-order',
-                                title: l10n.stockReorderToOrderTitle,
-                                child: _ToOrder(workspaceId: workspaceId),
-                              ),
-                            ],
+                    Flexible(
+                      flex: beside ? _ReorderMetrics.asksFlex : 0,
+                      fit: beside ? FlexFit.tight : FlexFit.loose,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _Panel(
+                            keyName: 'stock-reorder-panel-low',
+                            title: l10n.stockReorderLowTitle,
+                            child: _LowList(workspaceId: workspaceId),
                           ),
-                        ),
-                        const SizedBox(width: AppSpacing.md, height: AppSpacing.md),
-                        Flexible(
-                          flex: beside ? _ReorderMetrics.pointsFlex : 0,
-                          fit: beside ? FlexFit.tight : FlexFit.loose,
-                          child: _PointsPanel(workspaceId: workspaceId),
-                        ),
-                      ],
+                          const SizedBox(height: AppSpacing.md),
+                          _Panel(
+                            keyName: 'stock-reorder-panel-order',
+                            title: l10n.stockReorderToOrderTitle,
+                            child: _ToOrder(workspaceId: workspaceId),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.md, height: AppSpacing.md),
+                    Flexible(
+                      flex: beside ? _ReorderMetrics.pointsFlex : 0,
+                      fit: beside ? FlexFit.tight : FlexFit.loose,
+                      child: _PointsPanel(workspaceId: workspaceId),
                     ),
                   ],
                 ),
-              ),
+              ],
             ),
           );
         },

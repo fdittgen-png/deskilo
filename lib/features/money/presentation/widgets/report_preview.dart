@@ -138,6 +138,7 @@ Future<void> showReportQuickPreview(
         final l10n = context.l10n;
         return Dialog(
           child: ConstrainedBox(
+            // content-fit: a dialog holding the document's pages drawn at a size their text is read at
             constraints: const BoxConstraints(maxWidth: 640),
             child: Column(
               mainAxisSize: MainAxisSize.min,

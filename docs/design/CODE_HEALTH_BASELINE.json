@@ -845,15 +845,7 @@
 
       "lib/features/me/presentation/me_home_tab.dart": 1,
 
-      "lib/features/members/presentation/screens/managed_profile_screen.dart": 1,
-
-      "lib/features/members/presentation/screens/member_page.dart": 1,
-
-      "lib/features/money/presentation/screens/my_payment_terms_screen.dart": 1,
-
       "lib/features/money/presentation/till_drawer/day_report_view.dart": 1,
-
-      "lib/features/money/presentation/till_gates.dart": 1,
 
       "lib/features/money/presentation/widgets/report_layout_preview_dialog.dart": 1,
 
