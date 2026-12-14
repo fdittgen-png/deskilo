@@ -64,6 +64,18 @@ language sql stable as $f$
   select format('select public.book_appointment_once(%L, %L, %L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(p_req),
                 pg_temp.u(p_service), p_practitioner, pg_temp.at(p_hh), pg_temp.u(p_member))
 $f$;
+-- as person n: books, then describes the session the answer names (read after the booking, in its own statement)
+create function pg_temp.booked(n int, p_sql text) returns text language plpgsql volatile as $f$
+declare v text; d text;
+begin
+  v := pg_temp.run_as(n, p_sql);
+  if v not like '{%' then return v; end if;
+  select format('%s %s', p.display_name, coalesce(r.name, 'no room')) into d
+    from public.sessions s join public.session_practitioners p on p.id = s.practitioner_id
+    left join public.session_rooms r on r.id = s.room_id
+   where s.id = (v::jsonb ->> 'session_id')::uuid;
+  return d;
+end $f$;
 create function pg_temp.f(p text, k text) returns text language sql immutable as $f$
   select case when p like '{%' then p::jsonb ->> k else p end
 $f$;
@@ -125,10 +137,7 @@ select is(pg_temp.run_as(3, pg_temp.book_sql(902, 301, pg_temp.u(501), '09:00', 
           'Clara asking for the same free time is refused');
 select is(pg_temp.next_of(3, pg_temp.book_sql(903, 301, pg_temp.u(501), '09:00', 203)), '10:30',
           'and is told the next free time');
-select is((select format('%s %s', p.display_name, r.name) from public.sessions s
-             join public.session_practitioners p on p.id = s.practitioner_id join public.session_rooms r on r.id = s.room_id
-            where s.id = (pg_temp.f(pg_temp.run_as(3, pg_temp.book_sql(904, 301, null, '09:00', 203)), 'session_id'))::uuid),
-          'Eva Cabin 2', 'with anyone, the 9:00 goes to the next practitioner in the order, in the room still free');
+select is(pg_temp.booked(3, pg_temp.book_sql(904, 301, null, '09:00', 203)), 'Eva Cabin 2', 'with anyone, the 9:00 goes to the next practitioner in the order, in the room still free');
 select is(pg_temp.run_as(4, pg_temp.book_sql(905, 301, null, '09:00', 204)), 'ERR DKO08 taken',
           'a third person finds nobody free at 9:00');
 select is(pg_temp.times(2, 301, null), '10:30,11:00', 'anyone''s free times: one per start');
@@ -144,9 +153,7 @@ select throws_ok(format($q$insert into public.sessions (workspace_id, service_id
                         pg_temp.u(101), pg_temp.u(301), pg_temp.u(502), pg_temp.u(401), pg_temp.at('10:15'), pg_temp.at('10:45')),
                  'DKO02', null, 'an appointment whose buffer before overlaps another is refused where it is written');
 
-select is((select coalesce(s.room_id::text, 'no room') from public.sessions s
-            where s.id = (pg_temp.f(pg_temp.run_as(4, pg_temp.book_sql(906, 302, pg_temp.u(501), '10:15', 204)), 'session_id'))::uuid),
-          'no room', 'an online service books with no room');
+select is(pg_temp.booked(4, pg_temp.book_sql(906, 302, pg_temp.u(501), '10:15', 204)), 'Ana no room', 'an online service books with no room');
 select is(pg_temp.run_as(4, pg_temp.book_sql(907, 301, pg_temp.u(501), '10:40', 204)), 'ERR DKO08 taken',
           'a time off the step is not a free time');
 
