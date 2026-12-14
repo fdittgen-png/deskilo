@@ -335,6 +335,7 @@ declare
   v_comm jsonb;
   v_outages jsonb;
   v_tills jsonb := '[]'::jsonb;
+  v_details boolean;
 begin
   if auth.uid() is null or public.mcp_is_delegated()
      or not (public.has_permission(p_workspace_id, 'issueInvoices') or public.has_permission(p_workspace_id, 'viewFinances')) then
@@ -388,6 +389,14 @@ begin
   if p_till_id is not null and exists (select 1 from jsonb_array_elements(v_outages) x where (x ->> 'blocked')::boolean) then
     v_ready := false;
   end if;
+  -- the details (evidence references, the exemption's basis, an outage's reason) are for the owner and who manages the
+  -- sites; a cashier reads the state, the dates and the missing kinds only
+  v_details := public.is_owner_of(p_workspace_id) or public.has_permission(p_workspace_id, 'manageSites');
+  if not v_details then
+    v_comm := v_comm - 'evidence' - 'exemption_basis';
+    select coalesce(jsonb_agg(x.e - 'reason' order by x.n), '[]'::jsonb) into v_outages
+      from jsonb_array_elements(v_outages) with ordinality x(e, n);
+  end if;
   -- named no till: each active till with what it still misses of its own
   if p_till_id is null then
     select coalesce(jsonb_agg(jsonb_build_object('till_id', t.id, 'name', t.name, 'state', c.s ->> 'state',
@@ -399,7 +408,7 @@ begin
      where t.workspace_id = p_workspace_id and t.active;
   end if;
   return jsonb_build_object('country', v_country, 'fiscal_obligation', v_regime, 'ready', v_ready, 'operations', v_ops,
-    'commissioning', v_comm, 'outages', v_outages, 'tills', v_tills, 'owner', public.is_owner_of(p_workspace_id),
+    'commissioning', v_comm, 'outages', v_outages, 'tills', v_tills, 'owner', public.is_owner_of(p_workspace_id), 'details', v_details,
     'outage_cutoff_hours', (public.setting_value(p_workspace_id, 'counter.tse_outage_cutoff_hours') #>> '{}')::int);
 end;
 $fn$;

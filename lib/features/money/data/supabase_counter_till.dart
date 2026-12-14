@@ -20,9 +20,12 @@ const String counterReceiptsTable = 'counter_receipts';
 const String tseFunction = 'counter-tse-de';
 
 class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillStockPort, TillDiscountApprovalPort {
-  SupabaseCounterTill(this._client);
+  SupabaseCounterTill(this._client, {this.release});
 
   final SupabaseClient _client;
+
+  /// #4932 -- the release this app runs, which the commissioning of a release is checked against.
+  final Future<String> Function()? release;
 
   Future<Object?> _call(String fn, Map<String, Object?> params) async {
     try {
@@ -38,7 +41,11 @@ class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillS
   /// answered it: the outcome is the server's either way.
   @override
   Future<TillReadiness> readiness(String workspaceId) async {
-    final readiness = TillReadiness.fromJson(await _call('counter_readiness_v1', {'p_workspace_id': workspaceId}));
+    final running = await release?.call() ?? '';
+    final readiness = TillReadiness.fromJson(await _call('counter_readiness_v1', {
+      'p_workspace_id': workspaceId,
+      if (running.isNotEmpty) 'p_release': running,
+    }));
     if (readiness.operations.isEmpty) return readiness;
     final Map<String, String> evidence;
     try {
@@ -56,12 +63,7 @@ class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillS
       TraceLogger.instance.warn('money', 'the counter evidence was not read', error: e, stackTrace: stack);
       return readiness;
     }
-    return TillReadiness(
-      country: readiness.country,
-      fiscalObligation: readiness.fiscalObligation,
-      ready: readiness.ready,
-      operations: [for (final o in readiness.operations) o.withEvidence(evidence[o.operation] ?? '')],
-    );
+    return readiness.withOperations([for (final o in readiness.operations) o.withEvidence(evidence[o.operation] ?? '')]);
   }
 
   /// #4184 -- the frozen document of a finalized receipt, read through the versioned reader (a receipt of another

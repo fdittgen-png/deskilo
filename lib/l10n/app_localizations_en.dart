@@ -35022,6 +35022,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This supplier invoice number is already recorded for this supplier, even if that bill was cancelled or credited.';
 
   @override
+  String get refusalTillNotCommissioned =>
+      'This till is not commissioned here: record its evidence, or the owner grants an exemption.';
+
+  @override
+  String get refusalTillOutageCutoff =>
+      'The TSE has not answered since before the cutoff: new sales wait for it, or for the owner\'s decision to reopen selling.';
+
+  @override
   String get refusalVatRateVersioned =>
       'This rate is already on issued invoices, so its percentage stays as it is. Use “Change by law” to set the new value from a date. Nothing was saved.';
 
@@ -39562,6 +39570,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How long the code that connects a till board stays valid. A change applies to the next code, not to one already given.';
 
   @override
+  String get settingHintCounterTseOutageCutoffHours =>
+      'How long a till in Germany keeps selling while its TSE does not answer, counted from the start of the outage. After it, new sales wait for the TSE or for the owner\'s reasoned decision. 48 hours is a product default, not a legal threshold: have it confirmed by a tax adviser.';
+
+  @override
   String get settingHintDirectoryGeocoderUrl =>
       'The Photon-compatible service that places a published address on the discovery map: an https address on the public internet, without a user name, password, query or #. Leave it empty to use the address this app version was built with, else the public Photon service.';
 
@@ -40145,6 +40157,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelCounterTerminalPairMinutes =>
       'Board connection code: minutes';
+
+  @override
+  String get settingLabelCounterTseOutageCutoffHours =>
+      'TSE outage cutoff (hours)';
 
   @override
   String get settingLabelDirectoryGeocoderUrl => 'Address lookup service';
@@ -49343,6 +49359,74 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String tillCommissioningBasis(String basis) {
+    return 'Basis: $basis';
+  }
+
+  @override
+  String get tillCommissioningCommissioned =>
+      'Commissioned: the evidence this country asks for is recorded.';
+
+  @override
+  String tillCommissioningExempt(String date) {
+    return 'Exempt until $date';
+  }
+
+  @override
+  String tillCommissioningGap(String what, String why) {
+    return '$what: $why';
+  }
+
+  @override
+  String get tillCommissioningKind => 'Evidence';
+
+  @override
+  String get tillCommissioningKindMissing => 'Choose the evidence.';
+
+  @override
+  String tillCommissioningLapsed(String date) {
+    return 'The last exemption ran out on $date.';
+  }
+
+  @override
+  String get tillCommissioningNotCommissioned =>
+      'Not commissioned: the tills do not sell until the evidence below is recorded or the owner grants an exemption.';
+
+  @override
+  String get tillCommissioningNotRequired =>
+      'No commissioning evidence is required here.';
+
+  @override
+  String get tillCommissioningRecord => 'Record evidence';
+
+  @override
+  String get tillCommissioningReference => 'Reference';
+
+  @override
+  String get tillCommissioningReferenceMissing =>
+      'Enter the reference of the document.';
+
+  @override
+  String get tillCommissioningRelease => 'App release';
+
+  @override
+  String get tillCommissioningReleaseMissing =>
+      'Enter the app release this evidence covers.';
+
+  @override
+  String get tillCommissioningTill => 'Till';
+
+  @override
+  String get tillCommissioningTillMissing =>
+      'Choose the till this evidence is for.';
+
+  @override
+  String get tillCommissioningTitle => 'Commissioning';
+
+  @override
+  String get tillCommissioningValidUntil => 'Valid until (optional)';
+
+  @override
   String get tillConfirmSale => 'Confirm the sale';
 
   @override
@@ -50012,7 +50096,72 @@ class AppLocalizationsEn extends AppLocalizations {
       'The offline sales on this device cannot be read: cash sold offline may be missing from the expected cash.';
 
   @override
+  String get tillEvidenceClientRegistration =>
+      'Client registration of the till at the TSE provider';
+
+  @override
+  String get tillEvidenceInstallation => 'Installation id of the till';
+
+  @override
+  String get tillEvidenceOther => 'Evidence';
+
+  @override
+  String get tillEvidenceReleaseCertificate =>
+      'Certificate or attestation of the app release';
+
+  @override
+  String get tillEvidenceTseCertification => 'TSE certification';
+
+  @override
+  String get tillEvidenceTseClient => 'TSE client of the till';
+
+  @override
+  String get tillEvidenceTseConnection => 'TSE connection';
+
+  @override
+  String get tillExemptionBasis => 'Basis';
+
+  @override
+  String get tillExemptionBasisMissing => 'Say on what the exemption rests.';
+
+  @override
+  String get tillExemptionExpiry => 'Expires on';
+
+  @override
+  String get tillExemptionExpiryMissing => 'Choose a day still to come.';
+
+  @override
+  String get tillExemptionGrant => 'Grant an exemption';
+
+  @override
   String get tillFailed => 'The till could not do that. Try again.';
+
+  @override
+  String get tillGapExpired => 'expired';
+
+  @override
+  String get tillGapMissing => 'missing';
+
+  @override
+  String get tillGapReleaseChanged => 'recorded for another app release';
+
+  @override
+  String get tillGapSiteChanged => 'recorded for another site';
+
+  @override
+  String get tillGapTseClientMissing => 'not registered';
+
+  @override
+  String get tillGapTseDisconnected => 'not connected';
+
+  @override
+  String get tillGapTseReplaced => 'recorded for another TSS';
+
+  @override
+  String get tillGapTseTest => 'a test TSS, not the live one';
+
+  @override
+  String get tillGapUnknown => 'not accepted';
 
   @override
   String tillJournalArchiveBroken(int count) {
@@ -50444,6 +50593,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillNextCustomer => 'Next customer';
 
   @override
+  String get tillNotCommissioned => 'This till is not commissioned here yet.';
+
+  @override
   String get tillNotForCounter => 'This item is not for sale at the counter.';
 
   @override
@@ -50650,6 +50802,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillOpSignFiscal => 'signing a fiscal receipt';
+
+  @override
+  String tillOutageBlocked(String till, String since, String cutoff) {
+    return '$till: TSE out since $since; new sales are stopped since $cutoff.';
+  }
+
+  @override
+  String tillOutageOpen(String till, String since, String cutoff) {
+    return '$till: TSE out since $since; new sales stop at $cutoff.';
+  }
+
+  @override
+  String get tillOutageReopen => 'Reopen selling';
+
+  @override
+  String get tillOutageReopenReason => 'Reason';
+
+  @override
+  String get tillOutageReopenReasonMissing => 'Say why selling goes on.';
+
+  @override
+  String tillOutageReopened(String until) {
+    return 'Selling reopened by the owner until $until.';
+  }
 
   @override
   String get tillPayCash => 'Take cash';
@@ -51100,6 +51276,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tillTseNotConnected =>
       'Not connected: in Germany a sale is final once a TSE signs it.';
+
+  @override
+  String tillTseOutageSince(String time) {
+    return 'TSE outage since: $time';
+  }
 
   @override
   String get tillTseOwnerOnly => 'Only the owner connects the TSE.';

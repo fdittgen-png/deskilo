@@ -7,9 +7,11 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import 'counter_receipt_document.dart';
+import 'till_commissioning.dart';
 import 'till_line.dart';
 import 'till_sold.dart' show TillSold;
 
+export 'till_commissioning.dart';
 export 'till_discount_approval.dart';
 export 'till_line.dart';
 export 'till_lots.dart';
@@ -124,9 +126,11 @@ class TillOperation {
   }
 }
 
-/// Whether the till may sell here: `ready` needs issuing a receipt and reconciling a tender both supported.
+/// Whether the till may sell here: `ready` needs every applicable mandatory operation supported and (#4932) the
+/// till commissioned, by its evidence or the owner's exemption, with no TSE outage past its cutoff.
 class TillReadiness {
-  const TillReadiness({required this.country, required this.fiscalObligation, required this.ready, required this.operations});
+  const TillReadiness({required this.country, required this.fiscalObligation, required this.ready, required this.operations,
+      this.commissioning = TillCommissioning.none, this.tills = const [], this.outages = const [], this.owner = false, this.details = false});
 
   final String country;
 
@@ -135,8 +139,21 @@ class TillReadiness {
   final bool ready;
   final List<TillOperation> operations;
 
+  /// #4932 -- the business's commissioning, each till's own, the open TSE outages, and whether the reader is the owner.
+  final TillCommissioning commissioning;
+  final List<TillCommissioningTill> tills;
+  final List<TillOutage> outages;
+  final bool owner;
+
+  /// The reader sees the details (evidence references, the exemption's basis): the owner and who manages the sites.
+  final bool details;
+
   /// The registry names no operation for this country under this declaration: nothing is supported, nothing guessed.
-  bool get unknownCountry => operations.isEmpty;
+  bool get unknownCountry => operations.every((o) => o.reason == 'no_row');
+
+  /// The same readiness over [ops] (the operations with their registry's evidence).
+  TillReadiness withOperations(List<TillOperation> ops) => TillReadiness(country: country, fiscalObligation: fiscalObligation,
+      ready: ready, operations: ops, commissioning: commissioning, tills: tills, outages: outages, owner: owner, details: details);
 
   /// The operations that block selling: the ones the till needs and the country does not allow.
   List<TillOperation> get blocking => [
@@ -151,6 +168,11 @@ class TillReadiness {
       fiscalObligation: r.stringOr('fiscal_obligation', 'register_required'),
       ready: r.boolOr('ready', fallback: false),
       operations: [for (final o in r.listOrAbsent('operations')) TillOperation.fromJson(o)],
+      commissioning: TillCommissioning.fromJson(r.raw('commissioning')),
+      tills: [for (final t in r.listOrAbsent('tills')) TillCommissioningTill.fromJson(t)],
+      outages: [for (final o in r.listOrAbsent('outages')) TillOutage.fromJson(o)],
+      owner: r.isTrue('owner'),
+      details: r.isTrue('details'),
     );
   }
 }

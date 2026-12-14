@@ -35427,6 +35427,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce numéro de facture est déjà enregistré pour ce fournisseur, même si cette facture a été annulée ou créditée.';
 
   @override
+  String get refusalTillNotCommissioned =>
+      'Cette caisse n\'est pas mise en service ici : enregistrez ses preuves, ou le propriétaire accorde une exemption.';
+
+  @override
+  String get refusalTillOutageCutoff =>
+      'La TSE ne répond plus depuis avant le délai : les nouvelles ventes l\'attendent, ou attendent la décision du propriétaire de rouvrir les ventes.';
+
+  @override
   String get refusalVatRateVersioned =>
       'Ce taux figure déjà sur des factures émises : son pourcentage reste tel quel. Utilisez « Changement par la loi » pour fixer la nouvelle valeur à partir d’une date. Rien n’a été enregistré.';
 
@@ -40026,6 +40034,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Durée de validité du code qui relie un appareil de caisse. Un changement vaut pour le prochain code, pas pour un code déjà donné.';
 
   @override
+  String get settingHintCounterTseOutageCutoffHours =>
+      'Combien de temps une caisse en Allemagne continue de vendre quand sa TSE ne répond pas, compté depuis le début de la panne. Ensuite, les nouvelles ventes attendent la TSE ou la décision motivée du propriétaire. 48 heures est une valeur par défaut du produit, pas un seuil légal : faites-la confirmer par un conseiller fiscal.';
+
+  @override
   String get settingHintDirectoryGeocoderUrl =>
       'Le service compatible Photon qui place une adresse publiée sur la carte de découverte : une adresse https sur l\'internet public, sans nom d\'utilisateur, mot de passe, requête ni #. Laissez vide pour utiliser l\'adresse avec laquelle cette version de l\'application a été construite, sinon le service public Photon.';
 
@@ -40618,6 +40630,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelCounterTerminalPairMinutes =>
       'Code de connexion d\'un appareil : minutes';
+
+  @override
+  String get settingLabelCounterTseOutageCutoffHours =>
+      'Délai de panne TSE (heures)';
 
   @override
   String get settingLabelDirectoryGeocoderUrl =>
@@ -49960,6 +49976,74 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String tillCommissioningBasis(String basis) {
+    return 'Motif : $basis';
+  }
+
+  @override
+  String get tillCommissioningCommissioned =>
+      'Mise en service faite : les preuves demandées dans ce pays sont enregistrées.';
+
+  @override
+  String tillCommissioningExempt(String date) {
+    return 'Exemptée jusqu\'au $date';
+  }
+
+  @override
+  String tillCommissioningGap(String what, String why) {
+    return '$what : $why';
+  }
+
+  @override
+  String get tillCommissioningKind => 'Preuve';
+
+  @override
+  String get tillCommissioningKindMissing => 'Choisissez la preuve.';
+
+  @override
+  String tillCommissioningLapsed(String date) {
+    return 'La dernière exemption a pris fin le $date.';
+  }
+
+  @override
+  String get tillCommissioningNotCommissioned =>
+      'Pas mise en service : les caisses ne vendent pas tant que les preuves ci-dessous ne sont pas enregistrées ou que le propriétaire n\'accorde pas d\'exemption.';
+
+  @override
+  String get tillCommissioningNotRequired =>
+      'Aucune preuve de mise en service n\'est demandée ici.';
+
+  @override
+  String get tillCommissioningRecord => 'Enregistrer une preuve';
+
+  @override
+  String get tillCommissioningReference => 'Référence';
+
+  @override
+  String get tillCommissioningReferenceMissing =>
+      'Saisissez la référence du document.';
+
+  @override
+  String get tillCommissioningRelease => 'Version de l\'app';
+
+  @override
+  String get tillCommissioningReleaseMissing =>
+      'Saisissez la version de l\'app couverte par cette preuve.';
+
+  @override
+  String get tillCommissioningTill => 'Caisse';
+
+  @override
+  String get tillCommissioningTillMissing =>
+      'Choisissez la caisse de cette preuve.';
+
+  @override
+  String get tillCommissioningTitle => 'Mise en service';
+
+  @override
+  String get tillCommissioningValidUntil => 'Valable jusqu\'au (facultatif)';
+
+  @override
   String get tillConfirmSale => 'Confirmer la vente';
 
   @override
@@ -50633,7 +50717,75 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les ventes hors ligne de cet appareil ne peuvent pas être lues : des espèces vendues hors ligne peuvent manquer dans l\'espèce attendue.';
 
   @override
+  String get tillEvidenceClientRegistration =>
+      'Enregistrement de la caisse comme client chez le fournisseur TSE';
+
+  @override
+  String get tillEvidenceInstallation =>
+      'Identifiant d\'installation de la caisse';
+
+  @override
+  String get tillEvidenceOther => 'Preuve';
+
+  @override
+  String get tillEvidenceReleaseCertificate =>
+      'Certificat ou attestation de la version de l\'app';
+
+  @override
+  String get tillEvidenceTseCertification => 'Certification de la TSE';
+
+  @override
+  String get tillEvidenceTseClient => 'Client TSE de la caisse';
+
+  @override
+  String get tillEvidenceTseConnection => 'Connexion à la TSE';
+
+  @override
+  String get tillExemptionBasis => 'Motif';
+
+  @override
+  String get tillExemptionBasisMissing =>
+      'Indiquez sur quoi repose l\'exemption.';
+
+  @override
+  String get tillExemptionExpiry => 'Expire le';
+
+  @override
+  String get tillExemptionExpiryMissing => 'Choisissez un jour à venir.';
+
+  @override
+  String get tillExemptionGrant => 'Accorder une exemption';
+
+  @override
   String get tillFailed => 'La caisse n\'a pas pu le faire. Réessayez.';
+
+  @override
+  String get tillGapExpired => 'expirée';
+
+  @override
+  String get tillGapMissing => 'manquante';
+
+  @override
+  String get tillGapReleaseChanged =>
+      'enregistrée pour une autre version de l\'app';
+
+  @override
+  String get tillGapSiteChanged => 'enregistrée pour un autre site';
+
+  @override
+  String get tillGapTseClientMissing => 'pas enregistré';
+
+  @override
+  String get tillGapTseDisconnected => 'pas connectée';
+
+  @override
+  String get tillGapTseReplaced => 'enregistrée pour une autre TSS';
+
+  @override
+  String get tillGapTseTest => 'une TSS de test, pas celle de production';
+
+  @override
+  String get tillGapUnknown => 'pas acceptée';
 
   @override
   String tillJournalArchiveBroken(int count) {
@@ -51072,6 +51224,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillNextCustomer => 'Client suivant';
 
   @override
+  String get tillNotCommissioned =>
+      'Cette caisse n\'est pas encore mise en service ici.';
+
+  @override
   String get tillNotForCounter =>
       'Cet article n\'est pas en vente au comptoir.';
 
@@ -51283,6 +51439,31 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tillOpSignFiscal => 'signature d\'un ticket fiscal';
+
+  @override
+  String tillOutageBlocked(String till, String since, String cutoff) {
+    return '$till : TSE en panne depuis $since ; les nouvelles ventes sont arrêtées depuis $cutoff.';
+  }
+
+  @override
+  String tillOutageOpen(String till, String since, String cutoff) {
+    return '$till : TSE en panne depuis $since ; les nouvelles ventes s\'arrêtent à $cutoff.';
+  }
+
+  @override
+  String get tillOutageReopen => 'Rouvrir les ventes';
+
+  @override
+  String get tillOutageReopenReason => 'Motif';
+
+  @override
+  String get tillOutageReopenReasonMissing =>
+      'Indiquez pourquoi les ventes continuent.';
+
+  @override
+  String tillOutageReopened(String until) {
+    return 'Ventes rouvertes par le propriétaire jusqu\'à $until.';
+  }
 
   @override
   String get tillPayCash => 'Encaisser en espèces';
@@ -51736,6 +51917,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tillTseNotConnected =>
       'Non connectée : en Allemagne, une vente est définitive une fois signée par une TSE.';
+
+  @override
+  String tillTseOutageSince(String time) {
+    return 'Panne TSE depuis : $time';
+  }
 
   @override
   String get tillTseOwnerOnly => 'Seul le propriétaire connecte la TSE.';

@@ -10,7 +10,7 @@
 -- a new sale is refused until the owner reopens selling with a reason.
 -- Rolled back.
 begin;
-select plan(44);
+select plan(47);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -45,11 +45,11 @@ exception when others then
   return sqlstate || coalesce(' ' || nullif(d, ''), '');
 end
 $f$;
--- the owner's readiness of a business, as JSON (a refusal as {"error": ...})
-create or replace function pg_temp.ready(p_ws int, p_till text default null, p_release text default null) returns jsonb language plpgsql as $f$
+-- the readiness of a business as a person reads it (the owner by default), as JSON (a refusal as {"error": ...})
+create or replace function pg_temp.ready(p_ws int, p_till text default null, p_release text default null, p_user int default 1) returns jsonb language plpgsql as $f$
 declare v text;
 begin
-  v := pg_temp.run_as(pg_temp.u(1), format('select public.counter_readiness_v1(%L, %L, %L)::text', pg_temp.u(p_ws), p_till, p_release));
+  v := pg_temp.run_as(pg_temp.u(p_user), format('select public.counter_readiness_v1(%L, %L, %L)::text', pg_temp.u(p_ws), p_till, p_release));
   return case when v like '{%' then v::jsonb else jsonb_build_object('error', v) end;
 end
 $f$;
@@ -103,7 +103,7 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'ccom-' || n || '@deskilo.test', '', now(), now(), now()
-  from generate_series(1, 2) n;
+  from generate_series(1, 3) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_regime, feature_flags, role_permissions) values
   (pg_temp.u(101), 'Kasse DE', 'DE', 'EUR', 'Europe/Berlin', pg_temp.u(1), 'vat_registered',
    '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true}', '{"member": ["issueInvoices"]}'),
@@ -116,7 +116,7 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
    '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true}', '{}'),
   (pg_temp.u(105), 'Caisse exemptée', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'vat_registered',
    '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true, "counterIscaFr": true}',
-   '{"member": ["issueInvoices"]}');
+   '{"member": ["issueInvoices"], "admin": ["issueInvoices", "manageSites"]}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'),
   (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active'),
@@ -125,7 +125,8 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
   (pg_temp.u(213), pg_temp.u(103), pg_temp.u(1), true, true, 'active'),
   (pg_temp.u(214), pg_temp.u(104), pg_temp.u(1), true, true, 'active'),
   (pg_temp.u(215), pg_temp.u(105), pg_temp.u(1), true, true, 'active'),
-  (pg_temp.u(216), pg_temp.u(105), pg_temp.u(2), false, false, 'active');
+  (pg_temp.u(216), pg_temp.u(105), pg_temp.u(2), false, false, 'active'),
+  (pg_temp.u(217), pg_temp.u(105), pg_temp.u(3), false, true, 'active');
 insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, group_key) values
   (pg_temp.u(801), pg_temp.u(101), 'Regelsatz', 19, 'S', true, 'standard'),
   (pg_temp.u(802), pg_temp.u(102), 'Standard', 20, 'S', true, 'standard');
@@ -215,6 +216,12 @@ select is(pg_temp.f(pg_temp.exempt(1, 105, 'NF 525 audit booked for January', no
 select is((select (r ->> 'ready') || ' ' || (r #>> '{commissioning,state}') || ' ' || (r #> '{commissioning}' ? 'exempt_until')::text
              from (select pg_temp.ready(105, null, '1.0.0') r) x),
   'true exempt true', 'while it runs the till is ready, exempt until its date');
+select is((select (r #>> '{commissioning,state}') || ' ' || (r #> '{commissioning}' ? 'exempt_until')::text || ' ' || (r #> '{commissioning}' ? 'exemption_basis')::text
+                  || ' ' || (r #> '{commissioning}' ? 'evidence')::text || ' ' || (r ->> 'details')
+             from (select pg_temp.ready(105, null, '1.0.0', 2) r) x),
+  'exempt true false false false', 'a cashier reads the state and its date, never the basis or the evidence');
+select is((select (r #>> '{commissioning,exemption_basis}') || ' ' || (r ->> 'details') from (select pg_temp.ready(105, null, '1.0.0', 3) r) x),
+  'NF 525 audit booked for January true', 'who manages the sites reads the details');
 select is((select count(*)::int from public.counter_exemptions where workspace_id = pg_temp.u(105) and granted_by_member_id = pg_temp.u(215)
              and basis = 'NF 525 audit booked for January'), 1, 'the exemption is recorded with who granted it');
 select is(pg_temp.raised(format($q$update public.counter_exemptions set basis = 'other' where workspace_id = %L$q$, pg_temp.u(105))),
@@ -260,6 +267,10 @@ select is((select (frozen #>> '{tse,state}') || ' ' || (frozen -> 'tse' ? 'outag
   'failed true', 'the TSE out, the sale is final: its receipt marked failed, with the start of the outage');
 select is((select (r ->> 'ready') || ' ' || (r #>> '{outages,0,blocked}') || ' ' || (r ->> 'outage_cutoff_hours') from (select pg_temp.ready(101, current_setting('t.t1')) r) x),
   'true false 48', 'within the cutoff (48 hours by default) the till stays ready');
+select is((select (r #> '{outages,0}' ? 'started_at')::text || ' ' || (r #> '{outages,0}' ? 'reason')::text || ' '
+                  || (select (o #> '{outages,0}' ? 'reason')::text from (select pg_temp.ready(101, current_setting('t.t1')) o) y)
+             from (select pg_temp.ready(101, current_setting('t.t1'), null, 2) r) x),
+  'true false true', 'a cashier reads when the outage started, never its reason; the owner does');
 update public.counter_tse_outages set started_at = now() - make_interval(hours => 49) where workspace_id = pg_temp.u(101) and ended_at is null;
 do $d$ begin
   perform set_config('t.r2', pg_temp.de_draft(7303), false);

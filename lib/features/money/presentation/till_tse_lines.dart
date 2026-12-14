@@ -18,4 +18,4 @@ List<String> tseReceiptLines(AppLocalizations l10n, CounterReceiptTse tse) =>
         l10n.tillTseSerial(tse.tssSerial),
         l10n.tillTseClient(tse.clientSerial),
       ]
-    : [l10n.tillTseFailed];
+    : [l10n.tillTseFailed, if (tse.outageStartedAt.isNotEmpty) l10n.tillTseOutageSince(tse.outageStartedAt)];

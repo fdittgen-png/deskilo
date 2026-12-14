@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart' show Key, ValueKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncData, AsyncError, AsyncLoading, Consumer;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../core/app_info.dart' show appVersionProvider;
 import '../core/backend/auth_secret_store.dart';
 import '../core/devices/connected_boards_provider.dart';
 import '../core/devices/data/supabase_device_boards.dart';
@@ -18,6 +19,7 @@ import '../features/money/data/secure_offline_store.dart';
 import '../features/money/data/supabase_counter_book.dart';
 import '../features/money/data/supabase_counter_offline.dart';
 import '../features/money/data/supabase_counter_till.dart';
+import '../features/money/data/supabase_till_commissioning.dart';
 import '../features/money/data/supabase_till_drawer.dart';
 import '../features/money/data/supabase_till_invoice_payment.dart';
 import '../features/money/data/supabase_till_journal.dart';
@@ -48,12 +50,12 @@ import '../features/workspace/providers/workspace_providers.dart'
 
 /// Puts the live till in a scope's overrides (main.dart).
 final Override tillPortFromApp = tillPortProvider.overrideWith(
-  (ref) => SupabaseCounterTill(ref.watch(selectedWorkspaceClientProvider)),
+  (ref) => SupabaseCounterTill(ref.watch(selectedWorkspaceClientProvider), release: () => ref.read(appVersionProvider.future)),
 );
 
 /// #4367 -- the live cash drawer of the till, in the same scope.
 final Override tillDrawerPortFromApp = tillDrawerPortProvider.overrideWith(
-  (ref) => SupabaseTillDrawer(ref.watch(selectedWorkspaceClientProvider)),
+  (ref) => SupabaseTillDrawer(ref.watch(selectedWorkspaceClientProvider), release: () => ref.read(appVersionProvider.future)),
 );
 
 /// #4371 -- the French till journal's closes and archives, in the same scope.
@@ -71,6 +73,11 @@ final Override tillTagReaderFromApp = tillTagReaderProvider.overrideWith((ref) {
 /// #4369 -- the business's TSE connection, on the same server.
 final Override tseConnectionPortFromApp = tseConnectionPortProvider.overrideWith(
   (ref) => SupabaseTseConnection(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// #4932 -- the owner's commissioning acts, on the same server.
+final Override tillCommissioningPortFromApp = tillCommissioningPortProvider.overrideWith(
+  (ref) => SupabaseTillCommissioning(ref.watch(selectedWorkspaceClientProvider)),
 );
 
 /// #4373 -- the offline sales go to the same server.
