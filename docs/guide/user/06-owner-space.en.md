@@ -855,6 +855,7 @@ When the business gives appointments (a massage, a private class), you book one 
 **Good to know**
 
 - The free times come from the practitioner's hours, less what is already booked, with the time the service keeps free before and after it. The business sets those times and the step between two free times in its settings (Appointments: step between free times, time kept free before, time kept free after); a service can set its own on its sheet, under **Appointment times**.
+- When a room is also a place members book (an office, a desk), a time is offered in it only while nobody has booked that place, the level it is on or a seat inside it, for that time. Another free room of the same kind still offers the time.
 - **Anyone** gives the time to the first practitioner who has it, in a fixed order. Only practitioners who agreed to be shown are named.
 - If someone else booked the same time a moment before you, you are told and offered the **Next free times**: tap one to pick it.
 - If the connection drops while you book, tap **Send again**: you are never booked twice.
