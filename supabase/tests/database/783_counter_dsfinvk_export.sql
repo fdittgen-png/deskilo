@@ -94,8 +94,11 @@ select is(pg_temp.period(1, 101, current_setting('t.from'), current_setting('t.t
 select is(left(pg_temp.period(1, 101, current_setting('t.to'), current_setting('t.from')), 9), 'ERR DKL02',
   'a period that ends before it starts is refused');
 do $d$ begin
-  perform pg_temp.run_as(pg_temp.u(1), format('select public.counter_session_close_v1(%L, %L, %L, 12000, null::jsonb, null, 0)::text',
-    pg_temp.u(101), pg_temp.u(7003), current_setting('t.s')));
+  -- counted as expected (the float and the cash paid in), with a reason should the drawer read otherwise
+  perform pg_temp.run_as(pg_temp.u(1), format('select public.counter_session_close_v1(%L, %L, %L, %s, null::jsonb, %L, 0)::text',
+    pg_temp.u(101), pg_temp.u(7003), current_setting('t.s'),
+    coalesce(pg_temp.f(pg_temp.run_as(pg_temp.u(1), format('select public.counter_session_expected_v1(%L, %L)::text',
+      pg_temp.u(101), current_setting('t.s'))), 'expected_minor'), '12000'), 'Zählung'));
 end $d$;
 
 -- ── the period as the export writes it ──

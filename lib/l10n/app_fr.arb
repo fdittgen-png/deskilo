@@ -6443,7 +6443,7 @@
   "@dsfinvkTo": {
     "description": "#4370 the DSFinV-K export sheet: the last day of the period"
   },
-  "dsfinvkUnclosed": "{count, plural, one{Un enregistrement d'un jour sans clôture journalière.} other{{count} enregistrements de jours sans clôture journalière.}}",
+  "dsfinvkUnclosed": "{count, plural, one{{count} enregistrement d'un jour sans clôture journalière.} other{{count} enregistrements de jours sans clôture journalière.}}",
   "@dsfinvkUnclosed": {
     "description": "#4370 the DSFinV-K export sheet: how many records belong to days without a day close; count is a whole number",
     "placeholders": {

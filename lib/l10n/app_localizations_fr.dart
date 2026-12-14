@@ -11605,7 +11605,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count enregistrements de jours sans clôture journalière.',
-      one: 'Un enregistrement d\'un jour sans clôture journalière.',
+      one: '$count enregistrement d\'un jour sans clôture journalière.',
     );
     return '$_temp0';
   }
