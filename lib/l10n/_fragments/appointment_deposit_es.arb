@@ -8,7 +8,7 @@
   "servicesDepositPercent": "Anticipo (% del precio)",
   "servicesDepositHelp": "Vacío: el ajuste de la empresa; 0 no pide ninguno",
   "servicesDepositUnavailable": "En {country} todavía no se factura ningún anticipo: aquí una cita no pide ninguno.",
-  "servicesDepositRange": "Un anticipo es como máximo el {max} % del precio",
+  "servicesDepositRange": "Un anticipo es como máximo el {max} del precio",
   "refusalSessionDepositUnsupported": "Esta cita pide un anticipo y aquí no se puede facturar ninguno. Reserve un servicio sin anticipo o consulte a la empresa.",
   "refusalSessionDepositTooLate": "Esta hora está demasiado cerca para pagar su anticipo antes de que termine la cancelación gratuita. Elija una hora más tarde.",
   "refusalSessionDepositPending": "Ya tiene {n, plural, one{1 cita} other{{n} citas}} con el anticipo sin pagar. Pague un anticipo, o espere a que termine su reserva, para reservar otra.",

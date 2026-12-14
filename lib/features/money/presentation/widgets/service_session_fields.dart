@@ -9,6 +9,7 @@ import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
+import '../../../../core/i18n/rate_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -261,7 +262,8 @@ class _AppointmentTimesFields extends StatelessWidget {
             inputFormatters: digits,
             enabled: depositUnavailableIn == null,
             error: (int.tryParse(value.text.trim()) ?? 0) > AppointmentTimes.maxDepositPercent
-                ? l10n.servicesDepositRange('${AppointmentTimes.maxDepositPercent}')
+                ? l10n.servicesDepositRange(ratePercentText(AppointmentTimes.maxDepositPercent,
+                    locale: Localizations.localeOf(context).toLanguageTag()))
                 : null,
             helper: switch (depositUnavailableIn) {
               final country? => l10n.servicesDepositUnavailable(country),

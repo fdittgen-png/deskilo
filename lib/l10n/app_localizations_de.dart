@@ -38528,7 +38528,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String servicesDepositRange(String max) {
-    return 'Eine Anzahlung beträgt höchstens $max % des Preises';
+    return 'Eine Anzahlung beträgt höchstens $max des Preises';
   }
 
   @override

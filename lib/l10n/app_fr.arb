@@ -22119,7 +22119,7 @@
   },
   "servicesDepositHelp": "Vide : le réglage de l’entreprise ; 0 n’en demande aucun",
   "servicesDepositPercent": "Acompte (% du prix)",
-  "servicesDepositRange": "Un acompte est d’au plus {max} % du prix",
+  "servicesDepositRange": "Un acompte est d’au plus {max} du prix",
   "servicesDepositUnavailable": "Aucun acompte n’est encore facturé en {country} : un rendez-vous n’en demande donc pas ici.",
   "servicesDescription": "Description",
   "servicesDuration": "Durée (minutes)",

@@ -60733,7 +60733,7 @@ abstract class AppLocalizations {
   /// #3637 the deposit field when its share is above the bound
   ///
   /// In en, this message translates to:
-  /// **'A deposit is at most {max} % of the price'**
+  /// **'A deposit is at most {max} of the price'**
   String servicesDepositRange(String max);
 
   /// #3637 the deposit field where the country invoices no deposit

@@ -22119,7 +22119,7 @@
   },
   "servicesDepositHelp": "Leer: die Einstellung des Unternehmens; 0 verlangt keine",
   "servicesDepositPercent": "Anzahlung (% des Preises)",
-  "servicesDepositRange": "Eine Anzahlung beträgt höchstens {max} % des Preises",
+  "servicesDepositRange": "Eine Anzahlung beträgt höchstens {max} des Preises",
   "servicesDepositUnavailable": "In {country} werden noch keine Anzahlungen in Rechnung gestellt: ein Termin verlangt hier keine.",
   "servicesDescription": "Beschreibung",
   "servicesDuration": "Dauer (Minuten)",

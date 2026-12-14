@@ -53,7 +53,7 @@ void main() {
     final draft = await _pump(tester);
     await tester.enterText(find.byKey(const ValueKey('services-deposit-percent')), '150');
     await tester.pumpAndSettle();
-    expect(find.text('A deposit is at most 100 % of the price'), findsOneWidget);
+    expect(find.textContaining('A deposit is at most 100'), findsOneWidget);
     expect(draft.facts.appointment.valid, isFalse);
   });
 }

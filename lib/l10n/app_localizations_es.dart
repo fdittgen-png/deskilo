@@ -38414,7 +38414,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String servicesDepositRange(String max) {
-    return 'Un anticipo es como máximo el $max % del precio';
+    return 'Un anticipo es como máximo el $max del precio';
   }
 
   @override

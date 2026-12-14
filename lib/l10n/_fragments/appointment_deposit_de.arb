@@ -8,7 +8,7 @@
   "servicesDepositPercent": "Anzahlung (% des Preises)",
   "servicesDepositHelp": "Leer: die Einstellung des Unternehmens; 0 verlangt keine",
   "servicesDepositUnavailable": "In {country} werden noch keine Anzahlungen in Rechnung gestellt: ein Termin verlangt hier keine.",
-  "servicesDepositRange": "Eine Anzahlung beträgt höchstens {max} % des Preises",
+  "servicesDepositRange": "Eine Anzahlung beträgt höchstens {max} des Preises",
   "refusalSessionDepositUnsupported": "Dieser Termin verlangt eine Anzahlung, und hier kann keine Anzahlung in Rechnung gestellt werden. Buchen Sie eine Leistung ohne Anzahlung oder wenden Sie sich an das Unternehmen.",
   "refusalSessionDepositTooLate": "Diese Zeit ist zu nah, um die Anzahlung vor dem Ende der kostenlosen Stornierung zu bezahlen. Wählen Sie eine spätere Zeit.",
   "refusalSessionDepositPending": "Sie halten bereits {n, plural, one{1 Termin} other{{n} Termine}} mit unbezahlter Anzahlung. Bezahlen Sie eine Anzahlung oder warten Sie, bis ihre Reservierung endet, um einen weiteren zu buchen.",

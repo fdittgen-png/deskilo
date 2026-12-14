@@ -22119,7 +22119,7 @@
   },
   "servicesDepositHelp": "Vuoto: l’impostazione dell’azienda; 0 non ne chiede",
   "servicesDepositPercent": "Acconto (% del prezzo)",
-  "servicesDepositRange": "Un acconto è al massimo il {max} % del prezzo",
+  "servicesDepositRange": "Un acconto è al massimo il {max} del prezzo",
   "servicesDepositUnavailable": "In {country} non si fattura ancora nessun acconto: qui un appuntamento non ne chiede.",
   "servicesDescription": "Descrizione",
   "servicesDuration": "Durata (minuti)",

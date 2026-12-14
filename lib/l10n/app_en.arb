@@ -1763,15 +1763,18 @@
     "placeholders": {
       "amount": {
         "type": "String",
-        "example": "€15.00"
+        "example": "€15.00",
+        "description": "the deposit, arrives formatted"
       },
       "time": {
         "type": "String",
-        "example": "10:45"
+        "example": "10:45",
+        "description": "the time, arrives formatted"
       },
       "number": {
         "type": "String",
-        "example": "F-2026-0042"
+        "example": "F-2026-0042",
+        "description": "the invoice number, a reference"
       }
     }
   },
@@ -30496,15 +30499,18 @@
     "placeholders": {
       "late": {
         "type": "String",
-        "example": "€15.00"
+        "example": "€15.00",
+        "description": "the amount received, arrives formatted"
       },
       "number": {
         "type": "String",
-        "example": "F-2026-0042"
+        "example": "F-2026-0042",
+        "description": "the invoice number, a reference"
       },
       "deposit": {
         "type": "String",
-        "example": "€15.00"
+        "example": "€15.00",
+        "description": "the deposit, arrives formatted"
       }
     }
   },
@@ -49827,13 +49833,14 @@
   "@servicesDepositPercent": {
     "description": "#3637 the service sheet: the share of the price asked as a deposit for an appointment"
   },
-  "servicesDepositRange": "A deposit is at most {max} % of the price",
+  "servicesDepositRange": "A deposit is at most {max} of the price",
   "@servicesDepositRange": {
     "description": "#3637 the deposit field when its share is above the bound",
     "placeholders": {
       "max": {
         "type": "String",
-        "example": "100"
+        "example": "100 %",
+        "description": "the share, arrives formatted as a percent"
       }
     }
   },

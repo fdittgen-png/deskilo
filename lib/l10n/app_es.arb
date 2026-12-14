@@ -22119,7 +22119,7 @@
   },
   "servicesDepositHelp": "Vacío: el ajuste de la empresa; 0 no pide ninguno",
   "servicesDepositPercent": "Anticipo (% del precio)",
-  "servicesDepositRange": "Un anticipo es como máximo el {max} % del precio",
+  "servicesDepositRange": "Un anticipo es como máximo el {max} del precio",
   "servicesDepositUnavailable": "En {country} todavía no se factura ningún anticipo: aquí una cita no pide ninguno.",
   "servicesDescription": "Descripción",
   "servicesDuration": "Duración (minutos)",

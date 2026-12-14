@@ -8,7 +8,7 @@
   "servicesDepositPercent": "Acompte (% du prix)",
   "servicesDepositHelp": "Vide : le réglage de l’entreprise ; 0 n’en demande aucun",
   "servicesDepositUnavailable": "Aucun acompte n’est encore facturé en {country} : un rendez-vous n’en demande donc pas ici.",
-  "servicesDepositRange": "Un acompte est d’au plus {max} % du prix",
+  "servicesDepositRange": "Un acompte est d’au plus {max} du prix",
   "refusalSessionDepositUnsupported": "Ce rendez-vous demande un acompte, et aucun acompte ne peut être facturé ici. Réservez une prestation sans acompte, ou contactez l’entreprise.",
   "refusalSessionDepositTooLate": "Ce créneau est trop proche pour payer son acompte avant la fin de l’annulation gratuite. Choisissez un créneau plus tard.",
   "refusalSessionDepositPending": "Vous avez déjà {n, plural, one{{n} rendez-vous} other{{n} rendez-vous}} dont l’acompte n’est pas payé. Payez un acompte, ou attendez la fin de sa réservation, pour en réserver un autre.",
