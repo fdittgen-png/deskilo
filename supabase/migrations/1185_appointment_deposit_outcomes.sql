@@ -611,7 +611,7 @@ grant execute on function public.reschedule_appointment_once(uuid, uuid, uuid, u
 
 -- ── 7. the person's sessions name their origin ──────────────────────────────────────────────────────────────────────
 -- Restated whole from 1173; each row also names its session's origin (timetable, appointment, single).
--- restates 1173: 1 of N lines change
+-- restates 1173: 1 of 93 lines change
 create or replace function public.my_sessions_page_v1(
   p_from timestamptz,
   p_to timestamptz default null,
