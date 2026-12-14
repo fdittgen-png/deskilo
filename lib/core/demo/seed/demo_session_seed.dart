@@ -7,6 +7,7 @@
 // Saturday.
 import 'dart:convert' show jsonEncode;
 
+import '../../../features/money/domain/service_item.dart';
 import '../../../features/sessions/providers/session_providers.dart';
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
@@ -16,6 +17,7 @@ import '../data/demo_sessions.dart' show DemoSessionBooking, demoSessionRefusal;
 import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_names.dart';
 import '../demo_space_ids.dart';
+import 'demo_appointment_deposits.dart';
 import 'demo_space_seed.dart' show DemoSpace;
 
 /// The Demo roster's class started this long ago; its first person arrived this much before it.
@@ -334,15 +336,15 @@ SessionHoldings demoSessionHoldings(DateTime today) {
   );
 }
 
-/// #3637 -- a service booked as an appointment, as the Demo reads it from its catalogue: its times with the business's
-/// defaults filled in.
-typedef _Appt = ({String id, String name, int minutes, String roomKind, bool online, int before, int after, int step});
+/// #3637 -- a service booked as an appointment, as the Demo reads it from its catalogue, its business defaults filled in.
+typedef _Appt = ({String id, String name, int minutes, String roomKind, bool online, int before, int after, int step,
+    ServiceItem item});
 
 /// A free time with the practitioner's place in the fixed order and the rooms free for it.
 typedef _Free = ({FreeTime time, int rank, List<String?> rooms});
 
 /// What an appointment of the Demo occupies: its practitioner, its room (none online) and its range, buffers included.
-typedef _Held = ({String practitionerId, String? room, DateTime from, DateTime to});
+typedef _Held = ({String sessionId, String practitionerId, String? room, DateTime from, DateTime to});
 
 /// #3637 -- the Demo's appointments, as 1176 keeps them: a service's free times are the hours of each
 /// practitioner who gives it (by name, then id) less what their appointments occupy, buffers included, on the
@@ -356,16 +358,21 @@ class DemoAppointments implements AppointmentPort {
   final DemoSessionBooking _book;
   final List<_Held> _held = [];
   final Map<String, AppointmentAnswer> _answers = {};
+  /// #3637 -- the deposits asked, settled and lapsed as the server does; a lapsed hold frees its time.
+  late final deposits = DemoAppointmentDeposits(_money, _book, (id) => _held.removeWhere((h) => h.sessionId == id));
 
   Future<List<_Appt>> _services(String ws) async => [
-    for (final s in await _money.commercialTerms.fetchServices(ws))
+    for (final s in await _followed(ws))
       if (s.active && s.session.offeredAs?.wire == 'appointment' && (s.durationMinutes ?? 0) > 0)
         (id: s.id, name: s.name, minutes: s.durationMinutes!, roomKind: s.session.roomKind.trim().toLowerCase(),
          online: s.session.delivery?.wire == 'online',
          before: s.session.appointment.bufferBefore ?? SettingDefaults.sessionsAppointmentBufferBeforeMinutes,
          after: s.session.appointment.bufferAfter ?? SettingDefaults.sessionsAppointmentBufferAfterMinutes,
-         step: s.session.appointment.step ?? SettingDefaults.sessionsAppointmentStepMinutes),
+         step: s.session.appointment.step ?? SettingDefaults.sessionsAppointmentStepMinutes, item: s),
   ];
+
+  /// The services of [ws], once the deposits are settled or lapsed as the server's job does.
+  Future<List<ServiceItem>> _followed(String ws) => deposits.follow().then((_) => _money.commercialTerms.fetchServices(ws));
 
   Future<_Appt?> _service(String ws, String id) async => (await _services(ws)).where((s) => s.id == id).firstOrNull;
 
@@ -444,6 +451,7 @@ class DemoAppointments implements AppointmentPort {
     if (_answers[requestId] case final a?) return _replay(a);
     final s = await _service(workspaceId, serviceId);
     if (s == null) throw _refused({'reason': SessionBookingRefusal.notBookable.wire});
+    final deposit = deposits.depositFor(workspaceId, s.item, memberId: memberId, startsAt: startsAt);
     final pick = _free(workspaceId, s, practitionerId, demoDateOf(startsAt))
         .where((f) => f.time.startsAt == startsAt)
         .firstOrNull;
@@ -456,8 +464,10 @@ class DemoAppointments implements AppointmentPort {
         id: 'demo-appointment-${_held.length + 1}', serviceName: s.name, startsAt: t.startsAt, endsAt: t.endsAt,
         capacity: 1, roomName: pick.rooms.first ?? '', practitionerId: t.practitionerId, serviceId: s.id);
     _book.put(session);
-    final booking = await _book.book(workspaceId, requestId: requestId, sessionId: session.id, memberId: memberId);
-    _held.add((practitionerId: t.practitionerId, room: pick.rooms.first,
+    final booked = await _book.book(workspaceId, requestId: requestId, sessionId: session.id, memberId: memberId);
+    final booking = deposit == 0 ? booked : await deposits.hold(workspaceId,
+        sessionId: session.id, booking: booked, memberId: memberId, service: s.item, amount: deposit);
+    _held.add((sessionId: session.id, practitionerId: t.practitionerId, room: pick.rooms.first,
         from: t.startsAt.subtract(Duration(minutes: s.before)), to: t.endsAt.add(Duration(minutes: s.after))));
     return _answers[requestId] = AppointmentAnswer(booking: booking, sessionId: session.id,
         practitionerId: t.practitionerId, startsAt: t.startsAt, endsAt: t.endsAt);
@@ -479,7 +489,8 @@ class DemoAppointments implements AppointmentPort {
   }
 
   static AppointmentAnswer _replay(AppointmentAnswer a) => AppointmentAnswer(
-      booking: SessionBookingAnswer(bookingId: a.booking.bookingId, state: a.booking.state, replayed: true),
+      booking: SessionBookingAnswer(bookingId: a.booking.bookingId, state: a.booking.state, replayed: true,
+          heldUntil: a.booking.heldUntil, deposit: a.booking.deposit),
       sessionId: a.sessionId, practitionerId: a.practitionerId, startsAt: a.startsAt, endsAt: a.endsAt);
 
   static Exception _refused(Map<String, Object> detail) => demoSessionRefusal(DkCode.dko08, jsonEncode(detail));

@@ -111,6 +111,7 @@ sealed class TaxValue {
         ),
       TaxDomain.documentLanguage || TaxDomain.documentPaper || TaxDomain.postalCountry || TaxDomain.subdivision =>
         _documentOrAddressValue(domain, r),
+      TaxDomain.depositInvoice => DepositInvoiceValue.read(r),
     };
   }
 }

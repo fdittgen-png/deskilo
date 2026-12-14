@@ -178,4 +178,11 @@ extension TaxReferenceQueries on TaxReferenceSet {
     }
     return '';
   }
+
+  /// #3637 -- whether an appointment's deposit is invoiced in [country]: a
+  /// `deposit_invoice` row of its own in force says so. A country with no row
+  /// asks no deposit (the server refuses one, `deposit_unsupported`).
+  bool depositInvoiceSupported(String country, {String? asOf}) =>
+      ownRows(TaxDomain.depositInvoice, country, asOf: asOf)
+          .any((r) => (r.value as DepositInvoiceValue).supported);
 }

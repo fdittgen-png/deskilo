@@ -73,6 +73,7 @@ class ServiceSessionFacts {
         bufferBefore: r.intOrNull(AppointmentTimes.bufferBeforeColumn),
         bufferAfter: r.intOrNull(AppointmentTimes.bufferAfterColumn),
         step: r.intOrNull(AppointmentTimes.stepColumn),
+        depositPercent: r.intOrNull(AppointmentTimes.depositColumn),
       ),
       ruleOverrides: {
         for (final c in ruleColumns)
@@ -136,10 +137,11 @@ class ServiceSessionFacts {
 }
 
 /// #3637 -- the minutes an appointment of a service keeps free before and after it, and the step between two free times
-/// offered (`services.session_buffer_*`, `session_step_minutes`); null follows the business's `sessions.appointment_*`.
+/// offered (`services.session_buffer_*`, `session_step_minutes`), and the share of its price asked as a deposit
+/// (`session_deposit_percent`); null follows the business's `sessions.appointment_*`.
 @immutable
 class AppointmentTimes {
-  const AppointmentTimes({this.bufferBefore, this.bufferAfter, this.step});
+  const AppointmentTimes({this.bufferBefore, this.bufferAfter, this.step, this.depositPercent});
 
   /// Every value follows the business.
   static const business = AppointmentTimes();
@@ -147,28 +149,39 @@ class AppointmentTimes {
   static const bufferBeforeColumn = 'session_buffer_before_minutes';
   static const bufferAfterColumn = 'session_buffer_after_minutes';
   static const stepColumn = 'session_step_minutes';
+  static const depositColumn = 'session_deposit_percent';
 
   /// The bounds the server checks on a buffer and on a step.
   static const int maxBuffer = 240;
   static const int minStep = 5;
   static const int maxStep = 240;
 
+  /// A deposit is a share of the price, in percent.
+  static const int maxDepositPercent = 100;
+
   final int? bufferBefore;
   final int? bufferAfter;
   final int? step;
+  final int? depositPercent;
 
   /// Each value inside the server's bounds (an unset value is).
   bool get valid =>
       (bufferBefore == null || (bufferBefore! >= 0 && bufferBefore! <= maxBuffer)) &&
       (bufferAfter == null || (bufferAfter! >= 0 && bufferAfter! <= maxBuffer)) &&
-      (step == null || (step! >= minStep && step! <= maxStep));
+      (step == null || (step! >= minStep && step! <= maxStep)) &&
+      (depositPercent == null || (depositPercent! >= 0 && depositPercent! <= maxDepositPercent));
 
-  Map<String, Object?> toRow() => {bufferBeforeColumn: bufferBefore, bufferAfterColumn: bufferAfter, stepColumn: step};
+  Map<String, Object?> toRow() =>
+      {bufferBeforeColumn: bufferBefore, bufferAfterColumn: bufferAfter, stepColumn: step, depositColumn: depositPercent};
 
   @override
   bool operator ==(Object other) =>
-      other is AppointmentTimes && other.bufferBefore == bufferBefore && other.bufferAfter == bufferAfter && other.step == step;
+      other is AppointmentTimes &&
+      other.bufferBefore == bufferBefore &&
+      other.bufferAfter == bufferAfter &&
+      other.step == step &&
+      other.depositPercent == depositPercent;
 
   @override
-  int get hashCode => Object.hash(bufferBefore, bufferAfter, step);
+  int get hashCode => Object.hash(bufferBefore, bufferAfter, step, depositPercent);
 }

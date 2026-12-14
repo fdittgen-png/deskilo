@@ -340,6 +340,7 @@ const List<ExportSource> workspaceExportSources = [
       // #4681 — its promotional price and its days.
       'promo_price_cents', 'promo_from', 'promo_until',
       'session_min_participants', 'session_buffer_before_minutes', 'session_buffer_after_minutes', 'session_step_minutes', // #3637
+      'session_deposit_percent', // #3637 the deposit's share
       // #2833 — the terms its public price is compared by.
       'offer_unit', 'offer_resource', 'offer_party_size', 'offer_eligibility', 'offer_fees_cents',
     },
@@ -436,6 +437,7 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('session_entitlement_uses'), ExportSource.everyColumn('session_entitlement_freezes'),
   ExportSource.everyColumn('session_subscriptions'), ExportSource.everyColumn('session_subscription_periods'),
   ExportSource.everyColumn('session_subscription_changes'),
+  ExportSource.everyColumn('session_deposits'), // #3637 the appointments' deposits
   // #3631 -- the timetable: its entries, their exceptions, and how many weeks ahead it makes the sessions
   ExportSource.everyColumn('session_timetable_entries'), ExportSource.everyColumn('session_timetable_exceptions'),
   ExportSource.everyColumn('session_settings'),

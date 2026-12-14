@@ -8,6 +8,7 @@
 import '../../../core/settings/setting_group.dart';
 import '../../../core/settings/settings.dart';
 import '../../../l10n/app_localizations.dart';
+import 'appointment_setting_words.dart';
 import 'quote_setting_words.dart';
 
 String settingLabel(AppLocalizations l10n, String key) => switch (key) {
@@ -187,14 +188,11 @@ String _sessionSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'sessions.waiting_promote_until_minutes' => l10n.settingLabelSessionsWaitingPromoteUntilMinutes,
       'sessions.offer_hold_minutes' => l10n.settingLabelSessionsOfferHoldMinutes,
       'sessions.reminder_lead_minutes' => l10n.settingLabelSessionsReminderLeadMinutes,
-      'sessions.appointment_step_minutes' => l10n.settingLabelSessionsAppointmentStepMinutes, // #3637
-      'sessions.appointment_buffer_before_minutes' => l10n.settingLabelSessionsAppointmentBufferBeforeMinutes,
-      'sessions.appointment_buffer_after_minutes' => l10n.settingLabelSessionsAppointmentBufferAfterMinutes,
       'sessions.min_participants' => l10n.settingLabelSessionsMinParticipants,
       'sessions.min_participants_check_hours' => l10n.settingLabelSessionsMinParticipantsCheckHours,
       'menu.staff_first_activity' => l10n.settingLabelMenuStaffFirstActivity, // #4620
       'menu.member_first_activity' => l10n.settingLabelMenuMemberFirstActivity,
-      _ => _regionSettingLabel(l10n, key),
+      _ => appointmentSettingLabel(l10n, key, _regionSettingLabel),
     };
 
 String? settingHint(AppLocalizations l10n, String key) => switch (key) {
@@ -368,14 +366,11 @@ String? _sessionSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'sessions.waiting_promote_until_minutes' => l10n.settingHintSessionsWaitingPromoteUntilMinutes,
       'sessions.offer_hold_minutes' => l10n.settingHintSessionsOfferHoldMinutes,
       'sessions.reminder_lead_minutes' => l10n.settingHintSessionsReminderLeadMinutes,
-      'sessions.appointment_step_minutes' => l10n.settingHintSessionsAppointmentStepMinutes, // #3637
-      'sessions.appointment_buffer_before_minutes' => l10n.settingHintSessionsAppointmentBufferBeforeMinutes,
-      'sessions.appointment_buffer_after_minutes' => l10n.settingHintSessionsAppointmentBufferAfterMinutes,
       'sessions.min_participants' => l10n.settingHintSessionsMinParticipants,
       'sessions.min_participants_check_hours' => l10n.settingHintSessionsMinParticipantsCheckHours,
       'menu.staff_first_activity' => l10n.settingHintMenuStaffFirstActivity, // #4620
       'menu.member_first_activity' => l10n.settingHintMenuMemberFirstActivity,
-      _ => _regionSettingHint(l10n, key),
+      _ => appointmentSettingHint(l10n, key, _regionSettingHint),
     };
 
 String settingGroupLabel(AppLocalizations l10n, String group) => switch (SettingGroup.fromWire(group)) {

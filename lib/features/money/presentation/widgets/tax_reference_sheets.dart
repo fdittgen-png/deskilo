@@ -127,7 +127,7 @@ class _VersionForm {
   static Map<String, bool> _flagsOf(TaxValue? v) => {
         'invoice_option': v is TaxPointValue && v.invoiceOption,
         'cash_option': v is! TaxPointValue || v.cashOption,
-        'supported': v is IssuingGateValue && v.supported,
+        'supported': v is IssuingGateValue ? v.supported : v is DepositInvoiceValue && v.supported,
         'requires_tax_number': v is IssuingGateValue && v.requiresTaxNumber,
         'national_channel_required':
             v is IssuingGateValue && v.nationalChannelRequired,
@@ -199,6 +199,7 @@ class _VersionForm {
             components: parseSalesTaxComponents(fields.text('components')) ?? const [],
           ),
         TaxDomain.taxability => TaxabilityValue(status: choice['status']!),
+        TaxDomain.depositInvoice => DepositInvoiceValue(supported: flag['supported']!), // #3637
         TaxDomain.rateComponent => RateComponentValue(
             percent: percent ?? 0,
             components: parseRateComponents(fields.text('components')) ?? const [],
@@ -382,6 +383,7 @@ class _VersionForm {
         TaxDomain.taxability => [
             _pick('status', l10n.taxRefStatus, taxabilityStatuses),
           ],
+        TaxDomain.depositInvoice => [_switch('supported', l10n.taxRefSupported, refresh)], // #3637
         TaxDomain.country => [
             _codeOrText('currency', l10n.taxRefCurrency), _codeOrText('time_zone', l10n.taxRefTimeZone),
             _pick('banking_scheme', l10n.taxRefBankingScheme, bankingSchemeNames),

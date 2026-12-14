@@ -27,7 +27,6 @@ import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
-
 /// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone].
 List<Override> demoSessionOverrides(
   DemoMoney Function(Ref ref) money,
@@ -202,6 +201,14 @@ class DemoSessionBooking implements SessionBookingPort {
 
   /// #3637 -- also the session of one an appointment of the Demo is booked in ([DemoAppointments]).
   void put(BookableSession s) => _sessions.upsert(s);
+
+  /// #3637 -- an appointment's booking held for its deposit, then booked once it is paid or cancelled once its hold ends.
+  void restate(String bookingId, SessionBookingState state) {
+    final i = _bookings.indexOfId(bookingId);
+    final (:booking, :memberId) = _bookings[i];
+    _bookings[i] = (memberId: memberId, booking: MySessionBooking(id: booking.id, sessionId: booking.sessionId,
+        state: state, cancelDeadline: booking.cancelDeadline));
+  }
 
   /// Each state once for [memberId], the first time their bookings are read.
   void _seed(String memberId) {

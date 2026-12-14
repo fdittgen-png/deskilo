@@ -5,6 +5,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../../../features/sessions/providers/late_deposit_providers.dart';
+import '../data/demo_late_deposits.dart';
 import '../data/demo_money.dart';
 import '../data/demo_sessions.dart';
 import '../data/money/demo_credit_moves.dart';
@@ -59,6 +61,8 @@ List<Override> demoMoneyPortOverrides(
     money,
     (ref) => ref.read(currentWorkspaceProvider).value?.timezone,
   ),
+  // #3637 -- the deposits paid after their hold ended
+  lateDepositPortProvider.overrideWith((ref) => DemoLateDeposits.of(money(ref))),
   expenseRepositoryProvider.overrideWith((ref) => money(ref).expenses),
   dunningRepositoryProvider.overrideWith((ref) => money(ref).dunning),
   billingRulesRepositoryProvider.overrideWith((ref) => money(ref).billing),

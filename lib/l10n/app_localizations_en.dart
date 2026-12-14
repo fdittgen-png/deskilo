@@ -1329,6 +1329,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appointmentDay => 'Day';
 
   @override
+  String appointmentHeldForDeposit(String amount, String time, String number) {
+    return 'Held until $time: pay the deposit of $amount (invoice $number) to confirm it.';
+  }
+
+  @override
   String get appointmentNextTimes => 'Next free times';
 
   @override
@@ -1338,6 +1343,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get appointmentNoTimes =>
       'No free time that day. Try another day or anyone.';
+
+  @override
+  String get appointmentPayDeposit => 'Pay';
 
   @override
   String get appointmentPractitioner => 'With whom';
@@ -23153,6 +23161,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageTitle => 'Language';
 
   @override
+  String lateDepositAmounts(String late, String number, String deposit) {
+    return '$late received for the deposit $number of $deposit';
+  }
+
+  @override
+  String get lateDepositKeptAsCredit => 'Kept as credit';
+
+  @override
+  String lateDepositLine(String name, String service, String date) {
+    return '$name · $service · $date';
+  }
+
+  @override
+  String get lateDepositNotSettled => 'This could not be noted. Try again.';
+
+  @override
+  String get lateDepositRefunded => 'Refunded';
+
+  @override
+  String get lateDepositSettled => 'Noted';
+
+  @override
+  String get lateDepositsIntro =>
+      'These appointments were not kept: the money stays the customer\'s credit until you say whether it was refunded or is kept as credit.';
+
+  @override
+  String get lateDepositsTitle => 'Deposits paid after their hold ended';
+
+  @override
   String get leaseAdd => 'Add a lease';
 
   @override
@@ -34745,6 +34782,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'A course is put on the timetable as its series.';
 
   @override
+  String refusalSessionDepositPending(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n appointments',
+      one: '1 appointment',
+    );
+    return 'You already hold $_temp0 with an unpaid deposit. Pay a deposit, or wait until its hold ends, to book another.';
+  }
+
+  @override
+  String get refusalSessionDepositTooLate =>
+      'This time is too close to pay its deposit before the free cancellation ends. Pick a later time.';
+
+  @override
+  String get refusalSessionDepositUnsupported =>
+      'This appointment asks a deposit, and no deposit can be invoiced here. Book a service without a deposit, or ask the business.';
+
+  @override
   String get refusalSessionEntryChanged =>
       'This timetable entry was changed meanwhile: open it again to see what it holds now.';
 
@@ -38064,6 +38120,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get servicesDepositHelp =>
+      'Empty follows the business\'s setting; 0 asks none';
+
+  @override
+  String get servicesDepositPercent => 'Deposit (% of the price)';
+
+  @override
+  String servicesDepositRange(String max) {
+    return 'A deposit is at most $max % of the price';
+  }
+
+  @override
+  String servicesDepositUnavailable(String country) {
+    return 'No deposit is invoiced in $country yet: an appointment here asks none.';
+  }
+
+  @override
   String get servicesDescription => 'Description';
 
   @override
@@ -39772,6 +39845,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'How many minutes an appointment keeps its practitioner and its room free before it starts, to prepare. A service may set its own.';
 
   @override
+  String get settingHintSessionsAppointmentDepositPercent =>
+      'The share of an appointment\'s price paid as a deposit when it is booked; 0 asks none. A deposit is asked only where the business\'s country invoices one (today France and the United Kingdom); elsewhere a service that asks one cannot be booked. A service may set its own.';
+
+  @override
+  String get settingHintSessionsAppointmentHoldMinutes =>
+      'How many minutes an appointment that asks a deposit is held while the person pays it. Unpaid by then, the time is free again and the deposit invoice is credited. The hold ends before the free cancellation does.';
+
+  @override
+  String get settingHintSessionsAppointmentMaxUnpaidDeposits =>
+      'How many appointments with an unpaid deposit one person may hold at a time. Another is refused until one is paid or its hold ends.';
+
+  @override
   String get settingHintSessionsAppointmentStepMinutes =>
       'The minutes between two free times offered: 15 offers 9:00, 9:15, 9:30. A service may set its own.';
 
@@ -40327,6 +40412,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSessionsAppointmentBufferBeforeMinutes =>
       'Appointments: time kept free before';
+
+  @override
+  String get settingLabelSessionsAppointmentDepositPercent =>
+      'Appointments: deposit (% of the price)';
+
+  @override
+  String get settingLabelSessionsAppointmentHoldMinutes =>
+      'Appointments: time held while the deposit is paid';
+
+  @override
+  String get settingLabelSessionsAppointmentMaxUnpaidDeposits =>
+      'Appointments: unpaid deposits a person may hold';
 
   @override
   String get settingLabelSessionsAppointmentStepMinutes =>
@@ -48692,6 +48789,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taxRefDomainCountry => 'Country (creation catalogue)';
+
+  @override
+  String get taxRefDomainDepositInvoice => 'Appointment deposits invoiced';
 
   @override
   String get taxRefDomainDocumentLanguage => 'Document languages';
