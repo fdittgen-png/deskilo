@@ -5,6 +5,7 @@ library;
 
 export 'src/accounting_format_contribution.dart';
 export 'src/archive_contribution.dart';
+export 'src/bank_statement_contribution.dart';
 export 'src/capability_descriptor.dart';
 export 'src/filing_context.dart';
 export 'src/generated_artifact.dart';

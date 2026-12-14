@@ -10,6 +10,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/bank_import_preview.dart';
@@ -17,29 +18,8 @@ import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_statement.dart';
 import '../bank_labels.dart';
 
-/// Where the file goes: an existing account, or a new one known by the file's account.
-sealed class BankImportTarget {
-  const BankImportTarget();
-}
-
-final class ExistingBankAccount extends BankImportTarget {
-  const ExistingBankAccount(this.account);
-  final BankAccount account;
-
-  @override
-  bool operator ==(Object other) =>
-      other is ExistingBankAccount && other.account.id == account.id;
-
-  @override
-  int get hashCode => account.id.hashCode;
-}
-
-final class NewBankAccount extends BankImportTarget {
-  const NewBankAccount();
-}
-
 /// The words of a movement's kind.
-String bankLineKindLabel(AppLocalizations l10n, BankLineKind kind) =>
+String _kindLabel(AppLocalizations l10n, BankLineKind kind) =>
     switch (kind) {
       BankLineKind.transfer => l10n.bankLineKindTransfer,
       BankLineKind.instantTransfer => l10n.bankLineKindInstantTransfer,
@@ -82,24 +62,13 @@ AppFormSheet bankImportPreviewSheet(
           key: const ValueKey('bank-preview-unknown'),
         ),
         const FormGap.small(),
-        DropdownButtonFormField<BankImportTarget>(
+        AppDropdownField<BankImportTarget>(
           key: const ValueKey('bank-preview-account'),
-          initialValue: target,
-          isExpanded: true,
-          decoration: InputDecoration(labelText: l10n.bankPreviewAccount),
+          label: l10n.bankPreviewAccount,
+          value: target,
           items: [
-            DropdownMenuItem(
-              value: const NewBankAccount(),
-              child: Text(
-                l10n.bankPreviewAccountAddNew(preview.statement.account),
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            for (final a in accounts)
-              DropdownMenuItem(
-                value: ExistingBankAccount(a),
-                child: Text(_accountText(a), overflow: TextOverflow.ellipsis),
-              ),
+            (const NewBankAccount(), l10n.bankPreviewAccountAddNew(preview.statement.account)),
+            for (final a in accounts) (ExistingBankAccount(a), _accountText(a)),
           ],
           onChanged: (v) {
             if (v != null) target = v;
@@ -196,7 +165,7 @@ class _PreviewLine extends StatelessWidget {
       subtitle: Text(
         [
           day.format(l.bookingDate),
-          if (l.kind case final k?) bankLineKindLabel(l10n, k),
+          if (l.kind case final k?) _kindLabel(l10n, k),
           if (line.alreadyImported)
             l10n.bankPreviewAlreadyImported
           else if (l.amountCents > 0)

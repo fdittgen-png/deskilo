@@ -162,6 +162,7 @@ String bankText(List<int> bytes, {required bool latin1Fallback}) {
 /// #5067 -- [bytes] in Windows-1252, the charset older French and German bank exports declare (`CHARSET:1252`): Latin-1
 /// but for 0x80-0x9F, where it has the euro sign, typographic quotes and dashes. A byte it leaves undefined reads as
 /// Latin-1 does.
+@visibleForTesting
 String windows1252Text(List<int> bytes) {
   const high = <int, int>{
     0x80: 0x20AC, 0x82: 0x201A, 0x83: 0x0192, 0x84: 0x201E, 0x85: 0x2026, 0x86: 0x2020, 0x87: 0x2021, //
@@ -182,9 +183,10 @@ String ofxText(List<int> bytes) {
       '';
   if (declared == '1252' || declared == 'WINDOWS-1252' || declared == 'CP1252') return windows1252Text(bytes);
   if (declared == 'ISO-8859-1' || declared == '8859-1' || declared == 'LATIN1') return latin1.decode(bytes);
-  try {
-    return bankText(bytes, latin1Fallback: false);
-  } on BankFileException {
-    return windows1252Text(bytes);
-  }
+  const bom = [0xEF, 0xBB, 0xBF];
+  final body = bytes.length >= 3 && bytes[0] == bom[0] && bytes[1] == bom[1] && bytes[2] == bom[2]
+      ? bytes.sublist(3)
+      : bytes;
+  final text = utf8.decode(body, allowMalformed: true);
+  return text.contains('\uFFFD') ? windows1252Text(body) : text;
 }

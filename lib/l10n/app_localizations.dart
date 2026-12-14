@@ -4852,7 +4852,7 @@ abstract class AppLocalizations {
   /// #5067 Bank import preview: the import button with the number of movements it adds.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{Import (nothing new)} =1{Import 1 movement} other{Import {count} movements}}'**
+  /// **'{count, plural, =0{Import (nothing new)} one{Import 1 movement} other{Import {count} movements}}'**
   String bankPreviewImport(int count);
 
   /// #5067 Bank import preview: a movement nothing is proposed for.
@@ -4873,7 +4873,7 @@ abstract class AppLocalizations {
   /// **'Opening balance'**
   String get bankPreviewOpening;
 
-  /// #5067 Bank import preview: an opening balance the file does not state, worked out from its closing balance.
+  /// #5067 Bank import preview: an opening balance the file does not state, worked out from its closing balance; {amount} arrives formatted in the statement's currency.
   ///
   /// In en, this message translates to:
   /// **'{amount}, worked out from the closing balance'**
@@ -4891,7 +4891,7 @@ abstract class AppLocalizations {
   /// **'{from} – {to}'**
   String bankPreviewPeriodValue(String from, String to);
 
-  /// #5067 Bank import preview: what a movement may settle: an open invoice and its member.
+  /// #5067 Bank import preview: what a movement may settle; {number} is the invoice's reference as printed, {member} the member's name.
   ///
   /// In en, this message translates to:
   /// **'Proposed: invoice {number}, {member}'**

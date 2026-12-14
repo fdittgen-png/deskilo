@@ -2906,7 +2906,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankLineKindCashWithdrawal => 'Retirada de efectivo';
 
   @override
-  String get bankLineKindCheque => 'Cheque';
+  String get bankLineKindCheque => 'Cheque bancario';
 
   @override
   String get bankLineKindDirectDebit => 'Adeudo directo';

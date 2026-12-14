@@ -7,10 +7,10 @@
 // aggregate. A bank statement (STMTRS) or a card statement (CCSTMTRS)
 // gives the account, its currency and one line per STMTTRN; `FITID` is
 // the bank's identity of the movement. Pure Dart.
+import '../../../../core/jurisdiction/installed_bank_statements.dart';
 import 'bank_label_kinds.dart';
 import 'bank_statement.dart';
 import 'bank_values.dart';
-import 'french_rib.dart';
 import 'structured_reference.dart';
 
 final _token = RegExp(r'<(/?)([A-Za-z0-9._]+)>([^<]*)');
@@ -41,8 +41,8 @@ BankStatement readOfx(String text) {
     final from = s.child('BANKACCTFROM') ?? s.child('CCACCTFROM');
     final id = from?.value('ACCTID') ?? '';
     final bank = from?.value('BANKID') ?? '';
-    // #5067 -- a French bank names its account by the RIB's three parts: it is read as their IBAN
-    final rib = frenchIbanOf(bank: bank, branch: from?.value('BRANCHID') ?? '', account: id);
+    // #5067 -- a bank naming its account by national parts (a French RIB): read as their IBAN, by the country add-on
+    final rib = bankIbanOfParts(bank: bank, branch: from?.value('BRANCHID') ?? '', account: id);
     final number = RegExp(r'^[A-Za-z]{2}\d{2}').hasMatch(id)
         ? compactIban(id)
         : rib ??

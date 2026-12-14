@@ -1,9 +1,56 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #5067 -- a French account as banks name it in their exports: the bank code (5 digits), the branch code (5 digits)
-// and the account number (11 letters or digits), the RIB. Its key and its IBAN follow from it by the published rules
-// (the RIB key modulo 97 over the letters' digit values; the IBAN check digits ISO 13616), so a statement that names
-// the three parts lands on the account the business keeps by its IBAN. Pure Dart.
+// #5067 -- how French banks name things in their statement files. An account is given as the RIB: the bank code (5
+// digits), the branch code (5 digits) and the account number (11 letters or digits); its key and its IBAN follow by
+// the published rules (the RIB key modulo 97 over the letters' digit values; the IBAN check digits ISO 13616). A
+// bank's own label starts with a prefix naming the kind of movement (VIR INST, PRLV SEPA, IMPAYE...).
+import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
+
+/// The bank statement conventions of France.
+class FrBankStatement extends BankStatementContribution {
+  const FrBankStatement();
+
+  @override
+  String get country => 'FR';
+
+  @override
+  String? ibanOfParts({
+    required String bank,
+    required String branch,
+    required String account,
+  }) => frenchIbanOf(bank: bank, branch: branch, account: account);
+
+  @override
+  List<(String, String)> get labelPrefixes => const [
+    ('VIR INST RE', 'instantTransfer'),
+    ('VIR INST', 'instantTransfer'),
+    ('VIREMENT INSTANTANE', 'instantTransfer'),
+    ('VIR SEPA RECU', 'transfer'),
+    ('VIR SEPA EMIS', 'transfer'),
+    ('VIR SEPA', 'transfer'),
+    ('VIR RECU', 'transfer'),
+    ('VIR EMIS', 'transfer'),
+    ('VIREMENT', 'transfer'),
+    ('VIR', 'transfer'),
+    ('IMPAYE PRLV', 'returnedDirectDebit'),
+    ('IMPAYE', 'returnedDirectDebit'),
+    ('PRLV SEPA', 'directDebit'),
+    ('PRELEVEMENT', 'directDebit'),
+    ('PRLV', 'directDebit'),
+    ('CARTE', 'card'),
+    ('CB', 'card'),
+    ('REM CHQ', 'cheque'),
+    ('REMISE CHEQUE', 'cheque'),
+    ('CHEQUE', 'cheque'),
+    ('CHQ', 'cheque'),
+    ('RETRAIT DAB', 'cashWithdrawal'),
+    ('RETRAIT', 'cashWithdrawal'),
+    ('FRAIS', 'fee'),
+    ('COMMISSION', 'fee'),
+    ('COTIS', 'fee'),
+    ('ABON', 'fee'),
+  ];
+}
 
 /// The IBAN of a French RIB, or null when the parts do not have its shape. An [account] of 13 characters carries its
 /// own key: it must be the right one.

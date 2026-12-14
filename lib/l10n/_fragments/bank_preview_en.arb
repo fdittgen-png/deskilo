@@ -52,7 +52,7 @@
   },
   "bankPreviewOpeningDerived": "{amount}, worked out from the closing balance",
   "@bankPreviewOpeningDerived": {
-    "description": "#5067 Bank import preview: an opening balance the file does not state, worked out from its closing balance.",
+    "description": "#5067 Bank import preview: an opening balance the file does not state, worked out from its closing balance; {amount} arrives formatted in the statement's currency.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -69,7 +69,7 @@
   },
   "bankPreviewProposed": "Proposed: invoice {number}, {member}",
   "@bankPreviewProposed": {
-    "description": "#5067 Bank import preview: what a movement may settle: an open invoice and its member.",
+    "description": "#5067 Bank import preview: what a movement may settle; {number} is the invoice's reference as printed, {member} the member's name.",
     "placeholders": {
       "number": {
         "type": "String"
@@ -87,7 +87,7 @@
   "@bankPreviewAlreadyImported": {
     "description": "#5067 Bank import preview: a movement an earlier statement already holds."
   },
-  "bankPreviewImport": "{count, plural, =0{Import (nothing new)} =1{Import 1 movement} other{Import {count} movements}}",
+  "bankPreviewImport": "{count, plural, =0{Import (nothing new)} one{Import 1 movement} other{Import {count} movements}}",
   "@bankPreviewImport": {
     "description": "#5067 Bank import preview: the import button with the number of movements it adds.",
     "placeholders": {

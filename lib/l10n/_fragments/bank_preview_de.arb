@@ -1,7 +1,7 @@
 {
   "@@locale": "de",
   "bankPreviewTitle": "Kontoauszug importieren",
-  "bankPreviewFormat": "Format",
+  "bankPreviewFormat": "Dateiformat",
   "bankPreviewAccount": "Bankkonto",
   "bankPreviewAccountUnknown": "Kein Bankkonto dieses Betriebs ist als {account} bekannt. Legen Sie es an oder wählen Sie das Konto, zu dem diese Datei gehört.",
   "bankPreviewAccountAddNew": "{account} als neues Konto anlegen",
@@ -14,7 +14,7 @@
   "bankPreviewProposed": "Vorschlag: Rechnung {number}, {member}",
   "bankPreviewNoProposal": "Kein Vorschlag",
   "bankPreviewAlreadyImported": "Bereits importiert",
-  "bankPreviewImport": "{count, plural, =0{Importieren (nichts Neues)} =1{1 Umsatz importieren} other{{count} Umsätze importieren}}",
+  "bankPreviewImport": "{count, plural, =0{Importieren (nichts Neues)} one{1 Umsatz importieren} other{{count} Umsätze importieren}}",
   "bankPreviewAccountFailed": "Das Bankkonto konnte nicht gespeichert werden. Es wurde nichts importiert.",
   "bankLineKindTransfer": "Überweisung",
   "bankLineKindInstantTransfer": "Echtzeitüberweisung",

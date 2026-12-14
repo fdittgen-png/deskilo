@@ -1,7 +1,7 @@
 {
   "@@locale": "fr",
   "bankPreviewTitle": "Importer un relevé bancaire",
-  "bankPreviewFormat": "Format",
+  "bankPreviewFormat": "Format du fichier",
   "bankPreviewAccount": "Compte bancaire",
   "bankPreviewAccountUnknown": "Aucun compte bancaire de cette activité n'est connu sous {account}. Ajoutez-le, ou choisissez le compte dont ce fichier est le relevé.",
   "bankPreviewAccountAddNew": "Ajouter {account} comme nouveau compte",
@@ -14,7 +14,7 @@
   "bankPreviewProposed": "Proposé : facture {number}, {member}",
   "bankPreviewNoProposal": "Aucune proposition",
   "bankPreviewAlreadyImported": "Déjà importé",
-  "bankPreviewImport": "{count, plural, =0{Importer (rien de nouveau)} =1{Importer 1 mouvement} other{Importer {count} mouvements}}",
+  "bankPreviewImport": "{count, plural, =0{Importer (rien de nouveau)} one{Importer 1 mouvement} other{Importer {count} mouvements}}",
   "bankPreviewAccountFailed": "Le compte bancaire n'a pas pu être enregistré. Rien n'a été importé.",
   "bankLineKindTransfer": "Virement",
   "bankLineKindInstantTransfer": "Virement instantané",

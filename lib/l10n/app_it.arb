@@ -1213,7 +1213,7 @@
   "bankPreviewAlreadyImported": "Già importato",
   "bankPreviewClosing": "Saldo finale",
   "bankPreviewFormat": "Formato",
-  "bankPreviewImport": "{count, plural, =0{Importi (nulla di nuovo)} =1{Importi 1 movimento} other{Importi {count} movimenti}}",
+  "bankPreviewImport": "{count, plural, =0{Importi (nulla di nuovo)} one{Importi 1 movimento} other{Importi {count} movimenti}}",
   "bankPreviewNoProposal": "Nessuna proposta",
   "bankPreviewNotStated": "Non presente nel file",
   "bankPreviewOpening": "Saldo iniziale",

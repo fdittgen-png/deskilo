@@ -74,7 +74,7 @@ class BankImportFlow {
         );
     if (format == null || !context.mounted) return;
     if (format != BankFileFormat.csv) {
-      await runBankImportPreview(context, _ref, workspaceId: workspaceId, bytes: bytes, fileName: file.name, format: format);
+      await BankImportPreviewFlow(_ref, workspaceId: workspaceId).run(context, bytes: bytes, fileName: file.name, format: format);
       return;
     }
     // #4496 -- every statement is imported into one of the business's bank accounts

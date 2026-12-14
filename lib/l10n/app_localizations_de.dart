@@ -3006,7 +3006,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankPreviewClosing => 'Endsaldo';
 
   @override
-  String get bankPreviewFormat => 'Format';
+  String get bankPreviewFormat => 'Dateiformat';
 
   @override
   String bankPreviewImport(int count) {

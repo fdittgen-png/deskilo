@@ -12,7 +12,7 @@ import 'package:deskilo/features/money/domain/bank/bank_file.dart';
 import 'package:deskilo/features/money/domain/bank/bank_label_kinds.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
 import 'package:deskilo/features/money/domain/bank/bank_values.dart';
-import 'package:deskilo/features/money/domain/bank/french_rib.dart';
+import 'package:deskilo_jurisdiction_fr/deskilo_jurisdiction_fr.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _limits = BankFileLimits(maxBytes: 1 << 20, maxLines: 100);

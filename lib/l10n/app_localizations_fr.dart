@@ -3013,7 +3013,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankPreviewClosing => 'Solde final';
 
   @override
-  String get bankPreviewFormat => 'Format';
+  String get bankPreviewFormat => 'Format du fichier';
 
   @override
   String bankPreviewImport(int count) {
