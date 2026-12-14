@@ -7,8 +7,9 @@ import '../../../../core/i18n/fact_line.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../providers/supplier_providers.dart';
 
 /// What a person typed as bank details.
@@ -30,8 +31,9 @@ Future<SupplierBankInput?> showSupplierBankDialog(
   BuildContext context,
   String workspaceId,
   Supplier supplier,
-) => showAppDialog<SupplierBankInput>(
-  context: context,
+) => showTask<SupplierBankInput>(
+  context,
+  size: TaskSize.standard,
   builder: (_) =>
       _SupplierBankDialog(workspaceId: workspaceId, supplier: supplier),
 );
@@ -85,10 +87,9 @@ class _SupplierBankDialogState extends ConsumerState<_SupplierBankDialog> {
             )
             .value ??
         const <SupplierBankRevision>[];
-    return AlertDialog(
-      title: Text('${l10n.suppliersBank} · ${widget.supplier.name}'),
-      content: SingleChildScrollView(
-        child: Column(
+    return TaskChoice(
+      title: '${l10n.suppliersBank} · ${widget.supplier.name}',
+      content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -123,11 +124,10 @@ class _SupplierBankDialogState extends ConsumerState<_SupplierBankDialog> {
             ),
           ],
         ),
-      ),
       actions: [
         TextButton(
           key: const ValueKey('supplier-bank-cancel'),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => Navigator.of(context).maybePop(),
           child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
         ),
         FilledButton(

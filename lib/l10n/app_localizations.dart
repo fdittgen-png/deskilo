@@ -75663,6 +75663,12 @@ abstract class AppLocalizations {
   /// **'Save the guide'**
   String get taskGuideSave;
 
+  /// #4795 guide draft: the label of the words a step shows
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get taskGuideTextLabel;
+
   /// #1867 guide draft: taskGuideTitle
   ///
   /// In en, this message translates to:
@@ -76208,6 +76214,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your own words, kept as you write them'**
   String get taskRecorderNoteHint;
+
+  /// #4795 task recorder: the label of the note typed during a recording
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get taskRecorderNoteLabel;
 
   /// #1865 task recorder: taskRecorderOpenRecorder
   ///

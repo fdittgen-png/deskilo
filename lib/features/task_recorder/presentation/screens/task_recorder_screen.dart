@@ -19,11 +19,13 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/empty_state.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../application/recorder_controller.dart';
 import '../../domain/stored_recording.dart';
 import '../../providers/recorder_providers.dart';
@@ -106,8 +108,9 @@ class _TaskRecorderScreenState extends ConsumerState<TaskRecorderScreen> {
   }
 
   Future<void> _note() async {
-    final note = await showAppDialog<String>(
-      context: context,
+    final note = await showTask<String>(
+      context,
+      size: TaskSize.short,
       builder: (context) => const _NoteDialog(),
     );
     if (note != null) ref.read(recorderControllerProvider).annotate(note);
@@ -223,15 +226,10 @@ class _Disclosure extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             // Off by default: a recording keeps no value unless the person
             // asks for it, for this recording only.
-            SwitchListTile(
+            AppSwitchRow(
               key: const ValueKey('task-recorder-capture-values'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(
-                l10n.taskRecorderCaptureValues,
-              ),
-              subtitle: Text(
-                l10n.taskRecorderCaptureValuesHint,
-              ),
+              title: l10n.taskRecorderCaptureValues,
+              subtitle: l10n.taskRecorderCaptureValuesHint,
               value: captureValues,
               onChanged: canStart ? onCaptureValues : null,
             ),
@@ -417,23 +415,21 @@ class _NoteDialogState extends State<_NoteDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
-    return AlertDialog(
-      title: Text(l10n.taskRecorderAddNote),
-      content: TextField(
+    return TaskChoice(
+      title: l10n.taskRecorderAddNote,
+      content: AppTextField(
         key: const ValueKey('task-recorder-note-field'),
         controller: _text,
+        label: l10n.taskRecorderNoteLabel,
+        hint: l10n.taskRecorderNoteHint,
         autofocus: true,
         maxLines: 4,
         maxLength: const RecordingLimits().maxNoteLength,
-        decoration: InputDecoration(
-          hintText:
-              l10n.taskRecorderNoteHint,
-        ),
       ),
       actions: [
         TextButton(
           key: const ValueKey('task-recorder-text-button'),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => Navigator.of(context).maybePop(),
           child: Text(material.cancelButtonLabel),
         ),
         FilledButton(

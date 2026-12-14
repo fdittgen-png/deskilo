@@ -47917,6 +47917,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get taskGuideSave => 'Guardar la guía';
 
   @override
+  String get taskGuideTextLabel => 'Texto';
+
+  @override
   String get taskGuideTitle => 'Borrador de guía';
 
   @override
@@ -48256,6 +48259,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get taskRecorderNoteHint =>
       'Sus propias palabras, guardadas tal como las escribe';
+
+  @override
+  String get taskRecorderNoteLabel => 'Nota';
 
   @override
   String get taskRecorderOpenRecorder => 'Abrir el grabador de tareas';

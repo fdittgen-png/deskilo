@@ -61781,6 +61781,10 @@
   "@taskGuideSave": {
     "description": "#1867 guide draft: taskGuideSave"
   },
+  "taskGuideTextLabel": "Text",
+  "@taskGuideTextLabel": {
+    "description": "#4795 guide draft: the label of the words a step shows"
+  },
   "taskGuideTitle": "Guide draft",
   "@taskGuideTitle": {
     "description": "#1867 guide draft: taskGuideTitle"
@@ -62175,6 +62179,10 @@
   "taskRecorderNoteHint": "Your own words, kept as you write them",
   "@taskRecorderNoteHint": {
     "description": "#1865 task recorder: taskRecorderNoteHint"
+  },
+  "taskRecorderNoteLabel": "Note",
+  "@taskRecorderNoteLabel": {
+    "description": "#4795 task recorder: the label of the note typed during a recording"
   },
   "taskRecorderOpenRecorder": "Open the task recorder",
   "@taskRecorderOpenRecorder": {

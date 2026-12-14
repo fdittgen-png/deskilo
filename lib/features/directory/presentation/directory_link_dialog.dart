@@ -8,6 +8,7 @@ import '../../../core/backend/personal_home_providers.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/ui/adaptive/task_choice.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
@@ -161,10 +162,9 @@ class _DirectoryLinkState extends ConsumerState<DirectoryLinkDialog> {
     final l = context.l10n;
     final state = _state;
     final ready = _candidate != null && !_busy;
-    return AlertDialog(
-      title: Text(l.portalRegisterDirectory),
-      content: SingleChildScrollView(
-        child: Column(
+    return TaskChoice(
+      title: l.portalRegisterDirectory,
+      content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -207,11 +207,10 @@ class _DirectoryLinkState extends ConsumerState<DirectoryLinkDialog> {
             ],
           ],
         ),
-      ),
       actions: [
         TextButton(
           key: const ValueKey('directory-link-close'),
-          onPressed: _busy ? null : () => Navigator.of(context).pop(),
+          onPressed: _busy ? null : () => Navigator.of(context).maybePop(),
           child: Text(MaterialLocalizations.of(context).closeButtonLabel),
         ),
         OutlinedButton(
