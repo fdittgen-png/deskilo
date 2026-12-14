@@ -33,10 +33,7 @@ Future<void> _pump(WidgetTester tester, {required bool wizard}) async {
           body: Builder(
             builder: (context) => TextButton(
               key: const ValueKey('open'),
-              onPressed: () => showDialog<void>(
-                context: context,
-                builder: (_) => const ConnectionDialog(),
-              ),
+              onPressed: () => showConnectionTask(context),
               child: const Text('open'),
             ),
           ),

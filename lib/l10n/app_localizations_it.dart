@@ -11936,11 +11936,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get editorOpenTooltip => 'Modifica spazio';
 
   @override
+  String get editorOrientationDown => 'Verso il basso sulla pianta';
+
+  @override
   String get editorOrientationHint =>
       'Da che parte guarda la sedia sulla pianta.';
 
   @override
   String get editorOrientationLabel => 'Direzione di seduta';
+
+  @override
+  String get editorOrientationLeft => 'Verso sinistra sulla pianta';
+
+  @override
+  String get editorOrientationRight => 'Verso destra sulla pianta';
+
+  @override
+  String get editorOrientationUp => 'Verso l\'alto sulla pianta';
 
   @override
   String get editorParkingAccessible => 'Accessibile';

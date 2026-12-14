@@ -13,7 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/records_table.dart';
@@ -42,12 +42,9 @@ class _QuestionsScreenState extends ConsumerState<QuestionsScreen> {
     final locale = workspace.defaultLocale.isEmpty
         ? 'en'
         : workspace.defaultLocale;
-    // #4795 -- still a sheet: its editor's switches and choices move to the form kit before it opens as a task
-    // (slice 7 of #4795, the sheets without fields)
-    await showAppSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
+    await showTask<void>(
+      context,
+      size: TaskSize.standard,
       builder: (sheetContext) => QuestionEditorSheet(
         initial: field,
         workspaceName: workspace.name,

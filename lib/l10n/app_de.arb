@@ -6827,8 +6827,12 @@
   "editorOfficeNameNumbered": "Büro {number}",
   "editorOfficeProperties": "Büro",
   "editorOpenTooltip": "Workspace bearbeiten",
+  "editorOrientationDown": "Auf dem Plan nach unten",
   "editorOrientationHint": "Wohin der Stuhl auf dem Plan schaut.",
   "editorOrientationLabel": "Sitzrichtung",
+  "editorOrientationLeft": "Auf dem Plan nach links",
+  "editorOrientationRight": "Auf dem Plan nach rechts",
+  "editorOrientationUp": "Auf dem Plan nach oben",
   "editorParkingAccessible": "Barrierefrei",
   "@editorParkingAccessible": {
     "description": "#2631 resource_editor: editorParkingAccessible"
