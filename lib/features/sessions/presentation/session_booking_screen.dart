@@ -36,6 +36,7 @@ import '../domain/class_filter.dart';
 import '../domain/session_booking.dart';
 import '../providers/session_booking_providers.dart';
 import 'appointment_book_button.dart';
+import 'appointment_booking_screen.dart' show AppointmentBookingScreen;
 import 'session_notices_dialog.dart';
 
 /// The booking page's address: the day to show and the session to bring forward.
@@ -380,7 +381,10 @@ class _SessionAct extends ConsumerWidget {
           TextButton(
             key: ValueKey('session-move-${session.id}'),
             onPressed: () => context.push(
-              Uri(path: Routes.sessionAppointment, queryParameters: {'move': booking.id, 'service': session.serviceId})
+              Uri(path: Routes.sessionAppointment, queryParameters: {
+                AppointmentBookingScreen.moveQuery: booking.id,
+                AppointmentBookingScreen.serviceQuery: session.serviceId,
+              })
                   .toString(),
             ),
             child: Text(l10n.appointmentMove),

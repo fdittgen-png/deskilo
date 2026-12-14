@@ -4,27 +4,57 @@
 // come (sessions.kept_deposit_treatment): kept as invoiced, credited with a cancellation indemnity outside the scope of
 // VAT, or returned. The treatment the business's country suggests (its tax reference) is preselected, and the owner
 // confirms it after checking with their accountant; until then the server returns every kept deposit. The choice is
-// stored as a setting, whose history keeps who chose and when.
+// stored as a setting, whose history keeps who chose and when. Shown on the services page ([KeptDeposits]) while the
+// appointments are on, to whoever may change the business's settings.
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceQueries;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors.dart';
-import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/settings/settings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_choice_controls.dart';
+import '../../../../core/ui/help_row.dart';
 import '../../../../core/ui/inline_banner.dart';
-import '../../../workspace/presentation/setting_value_text.dart';
-import '../../../workspace/providers/settings_providers.dart';
+import '../../domain/workspace_feature.dart';
+import '../../domain/workspace_permission.dart';
+import '../../providers/settings_providers.dart';
+import '../../providers/workspace_providers.dart';
+import '../setting_value_text.dart';
 
 /// The setting's key and the treatments it may hold ('' : not chosen yet).
 const _key = 'sessions.kept_deposit_treatment';
 const _treatments = ['kept_invoiced', 'indemnity', 'returned'];
 
-/// The choice of how a kept deposit is treated, for whoever may change the business's settings.
+/// The card on the services page: shown while the appointments are on, to whoever may change the business's settings,
+/// with the treatment the business's country suggests (its tax reference; returned where it names none or is not read).
+class KeptDeposits extends ConsumerWidget {
+  const KeptDeposits({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final workspace = ref.watch(currentWorkspaceProvider).value;
+    if (workspace == null ||
+        !ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments) ||
+        !ref.watch(myPermissionsProvider).contains(WorkspacePermission.workspaceSettings)) {
+      return const SizedBox.shrink();
+    }
+    final country = workspace.countryCode;
+    final reference = ref.watch(readyWorkspaceContextProvider)?.taxReference.set;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+      child: KeptDepositCard(
+        workspaceId: workspace.id,
+        suggested: reference == null ? 'returned' : reference.keptDepositSuggestion(country),
+      ),
+    );
+  }
+}
+
+/// The choice of how a kept deposit is treated.
 class KeptDepositCard extends ConsumerStatefulWidget {
   const KeptDepositCard({required this.workspaceId, required this.suggested, super.key});
 
@@ -87,14 +117,15 @@ class _KeptDepositCardState extends ConsumerState<KeptDepositCard> {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: AppSpacing.sm,
           children: [
-            HelpDotTitle(
-              l10n.keptDepositTitle,
-              l10n.keptDepositTitle,
+            HelpRow(
+              title: l10n.keptDepositTitle,
+              topic: l10n.keptDepositTitle,
               anchor: HelpAnchor.sessionAppointments,
-              style: Theme.of(context).textTheme.titleMedium,
+              contentPadding: EdgeInsets.zero,
             ),
             Text(l10n.keptDepositBody),
             AppChoiceChips<String>(
+              key: const ValueKey('kept-deposit-treatment'),
               choices: [
                 for (final t in _treatments)
                   AppChoice(

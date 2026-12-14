@@ -1797,7 +1797,7 @@
   },
   "appointmentMoved": "Your appointment has moved. Its deposit and its price follow it.",
   "@appointmentMoved": {
-    "description": "#3637 moved"
+    "description": "#3637 the message after a person moved their appointment to another free time"
   },
   "appointmentNextTimes": "Next free times",
   "@appointmentNextTimes": {

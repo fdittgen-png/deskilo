@@ -109,9 +109,9 @@ select is(format('%s %s', r.v->>'status', r.v->'data'->>'reason'), 'conflict tak
   from r where k = 'taken';
 select is(format('%s %s', to_char((r.v->'data'->'next'->0->>'starts_at')::timestamptz at time zone 'Europe/Paris', 'HH24:MI'),
                  r.v->'data'->'next'->0->>'practitioner_id' = pg_temp.u(501)::text),
-          '09:30 true', 'and the next free time is named, with who has it') from r where k = 'taken';
+          '09:30 t', 'and the next free time is named, with who has it') from r where k = 'taken';
 insert into r values ('class', pg_temp.call(3, 'book_appointment', pg_temp.args(302, '09:30'), pg_temp.u(603)));
-select is(format('%s %s %s', r.v->'data'->>'reason', r.v->'data'->'services'->0->>'name',
+select is(format('%s %s %s', r.v->'data'->>'reason', r.v->'data'->'services'->0->>'service',
                  jsonb_array_length(r.v->'data'->'services')),
           'not_bookable Coaching 1', 'a class is not an appointment: the appointment services are named') from r where k = 'class';
 select is(pg_temp.call(4, 'book_appointment', pg_temp.args(301, '09:30'), pg_temp.u(604))->>'status', 'denied',

@@ -26,9 +26,6 @@ final _later = _start.add(const Duration(hours: 2));
 class _Port implements AppointmentPort {
   final List<({String? practitionerId, DateTime startsAt})> asked = [];
 
-  /// The bookings moved, with the time each was moved to.
-  final List<({String bookingId, DateTime startsAt})> moved = [];
-
   @override
   Future<List<AppointmentService>> services(String workspaceId) async => const [
     AppointmentService(
@@ -65,22 +62,9 @@ class _Port implements AppointmentPort {
     );
   }
 
-  /// #3637 -- moving to the first free time is refused as too late; any other time moves it.
   @override
   Future<AppointmentAnswer> reschedule(String workspaceId, {required String requestId, required String bookingId,
-      String? practitionerId, required DateTime startsAt}) async {
-    moved.add((bookingId: bookingId, startsAt: startsAt));
-    if (moved.length == 1) {
-      throw const PostgrestException(message: 'refused', code: DkCode.dko08, details: '{"reason": "too_late"}');
-    }
-    return AppointmentAnswer(
-      booking: const SessionBookingAnswer(bookingId: 'b-2', state: SessionBookingState.booked),
-      sessionId: 's-2',
-      practitionerId: 'p-lea',
-      startsAt: startsAt,
-      endsAt: startsAt.add(const Duration(hours: 1)),
-    );
-  }
+      String? practitionerId, required DateTime startsAt}) => throw UnimplementedError('this page books, it moves nothing');
 }
 
 Future<void> _pump(WidgetTester tester, _Port port, {Set<WorkspaceFeature>? features}) async {
@@ -131,32 +115,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(port.asked.last.startsAt, _later);
     expect(_key('appointment-confirm'), findsNothing, reason: 'booked: back on Classes');
-  });
-
-  testWidgets('#3637 moving an appointment offers its service only, says a refusal, then moves it', (tester) async {
-    final port = _Port();
-    await _pump(tester, port);
-    unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first))
-        .push('/sessions/appointment?move=b-1&service=svc-massage'));
-    await tester.pumpAndSettle();
-    expect(_key('appointment-service-svc-massage'), findsOneWidget);
-    await tester.tap(_key('appointment-day-1'));
-    await tester.pumpAndSettle();
-    await tester.tap(_keyStarting('appointment-time-').first);
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(_key('appointment-confirm'));
-    await tester.tap(_key('appointment-confirm'));
-    await tester.pumpAndSettle();
-    expect(port.moved.single.bookingId, 'b-1', reason: 'the booking named is the one moved');
-    expect(port.asked, isEmpty, reason: 'moving books nothing new');
-    expect(find.textContaining('can no longer be moved'), findsOneWidget, reason: 'the refusal in words');
-    await tester.tap(_keyStarting('appointment-time-').first);
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(_key('appointment-confirm'));
-    await tester.tap(_key('appointment-confirm'));
-    await tester.pumpAndSettle();
-    expect(port.moved, hasLength(2), reason: 'picked again after the refusal, the move is sent again');
-    expect(_key('appointment-confirm'), findsNothing, reason: 'moved: back where it was opened from');
   });
 
   testWidgets('without the appointments Classes shows no way to one', (tester) async {

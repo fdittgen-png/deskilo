@@ -5,8 +5,8 @@
 // treatment as the business's setting; a refused save says so and keeps the pick; a treatment already chosen is shown as
 // chosen, and another pick offers to confirm it.
 import 'package:deskilo/core/settings/settings.dart';
-import 'package:deskilo/features/money/presentation/widgets/kept_deposit_card.dart';
 import 'package:deskilo/features/workspace/application/settings_commands.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/kept_deposit_card.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';

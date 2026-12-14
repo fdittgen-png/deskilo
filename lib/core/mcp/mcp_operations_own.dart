@@ -294,5 +294,5 @@ const McpOperationSpec mcpOpBookAppointment = McpOperationSpec(
     'practitioner_id': McpField(McpFieldType.uuid),
     'starts_at': McpField(McpFieldType.datetime, required: true),
   },
-  output: ['booking_id', 'state', 'held_until', 'starts_at', 'ends_at', 'cancel_deadline', 'replayed', 'next', 'services', 'practitioner_id', 'service_id', 'name', 'duration_minutes'], group: 'own',
+  output: ['booking_id', 'state', 'held_until', 'starts_at', 'ends_at', 'cancel_deadline', 'replayed', 'next', 'services', 'practitioner_id', 'service_id', 'service', 'duration_minutes'], group: 'own',
 );

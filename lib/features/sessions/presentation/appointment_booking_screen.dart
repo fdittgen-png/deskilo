@@ -32,6 +32,10 @@ import '../providers/session_booking_providers.dart';
 class AppointmentBookingScreen extends ConsumerWidget {
   const AppointmentBookingScreen({super.key, this.moving, this.serviceId});
 
+  /// The query parameters that open it to move an appointment: the booking, and its service.
+  static const moveQuery = 'move';
+  static const serviceQuery = 'service';
+
   /// The booking moved to another time; null to book a new appointment.
   final String? moving;
 

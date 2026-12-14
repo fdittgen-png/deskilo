@@ -2270,7 +2270,7 @@ abstract class AppLocalizations {
   /// **'Move to {when}'**
   String appointmentMoveTo(String when);
 
-  /// #3637 moved
+  /// #3637 the message after a person moved their appointment to another free time
   ///
   /// In en, this message translates to:
   /// **'Your appointment has moved. Its deposit and its price follow it.'**

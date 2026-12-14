@@ -25,6 +25,42 @@ import '../demo_workspace_context.dart' show demoTaxReference;
 /// What a service asks as a deposit: its price, its own share (null: the business's), its name and VAT rate.
 typedef DepositAsked = ({String id, String name, int price, int? percent, String? vatRateId});
 
+/// #3637 -- a service booked as an appointment, as the Demo reads it from its catalogue, its business defaults
+/// filled in.
+typedef DemoAppt = ({String id, String name, int minutes, String roomKind, bool online, int before, int after, int step,
+    DepositAsked deposit});
+
+/// The services of [ws] in [money]'s catalogue booked as appointments, each with its times and its deposit.
+Future<List<DemoAppt>> demoAppointmentServices(DemoMoney money, String ws) async => [
+  for (final s in await money.commercialTerms.fetchServices(ws))
+    if (s.active && s.session.offeredAs?.wire == 'appointment' && (s.durationMinutes ?? 0) > 0)
+      (id: s.id, name: s.name, minutes: s.durationMinutes!, roomKind: s.session.roomKind.trim().toLowerCase(),
+       online: s.session.delivery?.wire == 'online',
+       before: s.session.appointment.bufferBefore ?? SettingDefaults.sessionsAppointmentBufferBeforeMinutes,
+       after: s.session.appointment.bufferAfter ?? SettingDefaults.sessionsAppointmentBufferAfterMinutes,
+       step: s.session.appointment.step ?? SettingDefaults.sessionsAppointmentStepMinutes, deposit: (id: s.id,
+       name: s.name, price: s.priceCents, percent: s.session.appointment.depositPercent, vatRateId: s.vatRateId)),
+];
+
+/// The next free times after [after], from its day on over the booking window, as a refusal names them: [freeOn] gives
+/// one free time per start of a day.
+List<Map<String, String>> demoNextFreeTimes(
+    DateTime after, List<({String practitionerId, DateTime startsAt, DateTime endsAt})> Function(DateTime day) freeOn) {
+  final out = <({String practitionerId, DateTime startsAt, DateTime endsAt})>[];
+  final first = demoDateOf(after);
+  for (var d = 0; d <= SettingDefaults.sessionsBookingOpensDays && out.length < _nextCount; d++) {
+    out.addAll(freeOn(DateTime(first.year, first.month, first.day + d)).where((f) => f.startsAt.isAfter(after)));
+  }
+  return [
+    for (final f in out.take(_nextCount))
+      {'practitioner_id': f.practitionerId, 'starts_at': f.startsAt.toUtc().toIso8601String(),
+       'ends_at': f.endsAt.toUtc().toIso8601String()},
+  ];
+}
+
+/// How many next free times a refusal names (as 1176's session_next_free_times is asked for).
+const _nextCount = 5;
+
 /// A deposit asked and invoiced: until when the time is held, and the invoice to pay.
 typedef DepositHeld = ({DateTime until, String invoiceId, String number, int amount, String currency});
 
@@ -130,11 +166,12 @@ class DemoAppointmentDeposits {
   /// #3637 -- the hold of [bookingId], moved with its appointment to [sessionId] and [newBookingId]: the same invoice,
   /// held until the same moment; null when the deposit is paid (nothing is held) or none was asked.
   DateTime? moved(String bookingId, {required String sessionId, required String newBookingId}) {
-    final i = _holds.indexWhere((h) => h.bookingId == bookingId);
-    if (i < 0) return null;
-    final h = _holds[i];
-    _holds[i] = (workspaceId: h.workspaceId, sessionId: sessionId, bookingId: newBookingId, memberId: h.memberId,
-        invoiceId: h.invoiceId, until: h.until);
+    final h = _holds.where((h) => h.bookingId == bookingId).firstOrNull;
+    if (h == null) return null;
+    _holds
+      ..remove(h)
+      ..add((workspaceId: h.workspaceId, sessionId: sessionId, bookingId: newBookingId, memberId: h.memberId,
+          invoiceId: h.invoiceId, until: h.until));
     held(newBookingId);
     return h.until;
   }
