@@ -464,7 +464,7 @@ Usted está en un espacio y quiere llegar a una pantalla. Todo está en un únic
 
 <p><img src="images/user-start-navigation--header.es.bb6f8a2ed.jpg" width="280"></p>
 
-<p><img src="images/user-start-navigation--sidebar.es.b8fa17aa9.jpg" width="560"></p>
+<p><img src="images/user-start-navigation--sidebar.es.b5d6c3db6.jpg" width="560"></p>
 
 **Véase también:** [Estilo de navegación](#estilo-de-navegación) · [Yo: su inicio y sus espacios](#yo-su-inicio-y-sus-espacios)
 

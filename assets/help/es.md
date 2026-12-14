@@ -445,7 +445,7 @@ Usted está en un espacio y quiere llegar a una pantalla. Todo está en un únic
 
 ![](assets/help/images/user-start-navigation--header.es.bb6f8a2ed.jpg)
 
-![](assets/help/images/user-start-navigation--sidebar.es.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--sidebar.es.b5d6c3db6.jpg)
 
 **Véase también:** [Estilo de navegación](help:user.profile.settings.navigation) · [Yo: su inicio y sus espacios](help:user.me.home)
 

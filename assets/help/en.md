@@ -445,7 +445,7 @@ You are in a space and want to reach a screen. Everything is in one menu, and a 
 
 ![](assets/help/images/user-start-navigation--header.en.bb6f8a2ed.jpg)
 
-![](assets/help/images/user-start-navigation--sidebar.en.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--sidebar.en.b5d6c3db6.jpg)
 
 **See also:** [Navigation style](help:user.profile.settings.navigation) · [Me: your home and your spaces](help:user.me.home)
 

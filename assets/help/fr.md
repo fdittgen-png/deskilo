@@ -445,7 +445,7 @@ Vous êtes dans un espace et voulez atteindre un écran. Tout est dans un seul m
 
 ![](assets/help/images/user-start-navigation--header.fr.bb6f8a2ed.jpg)
 
-![](assets/help/images/user-start-navigation--sidebar.fr.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--sidebar.fr.b5d6c3db6.jpg)
 
 **Voir aussi:** [Style de navigation](help:user.profile.settings.navigation) · [Moi : votre accueil et vos espaces](help:user.me.home)
 

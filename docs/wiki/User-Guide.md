@@ -464,7 +464,7 @@ You are in a space and want to reach a screen. Everything is in one menu, and a 
 
 <p><img src="images/user-start-navigation--header.en.bb6f8a2ed.jpg" width="280"></p>
 
-<p><img src="images/user-start-navigation--sidebar.en.b8fa17aa9.jpg" width="560"></p>
+<p><img src="images/user-start-navigation--sidebar.en.b5d6c3db6.jpg" width="560"></p>
 
 **See also:** [Navigation style](#navigation-style) · [Me: your home and your spaces](#me-your-home-and-your-spaces)
 

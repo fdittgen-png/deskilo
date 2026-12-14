@@ -445,7 +445,7 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 
 ![](assets/help/images/user-start-navigation--header.it.bb6f8a2ed.jpg)
 
-![](assets/help/images/user-start-navigation--sidebar.it.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--sidebar.it.b5d6c3db6.jpg)
 
 **Vedi anche:** [Stile di navigazione](help:user.profile.settings.navigation) · [Io: la sua casa e i suoi spazi](help:user.me.home)
 

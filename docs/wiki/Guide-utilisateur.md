@@ -464,7 +464,7 @@ Vous êtes dans un espace et voulez atteindre un écran. Tout est dans un seul m
 
 <p><img src="images/user-start-navigation--header.fr.bb6f8a2ed.jpg" width="280"></p>
 
-<p><img src="images/user-start-navigation--sidebar.fr.b8fa17aa9.jpg" width="560"></p>
+<p><img src="images/user-start-navigation--sidebar.fr.b5d6c3db6.jpg" width="560"></p>
 
 **Voir aussi:** [Style de navigation](#style-de-navigation) · [Moi : votre accueil et vos espaces](#moi--votre-accueil-et-vos-espaces)
 

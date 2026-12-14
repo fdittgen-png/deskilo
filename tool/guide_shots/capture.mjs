@@ -179,8 +179,13 @@ for (const lang of langs) {
       for (let i = 0; i < 8; i++) {
         const loc = page.locator(ROLES).filter({ hasText: new RegExp(esc(label), 'i') });
         if (await loc.count() === 0) break;
-        const box = await loc.first().boundingBox().catch(() => null);
-        if (box) await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+        // The tip's own button: the smallest control that says it, never a container that holds the tip with the
+        // rest of the page (at the desk the first match is the whole frame, and its middle is another control).
+        const boxes = (await Promise.all((await loc.all()).map(l => l.boundingBox().catch(() => null))))
+          .filter(Boolean).sort((a, b) => a.width * a.height - b.width * b.height);
+        const box = boxes[0];
+        if (!box) break;
+        await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
         await sleep(page, 500);
       }
     }

@@ -464,7 +464,7 @@ Sie sind in einem Space und möchten einen Bildschirm erreichen. Alles liegt in 
 
 <p><img src="images/user-start-navigation--header.de.bb6f8a2ed.jpg" width="280"></p>
 
-<p><img src="images/user-start-navigation--sidebar.de.b8fa17aa9.jpg" width="560"></p>
+<p><img src="images/user-start-navigation--sidebar.de.b5d6c3db6.jpg" width="560"></p>
 
 **Siehe auch:** [Navigationsstil](#navigationsstil) · [Ich: Ihr Zuhause und Ihre Spaces](#ich-ihr-zuhause-und-ihre-spaces)
 

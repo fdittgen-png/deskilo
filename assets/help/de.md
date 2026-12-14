@@ -445,7 +445,7 @@ Sie sind in einem Space und möchten einen Bildschirm erreichen. Alles liegt in 
 
 ![](assets/help/images/user-start-navigation--header.de.bb6f8a2ed.jpg)
 
-![](assets/help/images/user-start-navigation--sidebar.de.b8fa17aa9.jpg)
+![](assets/help/images/user-start-navigation--sidebar.de.b5d6c3db6.jpg)
 
 **Siehe auch:** [Navigationsstil](help:user.profile.settings.navigation) · [Ich: Ihr Zuhause und Ihre Spaces](help:user.me.home)
 
