@@ -65,7 +65,11 @@ begin
       if exists (select 1 from public.item_variants x where x.item_id = v_service_id and x.active) then
         raise exception 'this item has variants: the sale must name its variant' using errcode = 'DKG12';
       end if;
-      v_main := public.stock_place(new.workspace_id, 'warehouse');
+      -- #4904: from the place the business sells from, as an invoice (MAIN unless chosen)
+      select p.place_id into v_main from public.invoice_sale_place(new.workspace_id) p;
+      if v_main is null then
+        raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'stock_sale_place';
+      end if;
       -- exactly what the charge says, from MAIN and the places inside it: less
       -- there refuses the confirmation (DKG03, naming what is there), never clips.
       -- The item is locked first, as every stock command does (no deadlock with a return)
