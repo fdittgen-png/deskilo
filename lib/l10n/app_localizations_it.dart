@@ -3618,6 +3618,61 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String biCountBookings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prenotazioni',
+      one: '1 prenotazione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountCreditNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count note di credito',
+      one: '1 nota di credito',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountCustomers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clienti',
+      one: '1 cliente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountInvoices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fatture',
+      one: '1 fattura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String biCountRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sale',
+      one: '1 sala',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get biCoverageConfirmedValues => 'solo valori confermati';
 
   @override
@@ -3675,7 +3730,7 @@ class AppLocalizationsIt extends AppLocalizations {
     String topNet,
     String net,
   ) {
-    return 'I $top maggiori di $customers clienti: $topNet su $net fatturati al netto';
+    return 'I $top maggiori di $customers: $topNet su $net fatturati al netto';
   }
 
   @override
@@ -3702,7 +3757,7 @@ class AppLocalizationsIt extends AppLocalizations {
     String writtenOff,
     String offs,
   ) {
-    return '$credited in $notes note di credito, $writtenOff stralciati su $offs fatture';
+    return '$credited in $notes, $writtenOff stralciati su $offs';
   }
 
   @override
@@ -5017,7 +5072,7 @@ class AppLocalizationsIt extends AppLocalizations {
     String uses,
     String rooms,
   ) {
-    return '$charges addebitati per $uses prenotazioni, le sale costano $cost ($rooms sale)';
+    return '$charges addebitati per $uses, le sale costano $cost ($rooms)';
   }
 
   @override
@@ -5031,7 +5086,7 @@ class AppLocalizationsIt extends AppLocalizations {
     String cost,
     String uses,
   ) {
-    return '$room: addebitato $charges, costo $cost, $uses prenotazioni';
+    return '$room: addebitato $charges, costo $cost, $uses';
   }
 
   @override
@@ -11388,6 +11443,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get documentLanguageTitle => 'Lingua di lettere e notifiche';
+
+  @override
+  String documentLineIncomplete(String number) {
+    return 'la riga $number non è completa';
+  }
 
   @override
   String get documentTermsCustomer => 'Condizioni del cliente';

@@ -1,0 +1,9 @@
+{
+  "@@locale": "fr",
+  "documentLineIncomplete": "la ligne {number} n'est pas complète",
+  "biCountCreditNotes": "{count, plural, one{1 avoir} other{{count} avoirs}}",
+  "biCountInvoices": "{count, plural, one{1 facture} other{{count} factures}}",
+  "biCountBookings": "{count, plural, one{1 réservation} other{{count} réservations}}",
+  "biCountRooms": "{count, plural, one{1 salle} other{{count} salles}}",
+  "biCountCustomers": "{count, plural, one{1 client} other{{count} clients}}"
+}

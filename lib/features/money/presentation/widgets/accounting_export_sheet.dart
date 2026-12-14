@@ -199,7 +199,13 @@ String accountingFormatName(AppLocalizations l10n, AccountingFormat format) => s
   ExportKind.frEReporting => l10n.invoiceExportFrEReporting,
   ExportKind.archiveBundle => l10n.invoiceExportBundle,
   ExportKind.gobd => l10n.invoiceExportGobd,
-  ExportKind.bookReport => format.id,
+  // #5002 -- a book report is named as the reports name it, never by its identifier
+  ExportKind.bookReport => switch (format.id) {
+    'general_ledger' => l10n.reportDocGeneralLedger,
+    'trial_balance' => l10n.reportDocTrialBalance,
+    'journals' => l10n.reportDocJournals,
+    _ => format.id,
+  },
 };
 
 String _saftFinancialName(AppLocalizations l10n, String id) => switch (SaftFinancialFile.of(id)) {

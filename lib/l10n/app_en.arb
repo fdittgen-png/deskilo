@@ -4635,6 +4635,51 @@
       }
     }
   },
+  "biCountBookings": "{count, plural, one{1 booking} other{{count} bookings}}",
+  "@biCountBookings": {
+    "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biCountCreditNotes": "{count, plural, one{1 credit note} other{{count} credit notes}}",
+  "@biCountCreditNotes": {
+    "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biCountCustomers": "{count, plural, one{1 customer} other{{count} customers}}",
+  "@biCountCustomers": {
+    "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biCountInvoices": "{count, plural, one{1 invoice} other{{count} invoices}}",
+  "@biCountInvoices": {
+    "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biCountRooms": "{count, plural, one{1 room} other{{count} rooms}}",
+  "@biCountRooms": {
+    "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "biCoverageConfirmedValues": "confirmed values only",
   "@biCoverageConfirmedValues": {
     "description": "#2581 analytical report print layout and exports"
@@ -4702,9 +4747,9 @@
   "@biCustomerCohortWrittenOff": {
     "description": "#3294 customer analytics"
   },
-  "biCustomerConcentrationBasis": "The largest {top} of {customers} customers: {topNet} of {net} invoiced net",
+  "biCustomerConcentrationBasis": "The largest {top} of {customers}: {topNet} of {net} invoiced net",
   "@biCustomerConcentrationBasis": {
-    "description": "#3294 customer analytics",
+    "description": "#3294 customer analytics; #5002 each count arrives with its noun, in the language's plural.",
     "placeholders": {
       "top": {
         "type": "String"
@@ -4746,9 +4791,9 @@
   "@biCustomerConcentrationTitle": {
     "description": "#3294 customer analytics"
   },
-  "biCustomerCreditBasis": "{credited} in {notes} credit notes, {writtenOff} written off on {offs} invoices",
+  "biCustomerCreditBasis": "{credited} in {notes}, {writtenOff} written off on {offs}",
   "@biCustomerCreditBasis": {
-    "description": "#3294 customer analytics",
+    "description": "#3294 customer analytics; #5002 each count arrives with its noun, in the language's plural.",
     "placeholders": {
       "credited": {
         "type": "String"
@@ -6504,9 +6549,9 @@
   "@biSalesNoDescription": {
     "description": "#3294 step 3 sales analytics"
   },
-  "biSalesRoomBasis": "Charged {charges} for {uses} bookings, the rooms cost {cost} ({rooms} rooms)",
+  "biSalesRoomBasis": "Charged {charges} for {uses}, the rooms cost {cost} ({rooms})",
   "@biSalesRoomBasis": {
-    "description": "#3294 step 3 sales analytics",
+    "description": "#3294 step 3 sales analytics; #5002 each count arrives with its noun, in the language's plural.",
     "placeholders": {
       "charges": {
         "type": "String"
@@ -6526,9 +6571,9 @@
   "@biSalesRoomDefinition": {
     "description": "#3294 step 3 sales analytics"
   },
-  "biSalesRoomLine": "{room}: charged {charges}, cost {cost}, {uses} bookings",
+  "biSalesRoomLine": "{room}: charged {charges}, cost {cost}, {uses}",
   "@biSalesRoomLine": {
-    "description": "#3294 step 3 sales analytics",
+    "description": "#3294 step 3 sales analytics; #5002 each count arrives with its noun, in the language's plural.",
     "placeholders": {
       "room": {
         "type": "String"
@@ -14947,6 +14992,15 @@
   "documentLanguageTitle": "Language of letters and notifications",
   "@documentLanguageTitle": {
     "description": "Title of the setting (Region & formats) for the language reminders, documents and push messages are written in"
+  },
+  "documentLineIncomplete": "line {number} is not complete",
+  "@documentLineIncomplete": {
+    "description": "#5002 Quotes and orders: a quote or order line the server found incomplete (no price, no quantity...); {number} is the line's position.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   },
   "documentTermsCustomer": "The customer's terms",
   "@documentTermsCustomer": {

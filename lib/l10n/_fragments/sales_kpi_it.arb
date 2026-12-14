@@ -17,9 +17,9 @@
   "biSalesServiceDefinition": "Le righe di servizi e pacchetti delle fatture del periodo, al netto dell’IVA, per la descrizione con cui sono state vendute.",
   "biSalesNoDescription": "Senza descrizione",
   "biSalesRoomTitle": "Margine delle sale prese in affitto",
-  "biSalesRoomBasis": "{charges} addebitati per {uses} prenotazioni, le sale costano {cost} ({rooms} sale)",
+  "biSalesRoomBasis": "{charges} addebitati per {uses}, le sale costano {cost} ({rooms})",
   "biSalesRoomDefinition": "Per ogni sala presa in affitto dallo spazio: quanto è stato addebitato per le sue prenotazioni, al netto, meno il costo proprio della sala (il canone in scadenza nel periodo, o il costo per uso per gli usi). Nessun altro costo viene imputato alla sala: è un margine, non un utile.",
-  "biSalesRoomLine": "{room}: addebitato {charges}, costo {cost}, {uses} prenotazioni",
+  "biSalesRoomLine": "{room}: addebitato {charges}, costo {cost}, {uses}",
   "biSalesRoomsOff": "Lo spazio non affitta sale: attiva le sale prese in affitto per vederne il margine",
   "biSalesNetUnknown": "{count, plural, one{1 riga di vendita non ha un’aliquota IVA leggibile: il suo netto è ignoto e resta fuori dal netto} other{{count} righe di vendita non hanno un’aliquota IVA leggibile: il loro netto è ignoto e resta fuori dal netto}}"
 }

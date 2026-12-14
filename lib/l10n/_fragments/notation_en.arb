@@ -1,0 +1,57 @@
+{
+  "@@locale": "en",
+  "documentLineIncomplete": "line {number} is not complete",
+  "@documentLineIncomplete": {
+    "description": "#5002 Quotes and orders: a quote or order line the server found incomplete (no price, no quantity...); {number} is the line's position.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "biCountCreditNotes": "{count, plural, one{1 credit note} other{{count} credit notes}}",
+  "@biCountCreditNotes": {
+    "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biCountInvoices": "{count, plural, one{1 invoice} other{{count} invoices}}",
+  "@biCountInvoices": {
+    "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biCountBookings": "{count, plural, one{1 booking} other{{count} bookings}}",
+  "@biCountBookings": {
+    "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biCountRooms": "{count, plural, one{1 room} other{{count} rooms}}",
+  "@biCountRooms": {
+    "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "biCountCustomers": "{count, plural, one{1 customer} other{{count} customers}}",
+  "@biCountCustomers": {
+    "description": "#5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

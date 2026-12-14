@@ -5725,6 +5725,36 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 line nobody classified is left out.} other{{count} lines nobody classified are left out.}}'**
   String biCostsUnresolved(int count);
 
+  /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 booking} other{{count} bookings}}'**
+  String biCountBookings(int count);
+
+  /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 credit note} other{{count} credit notes}}'**
+  String biCountCreditNotes(int count);
+
+  /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 customer} other{{count} customers}}'**
+  String biCountCustomers(int count);
+
+  /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 invoice} other{{count} invoices}}'**
+  String biCountInvoices(int count);
+
+  /// #5002 Analytics: a count with its noun, in the language's plural; read into a sentence that names it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 room} other{{count} rooms}}'**
+  String biCountRooms(int count);
+
   /// #2581 analytical report print layout and exports
   ///
   /// In en, this message translates to:
@@ -5809,10 +5839,10 @@ abstract class AppLocalizations {
   /// **'Written off'**
   String get biCustomerCohortWrittenOff;
 
-  /// #3294 customer analytics
+  /// #3294 customer analytics; #5002 each count arrives with its noun, in the language's plural.
   ///
   /// In en, this message translates to:
-  /// **'The largest {top} of {customers} customers: {topNet} of {net} invoiced net'**
+  /// **'The largest {top} of {customers}: {topNet} of {net} invoiced net'**
   String biCustomerConcentrationBasis(
     String top,
     String customers,
@@ -5843,10 +5873,10 @@ abstract class AppLocalizations {
   /// **'Customer concentration'**
   String get biCustomerConcentrationTitle;
 
-  /// #3294 customer analytics
+  /// #3294 customer analytics; #5002 each count arrives with its noun, in the language's plural.
   ///
   /// In en, this message translates to:
-  /// **'{credited} in {notes} credit notes, {writtenOff} written off on {offs} invoices'**
+  /// **'{credited} in {notes}, {writtenOff} written off on {offs}'**
   String biCustomerCreditBasis(
     String credited,
     String notes,
@@ -7924,10 +7954,10 @@ abstract class AppLocalizations {
   /// **'No description'**
   String get biSalesNoDescription;
 
-  /// #3294 step 3 sales analytics
+  /// #3294 step 3 sales analytics; #5002 each count arrives with its noun, in the language's plural.
   ///
   /// In en, this message translates to:
-  /// **'Charged {charges} for {uses} bookings, the rooms cost {cost} ({rooms} rooms)'**
+  /// **'Charged {charges} for {uses}, the rooms cost {cost} ({rooms})'**
   String biSalesRoomBasis(
     String charges,
     String cost,
@@ -7941,10 +7971,10 @@ abstract class AppLocalizations {
   /// **'For each room the space rents: what its bookings were charged, net, minus the room’s own cost (its rent falling due in the period, or its cost per use times the uses). No other cost is allocated to the room: this is a margin, not a profit.'**
   String get biSalesRoomDefinition;
 
-  /// #3294 step 3 sales analytics
+  /// #3294 step 3 sales analytics; #5002 each count arrives with its noun, in the language's plural.
   ///
   /// In en, this message translates to:
-  /// **'{room}: charged {charges}, cost {cost}, {uses} bookings'**
+  /// **'{room}: charged {charges}, cost {cost}, {uses}'**
   String biSalesRoomLine(String room, String charges, String cost, String uses);
 
   /// #3294 step 3 sales analytics
@@ -17785,6 +17815,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language of letters and notifications'**
   String get documentLanguageTitle;
+
+  /// #5002 Quotes and orders: a quote or order line the server found incomplete (no price, no quantity...); {number} is the line's position.
+  ///
+  /// In en, this message translates to:
+  /// **'line {number} is not complete'**
+  String documentLineIncomplete(String number);
 
   /// #4712: the picker's first choice: the document names no profile and follows the customer's.
   ///

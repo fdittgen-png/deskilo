@@ -15,6 +15,7 @@ import '../../domain/customer_quote.dart';
 import '../../domain/standalone_invoice.dart'
     show StandaloneLine, lineUnitComposerHour, lineUnitHour, lineUnitJob, lineUnitPiece;
 import '../invoicing/invoicing_words.dart' show statusToneOf;
+import '../standalone/standalone_missing_text.dart' show salesDocumentMissingList;
 
 /// The status a person reads: a sent quote past its validity says expired.
 String _statusLabel(AppLocalizations l10n, CustomerQuote q) {
@@ -60,7 +61,7 @@ String quoteRefusalText(AppLocalizations l10n, QuoteRefusal refusal) =>
       QuoteRefusalKind.expired => l10n.quoteExpiredRefusal,
       QuoteRefusalKind.needsReview => l10n.quoteConvertNeedsReview,
       QuoteRefusalKind.incomplete => l10n.quoteIncomplete(
-        refusal.missing.isEmpty ? '-' : refusal.missing.join(', '),
+        refusal.missing.isEmpty ? '-' : salesDocumentMissingList(l10n, refusal.missing),
       ),
       QuoteRefusalKind.featureOff => l10n.quoteFeatureOff,
       QuoteRefusalKind.notAllowed => l10n.quoteNotAllowedAction,

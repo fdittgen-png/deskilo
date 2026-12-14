@@ -133,9 +133,9 @@
   "@biCustomerCreditTitle": {
     "description": "#3294 customer analytics"
   },
-  "biCustomerCreditBasis": "{credited} in {notes} credit notes, {writtenOff} written off on {offs} invoices",
+  "biCustomerCreditBasis": "{credited} in {notes}, {writtenOff} written off on {offs}",
   "@biCustomerCreditBasis": {
-    "description": "#3294 customer analytics",
+    "description": "#3294 customer analytics; #5002 each count arrives with its noun, in the language's plural.",
     "placeholders": {
       "credited": {
         "type": "String"
@@ -159,9 +159,9 @@
   "@biCustomerConcentrationTitle": {
     "description": "#3294 customer analytics"
   },
-  "biCustomerConcentrationBasis": "The largest {top} of {customers} customers: {topNet} of {net} invoiced net",
+  "biCustomerConcentrationBasis": "The largest {top} of {customers}: {topNet} of {net} invoiced net",
   "@biCustomerConcentrationBasis": {
-    "description": "#3294 customer analytics",
+    "description": "#3294 customer analytics; #5002 each count arrives with its noun, in the language's plural.",
     "placeholders": {
       "top": {
         "type": "String"
