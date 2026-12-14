@@ -14387,6 +14387,8 @@
   "linkedAccountsLink": "Vincular",
   "linkedAccountsLinkStarted": "Continúe en el navegador para terminar la vinculación.",
   "linkedAccountsLinked": "Vinculada",
+  "linkedAccountsSectionAvailable": "Vincular otro inicio de sesión",
+  "linkedAccountsSectionLinked": "Inicios de sesión vinculados",
   "linkedAccountsTitle": "Cuentas vinculadas",
   "linkedAccountsUnlink": "Desvincular",
   "listCoversSeats": "{count, plural, one{1 puesto} other{{count} puestos}}",

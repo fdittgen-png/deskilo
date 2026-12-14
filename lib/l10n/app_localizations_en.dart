@@ -24229,6 +24229,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkedAccountsLinked => 'Linked';
 
   @override
+  String get linkedAccountsSectionAvailable => 'Link another sign-in';
+
+  @override
+  String get linkedAccountsSectionLinked => 'Linked sign-ins';
+
+  @override
   String get linkedAccountsTitle => 'Linked accounts';
 
   @override

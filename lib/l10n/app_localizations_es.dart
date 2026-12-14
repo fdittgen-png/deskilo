@@ -24401,6 +24401,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get linkedAccountsLinked => 'Vinculada';
 
   @override
+  String get linkedAccountsSectionAvailable => 'Vincular otro inicio de sesión';
+
+  @override
+  String get linkedAccountsSectionLinked => 'Inicios de sesión vinculados';
+
+  @override
   String get linkedAccountsTitle => 'Cuentas vinculadas';
 
   @override

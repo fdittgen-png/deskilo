@@ -14387,6 +14387,8 @@
   "linkedAccountsLink": "Collega",
   "linkedAccountsLinkStarted": "Continui nel browser per completare il collegamento.",
   "linkedAccountsLinked": "Collegato",
+  "linkedAccountsSectionAvailable": "Collega un altro accesso",
+  "linkedAccountsSectionLinked": "Accessi collegati",
   "linkedAccountsTitle": "Account collegati",
   "linkedAccountsUnlink": "Scollega",
   "listCoversSeats": "{count, plural, one{1 posto} other{{count} posti}}",

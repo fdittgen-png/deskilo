@@ -14387,6 +14387,8 @@
   "linkedAccountsLink": "Verknüpfen",
   "linkedAccountsLinkStarted": "Fahre im Browser fort, um die Verknüpfung abzuschließen.",
   "linkedAccountsLinked": "Verknüpft",
+  "linkedAccountsSectionAvailable": "Weitere Anmeldung verknüpfen",
+  "linkedAccountsSectionLinked": "Verknüpfte Anmeldungen",
   "linkedAccountsTitle": "Verknüpfte Konten",
   "linkedAccountsUnlink": "Trennen",
   "listCoversSeats": "{count, plural, one{1 Platz} other{{count} Plätze}}",

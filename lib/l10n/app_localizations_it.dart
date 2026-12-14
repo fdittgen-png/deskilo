@@ -24428,6 +24428,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get linkedAccountsLinked => 'Collegato';
 
   @override
+  String get linkedAccountsSectionAvailable => 'Collega un altro accesso';
+
+  @override
+  String get linkedAccountsSectionLinked => 'Accessi collegati';
+
+  @override
   String get linkedAccountsTitle => 'Account collegati';
 
   @override

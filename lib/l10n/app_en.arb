@@ -31987,6 +31987,14 @@
   "@linkedAccountsLinked": {
     "description": "Shown as the text in linked accounts screen (auth)."
   },
+  "linkedAccountsSectionAvailable": "Link another sign-in",
+  "@linkedAccountsSectionAvailable": {
+    "description": "The name of the linked accounts page's section offering the providers not linked yet (auth)."
+  },
+  "linkedAccountsSectionLinked": "Linked sign-ins",
+  "@linkedAccountsSectionLinked": {
+    "description": "The name of the linked accounts page's section listing the sign-ins already linked (auth)."
+  },
   "linkedAccountsTitle": "Linked accounts",
   "@linkedAccountsTitle": {
     "description": "Shown as the title in linked accounts screen (auth), and 1 other place."

@@ -14387,6 +14387,8 @@
   "linkedAccountsLink": "Lier",
   "linkedAccountsLinkStarted": "Continuez dans le navigateur pour terminer la liaison.",
   "linkedAccountsLinked": "Lié",
+  "linkedAccountsSectionAvailable": "Lier une autre connexion",
+  "linkedAccountsSectionLinked": "Connexions liées",
   "linkedAccountsTitle": "Comptes liés",
   "linkedAccountsUnlink": "Délier",
   "listCoversSeats": "{count, plural, one{{count} place} other{{count} places}}",
