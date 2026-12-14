@@ -7,8 +7,6 @@
 // Saturday.
 import 'dart:convert' show jsonEncode;
 
-import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
-
 import '../../../features/sessions/providers/session_providers.dart';
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
@@ -18,9 +16,10 @@ import '../data/demo_sessions.dart' show DemoSessionBooking, demoSessionRefusal;
 import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_names.dart';
 import '../demo_space_ids.dart';
+import 'demo_session_facts.dart' show demoStudioDaliaMemberId, demoStudioEmilSupplier;
 import 'demo_space_seed.dart' show DemoSpace;
 
-part 'demo_engagement_seed.dart'; // #4352 -- how Studio Brighton's practitioners work for it
+export 'demo_session_facts.dart'; // the booked dates, the setup evidence and whom the engagements name
 
 /// The Demo roster's class started this long ago; its first person arrived this much before it.
 const _rosterUnderWay = Duration(minutes: 30);
@@ -102,6 +101,28 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
   ],
 };
 
+/// #4352 -- Studio Brighton's engagements: Dalia an employee since January, Emil a contractor since March; nothing billed.
+final demoPractitionerEngagements = <String, List<PractitionerEngagement>>{
+  demoStudioSpaceId: [
+    PractitionerEngagement(
+      id: 'demo-studio-engagement-dalia',
+      practitionerId: 'demo-studio-dalia',
+      kind: EngagementKind.employee,
+      validFrom: DateTime(2026),
+      memberId: demoStudioDaliaMemberId,
+      employed: true,
+    ),
+    PractitionerEngagement(
+      id: 'demo-studio-engagement-emil',
+      practitionerId: 'demo-studio-emil',
+      kind: EngagementKind.contractor,
+      validFrom: DateTime(2026, 3),
+      supplierId: demoStudioEmilSupplier.id,
+      supplierName: demoStudioEmilSupplier.name,
+    ),
+  ],
+};
+
 /// The reference business's timetable from the first of [today]'s month: Yoga with Inès in the studio on Tuesdays at 9:30
 /// and on Thursdays at 18:30, both within her hours. #3636 -- and one more class on the Tuesday of [today]'s week at 11:00,
 /// for that date only: the class the planner's Copy last week brings into the week after.
@@ -163,14 +184,6 @@ Map<String, Map<DateTime, DateChange>> demoSessionDateChanges(DateTime today) {
     },
   };
 }
-/// #3636 -- the dates of the Demo's timetable somebody booked: next week's Thursday class. A published change to that
-/// class keeps that date as it was, and the planner names it after Publish (1131).
-Map<String, Set<DateTime>> demoSessionBooked(DateTime today) => {
-  'demo-timetable-yoga-thursday': {
-    DateTime(today.year, today.month, today.day - today.weekday + DateTime.thursday + DateTime.daysPerWeek),
-  },
-};
-
 /// #3633 -- the passes and memberships the reference business sells: a pass of ten classes, a trial class, and a membership
 /// of two classes a week (billed monthly), with an archived pass that is no longer sold. #4578: the pass and the trial are
 /// sold at the till as their catalogue items.
@@ -218,19 +231,6 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
       revision: 2,
     ),
   ],
-};
-
-/// #3641 -- what the Demo business [workspaceId] has set up of its sessions, as `workspace_setup_status` reads it:
-/// who gives them with their hours, a room, the weekly timetable and the passes it sells.
-Map<String, bool> demoSessionSetupEvidence(String workspaceId, DateTime today) => {
-  'session_practitioners': (demoSessionPractitioners[workspaceId] ?? const []).any(
-    (p) => !p.retired && p.hours.isNotEmpty,
-  ),
-  'session_rooms': (demoSessionRooms[workspaceId] ?? const []).any((r) => !r.retired),
-  // #4690 a class room that is a place of the floor plan: Studio Lumière is the Studio office
-  'shared_room': (demoSessionRooms[workspaceId] ?? const []).any((r) => !r.retired && r.place != null),
-  'session_timetable': (demoSessionTimetable(today)[workspaceId] ?? const []).any((e) => !e.retired),
-  'session_passes': (demoSessionProducts[workspaceId] ?? const []).any((p) => p.active),
 };
 
 /// #3635 -- the rosters of the reference business on [now]'s day: a class under way whose roster holds each state once
