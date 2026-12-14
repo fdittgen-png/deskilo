@@ -2,17 +2,16 @@
 -- #4182 (1186): the retention policies kept from before take the client records' terms. Policies in the shape before
 -- (one with no period, one retired, two businesses' policies of the same name) go through 1186's own upgrade: each keeps
 -- its name, period, basis and retirement, and reads version 1, operational, clocked from the last contact and anonymised
--- at its end. A change of its terms afterwards raises its version; a save that changes nothing keeps it.
+-- at its end.
 -- The block between the UPGRADE markers is 1186's own text. Rolled back.
 begin;
-select plan(5);
+select plan(3);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00041821' || lpad(n::text, 4, '0'))::uuid;
 $$;
 
 -- the shape before 1186
-drop trigger retention_policies_version on public.retention_policies;
 alter table public.retention_policies
   drop column version, drop column effective_from, drop column category, drop column clock_start, drop column end_action;
 
@@ -39,8 +38,6 @@ alter table public.retention_policies
   add column clock_start text not null default 'last_contact' check (clock_start in ('last_contact', 'record_date')),
   add column end_action text not null default 'anonymise' check (end_action in ('anonymise', 'erase', 'archive'));
 -- END UPGRADE
-create trigger retention_policies_version before update on public.retention_policies
-  for each row execute function public.retention_policies_version();
 
 select is((select count(*)::int from before_upgrade b join public.retention_policies p using (id)
             where (p.workspace_id, p.name, p.period_months, p.basis, p.retired_at)
@@ -53,12 +50,6 @@ select is((select count(*)::int from public.retention_policies
           'and reads version 1, operational, clocked from the last contact, anonymised at its end');
 select is((select period_months from public.retention_policies where id = pg_temp.u(202)), null::int,
           'a policy with no period still has none');
-update public.retention_policies set end_action = 'archive' where id = pg_temp.u(201);
-select is((select version from public.retention_policies where id = pg_temp.u(201)), 2,
-          'a change of its terms raises its version');
-update public.retention_policies set name = name where id = pg_temp.u(204);
-select is((select version from public.retention_policies where id = pg_temp.u(204)), 1,
-          'a save that changes no term keeps it');
 
 select * from finish();
 rollback;

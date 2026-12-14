@@ -8,9 +8,14 @@ part of 'client_record_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// The door to the selected business's client records: the app wires the live one (`clientRecordsFromApp`), on the
+/// selected business's client; the tests replace it.
 
 @ProviderFor(clientRecordRepository)
 final clientRecordRepositoryProvider = ClientRecordRepositoryProvider._();
+
+/// The door to the selected business's client records: the app wires the live one (`clientRecordsFromApp`), on the
+/// selected business's client; the tests replace it.
 
 final class ClientRecordRepositoryProvider
     extends
@@ -20,6 +25,8 @@ final class ClientRecordRepositoryProvider
           ClientRecordRepository
         >
     with $Provider<ClientRecordRepository> {
+  /// The door to the selected business's client records: the app wires the live one (`clientRecordsFromApp`), on the
+  /// selected business's client; the tests replace it.
   ClientRecordRepositoryProvider._()
     : super(
         from: null,
@@ -55,7 +62,7 @@ final class ClientRecordRepositoryProvider
 }
 
 String _$clientRecordRepositoryHash() =>
-    r'95d87b73c8a19632cd983babba46c1effd5162b3';
+    r'8d217b98c18e6cedd853b4f9c4f4e5c68af9f6f6';
 
 /// Writing notes and recording consents, behind the form's own checks.
 

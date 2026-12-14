@@ -5001,7 +5001,7 @@ Quand le commerce propose des rendez-vous (un massage, un cours particulier), vo
 <!-- anchor: user.members.client-records -->
 ### Tenir le dossier client d’un client
 
-**Public :** Membre · Administrateur·rice · Propriétaire
+**Public:** Membre · Administrateur·rice · Propriétaire
 
 Le dossier client d’un client garde des notes sur lui pour une finalité, et les consentements qu’il a donnés. Il se trouve sur la fiche du membre, onglet **Dossier client**, et sur la fiche d’un client facturé, sous **Dossiers clients**.
 

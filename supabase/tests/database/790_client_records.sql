@@ -7,7 +7,7 @@
 -- consent is versioned and withdrawn by a new version; a request id answers once. No table is read or written directly.
 -- Rolled back.
 begin;
-select plan(47);
+select plan(50);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00041820' || lpad(n::text, 4, '0'))::uuid;
@@ -35,10 +35,12 @@ create function pg_temp.book(p_by int, p_session int, p_member int, p_state text
 returns void language plpgsql as $f$
 begin
   perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(p_by), 'role', 'authenticated')::text, true);
-  insert into public.session_bookings (workspace_id, session_id, member_id, state, checked_in_at, checked_in_by)
+  insert into public.session_bookings (workspace_id, session_id, member_id, state, checked_in_at, checked_in_by,
+                                       checked_in_via)
   values (pg_temp.u(101), pg_temp.u(p_session), pg_temp.u(p_member), p_state,
-          case when p_state = 'attended' then now() - interval '30 days' end,
-          case when p_checked_in_by is not null then pg_temp.u(p_checked_in_by) end);
+          case when p_checked_in_by is not null then now() - interval '30 days' end,
+          case when p_checked_in_by is not null then pg_temp.u(p_checked_in_by) end,
+          case when p_checked_in_by = p_member then 'me' when p_checked_in_by is not null then 'roster' end);
   perform set_config('request.jwt.claims', '', true);
 end $f$;
 -- an appointment of Pia's starting [p_days] days from now (negative: in the past)
@@ -210,6 +212,17 @@ select is(pg_temp.f(pg_temp.run_as(4, pg_temp.consent_sql(945, 204, 'v1', 'withd
 select ok(not public.client_consent_given(pg_temp.u(101), pg_temp.u(204), 'Photos', 'v1')
           and (select count(*) from public.client_record_consents where member_id = pg_temp.u(204)) = 2,
           'the withdrawal stops the consent and the decision it ends stays');
+
+-- ── the record policy's terms ─────────────────────────────────────────────────────────────────────────────────────
+select is(pg_temp.f(pg_temp.run_as(1, format('select public.retention_policy_terms_v1(%L, %L, %L, 1, %L)::text',
+          pg_temp.u(101), pg_temp.u(951), pg_temp.u(701), '{"end_action": "archive"}')), 'version'), '2',
+          'the administrator changes how a policy ends its records: a new version');
+select like(pg_temp.run_as(1, format('select public.retention_policy_terms_v1(%L, %L, %L, 1, %L)::text',
+          pg_temp.u(101), pg_temp.u(952), pg_temp.u(701), '{"end_action": "erase"}')), 'ERR DKO05%',
+          'a change over the version read before is refused');
+select like(pg_temp.run_as(2, format('select public.retention_policy_terms_v1(%L, %L, %L, 2, %L)::text',
+          pg_temp.u(101), pg_temp.u(953), pg_temp.u(701), '{"end_action": "erase"}')), 'ERR DKN01%',
+          'a practitioner does not administer the policy');
 
 -- ── no direct door ──────────────────────────────────────────────────────────────────────────────────────────────────
 select like(pg_temp.run_as(1, 'select count(*)::text from public.client_record_note_revisions'), 'ERR 42501%',

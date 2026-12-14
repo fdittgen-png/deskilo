@@ -4,7 +4,6 @@ import 'feature_manifest_entry.dart';
 import 'feature_manifest_late.dart';
 import 'feature_manifest_mid.dart';
 import 'feature_manifest_stock.dart';
-
 export 'feature_countries.dart';
 export 'feature_manifest_entry.dart';
 export 'feature_resolution.dart';
@@ -465,7 +464,8 @@ enum WorkspaceFeature {
   performanceTraces,
   availabilitySearch,
   sessionNotices,
-  sessionAppointments, clientRecords;
+  sessionAppointments,
+  clientRecords;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;
