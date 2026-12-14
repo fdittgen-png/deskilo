@@ -19399,6 +19399,7 @@
   "refusalCounterInvoiceCurrency": "Esta factura está en otra moneda que la de la caja. No se ha cobrado nada.",
   "refusalCounterInvoiceNothingDue": "Ya no hay nada pendiente en esta factura. No se ha cobrado nada.",
   "refusalCounterInvoiceOther": "Esta factura no es de esta empresa. No se ha cobrado nada.",
+  "refusalCounterKept": "Esto queda tal como se registró y ahora no se puede cambiar.",
   "refusalCounterNotOpen": "Este ticket ya no es un borrador abierto, o ya se emitió un ticket para la misma venta.",
   "refusalCounterOfflineConflict": "Una venta enviada desde la caja con este número ya se recibió con otro contenido. No se registró nada de nuevo; consulte la lista de ventas sin conexión.",
   "@refusalCounterOfflineConflict": {

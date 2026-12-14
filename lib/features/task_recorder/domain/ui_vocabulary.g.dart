@@ -16487,6 +16487,7 @@ const Set<String> uiLabelKeys = {
   'refusalCounterInvoiceCurrency',
   'refusalCounterInvoiceNothingDue',
   'refusalCounterInvoiceOther',
+  'refusalCounterKept',
   'refusalCounterNotOpen',
   'refusalCounterOfflineConflict',
   'refusalCounterPaymentNotReversible',

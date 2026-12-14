@@ -34962,6 +34962,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta factura no es de esta empresa. No se ha cobrado nada.';
 
   @override
+  String get refusalCounterKept =>
+      'Esto queda tal como se registró y ahora no se puede cambiar.';
+
+  @override
   String get refusalCounterNotOpen =>
       'Este ticket ya no es un borrador abierto, o ya se emitió un ticket para la misma venta.';
 

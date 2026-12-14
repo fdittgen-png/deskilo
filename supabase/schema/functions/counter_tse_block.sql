@@ -12,5 +12,5 @@ AS $function$
     'signature', p_tx.signature_value, 'signature_counter', p_tx.signature_counter, 'algorithm', p_tx.signature_algorithm,
     'public_key', p_tx.public_key, 'tss_serial_number', p_tx.tss_serial_number,
     'client_serial_number', p_tx.client_serial_number, 'qr_code_data', p_tx.qr_code_data,
-    'failure', p_tx.failure_reason))
+    'failure', p_tx.failure_reason, 'start_recorded_at', p_tx.started_at, 'closed', p_tx.close_reason))
 $function$

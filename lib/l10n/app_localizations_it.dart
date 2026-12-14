@@ -35005,6 +35005,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa fattura non è di questa attività. Non è stato incassato nulla.';
 
   @override
+  String get refusalCounterKept =>
+      'Questo resta come è stato registrato e ora non può essere modificato.';
+
+  @override
   String get refusalCounterNotOpen =>
       'Questo scontrino non è più una bozza aperta, oppure per la stessa vendita ne è già stato emesso uno.';
 

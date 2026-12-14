@@ -11285,6 +11285,7 @@ Map<String, _Getter> _part21() => {
   'refFacetType': (l) => l.refFacetType,
   'refusalBankLineRefused': (l) => l.refusalBankLineRefused,
   'refusalCounterInvoiceAboveDue': (l) => l.refusalCounterInvoiceAboveDue,
+  'refusalCounterKept': (l) => l.refusalCounterKept,
   'refusalSessionBookingClash': (l) => l.refusalSessionBookingClash,
   'refusalSessionEngagementOverlap': (l) => l.refusalSessionEngagementOverlap,
   'refusalStockHistory': (l) => l.refusalStockHistory,

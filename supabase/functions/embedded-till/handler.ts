@@ -41,6 +41,7 @@ import {
 import { describeError, logLine } from "../_shared/log.ts";
 import { ok } from "../_shared/respond.ts";
 import { amountOf, catalogueProfile, enrollmentMajor, PROTOCOL_MAJOR, responseScope } from "./contract.ts";
+import { type TseCall, withTse } from "./tse.ts";
 
 export type Rpc = (
   fn: string,
@@ -64,6 +65,8 @@ export type Deps = {
   tokenKey?: CryptoKey | null;
   /** A call as the cashier (their token and the public key). */
   rest?: RestCall;
+  /** #4931 -- the German TSE function called as the cashier; absent: nothing is asked of a TSE. */
+  tse?: TseCall;
 };
 
 /** The commands a board may send, each the till's existing function and what the board may pass to it. */
@@ -421,7 +424,10 @@ async function command(body: { [key: string]: ExactValue }, deps: Deps): Promise
   logLine("info", "embedded-till", "command", { op, terminal: str(data.terminal_id), member: str(data.member_id) });
   const financial = op === "draft" || op === "finalize";
   const scope = financial ? responseScope(str(data.workspace_id), device, given) : undefined;
-  return await forward(COMMANDS[op].fn, stringifyExact(call), bearer, deps.rest, financial, op === "catalogue", scope);
+  const rest = deps.rest;
+  const send = () => forward(COMMANDS[op].fn, stringifyExact(call), bearer, rest, financial, op === "catalogue", scope);
+  // #4931 -- a German sale's TSE lifecycle around the board's draft and finalize (tse.ts)
+  return await withTse(op, str(data.workspace_id), call, bearer, deps.tse, send);
 }
 
 /** The till's function called as the cashier; its answer passed on exactly. A refusal keeps its code and detail; a

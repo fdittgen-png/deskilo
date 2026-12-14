@@ -55254,6 +55254,12 @@ abstract class AppLocalizations {
   /// **'This invoice is not one of this business. Nothing was taken.'**
   String get refusalCounterInvoiceOther;
 
+  /// #4931 refusal DKL03: a recorded thing kept as it is (a sale the TSE signed or is finishing, a finalized receipt)
+  ///
+  /// In en, this message translates to:
+  /// **'This is kept as it was recorded and cannot be changed now.'**
+  String get refusalCounterKept;
+
   /// #4185 refusal
   ///
   /// In en, this message translates to:
