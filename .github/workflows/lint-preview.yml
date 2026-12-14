@@ -57,6 +57,7 @@ jobs:
           read -r -a sel <<< "${PATHS:-test/lint test/i18n}"
           for p in "${sel[@]}"; do
             case "$p" in
+              *..*) echo "::error::a path may not contain '..': $p"; exit 1 ;;
               test/*) [ -e "$p" ] || { echo "::error::no such test path: $p"; exit 1; } ;;
               *) echo "::error::only paths under test/ are allowed: $p"; exit 1 ;;
             esac
