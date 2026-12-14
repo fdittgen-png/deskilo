@@ -62,6 +62,21 @@ void main() {
     );
   });
 
+  test('a month or a year not complete, or a year overlapping one closed, says why (#4929)', () {
+    expect(
+      knownRefusalText(_en, _refused(DkCode.dkl14, '{"reason": "day_open", "sessions": 2}')),
+      _en.tillJournalDayOpen(2),
+    );
+    expect(
+      knownRefusalText(_en, _refused(DkCode.dkl14, '{"reason": "months_open", "months": 12}')),
+      _en.tillJournalMonthsOpen(12),
+    );
+    expect(
+      knownRefusalText(_en, _refused(DkCode.dkl14, '{"reason": "year_overlap"}')),
+      _en.tillJournalYearOverlap,
+    );
+  });
+
   test("the counter's other reasons keep their own words", () {
     expect(
       knownRefusalText(

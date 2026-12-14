@@ -1,0 +1,65 @@
+{
+  "tillJournalEvidenceHolds": "Prova fiscale: completa. La chiusura è firmata e dichiara esattamente questo periodo, le sue registrazioni e i suoi totali, e ogni registrazione è firmata con una chiave che l'azienda pubblica.",
+  "@tillJournalEvidenceHolds": {
+    "description": "#4930 the till journal screen: the fiscal evidence verdict of a kept archive"
+  },
+  "tillJournalEvidenceFails": "Non è una prova fiscale: {reason}",
+  "@tillJournalEvidenceFails": {
+    "description": "#4930 the till journal screen: the fiscal evidence verdict of a kept archive, with the reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalEvidenceStructure": "l'archivio stesso non regge.",
+  "@tillJournalEvidenceStructure": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceUnsigned": "una registrazione o la chiusura attende ancora la sua firma.",
+  "@tillJournalEvidenceUnsigned": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceKeys": "una firma non regge con le chiavi che l'azienda pubblica.",
+  "@tillJournalEvidenceKeys": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceNoBounds": "la chiusura non dichiara i limiti del suo periodo (una chiusura fatta prima che fossero dichiarati).",
+  "@tillJournalEvidenceNoBounds": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceMismatch": "le registrazioni o i totali non sono il periodo che dichiara la chiusura firmata.",
+  "@tillJournalEvidenceMismatch": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalDayOpen": "{sessions, plural, one{Una sessione di cassa di questo mese è ancora aperta o non ancora in una chiusura giornaliera. Chiudetela, poi la sua giornata.} other{{sessions} sessioni di cassa di questo mese sono ancora aperte o non ancora in una chiusura giornaliera. Chiudetele, poi le loro giornate.}}",
+  "@tillJournalDayOpen": {
+    "description": "#4929 a month that cannot be closed yet",
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalMonthsOpen": "{months, plural, one{Un mese di questo esercizio non è ancora chiuso. Chiudete prima ogni mese.} other{{months} mesi di questo esercizio non sono ancora chiusi. Chiudete prima ogni mese.}}",
+  "@tillJournalMonthsOpen": {
+    "description": "#4929 a fiscal year that cannot be closed yet",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalYearOverlap": "Questo esercizio si sovrapporrebbe a uno già chiuso. Un nuovo inizio dell'esercizio vale dal prossimo esercizio non ancora chiuso.",
+  "@tillJournalYearOverlap": {
+    "description": "#4929 a fiscal year that overlaps one already closed"
+  },
+  "settingLabelCounterFiscalYearStartMonth": "Mese di inizio dell'esercizio",
+  "@settingLabelCounterFiscalYearStartMonth": {
+    "description": "#4929 the setting: the month the fiscal year starts in"
+  },
+  "settingHintCounterFiscalYearStartMonth": "Il giornale di cassa chiude un esercizio di dodici mesi dal primo giorno di questo mese (1 = gennaio), chiamato con l'anno in cui inizia. Una modifica vale dal prossimo esercizio non ancora chiuso: un esercizio che si sovrappone a uno già chiuso viene rifiutato.",
+  "@settingHintCounterFiscalYearStartMonth": {
+    "description": "#4929 the setting: the month the fiscal year starts in"
+  }
+}

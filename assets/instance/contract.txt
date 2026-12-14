@@ -583,7 +583,7 @@ constraint counter_grand_totals.system_columns_order CHECK ((modified_datetime >
 constraint counter_grand_totals.system_company_present CHECK ((company_id IS NOT NULL))
 constraint counter_journal_entries.counter_journal_entries_check CHECK ((((signature = ''::text) = (key_id IS NULL)) AND ((signature = ''::text) = (signature_algo = 0))))
 constraint counter_journal_entries.counter_journal_entries_hash_check CHECK ((hash ~ '^[0-9a-f]{64}$'::text))
-constraint counter_journal_entries.counter_journal_entries_kind_check CHECK ((kind = ANY (ARRAY['receipt'::text, 'correction'::text, 'duplicata'::text, 'till_opened'::text, 'till_closed'::text, 'cash_entry'::text, 'parameter_changed'::text, 'day_close'::text, 'month_close'::text, 'year_close'::text])))
+constraint counter_journal_entries.counter_journal_entries_kind_check CHECK ((kind = ANY (ARRAY['receipt'::text, 'correction'::text, 'payment'::text, 'duplicata'::text, 'till_opened'::text, 'till_closed'::text, 'cash_entry'::text, 'parameter_changed'::text, 'day_close'::text, 'month_close'::text, 'year_close'::text])))
 constraint counter_journal_entries.counter_journal_entries_pkey PRIMARY KEY (id)
 constraint counter_journal_entries.counter_journal_entries_position_check CHECK (("position" > 0))
 constraint counter_journal_entries.counter_journal_entries_previous_hash_check CHECK ((previous_hash ~ '^[0-9a-f]{64}$'::text))
@@ -4394,24 +4394,28 @@ routine public.counter_goods_parts(p_workspace_id uuid, p_item_id uuid, p_varian
 routine public.counter_goods_return_v1(p_workspace_id uuid, p_request_id uuid, p_correction_id uuid, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9db1a025103b
 routine public.counter_invoice_part_confirm(p_event_id uuid, p_member_id uuid) -> void | function | definer | volatile | exec:service_role | body:ef2ef0133ea0
 routine public.counter_invoice_payment_reverse_v1(p_workspace_id uuid, p_request_id uuid, p_till_session_id uuid, p_receipt_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a6b4e363abdd
-routine public.counter_invoice_payment_v1(p_workspace_id uuid, p_request_id uuid, p_till_session_id uuid, p_invoice_id uuid, p_amount_minor bigint, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5efe362876c2
+routine public.counter_invoice_payment_v1(p_workspace_id uuid, p_request_id uuid, p_till_session_id uuid, p_invoice_id uuid, p_amount_minor bigint, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3a602ee4d22f
 routine public.counter_item_lots_v1(p_workspace_id uuid, p_item_id uuid, p_till_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0e5d55f1597e
 routine public.counter_journal_append(p_workspace_id uuid, p_stream text, p_kind text, p_ref_id uuid, p_body jsonb) -> counter_journal_entries | function | definer | volatile | exec:service_role | body:3693ac39dd41
-routine public.counter_journal_archive_v1(p_workspace_id uuid, p_close_entry_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9bbf483d67bf
+routine public.counter_journal_archive_v1(p_workspace_id uuid, p_close_entry_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:128578e2f7dc
+routine public.counter_journal_bounds(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> jsonb | function | definer | stable | exec:service_role | body:1acd8285c2bc
 routine public.counter_journal_hash(p_position bigint, p_previous text, p_kind text, p_body text) -> text | function | invoker | immutable | exec:service_role | body:4db89567a958
 routine public.counter_journal_heads(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:54c04a9090fa
 routine public.counter_journal_kept() -> trigger | function | invoker | volatile | exec:service_role | body:fcc3aaf40c68
 routine public.counter_journal_key_secret_name(p_workspace_id uuid) -> text | function | invoker | immutable | exec:service_role | body:a6e684ed4f58
-routine public.counter_journal_key_store_v1(p_workspace_id uuid, p_public_key text, p_private_key text) -> uuid | function | definer | volatile | exec:service_role | body:cb7440f40fc1
+routine public.counter_journal_key_store_v1(p_workspace_id uuid, p_public_key text, p_private_key text, p_rotate boolean) -> uuid | function | definer | volatile | exec:service_role | body:0c17a459802a
 routine public.counter_journal_on_event() -> trigger | function | definer | volatile | exec:service_role | body:4f976c5b7ef7
-routine public.counter_journal_on_receipt() -> trigger | function | definer | volatile | exec:service_role | body:5ddef4024cd8
+routine public.counter_journal_on_receipt() -> trigger | function | definer | volatile | exec:service_role | body:919109e0af41
 routine public.counter_journal_on_switch() -> trigger | function | definer | volatile | exec:service_role | body:6b55faeb4834
+routine public.counter_journal_period_totals(p_workspace_id uuid, p_streams jsonb) -> jsonb | function | definer | stable | exec:service_role | body:635341855c35
 routine public.counter_journal_private_key_v1(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:b698eb1618ad
 routine public.counter_journal_required() -> trigger | function | definer | volatile | exec:service_role | body:fa64e643c70c
 routine public.counter_journal_sign_tick() -> text | function | definer | volatile | exec:service_role | body:ed780f7b602f
-routine public.counter_journal_sign_v1(p_entry_id uuid, p_signature text) -> void | function | definer | volatile | exec:service_role | body:c5db5d1132c8
+routine public.counter_journal_sign_v1(p_entry_id uuid, p_signature text, p_key_id uuid) -> void | function | definer | volatile | exec:service_role | body:c1375eab5210
+routine public.counter_journal_signing_key_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:3ad7db0b0091
 routine public.counter_journal_stream(p_session_id uuid) -> text | function | definer | stable | exec:service_role | body:cea5334382c5
 routine public.counter_journal_totals(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:c2a82aa7061e
+routine public.counter_journal_totals_as_of(p_workspace_id uuid, p_streams jsonb) -> jsonb | function | definer | stable | exec:service_role | body:13c267d1a007
 routine public.counter_journal_unsigned_v1(p_limit integer, p_skip uuid[]) -> TABLE(entry_id uuid, workspace_id uuid, hash text) | function | definer | stable | exec:service_role | body:e7b07b5fa00a
 routine public.counter_line_compute(p_workspace_id uuid, p_line jsonb, p_index integer, p_currency text, p_tax_point date) -> jsonb | function | definer | stable | exec:service_role | body:85a67a20c06b
 routine public.counter_line_prices(p_workspace_id uuid, p_kind text, p_lines jsonb) -> jsonb | function | definer | stable | exec:service_role | body:10cd4487bca1
@@ -4428,7 +4432,7 @@ routine public.counter_operation_row(p_workspace_id uuid, p_operation text) -> c
 routine public.counter_operation_state(p_workspace_id uuid, p_operation text) -> text | function | definer | stable | exec:service_role | body:b59b96f02cf4
 routine public.counter_payment_session(p_workspace_id uuid, p_session_id uuid) -> counter_till_sessions | function | definer | volatile | exec:service_role | body:7b590dc4a6b3
 routine public.counter_payment_tenders(p_tenders jsonb, p_amount bigint) -> void | function | invoker | immutable | exec:service_role | body:73a3b5167517
-routine public.counter_period_close_v1(p_workspace_id uuid, p_request_id uuid, p_kind text, p_period text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:af581a5b75bf
+routine public.counter_period_close_v1(p_workspace_id uuid, p_request_id uuid, p_kind text, p_period text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d975011c8017
 routine public.counter_quantity_for_amount(p_unit_minor numeric, p_asked_minor bigint) -> text | function | invoker | immutable | exec:authenticated,service_role | body:6fb9761805af
 routine public.counter_readiness_v1(p_workspace_id uuid, p_till_id uuid, p_release text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:65bd3befa4ac
 routine public.counter_receipt_copies_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:c25aadf4ae3d

@@ -22941,6 +22941,10 @@
   "settingHintCounterCustomerlessSales": "Autorisées : une vente peut se faire sans nommer de client. Refusées : chaque vente en nomme un. Une vente sans client ne crée jamais de compte, de membre ni d'abonnement.",
   "settingHintCounterDocumentChannel": "Partagé (message ou courriel), imprimé, ou les deux. Le ticket est le même document immuable dans tous les cas.",
   "settingHintCounterFiscalObligation": "Ce que vous déclarez sur les règles fiscales d'une vente au comptoir : aucune signifie qu'aucune obligation fiscale de caisse ne s'applique à votre entreprise (votre propre déclaration, inscrite sur chaque ticket) ; caisse requise signifie qu'une obligation s'applique. Un ticket n'est émis que là où l'opération de votre pays est prise en charge dans le cas que vous déclarez.",
+  "settingHintCounterFiscalYearStartMonth": "Le journal de caisse ferme un exercice sur douze mois à partir du premier jour de ce mois (1 = janvier), nommé par l'année où il commence. Un changement s'applique à partir du prochain exercice non clôturé : un exercice qui en chevauche un déjà clôturé est refusé.",
+  "@settingHintCounterFiscalYearStartMonth": {
+    "description": "#4929 the setting: the month the fiscal year starts in"
+  },
   "settingHintCounterLayoutCashierReorder": "Un caissier peut réordonner les touches d'une caisse sur son propre appareil sans changer la disposition publiée.",
   "settingHintCounterLayoutMaxCells": "Le nombre maximal de cases d'une disposition de caisse, toutes pages et tailles confondues. Une disposition plus grande est refusée à l'enregistrement.",
   "settingHintCounterMaxDiscount": "La remise maximale, en pourcentage, qu'un caissier peut accorder sur une ligne de caisse. 0 signifie aucune remise à la caisse.",
@@ -23280,6 +23284,10 @@
   "settingLabelCounterCustomerlessSales": "Ventes sans client nommé",
   "settingLabelCounterDocumentChannel": "Comment le ticket quitte le comptoir",
   "settingLabelCounterFiscalObligation": "Règles fiscales des ventes au comptoir",
+  "settingLabelCounterFiscalYearStartMonth": "Mois de début de l'exercice",
+  "@settingLabelCounterFiscalYearStartMonth": {
+    "description": "#4929 the setting: the month the fiscal year starts in"
+  },
   "settingLabelCounterLayoutCashierReorder": "Les caissiers réordonnent les touches",
   "settingLabelCounterLayoutMaxCells": "Taille d'une disposition de caisse",
   "settingLabelCounterMaxDiscount": "Remise maximale à la caisse",
@@ -28777,9 +28785,60 @@
   "@tillJournalClosesTitle": {
     "description": "#4371 the till journal screen"
   },
+  "tillJournalDayOpen": "{sessions, plural, one{{sessions} session de caisse de ce mois est encore ouverte ou pas encore dans une clôture journalière. Clôturez-la, puis sa journée.} other{{sessions} sessions de caisse de ce mois sont encore ouvertes ou pas encore dans une clôture journalière. Clôturez-les, puis leurs journées.}}",
+  "@tillJournalDayOpen": {
+    "description": "#4929 a month that cannot be closed yet",
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "tillJournalEvidenceFails": "Pas une preuve fiscale : {reason}",
+  "@tillJournalEvidenceFails": {
+    "description": "#4930 the till journal screen: the fiscal evidence verdict of a kept archive, with the reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "tillJournalEvidenceHolds": "Preuve fiscale : complète. La clôture est signée et déclare exactement cette période, ses écritures et ses totaux, et chaque écriture est signée par une clé que l'entreprise publie.",
+  "@tillJournalEvidenceHolds": {
+    "description": "#4930 the till journal screen: the fiscal evidence verdict of a kept archive"
+  },
+  "tillJournalEvidenceKeys": "une signature ne tient pas avec les clés que l'entreprise publie.",
+  "@tillJournalEvidenceKeys": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceMismatch": "les écritures ou les totaux ne sont pas la période que déclare la clôture signée.",
+  "@tillJournalEvidenceMismatch": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceNoBounds": "la clôture ne déclare pas les bornes de sa période (une clôture faite avant qu'elles ne soient déclarées).",
+  "@tillJournalEvidenceNoBounds": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceStructure": "l'archive elle-même ne tient pas.",
+  "@tillJournalEvidenceStructure": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
+  "tillJournalEvidenceUnsigned": "une écriture ou la clôture attend encore sa signature.",
+  "@tillJournalEvidenceUnsigned": {
+    "description": "#4930 a reason an archive is not fiscal evidence"
+  },
   "tillJournalKept": "Le journal de caisse est conservé tel qu'il a été écrit : rien n'y est modifié ni supprimé.",
   "@tillJournalKept": {
     "description": "#4371 the French till journal"
+  },
+  "tillJournalMonthsOpen": "{months, plural, one{{months} mois de cet exercice n'est pas encore clôturé. Clôturez d'abord chaque mois.} other{{months} mois de cet exercice ne sont pas encore clôturés. Clôturez d'abord chaque mois.}}",
+  "@tillJournalMonthsOpen": {
+    "description": "#4929 a fiscal year that cannot be closed yet",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
   },
   "tillJournalNoClose": "Aucun mois ni aucune année n'est encore clôturé.",
   "@tillJournalNoClose": {
@@ -28817,6 +28876,10 @@
   "tillJournalWaitsSignature": "Attend sa signature",
   "@tillJournalWaitsSignature": {
     "description": "#4371 the till journal screen"
+  },
+  "tillJournalYearOverlap": "Cet exercice chevaucherait un exercice déjà clôturé. Un nouveau début d'exercice s'applique à partir du prochain exercice non clôturé.",
+  "@tillJournalYearOverlap": {
+    "description": "#4929 a fiscal year that overlaps one already closed"
   },
   "tillKeyInStock": "{quantity} en stock",
   "tillKeyPrice": "{amount} par {unit}",

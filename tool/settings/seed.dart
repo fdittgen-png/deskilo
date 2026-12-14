@@ -3044,6 +3044,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
       note: 'How many appointments with an unpaid deposit one person may hold at a time; another is refused until one is paid or its hold ends.',
     ),
   ),
+  (
+    since: 'counter_journal_periods',
+    row: (
+      key: 'counter.fiscal_year_start_month',
+      type: 'int',
+      defaultValue: 1,
+      min: 1,
+      max: 12,
+      unit: '',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'till journal periods (#4929)',
+      note: 'The month the fiscal year starts in, on its first day (1 = January). The French till journal closes a year over twelve months from it, named by the year it starts in. A year that would overlap a year already closed is refused, so a change applies to the next year not yet closed.',
+    ),
+  ),
 ];
 
 /// #4514 -- a setting a later migration removed: its row stays above for the block of the migration that created it,
