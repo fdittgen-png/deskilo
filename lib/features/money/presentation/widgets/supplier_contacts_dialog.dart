@@ -11,13 +11,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/currency_field.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/supplier_contact_commands.dart';
 import '../../domain/payment_term_profile.dart';
@@ -38,8 +39,9 @@ String _problemText(AppLocalizations l10n, SupplierContactProblem problem) => sw
 };
 
 /// Opens the contacts and the terms of [supplier].
-Future<void> showSupplierContactsDialog(BuildContext context, String workspaceId, Supplier supplier) => showAppDialog<void>(
-  context: context,
+Future<void> showSupplierContactsDialog(BuildContext context, String workspaceId, Supplier supplier) => showTask<void>(
+  context,
+  size: TaskSize.standard,
   builder: (_) => _SupplierContactsDialog(workspaceId: workspaceId, supplier: supplier),
 );
 
@@ -227,18 +229,11 @@ class _SupplierContactsDialog extends ConsumerWidget {
     // #4522 -- the profiles a supplier may name, where the business keeps them
     final profilesOn = ref.watch(paymentTermProfilesOnProvider);
     final profiles = profilesOn ? activePaymentTermProfiles(ref.watch(paymentTermProfilesProvider(workspaceId)).value ?? const []) : const <PaymentTermProfile>[]; // empty-ok: no profile offers the days alone
-    return AlertDialog(
+    return TaskChoice(
       key: const ValueKey('supplier-contacts-dialog'),
-      title: Row(
-        children: [
-          Expanded(child: Text(l10n.supplierContactsTitle(supplier.name))),
-          HelpDot(l10n.suppliersContacts, anchor: MoneyHelpAnchor.moneySupplierContacts),
-        ],
-      ),
-      content: SizedBox(
-        width: 520,
-        child: SingleChildScrollView(
-          child: Column(
+      title: l10n.supplierContactsTitle(supplier.name),
+      help: HelpDot(l10n.suppliersContacts, anchor: MoneyHelpAnchor.moneySupplierContacts),
+      content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -255,14 +250,14 @@ class _SupplierContactsDialog extends ConsumerWidget {
                 onRetry: () => ref.invalidate(supplierTermsProvider(_key)),
                 data: (terms) => _Terms(key: ValueKey('supplier-terms-${supplier.id}'), terms: terms, profiles: profiles, onSave: (t) async {
                   final problem = await commands.saveTerms(workspaceId, supplier.id, t);
+                  // the saved terms are no typed work to lose: the task closes without asking
+                  if (problem == null && context.mounted) TaskSession.maybeOf(context)?.completed();
                   if (context.mounted) await _done(context, ref, problem);
                 }),
               ),
             ],
           ),
-        ),
-      ),
-      actions: [TextButton(key: const ValueKey('supplier-contacts-close'), onPressed: () => Navigator.of(context).pop(), child: Text(MaterialLocalizations.of(context).closeButtonLabel))],
+      actions: [TextButton(key: const ValueKey('supplier-contacts-close'), onPressed: () => Navigator.of(context).maybePop(), child: Text(MaterialLocalizations.of(context).closeButtonLabel))],
     );
   }
 }

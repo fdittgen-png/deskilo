@@ -10,8 +10,11 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/text/text_limits.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/ui/adaptive/task_choice.dart';
+import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
-import '../../../core/ui/open_modal.dart';
+import '../../../core/ui/form_choice_controls.dart';
+import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/member.dart';
 import '../providers/workspace_providers.dart';
@@ -42,15 +45,13 @@ Future<void> pickMemberVatTreatment(
   }
   var chosen = VatTreatment.fromWire(member.vatTreatment);
   final reason = TextEditingController(text: member.vatExemptionReason);
-  final ok = await showAppDialog<bool>(
-    context: context,
+  final ok = await showTask<bool>(
+    context,
+    size: TaskSize.standard,
     builder: (context) => StatefulBuilder(
-      builder: (context, setState) => AlertDialog(scrollable: true,
-        title: HelpDotTitle(
-          l10n.memberVatTreatmentLabel,
-          l10n.helpTopicVat,
-          anchor: HelpAnchor.membersVatTreatment,
-        ),
+      builder: (context, setState) => TaskChoice(
+        title: l10n.memberVatTreatmentLabel,
+        help: HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.membersVatTreatment),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -60,18 +61,18 @@ Future<void> pickMemberVatTreatment(
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: AppSpacing.md),
-            Wrap(
-              spacing: 8,
-              runSpacing: 4,
-              children: [
+            AppChoiceChips<VatTreatment>(
+              key: const Key('vat-treatment-choices'),
+              choices: [
                 for (final t in VatTreatment.values)
-                  ChoiceChip(
+                  AppChoice(
+                    value: t,
+                    label: vatTreatmentName(l10n, t),
                     key: Key('vat-treatment-${t.wire}'),
-                    label: Text(vatTreatmentName(l10n, t)),
-                    selected: chosen == t,
-                    onSelected: (_) => setState(() => chosen = t),
                   ),
               ],
+              selected: chosen,
+              onSelected: (t) => setState(() => chosen = t),
             ),
             // #2354 — what the chosen treatment does to each kind of line,
             // read from the one rule the server applies (its SQL twin is
@@ -94,14 +95,12 @@ Future<void> pickMemberVatTreatment(
             ],
             if (chosen == VatTreatment.exempt) ...[
               const SizedBox(height: AppSpacing.md),
-              TextField(
+              AppTextField(
                 key: const Key('vat-treatment-reason'),
                 controller: reason,
                 maxLength: TextLimits.vatExemptionReason,
-                decoration: InputDecoration(
-                  labelText: l10n.vatTreatmentReasonField,
-                  counterText: '',
-                ),
+                counter: false,
+                label: l10n.vatTreatmentReasonField,
               ),
             ],
           ],
@@ -109,7 +108,7 @@ Future<void> pickMemberVatTreatment(
         actions: [
           TextButton(
             key: const ValueKey('member-vat-treatment-cancel'),
-            onPressed: () => Navigator.of(context).pop(false),
+            onPressed: () => Navigator.of(context).maybePop(false),
             child: Text(l10n.commonCancel),
           ),
           FilledButton(

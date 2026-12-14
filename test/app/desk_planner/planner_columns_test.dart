@@ -3,13 +3,15 @@
 // #4837 -- the week planner at a desk width: a week of every room that does not fit shows one room at a time (the busiest by
 // default, any other or all of them from the strip above the grid, kept in the address by the room's id), every day of the
 // week stays on screen, a class is moved with the draft beside the grid and the move discarded leaves it where it was. With no
-// change in the draft the panel says how many classes are published on the days shown, apart from the draft.
+// change in the draft the panel says how many classes are published on the days shown, apart from the draft. A class counts on
+// its business date across a change of daylight saving time, and the page holds in French, 24-hour times, at a large text size.
 import 'package:deskilo/app/desk_planner/desk_planner_draft.dart';
 import 'package:deskilo/app/desk_planner/desk_planner_edits.dart';
 import 'package:deskilo/app/desk_planner/desk_planner_page.dart';
 import 'package:deskilo/app/desk_planner/planner_column_pick.dart';
 import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/core/l10n/context_l10n.dart';
+import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/sessions/domain/session_plan.dart';
 import 'package:deskilo/features/sessions/providers/session_plan_providers.dart';
 import 'package:deskilo/l10n/app_localizations_de.dart';
@@ -98,6 +100,24 @@ void main() {
       expect(plannerPublishedOn(sessions, days, dayOf), 2);
     });
 
+    test('across the change to summer time a class counts on its business date, not its UTC one', () {
+      WorkspaceTime.install('Europe/Paris');
+      addTearDown(WorkspaceTime.reset);
+      // the week of Monday 23 March 2026: the clocks go forward at 02:00 on Sunday 29 March
+      final week = [for (var i = 0; i < 7; i++) DateTime(2026, 3, 23 + i)];
+      final sessions = [
+        // 00:30 on Sunday 29 March in Paris, still the 28th in UTC
+        _session('sun', DateTime.utc(2026, 3, 28, 23, 30)),
+        // 03:30 summer time on Sunday 29 March, after the change
+        _session('after', DateTime.utc(2026, 3, 29, 1, 30)),
+        // 00:30 summer time on Monday 30 March, still the 29th in UTC: the next week
+        _session('next', DateTime.utc(2026, 3, 29, 22, 30)),
+        // 00:30 on Monday 23 March in Paris, the 22nd in UTC: this week
+        _session('first', DateTime.utc(2026, 3, 22, 23, 30)),
+      ];
+      expect(plannerPublishedOn(sessions, week, WorkspaceTime.dateOf), 3);
+    });
+
     test('none, when every class of the week is cancelled', () {
       expect(plannerPublishedOn([_session('1', mon, state: PlannedSessionState.cancelled)], days, dayOf), 0);
     });
@@ -169,6 +189,17 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('planner-discard')));
       await _settle(tester);
       expect(tester.getTopLeft(_block(_tuesday, tue)), before, reason: 'the class is where it was');
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('in French at a large text size the page holds and its times read on the 24-hour clock', (tester) async {
+      tester.platformDispatcher.localesTestValue = const [Locale('fr', 'FR')];
+      tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await open(tester);
+      expect(find.byType(DeskPlannerPage), findsOneWidget);
+      expect(find.textContaining(RegExp(r'\d(:\d\d)?\s?(AM|PM)\b')), findsNothing, reason: 'French times read on the 24-hour clock');
+      expect(find.textContaining(RegExp(r'\b(1[3-9]|2[0-3]):[0-5]\d\b')), findsWidgets, reason: 'an afternoon hour reads as 13:00 to 23:59');
       expect(tester.takeException(), isNull);
     });
 

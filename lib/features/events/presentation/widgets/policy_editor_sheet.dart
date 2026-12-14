@@ -10,6 +10,10 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_choice_controls.dart';
+import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/help_row.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/validation_policy.dart';
 import '../../domain/validator_scope.dart';
 import '../../domain/workspace_event.dart';
@@ -146,6 +150,33 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
     );
   }
 
+  /// Which admins may validate: all of them (none picked), or the ones picked.
+  Widget _adminChips(AppLocalizations l10n) => AppFilterChips<String?>(
+        key: const ValueKey('policy-editor-sheet-admins'),
+        choices: [
+          AppChoice(
+            value: null,
+            key: const ValueKey('policy-editor-sheet-validation-all-admins'),
+            label: l10n.validationAllAdmins,
+          ),
+          for (final admin in widget.admins)
+            AppChoice(
+              value: admin.id,
+              key: ValueKey('policy-editor-sheet-admin-${admin.id}'),
+              label: admin.name,
+            ),
+        ],
+        selected: _selectedAdminIds.isEmpty ? const {null} : _selectedAdminIds,
+        onToggled: (id) => setState(() {
+          if (id == null) {
+            _selectedAdminIds.clear();
+          } else if (!_selectedAdminIds.remove(id)) {
+            _selectedAdminIds.add(id);
+          }
+          _notEnough = false;
+        }),
+      );
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -232,64 +263,32 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
                   ),
                 ]),
               if (_scope == ValidatorScope.admins)
-              SwitchListTile(
-                key: const ValueKey('policy-editor-sheet-validation-admins-may'),
-                contentPadding: EdgeInsets.zero,
-                title: widget.scopesOn
-                    ? Text(l10n.validationAdminsMay)
-                    : HelpDotTitle(
-                        l10n.validationAdminsMay,
-                        l10n.helpHintValidationTopic,
-                        anchor: HelpAnchor.validationWhoMay,
-                      ),
-                subtitle: _adminsMayValidate
-                    ? null
-                    : Text(l10n.validationOwnerOnly),
-                value: _adminsMayValidate,
-                onChanged: (value) => setState(() {
-                  _adminsMayValidate = value;
-                  _notEnough = false;
-                }),
-              ),
+                HelpRow.toggle(
+                  key: const ValueKey('policy-editor-sheet-validation-admins-may'),
+                  contentPadding: EdgeInsets.zero,
+                  title: l10n.validationAdminsMay,
+                  topic: widget.scopesOn ? null : l10n.helpHintValidationTopic,
+                  anchor: HelpAnchor.validationWhoMay,
+                  subtitle: _adminsMayValidate
+                      ? null
+                      : Text(l10n.validationOwnerOnly),
+                  value: _adminsMayValidate,
+                  onChanged: (value) => setState(() {
+                    _adminsMayValidate = value;
+                    _notEnough = false;
+                  }),
+                ),
               if (_scope == ValidatorScope.admins && _adminsMayValidate)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 4,
-                    children: [
-                      FilterChip(
-                        key: const ValueKey('policy-editor-sheet-validation-all-admins'),
-                        label: Text(l10n.validationAllAdmins),
-                        selected: _selectedAdminIds.isEmpty,
-                        onSelected: (_) => setState(() {
-                          _selectedAdminIds.clear();
-                          _notEnough = false;
-                        }),
-                      ),
-                      for (final admin in widget.admins)
-                        FilterChip(
-                          key: ValueKey('policy-editor-sheet-admin-${admin.id}'),
-                          label: Text(admin.name),
-                          selected: _selectedAdminIds.contains(admin.id),
-                          onSelected: (selected) => setState(() {
-                            selected
-                                ? _selectedAdminIds.add(admin.id)
-                                : _selectedAdminIds.remove(admin.id);
-                            _notEnough = false;
-                          }),
-                        ),
-                    ],
-                  ),
+                  child: _adminChips(l10n),
                 ),
-              SwitchListTile(
+              HelpRow.toggle(
                 key: const ValueKey('policy-editor-sheet-validation-owner-required'),
                 contentPadding: EdgeInsets.zero,
-                title: HelpDotTitle(
-                  l10n.validationOwnerRequired,
-                  l10n.helpHintValidationTopic,
-                  anchor: HelpAnchor.validationOwnerRequired,
-                ),
+                title: l10n.validationOwnerRequired,
+                topic: l10n.helpHintValidationTopic,
+                anchor: HelpAnchor.validationOwnerRequired,
                 value: _ownerRequired,
                 onChanged: (value) =>
                     setState(() => _ownerRequired = value),
@@ -306,14 +305,12 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
                 ),
               ),
               if (widget.chainOn) ...[
-                SwitchListTile(
+                HelpRow.toggle(
                   key: const Key('validation-owner-self'),
                   contentPadding: EdgeInsets.zero,
-                  title: HelpDotTitle(
-                    l10n.validationOwnerSelf,
-                    l10n.helpHintValidationTopic,
-                    anchor: HelpAnchor.validationOwnerSelf,
-                  ),
+                  title: l10n.validationOwnerSelf,
+                  topic: l10n.helpHintValidationTopic,
+                  anchor: HelpAnchor.validationOwnerSelf,
                   subtitle: Text(
                     l10n.validationOwnerSelfDesc,
                   ),
@@ -326,25 +323,20 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
                 if (_amountDomain)
                   Padding(
                     padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                    child: TextField(
+                    child: AppTextField(
                       key: const Key('validation-min-amount'),
                       controller: _minAmount,
                       keyboardType: TextInputType.number,
-                      decoration: InputDecoration(
-                        labelText: l10n.validationMinAmount,
-                        helperText: l10n.validationMinAmountDesc,
-                        border: const OutlineInputBorder(),
-                      ),
+                      label: l10n.validationMinAmount,
+                      helper: l10n.validationMinAmountDesc,
                     ),
                   ),
-                SwitchListTile(
+                HelpRow.toggle(
                   key: const Key('validation-sequential'),
                   contentPadding: EdgeInsets.zero,
-                  title: HelpDotTitle(
-                    l10n.validationSequential,
-                    l10n.helpHintValidationTopic,
-                    anchor: HelpAnchor.validationSequential,
-                  ),
+                  title: l10n.validationSequential,
+                  topic: l10n.helpHintValidationTopic,
+                  anchor: HelpAnchor.validationSequential,
                   subtitle: Text(
                     l10n.validationSequentialDesc,
                   ),
@@ -355,14 +347,12 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
               ],
               // #629 — booking deletions only, both OFF by default.
               if (_offersAutoValidation) ...[
-                SwitchListTile(
+                HelpRow.toggle(
                   key: const Key('auto-validate-owner'),
                   contentPadding: EdgeInsets.zero,
-                  title: HelpDotTitle(
-                    l10n.validationAutoValidateOwner,
-                    l10n.helpHintValidationTopic,
-                    anchor: HelpAnchor.validationAutoOwner,
-                  ),
+                  title: l10n.validationAutoValidateOwner,
+                  topic: l10n.helpHintValidationTopic,
+                  anchor: HelpAnchor.validationAutoOwner,
                   subtitle: Text(
                     l10n.validationAutoValidateDesc,
                   ),
@@ -370,14 +360,12 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
                   onChanged: (value) =>
                       setState(() => _autoValidateOwner = value),
                 ),
-                SwitchListTile(
+                HelpRow.toggle(
                   key: const Key('auto-validate-admin'),
                   contentPadding: EdgeInsets.zero,
-                  title: HelpDotTitle(
-                    l10n.validationAutoValidateAdmin,
-                    l10n.helpHintValidationTopic,
-                    anchor: HelpAnchor.validationAutoAdmin,
-                  ),
+                  title: l10n.validationAutoValidateAdmin,
+                  topic: l10n.helpHintValidationTopic,
+                  anchor: HelpAnchor.validationAutoAdmin,
                   value: _autoValidateAdmin,
                   onChanged: (value) =>
                       setState(() => _autoValidateAdmin = value),
@@ -398,7 +386,8 @@ class PolicyEditorSheetState extends State<PolicyEditorSheet> {
                 children: [
                   TextButton(
                     key: const ValueKey('policy-editor-sheet-cancel'),
-                    onPressed: () => Navigator.of(context).pop(),
+                    // A changed rule asks before it is left, as every other way out does.
+                    onPressed: () => Navigator.of(context).maybePop(),
                     child: Text(l10n.commonCancel),
                   ),
                   const SizedBox(width: AppSpacing.sm),

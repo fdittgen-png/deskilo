@@ -14,8 +14,11 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/asset_valuation.dart';
 import '../../providers/asset_valuation_providers.dart';
@@ -44,8 +47,9 @@ String _issueText(AppLocalizations l10n, ValuationIssue i) =>
 Future<bool?> showValuationImportDialog(
   BuildContext context,
   String workspaceId,
-) => showAppDialog<bool>(
-  context: context,
+) => showTask<bool>(
+  context,
+  size: TaskSize.standard,
   builder: (_) => _ImportDialog(workspaceId: workspaceId),
 );
 
@@ -159,12 +163,11 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
     final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
     final file = _file;
-    return AlertDialog(
-      title: Text(l10n.valuationImport),
+    return TaskChoice(
+      title: l10n.valuationImport,
       content: FileDropZone(
        typeGroup: _types,
        onFile: _take,
-       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -222,29 +225,19 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
               label: l10n.valuationFieldReference,
               maxLength: TextLimits.valuationSourceReference,
             ),
-            DropdownButtonFormField<String>(
+            AppDropdownField<String>(
               key: const ValueKey('valuation-movements'),
-              isExpanded: true,
-              initialValue: _movements,
-              decoration: InputDecoration(
-                labelText: l10n.valuationFieldMovements,
-              ),
+              value: _movements,
+              label: l10n.valuationFieldMovements,
               items: [
-                DropdownMenuItem(
-                  value: 'period',
-                  child: Text(l10n.valuationMovementsPeriod),
-                ),
-                DropdownMenuItem(
-                  value: 'ytd',
-                  child: Text(l10n.valuationMovementsYtd),
-                ),
+                ('period', l10n.valuationMovementsPeriod),
+                ('ytd', l10n.valuationMovementsYtd),
               ],
               onChanged: (v) => _edit(() => _movements = v ?? _movements),
             ),
-            SwitchListTile(
+            AppSwitchRow(
               key: const ValueKey('valuation-complete'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.valuationFieldComplete),
+              title: l10n.valuationFieldComplete,
               value: _complete,
               onChanged: (v) => _edit(() => _complete = v),
             ),
@@ -256,12 +249,11 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
               ),
           ],
         ),
-       ),
       ),
       actions: [
         TextButton(
           key: const ValueKey('valuation-cancel'),
-          onPressed: () => Navigator.of(context).pop(false),
+          onPressed: () => Navigator.of(context).maybePop(false),
           child: Text(material.cancelButtonLabel),
         ),
         FilledButton(
@@ -282,8 +274,9 @@ Future<bool?> showValuationConfirmDialog(
   String workspaceId,
   ValuationBatch batch,
   List<ValuationBatch> candidates,
-) => showAppDialog<bool>(
-  context: context,
+) => showTask<bool>(
+  context,
+  size: TaskSize.short,
   builder: (_) => _ConfirmDialog(
     workspaceId: workspaceId,
     batch: batch,
@@ -352,31 +345,25 @@ class _ConfirmDialogState extends ConsumerState<_ConfirmDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
-    return AlertDialog(
-      title: Text(l10n.valuationConfirm),
-      content: SingleChildScrollView(
-        child: Column(
+    return TaskChoice(
+      title: l10n.valuationConfirm,
+      content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(l10n.valuationConfirmBody),
             if (widget.candidates.isNotEmpty) ...[
-              DropdownButtonFormField<String?>(
+              AppDropdownField<String?>(
                 key: const ValueKey('valuation-supersedes'),
-                isExpanded: true,
-                initialValue: _supersedes,
-                decoration: InputDecoration(labelText: l10n.valuationReplaces),
+                value: _supersedes,
+                label: l10n.valuationReplaces,
                 items: [
-                  DropdownMenuItem<String?>(
-                    child: Text(l10n.valuationReplacesNone),
-                  ),
+                  (null, l10n.valuationReplacesNone),
                   for (final c in widget.candidates)
-                    DropdownMenuItem(
-                      value: c.id,
-                      child: Text(
-                        '${c.sourceSystem} · ${appFormatOf(context).dates(DateShape.date).format(c.periodFrom)}'
-                        ' – ${appFormatOf(context).dates(DateShape.date).format(c.periodTo)}',
-                      ),
+                    (
+                      c.id,
+                      '${c.sourceSystem} · ${appFormatOf(context).dates(DateShape.date).format(c.periodFrom)}'
+                          ' – ${appFormatOf(context).dates(DateShape.date).format(c.periodTo)}',
                     ),
                 ],
                 onChanged: (v) => _edit(() => _supersedes = v),
@@ -391,11 +378,10 @@ class _ConfirmDialogState extends ConsumerState<_ConfirmDialog> {
             ],
           ],
         ),
-      ),
       actions: [
         TextButton(
           key: const ValueKey('valuation-confirm-cancel'),
-          onPressed: () => Navigator.of(context).pop(false),
+          onPressed: () => Navigator.of(context).maybePop(false),
           child: Text(material.cancelButtonLabel),
         ),
         FilledButton(

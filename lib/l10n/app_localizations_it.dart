@@ -11976,11 +11976,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get editorOpenTooltip => 'Modifica spazio';
 
   @override
+  String get editorOrientationDown => 'Verso il basso sulla pianta';
+
+  @override
   String get editorOrientationHint =>
       'Da che parte guarda la sedia sulla pianta.';
 
   @override
   String get editorOrientationLabel => 'Direzione di seduta';
+
+  @override
+  String get editorOrientationLeft => 'Verso sinistra sulla pianta';
+
+  @override
+  String get editorOrientationRight => 'Verso destra sulla pianta';
+
+  @override
+  String get editorOrientationUp => 'Verso l\'alto sulla pianta';
 
   @override
   String get editorParkingAccessible => 'Accessibile';
@@ -36282,6 +36294,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'La nota del cliente della vendita';
 
   @override
+  String get reportFieldMeaningReceiptSeller =>
+      'Chi ha fatto la vendita, con la sua etichetta';
+
+  @override
   String get reportFieldMeaningReceiptTax =>
       'L\'imposta inclusa nel totale di un documento di cassa';
 
@@ -48089,6 +48105,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get taskGuideSave => 'Salva la guida';
 
   @override
+  String get taskGuideTextLabel => 'Testo';
+
+  @override
   String get taskGuideTitle => 'Bozza di guida';
 
   @override
@@ -48438,6 +48457,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get taskRecorderNoteHint => 'Le sue parole, conservate come le scrive';
+
+  @override
+  String get taskRecorderNoteLabel => 'Nota';
 
   @override
   String get taskRecorderOpenRecorder => 'Apri il registratore di attività';
@@ -51282,6 +51304,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tillReceiptPrintNote =>
       'Nessuna stampante di scontrini è collegata all\'app: stampi dal menu di condivisione.';
+
+  @override
+  String tillReceiptSeller(String name) {
+    return 'Servito da: $name';
+  }
 
   @override
   String get tillReceiptShare => 'Condividere lo scontrino';

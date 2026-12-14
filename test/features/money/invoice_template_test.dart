@@ -162,7 +162,7 @@ void main() {
         'receipt_title', 'receipt_tax_label', 'receipt_tax', 'receipt_total_label', 'receipt_tenders',
         'receipt_change_label', 'receipt_change', 'receipt_copy', 'receipt_footer',
         // #4583 — the customer's note a sale was made with, and the customer it was made to.
-        'receipt_note', 'receipt_customer',
+        'receipt_note', 'receipt_customer', 'receipt_seller',
         // #4373 — the tax by VAT rate.
         'receipt_tax_split',
         // #4892 — what an invoice still owes once something was paid or credited.

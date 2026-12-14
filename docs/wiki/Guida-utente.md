@@ -6295,7 +6295,7 @@ Quando modifica un servizio, l'interruttore **Attivo** decide se può ancora ess
 <!-- anchor: user.money.services.session -->
 #### Offerto come sessione
 
-Con la funzione **Lezioni e appuntamenti** attiva, **Offerto come** dice se il servizio è **Una lezione**, **Un appuntamento** o **Un corso**, oppure **Non è una sessione**. Una sessione ha una durata, e la **Capienza abituale** va da 1 a 1000. **Livello**, **Tipo di sala** e **Erogato online** sono facoltativi. Un modo di offrire che questa versione non conosce appare come **Offerto in altro modo** e resta com'è.
+Con la funzione **Lezioni e appuntamenti** attiva, **Offerto come** dice se il servizio è **Una lezione**, **Un appuntamento** o **Un corso**, oppure **Non è una sessione**. Il tipo di attività decide quale viene per primo: uno **Studio** mostra prima **Una lezione**, un **Ambulatorio** o un **Salone** **Un appuntamento**. Una sessione ha una durata, e la **Capienza abituale** va da 1 a 1000. **Livello**, **Tipo di sala** e **Erogato online** sono facoltativi. Un modo di offrire che questa versione non conosce appare come **Offerto in altro modo** e resta com'è.
 
 <!-- anchor: user.money.services.promotion -->
 #### Promozione

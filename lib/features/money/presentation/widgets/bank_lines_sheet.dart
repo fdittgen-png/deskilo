@@ -23,7 +23,6 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/loading_view.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../providers/bank_statement_providers.dart';
@@ -32,6 +31,7 @@ import '../bank_labels.dart';
 import '../bank_reconciliation_words.dart';
 import 'bank_batch_dialog.dart';
 import 'bank_line_dialogs.dart';
+import 'bank_match_task.dart';
 import 'bank_reconciliation_button.dart';
 
 /// The share of the screen's height the work list sheet takes: room for a
@@ -161,14 +161,12 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
         if (duplicate == null) return;
         action = () => commands.review(line, duplicate: duplicate);
       case BankLineStatus.open || BankLineStatus.recorded when line.isMoneyIn:
-        final choice = await showAppDialog<BankMatchChoice>(
-          context: context,
-          builder: (_) => BankMatchDialog(
-            line: line,
-            suggestions: item.suggestions,
-            others: _others(list, item),
-            proposed: proposed,
-          ),
+        final choice = await showBankMatchTask(
+          context,
+          line: line,
+          suggestions: item.suggestions,
+          others: _others(list, item),
+          proposed: proposed,
         );
         if (choice == null) return;
         action = () => commands.confirm(

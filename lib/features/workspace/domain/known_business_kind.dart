@@ -20,6 +20,14 @@ enum KnownBusinessKind {
   /// The kind's code, as public.business_kinds keeps it.
   final String code;
 
+  /// #3641 -- the way of offering a session this kind proposes first, as `services.offered_as` names it: a studio gives
+  /// classes, a practice and a salon appointments; null for a kind that proposes none.
+  String? get firstSessionOffer => switch (this) {
+    studio => 'class',
+    practice || salon => 'appointment',
+    coworking || freelancer || shop || service => null,
+  };
+
   /// Whether the setup asks which type of shop (#4365).
   bool get asksShopType => this == KnownBusinessKind.shop;
 

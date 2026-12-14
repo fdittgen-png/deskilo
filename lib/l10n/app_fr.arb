@@ -6839,8 +6839,12 @@
   "editorOfficeNameNumbered": "Bureau {number}",
   "editorOfficeProperties": "Bureau",
   "editorOpenTooltip": "Modifier l'espace",
+  "editorOrientationDown": "Tournée vers le bas du plan",
   "editorOrientationHint": "Le sens dans lequel la chaise est tournée sur le plan.",
   "editorOrientationLabel": "Sens d'assise",
+  "editorOrientationLeft": "Tournée vers la gauche du plan",
+  "editorOrientationRight": "Tournée vers la droite du plan",
+  "editorOrientationUp": "Tournée vers le haut du plan",
   "editorParkingAccessible": "Accessible",
   "@editorParkingAccessible": {
     "description": "#2631 resource_editor: editorParkingAccessible"
@@ -20423,6 +20427,7 @@
     "description": "#4481 report guide: meaning of receipt_footer"
   },
   "reportFieldMeaningReceiptNote": "La note du client jointe à la vente",
+  "reportFieldMeaningReceiptSeller": "Qui a fait la vente, précédé de son libellé",
   "reportFieldMeaningReceiptTax": "La taxe comprise dans le total d'un document de caisse",
   "@reportFieldMeaningReceiptTax": {
     "description": "#4481 report guide: meaning of receipt_tax"
@@ -27413,6 +27418,7 @@
   "taskGuideOptional": "Le lecteur peut la passer",
   "taskGuideRecovery": "En cas de refus : choisissez une autre place, un autre jour ou une autre période, puis confirmez à nouveau.",
   "taskGuideSave": "Enregistrer le guide",
+  "taskGuideTextLabel": "Texte",
   "taskGuideTitle": "Brouillon de guide",
   "taskGuideWaitsFor": "Attend : {outcomes}",
   "taskOutputBusy": "Ce fichier est déjà en cours de création.",
@@ -27504,6 +27510,7 @@
   "taskRecorderNoOutcome": "Aucune réponse enregistrée",
   "taskRecorderNoRecordings": "Aucun enregistrement sur cet appareil.",
   "taskRecorderNoteHint": "Vos propres mots, gardés tels que vous les écrivez",
+  "taskRecorderNoteLabel": "Remarque",
   "taskRecorderOpenRecorder": "Ouvrir l'enregistreur de tâches",
   "taskRecorderOutcomeCancelled": "Annulée",
   "taskRecorderOutcomeCheckedIn": "Arrivée enregistrée",
@@ -29118,6 +29125,7 @@
   "tillReceiptNumber": "Ticket {number}",
   "tillReceiptPaidLine": "{tender} : {amount}",
   "tillReceiptPrintNote": "Aucune imprimante de tickets n'est reliée à l'application : imprimez depuis le menu de partage.",
+  "tillReceiptSeller": "Servi par : {name}",
   "tillReceiptShare": "Partager le ticket",
   "tillReceiptShow": "Afficher le ticket",
   "tillReceiptTax": "dont taxe",

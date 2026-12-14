@@ -9,7 +9,6 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
-import '../../../core/ui/open_modal.dart';
 import 'connection_dialog.dart';
 import 'connection_outcome_text.dart';
 
@@ -28,10 +27,7 @@ class ConnectionsScreen extends ConsumerWidget {
           pageBarAction(
             key: const ValueKey('connections-portal-connect'),
             label: l.portalConnect,
-            onPressed: () => showAppDialog<bool>(
-              context: context,
-              builder: (_) => const ConnectionDialog(),
-            ),
+            onPressed: () => showConnectionTask(context),
           ),
         ],
       ),
@@ -98,12 +94,10 @@ class _ConnectionTile extends ConsumerWidget {
         : connectionRecovery(failure.reason);
 
     Future<void> reconnect() async {
-      final ok = await showAppDialog<bool>(
-        context: context,
-        builder: (_) => ConnectionDialog(
-          origin: source,
-          publicKey: row.endpoint.key,
-        ),
+      final ok = await showConnectionTask(
+        context,
+        origin: source,
+        publicKey: row.endpoint.key,
       );
       if (ok == true && context.mounted) {
         ref.invalidate(connectionHealthProvider(source));

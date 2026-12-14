@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_query.dart';
@@ -21,6 +22,7 @@ import '../../domain/workspace_permission.dart';
 import '../../providers/bi_providers.dart';
 import '../../providers/bi_view_actions.dart';
 import '../../providers/workspace_providers.dart';
+import 'bi_save_task.dart';
 import 'bi_view_dialogs.dart';
 import 'bi_view_failure_text.dart';
 
@@ -263,9 +265,10 @@ class _ViewsMenu {
   PopupMenuEntry<void Function()> _saveAs() => PopupMenuItem(
     key: const ValueKey('bi-views-save-as'),
     value: () => run(() async {
-      final answer = await showAppDialog<BiSaveAnswer>(
-        context: context,
-        builder: (_) => BiSaveDialog(
+      final answer = await showTask<BiSaveAnswer>(
+        context,
+        size: TaskSize.standard,
+        builder: (_) => BiSaveTask(
           query: query,
           today: today,
           canShare: canManage,

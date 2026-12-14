@@ -8,6 +8,7 @@ import 'dart:convert';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/files/file_saver.dart';
+import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
@@ -226,9 +227,9 @@ void main() {
     // The accounts are shown before anything is booked with them.
     expect(
       tester
-          .widget<TextField>(
+          .widget<AppTextField>(
               find.byKey(const ValueKey('fec-account-customers')))
-          .controller!
+          .controller
           .text,
       '411000',
     );

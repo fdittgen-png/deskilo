@@ -13,8 +13,10 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/open_modal.dart';
 
 /// The provisions of the Austrian EStG 1988 a book's profit follows.
 const _austrianProfitBases = ['§ 4 Abs. 1 EStG', '§ 4 Abs. 3 EStG', '§ 5 EStG'];
@@ -32,8 +34,9 @@ typedef SafTHeaderAnswers = ({
 /// The answers, or null when the person backed out. [austria] also asks
 /// Austria's two header facts.
 Future<SafTHeaderAnswers?> showSafTContactDialog(BuildContext context, {bool austria = false}) =>
-    showAppDialog<SafTHeaderAnswers>(
-      context: context,
+    showTask<SafTHeaderAnswers>(
+      context,
+      size: TaskSize.standard,
       builder: (context) => _SafTContactDialog(austria: austria),
     );
 
@@ -60,10 +63,9 @@ class _SafTContactDialogState extends State<_SafTContactDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AlertDialog(
-      title: Text(l10n.saftContactTitle),
-      content: SingleChildScrollView(
-        child: AutofillGroup(
+    return TaskChoice(
+      title: l10n.saftContactTitle,
+      content: AutofillGroup(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -98,18 +100,15 @@ class _SafTContactDialogState extends State<_SafTContactDialog> {
               ),
               if (widget.austria) ...[
                 const FormGap(),
-                DropdownButtonFormField<String>(
+                AppDropdownField<String>(
                   key: const ValueKey('saft-profit-basis'),
-                  decoration: InputDecoration(
-                    labelText: l10n.saftProfitBasisLabel,
-                    helperText: l10n.saftProfitBasisHelper,
-                    helperMaxLines: 3,
-                  ),
-                  items: [
-                    for (final b in _austrianProfitBases)
-                      DropdownMenuItem(value: b, child: Text(b)),
-                  ],
-                  onChanged: (b) => setState(() => _profitBasis = b ?? ''),
+                  label: l10n.saftProfitBasisLabel,
+                  helper: l10n.saftProfitBasisHelper,
+                  items: [for (final b in _austrianProfitBases) (b, b)],
+                  onChanged: (b) => setState(() {
+                    TaskSession.maybeOf(context)?.markChanged();
+                    _profitBasis = b ?? '';
+                  }),
                 ),
                 const FormGap(),
                 AppTextField(
@@ -127,28 +126,25 @@ class _SafTContactDialogState extends State<_SafTContactDialog> {
                   helper: l10n.saftTaxNumberHelper,
                 ),
                 const FormGap(),
-                DropdownButtonFormField<bool>(
+                AppDropdownField<bool>(
                   key: const ValueKey('saft-small-business'),
-                  decoration: InputDecoration(
-                    labelText: l10n.saftSmallBusinessLabel,
-                    helperText: l10n.saftSmallBusinessHelper,
-                    helperMaxLines: 3,
-                  ),
-                  items: [
-                    DropdownMenuItem(value: true, child: Text(l10n.compareYes)),
-                    DropdownMenuItem(value: false, child: Text(l10n.compareNo)),
-                  ],
-                  onChanged: (v) => setState(() => _smallBusiness = v),
+                  label: l10n.saftSmallBusinessLabel,
+                  helper: l10n.saftSmallBusinessHelper,
+                  value: _smallBusiness,
+                  items: [(true, l10n.compareYes), (false, l10n.compareNo)],
+                  onChanged: (v) => setState(() {
+                    TaskSession.maybeOf(context)?.markChanged();
+                    _smallBusiness = v;
+                  }),
                 ),
               ],
             ],
           ),
         ),
-      ),
       actions: [
         TextButton(
           key: const ValueKey('saft-contact-cancel'),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => Navigator.of(context).maybePop(),
           child: Text(l10n.commonCancel),
         ),
         FilledButton(

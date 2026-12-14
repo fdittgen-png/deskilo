@@ -12009,10 +12009,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get editorOpenTooltip => 'Workspace bearbeiten';
 
   @override
+  String get editorOrientationDown => 'Auf dem Plan nach unten';
+
+  @override
   String get editorOrientationHint => 'Wohin der Stuhl auf dem Plan schaut.';
 
   @override
   String get editorOrientationLabel => 'Sitzrichtung';
+
+  @override
+  String get editorOrientationLeft => 'Auf dem Plan nach links';
+
+  @override
+  String get editorOrientationRight => 'Auf dem Plan nach rechts';
+
+  @override
+  String get editorOrientationUp => 'Auf dem Plan nach oben';
 
   @override
   String get editorParkingAccessible => 'Barrierefrei';
@@ -36348,6 +36360,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Notiz des Kunden zum Verkauf';
 
   @override
+  String get reportFieldMeaningReceiptSeller =>
+      'Wer verkauft hat, mit der Bezeichnung';
+
+  @override
   String get reportFieldMeaningReceiptTax =>
       'Die im Gesamtbetrag eines Kassenbelegs enthaltene Steuer';
 
@@ -48189,6 +48205,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get taskGuideSave => 'Leitfaden speichern';
 
   @override
+  String get taskGuideTextLabel => 'Wortlaut';
+
+  @override
   String get taskGuideTitle => 'Leitfaden-Entwurf';
 
   @override
@@ -48535,6 +48554,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get taskRecorderNoteHint =>
       'Ihre eigenen Worte, so gespeichert, wie Sie sie schreiben';
+
+  @override
+  String get taskRecorderNoteLabel => 'Notiz';
 
   @override
   String get taskRecorderOpenRecorder => 'Aufgabenrekorder öffnen';
@@ -51388,6 +51410,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillReceiptPrintNote =>
       'Mit der App ist kein Belegdrucker verbunden: Drucken Sie über das Teilen-Menü.';
+
+  @override
+  String tillReceiptSeller(String name) {
+    return 'Bedient von: $name';
+  }
 
   @override
   String get tillReceiptShare => 'Beleg teilen';

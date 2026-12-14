@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // #4532 — the DATEV dialog starts from the profile the issuer keeps: the numbers are filled in, so a second export needs none typed
 // again; the export names the profile it took; and what is typed can be kept for the profile.
+import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/accounting_export_profile.dart';
 import 'package:deskilo/features/money/presentation/widgets/export_accounts_dialogs.dart';
@@ -44,7 +45,7 @@ Future<DatevExportSettings?> _open(WidgetTester tester, {required List<DatevProf
   return Future.value(result);
 }
 
-String _text(WidgetTester tester, String key) => tester.widget<TextField>(find.byKey(ValueKey(key))).controller!.text;
+String _text(WidgetTester tester, String key) => tester.widget<AppTextField>(find.byKey(ValueKey(key))).controller.text;
 
 void main() {
   testWidgets('the one profile of the business fills the numbers in, and the export names it', (tester) async {

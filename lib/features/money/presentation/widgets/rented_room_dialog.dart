@@ -8,9 +8,12 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/room_rental.dart';
 import '../../providers/room_rental_providers.dart';
@@ -35,8 +38,9 @@ Future<bool?> showRentedRoomDialog(
   required String officeId,
   required String roomName,
   RoomRental? rental,
-}) => showAppDialog<bool>(
-  context: context,
+}) => showTask<bool>(
+  context,
+  size: TaskSize.standard,
   builder: (_) => _RentedRoomDialog(
     workspaceId: workspaceId,
     officeId: officeId,
@@ -212,27 +216,35 @@ class _RentedRoomDialogState extends ConsumerState<_RentedRoomDialog> {
     final standIn = ReadsAnswer.of([suppliers]).standIn(
       onRetry: () => ref.invalidate(suppliersProvider(widget.workspaceId)),
     );
+    final cancel = TextButton(
+      key: const ValueKey('room-rent-cancel'),
+      onPressed: () => Navigator.of(context).maybePop(false),
+      child: Text(material.cancelButtonLabel),
+    );
     if (standIn != null) {
-      return AlertDialog(title: Text(l10n.roomRentFormTitle(widget.roomName)), content: standIn);
+      return TaskChoice(title: l10n.roomRentFormTitle(widget.roomName), content: standIn, actions: [cancel]);
     }
     final now = ref.read(clockProvider).now();
-    return AlertDialog(
-      title: Text(l10n.roomRentFormTitle(widget.roomName)),
-      content: SingleChildScrollView(
-        child: Column(
+    void choose(VoidCallback change) {
+      TaskSession.maybeOf(context)?.markChanged();
+      _edit(change);
+    }
+
+    return TaskChoice(
+      title: l10n.roomRentFormTitle(widget.roomName),
+      content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            DropdownButtonFormField<String>(
+            AppDropdownField<String>(
               key: const ValueKey('room-rent-lessor'),
-              initialValue: _supplierId,
-              decoration: InputDecoration(labelText: l10n.roomRentFieldLessor),
+              value: _supplierId,
+              label: l10n.roomRentFieldLessor,
               items: [
                 for (final s in suppliers.requireValue)
-                  if (s.isActive || s.id == _supplierId)
-                    DropdownMenuItem(value: s.id, child: Text(s.name)),
+                  if (s.isActive || s.id == _supplierId) (s.id, s.name),
               ],
-              onChanged: (v) => _edit(() => _supplierId = v),
+              onChanged: (v) => choose(() => _supplierId = v),
             ),
             if (suppliers.requireValue.isEmpty)
               Text(
@@ -256,18 +268,12 @@ class _RentedRoomDialogState extends ConsumerState<_RentedRoomDialog> {
               last: DateTime(now.year + 40),
               onPicked: (d) => _edit(() => _until = d),
             ),
-            DropdownButtonFormField<RoomRentalStatus>(
+            AppDropdownField<RoomRentalStatus>(
               key: const ValueKey('room-rent-status'),
-              initialValue: _status,
-              decoration: InputDecoration(labelText: l10n.roomRentFieldStatus),
-              items: [
-                for (final s in RoomRentalStatus.values)
-                  DropdownMenuItem(
-                    value: s,
-                    child: Text(roomRentalStatusLabel(l10n, s)),
-                  ),
-              ],
-              onChanged: (v) => _edit(() => _status = v ?? _status),
+              value: _status,
+              label: l10n.roomRentFieldStatus,
+              items: [for (final s in RoomRentalStatus.values) (s, roomRentalStatusLabel(l10n, s))],
+              onChanged: (v) => choose(() => _status = v ?? _status),
             ),
             AppTextField(
               key: const ValueKey('room-rent-cost'),
@@ -285,10 +291,9 @@ class _RentedRoomDialogState extends ConsumerState<_RentedRoomDialog> {
                 decimal: true,
               ),
             ),
-            SwitchListTile(
+            AppSwitchRow(
               key: const ValueKey('room-rent-all'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.roomRentFieldAll),
+              title: l10n.roomRentFieldAll,
               value: _all,
               onChanged: (v) => _edit(() => _all = v),
             ),
@@ -317,13 +322,8 @@ class _RentedRoomDialogState extends ConsumerState<_RentedRoomDialog> {
               ),
           ],
         ),
-      ),
       actions: [
-        TextButton(
-          key: const ValueKey('room-rent-cancel'),
-          onPressed: () => Navigator.of(context).pop(false),
-          child: Text(material.cancelButtonLabel),
-        ),
+        cancel,
         FilledButton(
           key: const ValueKey('room-rent-save'),
           onPressed: _save,
