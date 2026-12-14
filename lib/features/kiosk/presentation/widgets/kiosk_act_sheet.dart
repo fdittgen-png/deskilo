@@ -14,6 +14,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../reservations/domain/booking_gate.dart';
@@ -362,14 +363,12 @@ class _BadgeCaptureState extends State<_BadgeCapture> {
           ),
         ],
         const SizedBox(height: AppSpacing.md),
-        TextField(
+        AppTextField(
           key: const ValueKey('kiosk-badge-field'),
           controller: _controller,
           autofocus: widget.scanBuilder == null,
           obscureText: true,
-          decoration: InputDecoration(
-            labelText: l10n.kioskBadgeFieldLabel,
-          ),
+          label: l10n.kioskBadgeFieldLabel,
           // Wedge scanners terminate with Enter — submit directly.
           onSubmitted: _submit,
         ),

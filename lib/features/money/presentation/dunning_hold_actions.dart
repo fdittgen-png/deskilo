@@ -15,6 +15,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/ui/adaptive/task_choice.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/dunning_hold.dart';
 import '../providers/money_providers.dart';
@@ -152,13 +153,11 @@ class _DunningHoldDialogState extends State<_DunningHoldDialog> {
                 ],
               ),
             ),
-            TextField(
+            AppTextField(
               key: const ValueKey('dunning-hold-note'),
               controller: _note,
+              label: l10n.invoiceHoldNote,
               maxLength: TextLimits.dunningHoldNote,
-              decoration: InputDecoration(
-                labelText: l10n.invoiceHoldNote,
-              ),
             ),
           ],
         ),

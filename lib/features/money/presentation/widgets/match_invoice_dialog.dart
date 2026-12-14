@@ -7,6 +7,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../application/payment_candidates.dart';
 
 /// What the match dialog returns (0068): the selected REGISTERED
@@ -179,14 +180,12 @@ class _MatchInvoiceDialogState extends State<MatchInvoiceDialog> {
               ),
             ],
             const SizedBox(height: AppSpacing.sm),
-            TextField(
+            AppTextField(
               key: const ValueKey('invoice-match-note'),
               controller: _note,
+              label: l10n.invoiceMatchNoteLabel,
               maxLines: 2,
-              decoration: InputDecoration(
-                labelText: l10n.invoiceMatchNoteLabel,
-                errorText: _error,
-              ),
+              error: _error,
             ),
           ],
         ),

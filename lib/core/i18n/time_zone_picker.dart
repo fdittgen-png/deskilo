@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../l10n/context_l10n.dart';
 import '../theme/app_spacing.dart';
 import '../ui/adaptive/task_surface.dart';
+import '../ui/kit/search_field.dart';
 import 'time_zones.dart';
 
 /// A searchable sheet over the IANA zones (#711). Returns the picked
@@ -54,14 +55,11 @@ class _TimeZoneSheetState extends State<_TimeZoneSheet> {
               AppSpacing.lg,
               AppSpacing.sm,
             ),
-            child: TextField(
+            child: AppSearchField(
               key: const ValueKey('timezone-search'),
               autofocus: true,
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
-                labelText: l10n.workspaceTimezoneLabel,
-                hintText: l10n.workspaceTimezoneHint,
-              ),
+              label: l10n.workspaceTimezoneLabel,
+              hint: l10n.workspaceTimezoneHint,
               onChanged: (q) => setState(() => _query = q),
             ),
           ),

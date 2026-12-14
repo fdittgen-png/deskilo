@@ -11,6 +11,7 @@ import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/debouncer.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/kit/search_field.dart';
 import '../../../../core/ui/labeled_rows.dart';
 import '../../domain/conversation.dart';
 import '../../domain/member.dart';
@@ -101,15 +102,13 @@ class _MessageSearchScreenState extends ConsumerState<_MessageSearchScreen> {
 
     return Scaffold(
       appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: TextField(
+        title: AppSearchField(
           key: const ValueKey('message-search-field'),
           controller: _controller,
           autofocus: true,
           onChanged: _onChanged,
-          decoration: InputDecoration(
-            hintText: l10n.messageSearchHint,
-            border: InputBorder.none,
-          ),
+          hint: l10n.messageSearchHint,
+          bare: true,
         ),
       ),
       body: typed.isEmpty

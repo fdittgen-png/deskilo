@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 
@@ -77,24 +78,21 @@ class _ReportTextsPanelState extends State<ReportTextsPanel> {
       builder: (dialogContext) => StatefulBuilder(
         builder: (dialogContext, setDialogState) => AlertDialog(
           title: Text(l10n.reportTextsAdd),
-          content: TextField(
+          content: AppTextField(
             key: const ValueKey('report-texts-key-field'),
             controller: controller,
+            label: l10n.repartitionWeight,
             autofocus: true,
             autocorrect: false,
-            decoration: InputDecoration(
-              labelText: l10n.repartitionWeight,
-              helperText:
-                  l10n.reportTextsKeyHint,
-              prefixText: 'text.',
-              errorText: error,
-            ),
             onSubmitted: (_) => _submit(
               dialogContext,
               controller.text,
               l10n,
               (e) => setDialogState(() => error = e),
             ),
+            helper: l10n.reportTextsKeyHint,
+            prefixText: 'text.',
+            error: error,
           ),
           actions: [
             TextButton(
@@ -179,23 +177,19 @@ class _ReportTextsPanelState extends State<ReportTextsPanel> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
-                  child: TextField(
+                  child: AppTextField(
                     key: ValueKey('report-text-$key'),
                     controller: _controllerFor(key),
+                    label: 'text.$key',
                     maxLines: null,
-                    decoration: InputDecoration(
-                      labelText: 'text.$key',
-                      border: const OutlineInputBorder(),
-                      hintText: widget.language.isEmpty
+                    onChanged: (v) => _set(key, v),
+                    hint: widget.language.isEmpty
                           ? null
                           : widget.inherited[key],
-                      helperText:
-                          widget.language.isEmpty ||
+                    helper: widget.language.isEmpty ||
                               (widget.inherited[key] ?? '').isEmpty
                           ? null
                           : l10n.reportTextsInherited,
-                    ),
-                    onChanged: (v) => _set(key, v),
                   ),
                 ),
                 IconButton(

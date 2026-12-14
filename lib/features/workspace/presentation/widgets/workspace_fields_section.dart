@@ -15,8 +15,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/workspace_field.dart';
 import '../../domain/workspace_field_answer.dart';
@@ -288,9 +288,13 @@ class _WorkspaceFieldsSectionState extends State<WorkspaceFieldsSection> {
       case WorkspaceFieldType.integer:
       case WorkspaceFieldType.decimal:
       case WorkspaceFieldType.date:
-        return TextField(
+        return AppTextField(
           key: WorkspaceFieldsSection.keyOf(field.key),
-          controller: _controllers[field.key],
+          // A field the form gained after it was opened gets its controller when it is first drawn.
+          controller: _controllers.putIfAbsent(field.key, () {
+            final value = widget.controller.answers[field.key];
+            return TextEditingController(text: value == null ? '' : '$value');
+          }),
           enabled: widget.enabled,
           maxLines: field.type == WorkspaceFieldType.longText ? 4 : 1,
           keyboardType: switch (field.type) {
@@ -299,12 +303,9 @@ class _WorkspaceFieldsSectionState extends State<WorkspaceFieldsSection> {
               const TextInputType.numberWithOptions(decimal: true),
             _ => TextInputType.text,
           },
-          decoration: InputDecoration(
-            labelText: title,
-            helperText: help,
-            errorText: error,
-            border: const OutlineInputBorder(borderRadius: AppRadius.mdAll),
-          ),
+          label: title,
+          helper: help,
+          error: error,
           onChanged: (text) =>
               widget.controller.set(field.key, _parsed(field, text)),
         );

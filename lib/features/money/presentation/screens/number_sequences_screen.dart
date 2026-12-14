@@ -18,6 +18,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/status_chip.dart';
@@ -235,26 +236,22 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
     return Row(
       children: [
         Expanded(
-          child: TextField(
+          child: AppTextField(
             key: ValueKey('number-sequence-prefix-${_draft.journal}'),
             controller: _prefix,
+            label: l10n.numberSequencePrefix,
             enabled: !_saving,
             onChanged: (_) => setState(() {}),
-            decoration: InputDecoration(
-              labelText: l10n.numberSequencePrefix,
-            ),
           ),
         ),
         const SizedBox(width: AppSpacing.md),
         Expanded(
-          child: TextField(
+          child: AppTextField(
             key: ValueKey('number-sequence-suffix-${_draft.journal}'),
             controller: _suffix,
+            label: l10n.numberSequenceSuffix,
             enabled: !_saving,
             onChanged: (_) => setState(() {}),
-            decoration: InputDecoration(
-              labelText: l10n.numberSequenceSuffix,
-            ),
           ),
         ),
       ],

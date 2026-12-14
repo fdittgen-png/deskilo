@@ -31,6 +31,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/app_tab_bar.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/help_row.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -461,17 +462,13 @@ class _StatusDialogState extends ConsumerState<_StatusDialog> {
     final l10n = context.l10n;
     return AlertDialog(
       title: Text(l10n.profileStatusTitle),
-      content: TextField(
+      content: AppTextField(
         controller: _controller,
         autofocus: true,
         maxLength: StatusTextRules.maxLength,
-        decoration: InputDecoration(
-          labelText: l10n.profileStatusFieldLabel,
-          hintText: l10n.profileStatusHint,
-          helperText:
-              l10n.profileStatusHelper,
-          helperMaxLines: 3,
-        ),
+        label: l10n.profileStatusFieldLabel,
+        hint: l10n.profileStatusHint,
+        helper: l10n.profileStatusHelper,
       ),
       actions: [
         TextButton(

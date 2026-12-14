@@ -50,9 +50,7 @@ Future<String?> _hintIn(
   await tester.tap(find.byKey(const ValueKey('open')));
   await tester.pumpAndSettle();
 
-  final field = tester.widget<TextField>(
-    find.byKey(const ValueKey('timezone-search')),
-  );
+  final field = tester.widget<TextField>(find.descendant(of: find.byKey(const ValueKey('timezone-search')), matching: find.byType(TextField), matchRoot: true));
   final hint = field.decoration?.hintText;
   beforeClose?.call(field);
   // Close the sheet before the next locale pumps a fresh app: a modal

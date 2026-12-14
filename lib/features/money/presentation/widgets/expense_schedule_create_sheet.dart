@@ -130,11 +130,11 @@ Future<bool> showCreateExpenseScheduleSheet(
               anchor: HelpAnchor.expenseSchedule,
             ),
           ),
-          TextField(
+          AppTextField(
             key: const ValueKey('schedule-title'),
             controller: draft.title,
+            label: l10n.scheduleTitleLabel,
             autofocus: true,
-            decoration: InputDecoration(labelText: l10n.scheduleTitleLabel),
           ),
           const SizedBox(height: AppSpacing.md),
           AppAmountField(
@@ -146,9 +146,9 @@ Future<bool> showCreateExpenseScheduleSheet(
             showProblem: draft.invalid,
           ),
           const SizedBox(height: AppSpacing.md),
-          TextField(
+          AppTextField(
             controller: draft.description,
-            decoration: InputDecoration(labelText: l10n.moneyDescriptionLabel),
+            label: l10n.moneyDescriptionLabel,
           ),
           ...expenseVatFields(
             l10n: l10n,
@@ -196,10 +196,10 @@ List<Widget> _cadenceFields(
     Row(
       children: [
         Expanded(
-          child: TextField(
+          child: AppTextField(
             key: const ValueKey('schedule-every'),
             controller: draft.every,
-            decoration: InputDecoration(labelText: l10n.scheduleEveryLabel),
+            label: l10n.scheduleEveryLabel,
             keyboardType: TextInputType.number,
           ),
         ),
@@ -222,10 +222,10 @@ List<Widget> _cadenceFields(
       ],
     ),
     const SizedBox(height: AppSpacing.md),
-    TextField(
+    AppTextField(
       key: const ValueKey('schedule-times'),
       controller: draft.times,
-      decoration: InputDecoration(labelText: l10n.scheduleTimesLabel),
+      label: l10n.scheduleTimesLabel,
       keyboardType: TextInputType.number,
     ),
     ScheduleEndsTile(
