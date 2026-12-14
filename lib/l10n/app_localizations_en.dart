@@ -39318,6 +39318,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get settingChoiceStockRepeatedScanAddOne => 'Add one more';
+
+  @override
+  String get settingChoiceStockRepeatedScanAskQuantity => 'Ask the quantity';
+
+  @override
   String get settingCouldNotSave => 'The setting could not be saved';
 
   @override

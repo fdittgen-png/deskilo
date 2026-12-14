@@ -39656,6 +39656,13 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get settingChoiceStockRepeatedScanAddOne => 'Aggiungere uno';
+
+  @override
+  String get settingChoiceStockRepeatedScanAskQuantity =>
+      'Chiedere la quantità';
+
+  @override
   String get settingCouldNotSave => 'Impossibile salvare l\'impostazione';
 
   @override
