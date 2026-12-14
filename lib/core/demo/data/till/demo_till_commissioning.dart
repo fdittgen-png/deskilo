@@ -2,7 +2,7 @@
 //
 // #4932 -- the Demo's commissioning acts, kept in memory. The Demo's businesses declare no fiscal register, so their
 // tills need no commissioning; what the owner records is kept as the server keeps it, never changed in place.
-import 'package:deskilo/features/money/domain/till_commissioning.dart';
+import 'demo_till_domain.dart';
 
 class DemoTillCommissioning implements TillCommissioningPort {
   /// What was recorded, newest last: `kind` with its till, reference and release; an exemption; a reopening.

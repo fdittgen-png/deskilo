@@ -28,7 +28,6 @@
   "tillCommissioningRecord": "Enregistrer une preuve",
   "tillCommissioningKind": "Preuve",
   "tillCommissioningKindMissing": "Choisissez la preuve.",
-  "tillCommissioningTill": "Caisse",
   "tillCommissioningTillMissing": "Choisissez la caisse de cette preuve.",
   "tillCommissioningReference": "Référence",
   "tillCommissioningReferenceMissing": "Saisissez la référence du document.",

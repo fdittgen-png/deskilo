@@ -138,10 +138,6 @@
   "@tillCommissioningKindMissing": {
     "description": "#4932 till commissioning"
   },
-  "tillCommissioningTill": "Till",
-  "@tillCommissioningTill": {
-    "description": "#4932 till commissioning"
-  },
   "tillCommissioningTillMissing": "Choose the till this evidence is for.",
   "@tillCommissioningTillMissing": {
     "description": "#4932 till commissioning"

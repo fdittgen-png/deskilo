@@ -28334,7 +28334,6 @@
   "tillCommissioningReferenceMissing": "Geben Sie die Referenz des Dokuments ein.",
   "tillCommissioningRelease": "App-Version",
   "tillCommissioningReleaseMissing": "Geben Sie die App-Version ein, die dieser Nachweis abdeckt.",
-  "tillCommissioningTill": "Kasse",
   "tillCommissioningTillMissing": "Wählen Sie die Kasse dieses Nachweises.",
   "tillCommissioningTitle": "Inbetriebnahme",
   "tillCommissioningValidUntil": "Gültig bis (optional)",

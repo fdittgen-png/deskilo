@@ -28334,7 +28334,6 @@
   "tillCommissioningReferenceMissing": "Saisissez la référence du document.",
   "tillCommissioningRelease": "Version de l'app",
   "tillCommissioningReleaseMissing": "Saisissez la version de l'app couverte par cette preuve.",
-  "tillCommissioningTill": "Caisse",
   "tillCommissioningTillMissing": "Choisissez la caisse de cette preuve.",
   "tillCommissioningTitle": "Mise en service",
   "tillCommissioningValidUntil": "Valable jusqu'au (facultatif)",

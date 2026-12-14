@@ -49981,9 +49981,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Geben Sie die App-Version ein, die dieser Nachweis abdeckt.';
 
   @override
-  String get tillCommissioningTill => 'Kasse';
-
-  @override
   String get tillCommissioningTillMissing =>
       'Wählen Sie die Kasse dieses Nachweises.';
 

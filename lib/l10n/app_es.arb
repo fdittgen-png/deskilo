@@ -28334,7 +28334,6 @@
   "tillCommissioningReferenceMissing": "Introduzca la referencia del documento.",
   "tillCommissioningRelease": "Versión de la app",
   "tillCommissioningReleaseMissing": "Introduzca la versión de la app que cubre esta prueba.",
-  "tillCommissioningTill": "Caja",
   "tillCommissioningTillMissing": "Elija la caja de esta prueba.",
   "tillCommissioningTitle": "Puesta en servicio",
   "tillCommissioningValidUntil": "Válida hasta (opcional)",

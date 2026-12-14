@@ -7,12 +7,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../data/demo_till.dart';
-import '../data/demo_till_commissioning.dart';
 import '../data/demo_till_drawer.dart';
 import '../data/demo_till_saturday.dart' show seedDemoSaturday;
 import '../data/demo_tse_connection.dart';
 import '../data/demo_tse_counter.dart';
 import '../data/demo_tse_signer.dart';
+import '../data/till/demo_till_commissioning.dart';
 import '../demo_fixture.dart';
 import '../demo_space_pick.dart';
 import 'demo_routing_features.dart';

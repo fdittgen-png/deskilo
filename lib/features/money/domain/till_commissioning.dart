@@ -55,6 +55,42 @@ enum TillCommissioningReason {
       values.where((r) => r != unknown && r.wire == raw).firstOrNull ?? unknown;
 }
 
+/// A piece of commissioning by name: the evidence a country names, and the TSE's connection and client.
+enum TillEvidence {
+  releaseCertificate('release_certificate'),
+  installation('installation'),
+  tseCertification('tse_certification'),
+  clientRegistration('client_registration'),
+  tseConnection('tse_connection'),
+  tseClient('tse_client'),
+
+  /// A piece this build does not know by name.
+  unknown('');
+
+  const TillEvidence(this.wire);
+
+  final String wire;
+
+  static TillEvidence fromWire(String? raw) =>
+      values.where((e) => e != unknown && e.wire == raw).firstOrNull ?? unknown;
+}
+
+/// The reason of a counter refusal (DKL01) that belongs to the commissioning.
+enum TillCommissioningRefusal {
+  notCommissioned('not_commissioned'),
+  outageCutoff('tse_outage_cutoff'),
+
+  /// Another reason: the counter's own words stand.
+  unknown('');
+
+  const TillCommissioningRefusal(this.wire);
+
+  final String wire;
+
+  static TillCommissioningRefusal fromWire(String? raw) =>
+      values.where((e) => e != unknown && e.wire == raw).firstOrNull ?? unknown;
+}
+
 /// One piece missing: the evidence [kind] (or `tse_connection`, `tse_client`), for the business or a till, and why.
 class TillCommissioningGap {
   const TillCommissioningGap({
@@ -70,6 +106,9 @@ class TillCommissioningGap {
   final String scope;
   final TillCommissioningReason reason;
   final String? tillId;
+
+  TillEvidence get evidence => TillEvidence.fromWire(kind);
+  bool get forTill => scope == 'till';
 
   factory TillCommissioningGap.fromJson(Object? json) {
     final r = JsonReader.of(
@@ -103,6 +142,7 @@ class TillEvidenceKind {
 
   bool get forTill => scope == 'till';
   bool get namesRelease => binds == 'release';
+  TillEvidence get evidence => TillEvidence.fromWire(kind);
 
   factory TillEvidenceKind.fromJson(Object? json) {
     final r = JsonReader.of(

@@ -4,7 +4,7 @@
 // grants an exemption (its basis and expiry required, refused in the sheet without them) and reopens selling past a
 // German TSE outage's cutoff with a reason; a cashier reads the state and the dates, with no button and no basis.
 // At 390 and 1440.
-import 'package:deskilo/core/demo/data/demo_till_commissioning.dart';
+import 'package:deskilo/core/demo/data/till/demo_till_commissioning.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/presentation/till_commissioning_panel.dart';

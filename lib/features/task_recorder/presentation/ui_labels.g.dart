@@ -5744,7 +5744,6 @@ Map<String, _Getter> _part10() => {
   'tillBasketTitle': (l) => l.tillBasketTitle,
   'tillCashGiven': (l) => l.tillCashGiven,
   'tillCategoriesEdit': (l) => l.tillCategoriesEdit,
-  'tillCommissioningTill': (l) => l.tillCommissioningTill,
   'tillDiscountBeyond': (l) => l.tillDiscountBeyond,
   'tillDrawerLoadFailed': (l) => l.tillDrawerLoadFailed,
   'tillDrawerTillActive': (l) => l.tillDrawerTillActive,

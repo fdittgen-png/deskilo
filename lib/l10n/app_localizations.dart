@@ -78856,12 +78856,6 @@ abstract class AppLocalizations {
   /// #4932 till commissioning
   ///
   /// In en, this message translates to:
-  /// **'Till'**
-  String get tillCommissioningTill;
-
-  /// #4932 till commissioning
-  ///
-  /// In en, this message translates to:
   /// **'Choose the till this evidence is for.'**
   String get tillCommissioningTillMissing;
 

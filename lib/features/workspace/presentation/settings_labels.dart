@@ -289,8 +289,7 @@ String? _counterSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'counter.offline_max_minutes' => l10n.settingHintCounterOfflineMaxMinutes,
       'counter.offline_max_sales' => l10n.settingHintCounterOfflineMaxSales,
       'counter.offline_price_tolerance_percent' => l10n.settingHintCounterOfflinePriceTolerance,
-      'counter.selling_place' => l10n.settingHintCounterSellingPlace,
-      'counter.tse_outage_cutoff_hours' => l10n.settingHintCounterTseOutageCutoffHours, // #4932
+      'counter.selling_place' => l10n.settingHintCounterSellingPlace, 'counter.tse_outage_cutoff_hours' => l10n.settingHintCounterTseOutageCutoffHours, // #4932
       _ => _itemGroupSettingHint(l10n, key),
     };
 

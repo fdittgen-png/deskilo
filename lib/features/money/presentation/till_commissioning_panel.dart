@@ -14,10 +14,10 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/time/clock.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_till.dart';
+import '../providers/business_day_provider.dart';
 import '../providers/till_drawer_providers.dart';
 import '../providers/till_providers.dart';
 import 'till_commissioning_sheets.dart';
@@ -64,8 +64,7 @@ class TillCommissioningPanel extends ConsumerWidget {
             l10n.tillCommissioningLapsed(format.date(lapsed)),
             key: const ValueKey('till-commissioning-lapsed'),
           ),
-        for (final g in c.missing.where((g) => g.scope != 'till'))
-          _gap(l10n, g),
+        for (final g in c.missing.where((g) => !g.forTill)) _gap(l10n, g),
         for (final t in readiness.tills.where((t) => t.missing.isNotEmpty)) ...[
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.sm),
@@ -126,7 +125,7 @@ class TillCommissioningPanel extends ConsumerWidget {
   Widget _gap(AppLocalizations l10n, TillCommissioningGap g, {String? till}) =>
       Text(
         l10n.tillCommissioningGap(
-          tillEvidenceKindName(l10n, g.kind),
+          tillEvidenceKindName(l10n, g.evidence),
           tillCommissioningReasonText(l10n, g.reason),
         ),
         key: ValueKey('till-commissioning-gap-${till ?? 'business'}-${g.kind}'),
@@ -172,10 +171,9 @@ class TillCommissioningPanel extends ConsumerWidget {
 
   Future<void> _exempt(BuildContext context, WidgetRef ref) async {
     final port = ref.read(tillCommissioningPortProvider);
-    final now = ref.read(clockProvider).now();
     final done = await showTillExemptionSheet(
       context,
-      today: DateTime(now.year, now.month, now.day),
+      today: ref.read(businessDayProvider),
       grant: (basis, expiresAt) =>
           port.grantExemption(workspaceId, basis: basis, expiresAt: expiresAt),
     );

@@ -50031,9 +50031,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Saisissez la version de l\'app couverte par cette preuve.';
 
   @override
-  String get tillCommissioningTill => 'Caisse';
-
-  @override
   String get tillCommissioningTillMissing =>
       'Choisissez la caisse de cette preuve.';
 

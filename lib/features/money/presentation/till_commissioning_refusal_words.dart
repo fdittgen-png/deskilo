@@ -13,6 +13,7 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/till_commissioning.dart';
 
 /// Registers the till commissioning's words.
 void registerTillCommissioningRefusals() =>
@@ -40,9 +41,9 @@ String? _tillCommissioningWords(
     );
     return null;
   }
-  return switch (reason) {
-    'not_commissioned' => l10n.refusalTillNotCommissioned,
-    'tse_outage_cutoff' => l10n.refusalTillOutageCutoff,
-    _ => null,
+  return switch (TillCommissioningRefusal.fromWire(reason)) {
+    TillCommissioningRefusal.notCommissioned => l10n.refusalTillNotCommissioned,
+    TillCommissioningRefusal.outageCutoff => l10n.refusalTillOutageCutoff,
+    TillCommissioningRefusal.unknown => null,
   };
 }

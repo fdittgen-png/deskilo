@@ -14,15 +14,15 @@ import '../domain/till_commissioning.dart';
 import 'till_text.dart';
 
 /// The name of an evidence [kind] (or of the TSE's connection and client).
-String tillEvidenceKindName(AppLocalizations l10n, String kind) =>
+String tillEvidenceKindName(AppLocalizations l10n, TillEvidence kind) =>
     switch (kind) {
-      'release_certificate' => l10n.tillEvidenceReleaseCertificate,
-      'installation' => l10n.tillEvidenceInstallation,
-      'tse_certification' => l10n.tillEvidenceTseCertification,
-      'client_registration' => l10n.tillEvidenceClientRegistration,
-      'tse_connection' => l10n.tillEvidenceTseConnection,
-      'tse_client' => l10n.tillEvidenceTseClient,
-      _ => l10n.tillEvidenceOther,
+      TillEvidence.releaseCertificate => l10n.tillEvidenceReleaseCertificate,
+      TillEvidence.installation => l10n.tillEvidenceInstallation,
+      TillEvidence.tseCertification => l10n.tillEvidenceTseCertification,
+      TillEvidence.clientRegistration => l10n.tillEvidenceClientRegistration,
+      TillEvidence.tseConnection => l10n.tillEvidenceTseConnection,
+      TillEvidence.tseClient => l10n.tillEvidenceTseClient,
+      TillEvidence.unknown => l10n.tillEvidenceOther,
     };
 
 /// Why a piece is missing, in words.
@@ -41,12 +41,6 @@ String tillCommissioningReasonText(
   TillCommissioningReason.unknown => l10n.tillGapUnknown,
 };
 
-/// The server's refusal in words, logged.
-String _refused(AppLocalizations l10n, Object e, StackTrace st, String what) {
-  TraceLogger.instance.warn('money', what, error: e, stackTrace: st);
-  return tillProblemText(l10n, e);
-}
-
 /// The evidence form over [kinds]; [tills] by id and name for a till's evidence, [release] the app's own. True once
 /// recorded.
 Future<bool> showTillEvidenceSheet(
@@ -64,7 +58,9 @@ Future<bool> showTillEvidenceSheet(
   record,
 }) {
   final l10n = context.l10n;
-  final fields = FormControllers({'release': release});
+  final fields = FormControllers({
+    TillCommissioningField.release.name: release,
+  });
   TillEvidenceKind? kind = kinds.length == 1 ? kinds.single : null;
   String? tillId;
   DateTime? validUntil;
@@ -79,8 +75,8 @@ Future<bool> showTillEvidenceSheet(
         for (final p in tillEvidenceProblems(
           kind: kind,
           tillId: tillId,
-          reference: fields['reference'].text,
-          release: fields['release'].text,
+          reference: fields[TillCommissioningField.reference.name].text,
+          release: fields[TillCommissioningField.release.name].text,
         ))
           p.name: switch (p) {
             TillCommissioningField.kind => l10n.tillCommissioningKindMissing,
@@ -96,18 +92,21 @@ Future<bool> showTillEvidenceSheet(
           await record(
             k,
             k.forTill ? tillId : null,
-            fields['reference'].text.trim(),
-            k.namesRelease ? fields['release'].text.trim() : '',
+            fields[TillCommissioningField.reference.name].text.trim(),
+            k.namesRelease
+                ? fields[TillCommissioningField.release.name].text.trim()
+                : '',
             validUntil,
           );
           return null;
         } on Object catch (e, st) {
-          return _refused(
-            l10n,
-            e,
-            st,
+          TraceLogger.instance.warn(
+            'money',
             'the commissioning evidence was not recorded',
+            error: e,
+            stackTrace: st,
           );
+          return tillProblemText(l10n, e);
         }
       },
       builder: (context, refresh) => [
@@ -117,7 +116,7 @@ Future<bool> showTillEvidenceSheet(
           label: l10n.tillCommissioningKind,
           value: kind,
           items: [
-            for (final k in kinds) (k, tillEvidenceKindName(l10n, k.kind)),
+            for (final k in kinds) (k, tillEvidenceKindName(l10n, k.evidence)),
           ],
           itemKey: (k) => ValueKey('till-evidence-kind-${k.kind}'),
           onChanged: (k) {
@@ -130,7 +129,7 @@ Future<bool> showTillEvidenceSheet(
           AppDropdownField<String>(
             key: const ValueKey('till-evidence-till'),
             fieldKey: TillCommissioningField.till.name,
-            label: l10n.tillCommissioningTill,
+            label: l10n.tillTitle,
             value: tillId,
             items: tills,
             onChanged: (t) => tillId = t,
@@ -139,19 +138,17 @@ Future<bool> showTillEvidenceSheet(
         const FormGap(),
         AppTextField(
           key: const ValueKey('till-evidence-reference'),
-          controller: fields['reference'],
+          controller: fields[TillCommissioningField.reference.name],
           fieldKey: TillCommissioningField.reference.name,
           label: l10n.tillCommissioningReference,
-          maxLength: 200,
         ),
         if (kind?.namesRelease ?? false) ...[
           const FormGap(),
           AppTextField(
             key: const ValueKey('till-evidence-release'),
-            controller: fields['release'],
+            controller: fields[TillCommissioningField.release.name],
             fieldKey: TillCommissioningField.release.name,
             label: l10n.tillCommissioningRelease,
-            maxLength: 100,
           ),
         ],
         const FormGap(),
@@ -184,7 +181,7 @@ Future<bool> showTillExemptionSheet(
       onDispose: fields.dispose,
       validate: () => {
         for (final p in tillExemptionProblems(
-          basis: fields['basis'].text,
+          basis: fields[TillCommissioningField.basis.name].text,
           expiresOn: expiresOn,
           today: today,
         ))
@@ -197,22 +194,27 @@ Future<bool> showTillExemptionSheet(
           final day = expiresOn!;
           // the exemption runs to the end of the day the owner chose
           await grant(
-            fields['basis'].text.trim(),
+            fields[TillCommissioningField.basis.name].text.trim(),
             DateTime(day.year, day.month, day.day + 1),
           );
           return null;
         } on Object catch (e, st) {
-          return _refused(l10n, e, st, 'the exemption was not granted');
+          TraceLogger.instance.warn(
+            'money',
+            'the exemption was not granted',
+            error: e,
+            stackTrace: st,
+          );
+          return tillProblemText(l10n, e);
         }
       },
       builder: (context, refresh) => [
         AppTextField(
           key: const ValueKey('till-exemption-basis'),
-          controller: fields['basis'],
+          controller: fields[TillCommissioningField.basis.name],
           fieldKey: TillCommissioningField.basis.name,
           label: l10n.tillExemptionBasis,
           maxLines: 3,
-          maxLength: 1000,
         ),
         const FormGap(),
         AppDateField(
@@ -243,26 +245,31 @@ Future<bool> showTillReopenSheet(
       submitKey: const ValueKey('till-reopen-submit'),
       onDispose: fields.dispose,
       validate: () => {
-        if (fields['reason'].text.trim().isEmpty)
+        if (fields[TillCommissioningField.reason.name].text.trim().isEmpty)
           TillCommissioningField.reason.name:
               l10n.tillOutageReopenReasonMissing,
       },
       onSubmit: () async {
         try {
-          await reopen(fields['reason'].text.trim());
+          await reopen(fields[TillCommissioningField.reason.name].text.trim());
           return null;
         } on Object catch (e, st) {
-          return _refused(l10n, e, st, 'selling was not reopened');
+          TraceLogger.instance.warn(
+            'money',
+            'selling was not reopened',
+            error: e,
+            stackTrace: st,
+          );
+          return tillProblemText(l10n, e);
         }
       },
       builder: (context, refresh) => [
         AppTextField(
           key: const ValueKey('till-reopen-reason'),
-          controller: fields['reason'],
+          controller: fields[TillCommissioningField.reason.name],
           fieldKey: TillCommissioningField.reason.name,
           label: l10n.tillOutageReopenReason,
           maxLines: 3,
-          maxLength: 1000,
         ),
       ],
     ),

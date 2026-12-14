@@ -49874,9 +49874,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Inserite la versione dell\'app coperta da questa prova.';
 
   @override
-  String get tillCommissioningTill => 'Cassa';
-
-  @override
   String get tillCommissioningTillMissing =>
       'Scegliete la cassa di questa prova.';
 

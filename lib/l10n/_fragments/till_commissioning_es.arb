@@ -28,7 +28,6 @@
   "tillCommissioningRecord": "Registrar una prueba",
   "tillCommissioningKind": "Prueba",
   "tillCommissioningKindMissing": "Elija la prueba.",
-  "tillCommissioningTill": "Caja",
   "tillCommissioningTillMissing": "Elija la caja de esta prueba.",
   "tillCommissioningReference": "Referencia",
   "tillCommissioningReferenceMissing": "Introduzca la referencia del documento.",

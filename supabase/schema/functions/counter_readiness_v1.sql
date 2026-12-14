@@ -22,7 +22,7 @@ declare
   v_tills jsonb := '[]'::jsonb;
   v_details boolean;
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
+  if public.mcp_is_delegated() or auth.uid() is null
      or not (public.has_permission(p_workspace_id, 'issueInvoices') or public.has_permission(p_workspace_id, 'viewFinances')) then
     perform public.refuse('DKN01', null, 'not allowed to read the counter readiness');
   end if;

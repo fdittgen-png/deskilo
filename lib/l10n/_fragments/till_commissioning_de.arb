@@ -28,7 +28,6 @@
   "tillCommissioningRecord": "Nachweis erfassen",
   "tillCommissioningKind": "Nachweis",
   "tillCommissioningKindMissing": "Wählen Sie den Nachweis.",
-  "tillCommissioningTill": "Kasse",
   "tillCommissioningTillMissing": "Wählen Sie die Kasse dieses Nachweises.",
   "tillCommissioningReference": "Referenz",
   "tillCommissioningReferenceMissing": "Geben Sie die Referenz des Dokuments ein.",
