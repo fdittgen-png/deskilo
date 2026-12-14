@@ -100,13 +100,14 @@ class AndroidUsbSerialPorts implements UsbSerialPorts, UsbSerialAccess {
     return port;
   }
 
+  /// An event of the bytes channel: `{path, bytes}` as they arrive, `{path, end: true}` when the port ended.
   void _take(Object? event) {
-    if (event is! Map) return;
-    final port = _open[event['path']];
-    if (port == null) return;
-    final bytes = event['bytes'];
-    if (bytes is Uint8List) port._take(bytes);
-    if (event['end'] == true) port._ended();
+    switch (event) {
+      case {'path': final String path, 'bytes': final Uint8List bytes}:
+        _open[path]?._take(bytes);
+      case {'path': final String path, 'end': true}:
+        _open[path]?._ended();
+    }
   }
 }
 
