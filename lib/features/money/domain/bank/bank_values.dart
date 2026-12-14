@@ -158,3 +158,33 @@ String bankText(List<int> bytes, {required bool latin1Fallback}) {
     );
   }
 }
+
+/// #5067 -- [bytes] in Windows-1252, the charset older French and German bank exports declare (`CHARSET:1252`): Latin-1
+/// but for 0x80-0x9F, where it has the euro sign, typographic quotes and dashes. A byte it leaves undefined reads as
+/// Latin-1 does.
+String windows1252Text(List<int> bytes) {
+  const high = <int, int>{
+    0x80: 0x20AC, 0x82: 0x201A, 0x83: 0x0192, 0x84: 0x201E, 0x85: 0x2026, 0x86: 0x2020, 0x87: 0x2021, //
+    0x88: 0x02C6, 0x89: 0x2030, 0x8A: 0x0160, 0x8B: 0x2039, 0x8C: 0x0152, 0x8E: 0x017D, 0x91: 0x2018, //
+    0x92: 0x2019, 0x93: 0x201C, 0x94: 0x201D, 0x95: 0x2022, 0x96: 0x2013, 0x97: 0x2014, 0x98: 0x02DC, //
+    0x99: 0x2122, 0x9A: 0x0161, 0x9B: 0x203A, 0x9C: 0x0153, 0x9E: 0x017E, 0x9F: 0x0178,
+  };
+  return String.fromCharCodes([for (final b in bytes) high[b] ?? b]);
+}
+
+/// #5067 -- an OFX file as text, by the charset it declares: an OFX 1.x header `CHARSET:1252` (or `ISO-8859-1`), an OFX
+/// 2.x `encoding="windows-1252"`, read so; otherwise UTF-8, and a file that is not UTF-8 read as Windows-1252, as the
+/// other legacy formats fall back to their old charset.
+String ofxText(List<int> bytes) {
+  final head = latin1.decode(bytes.length > 512 ? bytes.sublist(0, 512) : bytes, allowInvalid: true).toUpperCase();
+  final declared = RegExp(r'CHARSET:\s*([A-Z0-9-]+)').firstMatch(head)?.group(1) ??
+      RegExp(r'ENCODING="([A-Z0-9-]+)"').firstMatch(head)?.group(1) ??
+      '';
+  if (declared == '1252' || declared == 'WINDOWS-1252' || declared == 'CP1252') return windows1252Text(bytes);
+  if (declared == 'ISO-8859-1' || declared == '8859-1' || declared == 'LATIN1') return latin1.decode(bytes);
+  try {
+    return bankText(bytes, latin1Fallback: false);
+  } on BankFileException {
+    return windows1252Text(bytes);
+  }
+}

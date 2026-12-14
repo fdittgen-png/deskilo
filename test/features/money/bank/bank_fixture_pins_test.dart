@@ -66,6 +66,12 @@ const Map<String, (String, String, String)> _manifest = {
     'OFX 2.2 specification (XML)',
     _synthetic,
   ),
+  // #5067 -- invented account, names and amounts in the structure of a French bank's OFX 1.02 export (CHARSET:1252)
+  'ofx_french_1252.ofx': (
+    '27c42a3057973062ff57f88ef9572cfa9739ea501e1a657a53ae7a5b3350ce50',
+    'OFX 1.0.2 specification (SGML), French bank export structure',
+    _synthetic,
+  ),
   'csv_statement.csv': (
     'facc6a80be09f4b92a22f808e475c055c3beb400c51afa5fad5dc66adf77afd1',
     'RFC 4180, with a German bank export layout',
