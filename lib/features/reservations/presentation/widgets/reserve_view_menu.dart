@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/lexicon.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/kit/choice_menu.dart';
 
 /// What the Reserve hub shows.
 ///
@@ -102,48 +103,37 @@ class ReserveViewMenu extends StatelessWidget {
     final current = view == ReserveView.list ? ReserveView.plan : view;
     final currentName = nameOf(current);
 
-    return PopupMenuButton<ReserveView>(
+    return ChoiceMenuButton<ReserveView>(
       key: const ValueKey('reserve-view-switch'),
       tooltip: l10n.reserveViewMenu,
-      initialValue: current,
       onSelected: (chosen) {
         if (chosen != current) onChanged(chosen);
       },
-      itemBuilder: (context) => [
+      choices: () => [
         for (final option in menuViews)
-          PopupMenuItem<ReserveView>(
+          MenuChoice<ReserveView>(
             key: ValueKey('reserve-view-${option.name}'),
             value: option,
-            child: ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: Icon(iconOf(option)),
-              title: Text(nameOf(option)),
-              trailing: option == current ? const Icon(Icons.check) : null,
-            ),
+            leading: Icon(iconOf(option)),
+            label: nameOf(option),
+            checked: option == current,
           ),
-        if (onLegend != null || onGetStarted != null)
-          const PopupMenuDivider(),
         if (onLegend != null)
-          PopupMenuItem<ReserveView>(
+          MenuChoice<ReserveView>(
             key: const ValueKey('reserve-view-legend'),
-            onTap: onLegend,
-            child: ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.legend_toggle),
-              title: Text(l10n.reserveLegendTooltip),
-            ),
+            onChosen: onLegend,
+            dividerBefore: true,
+            leading: const Icon(Icons.legend_toggle),
+            label: l10n.reserveLegendTooltip,
           ),
-        if (onGetStarted != null) ...[
-          PopupMenuItem<ReserveView>(
+        if (onGetStarted != null)
+          MenuChoice<ReserveView>(
             key: const ValueKey('reserve-view-get-started'),
-            onTap: onGetStarted,
-            child: ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.flag_outlined),
-              title: Text(l10n.gettingStartedReopen),
-            ),
+            onChosen: onGetStarted,
+            dividerBefore: onLegend == null,
+            leading: const Icon(Icons.flag_outlined),
+            label: l10n.gettingStartedReopen,
           ),
-        ],
       ],
       // 48dp both ways: the header row is scrollable precisely so no
       // control shrinks under the touch-target floor (#284).

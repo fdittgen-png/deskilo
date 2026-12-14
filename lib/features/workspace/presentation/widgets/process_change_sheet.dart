@@ -8,6 +8,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/process_activation.dart';
@@ -118,7 +119,7 @@ class _ProcessChangeSheetState extends ConsumerState<_ProcessChangeSheet> {
     final theme = Theme.of(context);
     final workspace = ref.watch(currentWorkspaceProvider).value;
     if (workspace == null) {
-      return const SizedBox(height: 200, child: LoadingView());
+      return const SizedBox(height: KitMetrics.loadingSlotSheet, child: LoadingView());
     }
     // The authoritative current state, every build: after a refetch the
     // chain holds the new row and the preview below is recomputed from it.

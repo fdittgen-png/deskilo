@@ -155,7 +155,7 @@ class CalendarFeed extends ConsumerWidget {
                     key: ValueKey(
                         'calendar-closed-${day.year}-${day.month}-${day.day}'),
                     padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.sm, vertical: 2),
+                        horizontal: AppSpacing.sm, vertical: AppSpacing.xxs),
                     decoration: BoxDecoration(
                       color: theme.colorScheme.surfaceContainerHighest,
                       borderRadius: AppRadius.smAll,

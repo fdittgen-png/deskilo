@@ -71,7 +71,7 @@ class ReportMarkupGuide extends StatelessWidget {
             key: ValueKey('report-markup-${row.id}'),
             onTap: () => onInsert(row.example),
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

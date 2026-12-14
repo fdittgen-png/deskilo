@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 
 import '../core/l10n/context_l10n.dart';
 import '../core/theme/app_spacing.dart';
+import '../core/ui/kit/kit_metrics.dart';
 import '../core/ui/loading_view.dart';
 import '../l10n/app_localizations.dart';
 
@@ -134,7 +135,7 @@ class _BootRecoveryScreen extends StatelessWidget {
                 if (failed)
                   const Icon(Icons.cloud_off_outlined, size: 48)
                 else
-                  const SizedBox(height: 48, child: LoadingView()),
+                  const SizedBox(height: KitMetrics.minTarget, child: LoadingView()),
                 const SizedBox(height: AppSpacing.lg),
                 Text(
                   key: ValueKey(failed ? 'boot-failed' : 'boot-slow'),

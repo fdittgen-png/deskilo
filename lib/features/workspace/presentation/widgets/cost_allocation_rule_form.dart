@@ -253,9 +253,9 @@ class _RuleFormState extends ConsumerState<CostAllocationRuleForm> {
               ),
               for (final (kind, id, name) in allocationResourcesOf(ref))
                 Padding(
-                  padding: EdgeInsetsDirectional.only(
-                    start: kind == allocationKindOffice ? AppSpacing.lg : 0,
-                  ),
+                  padding: kind == allocationKindOffice
+                      ? const EdgeInsetsDirectional.only(start: AppSpacing.lg)
+                      : EdgeInsetsDirectional.zero,
                   child: AppTextField(
                     key: ValueKey('allocation-weight-$kind-$id'),
                     label: name,

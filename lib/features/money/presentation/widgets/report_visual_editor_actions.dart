@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/kit/choice_menu.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../domain/invoice_report.dart';
 import '../../providers/money_providers.dart';
@@ -213,7 +214,7 @@ mixin ReportVisualEditorActions on ConsumerState<ReportVisualEditor> {
         );
       case ReportLineKind.section:
         return Padding(
-          padding: const EdgeInsets.only(top: 6, bottom: 3),
+          padding: const EdgeInsets.only(top: KitMetrics.chipInset, bottom: KitMetrics.nudge),
           child: Text.rich(visualTokenized(
               line.content.toUpperCase(), ReportPage.subheading)),
         );
@@ -227,7 +228,7 @@ mixin ReportVisualEditorActions on ConsumerState<ReportVisualEditor> {
             ReportPage.row(bold: line.kind == ReportLineKind.boldRow);
         final cells = line.content.split('|');
         return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 3),
+          padding: const EdgeInsets.symmetric(vertical: KitMetrics.nudge),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -256,7 +257,7 @@ mixin ReportVisualEditorActions on ConsumerState<ReportVisualEditor> {
           alignment: Alignment.center,
           child: Container(
               height: 1,
-              margin: const EdgeInsets.symmetric(horizontal: 48),
+              margin: const EdgeInsets.symmetric(horizontal: KitMetrics.pageBreakInset),
               color: ReportPage.backdrop),
         );
       case ReportLineKind.image:
@@ -389,23 +390,17 @@ mixin ReportVisualEditorActions on ConsumerState<ReportVisualEditor> {
     String? tooltip,
   }) {
     final l10n = context.l10n;
-    return PopupMenuButton<ReportLineKind>(
+    return ChoiceMenuButton<ReportLineKind>(
       key: key,
       tooltip: tooltip,
       onSelected: onSelected,
-      itemBuilder: (context) => [
+      choices: () => [
         for (final kind in ReportLineKind.values)
-          PopupMenuItem(
+          MenuChoice(
             key: ValueKey('${(key as ValueKey).value}-${kind.name}'),
             value: kind,
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(reportLineIcon(kind), size: 18),
-              const SizedBox(width: AppSpacing.sm),
-              Flexible(
-                child: Text(reportLineName(kind, l10n),
-                    overflow: TextOverflow.ellipsis),
-              ),
-            ]),
+            leading: Icon(reportLineIcon(kind), size: 18),
+            label: reportLineName(kind, l10n),
           ),
       ],
       // #3947 — the menu is a target of the kit's minimum size on screen,

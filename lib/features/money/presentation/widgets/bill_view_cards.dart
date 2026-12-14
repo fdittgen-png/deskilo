@@ -420,7 +420,7 @@ class BillLine extends StatelessWidget {
     final theme = Theme.of(context).textTheme;
     final style = emphasized ? theme.titleSmall : theme.bodyMedium;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

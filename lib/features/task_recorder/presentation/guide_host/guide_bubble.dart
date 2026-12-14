@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 
 /// Diameter of the circle: above the 48 dp touch target.
 const double guideBubbleSize = 56;
@@ -82,7 +83,7 @@ class GuideBubble extends StatelessWidget {
                         borderRadius: AppRadius.mdAll,
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                        padding: const EdgeInsets.symmetric(horizontal: KitMetrics.counterInset, vertical: KitMetrics.hairline),
                         child: Text(
                           '$current/$total',
                           key: const ValueKey('guide-host-bubble-progress'),

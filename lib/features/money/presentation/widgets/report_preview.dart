@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/invoice_report.dart';
 import 'report_page_style.dart';
@@ -37,7 +38,7 @@ class ReportBlocksView extends StatelessWidget {
               child: Text(text, style: ReportPage.heading),
             ),
           ReportSubheading(:final text) => Padding(
-              padding: const EdgeInsets.only(top: 6, bottom: 3),
+              padding: const EdgeInsets.only(top: KitMetrics.chipInset, bottom: KitMetrics.nudge),
               child:
                   Text(text.toUpperCase(), style: ReportPage.subheading),
             ),
@@ -73,7 +74,7 @@ class ReportBlocksView extends StatelessWidget {
                 for (var i = 0; i < columns.length; i++)
                   Expanded(
                     child: Padding(
-                      padding: EdgeInsets.only(left: i == 0 ? 0 : AppSpacing.lg),
+                      padding: i == 0 ? EdgeInsets.zero : const EdgeInsets.only(left: AppSpacing.lg),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [for (final c in columns[i]) block(c)],
@@ -83,7 +84,7 @@ class ReportBlocksView extends StatelessWidget {
               ],
             ),
           ReportTableRow(:final cells, :final bold) => Padding(
-              padding: const EdgeInsets.symmetric(vertical: 3),
+              padding: const EdgeInsets.symmetric(vertical: KitMetrics.nudge),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

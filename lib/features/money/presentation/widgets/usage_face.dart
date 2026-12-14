@@ -162,7 +162,7 @@ class UsageRecordCard extends ConsumerWidget {
             // one line people dispute and the rule is not obvious.
             if (record.isNoShow)
               Padding(
-                padding: const EdgeInsets.only(top: 2),
+                padding: const EdgeInsets.only(top: AppSpacing.xxs),
                 child: Text(
                   l10n.usageNoShow,
                   key: ValueKey('usage-noshow-${record.id}'),
@@ -174,7 +174,7 @@ class UsageRecordCard extends ConsumerWidget {
             // the audit trail, not decoration.
             if (record.isCorrected)
               Padding(
-                padding: const EdgeInsets.only(top: 2),
+                padding: const EdgeInsets.only(top: AppSpacing.xxs),
                 child: Text(
                   l10n.titleDashDetail(
                     l10n.usageCorrected,

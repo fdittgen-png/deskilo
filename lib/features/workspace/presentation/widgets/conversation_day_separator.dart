@@ -45,7 +45,7 @@ class ConversationDaySeparator extends StatelessWidget {
         margin: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.md,
-          vertical: 2,
+          vertical: AppSpacing.xxs,
         ),
         decoration: BoxDecoration(
           color: theme.colorScheme.surfaceContainerHighest,
