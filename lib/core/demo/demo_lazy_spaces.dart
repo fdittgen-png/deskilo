@@ -4,6 +4,7 @@
 // What does it: the spaces beside the main one, the stores each keeps for the
 // session, and the seeding that makes a space's data the same whenever it is
 // built. The fixture delegates to one of these (`DemoFixture.london` ...).
+import 'data/money/demo_document_numbering.dart' show demoBeforeSeries;
 import 'data/money/demo_issuing.dart';
 import 'demo_dataset.dart';
 import 'demo_fixture.dart';
@@ -16,6 +17,7 @@ import 'demo_practice_space.dart';
 import 'demo_second_space.dart';
 import 'demo_shop_space.dart';
 import 'demo_space_listing.dart';
+import 'demo_space_orders.dart' show demoCustomerOrders;
 import 'demo_space_stores.dart';
 import 'demo_spaces.dart';
 import 'demo_studio_space.dart';
@@ -180,7 +182,7 @@ class DemoLazySpaces {
   );
 
   /// The space [key] names, built now if it was not yet.
-  DemoSpaceParts space(DemoSpaceKey key) => _issuing(switch (key) {
+  DemoSpaceParts space(DemoSpaceKey key) => _issuing(key, switch (key) {
     DemoSpaceKey.home => _home,
     DemoSpaceKey.leipzig => secondSpace,
     DemoSpaceKey.london => london,
@@ -197,7 +199,21 @@ class DemoLazySpaces {
 
   /// #4566 -- the space's invoice commands read its business as it stands when
   /// a document is issued: the language the document is frozen in comes from it.
-  DemoSpaceParts _issuing(DemoSpaceParts space) => space
+  DemoSpaceParts _issuing(DemoSpaceKey key, DemoSpaceParts space) {
+    // #4996 -- the space's quotes and orders are seeded before its series are first shown or drawn from
+    if (!_realizing.contains(key)) {
+      _realizing.add(key);
+      demoBeforeSeries[space.money] = () {
+        stores.at(key).customerQuotes;
+        demoCustomerOrders(_home, key);
+      };
+    }
+    return _issuingBusiness(space);
+  }
+
+  final Set<DemoSpaceKey> _realizing = {};
+
+  DemoSpaceParts _issuingBusiness(DemoSpaceParts space) => space
     ..money.standaloneInvoiceCommands.business ??= space.workspaces
     // #4718 -- the space's catalogue reads its carnets and its people
     ..money.useCatalogue.credits ??= space.credits
