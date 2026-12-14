@@ -3,7 +3,8 @@
 // #3637 -- the Demo's massage asks a quarter of its price as a deposit, as 1183 keeps it: booked, the time is held and
 // the deposit invoiced; paid in full while held, the appointment is booked; unpaid when the hold ends, the invoice is
 // credited in full, the booking cancelled and the time offered again; a second unpaid deposit is refused at the
-// business's limit, naming it.
+// business's limit, naming it; moved while unpaid, the massage stays held until the same moment, its invoice unchanged,
+// and lapses from its new time (1185).
 import 'dart:convert' show jsonDecode;
 
 import 'package:deskilo/core/codes/dk_code.dart';
@@ -93,5 +94,22 @@ void main() {
       throwsA(isA<PostgrestException>()
           .having((e) => (jsonDecode(e.details! as String) as Map)['reason'], 'reason', 'deposit_too_late')),
     );
+  });
+
+  test('#3637 moved while unpaid, the massage is held at its new time until the same moment, then lapses there', () async {
+    final held = await massageAt(10, 'r-1');
+    final moved = (await appointments.reschedule('ws-1', requestId: 'r-move', bookingId: held.bookingId,
+        startsAt: at(14))).booking;
+    expect(moved.state, SessionBookingState.held);
+    expect(moved.heldUntil, held.heldUntil, reason: 'the hold keeps its end');
+    expect(stateOf(held), SessionBookingState.cancelled, reason: 'the old booking gives its time up');
+    expect(money.invoices.where((i) => i.totalCents == 1500), hasLength(1), reason: 'the same deposit invoice, no other');
+    final day = await appointments.freeTimes('ws-1', serviceId: demoStudioMassageId, day: wednesday);
+    expect(day.map((t) => t.startsAt), contains(at(10)));
+    expect(day.map((t) => t.startsAt), isNot(contains(at(14))));
+    now = now.add(const Duration(minutes: 31));
+    final after = await appointments.freeTimes('ws-1', serviceId: demoStudioMassageId, day: wednesday);
+    expect(after.map((t) => t.startsAt), contains(at(14)), reason: 'unpaid, it lapses from its new time');
+    expect(stateOf(moved), SessionBookingState.cancelled);
   });
 }
