@@ -7,7 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/time/clock.dart';
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../application/session_booking_commands.dart';
+import '../data/supabase_appointments.dart';
 import '../data/supabase_session_booking.dart';
+import '../domain/appointments.dart';
 import '../domain/session_booking.dart';
 import 'session_providers.dart' show sessionWeeksAheadProvider;
 
@@ -18,8 +20,26 @@ final sessionBookingPortProvider = Provider<SessionBookingPort>(
 
 /// The commands of the booking page: one per port, so a lost answer is recovered with the same request id.
 final sessionBookingCommandsProvider = Provider<SessionBookingCommands>(
-  (ref) => SessionBookingCommands(ref.watch(sessionBookingPortProvider)),
+  (ref) => SessionBookingCommands(ref.watch(sessionBookingPortProvider), appointments: () => ref.read(appointmentPortProvider)),
 );
+
+/// #3637 -- where appointments are read and booked. The Demo overrides it.
+final appointmentPortProvider = Provider<AppointmentPort>(
+  (ref) => SupabaseAppointments(ref.watch(selectedWorkspaceClientProvider), ref.watch(sessionBookingPortProvider)),
+);
+
+/// #3637 -- the services of [workspaceId] booked as appointments, with the practitioners the picker names.
+final appointmentServicesProvider = FutureProvider.autoDispose.family<List<AppointmentService>, String>(
+  (ref, workspaceId) => ref.watch(appointmentPortProvider).services(workspaceId),
+);
+
+/// #3637 -- the free times of a service on a day, for a practitioner or anyone (null).
+final freeTimesProvider = FutureProvider.autoDispose
+    .family<List<FreeTime>, ({String workspaceId, String serviceId, String? practitionerId, DateTime day})>(
+      (ref, key) => ref
+          .watch(appointmentPortProvider)
+          .freeTimes(key.workspaceId, serviceId: key.serviceId, practitionerId: key.practitionerId, day: key.day),
+    );
 
 /// The sessions of [workspaceId] from now to the end of the weeks its timetable makes sessions ahead (#4802: a page of
 /// two weeks hid the classes made for the weeks after).

@@ -6,6 +6,7 @@
 // answer or a refusal ends the intent; the next tap is a new one.
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../domain/appointments.dart';
 import '../domain/session_booking.dart';
 
 /// The outcome of a booking command: the server's [answer], or [refused] with its code and detail, or [lost] when the
@@ -34,10 +35,18 @@ final class SessionCommandLost extends SessionCommandOutcome {
 }
 
 class SessionBookingCommands {
-  SessionBookingCommands(this._port, {this._newId = newRequestId, bool Function(Object)? isLost})
-    : _isLost = isLost ?? isTransientNetworkFailure;
+  SessionBookingCommands(
+    this._port, {
+    this._appointments,
+    this._newId = newRequestId,
+    bool Function(Object)? isLost,
+  }) : _isLost = isLost ?? isTransientNetworkFailure;
 
   final SessionBookingPort _port;
+
+  /// #3637 -- where appointments are booked, read when one is (a page of classes alone never builds it); null where
+  /// nothing books them.
+  final AppointmentPort Function()? _appointments;
   final String Function() _newId;
   final bool Function(Object) _isLost;
 
@@ -52,6 +61,30 @@ class SessionBookingCommands {
         'book:$sessionId:$memberId',
         (id) => _port.book(workspaceId, requestId: id, sessionId: sessionId, memberId: memberId),
       );
+
+  /// #3637 -- the free time starting at [startsAt] of [serviceId] for [memberId], with [practitionerId] or, null,
+  /// anyone: one intent per service, practitioner, time and person. A time no longer free is refused with the next free
+  /// times in its detail ([nextFreeTimesOf]).
+  Future<SessionCommandOutcome> bookAppointment(
+    String workspaceId, {
+    required String serviceId,
+    String? practitionerId,
+    required DateTime startsAt,
+    required String memberId,
+  }) {
+    final port = (_appointments ?? (throw StateError('no appointment port')))();
+    return _run(
+      'appointment:$serviceId:${practitionerId ?? ''}:${startsAt.toUtc().toIso8601String()}:$memberId',
+      (id) async => (await port.book(
+        workspaceId,
+        requestId: id,
+        serviceId: serviceId,
+        practitionerId: practitionerId,
+        startsAt: startsAt,
+        memberId: memberId,
+      )).booking,
+    );
+  }
 
   Future<SessionCommandOutcome> cancel(String workspaceId, {required String bookingId}) =>
       _run('cancel:$bookingId', (id) => _port.cancel(workspaceId, requestId: id, bookingId: bookingId));
