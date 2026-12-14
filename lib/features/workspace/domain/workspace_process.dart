@@ -160,6 +160,7 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.sessions, // #3630
       WorkspaceFeature.sessionPasses, // #3633
       WorkspaceFeature.sessionNotices, // #3639
+      WorkspaceFeature.sessionAppointments, // #3637
       WorkspaceFeature.accessorySupplements,
       WorkspaceFeature.priceNegotiations,
       WorkspaceFeature.memberPaymentTerms,

@@ -50,6 +50,7 @@ class ServiceSessionFacts {
     this.roomKind = '',
     this.delivery,
     this.ruleOverrides = const {},
+    this.appointment = AppointmentTimes.business,
   });
 
   static const none = ServiceSessionFacts();
@@ -68,6 +69,11 @@ class ServiceSessionFacts {
       level: r.stringOr('level'),
       roomKind: r.stringOr('room_kind'),
       delivery: ServiceDelivery.of(r.stringOrNull('delivery')),
+      appointment: AppointmentTimes(
+        bufferBefore: r.intOrNull(AppointmentTimes.bufferBeforeColumn),
+        bufferAfter: r.intOrNull(AppointmentTimes.bufferAfterColumn),
+        step: r.intOrNull(AppointmentTimes.stepColumn),
+      ),
       ruleOverrides: {
         for (final c in ruleColumns)
           if (row[c] case final Object v) c: v,
@@ -88,6 +94,9 @@ class ServiceSessionFacts {
 
   bool get offered => offeredAs != null;
 
+  /// #3637 -- an appointment's buffers and the step of its free times, where the service sets its own.
+  final AppointmentTimes appointment;
+
   /// The booking rules this service sets for itself (1078), as stored; a column left out follows the business's
   /// `sessions.*` setting. Read here so the export writes them; edited by the session settings, never by [toRow].
   final Map<String, Object> ruleOverrides;
@@ -105,6 +114,8 @@ class ServiceSessionFacts {
         'level': offered && level.trim().isNotEmpty ? level.trim() : null,
         'room_kind': offered && roomKind.trim().isNotEmpty ? roomKind.trim() : null,
         if (delivery != ServiceDelivery.unknown) 'delivery': offered ? delivery?.wire : null,
+        // an appointment's own times; another way of offering keeps none
+        ...(offeredAs == ServiceOffer.appointment ? appointment : AppointmentTimes.business).toRow(),
       };
 
   @override
@@ -115,9 +126,48 @@ class ServiceSessionFacts {
       other.level == level &&
       other.roomKind == roomKind &&
       other.delivery == delivery &&
+      other.appointment == appointment &&
       other.ruleOverrides.length == ruleOverrides.length &&
       ruleOverrides.entries.every((e) => other.ruleOverrides[e.key] == e.value);
 
   @override
-  int get hashCode => Object.hash(offeredAs, usualCapacity, level, roomKind, delivery, ruleOverrides.length);
+  int get hashCode => Object.hash(offeredAs, usualCapacity, level, roomKind, delivery, appointment, ruleOverrides.length);
+}
+
+/// #3637 -- the minutes an appointment of a service keeps free before and after it, and the step between two free times
+/// offered (`services.session_buffer_*`, `session_step_minutes`); null follows the business's `sessions.appointment_*`.
+@immutable
+class AppointmentTimes {
+  const AppointmentTimes({this.bufferBefore, this.bufferAfter, this.step});
+
+  /// Every value follows the business.
+  static const business = AppointmentTimes();
+
+  static const bufferBeforeColumn = 'session_buffer_before_minutes';
+  static const bufferAfterColumn = 'session_buffer_after_minutes';
+  static const stepColumn = 'session_step_minutes';
+
+  /// The bounds the server checks on a buffer and on a step.
+  static const int maxBuffer = 240;
+  static const int minStep = 5;
+  static const int maxStep = 240;
+
+  final int? bufferBefore;
+  final int? bufferAfter;
+  final int? step;
+
+  /// Each value inside the server's bounds (an unset value is).
+  bool get valid =>
+      (bufferBefore == null || (bufferBefore! >= 0 && bufferBefore! <= maxBuffer)) &&
+      (bufferAfter == null || (bufferAfter! >= 0 && bufferAfter! <= maxBuffer)) &&
+      (step == null || (step! >= minStep && step! <= maxStep));
+
+  Map<String, Object?> toRow() => {bufferBeforeColumn: bufferBefore, bufferAfterColumn: bufferAfter, stepColumn: step};
+
+  @override
+  bool operator ==(Object other) =>
+      other is AppointmentTimes && other.bufferBefore == bufferBefore && other.bufferAfter == bufferAfter && other.step == step;
+
+  @override
+  int get hashCode => Object.hash(bufferBefore, bufferAfter, step);
 }

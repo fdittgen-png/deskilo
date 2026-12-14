@@ -465,7 +465,8 @@ enum WorkspaceFeature {
   useCatalogue,
   performanceTraces,
   availabilitySearch,
-  sessionNotices;
+  sessionNotices,
+  sessionAppointments;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

@@ -324,6 +324,8 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
                 key: const ValueKey('services-session-fields'),
                 draft: _sessionDraft,
                 capacityProblem: _problems.contains(ServiceProblem.usualCapacity),
+                appointmentTimes: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments),
+                timesProblem: _problems.contains(ServiceProblem.appointmentTimes),
               ),
             if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.promotions))
               ServicePromotionFields(
