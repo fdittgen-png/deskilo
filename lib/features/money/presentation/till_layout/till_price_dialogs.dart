@@ -11,9 +11,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/adaptive/task_choice.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/form_scroll.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../domain/cash_reason.dart';
 import '../../domain/counter_till.dart';
 import '../../providers/till_drawer_providers.dart';
@@ -25,11 +26,11 @@ typedef TillPriceSet = ({String price, String reason, String? code});
 
 /// The price and reason for [line] in [workspaceId], or null when the cashier went back; [typed] is what the keypad held.
 Future<TillPriceSet?> showTillPriceDialog(BuildContext context, TillLine line, {String? typed, required String workspaceId}) =>
-    showAppDialog<TillPriceSet>(context: context, builder: (_) => _PriceDialog(line: line, typed: typed, discount: false, workspaceId: workspaceId));
+    showTask<TillPriceSet>(context, size: TaskSize.short, builder: (_) => _PriceDialog(line: line, typed: typed, discount: false, workspaceId: workspaceId));
 
 /// The discount in percent for [line], or null when the cashier went back; [typed] is what the keypad held.
 Future<String?> showTillDiscountDialog(BuildContext context, TillLine line, {String? typed}) async =>
-    (await showAppDialog<TillPriceSet>(context: context, builder: (_) => _PriceDialog(line: line, typed: typed, discount: true)))?.price;
+    (await showTask<TillPriceSet>(context, size: TaskSize.short, builder: (_) => _PriceDialog(line: line, typed: typed, discount: true)))?.price;
 
 class _PriceDialog extends ConsumerStatefulWidget {
   const _PriceDialog({required this.line, required this.typed, required this.discount, this.workspaceId});
@@ -85,9 +86,11 @@ class _PriceDialogState extends ConsumerState<_PriceDialog> {
     final ws = widget.workspaceId;
     // #4537 -- the business's reasons of a changed price; none while they are read or where it has none
     final offered = d || ws == null ? const <CashReason>[] : cashReasonsFor(ref.watch(cashReasonsProvider(ws)).value ?? const [], CashReasonProcess.priceOverride); // empty-ok: the words alone are a reason
-    return AlertDialog(
-      title: Text(widget.line.name),
-      content: FormScroll(
+    return TaskChoice(
+      title: widget.line.name,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           AppTextField(
             key: ValueKey(d ? 'till-discount-percent' : 'till-price-amount'),
@@ -101,19 +104,14 @@ class _PriceDialogState extends ConsumerState<_PriceDialog> {
           TillKeypadPad(target: TillKeypadTarget(_amount)),
           if (!d && offered.isNotEmpty) ...[
             const FormGap(),
-            Wrap(
+            AppChoiceChips<CashReason>(
               key: const ValueKey('till-price-reasons'),
-              spacing: 8,
-              runSpacing: 8,
-              children: [
+              choices: [
                 for (final r in offered)
-                  ChoiceChip(
-                    key: ValueKey('till-price-reason-${r.code}'),
-                    label: Text(cashReasonLabel(l10n, r)),
-                    selected: _code == r.code,
-                    onSelected: (_) => _pick(r, offered),
-                  ),
+                  AppChoice(value: r, label: cashReasonLabel(l10n, r), key: ValueKey('till-price-reason-${r.code}')),
               ],
+              selected: offered.where((r) => r.code == _code).firstOrNull,
+              onSelected: (r) => _pick(r, offered),
             ),
           ],
           if (!d) ...[
@@ -129,7 +127,7 @@ class _PriceDialogState extends ConsumerState<_PriceDialog> {
         ],
       ),
       actions: [
-        TextButton(key: const ValueKey('till-price-cancel'), onPressed: () => Navigator.of(context).pop(), child: Text(MaterialLocalizations.of(context).cancelButtonLabel)),
+        TextButton(key: const ValueKey('till-price-cancel'), onPressed: () => Navigator.of(context).maybePop(), child: Text(MaterialLocalizations.of(context).cancelButtonLabel)),
         FilledButton(key: const ValueKey('till-price-confirm'), onPressed: _done, child: Text(MaterialLocalizations.of(context).okButtonLabel)),
       ],
     );

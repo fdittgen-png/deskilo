@@ -11993,11 +11993,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get editorOpenTooltip => 'Modifier l\'espace';
 
   @override
+  String get editorOrientationDown => 'Tournée vers le bas du plan';
+
+  @override
   String get editorOrientationHint =>
       'Le sens dans lequel la chaise est tournée sur le plan.';
 
   @override
   String get editorOrientationLabel => 'Sens d\'assise';
+
+  @override
+  String get editorOrientationLeft => 'Tournée vers la gauche du plan';
+
+  @override
+  String get editorOrientationRight => 'Tournée vers la droite du plan';
+
+  @override
+  String get editorOrientationUp => 'Tournée vers le haut du plan';
 
   @override
   String get editorParkingAccessible => 'Accessible';
@@ -36343,6 +36355,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La note du client jointe à la vente';
 
   @override
+  String get reportFieldMeaningReceiptSeller =>
+      'Qui a fait la vente, précédé de son libellé';
+
+  @override
   String get reportFieldMeaningReceiptTax =>
       'La taxe comprise dans le total d\'un document de caisse';
 
@@ -51344,6 +51360,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tillReceiptPrintNote =>
       'Aucune imprimante de tickets n\'est reliée à l\'application : imprimez depuis le menu de partage.';
+
+  @override
+  String tillReceiptSeller(String name) {
+    return 'Servi par : $name';
+  }
 
   @override
   String get tillReceiptShare => 'Partager le ticket';

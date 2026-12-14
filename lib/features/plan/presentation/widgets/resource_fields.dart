@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/format/decimal_input.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/accessory.dart';
 import '../../domain/charging_station.dart';
@@ -187,68 +189,53 @@ class _ResourceFieldsState extends State<ResourceFields> {
         if (isParking) ...[
           Text(l10n.editorParkingKindLabel),
           const FormGap.small(),
-          SegmentedButton<ParkingKind>(
+          AppSegmentedChoice<ParkingKind>(
             key: const ValueKey('editor-parking-kind'),
-            segments: [
-              ButtonSegment(
-                value: ParkingKind.standard,
-                label: Text(l10n.editorParkingStandard),
-              ),
-              ButtonSegment(
-                value: ParkingKind.ev,
-                label: Text(l10n.editorParkingEv),
-              ),
-              ButtonSegment(
-                value: ParkingKind.accessible,
-                label: Text(l10n.editorParkingAccessible),
-              ),
+            choices: [
+              for (final (kind, label) in [
+                (ParkingKind.standard, l10n.editorParkingStandard),
+                (ParkingKind.ev, l10n.editorParkingEv),
+                (ParkingKind.accessible, l10n.editorParkingAccessible),
+              ])
+                AppChoice(value: kind, label: label, key: ValueKey('editor-parking-kind-${kind.name}')),
             ],
-            selected: {_draft.parkingKind ?? ParkingKind.standard},
-            onSelectionChanged: (s) => _set(() => _draft.parkingKind = s.first),
+            selected: _draft.parkingKind ?? ParkingKind.standard,
+            onSelected: (kind) => _set(() => _draft.parkingKind = kind),
           ),
           const FormGap(),
         ],
         if (widget.showSlot || isRoom || isParking) ...[
-          DropdownButtonFormField<int?>(
+          AppDropdownField<int?>(
             key: const ValueKey('editor-slot-minutes'),
-            initialValue: _draft.slotMinutes,
-            decoration: InputDecoration(labelText: l10n.editorSlotLabel),
+            value: _draft.slotMinutes,
+            label: l10n.editorSlotLabel,
             items: [
               // a stored slot outside the contract stays visible until it is changed
               for (final m in [
                 ...ResourceDraft.slots,
                 if (!ResourceDraft.slots.contains(_draft.slotMinutes)) _draft.slotMinutes,
               ])
-                DropdownMenuItem<int?>(
-                  value: m,
-                  child: Text(_slotLabel(context, m)),
-                ),
+                (m, _slotLabel(context, m)),
             ],
             onChanged: (m) => _set(() => _draft.slotMinutes = m),
           ),
           const FormGap(),
         ],
         if (_draft.parkingKind == ParkingKind.ev) ...[
-          SwitchListTile(
+          AppSwitchRow(
             key: const ValueKey('editor-charger-enabled'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.editorChargerEnabled),
+            title: l10n.editorChargerEnabled,
             value: _draft.charger,
             onChanged: (v) => _set(() => _draft.charger = v),
           ),
           if (_draft.charger) ...[
-            DropdownButtonFormField<ChargerConnector>(
+            AppDropdownField<ChargerConnector>(
               key: const ValueKey('editor-charger-connector'),
-              initialValue: _draft.connector,
-              decoration: InputDecoration(
-                labelText: l10n.editorChargerConnector,
-              ),
+              value: _draft.connector,
+              label: l10n.editorChargerConnector,
               items: [
                 for (final c in ChargerConnector.values)
-                  DropdownMenuItem(
-                    value: c,
-                    child: Text(_connectorLabel(context, c)),
-                  ),
+                  (c, _connectorLabel(context, c)),
               ],
               onChanged: (c) =>
                   _set(() => _draft.connector = c ?? _draft.connector),
@@ -264,28 +251,20 @@ class _ResourceFieldsState extends State<ResourceFields> {
             ),
             if (widget.catalog.isNotEmpty) ...[
               const FormGap.small(),
-              DropdownButtonFormField<String?>(
+              AppDropdownField<String?>(
                 key: const ValueKey('editor-charger-fee'),
-                initialValue: feeValue,
-                isExpanded: true,
-                decoration: InputDecoration(labelText: l10n.editorChargerFee),
+                value: feeValue,
+                label: l10n.editorChargerFee,
                 items: [
-                  DropdownMenuItem<String?>(
-                    child: Text(l10n.editorChargerFeeNone),
-                  ),
-                  for (final a in widget.catalog)
-                    DropdownMenuItem<String?>(
-                      value: a.id,
-                      child: Text(widget.accessoryLabel(a)),
-                    ),
+                  (null, l10n.editorChargerFeeNone),
+                  for (final a in widget.catalog) (a.id, widget.accessoryLabel(a)),
                 ],
                 onChanged: (id) => _set(() => _draft.accessoryId = id),
               ),
             ],
-            SwitchListTile(
+            AppSwitchRow(
               key: const ValueKey('editor-charger-active'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.editorChargerInService),
+              title: l10n.editorChargerInService,
               value: _draft.chargerActive,
               onChanged: (v) => _set(() => _draft.chargerActive = v),
             ),

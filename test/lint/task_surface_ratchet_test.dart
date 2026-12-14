@@ -21,8 +21,9 @@ import 'lint_sources.dart';
 /// widget functions are followed too (the 23 more are the forms whose body is a private class of the calling file);
 /// 43 once the resource agenda's sheet is a public panel of the app (#3542); 28 once the money feature's fifteen form
 /// sheets open as tasks (#4795 slice 5); 6 once the sign-in, workspace, messenger, assistant, template and space sheets
-/// open as tasks (#4795 slice 10).
-const int _formSheetCeiling = 6;
+/// open as tasks (#4795 slice 10); 1 once the questions, validation policy, stock variants and mappings and seat
+/// properties editors take the kit's choices and open as tasks (#4795 slice 10).
+const int _formSheetCeiling = 1;
 
 final _call = RegExp(r'\bshowAppSheet\s*(<[^(]*>)?\s*\(');
 final _field = RegExp(
@@ -151,13 +152,15 @@ Map<String, int> rawChoicesInTasks() {
 /// #4795 slice 10 -- every direct `showAppSheet` call outside lib/core/ui, with or without a field: at the desk a
 /// detail or a confirmation is a task (`showTask`), a short choice a menu at its control. Measured on 13 Dec 2026;
 /// only falls (the phone-first flows that keep their sheet on a phone open it through `showTask` too); 104 once
-/// twenty-two form sheets open as tasks (#4795 slice 10).
-const int _sheetCallCeiling = 104;
+/// twenty-two form sheets open as tasks (#4795 slice 10); 99 once five more do (#4795 slice 10).
+const int _sheetCallCeiling = 99;
 
 /// #4795 slice 10 -- a `showAppDialog` whose body holds two fields or more is a form: it opens as a task
 /// (`showTask`), which is a dialog at the desk and a sheet on a phone, with the form kit's change tracking. Measured
-/// on 13 Dec 2026; only falls.
-const int _formDialogCeiling = 40;
+/// on 13 Dec 2026; only falls; 17 once the export accounts, the level booking, the saved view, the allocation rule,
+/// the server connection, the till price, the valuation, the equipment and the bank match forms open as tasks (#4795
+/// slice 10).
+const int _formDialogCeiling = 17;
 
 final _dialogCall = RegExp(r'\bshowAppDialog\s*(<[^(]*>)?\s*\(');
 
