@@ -12,7 +12,7 @@ import 'dsfinvk_period.dart';
 
 /// The DSFinV-K VAT key of a frozen percent: 1 standard (19), 2 reduced (7), 3 and 4 the flat rates (10.7, 5.5),
 /// 6 exempt (0); 5, not taxable, is a payment's or a transfer's.
-int dsfinvkVatKey(String percent) => switch (num.tryParse(percent)) {
+int _vatKey(String percent) => switch (num.tryParse(percent)) {
   19 => 1,
   7 => 2,
   10.7 => 3,
@@ -96,82 +96,82 @@ DateTime _day(DateTime instant, DateTime Function(DateTime) wall) {
 
 DateTime? _tseTime(String iso) => iso.isEmpty ? null : DateTime.tryParse(iso)?.toUtc();
 
-/// The rows of [p], in the order they were recorded; [wall] reads an instant on the business's clock.
-List<DsfinvkBon> dsfinvkBons(DsfinvkPeriod p, DateTime Function(DateTime) wall) {
-  final clientOf = {for (final c in p.clients) c.tillId: c.client};
-  final closes = {for (final c in p.closes) c.businessDate: c};
-  final serials = [for (final u in p.units) u.serial];
-  int? tseIdOf(CounterReceiptTse? tse) => tse == null || tse.tssSerial.isEmpty ? null : serials.indexOf(tse.tssSerial) + 1;
-  DsfinvkBon bon({
-    required String tillId,
-    required DateTime at,
-    required String id,
-    required String number,
-    required String type,
-    required int grossMinor,
-    required List<DsfinvkPos> lines,
-    required List<DsfinvkPay> payments,
-    ({String type, String name})? reference,
-    CounterReceiptTse? tse,
-  }) {
-    final day = _day(at, wall);
-    final close = closes[day];
+/// What files a record: the business's clock, the closes by day, the till's client and the TSEs by serial.
+class _Filing {
+  _Filing(this.p, this.wall)
+    : _clientOf = {for (final c in p.clients) c.tillId: c.client},
+      _closes = {for (final c in p.closes) c.businessDate: c},
+      _serials = [for (final u in p.units) u.serial];
+
+  final DsfinvkPeriod p;
+  final DateTime Function(DateTime) wall;
+  final Map<String, String> _clientOf;
+  final Map<DateTime, DsfinvkClose> _closes;
+  final List<String> _serials;
+
+  int? _tseId(CounterReceiptTse? tse) => tse == null || tse.tssSerial.isEmpty ? null : _serials.indexOf(tse.tssSerial) + 1;
+
+  /// [head] filed under its till's close of its day.
+  DsfinvkBon file(({String tillId, DateTime at, String id, String number, String type, int grossMinor, CounterReceiptTse? tse}) head,
+      List<DsfinvkPos> lines, List<DsfinvkPay> payments, {({String type, String name})? reference}) {
+    final day = _day(head.at, wall);
+    final close = _closes[day];
+    final tse = head.tse;
     return DsfinvkBon(
-      till: clientOf[tillId] ?? (tillId.isEmpty ? '-' : tillId),
+      till: _clientOf[head.tillId] ?? (head.tillId.isEmpty ? '-' : head.tillId),
       closeNo: close == null ? '0' : close.number.replaceAll(RegExp('[^0-9]'), '').replaceFirst(RegExp('^0+(?=.)'), ''),
       closeAt: close?.closedAt,
       day: day,
-      id: id,
-      number: number,
-      type: type,
-      start: _tseTime(tse?.timeStart ?? '') ?? at,
-      end: _tseTime(tse?.timeEnd ?? '') ?? at,
-      grossMinor: grossMinor,
+      id: head.id,
+      number: head.number,
+      type: head.type,
+      start: _tseTime(tse?.timeStart ?? '') ?? head.at,
+      end: _tseTime(tse?.timeEnd ?? '') ?? head.at,
+      grossMinor: head.grossMinor,
       lines: lines,
       payments: payments,
-      recordedAt: at,
+      recordedAt: head.at,
       reference: reference,
       tse: tse,
-      tseId: tseIdOf(tse),
+      tseId: _tseId(tse),
     );
   }
 
-  final out = <DsfinvkBon>[
-    for (final r in p.receipts)
-      switch (r.kind) {
-        'payment' => bon(
-          tillId: r.tillId, at: r.at, id: r.id, number: r.number, type: 'Beleg', grossMinor: r.totalMinor, tse: r.tse,
-          lines: [(no: 1, text: 'Forderungsauflösung', type: 'Forderungsaufloesung', quantity: '1', unit: '', vatKey: 5,
-                   grossMinor: r.totalMinor, netMinor: r.totalMinor, taxMinor: 0)],
-          payments: _payments(r.tenders, 1),
-          reference: r.invoice.isEmpty ? null : (type: 'ExterneRechnung', name: r.invoice),
-        ),
-        _ => () {
-          final sign = r.kind == 'correction' ? -1 : 1;
-          return bon(
-            tillId: r.tillId, at: r.at, id: r.id, number: r.number, type: 'Beleg', grossMinor: sign * r.totalMinor, tse: r.tse,
-            lines: [
-              for (final (i, l) in r.lines.indexed)
-                (no: i + 1, text: l.label, type: 'Umsatz', quantity: l.quantity, unit: l.unit, vatKey: dsfinvkVatKey(l.vatPercent),
-                 grossMinor: sign * l.grossMinor, netMinor: sign * l.netMinor, taxMinor: sign * l.taxMinor),
-            ],
-            payments: _payments(r.tenders, sign),
-            reference: r.corrects.isEmpty ? null : (type: 'Transaktion', name: r.corrects),
-          );
-        }(),
-      },
-    for (final m in p.movements)
-      () {
-        final signed = m.kind == 'paid_in' ? m.amountMinor : -m.amountMinor;
-        return bon(
-          tillId: m.tillId, at: m.at, id: m.id, number: m.id, type: 'AVTransfer', grossMinor: signed, tse: m.tse,
-          lines: [(no: 1, text: m.reason, type: m.kind == 'paid_in' ? 'Einzahlung' : 'Auszahlung', quantity: '1', unit: '',
-                   vatKey: 5, grossMinor: signed, netMinor: signed, taxMinor: 0)],
-          payments: [(type: m.tender == 'cash' ? 'Bar' : 'Unbar', amountMinor: signed)],
-        );
-      }(),
-  ];
-  return out..sort((a, b) => a.recordedAt.compareTo(b.recordedAt) != 0 ? a.recordedAt.compareTo(b.recordedAt) : a.id.compareTo(b.id));
+  /// A sale or a correction (negative), or a payment of an invoice (a receivable settled, not taxable).
+  DsfinvkBon receipt(DsfinvkReceipt r) {
+    if (r.kind == 'payment') {
+      return file((tillId: r.tillId, at: r.at, id: r.id, number: r.number, type: 'Beleg', grossMinor: r.totalMinor, tse: r.tse),
+          [(no: 1, text: 'Forderungsauflösung', type: 'Forderungsaufloesung', quantity: '1', unit: '', vatKey: 5,
+            grossMinor: r.totalMinor, netMinor: r.totalMinor, taxMinor: 0)],
+          _payments(r.tenders, 1),
+          reference: r.invoice.isEmpty ? null : (type: 'ExterneRechnung', name: r.invoice));
+    }
+    final sign = r.kind == 'correction' ? -1 : 1;
+    return file((tillId: r.tillId, at: r.at, id: r.id, number: r.number, type: 'Beleg', grossMinor: sign * r.totalMinor, tse: r.tse),
+        [
+          for (final (i, l) in r.lines.indexed)
+            (no: i + 1, text: l.label, type: 'Umsatz', quantity: l.quantity, unit: l.unit, vatKey: _vatKey(l.vatPercent),
+             grossMinor: sign * l.grossMinor, netMinor: sign * l.netMinor, taxMinor: sign * l.taxMinor),
+        ],
+        _payments(r.tenders, sign),
+        reference: r.corrects.isEmpty ? null : (type: 'Transaktion', name: r.corrects));
+  }
+
+  /// Cash paid in (positive), paid out or refunded (negative): a transfer, not taxable.
+  DsfinvkBon movement(DsfinvkMovement m) {
+    final signed = m.kind == 'paid_in' ? m.amountMinor : -m.amountMinor;
+    return file((tillId: m.tillId, at: m.at, id: m.id, number: m.id, type: 'AVTransfer', grossMinor: signed, tse: m.tse),
+        [(no: 1, text: m.reason, type: m.kind == 'paid_in' ? 'Einzahlung' : 'Auszahlung', quantity: '1', unit: '', vatKey: 5,
+          grossMinor: signed, netMinor: signed, taxMinor: 0)],
+        [(type: m.tender == 'cash' ? 'Bar' : 'Unbar', amountMinor: signed)]);
+  }
+}
+
+/// The rows of [p], in the order they were recorded; [wall] reads an instant on the business's clock.
+List<DsfinvkBon> dsfinvkBons(DsfinvkPeriod p, DateTime Function(DateTime) wall) {
+  final filing = _Filing(p, wall);
+  return [for (final r in p.receipts) filing.receipt(r), for (final m in p.movements) filing.movement(m)]
+    ..sort((a, b) => a.recordedAt.compareTo(b.recordedAt) != 0 ? a.recordedAt.compareTo(b.recordedAt) : a.id.compareTo(b.id));
 }
 
 List<DsfinvkPay> _payments(List<DsfinvkTender> tenders, int sign) {

@@ -11522,6 +11522,84 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get dsfinvkAttach => 'Joindre l\'export du fournisseur de la TSE';
+
+  @override
+  String dsfinvkAttached(String name) {
+    return 'Joint sans modification : $name';
+  }
+
+  @override
+  String get dsfinvkCloseTills =>
+      'Fermez d\'abord chaque caisse : une session de caisse de cette période est encore ouverte.';
+
+  @override
+  String get dsfinvkExport => 'Exporter';
+
+  @override
+  String dsfinvkExported(String versions, String files, String sha) {
+    return 'Exporté en DSFinV-K $versions : $files fichiers, empreinte $sha';
+  }
+
+  @override
+  String get dsfinvkFrom => 'Du';
+
+  @override
+  String get dsfinvkIntro =>
+      'Les données de caisse d\'une période au format de l\'administration fiscale, chaque enregistrement dans la version DSFinV-K du jour où il a été enregistré. La transmission vous revient.';
+
+  @override
+  String get dsfinvkNotExported => 'L\'export n\'a pas été fait.';
+
+  @override
+  String get dsfinvkPeriodInvalid =>
+      'Choisissez une période d\'un an au plus qui ne finit pas avant de commencer.';
+
+  @override
+  String dsfinvkRegCertification(String reference) {
+    return 'Certification de la TSE : $reference';
+  }
+
+  @override
+  String get dsfinvkRegCopy => 'Copier';
+
+  @override
+  String get dsfinvkRegInUse => 'aujourd\'hui, encore en service';
+
+  @override
+  String dsfinvkRegTill(String name, String start, String end) {
+    return 'Caisse $name : en service du $start au $end';
+  }
+
+  @override
+  String dsfinvkRegTse(String serial, String type, String start, String end) {
+    return 'TSE $serial ($type) : en service du $start au $end';
+  }
+
+  @override
+  String get dsfinvkRegistration => 'Fiche de déclaration';
+
+  @override
+  String get dsfinvkRegistrationIntro =>
+      'Ce que l\'entreprise déclare à l\'administration fiscale pour chaque caisse et chaque TSE (§ 146a(4) AO). Déclarez-le vous-même par ELSTER : il n\'y a pas de fichier à transmettre, copiez ce résumé.';
+
+  @override
+  String get dsfinvkRepeated =>
+      'Les mêmes octets qu\'un export antérieur de cette période.';
+
+  @override
+  String get dsfinvkTitle =>
+      'Données de caisse pour l\'administration fiscale (DSFinV-K)';
+
+  @override
+  String get dsfinvkTo => 'Au';
+
+  @override
+  String dsfinvkUnclosed(String count) {
+    return 'Enregistrements de jours sans clôture journalière : $count';
+  }
+
+  @override
   String get dunningAutomatic => 'Relances automatiques';
 
   @override
@@ -50754,6 +50832,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tillDrawerFailed => 'La caisse n\'a pas pu le faire. Réessayez.';
+
+  @override
+  String get tillDrawerFiscalExport => 'Export fiscal';
 
   @override
   String get tillDrawerFloat => 'Fond de caisse';

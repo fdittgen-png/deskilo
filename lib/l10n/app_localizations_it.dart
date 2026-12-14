@@ -11465,6 +11465,84 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get dsfinvkAttach =>
+      'Allegare l\'esportazione del fornitore della TSE';
+
+  @override
+  String dsfinvkAttached(String name) {
+    return 'Allegato senza modifiche: $name';
+  }
+
+  @override
+  String get dsfinvkCloseTills =>
+      'Chiudere prima ogni cassa: una sessione di cassa di questo periodo è ancora aperta.';
+
+  @override
+  String get dsfinvkExport => 'Esporta';
+
+  @override
+  String dsfinvkExported(String versions, String files, String sha) {
+    return 'Esportato in DSFinV-K $versions: $files file, impronta $sha';
+  }
+
+  @override
+  String get dsfinvkFrom => 'Dal';
+
+  @override
+  String get dsfinvkIntro =>
+      'I dati di cassa di un periodo nel formato dell\'amministrazione fiscale, ogni registrazione nella versione DSFinV-K del giorno in cui è stata registrata. L\'invio spetta a lei.';
+
+  @override
+  String get dsfinvkNotExported => 'L\'esportazione non è stata eseguita.';
+
+  @override
+  String get dsfinvkPeriodInvalid =>
+      'Scegliere un periodo di al massimo un anno che non termini prima di iniziare.';
+
+  @override
+  String dsfinvkRegCertification(String reference) {
+    return 'Certificazione della TSE: $reference';
+  }
+
+  @override
+  String get dsfinvkRegCopy => 'Copia';
+
+  @override
+  String get dsfinvkRegInUse => 'oggi, ancora in uso';
+
+  @override
+  String dsfinvkRegTill(String name, String start, String end) {
+    return 'Cassa $name: in uso dal $start al $end';
+  }
+
+  @override
+  String dsfinvkRegTse(String serial, String type, String start, String end) {
+    return 'TSE $serial ($type): in uso dal $start al $end';
+  }
+
+  @override
+  String get dsfinvkRegistration => 'Scheda di comunicazione';
+
+  @override
+  String get dsfinvkRegistrationIntro =>
+      'Ciò che l\'impresa comunica al fisco per ogni cassa e ogni TSE (§ 146a(4) AO). Lo comunichi lei tramite ELSTER: non c\'è un file da inviare, copi questo riepilogo.';
+
+  @override
+  String get dsfinvkRepeated =>
+      'Gli stessi byte di un\'esportazione precedente di questo periodo.';
+
+  @override
+  String get dsfinvkTitle => 'Dati di cassa per il fisco (DSFinV-K)';
+
+  @override
+  String get dsfinvkTo => 'Al';
+
+  @override
+  String dsfinvkUnclosed(String count) {
+    return 'Registrazioni di giorni senza chiusura giornaliera: $count';
+  }
+
+  @override
   String get dunningAutomatic => 'Solleciti automatici';
 
   @override
@@ -50596,6 +50674,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillDrawerFailed => 'La cassa non è riuscita. Riprovare.';
+
+  @override
+  String get tillDrawerFiscalExport => 'Esportazione fiscale';
 
   @override
   String get tillDrawerFloat => 'Fondo cassa nel cassetto';

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/server_error.dart';
+import '../domain/dsfinvk/dsfinvk_port.dart';
 import '../domain/till_commissioning.dart';
 import '../domain/till_day.dart';
 import '../domain/till_drawer.dart';
@@ -14,6 +15,10 @@ final tillDrawerPortProvider = Provider<TillDrawerPort>((ref) => throw Unimpleme
 
 /// #4369 -- the business's TSE connection: wired by the app (`tseConnectionPortFromApp`); the Demo and the tests replace it.
 final tseConnectionPortProvider = Provider<TseConnectionPort>((ref) => throw UnimplementedError('the TSE connection port is wired by the app'));
+
+/// #4370 -- the DSFinV-K export and the registration sheet: wired by the app (`dsfinvkPortFromApp`); the Demo and the tests
+/// replace it.
+final dsfinvkPortProvider = Provider<DsfinvkPort>((ref) => throw UnimplementedError('the DSFinV-K port is wired by the app'));
 
 /// #4932 -- the owner's commissioning acts (evidence, exemption, reopening after a TSE outage): wired by the app
 /// (`tillCommissioningPortFromApp`); the Demo and the tests replace it.

@@ -6,6 +6,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../data/demo_dsfinvk.dart';
 import '../data/demo_till.dart';
 import '../data/demo_till_drawer.dart';
 import '../data/demo_till_saturday.dart' show seedDemoSaturday;
@@ -48,6 +49,7 @@ List<Override> demoTillOverrides(DemoSpaces<DemoTill> tills, DemoStocks stocks) 
   tillOfflinePortProvider.overrideWith((ref) => demoPickSpace(ref, tills)),
   // #4369 -- the German TSE, kept in memory
   tseConnectionPortProvider.overrideWithValue(DemoTseConnection()),
+  dsfinvkPortProvider.overrideWithValue(DemoDsfinvk()), // #4370
   // #4932 -- the owner's commissioning acts, kept in memory
   tillCommissioningPortProvider.overrideWithValue(DemoTillCommissioning()),
 ];

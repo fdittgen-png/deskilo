@@ -17930,6 +17930,126 @@ abstract class AppLocalizations {
   /// **'{first} · {second}'**
   String dotPair(String first, String second);
 
+  /// #4370 the DSFinV-K export sheet: the button that attaches the TSE provider's export file
+  ///
+  /// In en, this message translates to:
+  /// **'Attach the TSE provider\'s export'**
+  String get dsfinvkAttach;
+
+  /// #4370 the DSFinV-K export sheet: the provider's file attached, by name
+  ///
+  /// In en, this message translates to:
+  /// **'Attached unchanged: {name}'**
+  String dsfinvkAttached(String name);
+
+  /// #4370 the DSFinV-K export sheet: refused while a till session of the period is open
+  ///
+  /// In en, this message translates to:
+  /// **'Close every till first: a till session of this period is still open.'**
+  String get dsfinvkCloseTills;
+
+  /// #4370 the DSFinV-K export sheet: the button that writes the export
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get dsfinvkExport;
+
+  /// #4370 the DSFinV-K export sheet: what was written
+  ///
+  /// In en, this message translates to:
+  /// **'Exported in DSFinV-K {versions}: {files} files, fingerprint {sha}'**
+  String dsfinvkExported(String versions, String files, String sha);
+
+  /// #4370 the DSFinV-K export sheet: the first day of the period
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get dsfinvkFrom;
+
+  /// #4370 the DSFinV-K export sheet: what it does
+  ///
+  /// In en, this message translates to:
+  /// **'The till data of a period in the tax authority\'s format, each record in the DSFinV-K version of the day it was recorded. Submitting it is yours to do.'**
+  String get dsfinvkIntro;
+
+  /// #4370 the DSFinV-K export sheet: the export failed
+  ///
+  /// In en, this message translates to:
+  /// **'The export was not made.'**
+  String get dsfinvkNotExported;
+
+  /// #4370 the DSFinV-K export sheet: the period is not one the export takes
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a period of at most a year that does not end before it starts.'**
+  String get dsfinvkPeriodInvalid;
+
+  /// #4370 the registration sheet: a TSE certification reference
+  ///
+  /// In en, this message translates to:
+  /// **'TSE certification: {reference}'**
+  String dsfinvkRegCertification(String reference);
+
+  /// #4370 the registration sheet: copies its summary
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get dsfinvkRegCopy;
+
+  /// #4370 the registration sheet: the end of use of a till or TSE still in use
+  ///
+  /// In en, this message translates to:
+  /// **'today, still in use'**
+  String get dsfinvkRegInUse;
+
+  /// #4370 the registration sheet: one till, its name and its use
+  ///
+  /// In en, this message translates to:
+  /// **'Till {name}: in use from {start} until {end}'**
+  String dsfinvkRegTill(String name, String start, String end);
+
+  /// #4370 the registration sheet: one TSE, its serial, its type and its use
+  ///
+  /// In en, this message translates to:
+  /// **'TSE {serial} ({type}): in use from {start} until {end}'**
+  String dsfinvkRegTse(String serial, String type, String start, String end);
+
+  /// #4370 the DSFinV-K export sheet: the button and title of the registration sheet (§ 146a(4) AO)
+  ///
+  /// In en, this message translates to:
+  /// **'Registration sheet'**
+  String get dsfinvkRegistration;
+
+  /// #4370 the registration sheet: what it is and that the operator reports it
+  ///
+  /// In en, this message translates to:
+  /// **'What the business reports to the tax office for each till and each TSE (§ 146a(4) AO). Report it yourself through ELSTER: there is no file to submit, so copy this summary.'**
+  String get dsfinvkRegistrationIntro;
+
+  /// #4370 the DSFinV-K export sheet: the export has the same bytes as an earlier one
+  ///
+  /// In en, this message translates to:
+  /// **'The same bytes as an earlier export of this period.'**
+  String get dsfinvkRepeated;
+
+  /// #4370 the DSFinV-K export sheet: its title
+  ///
+  /// In en, this message translates to:
+  /// **'Till data for the tax office (DSFinV-K)'**
+  String get dsfinvkTitle;
+
+  /// #4370 the DSFinV-K export sheet: the last day of the period
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get dsfinvkTo;
+
+  /// #4370 the DSFinV-K export sheet: how many records belong to days without a day close
+  ///
+  /// In en, this message translates to:
+  /// **'Records of days without a day close: {count}'**
+  String dsfinvkUnclosed(String count);
+
   /// Shown as a title in dunning rules dialog (money).
   ///
   /// In en, this message translates to:
@@ -79984,6 +80104,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The till could not do that. Try again.'**
   String get tillDrawerFailed;
+
+  /// #4370 the tills page's button to the DSFinV-K export and the registration sheet (Germany)
+  ///
+  /// In en, this message translates to:
+  /// **'Tax export'**
+  String get tillDrawerFiscalExport;
 
   /// #4367 till sessions: the cash drawer
   ///
