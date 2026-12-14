@@ -17,9 +17,13 @@ import '../../../core/share/text_sharer.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/open_modal.dart';
 import '../domain/counter_book.dart';
+import '../domain/till_invoice_payment.dart';
 import '../providers/counter_book_providers.dart';
+import '../providers/till_invoice_payment_providers.dart';
 import 'counter_receipt_sheets.dart';
+import 'till_invoice_payment_task.dart' show tillOpenSessionId;
 import 'till_text.dart';
 
 /// The request id of each one-tap act, per receipt revision, for as long as the app runs.
@@ -98,6 +102,35 @@ class CounterReceiptActs extends ConsumerWidget {
     }
   }
 
+  /// #5031 -- a payment of an invoice reversed, once asked: the same tenders paid back at the open till.
+  Future<void> _reverse(BuildContext context, WidgetRef ref, TillInvoicePaymentPort port) async {
+    final l10n = context.l10n;
+    final agreed = await showAppDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l10n.counterPaymentReverse),
+        content: Text(l10n.counterPaymentReverseConfirm(receipt.number)),
+        actions: [
+          TextButton(
+            key: const ValueKey('counter-reverse-cancel'),
+            onPressed: () => Navigator.of(dialog).pop(false),
+            child: Text(MaterialLocalizations.of(dialog).cancelButtonLabel),
+          ),
+          FilledButton(
+            key: const ValueKey('counter-reverse-confirm'),
+            onPressed: () => Navigator.of(dialog).pop(true),
+            child: Text(l10n.counterPaymentReverse),
+          ),
+        ],
+      ),
+    );
+    if (agreed != true || !context.mounted) return;
+    await _act(context, ref, 'reverse', (id) async {
+      final reversed = await port.reverse(workspaceId, requestId: id, sessionId: tillOpenSessionId(ref, workspaceId), receiptId: receipt.id);
+      return l10n.counterPaymentReversed(reversed.number);
+    });
+  }
+
   Future<void> _share(BuildContext context, WidgetRef ref, MoneyFormat money) async {
     final l10n = context.l10n;
     final text = counterReceiptText(
@@ -122,6 +155,10 @@ class CounterReceiptActs extends ConsumerWidget {
     final r = receipt;
     final canCorrect = r.isSale && r.finalized && r.lines.any((l) => counterQuantityUnits(book.leftOf(l)) > 0);
     final canReturn = r.isCorrection && r.lines.any((l) => l.goods && counterQuantityUnits(r.returnLeft(l)) > 0);
+    // #5031 -- a payment of an invoice not yet reversed, where the till can reverse one
+    final reverser = ref.watch(tillInvoicePaymentPortProvider);
+    final canReverse = reverser != null && r.isPayment && r.finalized && r.correctsId == null
+        && !book.receipts.any((x) => x.isPayment && x.correctsId == r.id);
     return Wrap(
       spacing: AppSpacing.sm,
       runSpacing: AppSpacing.sm,
@@ -149,6 +186,12 @@ class CounterReceiptActs extends ConsumerWidget {
               return l10n.counterSaleReconcile;
             })),
             child: Text(l10n.counterSaleReconcile),
+          ),
+        if (canReverse)
+          OutlinedButton(
+            key: ValueKey('counter-reverse-${r.id}'),
+            onPressed: () => unawaited(_reverse(context, ref, reverser)),
+            child: Text(l10n.counterPaymentReverse),
           ),
         if (r.completable)
           FilledButton(

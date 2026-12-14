@@ -8938,6 +8938,19 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get counterPaymentReverse => 'Diese Zahlung zurückbuchen';
+
+  @override
+  String counterPaymentReverseConfirm(String number) {
+    return 'Zahlung $number zurückbuchen? Ihre Zahlungsmittel werden aus der Kasse ausgezahlt, und der Betrag ist auf der Rechnung wieder fällig. Das kann nicht rückgängig gemacht werden.';
+  }
+
+  @override
+  String counterPaymentReversed(String number) {
+    return 'Zahlung zurückgebucht: Beleg $number';
+  }
+
+  @override
   String get counterSaleAnswerRefHint =>
       'Wie im Journal oder auf dem Beleg des Terminals gedruckt (optional).';
 

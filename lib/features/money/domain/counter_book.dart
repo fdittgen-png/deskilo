@@ -231,6 +231,9 @@ class CounterBookReceipt {
 
   bool get isSale => kind == 'sale';
   bool get isCorrection => kind == 'correction';
+
+  /// #4970 -- a payment of an invoice taken at the till; #5031 -- with [correctsId] set, the reversal of one.
+  bool get isPayment => kind == 'payment';
   bool get finalized => state == 'finalized';
 
   /// What is still to be refunded against this correction.

@@ -53,24 +53,24 @@ class TillPayInvoiceAction extends ConsumerWidget {
         workspaceId: workspaceId,
         currency: currency,
         port: port,
-        sessionId: _openSession(ref),
+        sessionId: tillOpenSessionId(ref, workspaceId),
         customerId: ref.read(tillSessionProvider(workspaceId)).customer.value?.id,
       )),
     );
   }
+}
 
-  /// The open session of the till being used; null where the business runs no till sessions (the server refuses a
-  /// payment without one where it does).
-  String? _openSession(WidgetRef ref) {
-    if (!ref.read(tillSessionsEnabledProvider)) return null;
-    final open = [
-      for (final t in ref.read(tillDrawerProvider(workspaceId)).value ?? const <DrawerTill>[]) // empty-ok: no till read, no session named
-        if (t.isOpen && t.active) t,
-    ];
-    final chosen = ref.read(tillSessionProvider(workspaceId)).chosenTill.value;
-    final till = open.where((t) => t.id == chosen).firstOrNull ?? (open.length == 1 ? open.first : null); // empty-ok: none chosen
-    return till?.session?.id;
-  }
+/// The open session of the till being used in [workspaceId]; null where the business runs no till sessions (the server
+/// refuses a payment, or its reversal (#5031), without one where it does).
+String? tillOpenSessionId(WidgetRef ref, String workspaceId) {
+  if (!ref.read(tillSessionsEnabledProvider)) return null;
+  final open = [
+    for (final t in ref.read(tillDrawerProvider(workspaceId)).value ?? const <DrawerTill>[]) // empty-ok: no till read, no session named
+      if (t.isOpen && t.active) t,
+  ];
+  final chosen = ref.read(tillSessionProvider(workspaceId)).chosenTill.value;
+  final till = open.where((t) => t.id == chosen).firstOrNull ?? (open.length == 1 ? open.first : null); // empty-ok: none chosen
+  return till?.session?.id;
 }
 
 /// What the payment form holds: the invoice, the amount typed, the tender and the request id of this payment.
