@@ -437,7 +437,7 @@ class DemoAppointments implements AppointmentPort {
         practitionerId: t.practitionerId, startsAt: t.startsAt, endsAt: t.endsAt);
   }
 
-  /// #3637 (1187) -- [bookingId] moved to [startsAt]: its old time given up first (given back when the new one is not
+  /// #3637 (1191) -- [bookingId] moved to [startsAt]: its old time given up first (given back when the new one is not
   /// free), a new session and booking, the deposit following it, held until the same moment while unpaid.
   @override
   Future<AppointmentAnswer> reschedule(String workspaceId, {required String requestId, required String bookingId,

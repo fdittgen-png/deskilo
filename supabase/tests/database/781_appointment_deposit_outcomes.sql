@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #3637 (appointment deposit outcomes, 1187): what becomes of a paid deposit and of an appointment moved or cancelled.
+-- #3637 (appointment deposit outcomes, 1191): what becomes of a paid deposit and of an appointment moved or cancelled.
 -- Attended, the remainder (the frozen price less the deposit) is invoiced once, naming the deposit invoice, and the two
 -- add up to the price. Moved while the free cancellation lasts, the deposit, paid or held, and the price follow the new
 -- time and the old one is free again; too late, or another person's booking, is refused. Cancelled late before the
